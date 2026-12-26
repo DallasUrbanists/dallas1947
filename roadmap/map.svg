@@ -1,0 +1,67 @@
+<svg class="atlas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 490" role="group" aria-label="Central Dallas, schematic neighborhood selector">
+ <defs>
+  <pattern id="plots" width="52" height="32" patternUnits="userSpaceOnUse">
+   <rect width="52" height="32" fill="#eae3ce"/>
+   <path d="M0 0H52V32H0Z M26 0V32M0 16H52" fill="none" stroke="#c2bba4" stroke-width="3.4"/>
+   <path d="M0 0H52V32H0Z M26 0V32M0 16H52" fill="none" stroke="#fff8e3" stroke-width="2.1"/>
+   <path d="M2 8H24M28 8H50M2 24H24M28 24H50" stroke="#d0c9b2" stroke-width=".65"/>
+   <path d="M4 2h7v4H4zm12 7h5v5h-5zm17 1h12v3H33zm8 8h6v4h-6zM7 25h4v5H7z" fill="#dcd4bc"/>
+  </pattern>
+  <pattern id="north" href="#plots" patternTransform="rotate(-35) scale(.97)"/>
+  <pattern id="east" href="#plots" patternTransform="rotate(45) scale(.93)"/>
+  <pattern id="south" href="#plots" patternTransform="rotate(-25) scale(1.16)"/>
+  <pattern id="central" href="#plots" patternTransform="rotate(-14) scale(.77)"/>
+  <pattern id="west" href="#plots" patternTransform="rotate(12) scale(1.17)"/>
+  <pattern id="shade" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+   <path d="M1 0V5" stroke="#799376" stroke-width=".7"/>
+  </pattern>
+  <path id="river" d="M-45 134Q-10 160 30 159T97 194Q103 220 143 219Q178 214 181 239T210 283Q247 282 247 318T278 359Q307 364 314 400Q316 422 349 436T384 474Q383 503 440 529"/>
+  <path id="roads" d="M-7 278L209 236L465 175L625 -5M418 185L807 95M-5 328L222 277L448 226L627 185L807 191M-10 345L232 303L487 245L724 12M265 206L820 470M475 265L812 265M449 138L636 495M172 -10L310 191L480 509M399 -12L392 165L434 294L489 502M-4 75L203 191L297 197L443 160L485 -13M225 506L244 343L272 284L321 176L305 -12M250 252L127 102L91 -6M572 507L520 383L574 276L812 147M-6 437L122 409L274 290L442 247L810 342M296 505L267 395L318 275L446 94L637 -12M2 489L44 351L128 292M550 501L479 350L305 302L254 220L157 -10"/>
+  <path id="rails" d="M-20 25Q177 112 199 168L263 283Q292 340 317 370L463 520M161 -20L204 160Q232 189 272 180L420 148Q472 140 517 170L812 376M266 287Q282 308 338 298L464 267Q501 258 565 287L811 424M316 367L324 350L297 303M281 305L463 496M110 505L192 371Q237 302 284 292L441 255L826 209"/>
+  <path id="parks" d="M52 24L98 35L89 70L32 61ZM388 -14L427 -13L430 29L411 45L397 44ZM209 91L243 67L278 113L240 140ZM514 142L531 125L555 149L537 166ZM692 272L763 305L736 354L674 321ZM421 297L450 290L458 322L430 325ZM75 355L118 355L117 374L75 373ZM141 451h42v33h-42ZM572 16L615 0L634 19L597 54ZM306 180L336 173L341 189L311 196ZM483 391l30 -15l18 39l-30 13ZM698 86l14 -14l30 30l-15 14Z"/>
+  <filter id="speckle" x="0%" y="0%" width="100%" height="100%"><feTurbulence baseFrequency=".56" numOctaves="3" seed="18" type="fractalNoise"/></filter>
+ </defs>
+ <g id="mapArt">
+  <rect width="800" height="490" fill="url(#west)"/>
+  <g stroke="#b4ad97" stroke-width="1.4" stroke-dasharray="5 3">
+   <path data-area="uptown" fill="url(#north)" d="M98 -20L402 -20L405 155L275 184L228 175Z"/>
+   <path data-area="east" fill="url(#east)" d="M402 -20H820V178L644 181L472 208L427 151L405 155Z"/>
+   <path data-area="deep" fill="url(#central)" d="M427 151L472 208L644 181L820 178V378L690 311L562 287L480 263Z"/>
+   <path data-area="south" fill="url(#south)" d="M480 263L562 287L690 311L820 378V520H552L493 382L450 280Z"/>
+   <path data-area="cedars" fill="url(#central)" d="M284 303L450 280L493 382L552 520H400L337 420Z"/>
+   <path data-area="cliff" fill="url(#plots)" d="M-10 202L127 232L205 310L260 366L301 444L358 520H-10Z"/>
+   <path data-area="downtown" fill="url(#central)" d="M228 175L275 184L427 151L480 263L450 280L284 303L253 244Z"/>
+  </g>
+  <use href="#parks" fill="#c0cfad" stroke="#97ad87" stroke-width=".9"/><use href="#parks" fill="url(#shade)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <use href="#river" stroke="#bdbda4" stroke-width="66"/>
+   <use href="#river" stroke="#d4d7b9" stroke-width="62"/>
+   <use href="#river" stroke="url(#shade)" stroke-width="55"/>
+   <use href="#river" stroke="#e2dfbf" stroke-width="37"/>
+   <use href="#river" stroke="#92a887" stroke-width="32" stroke-dasharray="1 6"/>
+   <use href="#river" stroke="#4c898b" stroke-width="17"/>
+   <use href="#river" stroke="#8bbeb9" stroke-width="14"/>
+   <use href="#river" stroke="#b1d2c9" stroke-width="1.6" stroke-dasharray="48 8 5 14"/>
+   <use href="#roads" stroke="#b6a98d" stroke-width="5"/>
+   <use href="#roads" stroke="#fff7db" stroke-width="3.6"/>
+   <path d="M-4 309L446 205L514 190L697 -6M-6 464L216 341L350 246L283 146L203 -7M397 -8L395 167L432 290L575 500" stroke="#c6a36b" stroke-width="4.9"/>
+   <path d="M-4 309L446 205L514 190L697 -6M-6 464L216 341L350 246L283 146L203 -7M397 -8L395 167L432 290L575 500" stroke="#f8e4b5" stroke-width="3.1"/>
+   <use href="#rails" stroke="#f5eacb" stroke-width="4.2"/>
+   <use href="#rails" stroke="#827760" stroke-width="2.6"/>
+   <use href="#rails" stroke="#fff7e2" stroke-width="1.4" stroke-dasharray="6 4"/>
+  </g>
+  <rect width="800" height="490" filter="url(#speckle)" opacity=".12" pointer-events="none"/>
+  <g id="areaTint" pointer-events="none"></g>
+  <g aria-hidden="true" font-family="Georgia,serif" font-style="italic" fill="#265f62" stroke="#f1ecd8" stroke-width="3.5" paint-order="stroke" font-size="14" letter-spacing="2">
+   <text transform="translate(24 145) rotate(27)">Trinity River</text>
+   <text transform="translate(251 365) rotate(51)">Trinity River</text>
+  </g>
+  <g id="mapLabels"></g>
+ </g>
+ <g transform="translate(754 60)" fill="#253d35" stroke="#253d35" aria-hidden="true" pointer-events="none">
+  <circle r="21" fill="#fff9e8" fill-opacity=".76" stroke-width="1.5"/><circle r="17" fill="none" stroke-width=".8"/>
+  <path d="M0 -28L5 -4L24 0L5 4L0 27L-5 4L-24 0L-5 -4Z" fill="#fff7e3"/>
+  <path d="M0 -28V0L-5 -4ZM24 0H0L5 -4ZM0 27V0L5 4ZM-24 0H0L-5 4Z"/>
+  <circle r="3" fill="#f7f2dc"/><text y="-33" stroke="none" font-family="Georgia,serif" font-size="15" font-weight="bold" text-anchor="middle">N</text>
+ </g>
+</svg>

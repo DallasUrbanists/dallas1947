@@ -6,6 +6,6 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs && node tests/standalone.cjs"
+    "test": "node build.mjs && node tests/roadmap.cjs && node tests/standalone.cjs"
   }
 }

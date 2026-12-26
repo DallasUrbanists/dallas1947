@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reconstructing Dallas · Dallas 1947</title>
+<style>*{box-sizing:border-box}
+:root{--cream:#f8f4e8;--card:#fffcf3;--ink:#173b34;--dark:#113630;--line:#cec8b5;--muted:#54635d;--brick:#9e402d;--gold:#efbd67;--green:#21654e;--blue:#346f83;--orange:#b97024;color:var(--ink);background:var(--cream);font:16px/1.48 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p{margin:0}button,a,summary,select{cursor:pointer;color:inherit}
+button,input,select{font:inherit;color:inherit;background:none;border:0;padding:0}
+button{text-align:inherit}button:disabled{cursor:default;opacity:.4}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #bb612b;outline-offset:3px}
+[hidden]{display:none!important}svg{display:block}button svg,.return svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.wrap{width:min(1240px,91%);margin:auto}
+header{background:var(--dark);color:var(--cream);border-bottom:3px double #d5b579}
+.top,.wordmark,.return,nav,nav button,.headingRow,.sectiontitle,.paging,.toolbar,footer,.go,.status,.caps,.eyebrow{display:flex;align-items:center}
+.top{height:62px;gap:21px}.wordmark{font:bold 27px Georgia,serif;letter-spacing:-1.1px;gap:6px}
+.wordmark svg{margin-right:6px}.wordmark i,.wordmark svg{color:var(--gold)}
+.return{margin-left:auto;font-weight:600;text-decoration:none;gap:10px;font-size:14px}
+.return:hover{color:var(--gold)}
+.stamp,.eyebrow,.caps{font-size:11px;line-height:1.4;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+.stamp{border-left:1px solid #fff6dc50;padding-left:19px;color:#e9dab9}
+.hero{position:relative;padding-top:clamp(32px,3vw,48px);padding-bottom:clamp(20px,2.3vw,34px);isolation:isolate}
+.eyebrow{gap:12px;color:var(--brick);letter-spacing:.19em}
+.eyebrow:before{content:"";width:32px;height:4px;border-block:1px solid}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.07;letter-spacing:-.04em}
+h1{font-size:clamp(40px,4.55vw,64px);margin-top:10px;letter-spacing:-.055em}
+h1 i{font-weight:normal}
+.skyline{position:absolute;right:0;bottom:0;width:52%;z-index:-1;pointer-events:none}
+.skyline svg{width:100%;height:auto}
+nav{border-top:1px solid #989c83;border-bottom:1px solid #b8b8a3;gap:32px}
+nav button{position:relative;gap:9px;line-height:1.15;height:57px;font-size:16px;color:var(--muted);font-weight:600}
+nav button:hover,.info:hover,footer button:hover,.plain:hover{color:var(--brick)}
+nav button[aria-pressed=true]{color:var(--ink)}
+nav button[aria-pressed=true]:after{content:"";position:absolute;background:var(--brick);height:3px;bottom:-1px;left:0;right:0}
+.info{font-weight:500;font-size:14px;margin-left:auto;gap:7px}
+.info svg{width:18px}
+section{margin-top:25px}
+.spread{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(332px,1fr);gap:22px}
+.plate,.summary{border:1px solid #b2ae95;box-shadow:0 3px 0 #182e2010;border-radius:5px;overflow:hidden}
+.plate{position:relative;display:grid;align-items:center;background:#e9e2cc;isolation:isolate}
+.plate:after{content:"";pointer-events:none;position:absolute;inset:5px;border:1px solid #625c4255;box-shadow:0 0 0 7px #fffaea66;z-index:2}
+.atlas{width:100%;height:auto;overflow:visible}
+[data-area],.place{cursor:pointer}
+[data-area]:hover{stroke:var(--ink);stroke-width:3px}
+.place{font:bold 17px Georgia,serif;text-anchor:middle;fill:#324a41;outline:0}
+.plaque,.rate{fill:#fffbed;stroke:#86866e;stroke-width:1.2}
+.place.selected .plaque,.place:hover .plaque,.place:focus .plaque{fill:#143f37;stroke:#fff4cb;stroke-width:2}
+.place.selected,.place:hover,.place:focus{fill:white}
+.place:focus-visible .plaque{stroke:#ac3c19;stroke-width:4px}
+.percent{font:700 13px "Segoe UI",sans-serif;fill:#495348}
+.selected .rate{fill:#f4c973;stroke:#143f37}.selected .percent{fill:#143f37}
+.switch,.zoom,.mapnote{display:flex;position:absolute;background:var(--card);border:1px solid #a8a58f;box-shadow:0 2px 5px #1f2e2030;z-index:3;border-radius:4px}
+.switch,.zoom{left:18px;gap:2px;padding:3px}
+.switch{top:18px}.zoom,.mapnote{bottom:18px}
+.switch button,.zoom button,#phaseFilter button{font-size:13px;min-height:34px;font-weight:600;padding:7px 13px;border-radius:3px;line-height:1.1}
+.switch button:hover,.zoom button:enabled:hover,#phaseFilter button:hover,.paging button:hover,.close:hover{background:#e5e9d8}
+.switch button[aria-pressed=true],#phaseFilter button[aria-pressed=true]{background:var(--dark);color:white}
+.zoom button{display:grid;place-items:center;padding:0;font-size:21px;width:34px;font-weight:500}
+.zoom button+button{border-left:1px solid var(--line);border-radius:0}
+.mapnote{right:18px;padding:4px 9px;font-size:11px;color:#414a3e;box-shadow:none}
+.summary{display:flex;flex-direction:column;padding:clamp(20px,2vw,32px);background:var(--card)}
+.headingRow,.sectiontitle,footer,.go,.status{justify-content:space-between}
+.caps{color:var(--brick);gap:9px;letter-spacing:.12em}.dot{border:1px solid currentColor;border-radius:50%;width:8px;height:8px}.dot.live{background:currentColor;box-shadow:0 0 0 3px #a63f261f}
+.paging{gap:6px}.paging button,.close{height:32px;width:32px;text-align:center;border:1px solid var(--line);border-radius:3px;font:22px/1 Georgia}
+.summary h2{font-size:clamp(35px,3.5vw,50px);margin:8px 0 11px}
+.summary p,.lanes p,.paper p,.blank p{color:#42564f;font-size:15px}
+#overview{flex:1;display:flex;flex-direction:column}
+.bars{margin:clamp(16px,1.6vw,24px) 0;display:grid;gap:14px}
+.m0{--tint:var(--blue)}.m1{--tint:var(--orange)}.m2{--tint:var(--green)}
+.meter{display:flex;align-items:center;gap:12px;font-size:14px}
+.meter b{order:1;width:42px;text-align:right;font-weight:650}
+.track{flex:1;background:#e6e2d5;overflow:hidden;height:7px;border-radius:1px}
+.track i{display:block;height:100%;background:var(--tint)}
+.bars .meter{display:grid;grid-template-columns:1fr auto;gap:6px;font-weight:600;font-size:15px}
+.bars .meter b{order:0;font-size:16px}
+.bars .track{grid-column:1/-1;height:8px}
+.summary .note{font-size:13px;color:var(--muted);margin:auto 0 18px;border-top:1px solid var(--line);padding-top:13px}
+.note b{color:var(--ink)}
+.go{background:var(--ink);color:var(--card);padding:12px 17px;min-height:46px;border-radius:3px;font-weight:600;font-size:15px;width:100%;gap:10px}.go:hover{background:#245a4d}
+.go span{font-size:21px;line-height:1;color:var(--gold)}
+.register{margin-top:38px}.sectiontitle{margin-bottom:18px;gap:12px;flex-wrap:wrap}
+h2{font-size:32px}.sectiontitle span,.fine,footer{font-size:14px;color:var(--muted)}
+.row{display:grid;grid-template-columns:minmax(0,1.9fr) repeat(3,minmax(0,1fr));gap:4%;align-items:center;border-bottom:1px solid var(--line);padding:14px 20px;width:100%}
+.row.legend{border-top:1px solid #90937d;color:var(--muted);padding-block:12px}
+.legend span:not(:first-child):before{content:"";display:inline-block;margin-right:8px;vertical-align:1px;width:9px;height:9px;background:var(--tint)}
+.district{font:bold 19px Georgia}.district .meter{font:14px "Segoe UI",sans-serif}.district span span{color:var(--brick);padding-left:6px}
+button.row:hover{background:#e8e6d5}
+.toolbar{gap:12px;flex-wrap:wrap;margin-bottom:16px}
+input,select{color:var(--ink);background:var(--card);border:1px solid #acaf99;border-radius:4px;padding:10px;font-size:15px;min-height:45px}
+input{flex:1;min-width:210px}select{padding-right:22px;font-weight:600}input::placeholder{color:#5c695e}
+#grid .fine{margin:0 0 14px}
+.plain,summary{font-size:14px;color:var(--brick);font-weight:600}.plain:hover,summary:hover{text-decoration:underline}
+.total{background:var(--dark);color:var(--card);font:24px Georgia}
+.total .meter{font:15px "Segoe UI",sans-serif}.total .track{background:#ffffff30}.total i{background:#f2cf85}
+.tree{font-size:15px;padding-block:12px}
+.name{display:flex;align-items:center;gap:11px;margin-left:calc(var(--depth) * 18px);line-height:1.25;overflow-wrap:anywhere}
+.branch{font-weight:650}.category{background:#e6e7d8;font-size:18px}
+.name small{display:block;font-weight:400;margin-top:3px;font-size:12px;color:var(--muted)}.chev{font-size:22px;color:var(--brick);min-width:16px}.leaf .chev{font-size:26px}
+.blank{text-align:center;background:var(--card);padding:32px}.blank p{margin:12px 0}
+#phaseFilter{display:flex;gap:8px;margin-bottom:21px;flex-wrap:wrap}#phaseFilter button{border:1px solid #adae97}
+.milestone{display:grid;grid-template-columns:70px 1fr;position:relative;padding:6px 0 26px}
+.milestone:not(:last-child):before{content:"";position:absolute;left:23px;top:24px;bottom:-12px;width:1px;background:#919881}
+.number{z-index:1;font:bold 17px Georgia;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--cream);border:1px solid #919881}
+.p0 .number{background:var(--ink);color:var(--cream)}.p1 .number{background:var(--gold);border-color:var(--orange)}
+.milestone>div{border-bottom:1px solid var(--line);padding:3px 0 22px}
+h3{font-size:25px;margin:8px 0 10px}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:15px 0}
+.lanes b{display:block;margin-bottom:4px;color:var(--blue)}.lanes p+p b{color:#925214}
+details button{display:block;font-size:14px;padding:8px 0;border-bottom:1px dotted #b8b49e}details button:hover{text-decoration:underline}
+.phaseScores{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 6px}.phaseScores span{border-left:3px solid var(--tint);padding-left:8px;font-size:14px}
+dialog{background:var(--card);padding:0;width:min(540px,91vw);max-height:86dvh;color:inherit;border:1px solid #958e79;box-shadow:0 22px 70px #10251e50;border-radius:5px}
+dialog::backdrop{background:#0d221dda}body:has(dialog[open]){overflow:hidden}
+.paper{padding:36px;position:relative}.close{position:absolute;right:16px;top:16px}.paper .caps{margin-right:22px}
+.paper h2{margin:15px 0 12px}.paper h3{font-size:21px;margin:21px 0 7px}.paper .fine{font-size:14px;color:var(--muted);margin:12px 0}
+.status{margin:20px 0;padding:15px 0;border-block:1px solid var(--line);font-weight:600;font-size:15px;gap:10px}
+.status small{display:block;color:var(--muted);font-weight:400;margin-bottom:3px}
+footer{border-top:1px solid #b7b49c;margin-top:38px;padding:20px 0 30px;gap:10px;flex-wrap:wrap;font-size:13px}
+footer button{text-decoration:underline}
+@media(min-width:980px) and (max-width:1240px){
+ .wrap{width:94%}.spread{grid-template-columns:1.86fr 1fr;gap:16px}.summary{padding:20px}.summary h2{font-size:36px}.summary p{font-size:14px}
+ .bars{margin:14px 0;gap:9px}.summary .note{font-size:12px;padding-top:10px;margin-bottom:12px}.atlas{height:100%;object-fit:cover}.go{padding:10px 13px}
+}
+@media(max-width:979px){
+ .hero{padding-top:26px}.skyline{width:48%}h1{font-size:4.9vw}
+ nav{gap:22px}nav button{font-size:15px}
+ .spread{grid-template-columns:100%;gap:15px}.summary{display:grid;grid-template-columns:1fr auto;column-gap:24px}
+ .headingRow{grid-column:1/-1}.summary h2{font-size:34px}.summary .go{align-self:end;margin-bottom:0;width:fit-content}
+ #overview{display:grid;grid-template-columns:1fr 1fr;column-gap:25px;grid-column:1/-1}.bars{grid-column:2;grid-row:1/4;margin:0;gap:9px;align-self:center}
+ .summary p{grid-column:1}.summary .note{margin:12px 0}.row{padding-inline:10px;gap:2%}.name{margin-left:calc(var(--depth)*11px)}
+ .toolbar input{order:3;flex-basis:100%}.toolbar .plain{margin-left:auto}
+}
+@media(max-width:719px){
+ .wrap{width:93%}.stamp{display:none}.top{height:52px}.wordmark{font-size:21px}.wordmark svg{width:29px;margin-right:1px}.return{font-size:13px;gap:6px}
+ .hero{padding:21px 0 0}.eyebrow{font-size:10px;letter-spacing:.13em;gap:7px}.eyebrow:before{width:18px}
+ h1{font-size:clamp(30px,8.6vw,45px);margin-top:6px}.skyline{position:relative;margin:-2px 0 0 auto;width:min(94%,425px)}
+ nav{gap:0;justify-content:space-between}nav button{font-size:14px;height:47px;gap:6px}nav button svg{width:16px}.info{margin:0}.info span{display:none}
+ section{margin-top:14px}.switch button,.zoom button{min-height:29px;font-size:12px;padding:4px 9px}.zoom button{width:27px;font-size:20px;padding:0}
+ .plate{padding:23px 0 22px}.switch{top:8px}.switch,.zoom{left:9px;padding:2px}.zoom,.mapnote{bottom:8px}.mapnote{right:9px;font-size:10px}
+ .atlas{overflow:visible}.place{font-size:21px}.place .percent{font-size:17px}.place .plaque{stroke-width:1px}
+ .summary{display:flex;padding:17px}#overview{display:flex}.summary h2{font-size:33px;margin:6px 0 8px}.summary .go{width:100%}.bars{margin:12px 0;width:100%;gap:8px}.bars .meter{grid-template-columns:76px 1fr 42px;align-items:center;font-size:14px}
+ .bars .meter b{order:1;font-size:14px}.bars .track{grid-column:2;height:7px}.summary .note{margin:0 0 12px;padding-top:9px}
+ .sectiontitle h2{font-size:26px}.sectiontitle{gap:7px}.sectiontitle span,.fine{font-size:13px}.register{margin-top:24px}
+ .row{grid-template-columns:1.86fr repeat(3,1fr);gap:3%;padding:12px 5px}.row.legend{font-size:10px;letter-spacing:0}.legend span:not(:first-child):before{display:none}
+ .district{font-size:15px}.district span span{display:none}.row .meter{display:block;font-size:13px}.row .track{margin-top:4px;height:5px}.row .meter b{width:100%}
+ .total{font-size:18px}.tree{font-size:13px}.name{margin-left:calc(var(--depth)*4px);gap:3px}.name small{font-size:11px}.chev{min-width:10px;font-size:15px}
+ .toolbar{display:grid;grid-template-columns:42% 1fr auto;gap:8px}.toolbar select{padding:7px 3px;font-size:13px;width:100%;min-width:0}#filter{grid-column:2/4}.toolbar input{font-size:14px;width:100%;min-width:0;grid-area:2/1/3/3}.toolbar .plain{grid-area:2/3/3/4;font-size:13px}
+ .place{transform-box:fill-box}.place .plaque{transform:scale(1.16,1.18)}.place .rate{transform:scale(1.4,1.32)}.place .percent{transform:translateY(8px)}
+ .milestone{grid-template-columns:47px 1fr}.number{width:34px;height:34px;font-size:14px}.milestone:not(:last-child):before{left:16px}.milestone .caps{font-size:10px}
+ .lanes{grid-template-columns:1fr;gap:10px}.milestone h3{font-size:23px}#phaseFilter{gap:5px}#phaseFilter button{padding:6px 8px;font-size:12px}
+ .paper{padding:24px 19px}.paper h2{font-size:27px;overflow-wrap:anywhere}.paper .caps{font-size:10px}footer{font-size:12px}
+}
+@media(max-width:430px){nav button:not(.info) svg{display:none}.row.legend{font-size:9px}.paging button{width:35px;height:35px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <div class="wordmark"><svg width="37" height="37" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+   <path d="M7 8Q21 3 35 8V28Q35 33 31 33H11Q7 33 7 28Z M7 20H35M7 10H35M16 10V20M26 10V20M14 33L8 40M28 33L34 40M10 37H32M16 6L13 2H29L26 6"/>
+   <circle cx="21" cy="26.5" r="3.2"/><path d="M10 26H14M28 26H32"/></svg>Dallas <i>1947</i></div>
+  <span class="stamp">Prototype 01</span>
+  <a class="return" id="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Back to game</a>
+ </div>
+</header>
+<main class="wrap">
+ <div class="hero">
+  <div class="title"><div class="eyebrow">Research &amp; development roadmap</div>
+  <h1>Reconstructing <i>Dallas</i></h1></div>
+  <div class="skyline" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 152" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false" fill="#204a42" stroke="#204a42" stroke-width=".85" stroke-linejoin="round">
+<defs>
+ <linearGradient id="sky-grad">
+  <stop stop-color="white" stop-opacity="0"/><stop offset=".12" stop-color="white" stop-opacity=".44"/><stop offset=".34" stop-color="white"/>
+ </linearGradient>
+ <mask id="sky-fade"><rect width="730" height="152" fill="url(#sky-grad)" stroke="none"/></mask>
+ <pattern id="sky-cut" width="3" height="3" patternUnits="userSpaceOnUse" stroke-width=".85">
+  <path d="M-1 1 1-1M0 3 3 0M2 4 4 2"/>
+ </pattern>
+ <pattern id="sky-sky" width="8" height="2" patternUnits="userSpaceOnUse">
+  <path d="M0 1H8" stroke-width=".55"/>
+ </pattern>
+ <pattern id="sky-brick" width="6" height="8" patternUnits="userSpaceOnUse">
+  <rect width="6" height="8" fill="#dfe2ce" stroke="none"/>
+  <path stroke-width=".35" d="M0 3.5h6M0 7.5h6M0 0v8"/>
+  <path stroke="none" d="M1 0h1.5v2.8H1zm2.5 0H5v2.8H3.5zM1 4h1.5v2.8H1zm2.5 0H5v2.8H3.5z"/>
+ </pattern>
+ <pattern id="sky-ribs" width="4" height="4" patternUnits="userSpaceOnUse">
+  <rect width="4" height="4" fill="#f5f0db" stroke="none"/><path d="M1.6 0v4" stroke-width="1.9"/><path d="M2.2 0v1.3" stroke="#e1e5d5" stroke-width=".65"/>
+ </pattern>
+ <pattern id="sky-side" width="3" height="4" patternUnits="userSpaceOnUse">
+  <rect width="3" height="4" stroke="none" fill="#719084"/>
+  <path d="M0 0v4M1 0v2.8" stroke-width="1.4"/><path stroke="#d1d9be" stroke-width=".45" d="M2 0v4"/>
+ </pattern>
+ <pattern id="sky-arches" width="5" height="10" patternUnits="userSpaceOnUse">
+  <rect width="5" height="10" fill="#f8f4e8" stroke="none"/>
+  <path d="M1 9V2.5q1.5-4 3 0V9Z" stroke-width=".4"/><path d="M2.5 3v6M1 5h3" stroke="#dee1ce" stroke-width=".5"/>
+ </pattern>
+ <g id="sky-loft">
+  <path d="M0 0h23v38H0Z" fill="url(#sky-brick)"/>
+  <path d="M23 0h9v38h-9Z" fill="url(#sky-side)"/>
+  <path d="M-1-2h34V0H-1Zm2 5h21" fill="#e0e3d0"/>
+  <path d="M23-2h10V0H23ZM-1 .5H33"/>
+  <path d="M0 7h23m-23 15h23" stroke="#f8f4e8"/>
+ </g>
+ <g id="sky-office">
+  <path d="M0 0H32V77H0Z" fill="url(#sky-ribs)"/>
+  <path d="M32 0h11v77H32Z" fill="url(#sky-side)"/>
+  <path d="M1 13H31M1 15H31M1 32H31M1 59H31" stroke="#f8f4e8" stroke-width="1.35"/>
+  <path d="M0 3H32V11H0Z" fill="url(#sky-arches)"/>
+  <path d="M-1 0h45V-2H-1ZM0 2h43M0 12h43M0 14h43" fill="#edeedc"/>
+  <path d="M5-2v-4h12v4h10v-2h3v2m5 0v-9h2v9" fill="#769489"/>
+ </g>
+ <g id="sky-tank" stroke-width="1">
+  <path d="M0 0v15L10 2v13L0 2zm5 0v15M-1 4h12" fill="none"/>
+  <path d="M-1 0v-10l6-3 6 3V0L5 2Z" fill="#d5ddc9"/>
+  <path d="M0 0v-10h11V0L6 2V-10M0-4h10M-1-8h12" fill="url(#sky-cut)"/>
+  <path d="M-2-10l7-3 7 3Z"/>
+ </g>
+ <g id="sky-tree" stroke="none">
+  <path d="M0 14c-4-2-2-7 1-7-1-4 2-5 5-4 1-4 7-4 8 0 3-1 6 2 5 5 3-1 6 3 4 6Z"/>
+  <path d="M1 8h5M4 5h5M3 6h4M8 2h3M12 4h2M8 9h4m-6 2h2m7-5h3m-4 1h2M2 10h2" stroke="#c2d3bd" stroke-width=".65"/>
+ </g>
+ <g id="sky-turret">
+  <path d="M-4.7 0H4.7V32H-4.7Z" fill="#e7e6d1"/>
+  <path d="M0 0H4.7V32H0Z" fill="url(#sky-cut)" stroke="none"/>
+  <path d="M-5.8 0Q-3.3-4 0-16Q3.5-4 5.8 0Z"/>
+  <path stroke="#d0d8c4" stroke-width=".6" d="M-4-1-1-10M-1-1 0-10" fill="none"/>
+  <path d="M0-15v-4M-5 2H5M-5 10H5M-5 12H5M-5 20H5M-5 22H5M-3 4v4m3-4v4m3-4v4m-6 6v4m3-4v4m3-4v4m-6 6v5m3-5v5m3-5v5" stroke-width="1.35"/>
+ </g>
+ <g id="sky-arch">
+  <path d="M0 0H31V22H29Q28 7 15 7Q3 7 2 22H0Z" fill="#c3cfb7"/>
+  <path d="M0 20V4H31V20C28 1 4 1 0 20Z" fill="url(#sky-cut)"/>
+  <path d="M0 19C4 3 27 2 30 19C25 4 6 6 2 19ZM0 2h31"/>
+ </g>
+</defs>
+<g mask="url(#sky-fade)">
+ <!-- Thin horizontal cuts in the sky -->
+ <g opacity=".46" stroke-width=".55">
+  <path fill="url(#sky-sky)" d="M17 101Q41 99 57 96q10-12 29-8 6-7 23-6c20-23 39-8 40-6 15-9 32 1 37 10q17-5 31 6l33 5-103-1 14 3Z
+  M136 63l32-2q5-7 15-5 8-10 23-7c13-23 45-22 54-1 13-4 26-2 32 8l37 2-47 2 7 2Z
+  M462 62q16-1 25-9 9-2 14 2 12-10 23-5l32 11Z
+  M580 41l32-4q8-10 22-7 17-18 31 0 10-6 18 2 15-3 20 4l23 4Z"/>
+  <path fill="none" d="M68 104h117M105 90h36M189 71h55m-18-3h46m-8-3h57M176 65h36m-114 4h45M257 36h50m-75 3h81M296 44h47M326 27h37m-27 3h52M451 36h44m-39 3h58M629 46h85m-51 3h63M581 43h44"/>
+ </g>
+ <!-- Receding silhouette and warehouses -->
+ <g opacity=".4">
+  <path fill="#8fa89b" d="M7 129h32v-8h9v-6h9v4h8v-8h17v-5h6v-6h8v7h9v4h26V95h20v10h27V91h10v-7h6v-4h8v5h11v17h15V83h7v-4h9v-5h6v8h7v19h35V68h6v-5h15v5h6v35h35V74h29v12h58V71h37v21h42V70h7v-6h6v-7h8v9h8v16h43V61h14v-5h7v8h8v22h12V73h8v-6h8v6h8v14h25V77h14v20h19V86h8v-3h8v16h22v43H7Z"/>
+  <path fill="url(#sky-cut)" stroke="none" d="M82 107h56v28H82ZM192 87h19v33h-19ZM292 69h25v35h-25ZM524 69h24v30h-24ZM590 65h30v31h-30ZM665 82h15v19h-15ZM693 88h19v20h-19Z"/>
+  <path d="M111 109v-18h2v18M120 113V81h3v32M683 96V60h2v36M690 99V71h2v28"/>
+ </g>
+ <g opacity=".8">
+  <use href="#sky-loft" transform="translate(74 120) scale(1.4 .77)"/>
+  <use href="#sky-loft" x="140" y="110"/>
+  <use href="#sky-office" transform="translate(205 96) scale(.9 .75)"/>
+  <use href="#sky-office" transform="translate(277 78) scale(.9 .85)"/>
+  <use href="#sky-office" transform="translate(377 70) scale(1.25 1)"/>
+  <use href="#sky-office" transform="translate(438 82) scale(.8 .8)"/>
+  <use href="#sky-office" transform="translate(582 82) scale(1.1 .8)"/>
+  <use href="#sky-office" transform="translate(647 89) scale(.9 .75)"/>
+  <use href="#sky-loft" transform="translate(688 102) scale(1.4 1)"/>
+  <use href="#sky-tank" transform="translate(182 91) scale(.82)"/>
+ </g>
+ <!-- Stepped Art Deco tower -->
+ <g transform="translate(472 53)">
+  <path fill="#e5e8d7" d="M-6 86V27h6V13h6V0h3v-6h18v6h4v13h5v14h5v59Z"/>
+  <path d="M-4 86V29h6V15h6V2h17v14h5v13h5v57Z" fill="url(#sky-ribs)"/>
+  <path d="M21-6h6v6h4v13h5v14h5v59h-9V28h-5V14h-6Z" fill="url(#sky-side)"/>
+  <path fill="none" stroke-width="1.7" d="M6-1h25M0 14h36M-6 28h47M10 0v80m9-80v80M14-6v-10"/>
+ </g>
+ <!-- Magnolia with its two wings, arched bridge, derrick and flying horse -->
+ <g transform="translate(423 44)">
+  <path d="M-18 0H19V99H-18Z" fill="url(#sky-side)"/>
+  <path fill="url(#sky-ribs)" d="M-18 0H-6V99H-18ZM5 0H15V99H5Z"/>
+  <path fill="url(#sky-brick)" d="M-6 2H3V96H-6Z"/>
+  <path d="M-18 2H15V13H-18Z" fill="#e4e7d7"/>
+  <path d="M-15 4H15V10H-15Z" fill="url(#sky-arches)"/>
+  <path d="M-20-2H21V0H-20ZM-19 1H20M-19 12H20M-19 14H20M-19 16H20M-15-2V-5H12V-2" fill="#ebeada"/>
+  <path d="M-8-6H7V-4H-8ZM-4-6-1-17H1L4-6-3-10H3L-2-14H2L-3-10 4-6M-4-6 3-10-2-14M0-16V-21" fill="none"/>
+  <path d="M-6 39H5V49Q0 42-6 49Z" fill="#f8f4e8"/><path d="M-6 41H5M-6 45H5M-4 41v4m3-4v4m3-4v4"/>
+  <path fill="#b43925" stroke="#9d3525" stroke-width=".42" d="M-6-20Q-8-26-10-24L-13-22-12-21-9-22-7-18-12-18-15-15-14-15-11-17-6-16-8-14-8-11-7-11-6-14-3-16 2-17 5-14 6-12 7-12 6-15 5-17 8-15 11-15 13-14 13-15 10-17 8-17 6-20Q8-18 12-20L10-20Q13-20 14-23Q10-21 8-22L5-21 1-21 5-22 3-22 8-24 6-24 10-26 8-26 12-30Q2-29-2-24L6-31Q-4-30-5-22L-9-25-9-27-10-25-12-24-10-23-8-23Z"/>
+ </g>
+ <!-- Mercantile's wooden clock and original open mast -->
+ <g transform="translate(566 36)">
+  <path d="M-3-9 0-30 3-9ZM-3-9 2-15-1.5-19 1-23-.6-26M3-9-2-15 1.5-19-1-23 .6-26M0-30v-4" fill="none"/>
+  <path d="M-9 0V-3H-6V-6H-4V-10H4V-6H6V-3H9V0" fill="#bacab8"/>
+  <path fill="url(#sky-cut)" d="M-8 1H11V18H-8Z"/>
+  <path fill="#f8f4e8" d="M-9 0H7V16H-9Z"/>
+  <circle cx="-1" cy="8" r="6" fill="#f8f4e8" stroke-width="1.3"/>
+  <path d="M-1 2v1.5M5 8H3.5M-1 14v-1.5M-7 8h1.5M-4 9l3-1 1-4" fill="none" stroke-width="1.2"/>
+  <path fill="#d8e0cb" d="M-10 0h22M-10 16h22V19H9V24H15V33H19V105H-21V33H-16V24H-7V19H-10Z"/>
+  <path d="M-15 27H7V35H12V107H-19V35H-15Z" fill="url(#sky-ribs)"/>
+  <path d="M6 19H9V24H15V33H19V107H12V33H7V24H5Z" fill="url(#sky-side)"/>
+  <path d="M-10 18h22M-7 21H9M-16 26h31M-21 34H19M-16 33V91M7 33V91" fill="none"/>
+  <path d="M-12 35v63M-4 35v63M4 35v63" stroke="#f8f4e8" stroke-width="2"/>
+ </g>
+ <!-- Mansard of the Adolphus -->
+ <use href="#sky-office" transform="translate(326 82) scale(.85 .9)"/>
+ <g transform="translate(356 79)">
+  <use href="#sky-office"/>
+  <path d="M-1-2 4-17H38L44-2Z" fill="#527568"/>
+  <path d="M-1-2 4-17H38L44-2Z" fill="url(#sky-cut)"/>
+  <path d="M4-16v-7M29-16v-7m9 7v-7M4-19h34M35-15H4M-1-3h44" fill="none"/>
+  <path id="sky-dormer" d="M3-2V-8Q6-14 9-8V-2Z" stroke="#edead8" stroke-width="1.3"/>
+  <use href="#sky-dormer" x="10"/><use href="#sky-dormer" x="20"/><use href="#sky-dormer" x="31"/>
+  <path d="M0 22H32V69H0Z" fill="url(#sky-brick)"/>
+  <path d="M0 33h32M0 36h32M0 53h32" stroke-width="2"/>
+ </g>
+ <use href="#sky-office" transform="translate(603 97) scale(1.2 .72)"/>
+ <use href="#sky-loft" transform="translate(519 101) scale(1.38 1.2)"/>
+ <use href="#sky-tank" transform="translate(531 88) scale(.83)"/>
+ <use href="#sky-loft" transform="translate(432 110) scale(1.68 1.1)"/>
+ <use href="#sky-loft" transform="translate(154 108) scale(1.8 1.1)"/>
+ <!-- Old Red, conical turrets without the central clock -->
+ <g transform="translate(269 113)">
+  <use href="#sky-turret" transform="translate(-28 -8) scale(.86)"/>
+  <use href="#sky-turret" transform="translate(26 -8) scale(.86)"/>
+  <path d="M-35-1-23-17H25L35-1Z" fill="#678375"/>
+  <path d="M-35-1-23-17H25L35-1Z" fill="url(#sky-cut)"/>
+  <path d="M-33-1H33V34H-33Z" fill="#e7e6d3"/>
+  <path d="M-31 2H31V30H-31Z" fill="url(#sky-arches)"/>
+  <path d="M-33 0H33M-33 10H33M-33 20H33" stroke-width="2"/>
+  <use href="#sky-turret" x="-33"/><use href="#sky-turret" x="33"/>
+  <use href="#sky-turret" x="-12" y="-4"/><use href="#sky-turret" x="12" y="-4"/>
+  <path d="M-9-2 0-13 9-2V34H-9Z" fill="#e4e7d6"/>
+  <path d="M-10 0 0-12 10 0M-9 0H9M-9 11H9M-9 13H9M-5 31V23Q0 13 5 23V31ZM-5 2V9M0 2V9M5 2V9" stroke-width="1.8"/>
+  <circle cy="-5" r="2"/>
+ </g>
+ <use href="#sky-loft" transform="translate(302 114) scale(1.46 1)"/>
+ <use href="#sky-loft" transform="translate(485 118) scale(1.7 .92)"/>
+ <use href="#sky-loft" transform="translate(557 117) scale(1.9 1)"/>
+ <use href="#sky-loft" transform="translate(646 110) scale(1.4 1.2)"/>
+ <use href="#sky-loft" transform="translate(687 124) scale(1.4 .7)"/>
+ <use href="#sky-tank" transform="translate(699 110) scale(.9)"/>
+ <use href="#sky-loft" transform="translate(445 131) scale(1.5 .7)"/>
+ <use href="#sky-loft" transform="translate(349 126) scale(1.6 .71)"/>
+ <use href="#sky-tree" x="108" y="116"/><use href="#sky-tree" x="121" y="112"/>
+ <use href="#sky-tree" transform="translate(184 126) scale(1.5)"/>
+ <use href="#sky-tree" x="210" y="132"/><use href="#sky-tree" x="292" y="134"/>
+ <use href="#sky-tree" x="333" y="137"/><use href="#sky-tree" x="390" y="135"/>
+ <use href="#sky-tree" transform="translate(405 126) scale(1.8)"/><use href="#sky-tree" x="439" y="136"/>
+ <use href="#sky-tree" x="507" y="137"/><use href="#sky-tree" x="534" y="132"/>
+ <use href="#sky-tree" transform="translate(611 124) scale(1.85)"/><use href="#sky-tree" x="647" y="137"/>
+ <use href="#sky-tree" x="704" y="136"/>
+ <!-- Concrete viaduct and low embankment -->
+ <g transform="translate(10 127)">
+  <use href="#sky-arch"/><use href="#sky-arch" x="31"/><use href="#sky-arch" x="62"/>
+  <use href="#sky-arch" x="93"/><use href="#sky-arch" x="124"/><use href="#sky-arch" x="155"/>
+  <path d="M0-3H186M0-2H186" stroke-dasharray="1.4 2.3"/>
+  <path d="M29 0v-12l-3-1m34 13v-12l-3-1m34 13v-12l-3-1m34 13v-12l-3-1m34 13v-12l-3-1" stroke-width="1.2" fill="none"/>
+ </g>
+ <path d="M0 152V150L130 149 174 145 190 140 231 143 276 145 351 147 410 141 472 146 529 143 605 145 629 142 730 147V152Z"/>
+ <path d="M0 150H730M161 147h66m5 1h95m-68-2h31m80 2h58m-27-2h49m20 1h116m10 1h54m9-1h38" stroke="#e8eadb" stroke-width=".68"/>
+</g>
+</svg>
+</div>
+ </div>
+ <nav aria-label="Roadmap views">
+  <button data-tab="neighborhoods" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>Neighborhoods</button>
+  <button data-tab="progress"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Progress</button>
+  <button data-tab="timeline"><svg viewBox="0 0 24 24"><path d="M5 8v8M5 3V1m0 22v-2M12 5h9M12 18h9M12 9h5"/><circle cx="5" cy="5" r="2.5"/><circle cx="5" cy="18.5" r="2.5"/></svg>Timeline</button>
+  <button class="info" data-action="help" aria-label="How progress is measured"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></svg><span>How progress is measured</span></button>
+ </nav>
+ <section id="neighborhoods" aria-label="Neighborhoods">
+  <div class="spread">
+   <div class="plate">
+    <div class="switch" id="layer" role="group" aria-label="Map measure">
+     <button data-layer="0" aria-pressed="false">Research</button><button data-layer="1" aria-pressed="false">Built</button><button data-layer="2" aria-pressed="true">Complete</button>
+    </div>
+    <svg class="atlas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 490" role="group" aria-label="Central Dallas, schematic neighborhood selector">
+ <defs>
+  <pattern id="plots" width="52" height="32" patternUnits="userSpaceOnUse">
+   <rect width="52" height="32" fill="#eae3ce"/>
+   <path d="M0 0H52V32H0Z M26 0V32M0 16H52" fill="none" stroke="#c2bba4" stroke-width="3.4"/>
+   <path d="M0 0H52V32H0Z M26 0V32M0 16H52" fill="none" stroke="#fff8e3" stroke-width="2.1"/>
+   <path d="M2 8H24M28 8H50M2 24H24M28 24H50" stroke="#d0c9b2" stroke-width=".65"/>
+   <path d="M4 2h7v4H4zm12 7h5v5h-5zm17 1h12v3H33zm8 8h6v4h-6zM7 25h4v5H7z" fill="#dcd4bc"/>
+  </pattern>
+  <pattern id="north" href="#plots" patternTransform="rotate(-35) scale(.97)"/>
+  <pattern id="east" href="#plots" patternTransform="rotate(45) scale(.93)"/>
+  <pattern id="south" href="#plots" patternTransform="rotate(-25) scale(1.16)"/>
+  <pattern id="central" href="#plots" patternTransform="rotate(-14) scale(.77)"/>
+  <pattern id="west" href="#plots" patternTransform="rotate(12) scale(1.17)"/>
+  <pattern id="shade" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+   <path d="M1 0V5" stroke="#799376" stroke-width=".7"/>
+  </pattern>
+  <path id="river" d="M-45 134Q-10 160 30 159T97 194Q103 220 143 219Q178 214 181 239T210 283Q247 282 247 318T278 359Q307 364 314 400Q316 422 349 436T384 474Q383 503 440 529"/>
+  <path id="roads" d="M-7 278L209 236L465 175L625 -5M418 185L807 95M-5 328L222 277L448 226L627 185L807 191M-10 345L232 303L487 245L724 12M265 206L820 470M475 265L812 265M449 138L636 495M172 -10L310 191L480 509M399 -12L392 165L434 294L489 502M-4 75L203 191L297 197L443 160L485 -13M225 506L244 343L272 284L321 176L305 -12M250 252L127 102L91 -6M572 507L520 383L574 276L812 147M-6 437L122 409L274 290L442 247L810 342M296 505L267 395L318 275L446 94L637 -12M2 489L44 351L128 292M550 501L479 350L305 302L254 220L157 -10"/>
+  <path id="rails" d="M-20 25Q177 112 199 168L263 283Q292 340 317 370L463 520M161 -20L204 160Q232 189 272 180L420 148Q472 140 517 170L812 376M266 287Q282 308 338 298L464 267Q501 258 565 287L811 424M316 367L324 350L297 303M281 305L463 496M110 505L192 371Q237 302 284 292L441 255L826 209"/>
+  <path id="parks" d="M52 24L98 35L89 70L32 61ZM388 -14L427 -13L430 29L411 45L397 44ZM209 91L243 67L278 113L240 140ZM514 142L531 125L555 149L537 166ZM692 272L763 305L736 354L674 321ZM421 297L450 290L458 322L430 325ZM75 355L118 355L117 374L75 373ZM141 451h42v33h-42ZM572 16L615 0L634 19L597 54ZM306 180L336 173L341 189L311 196ZM483 391l30 -15l18 39l-30 13ZM698 86l14 -14l30 30l-15 14Z"/>
+  <filter id="speckle" x="0%" y="0%" width="100%" height="100%"><feTurbulence baseFrequency=".56" numOctaves="3" seed="18" type="fractalNoise"/></filter>
+ </defs>
+ <g id="mapArt">
+  <rect width="800" height="490" fill="url(#west)"/>
+  <g stroke="#b4ad97" stroke-width="1.4" stroke-dasharray="5 3">
+   <path data-area="uptown" fill="url(#north)" d="M98 -20L402 -20L405 155L275 184L228 175Z"/>
+   <path data-area="east" fill="url(#east)" d="M402 -20H820V178L644 181L472 208L427 151L405 155Z"/>
+   <path data-area="deep" fill="url(#central)" d="M427 151L472 208L644 181L820 178V378L690 311L562 287L480 263Z"/>
+   <path data-area="south" fill="url(#south)" d="M480 263L562 287L690 311L820 378V520H552L493 382L450 280Z"/>
+   <path data-area="cedars" fill="url(#central)" d="M284 303L450 280L493 382L552 520H400L337 420Z"/>
+   <path data-area="cliff" fill="url(#plots)" d="M-10 202L127 232L205 310L260 366L301 444L358 520H-10Z"/>
+   <path data-area="downtown" fill="url(#central)" d="M228 175L275 184L427 151L480 263L450 280L284 303L253 244Z"/>
+  </g>
+  <use href="#parks" fill="#c0cfad" stroke="#97ad87" stroke-width=".9"/><use href="#parks" fill="url(#shade)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <use href="#river" stroke="#bdbda4" stroke-width="66"/>
+   <use href="#river" stroke="#d4d7b9" stroke-width="62"/>
+   <use href="#river" stroke="url(#shade)" stroke-width="55"/>
+   <use href="#river" stroke="#e2dfbf" stroke-width="37"/>
+   <use href="#river" stroke="#92a887" stroke-width="32" stroke-dasharray="1 6"/>
+   <use href="#river" stroke="#4c898b" stroke-width="17"/>
+   <use href="#river" stroke="#8bbeb9" stroke-width="14"/>
+   <use href="#river" stroke="#b1d2c9" stroke-width="1.6" stroke-dasharray="48 8 5 14"/>
+   <use href="#roads" stroke="#b6a98d" stroke-width="5"/>
+   <use href="#roads" stroke="#fff7db" stroke-width="3.6"/>
+   <path d="M-4 309L446 205L514 190L697 -6M-6 464L216 341L350 246L283 146L203 -7M397 -8L395 167L432 290L575 500" stroke="#c6a36b" stroke-width="4.9"/>
+   <path d="M-4 309L446 205L514 190L697 -6M-6 464L216 341L350 246L283 146L203 -7M397 -8L395 167L432 290L575 500" stroke="#f8e4b5" stroke-width="3.1"/>
+   <use href="#rails" stroke="#f5eacb" stroke-width="4.2"/>
+   <use href="#rails" stroke="#827760" stroke-width="2.6"/>
+   <use href="#rails" stroke="#fff7e2" stroke-width="1.4" stroke-dasharray="6 4"/>
+  </g>
+  <rect width="800" height="490" filter="url(#speckle)" opacity=".12" pointer-events="none"/>
+  <g id="areaTint" pointer-events="none"></g>
+  <g aria-hidden="true" font-family="Georgia,serif" font-style="italic" fill="#265f62" stroke="#f1ecd8" stroke-width="3.5" paint-order="stroke" font-size="14" letter-spacing="2">
+   <text transform="translate(24 145) rotate(27)">Trinity River</text>
+   <text transform="translate(251 365) rotate(51)">Trinity River</text>
+  </g>
+  <g id="mapLabels"></g>
+ </g>
+ <g transform="translate(754 60)" fill="#253d35" stroke="#253d35" aria-hidden="true" pointer-events="none">
+  <circle r="21" fill="#fff9e8" fill-opacity=".76" stroke-width="1.5"/><circle r="17" fill="none" stroke-width=".8"/>
+  <path d="M0 -28L5 -4L24 0L5 4L0 27L-5 4L-24 0L-5 -4Z" fill="#fff7e3"/>
+  <path d="M0 -28V0L-5 -4ZM24 0H0L5 -4ZM0 27V0L5 4ZM-24 0H0L-5 4Z"/>
+  <circle r="3" fill="#f7f2dc"/><text y="-33" stroke="none" font-family="Georgia,serif" font-size="15" font-weight="bold" text-anchor="middle">N</text>
+ </g>
+</svg>
+
+    <div class="zoom" aria-label="Map zoom">
+     <button aria-label="Zoom in" data-action="in">+</button><button aria-label="Zoom out" data-action="out">−</button>
+     <button aria-label="Reset map" data-action="home"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+    </div>
+    <small class="mapnote">Schematic · Sample scores</small>
+   </div>
+   <aside class="summary" aria-label="Neighborhood details">
+    <div class="headingRow"><span class="caps" id="active"></span><span class="paging"><button id="prev" aria-label="Previous neighborhood" data-action="prev">‹</button><button id="next" aria-label="Next neighborhood" data-action="next">›</button></span></div>
+    <div id="overview" aria-live="polite"></div>
+    <button class="go" id="details" data-action="details">Explore progress <span>→</span></button>
+   </aside>
+  </div>
+  <div class="register"><div class="sectiontitle"><h2>Neighborhood index</h2><span>Seven initial areas · The goal is all of Dallas within its 1947 city limits.</span></div>
+  <div id="districtRows"></div></div>
+ </section>
+ <section id="progress" aria-label="Progress by deliverable" hidden>
+  <div class="toolbar">
+   <select id="districtSelect" aria-label="Neighborhood"></select>
+   <input type="search" id="search" placeholder="Find a street, route or building…" aria-label="Search deliverables">
+   <select id="filter" aria-label="Filter deliverables">
+    <option value="all">All deliverables</option><option value="research">Needs research</option><option value="ready">Ready to build</option><option value="assumed">Built using assumptions</option><option value="complete">Historically supported build</option><option value="revise">Needs revision</option>
+   </select>
+   <button class="plain" id="expand" data-action="expand">Expand all</button>
+  </div>
+  <div id="grid"></div>
+ </section>
+ <section id="timeline" aria-label="Timeline of milestones" hidden>
+  <div class="sectiontitle"><h2>Development timeline</h2><span>Proposed priorities · Future milestones have no fixed release dates.</span></div>
+  <div id="phaseFilter" role="group" aria-label="Filter milestones"></div>
+  <div id="milestones"></div>
+ </section>
+ <footer><span>Dallas Urbanists &nbsp; / &nbsp; Dallas 1947</span><button data-action="help">About the sample data</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="paper"><button data-action="dismiss" aria-label="Close details" class="close">×</button><div id="article"></div></div></dialog>
+<script>
+'use strict';
+const snapshot = {"main":[{"key":"H/-1/1","label":"Houston to Record","feet":52},{"key":"H/0/1","label":"Record to Market","feet":52},{"key":"H/1/1","label":"Market to Austin","feet":52},{"key":"H/2/1","label":"Austin to Lamar","feet":52},{"key":"H/3/1","label":"Lamar to Poydras","feet":52},{"key":"H/4/1","label":"Poydras to Martin","feet":52},{"key":"H/5/1","label":"Martin to Murphy","feet":52},{"key":"H/6/1","label":"Murphy to Field","feet":52},{"key":"H/7/1","label":"Field to Akard","feet":52},{"key":"H/8/1","label":"Akard to Stone","feet":52},{"key":"H/9/1","label":"Stone to Ervay","feet":52},{"key":"H/10/1","label":"Ervay to St. Paul","feet":52},{"key":"H/11/1","label":"St. Paul to Harwood","feet":52},{"key":"H/12/1","label":"Harwood to Pearl","feet":52}],"blocks":82,"shown":848,"eligible":850,"reviewWidths":false};
+// Values marked "sample" are UI fixtures. Only source-linked records describe the snapshot.
+const districts = [
+ ['downtown','Downtown',353,226,'The first playable district spans the streetcar corridor, commercial blocks and Union Station.'],
+ ['uptown','Uptown',304,93,'Trace the streets north of Downtown and study routes serving State–Thomas.'],
+ ['east','Old East Dallas',581,108,'Compare East Dallas street grids, homes and commercial corridors with period maps.'],
+ ['deep','Deep Ellum',571,231,'Connect the business district east of Downtown to its rail and transit history.'],
+ ['south','South Dallas',655,390,'Survey residential blocks, local businesses and connections toward Fair Park.'],
+ ['cedars','The Cedars',407,357,'Trace the street grid south of Downtown and its connections across the tracks.'],
+ ['cliff','Oak Cliff',133,372,'Study the river crossings and the transit connections to neighborhoods west of the Trinity.']
+]
+const metrics = ['Research','Built','Complete']
+const phases = ['Released','Now','Next','Later']
+const milestones = [
+ ['Downtown foundations',0,'Trace building footprints and align the street grid.','Walk through the surveyed blocks and visit the first landmarks.','26 Dec 2026 · Building Sync 005'],
+ ['Transportation',0,'Compare route maps and weekend service records.','Ride city lines and switch between the three historical dates.','26 Dec 2026 · Transportation 01'],
+ ['Architectural accuracy',1,'Check heights, rooflines, façades and street widths against photographs and surveys.','Replace estimated dimensions and add architectural details.'],
+ ['A living downtown',2,'Identify tenants, opening hours and pedestrian destinations.','Give shops, streets and theaters daily routines.'],
+ ['The historical weekend',2,'Check service calendars and programs for each day from February 28 to March 2.','Make transit and events respond to the chosen day.'],
+ ['Beyond downtown',3,'Identify contiguous blocks and historic approaches.','Extend the playable area into a neighboring district.'],
+ ['A connected city',3,'Establish routes, transfers and service beyond Downtown.','Let riders travel between neighborhoods.'],
+ ['Dallas in 1947',3,'Verify the historical city limits and remaining neighborhood coverage.','Connect the remaining districts into one explorable city.']
+]
+const group = (name,...children) => ({name,children})
+// Evidence, implementation and agreement are independent. Never infer agreement from two statuses.
+function unit(name,evidence,build,phase,review,goal,record=null){
+ return {name,evidence,build,phase,review,goal,record}
+}
+const example = (name,phase,goal)=>unit(name,'Probable','Built',phase,'match',goal)
+const planned = (name,phase,goal)=>unit(name,'Not started','Not started',phase,'pending',goal)
+const estimate = (name,phase,goal)=>unit(name,'Inferred','Built',phase,'pending',goal)
+const part = (name,phase,goal)=>unit(name,'In progress','Partly built',phase,'pending',goal)
+const widthRecord = ['Street register · D08 / S-ROW','The working cross section uses later street data. The curb positions in March 1947 remain unconfirmed.']
+const sunset = ['Route 10 · D35, D54, D78, D80','The route alignment is probable. The simulation uses illustrative intervals. A route map cannot establish the timetable or actual departures.']
+const city = group('Downtown',
+ group('Physical Structures',
+  group('Buildings',
+   group('Wilson Building',
+    example('Footprint',0,'Check the Main and Ervay corner against the surveyed outline.'),
+    example('Street frontage',2,'Match the rhythm of bays, windows and arches to period views.'),
+    unit('Roof configuration','Probable','Needs revision',2,'mismatch','Compare roof details with dated aerial views before remodelling.')),
+   group('Magnolia Building',
+    example('Tower massing',0,'Align the tower and setbacks with period skyline views.'),
+    example('Pegasus sign',2,'Check the rooftop supports and the sign silhouette.'),
+    part('Ground-floor entrances',2,'Identify entrances at street level using photographs.')),
+   group('Ferris Plaza',
+    estimate('Waiting station footprint',2,'Locate a dimensioned plan of the waiting station.'),
+    unit('Garden paths','Probable','Not started',2,'pending','Trace the paths and check the edges of the plaza.'))),
+  group('Streets & sidewalks',
+   group('Main Street',
+    group('Pavement widths',...snapshot.main.map(({key,label,feet})=>
+      unit(label,snapshot.reviewWidths?'Unknown':'Inferred','Built',2,'pending',
+       'Check curb ordinances, contemporary surveys and dated photographs for this segment.',
+       [widthRecord[0]+' · '+key,'The game uses '+feet+' ft of paving here. '+(snapshot.reviewWidths?'The geometry changed after the last survey review.':widthRecord[1])]))),
+    estimate('Sidewalk widths',2,'Check each side independently for curb position and frontage.'),
+    part('Curb returns',2,'Compare corner radii with dated intersection views.')),
+   group('Commerce Street',
+    example('Street alignment',0,'Trace the carriageway between surveyed building fronts.'),
+    estimate('Sidewalk widths',2,'Measure the sidewalk outside the corner stores.'))),
+  group('Vehicles & infrastructure',
+   group('PCC streetcar 620',
+    example('Body profile',1,'Compare the streamlined car body with equipment photographs.'),
+    example('Passenger seating',1,'Check the interior layout and rideable seats.'),
+    part('Exterior lettering',2,'Read the fleet markings from period photographs.')),
+   group('Stations & track',
+    example('Main Street track alignment',1,'Compare track centers with street photographs.'),
+    estimate('Overhead wire',2,'Verify pole positions and support spans.'),
+    planned('Station platform furniture',2,'Inventory benches, signs and lamps.'))),
+  group('Storefronts & interiors',
+    example('Skillern’s corner storefront',0,'Match the storefront to the Commerce and Record view.'),
+    part('Neiman Marcus window displays',2,'Date individual displays and identify March merchandise.'),
+    planned('Theater interiors',3,'Identify room layouts, entrances and seating.'))),
+ group('Systems',
+  group('Local transportation',
+   group('Route 10 · Sunset',
+    unit('Downtown alignment','Probable','Built',1,'match','Confirm downtown turns against an effective route sheet.',sunset),
+    ...['Friday · Feb 28','Saturday · Mar 1','Sunday · Mar 2'].map(day=>
+     unit(day+' schedule','Unknown','Built',4,'pending','Find a public or employee timetable effective for this service day.',sunset))),
+   group('Streetcar operations',
+    example('Boarding & alighting',1,'Check platform and street boarding behavior.'),
+    estimate('Streetcar headways',4,'Establish frequency by direction and time of day.'),
+    unit('Transfer rules','Probable','Not started',4,'pending','Check operator-specific transfer rules and restrictions.'))),
+  group('Rail & interurban',
+   example('Union Station arrival board',1,'Review printed arrivals while retaining uncertainty about actual operation.'),
+   part('Interurban connections',4,'Compare printed calls with onward connections.'),
+   planned('Freight crossing delays',4,'Look for actual switching logs before assigning delays.')),
+  group('People & traffic',
+   estimate('Pedestrian destinations',3,'Check destinations against business listings and transit stops.'),
+   estimate('Automobile volumes',3,'Compare hour-by-hour movements with contemporary counts.'),
+   example('Vehicle circulation',1,'Test directional movement through the street network.'),
+   unit('Signal timing','In progress','Placeholder',3,'pending','Locate signal plans for downtown intersections.')),
+  group('Daily life',
+   unit('Store opening hours','Probable','Not started',3,'pending','Check business hours for individual days, especially Sunday.'),
+   planned('Theater programs',4,'Match newspaper listings with theater names and showtimes.'),
+   planned('Sunday events',4,'Identify dated gatherings and public notices.'),
+   example('Local calendar',1,'Keep Friday, Saturday and Sunday distinct from Typical Dallas.'))))
+const records = new Map()
+function measure(node,id='0',ancestors=[]){
+ node.id=id
+ node.path=[...ancestors,node.name]
+ records.set(id,node)
+ if(node.children){
+  node.children.forEach((c,i)=>measure(c,id+'-'+i,node.path))
+  node.leaves=node.children.flatMap(c=>c.leaves)
+  // Equal weight across sibling groups, equal counts across comparable units.
+  node.score=metrics.map((_,i)=>node.children.reduce((v,c)=>v+c.score[i],0)/node.children.length)
+ }else{
+  const researched=['Confirmed','Probable'].includes(node.evidence)
+  const built=['Built','Needs revision'].includes(node.build)
+  node.leaves=[node]
+  node.score=[+researched,+built,+(researched && built && node.review==='match')]
+ }
+ return node
+}
+measure(city)
+const pct=n=> n===0?'0%':n===1?'100%':n<.005?'<1%':n>.995?'>99%':Math.round(n*100)+'%'
+const empty=[0,0,0]
+const scores=d=>d[0]==='downtown'?city.score:empty
+
+const $=s=>document.querySelector(s)
+const $$=s=>[...document.querySelectorAll(s)]
+const buttons=(list,attr,selected)=>list.map((s,i)=>'<button data-'+attr+'="'+i+'" aria-pressed="'+(i===selected)+'">'+s+'</button>').join('')
+const arrow='<span aria-hidden="true">→</span>'
+const embedded=window.parent!==window
+let district=0, metric=2, scale=1, phase=0
+const expanded=new Set(city.children.map(c=>c.id)), collapsedMatches=new Set()
+let selectedTab='neighborhoods'
+const search=$('#search'), filter=$('#filter'), modal=$('#modal')
+const hasFilter=()=>filter.value!=='all'||search.value.trim()!==''
+const matches={
+ all:()=>true, research:n=>!n.score[0],ready:n=>n.score[0]&&!n.score[1],
+ assumed:n=>!n.score[0]&&n.score[1],complete:n=>n.score[2],revise:n=>n.review==='mismatch'
+}
+const meters=(values,large=false)=>values.map((v,i)=>
+ '<div class="meter m'+i+'">'+(large?'<span>'+metrics[i]+'</span>':'')+
+ '<b aria-label="'+metrics[i]+' '+pct(v)+'">'+pct(v)+'</b><div class="track"><i style="width:'+v*100+'%"></i></div></div>').join('')
+const header=label=>'<div class="row caps legend"><span>'+label+'</span>'+metrics.map((s,i)=>'<span class="m'+i+'">'+s+'</span>').join('')+'</div>'
+
+function paintMap(){
+ const areas=$$('[data-area]')
+ $('#areaTint').innerHTML=areas.map(a=>{
+  const d=districts.find(x=>x[0]===a.dataset.area)
+  const selected=d===districts[district]
+  const color=['#2e6a7c','#b36a22','#1b6450'][metric]
+  return '<path d="'+a.getAttribute('d')+'" stroke="'+(selected?'#184e43':'#928873')+'" stroke-width="'+(selected?2.7:1.3)+'" stroke-dasharray="'+(selected?'none':'6 4')+'" fill="'+color+'" fill-opacity="'+((selected?.19:.015)+scores(d)[metric]*.55)+'"/>'
+ }).join('')
+ $('#mapLabels').innerHTML=districts.map((d,i)=>{
+  const [,name,x,y]=d,selected=i===district, value=pct(scores(d)[metric])
+  const w=name.length*9.6+37
+  return '<g class="place '+(selected?'selected':'')+'" role="button" tabindex="0" aria-pressed="'+selected+'" aria-label="'+name+', '+metrics[metric]+' '+value+'" data-pick="'+i+'" transform="translate('+x+' '+y+')">'+
+   '<rect class="plaque" x="'+(-w/2)+'" y="-14" width="'+w+'" height="29" rx="3"/>'+
+   '<text y="6">'+name+'</text><rect class="rate" x="-21" y="14" width="42" height="20" rx="3"/><text class="percent" y="29">'+value+'</text></g>'
+ }).join('')
+ const [, ,x,y]=districts[district]
+ const pan=(center,length)=>Math.max(length*(1-scale),Math.min(0,length/2-center*scale))
+ $('#mapArt').setAttribute('transform','translate('+pan(x,800)+' '+pan(y,490)+') scale('+scale+')')
+ $('[data-action="out"]').disabled=scale<=1
+ $('[data-action="in"]').disabled=scale>=2
+ $$('[data-layer]').forEach((b,i)=>b.setAttribute('aria-pressed',i===metric))
+}
+function showNeighborhood(){
+ paintMap()
+ const d=districts[district], live=!district
+ $('#active').innerHTML='<i class="dot'+(live?' live':'')+'"></i>'+(live?'Active reconstruction':'Planned area')
+ $('#overview').innerHTML='<h2>'+d[1]+'</h2><p>'+d[4]+'</p>'+
+  '<div class="bars">'+meters(scores(d),true)+'</div>'+
+  (live?'<p class="note"><b>Scores above are illustrative.</b> The current game shows '+snapshot.shown+' of '+snapshot.eligible+' eligible building sections across '+snapshot.blocks+' historic blocks.</p>':
+  '<p class="note"><b>Scope pending.</b> Work starts at 0% until the first neighborhood inventory is defined.</p>')
+ $('#details').innerHTML=(live?'Explore Downtown progress':'View planned work')+arrow
+ $('#districtSelect').value=district
+ $('#districtRows').innerHTML=header('Neighborhood')+districts.map((d,i)=>'<button class="row district" data-jump="'+i+'"><span>'+d[1]+' '+arrow+'</span>'+meters(scores(d))+'</button>').join('')
+}
+function setDistrict(i){
+ district=(Number(i)+districts.length)%districts.length
+ showNeighborhood()
+ resetFilters()
+}
+function resetFilters(){search.value='';filter.value='all';collapsedMatches.clear()}
+function page(name){
+ selectedTab=name
+ $$('[data-tab]').forEach(b=>{
+  const active=b.dataset.tab===name
+  b.setAttribute('aria-pressed',active)
+  $('#'+b.dataset.tab).hidden=!active
+ })
+ if(name==='progress')renderGrid()
+ if(name==='timeline')renderTimeline()
+ if(window.scrollY>$('.hero').offsetHeight) $('nav').scrollIntoView({block:'start'})
+}
+function tree(node,hits,openForSearch){
+ if(!node.leaves.some(l=>hits.has(l)))return ''
+ const group=!!node.children, open=group&&(openForSearch?!collapsedMatches.has(node.id):expanded.has(node.id))
+ const block=node.path.length===2
+ const state=group?(node.leaves.length+' checks'):(node.record?'Source data':'Example')+' · '+node.evidence+' / '+node.build
+ const cls='row tree '+(block?'category ':'')+(group?'branch':'leaf')
+ const tag=group?'data-toggle="'+node.id+'" aria-expanded="'+open+'"':'data-item="'+node.id+'"'
+ return '<button '+tag+' class="'+cls+'" style="--depth:'+(node.path.length-2)+'"><span class="name"><span class="chev">'+(group?(open?'−':'+'):'›')+'</span><span>'+node.name+'<small>'+state+'</small></span></span>'+meters(node.score)+'</button>'+
+  (open?node.children.map(c=>tree(c,hits,openForSearch)).join(''):'')
+}
+function renderGrid(){
+ const pending=district!==0
+ const q=search.value.trim().toLowerCase()
+ const hits=new Set(city.leaves.filter(n=>n.path.join(' ').toLowerCase().includes(q)&&matches[filter.value](n)))
+ const allOpen=[...records.values()].every(n=>!n.children||expanded.has(n.id)||n===city)
+ $('#expand').textContent=allOpen?'Collapse all':'Expand all'
+ $('#expand').disabled=pending
+ if(hasFilter())$('#expand').textContent='Clear filters'
+ search.disabled=filter.disabled=pending
+ const intro='<div class="fine">'+(pending?'Inventory pending':hasFilter()?hits.size+' matching checks · Scores reflect the full scope.':'Sample scores · Select a group to expand or a check to inspect its evidence.')+'</div>'
+ $('#grid').innerHTML=intro+header('Deliverable')+
+  '<div class="row total"><strong>'+districts[district][1]+'</strong>'+meters(scores(districts[district]))+'</div>'+
+  (pending?city.children.map(c=>'<div class="row tree"><strong>'+c.name+'</strong>'+meters(empty)+'</div>').join('')+
+    '<div class="blank"><h3>Planned for a later phase</h3><p>'+districts[district][4]+'</p><button class="plain" data-jump="0">See Downtown progress →</button></div>':
+   hits.size?city.children.map(n=>tree(n,hits,hasFilter())).join(''):
+   '<div class="blank">No matching checks. <button class="plain" data-action="reset">Clear filters</button></div>')
+}
+function renderTimeline(){
+ $('#phaseFilter').innerHTML=buttons(['All milestones',...phases],'phase',phase)
+ $('#milestones').innerHTML=milestones.map(([name,p,research,build,release],i)=>{
+  if(phase && p!==phase-1)return ''
+  const items=city.leaves.filter(n=>n.phase===i)
+  const summary=items.length?'<div class="phaseScores">'+metrics.map((label,j)=>'<span class="m'+j+'">'+label+' <b>'+pct(items.reduce((sum,n)=>sum+n.score[j],0)/items.length)+'</b></span>').join('')+'</div>':''
+  const details=items.length?'<details><summary>'+items.length+' sample checks in Downtown</summary>'+summary+
+    items.map(n=>'<button data-item="'+n.id+'">'+n.path.slice(-2).join(' · ')+' '+arrow+'</button>').join('')+'</details>':
+    '<button class="plain" data-action="atlas">Browse neighborhoods →</button>'
+  return '<article class="milestone p'+p+'"><span class="number">0'+(i+1)+'</span><div><div class="caps">'+phases[p]+(release?' · '+release:'')+'</div><h3>'+name+'</h3><div class="lanes"><p><b>Research</b>'+research+'</p><p><b>Build</b>'+build+'</p></div>'+details+'</div></article>'
+ }).join('')
+}
+function display(content){
+ $('#article').innerHTML=content
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+ $('.close').focus()
+}
+function inspect(id){
+ const n=records.get(id)
+ display('<div class="caps">'+(n.record?'Source data · Sync 005':'Example check · Sample status')+'</div>'+
+  '<h2 id="modalTitle">'+n.name+'</h2><p class="fine">'+n.path.slice(0,-1).join(' / ')+'</p>'+
+  '<div class="status"><div><small>Research</small>'+n.evidence+'</div><div><small>Build</small>'+n.build+'</div><div><small>Complete</small>'+pct(n.score[2])+'</div></div>'+
+  '<h3>'+(n.record?'What the evidence supports':'About this example')+'</h3><p>'+(n.record?n.record[1]:'This example demonstrates the review process. Its scores are illustrative and await a historical audit.')+'</p>'+
+  (n.record?'<p class="fine">Source · '+n.record[0]+'</p>':'')+
+  '<h3>Next check</h3><p>'+n.goal+'</p><p class="fine">Milestone 0'+(n.phase+1)+' · '+milestones[n.phase][0]+'</p>'+
+  (selectedTab==='timeline'?'<button class="go" data-locate="'+id+'">Locate in Progress '+arrow+'</button>':''))
+}
+function help(){
+ display('<div class="caps">Prototype 01 · Reading the roadmap</div><h2 id="modalTitle">How progress is measured</h2>'+
+ '<p>These scores illustrate a small sample of Downtown work. They are not estimates of how much of Dallas is finished.</p>'+
+ '<h3>Research</h3><p>A check earns credit when confirmed by direct evidence or judged probable from consistent evidence spanning the date. Unknown, disputed and inferred details stay open.</p>'+
+ '<h3>Built</h3><p>A finished implementation counts even if it uses an estimate or needs revision. Partial work and placeholders remain visible without full credit.</p>'+
+ '<h3>Complete</h3><p>Credit requires a finished build reviewed against accepted evidence, with a match. Each group averages its immediate children. Physical Structures and Systems each contribute half of a neighborhood’s score. Filters leave the totals unchanged.</p>'+
+ '<h3>What comes from the game?</h3><p>The building inventory and Main Street widths come from Building Sync 005. Route 10 uses the Transportation 01 assumptions. Other check statuses are examples. Street and neighborhood shapes on this map are schematic.</p>'+
+ '<p>The general reference date is March 2, 1947. Transit covers February 28 through March 2, with separate daily schedules. Typical Dallas is illustrative. Future areas start at zero until surveyed.</p>')
+}
+function leave(){
+ if(embedded)window.parent.postMessage('dallas1947:close-roadmap','*')
+}
+if(embedded)$('#back').onclick=e=>{e.preventDefault();leave()}
+else if(location.protocol==='file:' && !location.pathname.endsWith('/roadmap/index.html'))$('#back').href='https://dallas1947.com/'
+const actions={
+ help,dismiss:()=>modal.close(),details:()=>page('progress'),prev:()=>setDistrict(district-1),next:()=>setDistrict(district+1),
+ in:()=>{scale=Math.min(2,scale+.5);paintMap()},out:()=>{scale=Math.max(1,scale-.5);paintMap()},home:()=>{scale=1;paintMap()},
+ expand:()=>{if(hasFilter()){resetFilters();renderGrid();return}
+   const open=$('#expand').textContent==='Expand all';expanded.clear();if(open)records.forEach(n=>{if(n.children)expanded.add(n.id)});renderGrid()},
+ reset:()=>{resetFilters();renderGrid()},atlas:()=>page('neighborhoods')
+}
+document.addEventListener('click',e=>{
+ if(e.target===modal){modal.close();return}
+ const b=e.target.closest('button,[data-pick],[data-area]')
+ if(!b)return
+ const a=b.dataset
+ if(a.tab)page(a.tab)
+ if(a.action)actions[a.action]()
+ if(a.layer!=null){metric=+a.layer;paintMap()}
+ if(a.pick!=null||a.area){
+  setDistrict(a.pick??districts.findIndex(d=>d[0]===a.area))
+  if(e.detail===0)$('[data-pick="'+district+'"]').focus({preventScroll:true})
+ }
+ if(a.jump!=null){setDistrict(a.jump);page('progress')}
+ if(a.toggle){
+  const toggles=hasFilter()?collapsedMatches:expanded
+  if(toggles.has(a.toggle))toggles.delete(a.toggle);else toggles.add(a.toggle)
+  renderGrid();$('[data-toggle="'+a.toggle+'"]')?.focus({preventScroll:true})
+ }
+ if(a.item)inspect(a.item)
+ if(a.phase!=null){phase=+a.phase;renderTimeline();$('[data-phase="'+a.phase+'"]').focus({preventScroll:true})}
+ if(a.locate){
+  modal.close();setDistrict(0)
+  const n=records.get(a.locate)
+  records.forEach(parent=>{if(parent.leaves.includes(n))expanded.add(parent.id)})
+  page('progress')
+  const row=$('#grid [data-item="'+n.id+'"]');row.focus();row.scrollIntoView({block:'center'})
+ }
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&embedded&&!modal.open){
+  e.preventDefault()
+  if(search.value){search.value='';renderGrid()}else leave()
+ }
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-pick]')){
+  e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))
+ }
+})
+$('#districtSelect').innerHTML=districts.map((d,i)=>'<option value="'+i+'">'+d[1]+'</option>').join('')
+$('#districtSelect').onchange=e=>{setDistrict(e.target.value);renderGrid()}
+search.oninput=filter.onchange=()=>{collapsedMatches.clear();renderGrid()}
+showNeighborhood()
+
+</script>
+</body>
+</html>

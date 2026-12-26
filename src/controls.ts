@@ -52,8 +52,41 @@ $('lookBtn').onclick=flipLook
 $('storeGuide').onclick=()=>show('map')
 $('speaker').onclick=toggleAudio
 $('visit').onclick=()=>{start();shopStart()}
+// Keep the roadmap above the existing scene, including when WebGL cannot
+// start. Its own document handles scrolling, filters, and keyboard navigation.
+const roadmapDialog=$('roadmapDialog') as HTMLDialogElement
+const roadmapFrame=$('roadmapFrame') as HTMLIFrameElement
+let roadmapOpenedAt=0
+function openRoadmap(){
+ if(panel)return
+ roadmapOpenedAt=performance.now()
+ panel='roadmap'
+ keys.clear()
+ releaseLook(true)
+ audioPause(true)
+ if(!roadmapFrame.srcdoc)roadmapFrame.srcdoc=ROADMAP_PAGE
+ roadmapDialog.showModal()
+ roadmapFrame.focus()
+}
+function closeRoadmap(){
+ if(!roadmapDialog.open)return
+ const elapsed=performance.now()-roadmapOpenedAt
+ if(crossing)crossing.start+=elapsed
+ if(noticeEnd)noticeEnd+=elapsed
+ roadmapDialog.close()
+ resume()
+ if(mode==='intro')$('roadmap').focus()
+}
+$('roadmap').onclick=$('roadmapBtn').onclick=openRoadmap
+roadmapDialog.oncancel=e=>{e.preventDefault();closeRoadmap()}
+addEventListener('message',(e:MessageEvent)=>{
+ if(e.source===roadmapFrame.contentWindow&&e.data==='dallas1947:close-roadmap')closeRoadmap()
+})
+if(typeof location!=='undefined'&&location.hash==='#roadmap')openRoadmap()
 addEventListener('keydown',(e:KeyboardEvent)=>{
- if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||mode==='intro')return
+ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key.toLowerCase()==='r'&&!panel){e.preventDefault();openRoadmap();return}
+ if(mode==='intro')return
  if(e.key.toLowerCase()==='l'&&!panel){e.preventDefault();flipLook()}
  if(e.key.toLowerCase()==='v'&&!panel)toggleAudio()
 })

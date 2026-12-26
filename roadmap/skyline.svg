@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 152" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false" fill="#204a42" stroke="#204a42" stroke-width=".85" stroke-linejoin="round">
+<defs>
+ <linearGradient id="sky-grad">
+  <stop stop-color="white" stop-opacity="0"/><stop offset=".12" stop-color="white" stop-opacity=".44"/><stop offset=".34" stop-color="white"/>
+ </linearGradient>
+ <mask id="sky-fade"><rect width="730" height="152" fill="url(#sky-grad)" stroke="none"/></mask>
+ <pattern id="sky-cut" width="3" height="3" patternUnits="userSpaceOnUse" stroke-width=".85">
+  <path d="M-1 1 1-1M0 3 3 0M2 4 4 2"/>
+ </pattern>
+ <pattern id="sky-sky" width="8" height="2" patternUnits="userSpaceOnUse">
+  <path d="M0 1H8" stroke-width=".55"/>
+ </pattern>
+ <pattern id="sky-brick" width="6" height="8" patternUnits="userSpaceOnUse">
+  <rect width="6" height="8" fill="#dfe2ce" stroke="none"/>
+  <path stroke-width=".35" d="M0 3.5h6M0 7.5h6M0 0v8"/>
+  <path stroke="none" d="M1 0h1.5v2.8H1zm2.5 0H5v2.8H3.5zM1 4h1.5v2.8H1zm2.5 0H5v2.8H3.5z"/>
+ </pattern>
+ <pattern id="sky-ribs" width="4" height="4" patternUnits="userSpaceOnUse">
+  <rect width="4" height="4" fill="#f5f0db" stroke="none"/><path d="M1.6 0v4" stroke-width="1.9"/><path d="M2.2 0v1.3" stroke="#e1e5d5" stroke-width=".65"/>
+ </pattern>
+ <pattern id="sky-side" width="3" height="4" patternUnits="userSpaceOnUse">
+  <rect width="3" height="4" stroke="none" fill="#719084"/>
+  <path d="M0 0v4M1 0v2.8" stroke-width="1.4"/><path stroke="#d1d9be" stroke-width=".45" d="M2 0v4"/>
+ </pattern>
+ <pattern id="sky-arches" width="5" height="10" patternUnits="userSpaceOnUse">
+  <rect width="5" height="10" fill="#f8f4e8" stroke="none"/>
+  <path d="M1 9V2.5q1.5-4 3 0V9Z" stroke-width=".4"/><path d="M2.5 3v6M1 5h3" stroke="#dee1ce" stroke-width=".5"/>
+ </pattern>
+ <g id="sky-loft">
+  <path d="M0 0h23v38H0Z" fill="url(#sky-brick)"/>
+  <path d="M23 0h9v38h-9Z" fill="url(#sky-side)"/>
+  <path d="M-1-2h34V0H-1Zm2 5h21" fill="#e0e3d0"/>
+  <path d="M23-2h10V0H23ZM-1 .5H33"/>
+  <path d="M0 7h23m-23 15h23" stroke="#f8f4e8"/>
+ </g>
+ <g id="sky-office">
+  <path d="M0 0H32V77H0Z" fill="url(#sky-ribs)"/>
+  <path d="M32 0h11v77H32Z" fill="url(#sky-side)"/>
+  <path d="M1 13H31M1 15H31M1 32H31M1 59H31" stroke="#f8f4e8" stroke-width="1.35"/>
+  <path d="M0 3H32V11H0Z" fill="url(#sky-arches)"/>
+  <path d="M-1 0h45V-2H-1ZM0 2h43M0 12h43M0 14h43" fill="#edeedc"/>
+  <path d="M5-2v-4h12v4h10v-2h3v2m5 0v-9h2v9" fill="#769489"/>
+ </g>
+ <g id="sky-tank" stroke-width="1">
+  <path d="M0 0v15L10 2v13L0 2zm5 0v15M-1 4h12" fill="none"/>
+  <path d="M-1 0v-10l6-3 6 3V0L5 2Z" fill="#d5ddc9"/>
+  <path d="M0 0v-10h11V0L6 2V-10M0-4h10M-1-8h12" fill="url(#sky-cut)"/>
+  <path d="M-2-10l7-3 7 3Z"/>
+ </g>
+ <g id="sky-tree" stroke="none">
+  <path d="M0 14c-4-2-2-7 1-7-1-4 2-5 5-4 1-4 7-4 8 0 3-1 6 2 5 5 3-1 6 3 4 6Z"/>
+  <path d="M1 8h5M4 5h5M3 6h4M8 2h3M12 4h2M8 9h4m-6 2h2m7-5h3m-4 1h2M2 10h2" stroke="#c2d3bd" stroke-width=".65"/>
+ </g>
+ <g id="sky-turret">
+  <path d="M-4.7 0H4.7V32H-4.7Z" fill="#e7e6d1"/>
+  <path d="M0 0H4.7V32H0Z" fill="url(#sky-cut)" stroke="none"/>
+  <path d="M-5.8 0Q-3.3-4 0-16Q3.5-4 5.8 0Z"/>
+  <path stroke="#d0d8c4" stroke-width=".6" d="M-4-1-1-10M-1-1 0-10" fill="none"/>
+  <path d="M0-15v-4M-5 2H5M-5 10H5M-5 12H5M-5 20H5M-5 22H5M-3 4v4m3-4v4m3-4v4m-6 6v4m3-4v4m3-4v4m-6 6v5m3-5v5m3-5v5" stroke-width="1.35"/>
+ </g>
+ <g id="sky-arch">
+  <path d="M0 0H31V22H29Q28 7 15 7Q3 7 2 22H0Z" fill="#c3cfb7"/>
+  <path d="M0 20V4H31V20C28 1 4 1 0 20Z" fill="url(#sky-cut)"/>
+  <path d="M0 19C4 3 27 2 30 19C25 4 6 6 2 19ZM0 2h31"/>
+ </g>
+</defs>
+<g mask="url(#sky-fade)">
+ <!-- Thin horizontal cuts in the sky -->
+ <g opacity=".46" stroke-width=".55">
+  <path fill="url(#sky-sky)" d="M17 101Q41 99 57 96q10-12 29-8 6-7 23-6c20-23 39-8 40-6 15-9 32 1 37 10q17-5 31 6l33 5-103-1 14 3Z
+  M136 63l32-2q5-7 15-5 8-10 23-7c13-23 45-22 54-1 13-4 26-2 32 8l37 2-47 2 7 2Z
+  M462 62q16-1 25-9 9-2 14 2 12-10 23-5l32 11Z
+  M580 41l32-4q8-10 22-7 17-18 31 0 10-6 18 2 15-3 20 4l23 4Z"/>
+  <path fill="none" d="M68 104h117M105 90h36M189 71h55m-18-3h46m-8-3h57M176 65h36m-114 4h45M257 36h50m-75 3h81M296 44h47M326 27h37m-27 3h52M451 36h44m-39 3h58M629 46h85m-51 3h63M581 43h44"/>
+ </g>
+ <!-- Receding silhouette and warehouses -->
+ <g opacity=".4">
+  <path fill="#8fa89b" d="M7 129h32v-8h9v-6h9v4h8v-8h17v-5h6v-6h8v7h9v4h26V95h20v10h27V91h10v-7h6v-4h8v5h11v17h15V83h7v-4h9v-5h6v8h7v19h35V68h6v-5h15v5h6v35h35V74h29v12h58V71h37v21h42V70h7v-6h6v-7h8v9h8v16h43V61h14v-5h7v8h8v22h12V73h8v-6h8v6h8v14h25V77h14v20h19V86h8v-3h8v16h22v43H7Z"/>
+  <path fill="url(#sky-cut)" stroke="none" d="M82 107h56v28H82ZM192 87h19v33h-19ZM292 69h25v35h-25ZM524 69h24v30h-24ZM590 65h30v31h-30ZM665 82h15v19h-15ZM693 88h19v20h-19Z"/>
+  <path d="M111 109v-18h2v18M120 113V81h3v32M683 96V60h2v36M690 99V71h2v28"/>
+ </g>
+ <g opacity=".8">
+  <use href="#sky-loft" transform="translate(74 120) scale(1.4 .77)"/>
+  <use href="#sky-loft" x="140" y="110"/>
+  <use href="#sky-office" transform="translate(205 96) scale(.9 .75)"/>
+  <use href="#sky-office" transform="translate(277 78) scale(.9 .85)"/>
+  <use href="#sky-office" transform="translate(377 70) scale(1.25 1)"/>
+  <use href="#sky-office" transform="translate(438 82) scale(.8 .8)"/>
+  <use href="#sky-office" transform="translate(582 82) scale(1.1 .8)"/>
+  <use href="#sky-office" transform="translate(647 89) scale(.9 .75)"/>
+  <use href="#sky-loft" transform="translate(688 102) scale(1.4 1)"/>
+  <use href="#sky-tank" transform="translate(182 91) scale(.82)"/>
+ </g>
+ <!-- Stepped Art Deco tower -->
+ <g transform="translate(472 53)">
+  <path fill="#e5e8d7" d="M-6 86V27h6V13h6V0h3v-6h18v6h4v13h5v14h5v59Z"/>
+  <path d="M-4 86V29h6V15h6V2h17v14h5v13h5v57Z" fill="url(#sky-ribs)"/>
+  <path d="M21-6h6v6h4v13h5v14h5v59h-9V28h-5V14h-6Z" fill="url(#sky-side)"/>
+  <path fill="none" stroke-width="1.7" d="M6-1h25M0 14h36M-6 28h47M10 0v80m9-80v80M14-6v-10"/>
+ </g>
+ <!-- Magnolia with its two wings, arched bridge, derrick and flying horse -->
+ <g transform="translate(423 44)">
+  <path d="M-18 0H19V99H-18Z" fill="url(#sky-side)"/>
+  <path fill="url(#sky-ribs)" d="M-18 0H-6V99H-18ZM5 0H15V99H5Z"/>
+  <path fill="url(#sky-brick)" d="M-6 2H3V96H-6Z"/>
+  <path d="M-18 2H15V13H-18Z" fill="#e4e7d7"/>
+  <path d="M-15 4H15V10H-15Z" fill="url(#sky-arches)"/>
+  <path d="M-20-2H21V0H-20ZM-19 1H20M-19 12H20M-19 14H20M-19 16H20M-15-2V-5H12V-2" fill="#ebeada"/>
+  <path d="M-8-6H7V-4H-8ZM-4-6-1-17H1L4-6-3-10H3L-2-14H2L-3-10 4-6M-4-6 3-10-2-14M0-16V-21" fill="none"/>
+  <path d="M-6 39H5V49Q0 42-6 49Z" fill="#f8f4e8"/><path d="M-6 41H5M-6 45H5M-4 41v4m3-4v4m3-4v4"/>
+  <path fill="#b43925" stroke="#9d3525" stroke-width=".42" d="M-6-20Q-8-26-10-24L-13-22-12-21-9-22-7-18-12-18-15-15-14-15-11-17-6-16-8-14-8-11-7-11-6-14-3-16 2-17 5-14 6-12 7-12 6-15 5-17 8-15 11-15 13-14 13-15 10-17 8-17 6-20Q8-18 12-20L10-20Q13-20 14-23Q10-21 8-22L5-21 1-21 5-22 3-22 8-24 6-24 10-26 8-26 12-30Q2-29-2-24L6-31Q-4-30-5-22L-9-25-9-27-10-25-12-24-10-23-8-23Z"/>
+ </g>
+ <!-- Mercantile's wooden clock and original open mast -->
+ <g transform="translate(566 36)">
+  <path d="M-3-9 0-30 3-9ZM-3-9 2-15-1.5-19 1-23-.6-26M3-9-2-15 1.5-19-1-23 .6-26M0-30v-4" fill="none"/>
+  <path d="M-9 0V-3H-6V-6H-4V-10H4V-6H6V-3H9V0" fill="#bacab8"/>
+  <path fill="url(#sky-cut)" d="M-8 1H11V18H-8Z"/>
+  <path fill="#f8f4e8" d="M-9 0H7V16H-9Z"/>
+  <circle cx="-1" cy="8" r="6" fill="#f8f4e8" stroke-width="1.3"/>
+  <path d="M-1 2v1.5M5 8H3.5M-1 14v-1.5M-7 8h1.5M-4 9l3-1 1-4" fill="none" stroke-width="1.2"/>
+  <path fill="#d8e0cb" d="M-10 0h22M-10 16h22V19H9V24H15V33H19V105H-21V33H-16V24H-7V19H-10Z"/>
+  <path d="M-15 27H7V35H12V107H-19V35H-15Z" fill="url(#sky-ribs)"/>
+  <path d="M6 19H9V24H15V33H19V107H12V33H7V24H5Z" fill="url(#sky-side)"/>
+  <path d="M-10 18h22M-7 21H9M-16 26h31M-21 34H19M-16 33V91M7 33V91" fill="none"/>
+  <path d="M-12 35v63M-4 35v63M4 35v63" stroke="#f8f4e8" stroke-width="2"/>
+ </g>
+ <!-- Mansard of the Adolphus -->
+ <use href="#sky-office" transform="translate(326 82) scale(.85 .9)"/>
+ <g transform="translate(356 79)">
+  <use href="#sky-office"/>
+  <path d="M-1-2 4-17H38L44-2Z" fill="#527568"/>
+  <path d="M-1-2 4-17H38L44-2Z" fill="url(#sky-cut)"/>
+  <path d="M4-16v-7M29-16v-7m9 7v-7M4-19h34M35-15H4M-1-3h44" fill="none"/>
+  <path id="sky-dormer" d="M3-2V-8Q6-14 9-8V-2Z" stroke="#edead8" stroke-width="1.3"/>
+  <use href="#sky-dormer" x="10"/><use href="#sky-dormer" x="20"/><use href="#sky-dormer" x="31"/>
+  <path d="M0 22H32V69H0Z" fill="url(#sky-brick)"/>
+  <path d="M0 33h32M0 36h32M0 53h32" stroke-width="2"/>
+ </g>
+ <use href="#sky-office" transform="translate(603 97) scale(1.2 .72)"/>
+ <use href="#sky-loft" transform="translate(519 101) scale(1.38 1.2)"/>
+ <use href="#sky-tank" transform="translate(531 88) scale(.83)"/>
+ <use href="#sky-loft" transform="translate(432 110) scale(1.68 1.1)"/>
+ <use href="#sky-loft" transform="translate(154 108) scale(1.8 1.1)"/>
+ <!-- Old Red, conical turrets without the central clock -->
+ <g transform="translate(269 113)">
+  <use href="#sky-turret" transform="translate(-28 -8) scale(.86)"/>
+  <use href="#sky-turret" transform="translate(26 -8) scale(.86)"/>
+  <path d="M-35-1-23-17H25L35-1Z" fill="#678375"/>
+  <path d="M-35-1-23-17H25L35-1Z" fill="url(#sky-cut)"/>
+  <path d="M-33-1H33V34H-33Z" fill="#e7e6d3"/>
+  <path d="M-31 2H31V30H-31Z" fill="url(#sky-arches)"/>
+  <path d="M-33 0H33M-33 10H33M-33 20H33" stroke-width="2"/>
+  <use href="#sky-turret" x="-33"/><use href="#sky-turret" x="33"/>
+  <use href="#sky-turret" x="-12" y="-4"/><use href="#sky-turret" x="12" y="-4"/>
+  <path d="M-9-2 0-13 9-2V34H-9Z" fill="#e4e7d6"/>
+  <path d="M-10 0 0-12 10 0M-9 0H9M-9 11H9M-9 13H9M-5 31V23Q0 13 5 23V31ZM-5 2V9M0 2V9M5 2V9" stroke-width="1.8"/>
+  <circle cy="-5" r="2"/>
+ </g>
+ <use href="#sky-loft" transform="translate(302 114) scale(1.46 1)"/>
+ <use href="#sky-loft" transform="translate(485 118) scale(1.7 .92)"/>
+ <use href="#sky-loft" transform="translate(557 117) scale(1.9 1)"/>
+ <use href="#sky-loft" transform="translate(646 110) scale(1.4 1.2)"/>
+ <use href="#sky-loft" transform="translate(687 124) scale(1.4 .7)"/>
+ <use href="#sky-tank" transform="translate(699 110) scale(.9)"/>
+ <use href="#sky-loft" transform="translate(445 131) scale(1.5 .7)"/>
+ <use href="#sky-loft" transform="translate(349 126) scale(1.6 .71)"/>
+ <use href="#sky-tree" x="108" y="116"/><use href="#sky-tree" x="121" y="112"/>
+ <use href="#sky-tree" transform="translate(184 126) scale(1.5)"/>
+ <use href="#sky-tree" x="210" y="132"/><use href="#sky-tree" x="292" y="134"/>
+ <use href="#sky-tree" x="333" y="137"/><use href="#sky-tree" x="390" y="135"/>
+ <use href="#sky-tree" transform="translate(405 126) scale(1.8)"/><use href="#sky-tree" x="439" y="136"/>
+ <use href="#sky-tree" x="507" y="137"/><use href="#sky-tree" x="534" y="132"/>
+ <use href="#sky-tree" transform="translate(611 124) scale(1.85)"/><use href="#sky-tree" x="647" y="137"/>
+ <use href="#sky-tree" x="704" y="136"/>
+ <!-- Concrete viaduct and low embankment -->
+ <g transform="translate(10 127)">
+  <use href="#sky-arch"/><use href="#sky-arch" x="31"/><use href="#sky-arch" x="62"/>
+  <use href="#sky-arch" x="93"/><use href="#sky-arch" x="124"/><use href="#sky-arch" x="155"/>
+  <path d="M0-3H186M0-2H186" stroke-dasharray="1.4 2.3"/>
+  <path d="M29 0v-12l-3-1m34 13v-12l-3-1m34 13v-12l-3-1m34 13v-12l-3-1m34 13v-12l-3-1" stroke-width="1.2" fill="none"/>
+ </g>
+ <path d="M0 152V150L130 149 174 145 190 140 231 143 276 145 351 147 410 141 472 146 529 143 605 145 629 142 730 147V152Z"/>
+ <path d="M0 150H730M161 147h66m5 1h95m-68-2h31m80 2h58m-27-2h49m20 1h116m10 1h54m9-1h38" stroke="#e8eadb" stroke-width=".68"/>
+</g>
+</svg>

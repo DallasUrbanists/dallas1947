@@ -362,6 +362,7 @@ for(let [id,p] of [['timeBtn','time'],['mapBtn','map'],['helpBtn','help'],['abou
 $('sheet').onclick=e=>{if(e.target===$('sheet'))resume()}
 $('close').onclick=resume
 addEventListener('keydown',(e:KeyboardEvent)=>{
+ if(panel==='roadmap')return // Native dialog and iframe handle Escape.
  let k=e.key.toLowerCase()
  if(k==='escape'){if(panel)resume();else if(mode!=='intro')releaseLook();return}
  if(panel==='guide'&&k==='b'){resume();return}
