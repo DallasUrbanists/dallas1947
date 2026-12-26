@@ -22,9 +22,9 @@ function interpolate(cam,now){
  return c
 }
 function exitRide(){
- let cam=camera()
+ let cam=eyeCamera()
  leave(train.i)
- crossDoor(cam,camera(),-1)
+ crossDoor(cam,eyeCamera(),-1)
  notify('You’re on '+stops[train.i])
 }
 let sec=originTime+3,mode='intro',panel='',last=0,noticeEnd=0,boardedAt=-1,seatSide=1,seatZ=0
@@ -67,10 +67,10 @@ function nearDoor(){
 function canBoard(){return train.open&&(nearPlatform()===train.i||nearDoor())}
 function board(){
  if(!canBoard())return
- let before=camera(),p=local(train,player)
+ let before=eyeCamera(),p=local(train,player)
  mode='ride';boardedAt=train.j;rideZ=p.z<0?-4.12:4.12
  player.yaw=train.dir<0?PI:0;player.pitch=-.039
- crossDoor(before,camera(),1)
+ crossDoor(before,eyeCamera(),1)
  notify('On board  ·  Walk the aisle or take a seat')
 }
 function leave(i){
@@ -82,7 +82,7 @@ function start(direct=false){
  viewing=false;crossing=null;bench=null;served=false;walking=false;$('notify').hidden=true;noticeEnd=0
  sec=16*3600+20*60+2;refresh();keys.clear()
  player={x:34.7,z:9.01,yaw:2.202,pitch:0}
- mode='foot';last=performance.now();$('intro').hidden=true;$('hud').hidden=false
+ mode='foot';resetCameraRig();last=performance.now();$('intro').hidden=true;$('hud').hidden=false
  if(direct){sec=originTime+1;refresh();leave(0);board();crossing=null}
  cvs.focus()
  beginSession()
@@ -189,7 +189,7 @@ function move(dt){
  }else if(mode==='ride'){
   rideZ=clamp(rideZ+(f*(cos(player.yaw)>=0?1:-1)-s*sin(player.yaw))*dt*1.35,-5.74,5.74)
  }else if(mode==='foot'){
-   let interior=inStore(player)
+   let interior=inStore(player),old=metres(player)
    let v=speed*dt/Math.max(1,Math.hypot(s,f))
    let pos=fromMetres(world({...metres(player),yaw:player.yaw},s*v,f*v))
    if(openPoint({x:pos.x,z:player.z}))player.x=pos.x
@@ -206,11 +206,14 @@ function move(dt){
    }
    if(inStore(player)!==interior)chime()
    walking=!!(f||s)
+   if(thirdAvailable()){const actual=metres(player);walking=walking&&Math.hypot(actual.x-old.x,actual.z-old.z)>.0001
+    if(walking)avatarYaw=angleToward(avatarYaw,player.yaw+Math.atan2(s,f),1-Math.exp(-dt*14))
+   }
    if(walking)walkCycle+=dt*speed*4.5
    if((player.x>=-91||player.x< -147)&&Math.min(player.x-extent.west,extent.east-player.x,player.z-extent.south,extent.north-player.z)<.35&&walking&&performance.now()>noticeEnd)notify('Edge of the district  ·  M opens the map')
  }
 }
-function camera(){
+function eyeCamera(){
  if(viewing==='horse')return horseView()
  if(viewing==='bank')return bankView()
  if(viewing==='windows')return windowView(windowNo)
@@ -230,8 +233,11 @@ function camera(){
  }
  return v
 }
+function camera(dt=0){return playerCamera(eyeCamera(),dt)}
 function updateHud(cam){
  const i=aboard()?train.i:nearest(player),txt=action()
+ $('cameraBtn').setAttribute('aria-label','Camera settings ('+(cameraSettings.mode==='third'?'third':'first')+' person selected)')
+ $('cameraMode').textContent=cameraSettings.mode==='third'?'3P':'1P'
  $('clock').textContent=(activeDay===3?'':dayLabel[activeDay].slice(0,3)+'  ')+clock(sec)
  $('hint').textContent=txt;$('prompt').hidden=!txt||!!crossing
  const d=Math.round(dist(metres(player),metres(platforms[i])))
@@ -296,14 +302,15 @@ function jump(t,i=-1){
 }
 function show(which){
  keys.clear();crossing=null;panel=which
- releaseLook(true)
+ clearCameraTouches();releaseLook(true)
  audioPause(true)
- $('sheet').className=which==='talk'?'conversation':['map','guide','lines','departures'].includes(which)?'atlas':''
+ $('sheet').className=which==='camera'?'cameraSheet':which==='talk'?'conversation':['map','guide','lines','departures'].includes(which)?'atlas':''
  $('sheet').hidden=false
  const out=$('contents')
  let i=aboard()?(train.waiting?train.i:train.next):nearest(player)
  let kicker='<div class="micro">Dallas 1947 &nbsp; / &nbsp; '+dayLabel[activeDay]+'</div>'
- if(which==='lines'){networkPage()}
+ if(which==='camera'){cameraPage()}
+ else if(which==='lines'){networkPage()}
  else if(which==='departures'){regionalPage()}
  else if(which==='guide'){fieldGuide()}
  else if(which==='titche'){
@@ -328,7 +335,7 @@ function show(which){
  }else if(which==='map'){
   routeMap(i)
  }else if(which==='help'){
-  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Lines and connections','N'],['Walk / run','W A S D / Shift'],['Building field guide','B'],['Look around','Drag or arrow keys'],['Mouse look / release','L / Esc'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Mouse look starts on desktop. Press L to toggle. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. Look toward a window and press E for a seat. Press E when the doors open at another stop to get off. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
+  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Lines and connections','N'],['Walk / run','W A S D / Shift'],['Building field guide','B'],['Look around','Drag or arrow keys'],['Mouse look / release','L / Esc'],['Camera settings / switch view','K / Q'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Mouse look starts on desktop. Press L to toggle. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. Look toward a window and press E for a seat. Press E when the doors open at another stop to get off. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
   $('info').onclick=()=>show('about')
   $('home').onclick=()=>{viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false}
  }else{
@@ -341,6 +348,7 @@ const exitButton=document.createElement('button')
 exitButton.id='exit';exitButton.className='tbtn';exitButton.textContent='X · Exit'
 exitButton.style.cssText='pointer-events:auto;position:absolute;bottom:21%;left:50%;transform:translateX(-50%)';exitButton.hidden=true
 $('hud').append(exitButton)
+$('cameraBtn').onclick=()=>show('camera')
 $('journey').onclick=()=>show(mode==='local'?'lines':'map')
 $('networkBtn').onclick=()=>show('lines')
 $('tour').onclick=()=>{start();show('lines')}
@@ -364,10 +372,13 @@ $('close').onclick=resume
 addEventListener('keydown',(e:KeyboardEvent)=>{
  let k=e.key.toLowerCase()
  if(k==='escape'){if(panel)resume();else if(mode!=='intro')releaseLook();return}
+ if(panel==='camera'&&k==='k'){resume();return}
  if(panel==='guide'&&k==='b'){resume();return}
  if(panel){if(k==='enter'&&panel==='time'&&document.activeElement===$('picker'))$('go').click();return}
  if(mode==='intro')return
  if(e.altKey||e.metaKey||e.ctrlKey)return
+ if(k==='k'&&!e.repeat){e.preventDefault();show('camera');return}
+ if(k==='q'&&!e.repeat){e.preventDefault();toggleCamera();return}
  if(k==='p'&&!e.repeat){
   diagnostics=!diagnostics;framesMs=[];slow=0;runSeconds=0;reportAt=0
   $('stats').hidden=!diagnostics;$('stats').textContent='Sampling frames…'
@@ -389,7 +400,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  }
 })
 addEventListener('keyup',(e:KeyboardEvent)=>keys.delete(e.key.toLowerCase()))
-addEventListener('blur',()=>{keys.clear();drag=null})
+addEventListener('blur',()=>{keys.clear();clearCameraTouches()})
 document.addEventListener('visibilitychange',()=>{keys.clear();last=performance.now();audioPause(document.hidden||!!panel)})
 let drag=null
 function look(dx,dy){
@@ -398,9 +409,11 @@ function look(dx,dy){
 }
 cvs.onpointerdown=e=>{
  if(document.pointerLockElement||panel||mode==='intro')return
+ if(cameraTouchDown(e))return
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:0};cvs.setPointerCapture(e.pointerId)
 }
 cvs.onpointermove=e=>{
+ if(cameraTouchMove(e))return
  if(fallbackLook&&e.pointerType==='mouse'&&!document.pointerLockElement){look(e.movementX||0,e.movementY||0);return}
  if(!drag||drag.id!==e.pointerId||document.pointerLockElement)return
  let dx=e.clientX-drag.x,dy=e.clientY-drag.y
@@ -408,10 +421,12 @@ cvs.onpointermove=e=>{
  look(-dx,dy)
 }
 cvs.onpointerup=e=>{
+ if(cameraTouchEnd(e))return
  if(drag&&drag.moved<5&&e.pointerType==='mouse'&&!fallbackLook)flipLook()
  drag=null
 }
-cvs.onpointercancel=()=>drag=null
+cvs.onpointercancel=e=>{cameraTouchEnd(e);drag=null}
+cvs.onwheel=e=>{if(!panel&&thirdAvailable()&&cameraSettings.mode==='third'){e.preventDefault();let unit=e.deltaMode===1?16:e.deltaMode===2?500:1;changeCameraDistance(cameraSettings.distance+e.deltaY*unit*.006)}}
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement===cvs)look(e.movementX,e.movementY)})
 for(let el of document.querySelectorAll<HTMLElement>('[data-key]')){
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys.add(el.dataset.key)}
@@ -432,16 +447,16 @@ function recordFrame(delta,now){
 }
 function tick(now){
  let delta=Math.max(0,(now-last)/1000);last=now
- if(!panel&&!document.hidden){
-  if(mode!=='intro'){
+ if((!panel||panel==='camera')&&!document.hidden){
+  if(mode!=='intro'&&!panel){
     changeClock(delta)
     refresh()
     let dt=Math.min(delta,.16)
     while(dt>0&&!crossing){move(Math.min(.025,dt));dt-=.025}
   }
-  const cam=interpolate(camera(),now)
+  const cam=interpolate(camera(Math.min(delta,.16)),now)
   draw(sec,cam,train,travelers,traffic)
-  if(mode!=='intro'){updateHud(cam);soundFrame(cam);recordFrame(delta,now)}
+  if(mode!=='intro'&&!panel){updateHud(cam);soundFrame(cam);recordFrame(delta,now)}
  }
  requestAnimationFrame(tick)
 }
@@ -466,7 +481,7 @@ async function boot(){
    if(!useB)throw err
    console.warn('Falling back to embedded WebGL',err)
    let old=cvs,next=old.cloneNode(false) as HTMLCanvasElement
-   next.onpointerdown=old.onpointerdown;next.onpointerup=old.onpointerup;next.onpointermove=old.onpointermove;next.onpointercancel=old.onpointercancel
+   next.onpointerdown=old.onpointerdown;next.onpointerup=old.onpointerup;next.onpointermove=old.onpointermove;next.onpointercancel=old.onpointercancel;next.onwheel=old.onwheel
    old.replaceWith(next);cvs=next
    prepare(false)
  }

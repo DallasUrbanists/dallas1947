@@ -10,7 +10,7 @@ function releaseLook(keep=false){
  inFlight++
  suspended=keep
  if(!keep)wantsLook=false
- fallbackLook=false;capturing=false;drag=null
+ fallbackLook=false;capturing=false;clearCameraTouches()
  if(document.pointerLockElement===cvs)document.exitPointerLock()
  paintLook()
 }

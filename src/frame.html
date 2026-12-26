@@ -163,21 +163,33 @@ button.chip:hover,button.picked{color:#fff1d5;background:#17433c;border-color:#1
 #sheet .dep b{display:block;color:#1b423d}#sheet .dep small{font-size:12px}#sheet .dep button{white-space:nowrap}
 @media(max-width:800px){#sheet .dep{grid-template-columns:78px 1fr auto;font-size:12px}#sheet .dep .chip{font-size:11px;padding:5px}#networkBtn{font-size:12px;padding:5px;display:block}#sheet .navBar h2{font-size:22px}.selectors{max-height:15vh;overflow:auto}#sheet .chip{padding:4px 6px;font-size:12px}}
 @media(max-height:705px) and (min-width:761px){#intro .actions{grid-template-columns:repeat(3,1fr);max-width:600px;margin-top:9px}#intro .actions button{padding:6px;min-height:34px}#intro h1{font-size:15vh}}
+#sheet.cameraSheet{backdrop-filter:none;background:linear-gradient(90deg,#071c1c30,transparent);justify-items:start;padding-left:2.5vw}
+#sheet.cameraSheet article{width:min(350px,94vw);max-height:94vh;padding:26px 22px}
+.cameraChoices{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:20px}
+.cameraChoices button{padding:12px 6px;border:1px solid #8c805e;border-radius:3px;font-weight:600;font-size:14px}
+.cameraChoices button[aria-pressed=true]{background:#234e45;color:#fff1d3;border-color:#234e45}
+.cameraSetting label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px}
+.cameraSetting output{color:#903b27;font-variant-numeric:tabular-nums}
+.cameraSetting input{padding:0;background:transparent;border:none;accent-color:#23564a;height:40px;cursor:pointer}
+.cameraEnds{display:flex;justify-content:space-between;font-size:12px;color:#614d36}
+#cameraMode{font-size:12px;font-weight:600}
+@media(max-width:760px),(pointer:coarse){#sheet.cameraSheet{justify-items:center;align-items:end;padding:0 0 8px;background:linear-gradient(0deg,#0c211f66,transparent)}#sheet.cameraSheet article{max-height:62vh;padding:18px}#sheet.cameraSheet h2{font-size:24px;margin-bottom:10px}.cameraChoices{margin-bottom:10px}#cameraBtn{min-height:35px}#cameraBtn svg{display:none}}
 </style></head>
-<body><canvas id="view" tabindex="0" aria-label="First-person 3D Dallas. Press L to toggle mouse look, or use arrow keys."></canvas><div class="wash"></div>
+<body><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera settings, Q to switch perspective. Press L to toggle mouse look, or use arrow keys."></canvas><div class="wash"></div>
 <section id="intro">
 <div class="seal"><span class="badge">16</span><div><div class="micro">Streetcar line</div><div class="dest">Seventh</div></div></div>
 <div class="kicker">Feb 28 &nbsp;–&nbsp; March 2</div><h1>Dallas<br><em>1947</em></h1>
 <p>Streetcars, trolley coaches &amp; buses</p>
 <div id="load">Preparing the street…</div>
 <div class="actions" id="actions" hidden><button class="primary" id="tour">Explore city lines →</button><button class="outline" id="dates">Choose day &amp; time</button><button class="outline" id="stpaul">Explore St. Paul</button><button class="outline" id="quick">Ride all 14 stops &nbsp; →</button><button class="outline" id="guide">Field guide</button><button class="outline" id="ervay">Explore Ervay</button><button class="outline" id="shopWindows">Neiman Marcus</button><button class="outline" id="akard">Explore Akard</button><button class="outline" id="enter">Commerce &amp; Record</button><button class="outline" id="visit">Visit Skillern’s</button></div>
-<footer><span class="micro">Building Sync 005 · Transport 01 &nbsp; / &nbsp; Private study</span><button class="micro under" id="about">About the reconstruction</button></footer>
+<footer><span class="micro">Building Sync 005 · Camera 01 &nbsp; / &nbsp; Private study</span><button class="micro under" id="about">About the reconstruction</button></footer>
 </section>
 <section id="hud" hidden>
  <div class="top"><div class="panel"><div class="badge" id="lineNo">16</div><div><b id="where"></b><small id="route"></small></div></div>
  <div class="tools">
  <button class="tool" id="bankBtn" title="Mercantile clock (C)" aria-label="Mercantile clock"><svg viewBox="0 0 24 24"><path d="M5 22V6h14v16M8 6V3h8v3M12 3V0M8 20h8"/><circle cx="12" cy="12" r="4"/><path d="M12 9v3l2 1"/></svg><kbd>C</kbd></button>
  <button class="tool" id="skyBtn" title="View Pegasus (G)" aria-label="View Pegasus"><svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M2 16l3-11h5v11m4 0V5h5l3 11M10 9h4M10 14h4"/></svg><kbd>G</kbd></button>
+ <button class="tool" id="cameraBtn" title="Player camera (K)" aria-label="Camera settings"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="12" cy="12.5" r="4"/><path d="M7 5l2-3h6l2 3"/></svg><span id="cameraMode">1P</span><kbd>K</kbd></button>
  <button class="tool" id="lookBtn" title="Toggle mouse look (L)" aria-label="Mouse look" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M6 10h12"/></svg><span id="lookState">Mouse look</span><kbd>L</kbd></button>
 <button class="tool" id="speaker" title="Sound (V)" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
 <button class="tool" aria-label="City lines and terminals (N)" id="networkBtn" title="City lines and terminals (N)">Lines <kbd>N</kbd></button><button class="tool" id="timeBtn" aria-label="Choose time" title="Change time (T)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="clock"></span></button>

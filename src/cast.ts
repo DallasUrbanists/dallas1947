@@ -110,7 +110,7 @@ function contact(){
  return b
 }
 function population(){
- const pool=new Map(),shade=contact(),pin=new Batch()
+ const pool=new Map(),shade=contact(),pin=new Batch(),avatar=actor(0,2)
  pin.set(0,0,PI)
  pin.sign(-.092,1.158,-.164,.124,.046,'RUTH','fff4dc','903222','bold 84px Arial')
  function renderPeople(t,cam,tr,persons,submit){
@@ -127,6 +127,11 @@ function population(){
    let a=pool.get(key)
    submit(a.pose(clip,time,d),metric||[x,y,z,yaw])
    if(shadow&&y>.1&&d<26)submit(shade,[x,.159,z,yaw])
+  }
+  if(avatarVisible&&mode==='foot'&&!viewing){
+   const ground=curb(player)<7.7?.013:.155
+   submit(avatar.pose(walking?'walk':'idle',walking?walkCycle/8:t),[player.x,ground,player.z,avatarYaw])
+   if(ground>.1)submit(shade,[player.x,.159,player.z,avatarYaw])
   }
   for(const p of persons){
    // Keep the narrow strip between the display camera and glass clear.
