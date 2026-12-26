@@ -178,10 +178,10 @@ function shop(g:Batch,x,w,h,k,detailed=true,custom=""){
  }
 }
 
-function town(){
+function town(furniture){
  let g=new Batch()
  buildStore(g)
- g.set();localWires(g);g.set();if(MILESTONE>=4)regionalFixtures(g);g.set();curbFurniture(g)
+ g.set();localWires(g,furniture);g.set();if(MILESTONE>=4)regionalFixtures(g);g.set();curbFurniture(furniture)
  g.set()
  g.tile(490,-30,1980,1300,-.002,'7a7974')
  for(const b of cells){
@@ -211,6 +211,9 @@ function town(){
   g.block(x,h/2,z,65,h,64,'af9785');g.block(x,h+1,z,44,5,47,'c6a67e')
   for(let u of [-1,1])g.block(x+u*16,h*.54,z,22,h*1.14,61,'b08065')
  }
+ // Street furniture is a separate eligible occlusion batch. Ground, rails,
+ // storefronts and distant building silhouettes stay in the opaque base.
+ const base=g;g=furniture
  for(let p of lampSites){
    const {axis,d,s}=p
    g.set(p.x,p.z,axis?PI/2:0)
@@ -232,7 +235,7 @@ function town(){
      g.cable([p.x,5.79,p.z],end,.028,ink)
    }
  }
- drawReferenceRails(g)
+ drawReferenceRails(base)
  for(let i=0;i<platforms.length;i++){
    let p=platforms[i]
    g.set(p.x,p.z,p.vertical?PI/2:PI)
@@ -263,7 +266,7 @@ function town(){
     g.block(0,.817+j*.14,-.251,2.17,.117,.069,'954925')
   }
  }
- return g
+ return base
 }
 function sedan(i){
  let b=new Batch(),paint=['204847','83382a','364254','bf8e58','353637'][i]

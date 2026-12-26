@@ -8,14 +8,17 @@ const register=(obj,k,v)=>(obj[k]??=[]).push(v)
 const listeners=new Proxy({},{get:(obj,k)=>e=>handlers[k]?.forEach(f=>f(e))})
 let frame,calls=0,live=0,peak=0,released=0,uploads=0,bytes=0,peakBytes=0,bound
 const buffers=new Map()
+let revealUniform=0,revealDraws=0,opaqueDraws=0,shaderSources=[]
 const gl=new Proxy({
  createBuffer(){const b={};buffers.set(b,0);live++;peak=Math.max(peak,live);return b},
  bindBuffer(_,b){bound=b},
  bufferData(_,data){assert(buffers.has(bound));bytes+=data.byteLength;buffers.set(bound,data.byteLength);uploads++;peakBytes=Math.max(peakBytes,bytes)},
  deleteBuffer(b){assert(buffers.has(b));live--;bytes-=buffers.get(b);buffers.delete(b);released++},
  getShaderParameter:()=>true,getProgramParameter:()=>true,
- uniform4fv:(u,v)=>assert(v.length===4&&v.every(Number.isFinite)),
- drawArrays:(mode,start,n)=>{assert(n>0);calls++}
+ getUniformLocation:(_,name)=>name,
+ shaderSource:(_,source)=>shaderSources.push(source),
+ uniform4fv:(u,v)=>{assert(v.length===4&&v.every(Number.isFinite));if(u==='reveal')revealUniform=v[3]},
+ drawArrays:(mode,start,n)=>{assert(n>0);calls++;if(revealUniform)revealDraws++;else opaqueDraws++}
 },{get:(obj,p)=>p in obj?obj[p]:noop})
 const el=()=>({style:{},setAttribute(k,v){this[k]=v},append:child=>{ids[child.id]=child},focus:noop,getContext:s=>s==='2d'?{fillRect:noop,fillText:noop}:gl})
 const ids=Object.fromEntries([...html.matchAll(/ id="(.*?)"/g)].map(r=>[r[1],el()]))
@@ -194,3 +197,33 @@ assert.equal(run('thirdAvailable()'),false);assert.equal(run('avatarVisible'),fa
 press('k');ids.cameraReset.onclick();assert.equal(run('cameraSettings.fov'),64);assert.equal(run('cameraSettings.distance'),3.5);assert.equal(run('cameraSettings.mode'),'first')
 ids.cameraDone.onclick()
 console.log('Camera mode, FOV, boom zoom, avatar draw, camera collision, transport fallback and persistence passed.')
+
+// Regression: find an actual modeled street lamp that used to stop the third-person boom.
+// Use the same physical-metres projection as player movement and camera placement.
+ids.enter.onclick();frame(t+=25)
+run(`cameraSettings.mode='third';cameraSettings.distance=3.5;
+ const occlusionCase=lampSites.map(l=>{const m=metres(l),a={x:m.x-.34,z:m.z+1.75,y:1.8},offset={x:.68,z:-3.5,y:.33};return {l,m,a,offset}}).find(c=>!openPoint(c.l)&&cameraSolidPoint(c.l)&&openPoint(fromMetres(c.a))&&boomLimit(c.a,c.offset,openPoint)<.8&&boomLimit(c.a,c.offset)>.99)
+`)
+assert(run('!!occlusionCase'),'Expected a real lamp whose pedestrian collision used to retract the boom')
+assert.equal(run('openPoint(occlusionCase.l)'),false,'Pedestrian collision is retained')
+assert.equal(run('cameraSolidPoint(occlusionCase.l)'),true,'Camera ignores the soft lamp collider')
+assert.equal(run('cameraSolidPoint({x:18,z:18})'),false,'Store building remains an architectural barrier')
+assert.equal(run('cameraSolidPoint({x:extent.east+1,z:0})'),false,'World extent remains an architectural barrier')
+run('player={...fromMetres(occlusionCase.a),yaw:0,pitch:.13};mode="foot";viewing=false;crossing=null;resetCameraRig()')
+for(let i=0;i<12;i++)run('camera(.16)')
+assert(run('avatarVisible'),'Third-person avatar stays visible through the post')
+assert(run('boomFraction')>.99,'Configured camera distance survives real post obstruction')
+assert.equal(run('cameraReveal()[3]'),1)
+assert(run('cameraReveal()[2]')>.99)
+const revealBefore=revealDraws,opaqueBefore=opaqueDraws
+frame(t+=100)
+assert(revealDraws>revealBefore,'Foreground-capable draw batches received the reveal')
+assert(opaqueDraws>opaqueBefore,'Opaque buildings, ground, and player still drawn')
+const frag=shaderSources.find(s=>s.includes('coverageThreshold'))
+assert(frag&&frag.includes('u<1.')&&frag.includes('location.y>.17')&&frag.includes('discard'),'Reveal shader preserves depth and does not expose geometry behind the player')
+run('cameraSettings.mode="first";resetCameraRig();camera(.2)')
+assert.equal(run('cameraReveal()[3]'),0,'Reveal is disabled in first person')
+const noRevealBefore=revealDraws
+frame(t+=100)
+assert.equal(revealDraws,noRevealBefore,'No translucent foreground draws in first person')
+console.log('Real street-lamp regression: camera retains boom and avatar; pedestrian remains blocked, architecture remains opaque; foreground reveal uniform wired.')

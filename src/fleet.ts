@@ -64,7 +64,7 @@ function drawReferenceRails(g){
  for(let j=1;j<p.length;j++)drawFixed(g,p[j-1],p[j],true)
 }
 // Tangents are split where track ownership changes. Curves share the same samples as motion.
-function localWires(g){
+function localWires(g,props=g){
  const drawn=new Set(),runs=new Map()
  g.set()
  function draw(a,b,tram){
@@ -128,19 +128,19 @@ function localWires(g){
  }
  for(const {q,lines,kind} of stations){
   const rail=kind==='tram',shade=rail?'802f21':kind==='trolley'?'1c5947':'2d4f60'
-  g.set(q.sideX,q.sideZ,q.yaw)
+  props.set(q.sideX,q.sideZ,q.yaw)
   let z=-2.8
   for(const offset of [-2.8,-1.9,-3.8,2.7,-5.1]){
-   const p=world(g.origin,-.72,offset)
+   const p=world(props.origin,-.72,offset)
    if(lampSites.every(l=>Math.hypot(p.x-l.x,p.z-l.z)>.75)&&platforms.every(l=>Math.hypot(p.x-l.x,p.z-l.z)>2.6)){z=offset;break}
   }
-  g.pole(-.72,.15,z,.045,2.67,ink,6)
-  g.block(-.72,2.61,z,.79,.63,.092,cream)
-  const p=world(g.origin,-.72,z)
+  props.pole(-.72,.15,z,.045,2.67,ink,6)
+  props.block(-.72,2.61,z,.79,.63,.092,cream)
+  const p=world(props.origin,-.72,z)
   for(const face of [0,PI]){
-   g.set(p.x,p.z,q.yaw+face)
-   g.sign(0,2.75,-.048,.736,.26,rail?'CAR STOP':'BUS STOP',cream,shade,'bold 76px Arial')
-   g.sign(0,2.465,-.048,.72,.24,lines.join('  '),shade,cream,'bold 76px Arial')
+   props.set(p.x,p.z,q.yaw+face)
+   props.sign(0,2.75,-.048,.736,.26,rail?'CAR STOP':'BUS STOP',cream,shade,'bold 76px Arial')
+   props.sign(0,2.465,-.048,.72,.24,lines.join('  '),shade,cream,'bold 76px Arial')
   }
  }
  // D153 and D154 describe two rows of safety-zone discs near Elm and St. Paul.

@@ -182,7 +182,7 @@ button.chip:hover,button.picked{color:#fff1d5;background:#17433c;border-color:#1
 <p>Streetcars, trolley coaches &amp; buses</p>
 <div id="load">Preparing the street…</div>
 <div class="actions" id="actions" hidden><button class="primary" id="tour">Explore city lines →</button><button class="outline" id="dates">Choose day &amp; time</button><button class="outline" id="stpaul">Explore St. Paul</button><button class="outline" id="quick">Ride all 14 stops &nbsp; →</button><button class="outline" id="guide">Field guide</button><button class="outline" id="ervay">Explore Ervay</button><button class="outline" id="shopWindows">Neiman Marcus</button><button class="outline" id="akard">Explore Akard</button><button class="outline" id="enter">Commerce &amp; Record</button><button class="outline" id="visit">Visit Skillern’s</button></div>
-<footer><span class="micro">Building Sync 005 · Camera 01 &nbsp; / &nbsp; Private study</span><button class="micro under" id="about">About the reconstruction</button></footer>
+<footer><span class="micro">Building Sync 005 · Camera 02 &nbsp; / &nbsp; Private study</span><button class="micro under" id="about">About the reconstruction</button></footer>
 </section>
 <section id="hud" hidden>
  <div class="top"><div class="panel"><div class="badge" id="lineNo">16</div><div><b id="where"></b><small id="route"></small></div></div>
@@ -3524,10 +3524,10 @@ function shop(g      ,x,w,h,k,detailed=true,custom=""){
  }
 }
 
-function town(){
+function town(furniture){
  let g=new Batch()
  buildStore(g)
- g.set();localWires(g);g.set();if(MILESTONE>=4)regionalFixtures(g);g.set();curbFurniture(g)
+ g.set();localWires(g,furniture);g.set();if(MILESTONE>=4)regionalFixtures(g);g.set();curbFurniture(furniture)
  g.set()
  g.tile(490,-30,1980,1300,-.002,'7a7974')
  for(const b of cells){
@@ -3557,6 +3557,9 @@ function town(){
   g.block(x,h/2,z,65,h,64,'af9785');g.block(x,h+1,z,44,5,47,'c6a67e')
   for(let u of [-1,1])g.block(x+u*16,h*.54,z,22,h*1.14,61,'b08065')
  }
+ // Street furniture is a separate eligible occlusion batch. Ground, rails,
+ // storefronts and distant building silhouettes stay in the opaque base.
+ const base=g;g=furniture
  for(let p of lampSites){
    const {axis,d,s}=p
    g.set(p.x,p.z,axis?PI/2:0)
@@ -3578,7 +3581,7 @@ function town(){
      g.cable([p.x,5.79,p.z],end,.028,ink)
    }
  }
- drawReferenceRails(g)
+ drawReferenceRails(base)
  for(let i=0;i<platforms.length;i++){
    let p=platforms[i]
    g.set(p.x,p.z,p.vertical?PI/2:PI)
@@ -3609,7 +3612,7 @@ function town(){
     g.block(0,.817+j*.14,-.251,2.17,.117,.069,'954925')
   }
  }
- return g
+ return base
 }
 function sedan(i){
  let b=new Batch(),paint=['204847','83382a','364254','bf8e58','353637'][i]
@@ -4054,7 +4057,7 @@ function drawReferenceRails(g){
  for(let j=1;j<p.length;j++)drawFixed(g,p[j-1],p[j],true)
 }
 // Tangents are split where track ownership changes. Curves share the same samples as motion.
-function localWires(g){
+function localWires(g,props=g){
  const drawn=new Set(),runs=new Map()
  g.set()
  function draw(a,b,tram){
@@ -4118,19 +4121,19 @@ function localWires(g){
  }
  for(const {q,lines,kind} of stations){
   const rail=kind==='tram',shade=rail?'802f21':kind==='trolley'?'1c5947':'2d4f60'
-  g.set(q.sideX,q.sideZ,q.yaw)
+  props.set(q.sideX,q.sideZ,q.yaw)
   let z=-2.8
   for(const offset of [-2.8,-1.9,-3.8,2.7,-5.1]){
-   const p=world(g.origin,-.72,offset)
+   const p=world(props.origin,-.72,offset)
    if(lampSites.every(l=>Math.hypot(p.x-l.x,p.z-l.z)>.75)&&platforms.every(l=>Math.hypot(p.x-l.x,p.z-l.z)>2.6)){z=offset;break}
   }
-  g.pole(-.72,.15,z,.045,2.67,ink,6)
-  g.block(-.72,2.61,z,.79,.63,.092,cream)
-  const p=world(g.origin,-.72,z)
+  props.pole(-.72,.15,z,.045,2.67,ink,6)
+  props.block(-.72,2.61,z,.79,.63,.092,cream)
+  const p=world(props.origin,-.72,z)
   for(const face of [0,PI]){
-   g.set(p.x,p.z,q.yaw+face)
-   g.sign(0,2.75,-.048,.736,.26,rail?'CAR STOP':'BUS STOP',cream,shade,'bold 76px Arial')
-   g.sign(0,2.465,-.048,.72,.24,lines.join('  '),shade,cream,'bold 76px Arial')
+   props.set(p.x,p.z,q.yaw+face)
+   props.sign(0,2.75,-.048,.736,.26,rail?'CAR STOP':'BUS STOP',cream,shade,'bold 76px Arial')
+   props.sign(0,2.465,-.048,.72,.24,lines.join('  '),shade,cream,'bold 76px Arial')
   }
  }
  // D153 and D154 describe two rows of safety-zone discs near Elm and St. Paul.
@@ -5654,7 +5657,7 @@ function population(){
    slots.set(style,slot+1);key=style+32*slot
    if(!pool.has(key))pool.set(key,actor(id,v))
    let a=pool.get(key)
-   submit(a.pose(clip,time,d),metric||[x,y,z,yaw])
+   submit(a.pose(clip,time,d),metric||[x,y,z,yaw],shadow)
    if(shadow&&y>.1&&d<26)submit(shade,[x,.159,z,yaw])
   }
   if(avatarVisible&&mode==='foot'&&!viewing){
@@ -8224,8 +8227,36 @@ varying vec3 location;
 varying vec3 delta;
 uniform sampler2D page;
 uniform vec4 sun;
+uniform vec4 reveal;
 float hash2(vec2 x){return fract(sin(dot(x,vec2(17.213,71.619)))*4401.395);}
+// Screen-door alpha coverage is order-independent, so objects between the
+// camera and the avatar remain visible without writing depth over every pixel.
+// All layers share the same stable 4x4 Bayer threshold. About 75% of pixels
+// remain open at the centre of the reveal; no fading beyond the player.
+float coverageThreshold(vec2 pix){
+ vec2 p=mod(floor(pix),4.);
+ vec2 lo=mod(p,2.),hi=floor(p/2.);
+ float a=2.*lo.x+3.*lo.y-4.*lo.x*lo.y;
+ float b=2.*hi.x+3.*hi.y-4.*hi.x*hi.y;
+ return (4.*a+b+.5)/16.;
+}
 void main(){
+ if(reveal.w>.5 && location.y>.17){
+  vec2 eyeXZ=(location-delta).xz;
+  vec2 line=reveal.xy-eyeXZ;
+  float l2=dot(line,line);
+  if(l2>.01){
+   vec2 relative=location.xz-eyeXZ;
+   float u=dot(relative,line)/l2;
+   if(u>=-.04 && u<1.){
+    float separation=length(relative-clamp(u,0.,1.)*line);
+    float width=mix(.46,.90,clamp(u,0.,1.));
+    float fade=(1.-smoothstep(width-.23,width,separation))*reveal.z;
+    // Never discard the whole prop. Use smooth edge coverage and stable depth.
+    if(coverageThreshold(gl_FragCoord.xy)<.80*fade)discard;
+   }
+  }
+ }
  vec3 ray=normalize(delta);
  float d=length(delta);
  float day=sun.x;
@@ -8352,11 +8383,12 @@ function direct(){
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas)
  gl.generateMipmap(gl.TEXTURE_2D)
  const uniform=name=>gl.getUniformLocation(program,name)
- let eu=uniform('eye'),lu=uniform('lens'),su=uniform('sun'),pu=uniform('place')
+ let eu=uniform('eye'),lu=uniform('lens'),su=uniform('sun'),pu=uniform('place'),ru=uniform('reveal')
+ let reveal=[0,0,0,0],noReveal=[0,0,0,0]
  return {
   resize(w,h){cvs.width=w;cvs.height=h;gl.viewport(0,0,w,h)},
-  start(e,l,s){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4fv(eu,e);gl.uniform4fv(lu,l);gl.uniform4fv(su,s)},
-  create(b){
+  start(e,l,s,o){reveal=o;gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4fv(eu,e);gl.uniform4fv(lu,l);gl.uniform4fv(su,s)},
+  create(b,fadeable=false){
    let binds=[],buffers=[]
    for(let [attr,arr,k] of [['position',b.p,3],['tint',b.c,3],['uv',b.uv,2]]       ){
     let buf=gl.createBuffer(),a=gl.getAttribLocation(program,attr)
@@ -8365,7 +8397,7 @@ function direct(){
     binds.push(()=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf);if(b.dirty&&attr==='position'){gl.bufferSubData(gl.ARRAY_BUFFER,0,b.p);b.dirty=false}gl.vertexAttribPointer(a,k,gl.FLOAT,false,0,0)})
    }
    const n=b.p.length/3
-   const submit=p=>{gl.uniform4fv(pu,p);for(let f of binds)f();gl.drawArrays(gl.TRIANGLES,0,n)}
+   const submit=(p,eligible=fadeable)=>{gl.uniform4fv(pu,p);gl.uniform4fv(ru,eligible?reveal:noReveal);for(let f of binds)f();gl.drawArrays(gl.TRIANGLES,0,n)}
    submit.dispose=()=>{for(const b of buffers)gl.deleteBuffer(b)}
    return submit
   },end(){}
@@ -8375,20 +8407,21 @@ function babylon(B){
  const engine=new B.Engine(cvs,true,{preserveDrawingBuffer:true,stencil:false})
  const scene=new B.Scene(engine)
  scene.activeCamera=new B.FreeCamera('Rider',new B.Vector3(0,1,0),scene)
- const opts={attributes:['position','tint','uv'],uniforms:['eye','lens','sun','place'],samplers:['page']}
+ const opts={attributes:['position','tint','uv'],uniforms:['eye','lens','sun','place','reveal'],samplers:['page']}
  let tex=new B.DynamicTexture('Storefront signs',atlas,scene,true,B.Texture.TRILINEAR_SAMPLINGMODE)
  tex.update(false)
- let eye,lens,sun
+ let eye,lens,sun,reveal
+ const noReveal=[0,0,0,0]
  const list=[]
  return {
   resize(w,h){engine.setSize(w,h)},
-  start(e,l,s){eye=e;lens=l;sun=s;for(let record of list)record.n=0},
-  create(b){
+  start(e,l,s,o){eye=e;lens=l;sun=s;reveal=o;for(let record of list)record.n=0},
+  create(b,fadeable=false){
    let record={n:0,pool:[]};list.push(record)
    let base=new B.Mesh('District',scene);base.setEnabled(false)
    base.setVerticesData('position',b.p,!!b.dynamic,3);base.setVerticesData('tint',b.c,false,3);base.setVerticesData('uv',b.uv,false,2)
    base.setIndices(Array.from({length:b.p.length/3},(_,i)=>i))
-   const submit=p=>{
+   const submit=(p,eligible=fadeable)=>{
     let i=record.n++
     if(b.dirty){base.updateVerticesData('position',b.p,false,false);b.dirty=false}
     if(!record.pool[i]){
@@ -8399,7 +8432,7 @@ function babylon(B){
      record.pool.push(mesh)
     }
     let m=record.pool[i];m.setEnabled(true)
-    for(let [k,v] of [['eye',eye],['sun',sun],['lens',lens],['place',p]]       )m.material.setVector4(k,B.Vector4.FromArray(v))
+    for(let [k,v] of [['eye',eye],['sun',sun],['lens',lens],['place',p],['reveal',eligible?reveal:noReveal]]       )m.material.setVector4(k,B.Vector4.FromArray(v))
    }
    submit.dispose=()=>{
      list.splice(list.indexOf(record),1)
@@ -8468,8 +8501,10 @@ function graphics(useBabylon){
  sky.c.fill(4)
  const hands=[clockHand(true),clockHand(false)]
  setHands(hands,0)
- const models=[sky,town(),buildTram(),doorPanel(),...[0,1,2,3,4].map(sedan),sodaGlass(),akard(),pegasus(),terminal(),railcar(true),railcar(false),coachDoor(),eastEnd(),...hands]
+ const furniture=new Batch()
+ const models=[sky,town(furniture),buildTram(),doorPanel(),...[0,1,2,3,4].map(sedan),sodaGlass(),akard(),pegasus(),terminal(),railcar(true),railcar(false),coachDoor(),eastEnd(),...hands]
  for(let k of [1,10,12,16])projectBatch(models[k])
+ projectBatch(furniture)
  const body=new Map()
  for(const r of localRoutes)for(let open of [true,false]){
    const b=new Batch();drawLocalVehicle(b,{route:r.index,open})
@@ -8481,24 +8516,26 @@ function graphics(useBabylon){
  }
  for(let key of [5,6,7])body.set('auto'+key,roadModel(key))
  const drawCast=population(),castBatches=new Map()
- function submit(b,place){
+ function submit(b,place,fadeable=false){
+   // Actor buffers can be reused for different roles; reveal is per submission.
    if(!castBatches.has(b))castBatches.set(b,r.create(b))
    let q=place[4]===1?place.slice(0,4):placement(place)
    if(place[1]===1.355){
     let pt=inCarM({x:place[0],z:place[2],yaw:place[3]},train)
     q=[pt.x,place[1],pt.z,pt.yaw]
    }
-   castBatches.get(b)(q)
+   castBatches.get(b)(q,fadeable)
  }
  // Reserve every close-up sign before uploading the fixed texture.
  for(let k=0;k<16;k++)if(k%3===2)shop(new Batch(),0,12.77,8,k,true,'TAILOR')
  const coarse=blocks.map(b=>districtBlock(b,false))
  const r=useBabylon?babylon((window       ).BABYLON):direct()
- const draws=models.map(b=>r.create(b))
+ const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
+ const drawFurniture=r.create(furniture,true)
  const vehicles=new Map()
  function moving(k,v){
    const q=poseM(v)
-   if(!vehicles.has(k))vehicles.set(k,r.create(body.get(k)))
+   if(!vehicles.has(k))vehicles.set(k,r.create(body.get(k),true))
    vehicles.get(k)([q.x,0,q.z,q.yaw])
  }
  const wires=new Map(),signals=new Map()
@@ -8511,8 +8548,8 @@ function graphics(useBabylon){
  return (t,cam,train,persons,cars)=>{
    let bright=phase(t),warm=1-clamp(1.25-Math.abs(12-t/3600)*.206,0,1)
    let eye=projectedCamera(cam,train),tr=poseM(train)
-   r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,0],[bright,warm,0,0])
-   draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0]);neighborhoods(cam);draws[2]([tr.x,0,tr.z,tr.yaw])
+   r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,0],[bright,warm,0,0],cameraReveal())
+   draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0]);drawFurniture([0,0,0,0]);neighborhoods(cam);draws[2]([tr.x,0,tr.z,tr.yaw])
    for(let s of [-1,1])for(let e of [-1,1])for(let j of [-1,1]){
      let p=world(tr,s*1.204,5.697*e+j*(.286+(s===1?train.door:0)*.538))
      draws[3]([p.x,0,p.z,tr.yaw])
@@ -8543,7 +8580,7 @@ function graphics(useBabylon){
     const aspect=motorAspect(t,true)*3+motorAspect(t,false)
     if(!signals.has(aspect)){
       const heads=new Batch();drawSignalPhase(heads,t,null)
-      signals.set(aspect,r.create(projectBatch(heads)))
+      signals.set(aspect,r.create(projectBatch(heads),true))
     }
     signals.get(aspect)([0,0,0,0])
    }
@@ -8552,7 +8589,7 @@ function graphics(useBabylon){
    if(id){
      if(!wires.has(id)){
       const b={...g,p:new Float32Array(g.p),dynamic:true,dirty:false}
-      wires.set(id,[b,r.create(b)])
+      wires.set(id,[b,r.create(b,true)])
      }
      const [b,f]=wires.get(id);b.p.set(g.p);b.dirty=true;f([0,0,0,0])
    }
@@ -8700,7 +8737,7 @@ function pourSoda(){
 }
 function soundFrame(cam){if(acoustics&&!muted)acoustics.step(cam)}
 
-/** Player Camera 01. All boom distances are in the surveyed physical metre frame. */
+/** Player Camera 02. All boom distances are in the surveyed physical metre frame. */
 const CAMERA_KEY='dallas1947.playerCamera.v1'
 const CAMERA_DEFAULT={mode:'first',fov:64,distance:3.5}
 function readCameraSettings(){
@@ -8728,9 +8765,17 @@ function resetCameraRig(){
  displayDistance=cameraSettings.distance;avatarVisible=false;avatarYaw=player.yaw;cameraContext='';lastAnchor=null
 }
 function angleToward(a,b,t){return a+(mod(b-a+PI,2*PI)-PI)*t}
-// Conservative swept camera sphere: use the same solids as the playable walking layer.
-// A blocked point retracts the boom immediately; clear space extends it gradually.
-function boomLimit(anchor,offset,safe=openPoint){
+// Only architectural solids constrain the camera boom. Street furniture, traffic
+// and pedestrians retain their normal walking collision, but are soft camera occluders.
+function cameraSolidPoint(p){
+ if(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)return false
+ // Skillern's is a special indoor scene. Do not push an outdoor camera inside it.
+ if(p.x>=12&&p.x<=24.8&&p.z>=12&&p.z<=24.8)return false
+ if(p.z>11.31&&p.z<12&&Math.abs(p.x-18.4)<1.8&&Math.abs(p.x-18.4)>.79)return false
+ return curb(p)<=11.51||surveyWalk(p)
+}
+// Conservative swept camera sphere against architecture; avoid falling through ground.
+function boomLimit(anchor,offset,safe=cameraSolidPoint){
  const length=Math.hypot(offset.x,offset.y,offset.z)
  if(length<.001)return 0
  const n=Math.max(1,Math.ceil(length/.22)),radius=.20
@@ -8786,6 +8831,15 @@ function playerCamera(base,dt=0){
  const camPitch=mix(base.pitch,pitch,cameraBlend*f)
  return {...base,...place,y:anchor.y+offset.y*f,pitch:camPitch,zoom:displayZoom}
 }
+// Per-frame foreground reveal in surveyed metres. The shader checks eligible
+// fragments strictly between the active eye and the avatar; the avatar and
+// architectural meshes never receive the reveal. Coverage, rather than sorted
+// alpha blending, leaves the player visible through layered foreground meshes.
+function cameraReveal(){
+ if(!avatarVisible||!thirdAvailable()||cameraBlend<=0)return [0,0,0,0]
+ const p=metres(player)
+ return [p.x,p.z,cameraBlend,1]
+}
 function paintCameraPanel(){
  const first=$('cameraFirst'),third=$('cameraThird')
  if(!first||!third)return
@@ -8799,7 +8853,7 @@ function paintCameraPanel(){
  $('cameraStatus').textContent=isThird&&!thirdAvailable()?'Third person will resume when you return to the open street.':'Changes apply immediately and are remembered on this device.'
 }
 function cameraPage(){
- $('contents').innerHTML='<div class="micro">Dallas 1947 / Camera</div><h2>Player camera</h2><div class="cameraChoices" role="group" aria-label="Camera perspective"><button id="cameraFirst" aria-pressed="false">First person</button><button id="cameraThird" aria-pressed="false">Third person</button></div><div id="cameraFovRow" class="cameraSetting"><label for="cameraFov">Vertical field of view <output id="cameraFovValue"></output></label><input id="cameraFov" type="range" min="45" max="110" step="1"><div class="cameraEnds"><span>Narrow</span><span>Wide</span></div></div><div id="cameraDistanceRow" class="cameraSetting"><label for="cameraDistance">Camera distance <output id="cameraDistanceValue"></output></label><input id="cameraDistance" type="range" min="1.5" max="8" step=".1"><div class="cameraEnds"><span>Close</span><span>Far</span></div><p class="fine">Scroll or pinch in the street to adjust distance.</p></div><p id="cameraStatus" role="status" class="fine"></p><button id="cameraReset" class="under">Reset camera settings</button><button class="primary" id="cameraDone">Return to Dallas</button>'
+ $('contents').innerHTML='<div class="micro">Dallas 1947 / Camera</div><h2>Player camera</h2><div class="cameraChoices" role="group" aria-label="Camera perspective"><button id="cameraFirst" aria-pressed="false">First person</button><button id="cameraThird" aria-pressed="false">Third person</button></div><div id="cameraFovRow" class="cameraSetting"><label for="cameraFov">Vertical field of view <output id="cameraFovValue"></output></label><input id="cameraFov" type="range" min="45" max="110" step="1"><div class="cameraEnds"><span>Narrow</span><span>Wide</span></div></div><div id="cameraDistanceRow" class="cameraSetting"><label for="cameraDistance">Camera distance <output id="cameraDistanceValue"></output></label><input id="cameraDistance" type="range" min="1.5" max="8" step=".1"><div class="cameraEnds"><span>Close</span><span>Far</span></div><p class="fine">Scroll or pinch in the street to adjust distance. Foreground objects fade when they obstruct the player.</p></div><p id="cameraStatus" role="status" class="fine"></p><button id="cameraReset" class="under">Reset camera settings</button><button class="primary" id="cameraDone">Return to Dallas</button>'
  $('cameraFirst').onclick=()=>setCameraMode('first');$('cameraThird').onclick=()=>setCameraMode('third')
  $('cameraFov').oninput=()=>{cameraSettings.fov=clamp(Number($('cameraFov').value),45,110);storeCameraSettings();paintCameraPanel()}
  $('cameraDistance').oninput=()=>changeCameraDistance(Number($('cameraDistance').value))

@@ -1,4 +1,4 @@
-/** Player Camera 01. All boom distances are in the surveyed physical metre frame. */
+/** Player Camera 02. All boom distances are in the surveyed physical metre frame. */
 const CAMERA_KEY='dallas1947.playerCamera.v1'
 const CAMERA_DEFAULT={mode:'first',fov:64,distance:3.5}
 function readCameraSettings(){
@@ -26,9 +26,17 @@ function resetCameraRig(){
  displayDistance=cameraSettings.distance;avatarVisible=false;avatarYaw=player.yaw;cameraContext='';lastAnchor=null
 }
 function angleToward(a,b,t){return a+(mod(b-a+PI,2*PI)-PI)*t}
-// Conservative swept camera sphere: use the same solids as the playable walking layer.
-// A blocked point retracts the boom immediately; clear space extends it gradually.
-function boomLimit(anchor,offset,safe=openPoint){
+// Only architectural solids constrain the camera boom. Street furniture, traffic
+// and pedestrians retain their normal walking collision, but are soft camera occluders.
+function cameraSolidPoint(p){
+ if(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)return false
+ // Skillern's is a special indoor scene. Do not push an outdoor camera inside it.
+ if(p.x>=12&&p.x<=24.8&&p.z>=12&&p.z<=24.8)return false
+ if(p.z>11.31&&p.z<12&&Math.abs(p.x-18.4)<1.8&&Math.abs(p.x-18.4)>.79)return false
+ return curb(p)<=11.51||surveyWalk(p)
+}
+// Conservative swept camera sphere against architecture; avoid falling through ground.
+function boomLimit(anchor,offset,safe=cameraSolidPoint){
  const length=Math.hypot(offset.x,offset.y,offset.z)
  if(length<.001)return 0
  const n=Math.max(1,Math.ceil(length/.22)),radius=.20
@@ -84,6 +92,15 @@ function playerCamera(base,dt=0){
  const camPitch=mix(base.pitch,pitch,cameraBlend*f)
  return {...base,...place,y:anchor.y+offset.y*f,pitch:camPitch,zoom:displayZoom}
 }
+// Per-frame foreground reveal in surveyed metres. The shader checks eligible
+// fragments strictly between the active eye and the avatar; the avatar and
+// architectural meshes never receive the reveal. Coverage, rather than sorted
+// alpha blending, leaves the player visible through layered foreground meshes.
+function cameraReveal(){
+ if(!avatarVisible||!thirdAvailable()||cameraBlend<=0)return [0,0,0,0]
+ const p=metres(player)
+ return [p.x,p.z,cameraBlend,1]
+}
 function paintCameraPanel(){
  const first=$('cameraFirst'),third=$('cameraThird')
  if(!first||!third)return
@@ -97,7 +114,7 @@ function paintCameraPanel(){
  $('cameraStatus').textContent=isThird&&!thirdAvailable()?'Third person will resume when you return to the open street.':'Changes apply immediately and are remembered on this device.'
 }
 function cameraPage(){
- $('contents').innerHTML='<div class="micro">Dallas 1947 / Camera</div><h2>Player camera</h2><div class="cameraChoices" role="group" aria-label="Camera perspective"><button id="cameraFirst" aria-pressed="false">First person</button><button id="cameraThird" aria-pressed="false">Third person</button></div><div id="cameraFovRow" class="cameraSetting"><label for="cameraFov">Vertical field of view <output id="cameraFovValue"></output></label><input id="cameraFov" type="range" min="45" max="110" step="1"><div class="cameraEnds"><span>Narrow</span><span>Wide</span></div></div><div id="cameraDistanceRow" class="cameraSetting"><label for="cameraDistance">Camera distance <output id="cameraDistanceValue"></output></label><input id="cameraDistance" type="range" min="1.5" max="8" step=".1"><div class="cameraEnds"><span>Close</span><span>Far</span></div><p class="fine">Scroll or pinch in the street to adjust distance.</p></div><p id="cameraStatus" role="status" class="fine"></p><button id="cameraReset" class="under">Reset camera settings</button><button class="primary" id="cameraDone">Return to Dallas</button>'
+ $('contents').innerHTML='<div class="micro">Dallas 1947 / Camera</div><h2>Player camera</h2><div class="cameraChoices" role="group" aria-label="Camera perspective"><button id="cameraFirst" aria-pressed="false">First person</button><button id="cameraThird" aria-pressed="false">Third person</button></div><div id="cameraFovRow" class="cameraSetting"><label for="cameraFov">Vertical field of view <output id="cameraFovValue"></output></label><input id="cameraFov" type="range" min="45" max="110" step="1"><div class="cameraEnds"><span>Narrow</span><span>Wide</span></div></div><div id="cameraDistanceRow" class="cameraSetting"><label for="cameraDistance">Camera distance <output id="cameraDistanceValue"></output></label><input id="cameraDistance" type="range" min="1.5" max="8" step=".1"><div class="cameraEnds"><span>Close</span><span>Far</span></div><p class="fine">Scroll or pinch in the street to adjust distance. Foreground objects fade when they obstruct the player.</p></div><p id="cameraStatus" role="status" class="fine"></p><button id="cameraReset" class="under">Reset camera settings</button><button class="primary" id="cameraDone">Return to Dallas</button>'
  $('cameraFirst').onclick=()=>setCameraMode('first');$('cameraThird').onclick=()=>setCameraMode('third')
  $('cameraFov').oninput=()=>{cameraSettings.fov=clamp(Number($('cameraFov').value),45,110);storeCameraSettings();paintCameraPanel()}
  $('cameraDistance').oninput=()=>changeCameraDistance(Number($('cameraDistance').value))

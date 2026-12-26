@@ -20,14 +20,14 @@ Run `npm test` for a standalone runtime smoke test using a minimal DOM and recor
 
 The public build uses `model/guide-index.json`, the generated aggregate guide counts. When a new verified building survey is integrated privately, regenerate that summary from the survey reconciliation before updating the game; private inputs are not published.
 
-## Player Camera 01 — feature branch prototype
+## Player Camera 02 — feature branch prototype
 
 Open the standalone build locally (no server or network needed), choose a place to explore, then open **Camera** in the HUD or press **K**. Use **Q** to switch perspective while walking.
 
 - **First person:** 45–110° vertical FOV, default 64° (approximately the original outdoor lens).
 - **Third person:** right-shoulder orbit with a fixed 64° vertical lens; camera distance 1.5–8 m (3.5 m default). Scroll the mouse wheel or pinch with two fingers on the scene to zoom.
 - Camera-relative movement remains WASD / the existing touch arrows. The period-suited avatar uses the existing animated cast and faces walking direction.
-- The camera boom samples the existing collision/transport walkability layer in physical metres. It retracts immediately at obstacles and extends smoothly; when very close, the avatar is hidden to avoid clipping. It is a conservative planar collision approximation, not a full 3D mesh sweep.
+- The camera boom samples architectural collision in physical metres, not walking obstacles. Foreground lamps, stop signs, benches, signals, hydrants, traffic and street pedestrians fade using stable screen-door transparency inside a narrow camera-to-avatar corridor. Solid buildings, ground, the avatar and objects beyond the player remain opaque. Architecture and ground can still retract the camera; narrow spaces may hide the avatar. Walking collision is unchanged. This is a conservative planar collision and fragment-coverage approximation, not a full 3D object-level raycast.
 - Transit boarding and vehicle interiors, seated modes, Skillern's interior, Union Terminal and authored landmark exhibits temporarily retain first-person or exhibit views. The selected walking camera resumes outside. No transit, geometry or research data has been changed.
 - Preferences persist in local storage where allowed; reset from the camera panel. The camera settings sheet pauses time and supports a live preview.
 
