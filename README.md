@@ -1,2 +1,17 @@
-# dallas1947
-An interactive reconstruction of downtown Dallas in 1947.
+# Dallas 1947
+
+An interactive historical reconstruction of downtown Dallas in 1947, produced by Dallas Urbanists.
+
+Play at [Dallas1947.com](https://dallas1947.com/). This repository contains the browser game and the source files required to rebuild the standalone static page. Research notes, archival comparison images, raw source scans, private validation artifacts, and internal source archives are maintained separately.
+
+## Build
+
+Requires Node.js 24 or later. No dependencies need to be installed for the build.
+
+```sh
+node build.mjs
+```
+
+The build produces the standalone `index.html` at the repository root (and `dist/index.html` as an offline copy). GitHub Pages serves the root on `main`.
+
+The initial migration uses Transportation 01, built on Building Sync 004 and survey v26, from December 26, 2026. Historical evidence and illustrative assumptions are distinguished in the game. Exact 1947 road/curb geometry, local service frequency and timing are not implied where the available evidence is incomplete.
