@@ -98,12 +98,24 @@ function visitSite(i){
  resume()
  notify(title+'  ·  '+(i===0?'Cross Main for the display windows':note))
 }
+// Match the rendered street fit once, with negative SVG y for north.
 function footprint(key){
- const rows=SECTIONS[key],p=rows.flatMap(r=>r.p)
- const x=Math.min(...p.map(v=>v[0])),w=Math.max(...p.map(v=>v[0]))-x,z=Math.max(...p.map(v=>v[1]))
- let s='<svg aria-hidden="true" viewBox="'+[x,-z,w,64].join(' ')+'">'
- for(const r of rows)if(r.n)s+='<polygon fill="'+(r.id.includes('-P')?'#216655':'#93a786')+'" stroke="#f9ebca" stroke-width="1.06" points="'+r.p.map(([x,z])=>x+','+-z).join(' ')+'"/>'
+ const rows=SECTIONS[key].filter(r=>r.n)
+ const paths=rows.map(r=>[r.p,...(r.holes||[])].map(ring=>ring.map(([x,z])=>{
+   const p=metres({x,z});return [+p.x.toFixed(3),-p.z.toFixed(3)]
+ })))
+ const pts=paths.flat(2),xs=pts.map(v=>v[0]),ys=pts.map(v=>v[1])
+ if(!pts.length)return ''
+ const x=Math.min(...xs)-1,y=Math.min(...ys)-1
+ let s='<svg aria-hidden="true" viewBox="'+[x,y,Math.max(...xs)-x+1,Math.max(...ys)-y+1].join(' ')+'">'
+ paths.forEach((rings,i)=>{
+  s+='<path fill-rule="evenodd" fill="'+(rows[i].id.includes('-P')?'#216655':'#93a786')+'" stroke="#f9ebca" stroke-width="0.7" d="'+rings.map(r=>'M'+r.join('L')+'Z').join('')+'"/>'
+ })
  return s+'</svg>'
+}
+function buildingNote(key){
+ const b=BLOCK_INDEX[key]
+ return [key,b.shown+' of '+b.total+' primary sections shown',b.uncertain&&b.uncertain+' with uncertain dates',b.excluded&&b.excluded+' excluded',b.held&&b.held+' held for review'].filter(Boolean).join(' · ')
 }
 function fieldGuide(page=0){
  const bounds=[0,12,20,28,38,46,64,72,visits.length],tabs=['Main & Elm','South of Commerce','Lamar to Field','East survey','New blocks','Commerce & Jackson','Wood & Young','Ferris & Marilla']
@@ -112,9 +124,9 @@ function fieldGuide(page=0){
  html+='</div><div class="folio">'
  for(let i=bounds[page];i<bounds[page+1];i++){
   const [key,name,note]=visits[i],scan=page>=2
-  html+='<button id="view'+i+'" class="'+(scan?'survey':'')+'"><span><b>'+name+'</b><small>'+note+'</small>'+(scan?'<small>'+key+' &nbsp; · &nbsp; '+new Set(SECTIONS[key].filter(r=>r.id.includes('-P')).map(r=>r.id)).size+' primary envelopes</small>':'')+'</span>'+(scan?footprint(key):'<i>'+key+' →</i>')+'</button>'
+  html+='<button id="view'+i+'" class="'+(scan?'survey':'')+'"><span><b>'+name+'</b><small>'+note+'</small>'+(scan?'<small>'+buildingNote(key)+'</small>':'')+'</span>'+(scan?footprint(key):'<i>'+key+' →</i>')+'</button>'
  }
- html+='</div><div class="fine">Choose a sidewalk view. '+(page>=2?'82 historical blocks · 862 primary sections assessed. Sanborn corrections run through May 1950. The 1947 reconstruction remains provisional.':'Preliminary exteriors on a simplified street grid. The window displays, colors and lettering are interpretations.')+' Press B to return.</div>'
+ html+='</div><div class="fine">Choose a sidewalk view. '+(page>=2?''+Object.keys(BLOCK_INDEX).length+' historical blocks · '+Object.values(BLOCK_INDEX).reduce((n,b)=>n+b.total,0)+' primary sections assessed. Sanborn corrections run through May 1950. The 1947 reconstruction remains provisional.':'Preliminary exteriors on a simplified street grid. The window displays, colors and lettering are interpretations.')+' Press B to return.</div>'
  $('contents').innerHTML=html
  $('netGuide').onclick=()=>{if(mode==='intro')start();show('lines')}
  for(let k=0;k<tabs.length;k++)$('chapter'+k).onclick=()=>fieldGuide(k)
