@@ -31,17 +31,23 @@ function showNeighborhood(){
  districtPicker.value=district
  $('#districtRows').innerHTML=header('Neighborhood')+districts.map((d,i)=>'<button class="row district" data-jump="'+i+'"><span>'+d[1]+' '+arrow+'</span>'+meters(scores(d))+'</button>').join('')+
   '<button class="row total" data-action="help"><strong>Seven-area average</strong>'+meters(citywide)+'</button>'+
-  '<p class="fine footnote">Each area counts equally here. Six have no inventory yet and start at 0%. This average covers the seven listed project areas.</p>'
+  '<p class="fine footnote">Each neighborhood counts equally. Earlier street observations are tracked separately until neighborhood boundaries are verified. <button class="plain" data-jump="7">Beyond Downtown →</button></p>'
  if(chart.detail())return
+ if(district===regionalIndex){
+  $('#active').innerHTML='Street inventory · D290'
+  $('#overview').innerHTML='<h2>Beyond Downtown</h2><p>'+format(atlas.regional.length)+' street sections are mapped from the 1934 city plan. Confirming their status in March 1947 is still open.</p><div class="bars">'+meters(beyond.score,true)+'</div><p class="note">These sections are grouped by source. They stay outside the seven neighborhood scores until their boundaries are documented.</p>'
+  $('#details').innerHTML='Explore street checks '+arrow
+  return
+ }
  const d=districts[district],live=district===0
  $('#active').innerHTML='<i class="dot'+(live?' live':'')+'"></i>'+(live?'Active reconstruction':'Planned area')
  $('#overview').innerHTML='<h2>'+d[1]+'</h2><p>'+d[4]+'</p><div class="bars">'+meters(scores(d),true)+'</div>'+
   (live?'<p class="note"><b>'+tally(city.leaves.length)+' in scope.</b> The game shows '+snapshot.shown+' of '+snapshot.eligible+' eligible sections across '+snapshot.blocks+' blocks. Scores also include streets, transit and daily life.</p>':
-  '<p class="note"><b>Inventory pending.</b> Initial priorities are listed. This area stays at 0% until survey work begins.</p>')
+  '<p class="note"><b>Inventory pending.</b> Earlier street observations appear in Beyond Downtown. Boundaries and the full neighborhood inventory remain open.</p>')
  $('#details').innerHTML=(live?'Explore Downtown progress':'View planned work')+arrow
 }
 function setDistrict(i){
- district=(Number(i)+districts.length)%districts.length
+ district=Number(i)===regionalIndex?regionalIndex:(Number(i)+districts.length)%districts.length
  chart.reset();resetFilters();showNeighborhood()
 }
 function page(name){
@@ -61,8 +67,8 @@ const slices=new Map()
 function attributes(n){
  if(!n.pool||n.path.length!==3)return ''
  const building=n===city.children[0].children[0]
- const keys=building?['presence','plan','height']:['paving','walks','alignment']
- const labels=building?['Presence in March 1947','Footprint alignment','Maximum height']:['Pavement widths','Sidewalk widths','Street alignment']
+ const keys=building?['presence','plan','height']:streetFields.map(f=>f[0])
+ const labels=building?['Presence in March 1947','Footprint alignment','Maximum height']:streetFields.map(f=>f[1])
  const rows=keys.map((key,i)=>{
   const leaves=n.leaves.filter(t=>building?t.key.endsWith('/'+key):t.key.startsWith('street/'+key+'/'))
   const name=labels[i]
@@ -96,7 +102,7 @@ function renderGrid(){
  const from=pageNo*pageSize
  $('#expand').textContent=filtered?'Clear filters':flat?'Show groups':'All checks'
  $('#scope').innerHTML=(scopeNode?'<button class="scopeChip" data-action="scopeOff">'+esc(scopeNode.name)+' ×</button>':'')+
-  '<span class="fine" role="status">'+(list?(hits.length?format(from+1)+'–'+format(Math.min(from+pageSize,hits.length))+' of ':'')+tally(hits.length)+' · Overall scores stay fixed.':district?'Initial scope · Inventory pending':tally(root.leaves.length)+' · Select a group to explore its evidence.')+'</span>'+
+  '<span class="fine" role="status">'+(list?(hits.length?format(from+1)+'–'+format(Math.min(from+pageSize,hits.length))+' of ':'')+tally(hits.length)+' · Overall scores stay fixed.':district&&district!==regionalIndex?'Initial scope · Inventory pending':tally(root.leaves.length)+' · Select a group to explore its evidence.')+'</span>'+
   (pages>1&&list?'<div class="paging"><button data-page="-1" aria-label="Previous results" '+(pageNo?'':'disabled')+'>‹</button><span>'+(pageNo+1)+' / '+pages+'</span><button data-page="1" aria-label="Next results" '+(pageNo<pages-1?'':'disabled')+'>›</button></div>':'')
  $('#grid').innerHTML=header(list?'Deliverable':'Work in scope')+
   '<button data-action="help" class="row total"><strong>'+root.name+'</strong>'+meters(root.score)+'</button>'+
@@ -169,6 +175,7 @@ function inspect(id){
   '<h3>Evidence and implementation</h3><p>'+esc(n.record[1])+'</p><p class="fine">'+esc(n.record[0])+'</p>'+
   (links?'<details class="citations"><summary>View '+cite(n).length+' source'+(cite(n).length>1?'s':'')+'</summary>'+links+'</details>':'')+
   '<h3>Next check</h3><p>'+esc(n.goal)+'</p><div class="recordLinks">'+
+  (n.links?.length?n.links.map(link=>'<button class="go" data-road="'+link+'">Show street on map '+arrow+'</button>').join(''):'')+
   (n.site?'<button class="go" data-map="'+n.site+'">Show on map '+arrow+'</button>':'')+
   '<button class="plain" data-moment="'+n.id+'">Timeline · '+milestones[n.phase][0]+' '+arrow+'</button>'+
   (selectedTab==='timeline'||hasFilter()||flat?'<button class="plain" data-locate="'+n.id+'">Locate in Progress '+arrow+'</button>':'')+'</div>')
@@ -181,7 +188,7 @@ function help(){
  '<h3>Complete</h3><p>A check needs accepted evidence, a finished build and a reviewed match. For example, a verified streetcar turn earns credit for the turn alone. Its Sunday schedule is a separate check.</p>'+
  '<h3>How groups add up</h3><p>Physical Structures and Systems each carry half of a neighborhood’s score. Groups average their direct children. Comparable building and street checks count equally within their inventories. Timeline percentages count checks within each milestone. Filters leave neighborhood scores unchanged.</p>'+
  '<p>Each eligible building section has three checks for presence, plan and height. On the map, a filled footprint indicates probable or confirmed presence. Hollow outlines flag uncertainty. The '+snapshot.held+' held sections remain in scope. Later structures are excluded.</p>'+
- '<p>Future areas begin with six planning checks each. The seven-area average gives every area equal weight. New inventory can change the denominator.</p>'+
+ '<p>The five street checks cover existence, alignment, right of way, pavement and sidewalks. An earlier plan documents a street for its own date. Beyond Downtown tracks those observations separately from neighborhood scores. Future areas begin with six planning checks each. The seven-area average gives every area equal weight. New inventory can change the denominator.</p>'+
  '<button class="plain" data-action="sync">About this build '+arrow+'</button>')
 }
 function sync(){
@@ -190,8 +197,8 @@ function sync(){
  const total=counts(city.leaves)
  display('<div class="caps">Build record · '+snapshot.revision+'</div><h2 id="modalTitle">What feeds the roadmap</h2>'+
   '<p>This edition uses Building Sync 005, Transportation 01 and survey 26. Every game build joins the registered survey to the game model and compares the current streets, routes, timetable listings and calendar entries with their evidence.</p>'+
-  '<h3>Downtown inventory</h3><p>'+format(snapshot.shown)+' sections shown · '+snapshot.held+' on hold · '+snapshot.excluded+' excluded. '+format(agree)+' of '+format(heights.length)+' comparable heights match the revised Sanborn readings to 1 mm after unit conversion. The sheets include changes through May 1950.</p>'+
-  '<p>'+format(snapshot.streets.leaves.length/3)+' street segments have separate pavement, sidewalk and alignment checks. The weekend covers Friday, February 28 through Sunday, March 2, 1947, Dallas time. Typical Dallas is illustrative.</p>'+
+  '<h3>Downtown inventory</h3><p>'+format(snapshot.shown)+' sections shown · '+snapshot.held+' on hold · '+snapshot.excluded+' excluded. '+format(agree)+' of '+format(heights.length)+' comparable heights match the revised Sanborn readings within 0.004 ft. The sheets include changes through May 1950.</p>'+
+  '<p>'+format(atlas.downtown.length)+' mapped street sections cover Downtown. The progress grid tracks '+format(snapshot.streets.leaves.length/5)+' game and survey sections across five street checks. Beyond Downtown includes '+format(atlas.regional.length)+' earlier observations. The weekend covers Friday, February 28 through Sunday, March 2, 1947, Dallas time. Typical Dallas is illustrative.</p>'+
   '<h3>'+tally(city.leaves.length)+'</h3><p>'+format(total[0])+' have accepted research, '+format(total[1])+' are built and '+format(total[2])+' pass both with a reviewed match. These are raw counts. Progress percentages balance the categories.</p>'+
   '<p class="fine">Source links are available inside individual checks. Historical judgments change when reviewed evidence is added to a build. The map and check inventory work offline. Only external source links require a connection.</p>'+
   '<button class="plain" data-action="help">How progress is measured '+arrow+'</button>')
@@ -202,9 +209,9 @@ function leave(){
 if(embedded)$('#back').onclick=e=>{e.preventDefault();leave()}
 else if(location.protocol==='file:'&&!location.pathname.endsWith('/roadmap/index.html'))$('#back').href='https://dallas1947.com/'
 const actions={
- help,sync,dismiss:()=>modal.close(),details:()=>chart.isStudy()?setDistrict(0):page('progress'),prev:()=>chart.step(-1),next:()=>chart.step(1),
- in:()=>chart.zoom(1.7),out:()=>chart.zoom(1/1.7),home:()=>setDistrict(district),
- buildings:()=>chart.explore(),find:()=>chart.find(),sources:()=>chart.sources(),gaps:()=>chart.gaps(),
+ help,sync,dismiss:()=>modal.close(),details:()=>chart.street()?chart.roadFocus():chart.isStudy()?setDistrict(0):page('progress'),prev:()=>chart.step(-1),next:()=>chart.step(1),
+ in:()=>chart.zoom(1.7),out:()=>chart.zoom(1/1.7),home:()=>setDistrict(district===regionalIndex?0:district),
+ buildings:()=>chart.explore(),find:()=>chart.find(),roadIndex:()=>chart.findRoad(),sources:()=>chart.sources(),gaps:()=>chart.gaps(),
  expand:()=>{if(hasFilter())resetFilters();else flat=!flat;pageNo=0;renderGrid()},
  scopeOff:()=>{scopeNode=null;pageNo=0;renderGrid()},reset:()=>{resetFilters();renderGrid()}
 }
@@ -216,6 +223,11 @@ document.addEventListener('click',e=>{
  if(a.tab)page(a.tab)
  if(a.action)actions[a.action]()
  if(a.layer!=null){metric=+a.layer;paintMap()}
+ if(a.road){
+  modal.close();page('neighborhoods');chart.selectRoad(a.road)
+  $('.plate').scrollIntoView({block:'nearest'})
+ }
+ if(a.attribute)chart.roadFocus(a.attribute)
  if(a.site!=null){modal.close();chart.focus(+a.site)}
  if(a.pick!=null){setDistrict(a.pick);if(e.detail===0)$('[data-pick="'+district+'"]').focus({preventScroll:true})}
  if(a.jump!=null){setDistrict(a.jump);page('progress')}
@@ -254,7 +266,7 @@ document.addEventListener('keydown',e=>{
  if(selectedTab==='progress'&&(hasFilter()||flat)){e.preventDefault();actions.reset()}
  else if(embedded){e.preventDefault();leave()}
 })
-districtPicker.innerHTML=districts.map((d,i)=>'<option value="'+i+'">'+d[1]+'</option>').join('')
+districtPicker.innerHTML=trees.map((d,i)=>'<option value="'+i+'">'+d.name+'</option>').join('')
 timelineDistrict.innerHTML='<option value="">All neighborhoods</option>'+districtPicker.innerHTML
 milestone.innerHTML='<option value="">All milestones</option>'+milestones.map((m,i)=>'<option value="'+i+'">'+m[0]+'</option>').join('')
 districtPicker.onchange=e=>{setDistrict(e.target.value);renderGrid()}

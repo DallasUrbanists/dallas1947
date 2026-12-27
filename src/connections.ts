@@ -139,7 +139,7 @@ function dispatchView(i=chosenLine,j=chosenStop){
    if(d<110)nearby.push({d,other,n})
  })
  nearby.sort((a,b)=>a.d-b.d)
- const links=nearby.slice(0,4).map(({d,other},k)=>chip('link'+k,other.line+' '+other.destination+' · '+Math.round(d)+' m',false)).join('')
+ const links=nearby.slice(0,4).map(({d,other},k)=>chip('link'+k,other.line+' '+other.destination+' · '+playerDistance(d),false)).join('')
  const last=j===r.stops.length-1
  const out=$('contents')
  out.innerHTML='<div class="micro">Dallas Railway &amp; Terminal Co. &nbsp; / &nbsp; '+dayLabel[activeDay]+' &nbsp; · &nbsp; '+clock(sec,false)+'</div>'+

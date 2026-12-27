@@ -20,7 +20,87 @@ function makeAtlas(){
  })
  // Each reach starts a new subpath, including consecutive observations
  // on the same sheet. Never connect, extend or smooth across missing data.
- const water=path(atlas.water.map(r=>r.points))
+ // Streets are symbols. Their screen weight never implies a measured width.
+ const water=atlas.water.map(r=>({...r,xy:r.points.map(project),shape:path([r.points],r.kind==='lake')}))
+ let selected=null,overRoad=null
+ const roads=[...atlas.downtown,...atlas.regional].map(r=>{
+  const xy=r.points.map(project),bounds=[0,1].map(i=>xy.map(p=>p[i])).map(a=>[Math.min(...a),Math.max(...a)])
+  const rows=streetIndex.get(r.id)
+  const title=r.name||'Unnamed street'
+  const address=r.sheet?'1934 · Sheet '+r.sheet:'Downtown · Sanborn '+r.sheets.join(', ')
+  const terms=searchText([title,address,r.id,r.note||'',...rows.map(n=>n.parent.parent.name)].join(' '))
+  return {...r,rows,xy,bounds,title,address,terms,shape:path([r.points])}
+ }).sort((a,b)=>Number(!!a.sheet)-Number(!!b.sheet)||a.title.localeCompare(b.title,'en',{numeric:true})||a.id.localeCompare(b.id,'en',{numeric:true}))
+ const byRoad=new Map(roads.map(r=>[r.id,r]))
+ function selectRoad(id,center=true){
+  const r=byRoad.get(id)
+  if(!r)return
+  selected=r;chosen=hover=overRoad=null;tip.hidden=true
+  district=r.sheet?regionalIndex:0;resetFilters()
+  if(center){
+   size()
+   const [[a,b],[c,d]]=r.bounds
+   cx=(a+b)/2;cy=(c+d)/2
+   s=clamp(Math.min(w*.64/Math.max(b-a,1),h*.56/Math.max(d-c,1)),base,2.8)
+  }
+  study=!r.sheet&&s>=buildingScale()
+  showNeighborhood()
+  canvas.focus({preventScroll:true})
+ }
+ function roadHit(p,tolerance=5){
+  const [x,y]=world(p)
+  let best=null,margin=tolerance/s
+  for(const r of roads){
+   const [[a,b],[c,d]]=r.bounds
+   if(x<a-margin||x>b+margin||y<c-margin||y>d+margin)continue
+   for(let j=1;j<r.xy.length;j++){
+    const [u,v]=r.xy[j-1],dx=r.xy[j][0]-u,dy=r.xy[j][1]-v
+    const t=clamp(((x-u)*dx+(y-v)*dy)/(dx*dx+dy*dy||1),0,1)
+    const distance=Math.hypot(x-u-t*dx,y-v-t*dy)
+    if(distance<margin){best=r;margin=distance}
+   }
+  }
+  return best
+ }
+ function roadInfo(r){
+  $('#active').textContent=r.sheet?'Beyond Downtown · D290':'Downtown · Sanborn'
+  const fields=streetFields.map(([key,label])=>{
+   const items=r.rows.filter(n=>n.key.split('/')[1]===key)
+   const distinct=f=>[...new Set(items.map(f))]
+   const status=distinct(n=>n.evidence).join(' / ')
+   const build=distinct(n=>n.value||n.build).join(' · ')
+   return '<button class="fieldCheck" data-attribute="'+key+'"><b>'+label+'</b><span>'+escape(status)+'</span><span>'+escape(build)+'</span></button>'
+  }).join('')
+  const name=r.title
+  $('#overview').innerHTML='<h2>'+escape(name)+'</h2><p class="roadRef">'+escape(r.address+' · '+r.id)+'</p>'+
+   '<p class="roadNote">'+escape(r.note||'Shown on the September 1934 city map. Its March 1947 status remains open.')+'</p>'+
+   '<div class="fieldTable"><div class="fieldCheck"><b>Street check</b><span>Research</span><span>In game</span></div>'+fields+'</div>'+
+   '<p class="note">Select a check to review its evidence. Line weight is symbolic. Widths in the game are estimates.</p>'
+  $('#details').innerHTML='View all street checks '+arrow
+  return true
+ }
+ function roadFocus(key){
+  const rows=selected.rows.filter(n=>!key||n.key.split('/')[1]===key)
+  if(rows.length===1)return inspect(rows[0].id)
+  gridFocus({children:[],leaves:rows,name:selected.title+' · '+selected.id+(key?' · '+streetFields.find(x=>x[0]===key)[1]:'')})
+ }
+ function findRoad(){
+  display('<div class="caps">Street index · '+format(roads.length)+' mapped sections</div><h2 id="modalTitle">Find a street</h2>'+
+   '<input type="search" id="siteQuery" placeholder="Name, crossing, sheet or ID" aria-label="Search streets">'+
+   '<select id="roadArea" aria-label="Street coverage"><option value="">All mapped areas</option><option value="core">Downtown · Sanborn</option><option value="outer">Beyond Downtown · 1934</option></select>'+
+   '<p class="fine" id="count" aria-live="polite"></p><div id="results"></div>')
+  const input=$('#siteQuery'),filter=$('#roadArea')
+  function list(){
+   const terms=searchText(input.value).split(' ')
+   const hits=roads.filter(r=>(!filter.value||!!r.sheet===(filter.value==='outer'))&&terms.every(t=>r.terms.includes(t)))
+   $('#count').textContent=format(hits.length)+' of '+format(roads.length)+' mapped sections'
+   $('#results').innerHTML=hits.map(r=>'<button data-road="'+r.id+'"><b>'+escape(r.title)+'</b><small>'+escape(r.address+' · '+r.id+(r.note?' · '+r.note.split('. ')[0]:''))+'</small></button>').join('')||'<p>No mapped street matches. Try a cross street or sheet.</p>'
+   $('#results').scrollTop=0
+  }
+  input.oninput=filter.onchange=list;input.onkeydown=e=>{if(e.key==='Enter')$('#results button')?.click()}
+  list();input.focus()
+ }
+
  const palette={confirmed:['#265842','#0b382a'],probable:['#6b9681','#336252'],inferred:[null,'#a26324'],unresolved:[null,'#706c62']}
  const labels=districts.map((d,i)=>{
   const b=document.createElement('button')
@@ -42,7 +122,7 @@ function makeAtlas(){
  const cityScale=()=>Math.min(w/7540,h/5530)
  const buildingScale=()=>Math.min(.32,base*3.1)
  function reset(){
-  cx=cy=0;s=base;chosen=hover=null;study=false;tip.hidden=true
+  cx=cy=0;s=base;selected=overRoad=chosen=hover=null;study=false;tip.hidden=true
  }
  function size(){
   const b=canvas.getBoundingClientRect()
@@ -60,8 +140,8 @@ function makeAtlas(){
   const before=study
   study=s>=buildingScale() && Math.abs(cx)<840+w/(2*s) && Math.abs(cy+240)<505+h/(2*s)
   if(!study)chosen=null
-  if(study&&!before){district=0;resetFilters();$('#districtSelect').value=0}
-  if(s<=base+.00001){cx=cy=0;s=base}
+  if(study&&!before&&!selected){district=0;resetFilters();$('#districtSelect').value=0}
+  if(s<=base+.00001){cx=cy=0;s=base;if(selected){selected=null;showNeighborhood();return}}
   contain()
   if(before!==study){showNeighborhood();return}
   schedule()
@@ -70,15 +150,16 @@ function makeAtlas(){
   const [x,y]=world(from)
   s=clamp(s*f,base,maximum)
   cx=x-(p[0]-w/2)/s;cy=y-(p[1]-h/2)/s
-  hover=null;tip.hidden=true
+  hover=overRoad=null;tip.hidden=true
   update()
  }
  function focus(i,center=true){
   const b=sites[i]
+  selected=overRoad=null
   district=0;$('#districtSelect').value=0;resetFilters()
   chosen=b;study=true
   if(center){cx=b.x;cy=b.y;s=Math.max(s,Math.min(2.7,Math.max(1.55,w/375)))}
-  tip.hidden=true;hover=null
+  tip.hidden=true;hover=overRoad=null
   showNeighborhood()
   canvas.focus({preventScroll:true})
  }
@@ -86,13 +167,16 @@ function makeAtlas(){
   s=0;focus(Math.max(0,sites.findIndex(b=>b.id==='C9-P17')))
  }
  function step(n){
+  if(selected)return selectRoad(roads[(roads.indexOf(selected)+n+roads.length)%roads.length].id)
   if(study)focus(((chosen?.i??(n>0?-1:0))+n+sites.length)%sites.length)
-  else setDistrict(district+n)
+  else setDistrict(((district===regionalIndex?0:district)+n+districts.length)%districts.length)
  }
  function detail(){
   const p=$('.summary')
-  p.classList.toggle('viewSite',study)
-  for(const [k,label] of [['#prev','Previous'],['#next','Next']])$(k).setAttribute('aria-label',label+(study?' building section':' neighborhood'))
+  p.classList.toggle('viewSite',study||!!selected)
+  p.classList.toggle('viewStreet',!!selected)
+  for(const [k,label] of [['#prev','Previous'],['#next','Next']])$(k).setAttribute('aria-label',label+(selected?' street section':study?' building section':' neighborhood'))
+  if(selected)return roadInfo(selected)
   if(!study)return false
   const b=chosen
   const title=b?.name||b?.address?.split(' / ')[0]||(b?'Building '+b.id:'Downtown survey')
@@ -130,7 +214,7 @@ function makeAtlas(){
  function gaps(){
   display('<div class="caps">Map coverage · March 1947</div><h2 id="modalTitle">Why the gaps?</h2>'+
    '<p>Blank space means we lack verified geometry for that location. A street, track or footpath may have existed there.</p>'+
-   '<h3>Streets and sidewalks</h3><p>Building addresses tell us which streets people used. They cannot give us exact curb lines. We leave the spaces between surveyed blocks open.</p>'+
+   '<h3>Streets and sidewalks</h3><p>Street lines identify documented corridors. We keep gaps where a connection is unsupported. Existence, alignment, right of way, pavement and sidewalks each have a separate check. Line thickness never represents a measured width.</p>'+
    '<button class="plain" data-inventory="streets">Review street and sidewalk checks '+arrow+'</button>'+
    '<h3>Tracks and routes</h3><p>A timetable or a documented turn can establish a connection without fixing its course on the ground. The map leaves out schematic routes and does not connect isolated observations.</p>'+
    '<button class="plain" data-inventory="systems">Review systems checks '+arrow+'</button>'+
@@ -145,8 +229,9 @@ function makeAtlas(){
    '<h3>Building outlines</h3><div class="swatches">'+legend()+'</div>'+
    '<p>Solid shapes mark probable or confirmed presence. Hollow shapes mark limited evidence. Dashed outlines mark unresolved presence. A gold border highlights your selection.</p>'+
    '<p>Outlines follow the surveyed Sanborn plans. Sheets in '+link(snapshot.references.D08[2],'D08')+' carry revisions through May 1950. The '+link(snapshot.references.D09[2],'earlier D09 volume')+' provides a comparison. Neither sheet alone fixes every building’s shape on March 2, 1947.</p>'+
-   '<h3>Trinity River · 1934</h3><p>Blue marks follow separate portions of the channel on the September 1934 Dallas Public Works map, copied for the 1940 census. The strokes show where the earlier map places the river. They give no measurement of its width or 1947 banks.</p>'+
-   '<p>D290 · University of Texas at Austin · sheets '+[5,11,14,16].map(n=>link(census+n+'.jpg',n===16?'16 (title)':n)).join(', ')+'.</p>'+
+   '<h3>Streets</h3><p>Downtown lines locate named streets between surveyed blocks. Sanborn labels and block edges establish the corridors. The lines are schematic. Select one for its source sheets and five separate checks. Outside Downtown, lighter lines record streets on the earlier city map. Their status in March 1947 remains open.</p>'+
+   '<h3>Trinity River and other water · 1934</h3><p>Blue shows the river, tributaries and a lake. Dashes show older bends. Each trace follows a visible section on the September 1934 Dallas Public Works map, copied for the 1940 census. The strokes show where the earlier map places the river. They give no measurement of its width or 1947 banks.</p>'+
+   '<p>D290 · University of Texas at Austin · sheets '+[5,8,11,14,16].map(n=>link(census+n+'.jpg',n===16?'16 (title)':n)).join(', ')+'.</p>'+
    '<h3>Map controls</h3><p>Drag to pan. Zoom with the wheel, pinch or double-click. With the map focused, use the arrow keys, +, − and Home. Press Enter to find a building.</p>'+
    '<button class="plain" data-action="gaps">Why the gaps? '+arrow+'</button>')
  }
@@ -156,13 +241,13 @@ function makeAtlas(){
  function placeLabels(){
   const compact=w<560
   plate.classList.toggle('detail',study)
-  $('#study').hidden=!study;$('#layer').hidden=study
-  $('.inspect').hidden=study
+  $('#study').hidden=!study&&!selected;$('#layer').hidden=study||!!selected
+  $('.inspect').hidden=study||!!selected
   const boxes=[]
   for(const [i,d] of districts.entries()){
    const b=labels[i]
-   b.hidden=study
-   if(study)continue
+   b.hidden=study||!!selected||s>base*2.7
+   if(b.hidden)continue
    const [x,y]=screen(project(d.slice(2,4)))
    if(x<0||y<0||x>w||y>h){b.hidden=true;continue}
    const v=pct(scores(d)[metric])
@@ -195,10 +280,20 @@ function makeAtlas(){
    ctx.strokeStyle=color;ctx.lineWidth=width/s;ctx.setLineDash(dash.map(v=>v/s));ctx.stroke(p);ctx.setLineDash([])
   }
   function fill(p,c){ctx.fillStyle=c;ctx.fill(p,'evenodd')}
-  // Water is earlier regional context only. A screen-space stroke
-  // records the trace without projecting a width or drawing the banks.
-  const showWater=!study&&s<.32
-  if(showWater)stroke(water,'#518789',3)
+  for(const feature of water){
+   if(feature.kind==='lake')fill(feature.shape,'#a3c5c2')
+   stroke(feature.shape,feature.kind==='river'?'#43818a':feature.kind==='former'?'#799e9d':'#558d98',
+    feature.kind==='river'?3.5:1.6,feature.kind==='former'?[5,3]:[])
+  }
+  for(const r of roads){
+   const width=r.sheet?clamp(5*s,1.1,1.8):clamp(4*s,.65,1.65)
+   stroke(r.shape,r.sheet?'#fdf8eb':'#fff9e8',width+1.8)
+   stroke(r.shape,r.sheet?'#a7987e':'#7a684f',width)
+  }
+  for(const r of [overRoad,selected])if(r){
+   stroke(r.shape,'#ffecc9',6)
+   stroke(r.shape,r===selected?'#b43f20':'#ce8a30',3)
+  }
   const visible=sites.filter(b=>b.bounds[0][0]<=cx+w/(2*s)&&b.bounds[0][1]>=cx-w/(2*s)&&b.bounds[1][0]<=cy+h/(2*s)&&b.bounds[1][1]>=cy-h/(2*s))
   for(const b of visible){
    const [body,border]=palette[b.confidence]
@@ -226,20 +321,43 @@ function makeAtlas(){
    ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.textBaseline='middle';ctx.textAlign='center'
    ctx.lineWidth=3;ctx.strokeStyle='#fff9e5';ctx.strokeText(str,0,0);ctx.fillStyle=ink;ctx.fillText(str,0,0);ctx.restore()
   }
-  if(showWater){
-   for(const reach of atlas.water){
-    const points=reach.points.map(project)
-    const label=w<560?'Trinity · 1934':'Trinity River · 1934'
-    for(let j=1;j<points.length;j++){
-     const [x,y]=points[j-1],[u,v]=points[j]
-     if(Math.hypot(u-x,v-y)*s<(w<560?68:106))continue
-     const a=Math.atan2(v-y,u-x)
-     type(label,[(x+u)/2+Math.sin(a)*13/s,(y+v)/2-Math.cos(a)*13/s],a,w<560?12:14,'#2b6a70',true)
-     if(occupied.length)break
+  // Label the longest visible, straight portion of a trace once. Clip for
+  // label placement only. Never create a cartographic link between paths.
+  function along(rows,waterLabel){
+   const pending=[]
+   for(const r of rows){
+    if(!r.name||waterLabel&&r.kind==='lake')continue
+    if(!waterLabel&&s<(r.sheet ? .24 : .46)&&r!==selected)continue
+    let best=null
+    for(let j=1;j<r.xy.length;j++){
+     const [x,y]=screen(r.xy[j-1]),[u,v]=screen(r.xy[j]),dx=u-x,dy=v-y
+     const limits=(x,d,lo,hi)=>d?[ (lo-x)/d,(hi-x)/d ].sort((a,b)=>a-b):x<lo||x>hi?[1,0]:[0,1]
+     const [left,right]=limits(x,dx,9,w-9),[top,bottom]=limits(y,dy,12,h-12)
+     const a=Math.max(left,top,0),b=Math.min(right,bottom,1)
+     if(b<=a)continue
+     const len=(b-a)*Math.hypot(dx,dy),t=(a+b)/2
+     if(best&&best.len>=len)continue
+     let angle=Math.atan2(dy,dx)
+     if(angle>Math.PI/2)angle-=Math.PI
+     if(angle< -Math.PI/2)angle+=Math.PI
+     const offset=waterLabel?11:0
+     best={r,angle,len,p:world([x+dx*t+Math.sin(angle)*offset,y+dy*t-Math.cos(angle)*offset])}
     }
-    if(occupied.length)break
+    if(best)pending.push(best)
+   }
+   const used=new Set()
+   for(const {r,p,angle,len} of pending.sort((a,b)=>Number(b.r===selected)-Number(a.r===selected)||b.len-a.len)){
+    if(used.has(r.name))continue
+    const str=waterLabel?r.name:r.name.toUpperCase()
+    const size=waterLabel?14:s>1.3?12:10
+    if(len<str.length*size*.54&&!(waterLabel&&len>35)&&r!==selected)continue
+    const start=occupied.length
+    type(str,p,angle,size,waterLabel?'#27606a':r===selected?'#932f16':'#614e36',waterLabel)
+    if(occupied.length>start)used.add(r.name)
    }
   }
+  along(water,true)
+  along(roads,false)
   if(study){
    if(chosen?.name)type(chosen.name,[chosen.x,chosen.y],-.244,14,'#143d32',true,true)
    if(s>1.05){
@@ -255,16 +373,14 @@ function makeAtlas(){
   placeLabels()
   $('[data-action="out"]').disabled=s<=base+.00001
   $('[data-action="in"]').disabled=s>=maximum
-  const length=[1000,500,250,100,50,25,10,5,2,1].find(v=>v*s<(w<560?58:98))
-  $('#scale').textContent=length===1000?'1 km':length+' m'
-  $('#scale').style.width=length*s+'px'
-  const mode=!visible.length?'gap':study?'survey':'overview'
-  const legendMode=mode+(showWater?'Water':'')
-  if($('#mapGuide').dataset.mode!==legendMode){
+  const feet=[10560,5280,2640,1320,1000,500,250,100,50,25,10,5].find(v=>v*.3048*s<=(w<560?63:100))||5
+  $('#scale').textContent=feet>=5280?feet/5280+' mi':feet===2640?'½ mi':feet===1320?'¼ mi':feet.toLocaleString('en-US')+' ft'
+  $('#scale').style.width=feet*.3048*s+'px'
+  const mode=study&&visible.length?'survey':'overview'
+  if($('#mapGuide').dataset.mode!==mode){
    $('#mapGuide').innerHTML=mode==='survey'?'<span class="swatches">'+legend()+'</span>':
-    (showWater?'<span class="riverKey">Trinity · 1934</span>':'')+
-    (mode==='gap'?'No surveyed buildings in view.':'Blank areas lack verified map detail.')
-   $('#mapGuide').dataset.mode=legendMode
+    '<span class="riverKey">Water · 1934</span><span class="roadKey">Streets · symbolic width</span>'
+   $('#mapGuide').dataset.mode=mode
   }
  }
  function schedule(){if(!pending)pending=requestAnimationFrame(()=>{pending=0;render()})}
@@ -289,19 +405,21 @@ function makeAtlas(){
   if(e.button!==0)return
   const p=eventPoint(e)
   if(!fingers.size){start=p;moved=false}
-  tip.hidden=true;hover=null;fingers.set(e.pointerId,p);canvas.setPointerCapture(e.pointerId)
+  tip.hidden=true;hover=overRoad=null;fingers.set(e.pointerId,p);canvas.setPointerCapture(e.pointerId)
   if(fingers.size>1)moved=true
  })
  canvas.addEventListener('pointermove',e=>{
   const p=eventPoint(e)
   if(!fingers.has(e.pointerId)){
-   if(study&&e.pointerType!=='touch'&&!fingers.size){
-    const b=hit(p)
-    if(b!==hover){hover=b;schedule()}
+   if(e.pointerType!=='touch'&&!fingers.size){
+    const site=study?hit(p):null
+    const street=site?null:roadHit(p)
+    const b=site||street
+    if(site!==hover||street!==overRoad){hover=site;overRoad=street;schedule()}
     canvas.classList.toggle('over',!!b)
     tip.hidden=!b
     if(b){
-     tip.textContent=(b.name||b.address||'Survey section')+' · '+b.id
+     tip.textContent=street?street.title+' · '+street.address:(b.name||b.address||'Survey section')+' · '+b.id
      tip.style.left=clamp(p[0]+12,10,w-tip.offsetWidth-12)+'px'
      tip.style.top=clamp(p[1]-tip.offsetHeight-10,10,h-66)+'px'
     }
@@ -321,12 +439,14 @@ function makeAtlas(){
  canvas.addEventListener('pointerup',e=>{
   if(!fingers.delete(e.pointerId)||moved)return
   const p=eventPoint(e),b=hit(p)
+  const street=b?null:roadHit(p,e.pointerType==='touch'?10:6)
   if(b)focus(b.i,!study||s<.6)
-  else if(chosen){chosen=null;showNeighborhood()}
+  else if(street)selectRoad(street.id,s<.3)
+  else if(chosen||selected){selected=chosen=null;showNeighborhood()}
  })
  for(const kind of ['pointercancel','lostpointercapture'])canvas.addEventListener(kind,e=>{fingers.delete(e.pointerId)})
- canvas.addEventListener('pointerleave',()=>{hover=null;tip.hidden=true;schedule()})
- canvas.addEventListener('dblclick',e=>{if(!hit(eventPoint(e)))zoom(2,eventPoint(e))})
+ canvas.addEventListener('pointerleave',()=>{hover=overRoad=null;tip.hidden=true;schedule()})
+ canvas.addEventListener('dblclick',e=>{if(!hit(eventPoint(e))&&!roadHit(eventPoint(e)))zoom(2,eventPoint(e))})
  canvas.addEventListener('wheel',e=>{
   if(s<=base&&e.deltaY>0&&!e.ctrlKey)return
   e.preventDefault();zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode?16:1)*.003,-.6,.6)),eventPoint(e))
@@ -334,12 +454,12 @@ function makeAtlas(){
  canvas.addEventListener('keydown',e=>{
   const d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
   if(d){cx+=d[0]*74/s;cy+=d[1]*74/s;contain();if(s>base)update();else schedule()}
-  else if(e.key==='Home')setDistrict(district)
+  else if(e.key==='Home')setDistrict(district===regionalIndex?0:district)
   else if(['+','=','-'].includes(e.key))zoom(e.key==='-'?1/1.7:1.7)
   else if(e.key==='Enter')find()
   else return
   e.preventDefault()
  })
  new ResizeObserver(schedule).observe(canvas)
- return {gaps,render,reset,zoom,focus,detail,step,explore,find,sources,isStudy:()=>study}
+ return {findRoad,selectRoad,roadFocus,street:()=>selected,gaps,render,reset,zoom,focus,detail,step,explore,find,sources,isStudy:()=>study}
 }

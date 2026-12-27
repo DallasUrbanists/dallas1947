@@ -88,3 +88,9 @@ function shadeAxis(m){
  }
  return s+v+')'.repeat(m?8:14)
 }
+
+// Format at the display boundary to keep the registered world and movement units intact.
+function playerDistance(length){
+ const feet=length/.3048
+ return feet>=5280?(feet/5280).toFixed(2)+' mi':Math.round(feet).toLocaleString('en-US')+' ft'
+}

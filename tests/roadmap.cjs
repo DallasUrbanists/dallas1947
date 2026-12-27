@@ -14,10 +14,12 @@ const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
  assert(JSON.parse(game.match(/const ROADMAP_PAGE=(.*);\n/)[1])===page,'Embedded roadmap differs from public page.')
  if(fs.existsSync('dist/index.html'))assert(game===fs.readFileSync('dist/index.html','utf8'),'Offline game differs from root.')
  new vm.Script(page.split('<script>')[1].split('</script>')[0])
+ require('./roadmap-ui.cjs')(page)
  const m=validate(data)
  const {atlas,snapshot,trees,city,tasks,records,byKey,bySection,siteIndex,counts,milestones}=m
  const score=(key,state=m)=>Array.from(state.byKey.get(key).score)
- assert.equal(trees.length,7)
+ assert.equal(trees.length,8)
+ assert.equal(m.regionalIndex,7)
  assert(trees.slice(1).every(n=>n.score.every(v=>!v)))
  assert.equal(city.children.length,2)
  assert.equal(tasks.length,byKey.size)
@@ -36,7 +38,7 @@ const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
  }
  for(const i of [0,1,2]){
   assert.equal(city.score[i],(city.children[0].score[i]+city.children[1].score[i])/2)
-  assert.equal(m.citywide[i],city.score[i]/trees.length)
+  assert.equal(m.citywide[i],city.score[i]/m.regionalIndex)
  }
  const ll=([x,y])=>x>-96.87&&x< -96.74&&y>32.72&&y<32.84
  assert(atlas.buildings.every(b=>b.rings.length&&b.rings.every(r=>r.length>=3&&r.every(ll))))
@@ -44,14 +46,43 @@ const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
  assert.equal(atlas.buildings.length,snapshot.eligible+snapshot.excluded)
  assert.equal(siteIndex.size,snapshot.shown)
  assert.equal(bySection.size,snapshot.eligible)
- // Reviewed D290 water observations only. Updating this fingerprint requires
- // checking each reach against the original plate, including its endpoints.
- assert.deepEqual(Object.keys(atlas).sort(),['buildings','coverage','water'])
- assert.deepEqual(atlas.water.map(r=>[r.sheet,r.points.length]),[[5,7],[11,5],[14,3],[14,2],[14,6],[14,5]])
- assert(atlas.water.every(r=>r.source==='D290'&&r.points.every(ll)))
- const observed=JSON.stringify(json('roadmap/geography.json'))
- assert.equal(require('node:crypto').createHash('sha256').update(observed).digest('hex'),
-  '0b7f6b99ba7752010ff2e931b1a7ddb1a505ece2c8f773ea26f27daef43e00ac')
+ // These private-source comparisons were reviewed span by span. Geometry
+ // changes require another check of source coverage and endpoints.
+ assert.deepEqual(Object.keys(atlas).sort(),['buildings','coverage','downtown','regional','water'])
+ const hashes={
+  downtown:'14d9f8f3fbe5554e8b5f4fd385c5727330b5bd7bf6ce6f5155135c491439c991',
+  regional:'910482c4e26534dfc349a036fe2b6fdeb9ce77448ed8d4e491a0eb3587b72eef',
+  nature:'81413e0b34bebc8bd38b23a9ae34075a2bb6a557ce7a20176e2403784269d0ba'
+ }
+ for(const [key,sha] of Object.entries(hashes)){
+  const raw=fs.readFileSync('roadmap/'+key+'.json','utf8').replaceAll('\r','')
+  assert.equal(require('node:crypto').createHash('sha256').update(raw).digest('hex'),sha)
+ }
+ assert.equal(atlas.water.length,31)
+ assert.equal(atlas.water.flatMap(w=>w.points).length,313)
+ assert.deepEqual(['river','former','creek','lake'].map(k=>atlas.water.filter(w=>w.kind===k).length),[11,11,8,1])
+ assert.equal(atlas.downtown.length,194)
+ assert.equal(new Set(atlas.downtown.map(s=>s.name)).size,32)
+ assert.equal(new Set(atlas.downtown.flatMap(s=>s.segments)).size,178)
+ assert.equal(atlas.downtown.filter(s=>s.name==='Stone').length,1)
+ assert(!atlas.downtown.some(s=>s.segments.includes('V/6/2')))
+ assert.deepEqual([5,8,11,14].map(i=>atlas.regional.filter(r=>r.sheet===i).length),[40,90,151,82])
+ assert.equal(m.streetIndex.size,557)
+ assert.equal(m.beyond.leaves.length,363*5)
+ for(const r of atlas.regional){
+  const rows=m.streetIndex.get(r.id)
+  assert.deepEqual(Array.from(rows,n=>n.evidence),['Inferred','Inferred','Unknown','Unknown','Unknown'])
+  assert(rows.every(n=>n.build==='Not started'&&!n.value))
+ }
+ assert.equal(Object.keys(snapshot.extraSurfaces).length,7)
+ assert.equal(byKey.get('street/existence/survey/dt-exchangeplace-main-elm').build,'Built')
+ assert.equal(byKey.get('street/row/survey/dt-exchangeplace-main-elm').evidence,'Unknown')
+ assert.equal(byKey.get('street/paving/survey/dt-exchangeplace-main-elm').evidence,'Unknown')
+ const format=fs.readFileSync('src/metric.ts','utf8').split('function playerDistance')[1]
+ const distance=vm.runInNewContext('(function playerDistance'+format+')')
+ assert.equal(distance(30.48),'100 ft')
+ assert.equal(distance(1609.344),'1.00 mi')
+ for(const t of tasks)assert.doesNotMatch([t.name,t.goal,...t.record,t.value].join(' '),/\b(met(?:re|er)s?|km|mm|kilomet(?:re|er)s?)\b|[\d.]\s?m\b/i)
  assert(!page.includes('loadDallasLimits')&&!page.includes('cityExtent'))
  for(const b of atlas.buildings){
   assert.equal(siteIndex.has(b.id),['shown','predecessor'].includes(b.status))
@@ -67,7 +98,10 @@ const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
  assert.deepEqual(score(height),[0,1,0])
  const segment='H/-1/1',width='street/paving/'+segment
  const activeStreets=snapshot.streets.leaves
- assert.equal(activeStreets.length%3,0)
+ assert.equal(activeStreets.length,202*5)
+ assert.deepEqual(score('street/existence/'+segment),[1,1,1])
+ assert.deepEqual(score('street/alignment/'+segment),[0,1,0])
+ assert.deepEqual(score('street/existence/V/6/2'),[0,1,0])
  assert.deepEqual(score(width),[0,1,0])
  assert.deepEqual(score('transit/local/10/alignment'),[1,1,1])
  assert.deepEqual(score('transit/local/10/1947-03-02'),[0,1,0])
@@ -92,6 +126,13 @@ const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
  assert.equal(late.byKey.get(ad).review,'mismatch')
  assert.equal(late.city.score[1],city.score[1])
  assert(late.city.score[2]<city.score[2])
+ const wider=change('transport/streets/street.json',t=>{t.segments[segment].pl+=.3048})
+ for(const field of ['alignment','existence','paving','row','walks']){
+  const key='street/'+field+'/'+segment
+  const a=byKey.get(key),b=wider.byKey.get(key)
+  assert.equal(a.value!==b.value,['row','walks'].includes(field))
+  if(['alignment','existence','paving'].includes(field))assert.deepEqual(score(key,wider),score(key))
+ }
  const closed=change('transport/streets/street.json',t=>{t.segments[segment].active=false})
  assert.deepEqual(score(width,closed),[0,0,0])
  assert(closed.city.score[1]<city.score[1])
@@ -102,14 +143,16 @@ const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
  assert.equal(promoted.city.score[1],city.score[1])
  assert.throws(()=>change('roadmap/survey.json',t=>{t.streets=[]}),/registered building sections/)
  for(const key of ['roads','streets','minor','rails','wall','paths','parks','limits']){
-  assert.throws(()=>change('roadmap/geography.json',t=>{t[key]=[t.water[0].points]}),/Unreviewed progress map layer/)
+  assert.throws(()=>change('roadmap/geography.json',t=>{t[key]=[t.coverage]}),/Unreviewed progress map layer/)
  }
- assert.throws(()=>change('roadmap/geography.json',t=>{delete t.water[0].source}),/Invalid water/)
+ assert.throws(()=>change('roadmap/nature.json',t=>{delete t[0].sheet}),/Missing D290/)
+ assert.throws(()=>change('roadmap/regional.json',t=>{delete t[0].sheet}),/Missing D290/)
+ assert.throws(()=>change('roadmap/downtown.json',t=>{t[0].sheets=[]}),/Invalid Sanborn/)
  assert.throws(()=>change('model/sections.json',t=>{t.C9=t.C9.filter(b=>b.id!==magnolia)}),/reconcile survey/)
  assert.throws(()=>change('roadmap/sources.json',t=>{delete t.D08}),/citations/)
  assert.deepEqual(surveyHeights([{id:'C9-P17',role:'P',basis:'D08 336 ft',notes:'private'},
   {id:'C9-P18',role:'P',basis:'D08 45 ft estimated'}]),{'C9-P17':336})
  console.log('Roadmap verified', {revision:snapshot.revision,areas:trees.length,milestones:milestones.length,
   checks:city.leaves.length,counts:counts(city.leaves),weightedPercent:city.score.map(n=>Math.round(100*n)),
-  eligible:snapshot.eligible,shown:siteIndex.size,segments:activeStreets.length/3})
+  eligible:snapshot.eligible,shown:siteIndex.size,segments:activeStreets.length/5})
 })().catch(e=>{console.error(e);process.exitCode=1})

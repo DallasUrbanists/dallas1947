@@ -19,12 +19,36 @@ export function inventory(load=safePath){
   if(!inputs.has(path))inputs.set(path,load(path))
   return inputs.get(path).toString('utf8').replace(/\r\n/g,'\n')
  }
- const atlas={...JSON.parse(read('roadmap/geography.json')),...surveySync(read)}
+ const extent=JSON.parse(read('roadmap/geography.json'))
+ if(Object.keys(extent).join()!=='coverage')throw Error('Unreviewed progress map layer')
+ const atlas={...extent,...surveySync(read),
+  downtown:JSON.parse(read('roadmap/downtown.json')),regional:JSON.parse(read('roadmap/regional.json')),
+  water:JSON.parse(read('roadmap/nature.json'))}
  const {physical,systems}=cityLife(read)
- const roads=streets(read);roads.pool=true
+ const roads=streets(read,atlas.downtown);roads.pool=true
  const blocks=Object.values(JSON.parse(read('model/guide-index.json')))
  const sum=key=>blocks.reduce((n,b)=>n+b[key],0)
- const snapshot={blocks:blocks.length,shown:sum('shown'),eligible:sum('total')-sum('excluded'),
+ // A few surveyed lanes are drawn inside a block, outside the transport grid.
+ // Count only the corresponding visible work, never an inferred legal boundary.
+ const survey=read('src/survey.ts'),ferris=read('src/ferris.ts'),motion=read('src/motion.ts')
+ const extraSurfaces={}
+ for(const [id,marker] of Object.entries({
+  'dt-lane-jackson-commerce':"zone==='D5C'?837:928",
+  'dt-prather-jackson-commerce':"zone==='D5C'?837:928",
+  'dt-olive-elm-pacific':'g.tile(1100,220,',
+  'dt-parkavenue-young-wood':'g.tile(1011,-220,',
+  'dt-liveoak-elm-pacific':'g.quad([[890,.163,188]',
+  'dt-exchangeplace-main-elm':'g.tile(660.345,132,',
+  'dt-marilla-young-wood':'marillaRoad(g)'
+ })){
+  const r=atlas.downtown.find(o=>o.id===id)
+  if(!r||r.segments.length)continue
+  if(!survey.includes(marker)||!motion.includes("return '"+r.name)||
+     (r.name==='Marilla'&&!ferris.includes('const path=PARCELS.marilla'))||
+     (['Lane','Prather'].includes(r.name)&&!survey.includes('g.tile(cx,-44,')))continue
+  extraSurfaces[id]=true
+ }
+ const snapshot={extraSurfaces,blocks:blocks.length,shown:sum('shown'),eligible:sum('total')-sum('excluded'),
   held:sum('held'),excluded:sum('excluded'),streets:roads,physical,systems:[...transport(read),...systems],
   references:JSON.parse(read('roadmap/sources.json'))}
  const hash=createHash('sha256')
@@ -36,26 +60,46 @@ export function inventory(load=safePath){
 // Run the same scoring model in CI and in either browser view. A bad join must fail before writing either page.
 export function model({snapshot,atlas}){
  const scope={snapshot,atlas}
- vm.runInNewContext(readText('data.js')+'\nObject.assign(this,{trees,city,citywide,tasks,byKey,bySection,records,siteIndex,milestones,cite,counts})',scope)
+ vm.runInNewContext(readText('data.js')+'\nObject.assign(this,{trees,city,citywide,tasks,byKey,bySection,records,siteIndex,milestones,cite,counts,streetIndex,streetFields,regionalIndex,beyond})',scope)
  return scope
 }
 function checkGeography({atlas,snapshot}){
- // The progress map draws only Sanborn rings and individually documented
- // reaches of the Trinity. Gameplay streets and rail geometry are never inputs.
+ // Only explicitly registered layers enter the public map. Each path is
+ // independent, including runs of the same street on different sheets.
  const fields=(obj,names)=>Object.keys(obj).sort().join(',')===names
  const point=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>-96.87&&p[0]<-96.74&&p[1]>32.72&&p[1]<32.84
- if(!fields(atlas,'buildings,coverage,water')||atlas.coverage.length!==2||!atlas.coverage.every(point))
+ if(!fields(atlas,'buildings,coverage,downtown,regional,water')||atlas.coverage.length!==2||!atlas.coverage.every(point))
   throw Error('Unreviewed progress map layer or invalid extent')
- if(!snapshot.references.D290||!snapshot.references.D08||!snapshot.references.D09)
-  throw Error('Missing map citations')
- for(const reach of atlas.water){
-  if(!fields(reach,'points,sheet,source')||reach.source!=='D290'||![5,11,14].includes(reach.sheet)||
-     reach.points.length<2||!reach.points.every(point))throw Error('Invalid water observation or missing source')
+ if(!snapshot.references.D290||!snapshot.references.D08||!snapshot.references.D09)throw Error('Missing map citations')
+ const seen=new Set()
+ for(const layer of ['downtown','regional','water']){
+  if(!atlas[layer].length)throw Error('Missing layer '+layer)
+  for(const o of atlas[layer]){
+   const base=typeof o.name==='string'&&!/[<>]/.test(o.name)&&/^[a-zA-Z0-9_.-]+$/.test(o.id)&&
+    !seen.has(o.id)&&o.points.length>1&&o.points.every(point)
+   if(!base)throw Error('Invalid or duplicate map feature '+o.id)
+   seen.add(o.id)
+   if(layer==='downtown'){
+    if(!fields(o,'evidence,id,name,note,points,segments,sheets')||!o.name||!o.note||!o.sheets.length||
+       !o.sheets.every(x=>/^\d+$/.test(x))||!['Probable','Inferred','Unknown'].includes(o.evidence))throw Error('Invalid Sanborn record '+o.id)
+   }else{
+    if(![5,8,11,14].includes(o.sheet))throw Error('Missing D290 source sheet '+o.id)
+    if(layer==='regional'?!fields(o,'id,name,points,sheet'):
+     !fields(o,'id,kind,name,points,sheet')||!['river','creek','lake','former'].includes(o.kind)||(o.kind==='lake'&&o.points.length<3))
+     throw Error('Unsupported '+layer+' observation '+o.id)
+   }
+  }
  }
 }
 export function validate(data){
  checkGeography(data)
  const m=model(structuredClone(data))
+ for(const r of [...m.atlas.downtown,...m.atlas.regional]){
+  const checks=m.streetIndex.get(r.id)||[]
+  const expected=5*Math.max(1,r.segments?.length||0)
+  if(checks.length!==expected||m.streetFields.some(([key])=>checks.filter(n=>n.key.split('/')[1]===key).length!==expected/5))
+   throw Error('Missing street checks for '+r.id)
+ }
  const allowed=['Confirmed','Probable','Inferred','Unknown','In progress','Disputed','Not started']
  const build=['Built','Partly built','Not started','Placeholder','Needs revision']
  const sources=new Set()

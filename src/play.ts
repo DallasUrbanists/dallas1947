@@ -234,9 +234,9 @@ function updateHud(cam){
  const i=aboard()?train.i:nearest(player),txt=action()
  $('clock').textContent=(activeDay===3?'':dayLabel[activeDay].slice(0,3)+'  ')+clock(sec)
  $('hint').textContent=txt;$('prompt').hidden=!txt||!!crossing
- const d=Math.round(dist(metres(player),metres(platforms[i])))
+ const d=playerDistance(dist(metres(player),metres(platforms[i])))
  $('where').textContent=aboard()?'Car 620  ·  To '+destination(train.dir):mode==='bench'?'Seated on bench':locationName(player)
- $('route').textContent=aboard()?(train.waiting?stops[i]+'  ·  Departs in '+waitText(train.left):'Next  ·  '+stops[train.next]+' in '+waitText(train.eta)):d+' m to stop  ·  '+countdown(i)
+ $('route').textContent=aboard()?(train.waiting?stops[i]+'  ·  Departs in '+waitText(train.left):'Next  ·  '+stops[train.next]+' in '+waitText(train.eta)):d+' to stop  ·  '+countdown(i)
  const inside=inStore(player)&&mode==='foot'&&!viewing
  const station=mode==='coach'||player.x< -91
  $('lineNo').textContent=viewing?'★':station?'UT':'16'
@@ -256,14 +256,14 @@ function updateHud(cam){
  }else if(station){
    let tt=trainTime(sec)
    $('where').textContent=mode==='coach'?'Union Terminal · Coach':'Union Terminal'
-   $('route').textContent=(mode==='coach'?'':Math.round(dist(player,berth))+' m to train  ·  ')+(tt.open?'Departs in ':'Returns in ')+waitText(tt.remaining)
+   $('route').textContent=(mode==='coach'?'':playerDistance(dist(metres(player),metres(berth)))+' to train  ·  ')+(tt.open?'Departs in ':'Returns in ')+waitText(tt.remaining)
  }
  if(inside){
   $('where').textContent='Skillern’s'
   $('route').textContent=dist(player,counter)<2.82?'At the soda fountain':'Meet Ruth at the counter'
  }
  $('storeGuide').hidden=viewing||station||aboard()||mode==='bench'||inside||dist(player,threshold)<3
- $('storeGuide').textContent=(dist(player,threshold)<54?'Skillern’s · '+Math.round(dist(player,threshold))+' m':'Stop '+(i+1)+' · '+stops[i])+'  · Map [M]'
+ $('storeGuide').textContent=(dist(player,threshold)<54?'Skillern’s · '+playerDistance(dist(metres(player),metres(threshold))):'Stop '+(i+1)+' · '+stops[i])+'  · Map [M]'
  if(player.x>950&&player.x<1035&&player.z>57&&player.z<190){
    $('storeGuide').textContent='Titche-Goettinger  ·  Field guide [B]'
  }else if(player.x>791&&player.x<=950&&player.z>=-12&&player.z<164){
@@ -474,4 +474,3 @@ async function boot(){
  $('load').hidden=true;$('actions').hidden=false
  requestAnimationFrame(tick)
 }
-

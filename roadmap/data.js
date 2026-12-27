@@ -47,8 +47,8 @@ function sectionRow(b){
    (b.status==='predecessor'?'The outline comes from the revised sheet. The earlier building’s exact extent is unknown. ':'The map preserves the registered plan. ')+(visible?'The game uses '+b.pieces+' modeled '+(b.pieces===1?'piece':'pieces')+' fitted to the gameplay grid.':'The footprint has been traced but is withheld from the model.')+' Its exact March 1947 edges remain open.',
    'Compare each exterior edge with a dated survey and verify alterations before March 1947.'),
   field('height','Maximum height',visible||height!=null?'Inferred':'Unknown',difference?'mismatch':'pending',2,
-   (visible?'The modeled high point is '+b.heightM.toFixed(3)+' m. ':'There is no modeled height. ')+
-   (height!=null?'The sheet gives '+height+' ft ('+(height*.3048).toFixed(3)+' m). '+(visible?(difference?'The model differs from the printed measurement. ':'The two values agree to 1 mm after conversion. '):''):'No single unqualified height was transcribed. ')+
+   (visible?'The modeled high point is '+(b.heightM/.3048).toFixed(2)+' ft. ':'There is no modeled height. ')+
+   (height!=null?'The sheet gives '+height+' ft. '+(visible?(difference?'The model differs from the printed measurement. ':'The two values agree within 0.004 ft. '):''):'No single unqualified height was transcribed. ')+
    'Revisions continue through May 1950. Check the date independently.',
    'Verify the roof and parapet height for March 1947, including any intervening additions.')
  ])
@@ -67,6 +67,47 @@ function buildings(){
  return group('Buildings',Array.from(blocks,([block,sites])=>group('Block '+block,
   Array.from(sites,([name,rows])=>rows.length===1?rows[0]:group(name,rows,true)),true)),true)
 }
+// One statement per field. A plan can establish a named street without
+// establishing its centerline, legal dedication, pavement or curb positions.
+const streetFields=[
+ ['existence','Existence','Check dated plats, street directories and closures.'],
+ ['alignment','Alignment','Compare the street course and endpoints with a dated survey.'],
+ ['row','Right-of-way width','Check dedication and widening records for the legal width.'],
+ ['paving','Pavement width','Measure curb to curb from dated paving plans.'],
+ ['walks','Sidewalk width','Check the sidewalks independently on each side.']
+]
+const streetIndex=new Map()
+function addStreetObservations(roads,observations,regional){
+ const names=new Map(roads.children.map(n=>[n.name,n]))
+ for(const r of observations){
+  if(!regional&&r.segments.length)continue
+  const heading=regional?(r.name||'Unnamed streets · sheet '+r.sheet):r.name
+  let road=names.get(heading)||names.get(heading+' Street')||names.get(heading+' Avenue')
+  if(!road){
+   road=group(heading,streetFields.map(([,title])=>group(title,[])))
+   names.set(heading,road)
+   roads.children.push(road)
+  }
+  const caption=regional?'Sheet '+r.sheet+' · '+r.id:'Survey '+r.id
+  const source=regional?'D290 · sheet '+r.sheet:'D08 · sheets '+r.sheets.join(', ')
+  const note=regional?'The September 1934 city map records this street. Its status on March 2, 1947 remains open.':r.note
+  streetFields.forEach(([field,title,goal],i)=>{
+   const detail=[note,'The line indicates the documented corridor. The exact 1947 centerline remains open.',
+    'The legal width has not been established.','No verified curb-to-curb measurement.','Widths on both sides remain open.'][i]
+   const evidence=i===0?(regional?'Inferred':r.evidence):i===1?'Inferred':'Unknown'
+   const surface=!regional&&snapshot.extraSurfaces[r.id]&&[0,1,3].includes(i)
+   const build=surface?(i===0?'Built':'Partly built'):'Not started'
+   const part=surface?' A named roadway surface is drawn within the block. Its edges are provisional.':''
+   road.children[i].children.push({key:'street/'+field+'/survey/'+r.id,name:caption,links:[r.id],evidence,
+    build,review:'pending',phase:regional?5:2,goal,record:[source+' · '+r.id,detail+(regional||i===0?'':' '+note)+part]})
+  })
+ }
+ roads.children.sort((a,b)=>a.name.localeCompare(b.name,'en'))
+ return roads
+}
+addStreetObservations(snapshot.streets,atlas.downtown,false)
+const beyond=addStreetObservations(group('Streets & sidewalks',[],true),atlas.regional,true)
+
 function pendingArea(d){
  const item=(id,name,phase,goal)=>({
   key:'plan/'+d[0]+'/'+id,name,phase,goal,build:'Not started',evidence:'Not started',review:'pending',
@@ -105,6 +146,10 @@ const trees=districts.map((d,i)=>measure(i?pendingArea(d):group('Downtown',[
 const city=trees[0]
 const scores=d=>trees[districts.indexOf(d)].score
 const citywide=mean(trees)
+// Sheet references can span several neighborhood labels. Keep this
+// inventory separate until boundaries have been sourced.
+const regionalIndex=trees.length
+trees.push(measure(group('Beyond Downtown',[group('Physical Structures',[beyond])]),String(regionalIndex),null))
 const tasks=trees.flatMap(n=>n.leaves)
 const counts=items=>metrics.map((_,i)=>items.reduce((v,n)=>v+n.score[i],0))
 const format=n=>n.toLocaleString('en-US')
@@ -112,5 +157,9 @@ const siteIndex=new Map(atlas.buildings.filter(b=>b.pieces>0).map((b,i)=>[b.id,i
 const cite=check=>[...new Set(check.record.join(' ').match(/\bD\d{2,3}\b/g)||[])]
 const searchText=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9½]+/g,' ').trim()
 for(const n of tasks){
+ for(const id of n.links||[]){
+  if(!streetIndex.has(id))streetIndex.set(id,[])
+  streetIndex.get(id).push(n)
+ }
  n.search=searchText([...n.path,n.parent?.caption||'',n.key,n.evidence,n.build,n.record[0],n.site||''].join(' '))
 }

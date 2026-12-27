@@ -4,19 +4,21 @@ An interactive historical reconstruction of downtown Dallas in 1947, produced by
 
 Play at [Dallas1947.com](https://dallas1947.com/). This repository contains the browser game and the source files required to rebuild the standalone static page. Research notes, archival comparison images, raw source scans, private validation artifacts, and internal source archives are maintained separately.
 
-## Reconstructing Dallas · Roadmap 06
+## Reconstructing Dallas · Roadmap 07
 
 Run `node build.mjs` to generate the standalone game and `roadmap/index.html` together. The roadmap also opens directly from the title screen, with R during play, or by loading `index.html#roadmap`. Escape closes a detail panel first, then returns to the game. Both documents work offline. Run `node roadmap/build.mjs` for a quick roadmap-only preview while editing. Rebuild both documents before committing.
 
-The north-up atlas uses local metres and ships as self-contained WGS84 vectors. Select **Surveyed buildings** for the Magnolia Building at Commerce and Akard. Select a section, drag, pinch, wheel, use +/−, arrow keys or Home, or search by name, address or ID. The downloadable game opens at the roadmap when loaded with #roadmap.
+The north-up atlas displays distances in feet and miles and ships as self-contained WGS84 vectors. Select **Surveyed buildings** for the Magnolia Building at Commerce and Akard. Select a section, drag, pinch, wheel, use +/−, arrow keys or Home, or search by name, address or ID. The downloadable game opens at the roadmap when loaded with #roadmap.
 
 ### Map evidence
 
 Blank space means missing evidence. The progress map accepts only the following reviewed geometry.
 
 - `roadmap/survey.json` preserves the 862 primary survey IDs across 82 blocks from survey v26 / Building Sync 005. The map shows 848 registered Sanborn outlines from D08. It withholds two held and twelve excluded sections. Only confirmed or probable presence receives a fill. Inferred presence is hollow and unresolved presence is dashed. The earlier structure at B8W-P13 has unknown extent. Its outline refers to the revised plan alone.
-- `roadmap/geography.json` contains the viewport extent and six separate Trinity River observations. D290 is the September 1934 Dallas Public Works map in the [1940 enumeration collection](https://maps.lib.utexas.edu/maps/texas/1940_ed_maps/), sheets 5, 11 and 14, with title on 16. Each water stroke follows one sheet and stops at its own endpoints. It is labeled by year and hidden at building scale. Its screen width has no geographic meaning.
-- The neighborhood names are navigation labels. Keep boundaries blank pending verification. The map does not render a street, track or footpath from gameplay, a schedule, a property edge, a generalized route, an automatic line detection or a continuation across a gap. These checks remain in the progress inventory. No continuous transport geometry has yet been accepted for March 1947.
+- `roadmap/downtown.json` holds 194 street observations across 32 names. These symbols indicate the corridor between registered Sanborn blocks. They do not establish a measured centerline. They link to 178 of the 194 street-grid records. Eight more corridors have separate checks, including seven with provisional surfaces inside blocks. Model-only stretches stay off the map.
+- `roadmap/regional.json` records 363 separate street observations. `roadmap/nature.json` holds 31 water observations, including former bends. Both use D290, the September 1934 Dallas Public Works base on sheets 5, 8, 11 and 14 of the [1940 enumeration collection](https://maps.lib.utexas.edu/maps/texas/1940_ed_maps/), with title on 16. Location is approximate. Coverage is partial and the map alone cannot establish conditions in March 1947. Each line stops at its documented endpoints.
+- Use **Find a street** or select a street directly. Check existence, alignment, right-of-way width, pavement width and sidewalk width independently. The strokes have symbolic widths. Numeric widths in the game column describe modeled estimates. The Beyond Downtown inventory keeps earlier observations separate from the seven-neighborhood average until neighborhood assignments are documented.
+- Neighborhood names aid navigation. The map omits unsupported streets, tracks, footpaths and district boundaries. Preserve the world projection for geometry and physics. Convert distances at the point of display.
 - To add a future layer, review each individual segment against its source, record the sheet, date, alignment and endpoints, and keep disconnected observations separate. Extend the input validation and tests only after review. Do not bridge seams, interpolate missing segments or infer widths.
 - When refreshing the survey, reconcile primary IDs, per-block guide totals, evidence, source sheets and names, regenerate both documents, then run `npm test`. No raw scans are distributed.
 

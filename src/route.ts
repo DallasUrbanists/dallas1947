@@ -95,7 +95,7 @@ function routeMap(chosen){
  for(let i=0;i<stops.length;i++){
   html+='<button data-stop="'+i+'" id="pick'+i+'" class="pick" aria-pressed="'+(i===chosen)+'"><i>'+(i+1)+'</i>'+stops[i]+'<small>'+(train.waiting&&train.i===i?'Here':waitText(arrivalIn(i,sec)))+'</small></button>'
  }
- html+='</div></div><div class="plan"><div><b>'+stops[chosen]+'</b> · '+Math.round(dist(p,q))+' m away<small>'+stopNotes[chosen]+'</small></div><div class="choices"><button id="land">Explore on foot</button>'
+ html+='</div></div><div class="plan"><div><b>'+stops[chosen]+'</b> · '+playerDistance(dist(metres(p),metres(q)))+' away<small>'+stopNotes[chosen]+'</small></div><div class="choices"><button id="land">Explore on foot</button>'
  for(let d of [1,-1])if(chosen+d>=0&&chosen+d<=LAST){
    const wait=waitUntilOpen(chosen,d)
    html+='<button class="rideHere" id="take'+d+'">Ride to '+destination(d)+'<small>'+(wait?'Load '+clock(mod(sec+wait,86400)):'Board now')+'</small></button>'

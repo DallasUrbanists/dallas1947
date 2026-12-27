@@ -276,7 +276,7 @@ function operatingRules(read,local,weekend){
   const simulation=gap&&window&&margin
   const rules=[
     item('rules/transfer','Transfer walks','Unknown',simulation?'Built':'Placeholder','Transportation 01 · D77',
-      simulation?'The game checks stops within '+gap[1]+' game meters, arrivals '+window[2]+'–'+window[1]+' seconds apart and a '+margin[1]+'-second walking margin. These are simulation settings.':'The transfer code needs a fresh review.',
+      simulation?'The game checks stops within '+Math.round(gap[1]/.3048)+' ft, arrivals '+window[2]+'–'+window[1]+' seconds apart and a '+margin[1]+'-second walking margin. These are simulation settings.':'The transfer code needs a fresh review.',
       'Check timed connections against dated service instructions.'),
     item('rules/access','Fares, transfers and boarding rights','Unknown','Not started','D53 D90 D173 D175 D177 D178',
       'Walking between stops does not establish a fare agreement or permission to board. The game does not enforce historical segregation.',
