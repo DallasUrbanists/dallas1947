@@ -60,7 +60,7 @@ function routeMap(chosen){
  const p=viewing?player:camera(),out=$('contents'),q=platforms[chosen]
  let line=[rail(0),...route.slice(1,-1).map(([x,z])=>({x,z})),rail(TRIPS.span)].map(p=>[p.x,p.z]).map(([x,z])=>x+','+(-z)).join(' ')
  let pick=platforms.map(s=>rail(s.s))
- let html='<div class="micro">Dallas Railway &amp; Terminal &nbsp; / &nbsp; Route study</div><h2 class="lineTitle"><span>16</span> Seventh line</h2>'
+ let html=panel==='places'?'<h2>Explore downtown</h2><p class="uiSub">Choose a landmark below, or select a stop on the map to plan the ride. The route and stops are illustrative.</p>':'<div class="micro">Dallas Railway &amp; Terminal &nbsp; / &nbsp; Route study</div><h2 class="lineTitle"><span>16</span> Seventh line</h2>'
  html+='<div class="routeGrid"><div><svg id="map" viewBox="-194 -282 1364 630" aria-label="Downtown Dallas. North up. Select a stop." role="group">'
  html+='<defs><pattern id="blocks" x="0" y="0" width="88" height="88" patternUnits="userSpaceOnUse"><rect x="9" y="9" width="70" height="70" rx="4" fill="#dbc8a2" stroke="#c2ac82"/><rect x="13" y="13" width="62" height="62" rx="2" fill="none" stroke="#cfb88e"/></pattern></defs><rect x="-90" y="-273" width="1242" height="611" fill="url(#blocks)"/><rect x="772" y="-79" width="40" height="70" fill="#dbc8a2"/>'
  html+='<rect x="427" y="-167" width="26" height="70" fill="#dbc8a2"/>'
@@ -102,7 +102,7 @@ function routeMap(chosen){
  }
  out.innerHTML='<button id="linesMap" class="under">All city lines &amp; terminals →</button>'+html+'</div></div><div class="fine">Green outlines follow 1950 map corrections. Stops and timing are illustrative. A ride loads its boarding time.</div>'
  $('linesMap').onclick=()=>show('lines')
- for(let i=0;i<stops.length;i++)for(let id of ['pick','marker'])$(id+i).onclick=()=>{routeMap(i);$('pick'+i).focus({preventScroll:true})}
+ for(let i=0;i<stops.length;i++)for(let id of ['pick','marker'])$(id+i).onclick=()=>{if(panel==='places')show('map',true);routeMap(i);$('pick'+i).focus({preventScroll:true})}
  $('land').onclick=()=>{leave(chosen);resume();notify(stops[chosen])}
  $('showGuide').onclick=()=>show('guide')
  $('gotoTitche').onclick=()=>visitSite(0)

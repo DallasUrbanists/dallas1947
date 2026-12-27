@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dallas 1947 · City lines & weekend timetables</title>
 <style>
 :root{--ink:#182926;--paper:#fff1d3;--amber:#ffc15b;--red:#a73921;--panel:#142925f2;color:var(--paper);font:16px/1.45 "Segoe UI",Arial,sans-serif}
@@ -163,35 +163,70 @@ button.chip:hover,button.picked{color:#fff1d5;background:#17433c;border-color:#1
 #sheet .dep b{display:block;color:#1b423d}#sheet .dep small{font-size:12px}#sheet .dep button{white-space:nowrap}
 @media(max-width:800px){#sheet .dep{grid-template-columns:78px 1fr auto;font-size:12px}#sheet .dep .chip{font-size:11px;padding:5px}#networkBtn{font-size:12px;padding:5px;display:block}#sheet .navBar h2{font-size:22px}.selectors{max-height:15vh;overflow:auto}#sheet .chip{padding:4px 6px;font-size:12px}}
 @media(max-height:705px) and (min-width:761px){#intro .actions{grid-template-columns:repeat(3,1fr);max-width:600px;margin-top:9px}#intro .actions button{padding:6px;min-height:34px}#intro h1{font-size:15vh}}
+
+/* Player Interface 01 — a shared shell, two launch paths and contextual HUD. */
+:root{--paper:#fff3d8;--amber:#ffc65f;--panel:#142925ee;--edge:#d8c49b;--muted:#b8c8ba}
+body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #ce7d27;outline-offset:3px}
+#intro{padding:max(22px,6vw);justify-content:center;align-items:flex-start;background:linear-gradient(90deg,rgba(8,30,29,.93) 0%,rgba(8,30,29,.86) 27%,rgba(8,30,29,.42) 52%,transparent 77%),linear-gradient(0deg,#071f20c9,transparent 28%);overflow:auto}
+#intro .landingTop{position:absolute;top:max(22px,env(safe-area-inset-top));right:max(25px,env(safe-area-inset-right));display:flex;gap:8px;align-items:center}
+#intro .landingTop button{min-height:44px;padding:8px 14px;border:1px solid #f3deac75;background:#102b29c9;border-radius:4px;font-size:14px;display:flex;align-items:center;gap:8px}
+#intro .landingTop svg,.tools svg{width:20px;height:20px;flex:none}
+.landingContent{width:min(550px,74vw);position:relative;margin-bottom:4vh}
+#intro h1{font-size:clamp(86px,min(14vw,18vh),178px);margin:22px 0 22px;line-height:.82;letter-spacing:-.075em}
+#intro .kicker{font-size:13px;letter-spacing:.18em;color:#ffc65f}
+#intro .introDesc{font:400 clamp(16px,1.65vw,22px)/1.4 'Segoe UI',Arial,sans-serif;max-width:410px;color:#fcebd0;text-wrap:pretty}
+#intro .actions{position:static;inset:auto;width:min(100%,380px);display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:30px;max-width:none}
+#intro .actions button{font:600 17px/1.2 'Segoe UI',Arial,sans-serif;letter-spacing:0;text-transform:none;min-height:57px;text-align:left;padding:13px 17px;display:flex;justify-content:space-between;align-items:center;border-radius:4px}
+#intro .actions .outline{background:#0b2825bb;border-color:#ddcaa87d}#intro .actions .primary{box-shadow:0 3px 0 #a45b27}
+#intro .actions button span{font-size:22px;font-weight:400}#intro footer{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:max(22px,6vw);right:max(22px,6vw);align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#intro footer .brand{font-size:12px;letter-spacing:.05em;color:#d5d4be}#intro footer button{font-size:13px;padding:8px 0;min-height:44px;text-align:left;color:#ffedca;border-bottom:none}#intro footer button:hover{text-decoration:underline}
+.top{top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));gap:12px;flex-wrap:nowrap;align-items:flex-start}
+.top .panel{display:flex;flex-direction:column;gap:0;align-items:stretch;min-width:0;max-width:min(380px,67vw);padding:11px 14px;border-color:#eedbb864;border-radius:6px;background:#122b29ed}
+.locationLine{display:flex;gap:9px;align-items:center}.locationLine>div:last-child{min-width:0}.locationLine #lineNo{font:bold 18px Georgia;padding:5px 7px;color:#ffc65f;border:1px solid #fbc77080;border-radius:4px;flex:none}.locationLine #where{display:block;font:bold clamp(18px,1.65vw,24px)/1.13 Georgia,serif;overflow-wrap:anywhere}
+.locationLine #route{font-size:12px;line-height:1.3;color:#e9dcbc;margin-top:4px}.hudMeta{display:flex;gap:11px;align-items:center;font-size:12px;color:#e6d9bc;margin-top:6px}.hudMeta #clock{font-size:12px;letter-spacing:0}.hudMeta #compass{background:none;padding:0;font-size:11px;border-radius:0;color:#dfc58c;margin-left:auto}
+#hud[data-context=walk] #lineNo,#hud[data-context=bench] #lineNo,#hud[data-context=view] #lineNo,#hud[data-context=walk] #route{display:none}
+#hud[data-context=view] .cross,#hud[data-context=bench] .cross{display:none}.cross{width:5px;height:5px;opacity:.8}
+.tools{gap:7px;flex:none}.tools .tool{min-height:44px;padding:10px 14px;font-size:14px;font-weight:600;gap:7px;border-radius:6px;border-color:#eedbb864;background:#122b29ed}.tools kbd{display:none}
+#journey{position:static;width:100%;max-width:none;padding:8px 0 0;margin:7px 0 0;background:none;border:0;border-top:1px solid #ded6bb44;box-shadow:none;border-radius:0}#journey label{font-size:12px}#journey em{font-size:10px}#journey .track{margin:8px 6px 4px}
+#storeGuide{display:none!important}#prompt{bottom:max(30px,env(safe-area-inset-bottom));max-width:min(86vw,440px);white-space:normal;gap:9px;min-height:46px;border-radius:6px;background:#142925ee;font-size:14px;text-align:left;line-height:1.2;padding:10px 13px}#prompt kbd{font-size:13px;padding:4px 7px}#notify{top:26%;max-width:85vw;z-index:1;font-size:13px}
+#exit{bottom:95px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;min-height:44px;font-size:13px;letter-spacing:.03em;padding:8px 15px;border-radius:6px}
+#training{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:max(16px,env(safe-area-inset-left));max-width:270px;background:#122b29e8;border:1px solid #eedbb864;border-radius:6px;padding:10px 12px 10px 14px;pointer-events:auto;color:#fff2d3;box-shadow:0 3px 13px #11202326}
+#training .lessonTop{display:flex;justify-content:space-between;align-items:center;color:#f1c681;font-size:11px;letter-spacing:.05em;margin-bottom:3px}#lessonDismiss{font-size:17px;min-width:30px;min-height:30px;line-height:1;padding:2px 4px}#lessonText{font-size:13px;line-height:1.35}
+#hud[data-context=view] #training,#hud[data-context=ride] #training{display:none}#hud[data-context=view] #windowTour{bottom:80px;width:min(90vw,360px)}#windowTour:not([hidden])~#prompt{bottom:20px;left:50%;right:auto;transform:translateX(-50%)}
+.mobile{display:none!important}body[data-input=touch] .mobile{position:absolute;display:grid!important;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px);gap:4px;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));pointer-events:auto}body[data-input=touch] .mobile button{min-width:46px;min-height:46px;padding:0;font-size:20px;background:#142925c9;color:#fff1d3;border-radius:7px;touch-action:none}body[data-input=touch] .mobile button:first-child{grid-column:2;grid-row:1}body[data-input=touch] .mobile button:nth-child(2){grid-column:1;grid-row:2}body[data-input=touch] .mobile button:nth-child(3){grid-column:2;grid-row:2}body[data-input=touch] .mobile button:nth-child(4){grid-column:3;grid-row:2}body[data-input=touch] .mobile button:last-child{grid-column:3;grid-row:1;font-size:11px}body[data-input=touch] #prompt{left:auto;right:max(12px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));transform:none;max-width:calc(100vw - 187px);text-align:center}body[data-input=touch] #prompt kbd{display:none}body[data-input=touch] #training{bottom:125px;max-width:min(285px,70vw)}body[data-input=touch] #exit{bottom:78px!important;left:auto!important;right:12px!important;transform:none!important}body[data-input=touch] #hud[data-context=view] .mobile{display:none!important}body[data-input=touch] #hud[data-context=view] #prompt{left:50%;right:auto;transform:translateX(-50%);max-width:85vw}
+#sheet{background:rgba(8,24,24,.65);z-index:10;backdrop-filter:blur(7px);padding:16px;align-items:center;justify-items:center;overscroll-behavior:contain}
+#dialog{width:min(520px,95vw);max-height:calc(100dvh - 32px);padding:0 24px 24px;background:linear-gradient(130deg,#fff6df,#f3e2be);border:1px solid #bc9b64;border-radius:8px;box-shadow:0 24px 90px #06171466;overflow-y:auto;overscroll-behavior:contain;user-select:text;scrollbar-color:#a48e65 transparent}
+#sheet.atlas #dialog{width:min(1100px,96vw);padding:0 24px 22px;max-height:calc(100dvh - 32px)}#sheet[data-view=experience] #dialog{width:min(760px,96vw)}
+.dialogBar{position:sticky;top:0;z-index:5;background:#fff4d8;display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 -24px 18px;padding:8px 16px;border-bottom:1px solid #b89d7455;min-height:54px}.dialogBar .dialogBrand{font:bold 17px Georgia;color:#1e463d;letter-spacing:-.03em;margin-right:auto}.dialogBar button{position:static!important;min-height:44px;min-width:44px;padding:7px 9px;line-height:1.1;font:600 14px 'Segoe UI',Arial,sans-serif;border:1px solid #ac95707c;border-radius:4px;color:#274c41;background:#fffbec65}.dialogBar #close{font-size:14px}
+#dialog h2{font:bold clamp(26px,3vw,36px)/1.08 Georgia;letter-spacing:-.035em;margin:0 0 15px;color:#182926}#dialog .uiSub{font-size:15px;color:#475d50;line-height:1.45;margin:0 0 16px}#dialog h3.groupHead{margin:20px 0 8px;font:600 12px 'Segoe UI',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#79583c}
+.navList,.experienceGrid{display:grid;gap:6px}.experienceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.navItem{width:100%;display:grid;grid-template-columns:38px minmax(0,1fr) 16px;text-align:left;gap:10px;align-items:center;padding:11px 13px;min-height:66px;border:1px solid #bfa78480;background:#fff8e8cc;border-radius:5px;color:#1e4238}.navItem:hover,.navItem:focus-visible{background:#e9d8af;color:#173c33;border-color:#90774d}.navItem strong{display:block;font-size:16px;line-height:1.25;color:inherit}.navItem small{display:block;color:#516154;font-size:12px;line-height:1.35;margin-top:3px}.navSymbol{display:grid;place-items:center;background:#dce3d2;border-radius:4px;width:34px;height:34px;color:#245346}.navSymbol svg{width:21px;height:21px}.chevron{font-size:25px;font-weight:400;color:#886c45}.navList #menuResume,.navList #menuStart{background:#244d42;color:#fff4d8;border-color:#244d42}.navList #menuResume small,.navList #menuStart small{color:#e7e0cc}.navList #menuResume .navSymbol,.navList #menuStart .navSymbol{background:#38685a;color:#ffcc75}
+.uiQuiet{display:block;color:#624e38;border:1px solid #ad9772;border-radius:4px;text-align:center;width:100%;padding:12px;min-height:44px;margin:16px 0 0;font-weight:600}.uiQuiet:hover{background:#ead4aa;color:#463725}.uiVersion{font-size:12px;color:#695e4b;margin-top:12px}.profileOptions{display:flex;gap:6px;flex-wrap:wrap}.profileOptions button{min-height:44px!important;padding:8px 12px!important}.profileOptions button[aria-pressed=true]{color:#fff5df;background:#244d42;border-color:#244d42}.profileNote{color:#4c5e55;font-size:13px!important}
+#uiTabs{display:flex;gap:6px;overflow-x:auto;flex-wrap:wrap;margin:0 0 15px;padding:0 0 9px;border-bottom:1px solid #b89d7477}#uiTabs button{flex:1 0 auto;min-height:44px;background:#fff7e1;border:1px solid #ac95707c;border-radius:4px;color:#254c40;font:600 14px 'Segoe UI',Arial,sans-serif;padding:8px 13px}#uiTabs button[aria-pressed=true]{background:#244d42;color:#fff4d8;border-color:#244d42}
+#sheet[data-view=places] .routeGrid{display:block}#sheet[data-view=places] .stopList,#sheet[data-view=places] .plan,#sheet[data-view=places] #linesMap{display:none}#sheet[data-view=places] #map{max-height:48vh}#sheet[data-view=places] .sights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#sheet[data-view=places] .sights button{min-height:44px;padding:7px 12px;font-size:13px}#sheet .pick,#sheet .chip,#sheet .folio button,#sheet .guideNav button,#sheet .sights button,#sheet .choices button{min-height:44px}#sheet .selectors{max-height:none;overflow:visible}#sheet .dep button{min-height:44px}
+#sheet.conversation{padding:12px;justify-items:start;align-items:end}#sheet.conversation #dialog{width:min(420px,95vw);max-height:80dvh;padding:0 18px 18px}#sheet.conversation .dialogBar{margin:0 -18px 12px}#sheet.conversation .dialogBrand{font-size:15px}
+@media(max-width:760px){#intro{background:linear-gradient(0deg,rgba(7,29,28,.98) 4%,rgba(7,29,28,.92) 24%,rgba(7,29,28,.43) 65%,transparent 92%),linear-gradient(100deg,#0c262558,transparent);justify-content:flex-end;padding:22px 22px max(88px,calc(env(safe-area-inset-bottom) + 70px));align-items:stretch}.landingContent{width:100%;max-width:450px;margin-bottom:0}#intro .landingTop{top:max(12px,env(safe-area-inset-top));right:12px}#intro .landingTop button{font-size:13px}#intro .kicker{font-size:11px}#intro h1{font-size:clamp(80px,24vw,132px);margin:15px 0 17px}#intro .introDesc{font-size:16px}#intro .actions{margin-top:20px;gap:8px;width:100%}#intro .actions button{min-height:53px;font-size:16px}#intro footer{left:22px;right:22px;bottom:max(12px,env(safe-area-inset-bottom));font-size:12px;justify-content:space-between}#intro footer .brand{font-size:11px}.top{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));gap:6px}.top .panel{padding:8px 10px;max-width:calc(100vw - 136px)}.locationLine #where{font-size:17px}.locationLine #route{font-size:11px}.locationLine #lineNo{padding:4px 5px;font-size:15px}.hudMeta{gap:6px;font-size:11px;margin-top:4px}.hudMeta #clock{font-size:11px}.hudMeta #compass{display:none}.tools{gap:4px}.tools .tool{padding:8px 9px;min-width:51px;min-height:44px;flex-direction:column;font-size:10px;gap:2px}.tools .tool svg{width:18px;height:18px}#prompt{left:50%;right:auto;transform:translateX(-50%);bottom:16px;max-width:80vw}#prompt kbd{display:inline-block}#training{max-width:190px;bottom:80px;padding:6px 10px}#training .lessonTop{font-size:10px}#lessonText{font-size:12px}#sheet{padding:0;align-items:end}#sheet #dialog,#sheet.atlas #dialog{width:100%;max-height:100dvh;height:auto;border-radius:10px 10px 0 0;padding:0 15px max(20px,env(safe-area-inset-bottom));border:0;max-width:none;min-height:min(480px,82dvh)}#sheet .dialogBar{margin:0 -15px 14px;padding:7px 10px;min-height:53px}#sheet #dialog h2{font-size:27px}#uiTabs button{font-size:12px;padding:7px 9px;min-height:44px}.experienceGrid{grid-template-columns:1fr}.navItem{min-height:65px;padding:10px 11px}.navItem strong{font-size:15px}#sheet[data-view=places] .sights{grid-template-columns:repeat(2,minmax(0,1fr))}#sheet.conversation #dialog{min-height:0;max-height:65dvh;width:100%;padding:0 15px 15px}#sheet.conversation{padding:0;align-items:end}#sheet.conversation .dialogBar{margin:0 -15px 10px}}
+@media(max-height:550px) and (min-width:560px){#intro{justify-content:center;align-items:flex-start;padding:16px 5vw 36px;background:linear-gradient(90deg,#0b2524ed 0%,#0b2524b0 42%,transparent 75%)}.landingContent{max-width:440px;width:62%;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;margin-bottom:0;align-items:end}.landingContent .kicker{display:flex;grid-column:1/-1;font-size:10px}.landingContent h1{font-size:clamp(57px,19vh,94px)!important;grid-row:2;margin:12px 0 10px!important}.landingContent .introDesc{grid-column:1;grid-row:3;font-size:13px!important}.landingContent #load,.landingContent .actions{grid-column:2;grid-row:2/4;margin:0!important;align-self:end}.landingContent .actions button{min-height:44px!important;font-size:13px!important;padding:7px 10px!important}.landingContent .actions{min-width:180px}#intro footer{bottom:2px;left:5vw}#intro .landingTop{top:8px;right:8px}#intro footer button{min-height:34px}#training{max-width:220px;bottom:12px}body[data-input=touch] #training{bottom:117px;max-width:215px}#sheet{padding:0;align-items:center}#sheet #dialog,#sheet.atlas #dialog{max-height:100dvh;height:auto;min-height:0;max-width:100vw}#sheet[data-view=places] #map{max-height:45vh}}
+@media(max-width:350px){#intro{padding-inline:15px}#intro footer{left:15px;right:15px}.tools .tool{padding:6px;min-width:43px}.top .panel{max-width:calc(100vw - 113px)}.locationLine #where{font-size:15px}.hudMeta #clock{font-size:10px}#uiTabs{gap:4px}#uiTabs button{padding:6px;font-size:11px}.profileOptions button{flex:1 0 100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
 </style></head>
-<body><canvas id="view" tabindex="0" aria-label="First-person 3D Dallas. Press L to toggle mouse look, or use arrow keys."></canvas><div class="wash"></div>
-<section id="intro">
-<div class="seal"><span class="badge">16</span><div><div class="micro">Streetcar line</div><div class="dest">Seventh</div></div></div>
-<div class="kicker">Feb 28 &nbsp;–&nbsp; March 2</div><h1>Dallas<br><em>1947</em></h1>
-<p>Streetcars, trolley coaches &amp; buses</p>
-<div id="load">Preparing the street…</div>
-<div class="actions" id="actions" hidden><button class="primary" id="tour">Explore city lines →</button><button class="outline" id="dates">Choose day &amp; time</button><button class="outline" id="stpaul">Explore St. Paul</button><button class="outline" id="quick">Ride all 14 stops &nbsp; →</button><button class="outline" id="guide">Field guide</button><button class="outline" id="ervay">Explore Ervay</button><button class="outline" id="shopWindows">Neiman Marcus</button><button class="outline" id="akard">Explore Akard</button><button class="outline" id="enter">Commerce &amp; Record</button><button class="outline" id="visit">Visit Skillern’s</button></div>
-<footer><span class="micro">Building Sync 005 · Transport 01 &nbsp; / &nbsp; Private study</span><button class="micro under" id="about">About the reconstruction</button></footer>
+<body data-input="desktop"><canvas id="view" tabindex="0" aria-label="First-person 3D Dallas. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div class="wash"></div>
+<section id="intro" aria-label="Dallas 1947 title screen">
+ <div class="landingTop"><button id="titleSettings" aria-label="Settings and controls"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="#142925"/><circle cx="15" cy="17" r="2.5" fill="#142925"/></svg>Settings</button></div>
+ <div class="landingContent"><div class="kicker">Feb 28 – March 2, 1947</div><h1>Dallas<br><em>1947</em></h1><p class="introDesc">Explore a living reconstruction of downtown Dallas.</p><div id="load" role="status">Preparing the street…</div>
+ <div class="actions" id="actions" hidden><button class="primary" id="enter">Explore Dallas <span aria-hidden="true">→</span></button><button class="outline" id="chooseExperience">Choose an experience <span aria-hidden="true">›</span></button></div></div>
+ <footer><span class="brand">A Dallas Urbanists project</span><button id="about">About the project</button></footer>
 </section>
-<section id="hud" hidden>
- <div class="top"><div class="panel"><div class="badge" id="lineNo">16</div><div><b id="where"></b><small id="route"></small></div></div>
- <div class="tools">
- <button class="tool" id="bankBtn" title="Mercantile clock (C)" aria-label="Mercantile clock"><svg viewBox="0 0 24 24"><path d="M5 22V6h14v16M8 6V3h8v3M12 3V0M8 20h8"/><circle cx="12" cy="12" r="4"/><path d="M12 9v3l2 1"/></svg><kbd>C</kbd></button>
- <button class="tool" id="skyBtn" title="View Pegasus (G)" aria-label="View Pegasus"><svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M2 16l3-11h5v11m4 0V5h5l3 11M10 9h4M10 14h4"/></svg><kbd>G</kbd></button>
- <button class="tool" id="lookBtn" title="Toggle mouse look (L)" aria-label="Mouse look" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M6 10h12"/></svg><span id="lookState">Mouse look</span><kbd>L</kbd></button>
-<button class="tool" id="speaker" title="Sound (V)" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
-<button class="tool" aria-label="City lines and terminals (N)" id="networkBtn" title="City lines and terminals (N)">Lines <kbd>N</kbd></button><button class="tool" id="timeBtn" aria-label="Choose time" title="Change time (T)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="clock"></span></button>
- <button class="tool" id="mapBtn" aria-label="Route map" title="Route map (M)"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg></button>
- <button class="tbtn" id="helpBtn" aria-label="Controls" title="Controls (H)">?</button>
- </div></div>
- <button id="journey" hidden aria-label="Open route map"><label><span id="endOfLine"></span><em>Route · M</em></label><div class="track"><div id="routeRun"></div><i style="left:0.0000%"></i><i style="left:7.6923%"></i><i style="left:15.3846%"></i><i style="left:23.0769%"></i><i style="left:30.7692%"></i><i style="left:38.4615%"></i><i style="left:46.1538%"></i><i style="left:53.8462%"></i><i style="left:61.5385%"></i><i style="left:69.2308%"></i><i style="left:76.9231%"></i><i style="left:84.6154%"></i><i style="left:92.3077%"></i><i style="left:100.0000%"></i><span id="bead"></span></div></button>
- <button id="storeGuide" hidden>Skillern’s • View map</button><div class="cross"></div><div id="notify" hidden></div>
- <div id="windowTour" hidden><button id="windowPrev" aria-label="Previous window" title="Previous window (left arrow)">←</button><div><div class="micro">Spring collection &nbsp;·&nbsp; 1947</div><b id="windowName"></b></div><button id="windowNext" aria-label="Next window" title="Next window (right arrow)">→</button></div>
- <button id="prompt"><kbd>E</kbd><span id="hint"></span></button>
- <div id="stats" hidden></div><div class="bottom"><div id="tips"><kbd>WASD</kbd> Walk <kbd>Shift</kbd> Run <kbd>L</kbd> Mouse look <kbd>Esc</kbd> Cursor <kbd>M</kbd> Map <kbd>T</kbd> Time <kbd>G</kbd> Pegasus <kbd>C</kbd> Clock</div><span id="compass"></span></div>
- <div class="mobile"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button><button data-key="shift">Run</button></div>
+<section id="hud" hidden aria-label="Game controls">
+ <div class="top"><div class="panel"><div class="locationLine"><span id="lineNo"></span><div><b id="where"></b><small id="route"></small></div></div><div class="hudMeta"><span id="clock"></span><span id="compass" aria-label="Heading"></span></div><button id="journey" hidden aria-label="Open route map"><label><span id="endOfLine"></span><em>Route</em></label><div class="track"><div id="routeRun"></div><i style="left:0.0000%"></i><i style="left:7.6923%"></i><i style="left:15.3846%"></i><i style="left:23.0769%"></i><i style="left:30.7692%"></i><i style="left:38.4615%"></i><i style="left:46.1538%"></i><i style="left:53.8462%"></i><i style="left:61.5385%"></i><i style="left:69.2308%"></i><i style="left:76.9231%"></i><i style="left:84.6154%"></i><i style="left:92.3077%"></i><i style="left:100.0000%"></i><span id="bead"></span></div></button></div>
+ <div class="tools"><button class="tool" id="mapBtn" aria-label="Map and transit" title="Map (M)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>Map</button><button class="tool" id="menuBtn" title="Game menu (Esc or Tab when captured)" aria-label="Game menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button></div></div>
+ <span id="storeGuide" hidden></span><div class="cross" aria-hidden="true"></div><div id="notify" role="status" hidden></div>
+ <div id="windowTour" hidden><button id="windowPrev" aria-label="Previous window" title="Previous window (left arrow)">←</button><div><div class="micro">Spring collection · 1947</div><b id="windowName"></b></div><button id="windowNext" aria-label="Next window" title="Next window (right arrow)">→</button></div>
+ <button id="prompt" hidden><kbd aria-hidden="true">E</kbd><span id="hint"></span></button><div id="stats" hidden></div>
+ <div id="training" hidden><div class="lessonTop"><span>How to play · <span id="lessonStep"></span></span><button id="lessonDismiss" aria-label="Dismiss tutorial">×</button></div><div id="lessonText"></div></div>
+ <div class="mobile" aria-label="Touch movement controls"><button data-key="w" aria-label="Move forward">↑</button><button data-key="a" aria-label="Move left">←</button><button data-key="s" aria-label="Move backward">↓</button><button data-key="d" aria-label="Move right">→</button><button data-key="shift" aria-label="Run">Run</button></div>
 </section>
-<section id="sheet" hidden><article role="dialog" aria-modal="true" aria-label="Visitor information"><button id="close" aria-label="Close">×</button><div id="contents"></div></article></section>
+<section id="sheet" hidden><article id="dialog" role="dialog" aria-modal="true" aria-label="Visitor information"><div class="dialogBar"><button id="back" aria-label="Back" hidden>← Back</button><span class="dialogBrand">Dallas 1947</span><button id="close" aria-label="Close menu">Close ×</button></div><nav id="uiTabs" aria-label="Map and transit sections" hidden><button id="navPlaces">Places</button><button id="navTransit">City lines</button><button id="navRoute">Route 16</button><button id="navTerminals">Terminals</button></nav><div id="contents"></div></article></section>
 <script>
 window.onerror=function(msg){let load=document.getElementById('load');load.hidden=false;load.textContent=String(msg).slice(0,155)}
 </script>
@@ -7826,7 +7861,7 @@ function atTitche({x,z}){
  return x>=980&&x<=998.5&&(z>97.18&&z<=100||z>=161.8&&z<167.85)||x>976.04&&x<=980&&z>=100&&z<=164
 }
 function visitSite(i){
- if(mode==='intro')start()
+ if(mode==='intro'){uiLaunch(()=>{start();visitSite(i)});return}
  viewing=false;crossing=null;bench=null;walking=false;mode='foot'
  const [code,title,note,x,z,yaw,pitch]=visits[i]
  player={x,z,yaw,pitch}
@@ -7863,7 +7898,7 @@ function fieldGuide(page=0){
  }
  html+='</div><div class="fine">Choose a sidewalk view. '+(page>=2?''+Object.keys(BLOCK_INDEX).length+' historical blocks · '+Object.values(BLOCK_INDEX).reduce((n,b)=>n+b.total,0)+' primary sections assessed. Sanborn corrections run through May 1950. The 1947 reconstruction remains provisional.':'Preliminary exteriors on a simplified street grid. The window displays, colors and lettering are interpretations.')+' Press B to return.</div>'
  $('contents').innerHTML=html
- $('netGuide').onclick=()=>{if(mode==='intro')start();show('lines')}
+ $('netGuide').onclick=()=>{if(mode==='intro')uiLaunch(()=>{start();show('lines')});else show('lines')}
  for(let k=0;k<tabs.length;k++)$('chapter'+k).onclick=()=>fieldGuide(k)
  for(let i=bounds[page];i<bounds[page+1];i++)$('view'+i).onclick=()=>visitSite(i)
 }
@@ -8117,7 +8152,7 @@ function routeMap(chosen){
  const p=viewing?player:camera(),out=$('contents'),q=platforms[chosen]
  let line=[rail(0),...route.slice(1,-1).map(([x,z])=>({x,z})),rail(TRIPS.span)].map(p=>[p.x,p.z]).map(([x,z])=>x+','+(-z)).join(' ')
  let pick=platforms.map(s=>rail(s.s))
- let html='<div class="micro">Dallas Railway &amp; Terminal &nbsp; / &nbsp; Route study</div><h2 class="lineTitle"><span>16</span> Seventh line</h2>'
+ let html=panel==='places'?'<h2>Explore downtown</h2><p class="uiSub">Choose a landmark below, or select a stop on the map to plan the ride. The route and stops are illustrative.</p>':'<div class="micro">Dallas Railway &amp; Terminal &nbsp; / &nbsp; Route study</div><h2 class="lineTitle"><span>16</span> Seventh line</h2>'
  html+='<div class="routeGrid"><div><svg id="map" viewBox="-194 -282 1364 630" aria-label="Downtown Dallas. North up. Select a stop." role="group">'
  html+='<defs><pattern id="blocks" x="0" y="0" width="88" height="88" patternUnits="userSpaceOnUse"><rect x="9" y="9" width="70" height="70" rx="4" fill="#dbc8a2" stroke="#c2ac82"/><rect x="13" y="13" width="62" height="62" rx="2" fill="none" stroke="#cfb88e"/></pattern></defs><rect x="-90" y="-273" width="1242" height="611" fill="url(#blocks)"/><rect x="772" y="-79" width="40" height="70" fill="#dbc8a2"/>'
  html+='<rect x="427" y="-167" width="26" height="70" fill="#dbc8a2"/>'
@@ -8159,7 +8194,7 @@ function routeMap(chosen){
  }
  out.innerHTML='<button id="linesMap" class="under">All city lines &amp; terminals →</button>'+html+'</div></div><div class="fine">Green outlines follow 1950 map corrections. Stops and timing are illustrative. A ride loads its boarding time.</div>'
  $('linesMap').onclick=()=>show('lines')
- for(let i=0;i<stops.length;i++)for(let id of ['pick','marker'])$(id+i).onclick=()=>{routeMap(i);$('pick'+i).focus({preventScroll:true})}
+ for(let i=0;i<stops.length;i++)for(let id of ['pick','marker'])$(id+i).onclick=()=>{if(panel==='places')show('map',true);routeMap(i);$('pick'+i).focus({preventScroll:true})}
  $('land').onclick=()=>{leave(chosen);resume();notify(stops[chosen])}
  $('showGuide').onclick=()=>show('guide')
  $('gotoTitche').onclick=()=>visitSite(0)
@@ -8665,8 +8700,7 @@ function audioPause(pause){
 function toggleAudio(){
  muted=!muted
  if(!muted)enableAudio()
- $('speaker').setAttribute('aria-pressed',String(!muted))
- $('waves').setAttribute('d',muted?'M16 9l6 6m0-6l-6 6':'M16 8q4 4 0 8m3-11q7 7 0 14')
+ $('speaker')?.setAttribute('aria-pressed',String(!muted))
  audioPause(!!panel)
  notify(muted?'Sound off · V to restore':'Sound on · V to mute')
 }
@@ -8682,6 +8716,145 @@ function pourSoda(){
  }
 }
 function soundFrame(cam){if(acoustics&&!muted)acoustics.step(cam)}
+
+// Phase 1: a single navigation shell and input-profile preference. The existing
+// simulation and input adapters remain the sole owners of movement and actions.
+                                
+const uiPrefsKey='dallas1947.interface.v1'
+function uiReadPrefs(){try{return JSON.parse(localStorage.getItem(uiPrefsKey)||'{}')||{}}catch{return {}}}
+let uiPrefs=uiReadPrefs(),uiProfile          ='desktop',uiPending                =null
+let uiTrail         =[],uiFocus    =null,uiLesson=0
+function uiSave(){try{localStorage.setItem(uiPrefsKey,JSON.stringify(uiPrefs))}catch{}}
+function uiMedia(q       ){return !!window.matchMedia?.(q).matches}
+function uiDetect()                      {
+ const touch=(navigator.maxTouchPoints||0)>0||uiMedia('(any-pointer: coarse)')
+ const mouse=uiMedia('(any-pointer: fine)')&&uiMedia('(any-hover: hover)')
+ if(touch&&mouse)return 'uncertain'
+ if(touch)return 'touch'
+ if(mouse||!window.matchMedia)return 'desktop'
+ return 'uncertain'
+}
+function uiSetProfile(p          ,remember=false){
+ uiProfile=p
+ if(remember){uiPrefs.profile=p;uiSave()}
+ if(document.body)document.body.dataset.input=p
+ keys.clear();drag=null
+ if(p==='touch'&&(capturing||fallbackLook))releaseLook(false)
+ if(p==='desktop'&&mode==='intro')wantsLook=true
+ uiPaintLesson()
+}
+function uiLaunch(action         ){
+ if(mode!=='intro'){action();return}
+ const pref=uiPrefs.profile
+ const inferred=pref==='touch'||pref==='desktop'?pref:uiDetect()
+ if(inferred==='uncertain'){
+   uiPending=action;show('input-choice');return
+ }
+ uiSetProfile(inferred);action()
+}
+function uiFinishChoice(p          ){
+ const action=uiPending;uiPending=null;uiSetProfile(p,true)
+ if(action)action();else resume()
+}
+const uiIcon=(name       )=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+({
+ map:'<path d="m3 5 6-2 6 3 6-3v16l-6 3-6-3-6 2zM9 3v16M15 6v16"/>',
+ play:'<path d="m9 5 11 7-11 7z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/>',
+ book:'<path d="M12 6C8 3 3 4 3 4v15c4-1 6-1 9 2 3-3 6-3 9-2V4s-5-1-9 2zM12 6v15"/>',
+ controls:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="currentColor"/><circle cx="15" cy="17" r="2.5" fill="currentColor"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
+ pin:'<path d="M12 22s7-7 7-13a7 7 0 0 0-14 0c0 6 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/>',
+ tram:'<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M9 18l-3 4m9-4 3 4M9 15h.01M15 15h.01M12 3V1"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 1-1 2-1 2m0 3h.01"/>',
+ }[name]||'')+'</svg>'
+const uiItem=(id,title,desc,icon='pin')=>'<button class="navItem" id="'+id+'"><span class="navSymbol">'+uiIcon(icon)+'</span><span><strong>'+title+'</strong><small>'+desc+'</small></span><span class="chevron" aria-hidden="true">›</span></button>'
+const uiHeading=(title,sub='')=>'<h2>'+title+'</h2>'+(sub?'<p class="uiSub">'+sub+'</p>':'')
+function uiBind(id,fn){const e=$(id);if(e)e.onclick=fn}
+function uiPage(which){
+ const out=$('contents'),playing=mode!=='intro'
+ if(which==='game-menu'){
+   out.innerHTML=uiHeading(playing?'Game menu':'Dallas 1947')+'<div class="navList">'+
+   (playing?uiItem('menuResume','Resume exploration','Return to where you left off','play'):uiItem('menuStart','Explore Dallas','Enter the city','play'))+
+   uiItem('menuMap','Map & transit','Places, city lines and terminal boards','map')+
+   uiItem('menuTime','Day & time','Explore the historical weekend','clock')+
+   uiItem('menuGuide','Field guide','Buildings, landmarks and historical information','book')+
+   uiItem('menuSettings','Settings & controls','Input, sound and help','controls')+
+   uiItem('menuProject','About the project','Evidence and reconstruction notes','info')+'</div>'+(playing?'<button id="menuHome" class="uiQuiet">Return to title screen</button>':'')
+   uiBind('menuStart',()=>uiLaunch(()=>start()));uiBind('menuResume',()=>resume(true))
+   uiBind('menuMap',()=>show('places'));uiBind('menuTime',()=>playing?show('time'):uiLaunch(()=>{start();show('time')}))
+   uiBind('menuGuide',()=>show('guide'));uiBind('menuSettings',()=>show('settings'));uiBind('menuProject',()=>show('project'));uiBind('menuHome',()=>show('confirm-home'))
+ }else if(which==='experience'){
+   out.innerHTML=uiHeading('Choose an experience','Start anywhere in the reconstructed city.')+'<h3 class="groupHead">Explore places</h3><div class="experienceGrid">'+
+   uiItem('placeRecord','Commerce & Record','A street corner and streetcar turn')+uiItem('stpaul','St. Paul','Titche-Goettinger and Main Street')+uiItem('ervay','Ervay','Neiman Marcus and the Mercantile')+uiItem('akard','Akard','The Adolphus and Magnolia')+uiItem('visit','Skillern’s','Step inside the corner drugstore')+uiItem('shopWindows','Neiman Marcus','Browse imagined spring window displays')+'</div><h3 class="groupHead">Ride and discover transit</h3><div class="experienceGrid">'+
+   uiItem('quick','Ride all 14 stops','The illustrative Car 620 shuttle','tram')+uiItem('tour','City lines','Local streetcars, trolley coaches and buses','tram')+uiItem('terminalStart','Union Terminal','Explore the passenger rail demonstration','tram')+uiItem('terminalBoard','Terminal boards','Regional rail, buses and interurban services','clock')+'</div><h3 class="groupHead">Choose the time</h3>'+uiItem('dates','Day & time','February 28, March 1, March 2 or Typical Dallas','clock')
+   const go=(id,fn)=>uiBind(id,()=>uiLaunch(()=>{start(id==='quick');fn?.()}))
+   go('placeRecord',null);go('stpaul',()=>{sec=originTime+3;refresh();visitSite(0)});go('ervay',()=>{sec=originTime+service[1].at+3;refresh();ervayStart()});go('akard',akardStart);go('visit',shopStart);go('shopWindows',()=>visitNeiman(true));go('quick',null);go('tour',()=>show('lines'));go('terminalStart',meetTrain);go('terminalBoard',()=>show('departures'));go('dates',()=>show('time'))
+ }else if(which==='settings'){
+   out.innerHTML=uiHeading('Settings & controls')+'<h3 class="groupHead">Input method</h3><p class="uiSub">Choose how you move and look. You can change this at any time.</p><div class="profileOptions">'+
+   [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p><h3 class="groupHead">Game controls</h3><div class="navList">'+uiItem('speaker',muted?'Sound off':'Sound on','Toggle city ambience','controls')+uiItem('controlsHelp','How to play','Movement, interaction and shortcuts','help')+uiItem('tutorialAgain','Show tutorial again','Restore the first-time movement hints','play')+'</div>'+(playing&&uiProfile==='desktop'?'<button class="uiQuiet" id="captureLook">Resume with mouse look</button>':'')
+   for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{if(p==='auto'){delete uiPrefs.profile;uiSave();const detected=uiDetect();if(detected!=='uncertain')uiSetProfile(detected)}else uiSetProfile(p             ,true);uiPage('settings');$('profile-'+p).focus()})
+   $('profileNote').textContent=uiProfile==='touch'?'Touch profile: directional controls and drag to look. Dual joysticks and motion look are planned for later phases.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
+   uiBind('speaker',()=>{toggleAudio();uiPage('settings');$('speaker').focus()});uiBind('controlsHelp',()=>show('help'));uiBind('tutorialAgain',()=>{uiPrefs.tutorial=false;uiLesson=0;uiSave();resume();uiPaintLesson()});uiBind('captureLook',()=>{wantsLook=true;resume(true)})
+ }else if(which==='project'){
+   out.innerHTML=uiHeading('About the project','A historical reconstruction by Dallas Urbanists.')+'<div class="navList">'+uiItem('projectNotes','Reconstruction notes','Research, historical uncertainty and sources','info')+uiItem('projectGuide','Field guide','Explore what we know about buildings and places','book')+'</div><div class="notice">The development roadmap and camera controls are being developed independently and will be integrated into this menu when ready.</div><div class="uiVersion">Player Interface 01 · Building Sync 005 · Transportation 01</div>'
+   uiBind('projectNotes',()=>show('about'));uiBind('projectGuide',()=>show('guide'))
+ }else if(which==='input-choice'){
+   out.innerHTML=uiHeading('How would you like to explore?','Choose your controls. You can change them anytime in Settings.')+'<div class="navList">'+uiItem('chooseDesktop','Keyboard & mouse','Walk with WASD and look with the mouse','controls')+uiItem('chooseTouch','Touch controls','Move using the on-screen controls','controls')+'</div>'
+   uiBind('chooseDesktop',()=>uiFinishChoice('desktop'));uiBind('chooseTouch',()=>uiFinishChoice('touch'))
+ }else if(which==='confirm-home'){
+   out.innerHTML=uiHeading('Return to title?','This ends the current exploration. Your control preferences will be kept.')+'<button class="primary" id="confirmHome">Return to title</button><button class="uiQuiet" id="cancelHome">Keep exploring</button>'
+   uiBind('confirmHome',()=>{viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',()=>uiBack())
+ }
+}
+const uiNewPages=['game-menu','experience','settings','project','input-choice','confirm-home']
+const uiMapPages=['places','lines','map','departures']
+function uiBeforePanel(which       ,replace=false){
+ if(!panel){uiTrail=[];uiFocus=document.activeElement}
+ else if(panel!==which&&!replace)uiTrail.push(panel)
+ if(which!=='input-choice')uiPending=null
+}
+function uiAfterPanel(which){
+ $('intro').inert=true;$('hud').inert=true;cvs.inert=true
+ $('sheet').setAttribute('data-view',which)
+ $('dialog').setAttribute('aria-label',({places:'Map and places',map:'Streetcar route map',lines:'City lines',departures:'Terminal boards','game-menu':'Game menu',experience:'Choose an experience',settings:'Settings and controls',project:'About the project','input-choice':'Select controls','confirm-home':'Return to title',time:'Day and time',guide:'Field guide',help:'How to play'}[which]||'Visitor information'))
+ $('back').hidden=!uiTrail.length;$('close').textContent=mode==='intro'?'Close':'Close';$('uiTabs').hidden=!uiMapPages.includes(which)
+ for(const [id,p] of [['navPlaces','places'],['navTransit','lines'],['navRoute','map'],['navTerminals','departures']])$(id).setAttribute('aria-pressed',String(which===p))
+ $('dialog').scrollTop=0;$('close').focus()
+}
+function uiBack(){if(uiTrail.length){const p=uiTrail.pop();show(p,true)}else resume()}
+function uiClearPanel(){
+ panel='';uiTrail=[];uiPending=null;$('sheet').hidden=true;$('intro').inert=false;$('hud').inert=false;cvs.inert=false
+}
+function uiRestoreFocus(){
+ if(mode==='intro'){if(uiFocus&&uiFocus.isConnected!==false)uiFocus.focus();else $('enter').focus()}
+ else if(uiFocus&&uiFocus.isConnected!==false&&uiFocus!==document.body&&!uiFocus.closest?.('[hidden]'))uiFocus.focus()
+ else cvs.focus()
+ uiFocus=null
+}
+function uiTrap(e              ){
+ if(!panel||e.key!=='Tab')return false
+ const nodes=[...($('dialog').querySelectorAll?.('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),[tabindex="0"]')||[])].filter((x    )=>x.getClientRects?.().length&&!x.closest('[hidden]'))                 
+ if(!nodes.length)return false
+ const a=document.activeElement,first=nodes[0],last=nodes.at(-1)
+ if(e.shiftKey&&(a===first||!nodes.includes(a               ))){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&(a===last||!nodes.includes(a               ))){e.preventDefault();first.focus()}
+ return true
+}
+function uiPaintLesson(){
+ const el=$('training');if(!el)return
+ el.hidden=!!uiPrefs.tutorial||mode==='intro'||uiLesson>=4
+ if(el.hidden)return
+ const messages=uiProfile==='touch'?['Use the arrows to walk.','Drag the scene to look around.','Tap an action when you approach a person, shop or vehicle.','Open Map to discover places and transit.']:['Use W A S D to walk. Hold Shift to run.','Move the mouse or use arrow keys to look.','Press E when an interaction appears.','Press M or open Map to discover the city.']
+ $('lessonText').textContent=messages[uiLesson];$('lessonStep').textContent=(uiLesson+1)+' / 4'
+}
+function uiLearn(event       ){if(uiPrefs.tutorial)return;const expected=['move','look','interact','map'][uiLesson];if(event===expected){uiLesson++;if(uiLesson===4){uiPrefs.tutorial=true;uiSave()}uiPaintLesson()}}
+function uiDismissLesson(){uiPrefs.tutorial=true;uiSave();uiPaintLesson()}
+function uiHud(){
+ const kind=viewing?'view':mode==='foot'?'walk':mode==='bench'?'bench':'ride'
+ $('hud').setAttribute('data-context',kind)
+ // Surface the existing safe alighting action exactly once.
+ if(!$('exit').hidden&&!$('prompt').hidden&&$('hint').textContent.startsWith('Step off'))$('exit').hidden=true
+}
 
 const $=(id       )=>document.getElementById(id)       
 const dist=(p,q)=>Math.hypot(p.x-q.x,p.z-q.z)
@@ -8764,13 +8937,14 @@ function leave(i){
  player={x:s.x,z:s.z,yaw:i===0?1.03:i===1?PI+.947:i===2?PI-.87:i===3?PI+.68:s.vertical?1.18:PI-.48,pitch:i===0?.377:i<=2?.17:.012};mode='foot';bench=null
 }
 function start(direct=false){
+ uiClearPanel();uiFocus=null;
  viewing=false;crossing=null;bench=null;served=false;walking=false;$('notify').hidden=true;noticeEnd=0
  sec=16*3600+20*60+2;refresh();keys.clear()
  player={x:34.7,z:9.01,yaw:2.202,pitch:0}
  mode='foot';last=performance.now();$('intro').hidden=true;$('hud').hidden=false
  if(direct){sec=originTime+1;refresh();leave(0);board();crossing=null}
  cvs.focus()
- beginSession()
+ uiPaintLesson();beginSession()
 }
 function action(){
  if(viewing)return viewing==='windows'?'Leave the display':'Return to the street'
@@ -8809,7 +8983,7 @@ function action(){
 }
 function interact(){
  if(panel||mode==='intro')return
- let cmd=action()
+ let cmd=action();if(cmd)uiLearn('interact')
  if(viewing){toggleView(viewing);return}
  if(mode==='local'){
    if(cmd.startsWith('Step off'))stepDown()
@@ -8867,6 +9041,8 @@ function move(dt){
  player.pitch=clamp(player.pitch+axis('arrowup','arrowdown')*dt*1.1,-1.32,1.3)
  let f=axis('w','s'),s=axis('d','a'),speed=keys.has('shift')?4.9:1.88
  walking=false
+ if(f||s)uiLearn('move')
+ if(axis('arrowright','arrowleft')||axis('arrowup','arrowdown'))uiLearn('look')
  if(mode==='local'){
   if(!satDown)aisle=clamp(aisle+(f*cos(player.yaw)-s*sin(player.yaw))*dt*1.42,-riding.half+1.55,riding.door-.62)
  }else if(mode==='coach'&&!coachSeat){
@@ -8917,7 +9093,7 @@ function camera(){
 }
 function updateHud(cam){
  const i=aboard()?train.i:nearest(player),txt=action()
- $('clock').textContent=(activeDay===3?'':dayLabel[activeDay].slice(0,3)+'  ')+clock(sec)
+ $('clock').textContent=dayLabel[activeDay]+' · '+clock(sec,false)
  $('hint').textContent=txt;$('prompt').hidden=!txt||!!crossing
  const d=Math.round(dist(metres(player),metres(platforms[i])))
  $('where').textContent=aboard()?'Car 620  ·  To '+destination(train.dir):mode==='bench'?'Seated on bench':locationName(player)
@@ -8925,8 +9101,6 @@ function updateHud(cam){
  const inside=inStore(player)&&mode==='foot'&&!viewing
  const station=mode==='coach'||player.x< -91
  $('lineNo').textContent=viewing?'★':station?'UT':'16'
- $('skyBtn').hidden=mode!=='foot'||viewing
- $('bankBtn').hidden=mode!=='foot'||!!viewing
  $('windowTour').hidden=viewing!=='windows'
  if(viewing==='windows'){
    $('where').textContent='Neiman-Marcus'
@@ -8960,13 +9134,12 @@ function updateHud(cam){
  }
  $('compass').textContent=['N','NE','E','SE','S','SW','W','NW'][mod(Math.round(cam.yaw*4/PI),8)]
  $('exit').hidden=!(mode==='coach'&&trainTime(sec).open)&&!(aboard()&&train.open&&train.j===boardedAt)
- routeStrip();connectionHud()
+ routeStrip();connectionHud();uiHud()
  if(performance.now()>noticeEnd)$('notify').hidden=true
 }
-function resume(){
- panel='';$('sheet').hidden=true;keys.clear();last=performance.now()
- if(mode!=='intro')cvs.focus()
- soundAndLookOnClose()
+function resume(recapture=false){
+ uiClearPanel();keys.clear();drag=null;last=performance.now()
+ uiRestoreFocus();soundAndLookOnClose(recapture);uiPaintLesson()
 }
 function jump(t,i=-1){
  if(mode==='local')stepDown()
@@ -8979,16 +9152,17 @@ function jump(t,i=-1){
  if(mode==='foot'&&!openPoint(player))leave(nearest(player))
  resume();notify(dayLabel[activeDay]+'  ·  '+clock(sec,false))
 }
-function show(which){
- keys.clear();crossing=null;panel=which
+function show(which,replace=false){
+ uiBeforePanel(which,replace);keys.clear();crossing=null;panel=which
  releaseLook(true)
  audioPause(true)
- $('sheet').className=which==='talk'?'conversation':['map','guide','lines','departures'].includes(which)?'atlas':''
+ $('sheet').className=which==='talk'?'conversation':['map','places','guide','lines','departures'].includes(which)?'atlas':''
  $('sheet').hidden=false
  const out=$('contents')
  let i=aboard()?(train.waiting?train.i:train.next):nearest(player)
  let kicker='<div class="micro">Dallas 1947 &nbsp; / &nbsp; '+dayLabel[activeDay]+'</div>'
- if(which==='lines'){networkPage()}
+ if(uiNewPages.includes(which)){uiPage(which)}
+ else if(which==='lines'){uiLearn('map');networkPage()}
  else if(which==='departures'){regionalPage()}
  else if(which==='guide'){fieldGuide()}
  else if(which==='titche'){
@@ -9010,16 +9184,15 @@ function show(which){
    $('next').textContent='Meet the train at Union Terminal →'
    $('next').onclick=()=>{activeDay=markedDay;meetTrain()}
   }else $('next').onclick=()=>{activeDay=markedDay;meet(i)}
- }else if(which==='map'){
-  routeMap(i)
+ }else if(which==='map'||which==='places'){
+  uiLearn('map');routeMap(i)
  }else if(which==='help'){
-  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Lines and connections','N'],['Walk / run','W A S D / Shift'],['Building field guide','B'],['Look around','Drag or arrow keys'],['Mouse look / release','L / Esc'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Mouse look starts on desktop. Press L to toggle. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. Look toward a window and press E for a seat. Press E when the doors open at another stop to get off. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
-  $('info').onclick=()=>show('about')
-  $('home').onclick=()=>{viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false}
+   out.innerHTML=uiHeading('How to play',uiProfile==='touch'?'Use the on-screen direction buttons to walk. Drag the scene to look around. Tap the interaction prompt to board, talk or explore.':'Walk with W A S D. Move the mouse or arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['Map and route / city lines','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use Map &amp; transit to choose services and find boarding points. The 14-stop ride and some operations are illustrative.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
+   $('info').onclick=()=>show('about')
  }else{
  out.innerHTML=kicker+'<h2>Dallas in motion</h2><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>The turn.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> Fourteen illustrative stops connect Main at St. Paul to Record at Young on a reversible shuttle. The timetable and the assignment of car 620 are provisional.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Transport 01 · Private &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
  }
- $('close').focus()
+ uiAfterPanel(which)
 }
 
 const exitButton=document.createElement('button')
@@ -9027,31 +9200,30 @@ exitButton.id='exit';exitButton.className='tbtn';exitButton.textContent='X · Ex
 exitButton.style.cssText='pointer-events:auto;position:absolute;bottom:21%;left:50%;transform:translateX(-50%)';exitButton.hidden=true
 $('hud').append(exitButton)
 $('journey').onclick=()=>show(mode==='local'?'lines':'map')
-$('networkBtn').onclick=()=>show('lines')
-$('tour').onclick=()=>{start();show('lines')}
-$('dates').onclick=()=>{start();show('time')}
-$('skyBtn').onclick=()=>toggleView()
-$('bankBtn').onclick=()=>toggleView('bank')
 $('windowPrev').onclick=()=>browseWindows(-1)
 $('windowNext').onclick=()=>browseWindows(1)
-$('stpaul').onclick=()=>{start();sec=originTime+3;refresh();visitSite(0)}
-$('guide').onclick=()=>show('guide')
-$('ervay').onclick=()=>{start();sec=originTime+service[1].at+3;refresh();ervayStart()}
-$('shopWindows').onclick=()=>{start();visitNeiman(true)}
-$('akard').onclick=()=>{start();akardStart()}
 exitButton.onclick=()=>{if(mode==='local'&&riding.open){stepDown();return}if(mode==='coach'&&trainTime(sec).open)atTerminal();else if(aboard()&&train.open)exitRide()}
-$('enter').onclick=()=>start()
-$('quick').onclick=()=>start(true)
+$('enter').onclick=()=>uiLaunch(()=>start())
+$('chooseExperience').onclick=()=>show('experience')
+$('titleSettings').onclick=()=>show('settings')
+$('about').onclick=()=>show('project')
+$('mapBtn').onclick=()=>show('places')
+$('menuBtn').onclick=()=>show('game-menu')
 $('prompt').onclick=()=>{if(!crossing)interact();if(!panel)cvs.focus()}
-for(let [id,p] of [['timeBtn','time'],['mapBtn','map'],['helpBtn','help'],['about','about']])$(id).onclick=()=>show(p)
+$('lessonDismiss').onclick=uiDismissLesson
+for(const [id,p] of [['navPlaces','places'],['navTransit','lines'],['navRoute','map'],['navTerminals','departures']])$(id).onclick=()=>show(p,true)
 $('sheet').onclick=e=>{if(e.target===$('sheet'))resume()}
-$('close').onclick=resume
+$('close').onclick=()=>resume()
+$('back').onclick=uiBack
 addEventListener('keydown',(e              )=>{
  let k=e.key.toLowerCase()
- if(k==='escape'){if(panel)resume();else if(mode!=='intro')releaseLook();return}
+ if(k==='escape'){if(panel)resume();else if(mode!=='intro'){if(capturing||fallbackLook)releaseLook();else show('game-menu')}return}
+ if(panel&&uiTrap(e))return
+ if(k==='tab'&&!panel&&mode!=='intro'&&(capturing||fallbackLook)){e.preventDefault();show('game-menu');return}
  if(panel==='guide'&&k==='b'){resume();return}
  if(panel){if(k==='enter'&&panel==='time'&&document.activeElement===$('picker'))$('go').click();return}
  if(mode==='intro')return
+ if(document.activeElement?.matches?.('button,input,select,a[href]')&&['enter',' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))return
  if(e.altKey||e.metaKey||e.ctrlKey)return
  if(k==='p'&&!e.repeat){
   diagnostics=!diagnostics;framesMs=[];slow=0;runSeconds=0;reportAt=0
@@ -9079,6 +9251,7 @@ document.addEventListener('visibilitychange',()=>{keys.clear();last=performance.
 let drag=null
 function look(dx,dy){
  if(viewing||mode==='intro'||panel||crossing)return
+ if(dx||dy)uiLearn('look')
  player.yaw+=dx*.004;player.pitch=clamp(player.pitch-dy*.003,-1.32,1.3)
 }
 cvs.onpointerdown=e=>{
@@ -9093,14 +9266,14 @@ cvs.onpointermove=e=>{
  look(-dx,dy)
 }
 cvs.onpointerup=e=>{
- if(drag&&drag.moved<5&&e.pointerType==='mouse'&&!fallbackLook)flipLook()
+ if(drag&&drag.moved<5&&e.pointerType==='mouse'&&!fallbackLook&&uiProfile==='desktop')flipLook()
  drag=null
 }
 cvs.onpointercancel=()=>drag=null
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement===cvs)look(e.movementX,e.movementY)})
 for(let el of document.querySelectorAll             ('[data-key]')){
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys.add(el.dataset.key)}
- el.onlostpointercapture=()=>keys.delete(el.dataset.key)
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>keys.delete(el.dataset.key)
 }
 let diagnostics=false,runSeconds=0,framesMs=[],slow=0,reportAt=0
 function recordFrame(delta,now){
@@ -9164,9 +9337,7 @@ async function boot(){
 let wantsLook=true, fallbackLook=false, capturing=false, inFlight=0, suspended=false
 function paintLook(){
  const on=capturing||fallbackLook
- $('lookBtn').setAttribute('aria-pressed',String(on))
- $('lookState').textContent=on?(fallbackLook?'Hover look':'Mouse look on'):'Mouse look off'
- $('lookBtn').title=on?'L · Release cursor':'L · Turn on mouse look'
+ $('view').setAttribute('aria-label','First-person 3D Dallas. '+(on?'Mouse look active. Press Escape to release cursor.':'Click the scene or use arrow keys to look.')+' Press M for map, Escape or captured Tab for menu.')
 }
 function releaseLook(keep=false){
  inFlight++
@@ -9177,7 +9348,7 @@ function releaseLook(keep=false){
  paintLook()
 }
 function tryLook(){
- if(!wantsLook||mode==='intro'||panel)return
+ if(!wantsLook||mode==='intro'||panel||uiProfile!=='desktop')return
  suspended=false
  if(document.pointerLockElement===cvs){capturing=true;paintLook();return}
  const id=++inFlight
@@ -9210,10 +9381,6 @@ document.addEventListener('pointerlockchange',()=>{
 document.addEventListener('pointerlockerror',()=>{
  if(!suspended&&wantsLook&&!panel&&mode!=='intro'&&!capturing){fallbackLook=true;paintLook()}
 })
-$('lookBtn').onclick=flipLook
-$('storeGuide').onclick=()=>show('map')
-$('speaker').onclick=toggleAudio
-$('visit').onclick=()=>{start();shopStart()}
 addEventListener('keydown',(e              )=>{
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||mode==='intro')return
  if(e.key.toLowerCase()==='l'&&!panel){e.preventDefault();flipLook()}
@@ -9221,11 +9388,11 @@ addEventListener('keydown',(e              )=>{
 })
 function beginSession(){
  // Request pointer lock directly inside the initiating click.
- if(window.matchMedia?.('(pointer:fine)').matches!==false)tryLook()
+ if(uiProfile==='desktop'){wantsLook=true;tryLook()}
  enableAudio()
 }
-function soundAndLookOnClose(){
- if(mode!=='intro'&&wantsLook&&window.matchMedia?.('(pointer:fine)').matches!==false)tryLook()
+function soundAndLookOnClose(recapture=false){
+ if(mode!=='intro'&&recapture&&wantsLook&&uiProfile==='desktop')tryLook()
  audioPause(false)
 }
 boot().catch(e=>{$('load').hidden=false;$('load').textContent=e.message;console.error(e)})

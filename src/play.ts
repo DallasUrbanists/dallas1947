@@ -79,13 +79,14 @@ function leave(i){
  player={x:s.x,z:s.z,yaw:i===0?1.03:i===1?PI+.947:i===2?PI-.87:i===3?PI+.68:s.vertical?1.18:PI-.48,pitch:i===0?.377:i<=2?.17:.012};mode='foot';bench=null
 }
 function start(direct=false){
+ uiClearPanel();uiFocus=null;
  viewing=false;crossing=null;bench=null;served=false;walking=false;$('notify').hidden=true;noticeEnd=0
  sec=16*3600+20*60+2;refresh();keys.clear()
  player={x:34.7,z:9.01,yaw:2.202,pitch:0}
  mode='foot';last=performance.now();$('intro').hidden=true;$('hud').hidden=false
  if(direct){sec=originTime+1;refresh();leave(0);board();crossing=null}
  cvs.focus()
- beginSession()
+ uiPaintLesson();beginSession()
 }
 function action(){
  if(viewing)return viewing==='windows'?'Leave the display':'Return to the street'
@@ -124,7 +125,7 @@ function action(){
 }
 function interact(){
  if(panel||mode==='intro')return
- let cmd=action()
+ let cmd=action();if(cmd)uiLearn('interact')
  if(viewing){toggleView(viewing);return}
  if(mode==='local'){
    if(cmd.startsWith('Step off'))stepDown()
@@ -182,6 +183,8 @@ function move(dt){
  player.pitch=clamp(player.pitch+axis('arrowup','arrowdown')*dt*1.1,-1.32,1.3)
  let f=axis('w','s'),s=axis('d','a'),speed=keys.has('shift')?4.9:1.88
  walking=false
+ if(f||s)uiLearn('move')
+ if(axis('arrowright','arrowleft')||axis('arrowup','arrowdown'))uiLearn('look')
  if(mode==='local'){
   if(!satDown)aisle=clamp(aisle+(f*cos(player.yaw)-s*sin(player.yaw))*dt*1.42,-riding.half+1.55,riding.door-.62)
  }else if(mode==='coach'&&!coachSeat){
@@ -232,7 +235,7 @@ function camera(){
 }
 function updateHud(cam){
  const i=aboard()?train.i:nearest(player),txt=action()
- $('clock').textContent=(activeDay===3?'':dayLabel[activeDay].slice(0,3)+'  ')+clock(sec)
+ $('clock').textContent=dayLabel[activeDay]+' · '+clock(sec,false)
  $('hint').textContent=txt;$('prompt').hidden=!txt||!!crossing
  const d=Math.round(dist(metres(player),metres(platforms[i])))
  $('where').textContent=aboard()?'Car 620  ·  To '+destination(train.dir):mode==='bench'?'Seated on bench':locationName(player)
@@ -240,8 +243,6 @@ function updateHud(cam){
  const inside=inStore(player)&&mode==='foot'&&!viewing
  const station=mode==='coach'||player.x< -91
  $('lineNo').textContent=viewing?'★':station?'UT':'16'
- $('skyBtn').hidden=mode!=='foot'||viewing
- $('bankBtn').hidden=mode!=='foot'||!!viewing
  $('windowTour').hidden=viewing!=='windows'
  if(viewing==='windows'){
    $('where').textContent='Neiman-Marcus'
@@ -275,13 +276,12 @@ function updateHud(cam){
  }
  $('compass').textContent=['N','NE','E','SE','S','SW','W','NW'][mod(Math.round(cam.yaw*4/PI),8)]
  $('exit').hidden=!(mode==='coach'&&trainTime(sec).open)&&!(aboard()&&train.open&&train.j===boardedAt)
- routeStrip();connectionHud()
+ routeStrip();connectionHud();uiHud()
  if(performance.now()>noticeEnd)$('notify').hidden=true
 }
-function resume(){
- panel='';$('sheet').hidden=true;keys.clear();last=performance.now()
- if(mode!=='intro')cvs.focus()
- soundAndLookOnClose()
+function resume(recapture=false){
+ uiClearPanel();keys.clear();drag=null;last=performance.now()
+ uiRestoreFocus();soundAndLookOnClose(recapture);uiPaintLesson()
 }
 function jump(t,i=-1){
  if(mode==='local')stepDown()
@@ -294,16 +294,17 @@ function jump(t,i=-1){
  if(mode==='foot'&&!openPoint(player))leave(nearest(player))
  resume();notify(dayLabel[activeDay]+'  ·  '+clock(sec,false))
 }
-function show(which){
- keys.clear();crossing=null;panel=which
+function show(which,replace=false){
+ uiBeforePanel(which,replace);keys.clear();crossing=null;panel=which
  releaseLook(true)
  audioPause(true)
- $('sheet').className=which==='talk'?'conversation':['map','guide','lines','departures'].includes(which)?'atlas':''
+ $('sheet').className=which==='talk'?'conversation':['map','places','guide','lines','departures'].includes(which)?'atlas':''
  $('sheet').hidden=false
  const out=$('contents')
  let i=aboard()?(train.waiting?train.i:train.next):nearest(player)
  let kicker='<div class="micro">Dallas 1947 &nbsp; / &nbsp; '+dayLabel[activeDay]+'</div>'
- if(which==='lines'){networkPage()}
+ if(uiNewPages.includes(which)){uiPage(which)}
+ else if(which==='lines'){uiLearn('map');networkPage()}
  else if(which==='departures'){regionalPage()}
  else if(which==='guide'){fieldGuide()}
  else if(which==='titche'){
@@ -325,16 +326,15 @@ function show(which){
    $('next').textContent='Meet the train at Union Terminal →'
    $('next').onclick=()=>{activeDay=markedDay;meetTrain()}
   }else $('next').onclick=()=>{activeDay=markedDay;meet(i)}
- }else if(which==='map'){
-  routeMap(i)
+ }else if(which==='map'||which==='places'){
+  uiLearn('map');routeMap(i)
  }else if(which==='help'){
-  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Lines and connections','N'],['Walk / run','W A S D / Shift'],['Building field guide','B'],['Look around','Drag or arrow keys'],['Mouse look / release','L / Esc'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Mouse look starts on desktop. Press L to toggle. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. Look toward a window and press E for a seat. Press E when the doors open at another stop to get off. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
-  $('info').onclick=()=>show('about')
-  $('home').onclick=()=>{viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false}
+   out.innerHTML=uiHeading('How to play',uiProfile==='touch'?'Use the on-screen direction buttons to walk. Drag the scene to look around. Tap the interaction prompt to board, talk or explore.':'Walk with W A S D. Move the mouse or arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['Map and route / city lines','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use Map &amp; transit to choose services and find boarding points. The 14-stop ride and some operations are illustrative.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
+   $('info').onclick=()=>show('about')
  }else{
  out.innerHTML=kicker+'<h2>Dallas in motion</h2><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>The turn.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> Fourteen illustrative stops connect Main at St. Paul to Record at Young on a reversible shuttle. The timetable and the assignment of car 620 are provisional.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Transport 01 · Private &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
  }
- $('close').focus()
+ uiAfterPanel(which)
 }
 
 const exitButton=document.createElement('button')
@@ -342,31 +342,30 @@ exitButton.id='exit';exitButton.className='tbtn';exitButton.textContent='X · Ex
 exitButton.style.cssText='pointer-events:auto;position:absolute;bottom:21%;left:50%;transform:translateX(-50%)';exitButton.hidden=true
 $('hud').append(exitButton)
 $('journey').onclick=()=>show(mode==='local'?'lines':'map')
-$('networkBtn').onclick=()=>show('lines')
-$('tour').onclick=()=>{start();show('lines')}
-$('dates').onclick=()=>{start();show('time')}
-$('skyBtn').onclick=()=>toggleView()
-$('bankBtn').onclick=()=>toggleView('bank')
 $('windowPrev').onclick=()=>browseWindows(-1)
 $('windowNext').onclick=()=>browseWindows(1)
-$('stpaul').onclick=()=>{start();sec=originTime+3;refresh();visitSite(0)}
-$('guide').onclick=()=>show('guide')
-$('ervay').onclick=()=>{start();sec=originTime+service[1].at+3;refresh();ervayStart()}
-$('shopWindows').onclick=()=>{start();visitNeiman(true)}
-$('akard').onclick=()=>{start();akardStart()}
 exitButton.onclick=()=>{if(mode==='local'&&riding.open){stepDown();return}if(mode==='coach'&&trainTime(sec).open)atTerminal();else if(aboard()&&train.open)exitRide()}
-$('enter').onclick=()=>start()
-$('quick').onclick=()=>start(true)
+$('enter').onclick=()=>uiLaunch(()=>start())
+$('chooseExperience').onclick=()=>show('experience')
+$('titleSettings').onclick=()=>show('settings')
+$('about').onclick=()=>show('project')
+$('mapBtn').onclick=()=>show('places')
+$('menuBtn').onclick=()=>show('game-menu')
 $('prompt').onclick=()=>{if(!crossing)interact();if(!panel)cvs.focus()}
-for(let [id,p] of [['timeBtn','time'],['mapBtn','map'],['helpBtn','help'],['about','about']])$(id).onclick=()=>show(p)
+$('lessonDismiss').onclick=uiDismissLesson
+for(const [id,p] of [['navPlaces','places'],['navTransit','lines'],['navRoute','map'],['navTerminals','departures']])$(id).onclick=()=>show(p,true)
 $('sheet').onclick=e=>{if(e.target===$('sheet'))resume()}
-$('close').onclick=resume
+$('close').onclick=()=>resume()
+$('back').onclick=uiBack
 addEventListener('keydown',(e:KeyboardEvent)=>{
  let k=e.key.toLowerCase()
- if(k==='escape'){if(panel)resume();else if(mode!=='intro')releaseLook();return}
+ if(k==='escape'){if(panel)resume();else if(mode!=='intro'){if(capturing||fallbackLook)releaseLook();else show('game-menu')}return}
+ if(panel&&uiTrap(e))return
+ if(k==='tab'&&!panel&&mode!=='intro'&&(capturing||fallbackLook)){e.preventDefault();show('game-menu');return}
  if(panel==='guide'&&k==='b'){resume();return}
  if(panel){if(k==='enter'&&panel==='time'&&document.activeElement===$('picker'))$('go').click();return}
  if(mode==='intro')return
+ if(document.activeElement?.matches?.('button,input,select,a[href]')&&['enter',' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))return
  if(e.altKey||e.metaKey||e.ctrlKey)return
  if(k==='p'&&!e.repeat){
   diagnostics=!diagnostics;framesMs=[];slow=0;runSeconds=0;reportAt=0
@@ -394,6 +393,7 @@ document.addEventListener('visibilitychange',()=>{keys.clear();last=performance.
 let drag=null
 function look(dx,dy){
  if(viewing||mode==='intro'||panel||crossing)return
+ if(dx||dy)uiLearn('look')
  player.yaw+=dx*.004;player.pitch=clamp(player.pitch-dy*.003,-1.32,1.3)
 }
 cvs.onpointerdown=e=>{
@@ -408,14 +408,14 @@ cvs.onpointermove=e=>{
  look(-dx,dy)
 }
 cvs.onpointerup=e=>{
- if(drag&&drag.moved<5&&e.pointerType==='mouse'&&!fallbackLook)flipLook()
+ if(drag&&drag.moved<5&&e.pointerType==='mouse'&&!fallbackLook&&uiProfile==='desktop')flipLook()
  drag=null
 }
 cvs.onpointercancel=()=>drag=null
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement===cvs)look(e.movementX,e.movementY)})
 for(let el of document.querySelectorAll<HTMLElement>('[data-key]')){
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys.add(el.dataset.key)}
- el.onlostpointercapture=()=>keys.delete(el.dataset.key)
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>keys.delete(el.dataset.key)
 }
 let diagnostics=false,runSeconds=0,framesMs=[],slow=0,reportAt=0
 function recordFrame(delta,now){

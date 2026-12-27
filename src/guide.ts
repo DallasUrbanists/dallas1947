@@ -91,7 +91,7 @@ function atTitche({x,z}){
  return x>=980&&x<=998.5&&(z>97.18&&z<=100||z>=161.8&&z<167.85)||x>976.04&&x<=980&&z>=100&&z<=164
 }
 function visitSite(i){
- if(mode==='intro')start()
+ if(mode==='intro'){uiLaunch(()=>{start();visitSite(i)});return}
  viewing=false;crossing=null;bench=null;walking=false;mode='foot'
  const [code,title,note,x,z,yaw,pitch]=visits[i]
  player={x,z,yaw,pitch}
@@ -128,7 +128,7 @@ function fieldGuide(page=0){
  }
  html+='</div><div class="fine">Choose a sidewalk view. '+(page>=2?''+Object.keys(BLOCK_INDEX).length+' historical blocks · '+Object.values(BLOCK_INDEX).reduce((n,b)=>n+b.total,0)+' primary sections assessed. Sanborn corrections run through May 1950. The 1947 reconstruction remains provisional.':'Preliminary exteriors on a simplified street grid. The window displays, colors and lettering are interpretations.')+' Press B to return.</div>'
  $('contents').innerHTML=html
- $('netGuide').onclick=()=>{if(mode==='intro')start();show('lines')}
+ $('netGuide').onclick=()=>{if(mode==='intro')uiLaunch(()=>{start();show('lines')});else show('lines')}
  for(let k=0;k<tabs.length;k++)$('chapter'+k).onclick=()=>fieldGuide(k)
  for(let i=bounds[page];i<bounds[page+1];i++)$('view'+i).onclick=()=>visitSite(i)
 }

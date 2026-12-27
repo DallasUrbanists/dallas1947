@@ -2,9 +2,7 @@
 let wantsLook=true, fallbackLook=false, capturing=false, inFlight=0, suspended=false
 function paintLook(){
  const on=capturing||fallbackLook
- $('lookBtn').setAttribute('aria-pressed',String(on))
- $('lookState').textContent=on?(fallbackLook?'Hover look':'Mouse look on'):'Mouse look off'
- $('lookBtn').title=on?'L · Release cursor':'L · Turn on mouse look'
+ $('view').setAttribute('aria-label','First-person 3D Dallas. '+(on?'Mouse look active. Press Escape to release cursor.':'Click the scene or use arrow keys to look.')+' Press M for map, Escape or captured Tab for menu.')
 }
 function releaseLook(keep=false){
  inFlight++
@@ -15,7 +13,7 @@ function releaseLook(keep=false){
  paintLook()
 }
 function tryLook(){
- if(!wantsLook||mode==='intro'||panel)return
+ if(!wantsLook||mode==='intro'||panel||uiProfile!=='desktop')return
  suspended=false
  if(document.pointerLockElement===cvs){capturing=true;paintLook();return}
  const id=++inFlight
@@ -48,10 +46,6 @@ document.addEventListener('pointerlockchange',()=>{
 document.addEventListener('pointerlockerror',()=>{
  if(!suspended&&wantsLook&&!panel&&mode!=='intro'&&!capturing){fallbackLook=true;paintLook()}
 })
-$('lookBtn').onclick=flipLook
-$('storeGuide').onclick=()=>show('map')
-$('speaker').onclick=toggleAudio
-$('visit').onclick=()=>{start();shopStart()}
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||mode==='intro')return
  if(e.key.toLowerCase()==='l'&&!panel){e.preventDefault();flipLook()}
@@ -59,11 +53,11 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
 })
 function beginSession(){
  // Request pointer lock directly inside the initiating click.
- if(window.matchMedia?.('(pointer:fine)').matches!==false)tryLook()
+ if(uiProfile==='desktop'){wantsLook=true;tryLook()}
  enableAudio()
 }
-function soundAndLookOnClose(){
- if(mode!=='intro'&&wantsLook&&window.matchMedia?.('(pointer:fine)').matches!==false)tryLook()
+function soundAndLookOnClose(recapture=false){
+ if(mode!=='intro'&&recapture&&wantsLook&&uiProfile==='desktop')tryLook()
  audioPause(false)
 }
 boot().catch(e=>{$('load').hidden=false;$('load').textContent=e.message;console.error(e)})

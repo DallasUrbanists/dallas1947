@@ -19,3 +19,7 @@ The initial migration uses Building Sync 005, based on Transportation 01 with th
 Run `npm test` for a standalone runtime smoke test using a minimal DOM and recording WebGL interface; this checks event wiring and draw submission, not real browser support.
 
 The public build uses `model/guide-index.json`, the generated aggregate guide counts. When a new verified building survey is integrated privately, regenerate that summary from the survey reconciliation before updating the game; private inputs are not published.
+
+## Player Interface 01 (feature prototype)
+
+The title offers Explore Dallas or Choose an experience. During play, Map opens places, routes and transit; Menu (Tab while exploring) consolidates time, field guide, controls and project notes. Escape releases the mouse or closes a panel. Settings can override the automatically suggested keyboard or touch profile. Existing directional buttons and drag-to-look remain on touch; dual sticks and motion look are future phases. This branch does not alter simulation geometry, schedules or the public release.
