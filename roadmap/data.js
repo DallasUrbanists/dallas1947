@@ -16,7 +16,7 @@ const milestones=[
  ['Dallas in 1947',3,'Review the municipal boundary and remaining gaps.','Connect the planned districts into one explorable city.']
 ]
 const group=(name,children,pool=false)=>({name,children,pool})
-const pct=v=>v===0?'0%':v===1?'100%':v<.005?'<1%':v>=.995?'>99%':Math.round(v*100)+'%'
+const pct=v=>v==null?'—':v===0?'0%':v===1?'100%':v<.005?'<1%':v>=.995?'>99%':Math.round(v*100)+'%'
 const trusted=e=>e==='Probable'||e==='Confirmed'
 const implemented=e=>e==='Built'||e==='Needs revision'
 const mean=items=>metrics.map((_,i)=>items.reduce((n,x)=>n+x.score[i],0)/items.length)
@@ -62,7 +62,7 @@ function buildings(){
  // source for the block assignment. Never infer it from a nearby label.
  const surveyed=Array.from(blocks,([block,sites])=>group('Block '+block,
   Array.from(sites,([name,rows])=>rows.length===1?rows[0]:group(name,rows,true)),true))
- const unassigned=group('Neighborhood unassigned',surveyed,true)
+ const unassigned=group('Survey blocks',surveyed,true)
  return group('Buildings',[unassigned],true)
 }
 // One statement per field. A plan can establish a named street without
@@ -162,5 +162,5 @@ for(const n of tasks){
   if(!streetIndex.has(id))streetIndex.set(id,[])
   streetIndex.get(id).push(n)
  }
- n.search=searchText([...n.path,areaTerms[Number(n.id.split('-')[0])]||'',n.parent?.caption||'',n.key,n.evidence,n.build,n.record[0],n.site||''].join(' '))
+ n.search=searchText([...n.path,n.path[0]==='Downtown'?placeTerms(areas[0]):areaTerms[Number(n.id.split('-')[0])]||'',n.parent?.caption||'',n.key,n.evidence,n.build,n.record[0],n.site||''].join(' '))
 }

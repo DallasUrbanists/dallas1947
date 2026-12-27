@@ -4,7 +4,7 @@ An interactive historical reconstruction of downtown Dallas in 1947, produced by
 
 Play at [Dallas1947.com](https://dallas1947.com/). This repository contains the browser game and the source files required to rebuild the standalone static page. Research notes, archival comparison images, raw source scans, private validation artifacts, and internal source archives are maintained separately.
 
-## Reconstructing Dallas · Roadmap 09
+## Reconstructing Dallas · Roadmap 10
 
 Run `node build.mjs` to generate the standalone game and `roadmap/index.html` together. The roadmap also opens directly from the title screen, with R during play, or by loading `index.html#roadmap`. Escape closes a detail panel first, then returns to the game. Both documents work offline. Run `node roadmap/build.mjs` for a quick roadmap-only preview while editing. Rebuild both documents before committing.
 
@@ -12,7 +12,12 @@ The north-up atlas displays distances in feet and miles and combines self-contai
 
 ### Districts, names and progress
 
-Use **Find a district, neighborhood or block** from the district map, Progress or Timeline. The ordered roster in `roadmap/districts.json` has 16 districts with Downtown active. Each entry separates name evidence from boundary confidence and lists related search terms. Uptown finds North Dallas and Little Mexico. Old East Dallas finds East Dallas. Numbers and leader lines locate study areas only. Ten smaller places are indexed for research. No boundaries or block assignments are inferred from a locator. Downtown’s 81 scored survey blocks sit under Neighborhood unassigned. D6E has one excluded record and no denominator.
+Use **Find a district, neighborhood or block** from the district map, Progress or Timeline. The ordered roster in `roadmap/districts.json` has 16 districts with Downtown active. Each entry separates name evidence from boundary confidence and lists related search terms. Uptown finds North Dallas and Little Mexico. Old East Dallas finds East Dallas. Numbers and leader lines locate study areas only. Select **Dallas** in the breadcrumb for the district list, or **Downtown** to browse nine neighborhoods and all surveyed blocks. Search includes older uses and modern aliases. The progress grid and timeline keep the selected place. Geography and deliverable category can be filtered independently.
+
+- `roadmap/blocks.json` records study areas, Sanborn numbers and bounding streets. Sheet IDs and sections come from the canonical survey. The snapshot contains 82 physical blocks in 58 study areas. D6E has one excluded record and no denominator. Run the survey sync and rebuild after inventory updates. New survey IDs enter the block list automatically without a neighborhood or guessed boundary.
+- `roadmap/memberships.json` stores dated relationships, including secondary and past uses. Primary indicates an organizational choice. `roadmap/places.json` holds period names, sources, topics, annexation notes and shared work references. Only named survey sites serve as label anchors.
+- `roadmap/geography.js` joins canonical check keys to each place. Local percentages average unique checks within the selected scope. Historical and unresolved links are outside neighborhood scores. The existing district and city weights remain unchanged. Full reconstruction scope is unknown. Research and build can advance independently. Complete requires both on the same check.
+- `roadmap/census.json` indexes 16 archival images from D301 for inspection. Only sheet 8 has a Downtown fit. Before registering another sheet, identify well-distributed historical crossings, reserve independent checkpoints, record error in feet, inspect joins and mask unsupported areas. Preserve D300 in the meantime.
 
 ### Map layers
 

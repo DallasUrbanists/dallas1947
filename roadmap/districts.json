@@ -1,18 +1,574 @@
 [
-  {"id":"downtown","name":"Downtown","lon":-96.8003,"lat":32.7801,"description":"Follow the streetcar corridor through the surveyed commercial blocks and west toward Union Station.","aliases":["Downtown Dallas","Central Business District","CBD"],"historicalName":"Downtown","nameConfidence":"Probable","boundaryConfidence":"Unknown","neighborhoods":[{"name":"West End","aliases":["West End Historic District"],"nameConfidence":"Inferred","boundaryConfidence":"Unknown"}],"sources":["https://npgallery.nps.gov/GetAsset/1d96136c-3f14-4ea3-984e-3cf240f0fe58/","https://www.loc.gov/item/sanborn08492_013/","https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/Pages/west_end.aspx","https://catalog.archives.gov/id/44271246"]},
-  {"id":"deep","name":"Deep Ellum","lon":-96.7831,"lat":32.7831,"description":"Trace the businesses and music venues along Elm Street east of the railroad.","aliases":["Deep Elm","Central Track"],"historicalName":"Deep Ellum","nameConfidence":"Probable","boundaryConfidence":"Unknown","neighborhoods":[],"sources":["https://www.tshaonline.org/handbook/entries/deep-ellum","https://atlas.thc.texas.gov/NR/pdfs/100009082/100009082.pdf"]},
-  {"id":"north","name":"North Dallas","lon":-96.795,"lat":32.8,"description":"Explore the historic Black community around Hall Street before Central Expressway divided it.","aliases":["Freedmantown","Freedman’s Town","Freedmen’s Town","State Thomas","State-Thomas","Uptown"],"historicalName":"North Dallas","nameConfidence":"Probable","boundaryConfidence":"Unknown","neighborhoods":[{"name":"Roseland Homes","aliases":[],"nameConfidence":"Probable","boundaryConfidence":"Unknown"}],"sources":["https://www.tshaonline.org/handbook/entries/freedmantownnorth-dallas","https://twu.edu/media/documents/history-government/Roads-to-Destruction-Postwar-Urban-Redevelopment-and-North-Dallas-Freedman%27s-Town-.pdf"]},
-  {"id":"little-mexico","name":"Little Mexico (El Barrio)","lon":-96.811,"lat":32.797,"description":"Study the Mexican American community around Pike Park, its schools and its businesses.","aliases":["Little Mexico","El Barrio","Uptown","Pike Park"],"historicalName":"Little Mexico","nameConfidence":"Probable","boundaryConfidence":"Unknown","neighborhoods":[{"name":"Little Mexico Village","aliases":["Little Mexico Village Apartments"],"nameConfidence":"Probable","boundaryConfidence":"Unknown"}],"sources":["https://www.tshaonline.org/handbook/entries/little-mexico"]},
-  {"id":"oak-lawn","name":"Oak Lawn","lon":-96.81,"lat":32.809,"description":"Trace the shops, churches and transit connections along Cedar Springs Road.","aliases":["Oaklawn","Cedar Springs","Oak Lawn / Cedar Springs"],"historicalName":"Oak Lawn","nameConfidence":"Probable","boundaryConfidence":"Unknown","neighborhoods":[],"sources":["https://cityofdallaspreservation.wordpress.com/tag/cedar-springs/","https://digitalcollections.smu.edu/digital/collection/agr/id/29","https://theantiquarium.com/collections/city-maps-views/products/dallas-transportation-map-1942"]},
-  {"id":"east","name":"East Dallas","lon":-96.7768,"lat":32.7974,"description":"Compare the residential blocks and streetcar corridors east of the commercial core.","aliases":["Old East Dallas"],"historicalName":"East Dallas","nameConfidence":"Probable","boundaryConfidence":"Unknown","neighborhoods":[{"name":"Junius Heights","aliases":["Junius Heights Historic District"],"nameConfidence":"Probable","boundaryConfidence":"Unknown"}],"sources":["https://digitalcollections.smu.edu/digital/collection/agr/id/29","https://juniusheights.org/","https://www.dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Thematic%20Historic%20Context%20Statements%2C%20Volume%20II.pdf#page=183"]},
-  {"id":"cedars","name":"The Cedars","lon":-96.7939,"lat":32.768,"description":"Follow South Ervay Street south of Downtown and examine the blocks around City Park.","aliases":["Cedars","City Park","Old City Park"],"historicalName":"The Cedars","nameConfidence":"Inferred","boundaryConfidence":"Unknown","neighborhoods":[],"sources":["https://www.dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Thematic%20Historic%20Context%20Statements%2C%20Volume%20II.pdf#page=183","https://digitalcollections.smu.edu/digital/collection/agr/id/2"]},
-  {"id":"fair-park","name":"Fair Park","lon":-96.76,"lat":32.779,"description":"Study the fairgrounds, the Dallas Museum of Fine Arts and the routes visitors took to reach them.","aliases":["Fairgrounds","State Fair of Texas","Dallas Fair Park"],"historicalName":"Fair Park","nameConfidence":"Probable","boundaryConfidence":"Unknown","neighborhoods":[],"sources":["https://publications.dma.org/api/epub/92/print_view","https://texashistory.unt.edu/ark:/67531/metapth225424/"]},
-  {"id":"south","name":"South Dallas","lon":-96.7728,"lat":32.7656,"description":"Trace residential streets, businesses and streetcar connections around Wheatley Place and Queen City.","aliases":["South Dallas–Fair Park","South Dallas Fair Park"],"historicalName":"South Dallas","nameConfidence":"Probable","boundaryConfidence":"Unknown","neighborhoods":[{"name":"Wheatley Place","aliases":[],"nameConfidence":"Probable","boundaryConfidence":"Unknown"},{"name":"Queen City","aliases":["Queen City Historic District"],"nameConfidence":"Inferred","boundaryConfidence":"Unknown"}],"sources":["https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/Pages/wheatley_place.aspx","https://preservationdallas.org/neighborhoods/queen-city-historic-district","https://publications.dma.org/api/epub/92/print_view","https://digitalcollections.smu.edu/digital/collection/agr/id/2"]},
-  {"id":"cliff","name":"Oak Cliff","lon":-96.8245,"lat":32.7568,"description":"Follow the river crossings and study local routes through the neighborhoods west of the Trinity.","aliases":["North Oak Cliff"],"historicalName":"Oak Cliff","nameConfidence":"Probable","boundaryConfidence":"Unknown","neighborhoods":[{"name":"Winnetka Heights","aliases":[],"nameConfidence":"Probable","boundaryConfidence":"Unknown"},{"name":"Tenth Street","aliases":["10th Street","Tenth Street Freedmen’s Town"],"nameConfidence":"Inferred","boundaryConfidence":"Unknown"},{"name":"Kessler Park","aliases":[],"nameConfidence":"Inferred","boundaryConfidence":"Unknown"}],"sources":["https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/Pages/winnetka_heights.aspx","https://preservationdallas.org/neighborhoods/tenth-street","https://digitalcollections.smu.edu/digital/collection/agr/id/2"]},
-  {"id":"love","name":"Love Field","lon":-96.85,"lat":32.846,"description":"Locate the airport buildings and trace connections between the airfield and Downtown.","aliases":["Dallas Love Field","Love Field Airport","Dallas Love Field Airport","DAL"],"historicalName":"Love Field","nameConfidence":"Probable","boundaryConfidence":"Unknown","neighborhoods":[],"sources":["https://www.airtimes.com/cgat/usa/american/pdf/1940s/aa470201.pdf","https://www.airtimes.com/cgat/usa/american/pdf/1940s/aa470427.pdf","https://www.extremeweatherwatch.com/cities/dallas/year-1947"]},
-  {"id":"preston","name":"Preston Hollow","lon":-96.804,"lat":32.866,"description":"Study the former town near Preston Road and Northwest Highway after its merger with Dallas.","aliases":["Old Preston Hollow","Town of Preston Hollow"],"historicalName":"Preston Hollow","nameConfidence":"Inferred","boundaryConfidence":"Unknown","neighborhoods":[],"sources":["https://dallascityhall.com/government/citysecretary/archives/Pages/Archives_1991-110.aspx"]},
-  {"id":"vickery","name":"Vickery","lon":-96.762,"lat":32.873,"description":"Trace the former town along Greenville Avenue and its links to the railroads.","aliases":["Vickery Meadow","Vickery Meadows","Vickery, Texas"],"historicalName":"Vickery","nameConfidence":"Probable","boundaryConfidence":"Unknown","neighborhoods":[],"sources":["https://www.tshaonline.org/handbook/entries/vickery-tx","https://dallasecodev.org/DocumentCenter/View/533/Vickery-Meadow-Improvement-District-Book-PDF#page=11"]},
-  {"id":"white-rock","name":"White Rock Lake","lon":-96.732,"lat":32.823,"description":"Compare the reservoir and park at Winfrey Point with period records of the shoreline.","aliases":["White Rock","White Rock Lake Park","Winfrey Point"],"historicalName":"White Rock Lake","nameConfidence":"Probable","boundaryConfidence":"Unknown","neighborhoods":[],"sources":["https://www.tshaonline.org/handbook/entries/white-rock-lake"]},
-  {"id":"lisbon","name":"Lisbon","lon":-96.795,"lat":32.695,"description":"Study the former town along Lancaster Road and the development of Bellevue.","aliases":["Town of Lisbon","Lisbon, Texas"],"historicalName":"Lisbon","nameConfidence":"Inferred","boundaryConfidence":"Unknown","neighborhoods":[{"name":"Bellevue","aliases":[],"nameConfidence":"Inferred","boundaryConfidence":"Unknown"}],"sources":["https://www.tshaonline.org/handbook/entries/lisbon-tx"]},
-  {"id":"honey-springs","name":"Honey Springs","lon":-96.768,"lat":32.718,"description":"Trace the community near Honey Springs Branch just after Dallas annexed the town in December 1946.","aliases":["Honey Springs Station","Town of Honey Springs"],"historicalName":"Honey Springs","nameConfidence":"Inferred","boundaryConfidence":"Unknown","neighborhoods":[],"sources":["https://www.dallascityhall.com/government/citysecretary/archives/Pages/Archives_1991-114.aspx","https://www.tshaonline.org/handbook/entries/honey-springs-tx"]}
+  {
+    "id": "downtown",
+    "name": "Downtown",
+    "lon": -96.8003,
+    "lat": 32.7801,
+    "description": "Follow the streetcar corridor through the surveyed commercial blocks and west toward Union Station.",
+    "aliases": [
+      "Downtown Dallas",
+      "Central Business District",
+      "CBD",
+      "West End",
+      "West End Historic District"
+    ],
+    "historicalName": "Downtown",
+    "nameConfidence": "Probable",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [
+      {
+        "id": "square",
+        "name": "Courthouse Square",
+        "nameConfidence": "High",
+        "boundaryConfidence": "High for square",
+        "anchor": "C1",
+        "background": "Old Red occupies the original square. The county courts and records offices across Main form an adjacent government complex.",
+        "gap": "Check access to the grounds and the weekend use of each office.",
+        "sources": [
+          "D08",
+          "D09"
+        ],
+        "aliases": [
+          "Old Red",
+          "Court House Square"
+        ]
+      },
+      {
+        "id": "wholesale",
+        "name": "Wholesale District",
+        "nameConfidence": "High",
+        "boundaryConfidence": "Partial",
+        "anchor": "A2",
+        "background": "The WPA guide places the wholesale trade north of the courthouse. Warehouses and distribution facilities also appear farther south.",
+        "gap": "The northern core and southern facilities are separate concentrations. Their links do not establish a continuous district.",
+        "sources": [
+          "D338",
+          "D08",
+          "D246"
+        ],
+        "aliases": [
+          "West End",
+          "West End Historic District"
+        ]
+      },
+      {
+        "id": "theater",
+        "name": "Theater Row",
+        "nameConfidence": "High",
+        "boundaryConfidence": "Partial",
+        "anchor": "A8",
+        "background": "Cinema entrances clustered on the north side of Elm from Field toward Harwood. The 1944–45 directory places Tower, Melba and Majestic east of St. Paul.",
+        "gap": "Verify names at the western end and programs for the target weekend. Opposite frontage is recorded separately.",
+        "sources": [
+          "D30",
+          "D08",
+          "D72"
+        ],
+        "aliases": [
+          "Theatre Row",
+          "Elm Street theaters",
+          "Fox Theatre",
+          "Hippodrome"
+        ]
+      },
+      {
+        "id": "film",
+        "name": "Film Row",
+        "nameConfidence": "High",
+        "boundaryConfidence": "High for core",
+        "anchor": "E8",
+        "background": "Exchanges, vaults and equipment firms supported film distribution around Harwood. The historic survey describes the core between Commerce, Pearl, Young and Harwood.",
+        "gap": "Check which companies occupied the vaults in 1947. The two western exchanges are individual sites. Earlier offices are shown for context only.",
+        "sources": [
+          "D268",
+          "D30",
+          "D144",
+          "D08"
+        ],
+        "aliases": [
+          "Film Exchange district",
+          "Scene Shop Row"
+        ]
+      },
+      {
+        "id": "market",
+        "name": "Farmers Market",
+        "nameConfidence": "High",
+        "boundaryConfidence": "Partial",
+        "anchor": null,
+        "background": "The city established a municipal market around Pearl and Cadiz by 1941. The current building survey stops north of the market.",
+        "gap": "Extend the survey to the sheds. Establish market entrances and weekend operations before assigning a block.",
+        "sources": [
+          "D340"
+        ],
+        "aliases": [
+          "Farmers’ Market",
+          "Municipal Market",
+          "Pearl and Cadiz"
+        ]
+      },
+      {
+        "id": "garment",
+        "name": "Garment District",
+        "nameConfidence": "High",
+        "boundaryConfidence": "Partial",
+        "anchor": "D4W",
+        "background": "Garment production and dry goods trade clustered near Commerce and Jackson. Higginbotham–Bailey helped establish the district.",
+        "gap": "Separate manufacturing, jobbing and warehousing. An industry connection alone cannot establish district limits.",
+        "sources": [
+          "D339",
+          "D246",
+          "D08",
+          "D30"
+        ],
+        "aliases": [
+          "Apparel district",
+          "Dry goods"
+        ]
+      },
+      {
+        "id": "shopping",
+        "name": "Shopping District",
+        "nameConfidence": "High",
+        "boundaryConfidence": "Partial",
+        "anchor": "B9",
+        "background": "Department stores and specialty shops lined Main. Stone linked the commercial blocks to the Elm theaters. The Mercantile bank described a shopping district in 1943.",
+        "gap": "Verify the location of individual entrances and the hours of shops and passageways.",
+        "sources": [
+          "D72",
+          "D08",
+          "D30"
+        ],
+        "aliases": [
+          "Retail district",
+          "Stone Street"
+        ]
+      },
+      {
+        "id": "hotel",
+        "name": "Hotel District",
+        "nameConfidence": "High",
+        "boundaryConfidence": "Partial",
+        "anchor": "C8",
+        "background": "The Mercantile bank’s November 1943 description places hotels among the central commercial districts. The Adolphus, Baker and Southland are major anchors.",
+        "gap": "Identify which hotels used the district name. Outlying garages and hotels are secondary links.",
+        "sources": [
+          "D72",
+          "D08",
+          "D30"
+        ],
+        "aliases": [
+          "Hotel row"
+        ]
+      },
+      {
+        "id": "finance",
+        "name": "Financial District",
+        "nameConfidence": "Probable",
+        "boundaryConfidence": "Unresolved",
+        "anchor": "B7W",
+        "background": "A June 1951 banking report describes Republic National Bank’s existing location in a financial district. The term remains probable for 1947.",
+        "gap": "Find an occurrence from 1947 or earlier. Bank buildings establish locations without fixing the extent of this district.",
+        "sources": [
+          "D341",
+          "D08",
+          "D72"
+        ],
+        "aliases": [
+          "Banking district"
+        ]
+      }
+    ],
+    "sources": [
+      "https://npgallery.nps.gov/GetAsset/1d96136c-3f14-4ea3-984e-3cf240f0fe58/",
+      "https://www.loc.gov/item/sanborn08492_013/",
+      "https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/Pages/west_end.aspx",
+      "https://catalog.archives.gov/id/44271246"
+    ]
+  },
+  {
+    "id": "deep",
+    "name": "Deep Ellum",
+    "lon": -96.7831,
+    "lat": 32.7831,
+    "description": "Trace the businesses and music venues along Elm Street east of the railroad.",
+    "aliases": [
+      "Deep Elm",
+      "Central Track"
+    ],
+    "historicalName": "Deep Ellum",
+    "nameConfidence": "Probable",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [],
+    "sources": [
+      "https://www.tshaonline.org/handbook/entries/deep-ellum",
+      "https://atlas.thc.texas.gov/NR/pdfs/100009082/100009082.pdf"
+    ]
+  },
+  {
+    "id": "north",
+    "name": "North Dallas",
+    "lon": -96.795,
+    "lat": 32.8,
+    "description": "Explore the historic Black community around Hall Street before Central Expressway divided it.",
+    "aliases": [
+      "Freedmantown",
+      "Freedman’s Town",
+      "Freedmen’s Town",
+      "State Thomas",
+      "State-Thomas",
+      "Uptown"
+    ],
+    "historicalName": "North Dallas",
+    "nameConfidence": "Probable",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [
+      {
+        "name": "Roseland Homes",
+        "aliases": [],
+        "nameConfidence": "Probable",
+        "boundaryConfidence": "Unknown",
+        "id": "roseland-homes",
+        "sources": []
+      }
+    ],
+    "sources": [
+      "https://www.tshaonline.org/handbook/entries/freedmantownnorth-dallas",
+      "https://twu.edu/media/documents/history-government/Roads-to-Destruction-Postwar-Urban-Redevelopment-and-North-Dallas-Freedman%27s-Town-.pdf"
+    ]
+  },
+  {
+    "id": "little-mexico",
+    "name": "Little Mexico (El Barrio)",
+    "lon": -96.811,
+    "lat": 32.797,
+    "description": "Study the Mexican American community around Pike Park, its schools and its businesses.",
+    "aliases": [
+      "Little Mexico",
+      "El Barrio",
+      "Uptown",
+      "Pike Park"
+    ],
+    "historicalName": "Little Mexico",
+    "nameConfidence": "Probable",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [
+      {
+        "name": "Little Mexico Village",
+        "aliases": [
+          "Little Mexico Village Apartments"
+        ],
+        "nameConfidence": "Probable",
+        "boundaryConfidence": "Unknown",
+        "id": "little-mexico-village",
+        "sources": []
+      }
+    ],
+    "sources": [
+      "https://www.tshaonline.org/handbook/entries/little-mexico"
+    ]
+  },
+  {
+    "id": "oak-lawn",
+    "name": "Oak Lawn",
+    "lon": -96.81,
+    "lat": 32.809,
+    "description": "Trace the shops, churches and transit connections along Cedar Springs Road.",
+    "aliases": [
+      "Oaklawn",
+      "Cedar Springs",
+      "Oak Lawn / Cedar Springs"
+    ],
+    "historicalName": "Oak Lawn",
+    "nameConfidence": "Probable",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [],
+    "sources": [
+      "https://cityofdallaspreservation.wordpress.com/tag/cedar-springs/",
+      "https://digitalcollections.smu.edu/digital/collection/agr/id/29",
+      "https://theantiquarium.com/collections/city-maps-views/products/dallas-transportation-map-1942"
+    ]
+  },
+  {
+    "id": "east",
+    "name": "East Dallas",
+    "lon": -96.7768,
+    "lat": 32.7974,
+    "description": "Compare the residential blocks and streetcar corridors east of the commercial core.",
+    "aliases": [
+      "Old East Dallas"
+    ],
+    "historicalName": "East Dallas",
+    "nameConfidence": "Probable",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [
+      {
+        "name": "Junius Heights",
+        "aliases": [
+          "Junius Heights Historic District"
+        ],
+        "nameConfidence": "Probable",
+        "boundaryConfidence": "Unknown",
+        "id": "junius-heights",
+        "sources": []
+      }
+    ],
+    "sources": [
+      "https://digitalcollections.smu.edu/digital/collection/agr/id/29",
+      "https://juniusheights.org/",
+      "https://www.dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Thematic%20Historic%20Context%20Statements%2C%20Volume%20II.pdf#page=183"
+    ]
+  },
+  {
+    "id": "cedars",
+    "name": "The Cedars",
+    "lon": -96.7939,
+    "lat": 32.768,
+    "description": "Follow South Ervay Street south of Downtown and examine the blocks around City Park.",
+    "aliases": [
+      "Cedars",
+      "City Park",
+      "Old City Park"
+    ],
+    "historicalName": "The Cedars",
+    "nameConfidence": "Inferred",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [],
+    "sources": [
+      "https://www.dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Thematic%20Historic%20Context%20Statements%2C%20Volume%20II.pdf#page=183",
+      "https://digitalcollections.smu.edu/digital/collection/agr/id/2"
+    ]
+  },
+  {
+    "id": "fair-park",
+    "name": "Fair Park",
+    "lon": -96.76,
+    "lat": 32.779,
+    "description": "Study the fairgrounds, the Dallas Museum of Fine Arts and the routes visitors took to reach them.",
+    "aliases": [
+      "Fairgrounds",
+      "State Fair of Texas",
+      "Dallas Fair Park"
+    ],
+    "historicalName": "Fair Park",
+    "nameConfidence": "Probable",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [],
+    "sources": [
+      "https://publications.dma.org/api/epub/92/print_view",
+      "https://texashistory.unt.edu/ark:/67531/metapth225424/"
+    ]
+  },
+  {
+    "id": "south",
+    "name": "South Dallas",
+    "lon": -96.7728,
+    "lat": 32.7656,
+    "description": "Trace residential streets, businesses and streetcar connections around Wheatley Place and Queen City.",
+    "aliases": [
+      "South Dallas–Fair Park",
+      "South Dallas Fair Park"
+    ],
+    "historicalName": "South Dallas",
+    "nameConfidence": "Probable",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [
+      {
+        "name": "Wheatley Place",
+        "aliases": [],
+        "nameConfidence": "Probable",
+        "boundaryConfidence": "Unknown",
+        "id": "wheatley-place",
+        "sources": []
+      },
+      {
+        "name": "Queen City",
+        "aliases": [
+          "Queen City Historic District"
+        ],
+        "nameConfidence": "Inferred",
+        "boundaryConfidence": "Unknown",
+        "id": "queen-city",
+        "sources": []
+      }
+    ],
+    "sources": [
+      "https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/Pages/wheatley_place.aspx",
+      "https://preservationdallas.org/neighborhoods/queen-city-historic-district",
+      "https://publications.dma.org/api/epub/92/print_view",
+      "https://digitalcollections.smu.edu/digital/collection/agr/id/2"
+    ]
+  },
+  {
+    "id": "cliff",
+    "name": "Oak Cliff",
+    "lon": -96.8245,
+    "lat": 32.7568,
+    "description": "Follow the river crossings and study local routes through the neighborhoods west of the Trinity.",
+    "aliases": [
+      "North Oak Cliff"
+    ],
+    "historicalName": "Oak Cliff",
+    "nameConfidence": "Probable",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [
+      {
+        "name": "Winnetka Heights",
+        "aliases": [],
+        "nameConfidence": "Probable",
+        "boundaryConfidence": "Unknown",
+        "id": "winnetka-heights",
+        "sources": []
+      },
+      {
+        "name": "Tenth Street",
+        "aliases": [
+          "10th Street",
+          "Tenth Street Freedmen’s Town"
+        ],
+        "nameConfidence": "Inferred",
+        "boundaryConfidence": "Unknown",
+        "id": "tenth-street",
+        "sources": []
+      },
+      {
+        "name": "Kessler Park",
+        "aliases": [],
+        "nameConfidence": "Inferred",
+        "boundaryConfidence": "Unknown",
+        "id": "kessler-park",
+        "sources": []
+      }
+    ],
+    "sources": [
+      "https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/Pages/winnetka_heights.aspx",
+      "https://preservationdallas.org/neighborhoods/tenth-street",
+      "https://digitalcollections.smu.edu/digital/collection/agr/id/2"
+    ]
+  },
+  {
+    "id": "love",
+    "name": "Love Field",
+    "lon": -96.85,
+    "lat": 32.846,
+    "description": "Locate the airport buildings and trace connections between the airfield and Downtown.",
+    "aliases": [
+      "Dallas Love Field",
+      "Love Field Airport",
+      "Dallas Love Field Airport",
+      "DAL"
+    ],
+    "historicalName": "Love Field",
+    "nameConfidence": "Probable",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [],
+    "sources": [
+      "https://www.airtimes.com/cgat/usa/american/pdf/1940s/aa470201.pdf",
+      "https://www.airtimes.com/cgat/usa/american/pdf/1940s/aa470427.pdf",
+      "https://www.extremeweatherwatch.com/cities/dallas/year-1947"
+    ]
+  },
+  {
+    "id": "preston",
+    "name": "Preston Hollow",
+    "lon": -96.804,
+    "lat": 32.866,
+    "description": "Study the former town near Preston Road and Northwest Highway after its merger with Dallas.",
+    "aliases": [
+      "Old Preston Hollow",
+      "Town of Preston Hollow"
+    ],
+    "historicalName": "Preston Hollow",
+    "nameConfidence": "Inferred",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [],
+    "sources": [
+      "https://dallascityhall.com/government/citysecretary/archives/Pages/Archives_1991-110.aspx"
+    ]
+  },
+  {
+    "id": "vickery",
+    "name": "Vickery",
+    "lon": -96.762,
+    "lat": 32.873,
+    "description": "Trace the former town along Greenville Avenue and its links to the railroads.",
+    "aliases": [
+      "Vickery Meadow",
+      "Vickery Meadows",
+      "Vickery, Texas"
+    ],
+    "historicalName": "Vickery",
+    "nameConfidence": "Probable",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [],
+    "sources": [
+      "https://www.tshaonline.org/handbook/entries/vickery-tx",
+      "https://dallasecodev.org/DocumentCenter/View/533/Vickery-Meadow-Improvement-District-Book-PDF#page=11"
+    ]
+  },
+  {
+    "id": "white-rock",
+    "name": "White Rock Lake",
+    "lon": -96.732,
+    "lat": 32.823,
+    "description": "Compare the reservoir and park at Winfrey Point with period records of the shoreline.",
+    "aliases": [
+      "White Rock",
+      "White Rock Lake Park",
+      "Winfrey Point"
+    ],
+    "historicalName": "White Rock Lake",
+    "nameConfidence": "Probable",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [],
+    "sources": [
+      "https://www.tshaonline.org/handbook/entries/white-rock-lake"
+    ]
+  },
+  {
+    "id": "lisbon",
+    "name": "Lisbon",
+    "lon": -96.795,
+    "lat": 32.695,
+    "description": "Study the former town along Lancaster Road and the development of Bellevue.",
+    "aliases": [
+      "Town of Lisbon",
+      "Lisbon, Texas"
+    ],
+    "historicalName": "Lisbon",
+    "nameConfidence": "Inferred",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [
+      {
+        "name": "Bellevue",
+        "aliases": [],
+        "nameConfidence": "Inferred",
+        "boundaryConfidence": "Unknown",
+        "id": "bellevue",
+        "sources": []
+      }
+    ],
+    "sources": [
+      "https://www.tshaonline.org/handbook/entries/lisbon-tx"
+    ]
+  },
+  {
+    "id": "honey-springs",
+    "name": "Honey Springs",
+    "lon": -96.768,
+    "lat": 32.718,
+    "description": "Trace the community near Honey Springs Branch just after Dallas annexed the town in December 1946.",
+    "aliases": [
+      "Honey Springs Station",
+      "Town of Honey Springs"
+    ],
+    "historicalName": "Honey Springs",
+    "nameConfidence": "Inferred",
+    "boundaryConfidence": "Unknown",
+    "neighborhoods": [],
+    "sources": [
+      "https://www.dallascityhall.com/government/citysecretary/archives/Pages/Archives_1991-114.aspx",
+      "https://www.tshaonline.org/handbook/entries/honey-springs-tx"
+    ]
+  }
 ]

@@ -1,0 +1,412 @@
+{
+  "A1": {
+    "bounds": "Houston to Record, Pacific to Elm",
+    "number": "21",
+    "study": "A1"
+  },
+  "A10": {
+    "bounds": "St. Paul to Harwood, Pacific to Elm",
+    "number": "94A",
+    "study": "A10"
+  },
+  "A11E": {
+    "bounds": "Olive to Pearl, Pacific to Elm",
+    "number": "124½",
+    "study": "A11"
+  },
+  "A11W": {
+    "bounds": "Harwood to Olive, Pacific to Elm",
+    "number": "124",
+    "study": "A11"
+  },
+  "A2": {
+    "bounds": "Record to Market, Pacific to Elm",
+    "number": "30",
+    "study": "A2"
+  },
+  "A3E": {
+    "bounds": "Austin to Lamar, Pacific to Elm",
+    "number": "46",
+    "study": "A3"
+  },
+  "A3W": {
+    "bounds": "Market to Austin, Pacific to Elm",
+    "number": "39",
+    "study": "A3"
+  },
+  "A4": {
+    "bounds": "Lamar to Poydras, Pacific to Elm",
+    "number": "53W",
+    "study": "A4"
+  },
+  "A5": {
+    "bounds": "Poydras to Griffin, Pacific to Elm",
+    "number": "53E",
+    "study": "A5"
+  },
+  "A6": {
+    "bounds": "Griffin to Field, Pacific to Elm",
+    "number": "60½",
+    "study": "A6"
+  },
+  "A7": {
+    "bounds": "Field to Akard, Pacific to Elm",
+    "number": "60⅓",
+    "study": "A7"
+  },
+  "A8": {
+    "bounds": "Akard to Ervay, Pacific to Elm",
+    "number": "75",
+    "study": "A8"
+  },
+  "A9N": {
+    "bounds": "Ervay to Live Oak point, Pacific to Live Oak",
+    "number": "475",
+    "study": "A9"
+  },
+  "A9S": {
+    "bounds": "Ervay tip to St. Paul, Live Oak to Elm",
+    "number": "94",
+    "study": "A9"
+  },
+  "B1": {
+    "bounds": "Houston to Record, Elm to Main",
+    "number": "22",
+    "study": "B1"
+  },
+  "B10": {
+    "bounds": "St. Paul to Harwood, Elm to Main",
+    "number": "107",
+    "study": "B10"
+  },
+  "B11": {
+    "bounds": "Harwood to Pearl, Elm to Main",
+    "number": "125",
+    "study": "B11"
+  },
+  "B2": {
+    "bounds": "Record to Market, Elm to Main",
+    "number": "31",
+    "study": "B2"
+  },
+  "B3E": {
+    "bounds": "Austin to Lamar, Elm to Main",
+    "number": "47",
+    "study": "B3"
+  },
+  "B3W": {
+    "bounds": "Market to Austin, Elm to Main",
+    "number": "40",
+    "study": "B3"
+  },
+  "B4": {
+    "bounds": "Lamar to Poydras, Elm to Main",
+    "number": "54",
+    "study": "B4"
+  },
+  "B5": {
+    "bounds": "Poydras to Murphy, Elm to Main",
+    "number": "61",
+    "study": "B5"
+  },
+  "B6": {
+    "bounds": "Murphy to Field, Elm to Main",
+    "number": "69¼",
+    "study": "B6"
+  },
+  "B7E": {
+    "bounds": "Exchange Place to Akard, Elm to Main",
+    "number": "69½",
+    "study": "B7"
+  },
+  "B7W": {
+    "bounds": "Field to Exchange Place, Elm to Main",
+    "number": "69 on key · revised face disputed",
+    "study": "B7"
+  },
+  "B8E": {
+    "bounds": "Stone to Ervay, Elm to Main",
+    "number": "76½",
+    "study": "B8"
+  },
+  "B8W": {
+    "bounds": "Akard to Stone, Elm to Main",
+    "number": "76 on keys · 75 in red",
+    "study": "B8"
+  },
+  "B9": {
+    "bounds": "Ervay to St. Paul, Elm to Main",
+    "number": "95",
+    "study": "B9"
+  },
+  "C1": {
+    "bounds": "Houston to Record, Main to Commerce",
+    "number": "unprinted courthouse square",
+    "study": "C1"
+  },
+  "C10": {
+    "bounds": "Ervay to St. Paul, Main to Commerce",
+    "number": "96",
+    "study": "C10"
+  },
+  "C11": {
+    "bounds": "St. Paul to Harwood, Main to Commerce",
+    "number": "108 on plates · 106 on keys?",
+    "study": "C11"
+  },
+  "C12": {
+    "bounds": "Harwood to Pearl, Main to Commerce",
+    "number": "126",
+    "study": "C12"
+  },
+  "C2": {
+    "bounds": "Record to Market, Main to Commerce",
+    "number": "32",
+    "study": "C2"
+  },
+  "C3E": {
+    "bounds": "Austin to Lamar, Main to Commerce",
+    "number": "48",
+    "study": "C3"
+  },
+  "C3W": {
+    "bounds": "Market to Austin, Main to Commerce",
+    "number": "41",
+    "study": "C3"
+  },
+  "C4": {
+    "bounds": "Lamar to Poydras, Main to Commerce",
+    "number": "55",
+    "study": "C4"
+  },
+  "C5": {
+    "bounds": "Poydras to Martin, Main to Commerce",
+    "number": "62",
+    "study": "C5"
+  },
+  "C6": {
+    "bounds": "Martin to Murphy, Main to Commerce",
+    "number": "64 (formerly 62½)",
+    "study": "C6"
+  },
+  "C7": {
+    "bounds": "Murphy to Field, Main to Commerce",
+    "number": "68",
+    "study": "C7"
+  },
+  "C8": {
+    "bounds": "Field to Akard, Main to Commerce",
+    "number": "70",
+    "study": "C8"
+  },
+  "C9": {
+    "bounds": "Akard to Ervay, Main to Commerce",
+    "number": "77",
+    "study": "C9"
+  },
+  "D1": {
+    "bounds": "Houston to Record, Commerce to Jackson",
+    "number": "23",
+    "study": "D1"
+  },
+  "D2": {
+    "bounds": "Record to Market, Commerce to Jackson",
+    "number": "33",
+    "study": "D2"
+  },
+  "D3E": {
+    "bounds": "Austin to Lamar, Commerce to Jackson",
+    "number": "49",
+    "study": "D3"
+  },
+  "D3W": {
+    "bounds": "Market to Austin, Commerce to Jackson",
+    "number": "42",
+    "study": "D3"
+  },
+  "D4C": {
+    "bounds": "Poydras to Kendall, Commerce to Jackson",
+    "number": "63",
+    "study": "D4"
+  },
+  "D4E": {
+    "bounds": "Field to Akard, Commerce to Jackson",
+    "number": "71",
+    "study": "D4"
+  },
+  "D4K": {
+    "bounds": "Kendall to Field, Commerce to Jackson",
+    "number": "65",
+    "study": "D4"
+  },
+  "D4W": {
+    "bounds": "Lamar to Poydras, Commerce to Jackson",
+    "number": "56",
+    "study": "D4"
+  },
+  "D5C": {
+    "bounds": "Browder to Lane, Commerce to Jackson",
+    "number": "78¼",
+    "study": "D5"
+  },
+  "D5E": {
+    "bounds": "Lane to Ervay, Commerce to Jackson",
+    "number": "78½",
+    "study": "D5"
+  },
+  "D5W": {
+    "bounds": "Akard to Browder, Commerce to Jackson",
+    "number": "78",
+    "study": "D5"
+  },
+  "D6E": {
+    "bounds": "Prather to St Paul, Commerce to Jackson",
+    "number": "97½",
+    "study": "D6"
+  },
+  "D6W": {
+    "bounds": "Ervay to Prather, Commerce to Jackson",
+    "number": "97¼",
+    "study": "D6"
+  },
+  "D7": {
+    "bounds": "St Paul to Harwood, Commerce to Jackson",
+    "number": "97",
+    "study": "D7"
+  },
+  "D8": {
+    "bounds": "Harwood to Pearl, Commerce to Jackson",
+    "number": "127",
+    "study": "D8"
+  },
+  "E1": {
+    "bounds": "Houston to Record (Jefferson), Jackson to Wood",
+    "number": "24",
+    "study": "E1"
+  },
+  "E2": {
+    "bounds": "Record to Market, Jackson to Wood",
+    "number": "34",
+    "study": "E2"
+  },
+  "E3E": {
+    "bounds": "Austin to Lamar, Jackson to Wood",
+    "number": "50",
+    "study": "E3"
+  },
+  "E3W": {
+    "bounds": "Market to Austin, Jackson to Wood",
+    "number": "43",
+    "study": "E3"
+  },
+  "E4C": {
+    "bounds": "Poydras to Field, Jackson to Wood",
+    "number": "64",
+    "study": "E4"
+  },
+  "E4E": {
+    "bounds": "Field to Akard, Jackson to Wood",
+    "number": "72",
+    "study": "E4"
+  },
+  "E4W": {
+    "bounds": "Lamar to Poydras, Jackson to Wood",
+    "number": "57",
+    "study": "E4"
+  },
+  "E5E": {
+    "bounds": "Browder to Ervay, Jackson to Wood",
+    "number": "79",
+    "study": "E5"
+  },
+  "E5W": {
+    "bounds": "Akard to Browder, Jackson to Wood",
+    "number": "79",
+    "study": "E5"
+  },
+  "E6": {
+    "bounds": "Ervay to St Paul, Jackson to Wood",
+    "number": "98",
+    "study": "E6"
+  },
+  "E7": {
+    "bounds": "St Paul to Harwood, Jackson to Wood",
+    "number": "98½",
+    "study": "E7"
+  },
+  "E8": {
+    "bounds": "Harwood to Pearl, Jackson to Wood",
+    "number": "128",
+    "study": "E8"
+  },
+  "F1": {
+    "bounds": "Houston to Record, Wood to Young",
+    "number": "25",
+    "study": "F1"
+  },
+  "F2": {
+    "bounds": "Record to Market, Wood to Young",
+    "number": "35",
+    "study": "F2"
+  },
+  "F3E": {
+    "bounds": "Austin to Lamar, Wood to Young",
+    "number": "51",
+    "study": "F3"
+  },
+  "F3W": {
+    "bounds": "Market to Austin, Wood to Young",
+    "number": "44",
+    "study": "F3"
+  },
+  "F4C": {
+    "bounds": "Poydras to Young below the Marilla curve, including Santa Fe No. 4 / Young wedge east of No. 4 to Marilla",
+    "number": "65",
+    "study": "F4"
+  },
+  "F4E": {
+    "bounds": "Field (Lacey) to Akard, Wood to Young",
+    "number": "73",
+    "study": "F4"
+  },
+  "F4N": {
+    "bounds": "Wood to Marilla, Santa Fe No. 3 / East of No. 3 to Field (Lacey), Wood to Young above Marilla",
+    "number": "65",
+    "study": "F4"
+  },
+  "F4W": {
+    "bounds": "Lamar to Poydras, Wood to Young",
+    "number": "58",
+    "study": "F4"
+  },
+  "F5E": {
+    "bounds": "Browder to Ervay, Wood to Young",
+    "number": "86",
+    "study": "F5"
+  },
+  "F5W": {
+    "bounds": "Akard to Browder, Wood to Young",
+    "number": "80",
+    "study": "F5"
+  },
+  "F6": {
+    "bounds": "Ervay to St Paul, Wood to Young",
+    "number": "99",
+    "study": "F6"
+  },
+  "F7E": {
+    "bounds": "Park Avenue to Harwood, Wood to Young",
+    "number": "117",
+    "study": "F7"
+  },
+  "F7W": {
+    "bounds": "St Paul to Park Avenue, Wood to Young",
+    "number": "109",
+    "study": "F7"
+  },
+  "F8": {
+    "bounds": "Harwood to Pearl, Wood to Young (Cabell)",
+    "number": "128",
+    "study": "F8"
+  }
+}

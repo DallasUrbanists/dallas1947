@@ -334,3 +334,66 @@ body{background:var(--cream);color:var(--ink)}
  .printSettings{width:100%;font-size:13px}
  #opacity{flex:1;width:50px}
 }
+
+/* Place directory */
+#geoPath{border:0;justify-content:flex-start;gap:7px;flex:1;min-width:190px;color:#655e4a}
+#geoPath button,#browse{height:auto;padding:6px 1px;color:var(--brick);font-size:14px;font-weight:650}
+#geoPath button:last-child{color:var(--ink)}
+#browse{border-bottom:1px solid currentColor}
+#directory{scroll-margin-top:8px;border-bottom:3px double var(--ink);padding-bottom:12px}
+#directory[hidden],.geoPin[hidden]{display:none}
+.folio,.bookTitle,.entry,.mini,.tabs10,.index10,.folioScore .bars{display:flex;align-items:center}
+.folio,.bookTitle,.entry{justify-content:space-between;gap:16px}
+.folio{padding:20px 0 16px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.folio h2{font:normal clamp(29px,4vw,46px)/1.12 Georgia,serif;color:var(--ink);margin:6px 0}
+.folio p{margin:6px 0;max-width:65ch;font-size:15px;line-height:1.45}
+.folioScore{min-width:255px;padding:15px 17px;background:#e5e8d7;border-radius:4px}
+.folioScore .bars{margin:9px 0 0;gap:12px}
+.folioScore .meter{flex:1;min-width:0}
+.folioScore .meter span{font-size:12px}
+.entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.entry{width:100%;text-align:left;padding:11px 4px;border-bottom:1px solid #ccc7b6;color:var(--ink);gap:8px;line-height:1.35;min-height:55px}
+.entry>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.entry b{font-size:15px}
+.entry small,.key10,#directory .fine{display:block;font-size:13px;color:#47564f;font-weight:400}
+.entry small{margin-top:3px}
+.mini{gap:6px;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.mini span{min-width:34px;text-align:right}
+.mini .m0{color:#215842}.mini .m1{color:#923d1e}.mini .m2{color:#4f4939}
+#directory h3{color:var(--ink);margin:14px 0 7px;font:normal 24px Georgia,serif}
+.key10{text-align:right;font-size:12px}
+.caution{border-left:3px solid var(--brick);padding:10px 14px;color:#493e2f;background:#eee8d7;font-size:14px;line-height:1.5;margin:12px 0}
+.caution b{margin-right:6px}
+.index10,.tabs10{flex-wrap:wrap;gap:6px;margin-top:13px}
+.index10 button,.tabs10 button{border:1px solid #a19d86;padding:7px 10px;border-radius:3px;color:var(--ink);font-size:13px;min-height:34px;font-weight:650}
+.index10 button{min-width:49px}
+.entry:hover,.index10 button:hover{background:#eae5d2}
+.tabs10 [aria-pressed=true],.tabs10 button:hover,#directory .folioScore button:last-child{background:var(--ink);color:#fff9e8}
+#directory details{border-bottom:1px solid #b8b399;padding:11px 0}
+#directory summary{cursor:pointer;font-weight:650;color:var(--brick)}
+#directory .sourceLink{display:block;color:var(--ink);padding:7px 0}
+#directory .sourceLink small{display:block}
+#directory .confPair{margin:9px 0}
+#placeHits .entry{display:flex;align-items:center}
+.geoPin{z-index:2}
+.geoPin.local{background:var(--ink);color:#fffbea;border:1px solid #fffbea}
+.geoPin.code{font-size:11px;border-radius:3px;height:23px}
+@media(max-width:780px){
+ .entries{grid-template-columns:minmax(0,1fr)}
+ .folio{display:block;padding:12px 0}
+ .folioScore{min-width:0;margin-top:10px}
+ .bookTitle{flex-wrap:wrap;gap:0}
+ #geoPath{order:3;flex-basis:100%;justify-content:flex-start}
+ .entry b{font-size:14px}.entry small{font-size:12px}.mini{font-size:12px;gap:2px}
+ .mini span{min-width:31px}
+ #directory .tabs10 button{padding:7px 8px}
+ .tabs10{gap:4px}
+}
+
+.folioMap{width:100%;display:block;margin-top:12px}.index10 [aria-pressed=true]{color:white;background:var(--ink)}
+
+.folioScore .bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.folioScore .bars .meter{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:auto}
+.folioScore .bars .meter b{width:auto;order:0;font-size:17px;text-align:left}
+.folioScore .bars .track{height:6px;flex:none}
+.geobar{scroll-margin-top:8px}

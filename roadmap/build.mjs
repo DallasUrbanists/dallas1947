@@ -48,7 +48,7 @@ export function inventory(load=safePath){
      (['Lane','Prather'].includes(r.name)&&!survey.includes('g.tile(cx,-44,')))continue
   extraSurfaces[id]=true
  }
- const snapshot={districts:JSON.parse(read('roadmap/districts.json')),extraSurfaces,blocks:blocks.length,shown:sum('shown'),eligible:sum('total')-sum('excluded'),
+ const snapshot={memberships:JSON.parse(read('roadmap/memberships.json')),blockFacts:JSON.parse(read('roadmap/blocks.json')),places:JSON.parse(read('roadmap/places.json')),districts:JSON.parse(read('roadmap/districts.json')),extraSurfaces,blocks:blocks.length,shown:sum('shown'),eligible:sum('total')-sum('excluded'),
   held:sum('held'),excluded:sum('excluded'),streets:roads,physical,systems:[...transport(read),...systems],
   references:JSON.parse(read('roadmap/sources.json'))}
  // The root file remains playable offline. Carry the overview, native
@@ -63,7 +63,7 @@ export function inventory(load=safePath){
   if(id.startsWith('8-')||id==='city'||id==='1-4-4')basemapImages[id]=bytes.toString('base64')
  }
  const hash=createHash('sha256')
- for(const name of ['survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','basemap.js','build.mjs'])read('roadmap/'+name)
+ for(const name of ['survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','geography.js','basemap.js','build.mjs'])read('roadmap/'+name)
  for(const k of [...inputs.keys()].sort())hash.update(k+'\0').update(k.endsWith('.glb')?inputs.get(k):read(k)).update('\0')
  snapshot.revision=hash.digest('hex').slice(0,10)
  return {snapshot,atlas,basemapImages}
@@ -71,7 +71,7 @@ export function inventory(load=safePath){
 // Run the same scoring model in CI and in either browser view. A bad join must fail before writing either page.
 export function model({snapshot,atlas}){
  const scope={snapshot,atlas}
- vm.runInNewContext(readText('data.js')+'\nObject.assign(this,{trees,city,citywide,tasks,byKey,bySection,records,siteIndex,milestones,cite,counts,streetIndex,streetFields,regionalIndex,beyond,areas,blockIndex,areaTerms})',scope)
+ vm.runInNewContext(readText('data.js')+'\n'+readText('geography.js')+'\nObject.assign(this,{trees,city,citywide,tasks,byKey,bySection,records,siteIndex,milestones,cite,counts,streetIndex,streetFields,regionalIndex,beyond,areas,blockIndex,areaTerms,blocks,neighborhoods,byBuilding,lens})',scope)
  return scope
 }
 function checkGeography({atlas,snapshot}){
@@ -84,14 +84,14 @@ function checkGeography({atlas,snapshot}){
  const names=['Downtown','Deep Ellum','North Dallas','Little Mexico (El Barrio)','Oak Lawn','East Dallas',
   'The Cedars','Fair Park','South Dallas','Oak Cliff','Love Field','Preston Hollow','Vickery','White Rock Lake','Lisbon','Honey Springs']
  const validName=d=>typeof d.name==='string'&&d.name.trim()&&Array.isArray(d.aliases)&&d.aliases.every(s=>typeof s==='string'&&s.trim())&&
-  ['Confirmed','Probable','Inferred','Unknown'].includes(d.nameConfidence)&&d.boundaryConfidence==='Unknown'
+  ['Confirmed','Probable','Inferred','Unknown','High'].includes(d.nameConfidence)&&['High for square','High for core','Partial','Unresolved','Unknown'].includes(d.boundaryConfidence)
  const ids=new Set()
  if(snapshot.districts.length!==names.length)throw Error('Unexpected district count')
  for(const [i,d] of snapshot.districts.entries()){
   if(!fields(d,'aliases,boundaryConfidence,description,historicalName,id,lat,lon,name,nameConfidence,neighborhoods,sources')||
-    d.name!==names[i]||!validName(d)||!d.description||!d.historicalName||ids.has(d.id)||!/^[a-z-]+$/.test(d.id)||
+    d.name!==names[i]||!validName(d)||d.boundaryConfidence!=='Unknown'||!d.description||!d.historicalName||ids.has(d.id)||!/^[a-z-]+$/.test(d.id)||
     !Number.isFinite(d.lon)||!Number.isFinite(d.lat)||d.lon<=-97.04||d.lon>=-96.516||d.lat<=32.545||d.lat>=32.99||
-    !d.neighborhoods.every(n=>fields(n,'aliases,boundaryConfidence,name,nameConfidence')&&validName(n))||
+    !d.neighborhoods.every(n=>Object.keys(n).every(k=>['aliases','boundaryConfidence','name','nameConfidence','id','anchor','background','gap','sources'].includes(k))&&validName(n))||
     !d.sources.every(url=>/^https?:\/\//.test(url)&&!new URL(url).username))throw Error('Invalid district or unsupported boundary '+d.id)
   ids.add(d.id)
  }
@@ -143,10 +143,13 @@ export function validate(data){
 }
 export function renderRoadmap(data=inventory()){
  validate(data)
+ const census=JSON.parse(readText('census.json'))
+ if(Object.keys(census).length!==16||!Array.from({length:16},(_,i)=>census[i+1]).every(s=>s?.startsWith('/9j/')))throw Error('Invalid D301 pages')
  const parts={styles:readText('style.css'),skyline:readText('skyline.svg'),map:readText('map.svg'),
   code:'const snapshot = '+json(data.snapshot)+';\nconst atlas = '+json(data.atlas)+';\n'+
+   'const censusSheets = '+json(census)+';\n'+
    'const basemapImages = '+json(data.basemapImages)+';\n'+
-   ['data.js','basemap.js','map.js','app.js'].map(readText).join('\n')}
+   ['data.js','geography.js','basemap.js','map.js','directory.js','app.js'].map(readText).join('\n')}
  return readText('template.html').replace(/<!--:(\w+)-->/g,(_,key)=>parts[key])
 }
 export function buildRoadmap(){

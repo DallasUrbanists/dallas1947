@@ -44,7 +44,8 @@ function makeAtlas(){
   const r=byRoad.get(id)
   if(!r)return
   whole=false;selected=r;chosen=hover=overRoad=null;tip.hidden=true
-  blockScope=null;district=r.sheet?regionalIndex:0;timelineDistrict.value=String(district);resetFilters()
+  if(!blockScope||!r.rows.some(t=>blockScope.leaves.includes(t)))chooseScope(null)
+  district=r.sheet?regionalIndex:0;timelineDistrict.value=String(district);resetFilters()
   if(center){
    size()
    const [[a,b],[c,d]]=r.bounds
@@ -145,15 +146,49 @@ function makeAtlas(){
  function layersChanged(){
   hover=overRoad=null;tip.hidden=true;canvas.classList.remove('over')
  }
- function block(n){
-  const members=sites.filter(b=>bySection.get(b.id).path.includes(n.name))
+ function frame(codes){
+  const members=sites.filter(b=>codes.includes(b.block))
   if(!members.length)return
   size()
   const [x,y]=[0,1].map(i=>members.flatMap(b=>b.bounds[i]))
   cx=(Math.min(...x)+Math.max(...x))/2;cy=(Math.min(...y)+Math.max(...y))/2
-  s=clamp(Math.min(w*.71/(Math.max(...x)-Math.min(...x)),h*.6/(Math.max(...y)-Math.min(...y))),.35,4)
-  study=true
+  s=clamp(Math.min(w*.76/(Math.max(...x)-Math.min(...x)),h*.64/(Math.max(...y)-Math.min(...y))),base,4)
+  whole=false;study=s>=buildingScale();selected=chosen=hover=overRoad=null
   showNeighborhood()
+ }
+ function block(n){frame([n.name.slice(6)])}
+ function centerDistrict(i){
+  if(i===0)return frame([...blocks.keys()])
+  size();[cx,cy]=project(districts[i].slice(2,4));s=Math.max(cityScale(),.09);showNeighborhood()
+ }
+ const anchors=[]
+ function anchor(kind,id,code,title){
+  const members=sites.filter(b=>b.block===code)
+  if(!members.length)return
+  // Anchor each label to a surveyed footprint, with no implied perimeter.
+  const mid=[0,1].map(i=>members.reduce((v,b)=>v+b[['x','y'][i]],0)/members.length)
+  const dist=b=>Math.hypot(b.x-mid[0],b.y-mid[1])
+  const nearest=members.sort((a,b)=>dist(a)-dist(b))[0]
+  const el=document.createElement('button')
+  el.className='pin geoPin '+kind;el.textContent=title;el.dataset[kind]=id;el.hidden=true
+  el.title=kind==='local'?title+' · anchor at '+code+' · no boundary':'Block '+code
+  $('#mapLabels').append(el)
+  anchors.push({kind,id,el,p:[nearest.x,nearest.y]})
+ }
+ for(const n of neighborhoods.values())if(n.anchor)anchor('local',n.id,n.anchor,n.name)
+ for(const id of blocks.keys())anchor('code',id,id,id)
+ function locateLabels(){
+  const used=[]
+  const close=s>=.46
+  for(const {el,p,kind,id} of anchors){
+   const [x,y]=screen(p),r=kind==='local'?el.textContent.length*3.4+11:23
+   el.hidden=whole||!hasProgress()||s<.11||s>1.45||(kind==='code')!==close||
+    x<r||x>w-r||y<62||y>h-52||used.some(a=>Math.abs(a.x-x)<r+a.r&&Math.abs(a.y-y)<30)
+   if(el.hidden)continue
+   used.push({x,y,r})
+   el.setAttribute('aria-pressed',kind==='local'?locality?.id===id:blockScope?.code===id||!!locality?.codes.includes(id))
+   el.style.left=x+'px';el.style.top=y+'px'
+  }
  }
  function size(){
   const b=canvas.getBoundingClientRect()
@@ -191,7 +226,9 @@ function makeAtlas(){
   const b=sites[i]
   selected=overRoad=null
   whole=false
-  if(blockScope&&!bySection.get(b.id).path.includes(blockScope.name))blockScope=null
+  const owner=blocks.get(b.block)
+  const local=locality?.links.some(r=>r.block===b.block)?locality:neighborhoods.get(owner.links.find(l=>l.type==='Primary')?.neighborhood)
+  chooseScope(local||null,owner,byBuilding.get(b.id));book=''
   district=0;$('#districtSelect').value=timelineDistrict.value='0';resetFilters()
   chosen=b;study=true
   if(center){cx=b.x;cy=b.y;s=Math.max(s,Math.min(2.7,Math.max(1.55,w/375)))}
@@ -224,13 +261,13 @@ function makeAtlas(){
   $('#active').innerHTML='<i class="dot live"></i>Downtown survey'
   $('#overview').innerHTML='<h2>'+escape(title)+'</h2>'+
    (b?'<p>'+escape((b.name?b.address:b.address.split(' / ').slice(1).join(' / '))||'Block '+b.block+' · Downtown Dallas')+'</p>'+
-   '<dl class="facts"><div><dt>Survey section</dt><dd>'+b.id+'</dd></div><div><dt>1947 evidence</dt><dd>'+badge+'</dd></div><div><dt>In the game</dt><dd>'+(b.status==='predecessor'?'Earlier structure':'Shown')+'</dd></div><div><dt>Sanborn sheet</dt><dd>'+escape(b.sheet)+'</dd></div></dl>':
-   (blockScope?'<p>Downtown · Neighborhood unassigned · '+tally(blockScope.leaves.length)+'</p><button class="sectionChecks" data-blockchecks="'+blockScope.id+'"><span>Block progress '+arrow+'</span><span class="sectionMeters">'+meters(blockScope.score,true)+'</span></button>':'')+
+   '<button class="plain" data-property="'+b.id+'">Block '+b.block+' · Building record →</button><dl class="facts"><div><dt>Survey section</dt><dd>'+b.id+'</dd></div><div><dt>1947 evidence</dt><dd>'+badge+'</dd></div><div><dt>In the game</dt><dd>'+(b.status==='predecessor'?'Earlier structure':'Shown')+'</dd></div><div><dt>Sanborn sheet</dt><dd>'+escape(b.sheet)+'</dd></div></dl>':
+   (blockScope?'<p>Downtown · '+escape(blockScope.name)+' · '+tally(blockScope.leaves.length)+'</p><button class="sectionChecks" data-blockchecks="'+blockScope.id+'"><span>Block progress '+arrow+'</span><span class="sectionMeters">'+meters(blockScope.score,true)+'</span></button>':'')+
    '<p>Choose a footprint to see its address, section ID and research status. Each outline is a surveyed building section. A single property can have several sections.</p>')+
    (b?'<button class="sectionChecks" data-section="'+b.id+'"><span>Section progress '+arrow+'</span><span class="sectionMeters">'+meters(bySection.get(b.id).score,true)+'</span></button>':'')+
    '<button class="plain findSite" data-action="find">Search '+sites.length+' building sections '+arrow+'</button>'+
    '<p class="note">'+note+'</p>'
-  $('#details').innerHTML='Back to districts '+arrow
+  $('#details').innerHTML=(blockScope?'View progress':'Back to districts')+' '+arrow
   return true
  }
  function find(){
@@ -310,7 +347,7 @@ function makeAtlas(){
   const indices=labels.map((_,i)=>i).sort((a,b)=>Number(b===district)-Number(a===district))
   for(const i of indices){
    const b=labels[i],d=districts[i],[x,y]=points[i]
-   b.hidden=!hasProgress()||whole||study||!!selected||s>.15||x<0||y<0||x>w||y>h
+   b.hidden=!hasProgress()||whole||study||!!selected||s>=.11||x<0||y<0||x>w||y>h
    if(b.hidden)continue
    const name=d[1],number=String(i+1).padStart(2,'0')
    const showName=district===i||layout.has(i)||w>=560&&s>.032
@@ -384,6 +421,7 @@ function makeAtlas(){
   const visible=!hasProgress()?[]:sites.filter(b=>b.bounds[0][0]<=cx+w/(2*s)&&b.bounds[0][1]>=cx-w/(2*s)&&b.bounds[1][0]<=cy+h/(2*s)&&b.bounds[1][1]>=cy-h/(2*s))
   for(const b of visible){
    const [body,border]=palette[b.confidence]
+   if(blockScope&&hasProgress()&&(property?byBuilding.get(b.id)===property:blockScope.code?b.block===blockScope.code:locality?.codes.includes(b.block)))stroke(b.shape,'#ffc553',3)
    if(layers.research){
     if(body)fill(b.shape,layers.history&&amount&&study?body+'59':body)
     stroke(b.shape,border,study?clamp(s*.6,.8,1.55):.52,b.confidence==='unresolved'?[3,2]:[])
@@ -463,7 +501,7 @@ function makeAtlas(){
     }
    }
   }
-  placeLabels()
+  placeLabels();locateLabels()
   $('[data-action="out"]').disabled=s<=base+.00001
   $('[data-action="in"]').disabled=s>=maximum
   const feet=[105600,52800,26400,10560,5280,2640,1320,1000,500,250,100,50,25,10,5].find(v=>v*.3048*s<=(w<560?63:100))||5
@@ -564,5 +602,5 @@ function makeAtlas(){
  })
  reference.ready(schedule)
  new ResizeObserver(schedule).observe(canvas)
- return {block,sheets,layersChanged,findRoad,selectRoad,roadFocus,street:()=>selected,gaps,render,reset,zoom,focus,detail,step,explore,find,sources,isStudy:()=>study}
+ return {frame,centerDistrict,block,sheets,layersChanged,findRoad,selectRoad,roadFocus,street:()=>selected,gaps,render,reset,zoom,focus,detail,step,explore,find,sources,isStudy:()=>study}
 }

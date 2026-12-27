@@ -10,7 +10,7 @@ const search=$('#search'),filter=$('#filter'),milestone=$('#milestoneSelect'),mo
 const districtPicker=$('#districtSelect'),timelineDistrict=$('#timelineDistrict')
 const meters=(values,large=false)=>values.map((v,i)=>
  '<div class="meter m'+i+'">'+(large?'<span>'+metrics[i]+'</span>':'')+
- '<b aria-label="'+metrics[i]+' '+esc(pct(v))+'">'+esc(pct(v))+'</b><div class="track"><i style="width:'+v*100+'%"></i></div></div>').join('')
+ '<b aria-label="'+metrics[i]+' '+esc(pct(v))+'">'+esc(pct(v))+'</b><div class="track"><i style="width:'+(v||0)*100+'%"></i></div></div>').join('')
 const header=label=>'<div class="row caps legend"><span>'+label+'</span>'+metrics.map((s,i)=>'<span class="m'+i+'">'+s+'</span>').join('')+'</div>'
 const tally=n=>format(n)+' '+(n===1?'check':'checks')
 const matches={
@@ -22,65 +22,7 @@ const hasFilter=()=>!!(search.value.trim()||filter.value!=='all'||milestone.valu
 function resetFilters(){
  search.value='';filter.value='all';milestone.value='';pageNo=0;scopeNode=null;flat=false
 }
-function geoPath(){
- const all=selectedTab==='timeline'&&timelineDistrict.value===''
- const area=areas[district]
- $('#geoPath').innerHTML=all?'<button data-action="places">All districts · 16 '+arrow+'</button>':
-  !area?'<button data-action="places">Beyond Downtown · 1934 '+arrow+'</button>':
-  '<button data-geo="'+district+'">'+esc(area.name)+' · Places &amp; sources '+arrow+'</button>'+
-  (blockScope?'<button class="scopeChip" data-action="unblock">'+blockScope.name+' ×</button>':'')
-}
 const confidenceLine=d=>'<span class="confPair"><span>Name <b>'+d.nameConfidence+'</b></span><span>Boundary <b>'+d.boundaryConfidence+'</b></span></span>'
-function places(){
- display('<div class="caps">Dallas · 16 districts</div><h2 id="modalTitle">Find a place</h2>'+
-  '<input type="search" id="placeQuery" aria-label="Place or block" placeholder="Try Uptown, Old East Dallas or C9">'+
-  '<p class="fine" id="placeCount" role="status"></p><div id="placeHits"></div>')
- const q=$('#placeQuery')
- function refresh(){
-  const terms=searchText(q.value).split(' ').filter(Boolean)
-  const rows=[]
-  for(const [i,d] of areas.entries()){
-   const blocks=i?[]:blockIndex.filter(n=>terms.length&&terms.every(t=>searchText('Downtown '+n.name).includes(t)))
-   if(!i&&terms.includes('d6e'))rows.push('<button data-geo="0"><b>Downtown / Block D6E '+arrow+'</b><small>Excluded section · No score</small></button>')
-   if(terms.every(t=>areaTerms[i].includes(t))){
-    const aliases=[...new Set([...d.aliases,...d.neighborhoods.map(n=>n.name)])]
-    rows.push('<button data-geo="'+i+'"><b>'+String(i+1).padStart(2,'0')+' · '+esc(d.name)+' '+arrow+'</b><small>'+esc(aliases.join(' · '))+'</small></button>')
-   }
-   if(terms.some(t=>t==='block'||/\d/.test(t)))for(const n of blocks)
-    rows.push('<button data-block="'+n.id+'"><b>Downtown / '+n.name+' '+arrow+'</b><small>Neighborhood unassigned · '+tally(n.leaves.length)+'</small></button>')
-  }
-  $('#placeCount').textContent=rows.length?rows.length+' results · Search includes modern and related place names.':'No matches. Try a district or a survey block ID.'
-  $('#placeHits').innerHTML=rows.join('')
-  $('#placeHits').scrollTop=0
- }
- q.oninput=refresh;q.onkeydown=e=>{if(e.key==='Enter')$('#placeHits button')?.click()}
- refresh();q.focus()
-}
-function geography(i){
- const d=areas[i]
- const neighborhoods=d.neighborhoods.map(n=>'<div class="locality"><b>'+esc(n.name)+'</b>'+confidenceLine(n)+
-  '<small>'+esc(n.aliases.join(' · '))+'</small><small>No blocks assigned.</small></div>').join('')
- const blocks=i===0?'<details class="blockList"><summary>Neighborhood unassigned · '+blockIndex.length+' scored blocks</summary>'+
-  '<p class="fine">Select a block to follow the same building checks across all three views. D6E is the 82nd survey block. Its only section is excluded, so it has no score.</p>'+
-  '<div>'+blockIndex.map(n=>'<button data-block="'+n.id+'">'+n.name.slice(6)+'</button>').join('')+'</div></details>':''
- const links=d.sources.map(url=>'<a class="sourceLink" target="_blank" rel="noreferrer" href="'+esc(url)+'">'+
-  esc(new URL(url).hostname.replace(/^www\./,''))+' ↗</a>').join('')
- display('<div class="caps">District '+String(i+1).padStart(2,'0')+' / 16 · '+(i?'Planned':'Active priority')+'</div>'+
-  '<h2 id="modalTitle">'+esc(d.name)+'</h2><p>'+esc(d.description)+'</p>'+
-  '<h3>Historical name · '+esc(d.historicalName)+'</h3>'+confidenceLine(d)+
-  '<p class="fine">Also indexed under '+esc(d.aliases.join(' · '))+'. These search terms can refer to nearby or overlapping places. Locators give approximate positions. Boundaries remain undrawn.</p>'+
-  '<button class="go" data-area="'+i+'">Show district '+({neighborhoods:'on map',progress:'in Progress',timeline:'on timeline'})[selectedTab]+' '+arrow+'</button>'+
-  '<h3>Neighborhoods and blocks</h3>'+(neighborhoods||'<p class="fine">Neighborhood inventory pending. No blocks assigned.</p>')+blocks+
-  '<details class="citations"><summary>Place sources · '+d.sources.length+'</summary>'+links+'</details>'+
-  '<button class="plain" data-action="places">← Find another place</button>')
-}
-function choosePlace(i,block=null){
- modal.close()
- setDistrict(i)
- blockScope=block
- if(block)chart.block(block)
- page(selectedTab)
-}
 const chart=makeAtlas()
 function paintMap(){
  chart.render()
@@ -94,6 +36,7 @@ function showNeighborhood(){
   '<button class="row total" data-action="help"><strong>16-district average</strong>'+meters(citywide)+'</button>'+
   '<p class="fine footnote">Each district counts equally. Earlier observations remain separate until boundaries are verified. <button class="plain" data-jump="'+regionalIndex+'">Beyond Downtown →</button></p>'
  if(chart.detail())return
+ if(locality){$('#active').textContent=areas[district].name;$('#overview').innerHTML='<h2>'+esc(locality.name)+'</h2>'+confidenceLine(locality)+'<div class="bars">'+meters(blockScope.score,true)+'</div><p>'+esc(locality.gap||'Survey pending')+'</p>';$('#details').textContent='Explore progress →';return}
  if(district===regionalIndex){
   $('#active').innerHTML='Street inventory · D290'
   $('#overview').innerHTML='<h2>Beyond Downtown</h2><p>'+format(atlas.regional.length)+' street sections are mapped from the 1934 city plan. Confirming their status in March 1947 is still open.</p><div class="bars">'+meters(beyond.score,true)+'</div><p class="note">These sections are grouped by source. They stay outside the 16 district scores until their boundaries are documented.</p>'
@@ -109,7 +52,7 @@ function showNeighborhood(){
 }
 function setDistrict(i){
  district=Number(i)===regionalIndex?regionalIndex:(Number(i)+districts.length)%districts.length
- blockScope=null;phase=0;timelineDistrict.value=String(district)
+ chooseScope(null);book='';blockFilter='all';phase=0;timelineDistrict.value=String(district)
  chart.reset();resetFilters();showNeighborhood()
 }
 function page(name){
@@ -120,7 +63,7 @@ function page(name){
   b.setAttribute('aria-pressed',active)
   $('#'+b.dataset.tab).hidden=!active
  })
- if(name==='neighborhoods')paintMap()
+ if(name==='neighborhoods')showNeighborhood()
  if(name==='progress')renderGrid()
  if(name==='timeline')renderTimeline()
  if(window.scrollY>$('.hero').offsetHeight)$('nav').scrollIntoView({block:'start'})
@@ -129,13 +72,14 @@ function page(name){
 const slices=new Map()
 function attributes(n){
  if(!n.pool||n.path.length!==3)return ''
- const building=n===city.children[0].children[0]
+ const building=n.id===city.children[0].children[0].id
  const keys=building?['presence','plan','height']:streetFields.map(f=>f[0])
  const labels=building?['Presence in March 1947','Footprint alignment','Maximum height']:streetFields.map(f=>f[1])
  const rows=keys.map((key,i)=>{
   const leaves=n.leaves.filter(t=>building?t.key.endsWith('/'+key):t.key.startsWith('street/'+key+'/'))
   const name=labels[i]
   slices.set(key,{name,leaves,children:[]})
+  if(!leaves.length)return ''
   return '<button class="row tree slice" data-slice="'+key+'"><span class="name"><span>'+name+' '+arrow+'<small>'+tally(leaves.length)+'</small></span></span>'+meters(mean(leaves))+'</button>'
  })
  return '<div class="sliceTitle caps">By attribute</div>'+rows.join('')+'<div class="sliceTitle caps">'+(building?'By neighborhood and block':'By street')+'</div>'
@@ -157,6 +101,7 @@ function leaf(n,showPath){
 const pageSize=30
 function renderGrid(){
  const root=blockScope||trees[district],filtered=hasFilter(),list=filtered||flat
+ if(!root.leaves.length){$('#grid').innerHTML='<div class="blank">'+esc(root.name)+' · No scored inventory.</div>';$('#scope').textContent='Survey coverage pending or excluded.';return}
  const words=searchText(search.value).split(' ').filter(Boolean)
  const target=scopeNode||root
  const hits=target.leaves.filter(n=>matches[filter.value](n)&&(!milestone.value||n.phase===+milestone.value)&&words.every(t=>n.search.includes(t)))
@@ -175,6 +120,7 @@ function renderGrid(){
   root.children.map(c=>c.children?branch(c):leaf(c,false)).join(''))
 }
 function gridFocus(n){
+ book=''
  const root=trees.find(t=>t.leaves.includes(n.leaves[0]))
  if(root!==trees[district]||(blockScope&&!n.leaves.every(t=>blockScope.leaves.includes(t))))setDistrict(trees.indexOf(root))
  resetFilters()
@@ -249,7 +195,7 @@ function help(){
  '<h3>Research</h3><p>Confirmed or probable evidence earns credit for one specific claim. Inferred, disputed, unknown and unfinished research stays open.</p>'+
  '<h3>Built</h3><p>A working model or system earns credit even when based on an assumption. A built feature needing revision still counts as implemented. Placeholders and partial builds stay open.</p>'+
  '<h3>Complete</h3><p>A check needs accepted evidence, a finished build and a reviewed match. For example, a verified streetcar turn earns credit for the turn alone. Its Sunday schedule is a separate check.</p>'+
- '<h3>How groups add up</h3><p>Physical Structures and Systems each carry half of a district’s score. Groups average their direct children. Comparable building and street checks count equally within their inventories. Timeline percentages count checks within each milestone. Filters leave district scores unchanged.</p>'+
+ '<h3>Geographic progress</h3><p>Neighborhoods show unique checks across current primary and secondary block links. Earlier uses stay outside the total. A shared service or street may appear in several views but counts once per selection. A dash means no checks available. A zero means tracked checks have not yet earned credit. Scores never establish survey coverage.</p><h3>How groups add up</h3><p>Physical Structures and Systems each carry half of a district’s score. Groups average their direct children. Comparable building and street checks count equally within their inventories. Timeline percentages count checks within each milestone. Filters leave district scores unchanged.</p>'+
  '<p>Each eligible building section has three checks for presence, plan and height. In the research layer, a filled footprint indicates probable or confirmed presence. Hollow outlines flag uncertainty. The '+snapshot.held+' held sections remain in scope. Later structures are excluded.</p>'+
  '<p>The five street checks cover existence, alignment, right of way, pavement and sidewalks. An earlier plan documents a street for its own date. Beyond Downtown tracks those observations separately from district scores. Future areas begin with six planning checks each. The 16-district average gives every district equal weight. New inventory can change the denominator.</p>'+
  '<button class="plain" data-action="sync">About this build '+arrow+'</button>')
@@ -272,7 +218,10 @@ function leave(){
 if(embedded)$('#back').onclick=e=>{e.preventDefault();leave()}
 else if(location.protocol==='file:'&&!location.pathname.endsWith('/roadmap/index.html'))$('#back').href='https://dallas1947.com/'
 const actions={
- places,help,sync,unblock:()=>choosePlace(0),sheets:()=>chart.sheets(),dismiss:()=>modal.close(),details:()=>chart.street()?chart.roadFocus():chart.isStudy()?setDistrict(0):page('progress'),prev:()=>chart.step(-1),next:()=>chart.step(1),
+ census:()=>census(),
+ cityBook:()=>visit(0,null,null,null,'city'),
+ browse:()=>{if(book)openBook('');else if(district===regionalIndex)openBook('city');else openBook(property?'building':blockScope?.code?'block':locality?'local':'district')},
+ places,help,sync,unblock:()=>choosePlace(0),sheets:()=>chart.sheets(),dismiss:()=>modal.close(),details:()=>chart.street()?chart.roadFocus():blockScope?page('progress'):chart.isStudy()?setDistrict(0):page('progress'),prev:()=>chart.step(-1),next:()=>chart.step(1),
  in:()=>chart.zoom(1.7),out:()=>chart.zoom(1/1.7),home:()=>setDistrict(district===regionalIndex?0:district),
  buildings:()=>chart.explore(),find:()=>chart.find(),roadIndex:()=>chart.findRoad(),sources:()=>chart.sources(),gaps:()=>chart.gaps(),
  expand:()=>{if(hasFilter())resetFilters();else flat=!flat;pageNo=0;renderGrid()},
@@ -283,7 +232,9 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b)return
  const a=b.dataset
- if(a.tab)page(a.tab)
+ if(a.sheet)return census(+a.sheet)
+ if(navigate(a))return
+ if(a.tab){book='';page(a.tab)}
  if(a.action)actions[a.action]()
  if(a.layer!=null){layers[a.layer]=!layers[a.layer];chart.layersChanged();paintMap()}
  if(a.geo!=null)geography(+a.geo)
@@ -291,12 +242,12 @@ document.addEventListener('click',e=>{
  if(a.blockchecks)page('progress')
  if(a.block)choosePlace(0,records.get(a.block))
  if(a.road){
-  modal.close();page('neighborhoods');chart.selectRoad(a.road)
+  book='';modal.close();page('neighborhoods');chart.selectRoad(a.road)
   $('.plate').scrollIntoView({block:'nearest'})
  }
  if(a.attribute)chart.roadFocus(a.attribute)
  if(a.site!=null){modal.close();chart.focus(+a.site)}
- if(a.pick!=null){setDistrict(a.pick);if(e.detail===0)$('[data-pick="'+district+'"]')?.focus({preventScroll:true})}
+ if(a.pick!=null){setDistrict(a.pick);chart.centerDistrict(+a.pick);if(e.detail===0)$('[data-pick="'+district+'"]')?.focus({preventScroll:true})}
  if(a.jump!=null){setDistrict(a.jump);page('progress')}
  if(a.toggle){
   if(openGroups.has(a.toggle))openGroups.delete(a.toggle);else openGroups.add(a.toggle)
@@ -314,12 +265,13 @@ document.addEventListener('click',e=>{
  if(a.slice)gridFocus(slices.get(a.slice))
  if(a.section)gridFocus(bySection.get(a.section))
  if(a.map){
-  modal.close();page('neighborhoods');chart.focus(siteIndex.get(a.map))
+  book='';modal.close();page('neighborhoods');chart.focus(siteIndex.get(a.map))
   $('.plate').scrollIntoView({block:'nearest'})
  }
  if(a.phase!=null){phase=+a.phase;renderTimeline();$('[data-phase="'+phase+'"]').focus({preventScroll:true})}
  if(a.work!=null){if(!blockScope)setDistrict(a.neighborhood);else resetFilters();milestone.value=a.work;page('progress')}
  if(a.moment){
+  book=''
   const n=records.get(a.moment)
   modal.close()
   const i=trees.findIndex(t=>t.leaves.includes(n))
@@ -341,7 +293,7 @@ milestone.innerHTML='<option value="">All milestones</option>'+milestones.map((m
 districtPicker.onchange=e=>{setDistrict(e.target.value);renderGrid()}
 timelineDistrict.onchange=()=>{
  if(timelineDistrict.value!=='')setDistrict(timelineDistrict.value)
- else{blockScope=null;chart.reset();resetFilters();showNeighborhood()}
+ else{book='';chooseScope(null);chart.reset();resetFilters();showNeighborhood()}
  phase=0;geoPath();renderTimeline()
 }
 search.oninput=filter.onchange=milestone.onchange=()=>{pageNo=0;renderGrid()}

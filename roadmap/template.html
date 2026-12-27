@@ -12,7 +12,7 @@
   <div class="wordmark"><svg width="37" height="37" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
    <path d="M7 8Q21 3 35 8V28Q35 33 31 33H11Q7 33 7 28Z M7 20H35M7 10H35M16 10V20M26 10V20M14 33L8 40M28 33L34 40M10 37H32M16 6L13 2H29L26 6"/>
    <circle cx="21" cy="26.5" r="3.2"/><path d="M10 26H14M28 26H32"/></svg>Dallas <i>1947</i></div>
-  <span class="stamp">Development · 09</span>
+  <span class="stamp">Development · 10</span>
   <a class="return" id="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Back to game</a>
  </div>
 </header>
@@ -29,9 +29,11 @@
   <button class="info" data-action="help" aria-label="How progress is measured"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></svg><span>How progress is measured</span></button>
  </nav>
  <div class="geobar">
-  <button data-action="places" class="geoFind"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>Find a district, neighborhood or block</button>
-  <div id="geoPath"></div>
+  <button data-action="places" class="geoFind"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>Find a place</button>
+  <nav id="geoPath" aria-label="Geographic selection"></nav>
+  <button id="browse" data-action="browse">Browse geography</button>
  </div>
+ <section id="directory" hidden aria-label="Geographic records"></section>
  <section id="neighborhoods" aria-label="District map">
   <div id="layer" role="group" aria-label="Map layers">
    <button data-layer="history" aria-pressed="true">1950 basemap</button>
@@ -46,6 +48,7 @@
      <option value="vicinity">Vicinity only</option>
     </select>
    </div>
+   <button class="sheetLink" data-action="census">Census sheets</button>
    <button class="sheetLink" data-action="sheets">View both sheets</button>
   </div>
   <div class="spread">

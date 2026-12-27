@@ -1,0 +1,955 @@
+[
+  {
+    "neighborhood": "square",
+    "block": "C1",
+    "type": "Primary",
+    "evidence": "Old Red and courthouse grounds occupy the original square.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D08",
+      "D09"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "square",
+    "block": "B1",
+    "type": "Secondary",
+    "evidence": "Adjacent county jail, courts and records complex across Main.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D08",
+      "D09"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "wholesale",
+    "block": "A1",
+    "type": "Primary",
+    "evidence": "Northern core · John Deere and Southern Supply.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D338",
+      "D08",
+      "D246"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "wholesale",
+    "block": "A2",
+    "type": "Primary",
+    "evidence": "Northern core · Purse warehouse.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D338",
+      "D08",
+      "D246"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "wholesale",
+    "block": "A3W",
+    "type": "Primary",
+    "evidence": "Northern core · Avery and Sanger service facilities.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D338",
+      "D08",
+      "D246"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "wholesale",
+    "block": "A3E",
+    "type": "Primary",
+    "evidence": "Northern core · Sanger furniture storage.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D338",
+      "D08",
+      "D246"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "wholesale",
+    "block": "B2",
+    "type": "Primary",
+    "evidence": "Northern core · warehouse and upper-floor wholesale garment use at 612–614 Elm.",
+    "confidence": "Inferred",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D338",
+      "D08",
+      "D246"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "wholesale",
+    "block": "C3W",
+    "type": "Secondary",
+    "evidence": "Southern association · Graham-Brown Shoe.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D338",
+      "D08",
+      "D246"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "wholesale",
+    "block": "D4C",
+    "type": "Secondary",
+    "evidence": "Southern association · Santa Fe Terminal No. 1 and wholesale dry goods.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D338",
+      "D08",
+      "D246"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "wholesale",
+    "block": "F3W",
+    "type": "Secondary",
+    "evidence": "Southern association · Wyatt warehouse and food distribution.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D338",
+      "D08",
+      "D246"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "wholesale",
+    "block": "F3E",
+    "type": "Secondary",
+    "evidence": "Southern association · Graybar Electric and Sanger warehousing.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D338",
+      "D08",
+      "D246"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "wholesale",
+    "block": "F4N",
+    "type": "Secondary",
+    "evidence": "Southern association · Santa Fe Terminal No. 3.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D338",
+      "D08",
+      "D246"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "wholesale",
+    "block": "F4C",
+    "type": "Secondary",
+    "evidence": "Southern association · Santa Fe Terminal No. 4.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D338",
+      "D08",
+      "D246"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "theater",
+    "block": "A6",
+    "type": "Primary",
+    "evidence": "Western extension · 1209–1211 Elm. Wade and earlier Hippodrome labels need an operator check.",
+    "confidence": "Inferred",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D30",
+      "D08",
+      "D72"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "theater",
+    "block": "A7",
+    "type": "Primary",
+    "evidence": "Cinema at 1411 Elm. The supplied Fox identification remains unverified.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D30",
+      "D08",
+      "D72"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "theater",
+    "block": "A8",
+    "type": "Primary",
+    "evidence": "Palace, Rialto, Capitol and other Elm theaters.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D30",
+      "D08",
+      "D72"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "theater",
+    "block": "A9S",
+    "type": "Primary",
+    "evidence": "Commercial frontage along Elm south of Live Oak. No theater inferred.",
+    "confidence": "Inferred",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D30",
+      "D08",
+      "D72"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "theater",
+    "block": "A10",
+    "type": "Primary",
+    "evidence": "Tower, Melba and Majestic on Elm.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D30",
+      "D08",
+      "D72"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "theater",
+    "block": "B7W",
+    "type": "Secondary",
+    "evidence": "Opposite Elm frontage near Field and Exchange Place.",
+    "confidence": "Inferred",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D30",
+      "D08",
+      "D72"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "theater",
+    "block": "B7E",
+    "type": "Secondary",
+    "evidence": "Opposite Elm frontage at Akard.",
+    "confidence": "Inferred",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D30",
+      "D08",
+      "D72"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "theater",
+    "block": "B8W",
+    "type": "Secondary",
+    "evidence": "Opposite Elm frontage west of Stone.",
+    "confidence": "Inferred",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D30",
+      "D08",
+      "D72"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "theater",
+    "block": "B8E",
+    "type": "Secondary",
+    "evidence": "Opposite Elm frontage east of Stone.",
+    "confidence": "Inferred",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D30",
+      "D08",
+      "D72"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "theater",
+    "block": "B9",
+    "type": "Secondary",
+    "evidence": "Opposite Elm frontage between Ervay and St. Paul.",
+    "confidence": "Inferred",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D30",
+      "D08",
+      "D72"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "theater",
+    "block": "B10",
+    "type": "Secondary",
+    "evidence": "Opposite Elm frontage east of St. Paul.",
+    "confidence": "Inferred",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D30",
+      "D08",
+      "D72"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "film",
+    "block": "D8",
+    "type": "Primary",
+    "evidence": "Central concentration · Jackson exchanges and film storage.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D268",
+      "D30",
+      "D144",
+      "D08"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "film",
+    "block": "E8",
+    "type": "Primary",
+    "evidence": "Central concentration · Dallas Film Exchange at 308–310 Harwood and equipment trade.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D268",
+      "D30",
+      "D144",
+      "D08"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "film",
+    "block": "F8",
+    "type": "Primary",
+    "evidence": "Central concentration · Paramount at 412 Harwood. Resolve Pathé and RKO branding at 400–402.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D268",
+      "D30",
+      "D144",
+      "D08"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "film",
+    "block": "E7",
+    "type": "Primary",
+    "evidence": "Western extension · Twentieth Century Fox exchange.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D268",
+      "D30",
+      "D144",
+      "D08"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "film",
+    "block": "F7W",
+    "type": "Primary",
+    "evidence": "Western extension · Columbia Pictures.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D268",
+      "D30",
+      "D144",
+      "D08"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "film",
+    "block": "D7",
+    "type": "Historical",
+    "evidence": "Earlier company offices. Verify occupancy separately.",
+    "confidence": "Unresolved",
+    "period": "Earlier use · weekend unresolved",
+    "sources": [
+      "D268",
+      "D30",
+      "D144",
+      "D08"
+    ],
+    "notes": "Excluded from current neighborhood totals."
+  },
+  {
+    "neighborhood": "film",
+    "block": "C11",
+    "type": "Historical",
+    "evidence": "Former exchanges and surviving vaults. A vault is not proof of operation.",
+    "confidence": "Unresolved",
+    "period": "Earlier use · weekend unresolved",
+    "sources": [
+      "D268",
+      "D30",
+      "D144",
+      "D08"
+    ],
+    "notes": "Excluded from current neighborhood totals."
+  },
+  {
+    "neighborhood": "garment",
+    "block": "B3W",
+    "type": "Primary",
+    "evidence": "Garment works at 704–708 Elm.",
+    "confidence": "Inferred",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D339",
+      "D246",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "garment",
+    "block": "C4",
+    "type": "Primary",
+    "evidence": "Lorch Manufacturing, belts and dress factories.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D339",
+      "D246",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "garment",
+    "block": "C6",
+    "type": "Primary",
+    "evidence": "Upper-floor garment work and dresses at 1107 Commerce.",
+    "confidence": "Inferred",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D339",
+      "D246",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "garment",
+    "block": "D3W",
+    "type": "Primary",
+    "evidence": "Tie factory and hat loft. Verify the dates.",
+    "confidence": "Inferred",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D339",
+      "D246",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "garment",
+    "block": "D3E",
+    "type": "Primary",
+    "evidence": "Roos-Freedman and Justin McCarthy factories.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D339",
+      "D246",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "garment",
+    "block": "D4W",
+    "type": "Primary",
+    "evidence": "Wholesale Merchants, Baron and Texas Drug buildings.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D339",
+      "D246",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "garment",
+    "block": "E3W",
+    "type": "Primary",
+    "evidence": "Perkins Dry Goods and production space.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D339",
+      "D246",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "garment",
+    "block": "E3E",
+    "type": "Primary",
+    "evidence": "Morten-Davis and Donovan.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D339",
+      "D246",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "garment",
+    "block": "E4W",
+    "type": "Primary",
+    "evidence": "Higginbotham–Bailey warehouse and dry goods trade.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D339",
+      "D246",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "garment",
+    "block": "E4C",
+    "type": "Primary",
+    "evidence": "Santa Fe No. 2. Confirm specific garment use.",
+    "confidence": "Inferred",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D339",
+      "D246",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "shopping",
+    "block": "B3E",
+    "type": "Primary",
+    "evidence": "Sanger Brothers department store.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "shopping",
+    "block": "B4",
+    "type": "Primary",
+    "evidence": "E. M. Kahn and Elm shops.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "shopping",
+    "block": "B8W",
+    "type": "Primary",
+    "evidence": "A. Harris annexes and Kirby Building.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "shopping",
+    "block": "B8E",
+    "type": "Primary",
+    "evidence": "Wilson Building, arcade and retail frontage.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "shopping",
+    "block": "B9",
+    "type": "Primary",
+    "evidence": "Volk Brothers, Dreyfuss and La Mode.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "shopping",
+    "block": "B10",
+    "type": "Primary",
+    "evidence": "Titche-Goettinger.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "shopping",
+    "block": "C9",
+    "type": "Primary",
+    "evidence": "Neiman Marcus on Main.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "hotel",
+    "block": "C7",
+    "type": "Primary",
+    "evidence": "Southland Hotel.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "hotel",
+    "block": "C8",
+    "type": "Primary",
+    "evidence": "Adolphus Hotel on Commerce.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "hotel",
+    "block": "D4K",
+    "type": "Primary",
+    "evidence": "Blue Bonnet Hotel.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "hotel",
+    "block": "D4E",
+    "type": "Primary",
+    "evidence": "Restaurants, hotel and garage uses. Verify tenancy.",
+    "confidence": "Inferred",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "hotel",
+    "block": "D5W",
+    "type": "Primary",
+    "evidence": "Baker Hotel at Commerce.",
+    "confidence": "Documented",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "hotel",
+    "block": "C5",
+    "type": "Secondary",
+    "evidence": "St. George and Whitmore hotels.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "hotel",
+    "block": "D1",
+    "type": "Secondary",
+    "evidence": "Texan Hotel.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "hotel",
+    "block": "B11",
+    "type": "Secondary",
+    "evidence": "Campbell and Carson Manor hotels.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "hotel",
+    "block": "E4E",
+    "type": "Secondary",
+    "evidence": "Hotel support and garage association under review.",
+    "confidence": "Inferred",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "hotel",
+    "block": "E1",
+    "type": "Secondary",
+    "evidence": "Hotel Jefferson, storage and Scott or Lawrence Hotel.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "hotel",
+    "block": "B4",
+    "type": "Secondary",
+    "evidence": "Hotel Maurice.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "hotel",
+    "block": "B10",
+    "type": "Secondary",
+    "evidence": "White Plaza Hotel.",
+    "confidence": "Probable",
+    "period": "1947 study · occupancy dates open",
+    "sources": [
+      "D72",
+      "D08",
+      "D30"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "finance",
+    "block": "B7W",
+    "type": "Primary",
+    "evidence": "Republic National Bank. The district reference comes from 1951.",
+    "confidence": "Probable",
+    "period": "1947 candidate · terminology from 1951",
+    "sources": [
+      "D341",
+      "D08",
+      "D72"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "finance",
+    "block": "B7E",
+    "type": "Primary",
+    "evidence": "First National Bank and annex.",
+    "confidence": "Probable",
+    "period": "1947 candidate · terminology from 1951",
+    "sources": [
+      "D341",
+      "D08",
+      "D72"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "finance",
+    "block": "C10",
+    "type": "Primary",
+    "evidence": "Mercantile National Bank. The 1943 source calls this Midtown.",
+    "confidence": "Probable",
+    "period": "1947 candidate · terminology from 1951",
+    "sources": [
+      "D341",
+      "D08",
+      "D72"
+    ],
+    "notes": "Filed here for navigation. Verify weekend use separately."
+  },
+  {
+    "neighborhood": "finance",
+    "block": "C9",
+    "type": "Secondary",
+    "evidence": "Dallas National Bank at Main.",
+    "confidence": "Probable",
+    "period": "1947 candidate · terminology from 1951",
+    "sources": [
+      "D341",
+      "D08",
+      "D72"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "finance",
+    "block": "B6",
+    "type": "Historical",
+    "evidence": "Former City National Bank. Verify the use in 1947.",
+    "confidence": "Unresolved",
+    "period": "Earlier use · weekend unresolved",
+    "sources": [
+      "D341",
+      "D08",
+      "D72"
+    ],
+    "notes": "Excluded from current neighborhood totals."
+  },
+  {
+    "neighborhood": "finance",
+    "block": "C3E",
+    "type": "Secondary",
+    "evidence": "Texas Bank and mechanical wing.",
+    "confidence": "Probable",
+    "period": "1947 candidate · terminology from 1951",
+    "sources": [
+      "D341",
+      "D08",
+      "D72"
+    ],
+    "notes": "Related site or frontage only."
+  },
+  {
+    "neighborhood": "finance",
+    "block": "F5W",
+    "type": "Secondary",
+    "evidence": "Federal Reserve Bank.",
+    "confidence": "Probable",
+    "period": "1947 candidate · terminology from 1951",
+    "sources": [
+      "D341",
+      "D08",
+      "D72"
+    ],
+    "notes": "Related site or frontage only."
+  }
+]
