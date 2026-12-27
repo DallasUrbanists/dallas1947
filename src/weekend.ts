@@ -11,14 +11,14 @@ function regionalBoard(terminal,sec,dayIndex){
  return {calls,next,wraps}
 }
 function weekendNotice(sec,dayIndex){
- if(dayIndex===3)return 'Typical day · Illustrative service and daily rhythms.'
+ if(dayIndex===3)return ''
  const listings=WEEKEND.listings[dayIndex], nearby=listings.filter(l=>Math.abs(l.start-sec)<1200||l.end&&Math.abs(l.end-sec)<720)
  if(nearby.length){
   return nearby.map(l=>l.name+' · '+(l.end&&Math.abs(l.end-sec)<720?'closes':l.kind)+' ('+l.source+')').join(' / ')
  }
  if(sec>=21.5*3600&&sec<=23.5*3600)return 'Owl 18 · Sleeper opens at 9:30 pm. Coach access unresolved.'
  if(sec>=24900&&sec<28800)return 'Owl 17 · Sleeper occupancy allowed until 8 am.'
- return ['Friday · Employment peaks and a modeled school day.','Saturday · Shopping and late shows.','Texas Independence Day · No special service assumed.'][dayIndex]
+ return ''
 }
 
 // A cached minute of regional demand, independent of the order or frequency of seeks.

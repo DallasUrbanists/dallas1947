@@ -227,7 +227,8 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
 #sheet[data-view=time] .selectors .chip{height:100%;min-height:50px;line-height:1.25}
 #sheet[data-view=time] .selectors span{display:block;font-size:.87em;font-weight:400}
 #sheet[data-view=time] #go{display:block;width:100%;margin:16px 0 0;min-height:46px;text-transform:uppercase}
-#sheet[data-view=time] #go:disabled{background:#ded6c3;color:#645e50;border-color:#c4bca9;box-shadow:none;cursor:default;transform:none}
+#timeActivity{margin-top:5px;color:#46584a;font:600 13px/1.4 system-ui}
+#sheet[data-view=time] #go:disabled{text-transform:none;background:#ded6c3;color:#645e50;border-color:#c4bca9;box-shadow:none;cursor:default;transform:none}
 .timeLabel,.tripFields label{display:block;font:600 13px/1.4 "Segoe UI",Arial,sans-serif;color:#425449}
 .timeEntry,.timePresets,.placeSearch,.tripFields{display:flex;gap:8px;align-items:center}
 .timeEntry{margin-top:6px}
@@ -3842,14 +3843,14 @@ function regionalBoard(terminal,sec,dayIndex){
  return {calls,next,wraps}
 }
 function weekendNotice(sec,dayIndex){
- if(dayIndex===3)return 'Typical day · Illustrative service and daily rhythms.'
+ if(dayIndex===3)return ''
  const listings=WEEKEND.listings[dayIndex], nearby=listings.filter(l=>Math.abs(l.start-sec)<1200||l.end&&Math.abs(l.end-sec)<720)
  if(nearby.length){
   return nearby.map(l=>l.name+' · '+(l.end&&Math.abs(l.end-sec)<720?'closes':l.kind)+' ('+l.source+')').join(' / ')
  }
  if(sec>=21.5*3600&&sec<=23.5*3600)return 'Owl 18 · Sleeper opens at 9:30 pm. Coach access unresolved.'
  if(sec>=24900&&sec<28800)return 'Owl 17 · Sleeper occupancy allowed until 8 am.'
- return ['Friday · Employment peaks and a modeled school day.','Saturday · Shopping and late shows.','Texas Independence Day · No special service assumed.'][dayIndex]
+ return ''
 }
 
 // A cached minute of regional demand, independent of the order or frequency of seeks.
@@ -5285,11 +5286,11 @@ function timePage(){
   return '<button id="day'+i+'" class="chip" aria-label="'+label+'">'+name+(date?'<span>'+date+'</span>':'')+'</button>'
  })
  $('contents').innerHTML='<div class="selectors" role="group" aria-label="Day">'+options.join('')+'</div>'+
-   '<div id="today" class="notice" aria-live="polite"></div>'+
+   '<div class="notice" aria-live="polite" aria-atomic="true"><div id="today"></div><div id="timeActivity"></div></div>'+
    '<label for="picker" class="timeLabel">Dallas time</label><div class="timeEntry"><input type="time" id="picker" required value="'+time+'"></div>'+
    '<div class="timePresets">'+shortcuts.map(([label,h],i)=>'<button class="chip" id="preset'+i+'"'+(i===0?' title="Current time in Dallas"':'')+'>'+label+'</button>').join('')+'</div>'+
    '<p class="timeNote">'+(mode==='intro'?'Start exploring at the selected day and time.':'Loading resets traffic and pedestrians.'+(aboard()?' You’ll return to the last stop.':mode==='coach'?' You’ll return to Union Terminal.':mode==='local'?' You’ll step off at a stop.':''))+'</p>'+
-   '<button class="primary" id="go" disabled>Load time</button>'
+   '<button class="primary" id="go" disabled>Choose a date/time</button>'
  const picker=$('picker'),go=$('go')
  picker.valueAsNumber=minute*60000
  function update(){
@@ -5297,7 +5298,7 @@ function timePage(){
   const valid=Number.isFinite(value)&&value>=0&&value<86400&&picker.validity?.valid!==false
   const dayChanged=day!==initialDay,timeChanged=valid&&Math.floor(value/60)!==minute
   go.disabled=!valid||!(dayChanged||timeChanged)
-  go.textContent=dayChanged?(timeChanged?'Load day and time':'Load day'):'Load time'
+  go.textContent=go.disabled?'Choose a date/time':dayChanged?(timeChanged?'Load day and time':'Load day'):'Load time'
   dayLabel.forEach((_,i)=>{
    const button=$('day'+i)
    button.className='chip'+(day===i?' picked':'')
@@ -5305,7 +5306,13 @@ function timePage(){
   })
   const t=valid?value:initialTime
   const activity=weekendDemand(t,day,player.x,player.z).reason
-  $('today').textContent=day===3?'A repeating day with its own transit schedule and street activity. '+activity:activity+' · '+weekendNotice(t,day)
+  $('today').textContent=[
+   'Friday · Join commuters heading downtown at 8 AM or catch the rush home at 5 PM.',
+   'Saturday · Shoppers fill downtown in the afternoon. The State and Century theatres list late shows at 11 PM.',
+   'Sunday · Texas Independence Day. Expect morning church traffic and afternoon recreation. No special transit service is assumed.',
+   'A repeating day with its own transit schedule and street activity.'
+  ][day]
+  $('timeActivity').textContent=[clock(t,false),activity,weekendNotice(t,day)].filter(Boolean).join(' · ')
   return timeChanged?value:initialTime
  }
  dayLabel.forEach((_,i)=>$('day'+i).onclick=()=>{day=i;update()})
@@ -9987,7 +9994,7 @@ function show(which){
    out.innerHTML=uiSub(uiProfile==='touch'?'Use the on-screen direction buttons to walk. Drag the scene to look around. Tap the interaction prompt to board, talk or explore.':'Walk with W A S D. Move the mouse or arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. Line 16 Seventh follows a reconstructed downtown segment. Stops and timing are modeled.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
    $('info').onclick=()=>show('about')
  }else{
- out.innerHTML='<p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>Line 16 · Seventh.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on the Ervay–Seventh line on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> The game models 14 stops from Main at St. Paul to Record at Young. The return trip, timings and assignment of car 620 are illustrative.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 05 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
+ out.innerHTML='<p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>Line 16 · Seventh.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on the Ervay–Seventh line on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> The game models 14 stops from Main at St. Paul to Record at Young. The return trip, timings and assignment of car 620 are illustrative.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 06 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
  }
  uiAfterPanel(which)
  if(search){$('findPlace').focus();$('browsePlaces').onclick()}

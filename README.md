@@ -20,14 +20,14 @@ Run `npm test` for a standalone runtime smoke test using a minimal DOM and recor
 
 The public build uses `model/guide-index.json`, the generated aggregate guide counts. When a new verified building survey is integrated privately, regenerate that summary from the survey reconciliation before updating the game; private inputs are not published.
 
-## Player Interface 05 (feature prototype)
+## Player Interface 06 (feature prototype)
 
 Choose **Explore Dallas** for a quick start, or **Choose an experience** for a specific place or ride. Use **Menu** (Tab while exploring) for the city map, day and time, settings, project notes and return to title. Each panel shows its name in the header. **Game menu** returns to the same menu from the HUD, shortcuts or nested screens. Escape dismisses a map choice, releases the mouse or closes a panel. Menu resizing respects reduced motion.
 
 - **M** opens the city map. Select a numbered cluster to zoom to its places. Select a pin to see the place, open its field notes when available or visit. Drag to pan and use the wheel, pinch or zoom buttons to adjust scale. On the focused map, use arrow keys, plus, minus and Home.
 - **B** searches all destinations, including pins hidden at the current zoom. **N** opens transit lines and stops. Select a line on the map or from the list. Where lines share a segment, choose from the services on that segment. The red line has selectable stops. Other lines appear in blue at 75% opacity. Hover over a segment to see the service or number of lines. Hover or focus a shared-line choice to preview it in amber.
 - **Terminals** shows Union Terminal, Greyhound and Interurban. Select a purple T on the Places map, a terminal marker, or the matching button. Scroll through all three dates, expand a connection for its source, or select Next connection to return to the game clock. Observe moves to the listed date just before departure or just after arrival. The repeating Typical day schedule appears separately when active.
-- **T** opens the calendar and clock. Ordinary exploration restores the last in-game minute saved by this browser, falling back to the current Dallas time. Time-specific rides can still start at a scheduled departure. The four day choices and all five time shortcuts edit a draft. The load button activates when a valid change is pending. Opening the calendar from the title leaves the game idle until you load a change.
+- **T** opens the calendar and clock. Ordinary exploration restores the last in-game minute saved by this browser, falling back to the current Dallas time. Time-specific rides can still start at a scheduled departure. The four day choices and all five time shortcuts edit a draft. The day description stays visible above the selected time’s activity. The button shows **Choose a date/time** until a valid change is pending. Opening the calendar from the title leaves the game idle until you load a change.
 
 Friday, Saturday and Sunday have separate schedules, events and patterns of street activity. **Typical day** uses its own repeating illustrative schedule and activity mix.
 

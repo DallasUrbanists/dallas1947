@@ -32,11 +32,11 @@ function timePage(){
   return '<button id="day'+i+'" class="chip" aria-label="'+label+'">'+name+(date?'<span>'+date+'</span>':'')+'</button>'
  })
  $('contents').innerHTML='<div class="selectors" role="group" aria-label="Day">'+options.join('')+'</div>'+
-   '<div id="today" class="notice" aria-live="polite"></div>'+
+   '<div class="notice" aria-live="polite" aria-atomic="true"><div id="today"></div><div id="timeActivity"></div></div>'+
    '<label for="picker" class="timeLabel">Dallas time</label><div class="timeEntry"><input type="time" id="picker" required value="'+time+'"></div>'+
    '<div class="timePresets">'+shortcuts.map(([label,h],i)=>'<button class="chip" id="preset'+i+'"'+(i===0?' title="Current time in Dallas"':'')+'>'+label+'</button>').join('')+'</div>'+
    '<p class="timeNote">'+(mode==='intro'?'Start exploring at the selected day and time.':'Loading resets traffic and pedestrians.'+(aboard()?' You’ll return to the last stop.':mode==='coach'?' You’ll return to Union Terminal.':mode==='local'?' You’ll step off at a stop.':''))+'</p>'+
-   '<button class="primary" id="go" disabled>Load time</button>'
+   '<button class="primary" id="go" disabled>Choose a date/time</button>'
  const picker=$('picker'),go=$('go')
  picker.valueAsNumber=minute*60000
  function update(){
@@ -44,7 +44,7 @@ function timePage(){
   const valid=Number.isFinite(value)&&value>=0&&value<86400&&picker.validity?.valid!==false
   const dayChanged=day!==initialDay,timeChanged=valid&&Math.floor(value/60)!==minute
   go.disabled=!valid||!(dayChanged||timeChanged)
-  go.textContent=dayChanged?(timeChanged?'Load day and time':'Load day'):'Load time'
+  go.textContent=go.disabled?'Choose a date/time':dayChanged?(timeChanged?'Load day and time':'Load day'):'Load time'
   dayLabel.forEach((_,i)=>{
    const button=$('day'+i)
    button.className='chip'+(day===i?' picked':'')
@@ -52,7 +52,13 @@ function timePage(){
   })
   const t=valid?value:initialTime
   const activity=weekendDemand(t,day,player.x,player.z).reason
-  $('today').textContent=day===3?'A repeating day with its own transit schedule and street activity. '+activity:activity+' · '+weekendNotice(t,day)
+  $('today').textContent=[
+   'Friday · Join commuters heading downtown at 8 AM or catch the rush home at 5 PM.',
+   'Saturday · Shoppers fill downtown in the afternoon. The State and Century theatres list late shows at 11 PM.',
+   'Sunday · Texas Independence Day. Expect morning church traffic and afternoon recreation. No special transit service is assumed.',
+   'A repeating day with its own transit schedule and street activity.'
+  ][day]
+  $('timeActivity').textContent=[clock(t,false),activity,weekendNotice(t,day)].filter(Boolean).join(' · ')
   return timeChanged?value:initialTime
  }
  dayLabel.forEach((_,i)=>$('day'+i).onclick=()=>{day=i;update()})
