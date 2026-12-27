@@ -21,10 +21,27 @@ phase0.json contains stats, closed outline rings and road rows. Each row holds O
 
 ## Prototype 13.1 · Display cleanup
 
-Use `python roadmap/gis/display.py EXTRACT_DIRECTORY` then `python roadmap/gis/test_display.py EXTRACT_DIRECTORY` against the same frozen extracts. Keep phase0.json unchanged. The separate display.json contains town anchors and the generalized outline. The inverse SVG path uses even-odd fill across all rings, including isolated exclusions and islands. Both stroke and exterior tint use #963d27, with the tint at 50%. Layers → Show source seams restores the original Prototype 13 drawing. The original geometry alone determines all measurements and clipping.
+Use `python roadmap/gis/display.py EXTRACT_DIRECTORY` then `python roadmap/gis/test_display.py EXTRACT_DIRECTORY` against the same frozen extracts. Keep phase0.json unchanged. The separate display.json contains town anchors and the generalized outline. The inverse SVG path uses even-odd fill across all rings, including isolated exclusions and islands. Both stroke and exterior tint use #963d27, with the tint at 50%. The 13.1 seam switch was retired in 13.2. The original geometry alone determines all measurements and clipping.
 
-Some D291 joins leave thin gaps. Additions 219 and 224 carry alignment warnings. The former specifically concerns ordinance 2005. The 1950 addition 771 (ordinance 4981) covers a real exclusion in this vicinity. Preserve that area, Fruitdale (527), and the Park Cities. Keep larger unresolved tracts visible. The source available for any individual seam may still be incomplete.
+Some D291 joins leave thin gaps. Additions 219 and 224 carry alignment warnings. The former specifically concerns ordinance 2005. The 1950 addition 771 (ordinance 4981) covers a real exclusion in this vicinity. Preserve that area, Fruitdale (527), and the Park Cities. Larger unresolved tracts advanced to review in 13.2. The source available for any individual seam may still be incomplete.
 
 For display only, flag narrow enclosed gaps abutting multiple tracts under 45 ft effective width with no 25 ft interior radius. A second pass checks thin attached joins and whiskers up to 24 ft across, then removes residual hairlines under 6 ft wide. Test against withdrawals through March 2 and subsequent additions, protecting material overlaps. These are cartographic tolerances, not a new legal interpretation. See the script for exact thresholds.
 
 Labels use D300 north and south vicinity sheets for approximate placement. D452 (1940 US Census, Texas Table 7-D) and D453 (1950 US Census, Texas, Dallas County and note 41) supply municipal context. Do not draw a division between the Park Cities from these labels. The exterior tint includes unincorporated land. The 16 nearby place labels are a regional selection, independent of the 16 development districts.
+
+## Prototype 13.2 · Review of exclusions
+
+Run the same display and test commands. The SHA-256 guard in display.py pins the 49 enclosed gaps and one detached strip to the 13.1 input. Reassess any change against the ordinance records and Census sheets before changing the guard. IDs below are zero-based, in descending order of enclosed area, with the detached strip last.
+
+| Cases | Drawing | Evidence |
+| --- | --- | --- |
+| 0, 1, 3 | Red | Park Cities (one opening), Fruitdale, Cockrell Hill. D291, D300, D452–453. |
+| 6 | Red | Fresh Water Supply District No. 7. D291 addition 771, ordinance 4981, December 26, 1950. [1937 opinion](https://openjurist.org/110/sw2d/187/dallas-cty-f-w-s-v-mercantile-s) describes the Maple Avenue tract. The game shows the residual Dallas exclusion only. |
+| 4, 13 | Optional orange | D291 additions 508 and 488, ordinances 4389 tract 2 and 4025 effective December 31, 1948 and March 31, 1947 respectively. Road and project references do not identify a named jurisdiction. |
+| 11, 15, 23 | Optional orange | D291 withdrawal 29, ordinance 2446. Substantial residual pieces around White Rock. The larger withdrawal description cannot establish a name for each. |
+| 32 | Optional orange | D291 addition 742, ordinance 5857. D301 city sheet 8 marks land out near Main and Industrial. Alignment uncertain. |
+| 12 | Omit | D291 addition 260 dates ordinance 3004 to 2016. The [City index](https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf) places the Skyline Heights entry in December 1938. Check the original plat before changing the source. |
+| 37, 38, 43–48, 49 | Omit | Hairlines around withdrawal 29 and the disconnected overlap of additions 458 and 750 have no separate boundary evidence. |
+| Remaining 30 | Omit | No corroborating event or independent boundary found on the reviewed Census sheets. Absence is inconclusive. |
+
+Orange is off by default. The red inverse mask omits the orange tracts even when enabled. Census sheets provide later context only. Neither the display nor this review changes street selection, the source area, or the effective-date filter.

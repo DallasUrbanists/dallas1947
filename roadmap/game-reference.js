@@ -3,28 +3,33 @@
 function gameReference(source,layer){
  const size=3200,tiles=new Map(),roads=[]
  const path=rings=>rings.map(flat=>'M'+flat.join(' ')+'Z').join('')
- const outlines=[path(cityDisplay.outline),path(source.outline)]
+ const edge=path(cityDisplay.outline),tracts=path(cityDisplay.unnamed)
  const territory=$('#gmTerritory'),towns=$('#gmTowns'),tint=$('#gmTint')
  let previous=null
  // Keep the inverse fill unbounded, even when the view pans off the atlas.
- // Only rebuild the compound path on a source change or a very distant pan.
- function territoryView(x,y,s,w,h,transform,limits,shade,raw,motionOK){
+ // Only rebuild the compound path on a very distant pan.
+ function territoryView(x,y,s,w,h,transform,limits,shade,unnamed){
   const radius=Math.max(w,h)/s
-  if(!previous||previous.raw!==raw||Math.max(Math.abs(x-previous.x),Math.abs(y-previous.y))+radius>previous.range){
+  if(!previous||Math.max(Math.abs(x-previous.x),Math.abs(y-previous.y))+radius>previous.range){
    const range=Math.max(200000,4*radius,Math.abs(x)+100000,Math.abs(y)+100000)
-   if(previous&&previous.raw!==raw&&motionOK())territory.animate?.([{opacity:.35},{opacity:1}],{duration:240})
-   const edge=outlines[+raw]
+   $('#gmUnnamed').setAttribute('d',tracts)
    tint.setAttribute('d','M'+(x-range)+' '+(y-range)+'h'+2*range+'v'+2*range+'h-'+2*range+'Z'+edge)
    $('#gmOutline').setAttribute('d',edge)
-   previous={x,y,range,raw}
+   previous={x,y,range}
   }
   territory.setAttribute('transform',transform)
-  territory.setAttribute('class',(limits?'limits ':'')+(shade?'shade':''))
+  territory.setAttribute('class',(limits?'limits ':'')+(shade?'shade ':'')+(unnamed?'unnamed':''))
  }
  function placeNames(places,screen,reserve,enabled,scale){
   const text=[]
   for(const f of places){
    const [x,y]=screen(f.center)
+   if(f.district){
+    if(scale<.012||enabled&&!reserve(x,y,155,36))continue
+    const label=f.name.split(' District ')
+    text.push('<text x="'+x+'" y="'+(y-2)+'">'+esc(label[0])+'<tspan x="'+x+'" dy="16">District '+esc(label[1])+'</tspan></text>')
+    continue
+   }
    const w=f.name.length*(scale<.009?7:8)+10
    // Separate the two Park Cities vertically at overview scale.
    const shift=Math.max(0,12-3100*scale)
@@ -71,11 +76,11 @@ function gameReference(source,layer){
  }
  const network=$('#gmNetwork')
  let last='',nearby=[]
- function draw(x,y,s,w,h,limits,compare,dim,shade,raw,motionOK){
+ function draw(x,y,s,w,h,limits,compare,dim,shade,unnamed){
   const u=w/2-x*s,v=h/2-y*s
   const transform='translate('+u+' '+v+') scale('+s+')'
   layer.setAttribute('transform',transform)
-  territoryView(x,y,s,w,h,transform,limits,shade,raw,motionOK)
+  territoryView(x,y,s,w,h,transform,limits,shade,unnamed)
   const inView=([l,t,r,b])=>r*s+u>=-12&&b*s+v>=-12&&l*s+u<=w+12&&t*s+v<=h+12
   if(compare)prepare()
   const keys=compare?[...tiles.keys()].filter(k=>inView(tiles.get(k).box)):[]

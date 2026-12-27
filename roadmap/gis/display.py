@@ -1,4 +1,5 @@
 """Cartographic generalization only. Never feed this drawing back into the clip."""
+import hashlib
 import sys
 from pathlib import Path
 import gzip
@@ -78,22 +79,65 @@ def screen_geometry(city, events):
     assert result.is_valid
     return result
 
+# Fixed to the reviewed D291 extract. IDs are descending area in the 13.1
+# drawing, followed by the single detached strip. Fail closed on input drift.
+REVIEW_SHA = '97fa7333f772b19e30c2746d66bdba73bf1bd8bebf86d4b44ee4ea179b66234b'
+NAMED = {0: 'Park Cities', 1: 'Fruitdale', 3: 'Cockrell Hill',
+         6: 'Fresh Water Supply District No. 7'}
+UNNAMED = {4: 'add 508 / 4389 tract 2', 13: 'add 488 / 4025',
+           32: 'add 742 / 5857, Census sheet 8',
+           11: 'remove 29 / 2446', 15: 'remove 29 / 2446', 23: 'remove 29 / 2446'}
+
+def inventory(cleaned):
+    parts = list(sh.get_parts(cleaned))
+    outer = max(parts, key=lambda p: p.area)
+    holes = [Polygon(r) for p in parts for r in p.interiors if not Polygon(r).buffer(-.5).is_empty]
+    islands = [p for p in parts if p != outer and not p.buffer(-.5).is_empty]
+    candidates = sorted(holes,key=lambda p:-p.area) + islands
+    flat = [local(p.exterior.coords) for p in candidates]
+    if (len(holes),len(islands)) != (49,1) or hashlib.sha256(json.dumps(flat).encode()).hexdigest()!=REVIEW_SHA:
+        raise ValueError('D291 geometry changed. Review the exclusions before rebuilding.')
+    return Polygon(outer.exterior), candidates
+
+def trim(ring):
+    # Remove near-coincident out-and-back edges before rounding to game feet.
+    # Only affect sub-foot joins, never apply a general polygon simplification.
+    p = ring
+    for sign in (1,-1):
+        test = p.buffer(sign*2,join_style=2).buffer(-sign*2,join_style=2)
+        for d in sh.get_parts(test.symmetric_difference(p)):
+            if d.length>100 and 2*d.area/d.length<1 and d.buffer(-.5).is_empty:
+                q = p.union(d) if sign==1 else p.difference(d)
+                if q.geom_type=='Polygon' and not q.interiors and q.is_valid:
+                    p = q
+    assert p.symmetric_difference(ring).area < 1000
+    coords = local(p.exterior.coords)
+    rounded = Polygon(list(zip(coords[::2],coords[1::2])))
+    if rounded.is_valid:
+        return coords
+    # A join can collapse when projected to whole feet. Keep only the body
+    # and require that the repair is under 500 square feet.
+    repaired = sh.set_precision(sh.make_valid(rounded, method='structure'),1)
+    body = max(sh.get_parts(repaired),key=lambda part:part.area)
+    assert body.is_valid and not body.interiors and abs(body.area-rounded.area)<500
+    return [int(v) for xy in body.exterior.coords for v in xy]
+
+def reviewed(cleaned):
+    outer, candidates = inventory(cleaned)
+    return dict(places=PLACES,
+                districts=[[NAMED[6],-96.83563,32.82268]],
+                outline=[trim(outer),*(trim(candidates[i]) for i in NAMED)],
+                unnamed=[local(candidates[i].exterior.coords) for i in UNNAMED])
+
 def main(folder):
     events=json.loads(gzip.decompress((folder/'events.json.gz').read_bytes()))
     city,_=limits(events)
     cleaned=screen_geometry(city,events)
-    rings=[]
-    for p in sh.get_parts(cleaned):
-        for r in [p.exterior,*p.interiors]:
-            if Polygon(r).buffer(-.5).is_empty:
-                continue
-            flat=local(r.coords)
-            if len(flat)>=8:
-                rings.append(flat)
-    print("Source and display acres",city.area/43560,cleaned.area/43560,"display rings",len(rings))
+    data=reviewed(cleaned)
+    print("Source acres",city.area/43560,"named exclusions",len(NAMED),"unnamed",len(UNNAMED))
     (folder/'display.wkb').write_bytes(cleaned.wkb)
     path=Path(__file__).resolve().parents[1]/'display.json'
-    path.write_bytes((json.dumps(dict(places=PLACES,outline=rings),separators=(',',':'))+'\n').encode())
+    path.write_bytes((json.dumps(data,separators=(',',':'))+'\n').encode())
 
 if __name__=='__main__':
     main(Path(sys.argv[1]))

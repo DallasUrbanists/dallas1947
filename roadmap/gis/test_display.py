@@ -7,7 +7,7 @@ import hashlib
 import shapely as sh
 from pyproj import Transformer
 from build import limits, polygon
-from display import PLACES, screen_geometry
+from display import PLACES, screen_geometry, inventory, reviewed, NAMED, UNNAMED
 
 folder = Path(sys.argv[1])
 events = json.loads(gzip.decompress((folder/'events.json.gz').read_bytes()))
@@ -34,4 +34,27 @@ def adjacent(oid):
 a,b=adjacent(65),adjacent(241)
 assert any(50000<g.area<60000 and g.dwithin(a,.2) and g.dwithin(b,.2)
            and g.difference(drawing).area<1 for g in holes)
-print('Original clip, known exclusions, seam, label positions and analysis checks passed.')
+outer, cases = inventory(drawing)
+data = reviewed(drawing)
+assert data == json.loads((ref.parent/'display.json').read_bytes())
+assert len(cases)==50 and len(NAMED)==4 and len(UNNAMED)==6
+assert set(NAMED).isdisjoint(UNNAMED)
+assert cases[6].contains(sh.Point(*project.transform(*data['districts'][0][1:])))
+for i,oid in [(1,527),(4,508),(6,771),(13,488),(32,742)]:
+    # The 13.1 join cleanup adds small edge patches to cases 4 and 13.
+    assert adjacent(oid).intersection(cases[i]).area > .998*cases[i].area
+withdrawal = polygon(next(r for r in events if r[0]=='remove' and r[1]==29))
+for i in (11,15,23):
+    assert withdrawal.intersection(cases[i]).area > .999*cases[i].area
+
+def ring(r):
+    assert r[:2]==r[-2:]
+    p = sh.Polygon(list(zip(r[::2],r[1::2])))
+    assert p.is_valid and p.area>0
+    return p
+edge, *red = map(ring,data['outline'])
+orange = list(map(ring,data['unnamed']))
+assert len(red)==4 and len(orange)==6
+assert sh.Polygon(edge.exterior,[p.exterior for p in red+orange]).is_valid
+assert sh.union_all(red).disjoint(sh.union_all(orange))
+print('Source clip unchanged. Reviewed 49 gaps and 1 island. Four named exclusions, six optional tracts.')

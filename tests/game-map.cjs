@@ -8,6 +8,11 @@ module.exports=function testGameMap(step,select){
  const actions={}
  map.addEventListener=(k,fn)=>actions[k]=fn
  const click=dataset=>{actions.click({target:{closest:()=>({dataset})}});step('0')}
+ const attrs={}
+ for(const id of ['gmTint','gmTerritory','gmOutline','gmTowns','gmUnnamed']){
+  attrs[id]={}
+  select('#'+id).setAttribute=(k,v)=>attrs[id][k]=v
+ }
  step("page('game-map')")
  assert.match(canvas.innerHTML,/textPath/)
  assert(!/NaN|Infinity/.test(canvas.innerHTML))
@@ -28,13 +33,10 @@ module.exports=function testGameMap(step,select){
  assert(data.roads.every(r=>!['PAPER','CAD ONLY'].includes(r[3])&&r[6].every(line=>line.length>=4&&!(line.length%2)&&line.every(Number.isFinite))))
  const display=step('cityDisplay')
  assert.equal(display.places.length,16)
- assert.equal(display.outline.length,51)
- assert(display.outline.every(r=>r.length>=8&&r[0]===r.at(-2)&&r[1]===r.at(-1)))
- const attrs={}
- for(const id of ['gmTint','gmTerritory','gmOutline','gmTowns']){
-  attrs[id]={}
-  select('#'+id).setAttribute=(k,v)=>attrs[id][k]=v
- }
+ assert.equal(display.outline.length,5)
+ assert.equal(display.unnamed.length,6)
+ assert.equal(display.districts[0][0],"Fresh Water Supply District No. 7")
+ assert([...display.outline,...display.unnamed].every(r=>r.length>=8&&r[0]===r.at(-2)&&r[1]===r.at(-1)))
  const toggle=(show,checked)=>{select('#gmLayers').onchange({target:{dataset:{show},checked}});step('0')}
  click({gm:'city'})
  for(const name of ['Highland Park','University Park','Fruitdale','Cockrell Hill']){
@@ -42,9 +44,18 @@ module.exports=function testGameMap(step,select){
  }
  assert.match(attrs.gmTerritory.class,/shade/)
  assert.equal(classes.transform,attrs.gmTerritory.transform)
- toggle('raw',true)
- assert.equal((attrs.gmOutline.d.match(/Z/g)||[]).length,data.outline.length)
- toggle('raw',false)
+ assert.doesNotMatch(attrs.gmTerritory.class,/unnamed/)
+ const tint=attrs.gmTint.d
+ toggle('unnamed',true)
+ assert.match(attrs.gmTerritory.class,/unnamed/)
+ assert.equal((attrs.gmUnnamed.d.match(/Z/g)||[]).length,6)
+ assert.equal(tint,attrs.gmTint.d)
+ toggle('limits',false)
+ assert.match(attrs.gmTerritory.class,/unnamed/)
+ assert.doesNotMatch(attrs.gmTerritory.class,/limits/)
+ toggle('limits',true)
+ toggle('unnamed',false)
+ assert.doesNotMatch(attrs.gmTerritory.class,/unnamed/)
  assert.equal((attrs.gmOutline.d.match(/Z/g)||[]).length,display.outline.length)
  assert(attrs.gmTint.d.endsWith(attrs.gmOutline.d))
  assert.equal((attrs.gmTint.d.match(/Z/g)||[]).length,display.outline.length+1)
@@ -52,6 +63,10 @@ module.exports=function testGameMap(step,select){
  assert.doesNotMatch(attrs.gmTerritory.class,/shade/)
  assert.match(attrs.gmTerritory.class,/limits/)
  toggle('shade',true)
+ assert.match(query('Fresh Water'),/Water district/)
+ click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
+ assert.match(panel.innerHTML,/ordinance 4981/)
+ assert.match(select('#gmTowns').innerHTML,/Fresh Water Supply/)
  assert.match(query('Highland Park'),/Outside Dallas/)
  click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
  assert.match(panel.innerHTML,/approximate town center/)
