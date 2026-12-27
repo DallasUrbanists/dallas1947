@@ -16,12 +16,16 @@ function uiDetect():UIProfile|'uncertain'{
  return 'uncertain'
 }
 function uiSetProfile(p:UIProfile,remember=false){
+ resetTouch()
  uiProfile=p
+ if(p!=='touch')disableMotion()
  if(remember){uiPrefs.profile=p;uiSave()}
  if(document.body)document.body.dataset.input=p
  keys.clear();drag=null
  if(p==='touch'&&(capturing||fallbackLook))releaseLook(false)
  if(p==='desktop'&&mode==='intro')wantsLook=true
+ $('exit').textContent=p==='desktop'?'X · Exit':'Exit'
+ paintLook()
  uiPaintLesson()
 }
 function uiLaunch(action:()=>void){
@@ -81,20 +85,22 @@ function uiPage(which){
  }else if(which==='settings'){
    out.innerHTML='<h3 class="groupHead">Input method</h3><p class="uiSub">Choose how you move and look. You can change this at any time.</p><div class="profileOptions">'+
    [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p><h3 class="groupHead">Game controls</h3><div class="navList">'+
+   (uiProfile==='touch'?'<button class="navItem soundSwitch" id="motionSwitch" role="switch" aria-label="Gyroscope look" aria-describedby="motionStatus"><span class="navSymbol">'+uiIcon('controls')+'</span><span><strong>Gyroscope look</strong><small id="motionStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>':'')+
    '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
    uiItem('controlsHelp','How to play','Movement, interaction and shortcuts','help')+
    '<button id="tutorialAgain" class="uiQuiet">'+uiIcon('play')+' Show tutorial again</button></div>'
    for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{if(p==='auto'){delete uiPrefs.profile;uiSave();const detected=uiDetect();if(detected!=='uncertain')uiSetProfile(detected)}else uiSetProfile(p as UIProfile,true);uiPage('settings');$('profile-'+p).focus()})
-   $('profileNote').textContent=uiProfile==='touch'?'Touch profile: directional controls and drag to look.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
+   $('profileNote').textContent=uiProfile==='touch'?'Left stick to move. Push to the edge to run. Drag the scene to adjust your view.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
+   if(uiProfile==='touch'){uiBind('motionSwitch',toggleMotion);paintMotion()}
    uiBind('speaker',toggleAudio)
    uiBind('controlsHelp',()=>show('help'))
    uiBind('tutorialAgain',()=>{uiPrefs.tutorial=false;uiLesson=0;uiSave();resume();uiPaintLesson()})
  }else if(which==='input-choice'){
-   out.innerHTML=uiSub('Choose your controls. You can change them anytime in Settings.')+'<div class="navList">'+uiItem('chooseDesktop','Keyboard & mouse','Walk with WASD and look with the mouse','controls')+uiItem('chooseTouch','Touch controls','Move using the on-screen controls','controls')+'</div>'
+   out.innerHTML=uiSub('Choose your controls. You can change them anytime in Settings.')+'<div class="navList">'+uiItem('chooseDesktop','Keyboard & mouse','Walk with WASD and look with the mouse','controls')+uiItem('chooseTouch','Touch controls','Use two sticks or enable motion in Settings','controls')+'</div>'
    uiBind('chooseDesktop',()=>uiFinishChoice('desktop'));uiBind('chooseTouch',()=>uiFinishChoice('touch'))
  }else if(which==='confirm-home'){
    out.innerHTML=uiSub('This ends the current exploration. Your control preferences will be kept.')+'<button class="primary" id="confirmHome">Return to title</button><button class="uiQuiet" id="cancelHome">Keep exploring</button>'
-   uiBind('confirmHome',()=>{rememberGameTime();viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',openGameMenu)
+   uiBind('confirmHome',()=>{rememberGameTime();disableMotion();viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',openGameMenu)
  }
 }
 const uiNewPages=['game-menu','experience','settings','input-choice','confirm-home']
@@ -123,6 +129,7 @@ if(typeof ResizeObserver!=='undefined'){
  observer.observe(document.getElementById('dialogBody'))
 }
 function uiBeforePanel(which:string){
+ resetTouch()
  if(!panel){rememberGameTime();resetDialogMotion();uiFocus=document.activeElement}
  disposeMap()
  if(which!=='input-choice')uiPending=null
@@ -140,6 +147,7 @@ function uiAfterPanel(which){
 }
 function openGameMenu(){show('game-menu')}
 function uiClearPanel(){
+ resetTouch()
  disposeMap();resetDialogMotion();panel='';uiPending=null;$('sheet').hidden=true;$('intro').inert=false;$('hud').inert=false;cvs.inert=false
 }
 function uiRestoreFocus(){
@@ -161,7 +169,7 @@ function uiPaintLesson(){
  const el=$('training');if(!el)return
  el.hidden=!!uiPrefs.tutorial||mode==='intro'||uiLesson>=4
  if(el.hidden)return
- const messages=uiProfile==='touch'?['Use the arrows to walk.','Drag the scene to look around.','Tap an action when you approach a person, shop or vehicle.','Open Map to discover places and transit.']:['Use W A S D to walk. Hold Shift to run.','Move the mouse or use arrow keys to look.','Press E when an interaction appears.','Press M or open Map to discover the city.']
+ const messages=uiProfile==='touch'?['Move with the left stick. Push to the edge to run.',motionState==='active'?'Turn your phone to look around.':'Use the right stick to look. Try Gyroscope look in Settings.','Tap an action when you approach a person, shop or vehicle.','Open Map to discover places and transit.']:['Use W A S D to walk. Hold Shift to run.','Move the mouse or use arrow keys to look.','Press E when an interaction appears.','Press M or open Map to discover the city.']
  $('lessonText').textContent=messages[uiLesson];$('lessonStep').textContent=(uiLesson+1)+' / 4'
 }
 function uiLearn(event:string){if(uiPrefs.tutorial)return;const expected=['move','look','interact','map'][uiLesson];if(event===expected){uiLesson++;if(uiLesson===4){uiPrefs.tutorial=true;uiSave()}uiPaintLesson()}}

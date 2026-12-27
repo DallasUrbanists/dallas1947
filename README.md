@@ -20,7 +20,7 @@ Run `npm test` for a standalone runtime smoke test using a minimal DOM and recor
 
 The public build uses `model/guide-index.json`, the generated aggregate guide counts. When a new verified building survey is integrated privately, regenerate that summary from the survey reconciliation before updating the game; private inputs are not published.
 
-## Player Interface 06 (feature prototype)
+## Player Interface 07 (feature prototype)
 
 Choose **Explore Dallas** for a quick start, or **Choose an experience** for a specific place or ride. Use **Menu** (Tab while exploring) for the city map, day and time, settings, project notes and return to title. Each panel shows its name in the header. **Game menu** returns to the same menu from the HUD, shortcuts or nested screens. Escape dismisses a map choice, releases the mouse or closes a panel. Menu resizing respects reduced motion.
 
@@ -35,4 +35,12 @@ The map follows [Idea Map’s shared corridor design](https://github.com/DallasU
 
 **Ride Line 16 · Seventh** follows Main at St. Paul to Record at Young, with landmark notes and the Commerce turn along the way. D53 identifies 16 Seventh and [D22](https://ceramembersblog.wordpress.com/2013/12/02/december-cera-texas-electric-and-the-journey-to-dart/) shows car 620 on the Ervay–Seventh turn in 1946. D35 and D78 differ on the approach. The game uses the earlier alignment. Stops, timings, return movement and the vehicle assignment on these dates are modeled. The guided ride ends at Young. Players may stay aboard for the return.
 
-Settings can override the suggested keyboard or touch profile. Touch uses directional buttons and drag to look. Dual sticks and motion look are future phases. This prototype keeps the simulation geometry and schedules intact.
+Settings can override the suggested keyboard or touch profile. The left stick moves in the direction you face. Push to the rim to run. The right stick turns and tilts the camera. Dragging the scene remains available. Both sticks reset on menu open, lost focus, screen rotation or interrupted touches.
+
+On a secure page with Touch controls, switch on **Gyroscope look** in Settings. Allow motion access if prompted. Hold the phone upright in portrait or landscape and turn to look. The right stick returns if access is denied, readings stop or the switch is turned off. Sensor data stays on the device. Motion is off by default and resets on return to title. This prototype keeps the simulation geometry and schedules intact.
+
+### USB preview on Android
+
+With an authorized Android phone connected over USB, run `node phone-preview.cjs` from the repository root after building. The helper verifies the local page, uses ADB reverse for the one USB device and opens the offline build on the phone’s localhost. It serves only the built page on a loopback address. Press Ctrl+C to remove the temporary forwarding rule and stop serving. No application installation or permanent phone settings changes are required.
+
+Check movement with both thumbs, then open Settings and enable Gyroscope look. Turn the phone horizontally and vertically. Check both screen orientations, a menu pause and the return to manual aiming when the switch is off. Motion permission is optional.

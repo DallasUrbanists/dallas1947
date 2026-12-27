@@ -1,6 +1,10 @@
 // A user gesture begins capture. Do not recapture after an explicit Escape.
 let wantsLook=true, fallbackLook=false, capturing=false, inFlight=0, suspended=false
 function paintLook(){
+ if(uiProfile==='touch'){
+  $('view').setAttribute('aria-label','First-person Dallas. Use the left stick to move and drag the scene to look. Open Menu for settings.')
+  return
+ }
  const on=capturing||fallbackLook
  $('view').setAttribute('aria-label','First-person 3D Dallas. '+(on?'Mouse look active. Press Escape to release cursor.':'Click the scene or use arrow keys to look.')+' Press M for map, Escape or captured Tab for menu.')
 }
@@ -44,7 +48,7 @@ document.addEventListener('pointerlockchange',()=>{
  paintLook()
 })
 document.addEventListener('pointerlockerror',()=>{
- if(!suspended&&wantsLook&&!panel&&mode!=='intro'&&!capturing){fallbackLook=true;paintLook()}
+ if(uiProfile==='desktop'&&!suspended&&wantsLook&&!panel&&mode!=='intro'&&!capturing){fallbackLook=true;paintLook()}
 })
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||mode==='intro')return
@@ -60,4 +64,5 @@ function soundAndLookOnClose(recapture=false){
  if(mode!=='intro'&&recapture&&wantsLook&&uiProfile==='desktop')tryLook()
  audioPause(false)
 }
+uiSetProfile(uiPrefs.profile==='touch'||uiPrefs.profile==='desktop'?uiPrefs.profile:uiDetect()==='touch'?'touch':'desktop')
 boot().catch(e=>{$('load').hidden=false;$('load').textContent=e.message;console.error(e)})

@@ -501,3 +501,110 @@ console.log('Verified menu height changes, interruption, inline resize and reduc
 console.log('Verified the searchable map, all 86 destinations, pan/zoom/pinch, 18 lines, day/time presets, switch and direct project notes')
 console.log('Verified look toggle, release, menus, fallback, fountain visit and audio event wiring')
 console.log('Packaged offline module: launched, drew scene, boarded, seated and exited via controls.',calls,'draw calls across test frames.')
+
+// Two independent thumb contacts and a controlled clock for sensor tests.
+async function testTouchControls(){
+ const pad=ids.walkPad,aim=ids.aimPad
+ const point=(pointerId,x,y)=>({pointerId,clientX:x,clientY:y,button:0,preventDefault:noop})
+ for(const el of [pad,aim]){
+  el.setPointerCapture=id=>el.captured=id
+  el.hasPointerCapture=id=>el.captured===id
+  el.releasePointerCapture=()=>el.captured=null
+  el.getBoundingClientRect=()=>({left:0,top:0,width:100,height:100})
+ }
+ env.navigator.maxTouchPoints=5
+ assert.equal(state("uiDetect()"),"touch")
+ const media=env.window.matchMedia
+ env.window.matchMedia=()=>({matches:true})
+ assert.equal(state("uiDetect()"),"uncertain")
+ env.window.matchMedia=media
+ ids.menuBtn.onclick();ids.menuSettings.onclick();ids['profile-touch'].onclick()
+ assert.equal(ids.motionSwitch['aria-checked'],'false')
+ assert.equal(state('uiProfile'),'touch')
+ ids.close.onclick()
+ state("start(36000);player.yaw=0;player.pitch=0")
+ assert.equal(document.pointerLockElement,null)
+ pad.onpointerdown(point(1,52,50));assert.equal(state('walkPad.x'),0)
+ pad.onpointermove(point(1,50,29))
+ const walk=state('-walkPad.y')
+ assert(walk>.45&&walk<.75)
+ pad.onpointerdown(point(3,0,50));pad.onpointerup(point(3,0,50))
+ assert.equal(state('walkPad.pointer'),1)
+ assert.equal(state('touchRunSpeed()'),1.88)
+ aim.onpointerdown(point(2,82,31))
+ const before=state('[player.x,player.z,player.yaw,player.pitch]')
+ state('move(.02)')
+ assert(state('player.yaw')>before[2]&&state('player.pitch')>before[3])
+ assert(state('player.z')>before[1])
+ aim.onpointercancel(point(2,80,50))
+ assert(state('aimPad.x===0&&walkPad.y<0'))
+ pad.onpointermove(point(1,100,0))
+ assert(Math.abs(state('Math.hypot(walkPad.x,walkPad.y)')-1)<1e-6)
+ assert(Math.abs(state('touchRunSpeed()')-4.9)<1e-5)
+ pad.onlostpointercapture(point(1,100,0))
+ assert(state('walkPad.x===0&&walkPad.y===0'))
+ for(const event of ['blur','resize','orientationchange']){
+  pad.onpointerdown(point(1,50,0));aim.onpointerdown(point(2,0,50))
+  listeners[event]({})
+  assert(state('walkPad.pointer===null&&aimPad.pointer===null'))
+ }
+ pad.onpointerdown(point(1,50,0));aim.onpointerdown(point(2,0,50))
+ ids.menuBtn.onclick()
+ assert(state('!walkPad.y&&!aimPad.x'))
+ ids.menuSettings.onclick()
+ const win=env.window
+ let timer=0,readPose=null,sensor,permission=0,stopped=0
+ const timers=new Map()
+ win.setTimeout=fn=>{timers.set(++timer,fn);return timer}
+ win.clearTimeout=id=>timers.delete(id)
+ win.addEventListener=(type,fn)=>{assert.equal(type,'deviceorientation');readPose=fn}
+ win.removeEventListener=(type,fn)=>{if(readPose===fn)readPose=null}
+ win.screen={orientation:{angle:0}}
+ const toggle=()=>ids.motionSwitch.onclick()
+ const off=()=>{assert.equal(state('motionState'),'off');assert.equal(aim.hidden,false);assert.equal(ids.motionSwitch['aria-checked'],'false')}
+ win.isSecureContext=false;await toggle();off()
+ win.isSecureContext=true;await toggle();off()
+ win.DeviceOrientationEvent={requestPermission:async()=>{permission++;return 'denied'}}
+ assert.equal(permission,0);await toggle();assert.equal(permission,1);off()
+ assert.match(ids.motionStatus.textContent,/denied/)
+ win.DeviceOrientationEvent.requestPermission=async()=>'granted'
+ await toggle();assert.equal(aim.hidden,false)
+ readPose({alpha:null,beta:0,gamma:0})
+ timers.get(timer)();off();assert.equal(readPose,null)
+ await toggle()
+ const pose=(a,b,g)=>{t+=16;readPose({alpha:a,beta:b,gamma:g})}
+ pose(359,0,0);assert.equal(aim.hidden,true)
+ const frozen=state('player.yaw')
+ pose(1,0,-10);state('applyMotion(.04)');assert.equal(state('player.yaw'),frozen)
+ ids.close.onclick()
+ pose(359,0,0);pose(1,6,-7);state('applyMotion(.05)')
+ assert(state('player.yaw')>frozen&&state('player.yaw')<frozen+.2)
+ assert(state('player.pitch')>before[3])
+ ids.menuBtn.onclick();ids.menuSettings.onclick();await toggle();off()
+ assert.equal(readPose,null)
+ // Late permission results cannot reactivate motion after cancellation.
+ let grant
+ win.DeviceOrientationEvent.requestPermission=()=>new Promise(resolve=>grant=resolve)
+ const pending=toggle();await toggle();grant('granted');await pending;off()
+ delete win.DeviceOrientationEvent
+ win.Gyroscope=class{constructor(){sensor=this}start(){}stop(){stopped++}}
+ await toggle()
+ sensor.x=0;sensor.y=0;sensor.onreading()
+ assert.equal(aim.hidden,true);ids.close.onclick()
+ for(const [angle,x,y] of [[0,1,-1],[90,-1,-1],[180,-1,1],[270,1,1]]){
+  win.screen.orientation.angle=angle;listeners.orientationchange({})
+  const yaw=state('player.yaw'),pitch=state('player.pitch')
+  sensor.x=x;sensor.y=y;sensor.onreading();t+=16;sensor.onreading()
+  state('applyMotion(.04)')
+  assert(state('player.yaw')>yaw&&state('player.pitch')>pitch,'screen rotation '+angle)
+ }
+ t+=2100;timers.get(timer)();off();assert.equal(stopped,1)
+ aim.onpointerdown(point(8,94,50));assert(state('aimPad.x===1'))
+ ids.menuBtn.onclick();ids.menuSettings.onclick();await toggle()
+ sensor.onerror({error:{name:'NotAllowedError'}});off()
+ await toggle();ids['profile-desktop'].onclick();off()
+ assert.equal(state('uiProfile'),'desktop');assert.equal(timers.size,0)
+ pad.onpointerdown(point(1,0,0));assert.equal(state('walkPad.pointer'),null)
+ console.log('Verified simultaneous analog movement and aim, sprint, release, input switching, rotation, permission and sensor fallbacks')
+}
+testTouchControls().catch(error=>{console.error(error);process.exitCode=1})
