@@ -88,7 +88,8 @@ function createGameView(){
  const {review,photos,services}=snapshot.game
  const canvas=$('#gmCanvas'),root=$('#game-map'),info=$('#gmInfo'),menu=$('#gmLayers')
  const key=$('#gmKey'),input=$('#gmSearch'),tip=$('#gmTip')
- const names={street:'Streets & passages',building:'Buildings',water:'Waterways',route:'Transit',labels:'Place names'}
+ const reference=gameReference(phaseZero,$('#gmReference'))
+ const names={limits:'1947 limits · provisional',street:'Streets & passages',building:'Buildings',water:'Waterways',route:'Transit',labels:'Place names'}
  const visible=Object.fromEntries(Object.keys(names).map(k=>[k,true]))
  const items=[],index=new Map(),colors=['#ad3924','#006560','#7044a5','#985715','#25438d','#963e72','#327532','#9c312e','#2c658a','#584097','#87511b','#046955','#843a67','#25458c','#6e5913','#8a353f','#546427','#2d6680']
  const ft=1/.3048
@@ -153,7 +154,19 @@ function createGameView(){
  let W,H,cx,cy,scale,selected=null,focus=false,progress=false,frame=0
  const clampMap=(v,a,b)=>Math.min(b,Math.max(a,v))
  const motionOK=()=>typeof matchMedia==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches
- let flight=null,ghost=null
+ let flight=null,ghost=null,compare=false
+ const comparing=()=>compare&&!progress&&!focus
+ function compareButton(){
+  const b=control('compare')
+  b.hidden=progress||focus
+  b.setAttribute('aria-pressed',comparing())
+  b.textContent=comparing()?'Modern streets · unverified':'Compare GIS'
+ }
+ function cityView(){
+  clear()
+  visible.limits=true
+  move(fit([reference]),620)
+ }
  function home(){return [-410,-1120,W<620 ? .34:Math.min(.57,W/2730)]}
  function viewport(inspect){
   if(!inspect)return [W/2,H/2,W-96,H-180]
@@ -209,7 +222,7 @@ function createGameView(){
  // The renderer replaces SVG elements, so fade the previous drawing as one
  // compositor layer. The new drawing owns hit testing from the first frame.
  function fade(){
-  if(!motionOK()||!canvas.animate||flight)return
+  if(!motionOK()||!canvas.animate)return
   ghost?.remove()
   const copy=document.createElementNS('http://www.w3.org/2000/svg','svg')
   copy.setAttribute('class','gmGhost')
@@ -226,7 +239,13 @@ function createGameView(){
   if(root.hidden)return
   if(W!==canvas.clientWidth||H!==canvas.clientHeight)cancelMotion()
   W=canvas.clientWidth;H=canvas.clientHeight
-  if(!scale){[cx,cy,scale]=home()}
+  if(!scale){
+   if(root.hasAttribute?.('data-review-city')){
+    compare=true;visible.route=false
+    ;[cx,cy,scale]=fit([reference])
+   }else [cx,cy,scale]=home()
+   compareButton()
+  }
   queue()
  }
  const screen=([x,y])=>[(x-cx)*scale+W/2,(y-cy)*scale+H/2]
@@ -240,6 +259,7 @@ function createGameView(){
  const chip=f=>'<span class="gmStatus"><i style="background:'+status(f)+'"></i>'+mapStates[f.assessment.state][1]+'</span>'
  function draw(){
   if(root.hidden||!W)return
+  reference.draw(cx,cy,scale,W,H,visible.limits,comparing(),focus)
   const leaders=[],boxes=[],labels=[],fills=[],cases=[],roads=[],water=[],dots=[],lines=[],endpoints=[],hits=[],candidates=[],highlight=[]
   function reserve(x,y,w,h){
    const box=[x-w/2,y-h/2,x+w/2,y+h/2]
@@ -270,6 +290,7 @@ function createGameView(){
    }
    if(active(f))highlight.push(line+' fill="none" stroke="#122f2c" stroke-width="3" stroke-dasharray="7 3"/>')
   }
+  if(selected?.type==='gis'&&comparing())highlight.push('<path d="'+selected.paths.map(r=>path(r.map(screen))).join('')+'" stroke="#0b5a80" stroke-width="5"/>')
   if(visible.route){
    const gap=clampMap(scale*27,1.7,5.5),width=gap*.73,ends=[],boarding=new Map()
    for(const f of routes){
@@ -357,8 +378,9 @@ function createGameView(){
     endpoints.push('<g'+tag(f)+'><circle cx="'+a+'" cy="'+b+'" r="10.5" fill="'+color+'" stroke="#fff" stroke-width="1.5"/><text x="'+a+'" y="'+(b+3.7)+'" text-anchor="middle" font-size="11" fill="white" stroke="#1a332d" stroke-width="1.6">'+f.line+'</text><title>Model limit · '+esc(f.name)+'</title></g>')
    }
   }
+  if(comparing()&&visible.labels&&scale>.08)reference.labels(screen,candidates)
   const labeled=new Map()
-  for(const {f,p,pts,len,wet} of candidates.sort((a,b)=>(b.len||0)-(a.len||0)||(b.size||0)-(a.size||0))){
+  for(const {f,p,pts,len,wet} of candidates.sort((a,b)=>(a.f.type==='gis')-(b.f.type==='gis')||(b.len||0)-(a.len||0)||(b.size||0)-(a.size||0))){
    const label=f.label,mid=p||pts[0].map((v,i)=>(v+pts.at(-1)[i])/2)
    const [x,y]=mid
    if(!near(mid)||labeled.get(label)?.some(q=>Math.hypot(q[0]-x,q[1]-y)<(p?460:220)))continue
@@ -370,7 +392,7 @@ function createGameView(){
     const a=pts[0],b=pts.at(-1)
     if(!reserve(x,y,w*Math.abs(b[0]-a[0])/len+16,w*Math.abs(b[1]-a[1])/len+16))continue
     const id='gmPath'+f.n
-    labels.push('<path id="'+id+'" d="'+path(pts)+'" fill="none"/><text dy="4" text-anchor="middle" font-size="13" fill="'+(wet?'#164967':'#514735')+'" stroke="#fffdf6" stroke-width="3.5"><textPath href="#'+id+'" startOffset="50%">'+esc(label)+'</textPath></text>')
+    labels.push('<path id="'+id+'" d="'+path(pts)+'" fill="none"/><text dy="4" text-anchor="middle" font-size="13" fill="'+(f.type==='gis'?'#254a60':wet?'#164967':'#514735')+'" stroke="#fffdf6" stroke-width="3.5"><textPath href="#'+id+'" startOffset="50%">'+esc(label)+'</textPath></text>')
    }
    if(!labeled.has(label))labeled.set(label,[])
    labeled.get(label).push(mid)
@@ -386,14 +408,17 @@ function createGameView(){
  }
  const control=k=>$('[data-gm="'+k+'"]')
  const close=button('data-gm="close" class="gmClose" aria-label="Close panel"','×')
- function clear(){info.hidden=menu.hidden=tip.hidden=true;selected=null;input.value='';control('layers').setAttribute('aria-expanded',false);queue()}
+ function clear(){if(selected)fade();info.hidden=menu.hidden=tip.hidden=true;selected=null;input.value='';control('layers').setAttribute('aria-expanded',false);queue()}
  function panel(html){
   menu.hidden=true;control('layers').setAttribute('aria-expanded',false)
+  if(!info.hidden&&info.animate&&motionOK())info.animate([{opacity:.4,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'})
   info.style.maxHeight="";info.innerHTML=close+html;info.hidden=false;info.scrollTop=0
  }
  function update(){
   for(const [k,v] of Object.entries({focus,explore:!progress,progress}))control(k).setAttribute('aria-pressed',v)
   control('focus').hidden=progress
+  if((selected?.type==='gis'||input.value)&&!comparing())clear()
+  compareButton()
   if(!menu.hidden){
    const box=$('#gmChoices').querySelector('[data-show="route"]')
    if(box)box.checked=visible.route
@@ -405,6 +430,7 @@ function createGameView(){
   queue()
  }
  function describe(f){
+  if(f.type==='gis')return panel('<strong>Modern GIS · unverified</strong><h2>'+esc(f.name)+'</h2><p>'+esc(f.sub)+' · Segment '+esc(String(f.seg))+'</p><p>'+esc(f.kind)+' · '+esc(f.fcc)+'</p><p>'+(f.context?'Outside Dallas. ':'')+'Current centerline only. Presence, alignment, name and width on March 2, 1947 remain unconfirmed. Excluded from progress.</p><a target="_blank" rel="noopener" href="https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasAreaRoads/MapServer/2">City of Dallas · Roads ↗</a>')
   const serving=f.parent?[f,...f.platform.members.filter(s=>s!==f)]:[]
   const subtitle=serving.length>1?'Shared stop · Routes '+serving.map(s=>s.parent.line).join(', '):f.sub
   const image=photos.find(p=>byBuilding.has(f.id)&&byBuilding.get(p.site)===byBuilding.get(f.id))
@@ -417,9 +443,15 @@ function createGameView(){
    (f.checks.length?'<strong>Roadmap checks</strong>'+f.checks.map(c=>button('data-item="'+c.id+'"',esc(f.type==='street'?streetFields.find(s=>s[0]===c.key.split('/')[1])?.[1]||c.name:c.name)+'<small>'+esc([c.evidence,c.build,c.value].filter(Boolean).join(' · '))+'</small>')).join(''):''))
  }
  function pick(f,fly){
+  fade()
   selected=f;visible[f.parent?'route':f.type]=true;input.value=''
   describe(f)
   if(W<=700)info.style.maxHeight='30%'
+  if(f.type==='gis'){
+   const to=fit([f],true)
+   move(target(f.center,clampMap(to[2],.02,.8),viewport(true)))
+   return
+  }
   if(f.type==='route'){
    if(fly)move(fit([f],true),560)
    else queue()
@@ -443,6 +475,11 @@ function createGameView(){
   const q=searchText(input.value)
   if(!q){clear();return}
   const results=items.filter(f=>f.terms.includes(q)&&(!f.platform||f.platform.members.find(s=>s.terms.includes(q))===f)).sort((a,b)=>rank(b)-rank(a))
+  if(comparing()){
+   const modern=reference.roads.filter(f=>f.terms.includes(q))
+   modern.sort((a,b)=>Math.hypot(cx-a.center[0],cy-a.center[1])-Math.hypot(cx-b.center[0],cy-b.center[1]))
+   results.push(...modern)
+  }
   function rank(f){return (f.line===q||searchText(f.id)===q?5:f.block?.toLowerCase()===q?4:searchText(f.name)===q?3:searchText(f.name).startsWith(q)?2:0)}
   panel('<strong>'+results.length+' results</strong>'+results.slice(0,60).map(f=>button('data-go="'+f.n+'"',esc(f.name)+'<small>'+esc(f.sub+(f.type==='street'&&f.alias?' · '+f.alias:''))+'</small>')).join('')+
     (results.length>60?'<p>First 60 shown. Add an address or section ID to narrow the results.</p>':!results.length?'<p>Try Adolphus, Main or Route 16. Coverage is incomplete.</p>':''))
@@ -473,7 +510,13 @@ function createGameView(){
   const b=e.target.closest('button')
   if(!b)return
   const {gm,go,record,photo:id}=b.dataset
-  if(go!=null)return pick(items[go],true)
+  if(go!=null)return pick(String(go).startsWith('g')?reference.roads[go.slice(1)]:items[go],true)
+  if(gm==='city')return cityView()
+  if(gm==='compare'){
+   compare=!compare
+   if(selected?.type==='gis'||input.value)clear()
+   compareButton();queue();return
+  }
   if(record){page('neighborhoods');visitBlock(index.get(record).block,record);return}
   if(id)return photo(id)
   if(gm==='in'||gm==='out')return zoom(gm==='in'?1.5:1/1.5)
@@ -485,9 +528,9 @@ function createGameView(){
   }
   if(gm==='focus'&&!progress){fade();focus=!focus;if(focus)visible.route=true;update()}
   if(gm==='progress'||gm==='explore'){fade();progress=gm==='progress';focus=false;update()}
-  if(gm==='home'||gm==='outlook'){clear();move(gm==='home'?home():fit(features),480)}
+  if(gm==='home'||gm==='outlook'){clear();move(gm==='home'?home():fit([...features,reference]),540)}
   if(gm==='close')clear()
-  if(gm==='about')display('<div class="caps">Game map · Prototype 12.1</div><h2 id="modalTitle">What’s on the map</h2><p>March 2, 1947 is the target date. The Downtown survey supplies footprints and street corridors. Regional streets and water are observations from 1934. Gaps indicate missing evidence.</p><p>Street widths use modeled curb distances or provisional estimates in feet. The outline of Dallas, parks and rail infrastructure await registration. Blank land does not imply an empty block.</p><p>Numbers mark the ends of modeled transit segments. Zoom in for stops. Transit-focus separates services by color.</p><p>Progress measures research and construction together. A finished search may include justified estimates. Only an explicit maintainer review can mark work approved.</p>'+mapStates.map(([c,n])=>'<p class="gmStatus"><i style="background:'+c+'"></i>'+n+'</p>').join(''))
+  if(gm==='about')display('<div class="caps">Game map · Prototype 13</div><h2 id="modalTitle">What’s on the map</h2><p>March 2, 1947 is the target date. The Downtown survey supplies footprints and street corridors. Regional streets and water are observations from 1934. Gaps indicate missing evidence.</p><p>Street widths use modeled curb distances or provisional estimates in feet. Parks and rail infrastructure await registration. Blank land does not imply an empty block.</p><h3>Dallas limits · provisional</h3><p>The red outline follows '+phaseZero.stats.counts.add+' additions and '+phaseZero.stats.counts.remove+' removals effective through March 2. Ordinance 3973 is included. Ordinance 4025 took effect March 31. The Park Cities are outside Dallas. Small gaps may reflect survey seams.</p><p>The reconstruction measures '+phaseZero.stats.sqmi.toFixed(3)+' square miles. Winter’s January 1 table gives 93.110. The discrepancy remains unresolved. No land was added to match the table.</p><p><a href="https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/Annexations/FeatureServer" target="_blank" rel="noopener">City annexations ↗</a> · <a href="https://deepblue.lib.umich.edu/bitstream/handle/2027.42/156545/0001717.pdf#page=31" target="_blank" rel="noopener">Winter, Table 5 ↗</a></p><h3>Modern comparison</h3><p>Compare GIS overlays current <a href="https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasAreaRoads/MapServer/2" target="_blank" rel="noopener">City road records ↗</a> in slate blue. Fainter streets show the Park Cities. Dashed routes flag possible freeways and ramps. Zoom in and click a line or search by name or GIS number. Modern features carry no historical status and are hidden in Progress and Transit-focus.</p><p>Numbers mark the ends of modeled transit segments. Zoom in for stops. Transit-focus separates services by color.</p><p>Progress measures research and construction together. A finished search may include justified estimates. Only an explicit maintainer review can mark work approved.</p>'+mapStates.map(([c,n])=>'<p class="gmStatus"><i style="background:'+c+'"></i>'+n+'</p>').join(''))
  })
  menu.onchange=e=>{
   fade()
@@ -498,7 +541,12 @@ function createGameView(){
  }
  const pointers=new Map()
  const local=e=>{const b=canvas.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
- const feature=e=>items[e.target.closest('[data-feature]')?.dataset.feature]
+ function feature(e){
+  const f=items[e.target.closest('[data-feature]')?.dataset.feature]
+  if(f||!comparing()||scale<.018)return f
+  const [u,v]=local(e)
+  return reference.nearest([cx+(u-W/2)/scale,cy+(v-H/2)/scale],(e.pointerType==='touch'?10:5)/scale)
+ }
  let down=null
  canvas.onpointerdown=e=>{
   if(e.button!==0)return
@@ -516,7 +564,7 @@ function createGameView(){
   const p=local(e)
   if(!pointers.has(e.pointerId)){
    const f=feature(e);tip.hidden=!f||e.pointerType==='touch'
-   if(!tip.hidden){tip.textContent=f.platform?.members.length>1?f.name+' · Routes '+f.platform.members.map(s=>s.parent.line).join(', '):f.name;tip.style.left=Math.max(5,Math.min(W-214,p[0]+13))+'px';tip.style.top=Math.max(3,p[1]-42)+'px'}
+   if(!tip.hidden){tip.textContent=f.platform?.members.length>1?f.name+' · Routes '+f.platform.members.map(s=>s.parent.line).join(', '):f.type==='gis'?f.name+' · Modern GIS':f.name;tip.style.left=Math.max(5,Math.min(W-214,p[0]+13))+'px';tip.style.top=Math.max(3,p[1]-42)+'px'}
    return
   }
   const [x,y,d]=gesture()
@@ -538,9 +586,9 @@ function createGameView(){
  canvas.onkeydown=e=>{
   if(['+','=','-'].includes(e.key))zoom(e.key==='-' ? .75:1.333)
   else if(e.key.startsWith('Arrow')){
-   cancelMotion()
-   cx+=((e.key==='ArrowRight')-(e.key==='ArrowLeft'))*96/scale
-   cy+=((e.key==='ArrowDown')-(e.key==='ArrowUp'))*96/scale;queue()
+   const [x,y,s]=flight?.kind==='pan'?flight.to:[cx,cy,scale]
+   move([x+((e.key==='ArrowRight')-(e.key==='ArrowLeft'))*96/s,
+    y+((e.key==='ArrowDown')-(e.key==='ArrowUp'))*96/s,s],190,'pan')
   }else return
   e.preventDefault()
  }

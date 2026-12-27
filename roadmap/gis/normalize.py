@@ -1,7 +1,6 @@
 """Normalize municipal sources for review. State Plane feet, original feature IDs.
 No game geometry or historical dates are inferred in this step.
 """
-import base64
 import gzip
 import hashlib
 import json
@@ -43,7 +42,3 @@ if __name__=='__main__':
     packed=gzip.compress(raw,compresslevel=6,mtime=0)
     Path(kind+'.json.gz').write_bytes(packed)
     print(kind,len(raw),len(packed),hashlib.sha256(packed).hexdigest())
-    # Optional portable report for reviewers who only have the log reader.
-    if '--report' in sys.argv:
-        for i in range(0,len(packed),6000):
-            print('GIS',kind,i,base64.b64encode(packed[i:i+6000]).decode())
