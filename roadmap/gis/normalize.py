@@ -47,3 +47,18 @@ if __name__=='__main__':
         packed=gzip.compress(raw,compresslevel=6,mtime=0)
         Path(kind+'.json.gz').write_bytes(packed)
         print(kind,len(raw),len(packed),hashlib.sha256(packed).hexdigest())
+        # One-time public centerline comparison report. Scope limited to the
+        # March study envelope, excluding unneeded address and locality fields.
+        if kind in ('highways','major'):
+            import base64
+            def in_area(line):
+                if len(line)<2:
+                    return False
+                x,y=zip(*line)
+                return max(x)>=2459300 and min(x)<=2526900 and max(y)>=6929200 and min(y)<=7015000
+            lines = [[*r[:5],None,None,*r[7:]] for r in json.loads(raw) if any(map(in_area,r[-1]))]
+            report = gzip.compress(json.dumps(lines,separators=(',',':')).encode(),mtime=0)
+            print('BOUNDS',kind,len(lines),len(report),hashlib.sha256(report).hexdigest())
+            encoded=base64.b64encode(report).decode()
+            for k in range(0,len(encoded),6000):
+                print('GIS',kind,k,encoded[k:k+6000])
