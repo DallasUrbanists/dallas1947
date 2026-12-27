@@ -270,6 +270,21 @@ ids.back.onclick();ids.menuHome.onclick()
 assert.equal(ids.sheet.hidden,true);assert.equal(state('mode'),'intro')
 assert.equal(tones,0);assert(!storage.has(timeKey))
 ids.enter.onclick();assert.equal(state('sec'),13*3600+43*60)
+assert.equal(state('locationName(player)'), 'Main & Akard')
+assert(state('openPoint(player)&&cameraSettings.distance===6.9&&avatarYaw===1.5*PI'))
+state('player.x-=1;player.yaw+=.4')
+listeners.pagehide({})
+const savedWalker=state('JSON.stringify(player)')
+state("mode='intro';player.x=0")
+listeners.pagehide({})
+ids.enter.onclick()
+assert.equal(state('JSON.stringify(player)'),savedWalker)
+for(const invalid of ['{','{"p":null}',state('JSON.stringify({...readPosition(),p:{...player,x:2000}})')]){
+ storage.set(state('positionKey'),invalid)
+ state("mode='intro'");ids.enter.onclick()
+ assert.equal(state('player.x'),690.72)
+}
+console.log('Verified fresh Main & Akard position, pagehide, title protection, restore and invalid saves')
 ids.mapBtn.onclick();header('City map')
 ids.back.onclick();header('Game menu')
 ids.menuTime.onclick();header('Day & time')
@@ -421,10 +436,18 @@ ids.roadmapDialog.oncancel({preventDefault:noop})
 assert.equal(state('panel'),'game-menu')
 header('Game menu');assert.match(ids.contents.innerHTML,/class="navItem" id="menuHome"/)
 ids.menuHome.onclick();ids.cancelHome.onclick();header('Game menu')
+assert.doesNotMatch(ids.contents.innerHTML,/fullSwitch|openCamera/)
 ids.menuSettings.onclick();assert.match(ids.contents.innerHTML,/Input method/);assert.match(ids.contents.innerHTML,/role="switch"/)
+assert.match(ids.contents.innerHTML,/fullSwitch/)
+assert.doesNotMatch(ids.contents.innerHTML,/landmarkLabel/)
+ids.openCamera.onclick();header('Player camera')
+ids.back.onclick();header('Settings & controls')
+ids.openGraphics.onclick();header('Graphics')
+assert.match(ids.contents.innerHTML,/Landmark detail/)
 ids.landmark2.onclick();assert.equal(state("landmarkBudget()"),2);assert.equal(ids.landmark2['aria-pressed'],'true')
 assert.equal(JSON.parse(storage.get(state('uiPrefsKey'))).landmark,'High')
 ids.landmark1.onclick();assert.equal(state('landmarkBudget()'),1)
+ids.back.onclick();header('Settings & controls')
 ids.speaker.onclick();assert.equal(ids.speaker['aria-checked'],'false');assert.equal(state('panel'),'settings')
 ids.speaker.onclick();assert.equal(ids.speaker['aria-checked'],'true')
 ids.back.onclick();header('Game menu')
@@ -668,6 +691,26 @@ ids.view.requestPointerLock=()=>changeLock(ids.view)
 state("uiSetProfile('desktop');setCameraMode('third');releaseLook(true);wantsLook=true")
 {
 
+// Exercise the same launch path as a new tab with only storage retained.
+for(const [setup,expected] of [
+ ['start(38280);player={x:18.4,z:14,yaw:.62,pitch:0};resetCameraRig()', 'foot'],
+ ['rideSeventh();interact()', 'seat'],
+ ['start(38280);meetTrain();rideTrain();rideTrain()', 'coach'],
+ ['start(38280);joinCar(services.find(v=>v.stop>=0&&!v.final));interact()', 'local']
+]){
+ state(setup)
+ assert.equal(state('mode'),expected)
+ listeners.pagehide({})
+ const saved=storage.get(state('positionKey'))
+ state("mode='intro';riding=null;coachSeat=0;satDown=false;player.x=0;sec=0;activeDay=0")
+ state('exploreDallas()')
+ assert.equal(state('mode'),expected)
+ listeners.pagehide({})
+ assert.deepEqual(JSON.parse(storage.get(state('positionKey'))),JSON.parse(saved))
+}
+state("start()")
+storage.delete(state('positionKey'))
+console.log('Verified indoor, Line 16, passenger coach and city service resume')
 // Camera prototype: settings, lens mapping, collision sweep, movement, draw and persistence.
 const run=s=>vm.runInContext("'use strict';\n"+s,env)
 ids.enter.onclick();frame(t+=25)
@@ -708,7 +751,18 @@ assert.equal(run('boomLimit({...metres(player),y:2},{x:0,y:0,z:3},()=>false)'),0
 assert(run('boomLimit({...metres(player),y:1},{x:0,y:-3,z:0},()=>true)')<.25)
 press('q');for(let i=0;i<6;i++)frame(t+=100)
 assert.equal(run('cameraSettings.mode'),'first')
-press('k');ids.cameraFov.value='100';ids.cameraFov.oninput();ids.cameraDone.onclick()
+{
+ const scroll=(deltaY,deltaMode=0)=>ids.view.onwheel({deltaY,deltaMode,preventDefault:noop})
+ const original=run('cameraSettings.fov'),distance=run('currentDistance()')
+ scroll(-100);assert.equal(run('readCameraSettings().fov'),original-4)
+ scroll(100);assert.equal(run('cameraSettings.fov'),original)
+ scroll(-10,2);assert.equal(run('cameraSettings.fov'),45)
+ scroll(150,1);assert.equal(run('cameraSettings.fov'),110)
+ assert.equal(run('currentDistance()'),distance)
+ press('k');scroll(-100);assert.equal(run('cameraSettings.fov'),110)
+ assert.equal(ids.cameraFov.value,'110')
+}
+ids.cameraFov.value='100';ids.cameraFov.oninput();ids.cameraDone.onclick()
 for(let i=0;i<6;i++)frame(t+=100)
 assert(Math.abs(run('camera().zoom-lensForFov(100)'))<.002)
 assert.equal(run('readCameraSettings().fov'),100)
@@ -716,7 +770,7 @@ assert.equal(run('readCameraSettings().mode'),'third')
 assert.equal(run(`(()=>{const old=localStorage.getItem(CAMERA_KEY);localStorage.setItem(CAMERA_KEY,JSON.stringify({mode:'first'}));const pref=readCameraSettings();localStorage.setItem(CAMERA_KEY,old);return pref.mode})()`),'third')
 press('q');ids.chooseExperience.onclick();ids.quick.onclick();frame(t+=25)
 assert.equal(run('thirdAvailable()'),true);assert.equal(run('activeCameraRig'),'vehicle interior');assert(run('avatarVisible'));assert.equal(run('cameraSettings.mode'),'third')
-press('k');ids.cameraReset.onclick();assert.equal(run('cameraSettings.fov'),64);assert.equal(run('cameraSettings.distance'),3.5);assert.equal(run('cameraSettings.mode'),'third')
+press('k');ids.cameraReset.onclick();assert.equal(run('cameraSettings.fov'),64);assert.equal(run('cameraSettings.distance'),6.9);assert.equal(run('cameraSettings.mode'),'third')
 ids.cameraDone.onclick()
 console.log('Camera mode, FOV, boom zoom, avatar draw, camera collision, transport third-person and persistence passed.')
 
@@ -763,7 +817,7 @@ const checkThird=(name,expected,visible=true)=>{
  assert(Number.isFinite(result.cam.x+result.cam.y+result.cam.z+result.cam.yaw+result.cam.pitch))
  frame(t+=25)
 }
-run(`cameraSettings={...CAMERA_DEFAULT,mode:'third'};mode='foot';viewing=false;crossing=null;
+run(`cameraSettings={...CAMERA_DEFAULT,mode:'third',distance:3.5};mode='foot';viewing=false;crossing=null;
  const synthetic={x:0,y:1.8,z:0};const wall=(p,y)=>!(p.x>-.95&&p.x<1.2&&p.z<-.9)
  const avoided=chooseOrbit(synthetic,0,0,3.5,wall,p=>p,'street',null,'balanced')
 `)
@@ -1433,6 +1487,7 @@ async function testTouchControls(){
  listeners.blur({});assert.equal(state('walkPad.y'),0)
  state('crossDoor(camera(),camera(),1)');assert.equal(state('crossing'),null)
  ids.menuBtn.onclick()
+ ids.menuSettings.onclick()
  assert.equal(ids.fullSwitch.disabled,true)
  document.documentElement.requestFullscreen=async()=>{document.fullscreenElement=document.documentElement}
  document.exitFullscreen=async()=>{document.fullscreenElement=null}
@@ -1445,16 +1500,16 @@ async function testTouchControls(){
  assert.equal(ids.fullSwitch['aria-checked'],'false')
  document.documentElement.requestFullscreen=async()=>{throw Error('blocked')}
  await ids.fullSwitch.onclick();assert.match(ids.fullStatus.textContent,/blocked/)
- assert.equal(state('panel'),'game-menu')
- ids.menuSettings.onclick();ids.resetPrefs.onclick()
+ assert.equal(state('panel'),'settings')
+ ids.resetPrefs.onclick()
  assert(state('sensitivity()===1&&!uiPrefs.buttons&&!reduced()'))
  sensor.onerror({error:{name:'NotAllowedError'}})
  // Graphics 01–09 exercise the shipped controls, paused camera and renderer.
  {
  const kept=()=>state('JSON.stringify([sec,activeDay,mode,player,train,cameraSettings,rideFrame])')
  const before=kept()
- ids.landmarkAuto.onclick()
  ids.openGraphics.onclick()
+ ids.landmarkAuto.onclick()
  assert.equal(state('panel'),'graphics')
  assert.equal(state('detectGrade({hardwareConcurrency:2},8192)'),'low')
  assert(state('Math.abs(Math.hypot(...solar(46800,2).slice(0,3))-1)<1e-8'))

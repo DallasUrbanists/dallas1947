@@ -82,6 +82,64 @@ function leave(i){
  let s=platforms[i]
  player={x:s.x,z:s.z,yaw:i===0?1.03:i===1?PI+.947:i===2?PI-.87:i===3?PI+.68:s.vertical?1.18:PI-.48,pitch:i===0?.377:i<=2?.17:.012};mode='foot';bench=null
 }
+// Main's north sidewalk, looking east past the two Akard street signs.
+const mainAkardStart={x:690.72,z:96.806,yaw:1.7166,pitch:.2006}
+const positionKey='dallas1947.position.v1'
+let nextPositionSave=0
+function savePosition(){
+ if(mode==='intro'||trial||mapOnly)return
+ const p={x:player.x,z:player.z,yaw:indoorRig?.yaw??player.yaw,
+   pitch:indoorRig?indoorRig.pitch+.13:player.pitch}
+ // Transit is deterministic at a given service day and second. World coordinates
+ // alone would leave a rider at the boarding point or in the roadway.
+ const context=mode==='bench'?{index:benches.indexOf(bench)}:
+  mode==='local'?{key:riding?.key,chosenBoard,satDown,aisle}:
+  mode==='coach'?{coachSeat,coachZ}:aboard()?{boardedAt,rideZ,seatSide,seatZ}:{}
+ try{localStorage.setItem(positionKey,JSON.stringify({p,mode,sec,day:activeDay,facing:avatarYaw,...context}))}catch{}
+}
+function readPosition(){
+ try{
+  const s=JSON.parse(localStorage.getItem(positionKey)),p=s?.p
+  if(p&&[p.x,p.z,p.yaw,p.pitch,s.sec,s.facing].every(Number.isFinite)&&
+     p.x>=-148.35&&p.x<=extent.east&&p.z>=extent.south&&p.z<=extent.north&&
+     Math.abs(p.pitch)<=PI/2&&s.sec>=0&&s.sec<86400&&[0,1,2,3].includes(s.day)&&
+     ['foot','bench','local','ride','seat','coach'].includes(s.mode))return s
+ }catch{}
+ return null
+}
+function restorePosition(s){
+ const bounded=(n,limit)=>Number.isFinite(n)&&Math.abs(n)<=limit
+ if(s.mode==='foot'){
+  if(!openPoint(s.p))return false
+ }else if(s.mode==='bench'){
+  if(!Number.isInteger(s.index)||!benches[s.index]||dist(s.p,benches[s.index])>2.54)return false
+  bench=benches[s.index]
+ }else if(s.mode==='local'){
+  const v=services.find(a=>a.key===s.key)
+  if(!v||!Number.isInteger(s.chosenBoard)||s.chosenBoard<0||s.chosenBoard>=localRoutes[v.route].stops.length||
+     typeof s.satDown!=='boolean'||!Number.isFinite(s.aisle)||s.aisle< -v.half+1.55||s.aisle>v.door-.62)return false
+  riding=v;chosenBoard=s.chosenBoard;satDown=s.satDown;aisle=s.aisle
+ }else if(s.mode==='coach'){
+  if(!bounded(s.coachZ,8.7)||![-1,0,1].includes(s.coachSeat))return false
+  coachZ=s.coachZ;coachSeat=s.coachSeat
+ }else{
+  if(!Number.isInteger(s.boardedAt)||!bounded(s.rideZ,5.74)||!bounded(s.seatZ,7.2)||![-1,1].includes(s.seatSide))return false
+  boardedAt=s.boardedAt;rideZ=s.rideZ;seatSide=s.seatSide;seatZ=s.seatZ
+ }
+ const {x,z,yaw,pitch}=s.p
+ player={x,z,yaw,pitch};mode=s.mode
+ return true
+}
+function exploreDallas(){
+ const saved=readPosition()
+ if(saved)activeDay=saved.day
+ start(saved?.sec)
+ const restored=saved&&restorePosition(saved)
+ if(!restored)player={...mainAkardStart}
+ resetCameraRig()
+ camera(0)
+ avatarYaw=restored?saved.facing:1.5*PI
+}
 function start(time=startingGameTime()){
  seventhTour=false
  uiClearPanel();uiFocus=null;
@@ -389,7 +447,7 @@ $('journey').onclick=()=>show(mode==='local'?'lines':'shuttle')
 $('windowPrev').onclick=()=>browseWindows(-1)
 $('windowNext').onclick=()=>browseWindows(1)
 exitButton.onclick=()=>{if(mode==='local'&&riding.open){stepDown();return}if(mode==='coach'&&trainTime(sec).open)atTerminal();else if(aboard()&&train.open)exitRide()}
-$('enter').onclick=()=>uiLaunch(()=>start())
+$('enter').onclick=()=>uiLaunch(exploreDallas)
 $('chooseExperience').onclick=()=>show('experience')
 $('titleSettings').onclick=()=>show('settings')
 $('about').onclick=()=>show('about')
@@ -400,7 +458,12 @@ $('lessonDismiss').onclick=uiDismissLesson
 for(const [id,p] of uiMapTabs)$(id).onclick=()=>{if(panel!==p)show(p)}
 $('sheet').onclick=e=>{if(!trial&&e.target===$('sheet'))resume()}
 $('close').onclick=()=>resume()
-$('back').onclick=()=>{if(panel==='graphics'){show('settings');$('openGraphics').focus()}else openGameMenu()}
+$('back').onclick=()=>{
+ if(panel==='graphics'||panel==='camera'){
+  const target=panel==='camera'?'openCamera':'openGraphics'
+  show('settings');$(target).focus()
+ }else openGameMenu()
+}
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(panel==='roadmap')return // Escape belongs to the native dialog.
  let k=e.key.toLowerCase()
@@ -444,8 +507,9 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
 })
 addEventListener('keyup',(e:KeyboardEvent)=>keys.delete(e.key.toLowerCase()))
 addEventListener('blur',()=>{keys.clear();clearCameraTouches()})
-addEventListener('pagehide',rememberGameTime)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberGameTime();clearCameraTouches();keys.clear();last=performance.now();audioPause(document.hidden||!!panel)})
+function saveSession(){rememberGameTime();savePosition()}
+addEventListener('pagehide',saveSession)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSession();clearCameraTouches();keys.clear();last=performance.now();audioPause(document.hidden||!!panel)})
 let drag=null
 function look(dx,dy){
  if(viewing||mode==='intro'||panel||crossing)return
@@ -473,7 +537,13 @@ cvs.onpointerup=e=>{
  drag=null
 }
 cvs.onpointercancel=cvs.onlostpointercapture=e=>{cameraTouchEnd(e);if(drag?.id===e.pointerId)drag=null}
-cvs.onwheel=e=>{if(!panel&&thirdAvailable()&&cameraSettings.mode==='third'){e.preventDefault();let unit=e.deltaMode===1?16:e.deltaMode===2?500:1;changeCameraDistance(currentDistance()+e.deltaY*unit*.006)}}
+cvs.onwheel=e=>{
+ if(panel||!thirdAvailable()||e.ctrlKey||e.metaKey||!e.deltaY)return
+ e.preventDefault()
+ const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?500:1)
+ if(cameraSettings.mode==='third')changeCameraDistance(currentDistance()+delta*.006)
+ else changeCameraFov(cameraSettings.fov+delta*.04)
+}
 document.addEventListener('mousemove',e=>{if(mouseLookAllowed()&&document.pointerLockElement===cvs)look(e.movementX,e.movementY)})
 let diagnostics=false,runSeconds=0,framesMs=[],slow=0,reportAt=0
 function recordFrame(delta,now){
@@ -526,6 +596,7 @@ function tick(now){
     applyMotion(dt)
     while(dt>0&&!crossing){move(Math.min(.025,dt));dt-=.025}
   }
+  if(mode!=='intro'&&!panel&&now>=nextPositionSave){savePosition();nextPositionSave=now+1000}
   const cam=interpolate(camera(Math.min(delta,.16)),now)
   sceneCamera=cam
   draw(sec,cam,train,travelers,traffic)

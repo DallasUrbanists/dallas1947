@@ -22,7 +22,11 @@ function graphicsPage(){
  out.innerHTML='<h3 class="groupHead" id="gradeTitle">Graphics quality</h3><div class="profileOptions" role="group" aria-labelledby="gradeTitle">'+
   ['auto','low','medium','high'].map(k=>option(k,gradeTitle(k),k===(Object.hasOwn(grades,uiPrefs.quality)?uiPrefs.quality:'auto'))).join('')+
   '</div><p class="profileNote">Auto suggests '+gradeTitle(suggested)+'. Using '+gradeTitle(quality)+' · '+cvs.width+' × '+cvs.height+' · '+grade().far+' m district view · '+grade().target+' fps goal.</p>'+
-  '<p class="profileNote">Adolphus detail · '+landmarkNames[landmarkBudget()]+(landmarkNames.includes(uiPrefs.landmark)?' (custom, set in Settings)':' (follows graphics)')+'</p><h3 class="groupHead">Effects</h3><div class="profileOptions" role="group" aria-label="Effects">'+
+   '<h3 class="groupHead" id="landmarkLabel">Landmark detail</h3><div class="profileOptions" role="group" aria-labelledby="landmarkLabel">'+
+   '<button class="chip" id="landmarkAuto">Follow graphics</button>'+
+   landmarkNames.map((label,i)=>'<button class="chip" id="landmark'+i+'" aria-pressed="'+(landmarkBudget()===i)+'">'+label+'</button>').join('')+
+   '</div><p class="uiSub" id="detailNote" role="status"></p>'+
+  '<h3 class="groupHead">Effects</h3><div class="profileOptions" role="group" aria-label="Effects">'+
   buttons.map(([k,l])=>option(k,l,k==='wet'?!!uiPrefs.wet:uiPrefs[k]!==false)).join('')+
   '</div><p class="profileNote">Wet pavement applies only to Typical Dallas. Low uses simpler materials and lighting.</p>'+
   '<h3 class="groupHead">Adolphus benchmark</h3>'+
@@ -42,6 +46,15 @@ function graphicsPage(){
    uiSave();resizeScene();graphicsPage();$('gfx-'+k).focus()
   })
  }
+   const showBudget=()=>{
+    const follows=!landmarkNames.includes(uiPrefs.landmark)
+    $('landmarkAuto').setAttribute('aria-pressed',String(follows))
+    landmarkNames.forEach((_,i)=>$('landmark'+i).setAttribute('aria-pressed',String(!follows&&i===landmarkBudget())))
+    $('detailNote').textContent='Adolphus & Magnolia · '+landmarkNames[landmarkBudget()]+' · '+['Simple façades for phones.','Balanced detail for laptops.','Fine ironwork and longer views.'][landmarkBudget()]
+   }
+   uiBind('landmarkAuto',()=>{delete uiPrefs.landmark;uiSave();showBudget()})
+   landmarkNames.forEach((label,i)=>uiBind('landmark'+i,()=>{uiPrefs.landmark=label;uiSave();showBudget()}))
+   showBudget()
  uiBind('runHotel',startHotel)
 }
 function startHotel(){

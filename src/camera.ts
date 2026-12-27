@@ -1,12 +1,12 @@
-/** Player Camera 11. Perspective preference is independent of the active camera rig.
+/** Player Camera 13. Perspective preference is independent of the active camera rig.
  * All world or vehicle-local distances are measured in physical metres. */
 const maxRideDistance=40,maxTrainDistance=70
 const CAMERA_KEY='dallas1947.playerCamera.v1'
-const CAMERA_DEFAULT={mode:'third',fov:64,distance:3.5,assist:'balanced',vehicle:'contextual'}
+const CAMERA_DEFAULT={mode:'third',fov:64,distance:6.9,assist:'balanced',vehicle:'contextual'}
 function readCameraSettings(){
  try{
   const s=JSON.parse(localStorage.getItem(CAMERA_KEY)||'{}')
-  return {mode:CAMERA_DEFAULT.mode,trainDistance:Number.isFinite(s.trainDistance)?clamp(s.trainDistance,11,maxTrainDistance):null,rideDistance:Number.isFinite(s.rideDistance)?clamp(s.rideDistance,1.5,maxRideDistance):null,fov:Number.isFinite(s.fov)?clamp(s.fov,45,110):64,distance:Number.isFinite(s.distance)?clamp(s.distance,1.5,8):3.5,assist:['minimal','balanced','cinematic'].includes(s.assist)?s.assist:'balanced',vehicle:['contextual','interior','exterior','cinematic'].includes(s.vehicle)?s.vehicle:'contextual'}
+  return {mode:CAMERA_DEFAULT.mode,trainDistance:Number.isFinite(s.trainDistance)?clamp(s.trainDistance,11,maxTrainDistance):null,rideDistance:Number.isFinite(s.rideDistance)?clamp(s.rideDistance,1.5,maxRideDistance):null,fov:Number.isFinite(s.fov)?clamp(s.fov,45,110):64,distance:Number.isFinite(s.distance)?clamp(s.distance,1.5,8):CAMERA_DEFAULT.distance,assist:['minimal','balanced','cinematic'].includes(s.assist)?s.assist:'balanced',vehicle:['contextual','interior','exterior','cinematic'].includes(s.vehicle)?s.vehicle:'contextual'}
  }catch{return {...CAMERA_DEFAULT}}
 }
 let cameraSettings=readCameraSettings()
@@ -342,12 +342,18 @@ function paintCameraPanel(){
  const touch=uiProfile==='touch'
  $('cameraStatus').textContent=touch
   ? (isThird?'Drag to turn. Pinch to zoom.'+(orbit?' Use the on-screen prompts to sit, stand or exit.':''):'Drag to look around. The game starts in third person on reload.')
-  : orbit?'Drag to orbit. Scroll or pinch to zoom up to '+rideDistanceMax()+' m. E to sit or stand. X to exit when doors open.':isThird?'Drag to turn. Scroll or pinch to zoom. On foot, WASD follows the view. Mouse look is available in first person only.':'Press L for mouse look. The game starts in third person on reload.'
+  : orbit?'Drag to orbit. Scroll or pinch to zoom up to '+rideDistanceMax()+' m. E to sit or stand. X to exit when doors open.':isThird?'Drag to turn. Scroll or pinch to zoom. On foot, WASD follows the view. Mouse look is available in first person only.':'Scroll up to narrow the field of view or down to widen it. Press L for mouse look.'
+}
+function changeCameraFov(value){
+ const next=clamp(value,45,110)
+ if(next===cameraSettings.fov)return
+ cameraSettings.fov=next
+ storeCameraSettings();paintCameraPanel()
 }
 function cameraPage(){
  $('contents').innerHTML='<div class="cameraChoices" role="group" aria-label="Camera perspective"><button id="cameraFirst" aria-pressed="false">First person</button><button id="cameraThird" aria-pressed="false">Third person</button></div><div id="cameraFovRow" class="cameraSetting"><label for="cameraFov">Vertical field of view <output id="cameraFovValue"></output></label><input id="cameraFov" type="range" min="45" max="110" step="1"><div class="cameraEnds"><span>Narrow</span><span>Wide</span></div></div><div id="cameraDistanceRow" class="cameraSetting"><label for="cameraDistance">Camera distance <output id="cameraDistanceValue"></output></label><input id="cameraDistance" type="range" min="1.5" max="8" step=".1"><div class="cameraEnds"><span>Close</span><span>Far</span></div><label for="cameraAssist">Automatic camera assistance</label><select id="cameraAssist"><option value="minimal">Minimal</option><option value="balanced">Balanced</option><option value="cinematic">Cinematic</option></select><label for="cameraVehicle">Vehicle camera</label><select id="cameraVehicle"><option value="contextual">Automatic · Aisle / seated</option><option value="interior">Keep cutaway</option><option value="exterior">Keep exterior</option><option value="cinematic">Cinematic travel</option></select><p class="fine">Automatic keeps the boarding view until you sit, then follows the vehicle.</p></div><p id="cameraStatus" role="status" class="fine"></p><button id="cameraReset" class="under">Reset camera settings</button><button class="primary" id="cameraDone">Return to Dallas</button>'
  $('cameraFirst').onclick=()=>setCameraMode('first');$('cameraThird').onclick=()=>setCameraMode('third')
- $('cameraFov').oninput=()=>{cameraSettings.fov=clamp(Number($('cameraFov').value),45,110);storeCameraSettings();paintCameraPanel()}
+ $('cameraFov').oninput=()=>changeCameraFov(Number($('cameraFov').value))
  $('cameraDistance').oninput=()=>changeCameraDistance(Number($('cameraDistance').value))
  $('cameraAssist').onchange=()=>{cameraSettings.assist=$('cameraAssist').value;storeCameraSettings();orbitChoice=null;paintCameraPanel()}
  $('cameraVehicle').onchange=()=>{cameraSettings.vehicle=$('cameraVehicle').value;storeCameraSettings();cameraContext='';paintCameraPanel()}

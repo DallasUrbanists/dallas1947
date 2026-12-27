@@ -119,6 +119,7 @@ function uiFinishChoice(p:UIProfile){
  if(action)action();else resume()
 }
 const uiIcon=(name:string)=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+({
+ camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',
  full:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
  home:'<path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/>',
  sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>',
@@ -150,14 +151,12 @@ function uiPage(which){
    out.innerHTML='<div class="navList">'+
    uiItem('menuMap','City map','Places, field guide and transit','map')+
    uiItem('menuTime','Day & time','Explore the historical weekend','clock')+
-   uiItem('menuSettings','Settings & controls','Graphics, input, sound and help','controls')+
+   uiItem('menuSettings','Settings & controls','Camera, graphics, fullscreen and input','controls')+
    uiItem('roadmapBtn','Development roadmap','Research, districts and build progress','map')+
    uiItem('menuProject','About the project','Evidence and reconstruction notes','info')+
-   '<button class="navItem soundSwitch" id="fullSwitch" role="switch" aria-label="Fullscreen" aria-describedby="fullStatus"><span class="navSymbol">'+uiIcon('full')+'</span><span><strong>Fullscreen</strong><small id="fullStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>'+
    uiItem('menuHome','Return to title screen',playing?'End this exploration':'Choose how to start','home')+'</div>'
-   uiBind('fullSwitch',toggleFullscreen);syncFullscreen()
    if(mapOnly){$('menuTime').hidden=true;$('menuSettings').hidden=true}
-   const openGamePage=page=>playing||mapOnly?show(page):uiLaunch(()=>{start();show(page)})
+   const openGamePage=page=>playing||mapOnly?show(page):uiLaunch(()=>{exploreDallas();show(page)})
    uiBind('menuMap',()=>openGamePage('places'));uiBind('menuTime',()=>show('time'))
    uiBind('menuSettings',()=>show('settings'));uiBind('roadmapBtn',openRoadmap);uiBind('menuProject',()=>show('about'));uiBind('menuHome',()=>playing?show('confirm-home'):resume())
  }else if(which==='experience'){
@@ -170,11 +169,11 @@ function uiPage(which){
    out.innerHTML='<h3 class="groupHead">Input method</h3><p class="uiSub">Choose how you move and look. You can change this at any time.</p><div class="profileOptions">'+
    [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p>'+
    (uiProfile==='touch'?'<div class="stickSetting"><strong id="stickLabel">Move joystick</strong><div role="group" aria-labelledby="stickLabel" class="profileOptions"><button class="chip" id="move-left">Left</button><button class="chip" id="move-right">Right</button></div></div>':'')+
-   '<div class="navList">'+uiItem('openGraphics','Graphics','Quality, effects and the Adolphus benchmark','controls')+'</div>'+
-   '<h3 class="groupHead" id="landmarkLabel">Landmark detail</h3><div class="profileOptions" role="group" aria-labelledby="landmarkLabel">'+
-   '<button class="chip" id="landmarkAuto">Follow graphics</button>'+
-   landmarkNames.map((label,i)=>'<button class="chip" id="landmark'+i+'" aria-pressed="'+(landmarkBudget()===i)+'">'+label+'</button>').join('')+
-   '</div><p class="uiSub" id="detailNote" role="status"></p>'+
+   '<div class="navList">'+
+   uiItem('openCamera','Player camera','Perspective, field of view and zoom','camera')+
+   uiItem('openGraphics','Graphics','Quality, landmark detail and effects','controls')+
+   '<button class="navItem soundSwitch" id="fullSwitch" role="switch" aria-label="Fullscreen" aria-describedby="fullStatus"><span class="navSymbol">'+uiIcon('full')+'</span><span><strong>Fullscreen</strong><small id="fullStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>'+
+   '</div>'+
    '<h3 class="groupHead">Game controls</h3><div class="navList">'+
    (uiProfile==='touch'?'<button class="navItem soundSwitch" id="motionSwitch" role="switch" aria-label="Gyroscope look" aria-describedby="motionStatus"><span class="navSymbol">'+uiIcon('controls')+'</span><span><strong>Gyroscope look</strong><small id="motionStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>':'')+
    '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
@@ -193,16 +192,9 @@ function uiPage(which){
     })
     uiBind('motionSwitch',()=>toggleMotion());paintMotion()
    }
-   const showBudget=()=>{
-    const follows=!landmarkNames.includes(uiPrefs.landmark)
-    $('landmarkAuto').setAttribute('aria-pressed',String(follows))
-    landmarkNames.forEach((_,i)=>$('landmark'+i).setAttribute('aria-pressed',String(!follows&&i===landmarkBudget())))
-    $('detailNote').textContent='Adolphus & Magnolia · '+landmarkNames[landmarkBudget()]+' · '+['Simple façades for phones.','Balanced detail for laptops.','Fine ironwork and longer views.'][landmarkBudget()]
-   }
-   uiBind('landmarkAuto',()=>{delete uiPrefs.landmark;uiSave();showBudget()})
-   landmarkNames.forEach((label,i)=>uiBind('landmark'+i,()=>{uiPrefs.landmark=label;uiSave();showBudget()}))
-   showBudget()
    bindComfort()
+   uiBind('fullSwitch',toggleFullscreen);syncFullscreen()
+   uiBind('openCamera',()=>show('camera'))
    uiBind('openGraphics',()=>show('graphics'))
    uiBind('speaker',toggleAudio)
    uiBind('controlsHelp',()=>show('help'))
@@ -212,7 +204,7 @@ function uiPage(which){
    uiBind('chooseDesktop',()=>uiFinishChoice('desktop'));uiBind('chooseTouch',()=>uiFinishChoice('touch'))
  }else if(which==='confirm-home'){
    out.innerHTML=uiSub('This ends the current exploration. Your control preferences will be kept.')+'<button class="primary" id="confirmHome">Return to title</button><button class="uiQuiet" id="cancelHome">Keep exploring</button>'
-   uiBind('confirmHome',()=>{rememberGameTime();disableMotion();autoTried=false;viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',openGameMenu)
+   uiBind('confirmHome',()=>{saveSession();disableMotion();autoTried=false;viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',openGameMenu)
  }
 }
 const uiNewPages=['graphics','game-menu','experience','settings','input-choice','confirm-home']
@@ -242,7 +234,7 @@ if(typeof ResizeObserver!=='undefined'){
 }
 function uiBeforePanel(which:string){
  resetTouch()
- if(!panel){rememberGameTime();resetDialogMotion();uiFocus=document.activeElement}
+ if(!panel){saveSession();resetDialogMotion();uiFocus=document.activeElement}
  disposeMap()
  if(which!=='input-choice')uiPending=null
 }
@@ -253,7 +245,7 @@ function uiAfterPanel(which){
  $('panelTitle').textContent=name
  $('close').textContent=mode==='intro'?'Title screen':'Resume game'
  $('dialog').setAttribute('aria-label',name)
- $('back').textContent=which==='graphics'?'Settings':'Game menu'
+ $('back').textContent=which==='graphics'||which==='camera'?'Settings':'Game menu'
  $('back').hidden=which==='game-menu';$('uiTabs').hidden=!uiMapPages.includes(which)
  for(const [id,p] of uiMapTabs)$(id).setAttribute('aria-pressed',String(which===p))
  $('dialog').scrollTop=0;$('close').focus({preventScroll:true});measureDialog()

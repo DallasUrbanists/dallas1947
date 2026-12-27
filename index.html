@@ -11433,6 +11433,7 @@ function uiFinishChoice(p          ){
  if(action)action();else resume()
 }
 const uiIcon=(name       )=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+({
+ camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',
  full:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
  home:'<path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/>',
  sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>',
@@ -11464,14 +11465,12 @@ function uiPage(which){
    out.innerHTML='<div class="navList">'+
    uiItem('menuMap','City map','Places, field guide and transit','map')+
    uiItem('menuTime','Day & time','Explore the historical weekend','clock')+
-   uiItem('menuSettings','Settings & controls','Graphics, input, sound and help','controls')+
+   uiItem('menuSettings','Settings & controls','Camera, graphics, fullscreen and input','controls')+
    uiItem('roadmapBtn','Development roadmap','Research, districts and build progress','map')+
    uiItem('menuProject','About the project','Evidence and reconstruction notes','info')+
-   '<button class="navItem soundSwitch" id="fullSwitch" role="switch" aria-label="Fullscreen" aria-describedby="fullStatus"><span class="navSymbol">'+uiIcon('full')+'</span><span><strong>Fullscreen</strong><small id="fullStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>'+
    uiItem('menuHome','Return to title screen',playing?'End this exploration':'Choose how to start','home')+'</div>'
-   uiBind('fullSwitch',toggleFullscreen);syncFullscreen()
    if(mapOnly){$('menuTime').hidden=true;$('menuSettings').hidden=true}
-   const openGamePage=page=>playing||mapOnly?show(page):uiLaunch(()=>{start();show(page)})
+   const openGamePage=page=>playing||mapOnly?show(page):uiLaunch(()=>{exploreDallas();show(page)})
    uiBind('menuMap',()=>openGamePage('places'));uiBind('menuTime',()=>show('time'))
    uiBind('menuSettings',()=>show('settings'));uiBind('roadmapBtn',openRoadmap);uiBind('menuProject',()=>show('about'));uiBind('menuHome',()=>playing?show('confirm-home'):resume())
  }else if(which==='experience'){
@@ -11484,11 +11483,11 @@ function uiPage(which){
    out.innerHTML='<h3 class="groupHead">Input method</h3><p class="uiSub">Choose how you move and look. You can change this at any time.</p><div class="profileOptions">'+
    [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p>'+
    (uiProfile==='touch'?'<div class="stickSetting"><strong id="stickLabel">Move joystick</strong><div role="group" aria-labelledby="stickLabel" class="profileOptions"><button class="chip" id="move-left">Left</button><button class="chip" id="move-right">Right</button></div></div>':'')+
-   '<div class="navList">'+uiItem('openGraphics','Graphics','Quality, effects and the Adolphus benchmark','controls')+'</div>'+
-   '<h3 class="groupHead" id="landmarkLabel">Landmark detail</h3><div class="profileOptions" role="group" aria-labelledby="landmarkLabel">'+
-   '<button class="chip" id="landmarkAuto">Follow graphics</button>'+
-   landmarkNames.map((label,i)=>'<button class="chip" id="landmark'+i+'" aria-pressed="'+(landmarkBudget()===i)+'">'+label+'</button>').join('')+
-   '</div><p class="uiSub" id="detailNote" role="status"></p>'+
+   '<div class="navList">'+
+   uiItem('openCamera','Player camera','Perspective, field of view and zoom','camera')+
+   uiItem('openGraphics','Graphics','Quality, landmark detail and effects','controls')+
+   '<button class="navItem soundSwitch" id="fullSwitch" role="switch" aria-label="Fullscreen" aria-describedby="fullStatus"><span class="navSymbol">'+uiIcon('full')+'</span><span><strong>Fullscreen</strong><small id="fullStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>'+
+   '</div>'+
    '<h3 class="groupHead">Game controls</h3><div class="navList">'+
    (uiProfile==='touch'?'<button class="navItem soundSwitch" id="motionSwitch" role="switch" aria-label="Gyroscope look" aria-describedby="motionStatus"><span class="navSymbol">'+uiIcon('controls')+'</span><span><strong>Gyroscope look</strong><small id="motionStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>':'')+
    '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
@@ -11507,16 +11506,9 @@ function uiPage(which){
     })
     uiBind('motionSwitch',()=>toggleMotion());paintMotion()
    }
-   const showBudget=()=>{
-    const follows=!landmarkNames.includes(uiPrefs.landmark)
-    $('landmarkAuto').setAttribute('aria-pressed',String(follows))
-    landmarkNames.forEach((_,i)=>$('landmark'+i).setAttribute('aria-pressed',String(!follows&&i===landmarkBudget())))
-    $('detailNote').textContent='Adolphus & Magnolia · '+landmarkNames[landmarkBudget()]+' · '+['Simple façades for phones.','Balanced detail for laptops.','Fine ironwork and longer views.'][landmarkBudget()]
-   }
-   uiBind('landmarkAuto',()=>{delete uiPrefs.landmark;uiSave();showBudget()})
-   landmarkNames.forEach((label,i)=>uiBind('landmark'+i,()=>{uiPrefs.landmark=label;uiSave();showBudget()}))
-   showBudget()
    bindComfort()
+   uiBind('fullSwitch',toggleFullscreen);syncFullscreen()
+   uiBind('openCamera',()=>show('camera'))
    uiBind('openGraphics',()=>show('graphics'))
    uiBind('speaker',toggleAudio)
    uiBind('controlsHelp',()=>show('help'))
@@ -11526,7 +11518,7 @@ function uiPage(which){
    uiBind('chooseDesktop',()=>uiFinishChoice('desktop'));uiBind('chooseTouch',()=>uiFinishChoice('touch'))
  }else if(which==='confirm-home'){
    out.innerHTML=uiSub('This ends the current exploration. Your control preferences will be kept.')+'<button class="primary" id="confirmHome">Return to title</button><button class="uiQuiet" id="cancelHome">Keep exploring</button>'
-   uiBind('confirmHome',()=>{rememberGameTime();disableMotion();autoTried=false;viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',openGameMenu)
+   uiBind('confirmHome',()=>{saveSession();disableMotion();autoTried=false;viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',openGameMenu)
  }
 }
 const uiNewPages=['graphics','game-menu','experience','settings','input-choice','confirm-home']
@@ -11556,7 +11548,7 @@ if(typeof ResizeObserver!=='undefined'){
 }
 function uiBeforePanel(which       ){
  resetTouch()
- if(!panel){rememberGameTime();resetDialogMotion();uiFocus=document.activeElement}
+ if(!panel){saveSession();resetDialogMotion();uiFocus=document.activeElement}
  disposeMap()
  if(which!=='input-choice')uiPending=null
 }
@@ -11567,7 +11559,7 @@ function uiAfterPanel(which){
  $('panelTitle').textContent=name
  $('close').textContent=mode==='intro'?'Title screen':'Resume game'
  $('dialog').setAttribute('aria-label',name)
- $('back').textContent=which==='graphics'?'Settings':'Game menu'
+ $('back').textContent=which==='graphics'||which==='camera'?'Settings':'Game menu'
  $('back').hidden=which==='game-menu';$('uiTabs').hidden=!uiMapPages.includes(which)
  for(const [id,p] of uiMapTabs)$(id).setAttribute('aria-pressed',String(which===p))
  $('dialog').scrollTop=0;$('close').focus({preventScroll:true});measureDialog()
@@ -11609,15 +11601,15 @@ function uiHud(){
  if(!$('exit').hidden&&!$('prompt').hidden&&$('hint').textContent.startsWith('Step off'))$('exit').hidden=true
 }
 
-/** Player Camera 11. Perspective preference is independent of the active camera rig.
+/** Player Camera 13. Perspective preference is independent of the active camera rig.
  * All world or vehicle-local distances are measured in physical metres. */
 const maxRideDistance=40,maxTrainDistance=70
 const CAMERA_KEY='dallas1947.playerCamera.v1'
-const CAMERA_DEFAULT={mode:'third',fov:64,distance:3.5,assist:'balanced',vehicle:'contextual'}
+const CAMERA_DEFAULT={mode:'third',fov:64,distance:6.9,assist:'balanced',vehicle:'contextual'}
 function readCameraSettings(){
  try{
   const s=JSON.parse(localStorage.getItem(CAMERA_KEY)||'{}')
-  return {mode:CAMERA_DEFAULT.mode,trainDistance:Number.isFinite(s.trainDistance)?clamp(s.trainDistance,11,maxTrainDistance):null,rideDistance:Number.isFinite(s.rideDistance)?clamp(s.rideDistance,1.5,maxRideDistance):null,fov:Number.isFinite(s.fov)?clamp(s.fov,45,110):64,distance:Number.isFinite(s.distance)?clamp(s.distance,1.5,8):3.5,assist:['minimal','balanced','cinematic'].includes(s.assist)?s.assist:'balanced',vehicle:['contextual','interior','exterior','cinematic'].includes(s.vehicle)?s.vehicle:'contextual'}
+  return {mode:CAMERA_DEFAULT.mode,trainDistance:Number.isFinite(s.trainDistance)?clamp(s.trainDistance,11,maxTrainDistance):null,rideDistance:Number.isFinite(s.rideDistance)?clamp(s.rideDistance,1.5,maxRideDistance):null,fov:Number.isFinite(s.fov)?clamp(s.fov,45,110):64,distance:Number.isFinite(s.distance)?clamp(s.distance,1.5,8):CAMERA_DEFAULT.distance,assist:['minimal','balanced','cinematic'].includes(s.assist)?s.assist:'balanced',vehicle:['contextual','interior','exterior','cinematic'].includes(s.vehicle)?s.vehicle:'contextual'}
  }catch{return {...CAMERA_DEFAULT}}
 }
 let cameraSettings=readCameraSettings()
@@ -11953,12 +11945,18 @@ function paintCameraPanel(){
  const touch=uiProfile==='touch'
  $('cameraStatus').textContent=touch
   ? (isThird?'Drag to turn. Pinch to zoom.'+(orbit?' Use the on-screen prompts to sit, stand or exit.':''):'Drag to look around. The game starts in third person on reload.')
-  : orbit?'Drag to orbit. Scroll or pinch to zoom up to '+rideDistanceMax()+' m. E to sit or stand. X to exit when doors open.':isThird?'Drag to turn. Scroll or pinch to zoom. On foot, WASD follows the view. Mouse look is available in first person only.':'Press L for mouse look. The game starts in third person on reload.'
+  : orbit?'Drag to orbit. Scroll or pinch to zoom up to '+rideDistanceMax()+' m. E to sit or stand. X to exit when doors open.':isThird?'Drag to turn. Scroll or pinch to zoom. On foot, WASD follows the view. Mouse look is available in first person only.':'Scroll up to narrow the field of view or down to widen it. Press L for mouse look.'
+}
+function changeCameraFov(value){
+ const next=clamp(value,45,110)
+ if(next===cameraSettings.fov)return
+ cameraSettings.fov=next
+ storeCameraSettings();paintCameraPanel()
 }
 function cameraPage(){
  $('contents').innerHTML='<div class="cameraChoices" role="group" aria-label="Camera perspective"><button id="cameraFirst" aria-pressed="false">First person</button><button id="cameraThird" aria-pressed="false">Third person</button></div><div id="cameraFovRow" class="cameraSetting"><label for="cameraFov">Vertical field of view <output id="cameraFovValue"></output></label><input id="cameraFov" type="range" min="45" max="110" step="1"><div class="cameraEnds"><span>Narrow</span><span>Wide</span></div></div><div id="cameraDistanceRow" class="cameraSetting"><label for="cameraDistance">Camera distance <output id="cameraDistanceValue"></output></label><input id="cameraDistance" type="range" min="1.5" max="8" step=".1"><div class="cameraEnds"><span>Close</span><span>Far</span></div><label for="cameraAssist">Automatic camera assistance</label><select id="cameraAssist"><option value="minimal">Minimal</option><option value="balanced">Balanced</option><option value="cinematic">Cinematic</option></select><label for="cameraVehicle">Vehicle camera</label><select id="cameraVehicle"><option value="contextual">Automatic · Aisle / seated</option><option value="interior">Keep cutaway</option><option value="exterior">Keep exterior</option><option value="cinematic">Cinematic travel</option></select><p class="fine">Automatic keeps the boarding view until you sit, then follows the vehicle.</p></div><p id="cameraStatus" role="status" class="fine"></p><button id="cameraReset" class="under">Reset camera settings</button><button class="primary" id="cameraDone">Return to Dallas</button>'
  $('cameraFirst').onclick=()=>setCameraMode('first');$('cameraThird').onclick=()=>setCameraMode('third')
- $('cameraFov').oninput=()=>{cameraSettings.fov=clamp(Number($('cameraFov').value),45,110);storeCameraSettings();paintCameraPanel()}
+ $('cameraFov').oninput=()=>changeCameraFov(Number($('cameraFov').value))
  $('cameraDistance').oninput=()=>changeCameraDistance(Number($('cameraDistance').value))
  $('cameraAssist').onchange=()=>{cameraSettings.assist=$('cameraAssist').value;storeCameraSettings();orbitChoice=null;paintCameraPanel()}
  $('cameraVehicle').onchange=()=>{cameraSettings.vehicle=$('cameraVehicle').value;storeCameraSettings();cameraContext='';paintCameraPanel()}
@@ -12323,7 +12321,11 @@ function graphicsPage(){
  out.innerHTML='<h3 class="groupHead" id="gradeTitle">Graphics quality</h3><div class="profileOptions" role="group" aria-labelledby="gradeTitle">'+
   ['auto','low','medium','high'].map(k=>option(k,gradeTitle(k),k===(Object.hasOwn(grades,uiPrefs.quality)?uiPrefs.quality:'auto'))).join('')+
   '</div><p class="profileNote">Auto suggests '+gradeTitle(suggested)+'. Using '+gradeTitle(quality)+' · '+cvs.width+' × '+cvs.height+' · '+grade().far+' m district view · '+grade().target+' fps goal.</p>'+
-  '<p class="profileNote">Adolphus detail · '+landmarkNames[landmarkBudget()]+(landmarkNames.includes(uiPrefs.landmark)?' (custom, set in Settings)':' (follows graphics)')+'</p><h3 class="groupHead">Effects</h3><div class="profileOptions" role="group" aria-label="Effects">'+
+   '<h3 class="groupHead" id="landmarkLabel">Landmark detail</h3><div class="profileOptions" role="group" aria-labelledby="landmarkLabel">'+
+   '<button class="chip" id="landmarkAuto">Follow graphics</button>'+
+   landmarkNames.map((label,i)=>'<button class="chip" id="landmark'+i+'" aria-pressed="'+(landmarkBudget()===i)+'">'+label+'</button>').join('')+
+   '</div><p class="uiSub" id="detailNote" role="status"></p>'+
+  '<h3 class="groupHead">Effects</h3><div class="profileOptions" role="group" aria-label="Effects">'+
   buttons.map(([k,l])=>option(k,l,k==='wet'?!!uiPrefs.wet:uiPrefs[k]!==false)).join('')+
   '</div><p class="profileNote">Wet pavement applies only to Typical Dallas. Low uses simpler materials and lighting.</p>'+
   '<h3 class="groupHead">Adolphus benchmark</h3>'+
@@ -12343,6 +12345,15 @@ function graphicsPage(){
    uiSave();resizeScene();graphicsPage();$('gfx-'+k).focus()
   })
  }
+   const showBudget=()=>{
+    const follows=!landmarkNames.includes(uiPrefs.landmark)
+    $('landmarkAuto').setAttribute('aria-pressed',String(follows))
+    landmarkNames.forEach((_,i)=>$('landmark'+i).setAttribute('aria-pressed',String(!follows&&i===landmarkBudget())))
+    $('detailNote').textContent='Adolphus & Magnolia · '+landmarkNames[landmarkBudget()]+' · '+['Simple façades for phones.','Balanced detail for laptops.','Fine ironwork and longer views.'][landmarkBudget()]
+   }
+   uiBind('landmarkAuto',()=>{delete uiPrefs.landmark;uiSave();showBudget()})
+   landmarkNames.forEach((label,i)=>uiBind('landmark'+i,()=>{uiPrefs.landmark=label;uiSave();showBudget()}))
+   showBudget()
  uiBind('runHotel',startHotel)
 }
 function startHotel(){
@@ -12487,6 +12498,64 @@ function leave(i){
  viewing=false
  let s=platforms[i]
  player={x:s.x,z:s.z,yaw:i===0?1.03:i===1?PI+.947:i===2?PI-.87:i===3?PI+.68:s.vertical?1.18:PI-.48,pitch:i===0?.377:i<=2?.17:.012};mode='foot';bench=null
+}
+// Main's north sidewalk, looking east past the two Akard street signs.
+const mainAkardStart={x:690.72,z:96.806,yaw:1.7166,pitch:.2006}
+const positionKey='dallas1947.position.v1'
+let nextPositionSave=0
+function savePosition(){
+ if(mode==='intro'||trial||mapOnly)return
+ const p={x:player.x,z:player.z,yaw:indoorRig?.yaw??player.yaw,
+   pitch:indoorRig?indoorRig.pitch+.13:player.pitch}
+ // Transit is deterministic at a given service day and second. World coordinates
+ // alone would leave a rider at the boarding point or in the roadway.
+ const context=mode==='bench'?{index:benches.indexOf(bench)}:
+  mode==='local'?{key:riding?.key,chosenBoard,satDown,aisle}:
+  mode==='coach'?{coachSeat,coachZ}:aboard()?{boardedAt,rideZ,seatSide,seatZ}:{}
+ try{localStorage.setItem(positionKey,JSON.stringify({p,mode,sec,day:activeDay,facing:avatarYaw,...context}))}catch{}
+}
+function readPosition(){
+ try{
+  const s=JSON.parse(localStorage.getItem(positionKey)),p=s?.p
+  if(p&&[p.x,p.z,p.yaw,p.pitch,s.sec,s.facing].every(Number.isFinite)&&
+     p.x>=-148.35&&p.x<=extent.east&&p.z>=extent.south&&p.z<=extent.north&&
+     Math.abs(p.pitch)<=PI/2&&s.sec>=0&&s.sec<86400&&[0,1,2,3].includes(s.day)&&
+     ['foot','bench','local','ride','seat','coach'].includes(s.mode))return s
+ }catch{}
+ return null
+}
+function restorePosition(s){
+ const bounded=(n,limit)=>Number.isFinite(n)&&Math.abs(n)<=limit
+ if(s.mode==='foot'){
+  if(!openPoint(s.p))return false
+ }else if(s.mode==='bench'){
+  if(!Number.isInteger(s.index)||!benches[s.index]||dist(s.p,benches[s.index])>2.54)return false
+  bench=benches[s.index]
+ }else if(s.mode==='local'){
+  const v=services.find(a=>a.key===s.key)
+  if(!v||!Number.isInteger(s.chosenBoard)||s.chosenBoard<0||s.chosenBoard>=localRoutes[v.route].stops.length||
+     typeof s.satDown!=='boolean'||!Number.isFinite(s.aisle)||s.aisle< -v.half+1.55||s.aisle>v.door-.62)return false
+  riding=v;chosenBoard=s.chosenBoard;satDown=s.satDown;aisle=s.aisle
+ }else if(s.mode==='coach'){
+  if(!bounded(s.coachZ,8.7)||![-1,0,1].includes(s.coachSeat))return false
+  coachZ=s.coachZ;coachSeat=s.coachSeat
+ }else{
+  if(!Number.isInteger(s.boardedAt)||!bounded(s.rideZ,5.74)||!bounded(s.seatZ,7.2)||![-1,1].includes(s.seatSide))return false
+  boardedAt=s.boardedAt;rideZ=s.rideZ;seatSide=s.seatSide;seatZ=s.seatZ
+ }
+ const {x,z,yaw,pitch}=s.p
+ player={x,z,yaw,pitch};mode=s.mode
+ return true
+}
+function exploreDallas(){
+ const saved=readPosition()
+ if(saved)activeDay=saved.day
+ start(saved?.sec)
+ const restored=saved&&restorePosition(saved)
+ if(!restored)player={...mainAkardStart}
+ resetCameraRig()
+ camera(0)
+ avatarYaw=restored?saved.facing:1.5*PI
 }
 function start(time=startingGameTime()){
  seventhTour=false
@@ -12795,7 +12864,7 @@ $('journey').onclick=()=>show(mode==='local'?'lines':'shuttle')
 $('windowPrev').onclick=()=>browseWindows(-1)
 $('windowNext').onclick=()=>browseWindows(1)
 exitButton.onclick=()=>{if(mode==='local'&&riding.open){stepDown();return}if(mode==='coach'&&trainTime(sec).open)atTerminal();else if(aboard()&&train.open)exitRide()}
-$('enter').onclick=()=>uiLaunch(()=>start())
+$('enter').onclick=()=>uiLaunch(exploreDallas)
 $('chooseExperience').onclick=()=>show('experience')
 $('titleSettings').onclick=()=>show('settings')
 $('about').onclick=()=>show('about')
@@ -12806,7 +12875,12 @@ $('lessonDismiss').onclick=uiDismissLesson
 for(const [id,p] of uiMapTabs)$(id).onclick=()=>{if(panel!==p)show(p)}
 $('sheet').onclick=e=>{if(!trial&&e.target===$('sheet'))resume()}
 $('close').onclick=()=>resume()
-$('back').onclick=()=>{if(panel==='graphics'){show('settings');$('openGraphics').focus()}else openGameMenu()}
+$('back').onclick=()=>{
+ if(panel==='graphics'||panel==='camera'){
+  const target=panel==='camera'?'openCamera':'openGraphics'
+  show('settings');$(target).focus()
+ }else openGameMenu()
+}
 addEventListener('keydown',(e              )=>{
  if(panel==='roadmap')return // Escape belongs to the native dialog.
  let k=e.key.toLowerCase()
@@ -12850,8 +12924,9 @@ addEventListener('keydown',(e              )=>{
 })
 addEventListener('keyup',(e              )=>keys.delete(e.key.toLowerCase()))
 addEventListener('blur',()=>{keys.clear();clearCameraTouches()})
-addEventListener('pagehide',rememberGameTime)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberGameTime();clearCameraTouches();keys.clear();last=performance.now();audioPause(document.hidden||!!panel)})
+function saveSession(){rememberGameTime();savePosition()}
+addEventListener('pagehide',saveSession)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSession();clearCameraTouches();keys.clear();last=performance.now();audioPause(document.hidden||!!panel)})
 let drag=null
 function look(dx,dy){
  if(viewing||mode==='intro'||panel||crossing)return
@@ -12879,7 +12954,13 @@ cvs.onpointerup=e=>{
  drag=null
 }
 cvs.onpointercancel=cvs.onlostpointercapture=e=>{cameraTouchEnd(e);if(drag?.id===e.pointerId)drag=null}
-cvs.onwheel=e=>{if(!panel&&thirdAvailable()&&cameraSettings.mode==='third'){e.preventDefault();let unit=e.deltaMode===1?16:e.deltaMode===2?500:1;changeCameraDistance(currentDistance()+e.deltaY*unit*.006)}}
+cvs.onwheel=e=>{
+ if(panel||!thirdAvailable()||e.ctrlKey||e.metaKey||!e.deltaY)return
+ e.preventDefault()
+ const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?500:1)
+ if(cameraSettings.mode==='third')changeCameraDistance(currentDistance()+delta*.006)
+ else changeCameraFov(cameraSettings.fov+delta*.04)
+}
 document.addEventListener('mousemove',e=>{if(mouseLookAllowed()&&document.pointerLockElement===cvs)look(e.movementX,e.movementY)})
 let diagnostics=false,runSeconds=0,framesMs=[],slow=0,reportAt=0
 function recordFrame(delta,now){
@@ -12932,6 +13013,7 @@ function tick(now){
     applyMotion(dt)
     while(dt>0&&!crossing){move(Math.min(.025,dt));dt-=.025}
   }
+  if(mode!=='intro'&&!panel&&now>=nextPositionSave){savePosition();nextPositionSave=now+1000}
   const cam=interpolate(camera(Math.min(delta,.16)),now)
   sceneCamera=cam
   draw(sec,cam,train,travelers,traffic)
