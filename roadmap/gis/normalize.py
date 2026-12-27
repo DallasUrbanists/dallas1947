@@ -31,14 +31,19 @@ def normalize(root,kind):
                        a.get('ORDINANCE_NUM'),a.get('ENTITY_FROM'),a.get('NOTES'),a.get('BY_MAP'),a.get('BY_LEGAL'),
                        [[[round(x,2),round(y,2)] for x,y,*_ in ring] for ring in g.get('rings',[])]]
     else:
-        for a,g in features(root,'streets'):
+        for a,g in features(root,kind):
             name=a['FULLSTREETNAME'] or ' '.join(filter(None,[a.get(k) for k in ['PREFIX','NAME','TYPE','SUFFIX']]))
             yield [a['OBJECTID'],a['SEGMENT_ID'],name,a['CLASS'],a['FCC'],a['CITY_L'],a['CITY_R'],a['F_ZLEV'],a['T_ZLEV'],a['HWY_NUM'],
                    [[[round(x),round(y)] for x,y,*_ in path] for path in g.get('paths',[])]]
 
 if __name__=='__main__':
-    kind=sys.argv[2]
-    raw=json.dumps(list(normalize(Path(sys.argv[1]),kind)),separators=(',',':')).encode()
-    packed=gzip.compress(raw,compresslevel=6,mtime=0)
-    Path(kind+'.json.gz').write_bytes(packed)
-    print(kind,len(raw),len(packed),hashlib.sha256(packed).hexdigest())
+    root=Path(sys.argv[1])
+    # Keep the original two-command workflow compatible with frozen snapshots.
+    kinds=[sys.argv[2]]
+    if kinds==['streets'] and (root/'highways').exists():
+        kinds.extend(['highways','major'])
+    for kind in kinds:
+        raw=json.dumps(list(normalize(root,kind)),separators=(',',':')).encode()
+        packed=gzip.compress(raw,compresslevel=6,mtime=0)
+        Path(kind+'.json.gz').write_bytes(packed)
+        print(kind,len(raw),len(packed),hashlib.sha256(packed).hexdigest())

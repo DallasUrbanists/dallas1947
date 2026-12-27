@@ -18,6 +18,9 @@ FIELDS = {
     "remove": "OBJECTID,DATE_PASSED,DATE_EFFECTIVE,YEAR_EFFECTIVE,ORDINANCE_NUM,NOTES"
 }
 
+for layer in ('highways', 'major'):
+    FIELDS[layer] = FIELDS['streets']
+
 def get(url, **params):
     for attempt in range(4):
         try:
@@ -45,7 +48,7 @@ def collect(url, layer, root):
     ids = sorted(get(query, where="1=1", returnIdsOnly="true")["objectIds"])
     assert ids and len(ids) == len(set(ids))
     print(layer, len(ids), names)
-    size = min(meta["maxRecordCount"], 1500 if layer=="streets" else 100)
+    size = min(meta["maxRecordCount"], 1500 if layer in ("streets","highways","major") else 100)
     out = root / layer
     out.mkdir(exist_ok=True, parents=True)
     (out/"source.json").write_text(json.dumps(dict(url=url, fields=names, ids=ids, edited=meta.get("editingInfo"))))
@@ -68,7 +71,8 @@ def collect(url, layer, root):
 if __name__ == "__main__":
     folder = Path(sys.argv[1])
     failed=[]
-    for layer,url in [("add",EVENTS+"0"),("remove",EVENTS+"1"),("streets",ROADS)]:
+    for layer,url in [("add",EVENTS+"0"),("remove",EVENTS+"1"),("streets",ROADS),
+                      ("highways",ROADS[:-1]+"0"),("major",ROADS[:-1]+"1")]:
         try:
             collect(url,layer,folder)
         except Exception as exc:
