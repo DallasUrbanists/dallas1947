@@ -166,6 +166,9 @@ function openPoint(p){
  if(p.x< -91)return stationWalk(p)&&!traffic.some(a=>Math.abs(p.x-a.x)<2.67&&Math.abs(p.z-a.z)<1.22)
  if(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)return false
  if(p.x>=12&&p.x<=24.8&&p.z>=12&&p.z<=24.8)return storeWalk(p)
+ // Keep the avatar's shoulders off the projecting corner post and
+ // adjoining display ledges. Leave the door and its side approaches open.
+ if(p.x>11.51&&p.x<threshold.x-2.2&&p.z>11.51&&p.z<24.8)return false
  // The surveyed sidewalk also covers the strip immediately beside the
  // entrance. Apply the doorpost guard before that walkability shortcut.
  if(p.z>11.31&&p.z<12&&Math.abs(p.x-18.4)<1.8&&Math.abs(p.x-18.4)>.79)return false
@@ -199,7 +202,9 @@ function move(dt){
  }else if(mode==='foot'){
    let interior=inStore(player),old=metres(player)
    let v=speed*dt/Math.max(1,Math.hypot(s,f))
-   const heading=indoorRig?.yaw??player.yaw
+   // Use the last displayed view throughout the physics substeps of a frame.
+   // The requested yaw can differ substantially while clearing a corner.
+   const heading=cameraSettings.mode==='third'?(indoorRig?.yaw??entryView?.yaw??player.yaw):player.yaw
    let pos=fromMetres(world({...old,yaw:heading},s*v,f*v))
    if(openPoint({x:pos.x,z:player.z}))player.x=pos.x
    if(openPoint({x:player.x,z:pos.z}))player.z=pos.z
@@ -344,7 +349,7 @@ function show(which){
  }else if(which==='map'){
   routeMap(i)
  }else if(which==='help'){
-  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Lines and connections','N'],['Walk / run','W A S D / Shift'],['Building field guide','B'],['Look around','Drag or arrow keys'],['First-person mouse look / release','L / Esc'],['Camera settings / switch view','K / Q'],['Vehicle camera','J'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Dallas starts in third person. Drag to turn and scroll to zoom. Indoors, WASD follows the view. Switch to first person with Q to use mouse look. Press L to toggle it. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. Look toward a window and press E for a seat. Press E when the doors open at another stop to get off. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
+  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Lines and connections','N'],['Walk / run','W A S D / Shift'],['Building field guide','B'],['Look around','Drag or arrow keys'],['First-person mouse look / release','L / Esc'],['Camera settings / switch view','K / Q'],['Vehicle camera','J'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Dallas starts in third person. Drag to turn and scroll to zoom. On foot, WASD follows the view. Switch to first person with Q to use mouse look. Press L to toggle it. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. Look toward a window and press E for a seat. Press E when the doors open at another stop to get off. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
   $('info').onclick=()=>show('about')
   $('home').onclick=()=>{viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false}
  }else{

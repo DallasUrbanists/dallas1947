@@ -488,6 +488,75 @@ checkSightline('outside under awning, looking away')
 run('player.pitch=0;player.yaw=0;resetCameraRig();camera(.1)')
 assert.equal(run('storeCutaway(camera())'),null)
 checkSightline('outside under awning, looking in')
+// Camera 06 dropped its storefront correction at x=12 in one frame.
+// Sample the real corner in both directions, including the yaw wrap and
+// a tight pass on each face. Measure the eye as well as its look direction.
+const cornerReport=run(`(()=>{
+ let frames=0,largest=0,checks=0,slides=0
+ if(openPoint({x:12.1,z:11.95})||openPoint({x:11.92,z:12.1})||openPoint({x:11.8,z:11.8}))
+  throw Error('Corner column is walkable')
+ const savedDistance=cameraSettings.distance
+ cameraSettings.distance=3.5
+ const dt=1/60
+ for(const reverse of [false,true])for(const gap of [.58,1.25]){
+  player={x:0,z:0,yaw:reverse?-PI/2:PI,pitch:.049}
+  let prev=null,turned=0
+  for(let i=0;i<=180;i++){
+   const n=reverse?180-i:i
+   player.x=12-gap+Math.max(0,90-n)*.04
+   player.z=12-gap+Math.max(0,n-90)*.04
+   if(i===0)resetCameraRig()
+   const c=camera(dt),eye=metres(c),a=metres(player)
+   const bearing=Math.atan2(a.x-eye.x,a.z-eye.z)
+   if(!avatarVisible||boomFraction<.999)throw Error('Corner lost full third-person view')
+   if(prev){
+    const step=Math.abs(angleToward(prev.yaw,c.yaw,1)-prev.yaw)
+    largest=Math.max(largest,step,Math.abs(angleToward(prev.bearing,bearing,1)-prev.bearing))
+    turned+=step
+   }
+   prev={yaw:c.yaw,bearing}
+   frames++
+   if(i%15===0)for(const [input,offset] of [['w',0],['s',PI],['a',-PI/2],['d',PI/2],['wd',PI/4]]){
+    const before={...player}
+    if(!openPoint(before))continue
+    for(const key of input)keys.add(key)
+    move(dt);keys.clear()
+    const b=metres(player),target=world({...a,yaw:c.yaw+offset},0,1.88*dt)
+    if(dist(b,target)>.0001)throw Error('Screen direction mismatch '+JSON.stringify({input,c,b,target,before}))
+    Object.assign(player,before)
+    checks++
+   }
+  }
+  if(turned<.8)throw Error('Expected a substantial turn around the building')
+ }
+ // Continuous input, with no scripted repositioning between frames.
+ for(const [distance,z] of [[3.5,10.8],[4.28,10.8],[3.5,11.5]]){
+  cameraSettings.distance=distance
+  player={x:16,z,yaw:-PI/2,pitch:.05}
+  resetCameraRig();let c=camera(.025)
+  keys.add('w')
+  for(let i=0;i<200;i++){
+   const a=metres(player),target=world({...a,yaw:c.yaw},0,1.88*.025)
+   const next=fromMetres(target)
+   // At a solid wall the blocked component stops, while the other still slides.
+   if(!openPoint({x:next.x,z:player.z})){next.x=player.x;slides++}
+   if(!openPoint(next)){next.z=player.z;slides++}
+   move(.025)
+   if(dist(metres(player),metres(next))>.0001)throw Error('Held W left the displayed heading at '+i)
+   c=camera(.025)
+   if(!avatarVisible||boomFraction<.999)throw Error('Held W lost camera')
+   frames++
+  }
+  keys.clear()
+  if(player.x>=12||player.z<=12)throw Error('W did not round the corner')
+ }
+ cameraSettings.distance=savedDistance
+ return {frames,checks,slides,maxDegrees:largest*180/PI}
+})()`)
+assert(cornerReport.checks>=200)
+assert(cornerReport.maxDegrees<3,JSON.stringify(cornerReport))
+console.log('Commerce and Record continuous orbit and camera-relative WASD passed',cornerReport)
+
 run('atTerminal();resetCameraRig()')
 checkThird('Union Terminal platform','terminal')
 run('rideTrain()')

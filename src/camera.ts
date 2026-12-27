@@ -1,4 +1,4 @@
-/** Player Camera 06. Perspective preference is independent of the active camera rig.
+/** Player Camera 07. Perspective preference is independent of the active camera rig.
  * All world or vehicle-local distances are measured in physical metres. */
 const CAMERA_KEY='dallas1947.playerCamera.v1'
 const CAMERA_DEFAULT={mode:'third',fov:64,distance:3.5,assist:'balanced',vehicle:'contextual'}
@@ -39,8 +39,7 @@ function changeCameraDistance(distance){
 }
 function lensForFov(fov){return 1/Math.tan(fov*PI/360)}
 function thirdAvailable(){return mode!=='intro'&&!viewing}
-let storefrontAngle=null
-function resetOrbit(){storefrontAngle=null;orbitAngle=0;orbitSide=1;orbitLift=0;orbitChoice=null;boomFraction=0}
+function resetOrbit(){orbitAngle=0;orbitSide=1;orbitLift=0;orbitChoice=null;boomFraction=0}
 function resetCameraRig(){
  entryView=null;storeRoute=null;syncIndoorCamera()
  cameraBlend=0;displayZoom=lensForFov(cameraSettings.fov);displayDistance=cameraSettings.distance
@@ -80,29 +79,44 @@ function orbitOffset(yaw,pitch,d,side,lift){
  const back=d*cos(pitch),right=side*.68*Math.min(1,d/2.2)
  return {x:right*cos(yaw)-back*sin(yaw),z:-right*sin(yaw)-back*cos(yaw),y:.33-d*sin(pitch)+lift}
 }
-// Keep the boom on the sidewalk side of the shop. A search limited to +/-90
-// degrees can find no usable pose with the player's back against this wall.
-// Work with the actual shoulder-offset bearing, not the player's movement yaw.
+// A clear arc, measured from the front of Skillern's around to Record.
+// The two faces share the same corner in physical metres. Start steering
+// before the player reaches it, even if they hug the window while running.
 function storefrontYaw(anchor,yaw,pitch,d,dt){
  const offset=orbitOffset(0,pitch,d,1,0)
  const shoulder=Math.atan2(offset.x,-offset.z)
  const radius=Math.hypot(offset.x,offset.z)
- const gap=metres(threshold).z-anchor.z
- // Leave space for the swept camera near the pivot and the projecting signage.
+ const corner=metres({x:12,z:threshold.z})
+ const west=corner.x-anchor.x,south=corner.z-anchor.z
+ const gap=Math.max(west,south)
  const length=Math.hypot(radius,offset.y)
  const eyeMargin=mix(.55,1.45,clamp((anchor.y+offset.y-2.32)/.26,0,1))
- const pivotLimit=(.20-gap)*length/(.48*radius)
- const limit=Math.acos(clamp(Math.max(pivotLimit,(eyeMargin-gap)/radius),-1,1))
- const wanted=mod(yaw-shoulder+PI,2*PI)-PI
- let angle=clamp(wanted,-limit,limit)
- // While facing away, hold the last clear side. If the player turns through
- // the back of the arc, travel through the open side instead of across the wall.
- if(storefrontAngle!==null&&limit<PI){
-  if(Math.abs(wanted)>limit&&Math.abs(wanted-storefrontAngle)>PI)angle=Math.sign(storefrontAngle)*limit
-  const step=dt*6
-  angle=clamp(storefrontAngle+clamp(angle-storefrontAngle,-step,step),-limit,limit)
+ // Reserve pivot clearance gradually over the last metre of approach.
+ const pivotLimit=.20*length/(.48*radius)*Math.max(0,1-gap)
+ const edge=(eyeMargin-gap)/radius
+ const clearance=Math.max(edge,mix(pivotLimit,edge,clamp(gap,0,1)))
+ const limit=Math.acos(clamp(clearance,-1,1))
+ // Tighten the trailing end of the arc before changing faces. At equal
+ // clearance the arc is centered between the two normals. Relax the
+ // restriction with distance so W can carry the player past the post.
+ const blend=clamp((west-south)/3,-1,1)
+ const turn=blend*(1.5-.5*blend*blend)
+ const mid=PI/4*(1+turn)
+ const span=Math.max(0,limit-PI/4*(1-Math.abs(turn))*clamp(1-gap*.78,0,1))
+ const lo=mid-span,hi=mid+span
+ const wanted=angleToward(mid,yaw-shoulder,1)
+ let angle=clamp(wanted,lo,hi)
+ if(orbitChoice){
+  const step=dt*2.6,ease=1-Math.exp(-dt*5.5)
+  // Once the entire circle clears, unwind any remaining correction along
+  // the shortest path, including when retreating from the shop.
+  if(span>=PI)return yaw+orbitAngle+clamp(angleToward(orbitAngle,0,ease)-orbitAngle,-step,step)
+  // Carry the previous correction across the corner. Unwrap in the open
+  // arc so that a target behind the wall can't swap shoulders in one frame.
+  const prior=angleToward(mid,yaw+orbitAngle-shoulder,1)
+  if((wanted<lo||wanted>hi)&&Math.abs(wanted-prior)>PI)angle=prior<mid?lo:hi
+  angle=clamp(prior+clamp((angle-prior)*ease,-step,step),lo,hi)
  }
- storefrontAngle=angle
  return angle+shoulder
 }
 // Search order: preferred, yaw around the corner, opposite shoulder, vertical shift,
@@ -237,12 +251,12 @@ function playerCamera(base,dt=0){
  if(center)anchor.y=mix(base.y,cameraAvatar.y+1.636,center)
  let safe=cameraSolidPoint,project=fromMetres
  let d=displayDistance*cameraBlend
- const storefront=mode==='foot'&&player.z<threshold.z&&Math.abs(player.x-threshold.x)<6.4&&threshold.z-player.z<Math.max(4,d+1.5)
+ const storefront=mode==='foot'&&player.x<24.8&&player.z<24.8&&Math.max(12-player.x,threshold.z-player.z)<Math.max(4,d+1.6)
  if(storefront&&d>0){
   // A steep upward look should stop at ground clearance, not shorten the boom.
   pitch=Math.min(pitch,Math.asin(Math.min(1,(anchor.y+.33-.42)/d)))
   yaw=storefrontYaw(anchor,yaw,pitch,d,dt)
- }else storefrontAngle=null
+ }
  if(v){
   anchor={...local(v.car,base),y:base.y};yaw=base.yaw-v.car.yaw;project=identity
   safe=(q,y)=>Math.abs(q.x)<v.width&&Math.abs(q.z)<v.half&&y>v.floor+.40&&y<v.ceiling-.12
@@ -251,7 +265,7 @@ function playerCamera(base,dt=0){
   d=Math.min(displayDistance,4.5)*cameraBlend
  }
  const assist=performance.now()-manualLookAt<500&&space==='street'?'minimal':cameraSettings.assist
- let chosen=external?null:chooseOrbit(anchor,yaw,pitch,d,safe,project,space,orbitChoice,assist)
+ let chosen=external?null:chooseOrbit(anchor,yaw,pitch,d,safe,project,space,storefront?null:orbitChoice,assist)
  if(v&&!external&&chosen.reach<1.0&&third){external=true;resetOrbit()}
  if(external){
   // Chase target is above the car roof; the selected zoom measures extra stand-off
@@ -274,13 +288,21 @@ function playerCamera(base,dt=0){
  activeCameraRig=external?(preference==='cinematic'?'cinematic':'vehicle exterior'):space==='cabin'?'vehicle interior':space==='terminal'?'terminal':space==='bench'?'seated':'street'
  // Retract while crossing a hard obstruction during the swing; never interpolate
  // a camera through masonry. Length restores gradually after the obstacle clears.
- const instant=changed||!orbitChoice||storefront&&chosen.fraction===1&&chosen.a===0
- orbitAngle=instant?chosen.a:angleToward(orbitAngle,chosen.a,slow)
+ // Keep the storefront correction in the same frame as the general solver.
+ // Leaving the arc now eases back to the requested heading instead of
+ // dropping the entire correction on the first unrestricted frame.
+ const instant=changed||!orbitChoice
+ if(storefront){
+  chosen.a=angleToward(0,yaw+chosen.a-base.yaw,1)
+  yaw=base.yaw
+ }
+ const deltaAngle=angleToward(orbitAngle,chosen.a,slow)-orbitAngle
+ orbitAngle=instant||storefront?chosen.a:orbitAngle+(space==='street'?clamp(deltaAngle,-dt*2.6,dt*2.6):deltaAngle)
  orbitSide=instant?chosen.side:mix(orbitSide,chosen.side,slow)
  orbitLift=instant?chosen.lift:mix(orbitLift,chosen.lift,slow)
  orbitChoice=chosen
  let offset=orbitOffset(yaw+orbitAngle,pitch,d,orbitSide,orbitLift)
- let limit=sweepOrbit(anchor,offset,safe,space==='cabin'?.11:.18,project)
+ let limit=instant?chosen.fraction:sweepOrbit(anchor,offset,safe,space==='cabin'?.11:.18,project)
  // If the intermediate angle squeezes below the visibility floor, prefer the
  // verified clear pose rather than momentarily reverting to the player's eyes.
  if(limit*Math.hypot(offset.x,offset.z)<1.0&&chosen.reach>1.05){
@@ -326,7 +348,7 @@ function paintCameraPanel(){
  $('cameraFov').value=String(cameraSettings.fov);$('cameraDistance').value=String(cameraSettings.distance)
  $('cameraFovValue').textContent=Math.round(cameraSettings.fov)+'°';$('cameraDistanceValue').textContent=cameraSettings.distance.toFixed(1)+' m'
  $('cameraAssist').value=cameraSettings.assist;$('cameraVehicle').value=cameraSettings.vehicle
- $('cameraStatus').textContent=isThird?'Drag to turn. Scroll or pinch to zoom. Indoors, WASD follows the view. Mouse look is available in first person only.':'Press L for mouse look. The game starts in third person on reload.'
+ $('cameraStatus').textContent=isThird?'Drag to turn. Scroll or pinch to zoom. On foot, WASD follows the view. Mouse look is available in first person only.':'Press L for mouse look. The game starts in third person on reload.'
 }
 function cameraPage(){
  $('contents').innerHTML='<div class="micro">Dallas 1947 / Camera</div><h2>Player camera</h2><div class="cameraChoices" role="group" aria-label="Camera perspective"><button id="cameraFirst" aria-pressed="false">First person</button><button id="cameraThird" aria-pressed="false">Third person</button></div><div id="cameraFovRow" class="cameraSetting"><label for="cameraFov">Vertical field of view <output id="cameraFovValue"></output></label><input id="cameraFov" type="range" min="45" max="110" step="1"><div class="cameraEnds"><span>Narrow</span><span>Wide</span></div></div><div id="cameraDistanceRow" class="cameraSetting"><label for="cameraDistance">Camera distance <output id="cameraDistanceValue"></output></label><input id="cameraDistance" type="range" min="1.5" max="8" step=".1"><div class="cameraEnds"><span>Close</span><span>Far</span></div><label for="cameraAssist">Automatic camera assistance</label><select id="cameraAssist"><option value="minimal">Minimal</option><option value="balanced">Balanced</option><option value="cinematic">Cinematic</option></select><label for="cameraVehicle">Vehicle camera</label><select id="cameraVehicle"><option value="contextual">Context-sensitive</option><option value="interior">Prefer interior</option><option value="exterior">Exterior follow</option><option value="cinematic">Cinematic travel</option></select><p class="fine">Scroll or pinch to zoom. Camera clears corners before shortening; foreground props fade when they block you. J cycles vehicle views.</p></div><p id="cameraStatus" role="status" class="fine"></p><button id="cameraReset" class="under">Reset camera settings</button><button class="primary" id="cameraDone">Return to Dallas</button>'
