@@ -4,7 +4,7 @@ type UIProfile='desktop'|'touch'
 const uiPrefsKey='dallas1947.interface.v1'
 function uiReadPrefs(){try{return JSON.parse(localStorage.getItem(uiPrefsKey)||'{}')||{}}catch{return {}}}
 let uiPrefs=uiReadPrefs(),uiProfile:UIProfile='desktop',uiPending:(()=>void)|null=null
-let uiTrail:string[]=[],uiFocus:any=null,uiLesson=0
+let uiFocus:any=null,uiLesson=0
 function uiSave(){try{localStorage.setItem(uiPrefsKey,JSON.stringify(uiPrefs))}catch{}}
 function uiMedia(q:string){return !!window.matchMedia?.(q).matches}
 function uiDetect():UIProfile|'uncertain'{
@@ -51,27 +51,35 @@ const uiIcon=(name:string)=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="n
  help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 1-1 2-1 2m0 3h.01"/>',
  }[name]||'')+'</svg>'
 const uiItem=(id,title,desc,icon='pin')=>'<button class="navItem" id="'+id+'"><span class="navSymbol">'+uiIcon(icon)+'</span><span><strong>'+title+'</strong><small>'+desc+'</small></span><span class="chevron" aria-hidden="true">›</span></button>'
-const uiHeading=(title,sub='')=>'<h2>'+title+'</h2>'+(sub?'<p class="uiSub">'+sub+'</p>':'')
+const uiSub=(sub:string)=>'<p class="uiSub">'+sub+'</p>'
+const screenNames={
+ 'game-menu':'Game menu',experience:'Choose an experience',settings:'Settings & controls',
+ 'input-choice':'Choose controls','confirm-home':'Return to title?',help:'How to play',
+ places:'City map',lines:'City map',departures:'City map',time:'Day & time',about:'About the project',
+ titche:'Titche-Goettinger',main:'Main at Ervay',landmarks:'Commerce at Akard',
+ history:'The corner drugstore',menu:'At the fountain',goods:'Bowls in the window',talk:'Ruth'
+}
 function uiBind(id,fn){const e=$(id);if(e)e.onclick=fn}
 function uiPage(which){
  const out=$('contents'),playing=mode!=='intro'
  if(which==='game-menu'){
-   out.innerHTML=uiHeading(playing?'Game menu':'Dallas 1947')+'<div class="navList">'+
+   out.innerHTML='<div class="navList">'+
    uiItem('menuMap','City map','Places, field guide and transit','map')+
    uiItem('menuTime','Day & time','Explore the historical weekend','clock')+
    uiItem('menuSettings','Settings & controls','Input, sound and help','controls')+
    uiItem('menuProject','About the project','Evidence and reconstruction notes','info')+
-   uiItem('menuHome','Return to title screen','End this exploration','home')+'</div>'
-   uiBind('menuMap',()=>show('places'));uiBind('menuTime',()=>playing?show('time'):uiLaunch(()=>{start();show('time')}))
-   uiBind('menuSettings',()=>show('settings'));uiBind('menuProject',()=>show('about'));uiBind('menuHome',()=>show('confirm-home'))
+   uiItem('menuHome','Return to title screen',playing?'End this exploration':'Choose how to start','home')+'</div>'
+   const openGamePage=page=>playing?show(page):uiLaunch(()=>{start();show(page)})
+   uiBind('menuMap',()=>openGamePage('places'));uiBind('menuTime',()=>openGamePage('time'))
+   uiBind('menuSettings',()=>show('settings'));uiBind('menuProject',()=>show('about'));uiBind('menuHome',()=>playing?show('confirm-home'):resume())
  }else if(which==='experience'){
-   out.innerHTML=uiHeading('Choose an experience','Start anywhere in the reconstructed city.')+'<h3 class="groupHead">Explore places</h3><div class="experienceGrid">'+
+   out.innerHTML=uiSub('Start anywhere in the reconstructed city.')+'<h3 class="groupHead">Explore places</h3><div class="experienceGrid">'+
    uiItem('placeRecord','Commerce & Record','A street corner and streetcar turn')+uiItem('stpaul','St. Paul','Titche-Goettinger and Main Street')+uiItem('ervay','Ervay','Neiman Marcus and the Mercantile')+uiItem('akard','Akard','The Adolphus and Magnolia')+uiItem('visit','Skillern’s','Step inside the corner drugstore')+uiItem('shopWindows','Neiman Marcus','Browse imagined spring window displays')+'</div><h3 class="groupHead">Ride and discover transit</h3><div class="experienceGrid">'+
    uiItem('quick','Ride all 14 stops','The illustrative Car 620 shuttle','tram')+uiItem('tour','City lines','Local streetcars, trolley coaches and buses','tram')+uiItem('terminalStart','Union Terminal','Explore the passenger rail demonstration','tram')+uiItem('terminalBoard','Terminal boards','Regional rail, buses and interurban services','clock')+'</div><h3 class="groupHead">Choose the time</h3>'+uiItem('dates','Day & time','February 28, March 1, March 2 or Typical Dallas','clock')
    const go=(id,fn)=>uiBind(id,()=>uiLaunch(()=>{start(id==='quick');fn?.()}))
-   go('placeRecord',null);go('stpaul',()=>{sec=originTime+3;refresh();visitSite(0)});go('ervay',()=>{sec=originTime+service[1].at+3;refresh();ervayStart()});go('akard',akardStart);go('visit',shopStart);go('shopWindows',()=>visitNeiman(true));go('quick',null);go('tour',()=>show('lines'));go('terminalStart',meetTrain);go('terminalBoard',()=>show('departures'));go('dates',()=>show('time'))
+   go('placeRecord',null);go('stpaul',()=>visitSite(0));go('ervay',ervayStart);go('akard',akardStart);go('visit',shopStart);go('shopWindows',()=>visitNeiman(true));go('quick',null);go('tour',()=>show('lines'));go('terminalStart',meetTrain);go('terminalBoard',()=>show('departures'));go('dates',()=>show('time'))
  }else if(which==='settings'){
-   out.innerHTML=uiHeading('Settings & controls')+'<h3 class="groupHead">Input method</h3><p class="uiSub">Choose how you move and look. You can change this at any time.</p><div class="profileOptions">'+
+   out.innerHTML='<h3 class="groupHead">Input method</h3><p class="uiSub">Choose how you move and look. You can change this at any time.</p><div class="profileOptions">'+
    [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p><h3 class="groupHead">Game controls</h3><div class="navList">'+
    '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
    uiItem('controlsHelp','How to play','Movement, interaction and shortcuts','help')+
@@ -82,11 +90,11 @@ function uiPage(which){
    uiBind('controlsHelp',()=>show('help'))
    uiBind('tutorialAgain',()=>{uiPrefs.tutorial=false;uiLesson=0;uiSave();resume();uiPaintLesson()})
  }else if(which==='input-choice'){
-   out.innerHTML=uiHeading('How would you like to explore?','Choose your controls. You can change them anytime in Settings.')+'<div class="navList">'+uiItem('chooseDesktop','Keyboard & mouse','Walk with WASD and look with the mouse','controls')+uiItem('chooseTouch','Touch controls','Move using the on-screen controls','controls')+'</div>'
+   out.innerHTML=uiSub('Choose your controls. You can change them anytime in Settings.')+'<div class="navList">'+uiItem('chooseDesktop','Keyboard & mouse','Walk with WASD and look with the mouse','controls')+uiItem('chooseTouch','Touch controls','Move using the on-screen controls','controls')+'</div>'
    uiBind('chooseDesktop',()=>uiFinishChoice('desktop'));uiBind('chooseTouch',()=>uiFinishChoice('touch'))
  }else if(which==='confirm-home'){
-   out.innerHTML=uiHeading('Return to title?','This ends the current exploration. Your control preferences will be kept.')+'<button class="primary" id="confirmHome">Return to title</button><button class="uiQuiet" id="cancelHome">Keep exploring</button>'
-   uiBind('confirmHome',()=>{viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',()=>uiBack())
+   out.innerHTML=uiSub('This ends the current exploration. Your control preferences will be kept.')+'<button class="primary" id="confirmHome">Return to title</button><button class="uiQuiet" id="cancelHome">Keep exploring</button>'
+   uiBind('confirmHome',()=>{rememberGameTime();viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',openGameMenu)
  }
 }
 const uiNewPages=['game-menu','experience','settings','input-choice','confirm-home']
@@ -114,23 +122,24 @@ if(typeof ResizeObserver!=='undefined'){
  const observer=new ResizeObserver(measureDialog)
  observer.observe(document.getElementById('dialogBody'))
 }
-function uiBeforePanel(which:string,replace=false){
- if(!panel){resetDialogMotion();uiTrail=[];uiFocus=document.activeElement}
- else if(panel!==which&&!replace)uiTrail.push(panel)
+function uiBeforePanel(which:string){
+ if(!panel){rememberGameTime();resetDialogMotion();uiFocus=document.activeElement}
  disposeMap()
  if(which!=='input-choice')uiPending=null
 }
 function uiAfterPanel(which){
  $('intro').inert=true;$('hud').inert=true;cvs.inert=true
  $('sheet').setAttribute('data-view',which)
- $('dialog').setAttribute('aria-label',({places:'City map and field guide',lines:'Transit map',departures:'Terminal boards','game-menu':'Game menu',experience:'Choose an experience',settings:'Settings and controls','input-choice':'Select controls','confirm-home':'Return to title',time:'Day and time',about:'About the project',help:'How to play'}[which]||'Visitor information'))
- $('back').hidden=!uiTrail.length;$('uiTabs').hidden=!uiMapPages.includes(which)
+ const name=screenNames[which]||'Visitor information'
+ $('panelTitle').textContent=name
+ $('dialog').setAttribute('aria-label',name)
+ $('back').hidden=which==='game-menu';$('uiTabs').hidden=!uiMapPages.includes(which)
  for(const [id,p] of uiMapTabs)$(id).setAttribute('aria-pressed',String(which===p))
  $('dialog').scrollTop=0;$('close').focus({preventScroll:true});measureDialog()
 }
-function uiBack(){if(uiTrail.length){const p=uiTrail.pop();show(p,true)}else resume()}
+function openGameMenu(){show('game-menu')}
 function uiClearPanel(){
- disposeMap();resetDialogMotion();panel='';uiTrail=[];uiPending=null;$('sheet').hidden=true;$('intro').inert=false;$('hud').inert=false;cvs.inert=false
+ disposeMap();resetDialogMotion();panel='';uiPending=null;$('sheet').hidden=true;$('intro').inert=false;$('hud').inert=false;cvs.inert=false
 }
 function uiRestoreFocus(){
  if(mode==='intro'){if(uiFocus&&uiFocus.isConnected!==false)uiFocus.focus();else $('enter').focus()}

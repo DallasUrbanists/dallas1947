@@ -81,11 +81,11 @@ function leave(i){
 function start(direct=false){
  uiClearPanel();uiFocus=null;
  viewing=false;crossing=null;bench=null;served=false;walking=false;$('notify').hidden=true;noticeEnd=0
- sec=16*3600+20*60+2;refresh();keys.clear()
+ sec=startingGameTime();refresh();keys.clear()
  player={x:34.7,z:9.01,yaw:2.202,pitch:0}
  mode='foot';last=performance.now();$('intro').hidden=true;$('hud').hidden=false
  if(direct){sec=originTime+1;refresh();leave(0);board();crossing=null}
- cvs.focus()
+ rememberGameTime();cvs.focus()
  uiPaintLesson();beginSession()
 }
 function action(){
@@ -281,7 +281,7 @@ function updateHud(cam){
 }
 function resume(recapture=false){
  uiClearPanel();keys.clear();drag=null;last=performance.now()
- uiRestoreFocus();soundAndLookOnClose(recapture);uiPaintLesson()
+ rememberGameTime();uiRestoreFocus();soundAndLookOnClose(recapture);uiPaintLesson()
 }
 function jump(t,i=-1){
  if(mode==='local')stepDown()
@@ -294,11 +294,11 @@ function jump(t,i=-1){
  if(mode==='foot'&&!openPoint(player))leave(nearest(player))
  resume();notify(dayLabel[activeDay]+'  ·  '+clock(sec,false))
 }
-function show(which,replace=false){
+function show(which){
  const shuttle=which==='shuttle',search=which==='guide'
  if(shuttle)which='lines'
  if(search)which='places'
- uiBeforePanel(which,replace);keys.clear();crossing=null;panel=which
+ uiBeforePanel(which);keys.clear();crossing=null;panel=which
  releaseLook(true)
  audioPause(true)
  $('sheet').className=which==='talk'?'conversation':uiMapPages.includes(which)?'atlas':''
@@ -310,25 +310,25 @@ function show(which,replace=false){
  else if(which==='lines'){uiLearn('map');if(shuttle)dispatchView(-1,i);else networkPage()}
  else if(which==='departures'){regionalPage()}
  else if(which==='titche'){
-  out.innerHTML=kicker+'<h2>Titche-Goettinger</h2><p>The store opened here in 1929. Look up past the awnings for the arches of the second floor, then count the paired windows just below the roof.</p><p>Walk around the corner onto St. Paul. Sixteen bays carry the store all the way to Elm. The Main and Elm fronts each have nine.</p><p>Small medallions by the doors pair cattle with oil on Main, cotton with wheat on St. Paul, and timber with manufacturing on Elm.</p><p>The 1950s addition is omitted. The glass displays, colors, crests and signs are imagined. The store is an exterior only.</p><small>National Register · 96000586</small>'
+  out.innerHTML=kicker+'<p>The store opened here in 1929. Look up past the awnings for the arches of the second floor, then count the paired windows just below the roof.</p><p>Walk around the corner onto St. Paul. Sixteen bays carry the store all the way to Elm. The Main and Elm fronts each have nine.</p><p>Small medallions by the doors pair cattle with oil on Main, cotton with wheat on St. Paul, and timber with manufacturing on Elm.</p><p>The 1950s addition is omitted. The glass displays, colors, crests and signs are imagined. The store is an exterior only.</p><small>National Register · 96000586</small>'
  }else if(['talk','menu','goods','history'].includes(which)){
    shopPage(which)
  }else if(which==='main'){
-  out.innerHTML=kicker+'<h2>Main at Ervay</h2><p><b>Neiman-Marcus</b> moved to this corner in 1914. New space opened in 1927 and 1928. From the Main Street sidewalk, look for four floors of cream terra cotta. The two extra stories came in the 1950s.</p><p><b>Across Ervay</b>, the Mercantile National Bank rose in 1943. Its pink granite entrances face Main and Commerce. The clock still had wooden faces in 1947. The weather spire came in 1958.</p><p>The two exteriors are interpretations. The merchandise and signs are original designs for this scene. Sunday opening hours are unknown.</p><button id="seeWindows" class="primary">Browse three window displays</button><button class="under" id="seeClock">View the bank clock</button>'
+  out.innerHTML=kicker+'<p><b>Neiman-Marcus</b> moved to this corner in 1914. New space opened in 1927 and 1928. From the Main Street sidewalk, look for four floors of cream terra cotta. The two extra stories came in the 1950s.</p><p><b>Across Ervay</b>, the Mercantile National Bank rose in 1943. Its pink granite entrances face Main and Commerce. The clock still had wooden faces in 1947. The weather spire came in 1958.</p><p>The two exteriors are interpretations. The merchandise and signs are original designs for this scene. Sunday opening hours are unknown.</p><button id="seeWindows" class="primary">Browse three window displays</button><button class="under" id="seeClock">View the bank clock</button>'
   $('seeWindows').onclick=()=>{resume();windowNo=0;toggleView('windows')}
   $('seeClock').onclick=()=>{resume();toggleView('bank')}
  }else if(which==='landmarks'){
-  out.innerHTML=kicker+'<h2>Commerce at Akard</h2><p><b>The Adolphus</b> opened in 1912. Look up from Akard at the granite base, patterned brick, dormers and steep slate roof. The later wings extend toward Field and Main.</p><p><b>Magnolia Building</b> opened in 1922. By 1934, a rotating oil derrick sign crowned the tower. Two red enameled horses, each about 40 feet long, stood 14 feet apart.</p><p>These exterior studies follow the Dallas landmark nominations. The dimensions of the surrounding blocks and details of the signs are approximate.</p><button id="seeHorse" class="primary">View the flying red horse</button>'
+  out.innerHTML=kicker+'<p><b>The Adolphus</b> opened in 1912. Look up from Akard at the granite base, patterned brick, dormers and steep slate roof. The later wings extend toward Field and Main.</p><p><b>Magnolia Building</b> opened in 1922. By 1934, a rotating oil derrick sign crowned the tower. Two red enameled horses, each about 40 feet long, stood 14 feet apart.</p><p>These exterior studies follow the Dallas landmark nominations. The dimensions of the surrounding blocks and details of the signs are approximate.</p><button id="seeHorse" class="primary">View the flying red horse</button>'
   $('seeHorse').onclick=()=>{resume();toggleView()}
  }else if(which==='time'){
   timePage()
  }else if(which==='places'){
   uiLearn('map');fieldGuide()
  }else if(which==='help'){
-   out.innerHTML=uiHeading('How to play',uiProfile==='touch'?'Use the on-screen direction buttons to walk. Drag the scene to look around. Tap the interaction prompt to board, talk or explore.':'Walk with W A S D. Move the mouse or arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. The 14-stop ride and some operations are illustrative.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
+   out.innerHTML=uiSub(uiProfile==='touch'?'Use the on-screen direction buttons to walk. Drag the scene to look around. Tap the interaction prompt to board, talk or explore.':'Walk with W A S D. Move the mouse or arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. The 14-stop ride and some operations are illustrative.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
    $('info').onclick=()=>show('about')
  }else{
- out.innerHTML='<h2>About the project</h2><p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>The turn.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> Fourteen illustrative stops connect Main at St. Paul to Record at Young on a reversible shuttle. The timetable and the assignment of car 620 are provisional.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 02 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
+ out.innerHTML='<p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>The turn.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> Fourteen illustrative stops connect Main at St. Paul to Record at Young on a reversible shuttle. The timetable and the assignment of car 620 are provisional.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 03 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
  }
  uiAfterPanel(which)
  if(search){$('findPlace').focus();$('browsePlaces').onclick()}
@@ -350,14 +350,15 @@ $('mapBtn').onclick=()=>show('places')
 $('menuBtn').onclick=()=>show('game-menu')
 $('prompt').onclick=()=>{if(!crossing)interact();if(!panel)cvs.focus()}
 $('lessonDismiss').onclick=uiDismissLesson
-for(const [id,p] of uiMapTabs)$(id).onclick=()=>{if(panel!==p)show(p,true)}
+for(const [id,p] of uiMapTabs)$(id).onclick=()=>{if(panel!==p)show(p)}
 $('sheet').onclick=e=>{if(e.target===$('sheet'))resume()}
 $('close').onclick=()=>resume()
-$('back').onclick=uiBack
+$('back').onclick=openGameMenu
 addEventListener('keydown',(e:KeyboardEvent)=>{
  let k=e.key.toLowerCase()
  if(e.defaultPrevented)return
- if(k==='escape'){if(panel==='places'&&!$('placeResults').hidden){$('placeResults').hidden=true;$('browsePlaces').setAttribute('aria-expanded','false');$('findPlace').focus();return}
+ if(k==='escape'){if(panel&&dismissMapChoices())return
+ if(panel==='places'&&!$('placeResults').hidden){$('placeResults').hidden=true;$('browsePlaces').setAttribute('aria-expanded','false');$('findPlace').focus();return}
  if(panel)resume();else if(mode!=='intro'){if(capturing||fallbackLook)releaseLook();else show('game-menu')}return}
  if(panel&&uiTrap(e))return
  if(k==='tab'&&!panel&&mode!=='intro'&&(capturing||fallbackLook)){e.preventDefault();show('game-menu');return}
@@ -388,7 +389,8 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
 })
 addEventListener('keyup',(e:KeyboardEvent)=>keys.delete(e.key.toLowerCase()))
 addEventListener('blur',()=>{keys.clear();drag=null})
-document.addEventListener('visibilitychange',()=>{keys.clear();last=performance.now();audioPause(document.hidden||!!panel)})
+addEventListener('pagehide',rememberGameTime)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberGameTime();keys.clear();last=performance.now();audioPause(document.hidden||!!panel)})
 let drag=null
 function look(dx,dy){
  if(viewing||mode==='intro'||panel||crossing)return
@@ -434,6 +436,7 @@ function tick(now){
  if(!panel&&!document.hidden){
   if(mode!=='intro'){
     changeClock(delta)
+    rememberGameTime()
     refresh()
     let dt=Math.min(delta,.16)
     while(dt>0&&!crossing){move(Math.min(.025,dt));dt-=.025}

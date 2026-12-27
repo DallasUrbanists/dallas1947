@@ -20,12 +20,16 @@ Run `npm test` for a standalone runtime smoke test using a minimal DOM and recor
 
 The public build uses `model/guide-index.json`, the generated aggregate guide counts. When a new verified building survey is integrated privately, regenerate that summary from the survey reconciliation before updating the game; private inputs are not published.
 
-## Player Interface 02 (feature prototype)
+## Player Interface 03 (feature prototype)
 
-Choose **Explore Dallas** for a quick start, or **Choose an experience** for a specific place or ride. Use **Menu** (Tab while exploring) for the city map, day and time, settings, project notes and return to title. Escape releases the mouse or closes a panel. Menu resizing respects reduced motion.
+Choose **Explore Dallas** for a quick start, or **Choose an experience** for a specific place or ride. Use **Menu** (Tab while exploring) for the city map, day and time, settings, project notes and return to title. Each panel shows its name in the header. **Game menu** returns to the same menu from the HUD, shortcuts or nested screens. Escape dismisses a map choice, releases the mouse or closes a panel. Menu resizing respects reduced motion.
 
-- **M** opens the city map. Select a pin to see the place, open its field notes when available or visit. Drag to pan and use the wheel, pinch or zoom buttons to adjust scale. On the focused map, use arrow keys, plus, minus and Home.
-- **B** searches all destinations, including pins hidden at the current zoom. **N** opens transit lines and stops. Terminal boards share the same map menu.
-- **T** opens the calendar and clock. Current time uses Dallas local time and keeps the selected in-game day. The other shortcuts load 8 AM, noon, 5 PM or 7 PM.
+- **M** opens the city map. Select a numbered cluster to zoom to its places. Select a pin to see the place, open its field notes when available or visit. Drag to pan and use the wheel, pinch or zoom buttons to adjust scale. On the focused map, use arrow keys, plus, minus and Home.
+- **B** searches all destinations, including pins hidden at the current zoom. **N** opens transit lines and stops. Select a line on the map or from the list. Where lines share a segment, choose from the services on that segment. The red line has selectable stops. Other lines appear in blue at 75% opacity. Terminal boards share the same map menu.
+- **T** opens the calendar and clock. Ordinary exploration restores the last in-game minute saved by this browser, falling back to the current Dallas time. Time-specific rides can still start at a scheduled departure. Current time keeps the selected in-game day. The other shortcuts load 8 AM, noon, 5 PM or 7 PM.
+
+Friday, Saturday and Sunday have separate schedules, events and patterns of street activity. **Typical Dallas** uses its own repeating illustrative schedule and activity mix.
+
+The map follows [Idea Map’s shared corridor design](https://github.com/DallasUrbanists/idea-map/issues/96) and the [original display corridor implementation](https://github.com/DallasUrbanists/improvement-map/blob/main/src/services/railDisplayCorridors.js). Route membership and lane order are calculated before clipping. Lanes and stop positions are display offsets only. The map uses the game's existing local route fragments and illustrative shuttle.
 
 Settings can override the suggested keyboard or touch profile. Touch uses directional buttons and drag to look. Dual sticks and motion look are future phases. This prototype keeps the simulation geometry and schedules intact.

@@ -1,7 +1,6 @@
 // A trip key, not a spawn, is held while riding. No route is generated on demand.
 let activeDay=3,services=[],regional=[],riding=null,satDown=false,aisle=0,chosenLine=0,chosenStop=0
 const dayLabel=['Fri · Feb 28','Sat · Mar 1','Sun · Mar 2','Typical Dallas']
-const lineInk={tram:'#973722',trolley:'#19605c',bus:'#355582'}
 const typeLabel={tram:'Streetcar',trolley:'Trolley coach',bus:'Motor bus'}
 function setLine(i,j){
  chosenLine=i;chosenStop=j
@@ -106,33 +105,38 @@ function changeClock(dt){
 }
 // The illustrative shuttle shares a picker with the local route fragments.
 // It retains its own schedule, directions and boarding semantics.
-function dispatchView(i=chosenLine,j=chosenStop){
+function dispatchView(i=chosenLine,j=chosenStop,viewport=null){
  const shuttle=i===-1,r=shuttle?null:localRoutes[i]
  if(!shuttle)setLine(i,j)
- const lines=localRoutes.map(l=>({id:l.index,line:l.line,name:l.destination}))
- lines.push({id:-1,line:'16',name:'Seventh · Illustrative shuttle'})
- lines.sort((a,b)=>Number(a.line)-Number(b.line))
+ const lines=mapServices()
  const points=shuttle?platforms.map((p,k)=>({...rail(p.s),name:stops[k]})):r.stops
- const path=shuttle?[rail(0),...route.slice(1,-1).map(([x,z])=>({x,z})),rail(TRIPS.span)]:r.points
  const current=shuttle?[train]:services.filter(v=>v.route===i)
  $('contents').innerHTML='<div class="tripFields"><label>Line<select id="chooseLine">'+
    lines.map(l=>'<option value="'+l.id+'"'+(l.id===i?' selected':'')+'>'+l.line+' · '+l.name+'</option>').join('')+'</select></label>'+
    '<label>Stop<select id="chooseStop">'+points.map((p,k)=>'<option value="'+k+'"'+(k===j?' selected':'')+'>'+(k+1)+' · '+p.name+'</option>').join('')+'</select></label></div>'+
-   mapMarkup()+'<div id="tripCard" aria-live="polite"></div><div class="mapCaption"><span><i></i>You</span><span>'+dayLabel[activeDay]+' · '+clock(sec,false)+' · Modeled service</span></div>'
- const focus=mountCityMap(points,k=>pick(k),{line:path,selected:j,cars:current,ink:shuttle?'#973722':lineInk[r.kind]})
- function pick(k){
+   mapMarkup()+'<div class="transitKey"><span>Selected line</span><span>Other lines</span>Choose a line on the map or above.</div><div id="tripCard" aria-live="polite"></div><div class="mapCaption"><span><i></i>You</span><span>'+dayLabel[activeDay]+' · '+clock(sec,false)+' · Modeled service</span></div>'
+ const focus=mountCityMap(points,k=>pick(k),{lines,routeId:i,selected:j,cars:current,viewport,onLine:selectService})
+ function pick(k,preserve=false){
   $('chooseStop').value=String(k)
-  focus(k)
+  if(!preserve)focus(k)
   if(shuttle)shuttleCard(k);else{setLine(i,k);localTripCard(i,k)}
  }
- pick(j)
+ pick(j,!!viewport)
  $('chooseStop').onchange=()=>pick(Number($('chooseStop').value))
- $('chooseLine').onchange=()=>{
-  const id=Number($('chooseLine').value),p=riding||(aboard()?train:player)
+ $('chooseLine').onchange=()=>selectService(Number($('chooseLine').value))
+ function selectService(id,view=null,target=null){
+  const p=riding||(aboard()?train:player)
   let near=0
-  if(id===-1)near=nearest(p)
+  if(target){
+   const stops=id===-1?platforms.map(q=>rail(q.s)):localRoutes[id].stops
+   let best=Infinity
+   stops.forEach((stop,k)=>{
+    const q=mapPoint(stop),d=Math.hypot(q.x-target.x,q.y-target.y)
+    if(d<best){near=k;best=d}
+   })
+  }else if(id===-1)near=nearest(p)
   else localRoutes[id].stops.slice(0,-1).forEach((v,n)=>{if(dist(p,v)<dist(p,localRoutes[id].stops[near]))near=n})
-  dispatchView(id,near);$('chooseLine').focus({preventScroll:true})
+  dispatchView(id,near,view);$(view?'cityMap':'chooseLine').focus({preventScroll:true})
  }
 }
 function localTripCard(i,j){

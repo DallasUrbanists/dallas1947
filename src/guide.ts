@@ -186,5 +186,5 @@ function fieldGuide(){
   const next=e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling
   if(next)next.focus();else input.focus()
  }
- card.innerHTML='<p class="mapHint">Select a pin to visit a place. Zoom in for more destinations.</p>'
+ card.innerHTML='<p class="mapHint">Select a number to zoom in, or a pin to visit a place.</p>'
 }

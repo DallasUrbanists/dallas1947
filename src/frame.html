@@ -68,7 +68,7 @@ body:has(#sheet.conversation:not([hidden])) #hud{visibility:hidden}
 .reply:before{content:'›';padding-right:10px;color:#a44128}
 .quote{font:italic 21px/1.39 Georgia,serif!important}.tag{font-size:12px;color:#6d5540}
 #contents .nameplate{display:flex;gap:12px;align-items:center;border-bottom:3px double #987642;padding-bottom:9px}
-#contents .nameplate h2{margin:0;font-size:29px}
+
 #contents .nameplate i{font:italic bold 31px Georgia;background:#1f534a;color:var(--paper);padding:3px 13px;border-radius:50%}
 @media(max-width:950px){#lookState,#lookBtn kbd{display:none}#storeGuide{left:10px;top:96px}}
 @media(max-width:480px){#storeGuide{display:none}.tool{gap:4px}.panel{max-width:96vw}.top{row-gap:6px}.tools{margin-left:auto}.mobile{left:9px;bottom:10px}#prompt{max-width:48vw}}
@@ -197,17 +197,19 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
 #sheet{background:rgba(8,24,24,.65);z-index:10;backdrop-filter:blur(7px);padding:16px;align-items:center;justify-items:center;overscroll-behavior:contain}
 #dialog{width:min(520px,95vw);max-height:calc(100dvh - 32px);padding:0 24px 24px;background:linear-gradient(130deg,#fff6df,#f3e2be);border:1px solid #bc9b64;border-radius:8px;box-shadow:0 24px 90px #06171466;overflow-y:auto;overscroll-behavior:contain;user-select:text;scrollbar-color:#a48e65 transparent}
 #sheet.atlas #dialog{width:min(1100px,96vw);padding:0 24px 22px;max-height:calc(100dvh - 32px)}#sheet[data-view=experience] #dialog{width:min(760px,96vw)}
-.dialogBar{position:sticky;top:0;z-index:5;background:#fff4d8;display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 -24px 18px;padding:8px 16px;border-bottom:1px solid #b89d7455;min-height:54px}.dialogBar .dialogBrand{font:bold 17px Georgia;color:#1e463d;letter-spacing:-.03em;margin-right:auto}.dialogBar button{position:static!important;min-height:44px;min-width:44px;padding:7px 9px;line-height:1.1;font:600 14px 'Segoe UI',Arial,sans-serif;border:1px solid #ac95707c;border-radius:4px;color:#274c41;background:#fffbec65}.dialogBar #close{font-size:14px}
+.dialogBar{position:sticky;top:0;z-index:5;background:#fff4d8;display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 -24px 18px;padding:8px 16px;border-bottom:1px solid #b89d7455;min-height:54px}#sheet #dialog #panelTitle{font:bold 21px/1.11 Georgia;color:#1e463d;letter-spacing:-.025em;margin:0;flex:1;text-align:center;text-wrap:balance}
+#sheet #dialog #back[hidden]+#panelTitle{text-align:left}
+.dialogBar #back{white-space:nowrap;font-size:13px}.dialogBar button{position:static!important;min-height:44px;min-width:44px;padding:7px 9px;line-height:1.1;font:600 14px 'Segoe UI',Arial,sans-serif;border:1px solid #ac95707c;border-radius:4px;color:#274c41;background:#fffbec65}.dialogBar #close{font-size:14px}
 #dialog h2{font:bold clamp(26px,3vw,36px)/1.08 Georgia;letter-spacing:-.035em;margin:0 0 15px;color:#182926}#dialog .uiSub{font-size:15px;color:#475d50;line-height:1.45;margin:0 0 16px}#dialog h3.groupHead{margin:20px 0 8px;font:600 12px 'Segoe UI',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#79583c}
 .navList,.experienceGrid{display:grid;gap:6px}.experienceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.navItem{width:100%;display:grid;grid-template-columns:38px minmax(0,1fr) 16px;text-align:left;gap:10px;align-items:center;padding:11px 13px;min-height:66px;border:1px solid #bfa78480;background:#fff8e8cc;border-radius:5px;color:#1e4238}.navItem:hover,.navItem:focus-visible{background:#e9d8af;color:#173c33;border-color:#90774d}.navItem strong{display:block;font-size:16px;line-height:1.25;color:inherit}.navItem small{display:block;color:#516154;font-size:12px;line-height:1.35;margin-top:3px}.navSymbol{display:grid;place-items:center;background:#dce3d2;border-radius:4px;width:34px;height:34px;color:#245346}.navSymbol svg{width:21px;height:21px}.chevron{font-size:25px;font-weight:400;color:#886c45}.navList #menuResume,.navList #menuStart{background:#244d42;color:#fff4d8;border-color:#244d42}.navList #menuResume small,.navList #menuStart small{color:#e7e0cc}.navList #menuResume .navSymbol,.navList #menuStart .navSymbol{background:#38685a;color:#ffcc75}
 .uiQuiet{display:block;color:#624e38;border:1px solid #ad9772;border-radius:4px;text-align:center;width:100%;padding:12px;min-height:44px;margin:16px 0 0;font-weight:600}.uiQuiet:hover{background:#ead4aa;color:#463725}.uiVersion{font-size:12px;color:#695e4b;margin-top:12px}.profileOptions{display:flex;gap:6px;flex-wrap:wrap}.profileOptions button{min-height:44px!important;padding:8px 12px!important}.profileOptions button[aria-pressed=true]{color:#fff5df;background:#244d42;border-color:#244d42}.profileNote{color:#4c5e55;font-size:13px!important}
 #uiTabs{display:flex;gap:6px;overflow-x:auto;flex-wrap:wrap;margin:0 0 15px;padding:0 0 9px;border-bottom:1px solid #b89d7477}#uiTabs button{flex:1 0 auto;min-height:44px;background:#fff7e1;border:1px solid #ac95707c;border-radius:4px;color:#254c40;font:600 14px 'Segoe UI',Arial,sans-serif;padding:8px 13px}#uiTabs button[aria-pressed=true]{background:#244d42;color:#fff4d8;border-color:#244d42}
 #sheet[data-view=places] .routeGrid{display:block}#sheet[data-view=places] .stopList,#sheet[data-view=places] .plan,#sheet[data-view=places] #linesMap{display:none}#sheet[data-view=places] #map{max-height:48vh}#sheet[data-view=places] .sights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#sheet[data-view=places] .sights button{min-height:44px;padding:7px 12px;font-size:13px}#sheet .pick,#sheet .chip,#sheet .folio button,#sheet .guideNav button,#sheet .sights button,#sheet .choices button{min-height:44px}#sheet .selectors{max-height:none;overflow:visible}#sheet .dep button{min-height:44px}
-#sheet.conversation{padding:12px;justify-items:start;align-items:end}#sheet.conversation #dialog{width:min(420px,95vw);max-height:80dvh;padding:0 18px 18px}#sheet.conversation .dialogBar{margin:0 -18px 12px}#sheet.conversation .dialogBrand{font-size:15px}
+#sheet.conversation{padding:12px;justify-items:start;align-items:end}#sheet.conversation #dialog{width:min(420px,95vw);max-height:80dvh;padding:0 18px 18px}#sheet.conversation .dialogBar{margin:0 -18px 12px}
 @media(max-width:760px){#intro{background:linear-gradient(0deg,rgba(7,29,28,.98) 4%,rgba(7,29,28,.92) 24%,rgba(7,29,28,.43) 65%,transparent 92%),linear-gradient(100deg,#0c262558,transparent);justify-content:flex-end;padding:22px 22px max(88px,calc(env(safe-area-inset-bottom) + 70px));align-items:stretch}.landingContent{width:100%;max-width:450px;margin-bottom:0}#intro .landingTop{top:max(12px,env(safe-area-inset-top));right:12px}#intro .landingTop button{font-size:13px}#intro .kicker{font-size:11px}#intro h1{font-size:clamp(80px,24vw,132px);margin:15px 0 17px}#intro .introDesc{font-size:16px}#intro .actions{margin-top:20px;gap:8px;width:100%}#intro .actions button{min-height:53px;font-size:16px}#intro footer{left:22px;right:22px;bottom:max(12px,env(safe-area-inset-bottom));font-size:12px;justify-content:space-between}#intro footer .brand{font-size:11px}.top{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));gap:6px}.top .panel{padding:8px 10px;max-width:calc(100vw - 136px)}.locationLine #where{font-size:17px}.locationLine #route{font-size:11px}.locationLine #lineNo{padding:4px 5px;font-size:15px}.hudMeta{gap:6px;font-size:11px;margin-top:4px}.hudMeta #clock{font-size:11px}.hudMeta #compass{display:none}.tools{gap:4px}.tools .tool{padding:8px 9px;min-width:51px;min-height:44px;flex-direction:column;font-size:10px;gap:2px}.tools .tool svg{width:18px;height:18px}#prompt{left:50%;right:auto;transform:translateX(-50%);bottom:16px;max-width:80vw}#prompt kbd{display:inline-block}#training{max-width:190px;bottom:80px;padding:6px 10px}#training .lessonTop{font-size:10px}#lessonText{font-size:12px}#sheet{padding:0;align-items:end}#sheet #dialog,#sheet.atlas #dialog{width:100%;max-height:100dvh;height:auto;border-radius:10px 10px 0 0;padding:0 15px max(20px,env(safe-area-inset-bottom));border:0;max-width:none;min-height:min(480px,82dvh)}#sheet .dialogBar{margin:0 -15px 14px;padding:7px 10px;min-height:53px}#sheet #dialog h2{font-size:27px}#uiTabs button{font-size:12px;padding:7px 9px;min-height:44px}.experienceGrid{grid-template-columns:1fr}.navItem{min-height:65px;padding:10px 11px}.navItem strong{font-size:15px}#sheet[data-view=places] .sights{grid-template-columns:repeat(2,minmax(0,1fr))}#sheet.conversation #dialog{min-height:0;max-height:65dvh;width:100%;padding:0 15px 15px}#sheet.conversation{padding:0;align-items:end}#sheet.conversation .dialogBar{margin:0 -15px 10px}}
 @media(max-height:550px) and (min-width:560px){#intro{justify-content:center;align-items:flex-start;padding:16px 5vw 36px;background:linear-gradient(90deg,#0b2524ed 0%,#0b2524b0 42%,transparent 75%)}.landingContent{max-width:440px;width:62%;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;margin-bottom:0;align-items:end}.landingContent .kicker{display:flex;grid-column:1/-1;font-size:10px}.landingContent h1{font-size:clamp(57px,19vh,94px)!important;grid-row:2;margin:12px 0 10px!important}.landingContent .introDesc{grid-column:1;grid-row:3;font-size:13px!important}.landingContent #load,.landingContent .actions{grid-column:2;grid-row:2/4;margin:0!important;align-self:end}.landingContent .actions button{min-height:44px!important;font-size:13px!important;padding:7px 10px!important}.landingContent .actions{min-width:180px}#intro footer{bottom:2px;left:5vw}#intro .landingTop{top:8px;right:8px}#intro footer button{min-height:34px}#training{max-width:220px;bottom:12px}body[data-input=touch] #training{bottom:117px;max-width:215px}#sheet{padding:0;align-items:center}#sheet #dialog,#sheet.atlas #dialog{max-height:100dvh;height:auto;min-height:0;max-width:100vw}#sheet[data-view=places] #map{max-height:45vh}}
 @media(max-width:350px){#intro{padding-inline:15px}#intro footer{left:15px;right:15px}.tools .tool{padding:6px;min-width:43px}.top .panel{max-width:calc(100vw - 113px)}.locationLine #where{font-size:15px}.hudMeta #clock{font-size:10px}#uiTabs{gap:4px}#uiTabs button{padding:6px;font-size:11px}.profileOptions button{flex:1 0 100%}}
-/* Player Interface 02 */
+/* Player Interface 03 */
 #intro footer{justify-content:flex-start;gap:10px;flex-wrap:nowrap}
 #intro footer .brand,#intro footer #about{font:500 13px/1.25 "Segoe UI",Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;min-height:44px;letter-spacing:0;color:#fff0ce}
 #intro footer .brand:hover,#intro footer #about:hover{text-decoration:underline;text-underline-offset:4px}
@@ -222,7 +224,10 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
 #tutorialAgain{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 0;font-size:14px}
 #tutorialAgain svg{width:18px;height:18px}
 .notesTitle{font:700 22px Georgia;color:#21483e}
-#sheet[data-view=time] .selectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#sheet[data-view=time] .selectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#sheet[data-view=time] .selectors .chip{min-width:0;white-space:normal;padding:7px 2px;text-wrap:balance}
+.typicalOption{display:flex;gap:12px;align-items:center;color:#4b5c4c;font:13px/1.35 "Segoe UI",Arial,sans-serif}
+.typicalOption button{flex:0 0 auto}
 .timeLabel,.tripFields label{display:block;font:600 13px/1.4 "Segoe UI",Arial,sans-serif;color:#425449}
 .timeEntry,.timePresets,.placeSearch,.tripFields{display:flex;gap:8px;align-items:center}
 .timeEntry{margin-top:6px}
@@ -247,8 +252,18 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
 .mapFrame{position:relative;isolation:isolate;border-radius:6px;overflow:hidden;border:1px solid #af986e;background:#f5e6c8}
 #cityMap{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;height:clamp(225px,43dvh,430px);outline-offset:-4px}
 #cityMap:active{cursor:grabbing}
-#mapArt,#mapPins{width:100%;height:100%;position:absolute;inset:0}
-#mapPins,#mapArt{pointer-events:none}
+#mapArt,#mapPins,#transitArt{width:100%;height:100%;position:absolute;inset:0}
+#mapPins,#mapArt,#transitArt{pointer-events:none}
+#mapChoices{position:absolute;z-index:4;width:min(244px,calc(100% - 12px));max-height:calc(100% - 12px);overflow:auto;overscroll-behavior:contain;background:#fff8e8;border:1px solid #968261;box-shadow:0 5px 19px #0b292850;border-radius:6px;color:#193d36;font:15px/1.2 "Segoe UI",Arial,sans-serif}
+#mapChoices>div{position:sticky;top:0;background:#f6ebce;display:flex;align-items:center;justify-content:space-between;padding-left:12px}
+#mapChoices button{display:block;text-align:left;min-height:44px;width:100%;font:inherit;padding:7px 12px;border-top:1px solid #97886450;outline-offset:-3px}
+#mapChoices #dismissChoices{width:44px;font-size:22px;text-align:center;border:none}
+#mapChoices [aria-current]{font-weight:bold;color:#a6281f}
+#mapChoices button:hover,#mapChoices button:focus-visible{color:#143c34;background:#e0ead7}
+.transitKey{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;margin-top:10px;color:#4b544b;font:13px/1.3 "Segoe UI",Arial,sans-serif}
+.transitKey span{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.transitKey span:before{content:'';width:19px;height:4px;border-radius:2px;background:#c52c21}
+.transitKey span+span:before{background:#245775;opacity:.75;height:3px}
 .mapTools{display:grid;position:absolute;right:10px;top:10px;border-radius:5px;box-shadow:0 2px 6px #14332640;background:#fff9e9}
 .mapTools button{display:grid;place-items:center;font:26px Georgia;width:44px;height:44px;color:#194238;border-bottom:1px solid #baa68480;line-height:1}
 .mapTools button:last-child{border:none}
@@ -266,7 +281,12 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
 .placePin[aria-pressed=true] span,.placePin:hover span{background:#224d40;color:#fff6e2}
 .mapPin[aria-pressed=true],.mapPin:focus-visible,.mapPin:hover{z-index:2}
 .stopPin{width:28px;height:28px;background:#fff7e3;border:2px solid #953d28;color:#7e321e;border-radius:50%;font:bold 14px Georgia;box-shadow:0 2px 3px #24363340}
-.stopPin:before{content:'';position:absolute;inset:-7px}
+.stopPin:before{content:'';position:absolute;inset:-3px}
+.stopPin.compact{width:14px;height:14px;border:2px solid #fff9e9;background:#bc2b23;font-size:0}
+.stopPin.compact:focus-visible,.stopPin.compact:hover{width:28px;height:28px;font-size:14px}
+.clusterPin{width:36px;height:36px;display:grid;place-items:center;color:#fff8e5;background:#164f42;border:2px solid #fff5d8;border-radius:50%;font:700 15px/1 "Segoe UI",Arial,sans-serif;box-shadow:0 0 0 4px #19564735,0 2px 6px #17342740}
+.clusterPin:before{content:'';position:absolute;inset:-4px}
+.clusterPin:hover,.clusterPin:focus-visible,.clusterPin[aria-pressed=true]{background:#923621;color:#fff8e5;box-shadow:0 0 0 4px #92362133}
 .stopPin[aria-pressed=true],.stopPin:hover{background:#ffc15b;color:#532518;border-color:#762b1a}
 .mapHint{font-size:14px;color:#48594b;margin:12px 0}
 .placeSummary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 0}
@@ -287,16 +307,24 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
  .tripFields select{padding:8px 4px;font-size:14px}
  #cityMap{height:clamp(232px,38dvh,340px)}
  #sheet #dialog .dialogBar{gap:6px}
- #sheet .dialogBar .dialogBrand{font-size:15px}
+ #sheet #dialog #panelTitle{font-size:19px}
  #sheet .timeEntry .primary{padding:10px;font-size:12px}
  #intro footer{gap:7px}
  #intro footer .brand,#intro footer #about{font-size:clamp(11px,3.22vw,13px)}
 }
-@media(max-width:365px){.dialogBar .dialogBrand{display:none}#close{margin-left:auto}}
+@media(max-width:365px){#close{margin-left:auto}}
 @media(max-height:530px){#cityMap{height:210px}.mapTools{top:5px;right:5px}}
 @media(prefers-reduced-motion:reduce){.switchTrack:before{transition:none!important}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
+@media(max-width:460px){
+ #sheet #dialog .dialogBar{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+ #sheet #dialog #panelTitle{grid-column:1/-1;grid-row:2;text-align:left;padding:3px 5px 5px;font-size:20px}
+ #sheet #dialog #back[hidden]+#panelTitle{grid-column:1;grid-row:1}
+ #dialog #back{justify-self:start}
+ #dialog #close{grid-column:2;grid-row:1;justify-self:end}
+ #dialog{scroll-padding-top:100px}
+}
 </style></head>
 <body data-input="desktop"><canvas id="view" tabindex="0" aria-label="First-person 3D Dallas. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div class="wash"></div>
 <section id="intro" aria-label="Dallas 1947 title screen">
@@ -314,7 +342,7 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
  <div id="training" hidden><div class="lessonTop"><span>How to play · <span id="lessonStep"></span></span><button id="lessonDismiss" aria-label="Dismiss tutorial">×</button></div><div id="lessonText"></div></div>
  <div class="mobile" aria-label="Touch movement controls"><button data-key="w" aria-label="Move forward">↑</button><button data-key="a" aria-label="Move left">←</button><button data-key="s" aria-label="Move backward">↓</button><button data-key="d" aria-label="Move right">→</button><button data-key="shift" aria-label="Run">Run</button></div>
 </section>
-<section id="sheet" hidden><article id="dialog" role="dialog" aria-modal="true" aria-label="Visitor information"><div id="dialogBody"><div class="dialogBar"><button id="back" aria-label="Back" hidden>← Back</button><span class="dialogBrand">Dallas 1947</span><button id="close">Resume game</button></div><nav id="uiTabs" aria-label="Map and transit sections" hidden><button id="navPlaces">Places</button><button id="navTransit">Transit</button><button id="navTerminals">Terminals</button></nav><div id="contents"></div></div></article></section>
+<section id="sheet" hidden><article id="dialog" role="dialog" aria-modal="true" aria-label="Visitor information"><div id="dialogBody"><div class="dialogBar"><button id="back" hidden>Game menu</button><h2 id="panelTitle">Game menu</h2><button id="close">Resume game</button></div><nav id="uiTabs" aria-label="Map and transit sections" hidden><button id="navPlaces">Places</button><button id="navTransit">Transit</button><button id="navTerminals">Terminals</button></nav><div id="contents"></div></div></article></section>
 <script>
 window.onerror=function(msg){let load=document.getElementById('load');load.hidden=false;load.textContent=String(msg).slice(0,155)}
 </script>

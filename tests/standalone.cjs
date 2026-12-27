@@ -44,7 +44,9 @@ class ResizeObserver{
  observe(node){assert(node);node.measure=this.fn}
  disconnect(){}
 }
-const env={atob,console,document,ResizeObserver,Date:class extends Date{constructor(...args){super(...(args.length?args:['2026-12-26T19:43:00Z']))}},window:{devicePixelRatio:1,AudioContext},performance:{now:()=>t},navigator:{onLine:false},location:{hash:''},addEventListener:(k,v)=>register(handlers,k,v),innerWidth:1280,innerHeight:720,requestAnimationFrame:f=>frame=f}
+const storage=new Map()
+const localStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)}
+const env={localStorage,atob,console,document,ResizeObserver,Date:class extends Date{constructor(...args){super(...(args.length?args:['2026-12-26T19:43:00Z']))}},window:{devicePixelRatio:1,AudioContext},performance:{now:()=>t},navigator:{onLine:false},location:{hash:''},addEventListener:(k,v)=>register(handlers,k,v),innerWidth:1280,innerHeight:720,requestAnimationFrame:f=>frame=f}
 let t=performance.now()
 vm.createContext(env)
 // The browser executes the standalone script as a strict ES module.
@@ -64,11 +66,42 @@ function visit(i,special=false){
 assert.match(html,/href="https:\/\/dallasurbanists\.org\/"[^>]*>A Dallas Urbanists project<\/a><span aria-hidden="true">·<\/span><button id="about">About the project/)
 assert.doesNotMatch(html,/id="navRoute"|id="captureLook"|id="menuGuide"|next boarding window/)
 assert.match(html,/id="close">Resume game/)
-ids.about.onclick();assert.match(ids.contents.innerHTML,/About the project[\s\S]+Dallas in motion[\s\S]+Richard H. Young/);ids.close.onclick()
+function header(name){
+ assert.equal(ids.panelTitle.textContent,name)
+ assert.equal(ids.dialog['aria-label'],name)
+ assert.equal(ids.back.hidden,name==='Game menu')
+ assert.doesNotMatch(ids.contents.innerHTML,/<h2[ >]/)
+}
+assert.match(html,/id="back" hidden>Game menu</)
+assert.doesNotMatch(html,/← Back|class="dialogBrand"/)
+ids.about.onclick();header('About the project');assert.match(ids.contents.innerHTML,/Dallas in motion[\s\S]+Richard H. Young/);ids.close.onclick()
 assert.equal(ids.actions.hidden,false)
+const timeKey=state('gameTimeKey')
+assert(!storage.has(timeKey))
+assert.equal(state('startingGameTime()'),13*3600+43*60)
+for(const bad of ['','NaN','-1','1440','24.2']){
+ storage.set(timeKey,bad);assert.equal(state('startingGameTime()'),13*3600+43*60)
+}
+storage.set(timeKey,'0');assert.equal(state('startingGameTime()'),0)
+storage.delete(timeKey)
+ids.enter.onclick();assert.equal(state('sec'),13*3600+43*60)
+ids.mapBtn.onclick();header('City map')
+ids.back.onclick();header('Game menu')
+ids.menuTime.onclick();header('Day & time')
+assert.match(ids.contents.innerHTML,/value="13:43"/)
+ids.picker.valueAsNumber=16*3600000;ids.go.onclick()
+listeners.pagehide({});assert.equal(storage.get(timeKey),'960')
+ids.menuBtn.onclick();ids.menuHome.onclick();header('Return to title?');ids.confirmHome.onclick()
+assert.equal(state('mode'),'intro');assert.equal(storage.get(timeKey),'960')
+ids.enter.onclick();assert.equal(state('sec'),16*3600)
+press('h');header('How to play');ids.back.onclick();header('Game menu')
+ids.menuSettings.onclick();header('Settings & controls');ids.controlsHelp.onclick();header('How to play')
+ids.back.onclick();header('Game menu')
+ids.menuHome.onclick();ids.confirmHome.onclick()
+assert.equal(state('mode'),'intro')
 frame(t)
 ids.chooseExperience.onclick()
-assert.match(ids.contents.innerHTML,/Choose an experience/)
+header('Choose an experience')
 ids.quick.onclick()
 frame(t+=25)
 if(process.argv.includes('--soak')){
@@ -174,14 +207,40 @@ changeLock(null);assert.match(ids.view['aria-label'],/Click the scene/)
 ids.view.requestPointerLock=undefined;press('l');assert.match(ids.view['aria-label'],/Mouse look active/)
 ids.view.onpointermove({pointerType:'mouse',movementX:16,movementY:0})
 press('l');assert.match(ids.view['aria-label'],/Click the scene/)
-ids.menuBtn.onclick();assert.match(ids.contents.innerHTML,/Game menu/);assert.match(ids.contents.innerHTML,/class="navItem" id="menuHome"/)
-ids.menuHome.onclick();ids.cancelHome.onclick();assert.match(ids.contents.innerHTML,/Game menu/)
+ids.menuBtn.onclick();header('Game menu');assert.match(ids.contents.innerHTML,/class="navItem" id="menuHome"/)
+ids.menuHome.onclick();ids.cancelHome.onclick();header('Game menu')
 ids.menuSettings.onclick();assert.match(ids.contents.innerHTML,/Input method/);assert.match(ids.contents.innerHTML,/role="switch"/)
 ids.speaker.onclick();assert.equal(ids.speaker['aria-checked'],'false');assert.equal(state('panel'),'settings')
 ids.speaker.onclick();assert.equal(ids.speaker['aria-checked'],'true')
-ids.back.onclick();assert.match(ids.contents.innerHTML,/Game menu/)
+ids.back.onclick();header('Game menu')
 ids.menuMap.onclick();assert.match(ids.contents.innerHTML,/Find a place/)
 const original=ids.mapArt.viewBox
+// Every visible destination is represented once, either by a pin or a group.
+const coords=state('guideDestinations().map(mapPoint)')
+const overview=state('placeGroups(placeTree(guideDestinations().map(mapPoint)),.5)')
+const counts=overview.flatMap(n=>n.indices)
+assert.equal(counts.length,86);assert.equal(new Set(counts).size,86)
+const cluster=overview.find(g=>g.indices.length>3)
+const button=ids['cluster'+cluster.indices[0]]
+assert.equal(button.hidden,false);assert.equal(Number(button.textContent),cluster.indices.length)
+const gameLoop=frame
+button.onclick({detail:1})
+assert.notEqual(gameLoop,frame)
+frame(t+180);const halfway=ids.mapArt.viewBox
+frame(t+360);const [left,top,spanX,spanY]=ids.mapArt.viewBox.split(' ').map(Number)
+assert.notEqual(halfway,original);assert.notEqual(halfway,ids.mapArt.viewBox)
+assert(spanX<Number(original.split(' ')[2]))
+cluster.indices.forEach(i=>{
+ const p=coords[i]
+ assert(p.x>left&&p.x<left+spanX&&p.y>top&&p.y<top+spanY,'cluster should fit all members')
+})
+assert.equal(button.hidden,true)
+frame=gameLoop
+ids.zoomFit.onclick()
+env.window.matchMedia=q=>({matches:q.includes('reduced-motion')})
+button.onclick({detail:0});assert.equal(gameLoop,frame);assert.notEqual(ids.mapArt.viewBox,original)
+delete env.window.matchMedia
+ids.zoomFit.onclick()
 ids.zoomMore.onclick();assert.notEqual(ids.mapArt.viewBox,original)
 ids.cityMap.onkeydown({key:'ArrowRight',preventDefault:noop});const panned=ids.mapArt.viewBox
 ids.zoomFit.onclick();assert.notEqual(ids.mapArt.viewBox,panned);assert.equal(ids.mapArt.viewBox,original)
@@ -193,16 +252,66 @@ ids.cityMap.onpointercancel(pointer(2,280,100));ids.cityMap.onpointerup(pointer(
 ids.cityMap.onwheel({clientX:140,clientY:95,deltaY:-100,preventDefault:noop})
 assert(ids.mapArt.viewBox.split(' ').map(Number).every(Number.isFinite))
 ids.navTransit.onclick();assert.match(ids.contents.innerHTML,/Seventh/);assert.match(ids.contents.innerHTML,/Sunset/)
+// Compare the hit regions, service membership and strokes at two sizes.
+const routes=state('mapServices()'),corridors=state('transitCorridors(mapServices())')
+assert.equal(corridors.length,18)
+const layoutAt=(width,height)=>{
+ const scale=Math.min(width/1770,height/760)
+ return state('transitLayout(transitCorridors(mapServices()),q=>({x:(q.x-635)*'+scale+'+'+width/2+',y:(q.y-32)*'+scale+'+'+height/2+'}),'+scale+')')
+}
+function testMapTap(width,height){
+ ids.cityMap.clientWidth=width;ids.cityMap.clientHeight=height;ids.cityMap.measure()
+ ids.zoomFit.onclick()
+ const map=layoutAt(width,height),box=ids.mapArt.viewBox
+ const onStreet=map.map(l=>l.strokes.find(s=>s.ids.length===9&&s.h)).filter(Boolean)
+ assert.equal(onStreet.length,9)
+ assert.equal(new Set(onStreet.map(s=>s.a.y)).size,9)
+ assert.equal(new Set(onStreet.map(s=>String(s.ids))).size,1)
+ const tap=seg=>{
+  const e=pointer(5,(seg.a.x+seg.b.x)/2,(seg.a.y+seg.b.y)/2)
+  ids.cityMap.onpointerdown(e);ids.cityMap.onpointerup(e);ids.cityMap.onclick(e)
+ }
+ ids.mapChoices.offsetWidth=244;ids.mapChoices.offsetHeight=190
+ tap(onStreet[2])
+ assert.equal(ids.mapChoices.hidden,false)
+ assert.equal(ids.mapChoices.innerHTML.match(/id="mapChoice/g).length,9)
+ assert.match(ids.mapChoices.innerHTML,/Sunset/)
+ assert.doesNotMatch(ids.mapChoices.innerHTML,/Belmont/)
+ press('Escape');assert.equal(ids.mapChoices.hidden,true);assert.equal(state('panel'),'lines')
+ tap(onStreet[2]);ids.mapChoice0.onclick()
+ assert.equal(state('chosenLine'),onStreet[2].ids[0])
+ assert.equal(ids.mapArt.viewBox,box)
+ const single=map.find(r=>r.id===6).strokes.find(s=>s.ids.length===1&&Math.abs(s.a.y-s.b.y)>50)
+ tap(single)
+ assert.equal(state('chosenLine'),6)
+ assert.equal(ids.mapChoices.hidden,true)
+ assert.equal(ids.mapArt.viewBox,box)
+ for(const line of map){
+  assert(!/NaN|Infinity/.test(line.coords))
+  assert(line.strokes.every((s,i)=>!i||s.a===line.strokes[i-1].b))
+ }
+}
+testMapTap(900,380);testMapTap(340,252)
+let totalStops=0
 for(let i=-1;i<17;i++){
  selectLine(i)
+ const svg=ids.transitArt.innerHTML
+ assert.equal(svg.match(/stroke="#245775"/g).length,17)
+ assert.equal(svg.match(/opacity="0.75"/g).length,17)
+ assert.equal(svg.match(/stroke="#c52c21"/g).length,1)
+ assert(!/NaN|Infinity/.test(svg))
  const count=state(i<0?'stops.length':'localRoutes['+i+'].stops.length')
+ assert.equal(ids.mapPins.innerHTML.match(/class="mapPin stopPin"/g).length,count)
+ totalStops+=count
  for(let k=0;k<count;k++){
   ids.chooseStop.value=String(k);ids.chooseStop.onchange()
   assert.match(ids.tripCard.innerHTML,/Explore on foot|Visit stop/)
  }
 }
+assert.equal(totalStops,200)
+console.log('Verified direct and shared line selection at desktop and phone map sizes, 200 stops and animated cluster bounds')
 selectLine(2);ids.marker0.onclick();ids.goCar.onclick();frame(t+=12);assert.equal(ids.sheet.hidden,true)
-press('n');ids.navTerminals.onclick();assert.match(ids.contents.innerHTML,/Terminal board/)
+press('n');ids.navTerminals.onclick();header('City map');assert.match(ids.contents.innerHTML,/Union Terminal/)
 ids.navPlaces.onclick();assert.equal(state('panel'),'places')
 for(let i=0;i<86;i++){ids['marker'+i].onclick();assert.match(ids.placeCard.innerHTML,/id="visitPlace"/)}
 ids.close.onclick();assert.equal(ids.sheet.hidden,true)
