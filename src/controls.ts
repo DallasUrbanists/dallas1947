@@ -2,7 +2,7 @@
 let wantsLook=true, fallbackLook=false, capturing=false, inFlight=0, suspended=false
 function paintLook(){
  if(uiProfile==='touch'){
-  $('view').setAttribute('aria-label','First-person Dallas. Use the left stick to move and drag the scene to look. Open Menu for settings.')
+  $('view').setAttribute('aria-label','First-person Dallas. Use the '+moveSide()+' stick to move and drag the scene to look. Open Menu for settings.')
   return
  }
  const on=capturing||fallbackLook

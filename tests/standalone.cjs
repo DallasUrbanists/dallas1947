@@ -521,6 +521,20 @@ async function testTouchControls(){
  ids.menuBtn.onclick();ids.menuSettings.onclick();ids['profile-touch'].onclick()
  assert.equal(ids.motionSwitch['aria-checked'],'false')
  assert.equal(state('uiProfile'),'touch')
+ function checkSides(side){
+  const other=side==='left'?'right':'left'
+  assert.equal(pad['data-side'],side);assert.equal(aim['data-side'],other)
+  assert.equal(ids['move-'+side]['aria-pressed'],'true')
+  assert.equal(ids['move-'+other]['aria-pressed'],'false')
+  assert(ids.view['aria-label'].includes(side+' stick to move'))
+ }
+ checkSides('right')
+ ids['move-left'].onclick();checkSides('left')
+ state("uiPrefs=uiReadPrefs();uiSetProfile(uiPrefs.profile)");checkSides('left')
+ ids['profile-desktop'].onclick();assert.doesNotMatch(ids.contents.innerHTML,/id="move-left"/)
+ ids['profile-touch'].onclick();checkSides('left')
+ ids['move-right'].onclick();checkSides('right')
+ assert.equal(state('uiReadPrefs().moveSide'),'right')
  ids.close.onclick()
  state("start(36000);player.yaw=0;player.pitch=0")
  assert.equal(document.pointerLockElement,null)
@@ -574,6 +588,8 @@ async function testTouchControls(){
  await toggle()
  const pose=(a,b,g)=>{t+=16;readPose({alpha:a,beta:b,gamma:g})}
  pose(359,0,0);assert.equal(aim.hidden,true)
+ ids['move-left'].onclick();checkSides('left')
+ assert.equal(aim.hidden,true);assert.equal(state('motionState'),'active')
  const frozen=state('player.yaw')
  pose(1,0,-10);state('applyMotion(.04)');assert.equal(state('player.yaw'),frozen)
  ids.close.onclick()
@@ -581,6 +597,8 @@ async function testTouchControls(){
  assert(state('player.yaw')>frozen&&state('player.yaw')<frozen+.2)
  assert(state('player.pitch')>before[3])
  ids.menuBtn.onclick();ids.menuSettings.onclick();await toggle();off()
+ checkSides('left');assert.equal(aim.hidden,false)
+ ids['move-right'].onclick();checkSides('right')
  assert.equal(readPose,null)
  // Late permission results cannot reactivate motion after cancellation.
  let grant

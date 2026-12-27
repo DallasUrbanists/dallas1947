@@ -68,7 +68,7 @@ function paintMotion(){
  if(button){
   button.setAttribute('aria-checked',String(motionState!=='off'))
   $('motionStatus').textContent=motionMessage||(active?'Turn your phone to look. Drag the scene to adjust your view.':
-   motionState==='off'?'Optional for this session. The right stick stays available without motion access.':'Waiting for motion access…')
+   motionState==='off'?'Optional for this session. The Look stick stays available without motion access.':'Waiting for motion access…')
  }
  uiPaintLesson()
 }
@@ -87,7 +87,7 @@ function checkSignal(){
  sensorTimer=window.setTimeout(()=>{
   if(document.hidden)return
   if(lastSample!==null&&performance.now()-lastSample<1800){checkSignal();return}
-  disableMotion('No motion readings. Use the right stick to look.')
+  disableMotion('No motion readings. Use the Look stick.')
  },2000)
 }
 function sensorDelta(x:number,y:number){
@@ -105,7 +105,7 @@ function sensorFrame(now:number){
 function applyMotion(dt:number){
  if(motionState!=='active')return
  if(panel||document.hidden||viewing||crossing||mode==='intro'){pendingYaw=pendingPitch=0;return}
- if(lastSample!==null&&performance.now()-lastSample>1800){disableMotion('Motion signal lost. Use the right stick to look.');return}
+ if(lastSample!==null&&performance.now()-lastSample>1800){disableMotion('Motion signal lost. Use the Look stick.');return}
  const blend=1-Math.exp(-dt*28)
  const yaw=pendingYaw*blend,pitch=pendingPitch*blend
  pendingYaw-=yaw;pendingPitch-=pitch
@@ -123,9 +123,9 @@ async function toggleMotion(){
  const token=++motionToken
  motionMessage='';motionState='asking';paintMotion()
  const fail=(denied=false)=>{
-  if(token===motionToken)disableMotion(denied?'Motion access denied. Use the right stick to look.':'Motion unavailable. Use the right stick to look.')
+  if(token===motionToken)disableMotion(denied?'Motion access denied. Use the Look stick.':'Motion unavailable. Use the Look stick.')
  }
- if(device.isSecureContext===false){disableMotion('Motion needs a secure connection. Use the right stick to look.');return}
+ if(device.isSecureContext===false){disableMotion('Motion needs a secure connection. Use the Look stick.');return}
  try{
   if(Orientation?.requestPermission){
    const result=await Orientation.requestPermission()

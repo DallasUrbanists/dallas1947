@@ -15,9 +15,17 @@ function uiDetect():UIProfile|'uncertain'{
  if(mouse||!window.matchMedia)return 'desktop'
  return 'uncertain'
 }
+const moveSide=()=>uiPrefs.moveSide==='left'?'left':'right'
+const lookSide=()=>moveSide()==='left'?'right':'left'
+function layoutSticks(){
+ $('walkPad').setAttribute('data-side',moveSide())
+ $('aimPad').setAttribute('data-side',lookSide())
+ for(const side of ['left','right'])$('move-'+side)?.setAttribute('aria-pressed',String(moveSide()===side))
+}
 function uiSetProfile(p:UIProfile,remember=false){
  resetTouch()
  uiProfile=p
+ layoutSticks()
  if(p!=='touch')disableMotion()
  if(remember){uiPrefs.profile=p;uiSave()}
  if(document.body)document.body.dataset.input=p
@@ -84,14 +92,25 @@ function uiPage(which){
    go('placeRecord',null);go('stpaul',()=>visitSite(0));go('ervay',ervayStart);go('akard',akardStart);go('visit',shopStart);go('shopWindows',()=>visitNeiman(true));uiBind('quick',()=>uiLaunch(rideSeventh));go('tour',()=>show('lines'));go('terminalStart',meetTrain);go('terminalBoard',()=>show('departures'));uiBind('dates',()=>show('time'))
  }else if(which==='settings'){
    out.innerHTML='<h3 class="groupHead">Input method</h3><p class="uiSub">Choose how you move and look. You can change this at any time.</p><div class="profileOptions">'+
-   [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p><h3 class="groupHead">Game controls</h3><div class="navList">'+
+   [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p>'+
+   (uiProfile==='touch'?'<div class="stickSetting"><strong id="stickLabel">Move joystick</strong><div role="group" aria-labelledby="stickLabel" class="profileOptions"><button class="chip" id="move-left">Left</button><button class="chip" id="move-right">Right</button></div></div>':'')+
+   '<h3 class="groupHead">Game controls</h3><div class="navList">'+
    (uiProfile==='touch'?'<button class="navItem soundSwitch" id="motionSwitch" role="switch" aria-label="Gyroscope look" aria-describedby="motionStatus"><span class="navSymbol">'+uiIcon('controls')+'</span><span><strong>Gyroscope look</strong><small id="motionStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>':'')+
    '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
    uiItem('controlsHelp','How to play','Movement, interaction and shortcuts','help')+
    '<button id="tutorialAgain" class="uiQuiet">'+uiIcon('play')+' Show tutorial again</button></div>'
    for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{if(p==='auto'){delete uiPrefs.profile;uiSave();const detected=uiDetect();if(detected!=='uncertain')uiSetProfile(detected)}else uiSetProfile(p as UIProfile,true);uiPage('settings');$('profile-'+p).focus()})
-   $('profileNote').textContent=uiProfile==='touch'?'Left stick to move. Push to the edge to run. Drag the scene to adjust your view.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
-   if(uiProfile==='touch'){uiBind('motionSwitch',toggleMotion);paintMotion()}
+   $('profileNote').textContent=uiProfile==='touch'?'Push the Move stick to the edge to run. Look stays on the opposite side.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
+   if(uiProfile==='touch'){
+    layoutSticks()
+    for(const side of ['left','right'])uiBind('move-'+side,()=>{
+     if(side===moveSide())return
+     resetTouch()
+     uiPrefs.moveSide=side;uiSave()
+     layoutSticks();paintLook();uiPaintLesson()
+    })
+    uiBind('motionSwitch',toggleMotion);paintMotion()
+   }
    uiBind('speaker',toggleAudio)
    uiBind('controlsHelp',()=>show('help'))
    uiBind('tutorialAgain',()=>{uiPrefs.tutorial=false;uiLesson=0;uiSave();resume();uiPaintLesson()})
@@ -169,7 +188,7 @@ function uiPaintLesson(){
  const el=$('training');if(!el)return
  el.hidden=!!uiPrefs.tutorial||mode==='intro'||uiLesson>=4
  if(el.hidden)return
- const messages=uiProfile==='touch'?['Move with the left stick. Push to the edge to run.',motionState==='active'?'Turn your phone to look around.':'Use the right stick to look. Try Gyroscope look in Settings.','Tap an action when you approach a person, shop or vehicle.','Open Map to discover places and transit.']:['Use W A S D to walk. Hold Shift to run.','Move the mouse or use arrow keys to look.','Press E when an interaction appears.','Press M or open Map to discover the city.']
+ const messages=uiProfile==='touch'?['Move with the '+moveSide()+' stick. Push to the edge to run.',motionState==='active'?'Turn your phone to look around.':'Use the '+lookSide()+' stick to look. Try Gyroscope look in Settings.','Tap an action when you approach a person, shop or vehicle.','Open Map to discover places and transit.']:['Use W A S D to walk. Hold Shift to run.','Move the mouse or use arrow keys to look.','Press E when an interaction appears.','Press M or open Map to discover the city.']
  $('lessonText').textContent=messages[uiLesson];$('lessonStep').textContent=(uiLesson+1)+' / 4'
 }
 function uiLearn(event:string){if(uiPrefs.tutorial)return;const expected=['move','look','interact','map'][uiLesson];if(event===expected){uiLesson++;if(uiLesson===4){uiPrefs.tutorial=true;uiSave()}uiPaintLesson()}}

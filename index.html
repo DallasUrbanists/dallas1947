@@ -386,8 +386,10 @@ body[data-input=touch] #hud:not([data-context=view]) .sticks{display:block}
  display:grid;place-items:center;pointer-events:auto;touch-action:none;user-select:none;
  -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent
 }
-#walkPad{left:calc(var(--side) + env(safe-area-inset-left))}
-#aimPad{right:calc(var(--side) + env(safe-area-inset-right))}
+.stickSetting{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:14px 0;color:#193d36;font:15px system-ui}
+.stickSetting .chip{min-width:66px}
+.stick[data-side=left]{left:calc(var(--side) + env(safe-area-inset-left))}
+.stick[data-side=right]{right:calc(var(--side) + env(safe-area-inset-right))}
 .stick i{grid-area:1/1;width:37%;aspect-ratio:1;border-radius:50%;border:2px solid #fff2d8;
  background:#f4ca7bdb;box-shadow:0 2px 8px #14292566;pointer-events:none}
 .stick span{position:absolute;bottom:7%;font:700 10px/1 system-ui;text-transform:uppercase;letter-spacing:.11em;color:#fff5d8;text-shadow:0 1px 4px #001b18}
@@ -9554,9 +9556,17 @@ function uiDetect()                      {
  if(mouse||!window.matchMedia)return 'desktop'
  return 'uncertain'
 }
+const moveSide=()=>uiPrefs.moveSide==='left'?'left':'right'
+const lookSide=()=>moveSide()==='left'?'right':'left'
+function layoutSticks(){
+ $('walkPad').setAttribute('data-side',moveSide())
+ $('aimPad').setAttribute('data-side',lookSide())
+ for(const side of ['left','right'])$('move-'+side)?.setAttribute('aria-pressed',String(moveSide()===side))
+}
 function uiSetProfile(p          ,remember=false){
  resetTouch()
  uiProfile=p
+ layoutSticks()
  if(p!=='touch')disableMotion()
  if(remember){uiPrefs.profile=p;uiSave()}
  if(document.body)document.body.dataset.input=p
@@ -9623,14 +9633,25 @@ function uiPage(which){
    go('placeRecord',null);go('stpaul',()=>visitSite(0));go('ervay',ervayStart);go('akard',akardStart);go('visit',shopStart);go('shopWindows',()=>visitNeiman(true));uiBind('quick',()=>uiLaunch(rideSeventh));go('tour',()=>show('lines'));go('terminalStart',meetTrain);go('terminalBoard',()=>show('departures'));uiBind('dates',()=>show('time'))
  }else if(which==='settings'){
    out.innerHTML='<h3 class="groupHead">Input method</h3><p class="uiSub">Choose how you move and look. You can change this at any time.</p><div class="profileOptions">'+
-   [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p><h3 class="groupHead">Game controls</h3><div class="navList">'+
+   [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p>'+
+   (uiProfile==='touch'?'<div class="stickSetting"><strong id="stickLabel">Move joystick</strong><div role="group" aria-labelledby="stickLabel" class="profileOptions"><button class="chip" id="move-left">Left</button><button class="chip" id="move-right">Right</button></div></div>':'')+
+   '<h3 class="groupHead">Game controls</h3><div class="navList">'+
    (uiProfile==='touch'?'<button class="navItem soundSwitch" id="motionSwitch" role="switch" aria-label="Gyroscope look" aria-describedby="motionStatus"><span class="navSymbol">'+uiIcon('controls')+'</span><span><strong>Gyroscope look</strong><small id="motionStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>':'')+
    '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
    uiItem('controlsHelp','How to play','Movement, interaction and shortcuts','help')+
    '<button id="tutorialAgain" class="uiQuiet">'+uiIcon('play')+' Show tutorial again</button></div>'
    for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{if(p==='auto'){delete uiPrefs.profile;uiSave();const detected=uiDetect();if(detected!=='uncertain')uiSetProfile(detected)}else uiSetProfile(p             ,true);uiPage('settings');$('profile-'+p).focus()})
-   $('profileNote').textContent=uiProfile==='touch'?'Left stick to move. Push to the edge to run. Drag the scene to adjust your view.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
-   if(uiProfile==='touch'){uiBind('motionSwitch',toggleMotion);paintMotion()}
+   $('profileNote').textContent=uiProfile==='touch'?'Push the Move stick to the edge to run. Look stays on the opposite side.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
+   if(uiProfile==='touch'){
+    layoutSticks()
+    for(const side of ['left','right'])uiBind('move-'+side,()=>{
+     if(side===moveSide())return
+     resetTouch()
+     uiPrefs.moveSide=side;uiSave()
+     layoutSticks();paintLook();uiPaintLesson()
+    })
+    uiBind('motionSwitch',toggleMotion);paintMotion()
+   }
    uiBind('speaker',toggleAudio)
    uiBind('controlsHelp',()=>show('help'))
    uiBind('tutorialAgain',()=>{uiPrefs.tutorial=false;uiLesson=0;uiSave();resume();uiPaintLesson()})
@@ -9708,7 +9729,7 @@ function uiPaintLesson(){
  const el=$('training');if(!el)return
  el.hidden=!!uiPrefs.tutorial||mode==='intro'||uiLesson>=4
  if(el.hidden)return
- const messages=uiProfile==='touch'?['Move with the left stick. Push to the edge to run.',motionState==='active'?'Turn your phone to look around.':'Use the right stick to look. Try Gyroscope look in Settings.','Tap an action when you approach a person, shop or vehicle.','Open Map to discover places and transit.']:['Use W A S D to walk. Hold Shift to run.','Move the mouse or use arrow keys to look.','Press E when an interaction appears.','Press M or open Map to discover the city.']
+ const messages=uiProfile==='touch'?['Move with the '+moveSide()+' stick. Push to the edge to run.',motionState==='active'?'Turn your phone to look around.':'Use the '+lookSide()+' stick to look. Try Gyroscope look in Settings.','Tap an action when you approach a person, shop or vehicle.','Open Map to discover places and transit.']:['Use W A S D to walk. Hold Shift to run.','Move the mouse or use arrow keys to look.','Press E when an interaction appears.','Press M or open Map to discover the city.']
  $('lessonText').textContent=messages[uiLesson];$('lessonStep').textContent=(uiLesson+1)+' / 4'
 }
 function uiLearn(event       ){if(uiPrefs.tutorial)return;const expected=['move','look','interact','map'][uiLesson];if(event===expected){uiLesson++;if(uiLesson===4){uiPrefs.tutorial=true;uiSave()}uiPaintLesson()}}
@@ -10051,10 +10072,10 @@ function show(which){
  }else if(which==='places'){
   uiLearn('map');fieldGuide()
  }else if(which==='help'){
-   out.innerHTML=uiSub(uiProfile==='touch'?'Move with your left thumb. Push to the edge to run. Use the right stick or drag the scene to look. Turn on Gyroscope look in Settings to aim by moving your phone. Tap the action prompt to interact.':'Walk with W A S D. Move the mouse or arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. Line 16 Seventh follows a reconstructed downtown segment. Stops and timing are modeled.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
+   out.innerHTML=uiSub(uiProfile==='touch'?'Move with your '+moveSide()+' thumb. Push to the edge to run. Use the '+lookSide()+' stick or drag the scene to look. Turn on Gyroscope look in Settings to aim by moving your phone. Tap the action prompt to interact.':'Walk with W A S D. Move the mouse or arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. Line 16 Seventh follows a reconstructed downtown segment. Stops and timing are modeled.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
    $('info').onclick=()=>show('about')
  }else{
- out.innerHTML='<p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>Line 16 · Seventh.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on the Ervay–Seventh line on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> The game models 14 stops from Main at St. Paul to Record at Young. The return trip, timings and assignment of car 620 are illustrative.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 07 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
+ out.innerHTML='<p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>Line 16 · Seventh.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on the Ervay–Seventh line on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> The game models 14 stops from Main at St. Paul to Record at Young. The return trip, timings and assignment of car 620 are illustrative.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 08 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
  }
  uiAfterPanel(which)
  if(search){$('findPlace').focus();$('browsePlaces').onclick()}
@@ -10272,7 +10293,7 @@ function paintMotion(){
  if(button){
   button.setAttribute('aria-checked',String(motionState!=='off'))
   $('motionStatus').textContent=motionMessage||(active?'Turn your phone to look. Drag the scene to adjust your view.':
-   motionState==='off'?'Optional for this session. The right stick stays available without motion access.':'Waiting for motion access…')
+   motionState==='off'?'Optional for this session. The Look stick stays available without motion access.':'Waiting for motion access…')
  }
  uiPaintLesson()
 }
@@ -10291,7 +10312,7 @@ function checkSignal(){
  sensorTimer=window.setTimeout(()=>{
   if(document.hidden)return
   if(lastSample!==null&&performance.now()-lastSample<1800){checkSignal();return}
-  disableMotion('No motion readings. Use the right stick to look.')
+  disableMotion('No motion readings. Use the Look stick.')
  },2000)
 }
 function sensorDelta(x       ,y       ){
@@ -10309,7 +10330,7 @@ function sensorFrame(now       ){
 function applyMotion(dt       ){
  if(motionState!=='active')return
  if(panel||document.hidden||viewing||crossing||mode==='intro'){pendingYaw=pendingPitch=0;return}
- if(lastSample!==null&&performance.now()-lastSample>1800){disableMotion('Motion signal lost. Use the right stick to look.');return}
+ if(lastSample!==null&&performance.now()-lastSample>1800){disableMotion('Motion signal lost. Use the Look stick.');return}
  const blend=1-Math.exp(-dt*28)
  const yaw=pendingYaw*blend,pitch=pendingPitch*blend
  pendingYaw-=yaw;pendingPitch-=pitch
@@ -10327,9 +10348,9 @@ async function toggleMotion(){
  const token=++motionToken
  motionMessage='';motionState='asking';paintMotion()
  const fail=(denied=false)=>{
-  if(token===motionToken)disableMotion(denied?'Motion access denied. Use the right stick to look.':'Motion unavailable. Use the right stick to look.')
+  if(token===motionToken)disableMotion(denied?'Motion access denied. Use the Look stick.':'Motion unavailable. Use the Look stick.')
  }
- if(device.isSecureContext===false){disableMotion('Motion needs a secure connection. Use the right stick to look.');return}
+ if(device.isSecureContext===false){disableMotion('Motion needs a secure connection. Use the Look stick.');return}
  try{
   if(Orientation?.requestPermission){
    const result=await Orientation.requestPermission()
@@ -10378,7 +10399,7 @@ addEventListener('pagehide',()=>{resetTouch();disableMotion()})
 let wantsLook=true, fallbackLook=false, capturing=false, inFlight=0, suspended=false
 function paintLook(){
  if(uiProfile==='touch'){
-  $('view').setAttribute('aria-label','First-person Dallas. Use the left stick to move and drag the scene to look. Open Menu for settings.')
+  $('view').setAttribute('aria-label','First-person Dallas. Use the '+moveSide()+' stick to move and drag the scene to look. Open Menu for settings.')
   return
  }
  const on=capturing||fallbackLook

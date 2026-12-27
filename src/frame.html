@@ -386,8 +386,10 @@ body[data-input=touch] #hud:not([data-context=view]) .sticks{display:block}
  display:grid;place-items:center;pointer-events:auto;touch-action:none;user-select:none;
  -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent
 }
-#walkPad{left:calc(var(--side) + env(safe-area-inset-left))}
-#aimPad{right:calc(var(--side) + env(safe-area-inset-right))}
+.stickSetting{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:14px 0;color:#193d36;font:15px system-ui}
+.stickSetting .chip{min-width:66px}
+.stick[data-side=left]{left:calc(var(--side) + env(safe-area-inset-left))}
+.stick[data-side=right]{right:calc(var(--side) + env(safe-area-inset-right))}
 .stick i{grid-area:1/1;width:37%;aspect-ratio:1;border-radius:50%;border:2px solid #fff2d8;
  background:#f4ca7bdb;box-shadow:0 2px 8px #14292566;pointer-events:none}
 .stick span{position:absolute;bottom:7%;font:700 10px/1 system-ui;text-transform:uppercase;letter-spacing:.11em;color:#fff5d8;text-shadow:0 1px 4px #001b18}
