@@ -19,8 +19,11 @@ export function buildRoadmap(){
   const snapshot = {main,blocks:blocks.length,shown:sum('shown'),eligible:sum('total')-sum('excluded')}
   // A changed section needs fresh evidence review. Never block other game builds.
   snapshot.reviewWidths=main.length!==14 || main.some(s=>s.feet!==52)
+  // Embed public vector derivatives only. Offline review and the game use identical data.
+  const atlas = {...JSON.parse(read('geography.json')),...JSON.parse(read('survey.json'))}
+  const payload = JSON.stringify(atlas).replaceAll('<','\\u003c')
   const parts = {styles:read('style.css'), skyline:read('skyline.svg'), map:read('map.svg'),
-    code:'const snapshot = '+JSON.stringify(snapshot).replaceAll('<','\\u003c')+';\n'+read('data.js')+'\n'+read('app.js')}
+    code:'const snapshot = '+JSON.stringify(snapshot).replaceAll('<','\\u003c')+';\n'+read('data.js')+'\nconst atlas = '+payload+';\n'+read('limits.js')+'\n'+read('map.js')+'\n'+read('app.js')}
   const html = read('template.html').replace(/<!--:(\w+)-->/g,(_,name)=>parts[name])
   fs.writeFileSync(here('index.html'),html)
   return html

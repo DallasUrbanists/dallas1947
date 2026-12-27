@@ -1,12 +1,12 @@
 // Values marked "sample" are UI fixtures. Only source-linked records describe the snapshot.
 const districts = [
- ['downtown','Downtown',353,226,'The first playable district spans the streetcar corridor, commercial blocks and Union Station.'],
- ['uptown','Uptown',304,93,'Trace the streets north of Downtown and study routes serving State–Thomas.'],
- ['east','Old East Dallas',581,108,'Compare East Dallas street grids, homes and commercial corridors with period maps.'],
- ['deep','Deep Ellum',571,231,'Connect the business district east of Downtown to its rail and transit history.'],
- ['south','South Dallas',655,390,'Survey residential blocks, local businesses and connections toward Fair Park.'],
- ['cedars','The Cedars',407,357,'Trace the street grid south of Downtown and its connections across the tracks.'],
- ['cliff','Oak Cliff',133,372,'Study the river crossings and the transit connections to neighborhoods west of the Trinity.']
+ ['downtown','Downtown',-96.8003,32.7801,'The first playable district spans the streetcar corridor, commercial blocks and Union Station.'],
+ ['uptown','Uptown',-96.8031,32.7972,'Trace the streets north of Downtown and study routes serving State–Thomas.'],
+ ['east','Old East Dallas',-96.7768,32.7974,'Compare East Dallas street grids, homes and commercial corridors with period maps.'],
+ ['deep','Deep Ellum',-96.7831,32.7831,'Connect the business district east of Downtown to its rail and transit history.'],
+ ['south','South Dallas',-96.7728,32.7656,'Survey residential blocks, local businesses and connections toward Fair Park.'],
+ ['cedars','The Cedars',-96.7939,32.768,'Trace the street grid south of Downtown and its connections across the tracks.'],
+ ['cliff','Oak Cliff',-96.8245,32.7568,'Study the river crossings and the transit connections to neighborhoods west of the Trinity.']
 ]
 const metrics = ['Research','Built','Complete']
 const phases = ['Released','Now','Next','Later']
