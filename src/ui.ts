@@ -156,7 +156,7 @@ function uiPage(which){
    uiItem('menuProject','About the project','Evidence and reconstruction notes','info')+
    uiItem('menuHome','Return to title screen',playing?'End this exploration':'Choose how to start','home')+'</div>'
    if(mapOnly){$('menuTime').hidden=true;$('menuSettings').hidden=true}
-   const openGamePage=page=>playing||mapOnly?show(page):uiLaunch(()=>{start();show(page)})
+   const openGamePage=page=>playing||mapOnly?show(page):uiLaunch(()=>{exploreDallas();show(page)})
    uiBind('menuMap',()=>openGamePage('places'));uiBind('menuTime',()=>show('time'))
    uiBind('menuSettings',()=>show('settings'));uiBind('roadmapBtn',openRoadmap);uiBind('menuProject',()=>show('about'));uiBind('menuHome',()=>playing?show('confirm-home'):resume())
  }else if(which==='experience'){
@@ -204,7 +204,7 @@ function uiPage(which){
    uiBind('chooseDesktop',()=>uiFinishChoice('desktop'));uiBind('chooseTouch',()=>uiFinishChoice('touch'))
  }else if(which==='confirm-home'){
    out.innerHTML=uiSub('This ends the current exploration. Your control preferences will be kept.')+'<button class="primary" id="confirmHome">Return to title</button><button class="uiQuiet" id="cancelHome">Keep exploring</button>'
-   uiBind('confirmHome',()=>{rememberGameTime();disableMotion();autoTried=false;viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',openGameMenu)
+   uiBind('confirmHome',()=>{saveSession();disableMotion();autoTried=false;viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',openGameMenu)
  }
 }
 const uiNewPages=['graphics','game-menu','experience','settings','input-choice','confirm-home']
@@ -234,7 +234,7 @@ if(typeof ResizeObserver!=='undefined'){
 }
 function uiBeforePanel(which:string){
  resetTouch()
- if(!panel){rememberGameTime();resetDialogMotion();uiFocus=document.activeElement}
+ if(!panel){saveSession();resetDialogMotion();uiFocus=document.activeElement}
  disposeMap()
  if(which!=='input-choice')uiPending=null
 }

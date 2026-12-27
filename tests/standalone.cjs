@@ -74,6 +74,41 @@ assert.equal(ids.load.hidden,true,'Boot must hide loading/error status')
 assert.equal(ids.actions.hidden,false,'Boot must reveal playable title actions')
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
+// Sample the actual front surfaces in local facade coordinates. A continuous
+// stone band across the doorway used to hide the bottom 77 cm of each leaf.
+{
+ const results=state(`(()=>{
+  const checks=[]
+  for(const level of [0,1,2]){
+   const g=finishAdolphus(buildMagnolia(level)),p=g.p
+   for(const [x,z,dx,dz] of [[715.25,11.89,31.53,.09],[715.25,41.81,0,-29.92]]){
+    const w=Math.hypot(dx,dz),u=dx/w,v=dz/w
+    function depth(X,Y){
+     let best=-Infinity
+     for(let i=0;i<p.length;i+=9){
+      if(Math.min(p[i+1],p[i+4],p[i+7])>Y||Math.max(p[i+1],p[i+4],p[i+7])<Y)continue
+      function pt(j){let a=p[i+j]-x,b=p[i+j+2]-z;return [a*u+b*v-w/2,p[i+j+1],a*v-b*u]}
+      const [a,b,c]=pt(0),[d,e,f]=pt(3),[h,k,l]=pt(6)
+      const det=(d-a)*(k-b)-(e-b)*(h-a)
+      if(Math.abs(det)<1e-9)continue
+      const r=((X-a)*(k-b)-(Y-b)*(h-a))/det,t=((Y-b)*(d-a)-(X-a)*(e-b))/det
+      if(r>=-1e-6&&t>=-1e-6&&r+t<=1.000001)best=Math.max(best,c+r*(f-c)+t*(l-c))
+     }
+     return best
+    }
+    for(let i of [-1,0,1]){
+     const X=i*.221*w/7
+     checks.push(Math.abs(depth(X,.151)-.16)<.001&&Math.abs(depth(X,.78)-.14)<.001)
+    }
+    checks.push(Math.abs(depth(w/7,.78)-.25)<.001)
+   }
+  }
+  return checks
+ })()`)
+ assert.equal(results.length,24)
+ assert(results.every(Boolean),'Keep Magnolia thresholds at sidewalk height and stone below windows')
+ console.log('Magnolia threshold and adjacent window checks passed on both streets in all three tiers')
+}
 // Magnolia 01. Exercise the real packaged model and both rotating faces.
 {
  assert.equal(state('SECTIONS.C9.filter(r=>magnoliaPart(r.id)).length'),8)
@@ -205,6 +240,21 @@ ids.back.onclick();ids.menuHome.onclick()
 assert.equal(ids.sheet.hidden,true);assert.equal(state('mode'),'intro')
 assert.equal(tones,0);assert(!storage.has(timeKey))
 ids.enter.onclick();assert.equal(state('sec'),13*3600+43*60)
+assert.equal(state('locationName(player)'), 'Main & Akard')
+assert(state('openPoint(player)&&cameraSettings.distance===6.9&&avatarYaw===1.5*PI'))
+state('player.x-=1;player.yaw+=.4')
+listeners.pagehide({})
+const savedWalker=state('JSON.stringify(player)')
+state("mode='intro';player.x=0")
+listeners.pagehide({})
+ids.enter.onclick()
+assert.equal(state('JSON.stringify(player)'),savedWalker)
+for(const invalid of ['{','{"p":null}',state('JSON.stringify({...readPosition(),p:{...player,x:2000}})')]){
+ storage.set(state('positionKey'),invalid)
+ state("mode='intro'");ids.enter.onclick()
+ assert.equal(state('player.x'),690.72)
+}
+console.log('Verified fresh Main & Akard position, pagehide, title protection, restore and invalid saves')
 ids.mapBtn.onclick();header('City map')
 ids.back.onclick();header('Game menu')
 ids.menuTime.onclick();header('Day & time')
@@ -611,6 +661,26 @@ ids.view.requestPointerLock=()=>changeLock(ids.view)
 state("uiSetProfile('desktop');setCameraMode('third');releaseLook(true);wantsLook=true")
 {
 
+// Exercise the same launch path as a new tab with only storage retained.
+for(const [setup,expected] of [
+ ['start(38280);player={x:18.4,z:14,yaw:.62,pitch:0};resetCameraRig()', 'foot'],
+ ['rideSeventh();interact()', 'seat'],
+ ['start(38280);meetTrain();rideTrain();rideTrain()', 'coach'],
+ ['start(38280);joinCar(services.find(v=>v.stop>=0&&!v.final));interact()', 'local']
+]){
+ state(setup)
+ assert.equal(state('mode'),expected)
+ listeners.pagehide({})
+ const saved=storage.get(state('positionKey'))
+ state("mode='intro';riding=null;coachSeat=0;satDown=false;player.x=0;sec=0;activeDay=0")
+ state('exploreDallas()')
+ assert.equal(state('mode'),expected)
+ listeners.pagehide({})
+ assert.deepEqual(JSON.parse(storage.get(state('positionKey'))),JSON.parse(saved))
+}
+state("start()")
+storage.delete(state('positionKey'))
+console.log('Verified indoor, Line 16, passenger coach and city service resume')
 // Camera prototype: settings, lens mapping, collision sweep, movement, draw and persistence.
 const run=s=>vm.runInContext("'use strict';\n"+s,env)
 ids.enter.onclick();frame(t+=25)
@@ -670,7 +740,7 @@ assert.equal(run('readCameraSettings().mode'),'third')
 assert.equal(run(`(()=>{const old=localStorage.getItem(CAMERA_KEY);localStorage.setItem(CAMERA_KEY,JSON.stringify({mode:'first'}));const pref=readCameraSettings();localStorage.setItem(CAMERA_KEY,old);return pref.mode})()`),'third')
 press('q');ids.chooseExperience.onclick();ids.quick.onclick();frame(t+=25)
 assert.equal(run('thirdAvailable()'),true);assert.equal(run('activeCameraRig'),'vehicle interior');assert(run('avatarVisible'));assert.equal(run('cameraSettings.mode'),'third')
-press('k');ids.cameraReset.onclick();assert.equal(run('cameraSettings.fov'),64);assert.equal(run('cameraSettings.distance'),3.5);assert.equal(run('cameraSettings.mode'),'third')
+press('k');ids.cameraReset.onclick();assert.equal(run('cameraSettings.fov'),64);assert.equal(run('cameraSettings.distance'),6.9);assert.equal(run('cameraSettings.mode'),'third')
 ids.cameraDone.onclick()
 console.log('Camera mode, FOV, boom zoom, avatar draw, camera collision, transport third-person and persistence passed.')
 
@@ -717,7 +787,7 @@ const checkThird=(name,expected,visible=true)=>{
  assert(Number.isFinite(result.cam.x+result.cam.y+result.cam.z+result.cam.yaw+result.cam.pitch))
  frame(t+=25)
 }
-run(`cameraSettings={...CAMERA_DEFAULT,mode:'third'};mode='foot';viewing=false;crossing=null;
+run(`cameraSettings={...CAMERA_DEFAULT,mode:'third',distance:3.5};mode='foot';viewing=false;crossing=null;
  const synthetic={x:0,y:1.8,z:0};const wall=(p,y)=>!(p.x>-.95&&p.x<1.2&&p.z<-.9)
  const avoided=chooseOrbit(synthetic,0,0,3.5,wall,p=>p,'street',null,'balanced')
 `)

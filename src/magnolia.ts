@@ -1,4 +1,4 @@
-// Magnolia 01. D08 sheet 8, block 77. D52, pp. 4-9. March 1947.
+// Magnolia 02. D08 sheet 8, block 77. D52, pp. 4-9. March 1947.
 // Metric drawing primitives follow Adolphus 01. Explicitly isolate the
 // eight C9 sections rendered here. Their original collisions stay in place.
 function magnoliaPart(id){return /^C9-(P(17|18|19|20|21|22)|R19|R20)$/.test(id)}
@@ -182,23 +182,47 @@ function* buildMagnolia(level,modern=false){
  function base(U,V,centres,main=false){
   const w=wall(U,V),k=w/centres
   rect(.5*w,7.31,.025,w,14.62,stone)
-  for(let y of [.47,5.1,9.54,10,13.84,14.47])course(w,y,y===.47?.9:.27,y===14.47?.48:.25,y===.47?'978878':pale)
+  // Same elevation as roundedWalk. D52 does not fix a historic threshold
+  // height. Break the window plinth at both doors and assume a level entry.
+  const grade=.15,doorBay=centres===7?3:-1
+  const half=.36*k,center=(doorBay+.5)*k
+  function plinth(start,end){
+   trim((start+end)/2,.47,.25,end-start,.90,.265,'978878')
+  }
+  if(doorBay<0)plinth(-.035,w+.035)
+  else{
+   plinth(-.035,center-half);plinth(center+half,w+.035)
+   trim(center,grade-.045,.26,2*half,.09,.28,'918579')
+  }
+  for(let y of [5.1,9.54,10,13.84,14.47])course(w,y,.27,y===14.47?.48:.25,pale)
   for(let j=0;j<centres;j++){
    let x=(j+.5)*k,gate=main&&j===3
    if(!gate){
     for(let side of [-1,1])windowBay(x+side*k*.174,11.95,k*.286,2.75)
     if(hi)for(let s of [-1,1])trim(x+s*k*.393,11.93,.194,.13,3.53,.18,chalk)
    }
-   const door=gate||!main&&j===3,h=door?4.8:3.84,y=door?2.49:2.96
-   rect(x,y,.086,k*.72,h,night)
+   const door=j===doorBay,bottom=door?grade:1.04,top=4.89
+   rect(x,(bottom+top)/2,.086,k*.72,top-bottom,night)
    for(let r=-1;r<=1;r++){
     let xx=x+r*.221*k
     rect(xx,7.31,.10,k*.19,3.46,glass,1,-3)
-    rect(xx,y,.105,k*.206,h-.35,door?'293635':'455563',1,-3)
-    if(mid){
-     rect(xx,7.42,.122,k*.19,.082,edge)
-     rect(xx,y+.96,.134,k*.218,.088,bronze)
-     if(door)trim(xx,1.49,.19,k*.195,.72,.13,'6d5337')
+    if(mid)rect(xx,7.42,.122,k*.19,.082,edge)
+    if(door){
+     // Bronze-framed leaves, low kick plates and glazed transom.
+     const width=k*.206
+     rect(xx,1.395,.12,width,2.49,'634c35')
+     rect(xx,1.492,.14,width-.145,2.05,'293635',1,-3)
+     rect(xx,grade+.128,.16,width,.256,'826744')
+     rect(xx,3.735,.12,width,2.006,'354549',1,-3)
+     if(mid){
+      rect(xx,2.68,.149,width+.068,.126,bronze)
+      rect(xx,1.11,.15,width-.095,.092,bronze)
+      trim(xx+.32*width,1.14,.202,.047,.42,.063,gold)
+      for(let side of [-1,1])rect(xx+side*(width/2-.024),1.395,.17,.048,2.49,bronze)
+     }
+    }else{
+     rect(xx,2.96,.105,k*.206,3.49,'455563',1,-3)
+     if(mid)rect(xx,3.92,.134,k*.218,.088,bronze)
     }
    }
    if(modern&&!gate&&main){
@@ -209,7 +233,7 @@ function* buildMagnolia(level,modern=false){
   }
   for(let j=0;j<=centres;j++){
    let x=Math.max(.4,Math.min(w-.4,j*k))
-   if(main&&(j===3||j===4))ionic(x,.18,.44,.416,9.31)
+   if(main&&(j===3||j===4))ionic(x,grade,.44,.416,9.34)
    else for(let s of [-1,1]){
     let xx=x+s*.229
     trim(xx,4.91,.28,.378,8.76,.27,chalk)
