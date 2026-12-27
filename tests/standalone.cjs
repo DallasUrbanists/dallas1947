@@ -9,7 +9,7 @@ const listeners=new Proxy({},{get:(obj,k)=>e=>handlers[k]?.forEach(f=>f(e))})
 let frame,calls=0,live=0,peak=0,released=0,uploads=0,bytes=0,peakBytes=0,bound
 const buffers=new Map(),arrays=new WeakMap()
 let position,atOrigin=false,submitted=null,alpha=1,blending=false,partialDraws=0
-let revealUniform=0,revealDraws=0,opaqueDraws=0,shaderSources=[]
+let vehicleFades=0,revealUniform=0,revealDraws=0,opaqueDraws=0,shaderSources=[]
 const gl=new Proxy({
  BLEND:3042,
  enable(cap){if(cap===this.BLEND)blending=true},
@@ -25,7 +25,7 @@ const gl=new Proxy({
  getUniformLocation:(_,name)=>name,
  shaderSource:(_,source)=>shaderSources.push(source),
  uniform4fv:(u,v)=>{assert(v.length===4&&v.every(Number.isFinite));if(u==='reveal')revealUniform=v[3];if(u==='place')atOrigin=v.every(x=>!x)},
- drawArrays:(mode,start,n)=>{assert(n>0);if(alpha<1){assert(blending&&atOrigin);partialDraws++}if(submitted&&atOrigin&&!revealUniform)submitted.push(position);calls++;if(revealUniform)revealDraws++;else opaqueDraws++}
+ drawArrays:(mode,start,n)=>{assert(n>0);if(alpha<1){assert(blending);if(atOrigin)partialDraws++;else vehicleFades++}if(submitted&&atOrigin&&!revealUniform)submitted.push(position);calls++;if(revealUniform)revealDraws++;else opaqueDraws++}
 },{get:(obj,p)=>p in obj?obj[p]:noop})
 const el=()=>({style:{},setAttribute(k,v){this[k]=v},append:child=>{ids[child.id]=child},focus:noop,getContext:s=>s==='2d'?{fillRect:noop,fillText:noop}:gl})
 const ids=Object.fromEntries([...html.matchAll(/ id="(.*?)"/g)].map(r=>[r[1],el()]))
@@ -557,33 +557,102 @@ assert(cornerReport.checks>=200)
 assert(cornerReport.maxDegrees<3,JSON.stringify(cornerReport))
 console.log('Commerce and Record continuous orbit and camera-relative WASD passed',cornerReport)
 
-run('atTerminal();resetCameraRig()')
+// Use the same player controls for all three passenger systems. Compare poses
+// in the car frame so a turn or a moving timetable can't masquerade as a pan.
+const carPose=()=>run(`(()=>{
+ const c=camera(),v=vehicleCameraInfo(),car=ridePose(v),eye=projectedCamera(c,train)
+ const q=local(car,eye)
+ return [q.x,c.y,q.z,eye.yaw-car.yaw,c.pitch,c.zoom]
+})()`)
+function sameRide(a,b){
+ for(let i=0;i<a.length;i++)assert(Math.abs(a[i]-b[i])<.00001,'Ride changed '+JSON.stringify({a,b}))
+}
+function rideChecks(label){
+ checkThird(label+' aisle','vehicle interior')
+ const before=carPose(),streetDistance=run('cameraSettings.distance')
+ assert(run('Object.values(rideFrame.cut).some(x=>x===1)'),label+' opening')
+ press('q');frame(t+=25)
+ assert(run('!rideFrame&&!avatarVisible&&!!rideView'))
+ run('turnPlayer(.93,.18)')
+ press('q');frame(t+=25)
+ sameRide(before,carPose())
+ run('turnPlayer(.28,-.31);changeCameraDistance(6)')
+ advance()
+ const locked=carPose()
+ run('keys.add("s");for(let j=0;j<12;j++)move(.025);keys.clear();camera(.05)')
+ const moved=carPose()
+ assert(Math.abs(moved[2]-locked[2])>.05,label+' walks')
+ sameRide(locked.slice(3),moved.slice(3))
+ const pose=run('({...rideView.aisleView})')
+ assert(run('rideFrame.cut.roof===1||rideFrame.cut.left===1||rideFrame.cut.right===1'))
+ const prior=vehicleFades
+ press('e')
+ frame(t+=110)
+ assert(run('vehicleCameraInfo().seated&&rideFrame.t>0&&rideFrame.t<1'))
+ assert(vehicleFades>prior,label+' shell blends back in')
+ checkThird(label+' seated','vehicle exterior')
+ assert(run('Object.values(rideFrame.cut).every(x=>x===0)&&rideFrame.t===1'))
+ assert(run('cameraAvatar.clip==="sit"'))
+ press('k')
+ assert.equal(ids.cameraDistance.max,'40')
+ ids.cameraDistance.value='38';ids.cameraDistance.oninput()
+ ids.cameraDone.onclick()
+ run('turnPlayer(.64,-.14)')
+ advance()
+ const exterior=carPose()
+ assert(Math.abs(Math.hypot(exterior[0],exterior[2])-38*Math.cos(exterior[4]))<.00001)
+ assert(Math.abs(exterior[0]*Math.cos(exterior[3])-exterior[2]*Math.sin(exterior[3]))<.00001,label+' aims at center')
+ press('q');frame(t+=25);run('turnPlayer(-.91,.23)');press('q');frame(t+=25)
+ sameRide(exterior,carPose())
+ press('e');advance()
+ assert(run('!vehicleCameraInfo().seated&&rideFrame.t===0'))
+ assert.deepEqual(run('({...rideView.aisleView})'),pose)
+ assert.equal(run('cameraSettings.distance'),streetDistance)
+ assert(run('Object.values(rideFrame.cut).some(x=>x===1)'))
+ press('e');advance()
+}
+const restoredDistance=run('cameraSettings.distance')
+function exited(label){
+ press('x');frame(t+=25)
+ assert(run('mode==="foot"&&!rideView&&!rideFrame&&cameraSettings.mode==="third"&&avatarVisible'),label+' street')
+ assert.equal(run('currentDistance()'),restoredDistance)
+}
+run('meetTrain();resetCameraRig()')
 checkThird('Union Terminal platform','terminal')
-run('rideTrain()')
-checkThird('Union Terminal coach aisle','vehicle interior')
-run('rideTrain()')
-checkThird('Union Terminal seat','vehicle interior')
-run('cameraSettings.vehicle="exterior";cameraContext=""')
-checkThird('Coach exterior','vehicle exterior',false)
-run('cameraSettings.vehicle="cinematic";cameraContext=""')
-checkThird('Coach cinematic','cinematic',false)
+press('e')
+rideChecks('Union Terminal')
+exited('Union Terminal')
 ids.quick.onclick()
-run('cameraSettings.vehicle="contextual";cameraContext=""')
-checkThird('PCC aisle','vehicle interior')
-run('mode="seat";seatSide=1;seatZ=0;player.yaw=PI/2;player.pitch=0')
-checkThird('PCC seated','vehicle interior')
-run('cameraSettings.vehicle="exterior";cameraContext=""')
-checkThird('PCC exterior','vehicle exterior',false)
-run('exitRide()')
-checkThird('Alight PCC','street')
-run('cameraSettings.vehicle="contextual";const example=services.find(v=>v.open)||services[0];joinCar(example)')
-checkThird('Local transit aisle','vehicle interior')
-run('satDown=true;player.yaw=-1.19;player.pitch=-.035')
-checkThird('Local transit seated','vehicle interior')
-run('cameraSettings.vehicle="exterior";cameraContext=""')
-checkThird('Local transit exterior','vehicle exterior',false)
-run('stepDown();cameraSettings.vehicle="contextual"')
-checkThird('Alight local transit','street')
+rideChecks('PCC')
+press('j');checkThird('PCC cutaway override','vehicle interior')
+press('j');checkThird('PCC exterior override','vehicle exterior')
+press('j');checkThird('PCC cinematic','cinematic')
+press('j')
+exited('PCC')
+for(const kind of ['tram','trolley','bus']){
+ const entryPose=run(`(()=>{
+  sec=originTime+1;refresh()
+  const car=services.filter(v=>v.kind==='${kind}'&&v.open&&!v.final).sort((a,b)=>b.left-a.left)[0]
+  placePassenger(localRoutes[car.route].stops[car.stop])
+  resetCameraRig();camera(.1)
+  const pose={...entryView}
+  joinCar(car);camera(.1)
+  return pose
+ })()`)
+ assert(Math.abs(run('camera().cameraMetric.yaw')-entryPose.yaw)<1e-5)
+ assert.equal(run('rideView.aisleView.radius'),entryPose.radius)
+ assert.equal(run('rideView.aisleView.pitch'),entryPose.pitch)
+ rideChecks(kind)
+ const stopped=carPose()
+ run('sec+=riding.left+5;refresh();camera(.05)')
+ assert(run('!riding.open&&satDown&&rideFrame.t===1'))
+ sameRide(stopped,carPose())
+ press('x');assert(run('mode==="local"'))
+ run('sec+=riding.left+1;refresh();camera(.05)')
+ assert(run('riding.open'))
+ exited(kind)
+}
+console.log('Vehicle entry, aisle walk, cutaways, seat fades, zoom, 1P restoration, exit and overrides passed')
 run('bench=benches[0];player={...bench,pitch:0};mode="bench";resetCameraRig()')
 checkThird('Bench seat','seated')
 console.log('Hybrid camera: corner orbit, indoor, terminal, passenger and exterior modes passed.')

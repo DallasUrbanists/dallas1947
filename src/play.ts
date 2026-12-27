@@ -71,6 +71,7 @@ function board(){
  let before=eyeCamera(),p=local(train,player)
  mode='ride';boardedAt=train.j;rideZ=p.z<0?-4.12:4.12
  player.yaw=train.dir<0?PI:0;player.pitch=-.039
+ beginRideCamera();walking=false
  crossDoor(before,eyeCamera(),1)
  notify('On board  ·  Walk the aisle or take a seat')
 }
@@ -91,7 +92,7 @@ function start(direct=false){
 function action(){
  if(viewing)return viewing==='windows'?'Leave the display':'Return to the street'
  if(mode==='local')return rideChoice()
- if(mode==='coach')return trainTime(sec).open?'Step off · Union Terminal':coachSeat?'Stand up':'Take a window seat'
+ if(mode==='coach')return cameraSettings.mode==='first'&&trainTime(sec).open?'Step off · Union Terminal':coachSeat?'Stand up':'Take a window seat'
  if(mode==='foot'){
    if(player.x< -91){
     if(dist(player,berth)<5.6)return trainTime(sec).open?'Board passenger train':'Meet the train'
@@ -117,7 +118,7 @@ function action(){
  }
  if(mode==='bench')return 'Stand up'
  if(aboard()){
-   if(train.open&&train.j!==boardedAt)return 'Step off · '+stops[train.i]
+   if(cameraSettings.mode==='first'&&train.open&&train.j!==boardedAt)return 'Step off · '+stops[train.i]
    if(mode==='seat')return 'Stand up'
    return 'Take a window seat'
  }
@@ -139,7 +140,7 @@ function interact(){
  if(cmd==='See the Mercantile clock'){toggleView('bank');return}
  if(cmd==='About Neiman Marcus'){show('main');return}
  if(cmd==='Meet the train'){meetTrain();return}
- if(mode==='coach'&&trainTime(sec).open){atTerminal();return}
+ if(mode==='coach'&&cmd.startsWith('Step off')){atTerminal();return}
  if(cmd==='Board passenger train'||mode==='coach'){rideTrain();return}
  if(cmd.startsWith('Read about')){show('landmarks');return}
  if(cmd&&cmd===storeAction()){handleStore(cmd);return}
@@ -193,7 +194,20 @@ function move(dt){
   if(mode!=='foot'||storeRoute.actor!==player||f||s)storeRoute=null
   else return stepStoreWalk(dt)
  }
- if(mode==='local'){
+ if(rideView&&cameraSettings.mode==='third'&&(mode==='local'||mode==='coach'||aboard())){
+  const v=vehicleCameraInfo()
+  if(!v||v.seated)return
+  const view=activeRideOrbit(),yaw=view?.yaw??0
+  // W/S walk the aisle. A/D also work from a side-on cutaway.
+  const direction=clamp(f*(cos(yaw)<0?-1:1)-s*sin(yaw),-1,1)
+  const before=mode==='local'?aisle:mode==='coach'?coachZ:rideZ
+  let after
+  if(mode==='local')after=aisle=clamp(aisle+direction*dt*1.42,-riding.half+1.55,riding.door-.62)
+  else if(mode==='coach')after=coachZ=clamp(coachZ+direction*dt*1.5,-8.7,8.7)
+  else after=rideZ=clamp(rideZ+direction*dt*1.35,-5.74,5.74)
+  walking=Math.abs(after-before)>.00001
+  if(walking){walkCycle+=Math.abs(after-before)*4.5;player.yaw=after>before?0:PI}
+ }else if(mode==='local'){
   if(!satDown)aisle=clamp(aisle+(f*cos(player.yaw)-s*sin(player.yaw))*dt*1.42,-riding.half+1.55,riding.door-.62)
  }else if(mode==='coach'&&!coachSeat){
    coachZ=clamp(coachZ+(f*cos(player.yaw)-s*sin(player.yaw))*dt*1.5,-8.7,8.7)
@@ -294,7 +308,7 @@ function updateHud(cam){
    $('storeGuide').textContent='Adolphus & Magnolia  ·  G for Pegasus'
  }
  $('compass').textContent=['N','NE','E','SE','S','SW','W','NW'][mod(Math.round(cam.yaw*4/PI),8)]
- $('exit').hidden=!(mode==='coach'&&trainTime(sec).open)&&!(aboard()&&train.open&&train.j===boardedAt)
+ $('exit').hidden=!(mode==='coach'&&trainTime(sec).open)&&!(aboard()&&train.open&&(train.j===boardedAt||cameraSettings.mode==='third'))
  routeStrip();connectionHud()
  if(performance.now()>noticeEnd)$('notify').hidden=true
 }
@@ -349,7 +363,7 @@ function show(which){
  }else if(which==='map'){
   routeMap(i)
  }else if(which==='help'){
-  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Lines and connections','N'],['Walk / run','W A S D / Shift'],['Building field guide','B'],['Look around','Drag or arrow keys'],['First-person mouse look / release','L / Esc'],['Camera settings / switch view','K / Q'],['Vehicle camera','J'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Dallas starts in third person. Drag to turn and scroll to zoom. On foot, WASD follows the view. Switch to first person with Q to use mouse look. Press L to toggle it. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. Look toward a window and press E for a seat. Press E when the doors open at another stop to get off. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
+  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Lines and connections','N'],['Walk / run','W A S D / Shift'],['Building field guide','B'],['Look around','Drag or arrow keys'],['First-person mouse look / release','L / Esc'],['Camera settings / switch view','K / Q'],['Vehicle camera','J'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Dallas starts in third person. Drag to turn and scroll to zoom. On foot, WASD follows the view. Switch to first person with Q to use mouse look. Press L to toggle it. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. In third person, E switches between standing and sitting. Sit to follow the vehicle, drag to orbit, and scroll to zoom out up to 40 m. Press X at an open door to exit. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
   $('info').onclick=()=>show('about')
   $('home').onclick=()=>{viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false}
  }else{
@@ -441,7 +455,7 @@ cvs.onpointerup=e=>{
  drag=null
 }
 cvs.onpointercancel=e=>{cameraTouchEnd(e);drag=null}
-cvs.onwheel=e=>{if(!panel&&thirdAvailable()&&cameraSettings.mode==='third'){e.preventDefault();let unit=e.deltaMode===1?16:e.deltaMode===2?500:1;changeCameraDistance(cameraSettings.distance+e.deltaY*unit*.006)}}
+cvs.onwheel=e=>{if(!panel&&thirdAvailable()&&cameraSettings.mode==='third'){e.preventDefault();let unit=e.deltaMode===1?16:e.deltaMode===2?500:1;changeCameraDistance(currentDistance()+e.deltaY*unit*.006)}}
 document.addEventListener('mousemove',e=>{if(mouseLookAllowed()&&document.pointerLockElement===cvs)look(e.movementX,e.movementY)})
 for(let el of document.querySelectorAll<HTMLElement>('[data-key]')){
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys.add(el.dataset.key)}

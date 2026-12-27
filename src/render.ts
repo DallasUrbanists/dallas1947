@@ -45,7 +45,15 @@ float coverageThreshold(vec2 pix){
  return (4.*a+b+.5)/16.;
 }
 void main(){
- if(reveal.w>.5 && location.y>.17){
+ // While riding, open a sightline through foreground scenery only.
+ // The occupied body is submitted separately with its own face opacity.
+ if(reveal.w>1.5 && location.y>reveal.w-2.+.08){
+  vec2 line=reveal.xy-(location-delta).xz;
+  float u=dot(delta.xz,line)/max(.001,dot(line,line));
+  float w=mix(.4,reveal.z,clamp(u,0.,1.));
+  float outside=length(delta.xz-u*line);
+  if(u>=0. && u<.99 && outside<w && coverageThreshold(gl_FragCoord.xy)<1.-smoothstep(.76*w,w,outside))discard;
+ }else if(reveal.w>.5 && reveal.w<1.5 && location.y>.17){
   vec2 eyeXZ=(location-delta).xz;
   vec2 line=reveal.xy-eyeXZ;
   float l2=dot(line,line);
@@ -278,15 +286,18 @@ let detailedCount=0
 function drawArchitecture(parts,pos,opacity){
  for(const part of parts){
   const alpha=opacity[part.name]
-  if(alpha>0)part.submit(pos,false,alpha)
+  if(alpha>0)part.submit(pos,!!rideFrame,alpha)
  }
 }
 function createBlock(r,batch){
  const draw=r.create(projectBatch(batch))
- if(!batch.cutaways)return draw
+ if(!batch.cutaways){
+  const submit=pos=>draw(pos,!!rideFrame)
+  submit.dispose=draw.dispose;return submit
+ }
  const extra=Object.entries(batch.cutaways).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
  const submit=(pos,opacity)=>{
-  draw(pos)
+  draw(pos,!!rideFrame)
   drawArchitecture(extra,pos,opacity)
  }
  submit.dispose=()=>{draw.dispose();for(const part of extra)part.submit.dispose()}
@@ -328,8 +339,8 @@ function makeBlockCache(r,coarse){
     // Keep animated rooftop anchors and supporting geometry in the same view.
     if(d>206&&!(block.b===0&&(block.a===8||block.a===10)&&d<364))continue
     if(!full.has(j)&&!base.has(j))base.set(j,r.create(projectBatch(coarse[j])))
-    const submit=full.get(j)||base.get(j)
-    submit(pos,opacity)
+    if(full.has(j))full.get(j)(pos,opacity)
+    else base.get(j)(pos,!!rideFrame)
   }
   detailedCount=full.size
  }
@@ -377,9 +388,12 @@ function graphics(useBabylon){
  const drawFurniture=r.create(furniture,true)
  const fades=storeWallFades()
  const storeDraws=Object.entries(storeWalls).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
- const vehicles=new Map()
+ const vehicles=new Map(),occupied=riderDraws(r)
  function moving(k,v){
    const q=poseM(v)
+   if(rideFrame&&v===riding){
+    occupied.draw(body.get(k),[q.x,0,q.z,q.yaw]);return
+   }
    if(!vehicles.has(k))vehicles.set(k,r.create(body.get(k),true))
    vehicles.get(k)([q.x,0,q.z,q.yaw])
  }
@@ -394,13 +408,18 @@ function graphics(useBabylon){
    let bright=phase(t),warm=1-clamp(1.25-Math.abs(12-t/3600)*.206,0,1)
    let eye=projectedCamera(cam,train),tr=poseM(train)
    r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,0],[bright,warm,0,0],cameraReveal())
-   draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0]);drawFurniture([0,0,0,0])
+   if(!rideFrame)occupied.release()
+   draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0],!!rideFrame);drawFurniture([0,0,0,0])
    const opacity=fades(storeCutaway(cam))
    drawArchitecture(storeDraws,[0,0,0,0],opacity)
-   neighborhoods(cam,opacity);draws[2]([tr.x,0,tr.z,tr.yaw])
+   neighborhoods(cam,opacity)
+   const pcc=rideFrame?.v.key==='pcc'
+   const tramPlace=[tr.x,0,tr.z,tr.yaw]
+   if(pcc)occupied.draw(models[2],tramPlace)
+   else draws[2](tramPlace)
    for(let s of [-1,1])for(let e of [-1,1])for(let j of [-1,1]){
      let p=world(tr,s*1.204,5.697*e+j*(.286+(s===1?train.door:0)*.538))
-     draws[3]([p.x,0,p.z,tr.yaw])
+     draws[3]([p.x,0,p.z,tr.yaw],!pcc,pcc?cabinOpacity(s>0?'right':'left'):1)
    }
    for(let p of cars)if(dist(cam,p)<128){if(p.key>4)moving('auto'+p.key,p);else draws[4+p.key](placement([p.x,0,p.z,p.yaw]))}
    if(blockDistance({x:792,z:44,joined:true},cam)<364){
@@ -412,10 +431,13 @@ function graphics(useBabylon){
     for(let p of clockPlacements(t))draws[17+p.k](placement([p.x,p.y,p.z,p.yaw]))
    }
    if(cam.x<106){
-    draws[12]([0,0,0,0])
+    draws[12]([0,0,0,0],!!rideFrame)
     for(const [i,p] of consist(t).entries()){
-      draws[i?14:13]([p.x,0,p.z,p.yaw])
-      if(i){let q=doorPose(p,t);draws[15]([q.x,0,q.z,q.yaw])}
+      const coach=i===1&&rideFrame?.v.key==='coach'
+      const coachPlace=[p.x,0,p.z,p.yaw]
+      if(coach)occupied.draw(models[14],coachPlace)
+      else draws[i?14:13](coachPlace)
+      if(i){let q=doorPose(p,t);draws[15]([q.x,0,q.z,q.yaw],!coach,coach?cabinOpacity("right"):1)}
     }
    }
    const nearby=services.filter(v=>dist(v,cam)<188)

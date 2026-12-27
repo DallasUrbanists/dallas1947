@@ -43,7 +43,7 @@ function openCar(){
 }
 function rideChoice(){
  if(!riding)return ''
- if(riding.open&&riding.stop!==chosenBoard)return 'Step off · '+riding.name
+ if(cameraSettings.mode==='first'&&riding.open&&riding.stop!==chosenBoard)return 'Step off · '+riding.name
  return satDown?'Stand up':'Sit by the window'
 }
 let chosenBoard=0
@@ -52,6 +52,7 @@ function joinCar(v){
  const before=camera(),r=localRoutes[v.route]
  riding=v;chosenBoard=v.stop;mode='local';satDown=false;aisle=v.door-.91
  player.yaw=0;player.pitch=-.03
+ beginRideCamera();walking=false
  if(cameraSettings.mode==='first'&&last&&v.left>2.3){
    let q=world(v,v.width*.5,v.door),into=camera()
    crossing={from:before,points:[before,{...world(v,v.width*.5+1.35,v.door),y:1.65},{...q,y:1.98},{...world(v,.43,v.door),y:into.y},into],into,start:performance.now()}

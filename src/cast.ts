@@ -125,7 +125,7 @@ function population(){
    slots.set(style,slot+1);key=style+32*slot
    if(!pool.has(key))pool.set(key,actor(id,v))
    let a=pool.get(key)
-   submit(a.pose(clip,time,d),metric||[x,y,z,yaw],shadow)
+   submit(a.pose(clip,time,d),metric||[x,y,z,yaw],shadow||!!rideFrame&&rideFrame.t<1)
    if(shadow&&y>.1&&d<26)submit(shade,[x,.159,z,yaw])
   }
   if(avatarVisible&&cameraAvatar&&!viewing){
