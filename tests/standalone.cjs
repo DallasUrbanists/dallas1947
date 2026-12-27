@@ -48,8 +48,13 @@ class AudioContext {
 }
 const persisted=new Map(); const env={atob,console,document,localStorage:{getItem:k=>persisted.get(k),setItem:(k,v)=>persisted.set(k,v)},window:{devicePixelRatio:1,AudioContext},performance:{now:()=>t},navigator:{onLine:false},location:{hash:''},addEventListener:(k,v)=>register(handlers,k,v),innerWidth:1280,innerHeight:720,requestAnimationFrame:f=>frame=f}
 let t=performance.now()
-vm.runInNewContext(code,env)
-assert.equal(ids.actions.hidden,false)
+// ES modules execute in strict mode in actual browsers, even without a directive.
+// Track the real initial loading state so an async boot rejection cannot masquerade as success.
+ids.actions.hidden=true;ids.load.hidden=false
+vm.runInNewContext("'use strict';\n"+code,env)
+assert.equal(ids.load.hidden,true,'Boot must hide loading/error status')
+assert.equal(ids.actions.hidden,false,'Boot must reveal playable title actions')
+assert.equal(typeof frame,'function','Boot must schedule the first frame')
 frame(t)
 ids.quick.onclick()
 frame(t+=25)
@@ -156,7 +161,7 @@ console.log('Verified look toggle, release, menus, fallback, fountain visit and 
 console.log('Packaged offline module: launched, drew scene, boarded, seated and exited via controls.',calls,'draw calls across test frames.')
 
 // Camera prototype: settings, lens mapping, collision sweep, movement, draw and persistence.
-const run=s=>vm.runInContext(s,env)
+const run=s=>vm.runInContext("'use strict';\n"+s,env)
 ids.enter.onclick();frame(t+=25)
 press('k');assert.equal(run('panel'),'camera')
 ids.cameraThird.onclick();assert.equal(run('cameraSettings.mode'),'third')

@@ -183,7 +183,7 @@ button.chip:hover,button.picked{color:#fff1d5;background:#17433c;border-color:#1
 <p>Streetcars, trolley coaches &amp; buses</p>
 <div id="load">Preparing the street…</div>
 <div class="actions" id="actions" hidden><button class="primary" id="tour">Explore city lines →</button><button class="outline" id="dates">Choose day &amp; time</button><button class="outline" id="stpaul">Explore St. Paul</button><button class="outline" id="quick">Ride all 14 stops &nbsp; →</button><button class="outline" id="guide">Field guide</button><button class="outline" id="ervay">Explore Ervay</button><button class="outline" id="shopWindows">Neiman Marcus</button><button class="outline" id="akard">Explore Akard</button><button class="outline" id="enter">Commerce &amp; Record</button><button class="outline" id="visit">Visit Skillern’s</button></div>
-<footer><span class="micro">Building Sync 005 · Camera 03 &nbsp; / &nbsp; Private study</span><button class="micro under" id="about">About the reconstruction</button></footer>
+<footer><span class="micro">Building Sync 005 · Camera 03.1 &nbsp; / &nbsp; Private study</span><button class="micro under" id="about">About the reconstruction</button></footer>
 </section>
 <section id="hud" hidden>
  <div class="top"><div class="panel"><div class="badge" id="lineNo">16</div><div><b id="where"></b><small id="route"></small></div></div>
@@ -8741,7 +8741,7 @@ function pourSoda(){
 }
 function soundFrame(cam){if(acoustics&&!muted)acoustics.step(cam)}
 
-/** Player Camera 03. Perspective preference is independent of the active camera rig.
+/** Player Camera 03.1. Perspective preference is independent of the active camera rig.
  * All world or vehicle-local distances are measured in physical metres. */
 const CAMERA_KEY='dallas1947.playerCamera.v1'
 const CAMERA_DEFAULT={mode:'first',fov:64,distance:3.5,assist:'balanced',vehicle:'contextual'}
@@ -8760,7 +8760,7 @@ function setCameraMode(mode){cameraSettings.mode=mode==='third'?'third':'first';
 function changeCameraDistance(distance){cameraSettings.distance=clamp(distance,1.5,8);storeCameraSettings();paintCameraPanel()}
 function lensForFov(fov){return 1/Math.tan(fov*PI/360)}
 function thirdAvailable(){return mode!=='intro'&&!viewing}
-function resetOrbit(){orbitAngle=0;orbitSide=1;orbitLift=0;orbitLength=0;orbitChoice=null;boomFraction=0}
+function resetOrbit(){orbitAngle=0;orbitSide=1;orbitLift=0;orbitChoice=null;boomFraction=0}
 function resetCameraRig(){
  cameraBlend=0;displayZoom=lensForFov(cameraSettings.fov);displayDistance=cameraSettings.distance
  avatarVisible=false;cameraAvatar=null;avatarYaw=player.yaw;cameraContext='';lastAnchor=null;activeCameraRig='first';resetOrbit()

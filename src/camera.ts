@@ -1,4 +1,4 @@
-/** Player Camera 03. Perspective preference is independent of the active camera rig.
+/** Player Camera 03.1. Perspective preference is independent of the active camera rig.
  * All world or vehicle-local distances are measured in physical metres. */
 const CAMERA_KEY='dallas1947.playerCamera.v1'
 const CAMERA_DEFAULT={mode:'first',fov:64,distance:3.5,assist:'balanced',vehicle:'contextual'}
@@ -17,7 +17,7 @@ function setCameraMode(mode){cameraSettings.mode=mode==='third'?'third':'first';
 function changeCameraDistance(distance){cameraSettings.distance=clamp(distance,1.5,8);storeCameraSettings();paintCameraPanel()}
 function lensForFov(fov){return 1/Math.tan(fov*PI/360)}
 function thirdAvailable(){return mode!=='intro'&&!viewing}
-function resetOrbit(){orbitAngle=0;orbitSide=1;orbitLift=0;orbitLength=0;orbitChoice=null;boomFraction=0}
+function resetOrbit(){orbitAngle=0;orbitSide=1;orbitLift=0;orbitChoice=null;boomFraction=0}
 function resetCameraRig(){
  cameraBlend=0;displayZoom=lensForFov(cameraSettings.fov);displayDistance=cameraSettings.distance
  avatarVisible=false;cameraAvatar=null;avatarYaw=player.yaw;cameraContext='';lastAnchor=null;activeCameraRig='first';resetOrbit()
