@@ -20,15 +20,16 @@ Run `npm test` for a standalone runtime smoke test using a minimal DOM and recor
 
 The public build uses `model/guide-index.json`, the generated aggregate guide counts. When a new verified building survey is integrated privately, regenerate that summary from the survey reconciliation before updating the game; private inputs are not published.
 
-## Player Camera 02 — feature branch prototype
+## Player Camera 03 — adaptive third-person feature branch
 
-Open the standalone build locally (no server or network needed), choose a place to explore, then open **Camera** in the HUD or press **K**. Use **Q** to switch perspective while walking.
+Open the matching standalone game offline. Press **K** (Camera HUD) to select third person, adjust camera distance, assistance, and the vehicle view. **Q** switches first/third person; scroll or pinch zooms without changing the first-person FOV. **J** cycles vehicle camera preferences while aboard.
 
-- **First person:** 45–110° vertical FOV, default 64° (approximately the original outdoor lens).
-- **Third person:** right-shoulder orbit with a fixed 64° vertical lens; camera distance 1.5–8 m (3.5 m default). Scroll the mouse wheel or pinch with two fingers on the scene to zoom.
-- Camera-relative movement remains WASD / the existing touch arrows. The period-suited avatar uses the existing animated cast and faces walking direction.
-- The camera boom samples architectural collision in physical metres, not walking obstacles. Foreground lamps, stop signs, benches, signals, hydrants, traffic and street pedestrians fade using stable screen-door transparency inside a narrow camera-to-avatar corridor. Solid buildings, ground, the avatar and objects beyond the player remain opaque. Architecture and ground can still retract the camera; narrow spaces may hide the avatar. Walking collision is unchanged. This is a conservative planar collision and fragment-coverage approximation, not a full 3D object-level raycast.
-- Transit boarding and vehicle interiors, seated modes, Skillern's interior, Union Terminal and authored landmark exhibits temporarily retain first-person or exhibit views. The selected walking camera resumes outside. No transit, geometry or research data has been changed.
-- Preferences persist in local storage where allowed; reset from the camera panel. The camera settings sheet pauses time and supports a live preview.
+- Camera mode is a persistent player preference, not a collision state. Walking, Skillern's, Union Terminal, benches and passenger vehicles retain third person. Deliberately selected landmark exhibit shots are unchanged.
+- The orbit solver tests the preferred 1.5–8 m boom, then alternate yaw positions, alternate shoulder, vertical offsets and ultimately a safe shorter boom. The clear pose is smoothed, and the saved distance restores after the obstruction. Architectural collision remains opaque; soft foreground street furniture and moving actors retain the narrow screen-door reveal. Auto camera yaw does not rotate the movement/input heading.
+- Balanced, Minimal (smaller autonomous street correction) and Cinematic (broader autonomous search) assistance are saved. The default Context-sensitive vehicle mode uses the cabin-local orbit, with an exterior follow fallback where no usable cabin pose fits. Prefer interior, exterior follow or cinematic travel can also be selected. Interior zoom is bounded by cabin dimensions; exterior zoom is clearance beyond the vehicle. The avatar uses the existing idle/walk/sit animations.
+- Third-person boarding reanchors the view directly to the new rig; the first-person doorway animation remains available in first-person mode. No scene geometry, survey, transit, schedules, physics, or timeline changes. Current vehicles are passenger experiences; car driving is not added.
+- Camera collision is a conservative swept horizontal clearance approximation with room/cabin envelope height limits; it is not arbitrary 3D mesh collision. Small props can still use the corridor fade. Extremely tight or unusual views can shorten the boom or use an exterior vehicle view. Actual device/GPU performance remains a review gate.
 
-This prototype is independent of the development-roadmap and player-interface branches. Review before merge; do not deploy this feature from main until approved.
+Reference: Eric Undersander, *Kingdoms of Amalur: Reckoning* collision yaw, Game Developer, September 2011 (https://media.gdcvault.com/GD_Mag_Archives/GDM_September_2011.pdf), and Rockstar's perspective preferences (https://www.rockstargames.com/newswire/article/25o2411812oa29/rockstar-game-tips-playing-with-perspective-in-gtav). Implementation is original and tailored to Dallas 1947.
+
+Run npm test for real surveyed corner, shop, terminal, bench, transit, occlusion, persistence and existing runtime checks. Review this feature on its branch only. Do not deploy from main until approved.

@@ -75,6 +75,7 @@ function inCarM(p,tr){
  return {...world(r,a.x,a.z),yaw:p.yaw+r.yaw-tr.yaw}
 }
 function projectedCamera(cam,tr){
+ if(cam.cameraMetric)return cam.cameraMetric
  if(aboard()&&!crossing)return inCarM(cam,tr)
  if(mode==='local'&&riding)return inCarM(cam,riding)
  return {...metres(cam),yaw:cam.yaw}

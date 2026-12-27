@@ -128,10 +128,10 @@ function population(){
    submit(a.pose(clip,time,d),metric||[x,y,z,yaw],shadow)
    if(shadow&&y>.1&&d<26)submit(shade,[x,.159,z,yaw])
   }
-  if(avatarVisible&&mode==='foot'&&!viewing){
-   const ground=curb(player)<7.7?.013:.155
-   submit(avatar.pose(walking?'walk':'idle',walking?walkCycle/8:t),[player.x,ground,player.z,avatarYaw])
-   if(ground>.1)submit(shade,[player.x,.159,player.z,avatarYaw])
+  if(avatarVisible&&cameraAvatar&&!viewing){
+   const a=cameraAvatar
+   submit(avatar.pose(a.clip,a.clip==='walk'?walkCycle/8:t),[a.x,a.y,a.z,a.yaw,1])
+   if(mode==='foot'&&a.y>.1)submit(shade,[a.x,.159,a.z,a.yaw,1])
   }
   for(const p of persons){
    // Keep the narrow strip between the display camera and glass clear.
@@ -148,6 +148,7 @@ function population(){
    const count=Math.min(localSeats.length,Math.max(1,Math.round(vehicle.load/vehicle.capacity*12)))
    for(let j=0;j<count;j++){
     const [s,i]=localSeats[j],x=s*.72,z=-1.9+i*.888
+    if(mode==='local'&&riding?.key===vehicle.key&&satDown&&Math.abs(x+.72)<.15&&Math.abs(z+1.9)<.45)continue
     const q=world(vehicle,x,z),actual=world(p,x,z)
     show('local'+j,mod(seed+3*j,4),mod(seed+j,6),'sit',t+1.317*j,q.x,1.396,q.z,vehicle.yaw,false,
       [actual.x,1.396,actual.z,p.yaw,1])
@@ -164,6 +165,7 @@ function population(){
   if(cam.x< -60){
    const cars=consist(t)
    for(let j=1;j<=2;j++)for(let [side,row,id,v] of coachRiders){
+    if(mode==='coach'&&j===1&&coachSeat===side&&Math.abs(coachZ-row)<.1)continue
     const p=world(cars[j],side*.925,row)
     show('coach',id,(v+j-1)%6,'sit',t+row+j*.9,p.x,1.691,p.z,cars[j].yaw)
    }

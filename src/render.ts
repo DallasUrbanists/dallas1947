@@ -323,7 +323,7 @@ function graphics(useBabylon){
    // Actor buffers can be reused for different roles; reveal is per submission.
    if(!castBatches.has(b))castBatches.set(b,r.create(b))
    let q=place[4]===1?place.slice(0,4):placement(place)
-   if(place[1]===1.355){
+   if(place[1]===1.355&&place[4]!==1){
     let pt=inCarM({x:place[0],z:place[2],yaw:place[3]},train)
     q=[pt.x,place[1],pt.z,pt.yaw]
    }
