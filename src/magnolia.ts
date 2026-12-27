@@ -1,123 +1,9 @@
-// Magnolia 02. D08 sheet 8, block 77. D52, pp. 4-9. March 1947.
+// Magnolia 03. D08 sheet 8, block 77. D52, pp. 4-9. March 1947.
 // Metric drawing primitives follow Adolphus 01. Explicitly isolate the
 // eight C9 sections rendered here. Their original collisions stay in place.
 function magnoliaPart(id){return /^C9-(P(17|18|19|20|21|22)|R19|R20)$/.test(id)}
 function* buildMagnolia(level,modern=false){
- const hi=level===2, mid=level>=1
- const stone='d6c6b3',pale='eddfc8',edge='b4a18e',sand='c1aa8e',deep='756253',red='794835',
-   rose='86594c',grape='4a2927',brick='673c31',mortar='8a6050',iron='382f2c',bronze='4e594d',
-   patina='57796e',slate='53616a',gold='d3a766',shade='29252a',glass='3b4851',night='232c33'
- const {sin,cos,PI,sqrt}=Math
- const cache=new Map(), parts=[], rings={}
- let size=[8000,26000,72000][level]*9,n=0
- let p=new Float32Array(size),c=new Float32Array(size),uv=new Float32Array(size/3*2)
- function reserve(){
-  if(n+18<=p.length)return
-  function grow(a){let b=new Float32Array(a.length*2);b.set(a);return b}
-  p=grow(p);c=grow(c);uv=grow(uv)
- }
- function mark(name){parts.push([name,n/9])}
- function point([x,z]){const a=metres({x,z});return [a.x,a.z]}
- for(const r of SECTIONS.C9)if(magnoliaPart(r.id))rings[r.id.slice(3)]={...r,p:r.p.map(point)}
- let a=0,b=0,u=1,v=0,key=1
- function wall(A,B){
-  a=A[0];b=A[1]
-  let w=Math.hypot(B[0]-a,B[1]-b)
-  u=(B[0]-a)/w;v=(B[1]-b)/w;key=.97+.02*u-.012*v
-  return w
- }
- const pos=(x,y,d)=>[a+x*u+d*v,y,b+x*v-d*u]
- function face(A,B,C,D,col,k=1,tex=-1){
-  if(tex===-1){
-   if(col===bronze||col===gold)tex=-5
-   if(col===stone||col===pale||col===sand)tex=-6
-   if(col===glass)tex=-3
-  }
-  reserve()
-  let t=cache.get(col)
-  if(!t){let h=parseInt(col,16);t=[(h>>16)/255,((h>>8)&255)/255,(h&255)/255];cache.set(col,t)}
-  const r=t[0]*k,g=t[1]*k,l=t[2]*k
-  function add(pt){
-   let j=n/3*2
-   p[n]=pt[0];c[n++]=r;p[n]=pt[1];c[n++]=g;p[n]=pt[2];c[n++]=l
-   uv[j]=tex;uv[j+1]=-1
-  }
-  add(A);add(B);add(C)
-  if(D){add(A);add(C);add(D)}
- }
- function rect(x,y,d,w,h,color,k=1,tex=-1){
-  const x0=x-w*.5,x1=x+w*.5,y0=y-h*.5,y1=y+h*.5
-  face(pos(x0,y0,d),pos(x1,y0,d),pos(x1,y1,d),pos(x0,y1,d),color,k*key,tex)
- }
- // Open-backed architectural trim, capped where exposed.
- function trim(x,y,d,w,h,t,color,k=1,back=false){
-  if(!mid&&!back&&t<.43){rect(x,y,d,w,h,color,k);return}
-  const l=x-w/2,r=x+w/2,f=y-h/2,e=y+h/2,s=d-t
-  const A=pos(l,f,d),B=pos(r,f,d),C=pos(r,e,d),D=pos(l,e,d),E=pos(l,f,s),F=pos(r,f,s),G=pos(r,e,s),H=pos(l,e,s)
-  face(A,B,C,D,color,k*key);face(B,F,G,C,color,k*.73);face(E,A,D,H,color,k*.88)
-  face(D,C,G,H,color,k*1.065);face(E,F,B,A,color,k*.55)
-  if(back)face(F,E,H,G,color,k*.74)
- }
- function line(x,y,X,Y,d,t,col,k=1){
-  if(x===X&&y===Y)return
-  const s=t*.5/(Math.hypot(X-x,Y-y)||1),i=(Y-y)*s,j=(x-X)*s
-  face(pos(x+i,y+j,d),pos(X+i,Y+j,d),pos(X-i,Y-j,d),pos(x-i,y-j,d),col,key*k)
- }
- function loop(x,y,d,w,h,r,col,lo=0,up=2*PI,steps=(hi?24:mid?12:6),z=0){
-  const pt=(f,t,q)=>pos(x+(w-t)*cos(f),y+(h-t)*sin(f),d-q)
-  for(let i=0;i<steps;i++){
-   const l=lo+(up-lo)*i/steps,m=lo+(up-lo)*(i+1)/steps
-   const A=pt(l,0,0),B=pt(m,0,0),k=.88+.12*sin(l-.6)
-   if(r>0){
-    const C=pt(m,r,0),D=pt(l,r,0)
-    face(A,B,C,D,col,key*k)
-    if(hi&&z)face(D,C,pt(m,r,z),pt(l,r,z),col,.51)
-   }else face(A,B,pos(x,y,d),null,col,key)
-   if(z&&mid)face(A,B,pt(m,0,z),pt(l,0,z),col,.71*k)
-  }
- }
- function lathe(x,y,d,profile,col,N=hi?20:mid?12:8){
-  for(let j=1;j<profile.length;j++){
-   const [h,r]=profile[j-1],[H,R]=profile[j]
-   const q=(i,t,w)=>pos(x+w*cos(i*2*PI/N),y+t,d+w*sin(i*2*PI/N))
-   for(let i=0;i<N;i++){
-    const k=(.83+.17*sin((i+.5)*2*PI/N+1))*(h===H?(R<r?1.11:.64):1)
-    if(!R)face(q(i,h,r),q(i+1,h,r),q(i,H,R),null,col,k)
-    else face(q(i,h,r),q(i+1,h,r),q(i+1,H,R),q(i,H,R),col,k)
-   }
-  }
- }
- function bulb(x,y,d,r,h,col){
-  lathe(x,y,d,[[0,r*.44],[.28*h,r*.92],[.57*h,r],[.84*h,r*.72],[h,0]],col,hi?10:6)
- }
- function course(W,y,h,d=.24,color=stone){
-  if(mid)rect(W/2,y-h*.62,.052,W,.16,deep,.8)
-  trim(W/2,y,d,W+.07,h,d+.015,color)
- }
- function shell(id,h,col,base=0,roof='6c635c'){
-  const r=rings[id],q=r.p
-  for(let i=0;i<q.length;i++){
-   const w=wall(q[i],q[(i+1)%q.length])
-   rect(w/2,(base+h)/2,0,w,h-base,col,1,col===brick||col===red?-2:-1)
-  }
-  if(id==="P17"||id==="P21")return
-  for(let i=0;i<r.t.length;i+=6){
-   const at=j=>{let [x,z]=point([r.t[i+j],r.t[i+j+1]]);return [x,h,z]}
-   face(at(0),at(2),at(4),null,roof)
-   if(base>0)face(...[0,2,4].map(j=>{let [x,,z]=at(j);return [x,base,z]}),null,deep)
-  }
- }
- function blank(x,z,w,d,h,col,y=0){
-  wall([x,z],[x+w,z]);trim(w/2,(h+y)/2,0,w,h-y,d,col,1,true)
- }
- function title(s,x,y,d,w,h,col){
-  const glyph={M:'0600336066',A:'06306066 1454',B:'0600406123330363446606',C:'61100105166665',D:'06004062644606',E:'60000666 0353',F:'060060 0353',G:'6101000606666333',H:'0006 6066 0363',I:'0060 3036 0666',L:'000666',N:'06006660',O:'100105165665615010',P:'06005061625303',R:'06005061625303 3366',S:'61100102135364651605',T:'0060 3036',U:'000516566560',Y:'003360 3336'}
-  let dx=w/s.length
-  for(let i=0;i<s.length;i++)for(let stroke of (glyph[s[i]]||'').split(' ')){
-   const px=k=>x-w/2+dx*(i+.128+.122*Number(stroke[k])),py=k=>y+h*(.5-Number(stroke[k+1])/6)
-   for(let j=2;j<stroke.length;j+=2)line(px(j-2),py(j-2),px(j),py(j),d,Math.min(h*.13,dx*.14),col)
-  }
- }
+ const {hi,mid,stone,pale,edge,sand,deep,red,rose,grape,brick,mortar,iron,bronze,patina,slate,gold,shade,glass,night,sin,cos,PI,sqrt,mark,rings,wall,pos,face,rect,trim,line,loop,lathe,bulb,course,shell,blank,title,finish}=landmarkMesh(level,SECTIONS.C9,magnoliaPart,[8900,36000,104000][level],['P17','P21'])
  // Retain the C9 floor polygons and heights including the low court and fan house.
  mark('Surveyed masses')
  for(let r of Object.values(rings))shell(r.id.slice(3),r.h===102.413?98.26:r.h,'cdb99e',0,'736e64')
@@ -179,6 +65,226 @@ function* buildMagnolia(level,modern=false){
  facade([746.6,35.96],[752.31,35.96],[2],4,25,false)
  yield
  mark('Commerce and Akard')
+ const {scroll,leaf,flower,fan,statue,frame}=streetCarving({hi,mid,pos,face,trim,line,loop,rect,stone,pale,edge,deep})
+ // D52, pages 5-6. Unfluted Ionic order before the 1948 alterations.
+ function capital(X,y,d,R,round){
+  const depth=round?R:.124,D=d+depth
+  if(!mid)return
+  trim(X,y-.066,D+.073,3.16*R,.122,depth*2+.093,stone)
+  trim(X,y-.171,D+.02,2.90*R,.092,depth*2+.046,edge)
+  for(const sign of [-1,1]){
+   const u=X+sign*R*1.09
+   loop(u,y-.334,D+.074,R*.567,R*.567,0,edge,0,2*PI,hi?18:8)
+   loop(u,y-.334,D+.09,R*.559,R*.559,.104*R,pale,0,2*PI,hi?18:8,hi?.111:0)
+   if(hi){
+    scroll(u,y-.334,D+.096,R*.46,sign,pale,0,.224)
+    loop(u,y-.334,D+.122,.058*R,.058*R,0,deep,0,2*PI,6)
+   }
+  }
+  if(hi){
+   for(let i=-2;i<=2;i++){
+    let u=X+.26*R*i
+    loop(u,y-.29,D+.045,.11*R,.163*R,0,sand,0,2*PI,7)
+    leaf(u,y-.396,D+.049,PI/2,.177,.181*R,.049,pale)
+   }
+   trim(X,y-.417,D+.022,1.76*R,.058,depth*2+.042,pale)
+   if(round){
+    for(let sign of [-1,1]){
+     const u=X+sign*R*1.09
+     // Returned scroll blocks read from along Commerce, beyond the shafts.
+     trim(u,y-.32,D+.028,.393,.316,.914,edge)
+     for(let k=0;k<7;k++){
+      let a=k*PI/7,b=(k+1)*PI/7
+      const q=(t,z)=>pos(u+sign*.217*cos(t),y-.334-.219*sin(t),z)
+      face(q(a,D+.068),q(b,D+.068),q(b,D-.826),q(a,D-.826),stone,.88+.1*cos(a))
+     }
+     for(let i=0;i<3;i++)leaf(X+sign*.214,y-.514,D-.048,PI/2+sign*(i-1)*.525,.236,.086,.071,pale)
+    }
+    trim(X,y-.224,D+.076,1.86*R,.036,.128,pale)
+   }
+  }
+ }
+ function entranceColumn(x,grade){
+  if(!mid){ionic(x,grade,.44,.416,9.34);return}
+  const d=.455
+  // Square plinth, two tori and a scotia. The shaft has a slight entasis.
+  trim(x,grade+.227,d+.506,1.024,.454,1.015,stone,1,true)
+  trim(x,.585,d+.529,1.066,.095,1.056,edge)
+  lathe(x,.62,d,hi?[[0,.518],[.084,.527],[.132,.494],[.164,.445],[.225,.428],[.262,.46],[.312,.474],[.36,.448],[.391,.393],[2.93,.389],[7.95,.334],[7.983,.36],[8.043,.361],[8.069,.333],[8.212,.339],[8.253,.394],[8.331,.414],[8.392,.484],[8.61,.508]]:[[0,.519],[.16,.519],[.38,.391],[8.1,.34],[8.36,.455],[8.61,.49]],stone,hi?24:10)
+  capital(x,9.413,d,.408,true)
+  trim(x,9.43,d+.65,1.4,.109,1.28,pale)
+  if(hi)for(let i=1;i<=5;i++){
+   let r=.392-i*.0098
+   lathe(x,1+i*1.24,d,[[0,r],[.009,r]],edge,24)
+  }
+ }
+ function shopDetail(x,k,door){
+  if(!mid)return
+  const bronzeDark='574736',brass='b89762'
+  for(let s of [-1,1]){
+   trim(x+s*.346*k,2.56,.201,.069,4.65,.164,bronzeDark)
+   trim(x+s*.346*k,7.344,.25,.108,3.669,.207,chalk)
+   if(hi)for(let a of [-1,1]){
+    const f=x+s*k*.174+a*.143*k
+    trim(f,11.95,.197,.077,2.925,.147,edge)
+   }
+  }
+  for(let i=-1;i<=1;i++){
+   const u=x+i*.221*k
+   frame(u,7.31,.195,k*.212,3.642,.059,-.08,edge)
+   if(hi){
+    for(let h of [6.606,8.233])rect(u,h,.14,k*.187,.032,bronzeDark)
+    rect(u,7.31,.137,.052,3.422,bronzeDark)
+    frame(u,door?3.744:3.98,.188,k*.21,door?1.94:1.566,.047,-.055,brass)
+    for(let a of [-1,1])rect(u+a*k*.033,door?3.767:4.314,.167,.032,door?1.924:.76,bronzeDark)
+   }
+   if(door){
+    for(const s of [-1,1])trim(u+s*k*.098,1.45,.194,.053,2.585,.094,bronzeDark)
+    if(hi){
+     const handle=u+.066*k
+     frame(u,1.493,.169,k*.204-.062,2.136,.034,-.026,brass)
+     frame(u,.278,.175,k*.206-.119,.174,.023,-.013,'b0905c')
+     trim(handle,1.225,.193,.105,.581,.041,brass)
+     for(let h of [1.02,1.43])trim(handle,h,.247,.053,.051,.064,gold)
+     trim(handle,1.223,.255,.033,.46,.033,brass)
+     for(let h of [2.951,4.528])rect(u,h,.183,k*.2,.033,brass)
+     rect(u,4.262,.182,.024,.541,brass)
+     rect(u,3.194,.182,.024,.502,brass)
+     for(let a of [-1,1])line(u+a*.19,3.718,u,3.995,.197,.024,brass)
+     for(let a of [-1,1])line(u+a*.19,3.718,u,3.441,.197,.024,brass)
+    }
+   }
+  }
+  if(door){
+   trim(x,2.713,.275,.71*k,.146,.19,bronzeDark)
+   trim(x,2.747,.298,.708*k,.035,.06,brass)
+  }
+  // Recessed stone spandrels and a brass rosette over each shop bay.
+  if(hi){
+   for(let sign of [-1,1]){
+    const q=x+sign*.349*k
+    trim(q,.512,.307,.19,.724,.242,bronzeDark)
+    trim(q,4.662,.324,.218,.219,.256,bronzeDark)
+    for(let h of [.861,4.538,4.766])trim(q,h,.343,.242,.056,.262,brass)
+    scroll(q,4.67,.341,.09,sign,brass)
+   }
+  }
+  trim(x,5.292,.266,.708*k,.235,.23,sand)
+  if(hi){
+   frame(x,5.288,.298,.648*k,.199,.042,-.024,pale)
+   flower(x,5.289,.301,.093,6,stone)
+  }
+ }
+ function arcade(w,k,main){
+  if(!mid)return
+  for(const [h,d,t] of [[9.337,.351,.088],[9.784,.384,.061],[10.164,.434,.078],[13.569,.332,.076],[14.263,.388,.091],[14.599,.593,.062]])
+   trim(w/2,h,d,w,t,d-.014,stone)
+  for(let j=0;j<7;j++){
+   const u=(j+.5)*k
+   if(hi){
+    const n=Math.round(k/.256)
+    for(let i=0;i<n;i++)trim(j*k+(i+.5)*k/n,14.351,.445,.127,.138,.158,pale)
+    for(let i=-3;i<=3;i++)rect(u+.441*i,9.667,.157,.277,.174,'aa947e')
+   }
+   if(main&&j===3)continue
+   for(let s of [-1,1]){
+    frame(u+s*.174*k,11.95,.236,.314*k,2.972,.087,-.119,stone)
+    if(hi)rect(u+s*.174*k,11.943,.118,.044,2.761,bronze)
+   }
+   if(hi){
+    trim(u,11.943,.235,.134,3.248,.192,stone)
+    trim(u,13.461,.314,.239,.211,.304,pale)
+    flower(u,13.463,.32,.095,6,stone)
+   }
+  }
+ }
+ function mosaic(x){
+  // Deeper archivolt, three concentric ribs and a real coffered return.
+  for(let j=-3;j<=3;j++){
+   const a=PI*(j+4)/8
+   line(x+.411*cos(a),11.501+.411*sin(a),x+2.018*cos(a),11.501+2.008*sin(a),.196,.052,bronze)
+   rect(x+j*.545,10.841,.188,.044,1.292,bronze)
+  }
+  loop(x,11.505,.219,.451,.451,.067,bronze,0,PI,15)
+  for(const [r,d,t] of [[2.046,.571,.062],[2.17,.592,.072],[2.418,.636,.096]])
+   loop(x,11.5,d,r,r-.044,t,pale,0,PI,hi?36:16,.139)
+  if(hi)for(let i=0;i<23;i++){
+   let a=PI*i/23,b=PI*(i+1)/23
+   const q=(t,d,r)=>pos(x+r*cos(t),11.5+(r-.032)*sin(t),d)
+   const panel=(t,T,d,D,r,col)=>face(q(t,d,r),q(T,d,r),q(T,D,r),q(t,D,r),col,.89)
+   panel(a,b,.14,.553,2.028,edge)
+   panel(a+.012,b-.012,.198,.46,2.011,deep)
+   panel(a+.023,b-.023,.236,.423,1.992,stone)
+   const t=(a+b)/2
+   flower(x+2.25*cos(t),11.5+2.211*sin(t),.553,.077,5,pale)
+  }
+  for(let s of [-1,1]){
+   trim(x+s*2.238,11.483,.69,.628,.146,.54,pale)
+   trim(x+s*2.238,11.336,.62,.517,.129,.541,stone)
+   if(hi){
+    flower(x+s*2.238,11.337,.63,.082,6,stone)
+    const u=x+s*2.077
+    leaf(u,13.481,.39,-1.57+s*.57,.862,.206,.146,stone)
+    fan(u,13.085,.395,.584,.471)
+   }
+  }
+  trim(x,13.763,.659,.335,.531,.306,stone)
+  if(hi)fan(x,13.592,.668,.291,.34)
+ }
+ function ricci(x){
+  // D52. An interpretation of Ricci's Commerce and Industry group.
+  // The left figure and child share the winged globe. A lamp and two gear
+  // wheels distinguish the industrial group. Preserve the central flower.
+  trim(x,14.966,.777,5.837,.138,.883,edge)
+  trim(x,15.171,.641,5.385,.346,.777,stone)
+  // Solid back and shaped shoulders support the raised central composition.
+  trim(x,15.93,.733,1.296,1.847,.851,stone)
+  trim(x,15.068,1.014,5.691,.145,1.159,pale)
+  for(let sign of [-1,1]){
+   trim(x+1.186*sign,15.663,.542,1.195,1.158,.641,edge)
+   trim(x+2.161*sign,15.312,.692,.934,.318,.779,stone)
+  }
+  loop(x,15.977,.844,.8,1.035,0,sand,0,2*PI,24)
+  for(let j=0;j<2;j++)loop(x,15.977,.91+j*.075,.787-j*.141,1.025-j*.155,.092,pale,0,2*PI,hi?30:16,.233)
+  loop(x,15.977,.946,.569,.783,0,edge,0,2*PI,hi?22:12,.153)
+  for(let i=0;i<8;i++)leaf(x,15.971,.949,(i+.5)*PI/4,.526,.327,.148,stone)
+  flower(x,16.012,1.003,.46,8,pale)
+  bulb(x,15.871,1.135,.121,.273,stone)
+  for(let s of [-1,1]){
+   statue(x+1.315*s,15.055,.665,1.939,s,s===1?'torch':'wing')
+   if(s===-1){
+    statue(x-2.213,15.027,.815,1.19,-1,'seated',true)
+    bulb(x-2.172,15.805,1.099,.211,.437,pale)
+    lathe(x-1.324,16.832,.759,[[0,.201],[.067,.224],[.139,.15],[.201,0]],pale,12)
+    for(let t of [-1,1]){
+     for(let i=0;i<4;i++)leaf(x-2.171+t*.178,16.016-i*.041,1.088,t<0?2.537:.604,.312-i*.034,.089,.086,stone)
+     leaf(x-1.339+t*.109,16.917,.789,t<0?2.355:.786,.259,.14,.088,pale)
+    }
+   }else{
+    const u=x+2.075
+    for(let j=0;j<2;j++){
+     let k=u+.373*j,y=15.566-.181*j,r=.358-.099*j
+     loop(k,y,.914+.113*j,r,r,.091,stone,0,2*PI,18,.191)
+     for(let i=0;i<12;i++){
+      const a=i*PI/6
+      line(k+r*.944*cos(a),y+r*.944*sin(a),k+r*1.119*cos(a),y+r*1.119*sin(a),.933+.113*j,.073,pale)
+      if(i%2===0)line(k,y,k+r*cos(a),y+r*sin(a),.887+.113*j,.058,stone)
+     }
+    }
+    lathe(x+1.972,16.592,.963,[[0,.059],[.22,.076]],stone,9)
+    lathe(x+1.972,16.667,.963,[[0,.086],[.139,.098],[.239,.264],[.331,.276]],stone,10)
+    bulb(x+1.976,16.995,.967,.094,.236,pale)
+   }
+   for(let i=0;i<12;i++){
+    const t=.82+i*.181
+    leaf(x+s*.811*sin(t),15.992+1.046*cos(t),1.012,s*(t<PI/2?.557:-.604)+(s<0?PI:0),.209,.138,.084,stone)
+   }
+   scroll(x+s*.737,15.329,1.042,.272,s,pale)
+   leaf(x,16.951,.9,s<0?2.857:.285,1.384,.258,.139,stone)
+  }
+  fan(x,16.783,1.043,.907,.57)
+ }
+
  function base(U,V,centres,main=false){
   const w=wall(U,V),k=w/centres
   rect(.5*w,7.31,.025,w,14.62,stone)
@@ -225,6 +331,7 @@ function* buildMagnolia(level,modern=false){
      if(mid)rect(xx,3.92,.134,k*.218,.088,bronze)
     }
    }
+   shopDetail(x,k,door)
    if(modern&&!gate&&main){
     face(pos(x-k*.4,4.81,.18),pos(x+k*.4,4.81,.18),pos(x+k*.4,3.74,1.58),pos(x-k*.4,3.74,1.58),green)
     trim(x,3.65,1.6,k*.805,.29,.06,copper)
@@ -233,14 +340,21 @@ function* buildMagnolia(level,modern=false){
   }
   for(let j=0;j<=centres;j++){
    let x=Math.max(.4,Math.min(w-.4,j*k))
-   if(main&&(j===3||j===4))ionic(x,grade,.44,.416,9.34)
+   if(main&&(j===3||j===4))entranceColumn(x,grade)
    else for(let s of [-1,1]){
     let xx=x+s*.229
     trim(xx,4.91,.28,.378,8.76,.27,chalk)
     for(let y of [.68,8.92,9.29])trim(xx,y,.394,.493,.22,.38,stone)
-    if(hi)loop(xx,9.08,.414,.146,.15,.047,pale)
+    if(mid){
+     if(hi)capital(xx,9.297,.259,.165,false)
+     else for(let t of [-1,1])loop(xx+t*.122,9.016,.43,.088,.088,0,edge,0,PI*2,7)
+     trim(xx,.987,.346,.407,.111,.251,stone)
+     rect(xx,4.995,.295,.314,7.772,stone)
+     if(hi)for(let y=1.67;y<8.88;y+=.817)rect(xx,y,.3,.344,.014,edge)
+    }
    }
   }
+  if(centres===7)arcade(w,k,main)
   if(main){
    let x=w/2
    rect(x,10.77,.10,4.09,1.49,night)
@@ -249,9 +363,17 @@ function* buildMagnolia(level,modern=false){
    rect(x,11.51,.182,4.07,.11,bronze);rect(x,11.78,.182,.13,3.15,bronze)
    for(let s of [-1,1])trim(x+s*2.22,10.82,.52,.38,1.42,.42,chalk)
    if(hi)for(let j=1;j<22;j++)line(x+2.055*cos(PI*j/22),11.5+2*sin(PI*j/22),x+2.42*cos(PI*j/22),11.5+2.36*sin(PI*j/22),.544,.033,sand)
-   if(mid)title('MAGNOLIA BUILDING',x,14.157,.294,5.56,.329,deep)
+   if(mid)mosaic(x)
+   if(mid){
+    trim(x,14.23,.598,5.912,.428,.606,stone)
+    trim(x,14.466,.632,6.03,.063,.641,pale)
+    trim(x,14.01,.621,5.969,.037,.62,edge)
+    title('MAGNOLIA BUILDING',x,14.23,.615,5.333,.304,deep)
+   }
    trim(x,14.81,.76,6.1,.28,1.03,stone,1,true)
    // Ulysses Ricci group. Paired figures and cartouche in low relief.
+   if(mid)ricci(x)
+   else{
    bulb(x,14.84,.31,.98,2.41,edge);loop(x,15.92,1.21,.82,1.08,.18,pale)
    for(let s of [-1,1]){
     if(mid)for(let j=0;j<2;j++){
@@ -261,6 +383,7 @@ function* buildMagnolia(level,modern=false){
      line(xx,14.9+h,x+s*.68,16.24,.84,.21,chalk)
     }
     line(x,17,x+s*1.54,17.53,.64,.28,pale)
+   }
    }
   }
  }
@@ -347,7 +470,7 @@ function* buildMagnolia(level,modern=false){
  wall([739.89,36.36],[742.4,36.36])
  lathe(1.25,115.7,-1.56,[[0,1.59],[.64,1.71],[.83,1.24],[1.94,1.24],[2,1.81],[3.52,0]],green,8)
  for(let i=0;i<8;i++)lathe(1.25+1.25*cos(i*PI/4),116.43,-1.56+1.25*sin(i*PI/4),[[0,.12],[1.19,.11]],pale,5)
- return {p:p.slice(0,n),c:c.slice(0,n),uv:uv.slice(0,n/3*2),parts,surveyMetres:true}
+ return finish()
 }
 // Magnolia 01. D52 pp. 8–9 gives the overall sizes, not a fabrication drawing.
 // Original interpretive contours in a 1200 x 900 drawing field. The two outward

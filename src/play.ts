@@ -225,6 +225,9 @@ function interact(){
 }
 function openPoint(p){
  if(adolphusPost(p))return false
+ const rise=courthouseFoot(p)
+ if(rise<0)return false
+ if(rise>0)return !blockedByTransport(p)
  if(blockedByTransport(p))return false
  if(p.x< -91)return stationWalk(p)&&!traffic.some(a=>Math.abs(p.x-a.x)<2.67&&Math.abs(p.z-a.z)<1.22)
  if(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)return false
@@ -315,7 +318,7 @@ function eyeCamera(){
  if(viewing==='horse')return horseView()
  if(viewing==='bank')return bankView()
  if(viewing==='windows')return windowView(windowNo)
- let v={...player,y:1.636+(curb(player)>7.68?.15:0)+(walking&&!reduced()?.024*sin(walkCycle):0),zoom:1.61}
+ let v={...player,y:1.636+Math.max(0,courthouseFoot(player))+(curb(player)>7.68?.15:0)+(walking&&!reduced()?.024*sin(walkCycle):0),zoom:1.61}
  if(mode==='intro'){
    let aspect=innerWidth/innerHeight
    return {x:950,y:2.59,z:85.9,yaw:aspect<1?.943:.827,pitch:aspect<1?.212:.292,zoom:aspect<1?1.15:1.57}
@@ -352,7 +355,7 @@ function updateHud(cam){
    $('windowName').textContent=salonNames[windowNo]
  }else if(viewing==='bank'){
    $('where').textContent='Mercantile National Bank'
-   $('route').textContent='1943 clock  ·  T to change time  ·  C to return'
+   $('route').textContent='1943 clock  '+clock(sec)+'  ·  T to change time  ·  C to return'
  }else if(viewing){
    $('where').textContent='Flying Red Horse'
    $('route').textContent='Magnolia Building  ·  G to return'
@@ -417,7 +420,7 @@ function show(which){
  }else if(['talk','menu','goods','history'].includes(which)){
    shopPage(which)
  }else if(which==='main'){
-  out.innerHTML=kicker+'<p><b>Neiman-Marcus</b> moved to this corner in 1914. New space opened in 1927 and 1928. From the Main Street sidewalk, look for four floors of cream terra cotta. The two extra stories came in the 1950s.</p><p><b>Across Ervay</b>, the Mercantile National Bank rose in 1943. Its pink granite entrances face Main and Commerce. The clock still had wooden faces in 1947. The weather spire came in 1958.</p><p>The two exteriors are interpretations. The merchandise and signs are original designs for this scene. Sunday opening hours are unknown.</p><button id="seeWindows" class="primary">Browse three window displays</button><button class="under" id="seeClock">View the bank clock</button>'
+  out.innerHTML=kicker+'<p><b>Neiman-Marcus</b> moved to this corner in 1914. New space opened in 1927 and 1928. From the Main Street sidewalk, look for four floors of cream terra cotta. The two extra stories came in the 1950s.</p><p><b>Across Ervay</b>, the Mercantile National Bank rose in 1943. Its pink granite entrances face Main and Commerce. All four wooden dials follow Dallas game time. The shorter mast shown here predates the 1958 weather spire. That later beacon used green for fair weather and red for foul, with rising or falling white rings for warming or cooling.</p><p>The two exteriors are interpretations. The merchandise and signs are original designs for this scene. Sunday opening hours are unknown.</p><button id="seeWindows" class="primary">Browse three window displays</button><button class="under" id="seeClock">View the bank clock</button>'
   $('seeWindows').onclick=()=>{resume();windowNo=0;toggleView('windows')}
   $('seeClock').onclick=()=>{resume();toggleView('bank')}
  }else if(which==='landmarks'){

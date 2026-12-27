@@ -126,7 +126,7 @@ function regionalActors(sec,dayIndex){
       // connector and the middle of the bus shed available to the player.
       let x0=rail?-144.25:bus?(lane?232.55:225.32):818.12
       let z0=rail?-239.7-lane*1.92:bus?-40.8:lane?-154:-144.35
-      const endX=rail?-127.15:x0,endZ=rail?z0:bus?-12.7:-113.6
+      const endX=rail?-137.15:x0,endZ=rail?z0:bus?-12.7:-113.6
       const length=Math.hypot(endX-x0,endZ-z0)
       const wait=alight?0:4+q*2.25
       const elapsed=alight?dt-5-q*2.24:dt+17+(length/speed)+wait-q*1.7
