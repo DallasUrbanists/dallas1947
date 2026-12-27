@@ -10,7 +10,11 @@ let frame,calls=0,live=0,peak=0,released=0,uploads=0,bytes=0,peakBytes=0,bound
 const buffers=new Map(),arrays=new WeakMap()
 let position,atOrigin=false,submitted=null,alpha=1,blending=false,partialDraws=0
 let vehicleFades=0,revealUniform=0,revealDraws=0,opaqueDraws=0,shaderSources=[]
+let dialUpload
 const gl=new Proxy({
+ bufferSubData(_,offset,data){
+  if(!offset&&data.length===288&&Math.abs(data[0]-978.6)<6&&data[1]>106)dialUpload=data.slice()
+ },
  BLEND:3042,
  enable(cap){if(cap===this.BLEND)blending=true},
  disable(cap){if(cap===this.BLEND)blending=false},
@@ -74,6 +78,164 @@ assert.equal(ids.load.hidden,true,'Boot must hide loading/error status')
 assert.equal(ids.actions.hidden,false,'Boot must reveal playable title actions')
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
+// A10 office front, auditorium and the canopy above the through sidewalk.
+{
+ const checks=state(`(()=>{
+  const row=guideDestinations().find(e=>e.name==='Majestic Theatre')
+  if(!row||row.key!=='A10'||!openPoint(row)||curb(row)<7.7)throw Error('Elm map arrival')
+  const [left,right]=SECTIONS.A10.find(e=>e.id==='A10-P08').p.map(([x,z])=>metres({x,z}))
+  const width=Math.hypot(right.x-left.x,right.z-left.z),ux=(right.x-left.x)/width,uz=(right.z-left.z)/width
+  const point=(x,d)=>fromMetres({x:left.x+(width/2+x)*ux+d*uz,z:left.z+(width/2+x)*uz-d*ux})
+  for(const [x,d] of [[-6.31,.54],[-4.34,.41],[4.34,.41],[8.21,.31],[-9.49,.3],[14.7,.3],[12.1,.28]]){
+   if(openPoint(point(x,d))||cameraSolidPoint(point(x,d)))throw Error('Majestic case collision '+x)
+  }
+  for(let j=-60;j<=60;j++){
+   const q=point(j/4,Math.abs(j)<=13?.32:1.1)
+   if(!openPoint(q)||!cameraSolidPoint(q))throw Error('Majestic pedestrian clearance '+j)
+  }
+  for(let x=1015.75;x<=1030.6;x+=.21)if(!surveyWalk({x,z:185.93}))throw Error('Closed Elm sidewalk')
+  if(surveyWalk({x:1023,z:193})||surveyWalk({x:1023,z:218}))throw Error('Missing house collision')
+  return [0,1,2].map(i=>{
+   const {p,c,uv}=finishAdolphus(buildMajestic(i))
+   if(!p.every(Number.isFinite)||p.length!==c.length||p.length*2!==uv.length*3)throw Error('Majestic buffers')
+   const arches=new Set(),urns=new Set(),doors=new Set()
+   let high=0,lamps=0,east=0,west=0,min=10
+   const [a,b]=SECTIONS.A10.find(e=>e.id==='A10-P08').p.map(([x,z])=>metres({x,z}))
+   const len=Math.hypot(b.x-a.x,b.z-a.z),u=(b.x-a.x)/len,v=(b.z-a.z)/len
+   for(let j=0;j<p.length;j+=3){
+    const X=p[j]-a.x,Z=p[j+2]-a.z,y=p[j+1],x=X*u+Z*v-len/2,d=X*v-Z*u
+    if(uv[j/3*2]===-3&&![0,1].includes(uv[j/3*2+1]))throw Error('Missing office window lighting')
+    if(d>1.5){
+     min=Math.min(y,min)
+     if(y>22.91){high++;if(x>.24)east++;if(x<-.24)west++}
+     if(uv[j/3*2]===-7.25&&y>4.2&&d<3.92)lamps++
+    }
+    if(d>-.01&&d<.4&&y>16.71&&y<17.12)for(let k of [-12,-7,-3.5,0,3.5,7,12])if(Math.abs(x-k)<.23)arches.add(k)
+    if(Math.abs(y-(i===2?22.898:22.891))<.001&&Math.abs(d-.013)<.001)urns.add(Math.round(x*10))
+    if(y<.6&&d<-.72&&d>-.86)for(let k=0;k<8;k++)if(Math.abs(x-(k-3.5)*7.33/8)<.45)doors.add(k)
+   }
+   if(arches.size!==7||urns.size!==12||doors.size!==8||min<3.3||lamps<80||!east||!west||!high)throw Error('Majestic geometry '+[i,arches.size,urns.size,doors.size,min,lamps,east,west])
+   if(p.length/9>[8500,34000,115000][i])throw Error('Majestic budget')
+   return p.length/9
+  })
+ })()`)
+ console.log('Majestic blade, canopy lamps, entry, arches, urns, street and map passed',checks)
+}
+
+// Old Red. Test the committed module in the projected C1 frame.
+{
+ const report=state(`(()=>{
+  const plan=courthouseFrame(),counts=[]
+  if(plan.towers.length!==8||plan.doors.length!==4)throw Error('C1 survey')
+  for(let level=0;level<3;level++){
+   const {p,c,uv,parts}=finishAdolphus(buildCourthouse(level))
+   if(p.length!==c.length||p.length*2!==uv.length*3||![p,c,uv].every(a=>a.every(Number.isFinite)))throw Error('Old Red buffers')
+   if(parts.filter(s=>s[0].startsWith('Wyvern')).length!==4||parts.filter(s=>s[0].startsWith('Turret')).length!==8)throw Error('Old Red skyline')
+   let peak=0
+   for(let i=0;i<p.length;i+=9){
+    const a=p[i+3]-p[i],b=p[i+4]-p[i+1],c=p[i+5]-p[i+2],d=p[i+6]-p[i],e=p[i+7]-p[i+1],f=p[i+8]-p[i+2]
+    if(Math.hypot(b*f-c*e,c*d-a*f,a*e-b*d)<1e-9)throw Error('Old Red degenerate face')
+    peak=Math.max(peak,p[i+1],p[i+4],p[i+7])
+   }
+   if(peak<32||peak>34||p.length/9>[9000,37000,120000][level])throw Error('Old Red height or budget')
+   counts.push(p.length/9)
+  }
+  for(const {a,w,u,v,span} of plan.doors){
+   const q=(x,d)=>fromMetres({x:a.x+(w/2+x)*u+v*d,z:a.z+(w/2+x)*v-u*d})
+   for(const x of [-span,0,span]){
+    let prior=0
+    for(let i=0;i<=96;i++){
+     const pt=q(x,3-i*.05),rise=courthouseFoot(pt)
+     if(!openPoint(pt)||rise<prior-.001||rise-prior>.04)throw Error('Courthouse stair approach '+[a.x,x,i,rise])
+     prior=rise
+    }
+    if(prior<1.15||openPoint(q(x,-2.07)))throw Error('Courthouse door guard')
+   }
+   for(const s of [-1,1])if(openPoint(q(s*span/2,.21))||openPoint(q(s*(w*.5-.29),1.84)))throw Error('Stone or rail clearance')
+  }
+  const orig=uiPrefs.landmark,submits=[]
+  const draw=landmarkRenderer({create:g=>{const f=()=>submits.push(counts.indexOf(g.p.length/9));f.dispose=()=>{};return f}},finishAdolphus(buildCourthouse(0)),buildCourthouse)
+  uiPrefs.landmark='High';draw({x:-43,z:32},true)
+  uiPrefs.landmark='Medium'
+  for(let i=0;i<42;i++)draw({x:-43,z:32})
+  uiPrefs.landmark=orig
+  if(submits.length!==43||submits[0]!==2||submits.includes(0)||submits.at(-1)!==1)throw Error('Old Red transition')
+  return counts
+ })()`)
+ console.log('Old Red footprint and 12 arcade approaches, posts, rails, cresting, budgets and downgrade passed',report)
+}
+// City Hall. Test the committed module in the projected C12 frame.
+{
+ const report=state(`(()=>{
+  const plan=municipalFrame(),counts=[]
+  if(plan.length!==3)throw Error('C12 survey')
+  for(let level=0;level<3;level++){
+   const {p,c,uv,parts}=finishAdolphus(buildMunicipal(level))
+   if(p.length!==c.length||p.length*2!==uv.length*3||![p,c,uv].every(a=>a.every(Number.isFinite)))throw Error('City Hall buffers')
+   if(!parts.some(([k])=>k.startsWith("Ten Corinthian"))||parts.filter(([k])=>k.startsWith("Paired Corinthian")).length!==2)throw Error("Porticoes")
+   let peak=0
+   for(let i=0;i<p.length;i+=9){
+    const a=p[i+3]-p[i],b=p[i+4]-p[i+1],c=p[i+5]-p[i+2],d=p[i+6]-p[i],e=p[i+7]-p[i+1],f=p[i+8]-p[i+2]
+    if(Math.hypot(b*f-c*e,c*d-a*f,a*e-b*d)<1e-9)throw Error('City Hall degenerate face')
+    peak=Math.max(peak,p[i+1],p[i+4],p[i+7])
+   }
+   if(peak<24.9||peak>25||p.length/9>[9000,37000,120000][level])throw Error('City Hall height or budget')
+   counts.push(p.length/9)
+  }
+  for(const {a,w,u,v,span,main,half} of plan){
+   const q=(x,d)=>fromMetres({x:a.x+(w/2+x)*u+v*d,z:a.z+(w/2+x)*v-u*d})
+   for(const x of main?[-span,0,span]:[0]){
+    let prior=0
+    for(let i=0;i<=124;i++){
+     const pt=q(x,6.9-i*.05),rise=municipalFoot(pt)
+     if(!openPoint(pt)||rise<prior-.001||rise-prior>.04)throw Error('Municipal stair approach '+[a.x,x,i,rise])
+     prior=rise
+    }
+    if(prior<2.39||openPoint(q(x,.5)))throw Error('Municipal door guard')
+   }
+   for(const s of [-1,1])if(openPoint(q(s*span/2,1.22))||openPoint(q(s*(half+.29),4.1)))throw Error('Stone or rail clearance')
+  }
+  const orig=uiPrefs.landmark,submits=[]
+  const draw=landmarkRenderer({create:g=>{const f=()=>submits.push(counts.indexOf(g.p.length/9));f.dispose=()=>{};return f}},finishAdolphus(buildMunicipal(0)),buildMunicipal)
+  uiPrefs.landmark='High';draw({x:1241,z:41},true)
+  uiPrefs.landmark='Medium'
+  for(let i=0;i<42;i++)draw({x:1241,z:41})
+  uiPrefs.landmark=orig
+  if(submits.length!==43||submits[0]!==2||submits.includes(0)||submits.at(-1)!==1)throw Error('City Hall transition')
+  return counts
+ })()`)
+ console.log('City Hall footprint and five stair approaches, columns, cheeks, cresting, budgets and downgrade passed',report)
+}
+
+// Regression walks at the projected frames and the curb outside City Hall.
+{
+ const report=state(`(()=>{
+  const fixtures=[
+   [665.74,12.366,0,-1],[668.4,72.014,0,1],[699.501,24.75,1,0],
+   [746.02,97.005,0,-1],[749.92,97.036,0,-1],
+   [728.71,11.657,0,-1],[733.31,11.657,0,-1],
+   [714.49,60.109,-1,0],[699.248,124.175,1,0]
+  ]
+  for(const [x,z,nx,nz] of fixtures){
+   const at=d=>fromMetres({x:x+nx*d,z:z+nz*d})
+   if(openPoint(at(0))||cameraSolidPoint(at(0))||!openPoint(at(1.12)))throw Error('Entrance clearance '+[x,z])
+  }
+  const [,,,x,z,yaw,pitch]=visits.find(v=>v[1]==='City Hall')
+  const point={x,z}
+  if(!openPoint(point)||curb(point)<7.7)throw Error('Harwood arrival')
+  const anchor={...metres(point),y:1.786}
+  if(boomLimit(anchor,orbitOffset(yaw,pitch-.13,CAMERA_DEFAULT.distance,1,0))<.99)throw Error('City Hall sightline')
+  for(const name of ['City Hall','Adolphus Hotel','Kirby Building','Mercantile National Bank','Magnolia Building']){
+   const [,,,x,z,yaw,pitch]=visits.find(v=>v[1]===name)
+   if(!openPoint({x,z})||curb({x,z})<7.7)throw Error(name+' sidewalk')
+   const pose=chooseOrbit({...metres({x,z}),y:1.786},yaw,pitch-.13,CAMERA_DEFAULT.distance,cameraSolidPoint,fromMetres,'street')
+   if(Math.abs(pose.a)>.01||pose.reach<1.55)throw Error(name+' turned away from destination')
+  }
+  return fixtures.length
+ })()`)
+ console.log('City Hall default camera and entrance clearances passed',report)
+}
+
 // Sample the actual front surfaces in local facade coordinates. A continuous
 // stone band across the doorway used to hide the bottom 77 cm of each leaf.
 {
@@ -109,6 +271,307 @@ const state=expr=>vm.runInContext(expr,env)
  assert(results.every(Boolean),'Keep Magnolia thresholds at sidewalk height and stone below windows')
  console.log('Magnolia threshold and adjacent window checks passed on both streets in all three tiers')
 }
+// Pedestrian 01. Look for the threshold, glazing and projecting brass
+// at all seven entrances, in projected metres from the packed game.
+// The Magnolia depth probes above also guard against a continuous plinth.
+{
+ const result=state(`(()=>{
+  const cases=[
+   [buildKirby,[[748.02,97.25,0,-1],[730.9,97.08,0,-1]]],
+   [buildMagnolia,[[731.01,11.934,0,-1],[715.25,26.85,-1,0]]],
+   [buildAdolphus,[[699.35,26.35,1,0],[663.3,12.58,0,-1],[670,71.8,0,1]]]
+  ]
+  let checked=0
+  for(const [build,doors] of cases)for(const level of [0,1,2]){
+   const {p,c,uv}=finishAdolphus(build(level))
+   if(p.length/9>[9000,37000,120000][level])throw Error(build.name+' street budget '+level)
+   if(![p,c,uv].every(v=>v.every(Number.isFinite)))throw Error(build.name+' nonfinite')
+   for(let i=0;i<p.length;i+=9){
+    const a=p[i+3]-p[i],b=p[i+4]-p[i+1],c=p[i+5]-p[i+2]
+    const d=p[i+6]-p[i],e=p[i+7]-p[i+1],f=p[i+8]-p[i+2]
+    if(Math.hypot(b*f-c*e,c*d-a*f,a*e-b*d)<1e-9)throw Error(build.name+' degenerate triangle '+i/9)
+   }
+   for(const [x,z,nx,nz] of doors){
+    let foot=false,glass=false,handle=false
+    for(let i=0;i<p.length;i+=3){
+     const y=p[i+1]
+     if(y>2.8)continue
+     const u=p[i]-x,v=p[i+2]-z,d=u*nx+v*nz
+     if(d<.034||d>.53||Math.abs(u*nz-v*nx)>1.61)continue
+     if(Math.abs(y-.15)<.001)foot=true
+     if(uv[2*i/3]===-3)glass=true
+     if(y>.9&&y<1.5&&d>.17&&c[i]>.51&&c[i+2]<.52)handle=true
+    }
+    if(!foot||!glass||(level===2&&!handle))throw Error([build.name,level,x,foot,glass,handle].join(' '))
+    checked++
+   }
+  }
+  return checked
+ })()`)
+ assert.equal(result,21)
+ console.log('Seven pedestrian entrances, mesh quality and triangle budgets passed across all three tiers')
+}
+// Kirby 02. Exercise the packaged meshes in the same survey frame as the
+// street. Keep the distinct Harris annex and leave the court open above R05.
+{
+ const checks=state(`(()=>{
+  const selection=SECTIONS.B8W.filter(s=>kirbyPart(s.id))
+  if(selection.length!==7||selection.some(r=>r.id==='B8W-P12'))throw Error('Kirby selection')
+  const counts=[]
+  for(const level of [0,1,2]){
+   const mesh=finishAdolphus(buildKirby(level)),{p,c,uv}=mesh
+   if(!mesh.surveyMetres||c.length!==p.length||uv.length*3!==p.length*2||
+      ![p,c,uv].every(a=>a.every(Number.isFinite)))throw Error('Kirby buffers')
+   counts.push(p.length/9)
+   const heights=new Set(),doors=new Set()
+   let main=0,akard=0,inside=0
+   for(let i=0;i<p.length;i+=9){
+    const x=(p[i]+p[i+3]+p[i+6])/3,y=p[i+1],z=(p[i+2]+p[i+5]+p[i+8])/3
+    if(y===p[i+4]&&y===p[i+7])heights.add(y.toFixed(3))
+    if(x>730&&x<739&&z>114&&z<121&&y>20)inside++
+    if(uv[2*i/3]!==-3)continue
+    if(y>10&&y<10.3&&p[i+4]===y&&p[i+7]>y+2){
+     if(z<97.4&&x>715)main++
+     if(x<714.9&&z>97.4)akard++
+    }
+   }
+   for(let i=0;i<p.length;i+=3){
+    if(p[i]>746&&p[i]<750&&p[i+2]<97.16&&Math.abs(p[i+1]-.15)<.001)doors.add(p[i])
+   }
+   // Use the final buffers so a reintroduced sign, flattened moulding or
+   // omitted low-tier relief cannot pass on part labels alone.
+   const soffit=mesh.parts.findIndex(part=>part[0].includes('carved soffit'))
+   if(soffit<0)throw Error('Missing 1509 Main relief')
+   const start=mesh.parts[soffit][1]*9,end=mesh.parts[soffit+1][1]*9
+   const lobes=new Set()
+   let nearest=0,furthest=1,lowest=5,highest=0
+   for(let i=start;i<end;i+=3){
+    const dx=p[i]-748.016,y=p[i+1],depth=97.254+dx*.00911-p[i+2]
+    nearest=Math.max(nearest,depth);furthest=Math.min(furthest,depth)
+    lowest=Math.min(lowest,y);highest=Math.max(highest,y)
+    if(depth>.48&&depth<.69){
+     const radius=Math.hypot(dx/1.814,(y-3.62)/.756)
+     if(radius<.97)lobes.add((dx<0?-1:1)*(Math.abs(dx)<.77?1:Math.abs(dx)<1.425?2:3))
+    }
+   }
+   if(lobes.size!==6||nearest-furthest<.33||highest-lowest<.32)
+    throw Error('Kirby relief profile '+[level,lobes.size,nearest,furthest,lowest,highest])
+   for(let i=0;i<p.length;i+=3){
+    if(p[i]>746.42&&p[i]<749.61&&p[i+1]>2.9&&p[i+1]<3.46&&p[i+2]<97.12)
+     throw Error('Kirby sign or panel across the lobby transom')
+   }
+   if(main!==22||akard!==17||inside||doors.size<8)throw Error('Kirby windows, court or threshold '+[main,akard,inside,doors.size])
+   if(!selection.filter(r=>r.n).every(r=>heights.has(r.h.toFixed(3))))throw Error('Kirby survey roofs')
+  }
+  const prev=uiPrefs.landmark
+  let live=0,drawn=0
+  const draw=landmarkRenderer({create(mesh){
+   live++
+   const submit=()=>{drawn=mesh.p.length/9}
+   submit.dispose=()=>live--
+   return submit
+  }},finishAdolphus(buildKirby(0)),buildKirby)
+  try{
+   const near={x:703,z:87}
+   uiPrefs.landmark='High'
+   draw(near)
+   if(drawn!==counts[0])throw Error('Kirby fallback')
+   draw(near,true)
+   if(drawn!==counts[2])throw Error('Kirby high detail')
+   uiPrefs.landmark='Medium'
+   draw(near,true)
+   if(drawn!==counts[1])throw Error('Kirby medium detail')
+   draw({x:0,z:0})
+   if(live!==0)throw Error('Kirby eviction')
+  }finally{uiPrefs.landmark=prev}
+  return counts
+ })()`)
+ assert(checks[0]<10000&&checks[1]<35000&&checks[2]<100000&&checks[1]>2*checks[0]&&checks[2]>2*checks[1])
+ console.log('Kirby survey, bays, clear transom, carved soffit, threshold, court and mesh switching passed',Array.from(checks))
+}
+// Southwestern Life • check the actual shipped tiers and the registered property edges.
+{
+ assert.deepEqual(Array.from(state('SECTIONS.C9.filter(r=>lifePart(r.id)).map(r=>r.id)')),['C9-P01','C9-P02','C9-P03','C9-R01','C9-R02'])
+ const sizes=Array.from(state(`[0,1,2].map(level=>{
+  const g=finishAdolphus(buildLife(level)),{p,c,uv,parts}=g
+  if(![p,c,uv].every(a=>a.every(Number.isFinite))||p.length!==c.length||uv.length*3!==p.length*2)throw Error('SWL buffers')
+  let n=0,high=0
+  for(let i=parts[5][1]*9;i<p.length;i+=3){
+   high=Math.max(high,p[i+1])
+   if(p[i]>763.46||p[i]<742.33||p[i+2]>72.03||p[i+2]<42.28)throw Error('site edge')
+  }
+  if(high>13.4||high<13)throw Error('site stage')
+  // One pair of sidewalk-height floor triangles per door, before the site.
+  const floors=[]
+  for(let i=0;i<parts[5][1]*9;i+=9){
+   if([1,4,7].every(j=>Math.abs(p[i+j]-.15)<.0001))floors.push(i)
+  }
+  if(floors.length!==20)throw Error('ten thresholds')
+  for(let k=0;k<10;k++){
+   const axis=k<5?0:2,across=2-axis
+   const points=floors.slice(k*2,k*2+2).flatMap(i=>[i,i+3,i+6])
+   const span=j=>Math.max(...points.map(i=>p[i+j]))-Math.min(...points.map(i=>p[i+j]))
+   const wide=k===0||k===6
+   if(Math.abs(span(axis)-(wide?2.37:1.27))>.01||Math.abs(span(across)-(wide?.881:.631))>.012)throw Error('recess size')
+   const center=points.reduce((a,i)=>a+p[i+axis],0)/6
+   const edge=(k<5?Math.max:Math.min)(...points.map(i=>p[i+across]))
+   for(let i=0;i<parts[5][1]*9;i+=9){
+    const tri=[i,i+3,i+6]
+    const depths=tri.map(j=>(p[j+across]-edge)*(k<5?-1:1))
+    if(Math.min(...depths)>(wide?.69:.47)||Math.max(...depths)<-.3)continue
+    if(tri.every(j=>p[j+1]<=.151)||tri.every(j=>p[j+1]>=2.5))continue
+    const dx=tri.map(j=>p[j+axis]-center)
+    if(Math.min(...dx)<.52&&Math.max(...dx)>-.52)throw Error('blocked opening '+k)
+   }
+  }
+  for(let x=716;x<754;x+=.25)if(!surveyWalk({x,z:77.4}))throw Error('Main walk')
+  for(let z=44;z<75;z+=.25)if(!surveyWalk({x:714.5,z}))throw Error('Akard walk')
+  for(let x of [717,726,740,750])if(surveyWalk({x,z:70}))throw Error('site collision')
+  if(!surveyWalk({x:693,z:98.3}))throw Error('visit point')
+  return p.length/9
+ })`))
+ assert(sizes[0]<9000&&sizes[0]<sizes[1]&&sizes[1]<sizes[2])
+ assert.equal(state('guideDestinations().findIndex(r=>r.name==="Southwestern Life")'),86)
+ console.log('Southwestern Life geometry, annex, map destination, walks and collision passed',sizes)
+}
+// Dallas Union Terminal. Check the built vertices in physical metres.
+{
+ const sizes=state(`(()=>{
+  const check=(v,label)=>{if(!v)throw Error('Union Terminal '+label)}
+  const out=[]
+  for(let i=0;i<3;i++){
+   const {p,c,uv,parts}=finishAdolphus(buildUnion(i))
+   out.push(p.length/9)
+   check(out[i]<[9000,33000,115000][i]&&out[i]>(out[i-1]||5000),'detail budget')
+   check(p.length===c.length&&2*p.length===3*uv.length&&[p,c,uv].every(a=>a.every(Number.isFinite)),'buffers')
+   check(parts.length===7,'construction groups')
+   const feet=new Set(),columns=new Set(),arches=new Set(),steps=new Set()
+   for(let j=0;j<p.length;j+=3){
+    const x=p[j],y=p[j+1],z=p[j+2],w=z-unionZ
+    if(y>6.78&&y<7.03&&x>unionFront-1.88&&x<unionFront-.012)
+     for(let a of [-10.5,0,10.5])for(let s of [-1,1]){
+      const u=a+s*3.09
+      if(Math.hypot(w-u,x-unionFront+.888)<.925)columns.add(u)
+     }
+    if(y>15.43&&y<15.55&&Math.abs(x-unionFront+4.785)<.01)
+     for(let a of [-10.5,0,10.5])if(Math.abs(w-a)<.15)arches.add(a)
+    for(let a of [-10.5,10.5,-27.67,27.67]){
+     const d=unionFront-(Math.abs(a)>20?1.22:0),q=x-d
+     if(Math.abs(w-a)<3.24&&q>-.35&&q<-.15&&Math.abs(y-.16)<.01)feet.add(a)
+     if(Math.abs(w-a)<3.1&&q>.01&&q<.5)check(y<=.17||y>2.3,'raised threshold')
+    }
+    if(x< -144&&y<.33&&Math.abs(z-midwayZ)<2)steps.add(Math.round((-x-146.95)/12.4))
+    if(x< -143&&y<6.59&&Math.abs(z-midwayZ)<11){
+     for(let k=0;k<10;k++){
+      const rail=trackX(z)+terminalRail(k)
+      check(Math.abs(rail-x)>1.65,'rail clearance')
+     }
+    }
+   }
+   check(columns.size===6&&arches.size===3&&feet.size===4&&steps.size===5,'bays or stairs '+[columns.size,arches.size,feet.size,steps.size])
+  }
+  for(let k=0;k<10;k++){
+   const x=trackX(-237)+terminalRail(k)
+   if(!k)check(x===-151,'coach alignment')
+   if(k)check(terminalRail(k-1)-terminalRail(k)>4.2,'adjacent tracks')
+   for(let j=0;j<5;j++)check(Math.abs(x+146.95+12.4*j)>3.99,'platform or canopy center')
+  }
+  const walk=(x,z)=>stationWalk(fromMetres({x,z}))
+  for(let z=-263;z< -160;z+=.5)check(walk(-103,z)&&walk(-138,z),'side aisles '+z)
+  for(let x=-144;x< -101;x+=.5)check(walk(x,-262)&&walk(x,-159),'end walks '+x)
+  for(let z=-253;z< -169;z++)check(!walk(-118,z),'shell '+z)
+  check(stationWalk(berth)&&!walk(-146.95,midwayZ)&&walk(-145.37,midwayZ),'boarding')
+  check(!walk(-122.91,-259.34),'canopy post')
+  return out
+ })()`)
+ console.log('Union Terminal colonnade, arches, door groups, midway, platform clearance and walks passed',sizes)
+}
+// Mercantile. Check the actual hand vertices as seen from outside each wall.
+// Include fractional minutes, noon, midnight, reverse seeks and a day roll.
+{
+ const result=state(`(()=>{
+  const {seek,b}=mercMovement(),sizes=[],check=(q,msg)=>{if(!q)throw Error(msg)}
+  const times=[0,3*3600,21600,33300,43199.75,43200,86399,86400,90061,36799.5,12600,0]
+  for(const t of times){
+   seek(t)
+   for(let j=0;j<4;j++)for(let k=0;k<2;k++){
+    const tip=(2*j+k)*36+24
+    const x=b.p[tip]-mercX,z=b.p[tip+2]-mercZ
+    const right=[x,-z,-x,z][j],out=[-z,-x,z,x][j],up=b.p[tip+1]-mercY
+    const angle=(k?(t/60)%60*6:(t/3600)%12*30)*Math.PI/180
+    const length=4.57*(k?.907:.614)
+    check(Math.abs(right-length*Math.sin(angle))<.0001&&Math.abs(up-length*Math.cos(angle))<.0001,'dial orientation or time '+[t,j,k])
+    check(Math.abs(out-(mercDepth+.28+.095*k))<.0001,'blade misses face')
+   }
+  }
+  check(SECTIONS.C10.filter(r=>mercPart(r.id)).length===13,'survey coverage')
+  for(const tier of [0,1,2]){
+   const {p,c,uv}=finishAdolphus(buildMerc(tier))
+   sizes.push(p.length/9)
+   check(p.length===c.length&&uv.length*3===2*p.length&&[p,c,uv].every(a=>a.every(Number.isFinite)),'bad geometry')
+   let h=0
+   for(let i=1;i<p.length;i+=3)h=Math.max(h,p[i])
+   check(Math.abs(h-495*.3048)<.2,'1947 mast height')
+   for(const sign of [-1,1])for(let k=-2;k<=2;k++){
+    const x=973.735+k*1.612,z=sign===1?71.81:12.14
+    let pavement=false
+    for(let i=0;i<p.length;i+=9){
+     const a=p[i]-x,d=p[i+3]-x,e=p[i+6]-x
+     if(Math.min(a,d,e)>.51||Math.max(a,d,e)<-.51)continue
+     const y=[p[i+1],p[i+4],p[i+7]],u=[p[i+2],p[i+5],p[i+8]].map(v=>(v-z)*sign)
+     if(Math.max(...u)<.34||Math.min(...u)>1)continue
+     if(y.every(v=>Math.abs(v-.15)<.001))pavement=true
+     check(Math.max(...y)<.151||Math.min(...y)>2.1,'portal ledge')
+    }
+    check(pavement,'missing threshold')
+   }
+  }
+  for(let x=893;x<909;x+=.25)check(surveyWalk({x,z:77})&&surveyWalk({x,z:11}),'street access')
+  for(let z=13;z<75;z+=.25)check(surveyWalk({x:891,z}),'Ervay access')
+  check(!surveyWalk({x:903,z:47}),'bank collision')
+  return sizes
+ })()`)
+ assert(result[0]<9000&&result[1]<36000&&result[2]<120000&&result[0]<result[1]&&result[1]<result[2])
+ console.log('Mercantile four dials, 96 hand readings, mast, portals, street walks and collision passed',result)
+}
+
+// Gulf States. Exercise the packaged meshes and the public walking routes.
+{
+ assert.deepEqual(Array.from(state('SECTIONS.B7E.filter(r=>gulfPart(r.id)).map(r=>r.id)')),['B7E-P09','B7E-P10','B7E-P11','B7E-X02','B7E-X03'])
+ const counts=Array.from(state(`[0,1,2].map(level=>{
+  const g=finishAdolphus(buildGulf(level)),{p,c,uv,parts}=g
+  if(![p,c,uv].every(a=>a.every(Number.isFinite))||p.length!==c.length||uv.length*3!==p.length*2)throw Error('Gulf buffers')
+  for(let roof of [50.292,53.34,56.388])if(!p.some((y,i)=>i%3===1&&Math.abs(y-roof)<.0001))throw Error('missing roof')
+  const floors=[]
+  for(let i=0;i<p.length;i+=9)if([1,4,7].every(j=>Math.abs(p[i+j]-.15)<.0001))floors.push(i)
+  if(floors.length!==10)throw Error('threshold triangles '+floors.length)
+  for(let k=0;k<5;k++){
+   let axis=k<2?0:2,cross=2-axis,side=k<2?-1:1
+   let pts=floors.slice(k*2,k*2+2).flatMap(j=>[j,j+3,j+6])
+   let span=j=>Math.max(...pts.map(i=>p[i+j]))-Math.min(...pts.map(i=>p[i+j]))
+   if(span(axis)<1.25||span(cross)<.41)throw Error('door dimensions')
+   let center=pts.reduce((s,i)=>s+p[i+axis],0)/6
+   let back=Math.min(...pts.map(i=>side*p[i+cross]))
+   for(let i=0;i<p.length;i+=9){
+    let v=[i,i+3,i+6]
+    if(v.every(j=>p[j+1]<.151)||v.every(j=>p[j+1]>2.1))continue
+    if(v.every(j=>side*p[j+cross]<back+.2)||v.every(j=>side*p[j+cross]>back+span(cross)+.35))continue
+    let a=v.map(j=>p[j+axis]-center)
+    if(Math.min(...a)<.48&&Math.max(...a)>-.48)throw Error('blocked entrance '+k)
+   }
+  }
+  for(let x=681;x<695;x+=.2)if(!surveyWalk({x,z:98.1}))throw Error('Main blocked')
+  for(let z=98;z<132;z+=.2)if(!surveyWalk({x:694,z}))throw Error('Akard blocked')
+  for(let z of [105,118,127])if(surveyWalk({x:688,z}))throw Error('walk through building')
+  if(!surveyWalk({x:713,z:76}))throw Error('map arrival')
+  return p.length/9
+ })`))
+ assert(counts[0]<9500&&counts[0]<counts[1]&&counts[1]<counts[2]&&counts[2]<125000)
+ assert.equal(state('guideDestinations().findIndex(r=>r.name==="Gulf States Building")'),87)
+ console.log('Gulf States roof steps, five doors, street walks, collision and map passed',counts)
+}
+
+
 // Magnolia 01. Exercise the real packaged model and both rotating faces.
 {
  assert.equal(state('SECTIONS.C9.filter(r=>magnoliaPart(r.id)).length'),8)
@@ -171,7 +634,10 @@ const state=expr=>vm.runInContext(expr,env)
   draw(p);if(adolphusVisible!==0)throw Error('immediate fallback')
   for(let i=0;i<48;i++)draw(p)
   if(adolphusVisible!==2||live>2)throw Error('high')
-  for(let i=0;i<42;i++)draw({x:850,z:8})
+  for(let i=0;i<42;i++){
+   draw({x:850,z:8})
+   if(adolphusVisible===0)throw Error('Low flash while streaming Medium')
+  }
   if(adolphusVisible!==1)throw Error('medium in distance')
   draw({x:963,z:8})
   if(adolphusVisible!==0)throw Error('long view')
@@ -389,7 +855,7 @@ ids.chooseExperience.onclick();ids.stpaul.onclick();frame(t+=15)
 assert.match(ids.storeGuide.textContent,/Titche/)
 press('b');assert.match(ids.placeResults.innerHTML,/Ferris Plaza/);assert.match(ids.placeResults.innerHTML,/Hotel Southland/)
 assert.match(ids.placeResults.innerHTML,/First Presbyterian/);assert.match(ids.placeResults.innerHTML,/Interurban yard/);assert.match(ids.placeResults.innerHTML,/Cokesbury/)
-assert.equal(state('guideDestinations().length'),86)
+assert.equal(state('guideDestinations().length'),89)
 ids.findPlace.value='republic';ids.findPlace.oninput();assert.match(ids.placeResults.innerHTML,/Republic National/)
 ids.result23.onclick();assert.match(ids.placeCard.innerHTML,/Field guide/);ids.visitPlace.onclick();frame(t+=25);assert.equal(ids.sheet.hidden,true)
 press('m');visit(19);frame(t+=25)
@@ -404,12 +870,20 @@ ids.windowNext.onclick();frame(t+=25);assert.match(ids.windowName.textContent,/M
 press('e');frame(t+=25)
 press('m');visit(2,true);frame(t+=25);assert.match(ids.where.textContent,/Mercantile/)
 press('c');frame(t+=20);assert.match(ids.hint.textContent,/clock/)
+// Verify the in-game draw path sends the current simulation time to all hands.
+assert(dialUpload)
+assert.deepEqual(Array.from(dialUpload),Array.from(state('(()=>{let m=mercMovement();m.seek(sec);return m.b.p})()')))
+console.log('Mercantile close view matches live simulation seconds')
 ids.chooseExperience.onclick();ids.akard.onclick();frame(t+=20)
 press('g');frame(t+=16);assert.match(ids.where.textContent,/Flying/)
 press('t');ids.picker.valueAsNumber=19*3600000;ids.go.onclick();frame(t+=24)
 assert.match(ids.where.textContent,/Flying/)
 press('e');frame(t+=20);assert.match(ids.where.textContent,/Akard/)
 press('m');ids.marker85.onclick();assert.equal(state('panel'),'departures')
+assert.match(ids.terminalInfo.innerHTML,/Houston Street/)
+ids.unionFront.onclick();frame(t+=25)
+assert(state("mode==='foot'&&openPoint(player)&&Math.abs(player.yaw+Math.PI/2)<.01&&Math.abs(player.x+72.4)<.01"))
+press('m');ids.marker85.onclick()
 assert.equal(ids.scheduleTitle.textContent,'Union Terminal');ids.terminalVisit.onclick();frame(t+=16);assert.match(ids.hint.textContent,/Board passenger/)
 press('e');frame(t+=32000);assert.match(ids.where.textContent,/Coach/)
 press('e');frame(t+=16);assert.match(ids.hint.textContent,/Stand up/)
@@ -459,7 +933,7 @@ const overview=state('placeGroups(placeTree(guideDestinations().map(mapPoint),gu
 const terminalIds=state('guideDestinations().flatMap((p,i)=>p.terminal?[i]:[])')
 assert.equal(terminalIds.length,3)
 const counts=overview.flatMap(n=>n.indices).concat(terminalIds)
-assert.equal(counts.length,86);assert.equal(new Set(counts).size,86)
+assert.equal(counts.length,89);assert.equal(new Set(counts).size,89)
 const cluster=overview.find(g=>g.indices.length>3)
 const button=ids['cluster'+cluster.indices[0]]
 assert.equal(button.hidden,false);assert.equal(Number(button.textContent),cluster.indices.length)
@@ -592,7 +1066,7 @@ for(const key of names){
  assert.equal(typical.calls.filter(c=>c.day!==3).length,rows.length)
 }
 assert.equal(dated,345)
-for(let i=0;i<86;i++){
+for(let i=0;i<89;i++){
  const marker=ids['marker'+i]
  if(terminalIds.includes(i)){
   assert.equal(marker.hidden,false)
@@ -682,7 +1156,7 @@ reduced=true;measuredHeight=340;ids.menuHome.onclick()
 assert.equal(transitions.length,3);ids.close.onclick()
 assert.equal(state('dialogHeight'),0)
 console.log('Verified menu height changes, interruption, inline resize and reduced motion with simulated measurements')
-console.log('Verified the searchable map, all 86 destinations, pan/zoom/pinch, 18 lines, day/time presets, switch and direct project notes')
+console.log('Verified the searchable map, all 89 destinations, pan/zoom/pinch, 18 lines, day/time presets, switch and direct project notes')
 console.log('Verified look toggle, release, menus, fallback, fountain visit and audio event wiring')
 console.log('Packaged offline module: launched, drew scene, boarded, seated and exited via controls.',calls,'draw calls across test frames.')
 const menuMedia=env.window.matchMedia

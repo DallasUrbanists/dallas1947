@@ -46,8 +46,8 @@ function gameReference(source,layer){
   box[2]=Math.max(box[2],ring[i]);box[3]=Math.max(box[3],ring[i+1])
  }
  const pending=new Set(roadReview.pending)
- let showRemoved=false
- const included=f=>!f.excluded||showRemoved
+ let showRemoved=false,narrow=false
+ const included=f=>f.excluded?showRemoved:!narrow||f.match
  $('#gmCorridors').setAttribute('d',path(roadReview.hull))
  function prepare(){
   if(roads.length)return
@@ -61,18 +61,20 @@ function gameReference(source,layer){
    const bounds=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
    const center=[(bounds[0]+bounds[2])/2,(bounds[1]+bounds[3])/2]
    const id='gis/'+oid+(context?'/park':'')
-   const excluded=roadReview.removed[oid]
+   const change=surface.later[oid],excluded=roadReview.removed[oid]||change
    const review=pending.has(oid)
    const sub=(context?'Park Cities':'Dallas')+' · Modern GIS #'+oid+(excluded?' · Removed':review?' · Check connection':'')
-   const f={id,sub,excluded,review,sourceLayer,name,label:name,kind,fcc,seg,context,paths,box:bounds,center,type:'gis',
-    terms:searchText([name,'GIS',oid,seg].join(' ')),n:'g'+roads.length}
+   const [screenCode,plate]=surface.screen[id.slice(4)]?.split('.').map(Number)||[]
+   const match=screenCode===4||!!surface.anchors[id.slice(4)]
+   const f={id,oid,plate,screenCode,match,sub,change,excluded,review,sourceLayer,name,label:name,kind,fcc,seg,context,paths,box:bounds,center,type:'gis',
+    terms:searchText([name,'GIS',oid,seg,change].join(' ')),n:'g'+roads.length}
    roads.push(f)
    const tileId=center.map(v=>Math.floor(v/size)).join()
    let tile=tiles.get(tileId)
-   if(!tile)tiles.set(tileId,tile={box:bounds.slice(),ink:['','','','',''],items:[]})
+   if(!tile)tiles.set(tileId,tile={box:bounds.slice(),ink:Array(7).fill(''),items:[]})
    tile.items.push(f)
    bounds.forEach((v,i)=>tile.box[i]=(i<2?Math.min:Math.max)(tile.box[i],v))
-   const style=excluded?(context?4:1):context?2:sourceLayer===1?3:0
+   const style=excluded?(context?4:1):match?(context?5:6):context?2:sourceLayer===1?3:0
    tile.ink[style]+=parts.map(flat=>'M'+flat.join(' ')).join('')
   }
   for(const tile of tiles.values()){
@@ -82,7 +84,8 @@ function gameReference(source,layer){
  }
  const network=$('#gmNetwork')
  let last='',nearby=[]
- function draw(x,y,s,w,h,limits,compare,dim,shade,unnamed,corridors,removed){
+ function draw(x,y,s,w,h,limits,compare,dim,shade,unnamed,corridors,removed,filter){
+  narrow=filter
   showRemoved=removed
   const u=w/2-x*s,v=h/2-y*s
   const transform='translate('+u+' '+v+') scale('+s+')'
@@ -97,7 +100,7 @@ function gameReference(source,layer){
    nearby=keys.map(k=>tiles.get(k))
    network.innerHTML=nearby.map(t=>t.svg).join('')
   }
-  layer.setAttribute('class',(s<.017?'wide':'detail')+(dim?' dim':'')+(limits?' limits':'')+(compare?' modern':'')+(corridors?' corridors':'')+(removed?' removed':''))
+  layer.setAttribute('class',(s<.017?'wide':'detail')+(dim?' dim':'')+(limits?' limits':'')+(compare?' modern':'')+(corridors?' corridors':'')+(removed?' removed':'')+(narrow?' narrow':''))
  }
  function nearest([x,y],radius){
   let hit

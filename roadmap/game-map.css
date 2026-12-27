@@ -184,3 +184,23 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
  #gmTint,#gmUnnamed,#gmTowns{transition:opacity .28s ease}
  #gmTowns text{transition:font-size .2s}
 }
+
+#gmPrint{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#gmPrint.on{opacity:.78}
+.gmRoad5{opacity:.39}
+.narrow .gmRoad0,.narrow .gmRoad2,.narrow .gmRoad3{opacity:0;visibility:hidden}
+#gmStudy small{display:block;line-height:1.4}
+@media(prefers-reduced-motion:no-preference){
+ #gmPrint,.gmRoad0,.gmRoad2,.gmRoad3{transition:opacity .3s,visibility .3s}
+}
+
+#gmInfo .gmAudit{display:grid;gap:4px;grid-template-columns:repeat(3,1fr);margin:12px 0}
+#gmInfo .gmAudit span{border-top:2px solid #b9a87c;padding:8px 0 0;color:#43564b;font-size:12px}
+#gmInfo .gmAudit b{display:block;font:23px Georgia,serif;color:#133830}
+#gmInfo h3{font:20px Georgia,serif;margin:20px 0 7px}
+#gmInfo .gmAuditNote{padding:10px 12px;background:#f1ebdb;color:#4a392b;border-left:3px solid #963d27}
+#gmInfo .gmSection{display:block;font-size:12px;font-weight:500;color:#495c54;margin:4px 0}
+#gmLayers [data-gm=walk]{color:var(--brick)}
+#gmInfo [data-go]:hover,#gmInfo [data-gm=walk]:hover{color:var(--brick)}
+#gmInfo summary{cursor:pointer;color:var(--brick);padding:10px 0;font-weight:650}
+#gmInfo details{border-block:1px solid #d7d2c3;margin-top:6px}

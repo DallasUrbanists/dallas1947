@@ -181,11 +181,12 @@ void main(){
   res=mix(res,col*vec3(1.093,.977,.819)*(.985-.17*smoothstep(.6,2.54,pool)),.87);
  }
  if(day<.94){
+  if(location.y>150.44 && abs(location.x-978.6)<.32 && abs(location.z-44.65)<.32)res=mix(res,vec3(1.,.12,.035),1.-day);
   // Interior pools behind the recessed storefront windows, and a lit clock dial.
-  if(location.x>892. && location.x<937. && location.z>12. && location.z<76. && location.y<3.788){
+  if(location.x>956. && location.x<995. && location.z>11. && location.z<73. && location.y<3.788){
    res=mix(res,col*vec3(1.11,.926,.692),.86*(1.-day));
   }
-  if(location.x>959. && location.x<1002. && location.z>36. && location.z<52. && location.y>108. && location.y<119. && col.r>.995){
+  if(location.x>971. && location.x<986. && location.z>37. && location.z<52. && location.y>107.4 && location.y<116.9 && paint.r>.955 && paint.g>.85 && paint.b<.81){
    res=mix(res,vec3(1.,.787,.452),.95*(1.-day));
   }
   if(letter.x>=0. && col.r>.75 && col.g>.6)res+=vec3(.53,.32,.089)*(1.-day);
@@ -193,6 +194,12 @@ void main(){
  float mist=weather.y*(.0014*warm+.003*weather.x);
  float haze=1.-exp(-(.0023+mist)*max(d-6.,0.)-.000018*d*d);
  res=mix(res,air,haze*(1.-.69*smoothstep(16.,88.,location.y)));
+ // Incandescent bill faces and lamps. Warm spill fades at the canopy ends.
+ if(letter.x== -7.25)res=mix(res,col*vec3(1.24,1.13,.94),1.-day);
+ if(location.x>1173. && location.x<1199. && location.z>176. && location.z<184. && location.y<5.4){
+  float pool=(1.-smoothstep(9.,12.,abs(location.x-1185.72)))*(1.-smoothstep(1.55,4.,abs(location.z-180.49)));
+  res+=col*vec3(.65,.42,.19)*pool*(1.-day);
+ }
  if(paint.r>2.)res=air;
  if(paint.r>2. || location.y>92.){
    vec3 toSign=neon+delta;
@@ -414,11 +421,10 @@ function graphics(useBabylon){
  const sky=new Batch()
  sky.block(0,0,0,396,396,396,'ffffff')
  sky.c.fill(4)
- const hands=[clockHand(true),clockHand(false)]
- setHands(hands,0)
+ const merc=mercMovement()
  const storeWalls={front:new Batch(),awning:new Batch(),west:new Batch(),back:new Batch(),east:new Batch(),upper:new Batch()}
  const furniture=new Batch(),overhead=new Batch()
- const models=[sky,town(furniture,storeWalls,overhead),buildTram(),doorPanel(),...[0,1,2,3,4].map(sedan),sodaGlass(),akard(),pegasus(),terminal(),railcar(true),railcar(false),coachDoor(),eastEnd(),...hands]
+ const models=[sky,town(furniture,storeWalls,overhead),buildTram(),doorPanel(),...[0,1,2,3,4].map(sedan),sodaGlass(),akard(),pegasus(),terminal(),railcar(true),railcar(false),coachDoor(),merc.b]
  for(let k of [1,10,12,16])projectBatch(models[k])
  projectBatch(furniture)
  const body=new Map()
@@ -445,14 +451,15 @@ function graphics(useBabylon){
  // Reserve every close-up sign before uploading the fixed texture.
  for(let k=0;k<16;k++)if(k%3===2)shop(new Batch(),0,12.77,8,k,true,'TAILOR')
  const coarse=blocks.map(b=>districtBlock(b,false))
- const hotelLow=finishAdolphus(buildAdolphus(0)),magnoliaLow=finishAdolphus(buildMagnolia(0))
- rideRoof=rideRoofMap([...coarse,hotelLow,magnoliaLow,models[1],models[10],models[12],models[16],...Object.values(storeWalls)])
- const field=urbanField([...coarse,hotelLow,magnoliaLow]),sheet=materialSheet()
+ const majesticLow=finishAdolphus(buildMajestic(0)),unionLow=finishAdolphus(buildUnion(0)),mercLow=finishAdolphus(buildMerc(0)),hotelLow=finishAdolphus(buildAdolphus(0)),magnoliaLow=finishAdolphus(buildMagnolia(0)),lifeLow=finishAdolphus(buildLife(0)),gulfLow=finishAdolphus(buildGulf(0)),kirbyLow=finishAdolphus(buildKirby(0)),courtLow=finishAdolphus(buildCourthouse(0)),cityLow=finishAdolphus(buildMunicipal(0))
+ rideRoof=rideRoofMap([...coarse,majesticLow,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow,models[1],models[10],models[12],...Object.values(storeWalls)])
+ const field=urbanField([...coarse,majesticLow,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow]),sheet=materialSheet()
  const r=useBabylon?babylon((window as any).BABYLON,field,sheet):direct(field,sheet)
  const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
  const drawFurniture=r.create(furniture,true),drawRails=r.create(projectBatch(overhead))
  const fades=storeWallFades()
  const storeDraws=Object.entries(storeWalls).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
+ const drawMajestic=landmarkRenderer(r,majesticLow,buildMajestic),drawUnion=landmarkRenderer(r,unionLow,buildUnion),drawMerc=landmarkRenderer(r,mercLow,buildMerc)
  const vehicles=new Map(),occupied=riderDraws(r)
  function moving(k,v){
    const q=poseM(v)
@@ -463,7 +470,7 @@ function graphics(useBabylon){
    vehicles.get(k)([q.x,0,q.z,q.yaw],!seatedView())
  }
  const wires=new Map(),signals=new Map()
- const neighborhoods=makeBlockCache(r,coarse),drawHotel=landmarkRenderer(r,hotelLow),drawMagnolia=landmarkRenderer(r,magnoliaLow,true)
+ const neighborhoods=makeBlockCache(r,coarse),drawHotel=landmarkRenderer(r,hotelLow),drawMagnolia=landmarkRenderer(r,magnoliaLow,buildMagnolia),drawLife=landmarkRenderer(r,lifeLow,buildLife),drawGulf=landmarkRenderer(r,gulfLow,buildGulf),drawKirby=landmarkRenderer(r,kirbyLow,buildKirby),drawCourt=landmarkRenderer(r,courtLow,buildCourthouse),drawCity=landmarkRenderer(r,cityLow,buildMunicipal)
  function resize(){
    const [w,h]=renderSize(innerWidth,innerHeight,window.devicePixelRatio)
    if(cvs.width!==w||cvs.height!==h)r.resize(w,h)
@@ -479,10 +486,18 @@ function graphics(useBabylon){
    drawArchitecture(storeDraws,[0,0,0,0],opacity)
    neighborhoods(cam,opacity,benchmark)
    drawMagnolia(eye,benchmark)
+   drawKirby(eye,benchmark)
+   drawCourt(eye,benchmark)
+   drawCity(eye,benchmark)
+   drawMajestic(eye,benchmark)
+   drawGulf(eye,benchmark)
+   drawUnion(eye,benchmark)
+   if(drawMerc(eye,benchmark)){merc.seek(t);draws[16]([0,0,0,0])}
+   drawLife(eye,benchmark)
    if(benchmark){
      drawHotel(eye,true)
      draws[10]([0,0,0,0]);draws[11](placement(mount(t)))
-     draws[16]([0,0,0,0]);r.end();return
+     r.end();return
    }
    drawHotel(eye)
    const pcc=rideFrame?.v.key==='pcc'
@@ -496,11 +511,6 @@ function graphics(useBabylon){
    for(let p of cars)if(dist(cam,p)<128){if(p.key>4)moving('auto'+p.key,p);else draws[4+p.key](placement([p.x,0,p.z,p.yaw]),!seatedView())}
    if(blockDistance({x:792,z:44,joined:true},cam)<364){
     draws[10]([0,0,0,0]);draws[11](placement(mount(t)))
-   }
-   if(blockDistance({x:924,z:44},cam)<364){
-    draws[16]([0,0,0,0])
-    setHands(hands,t)
-    for(let p of clockPlacements(t))draws[17+p.k](placement([p.x,p.y,p.z,p.yaw]))
    }
    if(cam.x<106){
     draws[12]([0,0,0,0],!!rideFrame)

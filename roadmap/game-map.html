@@ -1,4 +1,5 @@
  <section id="game-map" hidden aria-label="Game map of Dallas, March 2, 1947">
+  <canvas id="gmPrint" aria-hidden="true"></canvas>
   <svg id="gmBase" aria-hidden="true" fill="none"><g id="gmReference"><path id="gmCorridors" fill-rule="evenodd" vector-effect="non-scaling-stroke"/><g id="gmNetwork" class="gmNetwork"></g></g></svg>
   <svg id="gmCanvas" role="group" tabindex="0" aria-label="Game map. Arrow keys to pan, plus or minus to zoom. Search for individual features."></svg>
   <svg id="gmVeil" aria-hidden="true" fill="none">
@@ -23,11 +24,15 @@
    <button data-gm="close" class="gmClose" aria-label="Close panel">×</button>
    <strong>Map layers</strong>
    <button data-gm="city">Fit Dallas limits</button>
+   <button data-gm="walk">Inspect restored streets →</button>
    <fieldset id="gmStudy">
     <legend>Phase 0 street study</legend>
     <label><input type="checkbox" data-show="study">Street comparison</label>
     <label><input type="checkbox" data-show="corridors">Freeway corridors</label>
     <label><input type="checkbox" data-show="removed">Show removed roads</label>
+    <label><input type="checkbox" data-show="print">1950 Census map</label>
+    <label><input type="checkbox" data-show="narrow">Hide weak and unresolved matches</label>
+
     <small id="gmReviewCount"></small>
    </fieldset>
    <div id="gmChoices"></div>

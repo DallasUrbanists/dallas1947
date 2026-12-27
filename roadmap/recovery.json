@@ -1,0 +1,664 @@
+[
+ {
+  "id": "return-elm",
+  "group": "east",
+  "name": "Elm",
+  "location": "Pearl to Good Street · blocks 14–18, 46–50 and 66–70",
+  "earlier": "D290 · sheet 14",
+  "detail": "Across the later I-345 approach. The earlier print and the surviving street support continuity at the fold.",
+  "points": [
+   [
+    2282,
+    -1922
+   ],
+   [
+    2557,
+    -1980
+   ],
+   [
+    2880,
+    -2061
+   ],
+   [
+    3362,
+    -2177
+   ],
+   [
+    4039,
+    -2349
+   ]
+  ]
+ },
+ {
+  "id": "return-main",
+  "group": "east",
+  "name": "Main",
+  "location": "Pearl to Good Street · blocks 14–18, 46–50 and 66–70",
+  "earlier": "D290 · sheet 14",
+  "detail": "Parallel to Elm across the later interchange. The fold obscures part of the later print.",
+  "points": [
+   [
+    2252,
+    -1627
+   ],
+   [
+    2622,
+    -1718
+   ],
+   [
+    2936,
+    -1797
+   ],
+   [
+    3479,
+    -1933
+   ],
+   [
+    4086,
+    -2084
+   ]
+  ]
+ },
+ {
+  "id": "return-commerce",
+  "group": "east",
+  "name": "Commerce",
+  "location": "Pearl to Good Street · blocks 14–18, 46–50 and 66–70",
+  "earlier": "D290 · sheet 14",
+  "detail": "North of the former railway approach. Crossing grades remain unresolved.",
+  "points": [
+   [
+    2319,
+    -1360
+   ],
+   [
+    2697,
+    -1450
+   ],
+   [
+    3005,
+    -1527
+   ],
+   [
+    3397,
+    -1623
+   ],
+   [
+    3868,
+    -1738
+   ],
+   [
+    4189,
+    -1818
+   ]
+  ]
+ },
+ {
+  "id": "return-preston",
+  "group": "east",
+  "name": "Preston",
+  "location": "Pearl to Good Street · blocks 14–18, 46–50 and 66–70",
+  "earlier": "D290 · sheet 14",
+  "detail": "Cross street between blocks 15 and 16, west of the fold. Period name.",
+  "points": [
+   [
+    2557,
+    -1980
+   ],
+   [
+    2622,
+    -1718
+   ],
+   [
+    2697,
+    -1450
+   ]
+  ]
+ },
+ {
+  "id": "return-mckinney",
+  "group": "north",
+  "name": "McKinney",
+  "location": "McKinney and Lamar · blocks 12–29 and 59–64",
+  "earlier": "D290 · sheet 8",
+  "detail": "Across the later Woodall Rodgers corridor. Follow the printed diagonal through Lamar and Field.",
+  "points": [
+   [
+    -2817,
+    -2053
+   ],
+   [
+    -2603,
+    -2110
+   ],
+   [
+    -2359,
+    -2329
+   ],
+   [
+    -2033,
+    -2648
+   ],
+   [
+    -1704,
+    -2970
+   ],
+   [
+    -1535,
+    -3135
+   ],
+   [
+    -1120,
+    -3535
+   ],
+   [
+    -650,
+    -4000
+   ]
+  ]
+ },
+ {
+  "id": "return-munger",
+  "group": "north",
+  "name": "Munger",
+  "location": "McKinney and Lamar · blocks 12–29 and 59–64",
+  "earlier": "D290 · sheet 8",
+  "detail": "Follow the printed gap south of McKinney across the present ramps.",
+  "points": [
+   [
+    -2545,
+    -1872
+   ],
+   [
+    -2281,
+    -1944
+   ],
+   [
+    -2145,
+    -2089
+   ],
+   [
+    -1816,
+    -2408
+   ],
+   [
+    -1480,
+    -2707
+   ],
+   [
+    -1282,
+    -2885
+   ],
+   [
+    -795,
+    -3354
+   ]
+  ]
+ },
+ {
+  "id": "return-lamar",
+  "group": "north",
+  "name": "Lamar",
+  "location": "McKinney and Lamar · blocks 12–29 and 59–64",
+  "earlier": "D290 · sheet 8",
+  "detail": "From Pacific to the approach of the viaduct. Only the surface approach is traced.",
+  "points": [
+   [
+    -1515,
+    -1259
+   ],
+   [
+    -1676,
+    -1565
+   ],
+   [
+    -1834,
+    -1738
+   ],
+   [
+    -1986,
+    -1912
+   ],
+   [
+    -2145,
+    -2089
+   ],
+   [
+    -2359,
+    -2329
+   ],
+   [
+    -2561,
+    -2559
+   ]
+  ]
+ },
+ {
+  "id": "return-record",
+  "group": "north",
+  "name": "Record",
+  "location": "McKinney and Lamar · blocks 12–29 and 59–64",
+  "earlier": "D290 · sheet 8",
+  "detail": "Pacific to McKinney along the east side of block 19.",
+  "points": [
+   [
+    -2344,
+    -1057
+   ],
+   [
+    -2414,
+    -1339
+   ],
+   [
+    -2478,
+    -1598
+   ],
+   [
+    -2545,
+    -1872
+   ],
+   [
+    -2603,
+    -2110
+   ]
+  ]
+ },
+ {
+  "id": "return-market",
+  "group": "north",
+  "name": "Market",
+  "location": "McKinney and Lamar · blocks 12–29 and 59–64",
+  "earlier": "D290 · sheet 8",
+  "detail": "Pacific to Munger. Terminus follows the old block face.",
+  "points": [
+   [
+    -2073,
+    -1122
+   ],
+   [
+    -2130,
+    -1415
+   ],
+   [
+    -2204,
+    -1709
+   ],
+   [
+    -2281,
+    -1944
+   ]
+  ]
+ },
+ {
+  "id": "return-houston",
+  "group": "north",
+  "name": "Houston",
+  "location": "McKinney and Lamar · blocks 12–29 and 59–64",
+  "earlier": "D290 · sheet 8",
+  "detail": "From Pacific north to McKinney. Rail lines to the west are not streets.",
+  "points": [
+   [
+    -2615,
+    -992
+   ],
+   [
+    -2697,
+    -1265
+   ],
+   [
+    -2770,
+    -1550
+   ],
+   [
+    -2817,
+    -2053
+   ]
+  ]
+ },
+ {
+  "id": "return-field",
+  "group": "north",
+  "name": "Field",
+  "location": "McKinney and Lamar · blocks 12–29 and 59–64",
+  "earlier": "D290 · sheet 8",
+  "detail": "Bend north of Pacific, continuing between blocks 28 and 29 toward the old intersection.",
+  "points": [
+   [
+    -503,
+    -1511
+   ],
+   [
+    -585,
+    -1960
+   ],
+   [
+    -710,
+    -2260
+   ],
+   [
+    -1110,
+    -2695
+   ],
+   [
+    -1282,
+    -2885
+   ],
+   [
+    -1535,
+    -3135
+   ],
+   [
+    -1731,
+    -3308
+   ]
+  ]
+ },
+ {
+  "id": "return-corbin",
+  "group": "north",
+  "name": "Corbin",
+  "location": "McKinney and Lamar · blocks 12–29 and 59–64",
+  "earlier": "D290 · sheet 8",
+  "detail": "Short link between blocks 25 and 29. Earlier street extent uncertain.",
+  "points": [
+   [
+    -1630,
+    -2220
+   ],
+   [
+    -1110,
+    -2695
+   ]
+  ]
+ },
+ {
+  "id": "return-cochran",
+  "group": "north",
+  "name": "Unnamed street",
+  "location": "McKinney and Lamar · blocks 12–29 and 59–64",
+  "earlier": "D290 · sheet 8",
+  "detail": "Printed cross streets and block faces northwest of McKinney. Name unresolved.",
+  "points": [
+   [
+    -2510,
+    -2520
+   ],
+   [
+    -2270,
+    -2760
+   ],
+   [
+    -2010,
+    -3000
+   ],
+   [
+    -1760,
+    -3260
+   ]
+  ]
+ },
+ {
+  "id": "return-browder",
+  "group": "south",
+  "name": "Browder",
+  "location": "South of Young · blocks 4–10, 21–26 and 37–43",
+  "earlier": "D290 · sheet 14",
+  "detail": "Across the future City Hall site from Young through Marilla. The kink toward Canton is approximate.",
+  "points": [
+   [
+    702,
+    -28
+   ],
+   [
+    811,
+    348
+   ],
+   [
+    875,
+    455
+   ],
+   [
+    1145,
+    895
+   ]
+  ]
+ },
+ {
+  "id": "return-marilla",
+  "group": "south",
+  "name": "Marilla",
+  "location": "South of Young · blocks 4–10, 21–26 and 37–43",
+  "earlier": "D290 · sheet 14",
+  "detail": "East of Akard. The angle and block faces predate the municipal plaza.",
+  "points": [
+   [
+    435,
+    460
+   ],
+   [
+    811,
+    348
+   ],
+   [
+    1206,
+    241
+   ]
+  ]
+ },
+ {
+  "id": "return-akard",
+  "group": "south",
+  "name": "Akard",
+  "location": "South of Young · blocks 4–10, 21–26 and 37–43",
+  "earlier": "D290 · sheet 14",
+  "detail": "Young to Canton, retaining the bend beside block 23.",
+  "points": [
+   [
+    328,
+    74
+   ],
+   [
+    435,
+    460
+   ],
+   [
+    575,
+    701
+   ],
+   [
+    898,
+    1136
+   ]
+  ]
+ },
+ {
+  "id": "return-ervay",
+  "group": "south",
+  "name": "Ervay",
+  "location": "South of Young · blocks 4–10, 21–26 and 37–43",
+  "earlier": "D290 · sheet 14",
+  "detail": "East of the future plaza to Canton.",
+  "points": [
+   [
+    1082,
+    -132
+   ],
+   [
+    1206,
+    241
+   ],
+   [
+    1475,
+    571
+   ]
+  ]
+ },
+ {
+  "id": "return-mason",
+  "group": "south",
+  "name": "Mason",
+  "location": "South of Young · blocks 4–10, 21–26 and 37–43",
+  "earlier": "D290 · sheet 14",
+  "detail": "Between blocks 9, 21 and 22. Follow the bend up to Akard.",
+  "points": [
+   [
+    -428,
+    876
+   ],
+   [
+    -155,
+    892
+   ],
+   [
+    160,
+    928
+   ],
+   [
+    510,
+    610
+   ]
+  ]
+ },
+ {
+  "id": "return-royal",
+  "group": "south",
+  "name": "Royal",
+  "location": "South of Young · blocks 4–10, 21–26 and 37–43",
+  "earlier": "D290 · sheet 14",
+  "detail": "Short internal street at blocks 38 and 39. Historical name here is unrelated to Royal Lane.",
+  "points": [
+   [
+    -444,
+    1170
+   ],
+   [
+    -170,
+    1185
+   ],
+   [
+    257,
+    1220
+   ],
+   [
+    626,
+    890
+   ]
+  ]
+ },
+ {
+  "id": "return-horton",
+  "group": "south",
+  "name": "Horton",
+  "location": "South of Young · blocks 4–10, 21–26 and 37–43",
+  "earlier": "D290 · sheet 14",
+  "detail": "Along the west face of blocks 22 and 38. End at the printed railway approach.",
+  "points": [
+   [
+    -155,
+    892
+   ],
+   [
+    -170,
+    1185
+   ],
+   [
+    -193,
+    1572
+   ],
+   [
+    -218,
+    1960
+   ]
+  ]
+ },
+ {
+  "id": "return-canton",
+  "group": "south",
+  "name": "Canton",
+  "location": "South of Young · blocks 4–10, 21–26 and 37–43",
+  "earlier": "D290 · sheet 14",
+  "detail": "Earlier bend along blocks 38–40 to the diagonal at Akard. Later I-30 occupies parts of this area.",
+  "points": [
+   [
+    -455,
+    1550
+   ],
+   [
+    -193,
+    1572
+   ],
+   [
+    210,
+    1600
+   ],
+   [
+    624,
+    1399
+   ],
+   [
+    898,
+    1136
+   ],
+   [
+    1145,
+    895
+   ],
+   [
+    1475,
+    571
+   ]
+  ]
+ },
+ {
+  "id": "return-poydras",
+  "group": "south",
+  "name": "Poydras",
+  "location": "South of Young · blocks 4–10, 21–26 and 37–43",
+  "earlier": "D290 · sheet 14",
+  "detail": "From Young down the west edge of block 10. Stop at the rail approach.",
+  "points": [
+   [
+    -863,
+    299
+   ],
+   [
+    -775,
+    660
+   ],
+   [
+    -655,
+    1160
+   ],
+   [
+    -700,
+    1350
+   ],
+   [
+    -855,
+    1600
+   ]
+  ]
+ },
+ {
+  "id": "return-south-link",
+  "group": "south",
+  "name": "Unnamed passage",
+  "location": "South of Young · blocks 4–10, 21–26 and 37–43",
+  "earlier": "D290 · sheet 14",
+  "detail": "Open way west of blocks 21 and 39. Its name and public access remain unresolved.",
+  "points": [
+   [
+    -428,
+    876
+   ],
+   [
+    -444,
+    1170
+   ],
+   [
+    -455,
+    1550
+   ]
+  ]
+ }
+]

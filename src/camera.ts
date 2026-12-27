@@ -59,12 +59,13 @@ function resetCameraRig(){
 function angleToward(a,b,t){return a+(mod(b-a+PI,2*PI)-PI)*t}
 // Architectural collision only. Do not change walking collision or fade buildings.
 function cameraSolidPoint(p){
- if(adolphusPost(p))return false
+ if(adolphusPost(p)||entranceProjectionBlocks(p))return false
  if(p.x< -91)return stationWalk(p)
  if(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)return false
  if(p.x>=12&&p.x<=24.8&&p.z>=12&&p.z<=24.8)return false
  // The walking buffer beside the door is empty air at camera height.
- return curb(p)<=11.51||surveyWalk(p)
+ const rise=courthouseFoot(p)||municipalFoot(p)
+ return rise>=0&&(rise>0||curb(p)<=11.51||surveyWalk(p))
 }
 function sweepOrbit(anchor,offset,safe,radius=.18,project=fromMetres){
  const length=Math.hypot(offset.x,offset.y,offset.z)
@@ -141,7 +142,10 @@ function chooseOrbit(anchor,yaw,pitch,d,safe,project,space,old=null,assist='bala
   return {a,side,lift,offset,fraction,reach}
  }
  const preferred=evaluate(0,1,0)
- if(preferred.fraction>.995)return preferred
+ // Looking up a street facade often brings the camera down to the
+ // pavement. A shorter, clear boom keeps the chosen building in view
+ // instead of swinging down the block to recover the full distance.
+ if(preferred.fraction>.995||space==='street'&&pitch>.1&&preferred.reach>=1.55)return preferred
  let best=preferred
  const worth=c=>c.reach-.30*Math.abs(c.a)-.12*Math.abs(c.lift)-.08*(c.side!==1)
  const test=(a,side,lift)=>{
@@ -174,7 +178,7 @@ function chooseOrbit(anchor,yaw,pitch,d,safe,project,space,old=null,assist='bala
  return best
 }
 function avatarFor(base){
- const p=metres(base),ground=base.x< -91?.237:curb(base)<7.7?.013:.155
+ const p=metres(base),ground=base.x< -91?.237:curb(base)<7.7?.013:.155+Math.max(0,courthouseFoot(base),municipalFoot(base))
  return {...p,y:ground,yaw:mode==='bench'?bench.yaw:avatarYaw,clip:mode==='bench'?'sit':walking?'walk':'idle',reference:base}
 }
 // Freeze the rendered view, including any street corner correction. Keep the

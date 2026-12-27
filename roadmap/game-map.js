@@ -89,13 +89,16 @@ function createGameView(){
  const canvas=$('#gmCanvas'),root=$('#game-map'),info=$('#gmInfo'),menu=$('#gmLayers')
  const key=$('#gmKey'),input=$('#gmSearch'),tip=$('#gmTip')
  const reference=gameReference(phaseZero,$('#gmReference'))
- const names={limits:'1947 limits · provisional',shade:'Shade outside Dallas',street:'Streets & passages',building:'Buildings',water:'Waterways',route:'Transit',labels:'Place names',unnamed:'Unnamed boundaries'}
+ const names={limits:'1947 limits · provisional',shade:'Shade outside Dallas',street:'Streets & passages',recovered:'Restored streets',building:'Buildings',parts:'Outbuildings & shelters',water:'Waterways',route:'Transit',labels:'Place names',unnamed:'Unnamed boundaries'}
  const visible=Object.fromEntries(Object.keys(names).map(k=>[k,true]))
+ const paper=$('#gmPrint')
+ let printMap
+ visible.narrow=visible.print=false
  visible.unnamed=false
  visible.corridors=false
  visible.removed=false
  const removedCount=Object.keys(roadReview.removed).length.toLocaleString('en-US')
- $('#gmReviewCount').textContent=removedCount+' modern road segments set aside for historical review.'
+ $('#gmReviewCount').textContent=removedCount+' freeway segments and '+Object.keys(surface.later).length+' surface segments set aside.'
  const items=[],index=new Map(),colors=['#ad3924','#006560','#7044a5','#985715','#25438d','#963e72','#327532','#9c312e','#2c658a','#584097','#87511b','#046955','#843a67','#25458c','#6e5913','#8a353f','#546427','#2d6680']
  const ft=1/.3048
  const project=([lon,lat])=>[(lon+96.7998)*93684*ft,(32.7776-lat)*110906*ft]
@@ -119,6 +122,13 @@ function createGameView(){
    paths:b.rings.map(r=>r.map(project)),checks,built:b.pieces>0,started:b.heightFt!=null||checks.some(c=>c.key.endsWith('/presence')&&trusted(c.evidence)),
    label:b.name,block:b.block,note:'Sanborn D08 · sheet '+b.sheet+' · '+b.confidence+' presence.'+(b.heightFt?' Survey height '+b.heightFt+' ft.':' Height requires further research.')})
  }
+ for(const b of accessories){
+  const role=b.shelter?'Open shelter':'Accessory structure'
+  add({type:'building',id:b.id,part:true,block:b.block,shelter:b.shelter,
+   name:b.address||role+' '+b.id,sub:role+' · Block '+b.block+' · '+b.id,
+   paths:b.rings.map(r=>r.map(project)),built:true,
+   note:'Sanborn D08 · sheet '+b.sheet+' · Secondary survey footprint. Inferred for March 1947. Shown as a component of its block, without a separate progress award.'})
+ }
  for(const r of [...atlas.downtown,...atlas.regional]){
   const checks=streetIndex.get(r.id)||[],regional=!r.segments
   const widths=[...new Set(checks.filter(c=>c.key.startsWith('street/paving/')&&c.value).map(c=>parseFloat(c.value)))]
@@ -128,6 +138,16 @@ function createGameView(){
    started:!regional&&checks.some(c=>/street\/(paving|walks|row)\//.test(c.key)&&c.value&&c.evidence!=='Unknown'),
    sub:regional?'1934 observation · sheet '+r.sheet:'Sanborn D08 · '+r.sheets.join(', '),
    paths:[r.points.map(project)],alias:r.note,note:(r.note||'Recorded in 1934. Survival in 1947 is uncertain.')+' '+width+' ft curb to curb · '+(widths.length===1?'game estimate.':'provisional display width.')})
+ }
+ // Snap only rounding differences at an existing surveyed street vertex.
+ const surveyNodes=atlas.downtown.flatMap(r=>r.points.map(project))
+ function joined(p){
+  return surveyNodes.find(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<1)||p
+ }
+ for(const r of recovery){
+  add({type:'street',recovered:true,id:r.id,name:r.name,label:r.name.startsWith('Unnamed')?'':r.name,
+   sub:'Restored · '+r.location,alias:'Restored '+r.earlier+' D301',width:32,paths:[r.points.map(joined)],
+   note:r.detail+' '+r.earlier+' and D301 · sheet 8. Inferred centerline, 32 ft provisional width. March 2 conditions, paving and sidewalks are unresolved.'})
  }
  for(const r of atlas.water)add({type:'water',id:r.id,name:r.name||'Unnamed '+r.kind,sub:'1934 observation · sheet '+r.sheet,
   kind:r.kind,label:r.name,paths:[r.points.map(project)],note:'Only the observed reach is drawn. The banks and March 1947 course need confirmation.'})
@@ -173,7 +193,7 @@ function createGameView(){
   b.setAttribute('aria-pressed',comparing())
   b.textContent=comparing()?(visible.removed?'All modern streets':'Phase 0 · unverified'):'Compare GIS'
   $('#gmStudy').hidden=progress||focus
-  for(const k of ['study','corridors','removed']){
+  for(const k of ['study','corridors','removed','print','narrow']){
    const input=$('#gmStudy').querySelector('[data-show="'+k+'"]')
    if(input)input.checked=k==='study'?compare:visible[k]
   }
@@ -257,8 +277,9 @@ function createGameView(){
   W=canvas.clientWidth;H=canvas.clientHeight
   if(!scale){
    if(root.hasAttribute?.('data-review-city')){
-    compare=true;visible.route=false;visible.corridors=true
-    ;[cx,cy,scale]=fit([reference])
+    compare=false;visible.route=false;visible.corridors=true
+    ;[cx,cy,scale]=fit(features.filter(f=>f.recovered),W>780)
+    if(W>780)control('walk').click()
    }else [cx,cy,scale]=home()
    compareButton()
   }
@@ -275,7 +296,19 @@ function createGameView(){
  const chip=f=>'<span class="gmStatus"><i style="background:'+status(f)+'"></i>'+mapStates[f.assessment.state][1]+'</span>'
  function draw(){
   if(root.hidden||!W)return
-  reference.draw(cx,cy,scale,W,H,visible.limits,comparing(),focus,visible.shade,visible.unnamed,visible.corridors&&!progress&&!focus,visible.removed)
+  const printing=visible.print&&!progress&&!focus
+  paper.setAttribute('class',printing?'on':'')
+  if(printing&&paper.getContext){
+   if(!printMap){printMap=makeBasemap();printMap.ready(queue)}
+   const k=Math.min(2,window.devicePixelRatio||1)
+   if(paper.width!==Math.round(W*k)||paper.height!==Math.round(H*k)){
+    paper.width=Math.round(W*k);paper.height=Math.round(H*k)
+   }
+   const ctx=paper.getContext('2d')
+   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,paper.width,paper.height)
+   printMap.paint(ctx,{cx:cx*.3048,cy:cy*.3048,s:scale/.3048,k,w:W,h:H,opacity:1,auto:true})
+  }
+  reference.draw(cx,cy,scale,W,H,visible.limits,comparing(),focus,visible.shade,visible.unnamed,visible.corridors&&!progress&&!focus,visible.removed,visible.narrow)
   const leaders=[],boxes=[],labels=[],fills=[],cases=[],roads=[],water=[],dots=[],lines=[],endpoints=[],hits=[],candidates=[],highlight=[]
   function reserve(x,y,w,h){
    const box=[x-w/2,y-h/2,x+w/2,y+h/2]
@@ -283,7 +316,7 @@ function createGameView(){
    boxes.push(box);return true
   }
   for(const f of features){
-   if(!visible[f.type]||f.type==='building'&&scale<.056||focus&&f.regional)continue
+   if(f.part&&!visible.parts||f.recovered&&!visible.recovered||!visible[f.type]||f.type==='building'&&scale<.056||focus&&f.regional)continue
    const [x,y,x2,y2]=f.box
    if(x>cx+W/2/scale||x2<cx-W/2/scale||y>cy+H/2/scale||y2<cy-H/2/scale)continue
    const shapes=f.paths.map(r=>r.map(screen)),building=f.type==='building',wet=f.type==='water'
@@ -291,7 +324,7 @@ function createGameView(){
    const line='<path d="'+d+'"'
    const color=progress?status(f):wet?'#6097a1':building?(f.label?'#b5b3a0':'#c9c4b2'):'#fffdf6'
    if(building){
-    fills.push(line+tag(f)+' fill="'+color+'" stroke="#f6f1e4" stroke-width=".85"/>')
+    fills.push(line+tag(f)+' fill-rule="evenodd" '+(f.shelter?'fill-opacity=".52" stroke-dasharray="3 2" ':'')+'fill="'+color+'" stroke="#f6f1e4" stroke-width=".85"/>')
     if(visible.labels&&!focus&&f.label&&scale>.28)candidates.push({f,p:screen(f.center),size:(x2-x)*(y2-y)})
    }else{
     const weight=wet?(f.kind==='river'?5:2):Math.max(.95,scale*f.width)
@@ -416,7 +449,7 @@ function createGameView(){
   }
   const group=(arr,style='')=>'<g '+style+'>'+arr.join('')+'</g>'
   canvas.innerHTML='<g stroke-linejoin="round" stroke-linecap="round" fill="none">'+
-   group([...water,...fills,group(cases,'stroke="#c0b9a4"'),...roads],'opacity="'+(focus ? .42:1)+'"')+
+   group([...water,group(cases,'stroke="#c0b9a4"'),...roads,...fills],'opacity="'+(focus ? .42:1)+'"')+
    group(lines)+group(highlight,'pointer-events="none"')+group(labels,'pointer-events="none"')+
    group(hits,'stroke="transparent"')+group(dots)+group(leaders)+group(endpoints)+'</g>'
   const target=(W<520?58:92)/scale
@@ -450,16 +483,26 @@ function createGameView(){
   if(f.district)return panel('<strong>Water district · probable extent</strong><h2>'+esc(f.name)+'</h2><p>This tract along Maple Avenue appears to have been outside Dallas in March 1947. The City indexed its December 1950 annexation under the district’s name.</p><p>The red outline shows the gap in the Dallas records. The water district was a service district, and its full boundary may have differed.</p><p><a href="https://openjurist.org/110/sw2d/187/dallas-cty-f-w-s-v-mercantile-s" target="_blank" rel="noopener">1937 boundary description ↗</a> · <a href="https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf" target="_blank" rel="noopener">City index, ordinance 4981 ↗</a></p>')
   if(f.type==='municipality')return panel('<strong>Nearby municipality</strong><h2>'+esc(f.name)+'</h2><p>Outside Dallas on March 2, 1947.</p><p>The label marks the approximate town center. The outline shows Dallas jurisdiction only.</p><p>U.S. Census · 1940 and 1950 population tables and 1950 Dallas Vicinity sheets.</p>')
   if(f.type==='gis'){
+   if(f.change){
+    const [title,why,url]=changes[f.change]
+    return panel('<strong>Modern alignment set aside</strong><h2>'+esc(f.name)+'</h2><p>'+esc(f.sub)+' · Segment '+f.seg+'</p><p>'+esc(why)+'</p><p>This decision does not rule out earlier streets. Excluded from progress.</p><a target="_blank" rel="noopener" href="'+esc(url)+'">'+f.change+' · '+esc(title)+' ↗</a>')
+   }
    const label={main:'Freeway lanes',ramp:'Freeway ramp or access road',frontage:'Freeway frontage road',connector:'Connecting ramp'}[f.excluded]
+   const note=['Insufficient print coverage','Ambiguous print','Too short to compare','Weak print signal','Possible parallel street edges'][f.screenCode]
+   const refs=surface.anchors[f.id.slice(4)]||[]
+   const evidence=!note?'':'<p><b>1950 Census</b> · '+(f.plate?'Sheet '+snapshot.plates.find(p=>p.id===f.plate).sheet+' · ':'')+note+'. This is an automated comparison, not a street identification.</p>'+(refs.length?'<p>Nearby earlier linework</p>'+refs.filter(id=>index.has(id)).map(id=>button('data-go="'+index.get(id).n+'"',esc(index.get(id).name)+' · '+esc(id))).join(''):'')
    const reason=label?'<p>'+label+' removed from the Phase 0 comparison. Earlier streets may have followed this alignment.</p>':f.review?'<p>Possible connector. Its relationship to a freeway needs checking.</p>':''
-   return panel('<strong>'+(label?'Removed road':'Modern GIS · unverified')+'</strong><h2>'+esc(f.name)+'</h2><p>'+esc(f.sub)+' · Segment '+esc(String(f.seg))+'</p><p>'+esc(f.kind)+' · '+esc(f.fcc)+'</p>'+reason+'<p>'+(f.context?'Outside Dallas. ':'')+'Current centerline only. Presence, alignment, name and width on March 2, 1947 remain unconfirmed. Excluded from progress.</p><a target="_blank" rel="noopener" href="https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasAreaRoads/MapServer/'+f.sourceLayer+'">City of Dallas · Roads ↗</a>')
+   return panel('<strong>'+(label?'Removed road':'Modern GIS · unverified')+'</strong><h2>'+esc(f.name)+'</h2><p>'+esc(f.sub)+' · Segment '+esc(String(f.seg))+'</p><p>'+esc(f.kind)+' · '+esc(f.fcc)+'</p>'+reason+evidence+'<p>'+(f.context?'Outside Dallas. ':'')+'Current centerline only. Presence, alignment, name and width on March 2, 1947 remain unconfirmed. Excluded from progress.</p><a target="_blank" rel="noopener" href="https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasAreaRoads/MapServer/'+f.sourceLayer+'">City of Dallas · Roads ↗</a>')
   }
+  const fitResult=surveyFit[f.id]
+  const fitDetails=fitResult?'<strong>Sanborn clearance</strong><p>'+fitResult[0]+' nearby section'+(fitResult[0]===1?'':'s')+'. Closest footprint · '+esc(fitResult[2])+' on sheet '+esc(fitResult[3])+' · '+fitResult[1]+' ft from the centerline.</p><p>'+(fitResult[4]?fitResult[4]+' possible overlap'+(fitResult[4]===1?'':'s')+' with the provisional roadway. Check width and alignment.':'No overlap at the current display width.')+'</p>':f.recovered?'<p>No mapped footprint within 65 ft to check alignment.</p>':''
   const serving=f.parent?[f,...f.platform.members.filter(s=>s!==f)]:[]
   const subtitle=serving.length>1?'Shared stop · Routes '+serving.map(s=>s.parent.line).join(', '):f.sub
   const image=photos.find(p=>byBuilding.has(f.id)&&byBuilding.get(p.site)===byBuilding.get(f.id))
-  panel('<strong>'+esc(f.type==='route'?'Transit route':f.type)+'</strong><h2>'+esc(f.name)+'</h2>'+
-   '<p>'+esc(subtitle)+'</p>'+chip(f)+'<p>'+esc(f.note)+'</p>'+
-   (f.block?button('data-record="'+esc(f.id)+'"','Building record →'):'')+
+  panel('<strong>'+esc(f.recovered?'Restored street':f.type==='route'?'Transit route':f.type)+'</strong><h2>'+esc(f.name)+'</h2>'+
+   '<p>'+esc(subtitle)+'</p>'+chip(f)+'<p>'+esc(f.note)+'</p>'+fitDetails+
+   (f.recovered||fitResult?.[4]||f.part?button('data-gm="walk"','Street restoration →'):'')+
+   (f.part?button('data-go="'+(items.find(o=>o.block===f.block&&!o.part&&o.type==='building')?.n??f.n)+'"','View a primary footprint on this block →'):f.block?button('data-record="'+esc(f.id)+'"','Building record →'):'')+
    (image?button('data-photo="'+image.id+'"','Photo reference →'):'')+
    serving.map(s=>button('data-go="'+s.parent.n+'"','View route '+s.parent.line+(serving.length>1?' · '+esc(s.parent.name.split(' · ')[1]):''))).join('')+
    (f.stops?'<strong>Modeled stops</strong>'+f.stops.map(s=>button('data-go="'+s.n+'"',esc(s.name))).join(''):'')+
@@ -468,12 +511,15 @@ function createGameView(){
  function pick(f,fly){
   fade()
   selected=f;visible[f.type==='municipality'?'labels':f.parent?'route':f.type]=true;input.value=''
+  if(f.part)visible.parts=true
+  if(f.recovered)visible.recovered=true
   describe(f)
   if(W<=700)info.style.maxHeight='30%'
   if(f.type==='municipality'){
    move(target(f.center,f.district ? .09 : .045,viewport(true)),520)
    return
   }
+  if(f.recovered&&fly){move(fit([f],true),540);return}
   if(f.type==='gis'){
    const to=fit([f],true)
    move(target(f.center,clampMap(to[2],.02,.8),viewport(true)))
@@ -538,6 +584,18 @@ function createGameView(){
   if(!b)return
   const {gm,go,record,photo:id}=b.dataset
   if(go!=null)return pick(String(go).startsWith('g')?reference.roads[go.slice(1)]:items[go],true)
+  if(gm==='walk'){
+   clear();fade();visible.recovered=visible.street=true
+   return panel('<strong>Phase 0 · March 2, 1947</strong><h2>Before the freeways</h2>'+
+    '<div class="gmAudit"><span><b>'+recovery.length+'</b>street traces</span><span><b>'+accessories.length+'</b>secondary outlines</span><span><b>'+Object.values(surveyFit).filter(r=>r[4]).length+'</b>width checks</span></div>'+
+    '<p>Select a street to inspect its alignment. Open Layers to compare the 1950 Census map or the modern network.</p>'+
+    '<p class="gmAuditNote">Downtown study only. The traces are estimates. No historical width or access is implied.</p>'+
+    button('data-go="'+index.get('B4-R01').n+'"','Inspect an outbuilding · B4 →')+
+    '<details><summary>Review flagged street widths</summary>'+Object.entries(surveyFit).filter(([,r])=>r[4]).map(([id,r])=>button('data-go="'+index.get(id).n+'"',esc(index.get(id).name)+' · '+esc(r[2]))).join('')+
+    '</details>'+ 
+    ['east','north','south'].map((g,i)=>'<h3>'+['Pearl to Deep Ellum','Woodall Rodgers corridor','City Hall and Canton'][i]+'</h3>'+
+     recovery.filter(r=>r.group===g).map(r=>button('data-go="'+index.get(r.id).n+'"',esc(r.name)+'<span class="gmSection">'+esc(r.detail.split('.')[0])+'</span>')).join('')).join(''))
+  }
   if(gm==='city')return cityView()
   if(gm==='compare'){
    compare=!compare
@@ -558,16 +616,24 @@ function createGameView(){
   if(gm==='progress'||gm==='explore'){fade();progress=gm==='progress';focus=false;update()}
   if(gm==='home'||gm==='outlook'){clear();move(gm==='home'?home():fit([...features,reference]),540)}
   if(gm==='close')clear()
-  if(gm==='about')display('<div class="caps">Game map · Prototype 14</div><h2 id="modalTitle">What’s on the map</h2><p>March 2, 1947 is the target date. The Downtown survey supplies footprints and street corridors. Regional streets and water are observations from 1934. Gaps indicate missing evidence.</p><p>Street widths use modeled curb distances or provisional estimates in feet. Parks and rail infrastructure await registration. Blank land does not imply an empty block.</p><h3>Dallas limits · provisional</h3><p>The red outline follows '+phaseZero.stats.counts.add+' additions and '+phaseZero.stats.counts.remove+' removals effective through March 2. Ordinance 3973 is included. Ordinance 4025 took effect March 31. The red shade marks land outside Dallas, including other towns and unincorporated areas. Nearby place names are approximate. No dividing line is assumed between Highland Park and University Park.</p><p>The two pockets by the Fort Worth Cut-Off remain outside Dallas. The drawing closes narrow joins along the road Dallas annexed in 1946. Exact strip ends and the southern edge near Junior Drive need plat verification.</p><p>Named exclusions include a probable portion of Fresh Water Supply District No. 7. Zoom in near Maple Avenue or search for the district to see its history.</p><p>Turn on <b>Unnamed boundaries</b> in Layers to see six tracts in orange. Annexation records support these exclusions, but their exact edges and names remain uncertain. Unsupported gaps and stray lines are omitted. Unshaded land alone does not establish jurisdiction. Street clipping and area totals use the unchanged source geometry.</p><p>The reconstruction measures '+phaseZero.stats.sqmi.toFixed(3)+' square miles. Winter’s January 1 table gives 93.110. The discrepancy remains unresolved. No land was added to match the table.</p><p><a href="https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/Annexations/FeatureServer" target="_blank" rel="noopener">City annexations ↗</a> · <a href="https://deepblue.lib.umich.edu/bitstream/handle/2027.42/156545/0001717.pdf#page=31" target="_blank" rel="noopener">Winter, Table 5 ↗</a></p><p>Place labels · U.S. Census <a href="https://www2.census.gov/library/publications/decennial/1940/population-volume-1/33973538v1ch09.pdf#page=51" target="_blank" rel="noopener">1940 Table 7-D ↗</a>, <a href="https://www2.census.gov/library/publications/decennial/1950/population-volume-1/vol-01-46.pdf#page=19" target="_blank" rel="noopener">1950 Dallas County ↗</a> and the Dallas Vicinity sheets.</p><h3>Phase 0 · Street comparison</h3><p>Compare GIS shows unverified modern <a href="https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasAreaRoads/MapServer" target="_blank" rel="noopener">Dallas street records ↗</a> in blue. The Park Cities appear lighter. We set aside '+removedCount+' freeway, ramp and frontage segments across both areas. Turn on <b>Show removed roads</b> to see and search them as dashed lines.</p><p><b>Freeway corridors</b> shows the purple areas to check against period maps for streets that were cut or lost. They follow the removed lines with search margins of 24 to 85 feet. They do not establish historical widths, demolition limits or replacement streets.</p><p>Other connectors still need research. Tap a line at close zoom or search by street or GIS number. Modern comparisons stay out of progress totals and disappear in Progress and Transit-focus.</p><p>Numbers mark the ends of modeled transit segments. Zoom in for stops. Transit-focus separates services by color.</p><p>Progress measures research and construction together. A finished search may include justified estimates. Only an explicit maintainer review can mark work approved.</p>'+mapStates.map(([c,n])=>'<p class="gmStatus"><i style="background:'+c+'"></i>'+n+'</p>').join(''))
+  if(gm==='about')display('<div class="caps">Game map · Prototype 19</div><h2 id="modalTitle">What’s on the map</h2><p>March 2, 1947 is the target date. The Downtown survey supplies footprints and street corridors. Regional streets and water are observations from 1934. Gaps indicate missing evidence.</p><p>Street widths use modeled curb distances or provisional estimates in feet. Parks and rail infrastructure await registration. Blank land does not imply an empty block.</p><h3>Dallas limits · provisional</h3><p>The red outline follows '+phaseZero.stats.counts.add+' additions and '+phaseZero.stats.counts.remove+' removals effective through March 2. Ordinance 3973 is included. Ordinance 4025 took effect March 31. The red shade marks land outside Dallas, including other towns and unincorporated areas. Nearby place names are approximate. No dividing line is assumed between Highland Park and University Park.</p><p>The two pockets by the Fort Worth Cut-Off remain outside Dallas. The drawing closes narrow joins along the road Dallas annexed in 1946. Exact strip ends and the southern edge near Junior Drive need plat verification.</p><p>Named exclusions include a probable portion of Fresh Water Supply District No. 7. Zoom in near Maple Avenue or search for the district to see its history.</p><p>Turn on <b>Unnamed boundaries</b> in Layers to see six tracts in orange. Annexation records support these exclusions, but their exact edges and names remain uncertain. Unsupported gaps and stray lines are omitted. Unshaded land alone does not establish jurisdiction. Street clipping and area totals use the unchanged source geometry.</p><p>The reconstruction measures '+phaseZero.stats.sqmi.toFixed(3)+' square miles. Winter’s January 1 table gives 93.110. The discrepancy remains unresolved. No land was added to match the table.</p><p><a href="https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/Annexations/FeatureServer" target="_blank" rel="noopener">City annexations ↗</a> · <a href="https://deepblue.lib.umich.edu/bitstream/handle/2027.42/156545/0001717.pdf#page=31" target="_blank" rel="noopener">Winter, Table 5 ↗</a></p><p>Place labels · U.S. Census <a href="https://www2.census.gov/library/publications/decennial/1940/population-volume-1/33973538v1ch09.pdf#page=51" target="_blank" rel="noopener">1940 Table 7-D ↗</a>, <a href="https://www2.census.gov/library/publications/decennial/1950/population-volume-1/vol-01-46.pdf#page=19" target="_blank" rel="noopener">1950 Dallas County ↗</a> and the Dallas Vicinity sheets.</p><h3>Street and footprint study</h3><p>Reconstructed approaches use the 1934 Public Works map and Census sheet 8. The <a target="_blank" rel="noopener" href="https://www.loc.gov/item/sanborn08492_013/">Sanborn volume ↗</a> includes corrections through May 1950. The existing Downtown survey covers 82 blocks. Accessory structures and open shelters are approximate components. No extra completion checks were added.</p><h3>Phase 0 · Street comparison</h3><p>Compare GIS shows unverified modern <a href="https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasAreaRoads/MapServer" target="_blank" rel="noopener">Dallas street records ↗</a> in blue. The Park Cities appear lighter. We set aside '+removedCount+' freeway, ramp and frontage segments across both areas. We also set aside '+Object.keys(surface.later).length+' modern surface segments at reviewed sites, including City Hall and Victory Park. Turn on <b>Show removed roads</b> to see and search them as dashed lines.</p><p><b>Freeway corridors</b> shows the purple areas to check against period maps for streets that were cut or lost. They follow the removed lines with search margins of 24 to 85 feet. They do not establish historical widths, demolition limits or replacement streets.</p><p>Use the 1950 Census map to compare printed blocks and roads. Hide weak and unresolved matches to keep only candidates near earlier lines or paired print edges. Short runs, print gaps and conflicting marks require inspection. A possible match is not proof. Other connectors still need research. Tap a line at close zoom or search by street or GIS number. Modern comparisons stay out of progress totals and disappear in Progress and Transit-focus.</p><p>Numbers mark the ends of modeled transit segments. Zoom in for stops. Transit-focus separates services by color.</p><p>Progress measures research and construction together. A finished search may include justified estimates. Only an explicit maintainer review can mark work approved.</p>'+mapStates.map(([c,n])=>'<p class="gmStatus"><i style="background:'+c+'"></i>'+n+'</p>').join(''))
  })
  menu.onchange=e=>{
   fade()
   const k=e.target.dataset.show
   if(k==='study')compare=e.target.checked
   else visible[k]=e.target.checked
-  if(k==='removed'&&visible.removed)compare=true
+  if((k==='removed'||k==='narrow')&&visible[k])compare=true
   if(!compare)visible.removed=false
   if(selected?.type==='gis'||input.value)clear()
+  if(k==='recovered'&&visible.recovered)visible.street=true
+  if(k==='parts'&&visible.parts)visible.building=true
+  if(k==='street'||k==='building'||k==='parts'||k==='recovered'){
+   for(const key of ['street','building']){
+    const box=$('#gmChoices').querySelector('[data-show="'+key+'"]')
+    if(box)box.checked=visible[key]
+   }
+  }
   if(k==='route'&&!visible.route)focus=false
   update()
  }

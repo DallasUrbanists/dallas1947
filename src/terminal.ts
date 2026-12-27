@@ -37,12 +37,16 @@ function consist(t){
  }
  return pcs
 }
+// Pair the two tracks in the 12.4 m gap between shelter axes. The
+// first rail stays on the operating train alignment. The former 7.9 m
+// offset placed alternate track centers 45 cm from a shelter column.
+function terminalRail(i){return -Math.floor(i/2)*12.4-(i%2)*4.3}
 function terminal(){
- let g=new Batch(),tan='c9a978',bal='b9a48a',iron='3a4846'
+ let g=new Batch(),bal='b9a48a',iron='3a4846'
  g.tile(-182,-202,122,358,.018,'706553')
  // The ten track/five canopy arrangement is schematic. Only the first is operable.
  for(let i=0;i<10;i++){
-  let dx=-Math.floor((i+1)/2)*12.4-(i%2? -4.5:0)
+  const dx=terminalRail(i)
   for(let z=-344;z< -34;z+=2){
    let a=trackX(z)+dx,b=trackX(z+2)+dx
    g.set((a+b)/2,z+1,Math.atan2(b-a,2))
@@ -55,11 +59,15 @@ function terminal(){
    g.block(0,.104,0,4.54,.265,92,bal)
    for(let s of [-1,1]){
     g.tile(s*2.09,0,.28,92,.243,cream)
-    g.quad([[0,5.28,-44],[s*3.24,6.02,-44],[s*3.24,6.02,44],[0,5.28,44]],iron)
+    // Leave a central slot at the stair head under the midway.
+    const a=midwayZ+237-1.67,b=a+5.67
+    for(const [l,r] of [[-44,a],[b,44]])g.quad([[0,5.28,l],[s*3.24,6.02,l],[s*3.24,6.02,r],[0,5.28,r]],iron)
+    g.quad([[s*.88,5.481,a],[s*3.24,6.02,a],[s*3.24,6.02,b],[s*.88,5.481,b]],iron)
     g.block(s*3.24,6,0,.14,.31,88,teal)
    }
    for(let j=-5;j<=5;j++){
     let z=j*8
+    if(z-237>midwayZ-2.1&&z-237<midwayZ+10)continue
     g.pole(0,.24,z,.138,5.19,teal,6)
     for(let s of [-1,1])g.rod([0,4.19,z],[s*2.9,5.91,z],.092,teal,5)
     g.block(0,5.08,z+2,.38,.137,1.34,'fff5cb')
@@ -69,32 +77,8 @@ function terminal(){
    }
  }
  g.set()
- g.block(-135,.096,-238,20,.28,88,bal)
- g.block(-109,.071,-238,34,.18,87,'c9b69a')
- g.block(-116,9.37,-220,19,18.74,71,'d3bf99')
- for(let y of [5,15.68,18.83])g.block(-116,y,-220,20.41,.58,72.1,cream)
- for(let s of [-1,1]){
-  g.set(-116+s*9.5,-220,-s*PI/2)
-  for(let j=-5;j<=5;j++){
-   let x=j*6.2
-   g.front(x,9.84,-.02,4.1,9.43,'394958')
-   g.front(x,2.7,-.16,4.3,4.82,'5c4431')
-   for(let a of [-1,0,1])g.front(x+a*1.42,9.84,-.05,.14,9.44,bronzeRail)
-   for(let y of [2,3,8,10,12])g.front(x,y,-.18,4.19,.126,bronzeRail)
-   g.pole(x+3,.19,-.17,.58,15.1,'e8d4ad',8,.43)
-   g.pole(x+3,14.79,-.17,.69,.65,cream)
-  }
-  g.sign(0,17.18,-.11,26,2,'D A L L A S    •    U N I O N   T E R M I N A L',ink,'e3ceaa')
-  g.block(0,4.65,-2.29,66,.33,4.6,iron)
- }
- g.set(-116,-255.57)
- g.sign(0,8,-.12,16,1.94,'UNION   TERMINAL',cream,teal)
- g.sign(0,4.54,-.11,9,.95,'←    TO   TRAINS',ink,'e7d9b3')
- g.set()
- g.block(-164,9.15,-208,79,4.66,5.5,tan)
- for(let i=0;i<24;i++)g.front(-127-i*3.15,9.31,-210.8,2.46,2.27,'394958')
- g.block(-164,11.53,-208,79.4,.257,5.94,teal)
- for(let i=0;i<5;i++)g.block(-146.95-i*12.4,3.74,-208,1.49,7.43,4.47,bal)
+ // The projected station shell carries its own forecourt. Keep the five
+ // islands, track alignment and the working train in the rail coordinate frame.
  return g
 }
 const bronzeRail='b89251'
@@ -153,10 +137,14 @@ function railcar(engine){
  return g
 }
 function stationWalk(p){
- if(p.x< -148.35||p.z< -281||p.z> -195)return false
- if(p.x< -105.94&&p.x> -126.12&&p.z> -256.14)return false
- if(Math.abs(p.x+146.95)<.46&&Math.abs(p.z+237)<=40.5&&Math.abs(mod(p.z+241,8)-4)<.47)return false
- if(Math.abs(p.x+146.95)<1.1&&Math.abs(p.z+208)<2.61)return false
+ if(p.x< -148.35||p.z< -281)return false
+ const q=metres(p),u=Math.abs(q.z-unionZ)
+ if(q.z> -155.8||q.x< -144.62&&q.z> -191.5)return false
+ const edge=unionFront+(u>22.04?-1.22:u>15.45?.1:0)
+ if(q.x<edge+.36&&q.x>unionFront-unionDepth-.49&&u<unionHalf+.56)return false
+ if(Math.abs(q.z-(unionZ-unionHalf-4.84))<.43&&[-2,3.8,9.67,14.55].some(i=>Math.abs(q.x+120.91-i)<.43))return false
+ if(Math.abs(q.x+146.95)<.46&&Math.abs(q.z+237)<=40.5&&Math.abs(mod(q.z+241,8)-4)<.47)return false
+ if(Math.abs(q.x+146.95)<1.17&&q.z>midwayZ-2.05&&q.z<midwayZ+10.12)return false
  return true
 }
 let coachZ=0,coachSeat=0

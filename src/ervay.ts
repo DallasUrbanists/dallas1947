@@ -167,150 +167,6 @@ function neimanFace(g,j){
     g.block(a,5.458,-.122,.82,.511,.371,biscuit)
    }
 }
-// D72, D134. A four-story stone podium with three-story portals, then the
-// setback brick office floors. Attic dials belong below the later 1958 position.
-const dialX=902.5,dialY=113.65,dialZ=44,dialR=4.81
-function dialSide(j){
- const a=j*PI/2
- return {x:dialX-sin(a)*6.88,z:dialZ-cos(a)*6.88,yaw:a}
-}
-function bankFace(g,j){
- const a=j===1?64:36
- const pink='ba806f',pink2='965e55',light='decca9',metal='a77d48',sash='404e53',trim='d2bc95'
-  const n=j%2?16:9,k=a/n
-  for(let i=0;i<n;i++){
-   let x=(i-(n-1)/2)*k
-   g.front(x,23.891,-.036,3.54,3.687,'765f4f')
-   for(let s of [-1,1])g.front(x+.836*s,23.891,-.058,1.54,3.458,'394958')
-   g.front(x,24.75,-.076,3.31,.101,trim)
-   if(!(j%2)&&Math.abs(x)<5)continue
-   g.front(x,2.58,-.038,3.45,3.879,ebony)
-   for(let m=-1;m<=1;m++){
-    g.front(x+m*1.11,2.57,-.064,1.061,3.714,'394958')
-    g.front(x+m*1.11,3.47,-.081,1.061,.06,metal)
-    g.front(x+m*1.11,1.49,-.082,1.061,.073,metal)
-   }
-   g.front(x,13.31,-.068,2.93,13.82,'8b7a66')
-   for(let y of [9.4,16.577]){
-     for(let s of [-1,1]){
-       g.front(x+s*.681,y,-.09,1.229,5.018,i%3?'394958':'66797b')
-     }
-     for(let f of [-1,1])g.front(x,y+f*1.205,-.127,2.712,.088,sash)
-   }
-   g.front(x,13.01,-.139,2.76,1.87,'c5ac87')
-   for(let s of [-1,1]){
-    g.block(x+s*1.612,13.19,-.111,.327,14.121,.349,'eadabb')
-    for(let r of [-1,0,1])g.front(x+1.612*s+r*.093,13.18,-.299,.036,13.864,'b9a788')
-   }
-  }
-  if(j%2===0){
-    g.block(0,10.32,-.237,12.01,20.504,.647,pink)
-    g.front(0,9.807,-.58,9.781,18.587,ebony)
-    for(let r=-3;r<=3;r++){
-     g.front(r*1.315,11.827,-.62,1.154,13.758,'394958')
-     g.block(r*1.315,11.728,-.686,.102,13.937,.133,metal)
-    }
-    for(let y of [6.45,10.28,14.11,17.49])g.front(0,y,-.776,9.312,.127,metal)
-    for(let s of [-1,1]){
-     g.block(s*5.524,10.497,-.481,1.17,20.91,.859,pink2)
-     for(let i=-2;i<=2;i++)g.front(s*5.524+i*.186,10.59,-.92,.093,20.49,pink)
-     g.block(s*4.53,3.321,-.98,.31,2.46,.36,'ffedad')
-     for(let dy of [2,4.6])g.block(s*4.53,dy,-.98,.387,.192,.462,ebony)
-    }
-    for(let r=-2;r<=2;r++){
-     let x=r*1.545
-     g.front(x,2.16,-.72,1.41,3.98,metal)
-     g.front(x,2.28,-.735,1.277,3.47,'243139')
-     for(let s of [-1,1])g.block(x+s*.43,1.45,-.818,.053,.921,.1,metal)
-    }
-    g.block(0,4.521,-1.344,9.61,.288,2.209,ebony)
-    g.front(0,4.51,-2.469,9.61,.073,brass)
-    g.sign(0,5.642,-.807,9.486,.889,'MERCANTILE   NATIONAL   BANK',china,ebony,'bold 70px Georgia')
-    for(let r=-5;r<=5;r++)g.block(r*.748,4.329,-2.023,.191,.115,.184,'fff6c5')
-    rosette(g,0,15.493,-.829,1.44)
-   }
-   if(j===1){
-    g.front(0,5.315,-.334,30,.936,pink2)
-    g.sign(0,5.261,-.367,24,.942,'M E R C A N T I L E     N A T I O N A L     B A N K',china,pink2,'bold 67px Georgia')
-   }
-
-}
-function eastEnd(){
- const g=new Batch(),light='decca9'
- // Start at the surveyed main shaft. This crown retains the Phase 6 wooden dial and lattice mast.
- for(const [w,d,y,h] of [[11.7,15.1,97.83,4.38],[10.5,12.7,102.21,3.3],[12.72,13.1,105.51,3.1]]){
-  g.block(dialX,y+h*.5,dialZ,w,h,d,'cdab89')
-  g.block(dialX,y+h-.15,dialZ,w+.41,.32,d+.4,light)
- }
- g.block(dialX,114.39,44,13.68,11.652,13.68,'d8c399')
- for(let j=0;j<4;j++){
-  let p=dialSide(j)
-  g.set(p.x,p.z,p.yaw)
-  for(let s of [-1,1]){
-    g.block(5.92*s,114.413,.042,.703,11.77,.61,light)
-    g.front(5.92*s,114.32,-.283,.27,11.297,'ba976c')
-  }
-  for(let [r,c,z] of [[5.406,'7e6446',-.05],[5.199,'e7cca0',-.088],[5.038,ebony,-.127],[dialR,'ffeac0',-.15]] as any)fan(g,0,dialY,z,r,r,c,64)
-  for(let i=0;i<60;i++){
-    let a=PI*i/30
-    const rad=r=>[r*sin(a),dialY+r*cos(a)]
-    oblique(g,rad(i%5===0?3.626:4.26),rad(4.63),i%5===0?.331:.098,ebony,-.21)
-  }
-  fan(g,0,dialY,-.51,.421,.421,brass,16)
- }
- g.set()
- for(let [y,w,h] of [[120.48,14.243,.63],[121.73,11.232,2.13],[124.567,8.27,3.584],[127.38,5.223,2.38],[129.68,3.3,2.28]]){
-   g.block(dialX,y,44,w,h,w,'d0b895')
-   g.block(dialX,y+h*.5,44,w+.49,.32,w+.49,light)
- }
- // Open lattice mast, circa 1943 silhouette
- for(let j=0;j<4;j++){
-   g.set(dialX,44,j*PI/2)
-   const truss=(k,s)=>[s*(1.49-.14*k),130.73+1.858*k,-1.49+.14*k]
-   for(let s of [-1,1]){
-    g.cable(truss(0,s),truss(9,s),.147,ebony)
-    for(let k=0;k<9;k++)g.cable(truss(k,s),truss(k+1,-s),.078,ebony)
-   }
- }
- g.set();g.pole(dialX,147.08,44,.122,3.7,ebony,6,.052)
- g.pole(dialX,150.69,44,.129,.183,'ffe4b5',6)
- return g
-}
-function clockHand(hour){
- const g=new Batch()
- // Local blade extends along positive Y. Rotate the two small buffers in the dial plane.
- const l=hour?2.775:3.965,r=hour?.253:.158
- g.front(0,l*.5-.398,0,2*r,l+.79,ebony)
- g.front(0,l*.5+.1,-.011,.064,l-.616,'b9884f')
- return g
-}
-function dialAngles(t){return [mod(t,43200)*PI/21600,mod(t,3600)*PI/1800]}
-function clockPlacements(t){
- const out=[]
- for(const [k,q] of dialAngles(t).entries())for(let j=0;j<4;j++){
-  const p=dialSide(j),a=world(p,0,-.31-.086*k)
-  out.push({k,q,x:a.x,y:dialY,z:a.z,yaw:p.yaw})
- }
- return out
-}
-
-function setHands(hands,t){
- const angles=dialAngles(t)
- for(let k=0;k<2;k++){
-   const b=hands[k],q=angles[k]
-   if(!b.initial){
-     b.initial=b.p.slice();b.p=new Float32Array(b.initial);b.dynamic=true
-   }
-   if(b.angle===q)continue
-   b.angle=q
-   for(let i=0;i<b.p.length;i+=3){
-     const x=b.initial[i],y=b.initial[i+1]
-     b.p[i]=x*cos(q)+y*sin(q)
-     b.p[i+1]=y*cos(q)-x*sin(q)
-   }
-   b.dirty=true
- }
-}
 function wilsonFace(g,w,n,low){
  const pale='e4ccaa'
  // Use the same occupancy for every pane and the arch of one window.
@@ -380,7 +236,9 @@ function ervayStart(){
  notify('Ervay Street  ·  Walk south to Main')
 }
 function bankView(){
- return {x:843,y:110,z:127,yaw:Math.atan2(dialX-843,-83),pitch:.065,zoom:Math.min(4.1,4.5*innerWidth/innerHeight)}
+ const x=mercX-30,z=mercZ+44
+ const yaw=Math.atan2(mercX-x,mercZ-z)
+ return {...fromMetres({x,z}),cameraMetric:{x,z,yaw},y:109,yaw,pitch:.288,zoom:Math.min(2.28,3.64*innerWidth/innerHeight)}
 }
 function windowView(k){
  return {x:854.09+(3-k)*25.95/7,z:79.57,y:1.865,yaw:PI,pitch:-.04,zoom:Math.min(1.81,1.265*innerWidth/innerHeight)}
