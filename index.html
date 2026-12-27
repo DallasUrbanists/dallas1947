@@ -9266,7 +9266,8 @@ void main(){
   float depth=dot(rayDir,target);
   if(depth>length(delta)+.025){
    float miss=length(target-depth*rayDir);
-   float opacity=smoothstep(.82*reveal.z,reveal.z,miss);
+   float inner=rideAxis.y==0. ? min(2.1,.82*reveal.z) : .82*reveal.z;
+   float opacity=smoothstep(inner,reveal.z,miss);
    if(coverageThreshold(gl_FragCoord.xy)>opacity)discard;
   }
  }else if(reveal.w>.5 && reveal.w<1.5 && location.y>.17){
@@ -9616,6 +9617,7 @@ function graphics(useBabylon){
  // Reserve every close-up sign before uploading the fixed texture.
  for(let k=0;k<16;k++)if(k%3===2)shop(new Batch(),0,12.77,8,k,true,'TAILOR')
  const coarse=blocks.map(b=>districtBlock(b,false))
+ rideRoof=rideRoofMap([...coarse,models[1],models[10],models[12],models[16],...Object.values(storeWalls)])
  const r=useBabylon?babylon((window       ).BABYLON):direct()
  const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
  const drawFurniture=r.create(furniture,true),drawRails=r.create(projectBatch(overhead))
@@ -10118,7 +10120,7 @@ function uiHud(){
  if(!$('exit').hidden&&!$('prompt').hidden&&$('hint').textContent.startsWith('Step off'))$('exit').hidden=true
 }
 
-/** Player Camera 10. Perspective preference is independent of the active camera rig.
+/** Player Camera 11. Perspective preference is independent of the active camera rig.
  * All world or vehicle-local distances are measured in physical metres. */
 const maxRideDistance=40,maxTrainDistance=70
 const CAMERA_KEY='dallas1947.playerCamera.v1'
@@ -10364,7 +10366,9 @@ function playerCamera(base,dt=0){
  const zoomTarget=mix(lensForFov(cameraSettings.fov),lensForFov(64),cameraBlend)
  displayZoom=changed?zoomTarget:mix(displayZoom,zoomTarget,ease)
  if(Math.abs(displayZoom-zoomTarget)<.0002)displayZoom=zoomTarget
- if(!third){activeCameraRig='first';cameraBlend=0;resetOrbit();return {...base,zoom:displayZoom}}
+ if(!third){
+  if(rideView?.steering)rideView.steering.paused=true
+  activeCameraRig='first';cameraBlend=0;resetOrbit();return {...base,zoom:displayZoom}}
  if(v)return vehicleCamera(base,v,dt)
  cameraAvatar=avatarFor(base)
  displayDistance=mix(displayDistance,cameraSettings.distance,ease)
@@ -10434,7 +10438,12 @@ function playerCamera(base,dt=0){
 function cameraReveal(){
  if(!avatarVisible||!cameraAvatar||!thirdAvailable()||cameraBlend<=0)return [0,0,0,0]
  if(rideFrame){
-  const {focus,t,v}=rideFrame
+  const {focus,t,v,fade,obscured,radius}=rideFrame
+  if(t===1){
+   if(!obscured&&!fade)return [0,0,0,0]
+   const feather=fade*fade*(3-2*fade)
+   return [focus.x,focus.z,v.width+1.5+Math.min(radius*.68,22)*feather,2+v.floor]
+  }
   // Radius around the upright avatar or the long axis of the vehicle.
   return [focus.x,focus.z,mix(.49,v.width+.95,t),2+v.floor]
  }
@@ -10553,6 +10562,149 @@ function rideDistanceMin(){
  const v=vehicleCameraInfo()
  return v&&outsideRide(v)?Math.ceil(v.half+1):1.5
 }
+// Build a sparse one-metre roof map from the game's own architecture.
+// The coarse blocks are in survey coordinates until their first upload. Only
+// project the three corners of broad roof triangles, never mutate a batch.
+function rideRoofMap(batches){
+ const tiles=new Map()
+ for(const b of batches){
+  const p=b.p
+  for(let i=0;i<p.length;i+=9){
+   const y=p[i+1]
+   if(y<2.6||Math.abs(y-p[i+4])>1||Math.abs(y-p[i+7])>1)continue
+   let x=p[i],z=p[i+2],u=p[i+3],w=p[i+5],v=p[i+6],h=p[i+8]
+   if(Math.abs((u-x)*(h-z)-(v-x)*(w-z))<2)continue
+   if(!b.surveyMetres){
+    const a=metres({x,z}),c=metres({x:u,z:w}),d=metres({x:v,z:h})
+    x=a.x;z=a.z;u=c.x;w=c.z;v=d.x;h=d.z
+   }
+   const top=Math.ceil(Math.max(y,p[i+4],p[i+7])*10)
+   const l=Math.floor(Math.min(x,u,v)),r=Math.ceil(Math.max(x,u,v))
+   const s=Math.floor(Math.min(z,w,h)),n=Math.ceil(Math.max(z,w,h))
+   const sign=Math.sign((u-x)*(h-z)-(v-x)*(w-z))
+   if(!sign)continue
+   for(let j=s;j<n;j++)for(let k=l;k<r;k++){
+    const a=k+.5,b=j+.5
+    if(sign*((u-x)*(b-z)-(w-z)*(a-x))<0||
+       sign*((v-u)*(b-w)-(h-w)*(a-u))<0||
+       sign*((x-v)*(b-h)-(z-h)*(a-v))<0)continue
+    const id=(k>>5)*1024+(j>>5),cell=(j&31)*32+(k&31)
+    let tile=tiles.get(id)
+    if(!tile){tile=new Uint16Array(1024);tiles.set(id,tile)}
+    if(tile[cell]<top)tile[cell]=top
+   }
+  }
+ }
+ return (x,z)=>{
+  const i=Math.floor(x),j=Math.floor(z)
+  return (tiles.get((i>>5)*1024+(j>>5))?.[(j&31)*32+(i&31)]??0)*.1
+ }
+}
+let rideRoof=(x,z)=>0
+
+// Test the centre and both ends of the car, allowing for its width. At
+// Union Terminal the overhead concourse and platform shelters have air below.
+// A bridge may cover the space between two cars without touching the
+// centre or either end. Keep the samples closer than the concourse width.
+const carSamples=[0,-1,1],trainSamples=[0,-1,1,-.5,.5,-.25,.25,-.75,.75,-.125,.125,-.375,.375,-.625,.625,-.875,.875]
+function rideSightline(pose,v,orbit,yaw,dx=0,dz=0){
+ const back=orbit.radius*cos(orbit.pitch),rise=-orbit.radius*sin(orbit.pitch)
+ const ex=-back*sin(yaw),ez=-back*cos(yaw)
+ const x=pose.x+dx,z=pose.z+dz,y=(v.floor+v.ceiling)/2
+ const span=v.key==='coach'?30.7:v.half-.55
+ const alongX=sin(pose.yaw)*span,alongZ=cos(pose.yaw)*span
+ const steps=Math.ceil((back+span)/.75)
+ const sideX=cos(yaw)*1.15,sideZ=-sin(yaw)*1.15
+ for(const end of v.key==='coach'?trainSamples:carSamples){
+  const ax=alongX*end,az=alongZ*end
+  for(let i=steps;i>0;i--){
+   const t=i/steps,rx=x+ax+(ex-ax)*t,rz=z+az+(ez-az)*t
+   const height=y+rise*t
+   const roof=Math.max(rideRoof(rx,rz),rideRoof(rx+sideX,rz+sideZ),rideRoof(rx-sideX,rz-sideZ))
+   if(roof<height-.85)continue
+   if(v.key==='coach'&&rx< -125&&roof<12&&height<(roof>8?6:4.6))continue
+   return false
+  }
+ }
+ return true
+}
+
+function planRideYaw(pose,v,orbit,requested,actual,leadX,leadZ){
+ const delta=(a,b)=>Math.abs(angleToward(a,b,1)-a)
+ let best=null,score=Infinity
+ const fromClear=rideSightline(pose,v,orbit,actual)
+ const pathCost=yaw=>{
+  // Avoid a seemingly clear endpoint that would sweep through a building.
+  if(!fromClear)return 0
+  const arc=angleToward(actual,yaw,1)-actual
+  const steps=Math.ceil(Math.abs(arc)/.18)
+  for(let i=1;i<steps;i++){
+   if(!rideSightline(pose,v,orbit,actual+arc*i/steps))return 1.1
+  }
+  return 0
+ }
+ const test=yaw=>{
+  const cost=delta(requested,yaw)+.48*delta(actual,yaw)
+  if(cost>=score||!rideSightline(pose,v,orbit,yaw))return
+  const penalty=(leadX||leadZ)&&!rideSightline(pose,v,orbit,yaw,leadX,leadZ) ? .95 : 0
+  if(cost+penalty>=score)return
+  const total=cost+penalty+pathCost(yaw)
+  if(total<score){score=total;best=yaw}
+ }
+ test(requested)
+ if(best!==null&&score<.95)return best
+ // Retain a clear angle until the preferred side is comfortably reachable.
+ test(actual)
+ for(let i=1;i<=36&&i*PI/36<score;i++){
+  test(requested+i*PI/36)
+  test(requested-i*PI/36)
+ }
+ return best
+}
+
+function steerRideCamera(state,pose,v,orbit,requested,dt){
+ const s=state.steering
+ if(!s){
+  const goal=planRideYaw(pose,v,orbit,requested,requested,0,0)
+  // Acquire the clear endpoint during the ordinary sit-down blend.
+  state.steering={yaw:goal??requested,target:goal??requested,x:pose.x,z:pose.z,
+    vx:0,vz:0,age:0,request:requested,radius:orbit.radius,pitch:orbit.pitch,blocked:goal===null,fade:0,speed:0}
+  return goal??requested
+ }
+ // Resume the saved car-relative angle before replanning. Travel in first
+ // person is not a one-frame velocity sample.
+ if(s.paused){
+  s.paused=false;s.x=pose.x;s.z=pose.z;s.vx=s.vz=s.speed=0;s.age=Infinity
+  s.yaw=pose.yaw+state.exitYaw
+  return s.yaw
+ }
+ if(dt<=0)return s.yaw
+ const dx=pose.x-s.x,dz=pose.z-s.z
+ s.x=pose.x;s.z=pose.z
+ const blend=1-Math.exp(-dt*6)
+ if(Math.hypot(dx,dz)<dt*24){
+  s.vx=mix(s.vx,dx/dt,blend);s.vz=mix(s.vz,dz/dt,blend)
+ }else s.vx=s.vz=0
+ s.age+=dt
+ const safe=rideSightline(pose,v,orbit,s.yaw)
+ const changed=Math.abs(angleToward(s.request,requested,1)-s.request)>.006||
+   orbit.radius!==s.radius||orbit.pitch!==s.pitch
+ if(changed||s.age>=.08||(!safe&&!s.blocked)){
+  const goal=planRideYaw(pose,v,orbit,requested,s.yaw,s.vx*.68,s.vz*.68)
+  s.blocked=goal===null
+  s.target=goal??s.yaw
+  s.age=0;s.request=requested;s.radius=orbit.radius;s.pitch=orbit.pitch
+ }
+ const error=angleToward(s.yaw,s.target,1)-s.yaw
+ const rate=clamp(error*5,-2.25,2.25)
+ s.speed=mix(s.speed,rate,1-Math.exp(-dt*14))
+ const step=s.speed*Math.min(dt,.066)
+ if(Math.abs(error)<.0001||step*error>0&&Math.abs(step)>=Math.abs(error)){
+  s.yaw+=error;s.speed=0
+ }else s.yaw+=step
+ return s.yaw
+}
+
 function vehicleCamera(base,v,dt){
  const state=rideView,pose=ridePose(v),outside=outsideRide(v)
  const cinematic=cameraSettings.vehicle==='cinematic'
@@ -10563,7 +10715,18 @@ function vehicleCamera(base,v,dt){
  const passenger=local(v.car,base)
  if(!v.seated||!state.stand||!outside)state.stand=passenger
  const anchor={x:state.stand.x*(1-t),z:state.stand.z*(1-t),y:mix(v.floor+torsoHeight,(v.floor+v.ceiling)/2,t)}
- const yaw=angleToward(a.yaw,b.yaw+(cinematic?.33*sin(sec*.12):0),t)
+ const requested=pose.yaw+b.yaw+(cinematic?.33*sin(sec*.12):0)
+ if(outside){
+  const guided=steerRideCamera(state,pose,v,b,requested,dt)-pose.yaw
+  state.exitYaw=angleToward(state.exitYaw??a.yaw,guided,1)
+ }else if(t===0){
+  state.exitYaw=null;state.steering=null
+ }else if(state.guiding){
+  // After repeated revolutions, take the short way back into the aisle.
+  state.exitYaw=angleToward(a.yaw,state.exitYaw,1)
+ }
+ state.guiding=outside
+ const yaw=mix(a.yaw,state.exitYaw??a.yaw,t)
  const radius=mix(a.radius,b.radius,t),pitch=mix(a.pitch,b.pitch,t)
  const back=radius*cos(pitch)
  const eye={x:anchor.x-back*sin(yaw),z:anchor.z-back*cos(yaw),y:anchor.y-radius*sin(pitch)}
@@ -10580,7 +10743,13 @@ function vehicleCamera(base,v,dt){
  // A vertical segment as we walk, a horizontal segment along the car
  // when seated. Projecting it in 3D keeps the street above the car intact.
  const span=t*(v.key==='coach'?30.7:v.half-.35)
+ // A wall can still intercept the moving eye while rounding a corner.
+ // Open a feathered sightline only while the actual shot remains blocked.
+ const steering=state.steering
+ const obscured=outside&&t===1&&!rideSightline(pose,v,b,metric.yaw)
+ if(steering)steering.fade=clamp(steering.fade+(obscured?1:-1)*dt/.28,0,1)
  rideFrame={v,cut,focus:world(pose,anchor.x,anchor.z),t,
+  obscured,fade:steering?.fade??0,radius,
   axis:[span*sin(pose.yaw),.59*(1-t),span*cos(pose.yaw),anchor.y]}
  cameraAvatar={...world(pose,passenger.x,passenger.z),y:v.seated?v.seatFloor:v.floor,
   yaw:pose.yaw+(v.seated?0:player.yaw),clip:v.seated?'sit':walking?'walk':'idle',reference:base}

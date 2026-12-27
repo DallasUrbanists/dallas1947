@@ -60,7 +60,8 @@ void main(){
   float depth=dot(rayDir,target);
   if(depth>length(delta)+.025){
    float miss=length(target-depth*rayDir);
-   float opacity=smoothstep(.82*reveal.z,reveal.z,miss);
+   float inner=rideAxis.y==0. ? min(2.1,.82*reveal.z) : .82*reveal.z;
+   float opacity=smoothstep(inner,reveal.z,miss);
    if(coverageThreshold(gl_FragCoord.xy)>opacity)discard;
   }
  }else if(reveal.w>.5 && reveal.w<1.5 && location.y>.17){
@@ -410,6 +411,7 @@ function graphics(useBabylon){
  // Reserve every close-up sign before uploading the fixed texture.
  for(let k=0;k<16;k++)if(k%3===2)shop(new Batch(),0,12.77,8,k,true,'TAILOR')
  const coarse=blocks.map(b=>districtBlock(b,false))
+ rideRoof=rideRoofMap([...coarse,models[1],models[10],models[12],models[16],...Object.values(storeWalls)])
  const r=useBabylon?babylon((window as any).BABYLON):direct()
  const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
  const drawFurniture=r.create(furniture,true),drawRails=r.create(projectBatch(overhead))

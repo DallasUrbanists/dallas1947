@@ -1047,6 +1047,71 @@ run('bench=benches[0];player={...bench,pitch:0};mode="bench";resetCameraRig()')
 checkThird('Bench seat','seated')
 console.log('Hybrid camera: corner orbit, indoor, terminal, passenger and exterior modes passed.')
 
+// Replay broadside requests in the actual downtown blocks and at the concourse.
+const routes=run(`(()=>{
+ const saved={mode,sec,train,riding,satDown,coachSeat,rideRoof}
+ const results=[]
+ try{
+  for(const line of ['31','24','3','16','coach']){
+   const r=localRoutes.find(a=>a.line==line),rail=line==='coach',pcc=line==='16'
+   const time=rail?43200:pcc?originTime+service[CORNER-1].at:r.stops[line==='31'?2:0].arrival
+   mode=rail?'coach':pcc?'seat':'local'
+   coachSeat=1;satDown=true
+   const angle=PI/2,radius=rail?56:23,dt=.05
+   let prior=null,peak=0,blocked=0,faded=0,avoided=0
+   for(let i=0;i<(rail?2300:pcc?2500:1500);i++){
+    const at=time+i*dt
+    if(rail)sec=at
+    else if(pcc)train=transit(at)
+    else riding={...localPose(r,at),key:line,kind:r.kind,route:r.index,half:r.half,width:r.width,floor:r.floor}
+    const v=vehicleCameraInfo(),pose=ridePose(v)
+    if(!i){
+     beginRideCamera(v,null)
+     Object.assign(rideView.follow,{yaw:angle,radius,pitch:-.42})
+     rideView.blend=1
+    }
+    const cam=camera(dt),eye=cam.cameraMetric
+    const distance=Math.hypot(eye.x-pose.x,eye.z-pose.z,cam.y-(v.floor+v.ceiling)/2)
+    if(Math.abs(distance-radius)>1e-5||Math.abs(cam.pitch+.42)>1e-5||rideView.follow.yaw!==angle)
+     throw Error('Orbit changed the selected view on '+line)
+    if(prior!==null)peak=Math.max(peak,Math.abs(angleToward(prior,eye.yaw,1)-prior))
+    prior=eye.yaw
+    const reveal=cameraReveal()[3]>0
+    if(reveal)faded++
+    if(!rideSightline(pose,v,rideView.follow,pose.yaw+angle)){
+     blocked++
+     if(!reveal&&!rideFrame.obscured)avoided++
+    }
+   }
+   results.push({line,peak,blocked,avoided,faded})
+  }
+  // Enclose the entire camera, then remove every wall. An impossible shot
+  // must fade and recover without changing the user's requested orbit.
+  rideRoof=()=>100
+  for(let i=0;i<8;i++)camera(.05)
+  if(!rideView.steering.blocked||rideFrame.fade!==1||!cameraReveal()[3])throw Error('Missing fallback')
+  rideView.follow.yaw+=.8
+  rideRoof=()=>0
+  camera(.05)
+  if(!(rideFrame.fade>0&&rideFrame.fade<1))throw Error('Instant fade recovery')
+  for(let i=0;i<60;i++)camera(.05)
+  const goal=ridePose(vehicleCameraInfo()).yaw+rideView.follow.yaw
+  if(cameraReveal()[3]||Math.abs(angleToward(goal,rideView.steering.yaw,1)-goal)>.001)
+   throw Error('Failed to restore requested orbit')
+ }finally{
+  ;({mode,sec,train,riding,satDown,coachSeat,rideRoof}=saved)
+  resetCameraRig()
+ }
+ return results
+})()`)
+for(const r of routes){
+ assert(r.peak<.12&&r.blocked>300,JSON.stringify(r))
+ assert(r.avoided>r.blocked*(r.line==='coach' ? .4 : .95),JSON.stringify(r))
+ if(r.line==='coach')assert(r.faded>0)
+ console.log('Seated orbit',r.line,r.avoided+'/'+r.blocked,'blocked requests cleared without fade, peak rad/50ms',r.peak.toFixed(3))
+}
+
+
 }
 env.window.matchMedia=menuMedia
 state("setCameraMode('first');releaseLook()")

@@ -1,4 +1,4 @@
-/** Player Camera 10. Perspective preference is independent of the active camera rig.
+/** Player Camera 11. Perspective preference is independent of the active camera rig.
  * All world or vehicle-local distances are measured in physical metres. */
 const maxRideDistance=40,maxTrainDistance=70
 const CAMERA_KEY='dallas1947.playerCamera.v1'
@@ -244,7 +244,9 @@ function playerCamera(base,dt=0){
  const zoomTarget=mix(lensForFov(cameraSettings.fov),lensForFov(64),cameraBlend)
  displayZoom=changed?zoomTarget:mix(displayZoom,zoomTarget,ease)
  if(Math.abs(displayZoom-zoomTarget)<.0002)displayZoom=zoomTarget
- if(!third){activeCameraRig='first';cameraBlend=0;resetOrbit();return {...base,zoom:displayZoom}}
+ if(!third){
+  if(rideView?.steering)rideView.steering.paused=true
+  activeCameraRig='first';cameraBlend=0;resetOrbit();return {...base,zoom:displayZoom}}
  if(v)return vehicleCamera(base,v,dt)
  cameraAvatar=avatarFor(base)
  displayDistance=mix(displayDistance,cameraSettings.distance,ease)
@@ -314,7 +316,12 @@ function playerCamera(base,dt=0){
 function cameraReveal(){
  if(!avatarVisible||!cameraAvatar||!thirdAvailable()||cameraBlend<=0)return [0,0,0,0]
  if(rideFrame){
-  const {focus,t,v}=rideFrame
+  const {focus,t,v,fade,obscured,radius}=rideFrame
+  if(t===1){
+   if(!obscured&&!fade)return [0,0,0,0]
+   const feather=fade*fade*(3-2*fade)
+   return [focus.x,focus.z,v.width+1.5+Math.min(radius*.68,22)*feather,2+v.floor]
+  }
   // Radius around the upright avatar or the long axis of the vehicle.
   return [focus.x,focus.z,mix(.49,v.width+.95,t),2+v.floor]
  }
