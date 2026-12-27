@@ -1,6 +1,6 @@
 // A trip key, not a spawn, is held while riding. No route is generated on demand.
 let activeDay=3,services=[],regional=[],riding=null,satDown=false,aisle=0,chosenLine=0,chosenStop=0
-const dayLabel=['Fri · Feb 28','Sat · Mar 1','Sun · Mar 2','Typical Dallas']
+const dayLabel=['Fri · Feb 28','Sat · Mar 1','Sun · Mar 2','Typical day']
 const typeLabel={tram:'Streetcar',trolley:'Trolley coach',bus:'Motor bus'}
 function setLine(i,j){
  chosenLine=i;chosenStop=j
@@ -98,7 +98,7 @@ function connectionHud(){
 function changeClock(dt){
  let t=sec+dt
  if(t>=86400&&activeDay!==3){
-  if(activeDay===2){activeDay=3;notify('Monday boundary · continuing in Typical Dallas')}
+  if(activeDay===2){activeDay=3;notify('Weekend complete · continuing in '+dayLabel[3])}
   else activeDay++
  }
  sec=mod(t,86400)

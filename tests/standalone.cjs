@@ -187,7 +187,8 @@ press('g');frame(t+=16);assert.match(ids.where.textContent,/Flying/)
 press('t');ids.picker.valueAsNumber=19*3600000;ids.go.onclick();frame(t+=24)
 assert.match(ids.where.textContent,/Flying/)
 press('e');frame(t+=20);assert.match(ids.where.textContent,/Akard/)
-press('m');visit(85);frame(t+=16);assert.match(ids.hint.textContent,/Board passenger/)
+press('m');ids.marker85.onclick();assert.equal(state('panel'),'departures')
+assert.equal(ids.scheduleTitle.textContent,'Union Terminal');ids.terminalVisit.onclick();frame(t+=16);assert.match(ids.hint.textContent,/Board passenger/)
 press('e');frame(t+=32000);assert.match(ids.where.textContent,/Coach/)
 press('e');frame(t+=16);assert.match(ids.hint.textContent,/Stand up/)
 frame(t+=88000);press('x');frame(t+=16);assert.match(ids.hint.textContent,/Board passenger/)
@@ -217,8 +218,10 @@ ids.menuMap.onclick();assert.match(ids.contents.innerHTML,/Find a place/)
 const original=ids.mapArt.viewBox
 // Every visible destination is represented once, either by a pin or a group.
 const coords=state('guideDestinations().map(mapPoint)')
-const overview=state('placeGroups(placeTree(guideDestinations().map(mapPoint)),.5)')
-const counts=overview.flatMap(n=>n.indices)
+const overview=state('placeGroups(placeTree(guideDestinations().map(mapPoint),guideDestinations()),.5)')
+const terminalIds=state('guideDestinations().flatMap((p,i)=>p.terminal?[i]:[])')
+assert.equal(terminalIds.length,3)
+const counts=overview.flatMap(n=>n.indices).concat(terminalIds)
 assert.equal(counts.length,86);assert.equal(new Set(counts).size,86)
 const cluster=overview.find(g=>g.indices.length>3)
 const button=ids['cluster'+cluster.indices[0]]
@@ -272,16 +275,33 @@ function testMapTap(width,height){
   ids.cityMap.onpointerdown(e);ids.cityMap.onpointerup(e);ids.cityMap.onclick(e)
  }
  ids.mapChoices.offsetWidth=244;ids.mapChoices.offsetHeight=190
- tap(onStreet[2])
+ ids.lineTip.offsetWidth=102;ids.lineTip.offsetHeight=26
+ const hover=seg=>ids.cityMap.onpointermove({...pointer(3,(seg.a.x+seg.b.x)/2,(seg.a.y+seg.b.y)/2),pointerType:'mouse'})
+ hover(onStreet[2]);assert.equal(ids.lineTip.hidden,false);assert.equal(ids.lineTip.textContent,'9 lines')
+ assert(parseFloat(ids.lineTip.style.left)+ids.lineTip.offsetWidth<=width)
+ tap(onStreet[2]);assert.equal(ids.lineTip.hidden,true)
  assert.equal(ids.mapChoices.hidden,false)
  assert.equal(ids.mapChoices.innerHTML.match(/id="mapChoice/g).length,9)
  assert.match(ids.mapChoices.innerHTML,/Sunset/)
  assert.doesNotMatch(ids.mapChoices.innerHTML,/Belmont/)
- press('Escape');assert.equal(ids.mapChoices.hidden,true);assert.equal(state('panel'),'lines')
+ const before=state('chosenLine')
+ assert.match(ids.transitArt.innerHTML,/id="linePreview" stroke="var\(--stop-highlight\)"/)
+ for(const [i,id] of onStreet[2].ids.entries()){
+  const option=ids['mapChoice'+i]
+  option.onpointerenter()
+  assert.equal(ids.linePreview.points,map.find(l=>l.id===id).coords)
+  assert.equal(ids.linePreview.style.display,'')
+  option.onpointerleave();assert.equal(ids.linePreview.style.display,'none')
+  assert.equal(state('chosenLine'),before)
+ }
+ ids.mapChoice0.onpointerenter()
+ press('Escape');assert.equal(ids.linePreview.style.display,'none');assert.equal(ids.mapChoices.hidden,true);assert.equal(state('panel'),'lines')
  tap(onStreet[2]);ids.mapChoice0.onclick()
  assert.equal(state('chosenLine'),onStreet[2].ids[0])
  assert.equal(ids.mapArt.viewBox,box)
  const single=map.find(r=>r.id===6).strokes.find(s=>s.ids.length===1&&Math.abs(s.a.y-s.b.y)>50)
+ hover(single);assert.equal(ids.lineTip.hidden,false);assert.match(ids.lineTip.textContent,/1 · Belmont/)
+ ids.cityMap.onpointerleave();assert.equal(ids.lineTip.hidden,true)
  tap(single)
  assert.equal(state('chosenLine'),6)
  assert.equal(ids.mapChoices.hidden,true)
@@ -313,10 +333,89 @@ console.log('Verified direct and shared line selection at desktop and phone map 
 selectLine(2);ids.marker0.onclick();ids.goCar.onclick();frame(t+=12);assert.equal(ids.sheet.hidden,true)
 press('n');ids.navTerminals.onclick();header('City map');assert.match(ids.contents.innerHTML,/Union Terminal/)
 ids.navPlaces.onclick();assert.equal(state('panel'),'places')
-for(let i=0;i<86;i++){ids['marker'+i].onclick();assert.match(ids.placeCard.innerHTML,/id="visitPlace"/)}
-ids.close.onclick();assert.equal(ids.sheet.hidden,true)
+const names=['Union Terminal','Greyhound','Interurban']
+const days=state('WEEKEND.calls')
+let dated=0
+for(const key of names){
+ const board=(sec,day)=>state('regionalBoard('+JSON.stringify(key)+','+sec+','+day+')')
+ const rows=board(0,0).calls
+ const expected=days.slice(0,3).flat().filter(c=>c.terminal===key).sort((a,b)=>(a.day-b.day)*86400+a.sec-b.sec)
+ assert.deepEqual(Array.from(rows),Array.from(expected))
+ assert(rows.every((c,i)=>!i||c.day*86400+c.sec>=rows[i-1].day*86400+rows[i-1].sec))
+ dated+=rows.length
+ for(let day=0;day<3;day++)for(let hour=0;hour<24;hour++){
+  const idx=expected.findIndex(c=>c.day*86400+c.sec>=day*86400+hour*3600)
+  assert.equal(board(hour*3600,day).next,idx)
+ }
+ const afterFriday=board(86399,0)
+ assert.equal(afterFriday.calls[afterFriday.next].day,1)
+ assert.equal(board(86399,2).next,-1)
+ const typical=board(86399,3)
+ assert(typical.wraps);assert.equal(typical.next,0);assert.equal(typical.calls[0].day,3)
+ assert.equal(typical.calls.filter(c=>c.day!==3).length,rows.length)
+}
+assert.equal(dated,345)
+for(let i=0;i<86;i++){
+ const marker=ids['marker'+i]
+ if(terminalIds.includes(i)){
+  assert.equal(marker.hidden,false)
+  assert.match(marker.className,/terminalPin/)
+  const key=state('guideDestinations()['+i+'].terminal')
+  marker.onclick();assert.equal(state('panel'),'departures')
+  assert.equal(ids.scheduleTitle.textContent,key)
+  assert.equal(ids.navTerminals['aria-pressed'],'true')
+  assert.equal(ids['dep'+names.indexOf(key)]['aria-pressed'],'true')
+  ids.navPlaces.onclick()
+ }else{marker.onclick();assert.match(ids.placeCard.innerHTML,/id="visitPlace"/)}
+}
+ids.findPlace.value='terminal';ids.findPlace.oninput()
+for(const id of terminalIds)assert(ids.placeResults.innerHTML.includes('id="result'+id+'"'))
+ids.result85.onclick()
+assert.equal(state('panel'),'departures')
+assert.doesNotMatch(ids.contents.innerHTML,/id="cal"|id="later"|Day &amp; time/)
+assert.doesNotMatch(ids.connectionList.innerHTML,/Typical Dallas/)
+assert.match(ids.connectionList.innerHTML,/Typical day/)
+assert.equal(ids.mapPins.innerHTML.match(/id="marker/g).length,3)
+assert.equal(ids.youAreHere.hidden,true)
+for(const [width,height] of [[300,172],[450,245],[670,230]]){
+ ids.cityMap.clientWidth=width;ids.cityMap.clientHeight=height;ids.cityMap.measure()
+ ids.zoomFit.onclick()
+ const fitted=ids.mapArt.viewBox
+ assert(Number(fitted.split(' ')[2])<1770)
+ for(const n of [0,1,2]){
+  const m=ids['marker'+n]
+  assert(!m.hidden)
+  assert(parseFloat(m.style.left)>=22&&parseFloat(m.style.left)<=width-72)
+  assert(parseFloat(m.style.top)>=22&&parseFloat(m.style.top)<=height-22)
+  m.onclick();assert.equal(ids.scheduleTitle.textContent,names[n])
+  assert.equal(ids['dep'+n]['aria-pressed'],'true')
+  const fromMap=ids.connectionList.innerHTML
+  ids['dep'+n].onclick();assert.equal(ids.connectionList.innerHTML,fromMap)
+  assert.equal(ids.mapArt.viewBox,fitted)
+ }
+ ids.zoomMore.onclick();assert.notEqual(ids.mapArt.viewBox,fitted)
+ ids.zoomFit.onclick();assert.equal(ids.mapArt.viewBox,fitted)
+}
+// Mock row offsets to verify scrolling affects only the timetable.
+state('activeDay=0;sec=86399')
+const weekend=state("regionalBoard('Greyhound',sec,activeDay)")
+ids['call'+weekend.next].offsetTop=975;ids.date1.offsetHeight=32
+ids.dep1.onclick();assert.equal(ids.connectionList.scrollTop,943)
+assert.equal(ids.connectionList.innerHTML.match(/class="connection"/g).length,69)
+assert.doesNotMatch(ids.connectionList.innerHTML,/Typical day/)
+ids.connectionList.scrollTop=0;ids.nextConnection.onclick();assert.equal(ids.connectionList.scrollTop,943)
+assert.equal(state('sec'),86399);assert.equal(state('activeDay'),0)
+const sunday=weekend.calls.findIndex(c=>c.day===2&&c.action==='Depart')
+ids['see'+sunday].onclick();assert.equal(state('activeDay'),2)
+assert.equal(state('sec'),weekend.calls[sunday].sec-24)
+state('sec=86399');press('n');ids.navTerminals.onclick()
+assert(ids.nextConnection.disabled);assert.match(ids.connectionList.innerHTML,/No later connections/)
+ids.see0.onclick();assert.equal(state('activeDay'),0)
+assert.equal(state('sec'),weekend.calls[0].sec+4)
+assert.equal(ids.sheet.hidden,true)
+console.log('Verified terminal pins and map fitting, 345 dated calls, repeating-day isolation, midnight, date seeking, scroll and route previews')
 for(const [i,seconds] of [13*3600+43*60,28800,43200,61200,68400].entries()){
- press('t');assert.doesNotMatch(ids.contents.innerHTML,/Meet the|boarding window/);ids.day1.onclick()
+ press('t');assert.match(ids.contents.innerHTML,/Typical day/);assert.doesNotMatch(ids.contents.innerHTML,/Meet the|boarding window|Typical Dallas/);ids.day1.onclick()
  ids['preset'+i].onclick();assert.equal(state('sec'),seconds);assert.equal(state('activeDay'),1);assert.equal(ids.sheet.hidden,true)
 }
 assert.equal(state("dallasTime(new Date('2026-07-05T05:15:00Z'))"),900)

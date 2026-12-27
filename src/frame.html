@@ -159,9 +159,7 @@ button.chip:hover,button.picked{color:#fff1d5;background:#17433c;border-color:#1
 .dispatchMap{display:block;width:100%;height:auto;max-height:31vh;fill:#193e38;font:bold 13px Georgia}
 #sheet details{font:14px/1.45 system-ui;margin-top:14px}summary{cursor:pointer;color:#693e23;font-weight:bold}
 #sheet .notice{font:14px/1.45 system-ui;padding:9px 12px;border-left:3px solid #a84425;background:#fff7de85;margin:12px 0}
-#sheet .dep{display:grid;grid-template-columns:110px 1fr auto;gap:10px;padding:9px 0;align-items:center;border-bottom:1px solid #ae967f80;font:14px system-ui}
-#sheet .dep b{display:block;color:#1b423d}#sheet .dep small{font-size:12px}#sheet .dep button{white-space:nowrap}
-@media(max-width:800px){#sheet .dep{grid-template-columns:78px 1fr auto;font-size:12px}#sheet .dep .chip{font-size:11px;padding:5px}#networkBtn{font-size:12px;padding:5px;display:block}#sheet .navBar h2{font-size:22px}.selectors{max-height:15vh;overflow:auto}#sheet .chip{padding:4px 6px;font-size:12px}}
+@media(max-width:800px){#networkBtn{font-size:12px;padding:5px;display:block}#sheet .navBar h2{font-size:22px}.selectors{max-height:15vh;overflow:auto}#sheet .chip{padding:4px 6px;font-size:12px}}
 @media(max-height:705px) and (min-width:761px){#intro .actions{grid-template-columns:repeat(3,1fr);max-width:600px;margin-top:9px}#intro .actions button{padding:6px;min-height:34px}#intro h1{font-size:15vh}}
 
 /* Player Interface 01 — a shared shell, two launch paths and contextual HUD. */
@@ -204,12 +202,12 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
 .navList,.experienceGrid{display:grid;gap:6px}.experienceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.navItem{width:100%;display:grid;grid-template-columns:38px minmax(0,1fr) 16px;text-align:left;gap:10px;align-items:center;padding:11px 13px;min-height:66px;border:1px solid #bfa78480;background:#fff8e8cc;border-radius:5px;color:#1e4238}.navItem:hover,.navItem:focus-visible{background:#e9d8af;color:#173c33;border-color:#90774d}.navItem strong{display:block;font-size:16px;line-height:1.25;color:inherit}.navItem small{display:block;color:#516154;font-size:12px;line-height:1.35;margin-top:3px}.navSymbol{display:grid;place-items:center;background:#dce3d2;border-radius:4px;width:34px;height:34px;color:#245346}.navSymbol svg{width:21px;height:21px}.chevron{font-size:25px;font-weight:400;color:#886c45}.navList #menuResume,.navList #menuStart{background:#244d42;color:#fff4d8;border-color:#244d42}.navList #menuResume small,.navList #menuStart small{color:#e7e0cc}.navList #menuResume .navSymbol,.navList #menuStart .navSymbol{background:#38685a;color:#ffcc75}
 .uiQuiet{display:block;color:#624e38;border:1px solid #ad9772;border-radius:4px;text-align:center;width:100%;padding:12px;min-height:44px;margin:16px 0 0;font-weight:600}.uiQuiet:hover{background:#ead4aa;color:#463725}.uiVersion{font-size:12px;color:#695e4b;margin-top:12px}.profileOptions{display:flex;gap:6px;flex-wrap:wrap}.profileOptions button{min-height:44px!important;padding:8px 12px!important}.profileOptions button[aria-pressed=true]{color:#fff5df;background:#244d42;border-color:#244d42}.profileNote{color:#4c5e55;font-size:13px!important}
 #uiTabs{display:flex;gap:6px;overflow-x:auto;flex-wrap:wrap;margin:0 0 15px;padding:0 0 9px;border-bottom:1px solid #b89d7477}#uiTabs button{flex:1 0 auto;min-height:44px;background:#fff7e1;border:1px solid #ac95707c;border-radius:4px;color:#254c40;font:600 14px 'Segoe UI',Arial,sans-serif;padding:8px 13px}#uiTabs button[aria-pressed=true]{background:#244d42;color:#fff4d8;border-color:#244d42}
-#sheet[data-view=places] .routeGrid{display:block}#sheet[data-view=places] .stopList,#sheet[data-view=places] .plan,#sheet[data-view=places] #linesMap{display:none}#sheet[data-view=places] #map{max-height:48vh}#sheet[data-view=places] .sights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#sheet[data-view=places] .sights button{min-height:44px;padding:7px 12px;font-size:13px}#sheet .pick,#sheet .chip,#sheet .folio button,#sheet .guideNav button,#sheet .sights button,#sheet .choices button{min-height:44px}#sheet .selectors{max-height:none;overflow:visible}#sheet .dep button{min-height:44px}
+#sheet[data-view=places] .routeGrid{display:block}#sheet[data-view=places] .stopList,#sheet[data-view=places] .plan,#sheet[data-view=places] #linesMap{display:none}#sheet[data-view=places] #map{max-height:48vh}#sheet[data-view=places] .sights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#sheet[data-view=places] .sights button{min-height:44px;padding:7px 12px;font-size:13px}#sheet .pick,#sheet .chip,#sheet .folio button,#sheet .guideNav button,#sheet .sights button,#sheet .choices button{min-height:44px}#sheet .selectors{max-height:none;overflow:visible}
 #sheet.conversation{padding:12px;justify-items:start;align-items:end}#sheet.conversation #dialog{width:min(420px,95vw);max-height:80dvh;padding:0 18px 18px}#sheet.conversation .dialogBar{margin:0 -18px 12px}
 @media(max-width:760px){#intro{background:linear-gradient(0deg,rgba(7,29,28,.98) 4%,rgba(7,29,28,.92) 24%,rgba(7,29,28,.43) 65%,transparent 92%),linear-gradient(100deg,#0c262558,transparent);justify-content:flex-end;padding:22px 22px max(88px,calc(env(safe-area-inset-bottom) + 70px));align-items:stretch}.landingContent{width:100%;max-width:450px;margin-bottom:0}#intro .landingTop{top:max(12px,env(safe-area-inset-top));right:12px}#intro .landingTop button{font-size:13px}#intro .kicker{font-size:11px}#intro h1{font-size:clamp(80px,24vw,132px);margin:15px 0 17px}#intro .introDesc{font-size:16px}#intro .actions{margin-top:20px;gap:8px;width:100%}#intro .actions button{min-height:53px;font-size:16px}#intro footer{left:22px;right:22px;bottom:max(12px,env(safe-area-inset-bottom));font-size:12px;justify-content:space-between}#intro footer .brand{font-size:11px}.top{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));gap:6px}.top .panel{padding:8px 10px;max-width:calc(100vw - 136px)}.locationLine #where{font-size:17px}.locationLine #route{font-size:11px}.locationLine #lineNo{padding:4px 5px;font-size:15px}.hudMeta{gap:6px;font-size:11px;margin-top:4px}.hudMeta #clock{font-size:11px}.hudMeta #compass{display:none}.tools{gap:4px}.tools .tool{padding:8px 9px;min-width:51px;min-height:44px;flex-direction:column;font-size:10px;gap:2px}.tools .tool svg{width:18px;height:18px}#prompt{left:50%;right:auto;transform:translateX(-50%);bottom:16px;max-width:80vw}#prompt kbd{display:inline-block}#training{max-width:190px;bottom:80px;padding:6px 10px}#training .lessonTop{font-size:10px}#lessonText{font-size:12px}#sheet{padding:0;align-items:end}#sheet #dialog,#sheet.atlas #dialog{width:100%;max-height:100dvh;height:auto;border-radius:10px 10px 0 0;padding:0 15px max(20px,env(safe-area-inset-bottom));border:0;max-width:none;min-height:min(480px,82dvh)}#sheet .dialogBar{margin:0 -15px 14px;padding:7px 10px;min-height:53px}#sheet #dialog h2{font-size:27px}#uiTabs button{font-size:12px;padding:7px 9px;min-height:44px}.experienceGrid{grid-template-columns:1fr}.navItem{min-height:65px;padding:10px 11px}.navItem strong{font-size:15px}#sheet[data-view=places] .sights{grid-template-columns:repeat(2,minmax(0,1fr))}#sheet.conversation #dialog{min-height:0;max-height:65dvh;width:100%;padding:0 15px 15px}#sheet.conversation{padding:0;align-items:end}#sheet.conversation .dialogBar{margin:0 -15px 10px}}
 @media(max-height:550px) and (min-width:560px){#intro{justify-content:center;align-items:flex-start;padding:16px 5vw 36px;background:linear-gradient(90deg,#0b2524ed 0%,#0b2524b0 42%,transparent 75%)}.landingContent{max-width:440px;width:62%;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;margin-bottom:0;align-items:end}.landingContent .kicker{display:flex;grid-column:1/-1;font-size:10px}.landingContent h1{font-size:clamp(57px,19vh,94px)!important;grid-row:2;margin:12px 0 10px!important}.landingContent .introDesc{grid-column:1;grid-row:3;font-size:13px!important}.landingContent #load,.landingContent .actions{grid-column:2;grid-row:2/4;margin:0!important;align-self:end}.landingContent .actions button{min-height:44px!important;font-size:13px!important;padding:7px 10px!important}.landingContent .actions{min-width:180px}#intro footer{bottom:2px;left:5vw}#intro .landingTop{top:8px;right:8px}#intro footer button{min-height:34px}#training{max-width:220px;bottom:12px}body[data-input=touch] #training{bottom:117px;max-width:215px}#sheet{padding:0;align-items:center}#sheet #dialog,#sheet.atlas #dialog{max-height:100dvh;height:auto;min-height:0;max-width:100vw}#sheet[data-view=places] #map{max-height:45vh}}
 @media(max-width:350px){#intro{padding-inline:15px}#intro footer{left:15px;right:15px}.tools .tool{padding:6px;min-width:43px}.top .panel{max-width:calc(100vw - 113px)}.locationLine #where{font-size:15px}.hudMeta #clock{font-size:10px}#uiTabs{gap:4px}#uiTabs button{padding:6px;font-size:11px}.profileOptions button{flex:1 0 100%}}
-/* Player Interface 03 */
+/* Player Interface 04 */
 #intro footer{justify-content:flex-start;gap:10px;flex-wrap:nowrap}
 #intro footer .brand,#intro footer #about{font:500 13px/1.25 "Segoe UI",Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;min-height:44px;letter-spacing:0;color:#fff0ce}
 #intro footer .brand:hover,#intro footer #about:hover{text-decoration:underline;text-underline-offset:4px}
@@ -249,7 +247,7 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
 #placeResults button:hover,#placeResults button:focus-visible{background:#e3e8d5;outline-offset:-3px}
 #placeResults small{display:block;font-size:13px;color:#515942}
 #placeResults p{margin:10px 12px}
-.mapFrame{position:relative;isolation:isolate;border-radius:6px;overflow:hidden;border:1px solid #af986e;background:#f5e6c8}
+.mapFrame{--stop-highlight:#ffc15b;position:relative;isolation:isolate;border-radius:6px;overflow:hidden;border:1px solid #af986e;background:#f5e6c8}
 #cityMap{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;height:clamp(225px,43dvh,430px);outline-offset:-4px}
 #cityMap:active{cursor:grabbing}
 #mapArt,#mapPins,#transitArt{width:100%;height:100%;position:absolute;inset:0}
@@ -287,7 +285,7 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
 .clusterPin{width:36px;height:36px;display:grid;place-items:center;color:#fff8e5;background:#164f42;border:2px solid #fff5d8;border-radius:50%;font:700 15px/1 "Segoe UI",Arial,sans-serif;box-shadow:0 0 0 4px #19564735,0 2px 6px #17342740}
 .clusterPin:before{content:'';position:absolute;inset:-4px}
 .clusterPin:hover,.clusterPin:focus-visible,.clusterPin[aria-pressed=true]{background:#923621;color:#fff8e5;box-shadow:0 0 0 4px #92362133}
-.stopPin[aria-pressed=true],.stopPin:hover{background:#ffc15b;color:#532518;border-color:#762b1a}
+.stopPin[aria-pressed=true],.stopPin:hover{background:var(--stop-highlight);color:#532518;border-color:#762b1a}
 .mapHint{font-size:14px;color:#48594b;margin:12px 0}
 .placeSummary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 0}
 .placeSummary h3{font:bold 22px/1.12 Georgia;color:#193c33}
@@ -324,6 +322,51 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
  #dialog #back{justify-self:start}
  #dialog #close{grid-column:2;grid-row:1;justify-self:end}
  #dialog{scroll-padding-top:100px}
+}
+/* Terminals and transit hover feedback */
+#lineTip{position:absolute;z-index:6;pointer-events:none;max-width:calc(100% - 12px);padding:6px 10px;color:#fff9e7;background:#183935;border:1px solid #fff4d882;border-radius:4px;box-shadow:0 2px 6px #122d2736;font:600 13px/1.3 system-ui}
+.terminalPin{z-index:1;width:44px;height:44px}
+.terminalPin:before,.terminalLegend:before{content:'T';display:grid;place-items:center;color:#fff8e5;background:#663c77;border:2px solid #fff6e1;border-radius:7px;font:700 16px/1 system-ui;box-shadow:0 1px 4px #261a3440;width:26px;height:26px;transform:none}
+.terminalPin span{left:calc(50% + 19px);color:#4e275c}
+.terminalPin.leftward span{right:calc(50% + 19px)}
+.terminalPin[aria-pressed=true]:before,.terminalPin:hover:before,.terminalPin:focus-visible:before{background:#562664;box-shadow:0 0 0 4px var(--stop-highlight),0 2px 7px #261a3444}
+.terminalPin[aria-pressed=true] span,.terminalPin:hover span{background:#562664}
+.terminalLegend{display:inline-flex;align-items:center;gap:6px}
+.terminalLegend:before{width:18px;height:18px;font-size:12px;border:0;border-radius:4px}
+.terminalPicker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.terminalPicker .chip{min-width:0;text-wrap:balance;white-space:normal}
+.terminalPicker button[aria-pressed=true]{color:#fff7e0;background:#61366e;border-color:#61366e}
+.terminalLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.terminalPanel #cityMap{height:clamp(190px,32dvh,300px)}
+#terminalInfo .mapActions{margin-top:10px}
+#terminalInfo p,.scheduleNote{display:block;color:#5c513f;font:13px/1.4 system-ui;margin:10px 0 0}
+.scheduleBar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.scheduleBar h3{font:bold 21px/1.12 Georgia;margin:0;color:#193c33}
+.scheduleBar small,.connection small{display:block;color:#584f40;font:12px/1.35 system-ui;margin-top:3px}
+#nextConnection{white-space:nowrap;color:#fff8de;border-color:#224c42;background:#224c42}
+#nextConnection:hover{background:#386651}
+#nextConnection:disabled{opacity:.55;cursor:default}
+#connectionList{position:relative;overflow-y:auto;overscroll-behavior:contain;height:clamp(236px,calc(100dvh - 345px),490px);background:#fff7e080;border:1px solid #b59e76;border-radius:5px;scroll-padding-top:36px;scrollbar-color:#a48e65 transparent}
+#connectionList:focus-visible{outline:3px solid #b26b1b;outline-offset:1px}
+.scheduleDay h4{position:sticky;z-index:1;top:0;background:#ead7af;color:#453722;padding:8px 10px;margin:0;font:700 13px/1.25 system-ui}
+.connection{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:8px;padding:9px 10px;align-items:center;border-bottom:1px solid #b59d744d}
+.connection[aria-current=true]{background:#ffedbe;box-shadow:inset 4px 0 #b9631c}
+.callTime{font:650 13px/1.3 system-ui;font-variant-numeric:tabular-nums;color:#203e35;white-space:nowrap}
+.callTime strong{display:block;color:#964714;text-transform:uppercase;letter-spacing:.05em;font-size:10px;margin-top:3px}
+#sheet .connection details{margin:0;min-width:0;overflow-wrap:anywhere}
+.connection summary{font:600 14px/1.35 system-ui;color:#204338;min-height:42px}
+.connection summary::marker{color:#755433;font-size:11px}
+.connection p,.endSchedule{font:13px/1.4 system-ui;color:#504939;margin:6px 0}
+.endSchedule{padding:8px 12px}
+@media(max-width:800px){
+ .terminalLayout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .terminalPanel #cityMap{height:clamp(168px,23dvh,236px)}
+ #terminalInfo p,.scheduleNote{font-size:12px;margin-top:6px}
+ #connectionList{height:clamp(212px,34dvh,360px)}
+ .scheduleBar h3{font-size:18px}
+ .connection{grid-template-columns:66px minmax(0,1fr) auto;padding:8px 6px;gap:5px}
+ .connection summary{font-size:13px}
+ .callTime{font-size:12px}
 }
 </style></head>
 <body data-input="desktop"><canvas id="view" tabindex="0" aria-label="First-person 3D Dallas. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div class="wash"></div>

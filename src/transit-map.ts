@@ -106,7 +106,8 @@ function drawTransit(svg,layout,selected,cars,project){
  svg.innerHTML='<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+
    layout.map(l=>stroke(l,'#fff8e7',weight+2,1)).join('')+
    layout.filter(l=>l!==current).map(l=>stroke(l,'#245775',weight,.75)).join('')+
-   stroke(current,'#c52c21',Math.max(2.3,weight+.65),1)+'</g>'+
+   stroke(current,'#c52c21',Math.max(2.3,weight+.65),1)+
+   '<polyline id="linePreview" stroke="var(--stop-highlight)" stroke-width="'+Math.max(3,weight+1)+'" style="display:none"/></g>'+
    cars.map(v=>{const p=snap(mapPoint(v));return '<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#942520" stroke="#fff" stroke-width="1.5"/>'}).join('')
  return snap
 }

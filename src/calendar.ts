@@ -56,8 +56,8 @@ const terminalViews={'Union Terminal':[-145.7,-224,-2.04,-.035],'Greyhound':[227
 function goTerminal(key,call=null){
  if(call){
    const off=call.action==='Depart'?Math.max(-24,-call.sec):4
-   if(sec+call.delta+off>=86400&&activeDay<2)activeDay++
-   sec=mod(sec+call.delta+off,86400)
+   activeDay=call.day
+   sec=clamp(call.sec+off,0,86399)
  }
  let [x,z,yaw,pitch]=terminalViews[key]
  player={x,z,yaw,pitch};mode='foot';viewing=false;bench=null;crossing=null
@@ -67,18 +67,73 @@ function goTerminal(key,call=null){
  }
  resume();notify(key+'  ·  '+(call?call.line:'N for services'))
 }
-function regionalPage(key='Union Terminal',page=0){
- const names=Object.keys(terminalViews),board=regionalBoard(sec,activeDay).filter(a=>a.terminal===key)
- const calls=board.slice(page*7,page*7+7)
- $('contents').innerHTML='<div class="micro">Connections &nbsp; / &nbsp; '+dayLabel[activeDay]+'  ·  '+clock(sec,false)+'</div>'+
- '<div class="navBar"><button class="under" id="cal">Day &amp; time</button></div>'+
- '<div class="selectors">'+names.map((v,i)=>'<button class="chip '+(v===key?'picked':'')+'" id="dep'+i+'">'+v+'</button>').join('')+'</div>'+
- '<div class="notice">'+(key==='Interurban'?'Texas Electric · The Jackson &amp; Browder movements are illustrative.':key==='Greyhound'?'Bus calls are staged here for comparison. Exact bay, operator and terminal use remain uncertain.':'Track 1 runs a separate rideable demonstration. Other tracks show representative equipment.')+' Watch from the platform. Listings do not establish an actual trip, access or a guaranteed transfer.</div>'+
- (calls.map((c,i)=>'<div class="dep"><b>'+clock(c.sec,false)+(sec+c.delta>=86400?' +1':'')+'</b><span><b>'+c.line+'  ·  '+c.action+' '+(c.action==='Arrive'?'from':'for')+' '+c.dest+'</b><small>'+c.detail+' · '+c.source+' &nbsp; / &nbsp; '+(activeDay===3?'Illustrative':c.confidence)+'</small></span><button class="chip" id="see'+i+'">Observe →</button></div>').join('')||'<p>No more calls on this date.</p>')+
- '<div class="navBar"><button class="under" id="later">'+(board.length>(page+1)*7?'Later calls →':'First calls')+'</button><button class="primary" id="here">Visit now →</button></div>'
- names.forEach((v,i)=>$('dep'+i).onclick=()=>regionalPage(v))
- $('here').onclick=()=>goTerminal(key)
- $('later').onclick=()=>regionalPage(key,board.length>(page+1)*7?page+1:0)
- $('cal').onclick=()=>show('time')
- calls.forEach((c,j)=>$('see'+j).onclick=()=>goTerminal(key,c))
+let selectedTerminal='Union Terminal'
+const terminalNotes={
+ 'Union Terminal':'Track 1 has a separate rideable demonstration. Other tracks show representative equipment.',
+ Greyhound:'Coach calls are staged for comparison. The operator, bay and terminal use remain uncertain.',
+ Interurban:'Texas Electric movements at Jackson and Browder are illustrative.'
+}
+function terminalSchedule(key){
+ const {calls,next,wraps}=regionalBoard(key,sec,activeDay)
+ const title=['Friday · February 28','Saturday · March 1','Sunday · March 2',dayLabel[3]+' · Repeats daily']
+ const list=$('connectionList')
+ list.setAttribute('aria-label',key+' arrivals and departures')
+ let html=''
+ calls.forEach((c,i)=>{
+  if(!i||calls[i-1].day!==c.day){
+   if(i)html+='</div>'
+   html+='<div class="scheduleDay"><h4 id="date'+c.day+'">'+title[c.day]+'</h4>'
+  }
+  const action=c.action==='Arrive'?'Arrives from ':'Departs for '
+  const source=c.day===3&&c.source===c.calendarDate?dayLabel[3]:c.source
+  const time=clock(c.sec,false),status=c.day===3?'Illustrative':c.confidence
+  html+='<div id="call'+i+'" class="connection"'+(i===next?' aria-current="true"':'')+'>'+
+   '<div class="callTime">'+time+(i===next?'<strong>'+(wraps?'Next day':'Next')+'</strong>':'')+'</div>'+
+   '<details><summary>'+action+c.dest+'<small>'+c.line+' · '+status+'</small></summary>'+
+   '<p>'+c.detail+'</p><small>'+source+'</small></details>'+
+   '<button class="chip" id="see'+i+'" aria-label="Observe '+c.line+' · '+title[c.day]+' · '+time+'">Observe</button></div>'
+ })
+ list.innerHTML=(calls.length?html+'</div>':'')+(next<0?'<p class="endSchedule">No later connections this weekend.</p>':'')
+ calls.forEach((call,i)=>$('see'+i).onclick=()=>goTerminal(key,call))
+ const button=$('nextConnection')
+ button.disabled=next<0
+ function scrollNext(smooth=false){
+  const row=next<0?null:$('call'+next)
+  const top=row?Math.max(0,row.offsetTop-$('date'+calls[next].day).offsetHeight):list.scrollHeight
+  if(smooth&&!uiMedia('(prefers-reduced-motion: reduce)')&&list.scrollTo)list.scrollTo({top,behavior:'smooth'})
+  else list.scrollTop=top
+ }
+ button.onclick=()=>scrollNext(true)
+ scrollNext()
+}
+function regionalPage(){
+ const keys=Object.keys(terminalViews),places=guideDestinations()
+ const points=keys.map(key=>places.find(p=>p.terminal===key))
+ $('contents').innerHTML='<div class="terminalPicker" role="group" aria-label="Choose a terminal">'+
+   keys.map((key,i)=>'<button class="chip" id="dep'+i+'">'+key+'</button>').join('')+'</div>'+
+   '<div class="terminalLayout"><div class="terminalPanel">'+mapMarkup()+'<div id="terminalInfo" aria-live="polite"></div></div>'+
+   '<div class="timetable"><div class="scheduleBar"><div><h3 id="scheduleTitle"></h3><small>'+dayLabel[activeDay]+' · '+clock(sec,false)+'</small></div>'+
+   '<button id="nextConnection" class="chip">Next connection</button></div>'+
+   '<div id="connectionList" role="region" tabindex="0"></div>'+
+   '<small class="scheduleNote">Dallas time · Feb 28 – Mar 2, 1947. Listings do not guarantee a trip, boarding or a transfer.</small></div></div>'
+ const focus=mountCityMap(points,choose,{fitMarkers:true,selected:keys.indexOf(selectedTerminal)})
+ function choose(i){
+  const key=keys[i],place=points[i]
+  selectedTerminal=key
+  focus(i)
+  keys.forEach((_,j)=>{
+   const button=$('dep'+j)
+   button.className='chip'+(j===i?' picked':'')
+   button.setAttribute('aria-pressed',String(j===i))
+  })
+  $('terminalInfo').innerHTML='<div class="mapActions"><button class="primary" id="here">Visit now</button>'+
+   '<button class="chip" id="terminalVisit">'+(key==='Union Terminal'?'Meet train':key==='Greyhound'?'Covered drive':'Train sheds')+'</button></div>'+
+   '<p>'+terminalNotes[key]+'</p>'+guideNotes(place.key)
+  $('here').onclick=()=>goTerminal(key)
+  $('terminalVisit').onclick=place.visit
+  $('scheduleTitle').textContent=key
+  terminalSchedule(key)
+ }
+ keys.forEach((key,i)=>$('dep'+i).onclick=()=>choose(i))
+ choose(keys.indexOf(selectedTerminal))
 }

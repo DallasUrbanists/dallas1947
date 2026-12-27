@@ -32,14 +32,14 @@ function cityBaseMap(){
 }
 function mapMarkup(){
  return '<div class="mapFrame"><div id="cityMap" tabindex="0" role="group" aria-label="Downtown Dallas map. Drag or use arrow keys to pan. Use plus and minus to zoom. Home fits the map.">'+
-   '<svg id="mapArt" aria-hidden="true" preserveAspectRatio="none"></svg><svg id="transitArt" aria-hidden="true"></svg><div id="mapPins"></div><span class="youAreHere" id="youAreHere" aria-hidden="true"></span></div>'+
+   '<svg id="mapArt" aria-hidden="true" preserveAspectRatio="none"></svg><svg id="transitArt" aria-hidden="true"></svg><div id="mapPins"></div><span class="youAreHere" id="youAreHere" aria-hidden="true"></span><span id="lineTip" aria-hidden="true" hidden></span></div>'+
    '<div class="mapTools"><button id="zoomMore" aria-label="Zoom in" title="Zoom in">+</button><button id="zoomLess" aria-label="Zoom out" title="Zoom out">−</button><button id="zoomFit" aria-label="Fit entire map" title="Fit entire map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button></div>'+
    '<span class="north" aria-hidden="true">↑ N</span><div id="mapChoices" role="group" hidden></div></div>'
 }
 // A small, fixed destination set. Merge the closest centers once, then
 // traverse this hierarchy at the current scale. Panning never changes counts.
-function placeTree(locations){
- const nodes=locations.map((p,i)=>({...p,indices:[i],children:[],gap:0}))
+function placeTree(locations,points=[]){
+ const nodes=locations.map((p,i)=>({...p,indices:[i],children:[],gap:0})).filter(n=>!points[n.indices[0]]?.terminal)
  while(nodes.length>1){
   let gap=Infinity,a=0,b=1
   for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
@@ -55,6 +55,7 @@ function placeTree(locations){
  return nodes[0]
 }
 function placeGroups(node,scale){
+ if(!node)return []
  if(!node.children.length||node.gap*scale<42)return [node]
  return node.children.flatMap(child=>placeGroups(child,scale))
 }
@@ -62,6 +63,7 @@ function dismissMapChoices(restore=true){
  const menu=$('mapChoices')
  if(!menu||menu.hidden)return false
  menu.hidden=true
+ if($('linePreview'))$('linePreview').style.display='none'
  if(restore)$('cityMap').focus({preventScroll:true})
  return true
 }
@@ -70,17 +72,39 @@ function mountCityMap(points,select,options:any={}){
  const surface=$('cityMap'),art=$('mapArt'),pins=$('mapPins'),you=$('youAreHere')
  const transit=!!options.lines,locations=points.map(mapPoint),person=mapPoint(viewing?player:camera())
  const network=transit?transitCorridors(options.lines):null
- const tree=transit?null:placeTree(locations)
- const menu=$('mapChoices')
- menu.hidden=true
+ const tree=transit?null:placeTree(locations,points)
+ const terminals=locations.flatMap((p,i)=>points[i].terminal?[{...p,indices:[i]}]:[])
+ const menu=$('mapChoices'),tip=$('lineTip')
+ menu.hidden=tip.hidden=true
  let layout=[],selected=options.selected??-1
  let width=0,height=0,fit=1,zoom=1,cx=635,cy=32,dragged=false,animation=0
+ let fitted=!!options.fitMarkers
  const pointers=new Map<number,{x:number,y:number}>()
  art.innerHTML=cityBaseMap()
- pins.innerHTML=points.map((p,i)=>'<button class="mapPin '+(transit?'stopPin':'placePin')+'" id="marker'+i+'" aria-label="'+p.name+'" title="'+p.name+'">'+(transit?i+1:'<span>'+p.name+'</span>')+'</button>').join('')+
+ pins.innerHTML=points.map((p,i)=>'<button class="mapPin '+(transit?'stopPin':'placePin')+'" id="marker'+i+'" aria-label="'+p.name+(p.terminal?' · Terminal':'')+'" title="'+p.name+'">'+(transit?i+1:'<span>'+p.name+'</span>')+'</button>').join('')+
    (transit?'':points.map((_,i)=>'<button class="mapPin clusterPin" id="cluster'+i+'" hidden></button>').join(''))
  const buttons=points.map((_,i)=>$('marker'+i))
  const clusters=transit?[]:points.map((_,i)=>$('cluster'+i))
+ function clearTip(){
+  tip.hidden=true;surface.style.cursor=''
+ }
+ function hoverLine(p){
+  const hit=nearestStroke(layout,p)
+  if(!menu.hidden||!hit||hit.distance>=7){clearTip();return}
+  const line=options.lines.find(l=>l.id===hit.id)
+  const label=hit.ids.length>1?hit.ids.length+' lines':line.line+' · '+line.name
+  if(tip.textContent!==label)tip.textContent=label
+  tip.hidden=false;surface.style.cursor='pointer'
+  const w=tip.offsetWidth,h=tip.offsetHeight
+  tip.style.left=clamp(p.x+w+18<width?p.x+14:p.x-w-14,4,width-w-4)+'px'
+  tip.style.top=clamp(p.y+h+18<height?p.y+14:p.y-h-14,4,height-h-4)+'px'
+ }
+ function preview(id){
+  if(!transit)return
+  const line=layout.find(l=>l.id===id),stroke=$('linePreview')
+  if(line)stroke.setAttribute('points',line.coords)
+  stroke.style.display=line?'':'none'
+ }
  function offer(title,items,position,choose){
   menu.setAttribute('aria-label',title)
   menu.innerHTML='<div><strong>'+title+'</strong><button id="dismissChoices" aria-label="Dismiss choices">×</button></div>'+
@@ -89,8 +113,12 @@ function mountCityMap(points,select,options:any={}){
   menu.style.left=clamp(position.x+10,6,width-menu.offsetWidth-6)+'px'
   menu.style.top=clamp(position.y-24,6,height-menu.offsetHeight-6)+'px'
   $('dismissChoices').onclick=()=>dismissMapChoices()
-  items.forEach(({id},i)=>$('mapChoice'+i).onclick=()=>{
-   dismissMapChoices();choose(id)
+  items.forEach(({id},i)=>{
+   const option=$('mapChoice'+i)
+   option.onclick=()=>{dismissMapChoices();choose(id)}
+   option.onpointerenter=()=>preview(id)
+   option.onpointerleave=option.onblur=()=>preview(null)
+   option.onfocus=()=>{if(option.matches?.(':focus-visible'))preview(id)}
   })
   $('mapChoice0').focus({preventScroll:true})
  }
@@ -117,7 +145,19 @@ function mountCityMap(points,select,options:any={}){
   if(uiMedia('(prefers-reduced-motion: reduce)'))step(start+360)
   else requestAnimationFrame(step)
  }
+ function fitTerminals(){
+  // Reserve space on the right for zoom controls, including on small phones.
+  const xs=locations.map(q=>q.x),ys=locations.map(q=>q.y)
+  const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys)
+  zoom=clamp(Math.min((width-106)/(r-l||1),(height-72)/(b-t||1))/fit,1,24)
+  cx=(l+r)/2+22/(fit*zoom);cy=(t+b)/2;fitted=true
+ }
+ function resetView(){
+  changeZoom(1)
+  if(options.fitMarkers){fitTerminals();paint()}
+ }
  function paint(){
+  clearTip()
   const scale=fit*zoom,w=width/scale,h=height/scale
   cx=clamp(cx,Math.min(635,-210+w*.3),Math.max(635,1490-w*.3))
   cy=clamp(cy,Math.min(32,-307+h*.3),Math.max(32,390-h*.3))
@@ -127,7 +167,8 @@ function mountCityMap(points,select,options:any={}){
    el.style.left=p.x+'px';el.style.top=p.y+'px'
    el.hidden=p.x<0||p.y<0||p.x>width||p.y>height
   }
-  positionButton(you,project(person))
+  if(options.fitMarkers)you.hidden=true
+  else positionButton(you,project(person))
   if(transit){
    layout=transitLayout(network,project,scale)
    const snap=drawTransit($('transitArt'),layout,options.routeId,options.cars,project)
@@ -140,10 +181,35 @@ function mountCityMap(points,select,options:any={}){
    })
   }else{
    const groups=placeGroups(tree,scale)
+   // Terminals stay separate from numbered place clusters. When they overlap
+   // a place, use a short leader to keep both controls available.
+   const offsets=new Map(),centers=groups.map(project)
+   let leaders=''
+   for(const terminal of terminals){
+    const origin=project(terminal),i=terminal.indices[0]
+    if(!options.fitMarkers&&origin.x>=0&&origin.x<=width&&origin.y>=0&&origin.y<=height){
+     const clear=p=>p.x>=18&&p.y>=18&&p.x<=width-18&&p.y<=height-18&&
+       (p.x<width-74||p.y>164)&&(p.x>64||p.y>55)&&centers.every(q=>Math.hypot(q.x-p.x,q.y-p.y)>=38)
+     let p=origin
+     if(!clear(p)){
+      outer:for(const distance of [24,40,56,72])for(let k=0;k<12;k++){
+       const q={x:origin.x+distance*cos(k*PI/6),y:origin.y+distance*sin(k*PI/6)}
+       if(clear(q)){p=q;break outer}
+      }
+     }
+     if(p!==origin){
+      offsets.set(i,p)
+      leaders+='<line x1="'+origin.x+'" y1="'+origin.y+'" x2="'+p.x+'" y2="'+p.y+'" stroke="#673a76" stroke-width="1.5"/>'
+     }
+     centers.push(p)
+    }
+    groups.push(terminal)
+   }
+   if(terminals.length)$('transitArt').innerHTML=leaders
    const used=new Set(),bundles=new Set(),occupied=[[0,0,52,42],[width-58,0,width,148]],labels=[]
    for(const group of groups){
     const i=group.indices[0],multiple=group.indices.length>1
-    const p=project(group),active=group.indices.includes(selected)
+    const p=offsets.get(i)||project(group),active=group.indices.includes(selected)
     const btn=multiple?clusters[i]:buttons[i]
     if(multiple){
      bundles.add(i)
@@ -152,8 +218,8 @@ function mountCityMap(points,select,options:any={}){
      btn.onclick=e=>{if(!dragged||!e?.detail)expand(group)}
     }else{
      used.add(i)
-     if(active||points[i].rank!=null||zoom>=3)labels.push({i,...p,priority:active?-1:points[i].rank??100+i})
-     btn.className='mapPin placePin'
+     if(active||points[i].terminal||points[i].rank!=null||zoom>=3)labels.push({i,...p,priority:active?-2:points[i].terminal?-1:points[i].rank??100+i})
+     btn.className='mapPin placePin'+(points[i].terminal?' terminalPin':'')
     }
     btn.setAttribute('aria-pressed',String(active))
     positionButton(btn,p)
@@ -164,9 +230,9 @@ function mountCityMap(points,select,options:any={}){
     if(buttons[i].hidden||y<16||y>height-16)continue
     const extent=Math.min(164,Math.ceil(points[i].name.length*6.8)+18)
     for(const left of [false,true]){
-     const lo=left?x-extent-11:x+11
+     const gap=points[i].terminal?19:11,lo=left?x-extent-gap:x+gap
      if(lo<0||lo+extent>width||occupied.some(r=>r[4]!==i&&lo<r[2]&&lo+extent>r[0]&&y-15<r[3]&&y+15>r[1]))continue
-     buttons[i].className='mapPin placePin named'+(left?' leftward':'')
+     buttons[i].className+=' named'+(left?' leftward':'')
      occupied.push([lo,y-15,lo+extent,y+15])
      break
     }
@@ -179,7 +245,7 @@ function mountCityMap(points,select,options:any={}){
   width=surface.clientWidth||900;height=surface.clientHeight||380
   fit=Math.min(width/1770,height/760)
   if(first&&options.viewport)({zoom,cx,cy}=options.viewport)
-  if(first&&width<540&&!transit){zoom=1.8;cx=clamp(person.x,280,930);cy=person.y}
+  if(fitted)fitTerminals()
   paint()
  }
  function focusPoint(i,center=false){
@@ -197,17 +263,21 @@ function mountCityMap(points,select,options:any={}){
   paint()
  }
  function changeZoom(value,x=width/2,y=height/2){
-  animation++;dismissMapChoices(false)
+  animation++;dismissMapChoices(false);fitted=false
   const old=zoom;zoom=clamp(value,1,24)
   cx+=(x-width/2)*(1/old-1/zoom)/fit;cy+=(y-height/2)*(1/old-1/zoom)/fit
   if(zoom===1){cx=635;cy=32}
   paint()
  }
- function pan(x,y){animation++;dismissMapChoices(false);cx-=x/(fit*zoom);cy-=y/(fit*zoom);paint()}
+ function pan(x,y){animation++;dismissMapChoices(false);fitted=false;cx-=x/(fit*zoom);cy-=y/(fit*zoom);paint()}
  function position(e){const r=surface.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
  $('zoomMore').onclick=()=>changeZoom(zoom*1.6)
  $('zoomLess').onclick=()=>changeZoom(zoom/1.6)
- $('zoomFit').onclick=()=>changeZoom(1)
+ if(options.fitMarkers){
+  $('zoomFit').title='Fit all terminals'
+  $('zoomFit').setAttribute('aria-label','Fit all terminals')
+ }
+ $('zoomFit').onclick=resetView
  surface.onwheel=e=>{
   e.preventDefault();const p=position(e)
   changeZoom(zoom*Math.exp(clamp(-e.deltaY*(e.deltaMode?0.04:0.0025),-.55,.55)),p.x,p.y)
@@ -217,12 +287,14 @@ function mountCityMap(points,select,options:any={}){
   if(delta)pan(delta[0],delta[1])
   else if(e.key==='+'||e.key==='=')changeZoom(zoom*1.6)
   else if(e.key==='-')changeZoom(zoom/1.6)
-  else if(e.key==='Home')changeZoom(1)
+  else if(e.key==='Home')resetView()
   else return
   e.preventDefault()
  }
  let origin={x:0,y:0}
+ surface.onpointerleave=clearTip
  surface.onpointerdown=e=>{
+  clearTip()
   if(e.button!==0)return
   animation++;dismissMapChoices(false)
   const p=position(e)
@@ -234,7 +306,8 @@ function mountCityMap(points,select,options:any={}){
  surface.onpointermove=e=>{
   const a=pointers.get(e.pointerId)
   if(!a){
-   if(transit&&e.pointerType==='mouse')surface.style.cursor=nearestStroke(layout,position(e))?.distance<7?'pointer':''
+   if(transit&&e.pointerType==='mouse'&&!e.target.closest?.('button'))hoverLine(position(e))
+   else clearTip()
    return
   }
   const b=position(e)
@@ -249,6 +322,7 @@ function mountCityMap(points,select,options:any={}){
  }
  surface.onpointerup=surface.onpointercancel=surface.onlostpointercapture=e=>pointers.delete(e.pointerId)
  surface.onclick=e=>{
+  clearTip()
   if(!transit||dragged||e.target.closest?.('button'))return
   const p=position(e),hit=nearestStroke(layout,p)
   if(!hit||hit.distance>(e.pointerType==='touch'?12:7))return

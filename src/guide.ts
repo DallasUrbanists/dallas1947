@@ -122,21 +122,25 @@ function buildingNote(key){
 function guideDestinations(){
  const featured=[0,10,6,43,3,1,72,65,39,41,13,18,77,64]
  const items=visits.map(([key,name,note,x,z],i)=>({
-   key,name,note,x,z,rank:featured.includes(i)?featured.indexOf(i)+2:null,
+   key,name,note,x,z,terminal:({'D3E':'Greyhound','E5E':'Interurban'})[key],rank:featured.includes(i)?featured.indexOf(i)+2:null,
    visit:()=>visitSite(i)
  }))
  items.push(
   {key:'',name:'Skillern’s',note:'Commerce & Record · Visit the corner drugstore',x:18.4,z:8.52,rank:0,visit:()=>{viewing=false;shopStart();resume()}},
-  {key:'',name:'Union Terminal',note:'Track 1 · Ride the illustrative passenger train',...berth,rank:1,visit:meetTrain}
+  {key:'',name:'Union Terminal',terminal:'Union Terminal',note:'Track 1 · Ride the illustrative passenger train',...berth,rank:1,visit:meetTrain}
  )
  return items
+}
+function guideNotes(key){
+ if(!key||!SECTIONS[key]||!BLOCK_INDEX[key])return ''
+ return '<details><summary>Field guide · '+key+'</summary><div class="surveyFacts">'+footprint(key)+'<div>'+buildingNote(key)+'. Sanborn corrections extend through May 1950. The 1947 reconstruction is provisional.</div></div></details>'
 }
 function fieldGuide(){
  const points=guideDestinations()
  const out=$('contents')
  out.innerHTML='<div class="placeSearch"><input type="search" id="findPlace" placeholder="Find a place or street" aria-label="Find a place or street" autocomplete="off" aria-controls="placeResults"><button id="browsePlaces" class="chip" aria-expanded="false" aria-controls="placeResults">Browse</button><div id="placeResults" hidden></div></div>'+
   mapMarkup()+'<div id="placeCard" aria-live="polite"></div>'+
-  '<div class="mapCaption"><span><i></i>You</span><span>Survey outlines · 1950 corrections</span></div>'
+  '<div class="mapCaption"><span><i></i>You</span><span class="terminalLegend">Terminal</span><span>Survey outlines · 1950 corrections</span></div>'
  const input=$('findPlace'),results=$('placeResults'),browse=$('browsePlaces'),card=$('placeCard')
  const specials={
   2:['View clock',()=>{ervayStart();player={x:901,z:79.162,pitch:.335,yaw:PI};resume();toggleView('bank')}],
@@ -147,12 +151,13 @@ function fieldGuide(){
  function choose(i,center=false){
   closeList()
   input.value=''
-  const p=points[i],extra=specials[i],survey=p.key&&SECTIONS[p.key]&&BLOCK_INDEX[p.key]
+  const p=points[i],extra=specials[i]
+  if(p.terminal){selectedTerminal=p.terminal;show('departures');return}
   focus(i,center)
   card.innerHTML='<div class="placeSummary"><div><h3>'+p.name+'</h3><p>'+p.note+'</p></div><div class="mapActions">'+
    (extra?'<button id="specialVisit" class="chip">'+extra[0]+'</button>':'')+
-   '<button id="visitPlace" class="primary">'+(i===points.length-1?'Meet train':'Visit')+'</button></div></div>'+
-   (survey?'<details><summary>Field guide · '+p.key+'</summary><div class="surveyFacts">'+footprint(p.key)+'<div>'+buildingNote(p.key)+'. Sanborn corrections extend through May 1950. The 1947 reconstruction is provisional.</div></div></details>':'')
+   '<button id="visitPlace" class="primary">Visit</button></div></div>'+
+   guideNotes(p.key)
   $('visitPlace').onclick=p.visit
   if(extra)$('specialVisit').onclick=extra[1]
   if(center)$('visitPlace').focus({preventScroll:true})
@@ -163,9 +168,9 @@ function fieldGuide(){
  let matches=[]
  function list(){
   const query=normalize(input.value||'').trim().split(/\s+/)
-  matches=points.map((p,i)=>({p,i})).filter(({p})=>query.every(w=>normalize([p.name,p.note,p.key].join(' ')).includes(w)))
+  matches=points.map((p,i)=>({p,i})).filter(({p})=>query.every(w=>normalize([p.name,p.note,p.key,p.terminal?'terminal':''].join(' ')).includes(w)))
     .sort((a,b)=>a.p.name.localeCompare(b.p.name))
-  results.innerHTML=matches.map(({p,i})=>'<button id="result'+i+'"><strong>'+p.name+'</strong><small>'+p.note+'</small></button>').join('')||'<p role="status">No matching places.</p>'
+  results.innerHTML=matches.map(({p,i})=>'<button id="result'+i+'"><strong>'+p.name+'</strong><small>'+(p.terminal?'Terminal · ':'')+p.note+'</small></button>').join('')||'<p role="status">No matching places.</p>'
   matches.forEach(({i})=>$('result'+i).onclick=()=>choose(i,true))
   results.hidden=false;results.scrollTop=0;browse.setAttribute('aria-expanded','true')
  }
@@ -186,5 +191,5 @@ function fieldGuide(){
   const next=e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling
   if(next)next.focus();else input.focus()
  }
- card.innerHTML='<p class="mapHint">Select a number to zoom in, or a pin to visit a place.</p>'
+ card.innerHTML='<p class="mapHint">Select a number to zoom in. Purple terminals open their schedules.</p>'
 }
