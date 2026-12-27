@@ -1,3 +1,4 @@
+import {gameData} from './game-data.mjs'
 import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
@@ -19,6 +20,7 @@ export function inventory(load=safePath){
   if(!inputs.has(path))inputs.set(path,load(path))
   return inputs.get(path).toString('utf8').replace(/\r\n/g,'\n')
  }
+ const game=gameData(read)
  const extent=JSON.parse(read('roadmap/geography.json'))
  if(Object.keys(extent).join()!=='coverage')throw Error('Unreviewed progress map layer')
  const atlas={...extent,...surveySync(read),
@@ -48,7 +50,7 @@ export function inventory(load=safePath){
      (['Lane','Prather'].includes(r.name)&&!survey.includes('g.tile(cx,-44,')))continue
   extraSurfaces[id]=true
  }
- const snapshot={memberships:JSON.parse(read('roadmap/memberships.json')),blockFacts:JSON.parse(read('roadmap/blocks.json')),places:JSON.parse(read('roadmap/places.json')),districts:JSON.parse(read('roadmap/districts.json')),extraSurfaces,blocks:blocks.length,shown:sum('shown'),eligible:sum('total')-sum('excluded'),
+ const snapshot={game,memberships:JSON.parse(read('roadmap/memberships.json')),blockFacts:JSON.parse(read('roadmap/blocks.json')),places:JSON.parse(read('roadmap/places.json')),districts:JSON.parse(read('roadmap/districts.json')),extraSurfaces,blocks:blocks.length,shown:sum('shown'),eligible:sum('total')-sum('excluded'),
   held:sum('held'),excluded:sum('excluded'),streets:roads,physical,systems:[...transport(read),...systems],
   references:JSON.parse(read('roadmap/sources.json'))}
  // The root file remains playable offline. Carry the overview, native
@@ -75,7 +77,7 @@ export function inventory(load=safePath){
   if(id.startsWith('8-')||id==='city'||id==='1-4-4')basemapImages[id]=bytes.toString('base64')
  }
  const hash=createHash('sha256')
- for(const name of ['survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','geography.js','basemap.js','build.mjs'])read('roadmap/'+name)
+ for(const name of ['game-data.mjs','game-status.js','game-map.js','game-map.css','game-map.html','survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','geography.js','basemap.js','build.mjs'])read('roadmap/'+name)
  for(const k of [...inputs.keys()].sort())hash.update(k+'\0').update(k.endsWith('.glb')?inputs.get(k):read(k)).update('\0')
  snapshot.revision=hash.digest('hex').slice(0,10)
  return {snapshot,atlas,basemapImages}
@@ -157,11 +159,11 @@ export function renderRoadmap(data=inventory()){
  validate(data)
  const census=JSON.parse(readText('census.json'))
  if(Object.keys(census).length!==16||!Array.from({length:16},(_,i)=>census[i+1]).every(s=>s?.startsWith('/9j/')))throw Error('Invalid D301 pages')
- const parts={styles:readText('style.css'),skyline:readText('skyline.svg'),map:readText('map.svg'),
+ const parts={game:readText('game-map.html'),styles:readText('style.css')+readText('game-map.css'),skyline:readText('skyline.svg'),map:readText('map.svg'),
   code:'const snapshot = '+json(data.snapshot)+';\nconst atlas = '+json(data.atlas)+';\n'+
    'const censusSheets = '+json(census)+';\n'+
    'const basemapImages = '+json(data.basemapImages)+';\n'+
-   ['data.js','geography.js','basemap.js','map.js','directory.js','app.js'].map(readText).join('\n')}
+   ['data.js','geography.js','basemap.js','map.js','directory.js','game-status.js','game-map.js','app.js'].map(readText).join('\n')}
  return readText('template.html').replace(/<!--:(\w+)-->/g,(_,key)=>parts[key])
 }
 export function buildRoadmap(){
