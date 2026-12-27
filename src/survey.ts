@@ -251,7 +251,7 @@ function streetFace(g,r,w,lo,hi,publicSide,close,hash){
  let col=stoneByStyle[f]||periodBrick[hash%8]
  if(west&&j<2)col='a16d54'
  if(!publicSide&&!civic&&!ash&&hi<35&&f!=='wilson'&&f!=='magnolia')col=['ad795a','a67254','c58e6e','94654e'][hash%4]
- const shade=.86+.125*cos(g.origin.yaw-.6)
+ const shade=.96+.02*cos(g.origin.yaw-.6)
  const tint=rgb(col).map(v=>v*shade)
  const brick=!civic&&(!west||j<2)&&!['neiman','titche','ashlar','kirby','sumpter'].includes(f)
  const panel=(a,b)=>{if(b>a)g.quad([[-w/2,a,0],[w/2,a,0],[w/2,b,0],[-w/2,b,0]],col,shade,brick?[[-2,-1],[-2,-1],[-2,-1],[-2,-1]]:null)}

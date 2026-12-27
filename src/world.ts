@@ -24,14 +24,14 @@ class Batch{
  }
  quad(v,c,f=1,u=null){
   let col=rgb(c).map(k=>k*f)
-  for(let i of [0,1,2,0,2,3]) this.vert(v[i],col,u?u[i]:[wallSet.has(c)?-2:c==='394958'||c==='819492'||c==='66797b'?-3:c==='7a7974'?-4:-1,-1])
+  for(let i of [0,1,2,0,2,3]) this.vert(v[i],col,u?u[i]:[wallSet.has(c)?-2:c==='394958'||c==='819492'||c==='66797b'||c==='465661'||c==='293f45'?-3:c==='7a7974'?-4:c==='967644'||c==='e4b968'?-5:c==='e7d4b2'||c==='99938a'||c==='d4b994'?-6:-1,-1])
  }
  block(x,y,z,w,h,d,c){
   let a=x-w/2,b=x+w/2,g=y-h/2,j=y+h/2,r=z-d/2,s=z+d/2
   let A=[a,g,r],B=[b,g,r],C=[b,g,s],D=[a,g,s],E=[a,j,r],F=[b,j,r],G=[b,j,s],H=[a,j,s]
-  // Fixed western light, build-time shading in world coordinates.
+  // Retain a little contact contrast. Direct lighting is evaluated per pixel.
   const angle=this.origin.yaw
-  let shade=q=>.82+.16*cos(angle+q-.6)
+  let shade=q=>.95+.025*cos(angle+q-.6)
   this.quad([A,B,F,E],c,shade(0));this.quad([C,D,H,G],c,shade(PI));this.quad([D,A,E,H],c,shade(PI/2));this.quad([B,C,G,F],c,shade(-PI/2));this.quad([E,F,G,H],c,1.06);this.quad([D,C,B,A],c,.6)
  }
  tile(x,z,w,d,y,c){this.quad([[x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2]],c)}

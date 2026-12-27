@@ -484,6 +484,16 @@ body[data-map-only=true] :is(.mapActions,#scheduleList button[id^=see],button[id
 #roadmapDialog{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--paper);overflow:hidden}
 #roadmapFrame{display:block;width:100%;height:100%;border:0}
 
+#sheet[data-running=true]{align-items:end;background:transparent;backdrop-filter:none;padding:12px}
+#sheet[data-running=true] #dialog{max-width:550px;width:100%;min-height:0;height:auto;padding:12px 18px;border-radius:10px}
+#sheet[data-running=true] .dialogBar{display:none}
+.gfxProgress{display:flex;align-items:center;gap:14px}
+.gfxProgress div{flex:1}.gfxProgress progress{display:block;width:100%;height:9px;accent-color:#244d42;margin-top:5px}
+.gfxResults{background:#fff9eb;padding:14px;border-left:4px solid #244d42;font-size:14px}
+.gfxResults table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.gfxResults td,.gfxResults th{text-align:right;padding:6px 0;border-bottom:1px solid #dbc9a8}
+.gfxResults th:first-child{text-align:left}
+#sheet[data-view=graphics] .profileOptions button{flex:1 0 auto}
 </style></head>
 <body data-input="desktop"><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div class="wash"></div>
 <section id="intro" aria-label="Dallas 1947 title screen">

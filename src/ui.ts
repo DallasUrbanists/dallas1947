@@ -135,7 +135,7 @@ const uiIcon=(name:string)=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="n
 const uiItem=(id,title,desc,icon='pin')=>'<button class="navItem" id="'+id+'"><span class="navSymbol">'+uiIcon(icon)+'</span><span><strong>'+title+'</strong><small>'+desc+'</small></span><span class="chevron" aria-hidden="true">›</span></button>'
 const uiSub=(sub:string)=>'<p class="uiSub">'+sub+'</p>'
 const screenNames={
- camera:'Player camera',
+ graphics:'Graphics',camera:'Player camera',
  'game-menu':'Game menu',experience:'Choose an experience',settings:'Settings & controls',
  'input-choice':'Choose controls','confirm-home':'Return to title?',help:'How to play',
  places:'City map',lines:'City map',departures:'City map',time:'Day & time',about:'About the project',
@@ -145,11 +145,12 @@ const screenNames={
 function uiBind(id,fn){const e=$(id);if(e)e.onclick=fn}
 function uiPage(which){
  const out=$('contents'),playing=mode!=='intro'
- if(which==='game-menu'){
+ if(which==='graphics'){graphicsPage()}
+ else if(which==='game-menu'){
    out.innerHTML='<div class="navList">'+
    uiItem('menuMap','City map','Places, field guide and transit','map')+
    uiItem('menuTime','Day & time','Explore the historical weekend','clock')+
-   uiItem('menuSettings','Settings & controls','Input, sound and help','controls')+
+   uiItem('menuSettings','Settings & controls','Graphics, input, sound and help','controls')+
    uiItem('roadmapBtn','Development roadmap','Research, districts and build progress','map')+
    uiItem('menuProject','About the project','Evidence and reconstruction notes','info')+
    '<button class="navItem soundSwitch" id="fullSwitch" role="switch" aria-label="Fullscreen" aria-describedby="fullStatus"><span class="navSymbol">'+uiIcon('full')+'</span><span><strong>Fullscreen</strong><small id="fullStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>'+
@@ -169,6 +170,7 @@ function uiPage(which){
    out.innerHTML='<h3 class="groupHead">Input method</h3><p class="uiSub">Choose how you move and look. You can change this at any time.</p><div class="profileOptions">'+
    [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p>'+
    (uiProfile==='touch'?'<div class="stickSetting"><strong id="stickLabel">Move joystick</strong><div role="group" aria-labelledby="stickLabel" class="profileOptions"><button class="chip" id="move-left">Left</button><button class="chip" id="move-right">Right</button></div></div>':'')+
+   '<div class="navList">'+uiItem('openGraphics','Graphics','Quality, effects and the Adolphus benchmark','controls')+'</div>'+
    '<h3 class="groupHead">Game controls</h3><div class="navList">'+
    (uiProfile==='touch'?'<button class="navItem soundSwitch" id="motionSwitch" role="switch" aria-label="Gyroscope look" aria-describedby="motionStatus"><span class="navSymbol">'+uiIcon('controls')+'</span><span><strong>Gyroscope look</strong><small id="motionStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>':'')+
    '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
@@ -188,6 +190,7 @@ function uiPage(which){
     uiBind('motionSwitch',()=>toggleMotion());paintMotion()
    }
    bindComfort()
+   uiBind('openGraphics',()=>show('graphics'))
    uiBind('speaker',toggleAudio)
    uiBind('controlsHelp',()=>show('help'))
    uiBind('tutorialAgain',()=>{uiPrefs.tutorial=false;uiLesson=0;uiSave();resume();uiPaintLesson()})
@@ -199,7 +202,7 @@ function uiPage(which){
    uiBind('confirmHome',()=>{rememberGameTime();disableMotion();autoTried=false;viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',openGameMenu)
  }
 }
-const uiNewPages=['game-menu','experience','settings','input-choice','confirm-home']
+const uiNewPages=['graphics','game-menu','experience','settings','input-choice','confirm-home']
 const uiMapTabs=[['navPlaces','places'],['navTransit','lines'],['navTerminals','departures']]
 const uiMapPages=uiMapTabs.map(([,page])=>page)
 // Observe the natural inner size so tabs, inline actions and disclosure rows
@@ -237,6 +240,7 @@ function uiAfterPanel(which){
  $('panelTitle').textContent=name
  $('close').textContent=mode==='intro'?'Title screen':'Resume game'
  $('dialog').setAttribute('aria-label',name)
+ $('back').textContent=which==='graphics'?'Settings':'Game menu'
  $('back').hidden=which==='game-menu';$('uiTabs').hidden=!uiMapPages.includes(which)
  for(const [id,p] of uiMapTabs)$(id).setAttribute('aria-pressed',String(which===p))
  $('dialog').scrollTop=0;$('close').focus({preventScroll:true});measureDialog()

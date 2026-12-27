@@ -397,13 +397,14 @@ $('menuBtn').onclick=()=>show('game-menu')
 $('prompt').onclick=()=>{if(!crossing)interact();if(!panel)cvs.focus()}
 $('lessonDismiss').onclick=uiDismissLesson
 for(const [id,p] of uiMapTabs)$(id).onclick=()=>{if(panel!==p)show(p)}
-$('sheet').onclick=e=>{if(e.target===$('sheet'))resume()}
+$('sheet').onclick=e=>{if(!trial&&e.target===$('sheet'))resume()}
 $('close').onclick=()=>resume()
-$('back').onclick=openGameMenu
+$('back').onclick=()=>{if(panel==='graphics'){show('settings');$('openGraphics').focus()}else openGameMenu()}
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(panel==='roadmap')return // Escape belongs to the native dialog.
  let k=e.key.toLowerCase()
  if(e.defaultPrevented)return
+ if(k==='escape'&&trial){endHotel('Benchmark canceled.');return}
  if(k==='escape'){if(panel&&dismissMapChoices())return
  if(panel==='places'&&!$('placeResults').hidden){$('placeResults').hidden=true;$('browsePlaces').setAttribute('aria-expanded','false');$('findPlace').focus();return}
  if(panel)resume();else if(mode!=='intro'){if(capturing||fallbackLook)releaseLook();else show('game-menu')}return}
@@ -492,6 +493,7 @@ function recoverGraphics(){
  // A graphics failure must not discard a roadmap already open at startup.
  const readingRoadmap=panel==='roadmap'
  mapOnly=true
+ if(trial)endHotel('Context lost.')
  disableMotion();releaseLook();audioPause(true);keys.clear()
  uiClearPanel();mode='intro';viewing=false;engineName='Map only'
  document.body?.setAttribute('data-map-only','true')
@@ -508,7 +510,8 @@ function recoverGraphics(){
 function tick(now){
  if(mapOnly)return
  let delta=Math.max(0,(now-last)/1000);last=now
- if((!panel||panel==='camera')&&!document.hidden){
+ if(trial&&!document.hidden)hotelFrame(now)
+ else if((!panel||panel==='camera')&&!document.hidden){
   if(mode!=='intro'&&!panel){
     if(!slowWarned&&delta>0&&delta<1){
      slowFor=Math.max(0,slowFor+(delta>0.1?delta:-delta*2))
@@ -523,6 +526,7 @@ function tick(now){
     while(dt>0&&!crossing){move(Math.min(.025,dt));dt-=.025}
   }
   const cam=interpolate(camera(Math.min(delta,.16)),now)
+  sceneCamera=cam
   draw(sec,cam,train,travelers,traffic)
   if(mode!=='intro'&&!panel){updateHud(cam);soundFrame(cam);recordFrame(delta,now)}
  }
@@ -543,7 +547,8 @@ async function boot(){
    refresh()
    draw=graphics(enabled)
    engineName=enabled?'Babylon.js':'WebGL offline renderer'
-   draw(sec,camera(),train,travelers,traffic)
+   sceneCamera=camera()
+   draw(sec,sceneCamera,train,travelers,traffic)
  }
  try{prepare(useB)}catch(err){
    if(!useB)throw err

@@ -1335,6 +1335,59 @@ async function testTouchControls(){
  ids.menuSettings.onclick();ids.resetPrefs.onclick()
  assert(state('sensitivity()===1&&!uiPrefs.buttons&&!reduced()'))
  sensor.onerror({error:{name:'NotAllowedError'}})
+ // Graphics 01–09 exercise the shipped controls, paused camera and renderer.
+ {
+ const kept=()=>state('JSON.stringify([sec,activeDay,mode,player,train,cameraSettings,rideFrame])')
+ const before=kept()
+ ids.openGraphics.onclick()
+ assert.equal(state('panel'),'graphics')
+ assert.equal(state('detectGrade({hardwareConcurrency:2},8192)'),'low')
+ assert(state('Math.abs(Math.hypot(...solar(46800,2).slice(0,3))-1)<1e-8'))
+ assert(state('solar(32400,0)[0]>0 && solar(61200,2)[0]<0 && solar(0,2)[1]<0'))
+ assert(state('solar(43200,0)[1]<solar(43200,1)[1] && solar(43200,1)[1]<solar(43200,2)[1]'))
+ assert(state('solar(45240,2)[0]<-.1 && solar(45240,2)[2]<-.5'))
+ assert(state('summarizeTimes([10,10,10,70]).fps===40 && summarizeTimes([10,10,10,70]).p95===70'))
+ assert(state('materialSheet().length===262144'))
+ assert(state('urbanField([{p:[0,60,0,0,60,6,6,60,0]}])[(513*2048+257)*4]===60'))
+ for(const key of ['low','medium','high']){
+  ids['gfx-'+key].onclick()
+  assert.equal(state('gradeName()'),key)
+  assert.equal(state('uiReadPrefs().quality'),key)
+  assert(state('renderSize(3840,2160,2)[0]<=grade().width'))
+  ids.runHotel.onclick()
+  for(let view=0;view<4;view++){
+   for(const delta of [25,1000,1000,1000,1000,1000])frame(t+=delta)
+  }
+  assert.equal(state('trial'),null)
+  assert.equal(state('trialResult.rows.length'),4)
+  assert.equal(state('trialResult.frames'),16)
+  assert.equal(kept(),before)
+ }
+ ids['gfx-auto'].onclick()
+ assert(state('gradeName()===suggested'))
+ for(const name of ['shadows','materials','sky','wet']){
+  ids['gfx-'+name].onclick()
+  assert.equal(state('uiPrefs.'+name),name==='wet')
+ }
+ assert(state('lighting(43200,player,train,[],true).sun[2]===0 && lighting(43200,player,train,[],true).weather[0]===0'))
+ state('uiPrefs.quality="medium"')
+ assert(state('lighting(72000,player,train,[{x:player.x,z:player.z,yaw:0}],false).carA[0]>-4000'))
+ const originalDay=state('activeDay')
+ for(let i=0;i<4;i++){
+  state('activeDay='+i)
+  assert.equal(state('lighting(43200,player,train,[],false).weather[0]'),i===3?1:0)
+ }
+ state('activeDay='+originalDay)
+ ids.runHotel.onclick();frame(t+=25);ids.stopHotel.onclick()
+ assert.equal(state('trial'),null)
+ ids.runHotel.onclick();frame(t+=25);listeners.keydown({key:'Escape'})
+ assert.equal(state('panel'),'graphics');assert.equal(state('trial'),null)
+ ids.runHotel.onclick();frame(t+=25);listeners.resize({})
+ assert.equal(state('trial'),null)
+ assert.equal(kept(),before)
+ ids.back.onclick();assert.equal(state('panel'),'settings')
+ console.log('Graphics 09: presets, solar alignment, roof field, time isolation, lights, benchmark and cancellation passed')
+ }
  state('recoverGraphics()')
  assert.equal(ids.enter.textContent,'Browse city map')
  ids.enter.onclick();assert.equal(state('panel'),'places')
