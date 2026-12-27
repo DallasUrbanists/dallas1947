@@ -50,7 +50,7 @@ function graphicsPage(){
     const follows=!landmarkNames.includes(uiPrefs.landmark)
     $('landmarkAuto').setAttribute('aria-pressed',String(follows))
     landmarkNames.forEach((_,i)=>$('landmark'+i).setAttribute('aria-pressed',String(!follows&&i===landmarkBudget())))
-    $('detailNote').textContent='The Adolphus · '+landmarkNames[landmarkBudget()]+' · '+['Simple façades for phones.','Balanced detail for laptops.','Fine ironwork and longer views.'][landmarkBudget()]
+    $('detailNote').textContent='Adolphus & Magnolia · '+landmarkNames[landmarkBudget()]+' · '+['Simple façades for phones.','Balanced detail for laptops.','Fine ironwork and longer views.'][landmarkBudget()]
    }
    uiBind('landmarkAuto',()=>{delete uiPrefs.landmark;uiSave();showBudget()})
    landmarkNames.forEach((label,i)=>uiBind('landmark'+i,()=>{uiPrefs.landmark=label;uiSave();showBudget()}))

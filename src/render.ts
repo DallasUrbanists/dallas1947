@@ -102,7 +102,7 @@ void main(){
  vec3 air=mix(horizon,zenith,up)+day*glow*vec3(.24,.173,.092);
  if(paint.r>2.)air=skyColor(air,ray,glow);
  // Project the Pegasus neon onto nearby rooftop equipment only.
- vec3 neon=vec3(${coord(0,728.4,38.9).toFixed(3)},124.,${coord(1,38.9,728.4).toFixed(3)})-location;
+ vec3 neon=vec3(${coord(0,728.4,38.9).toFixed(3)},123.444,${coord(1,38.9,728.4).toFixed(3)})-location;
  vec3 col=paint;
  float windowPane=0.;
  vec2 room=vec2(.5);
@@ -445,9 +445,9 @@ function graphics(useBabylon){
  // Reserve every close-up sign before uploading the fixed texture.
  for(let k=0;k<16;k++)if(k%3===2)shop(new Batch(),0,12.77,8,k,true,'TAILOR')
  const coarse=blocks.map(b=>districtBlock(b,false))
- const hotelLow=finishAdolphus(buildAdolphus(0))
- rideRoof=rideRoofMap([...coarse,hotelLow,models[1],models[10],models[12],models[16],...Object.values(storeWalls)])
- const field=urbanField([...coarse,hotelLow]),sheet=materialSheet()
+ const hotelLow=finishAdolphus(buildAdolphus(0)),magnoliaLow=finishAdolphus(buildMagnolia(0))
+ rideRoof=rideRoofMap([...coarse,hotelLow,magnoliaLow,models[1],models[10],models[12],models[16],...Object.values(storeWalls)])
+ const field=urbanField([...coarse,hotelLow,magnoliaLow]),sheet=materialSheet()
  const r=useBabylon?babylon((window as any).BABYLON,field,sheet):direct(field,sheet)
  const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
  const drawFurniture=r.create(furniture,true),drawRails=r.create(projectBatch(overhead))
@@ -463,7 +463,7 @@ function graphics(useBabylon){
    vehicles.get(k)([q.x,0,q.z,q.yaw],!seatedView())
  }
  const wires=new Map(),signals=new Map()
- const neighborhoods=makeBlockCache(r,coarse),drawHotel=landmarkRenderer(r,hotelLow)
+ const neighborhoods=makeBlockCache(r,coarse),drawHotel=landmarkRenderer(r,hotelLow),drawMagnolia=landmarkRenderer(r,magnoliaLow,true)
  function resize(){
    const [w,h]=renderSize(innerWidth,innerHeight,window.devicePixelRatio)
    if(cvs.width!==w||cvs.height!==h)r.resize(w,h)
@@ -478,6 +478,7 @@ function graphics(useBabylon){
    const opacity=benchmark?solidWalls:fades(storeCutaway(cam))
    drawArchitecture(storeDraws,[0,0,0,0],opacity)
    neighborhoods(cam,opacity,benchmark)
+   drawMagnolia(eye,benchmark)
    if(benchmark){
      drawHotel(eye,true)
      draws[10]([0,0,0,0]);draws[11](placement(mount(t)))

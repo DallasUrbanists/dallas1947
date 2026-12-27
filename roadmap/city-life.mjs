@@ -12,8 +12,8 @@ export function cityLife(read){
  const live=JSON.parse(read('transport/local/services.json'))
  const weekend=JSON.parse(read('transport/weekend/weekend.json'))
  const stations=has('fleet','function drawFixed','railCenters','function localWires')
- const horse=has('landmarks','function pegasus','for(const s of [-1,1])')
- const distance=Number(source('landmarks').match(/const z=s\*([0-9.]+)/)?.[1])*2
+ const horse=has('magnolia','function pegasus','for(let side of [-1,1])')&&has('render','placement(mount(t))')
+ const distance=Number(source('magnolia').match(/side\*\(([0-9.]+)\+d/)?.[1])*2
  const display=has('survey','neimanFace')&&has('ervay','function neimanFace')
  const physical=[
   group('Landmarks & storefronts',
@@ -21,7 +21,7 @@ export function cityLife(read){
     check('pegasus','Pegasus panel spacing',0,'Probable',status(horse&&Number.isFinite(distance)),'D52 · Magnolia nomination, section II',
      'The landmark history describes two panels set 14 ft apart. The model separates the two silhouettes by '+(Number.isFinite(distance)?(distance/.3048).toFixed(2)+' ft':'an undetermined distance')+'. The check allows about 0.033 ft for rounding.',
      'Check the support structure and neon layout separately.',Math.abs(distance-14*.3048)<.01,'C9-P17'),
-    check('magnolia','Pre-1948 entrance',2,'Probable',status(has('survey','C9-P17','hotelStonework')),'D52 · Magnolia Building',
+    check('magnolia','Pre-1948 entrance',2,'Probable',status(has('magnolia','ionic(x,.18','MAGNOLIA BUILDING','base([L,F],[R,11.98],7,true)')&&has('render','drawMagnolia(eye')),'D52 · Magnolia Building',
      'The entrance predates the 1948 storefront changes. The model has a dedicated frontage. Its exact arch and materials await comparison.',
      'Compare the entrance with pre-remodeling photographs.',null,'C9-P17')),
    check('wilson','Wilson Building façade',2,'Probable',status(has('survey','wilsonFace')&&has('ervay','function wilsonFace')),'D132 · D133 · Main at Ervay',

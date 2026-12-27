@@ -74,6 +74,19 @@ assert.equal(ids.load.hidden,true,'Boot must hide loading/error status')
 assert.equal(ids.actions.hidden,false,'Boot must reveal playable title actions')
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
+// Magnolia 01. Exercise the real packaged model and both rotating faces.
+{
+ assert.equal(state('SECTIONS.C9.filter(r=>magnoliaPart(r.id)).length'),8)
+ const tiers=Array.from(state('[0,1,2].map(i=>{const g=finishAdolphus(buildMagnolia(i));if(!g.surveyMetres||!g.p.every(Number.isFinite)||g.p.length!==g.c.length||g.uv.length*3!==g.p.length*2)throw Error("Magnolia buffers");return g.p.length/9})'))
+ assert(tiers[0]<11000&&tiers[1]>tiers[0]*2&&tiers[2]>tiers[1]*2)
+ assert(state(`(()=>{
+  let b=pegasus(),a=placement(mount(58802)),z=placement(mount(58882)),q=akard()
+  if(!b.p.every(Number.isFinite)||!b.uv.includes(-10)||!q.surveyMetres||Math.abs(a[3]-z[3])>.0001)return false
+  const bounds=[0,1,2].map(j=>{const t=b.p.filter((_,i)=>i%3===j);return Math.max(...t)-Math.min(...t)})
+  return bounds.every((m,j)=>Math.abs(m-[40,30,14][j]*.3048)<.16)&&Math.abs(a[0]-730.835)<.01&&Math.abs(a[2]-37.365)<.01&&Math.abs(a[1]+4.572-112.776-15.24)<.001
+ })()`))
+ console.log('Magnolia masses, mesh tiers, sign dimensions and rotation passed',tiers)
+}
 // Adolphus 01. Exercise the actual packaged generator and renderer, including
 // changing the preference while work is being streamed and leaving the scene.
 {
