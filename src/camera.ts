@@ -64,7 +64,8 @@ function cameraSolidPoint(p){
  if(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)return false
  if(p.x>=12&&p.x<=24.8&&p.z>=12&&p.z<=24.8)return false
  // The walking buffer beside the door is empty air at camera height.
- return curb(p)<=11.51||surveyWalk(p)
+ const rise=courthouseFoot(p)||municipalFoot(p)
+ return rise>=0&&(rise>0||curb(p)<=11.51||surveyWalk(p))
 }
 function sweepOrbit(anchor,offset,safe,radius=.18,project=fromMetres){
  const length=Math.hypot(offset.x,offset.y,offset.z)
@@ -174,7 +175,7 @@ function chooseOrbit(anchor,yaw,pitch,d,safe,project,space,old=null,assist='bala
  return best
 }
 function avatarFor(base){
- const p=metres(base),ground=base.x< -91?.237:curb(base)<7.7?.013:.155
+ const p=metres(base),ground=base.x< -91?.237:curb(base)<7.7?.013:.155+Math.max(0,courthouseFoot(base),municipalFoot(base))
  return {...p,y:ground,yaw:mode==='bench'?bench.yaw:avatarYaw,clip:mode==='bench'?'sit':walking?'walk':'idle',reference:base}
 }
 // Freeze the rendered view, including any street corner correction. Keep the

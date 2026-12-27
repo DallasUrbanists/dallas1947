@@ -33,7 +33,6 @@ function surveyWalk({x,z}){
  if(z< -188&&x>715&&woodSupports.some(([u,v,d])=>(u-x)**2+(v-z)**2<d*d)) return false
  const a=Math.floor(x/88),b=Math.floor(z/88)
  if(!(b===2&&(a===5||a===9))&&!byCell.has(a+'/'+b)&&!((b===-2||b===-3)&&(a===5||a===6)||Math.abs(b)===1&&a===5||b===0&&a===9))return false
- if(x>1067.53&&x<1071&&z>30.7&&z<57.7)return false
  for(const row of shellCells.get(Math.floor(x/8)*1000+Math.floor(z/4))||[]){
   let inside=false
   for(const [u,v,h,k,dx,dz,inv] of row){
@@ -150,14 +149,6 @@ function landmarkFront(g,r,w,j,close){
   let n=Math.max(1,Math.round(w/3))
   veneer(g,'wilson'+n,w,n*3,r.h/33.26,q=>wilsonFace(q,n*3,n,false))
   return true
- }
- if(i==='C12-P01'&&j===1&&w>20){
-  veneer(g,'hall'+close,w,54,1,q=>hallColumns(q,close),0,.8)
-  return true
- }
- if(i==='C10-P06'&&j===1&&w>28||i==='C10-P02'&&j===2||i==='C10-P08'&&j===0){
-  veneer(g,'bank'+j,w,j===1?64:36,1,q=>bankFace(q,j))
-  return 'bank'
  }
  return false
 }
@@ -292,7 +283,6 @@ function streetFace(g,r,w,lo,hi,publicSide,close,hash){
  const trim=f==='kirby'||west||ash?'f3e4cf':hash%2?'dfc79f':'e1c9a7'
  const load=f==='works'||f==='college',gothic=f==='kirby'||f==='praetorian'
  let plinth=Math.min(h-.19,r.n>1?Math.min(5.024,h/r.n+1.05):h-.11)
- if(special==='bank')plinth=27.48
  if(special==='upper')plinth=14.42
  const first=lo<.2
  if(front&&!special&&w>1.04&&!civic){
@@ -423,7 +413,8 @@ function* districtSurvey(g,zones,close){
   let progress=0
   const mainBatch=g
   for(const r of SECTIONS[zone]){
-   if(zone==='C8'&&adolphusPart(r.id)||zone==='C9'&&magnoliaPart(r.id))continue
+   // The ambiguous C12-X03 line is not evidence of an awning across City Hall.
+   if(r.id==='C12-P01'||r.id==='C12-X03'||r.id==='C1-P01'||zone==='C10'&&mercPart(r.id)||zone==='C8'&&adolphusPart(r.id)||zone==='C9'&&(magnoliaPart(r.id)||lifePart(r.id))||zone==='B8W'&&kirbyPart(r.id)||zone==='B7E'&&gulfPart(r.id))continue
    // Keep the two potential foreground buildings independent of the rest
    // of this block, without changing any surveyed vertices or collisions.
    const part=r.id==='C2-P11'?'adjoining':r.id==='C2-P06'?'north':null

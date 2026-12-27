@@ -19,7 +19,7 @@ function cityBaseMap(){
   const points=[{x,z},{x:x+(dir==='H'?88:0),z:z+(dir==='V'?88:0)}]
   art+='<polyline points="'+mapPath(points)+'" fill="none" stroke="#fff3d8" stroke-linecap="round" stroke-width="'+(s.cl+s.cr)+'"/>'
  }
- art+='<path d="M-178 48 Q-151 158 -151 200L-151 306" fill="none" stroke="#765d47" stroke-width="5"/><rect x="-140" y="191" width="37" height="65" fill="#426d60"/>'
+ art+='<path d="M-178 48 Q-151 158 -151 200L-151 306" fill="none" stroke="#765d47" stroke-width="5"/><path d="M-136 168.5H-105.82V189.8H-104.6V233.2H-105.82V254.5H-136V211H-203.68V205H-136Z" fill="#426d60"/>'
  art+='<path d="M'+mapPath([{x:-76,z:-188},{x:-12,z:-188},{x:-12,z:-252},{x:-76,z:-252}])+'Z" fill="#a2b67b"/>'
  const label=(x,z,name,angle=0)=>{
    const q=mapPoint({x,z})

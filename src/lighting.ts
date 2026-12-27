@@ -114,11 +114,14 @@ vec3 surfaceLight(vec3 col,vec3 n,vec3 ray,float d,vec3 air,float windowPane,vec
  vec3 f0=mix(vec3(.04),col*col,metal);
  vec3 fresnel=f0+(1.-f0)*pow(1.-vh,5.);
  vec3 specular=distribution*fresnel/(4.*mix(nv,1.,k)*mix(nl,1.,k)+.001);
- vec3 diffuse=col*col*(1.-metal)*(1.-fresnel);
+ // The sun half-vector is undefined when looking into the light. Its
+ // Fresnel term must not extinguish diffuse sky light on shaded walls.
+ vec3 albedo=col*col*(1.-metal);
+ vec3 diffuse=albedo*(1.-fresnel);
  // Approximate one warm bounce at shaded bases, using the baked
  // obstruction factor to bound the contribution of facing masonry.
  bounce+=vec3(.095,.059,.029)*day*field.g*shadow*(1.-smoothstep(1.,16.,location.y));
- vec3 lit=sqrt(max(vec3(0.),(diffuse+metal*f0*.7)*bounce+(diffuse+specular)*direct*nl));
+ vec3 lit=sqrt(max(vec3(0.),(albedo*(1.-f0)+metal*f0*.7)*bounce+(diffuse+specular)*direct*nl));
  result=mix(lit,result,smoothstep(70.,95.,d));
  }
  if(windowPane>.5&&sun.w>.5){
