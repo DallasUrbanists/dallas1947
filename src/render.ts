@@ -343,7 +343,7 @@ function graphics(useBabylon){
  sky.c.fill(4)
  const hands=[clockHand(true),clockHand(false)]
  setHands(hands,0)
- const storeWalls={front:new Batch(),west:new Batch(),back:new Batch(),east:new Batch(),upper:new Batch()}
+ const storeWalls={front:new Batch(),awning:new Batch(),west:new Batch(),back:new Batch(),east:new Batch(),upper:new Batch()}
  const furniture=new Batch()
  const models=[sky,town(furniture,storeWalls),buildTram(),doorPanel(),...[0,1,2,3,4].map(sedan),sodaGlass(),akard(),pegasus(),terminal(),railcar(true),railcar(false),coachDoor(),eastEnd(),...hands]
  for(let k of [1,10,12,16])projectBatch(models[k])

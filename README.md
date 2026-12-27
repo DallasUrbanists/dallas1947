@@ -20,12 +20,13 @@ Run `npm test` for a standalone runtime smoke test using a minimal DOM and recor
 
 The public build uses `model/guide-index.json`, the generated aggregate guide counts. When a new verified building survey is integrated privately, regenerate that summary from the survey reconciliation before updating the game; private inputs are not published.
 
-## Player Camera 05 — adaptive third-person feature branch
+## Player Camera 06 — adaptive third-person feature branch
 
 Open the matching standalone game offline. Press **K** (Camera HUD) to select third person, adjust camera distance, assistance, and the vehicle view. **Q** switches first/third person; scroll or pinch zooms without changing the first-person FOV. **J** cycles vehicle camera preferences while aboard.
 
 - Each load starts in third person. Distance, FOV, assistance and vehicle preferences persist. Third person uses mouse drag only for looking around. L and pointer lock are available only in first person. Walking, Skillern's, Union Terminal, benches and passenger vehicles retain third person. Deliberately selected landmark exhibit shots are unchanged.
 - At Skillern’s, the third-person camera holds the last rendered entry angle, distance and lens. The avatar stays centered. Drag or use the arrows to rotate, scroll or pinch to zoom, and use WASD relative to the screen. The street view lines up with the indoor pivot on approach. E walks through the opening in third person, with WASD available to take control.
+- Outside Skillern’s, the shoulder camera swings along the street side of the facade to retain its distance. The awning can fade independently when it crosses the view. A walk from the side window using E clears the post before approaching the opening.
 - Indoor cutaways fade over 360 ms and reverse smoothly. They hide the near wall or corner, upper story and any intervening surveyed buildings. Only rendering changes. Collision and parcel coordinates are preserved.
 - Outdoors the orbit solver tests the preferred 1.5–8 m boom, then alternate yaw positions, alternate shoulder, vertical offsets and ultimately a safe shorter boom. The clear pose is smoothed, and the saved distance restores after the obstruction. Architectural collision remains opaque; soft foreground street furniture and moving actors retain the narrow screen-door reveal. Auto camera yaw does not rotate the movement/input heading.
 - Balanced, Minimal (smaller autonomous street correction) and Cinematic (broader autonomous search) assistance are saved. The default Context-sensitive vehicle mode uses the cabin-local orbit, with an exterior follow fallback where no usable cabin pose fits. Prefer interior, exterior follow or cinematic travel can also be selected. Interior zoom is bounded by cabin dimensions; exterior zoom is clearance beyond the vehicle. The avatar uses the existing idle/walk/sit animations.

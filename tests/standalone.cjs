@@ -427,6 +427,67 @@ run('player.z=12.01;keys.add("s");move(.025);keys.clear()')
 assert(!run('indoorRig||inStore(player)||capturing||fallbackLook'))
 assert.equal(document.pointerLockElement,null)
 console.log('Skillern walk and action entry, centred view, drag, zoom, WASD, smooth wall fades, dialogue, 3P drag-only controls and camera continuity passed.')
+// Reproduce the Camera 05 failure with the Enter prompt still on screen.
+// Exercise both sides of the opening, including the previous zero-boom strip.
+const doorwayFrames=run(`(()=>{
+ let frames=0
+ function sample(){
+  const c=camera(.025),a=cameraAvatar,e=projectedCamera(c,train)
+  if(!avatarVisible||!a||!Number.isFinite(c.pitch+c.yaw)||Math.hypot(e.x-a.x,e.z-a.z)<1.05)
+   throw Error('Lost 3P avatar at '+JSON.stringify({player,c,boomFraction}))
+  if(!inStore(player)&&(boomFraction<.999||c.z>=12))
+   throw Error('Storefront compressed boom '+JSON.stringify({player,c,boomFraction}))
+  frames++
+ }
+ function completeDoorWalk(){
+  interact()
+  if(!storeRoute)throw Error('No door action at '+JSON.stringify(player))
+  for(let i=0;storeRoute&&i<150;i++){move(.025);sample()}
+  if(storeRoute)throw Error('Doorway route stalled')
+ }
+ shopStart();player.z=10.69;resetCameraRig();sample()
+ completeDoorWalk()
+ if(!indoorRig)throw Error('Failed to enter')
+ keys.add('s')
+ for(let i=0;i<11;i++){move(.025);sample()}
+ keys.clear()
+ completeDoorWalk()
+ if(indoorRig||!storeAction().startsWith('Enter'))throw Error('Failed to step outside')
+ for(const key of ['d','a','a','d']){
+  keys.add(key)
+  for(let i=0;i<42;i++){move(.025);sample()}
+  keys.clear()
+ }
+ for(const side of [-1,1]){
+  player.x=18.4+side*2.1;player.z=11.86;player.yaw=0
+  sample()
+  if(!openPoint(player)||!storeAction().startsWith('Enter'))throw Error('Unreachable window')
+  completeDoorWalk()
+  if(!indoorRig)throw Error('Side approach hit a post')
+  player.z=12.35;completeDoorWalk()
+ }
+ for(const side of [-1,1]){
+  const post={x:18.4+side*1.14,z:11.76}
+  if(openPoint(post))throw Error('Player entered the doorpost buffer')
+  for(const x of [post.x,18.4+side*.77,18.4+side*1.85]){
+   Object.assign(player,{x,z:11.98,yaw:0})
+   for(let i=0;i<=48;i++){
+    player.yaw=side*i*PI/24
+    manualLookAt=performance.now()
+    sample()
+   }
+  }
+ }
+ return frames
+})()`)
+assert(doorwayFrames>500)
+console.log('Doorway movement, window approaches, E round trips and full rotations passed:',doorwayFrames,'frames')
+run('player={x:18.4,z:11.93,yaw:PI,pitch:-.6};resetCameraRig();camera(.1)')
+assert(run('storeAction().startsWith("Enter")&&storeCutaway(camera())?.awning'))
+checkSightline('outside under awning, looking away')
+run('player.pitch=0;player.yaw=0;resetCameraRig();camera(.1)')
+assert.equal(run('storeCutaway(camera())'),null)
+checkSightline('outside under awning, looking in')
 run('atTerminal();resetCameraRig()')
 checkThird('Union Terminal platform','terminal')
 run('rideTrain()')

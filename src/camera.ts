@@ -1,4 +1,4 @@
-/** Player Camera 05. Perspective preference is independent of the active camera rig.
+/** Player Camera 06. Perspective preference is independent of the active camera rig.
  * All world or vehicle-local distances are measured in physical metres. */
 const CAMERA_KEY='dallas1947.playerCamera.v1'
 const CAMERA_DEFAULT={mode:'third',fov:64,distance:3.5,assist:'balanced',vehicle:'contextual'}
@@ -39,7 +39,8 @@ function changeCameraDistance(distance){
 }
 function lensForFov(fov){return 1/Math.tan(fov*PI/360)}
 function thirdAvailable(){return mode!=='intro'&&!viewing}
-function resetOrbit(){orbitAngle=0;orbitSide=1;orbitLift=0;orbitChoice=null;boomFraction=0}
+let storefrontAngle=null
+function resetOrbit(){storefrontAngle=null;orbitAngle=0;orbitSide=1;orbitLift=0;orbitChoice=null;boomFraction=0}
 function resetCameraRig(){
  entryView=null;storeRoute=null;syncIndoorCamera()
  cameraBlend=0;displayZoom=lensForFov(cameraSettings.fov);displayDistance=cameraSettings.distance
@@ -51,7 +52,7 @@ function cameraSolidPoint(p){
  if(p.x< -91)return stationWalk(p)
  if(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)return false
  if(p.x>=12&&p.x<=24.8&&p.z>=12&&p.z<=24.8)return false
- if(p.z>11.31&&p.z<12&&Math.abs(p.x-18.4)<1.8&&Math.abs(p.x-18.4)>.79)return false
+ // The walking buffer beside the door is empty air at camera height.
  return curb(p)<=11.51||surveyWalk(p)
 }
 function sweepOrbit(anchor,offset,safe,radius=.18,project=fromMetres){
@@ -78,6 +79,31 @@ function boomLimit(anchor,offset,safe=cameraSolidPoint){return sweepOrbit(anchor
 function orbitOffset(yaw,pitch,d,side,lift){
  const back=d*cos(pitch),right=side*.68*Math.min(1,d/2.2)
  return {x:right*cos(yaw)-back*sin(yaw),z:-right*sin(yaw)-back*cos(yaw),y:.33-d*sin(pitch)+lift}
+}
+// Keep the boom on the sidewalk side of the shop. A search limited to +/-90
+// degrees can find no usable pose with the player's back against this wall.
+// Work with the actual shoulder-offset bearing, not the player's movement yaw.
+function storefrontYaw(anchor,yaw,pitch,d,dt){
+ const offset=orbitOffset(0,pitch,d,1,0)
+ const shoulder=Math.atan2(offset.x,-offset.z)
+ const radius=Math.hypot(offset.x,offset.z)
+ const gap=metres(threshold).z-anchor.z
+ // Leave space for the swept camera near the pivot and the projecting signage.
+ const length=Math.hypot(radius,offset.y)
+ const eyeMargin=mix(.55,1.45,clamp((anchor.y+offset.y-2.32)/.26,0,1))
+ const pivotLimit=(.20-gap)*length/(.48*radius)
+ const limit=Math.acos(clamp(Math.max(pivotLimit,(eyeMargin-gap)/radius),-1,1))
+ const wanted=mod(yaw-shoulder+PI,2*PI)-PI
+ let angle=clamp(wanted,-limit,limit)
+ // While facing away, hold the last clear side. If the player turns through
+ // the back of the arc, travel through the open side instead of across the wall.
+ if(storefrontAngle!==null&&limit<PI){
+  if(Math.abs(wanted)>limit&&Math.abs(wanted-storefrontAngle)>PI)angle=Math.sign(storefrontAngle)*limit
+  const step=dt*6
+  angle=clamp(storefrontAngle+clamp(angle-storefrontAngle,-step,step),-limit,limit)
+ }
+ storefrontAngle=angle
+ return angle+shoulder
 }
 // Search order: preferred, yaw around the corner, opposite shoulder, vertical shift,
 // then the best shortened candidate. Keep the last viable orbit to avoid oscillation.
@@ -211,6 +237,12 @@ function playerCamera(base,dt=0){
  if(center)anchor.y=mix(base.y,cameraAvatar.y+1.636,center)
  let safe=cameraSolidPoint,project=fromMetres
  let d=displayDistance*cameraBlend
+ const storefront=mode==='foot'&&player.z<threshold.z&&Math.abs(player.x-threshold.x)<6.4&&threshold.z-player.z<Math.max(4,d+1.5)
+ if(storefront&&d>0){
+  // A steep upward look should stop at ground clearance, not shorten the boom.
+  pitch=Math.min(pitch,Math.asin(Math.min(1,(anchor.y+.33-.42)/d)))
+  yaw=storefrontYaw(anchor,yaw,pitch,d,dt)
+ }else storefrontAngle=null
  if(v){
   anchor={...local(v.car,base),y:base.y};yaw=base.yaw-v.car.yaw;project=identity
   safe=(q,y)=>Math.abs(q.x)<v.width&&Math.abs(q.z)<v.half&&y>v.floor+.40&&y<v.ceiling-.12
@@ -242,7 +274,7 @@ function playerCamera(base,dt=0){
  activeCameraRig=external?(preference==='cinematic'?'cinematic':'vehicle exterior'):space==='cabin'?'vehicle interior':space==='terminal'?'terminal':space==='bench'?'seated':'street'
  // Retract while crossing a hard obstruction during the swing; never interpolate
  // a camera through masonry. Length restores gradually after the obstacle clears.
- const instant=changed||!orbitChoice
+ const instant=changed||!orbitChoice||storefront&&chosen.fraction===1&&chosen.a===0
  orbitAngle=instant?chosen.a:angleToward(orbitAngle,chosen.a,slow)
  orbitSide=instant?chosen.side:mix(orbitSide,chosen.side,slow)
  orbitLift=instant?chosen.lift:mix(orbitLift,chosen.lift,slow)

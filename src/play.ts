@@ -166,8 +166,10 @@ function openPoint(p){
  if(p.x< -91)return stationWalk(p)&&!traffic.some(a=>Math.abs(p.x-a.x)<2.67&&Math.abs(p.z-a.z)<1.22)
  if(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)return false
  if(p.x>=12&&p.x<=24.8&&p.z>=12&&p.z<=24.8)return storeWalk(p)
- if(curb(p)>11.51)return surveyWalk(p)
+ // The surveyed sidewalk also covers the strip immediately beside the
+ // entrance. Apply the doorpost guard before that walkability shortcut.
  if(p.z>11.31&&p.z<12&&Math.abs(p.x-18.4)<1.8&&Math.abs(p.x-18.4)>.79)return false
+ if(curb(p)>11.51)return surveyWalk(p)
  if(benches.some(b=>{let q=local(b,p);return Math.abs(q.z)<.614&&Math.abs(q.x)<1.32}))return false
  let q=local(train,p)
  if(Math.abs(q.x)<1.56&&Math.abs(q.z)<7.48)return false

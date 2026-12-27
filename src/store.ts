@@ -33,6 +33,9 @@ function storeAction(){
 let storeRoute=null
 function beginStoreWalk(entering){
  const points=[]
+ // Clear the post before crossing the storefront from either display window.
+ if(entering&&player.z>11.31&&Math.abs(player.x-threshold.x)>=1.8)
+  points.push({x:player.x,z:11.25})
  if(Math.abs(player.x-threshold.x)>.70)
   points.push({x:threshold.x,z:entering?Math.min(player.z,11.26):Math.max(player.z,13.32)})
  points.push({x:threshold.x,z:entering?13.61:10.69})
@@ -109,16 +112,24 @@ function shopPage(which){
 // Use the inside edges of the window cases and prescription shelves. Each
 // axis can expose only its near face. Hide the whole assembly, including signs.
 function storeCutaway(cam){
- if(!indoorRig||viewing)return null
+ if(viewing)return null
+ if(!indoorRig){
+  // Only cut the striped canopy when it crosses the outside sightline.
+  if(!avatarVisible||mode!=='foot'||player.z<10.7||player.z>=12||player.x<12||player.x>24.8||cam.y<2.6)return null
+  const eye=projectedCamera(cam,train),top=cameraAvatar.y+1.84
+  const t=clamp((2.60-top)/(cam.y-top),0,1)
+  if(mix(cameraAvatar.z,eye.z,t)>=metres({x:18.4,z:10.70}).z)return {awning:true}
+  return null
+ }
  const front=cam.z<12.87,west=cam.x<12.87,east=cam.x>24.14,back=cam.z>22.62
- return {front,west,east,back,upper:front||west||east||back||cam.y>3.0,
+ return {front,awning:front,west,east,back,upper:front||west||east||back||cam.y>3.0,
   // C2-P11 wraps the north and east walls. C2-P06 is across its narrow rear wing.
   adjoining:cam.x>24.48||cam.z>24.48,north:cam.z>28.7}
 }
 // Independent reversible fades retain their progress when the player turns
 // back mid-transition. Only the selected architecture ever becomes transparent.
 function storeWallFades(){
- const progress={front:0,west:0,east:0,back:0,upper:0,adjoining:0,north:0}
+ const progress={front:0,awning:0,west:0,east:0,back:0,upper:0,adjoining:0,north:0}
  const alpha={...progress}
  let last=performance.now()
  return (hidden,now=performance.now())=>{
@@ -163,10 +174,11 @@ function buildStore(room:Batch,walls){
    g.sign(i*5.15,3.78,-6.61,2.16,.505,'DRUGS',gold,green,'bold 87px Georgia')
    g.block(0,3.75+i*.579,-6.624,12.72,.045,.06,brass)
   }
+  const canopy=side?g:walls.awning.set(18.4,18.4,0)
   for(let i=0;i<32;i++){
     let x=-6.4+i*.4,col=i%2?green:ivory
-    g.quad([[x,3.16,-6.54],[x+.4,3.16,-6.54],[x+.4,2.872,-7.64],[x,2.872,-7.64]],col)
-    g.front(x+.2,2.753,-7.64,.402,.24,col)
+    canopy.quad([[x,3.16,-6.54],[x+.4,3.16,-6.54],[x+.4,2.872,-7.64],[x,2.872,-7.64]],col)
+    canopy.front(x+.2,2.753,-7.64,.402,.24,col)
   }
   for(let i=-1;i<=1;i+=2){
    g.block(i*6.22,1.65,-6.32,.39,3.09,.39,ivory)
