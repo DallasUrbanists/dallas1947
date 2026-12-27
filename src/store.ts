@@ -28,10 +28,45 @@ function storeAction(){
  if(dist(player,threshold)<2.9)return 'Enter Skillern’s'
  return ''
 }
+// The 3P action walks through the same opening as keyboard movement. Route
+// through the centre of the doorway before crossing from either side.
+let storeRoute=null
+function beginStoreWalk(entering){
+ const points=[]
+ // Clear the post before crossing the storefront from either display window.
+ if(entering&&player.z>11.31&&Math.abs(player.x-threshold.x)>=1.8)
+  points.push({x:player.x,z:11.25})
+ if(Math.abs(player.x-threshold.x)>.70)
+  points.push({x:threshold.x,z:entering?Math.min(player.z,11.26):Math.max(player.z,13.32)})
+ points.push({x:threshold.x,z:entering?13.61:10.69})
+ storeRoute={actor:player,points:points.map(metres)}
+}
+function stepStoreWalk(dt){
+ const a=metres(player),b=storeRoute.points[0],distance=dist(a,b)
+ const step=Math.min(distance,dt*2.65),t=distance?step/distance:1
+ const p=fromMetres({x:mix(a.x,b.x,t),z:mix(a.z,b.z,t)})
+ if(!openPoint(p)){storeRoute=null;walking=false;return}
+ const before=inStore(player)
+ Object.assign(player,p)
+ walking=step>0
+ if(walking){
+  walkCycle+=step*4.5
+  avatarYaw=angleToward(avatarYaw,Math.atan2(b.x-a.x,b.z-a.z),1-Math.exp(-dt*14))
+ }
+ if(before!==inStore(player)){
+  syncIndoorCamera();chime()
+  if(!before)notify('Skillern’s · Walk up to the soda fountain')
+ }
+ if(t===1){storeRoute.points.shift();if(!storeRoute.points.length)storeRoute=null}
+}
 let served=false
 function handleStore(cmd){
- if(cmd==='Enter Skillern’s'){Object.assign(player,{x:18.4,z:13.61,yaw:0,pitch:0});chime();notify('Skillern’s · Walk up to the soda fountain')}
- if(cmd==='Step outside'){Object.assign(player,{x:18.4,z:10.69,yaw:PI,pitch:0});chime()}
+ if(cameraSettings.mode==='third'&&(cmd==='Enter Skillern’s'||cmd==='Step outside')){
+  if(!storeRoute)beginStoreWalk(cmd==='Enter Skillern’s')
+  return
+ }
+ if(cmd==='Enter Skillern’s'){Object.assign(player,{x:18.4,z:13.61,yaw:0,pitch:0});syncIndoorCamera();chime();notify('Skillern’s · Walk up to the soda fountain')}
+ if(cmd==='Step outside'){Object.assign(player,{x:18.4,z:10.69,yaw:PI,pitch:0});syncIndoorCamera();chime()}
  if(cmd==='Talk to Ruth'){
   const compact=innerWidth<=600
   const side=compact?0:Math.atan((innerWidth/innerHeight)*.38/1.61)
@@ -74,7 +109,41 @@ function shopPage(which){
  }
  $('done').onclick=resume
 }
-function buildStore(g:Batch){
+// Use the inside edges of the window cases and prescription shelves. Each
+// axis can expose only its near face. Hide the whole assembly, including signs.
+function storeCutaway(cam){
+ if(viewing)return null
+ if(!indoorRig){
+  // Only cut the striped canopy when it crosses the outside sightline.
+  if(!avatarVisible||mode!=='foot'||player.z<10.7||player.z>=12||player.x<12||player.x>24.8||cam.y<2.6)return null
+  const eye=projectedCamera(cam,train),top=cameraAvatar.y+1.84
+  const t=clamp((2.60-top)/(cam.y-top),0,1)
+  if(mix(cameraAvatar.z,eye.z,t)>=metres({x:18.4,z:10.70}).z)return {awning:true}
+  return null
+ }
+ const front=cam.z<12.87,west=cam.x<12.87,east=cam.x>24.14,back=cam.z>22.62
+ return {front,awning:front,west,east,back,upper:front||west||east||back||cam.y>3.0,
+  // C2-P11 wraps the north and east walls. C2-P06 is across its narrow rear wing.
+  adjoining:cam.x>24.48||cam.z>24.48,north:cam.z>28.7}
+}
+// Independent reversible fades retain their progress when the player turns
+// back mid-transition. Only the selected architecture ever becomes transparent.
+function storeWallFades(){
+ const progress={front:0,awning:0,west:0,east:0,back:0,upper:0,adjoining:0,north:0}
+ const alpha={...progress}
+ let last=performance.now()
+ return (hidden,now=performance.now())=>{
+  const step=clamp((now-last)/360,0,1)
+  last=now
+  for(const key of Object.keys(progress)){
+   const t=progress[key]=clamp(progress[key]+(hidden?.[key]?step:-step),0,1)
+   alpha[key]=1-t*t*(3-2*t)
+  }
+  return alpha
+ }
+}
+function buildStore(room:Batch,walls){
+ let g=walls.upper
  const ivory='faeacb',green='174e45',mint='85b6a0',oak='8b5236',walnut='5f3929',metal='b3b7a8',cherry='a63326',brass='e4b968'
  g.set()
  // Masonry upper story, cornice and pilasters
@@ -83,7 +152,7 @@ function buildStore(g:Batch){
  g.block(18.4,11.96,18.4,12.91,.23,12.91,green)
  g.block(18.4,12.25,18.4,12.8,.42,12.8,'b57754')
  for(let side of [0,1]){
-  g.set(18.4,18.4,side*PI/2)
+  g=walls.upper;g.set(18.4,18.4,side*PI/2)
   for(let y of [6.19,9.46]){
    for(let i=-2;i<=2;i++){
     const x=i*2.47
@@ -98,16 +167,18 @@ function buildStore(g:Batch){
   }
   for(let x=-6;x<=6;x+=.5)g.block(x,11.4,-6.46,.22,.29,.25,ivory)
   g.block(0,4.48,-6.43,12.88,.18,.54,ivory)
+  g=side?walls.west:walls.front;g.set(18.4,18.4,side*PI/2)
   g.block(0,3.74,-6.43,12.79,1.32,.32,green)
   g.sign(0,3.78,-6.609,7.84,1.08,'Skillern’s',ivory,green,'italic bold 91px Georgia')
   for(let i of [-1,1]){
    g.sign(i*5.15,3.78,-6.61,2.16,.505,'DRUGS',gold,green,'bold 87px Georgia')
    g.block(0,3.75+i*.579,-6.624,12.72,.045,.06,brass)
   }
+  const canopy=side?g:walls.awning.set(18.4,18.4,0)
   for(let i=0;i<32;i++){
     let x=-6.4+i*.4,col=i%2?green:ivory
-    g.quad([[x,3.16,-6.54],[x+.4,3.16,-6.54],[x+.4,2.872,-7.64],[x,2.872,-7.64]],col)
-    g.front(x+.2,2.753,-7.64,.402,.24,col)
+    canopy.quad([[x,3.16,-6.54],[x+.4,3.16,-6.54],[x+.4,2.872,-7.64],[x,2.872,-7.64]],col)
+    canopy.front(x+.2,2.753,-7.64,.402,.24,col)
   }
   for(let i=-1;i<=1;i+=2){
    g.block(i*6.22,1.65,-6.32,.39,3.09,.39,ivory)
@@ -132,7 +203,7 @@ function buildStore(g:Batch){
    for(let side of [-1,1])g.block(side*1.19,1.64,-6.37,.12,3,.27,green)
   }
  }
- g.set()
+ g=walls.upper;g.set()
  // Curved canopy lights and a freestanding corner blade.
  g.block(12.52,5.93,10.76,.18,5.06,1.61,cherry)
  for(let i=0;i<2;i++)g.block(12.52,5.7+i*2.68,11.63,.12,.097,1.24,ink)
@@ -142,13 +213,18 @@ function buildStore(g:Batch){
  }
  g.set()
  // Rest of envelope
+ g=walls.back;g.set()
  g.block(18.4,2.25,23.81,12.8,4.27,.28,'ebd8ae')
+ g=walls.east;g.set()
  g.block(24.55,2.25,18.4,.46,4.27,12.8,'dfc699')
+ g=walls.upper;g.set()
  g.block(18.4,4.196,18.4,12.78,.162,12.8,ivory)
+ g=room;g.set()
  g.tile(18.4,18.4,12.8,12.8,.155,'e7d7b2')
  for(let x=0;x<24;x++)for(let z=0;z<24;z++)if((x+z)%2===0)g.tile(12.26+x*.525,12.26+z*.525,.521,.521,.161,'325953')
  g.tile(18.4,12.57,1.93,1.14,.174,walnut)
  for(let i=-3;i<=3;i++)g.tile(18.4,12.57+i*.123,1.7,.037,.179,'cda46e')
+ g=walls.upper
  for(let x of [14.4,18.4,22.4])for(let z of [14.3,18.2,21.94]){
   g.pole(x,3.46,z,.03,.66,walnut)
   g.pole(x,3.34,z,.31,.21,brass,12,.078)
@@ -156,6 +232,7 @@ function buildStore(g:Batch){
   g.pole(x,3.06,z,.122,.072,'fff6c8',12,.196)
  }
  for(let i=0;i<8;i++)g.block(12.8+i*1.6,4.055,18.42,.102,.124,12.56,stone)
+ g=walls.back
  // Prescription wall
  g.block(18.4,2,23.41,11.91,3.64,.42,walnut)
  g.sign(18.4,3.39,23.179,6.24,.776,'PRESCRIPTIONS',ivory,green,'bold 76px Georgia')
@@ -170,6 +247,7 @@ function buildStore(g:Batch){
    }
  }
  for(let i=0;i<6;i++)g.block(12.67+i*2.28,1.69,22.981,.098,2.63,.39,oak)
+ g=room
  // Long marble counter and chrome stools
  g.block(18.4,.635,19.66,9.03,1,.808,green)
  for(let i=0;i<9;i++)g.front(14.4+i,.63,19.235,.926,.744,mint)

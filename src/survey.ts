@@ -429,7 +429,12 @@ function* districtSurvey(g,zones,close){
    g.set(657.45,100.25);g.sign(-1.29,3.37,-.38,2.67,.439,'EXCHANGE PL.',bone,ink)
   }
   let progress=0
+  const mainBatch=g
   for(const r of SECTIONS[zone]){
+   // Keep the two potential foreground buildings independent of the rest
+   // of this block, without changing any surveyed vertices or collisions.
+   const part=r.id==='C2-P11'?'adjoining':r.id==='C2-P06'?'north':null
+   const g=part&&close?((mainBatch.cutaways??={})[part]??=new Batch()):mainBatch
    g.set()
    if(westernDetail(g,r,close))continue
    if(r.f==='reserveEntry'){reserveEntry(g,r);continue}

@@ -71,7 +71,7 @@ function bindDirections(pad,stick,title){
 const walkKeys=bindDirections('walkPad',walkPad,'Move'),aimKeys=bindDirections('aimPad',aimPad,'Look')
 
 function resetTouch(){
- walkPad.reset();aimPad.reset();drag=null
+ walkPad.reset();aimPad.reset();clearCameraTouches()
  resetSensorFrame()
 }
 function touchRunSpeed(){

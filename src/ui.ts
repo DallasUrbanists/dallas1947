@@ -135,6 +135,7 @@ const uiIcon=(name:string)=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="n
 const uiItem=(id,title,desc,icon='pin')=>'<button class="navItem" id="'+id+'"><span class="navSymbol">'+uiIcon(icon)+'</span><span><strong>'+title+'</strong><small>'+desc+'</small></span><span class="chevron" aria-hidden="true">›</span></button>'
 const uiSub=(sub:string)=>'<p class="uiSub">'+sub+'</p>'
 const screenNames={
+ camera:'Player camera',
  'game-menu':'Game menu',experience:'Choose an experience',settings:'Settings & controls',
  'input-choice':'Choose controls','confirm-home':'Return to title?',help:'How to play',
  places:'City map',lines:'City map',departures:'City map',time:'Day & time',about:'About the project',

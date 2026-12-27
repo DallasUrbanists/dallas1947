@@ -46,7 +46,7 @@ function makeAudio(Ctx){
  room.loop('noise',0,.04,960);room.loop('sine',118,.012,250)
  let prev=-2,lastStep=-1,lastJoint=-1,lastClink=-1
  function step(cam){
-   let inside=inStore(cam),riding=aboard(),d=dist(cam,train),speed=Math.abs(transit(sec+.05).s-train.s)*20
+   let inside=indoorRig&&!viewing?true:inStore(cam),riding=aboard(),d=dist(cam,train),speed=Math.abs(transit(sec+.05).s-train.s)*20
    const passenger=mode==='coach'||cam.x< -91
    if(passenger){
     riding=mode==='coach';d=dist(cam,consist(sec)[1]);speed=Math.abs(trainTime(sec+.05).progress-trainTime(sec).progress)*2880

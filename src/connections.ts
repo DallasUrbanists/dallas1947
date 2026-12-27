@@ -42,7 +42,7 @@ function openCar(){
 }
 function rideChoice(){
  if(!riding)return ''
- if(riding.open&&riding.stop!==chosenBoard)return 'Step off · '+riding.name
+ if(cameraSettings.mode==='first'&&riding.open&&riding.stop!==chosenBoard)return 'Step off · '+riding.name
  return satDown?'Stand up':'Sit by the window'
 }
 let chosenBoard=0
@@ -51,7 +51,8 @@ function joinCar(v){
  const before=camera(),r=localRoutes[v.route]
  riding=v;chosenBoard=v.stop;mode='local';satDown=false;aisle=v.door-.91
  player.yaw=0;player.pitch=-.03
- if(last&&v.left>2.3){
+ beginRideCamera();walking=false
+ if(cameraSettings.mode==='first'&&last&&v.left>2.3){
    let q=world(v,v.width*.5,v.door),into=camera()
    crossing={from:before,points:[before,{...world(v,v.width*.5+1.35,v.door),y:1.65},{...q,y:1.98},{...world(v,.43,v.door),y:into.y},into],into,start:performance.now()}
  }
@@ -83,7 +84,9 @@ function connectionHud(){
    $('storeGuide').hidden=true
    $('exit').hidden=!a.open
    $('journey').hidden=false
-   $('endOfLine').textContent=(a.open?'At ':'Next ')+(a.stop+1)+' of '+r.stops.length+' · N for connections'
+   routeMarkers(r.stops,true)
+   $('journey').title=a.name+' · N for connections'
+   $('endOfLine').textContent=(a.open?'At ':'Next ')+(a.stop+1)+' of '+r.stops.length
    $('routeRun').style.width=clamp(100*(a.s-r.stops[0].s)/(r.stops.at(-1).s-r.stops[0].s),0,100)+'%'
    $('bead').style.left=$('routeRun').style.width
  }else if(mode==='foot'&&!viewing){

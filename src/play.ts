@@ -3,6 +3,7 @@ const dist=(p,q)=>Math.hypot(p.x-q.x,p.z-q.z)
 const keys=new Set<string>()
 let crossing=null
 function crossDoor(from,into,dir){
+ if(cameraSettings.mode==='third'){crossing=null;return}
  const localCam=local(train,from)
  let endSign=dir===1?Math.sign(localCam.z)||1:1
  const h=world(train,1.385,endSign*5.7)
@@ -22,9 +23,9 @@ function interpolate(cam,now){
  return c
 }
 function exitRide(){
- let cam=camera()
+ let cam=eyeCamera()
  leave(train.i)
- crossDoor(cam,camera(),-1)
+ crossDoor(cam,eyeCamera(),-1)
  notify('You’re on '+stops[train.i])
 }
 let sec=originTime+3,mode='intro',panel='',last=0,noticeEnd=0,boardedAt=-1,seatSide=1,seatZ=0
@@ -68,10 +69,11 @@ function nearDoor(){
 function canBoard(){return train.open&&(nearPlatform()===train.i||nearDoor())}
 function board(){
  if(!canBoard())return
- let before=camera(),p=local(train,player)
+ let before=eyeCamera(),p=local(train,player)
  mode='ride';boardedAt=train.j;rideZ=p.z<0?-4.12:4.12
  player.yaw=train.dir<0?PI:0;player.pitch=-.039
- crossDoor(before,camera(),1)
+ beginRideCamera();walking=false
+ crossDoor(before,eyeCamera(),1)
  notify('On board  ·  Walk the aisle or take a seat')
 }
 function leave(i){
@@ -86,14 +88,14 @@ function start(time=startingGameTime()){
  viewing=false;crossing=null;bench=null;served=false;walking=false;$('notify').hidden=true;noticeEnd=0
  sec=time;refresh();keys.clear()
  player={x:34.7,z:9.01,yaw:2.202,pitch:0}
- mode='foot';last=performance.now();$('intro').hidden=true;$('hud').hidden=false
+ mode='foot';resetCameraRig();last=performance.now();$('intro').hidden=true;$('hud').hidden=false
  rememberGameTime();cvs.focus()
  uiPaintLesson();beginSession()
 }
 function action(){
  if(viewing)return viewing==='windows'?'Leave the display':'Return to the street'
  if(mode==='local')return rideChoice()
- if(mode==='coach')return trainTime(sec).open?'Step off · Union Terminal':coachSeat?'Stand up':'Take a window seat'
+ if(mode==='coach')return cameraSettings.mode==='first'&&trainTime(sec).open?'Step off · Union Terminal':coachSeat?'Stand up':'Take a window seat'
  if(mode==='foot'){
    if(player.x< -91){
     if(dist(player,berth)<5.6)return trainTime(sec).open?'Board passenger train':'Meet the train'
@@ -119,7 +121,7 @@ function action(){
  }
  if(mode==='bench')return 'Stand up'
  if(aboard()){
-   if(train.open&&train.j!==boardedAt)return 'Step off · '+stops[train.i]
+   if(cameraSettings.mode==='first'&&train.open&&train.j!==boardedAt)return 'Step off · '+stops[train.i]
    if(mode==='seat')return 'Stand up'
    return 'Take a window seat'
  }
@@ -141,7 +143,7 @@ function interact(){
  if(cmd==='See the Mercantile clock'){toggleView('bank');return}
  if(cmd==='About Neiman Marcus'){show('main');return}
  if(cmd==='Meet the train'){meetTrain();return}
- if(mode==='coach'&&trainTime(sec).open){atTerminal();return}
+ if(mode==='coach'&&cmd.startsWith('Step off')){atTerminal();return}
  if(cmd==='Board passenger train'||mode==='coach'){rideTrain();return}
  if(cmd.startsWith('Read about')){show('landmarks');return}
  if(cmd&&cmd===storeAction()){handleStore(cmd);return}
@@ -168,8 +170,13 @@ function openPoint(p){
  if(p.x< -91)return stationWalk(p)&&!traffic.some(a=>Math.abs(p.x-a.x)<2.67&&Math.abs(p.z-a.z)<1.22)
  if(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)return false
  if(p.x>=12&&p.x<=24.8&&p.z>=12&&p.z<=24.8)return storeWalk(p)
- if(curb(p)>11.51)return surveyWalk(p)
+ // Keep the avatar's shoulders off the projecting corner post and
+ // adjoining display ledges. Leave the door and its side approaches open.
+ if(p.x>11.51&&p.x<threshold.x-2.2&&p.z>11.51&&p.z<24.8)return false
+ // The surveyed sidewalk also covers the strip immediately beside the
+ // entrance. Apply the doorpost guard before that walkability shortcut.
  if(p.z>11.31&&p.z<12&&Math.abs(p.x-18.4)<1.8&&Math.abs(p.x-18.4)>.79)return false
+ if(curb(p)>11.51)return surveyWalk(p)
  if(benches.some(b=>{let q=local(b,p);return Math.abs(q.z)<.614&&Math.abs(q.x)<1.32}))return false
  let q=local(train,p)
  if(Math.abs(q.x)<1.56&&Math.abs(q.z)<7.48)return false
@@ -179,27 +186,51 @@ function openPoint(p){
  return true
 }
 function move(dt){
- if(viewing)return
+ if(viewing){storeRoute=null;return}
  const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b))
- player.yaw+=axis('arrowright','arrowleft')*dt*1.87*sensitivity()
- player.pitch=clamp(player.pitch+axis('arrowup','arrowdown')*dt*1.1*sensitivity()*vertical(),-1.32,1.3)
+ syncIndoorCamera()
+ const turn=axis('arrowright','arrowleft'),tilt=axis('arrowup','arrowdown')
+ if(turn||tilt){
+  manualLookAt=performance.now()
+  turnPlayer(turn*dt*1.87*sensitivity(),tilt*dt*1.1*sensitivity()*vertical())
+ }
  touchLook(dt)
  let f=clamp(axis('w','s')-walkPad.y,-1,1),s=clamp(axis('d','a')+walkPad.x,-1,1)
  const speed=keys.has('shift')?4.9:touchRunSpeed()
  walkKeys.tick(dt);aimKeys.tick(dt)
  walking=false
  if(f||s)uiLearn('move')
- if(axis('arrowright','arrowleft')||axis('arrowup','arrowdown'))uiLearn('look')
- if(mode==='local'){
+ if(turn||tilt)uiLearn('look')
+ if(storeRoute){
+  if(mode!=='foot'||storeRoute.actor!==player||f||s)storeRoute=null
+  else return stepStoreWalk(dt)
+ }
+ if(rideView&&cameraSettings.mode==='third'&&(mode==='local'||mode==='coach'||aboard())){
+  const v=vehicleCameraInfo()
+  if(!v||v.seated)return
+  const view=activeRideOrbit(),yaw=view?.yaw??0
+  // W/S walk the aisle. A/D also work from a side-on cutaway.
+  const direction=clamp(f*(cos(yaw)<0?-1:1)-s*sin(yaw),-1,1)
+  const before=mode==='local'?aisle:mode==='coach'?coachZ:rideZ
+  let after
+  if(mode==='local')after=aisle=clamp(aisle+direction*dt*1.42,-riding.half+1.55,riding.door-.62)
+  else if(mode==='coach')after=coachZ=clamp(coachZ+direction*dt*1.5,-8.7,8.7)
+  else after=rideZ=clamp(rideZ+direction*dt*1.35,-5.74,5.74)
+  walking=Math.abs(after-before)>.00001
+  if(walking){walkCycle+=Math.abs(after-before)*4.5;player.yaw=after>before?0:PI}
+ }else if(mode==='local'){
   if(!satDown)aisle=clamp(aisle+(f*cos(player.yaw)-s*sin(player.yaw))*dt*1.42,-riding.half+1.55,riding.door-.62)
  }else if(mode==='coach'&&!coachSeat){
    coachZ=clamp(coachZ+(f*cos(player.yaw)-s*sin(player.yaw))*dt*1.5,-8.7,8.7)
  }else if(mode==='ride'){
   rideZ=clamp(rideZ+(f*(cos(player.yaw)>=0?1:-1)-s*sin(player.yaw))*dt*1.35,-5.74,5.74)
  }else if(mode==='foot'){
-   let interior=inStore(player)
+   let interior=inStore(player),old=metres(player)
    let v=speed*dt/Math.max(1,Math.hypot(s,f))
-   let pos=fromMetres(world({...metres(player),yaw:player.yaw},s*v,f*v))
+   // Use the last displayed view throughout the physics substeps of a frame.
+   // The requested yaw can differ substantially while clearing a corner.
+   const heading=cameraSettings.mode==='third'?(indoorRig?.yaw??entryView?.yaw??player.yaw):player.yaw
+   let pos=fromMetres(world({...old,yaw:heading},s*v,f*v))
    if(openPoint({x:pos.x,z:player.z}))player.x=pos.x
    if(openPoint({x:player.x,z:pos.z}))player.z=pos.z
    if(!openPoint(player)){
@@ -212,13 +243,16 @@ function move(dt){
     }
     if(!openPoint(player))leave(nearest(player))
    }
-   if(inStore(player)!==interior)chime()
+   if(inStore(player)!==interior){syncIndoorCamera();chime()}
    walking=!!(f||s)
+   if(thirdAvailable()){const actual=metres(player);walking=walking&&Math.hypot(actual.x-old.x,actual.z-old.z)>.0001
+    if(walking)avatarYaw=angleToward(avatarYaw,heading+Math.atan2(s,f),1-Math.exp(-dt*14))
+   }
    if(walking)walkCycle+=dt*speed*4.5
    if((player.x>=-91||player.x< -147)&&Math.min(player.x-extent.west,extent.east-player.x,player.z-extent.south,extent.north-player.z)<.35&&walking&&performance.now()>noticeEnd)notify('Edge of the district  ·  M opens the map')
  }
 }
-function camera(){
+function eyeCamera(){
  if(viewing==='horse')return horseView()
  if(viewing==='bank')return bankView()
  if(viewing==='windows')return windowView(windowNo)
@@ -238,8 +272,11 @@ function camera(){
  }
  return v
 }
+function camera(dt=0){return playerCamera(eyeCamera(),dt)}
 function updateHud(cam){
  const i=aboard()?train.i:nearest(player),txt=action()
+ $('cameraBtn').setAttribute('aria-label','Camera settings ('+(cameraSettings.mode==='third'?'third':'first')+' person selected)')
+ $('cameraMode').textContent=cameraSettings.mode==='third'?'3P':'1P'
  $('clock').textContent=dayLabel[activeDay]+' · '+clock(sec,false)
  if($('hint').textContent!==txt)$('hint').textContent=txt
  $('prompt').hidden=!txt||!!crossing
@@ -281,13 +318,13 @@ function updateHud(cam){
    $('storeGuide').textContent='Adolphus & Magnolia  ·  G for Pegasus'
  }
  $('compass').textContent=['N','NE','E','SE','S','SW','W','NW'][mod(Math.round(cam.yaw*4/PI),8)]
- $('exit').hidden=!(mode==='coach'&&trainTime(sec).open)&&!(aboard()&&train.open&&train.j===boardedAt)
+ $('exit').hidden=!(mode==='coach'&&trainTime(sec).open)&&!(aboard()&&train.open&&(train.j===boardedAt||cameraSettings.mode==='third'))
  routeStrip();connectionHud();uiHud()
  if(performance.now()>noticeEnd)$('notify').hidden=true
 }
 function resume(recapture=false){
  uiClearPanel();keys.clear();drag=null;last=performance.now()
- rememberGameTime();uiRestoreFocus();soundAndLookOnClose(recapture);uiPaintLesson()
+ rememberGameTime();syncIndoorCamera();uiRestoreFocus();soundAndLookOnClose(recapture);uiPaintLesson()
 }
 function jump(t,i=-1){
  if(mode==='local')stepDown()
@@ -307,12 +344,13 @@ function show(which){
  uiBeforePanel(which);keys.clear();crossing=null;panel=which
  releaseLook(true)
  audioPause(true)
- $('sheet').className=which==='talk'?'conversation':uiMapPages.includes(which)?'atlas':''
+ $('sheet').className=which==='camera'?'cameraSheet':which==='talk'?'conversation':uiMapPages.includes(which)?'atlas':''
  $('sheet').hidden=false
  const out=$('contents')
  let i=aboard()?(train.waiting?train.i:train.next):nearest(player)
  let kicker='<div class="micro">Dallas 1947 &nbsp; / &nbsp; '+dayLabel[activeDay]+'</div>'
- if(uiNewPages.includes(which)){uiPage(which)}
+ if(which==='camera'){cameraPage()}
+ else if(uiNewPages.includes(which)){uiPage(which)}
  else if(which==='lines'){uiLearn('map');if(shuttle)dispatchView(-1,i);else networkPage()}
  else if(which==='departures'){regionalPage()}
  else if(which==='titche'){
@@ -331,7 +369,7 @@ function show(which){
  }else if(which==='places'){
   uiLearn('map');fieldGuide()
  }else if(which==='help'){
-   out.innerHTML=uiSub(uiProfile==='touch'?'Move on the '+moveSide()+'. '+(uiPrefs.buttons?'Tap or hold the arrows.':'Push the stick to the edge to run.')+' Turn your phone to look when motion is active. Otherwise use the '+lookSide()+' controls or drag the scene. Tap the action prompt to interact.':'Walk with W A S D. Move the mouse or arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. Line 16 Seventh follows a reconstructed downtown segment. Stops and timing are modeled.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
+   out.innerHTML=uiSub(uiProfile==='touch'?'Move on the '+moveSide()+'. '+(uiPrefs.buttons?'Tap or hold the arrows.':'Push the stick to the edge to run.')+' Turn your phone to look when motion is active. Otherwise use the '+lookSide()+' controls or drag the scene. Tap the action prompt to interact.':'Walk with W A S D. Drag or use arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Player camera / switch view','K / Q'],['Third-person zoom','Scroll / pinch'],['Vehicle view','J'],['First-person mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. Line 16 Seventh follows a reconstructed downtown segment. Stops and timing are modeled.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
    $('info').onclick=()=>show('about')
  }else{
  out.innerHTML='<p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>Line 16 · Seventh.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on the Ervay–Seventh line on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> The game models 14 stops from Main at St. Paul to Record at Young. The return trip, timings and assignment of car 620 are illustrative.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 09 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
@@ -344,6 +382,8 @@ const exitButton=document.createElement('button')
 exitButton.id='exit';exitButton.className='tbtn';exitButton.textContent='Exit'
 exitButton.style.cssText='pointer-events:auto;position:absolute;bottom:21%;left:50%;transform:translateX(-50%)';exitButton.hidden=true
 $('hud').append(exitButton)
+$('cameraBtn').onclick=()=>show('camera')
+$('lookBtn').onclick=()=>{flipLook();cvs.focus()}
 $('journey').onclick=()=>show(mode==='local'?'lines':'shuttle')
 $('windowPrev').onclick=()=>browseWindows(-1)
 $('windowNext').onclick=()=>browseWindows(1)
@@ -370,10 +410,16 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  if(panel&&uiTrap(e))return
  if(k==='tab'&&!panel&&mode!=='intro'&&(capturing||fallbackLook)){e.preventDefault();show('game-menu');return}
  if(panel==='places'&&k==='b'&&document.activeElement!==$('findPlace')){resume();return}
+ if(panel==='camera'&&k==='k'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){resume();return}
  if(panel){if(k==='enter'&&panel==='time'&&document.activeElement===$('picker'))$('go').click();return}
  if(mode==='intro')return
- if(document.activeElement?.matches?.('button,input,select,a[href]')&&['enter',' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))return
+ // Restored HUD focus must retain native activation without swallowing camera arrows.
+ if(document.activeElement?.matches?.('button,input,select,a[href]')&&['enter',' '].includes(k))return
+ if(document.activeElement?.matches?.('input,select')&&k.startsWith('arrow'))return
  if(e.altKey||e.metaKey||e.ctrlKey)return
+ if(k==='k'&&!e.repeat){e.preventDefault();show('camera');return}
+ if(k==='q'&&!e.repeat){e.preventDefault();toggleCamera();return}
+ if(k==='j'&&!e.repeat){e.preventDefault();cycleVehicleCamera();return}
  if(k==='p'&&!e.repeat){
   diagnostics=!diagnostics;framesMs=[];slow=0;runSeconds=0;reportAt=0
   $('stats').hidden=!diagnostics;$('stats').textContent='Sampling frames…'
@@ -395,33 +441,38 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  }
 })
 addEventListener('keyup',(e:KeyboardEvent)=>keys.delete(e.key.toLowerCase()))
-addEventListener('blur',()=>{keys.clear();drag=null})
+addEventListener('blur',()=>{keys.clear();clearCameraTouches()})
 addEventListener('pagehide',rememberGameTime)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberGameTime();keys.clear();last=performance.now();audioPause(document.hidden||!!panel)})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberGameTime();clearCameraTouches();keys.clear();last=performance.now();audioPause(document.hidden||!!panel)})
 let drag=null
 function look(dx,dy){
  if(viewing||mode==='intro'||panel||crossing)return
  if(dx||dy)uiLearn('look')
- player.yaw+=dx*.004*sensitivity();player.pitch=clamp(player.pitch-dy*.003*sensitivity()*vertical(),-1.32,1.3)
+ manualLookAt=performance.now();turnPlayer(dx*.004*sensitivity(),-dy*.003*sensitivity()*vertical())
 }
 cvs.onpointerdown=e=>{
- if(drag||document.pointerLockElement||panel||mode==='intro')return
+ if(document.pointerLockElement||panel||mode==='intro'||(e.pointerType==='mouse'&&e.button>0))return
+ if(cameraTouchDown(e))return
+ if(drag)return
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:0};cvs.setPointerCapture(e.pointerId)
 }
 cvs.onpointermove=e=>{
- if(fallbackLook&&e.pointerType==='mouse'&&!document.pointerLockElement){look(e.movementX||0,e.movementY||0);return}
+ if(cameraTouchMove(e))return
+ if(mouseLookAllowed()&&fallbackLook&&e.pointerType==='mouse'&&!document.pointerLockElement){look(e.movementX||0,e.movementY||0);return}
  if(!drag||drag.id!==e.pointerId||document.pointerLockElement)return
  let dx=e.clientX-drag.x,dy=e.clientY-drag.y
  drag.x=e.clientX;drag.y=e.clientY;drag.moved+=Math.abs(dx)+Math.abs(dy)
  look(-dx,dy)
 }
 cvs.onpointerup=e=>{
+ if(cameraTouchEnd(e))return
  if(drag?.id!==e.pointerId)return
- if(drag&&drag.moved<5&&e.pointerType==='mouse'&&!fallbackLook&&uiProfile==='desktop')flipLook()
+ if(mouseLookAllowed()&&drag&&drag.moved<5&&e.pointerType==='mouse'&&!fallbackLook)flipLook()
  drag=null
 }
-cvs.onpointercancel=cvs.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null}
-document.addEventListener('mousemove',e=>{if(document.pointerLockElement===cvs)look(e.movementX,e.movementY)})
+cvs.onpointercancel=cvs.onlostpointercapture=e=>{cameraTouchEnd(e);if(drag?.id===e.pointerId)drag=null}
+cvs.onwheel=e=>{if(!panel&&thirdAvailable()&&cameraSettings.mode==='third'){e.preventDefault();let unit=e.deltaMode===1?16:e.deltaMode===2?500:1;changeCameraDistance(currentDistance()+e.deltaY*unit*.006)}}
+document.addEventListener('mousemove',e=>{if(mouseLookAllowed()&&document.pointerLockElement===cvs)look(e.movementX,e.movementY)})
 let diagnostics=false,runSeconds=0,framesMs=[],slow=0,reportAt=0
 function recordFrame(delta,now){
  if(!diagnostics||delta<=0)return
@@ -457,8 +508,8 @@ function recoverGraphics(){
 function tick(now){
  if(mapOnly)return
  let delta=Math.max(0,(now-last)/1000);last=now
- if(!panel&&!document.hidden){
-  if(mode!=='intro'){
+ if((!panel||panel==='camera')&&!document.hidden){
+  if(mode!=='intro'&&!panel){
     if(!slowWarned&&delta>0&&delta<1){
      slowFor=Math.max(0,slowFor+(delta>0.1?delta:-delta*2))
      if(slowFor>6){slowWarned=true;notify('3D is running slowly. Open Map to explore without moving.')}
@@ -471,9 +522,9 @@ function tick(now){
     applyMotion(dt)
     while(dt>0&&!crossing){move(Math.min(.025,dt));dt-=.025}
   }
-  const cam=interpolate(camera(),now)
+  const cam=interpolate(camera(Math.min(delta,.16)),now)
   draw(sec,cam,train,travelers,traffic)
-  if(mode!=='intro'){updateHud(cam);soundFrame(cam);recordFrame(delta,now)}
+  if(mode!=='intro'&&!panel){updateHud(cam);soundFrame(cam);recordFrame(delta,now)}
  }
  requestAnimationFrame(tick)
 }
@@ -498,7 +549,7 @@ async function boot(){
    if(!useB)throw err
    console.warn('Falling back to embedded WebGL',err)
    let old=cvs,next=old.cloneNode(false) as HTMLCanvasElement
-   next.onpointerdown=old.onpointerdown;next.onpointerup=old.onpointerup;next.onpointermove=old.onpointermove;next.onpointercancel=old.onpointercancel
+   next.onpointerdown=old.onpointerdown;next.onpointerup=old.onpointerup;next.onpointermove=old.onpointermove;next.onpointercancel=old.onpointercancel;next.onwheel=old.onwheel;next.onlostpointercapture=old.onlostpointercapture
    old.replaceWith(next);cvs=next
    prepare(false)
  }

@@ -176,6 +176,7 @@ function coachCamera(v){
 function rideTrain(){
  if(mode!=='coach'){
    mode='coach';coachZ=-4;coachSeat=0;player.yaw=.43;player.pitch=-.121
+   beginRideCamera();walking=false
    notify('Union Terminal  ·  X to exit when the train returns')
  }else if(coachSeat){coachSeat=0;player.yaw=0}
  else{

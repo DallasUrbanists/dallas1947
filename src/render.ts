@@ -30,8 +30,56 @@ varying vec3 location;
 varying vec3 delta;
 uniform sampler2D page;
 uniform vec4 sun;
+uniform vec4 reveal;
+uniform vec4 rideAxis;
+uniform float wallAlpha;
 float hash2(vec2 x){return fract(sin(dot(x,vec2(17.213,71.619)))*4401.395);}
+// Screen-door alpha coverage is order-independent, so objects between the
+// camera and the avatar remain visible without writing depth over every pixel.
+// All layers share the same stable 4x4 Bayer threshold. About 75% of pixels
+// remain open at the centre of the reveal; no fading beyond the player.
+float coverageThreshold(vec2 pix){
+ vec2 p=mod(floor(pix),4.);
+ vec2 lo=mod(p,2.),hi=floor(p/2.);
+ float a=2.*lo.x+3.*lo.y-4.*lo.x*lo.y;
+ float b=2.*hi.x+3.*hi.y-4.*hi.x*hi.y;
+ return (4.*a+b+.5)/16.;
+}
 void main(){
+ // While riding, open a sightline through foreground scenery only.
+ // The occupied body is submitted separately with its own face opacity.
+ if(reveal.w>1.5 && location.y>reveal.w-2.+.08){
+  // Closest point on the protected segment to this view ray. A plan
+  // view alone used to erase whole strips of wires, signs and canopy.
+  vec3 rayDir=normalize(delta);
+  vec3 centre=vec3(reveal.x,rideAxis.w,reveal.y)-(location-delta);
+  vec3 axis=rideAxis.xyz;
+  vec3 across=axis-rayDir*dot(axis,rayDir);
+  float h=clamp(-dot(centre,across)/max(.00001,dot(across,across)),-1.,1.);
+  vec3 target=centre+axis*h;
+  float depth=dot(rayDir,target);
+  if(depth>length(delta)+.025){
+   float miss=length(target-depth*rayDir);
+   float inner=rideAxis.y==0. ? min(2.1,.82*reveal.z) : .82*reveal.z;
+   float opacity=smoothstep(inner,reveal.z,miss);
+   if(coverageThreshold(gl_FragCoord.xy)>opacity)discard;
+  }
+ }else if(reveal.w>.5 && reveal.w<1.5 && location.y>.17){
+  vec2 eyeXZ=(location-delta).xz;
+  vec2 line=reveal.xy-eyeXZ;
+  float l2=dot(line,line);
+  if(l2>.01){
+   vec2 relative=location.xz-eyeXZ;
+   float u=dot(relative,line)/l2;
+   if(u>=-.04 && u<1.){
+    float separation=length(relative-clamp(u,0.,1.)*line);
+    float width=mix(.46,.90,clamp(u,0.,1.));
+    float fade=(1.-smoothstep(width-.23,width,separation))*reveal.z;
+    // Never discard the whole prop. Use smooth edge coverage and stable depth.
+    if(coverageThreshold(gl_FragCoord.xy)<.80*fade)discard;
+   }
+  }
+ }
  vec3 ray=normalize(delta);
  float d=length(delta);
  float day=sun.x;
@@ -138,7 +186,7 @@ void main(){
  if(letter.y< -9.)res=mix(col*vec3(1.35,1.25,1.2),air,haze*.079);
 
  float noise=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5;
- gl_FragColor=vec4(res+noise*.019,1.);
+ gl_FragColor=vec4(res+noise*.019,wallAlpha);
 }`
 let cvs=document.getElementById('view') as HTMLCanvasElement
 function direct(){
@@ -158,43 +206,77 @@ function direct(){
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas)
  gl.generateMipmap(gl.TEXTURE_2D)
  const uniform=name=>gl.getUniformLocation(program,name)
- let eu=uniform('eye'),lu=uniform('lens'),su=uniform('sun'),pu=uniform('place')
+ let eu=uniform('eye'),lu=uniform('lens'),su=uniform('sun'),pu=uniform('place'),ru=uniform('reveal'),au=uniform('rideAxis')
+ const opacity=uniform('wallAlpha'),translucent=[]
+ gl.uniform1f(opacity,1)
+ let reveal=[0,0,0,0],noReveal=[0,0,0,0]
  return {
   resize(w,h){cvs.width=w;cvs.height=h;gl.viewport(0,0,w,h)},
-  start(e,l,s){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4fv(eu,e);gl.uniform4fv(lu,l);gl.uniform4fv(su,s)},
-  create(b){
-   let binds=[],buffers=[]
-   for(let [attr,arr,k] of [['position',b.p,3],['tint',b.c,3],['uv',b.uv,2]] as any){
-    let buf=gl.createBuffer(),a=gl.getAttribLocation(program,attr)
-    buffers.push(buf);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,arr instanceof Float32Array?arr:new Float32Array(arr),b.dynamic&&attr==='position'?gl.DYNAMIC_DRAW:gl.STATIC_DRAW)
-    gl.enableVertexAttribArray(a)
-    binds.push(()=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf);if(b.dirty&&attr==='position'){gl.bufferSubData(gl.ARRAY_BUFFER,0,b.p);b.dirty=false}gl.vertexAttribPointer(a,k,gl.FLOAT,false,0,0)})
-   }
+  start(e,l,s,o){reveal=o;gl.uniform4fv(au,rideFrame?.axis??noReveal);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4fv(eu,e);gl.uniform4fv(lu,l);gl.uniform4fv(su,s)},
+  create(b,fadeable=false){
+   // Cutaway panels add draw calls. Share one static buffer for tint and UV
+   // data while keeping positions independently updatable for animated meshes.
+   const positions=gl.createBuffer(),surface=gl.createBuffer()
+   const pos=gl.getAttribLocation(program,'position'),tint=gl.getAttribLocation(program,'tint'),uv=gl.getAttribLocation(program,'uv')
+   const paint=new Float32Array(b.c.length+b.uv.length)
+   paint.set(b.c);paint.set(b.uv,b.c.length)
+   const uvOffset=b.c.length*Float32Array.BYTES_PER_ELEMENT
+   gl.bindBuffer(gl.ARRAY_BUFFER,positions)
+   gl.bufferData(gl.ARRAY_BUFFER,b.p instanceof Float32Array?b.p:new Float32Array(b.p),b.dynamic?gl.DYNAMIC_DRAW:gl.STATIC_DRAW)
+   gl.bindBuffer(gl.ARRAY_BUFFER,surface)
+   gl.bufferData(gl.ARRAY_BUFFER,paint,gl.STATIC_DRAW)
+   for(const a of [pos,tint,uv])gl.enableVertexAttribArray(a)
    const n=b.p.length/3
-   const submit=p=>{gl.uniform4fv(pu,p);for(let f of binds)f();gl.drawArrays(gl.TRIANGLES,0,n)}
-   submit.dispose=()=>{for(const b of buffers)gl.deleteBuffer(b)}
+   const draw=(p,eligible)=>{
+    gl.uniform4fv(pu,p);gl.uniform4fv(ru,eligible?reveal:noReveal)
+    gl.bindBuffer(gl.ARRAY_BUFFER,positions)
+    if(b.dirty){gl.bufferSubData(gl.ARRAY_BUFFER,0,b.p);b.dirty=false}
+    gl.vertexAttribPointer(pos,3,gl.FLOAT,false,0,0)
+    gl.bindBuffer(gl.ARRAY_BUFFER,surface)
+    gl.vertexAttribPointer(tint,3,gl.FLOAT,false,0,0)
+    gl.vertexAttribPointer(uv,2,gl.FLOAT,false,0,uvOffset)
+    gl.drawArrays(gl.TRIANGLES,0,n)
+   }
+   const submit=(p,eligible=fadeable,alpha=1)=>{
+    if(alpha===1)draw(p,eligible)
+    else if(alpha>0)translucent.push({draw,p,alpha})
+   }
+   submit.dispose=()=>{gl.deleteBuffer(positions);gl.deleteBuffer(surface)}
    return submit
-  },end(){}
+  },
+  end(){
+   if(!translucent.length)return
+   // Resolve the nearest facade surface first so trim, signs, window cases and
+   // back faces fade as a single layer over the already-drawn room and player.
+   gl.colorMask(false,false,false,false)
+   for(const part of translucent)part.draw(part.p,false)
+   gl.colorMask(true,true,true,true)
+   gl.depthFunc(gl.EQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
+   for(const part of translucent){gl.uniform1f(opacity,part.alpha);part.draw(part.p,false)}
+   gl.disable(gl.BLEND);gl.depthFunc(gl.LESS);gl.uniform1f(opacity,1)
+   translucent.length=0
+  }
  }
 }
 function babylon(B){
  const engine=new B.Engine(cvs,true,{preserveDrawingBuffer:true,stencil:false})
  const scene=new B.Scene(engine)
  scene.activeCamera=new B.FreeCamera('Rider',new B.Vector3(0,1,0),scene)
- const opts={attributes:['position','tint','uv'],uniforms:['eye','lens','sun','place'],samplers:['page']}
+ const opts={attributes:['position','tint','uv'],uniforms:['eye','lens','sun','place','reveal','rideAxis','wallAlpha'],samplers:['page']}
  let tex=new B.DynamicTexture('Storefront signs',atlas,scene,true,B.Texture.TRILINEAR_SAMPLINGMODE)
  tex.update(false)
- let eye,lens,sun
+ let eye,lens,sun,reveal
+ const noReveal=[0,0,0,0]
  const list=[]
  return {
   resize(w,h){engine.setSize(w,h)},
-  start(e,l,s){eye=e;lens=l;sun=s;for(let record of list)record.n=0},
-  create(b){
+  start(e,l,s,o){eye=e;lens=l;sun=s;reveal=o;for(let record of list)record.n=0},
+  create(b,fadeable=false){
    let record={n:0,pool:[]};list.push(record)
    let base=new B.Mesh('District',scene);base.setEnabled(false)
    base.setVerticesData('position',b.p,!!b.dynamic,3);base.setVerticesData('tint',b.c,false,3);base.setVerticesData('uv',b.uv,false,2)
    base.setIndices(Array.from({length:b.p.length/3},(_,i)=>i))
-   const submit=p=>{
+   const submit=(p,eligible=fadeable,alpha=1)=>{
     let i=record.n++
     if(b.dirty){base.updateVerticesData('position',b.p,false,false);b.dirty=false}
     if(!record.pool[i]){
@@ -205,7 +287,10 @@ function babylon(B){
      record.pool.push(mesh)
     }
     let m=record.pool[i];m.setEnabled(true)
-    for(let [k,v] of [['eye',eye],['sun',sun],['lens',lens],['place',p]] as any)m.material.setVector4(k,B.Vector4.FromArray(v))
+    m.material.alpha=alpha
+    m.material.needDepthPrePass=alpha<1
+    m.material.setFloat('wallAlpha',alpha)
+    for(let [k,v] of [['eye',eye],['sun',sun],['lens',lens],['place',p],['reveal',eligible?reveal:noReveal],['rideAxis',rideFrame?.axis??noReveal]] as any)m.material.setVector4(k,B.Vector4.FromArray(v))
    }
    submit.dispose=()=>{
      list.splice(list.indexOf(record),1)
@@ -223,6 +308,26 @@ function babylon(B){
 // Keep rough silhouettes in the district. Swap in full façades on approach.
 // Hysteresis avoids reloading a mesh on each frame at the threshold.
 let detailedCount=0
+function drawArchitecture(parts,pos,opacity){
+ for(const part of parts){
+  const alpha=opacity[part.name]
+  if(alpha>0)part.submit(pos,!!rideFrame,alpha)
+ }
+}
+function createBlock(r,batch){
+ const draw=r.create(projectBatch(batch))
+ if(!batch.cutaways){
+  const submit=pos=>draw(pos,!!rideFrame)
+  submit.dispose=draw.dispose;return submit
+ }
+ const extra=Object.entries(batch.cutaways).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
+ const submit=(pos,opacity)=>{
+  draw(pos,!!rideFrame)
+  drawArchitecture(extra,pos,opacity)
+ }
+ submit.dispose=()=>{draw.dispose();for(const part of extra)part.submit.dispose()}
+ return submit
+}
 function makeBlockCache(r,coarse){
  const full=new Map()
  const pos=[0,0,0,0]
@@ -231,7 +336,7 @@ function makeBlockCache(r,coarse){
  const base=new Map()
  for(const b of coarse)for(const key of ['p','c','uv'])b[key]=Float32Array.from(b[key])
  const queue=new Map()
- const update=cam=>{
+ const update=(cam,opacity)=>{
   const want=[]
   for(let j=0;j<blocks.length;j++){
     let b=blocks[j],d=blockDistance(b,cam)
@@ -250,7 +355,7 @@ function makeBlockCache(r,coarse){
     while(d<=16||budget>0){
       let part=queue.get(j).next();budget--
       if(part.done){
-        full.set(j,r.create(projectBatch(part.value)));queue.delete(j);break
+        full.set(j,createBlock(r,part.value));queue.delete(j);break
       }
     }
   }
@@ -259,14 +364,17 @@ function makeBlockCache(r,coarse){
     // Keep animated rooftop anchors and supporting geometry in the same view.
     if(d>206&&!(block.b===0&&(block.a===8||block.a===10)&&d<364))continue
     if(!full.has(j)&&!base.has(j))base.set(j,r.create(projectBatch(coarse[j])))
-    const submit=full.get(j)||base.get(j)
-    submit(pos)
+    if(full.has(j))full.get(j)(pos,opacity)
+    else base.get(j)(pos,!!rideFrame)
   }
   detailedCount=full.size
  }
  update.loaded=()=>full.size
  return update
 }
+// Street furniture, passing traffic, riders and roof equipment stay whole
+// in exterior views. Only architecture can obscure the entire vehicle.
+function seatedView(){return rideFrame?.t===1}
 function graphics(useBabylon){
  seed=1947
  const sky=new Batch()
@@ -274,8 +382,11 @@ function graphics(useBabylon){
  sky.c.fill(4)
  const hands=[clockHand(true),clockHand(false)]
  setHands(hands,0)
- const models=[sky,town(),buildTram(),doorPanel(),...[0,1,2,3,4].map(sedan),sodaGlass(),akard(),pegasus(),terminal(),railcar(true),railcar(false),coachDoor(),eastEnd(),...hands]
+ const storeWalls={front:new Batch(),awning:new Batch(),west:new Batch(),back:new Batch(),east:new Batch(),upper:new Batch()}
+ const furniture=new Batch(),overhead=new Batch()
+ const models=[sky,town(furniture,storeWalls,overhead),buildTram(),doorPanel(),...[0,1,2,3,4].map(sedan),sodaGlass(),akard(),pegasus(),terminal(),railcar(true),railcar(false),coachDoor(),eastEnd(),...hands]
  for(let k of [1,10,12,16])projectBatch(models[k])
+ projectBatch(furniture)
  const body=new Map()
  for(const r of localRoutes)for(let open of [true,false]){
    const b=new Batch();drawLocalVehicle(b,{route:r.index,open})
@@ -287,25 +398,33 @@ function graphics(useBabylon){
  }
  for(let key of [5,6,7])body.set('auto'+key,roadModel(key))
  const drawCast=population(),castBatches=new Map()
- function submit(b,place){
+ function submit(b,place,fadeable=false){
+   // Actor buffers can be reused for different roles; reveal is per submission.
    if(!castBatches.has(b))castBatches.set(b,r.create(b))
    let q=place[4]===1?place.slice(0,4):placement(place)
-   if(place[1]===1.355){
+   if(place[1]===1.355&&place[4]!==1){
     let pt=inCarM({x:place[0],z:place[2],yaw:place[3]},train)
     q=[pt.x,place[1],pt.z,pt.yaw]
    }
-   castBatches.get(b)(q)
+   castBatches.get(b)(q,fadeable&&!seatedView())
  }
  // Reserve every close-up sign before uploading the fixed texture.
  for(let k=0;k<16;k++)if(k%3===2)shop(new Batch(),0,12.77,8,k,true,'TAILOR')
  const coarse=blocks.map(b=>districtBlock(b,false))
+ rideRoof=rideRoofMap([...coarse,models[1],models[10],models[12],models[16],...Object.values(storeWalls)])
  const r=useBabylon?babylon((window as any).BABYLON):direct()
- const draws=models.map(b=>r.create(b))
- const vehicles=new Map()
+ const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
+ const drawFurniture=r.create(furniture,true),drawRails=r.create(projectBatch(overhead))
+ const fades=storeWallFades()
+ const storeDraws=Object.entries(storeWalls).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
+ const vehicles=new Map(),occupied=riderDraws(r)
  function moving(k,v){
    const q=poseM(v)
-   if(!vehicles.has(k))vehicles.set(k,r.create(body.get(k)))
-   vehicles.get(k)([q.x,0,q.z,q.yaw])
+   if(rideFrame&&v===riding){
+    occupied.draw(body.get(k),[q.x,0,q.z,q.yaw]);return
+   }
+   if(!vehicles.has(k))vehicles.set(k,r.create(body.get(k),true))
+   vehicles.get(k)([q.x,0,q.z,q.yaw],!seatedView())
  }
  const wires=new Map(),signals=new Map()
  const neighborhoods=makeBlockCache(r,coarse)
@@ -317,13 +436,21 @@ function graphics(useBabylon){
  return (t,cam,train,persons,cars)=>{
    let bright=phase(t),warm=1-clamp(1.25-Math.abs(12-t/3600)*.206,0,1)
    let eye=projectedCamera(cam,train),tr=poseM(train)
-   r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,0],[bright,warm,0,0])
-   draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0]);neighborhoods(cam);draws[2]([tr.x,0,tr.z,tr.yaw])
+   r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,0],[bright,warm,0,0],cameraReveal())
+   if(!rideFrame)occupied.release()
+   draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0],!!rideFrame);drawFurniture([0,0,0,0],!seatedView());drawRails([0,0,0,0])
+   const opacity=fades(storeCutaway(cam))
+   drawArchitecture(storeDraws,[0,0,0,0],opacity)
+   neighborhoods(cam,opacity)
+   const pcc=rideFrame?.v.key==='pcc'
+   const tramPlace=[tr.x,0,tr.z,tr.yaw]
+   if(pcc)occupied.draw(models[2],tramPlace)
+   else draws[2](tramPlace,!seatedView())
    for(let s of [-1,1])for(let e of [-1,1])for(let j of [-1,1]){
      let p=world(tr,s*1.204,5.697*e+j*(.286+(s===1?train.door:0)*.538))
-     draws[3]([p.x,0,p.z,tr.yaw])
+     draws[3]([p.x,0,p.z,tr.yaw],!pcc&&!seatedView(),pcc?cabinOpacity(s>0?'right':'left'):1)
    }
-   for(let p of cars)if(dist(cam,p)<128){if(p.key>4)moving('auto'+p.key,p);else draws[4+p.key](placement([p.x,0,p.z,p.yaw]))}
+   for(let p of cars)if(dist(cam,p)<128){if(p.key>4)moving('auto'+p.key,p);else draws[4+p.key](placement([p.x,0,p.z,p.yaw]),!seatedView())}
    if(blockDistance({x:792,z:44,joined:true},cam)<364){
     draws[10]([0,0,0,0]);draws[11](placement(mount(t)))
    }
@@ -333,34 +460,37 @@ function graphics(useBabylon){
     for(let p of clockPlacements(t))draws[17+p.k](placement([p.x,p.y,p.z,p.yaw]))
    }
    if(cam.x<106){
-    draws[12]([0,0,0,0])
+    draws[12]([0,0,0,0],!!rideFrame)
     for(const [i,p] of consist(t).entries()){
-      draws[i?14:13]([p.x,0,p.z,p.yaw])
-      if(i){let q=doorPose(p,t);draws[15]([q.x,0,q.z,q.yaw])}
+      const coach=i===1&&rideFrame?.v.key==='coach'
+      const coachPlace=[p.x,0,p.z,p.yaw]
+      if(coach)occupied.draw(models[14],coachPlace)
+      else draws[i?14:13](coachPlace,!seatedView())
+      if(i){let q=doorPose(p,t);draws[15]([q.x,0,q.z,q.yaw],!coach&&!seatedView(),coach?cabinOpacity("right"):1)}
     }
    }
    const nearby=services.filter(v=>dist(v,cam)<188)
    for(let v of nearby)moving(v.route*2+Number(v.open),v)
    for(let a of regional)if(a.kind!=='person'&&dist(a,cam)<155){
-     if(a.kind==='taxi')draws[7](placement([a.x,0,a.z,a.yaw]))
+     if(a.kind==='taxi')draws[7](placement([a.x,0,a.z,a.yaw]),!seatedView())
      else moving(a.kind,a)
    }
    if(typeof drawSignalPhase==='function'){
     const aspect=motorAspect(t,true)*3+motorAspect(t,false)
     if(!signals.has(aspect)){
       const heads=new Batch();drawSignalPhase(heads,t,null)
-      signals.set(aspect,r.create(projectBatch(heads)))
+      signals.set(aspect,r.create(projectBatch(heads),true))
     }
-    signals.get(aspect)([0,0,0,0])
+    signals.get(aspect)([0,0,0,0],!seatedView())
    }
    const g=new Batch();drawLocalPoles(g,nearby,train)
    const id=g.p.length
    if(id){
      if(!wires.has(id)){
       const b={...g,p:new Float32Array(g.p),dynamic:true,dirty:false}
-      wires.set(id,[b,r.create(b)])
+      wires.set(id,[b,r.create(b,true)])
      }
-     const [b,f]=wires.get(id);b.p.set(g.p);b.dirty=true;f([0,0,0,0])
+     const [b,f]=wires.get(id);b.p.set(g.p);b.dirty=true;f([0,0,0,0],!seatedView())
    }
    drawCast(t,cam,train,persons,submit)
    if(served)draws[9](placement([18.062,1.196,19.315,0]))
