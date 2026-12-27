@@ -39,7 +39,22 @@ export function model({snapshot,atlas}){
  vm.runInNewContext(readText('data.js')+'\nObject.assign(this,{trees,city,citywide,tasks,byKey,bySection,records,siteIndex,milestones,cite,counts})',scope)
  return scope
 }
+function checkGeography({atlas,snapshot}){
+ // The progress map draws only Sanborn rings and individually documented
+ // reaches of the Trinity. Gameplay streets and rail geometry are never inputs.
+ const fields=(obj,names)=>Object.keys(obj).sort().join(',')===names
+ const point=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>-96.87&&p[0]<-96.74&&p[1]>32.72&&p[1]<32.84
+ if(!fields(atlas,'buildings,coverage,water')||atlas.coverage.length!==2||!atlas.coverage.every(point))
+  throw Error('Unreviewed progress map layer or invalid extent')
+ if(!snapshot.references.D290||!snapshot.references.D08||!snapshot.references.D09)
+  throw Error('Missing map citations')
+ for(const reach of atlas.water){
+  if(!fields(reach,'points,sheet,source')||reach.source!=='D290'||![5,11,14].includes(reach.sheet)||
+     reach.points.length<2||!reach.points.every(point))throw Error('Invalid water observation or missing source')
+ }
+}
 export function validate(data){
+ checkGeography(data)
  const m=model(structuredClone(data))
  const allowed=['Confirmed','Probable','Inferred','Unknown','In progress','Disputed','Not started']
  const build=['Built','Partly built','Not started','Placeholder','Needs revision']
@@ -61,7 +76,7 @@ export function renderRoadmap(data=inventory()){
  validate(data)
  const parts={styles:readText('style.css'),skyline:readText('skyline.svg'),map:readText('map.svg'),
   code:'const snapshot = '+json(data.snapshot)+';\nconst atlas = '+json(data.atlas)+';\n'+
-   ['data.js','limits.js','map.js','app.js'].map(readText).join('\n')}
+   ['data.js','map.js','app.js'].map(readText).join('\n')}
  return readText('template.html').replace(/<!--:(\w+)-->/g,(_,key)=>parts[key])
 }
 export function buildRoadmap(){

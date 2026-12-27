@@ -12,7 +12,7 @@
   <div class="wordmark"><svg width="37" height="37" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
    <path d="M7 8Q21 3 35 8V28Q35 33 31 33H11Q7 33 7 28Z M7 20H35M7 10H35M16 10V20M26 10V20M14 33L8 40M28 33L34 40M10 37H32M16 6L13 2H29L26 6"/>
    <circle cx="21" cy="26.5" r="3.2"/><path d="M10 26H14M28 26H32"/></svg>Dallas <i>1947</i></div>
-  <span class="stamp">Development · 05</span>
+  <span class="stamp">Development · 06</span>
   <a class="return" id="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Back to game</a>
  </div>
 </header>
@@ -34,7 +34,7 @@
     <div class="switch" id="layer" role="group" aria-label="Map measure">
      <button data-layer="0" aria-pressed="false">Research</button><button data-layer="1" aria-pressed="false">Built</button><button data-layer="2" aria-pressed="true">Complete</button>
     </div>
-    <canvas id="basemap" tabindex="0" aria-label="Historical Dallas map. Arrow keys pan, plus and minus zoom, Home resets. Use Find a building to select a footprint."></canvas>
+    <canvas id="basemap" tabindex="0" aria-label="Dallas survey map. Blank areas lack verified geometry. Arrow keys pan, plus and minus zoom, Home resets. Use Find a building to select a footprint."></canvas>
     <div id="mapLabels"></div>
     <span id="mapTip" hidden></span>
     <!--:map-->
@@ -46,13 +46,13 @@
     <span id="scale"></span>
     <button class="inspect" data-action="buildings"><svg viewBox="0 0 24 24"><path d="M3 21V9h6V3h9v18M1 21h22M9 9v12m3-14h3m-3 4h3m-3 4h3"/></svg>Surveyed buildings <span>↗</span></button>
    </div>
+   <div class="mapkey"><span id="mapGuide"></span><button data-action="gaps">Why the gaps?</button><button data-action="sources">Sources &amp; legend</button></div>
    <aside class="summary" aria-label="Neighborhood details">
     <div class="headingRow"><span class="caps" id="active"></span><span class="paging"><button id="prev" aria-label="Previous neighborhood" data-action="prev">‹</button><button id="next" aria-label="Next neighborhood" data-action="next">›</button></span></div>
     <div id="overview" aria-live="polite"></div>
     <button class="go" id="details" data-action="details">Explore progress <span>→</span></button>
    </aside>
   </div>
-  <div class="mapkey"><span id="mapGuide"></span><button data-action="limits" title="Query municipal GIS online">City limits ↗</button><button data-action="sources">Sources &amp; legend</button></div>
   <div class="register"><div class="sectiontitle"><h2>Neighborhood index</h2><span>Seven project areas · The long-term goal is the full city within its 1947 limits.</span></div>
   <div id="districtRows"></div></div>
  </section>

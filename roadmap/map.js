@@ -18,11 +18,10 @@ function makeAtlas(){
   const [x,y]=bounds.map(([a,b])=>(a+b)/2)
   return {...b,i,x,y,bounds,shape:path(b.rings,true),terms:[b.name,b.address,b.block,b.id].join(' ').toLowerCase()}
  })
- const avenues=atlas.streets.map(s=>({...s,ends:s.points.map(project)}))
- const ink={side:path(atlas.minor),avenue:path(atlas.roads),channel:path([atlas.river]),relic:path(atlas.relic),
-  levee:path(atlas.levees),lake:path([atlas.lake],true),parks:path(atlas.parks,true),rails:path(atlas.rails.map(r=>r.points)),
-  wall:path(atlas.wall),streets:path(atlas.streets.map(s=>s.points))}
- const palette={confirmed:['#265842','#0b382a'],probable:['#6b9681','#336252'],inferred:['#d9ae70','#966c36'],unresolved:['#c2beae','#817e73']}
+ // Each reach starts a new subpath, including consecutive observations
+ // on the same sheet. Never connect, extend or smooth across missing data.
+ const water=path(atlas.water.map(r=>r.points))
+ const palette={confirmed:['#265842','#0b382a'],probable:['#6b9681','#336252'],inferred:[null,'#a26324'],unresolved:[null,'#706c62']}
  const labels=districts.map((d,i)=>{
   const b=document.createElement('button')
   b.className='pin';b.dataset.pick=i
@@ -97,6 +96,10 @@ function makeAtlas(){
   if(!study)return false
   const b=chosen
   const title=b?.name||b?.address?.split(' / ')[0]||(b?'Building '+b.id:'Downtown survey')
+  const note=!b?'Blank areas have no verified map detail. Select Why the gaps? to learn more.':
+   b.status==='predecessor'?'This outline is from the revised Sanborn sheet. The earlier building’s exact footprint is unknown.':
+   palette[b.confidence][0]?'Presence is supported. The outline follows the revised Sanborn sheet. The exact 1947 edges and height remain open.':
+   'The survey records this outline. Its presence in March 1947 is '+(b.confidence==='inferred'?'inferred from limited evidence.':'unresolved.')
   const badge=b?'<b class="confidence '+b.confidence+'">'+b.confidence+'</b>':''
   $('#active').innerHTML='<i class="dot live"></i>Downtown survey'
   $('#overview').innerHTML='<h2>'+escape(title)+'</h2>'+
@@ -105,7 +108,7 @@ function makeAtlas(){
    '<p>Choose a footprint to see its address, section ID and research status. Each outline is a surveyed building section. A single property can have several sections.</p>')+
    (b?'<button class="sectionChecks" data-section="'+b.id+'"><span>Section progress '+arrow+'</span><span class="sectionMeters">'+meters(bySection.get(b.id).score,true)+'</span></button>':'')+
    '<button class="plain findSite" data-action="find">Search '+sites.length+' building sections '+arrow+'</button>'+
-   '<p class="note">'+(b?'Evidence rates presence in March 1947. Progress also includes the footprint and height.':'The survey covers '+snapshot.blocks+' blocks. Only sections shown in the game are drawn.')+'</p>'
+   '<p class="note">'+note+'</p>'
   $('#details').innerHTML='Back to neighborhoods '+arrow
   return true
  }
@@ -124,52 +127,33 @@ function makeAtlas(){
   input.oninput=list;input.onkeydown=e=>{if(e.key==='Enter')$('#results button')?.click()}
   list();input.focus()
  }
- function sources(){
-  const census='https://maps.lib.utexas.edu/maps/texas/1940_ed_maps/dallas-texas-census-enumeration_districts-1940-'
-  const link=(href,name)=>'<a rel="noreferrer" target="_blank" href="'+href+'">'+name+'</a>'
-  display('<div class="caps">Map notes · March 2, 1947</div><h2 id="modalTitle">Reading the map</h2>'+
-  '<p>Drag to pan. Use the wheel, pinch or double-click to zoom. With the map focused, use the arrow keys, +, − and Home. Select Surveyed buildings to inspect the Downtown footprints.</p>'+
-  '<h3>Downtown survey</h3><div class="swatches">'+Object.keys(palette).map(k=>'<span class="'+k+'">'+k+'</span>').join('')+'</div>'+
-  '<p>Each outline is a section from the Downtown survey, aligned to the project’s geographic coordinates. The gold outline marks your selection. The survey draws on Sanborn maps revised through May 1950 and earlier evidence. Color describes evidence of presence in March 1947. It does not verify every tenant, height or façade.</p>'+
-  '<p>'+sites.length+' sections are shown. The map omits '+snapshot.held+' held and '+snapshot.excluded+' excluded sections. Neighborhood percentages measure tracked work across both physical structures and systems.</p>'+
-  '<h3>Streets, river and railways</h3><p>City of Dallas, Department of Public Works, September 1934, copied for the 1940 census. See the University of Texas at Austin scans, sheets '+[5,8,11,14,16].map(n=>link(census+n+'.jpg',n===16?'16 (title)':n)).join(', ')+'.</p>'+
-  '<p>Blue follows the diverted Trinity. Fine blue lines show earlier bends and tributaries. Tracks with cross ties mark railway corridors. The fine street lines come from the printed grid, with selected main roads traced by hand. Generalized lines can include gaps, map marks and registration error beyond Downtown. The survey takes precedence at building scale. The six freight traces at Wall and Santa Fe Junction are a separate study based on an undated railway plan, the 1944 crossing study and the 1945 aerial. No line establishes service on the target weekend.</p>'+
-  '<h3>Project areas</h3><p>Names locate the seven areas in the roadmap. They include modern names and imply no official neighborhood boundaries. This study covers central Dallas. The precise March 1947 municipal boundary still needs verification.</p>')
+ function gaps(){
+  display('<div class="caps">Map coverage · March 1947</div><h2 id="modalTitle">Why the gaps?</h2>'+
+   '<p>Blank space means we lack verified geometry for that location. A street, track or footpath may have existed there.</p>'+
+   '<h3>Streets and sidewalks</h3><p>Building addresses tell us which streets people used. They cannot give us exact curb lines. We leave the spaces between surveyed blocks open.</p>'+
+   '<button class="plain" data-inventory="streets">Review street and sidewalk checks '+arrow+'</button>'+
+   '<h3>Tracks and routes</h3><p>A timetable or a documented turn can establish a connection without fixing its course on the ground. The map leaves out schematic routes and does not connect isolated observations.</p>'+
+   '<button class="plain" data-inventory="systems">Review systems checks '+arrow+'</button>'+
+   '<h3>City and neighborhood limits</h3><p>Neighborhood names help you browse the project. Exact 1947 boundaries are still under review. No estimated outlines are drawn.</p>'+
+   '<button class="plain" data-action="sources">Sources and legend '+arrow+'</button>')
  }
- let cityResult,cityPromise
- function compareLimits(){
-  const endpoint='https://services2.arcgis.com/rwnOSbfKSwyTBcwN/ArcGIS/rest/services/Annexations/FeatureServer'
-  display('<div class="caps">Municipal records · March 2, 1947</div><h2 id="modalTitle">Dallas city limits</h2>'+
-   '<p>Compare the Downtown survey with the city’s historical extent. This estimate combines dated annexations and deannexations through March 2. Undated changes and year-only 1947 records stay out.</p>'+
-   '<div id="limitResult" role="status">Requesting municipal records…</div>'+
-   '<p class="fine">The Dallas City Plan Commission reported 93.110 square miles on January 1, 1947 and 104.742 a year later. The exact March boundary still needs a check against the 1947 Public Works map.</p>'+
-   '<p class="fine"><a target="_blank" rel="noreferrer" href="'+endpoint+'">City of Dallas GIS</a> · <a target="_blank" rel="noreferrer" href="https://deepblue.lib.umich.edu/bitstream/handle/2027.42/156545/0001717.pdf?isAllowed=y&amp;sequence=1#page=31">Winter, table 5</a></p>')
-  const out=$('#limitResult')
-  cityPromise??=loadDallasLimits()
-  cityPromise.then(result=>{
-   const rings=path(result.rings,true)
-   cityResult=rings;schedule()
-   if(!out.isConnected)return
-   out.innerHTML='<canvas id="cityExtent" width="960" height="580" aria-label="Approximate city boundary with the Downtown survey in brick red"></canvas>'+
-    '<b>Provisional estimate · '+result.area.toFixed(1)+' sq mi</b><br>'+result.events+' changes on a 15 m grid · '+result.unknown+' records omitted. Red marks the surveyed sections. The dashed edge also appears on the main map.'
-   const c=$('#cityExtent').getContext('2d')
-   let x1=Infinity,x2=-Infinity,y1=Infinity,y2=-Infinity
-   for(const ring of result.rings)for(const p of ring){
-    const [x,y]=project(p);x1=Math.min(x1,x);x2=Math.max(x2,x);y1=Math.min(y1,y);y2=Math.max(y2,y)
-   }
-   const ratio=Math.min(900/(x2-x1),534/(y2-y1))
-   c.translate(480,290);c.scale(ratio,ratio);c.translate(-(x1+x2)/2,-(y1+y2)/2)
-   c.fillStyle='#b9c7a9';c.fill(rings,'evenodd')
-   c.strokeStyle='#33594b';c.lineWidth=2/ratio;c.stroke(rings)
-   c.strokeStyle='#56919c';c.lineWidth=4/ratio;c.stroke(ink.channel)
-   c.fillStyle='#9e402d';for(const b of sites)c.fill(b.shape,'evenodd')
-  }).catch(()=>{
-   cityPromise=null
-   if(out.isConnected)out.innerHTML='The municipal records are unavailable or failed the coverage check. The boundary is hidden. <button class="plain" data-action="limits">Retry online</button>'
-  })
+ function sources(){
+  const census=snapshot.references.D290[2]+'dallas-texas-census-enumeration_districts-1940-'
+  const link=(href,name)=>'<a rel="noreferrer" target="_blank" href="'+escape(href)+'">'+name+'</a>'
+  display('<div class="caps">Map notes · March 2, 1947</div><h2 id="modalTitle">Reading the map</h2>'+
+   '<p>Seven labels locate project areas. Their percentages cover tracked work. The Downtown survey contains '+sites.length+' visible sections. It omits '+snapshot.held+' held and '+snapshot.excluded+' excluded sections.</p>'+
+   '<h3>Building outlines</h3><div class="swatches">'+legend()+'</div>'+
+   '<p>Solid shapes mark probable or confirmed presence. Hollow shapes mark limited evidence. Dashed outlines mark unresolved presence. A gold border highlights your selection.</p>'+
+   '<p>Outlines follow the surveyed Sanborn plans. Sheets in '+link(snapshot.references.D08[2],'D08')+' carry revisions through May 1950. The '+link(snapshot.references.D09[2],'earlier D09 volume')+' provides a comparison. Neither sheet alone fixes every building’s shape on March 2, 1947.</p>'+
+   '<h3>Trinity River · 1934</h3><p>Blue marks follow separate portions of the channel on the September 1934 Dallas Public Works map, copied for the 1940 census. The strokes show where the earlier map places the river. They give no measurement of its width or 1947 banks.</p>'+
+   '<p>D290 · University of Texas at Austin · sheets '+[5,11,14,16].map(n=>link(census+n+'.jpg',n===16?'16 (title)':n)).join(', ')+'.</p>'+
+   '<h3>Map controls</h3><p>Drag to pan. Zoom with the wheel, pinch or double-click. With the map focused, use the arrow keys, +, − and Home. Press Enter to find a building.</p>'+
+   '<button class="plain" data-action="gaps">Why the gaps? '+arrow+'</button>')
+ }
+ function legend(){
+  return Object.keys(palette).filter(k=>sites.some(b=>b.confidence===k)).map(k=>'<span class="'+k+'">'+k+'</span>').join('')
  }
  function placeLabels(){
-  const color=['#346f83','#b97024','#21654e'][metric]
   const compact=w<560
   plate.classList.toggle('detail',study)
   $('#study').hidden=!study;$('#layer').hidden=study
@@ -186,7 +170,7 @@ function makeAtlas(){
    b.setAttribute('aria-label',d[1]+', '+metrics[metric]+' '+v)
    if(b.dataset.value!==v){b.innerHTML=d[1]+'<small>'+v+'</small>';b.dataset.value=v}
    const r=b.offsetWidth/2+3
-   const [dx,dy]=(compact?[[0,-16],[-36,-56],[-13,-48],[42,0],[20,39],[0,25],[-5,43]]:
+   const [dx,dy]=(compact?[[0,-48],[-36,-56],[-13,-48],[42,0],[20,39],[0,25],[-5,43]]:
     [[0,-62],[-35,6],[0,7],[27,4],[0,12],[5,6],[-5,-14]])[i]
    const u=clamp(x+dx,r+12,w-r-(compact&&i===2?23:12))
    let t=clamp(y+dy,compact?(i===2?84:66):62,h-83)
@@ -198,65 +182,35 @@ function makeAtlas(){
    if(t<40||t>h-68){b.hidden=true;continue}
    b.style.left=u+'px';b.style.top=t+'px'
    boxes.push({x:u,y:t,r})
-   if(Math.abs(t-y)>28||Math.abs(x-u)>26){
-    ctx.strokeStyle='#47594b';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(u,t);ctx.lineTo(x,y);ctx.stroke()
-    ctx.fillStyle=i===district?color:'#fffbeb';ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fill();ctx.stroke()
-   }
   }
  }
  function render(){
   if(!size())return
   const k=canvas.width/w
   ctx.setTransform(k,0,0,k,0,0)
-  ctx.fillStyle='#e6dec5';ctx.fillRect(0,0,w,h)
-  ctx.lineJoin='round';ctx.lineCap='round'
+  ctx.fillStyle='#eee8d5';ctx.fillRect(0,0,w,h)
+  ctx.lineJoin='round';ctx.lineCap='butt'
   ctx.save();ctx.translate(w/2-s*cx,h/2-s*cy);ctx.scale(s,s)
   function stroke(p,color,width,dash=[]){
    ctx.strokeStyle=color;ctx.lineWidth=width/s;ctx.setLineDash(dash.map(v=>v/s));ctx.stroke(p);ctx.setLineDash([])
   }
   function fill(p,c){ctx.fillStyle=c;ctx.fill(p,'evenodd')}
-  function hatch(p,color){
-   ctx.save();ctx.clip(p);ctx.strokeStyle=color;ctx.lineWidth=.7/s;ctx.beginPath()
-   for(let i=-h;i<w;i+=5){ctx.moveTo(...world([i,h]));ctx.lineTo(...world([i+h*.64,0]))}
-   ctx.stroke();ctx.restore()
-  }
-  const local=clamp((s-.2)/.4,0,1)
-  fill(ink.parks,'#bac5a0');hatch(ink.parks,'#859871')
-  stroke(ink.parks,'#8c9879',1)
-  stroke(ink.channel,'#c1c7a1',Math.max(20,250*s))
-  stroke(ink.levee,'#969e7a',2.7,[1,3]);stroke(ink.levee,'#818e71',.8)
-  stroke(ink.relic,'#88aaa3',Math.max(1.4,14*s))
-  fill(ink.lake,'#89b6b2')
-  stroke(ink.channel,'#538985',Math.max(8,82*s)+2)
-  stroke(ink.channel,'#87b9b9',Math.max(8,82*s))
-  stroke(ink.channel,'#b7d6ca',Math.max(1,8*s),[8,6])
-  // Generalized lines are kept faint outside the survey at larger scales.
-  ctx.globalAlpha=1-local*.66
-  const width=clamp(17*s,1.7,12)
-  stroke(ink.side,'#bdb69e',width+1.3);stroke(ink.side,'#f9f3e0',width)
-  stroke(ink.avenue,'#b4a684',width*1.55+1.4);stroke(ink.avenue,'#fff4d6',width*1.55)
-  stroke(ink.avenue,'#e5cb91',width*.55)
-  for(const rail of [ink.rails,ink.wall]){
-   stroke(rail,'#938773',5,[.55,4])
-   stroke(rail,'#706858',2.5);stroke(rail,'#f5e9d1',1.05)
-  }
-  ctx.globalAlpha=1
-  stroke(ink.streets,'#b5ac8d',Math.max(1.6,5*s)+.9)
-  stroke(ink.streets,'#fff9e9',Math.max(1.6,5*s))
+  // Water is earlier regional context only. A screen-space stroke
+  // records the trace without projecting a width or drawing the banks.
+  const showWater=!study&&s<.32
+  if(showWater)stroke(water,'#518789',3)
   const visible=sites.filter(b=>b.bounds[0][0]<=cx+w/(2*s)&&b.bounds[0][1]>=cx-w/(2*s)&&b.bounds[1][0]<=cy+h/(2*s)&&b.bounds[1][1]>=cy-h/(2*s))
   for(const b of visible){
-   const value=bySection.get(b.id).score[metric]
-   const [body,border]=study?palette[b.confidence]:[value?['#417a90','#bd782a','#448261'][metric]:'#a79e86',value?'#234e40':'#756f60']
-   fill(b.shape,body)
-   stroke(b.shape,border,study?clamp(s*.55,.65,1.55):.48)
+   const [body,border]=palette[b.confidence]
+   if(body)fill(b.shape,body)
+   stroke(b.shape,border,study?clamp(s*.6,.8,1.55):.52,b.confidence==='unresolved'?[3,2]:[])
   }
   if(study)for(const b of [chosen,hover]){
    if(!b)continue
-   fill(b.shape,b===chosen?'#164c41':'#f3ce86')
+   // Selection never fills a plan whose target-date presence is in doubt.
    stroke(b.shape,'#173f37',4)
    stroke(b.shape,b===chosen?'#ffbd45':'#fff8da',2.3)
   }
-  if(cityResult)stroke(cityResult,'#96422a',2.5,[7,5])
   ctx.restore()
   const occupied=[]
   function type(str,p,a,size,ink,serif=false,priority=false){
@@ -272,34 +226,26 @@ function makeAtlas(){
    ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.textBaseline='middle';ctx.textAlign='center'
    ctx.lineWidth=3;ctx.strokeStyle='#fff9e5';ctx.strokeText(str,0,0);ctx.fillStyle=ink;ctx.fillText(str,0,0);ctx.restore()
   }
-  if(s<.7){
-   const p=atlas.river.map(project)
-   const j=s<.18?Math.floor(p.length*.31):p.findIndex(pt=>{const [x,y]=screen(pt);return x>80&&y>70&&x<w-90&&y<h-70})
-   if(j>0&&j<p.length-1)type('Trinity River',p[j],Math.atan2(p[j+1][1]-p[j-1][1],p[j+1][0]-p[j-1][0]),w<560?12:16,'#2b6a70',true)
-   if(w>570)type('Fair Park',project([-96.7621,32.7813]),.24,13,'#365c42',true)
+  if(showWater){
+   for(const reach of atlas.water){
+    const points=reach.points.map(project)
+    const label=w<560?'Trinity · 1934':'Trinity River · 1934'
+    for(let j=1;j<points.length;j++){
+     const [x,y]=points[j-1],[u,v]=points[j]
+     if(Math.hypot(u-x,v-y)*s<(w<560?68:106))continue
+     const a=Math.atan2(v-y,u-x)
+     type(label,[(x+u)/2+Math.sin(a)*13/s,(y+v)/2-Math.cos(a)*13/s],a,w<560?12:14,'#2b6a70',true)
+     if(occupied.length)break
+    }
+    if(occupied.length)break
+   }
   }
   if(study){
    if(chosen?.name)type(chosen.name,[chosen.x,chosen.y],-.244,14,'#143d32',true,true)
-   const used=new Set()
-   const candidates=avenues.map(a=>{
-    const [[x,y],[x2,y2]]=a.ends
-    const t=clamp(((cx-x)*(x2-x)+(cy-y)*(y2-y))/((x2-x)**2+(y2-y)**2),.1,.9)
-    const p=[x+(x2-x)*t,y+(y2-y)*t]
-    return {name:a.name,p,a:Math.atan2(y2-y,x2-x),dist:Math.hypot(p[0]-cx,p[1]-cy)}
-   }).sort((a,b)=>a.dist-b.dist)
-   for(const l of candidates){
-    if(used.has(l.name))continue
-    const orig=occupied.length
-    let a=l.a
-    if(a>Math.PI/2)a-=Math.PI
-    if(a< -Math.PI/2)a+=Math.PI
-    type(l.name.toUpperCase(),l.p,a,s>1.55?12:10,'#544d39')
-    if(orig!==occupied.length)used.add(l.name)
-   }
    if(s>1.05){
     const named=new Set([chosen?.name])
     for(const b of visible){
-     if(!b||!b.name||named.has(b.name))continue
+     if(!b.name||!palette[b.confidence][0]||named.has(b.name))continue
      named.add(b.name)
      if(b.name.length>26)continue
      type(b.name,[b.x,b.y],-.244,12,'#143d32',true)
@@ -312,9 +258,13 @@ function makeAtlas(){
   const length=[1000,500,250,100,50,25,10,5,2,1].find(v=>v*s<(w<560?58:98))
   $('#scale').textContent=length===1000?'1 km':length+' m'
   $('#scale').style.width=length*s+'px'
-  const guide=study?'<span class="swatches">'+(sites.some(b=>b.confidence==='confirmed')?'<span class="confirmed">Confirmed</span>':'')+'<span class="probable">Probable</span><span class="inferred">Inferred</span><span class="unresolved">Unresolved</span></span>':'1934 city map · 1940 census edition'
-  if($('#mapGuide').dataset.mode!==String(study)){
-   $('#mapGuide').innerHTML=guide;$('#mapGuide').dataset.mode=study
+  const mode=!visible.length?'gap':study?'survey':'overview'
+  const legendMode=mode+(showWater?'Water':'')
+  if($('#mapGuide').dataset.mode!==legendMode){
+   $('#mapGuide').innerHTML=mode==='survey'?'<span class="swatches">'+legend()+'</span>':
+    (showWater?'<span class="riverKey">Trinity · 1934</span>':'')+
+    (mode==='gap'?'No surveyed buildings in view.':'Blank areas lack verified map detail.')
+   $('#mapGuide').dataset.mode=legendMode
   }
  }
  function schedule(){if(!pending)pending=requestAnimationFrame(()=>{pending=0;render()})}
@@ -391,5 +341,5 @@ function makeAtlas(){
   e.preventDefault()
  })
  new ResizeObserver(schedule).observe(canvas)
- return {compareLimits,render,reset,zoom,focus,detail,step,explore,find,sources,isStudy:()=>study}
+ return {gaps,render,reset,zoom,focus,detail,step,explore,find,sources,isStudy:()=>study}
 }

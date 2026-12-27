@@ -87,12 +87,7 @@ export function surveySync(read){
     for(const [field,count] of Object.entries(tally))
       check(count===control[field],block+' '+field+' count differs from guide')
   }
-  const seen=new Set()
-  const streets=source.streets.map(({id,name,width,points})=>{
-    check(label(id) && !seen.has(id) && label(name) && validNumber(width) &&
-      points.length===2 && points.every(geographic),'invalid survey street '+id)
-    seen.add(id)
-    return {id,name,width,points}
-  })
-  return {buildings,streets}
+  // Reject a legacy export with estimated centerlines, even if a caller tries to use it directly.
+  check(Object.keys(source).length===1,'expected registered building sections only')
+  return {buildings}
 }

@@ -44,9 +44,15 @@ const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
  assert.equal(atlas.buildings.length,snapshot.eligible+snapshot.excluded)
  assert.equal(siteIndex.size,snapshot.shown)
  assert.equal(bySection.size,snapshot.eligible)
- assert.equal(atlas.streets.length,157)
- assert.equal(atlas.rails.length,14)
- assert([atlas.river,...atlas.roads,...atlas.minor,...atlas.rails.map(r=>r.points),...atlas.streets.map(r=>r.points)].every(r=>r.length>=2&&r.every(ll)))
+ // Reviewed D290 water observations only. Updating this fingerprint requires
+ // checking each reach against the original plate, including its endpoints.
+ assert.deepEqual(Object.keys(atlas).sort(),['buildings','coverage','water'])
+ assert.deepEqual(atlas.water.map(r=>[r.sheet,r.points.length]),[[5,7],[11,5],[14,3],[14,2],[14,6],[14,5]])
+ assert(atlas.water.every(r=>r.source==='D290'&&r.points.every(ll)))
+ const observed=JSON.stringify(json('roadmap/geography.json'))
+ assert.equal(require('node:crypto').createHash('sha256').update(observed).digest('hex'),
+  '0b7f6b99ba7752010ff2e931b1a7ddb1a505ece2c8f773ea26f27daef43e00ac')
+ assert(!page.includes('loadDallasLimits')&&!page.includes('cityExtent'))
  for(const b of atlas.buildings){
   assert.equal(siteIndex.has(b.id),['shown','predecessor'].includes(b.status))
   assert.equal(bySection.has(b.id),b.status!=='excluded')
@@ -94,6 +100,11 @@ const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
  })
  assert(promoted.city.score[0]>city.score[0]&&promoted.city.score[2]>city.score[2])
  assert.equal(promoted.city.score[1],city.score[1])
+ assert.throws(()=>change('roadmap/survey.json',t=>{t.streets=[]}),/registered building sections/)
+ for(const key of ['roads','streets','minor','rails','wall','paths','parks','limits']){
+  assert.throws(()=>change('roadmap/geography.json',t=>{t[key]=[t.water[0].points]}),/Unreviewed progress map layer/)
+ }
+ assert.throws(()=>change('roadmap/geography.json',t=>{delete t.water[0].source}),/Invalid water/)
  assert.throws(()=>change('model/sections.json',t=>{t.C9=t.C9.filter(b=>b.id!==magnolia)}),/reconcile survey/)
  assert.throws(()=>change('roadmap/sources.json',t=>{delete t.D08}),/citations/)
  assert.deepEqual(surveyHeights([{id:'C9-P17',role:'P',basis:'D08 336 ft',notes:'private'},

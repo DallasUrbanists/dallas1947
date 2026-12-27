@@ -180,7 +180,7 @@ function help(){
  '<h3>Built</h3><p>A working model or system earns credit even when based on an assumption. A built feature needing revision still counts as implemented. Placeholders and partial builds stay open.</p>'+
  '<h3>Complete</h3><p>A check needs accepted evidence, a finished build and a reviewed match. For example, a verified streetcar turn earns credit for the turn alone. Its Sunday schedule is a separate check.</p>'+
  '<h3>How groups add up</h3><p>Physical Structures and Systems each carry half of a neighborhood’s score. Groups average their direct children. Comparable building and street checks count equally within their inventories. Timeline percentages count checks within each milestone. Filters leave neighborhood scores unchanged.</p>'+
- '<p>Each eligible building section has three checks for presence, plan and height. A map color at building scale rates only presence. The '+snapshot.held+' held sections remain in scope. Later structures are excluded.</p>'+
+ '<p>Each eligible building section has three checks for presence, plan and height. On the map, a filled footprint indicates probable or confirmed presence. Hollow outlines flag uncertainty. The '+snapshot.held+' held sections remain in scope. Later structures are excluded.</p>'+
  '<p>Future areas begin with six planning checks each. The seven-area average gives every area equal weight. New inventory can change the denominator.</p>'+
  '<button class="plain" data-action="sync">About this build '+arrow+'</button>')
 }
@@ -193,7 +193,7 @@ function sync(){
   '<h3>Downtown inventory</h3><p>'+format(snapshot.shown)+' sections shown · '+snapshot.held+' on hold · '+snapshot.excluded+' excluded. '+format(agree)+' of '+format(heights.length)+' comparable heights match the revised Sanborn readings to 1 mm after unit conversion. The sheets include changes through May 1950.</p>'+
   '<p>'+format(snapshot.streets.leaves.length/3)+' street segments have separate pavement, sidewalk and alignment checks. The weekend covers Friday, February 28 through Sunday, March 2, 1947, Dallas time. Typical Dallas is illustrative.</p>'+
   '<h3>'+tally(city.leaves.length)+'</h3><p>'+format(total[0])+' have accepted research, '+format(total[1])+' are built and '+format(total[2])+' pass both with a reviewed match. These are raw counts. Progress percentages balance the categories.</p>'+
-  '<p class="fine">Source links are available inside individual checks. Historical judgments change when reviewed evidence is added to a build. The map and check inventory work offline. Source links and the city-limit estimate require a connection.</p>'+
+  '<p class="fine">Source links are available inside individual checks. Historical judgments change when reviewed evidence is added to a build. The map and check inventory work offline. Only external source links require a connection.</p>'+
   '<button class="plain" data-action="help">How progress is measured '+arrow+'</button>')
 }
 function leave(){
@@ -204,7 +204,7 @@ else if(location.protocol==='file:'&&!location.pathname.endsWith('/roadmap/index
 const actions={
  help,sync,dismiss:()=>modal.close(),details:()=>chart.isStudy()?setDistrict(0):page('progress'),prev:()=>chart.step(-1),next:()=>chart.step(1),
  in:()=>chart.zoom(1.7),out:()=>chart.zoom(1/1.7),home:()=>setDistrict(district),
- buildings:()=>chart.explore(),find:()=>chart.find(),sources:()=>chart.sources(),limits:()=>chart.compareLimits(),
+ buildings:()=>chart.explore(),find:()=>chart.find(),sources:()=>chart.sources(),gaps:()=>chart.gaps(),
  expand:()=>{if(hasFilter())resetFilters();else flat=!flat;pageNo=0;renderGrid()},
  scopeOff:()=>{scopeNode=null;pageNo=0;renderGrid()},reset:()=>{resetFilters();renderGrid()}
 }
@@ -227,6 +227,10 @@ document.addEventListener('click',e=>{
  if(a.page){
   pageNo= Math.max(0,pageNo+Number(a.page));renderGrid()
   $('#scope').scrollIntoView({block:'nearest'});$('#grid .leaf')?.focus({preventScroll:true})
+ }
+ if(a.inventory){
+  modal.close()
+  gridFocus(a.inventory==='streets'?snapshot.streets:city.children[1])
  }
  if(a.slice)gridFocus(slices.get(a.slice))
  if(a.section)gridFocus(bySection.get(a.section))

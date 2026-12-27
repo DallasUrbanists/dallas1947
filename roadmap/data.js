@@ -28,7 +28,7 @@ const implemented=e=>e==='Built'||e==='Needs revision'
 const mean=items=>metrics.map((_,i)=>items.reduce((n,x)=>n+x.score[i],0)/items.length)
 const bySection=new Map(),records=new Map(),byKey=new Map()
 function sectionRow(b){
- const source='D08 · sheet '+b.sheet+' · '+b.id
+ const source='D08 · sheet '+b.sheet+' · '+b.id+(b.status==='predecessor'?' · D09 comparison':'')
  const visible=b.pieces>0, built=visible?'Built':'Not started'
  const e={confirmed:'Confirmed',probable:'Probable',inferred:'Inferred',unresolved:'Unknown'}[b.confidence]
  const site=visible?b.id:null
@@ -44,7 +44,7 @@ function sectionRow(b){
    details+present+' The presence assessment comes from the survey. The later Sanborn revisions alone cannot establish a specific day.',
    'Check the building’s presence against dated photographs, directory entries and alteration records.'),
   field('plan','Footprint alignment','Inferred','pending',0,
-   'The map preserves the registered plan. '+(visible?'The game uses '+b.pieces+' modeled '+(b.pieces===1?'piece':'pieces')+' fitted to the gameplay grid.':'The footprint has been traced but is withheld from the model.')+' Its exact March 1947 edges remain open.',
+   (b.status==='predecessor'?'The outline comes from the revised sheet. The earlier building’s exact extent is unknown. ':'The map preserves the registered plan. ')+(visible?'The game uses '+b.pieces+' modeled '+(b.pieces===1?'piece':'pieces')+' fitted to the gameplay grid.':'The footprint has been traced but is withheld from the model.')+' Its exact March 1947 edges remain open.',
    'Compare each exterior edge with a dated survey and verify alterations before March 1947.'),
   field('height','Maximum height',visible||height!=null?'Inferred':'Unknown',difference?'mismatch':'pending',2,
    (visible?'The modeled high point is '+b.heightM.toFixed(3)+' m. ':'There is no modeled height. ')+

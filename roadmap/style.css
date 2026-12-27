@@ -156,7 +156,8 @@ footer button{text-decoration:underline}
 #scale{position:absolute;right:24px;bottom:23px;height:7px;line-height:0;white-space:nowrap;border:2px solid #34453b;border-top:0;text-align:center;color:#273f35;font-size:11px;font-weight:bold;text-shadow:-1px -1px 0 var(--card),1px -1px 0 var(--card),-1px 1px 0 var(--card),1px 1px 0 var(--card);pointer-events:none}
 #mapTip{pointer-events:none;background:var(--ink);color:white;font-size:13px;line-height:1.4;max-width:260px;padding:6px 10px}
 .mapkey,.swatches,.swatches span,.facts>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.mapkey{width:calc(66.1% - 15px);font-size:13px;color:#596359;margin-top:10px}
+.spread{row-gap:10px}.mapkey{grid-column:1;grid-row:2;font-size:13px;color:#596359;flex-wrap:wrap}
+@media(min-width:980px){.spread>.summary{grid-column:2;grid-row:1}}
 .mapkey button{color:var(--brick);font-weight:600;white-space:nowrap}
 .mapkey button:hover{text-decoration:underline}
 .swatches{gap:16px;flex-wrap:wrap;justify-content:start;text-transform:capitalize;font-size:13px;font-weight:600}
@@ -172,21 +173,19 @@ footer button{text-decoration:underline}
 #results button{width:100%;padding:10px 8px;border-bottom:1px solid var(--line);font-size:15px}
 #results button:hover{background:#e8e6d5}#results small{display:block;color:#506054;padding-top:4px}
 .paper a{font-weight:bold;color:var(--brick)}
-@media(max-width:1240px){.mapkey{width:63%}.plate{min-height:480px}.pin{font-size:15px}}
-@media(max-width:979px){.mapkey{width:100%}.plate{min-height:clamp(440px,62vw,540px)}.summary.viewSite{display:flex}.facts{width:100%}}
+@media(max-width:1240px){.plate{min-height:480px}.pin{font-size:15px}}
+@media(max-width:979px){.plate{min-height:clamp(440px,62vw,540px)}.summary.viewSite{display:flex}.facts{width:100%}}
 @media(max-width:719px){.compass{width:40px;right:9px;top:10px}.plate{min-height:435px}
 .pin{font-size:13px;padding:3px 6px}.pin small{font-size:10px;padding:1px 6px}
 .inspect{bottom:11px;gap:5px;font-size:12px;min-height:34px;padding:0 9px;left:53%}
 .inspect svg{display:none}.inspect span{font-size:15px}
 #scale{bottom:15px;right:12px;font-size:10px}
 #study{top:9px;left:9px}#study button{font-size:12px;padding:8px}
-.zoom{bottom:11px}.mapkey,.swatches{font-size:12px;gap:6px;flex-wrap:wrap}.mapkey{margin:8px 0}
+.zoom{bottom:11px}.mapkey,.swatches{font-size:12px;gap:6px;flex-wrap:wrap}
 .swatches span:before{width:10px;height:10px}.viewSite h2{font-size:28px}}
 @media(max-width:387px){.inspect{left:auto;right:10px;transform:none}#scale{bottom:61px}.pin{font-size:12px}.switch button{padding-inline:7px}}
 
 #mapGuide{margin-right:auto}.mapkey button+button{margin-left:10px}
-#limitResult{padding:12px;background:#ebe6d3;border:1px solid var(--line);font-size:14px}
-#cityExtent{display:block;width:100%;height:auto;margin-bottom:9px}
 @media(max-width:600px){#mapGuide{width:100%}.mapkey{justify-content:start}}
 
 /* The same evidence controls are used in the atlas, inventory and timeline. */
@@ -251,3 +250,10 @@ footer button{text-decoration:underline}
 .row.slice .name{padding-left:28px}
 .row.slice:hover{background:#f1ebd8}
 @media(max-width:719px){.sliceTitle{padding:10px 6px}.row.slice .name{padding-left:6px}}
+.swatches span.inferred:before,.confidence.inferred:before{background:transparent;border:1.5px solid #a26324}
+.swatches span.unresolved:before,.confidence.unresolved:before{background:transparent;border:1.5px dashed #706c62}
+@media(max-width:600px){.mapkey button{min-height:32px}}
+
+.riverKey{display:inline-block;margin-right:14px;color:#305f60;font-weight:600}
+.riverKey:before{content:"";display:inline-block;vertical-align:middle;width:15px;margin-right:6px;border-top:3px solid #518789}
+@media(max-width:380px){.riverKey{margin-right:9px}.riverKey:before{width:9px;margin-right:4px}}
