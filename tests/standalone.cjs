@@ -74,6 +74,41 @@ assert.equal(ids.load.hidden,true,'Boot must hide loading/error status')
 assert.equal(ids.actions.hidden,false,'Boot must reveal playable title actions')
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
+// Sample the actual front surfaces in local facade coordinates. A continuous
+// stone band across the doorway used to hide the bottom 77 cm of each leaf.
+{
+ const results=state(`(()=>{
+  const checks=[]
+  for(const level of [0,1,2]){
+   const g=finishAdolphus(buildMagnolia(level)),p=g.p
+   for(const [x,z,dx,dz] of [[715.25,11.89,31.53,.09],[715.25,41.81,0,-29.92]]){
+    const w=Math.hypot(dx,dz),u=dx/w,v=dz/w
+    function depth(X,Y){
+     let best=-Infinity
+     for(let i=0;i<p.length;i+=9){
+      if(Math.min(p[i+1],p[i+4],p[i+7])>Y||Math.max(p[i+1],p[i+4],p[i+7])<Y)continue
+      function pt(j){let a=p[i+j]-x,b=p[i+j+2]-z;return [a*u+b*v-w/2,p[i+j+1],a*v-b*u]}
+      const [a,b,c]=pt(0),[d,e,f]=pt(3),[h,k,l]=pt(6)
+      const det=(d-a)*(k-b)-(e-b)*(h-a)
+      if(Math.abs(det)<1e-9)continue
+      const r=((X-a)*(k-b)-(Y-b)*(h-a))/det,t=((Y-b)*(d-a)-(X-a)*(e-b))/det
+      if(r>=-1e-6&&t>=-1e-6&&r+t<=1.000001)best=Math.max(best,c+r*(f-c)+t*(l-c))
+     }
+     return best
+    }
+    for(let i of [-1,0,1]){
+     const X=i*.221*w/7
+     checks.push(Math.abs(depth(X,.151)-.16)<.001&&Math.abs(depth(X,.78)-.14)<.001)
+    }
+    checks.push(Math.abs(depth(w/7,.78)-.25)<.001)
+   }
+  }
+  return checks
+ })()`)
+ assert.equal(results.length,24)
+ assert(results.every(Boolean),'Keep Magnolia thresholds at sidewalk height and stone below windows')
+ console.log('Magnolia threshold and adjacent window checks passed on both streets in all three tiers')
+}
 // Magnolia 01. Exercise the real packaged model and both rotating faces.
 {
  assert.equal(state('SECTIONS.C9.filter(r=>magnoliaPart(r.id)).length'),8)

@@ -21,7 +21,7 @@ export function cityLife(read){
     check('pegasus','Pegasus panel spacing',0,'Probable',status(horse&&Number.isFinite(distance)),'D52 · Magnolia nomination, section II',
      'The landmark history describes two panels set 14 ft apart. The model separates the two silhouettes by '+(Number.isFinite(distance)?(distance/.3048).toFixed(2)+' ft':'an undetermined distance')+'. The check allows about 0.033 ft for rounding.',
      'Check the support structure and neon layout separately.',Math.abs(distance-14*.3048)<.01,'C9-P17'),
-    check('magnolia','Pre-1948 entrance',2,'Probable',status(has('magnolia','ionic(x,.18','MAGNOLIA BUILDING','base([L,F],[R,11.98],7,true)')&&has('render','drawMagnolia(eye')),'D52 · Magnolia Building',
+    check('magnolia','Pre-1948 entrance',2,'Probable',status(has('magnolia','ionic(x,grade','MAGNOLIA BUILDING','base([L,F],[R,11.98],7,true)')&&has('render','drawMagnolia(eye')),'D52 · Magnolia Building',
      'The entrance predates the 1948 storefront changes. The model has a dedicated frontage. Its exact arch and materials await comparison.',
      'Compare the entrance with pre-remodeling photographs.',null,'C9-P17')),
    check('wilson','Wilson Building façade',2,'Probable',status(has('survey','wilsonFace')&&has('ervay','function wilsonFace')),'D132 · D133 · Main at Ervay',
