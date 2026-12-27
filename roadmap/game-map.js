@@ -1,3 +1,83 @@
+// Share only drawing and interaction. Boarding records stay route-specific.
+// Compare distance along the modeled street in feet, independent of zoom.
+// Opposite platforms may have the same name even a short distance apart.
+function gamePlatforms(stops){
+ const platforms=[]
+ for(const stop of stops){
+  const {h,station,name}=stop
+  let platform=platforms.find(g=>g.name===name&&g.h===h&&
+   g.members.every(s=>s.parent!==stop.parent&&Math.abs(s.station-station)<=12))
+  if(!platform){platform={h,name,members:[]};platforms.push(platform)}
+  platform.members.push(stop)
+  stop.platform=platform
+ }
+ return platforms
+}
+
+// A bundle has one outward direction and one baseline. Compute the station
+// and lateral direction in the rotated grid before adding the display fan.
+function gameCallouts(ends,W,H,occupied,controls=[]){
+ const rows=[],out=[],padding=13,step=24
+ const clamp=(v,min,max)=>Math.max(min,Math.min(v,max))
+ const along=(p,h)=>h?p[0]-.25*p[1]:p[1]+.25*p[0]
+ const across=(p,h)=>h?p[1]+.25*p[0]:p[0]-.25*p[1]
+ // Pack neighboring parallel streets ending at the same cross street together
+ // when independent fans would collide. Start at the first lane, not route 1.
+ for(const end of ends.slice().sort((a,b)=>across(a.p,a.h)-across(b.p,b.h))){
+  const {h,sign,base,p}=end
+  const row=rows.findLast(r=>r.h===h&&r.sign===sign&&
+   Math.abs(along(r.base,h)-along(base,h))<=Math.max(4,end.tolerance)&&
+   Math.abs(across(r.members.at(-1).p,h)-across(p,h))<115)
+  if(row)row.members.push(end)
+  else rows.push({h,sign,base,members:[end]})
+ }
+ const free=([x,y],boxes)=>!boxes.some(b=>b[0]<x+11.9&&b[2]>x-11.9&&b[1]<y+11.9&&b[3]>y-11.9)
+ for(const {h,sign,members} of rows.sort((a,b)=>b.members.length-a.members.length)){
+  const axis=h?1:0,normal=1-axis,limit=h?W:H,span=h?H:W
+  const length=(members.length-1)*step
+  const mid=(members[0].p[axis]+members.at(-1).p[axis])/2
+  let layout,knee
+  // Extend parallel strokes to the same x or y before fanning them out.
+  // The two ends of every fan then have identical order, even on a tilt.
+  for(const side of [sign,-sign]){
+   const edge=Math.max(...members.map(m=>side*m.p[normal]))
+   for(let level=0;level<4&&!layout;level++){
+    const depth=side*(edge+26+level*step)
+    if(depth<padding||depth>limit-padding)break
+    const center=clamp(mid-length/2,padding,span-padding-length)
+    for(let offset=0;offset<=144&&!layout;offset+=6){
+     for(const delta of offset?[offset,-offset]:[0]){
+      const start=center+delta
+      if(start<padding||start+length>span-padding)continue
+      const points=members.map((_,i)=>h?[depth,start+i*step]:[start+i*step,depth])
+      if(points.every(p=>free(p,controls)&&free(p,occupied))){
+       layout=points;knee=side*(edge+2);break
+      }
+     }
+    }
+   }
+   if(layout)break
+  }
+  // A very small viewport can have no unobstructed strip. Keep lane
+  // order even there, instead of collapsing the markers onto their ends.
+  if(!layout){
+   const start=clamp(mid-length/2,padding,span-padding-length)
+   const side=members[0].p[normal]>limit/2?-1:1
+   knee=side*Math.max(...members.map(m=>side*m.p[normal]))
+   const depth=clamp(knee+side*26,padding,limit-padding)
+   layout=members.map((_,i)=>h?[depth,start+i*step]:[start+i*step,depth])
+  }
+  members.forEach((m,i)=>{
+   const [a,b]=layout[i]
+   const v=m.p[axis]+(h?-.25:.25)*(knee-m.p[normal])
+   const elbow=h?[knee,v]:[v,knee]
+   occupied.push([a-12,b-12,a+12,b+12])
+   out.push({...m,a,b,elbow})
+  })
+ }
+ return out
+}
+
 // Independent north-up SVG. Geometry is expressed in local feet, labels in screen pixels.
 let gameInstance
 function gameView(name){
@@ -56,28 +136,97 @@ function createGameView(){
   r.stops=s.stops.map((p,k)=>{
    const stop={type:'stop',name:p.name,id:id+'/stop/'+k,sub:mode+' · '+r.name,paths:[[world(p)]],parent:r,
     checks:checks.filter(c=>/stops|shuttle/.test(c.key)),built:true,note:'Modeled boarding point. Exact 1947 stop location unverified.'}
+   // Choose the closest run before adding visual lane offsets.
+   let distance=Infinity
+   for(const {h,a,b} of s.parts){
+    const x=Math.max(Math.min(a.x,b.x),Math.min(p.x,Math.max(a.x,b.x)))
+    const y=Math.max(Math.min(a.y,b.y),Math.min(p.y,Math.max(a.y,b.y)))
+    const d=Math.hypot(x-p.x,y-p.y)
+    if(d<distance){distance=d;stop.h=h;stop.station=(h?p.x:p.y)*ft}
+   }
    add(stop);return stop
   })
   return r
  })
+ gamePlatforms(routes.flatMap(r=>r.stops))
  const features=items.filter(f=>!f.parent&&f.type!=='route')
  let W,H,cx,cy,scale,selected=null,focus=false,progress=false,frame=0
  const clampMap=(v,a,b)=>Math.min(b,Math.max(a,v))
- function home(){cx=-410;cy=-1050;scale=W<620?.34:Math.min(.57,W/2730)}
- function fit(list){
+ const motionOK=()=>typeof matchMedia==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+ let flight=null,ghost=null
+ function home(){return [-410,-1120,W<620 ? .34:Math.min(.57,W/2730)]}
+ function viewport(inspect){
+  if(!inspect)return [W/2,H/2,W-96,H-180]
+  const phone=W<=700
+  const left=phone?14:370,right=phone?52:72
+  const top=phone?110+(info.offsetHeight||H*.30):W<=840?112:82
+  const bottom=phone?54:key.hidden?65:Math.max(100,(key.offsetHeight||0)+74)
+  return [(W+left-right)/2,(H+top-bottom)/2,W-left-right,Math.max(72,H-top-bottom)]
+ }
+ function target([x,y],s,[u,v]){
+  return [x-(u-W/2)/s,y-(v-H/2)/s,s]
+ }
+ function fit(list,inspect=false){
   const lo=k=>Math.min(...list.map(f=>f.box[k])),hi=k=>Math.max(...list.map(f=>f.box[k]))
-  cx=(lo(0)+hi(2))/2;cy=(lo(1)+hi(3))/2
-  scale=clampMap(Math.min((W-96)/(hi(2)-lo(0)||1),(H-180)/(hi(3)-lo(1)||1)),.002,2)
+  const box=viewport(inspect),pad=inspect?Math.min(144,box[3]*.55):0
+  const s=clampMap(Math.min((box[2]-pad)/(hi(2)-lo(0)||1),(box[3]-pad)/(hi(3)-lo(1)||1)),.001,2)
+  return target([(lo(0)+hi(2))/2,(lo(1)+hi(3))/2],s,box)
  }
- function zoom(k,x=W/2,y=H/2){
-  const next=clampMap(scale*k,.001,5)
-  cx+=(x-W/2)*(1/scale-1/next);cy+=(y-H/2)*(1/scale-1/next);scale=next;queue()
+ function cancelMotion(){
+  flight=null
+  ghost?.remove();ghost=null
  }
- function queue(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()})}
+ function move(to,duration=440,kind='travel'){
+  cancelMotion()
+  tip.hidden=true
+  if(!duration||!motionOK()){[cx,cy,scale]=to}
+  else flight={from:[cx,cy,scale],to,start:performance.now(),duration,kind}
+  queue()
+ }
+ function zoom(k,x=W/2,y=H/2,duration=230){
+  const [u,v,s]=flight?.kind==='zoom'?flight.to:[cx,cy,scale]
+  const next=clampMap(s*k,.001,5)
+  move([u+(x-W/2)*(1/s-1/next),v+(y-H/2)*(1/s-1/next),next],duration,'zoom')
+ }
+ function animate(now){
+  frame=0
+  if(flight){
+   const {from,to,start,duration,kind}=flight
+   const t=clampMap((now-start)/duration,0,1)
+   const ease=kind==='zoom'?1-(1-t)**3:t*t*(3-2*t)
+   scale=from[2]*(to[2]/from[2])**ease
+   // Interpolate reciprocal scale for pointer-anchored zoom. A point under
+   // the pointer remains there throughout the motion, including repeated ticks.
+   const p=from[2]===to[2]?ease:(1/from[2]-1/scale)/(1/from[2]-1/to[2])
+   cx=from[0]+(to[0]-from[0])*p
+   cy=from[1]+(to[1]-from[1])*p
+   if(t>=1){[cx,cy,scale]=to;flight=null}
+   else queue()
+  }
+  draw()
+ }
+ function queue(){if(!frame)frame=requestAnimationFrame(animate)}
+ // The renderer replaces SVG elements, so fade the previous drawing as one
+ // compositor layer. The new drawing owns hit testing from the first frame.
+ function fade(){
+  if(!motionOK()||!canvas.animate||flight)return
+  ghost?.remove()
+  const copy=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  copy.setAttribute('class','gmGhost')
+  copy.setAttribute('aria-hidden','true')
+  copy.innerHTML=canvas.innerHTML.replaceAll('gmPath','gmOldPath')
+  canvas.after(copy)
+  ghost=copy
+  copy.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-in-out'}).onfinish=()=>{
+   copy.remove()
+   if(ghost===copy)ghost=null
+  }
+ }
  function resize(){
   if(root.hidden)return
+  if(W!==canvas.clientWidth||H!==canvas.clientHeight)cancelMotion()
   W=canvas.clientWidth;H=canvas.clientHeight
-  if(!scale)home()
+  if(!scale){[cx,cy,scale]=home()}
   queue()
  }
  const screen=([x,y])=>[(x-cx)*scale+W/2,(y-cy)*scale+H/2]
@@ -91,7 +240,7 @@ function createGameView(){
  const chip=f=>'<span class="gmStatus"><i style="background:'+status(f)+'"></i>'+mapStates[f.assessment.state][1]+'</span>'
  function draw(){
   if(root.hidden||!W)return
-  const boxes=[],labels=[],fills=[],cases=[],roads=[],water=[],dots=[],lines=[],endpoints=[],hits=[],candidates=[],highlight=[]
+  const leaders=[],boxes=[],labels=[],fills=[],cases=[],roads=[],water=[],dots=[],lines=[],endpoints=[],hits=[],candidates=[],highlight=[]
   function reserve(x,y,w,h){
    const box=[x-w/2,y-h/2,x+w/2,y+h/2]
    if(box[0]<2||box[2]>W-2||box[1]<2||box[3]>H-2||boxes.some(b=>b[2]>box[0]&&b[0]<box[2]&&b[3]>box[1]&&b[1]<box[3]))return false
@@ -122,7 +271,7 @@ function createGameView(){
    if(active(f))highlight.push(line+' fill="none" stroke="#122f2c" stroke-width="3" stroke-dasharray="7 3"/>')
   }
   if(visible.route){
-   const gap=clampMap(scale*27,1.7,5.5),width=gap*.73,ends=new Map()
+   const gap=clampMap(scale*27,1.7,5.5),width=gap*.73,ends=[],boarding=new Map()
    for(const f of routes){
     const base=progress?status(f):focus?f.color:'#886143'
     const color=active(f)&&!progress&&!focus?'#a0341f':base
@@ -145,13 +294,13 @@ function createGameView(){
     lines.push(line+tag(f)+' stroke="'+color+'" stroke-width="'+width+'" opacity="'+(dim ? .26:focus||progress||active(f)?1:.52)+'"/>')
     if(active(f))highlight.push(line+' stroke="'+color+'" stroke-width="'+(width+1.5)+'"/>')
     hits.push(line+tag(f)+' stroke-width="'+(focus?9:5)+'"/>')
-    for(const p of [runs[0][0],runs.at(-1)[1]]){
+    for(const i of [0,1]){
+     const k=i?runs.length-1:0,p=runs[k][i],q=runs[k][1-i]
      if(!near(p))continue
-     const id=point(p)
-     if(!ends.has(id))ends.set(id,{p,rows:[]})
-     ends.get(id).rows.push({f,color})
+     const h=f.parts[k].h,axis=h?0:1
+     ends.push({f,color,p,h,base:screen(f.paths[k][i]),sign:Math.sign(p[axis]-q[axis])||1,tolerance:scale*6})
     }
-    if(!dim&&scale>=(focus ? .24:.55))for(const stop of f.stops){
+    if(scale>=(focus ? .24:.55))for(const stop of f.stops){
      // Place the boarding symbol on its own display lane. Keep the source point untouched.
      const [sx,sy]=screen(stop.center)
      let x=sx,y=sy,best=Infinity
@@ -161,20 +310,51 @@ function createGameView(){
       const px=ax+t*dx,py=ay+t*dy,distance=Math.hypot(px-sx,py-sy)
       if(distance<best){x=px;y=py;best=distance}
      }
-     if(!near([x,y],6))continue
-     boxes.push([x-6,y-6,x+6,y+6])
-     const dot='<circle cx="'+x+'" cy="'+y+'"'
-     dots.push(dot+tag(stop)+' r="'+(selected===stop?7:4.3)+'" stroke="'+(progress?status(stop):color)+'" stroke-width="2.6" fill="#fffdf5"><title>'+esc(stop.name)+' · '+esc(f.name)+'</title></circle>')
+     if(!boarding.has(stop.platform))boarding.set(stop.platform,[])
+     boarding.get(stop.platform).push({stop,color,x,y,dim})
     }
    }
-   for(const {p:[x,y],rows} of ends.values())for(const {f,color} of rows){
-    let a=x,b=y
-    for(let j=0;j<90;j++){
-     const t=j*2.4,r=12*Math.sqrt(j)
-     a=clampMap(x+r*Math.cos(t),12,W-12);b=clampMap(y+r*Math.sin(t),12,H-12)
-     if(reserve(a,b,23,23))break
+   for(const [platform,points] of boarding){
+    const hit=points.find(p=>selected===p.stop)||points.find(p=>!p.dim)
+    if(!hit)continue
+    const {stop,color}=hit
+    const r=selected===stop?7:4.3
+    const label=esc(stop.name+' · '+points.map(p=>p.stop.parent.name).join(' / '))
+    let shape
+    if(points.length===1){
+     const {x,y}=hit
+     if(!near([x,y],r))continue
+     boxes.push([x-r-2,y-r-2,x+r+2,y+r+2])
+     shape='<circle cx="'+x+'" cy="'+y+'" r="'+r+'"'
+    }else{
+     // A single round-ended bar across the outermost serving lanes.
+     // Resolve a common station, preserving the direction of the street.
+     const theta=Math.atan2(1,4)
+     const angle=platform.h?Math.PI/2-theta:-theta
+     const u=Math.cos(angle),v=Math.sin(angle)
+     const offsets=points.map(p=>p.x*u+p.y*v)
+     const lo=Math.min(...offsets),hi=Math.max(...offsets)
+     const across=points.reduce((s,p)=>s+p.y*u-p.x*v,0)/points.length
+     const x=(lo+hi)*u/2-across*v,y=(lo+hi)*v/2+across*u
+     const dx=Math.abs(u)*(hi-lo)/2+r+2,dy=Math.abs(v)*(hi-lo)/2+r+2
+     if(!near([x,y],Math.max(dx,dy)))continue
+     boxes.push([x-dx,y-dy,x+dx,y+dy])
+     const w=hi-lo+2*r
+     shape='<rect transform="translate('+x+' '+y+') rotate('+angle*180/Math.PI+')" x="'+(-w/2)+'" y="'+(-r)+'" width="'+w+'" height="'+2*r+'" rx="'+r+'"'
     }
-    endpoints.push('<g'+tag(f)+'><path d="M'+x+','+y+'L'+a+','+b+'" stroke="'+color+'"/><circle cx="'+a+'" cy="'+b+'" r="10.5" fill="'+color+'" stroke="#fff" stroke-width="1.5"/><text x="'+a+'" y="'+(b+3.7)+'" text-anchor="middle" font-size="11" fill="white" stroke="#1a332d" stroke-width="1.6">'+f.line+'</text><title>Model limit · '+esc(f.name)+'</title></g>')
+    const stroke=progress?status(stop):points.length>1&&focus&&!active(stop.parent)?'#183e38':color
+    dots.push(shape+tag(stop)+' data-lines="'+points.map(p=>p.stop.parent.line).join(' ')+'" stroke="'+stroke+'" stroke-width="2.6" fill="#fffdf5"><title>'+label+'</title>'+(points.length>1?'</rect>':'</circle>'))
+   }
+   const obstacles=[]
+   const origin=canvas.getBoundingClientRect()
+   for(const el of $$('#game-map .gmTools > *,#gmBar,#gmKey,.gmZoom')){
+    if(el.hidden)continue
+    const b=el.getBoundingClientRect()
+    obstacles.push([b.left-origin.left,b.top-origin.top,b.right-origin.left,b.bottom-origin.top])
+   }
+   for(const {f,color,p:[x,y],a,b,elbow} of gameCallouts(ends,W,H,boxes,obstacles)){
+    leaders.push('<path'+tag(f)+' d="M'+x+','+y+'L'+point(elbow)+'L'+a+','+b+'" stroke="'+color+'" stroke-width="1.3"/>')
+    endpoints.push('<g'+tag(f)+'><circle cx="'+a+'" cy="'+b+'" r="10.5" fill="'+color+'" stroke="#fff" stroke-width="1.5"/><text x="'+a+'" y="'+(b+3.7)+'" text-anchor="middle" font-size="11" fill="white" stroke="#1a332d" stroke-width="1.6">'+f.line+'</text><title>Model limit · '+esc(f.name)+'</title></g>')
    }
   }
   const labeled=new Map()
@@ -199,7 +379,7 @@ function createGameView(){
   canvas.innerHTML='<g stroke-linejoin="round" stroke-linecap="round" fill="none">'+
    group([...water,...fills,group(cases,'stroke="#c0b9a4"'),...roads],'opacity="'+(focus ? .42:1)+'"')+
    group(lines)+group(highlight,'pointer-events="none"')+group(labels,'pointer-events="none"')+
-   group(hits,'stroke="transparent"')+group(dots)+group(endpoints)+'</g>'
+   group(hits,'stroke="transparent"')+group(dots)+group(leaders)+group(endpoints)+'</g>'
   const target=(W<520?58:92)/scale
   const dist=[5,10,20,25,50,100,200,500,1000,2000,2640,5280,10560,26400,52800].filter(n=>n<=target).at(-1)||5
   $('#gmScale').innerHTML=(dist>=2640?dist/5280+' mi':dist+' ft')+'<b style="width:'+Math.round(dist*scale)+'px"></b>'
@@ -214,6 +394,10 @@ function createGameView(){
  function update(){
   for(const [k,v] of Object.entries({focus,explore:!progress,progress}))control(k).setAttribute('aria-pressed',v)
   control('focus').hidden=progress
+  if(!menu.hidden){
+   const box=$('#gmChoices').querySelector('[data-show="route"]')
+   if(box)box.checked=visible.route
+  }
   key.hidden=!progress&&!focus
   key.innerHTML=progress?mapStates.map(([color,name])=>'<span><i style="background:'+color+'"></i>'+name+'</span>').join(''):
    focus?routes.map(r=>button('data-go="'+r.n+'" style="background:'+r.color+'" title="'+esc(r.name)+'" aria-label="'+esc(r.name)+'"',r.line)).join(''):''
@@ -221,34 +405,44 @@ function createGameView(){
   queue()
  }
  function describe(f){
+  const serving=f.parent?[f,...f.platform.members.filter(s=>s!==f)]:[]
+  const subtitle=serving.length>1?'Shared stop · Routes '+serving.map(s=>s.parent.line).join(', '):f.sub
   const image=photos.find(p=>byBuilding.has(f.id)&&byBuilding.get(p.site)===byBuilding.get(f.id))
   panel('<strong>'+esc(f.type==='route'?'Transit route':f.type)+'</strong><h2>'+esc(f.name)+'</h2>'+
-   '<p>'+esc(f.sub)+'</p>'+chip(f)+'<p>'+esc(f.note)+'</p>'+
+   '<p>'+esc(subtitle)+'</p>'+chip(f)+'<p>'+esc(f.note)+'</p>'+
    (f.block?button('data-record="'+esc(f.id)+'"','Building record →'):'')+
    (image?button('data-photo="'+image.id+'"','Photo reference →'):'')+
-   (f.parent?button('data-go="'+f.parent.n+'"','View route '+f.parent.line):'')+
-   (f.checks.length?'<strong>Roadmap checks</strong>'+f.checks.map(c=>button('data-item="'+c.id+'"',esc(f.type==='street'?streetFields.find(s=>s[0]===c.key.split('/')[1])?.[1]||c.name:c.name)+'<small>'+esc([c.evidence,c.build,c.value].filter(Boolean).join(' · '))+'</small>')).join(''):'')+
-   (f.stops?'<strong>Modeled stops</strong>'+f.stops.map(s=>button('data-go="'+s.n+'"',esc(s.name))).join(''):''))
+   serving.map(s=>button('data-go="'+s.parent.n+'"','View route '+s.parent.line+(serving.length>1?' · '+esc(s.parent.name.split(' · ')[1]):''))).join('')+
+   (f.stops?'<strong>Modeled stops</strong>'+f.stops.map(s=>button('data-go="'+s.n+'"',esc(s.name))).join(''):'')+
+   (f.checks.length?'<strong>Roadmap checks</strong>'+f.checks.map(c=>button('data-item="'+c.id+'"',esc(f.type==='street'?streetFields.find(s=>s[0]===c.key.split('/')[1])?.[1]||c.name:c.name)+'<small>'+esc([c.evidence,c.build,c.value].filter(Boolean).join(' · '))+'</small>')).join(''):''))
  }
  function pick(f,fly){
   selected=f;visible[f.parent?'route':f.type]=true;input.value=''
   describe(f)
-  if(fly){
-   if(f.type==='route')fit([f])
-   else{[cx,cy]=f.center;scale=f.regional||f.type==='water' ? .06:f.type==='street'?.72:1.2}
+  if(W<=700)info.style.maxHeight='30%'
+  if(f.type==='route'){
+   if(fly)move(fit([f],true),560)
+   else queue()
+   return
   }
-  // Keep the selected point beside the inspector on wide screens or below it on phones.
-  if(f.type!=='route'){
+  const box=viewport(true)
+  if(f.type==='stop'){
+   // Go to the boarding point even on a direct SVG hit, without pulling
+   // back from a user's closer inspection.
+   move(target(f.center,Math.max(1.35,scale),box),490)
+  }else if(fly){
+   const level=f.regional||f.type==='water' ? .06:f.type==='street' ? .72:1.2
+   move(target(f.center,level,box))
+  }else{
    const [x,y]=screen(f.center)
-   if(W>700&&x<380)cx-=(W*.66-x)/scale
-   if(W<=700){info.style.maxHeight='30%';cy-=(H*.64-y)/scale}
+   if(W<=700||x<380)move(target(f.center,scale,box),300)
+   else queue()
   }
-  queue()
  }
  function find(){
   const q=searchText(input.value)
   if(!q){clear();return}
-  const results=items.filter(f=>f.terms.includes(q)).sort((a,b)=>rank(b)-rank(a))
+  const results=items.filter(f=>f.terms.includes(q)&&(!f.platform||f.platform.members.find(s=>s.terms.includes(q))===f)).sort((a,b)=>rank(b)-rank(a))
   function rank(f){return (f.line===q||searchText(f.id)===q?5:f.block?.toLowerCase()===q?4:searchText(f.name)===q?3:searchText(f.name).startsWith(q)?2:0)}
   panel('<strong>'+results.length+' results</strong>'+results.slice(0,60).map(f=>button('data-go="'+f.n+'"',esc(f.name)+'<small>'+esc(f.sub+(f.type==='street'&&f.alias?' · '+f.alias:''))+'</small>')).join('')+
     (results.length>60?'<p>First 60 shown. Add an address or section ID to narrow the results.</p>':!results.length?'<p>Try Adolphus, Main or Route 16. Coverage is incomplete.</p>':''))
@@ -286,16 +480,17 @@ function createGameView(){
   if(gm==='layers'){
    const open=menu.hidden;clear()
    menu.hidden=!open;control('layers').setAttribute('aria-expanded',open)
-   menu.innerHTML=close+'<strong>Map layers</strong>'+Object.keys(names).map(k=>'<label><input type="checkbox" data-show="'+k+'" '+(visible[k]?'checked':'')+'>'+names[k]+'</label>').join('')+button('data-gm="about"','Coverage and sources →')
+   $('#gmChoices').innerHTML=Object.keys(names).map(k=>'<label><input type="checkbox" data-show="'+k+'" '+(visible[k]?'checked':'')+'>'+names[k]+'</label>').join('')
    return
   }
-  if(gm==='focus'){focus=!focus;if(focus)visible.route=true;update()}
-  if(gm==='progress'||gm==='explore'){progress=gm==='progress';focus=false;update()}
-  if(gm==='home'||gm==='outlook'){clear();if(gm==='home')home();else fit(features)}
+  if(gm==='focus'&&!progress){fade();focus=!focus;if(focus)visible.route=true;update()}
+  if(gm==='progress'||gm==='explore'){fade();progress=gm==='progress';focus=false;update()}
+  if(gm==='home'||gm==='outlook'){clear();move(gm==='home'?home():fit(features),480)}
   if(gm==='close')clear()
-  if(gm==='about')display('<div class="caps">Game map · Prototype 12</div><h2 id="modalTitle">What’s on the map</h2><p>March 2, 1947 is the target date. The Downtown survey supplies footprints and street corridors. Regional streets and water are observations from 1934. Gaps indicate missing evidence.</p><p>Street widths use modeled curb distances or provisional estimates in feet. The outline of Dallas, parks and rail infrastructure await registration. Blank land does not imply an empty block.</p><p>Numbers mark the ends of modeled transit segments. Zoom in for stops. Transit-focus separates services by color.</p><p>Progress measures research and construction together. A finished search may include justified estimates. Only an explicit maintainer review can mark work approved.</p>'+mapStates.map(([c,n])=>'<p class="gmStatus"><i style="background:'+c+'"></i>'+n+'</p>').join(''))
+  if(gm==='about')display('<div class="caps">Game map · Prototype 12.1</div><h2 id="modalTitle">What’s on the map</h2><p>March 2, 1947 is the target date. The Downtown survey supplies footprints and street corridors. Regional streets and water are observations from 1934. Gaps indicate missing evidence.</p><p>Street widths use modeled curb distances or provisional estimates in feet. The outline of Dallas, parks and rail infrastructure await registration. Blank land does not imply an empty block.</p><p>Numbers mark the ends of modeled transit segments. Zoom in for stops. Transit-focus separates services by color.</p><p>Progress measures research and construction together. A finished search may include justified estimates. Only an explicit maintainer review can mark work approved.</p>'+mapStates.map(([c,n])=>'<p class="gmStatus"><i style="background:'+c+'"></i>'+n+'</p>').join(''))
  })
  menu.onchange=e=>{
+  fade()
   const k=e.target.dataset.show
   visible[k]=e.target.checked
   if(k==='route'&&!visible.route)focus=false
@@ -307,6 +502,7 @@ function createGameView(){
  let down=null
  canvas.onpointerdown=e=>{
   if(e.button!==0)return
+  cancelMotion()
   tip.hidden=true
   const p=local(e)
   pointers.set(e.pointerId,p);down=pointers.size===1?{p,f:feature(e)}:null
@@ -320,7 +516,7 @@ function createGameView(){
   const p=local(e)
   if(!pointers.has(e.pointerId)){
    const f=feature(e);tip.hidden=!f||e.pointerType==='touch'
-   if(!tip.hidden){tip.textContent=f.name;tip.style.left=Math.max(5,Math.min(W-214,p[0]+13))+'px';tip.style.top=Math.max(3,p[1]-42)+'px'}
+   if(!tip.hidden){tip.textContent=f.platform?.members.length>1?f.name+' · Routes '+f.platform.members.map(s=>s.parent.line).join(', '):f.name;tip.style.left=Math.max(5,Math.min(W-214,p[0]+13))+'px';tip.style.top=Math.max(3,p[1]-42)+'px'}
    return
   }
   const [x,y,d]=gesture()
@@ -329,7 +525,7 @@ function createGameView(){
   if(down&&Math.hypot(down.p[0]-p[0],down.p[1]-p[1])>4)down=null
   if(down)return
   cx-=(a-x)/scale;cy-=(b-y)/scale
-  if(t&&d)zoom(t/d,a,b);else queue()
+  if(t&&d)zoom(t/d,a,b,0);else queue()
  }
  canvas.onpointerleave=()=>tip.hidden=true
  canvas.onpointerup=e=>{
@@ -338,10 +534,11 @@ function createGameView(){
   down=null
  }
  canvas.onlostpointercapture=canvas.onpointercancel=e=>{pointers.delete(e.pointerId);down=null}
- canvas.addEventListener('wheel',e=>{e.preventDefault();tip.hidden=true;zoom(Math.exp(-clampMap(e.deltaY*(e.deltaMode?16:1),-170,170)*.003),...local(e))},{passive:false})
+ canvas.addEventListener('wheel',e=>{e.preventDefault();tip.hidden=true;zoom(Math.exp(-clampMap(e.deltaY*(e.deltaMode?16:1),-170,170)*.003),...local(e),170)},{passive:false})
  canvas.onkeydown=e=>{
   if(['+','=','-'].includes(e.key))zoom(e.key==='-' ? .75:1.333)
   else if(e.key.startsWith('Arrow')){
+   cancelMotion()
    cx+=((e.key==='ArrowRight')-(e.key==='ArrowLeft'))*96/scale
    cy+=((e.key==='ArrowDown')-(e.key==='ArrowUp'))*96/scale;queue()
   }else return

@@ -6,7 +6,7 @@ main:has(#game-map:not([hidden])),main:has(#photos:not([hidden])){width:100%}
 main:has(#game-map:not([hidden]))>:is(.hero,.geobar,#directory,footer),
 main:has(#photos:not([hidden]))>:is(.hero,.geobar,#directory,footer){display:none}
 main:has(#game-map:not([hidden]))>nav,main:has(#photos:not([hidden]))>nav{padding:0 4.5%;border-top:0}
-#game-map{margin:0;isolation:isolate;position:relative;overflow:hidden;height:calc(100dvh - 123px);min-height:380px;background:#eae5d6;--margin:18px;color:#133c34;font:15px/1.4 "Segoe UI",Arial,sans-serif}
+#game-map{margin:0;isolation:isolate;position:relative;overflow:hidden;flex:1;min-height:340px;background:#eae5d6;--margin:18px;color:#133c34;font:15px/1.4 "Segoe UI",Arial,sans-serif}
 #gmCanvas{width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}
 #gmCanvas:active{cursor:grabbing}
 #gmCanvas [data-feature]{cursor:pointer}
@@ -35,15 +35,16 @@ main:has(#game-map:not([hidden]))>nav,main:has(#photos:not([hidden]))>nav{paddin
 .gmPop input{width:17px;height:17px;accent-color:var(--green)}
 .gmClose{float:right;font-size:24px;width:32px;text-align:center;line-height:1.2}
 .gmZoom{right:var(--margin);bottom:var(--margin);flex-direction:column;overflow:hidden}
-.gmZoom button{width:44px;padding:0;font:24px Arial;border-top:1px solid #ded9ca}
-.gmZoom button:first-child{border:0}
+.gmZoom button{display:grid;place-items:center;width:44px;padding:0;box-shadow:inset 0 1px #ded9ca}
+.gmZoom button svg{margin:0;width:21px;height:21px}
+.gmZoom button:first-child{box-shadow:none}
 #gmBar{bottom:var(--margin);left:var(--margin);gap:12px}
 #gmBar button{gap:8px;padding:8px 12px;font:bold 16px Georgia,serif}
 #gmBar span,#gmKey,.gmStatus{font:600 12px/1.3 "Segoe UI",Arial,sans-serif}
 #gmBar button span,.gmPop strong{color:var(--brick);letter-spacing:.08em;text-transform:uppercase;font-size:11px}
 #gmScale{display:block;text-align:center;padding:3px 7px}
 #gmScale b{display:block;border:solid var(--ink);border-width:0 2px 2px;height:5px}
-#gmKey{bottom:calc(var(--margin) + 46px);left:var(--margin);padding:9px 12px;gap:8px 15px;max-width:calc(100% - 104px);flex-wrap:wrap}
+#gmKey{bottom:calc(var(--margin) + 46px);left:var(--margin);padding:9px 12px;gap:8px 11px;max-width:calc(100% - 104px);flex-wrap:wrap}
 #gmKey span,.gmStatus{display:flex;align-items:center;gap:6px}
 #gmKey i,.gmStatus i{display:inline-block;width:12px;height:12px;box-shadow:inset 0 0 0 1px #182c3033;border-radius:3px}
 #gmKey button{min-width:30px;min-height:28px;border-radius:20px;color:white;font-weight:700;text-align:center;border:1px solid #ffffffba}
@@ -68,7 +69,7 @@ main:has(#game-map:not([hidden]))>nav,main:has(#photos:not([hidden]))>nav{paddin
 }
 @media(max-width:840px){
  main>nav button[data-tab] svg{display:none}
- #game-map{--margin:10px;height:calc(100dvh - 113px)}
+ #game-map{--margin:10px;}
  .gmTools{flex-wrap:wrap;gap:8px}
  .gmFind{width:100%}
  .gmFind input{font-size:16px}
@@ -82,7 +83,6 @@ main:has(#game-map:not([hidden]))>nav,main:has(#photos:not([hidden]))>nav{paddin
 @media(max-width:580px){
  main>nav[aria-label="Roadmap views"]{gap:0;display:grid;grid-template-columns:repeat(3,1fr);padding:0 2%}
  main>nav[aria-label="Roadmap views"] button{width:100%;height:35px;justify-content:center;font-size:13px;margin:0}
- #game-map{height:calc(100dvh - 132px)}
  .gmTools button{padding:0 8px}
  .gmTools button svg,#gmBar button span{display:none}
  .gmTools{gap:5px}
@@ -97,5 +97,19 @@ main:has(#game-map:not([hidden]))>nav,main:has(#photos:not([hidden]))>nav{paddin
 .gmPop input[type=checkbox]{min-width:0;flex:none}
 #game-map:has(#gmInfo:not([hidden])) #gmKey{max-width:calc(100% - 450px);left:370px}
 @media(max-width:780px){#game-map:has(#gmInfo:not([hidden])) #gmKey{display:none}}
-@media(min-width:720px) and (max-width:840px){#game-map{height:calc(100dvh - 123px)}}
 @media(min-width:581px) and (max-width:719px){main>nav[aria-label="Roadmap views"]{gap:6px;padding:0 2%}}
+/* Let the actual header and wrapping navigation determine the viewport. */
+body:has(#game-map:not([hidden])){display:flex;flex-direction:column;height:100dvh}
+main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;margin:0;min-height:0}
+.gmGhost{position:absolute;inset:0;width:100%;height:100%;background:#eae5d6;pointer-events:none}
+.gmGhost text{paint-order:stroke;stroke-linejoin:round;font-weight:600}
+#gmLayers .gmFocus{display:flex;align-items:center;gap:8px;margin-top:4px;min-height:44px}
+.gmFocus:after{content:"";margin-left:auto;width:34px;height:20px;border-radius:12px;background:radial-gradient(circle at 10px 50%,white 6px,transparent 7px),#71796e}
+.gmFocus[aria-pressed=true]:after{background:radial-gradient(circle at 24px 50%,white 6px,transparent 7px),var(--green)}
+@media(prefers-reduced-motion:no-preference){
+ .gmSwitch button,.gmFocus{transition:color .2s, background-color .2s}
+}
+
+#gmLayers label{margin:0}
+#gmLayers input{margin:0}
+#gmLayers{padding:14px 17px}

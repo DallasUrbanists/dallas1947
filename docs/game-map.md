@@ -1,6 +1,14 @@
-# Game map · Prototype 12
+# Game map · Prototype 12.1
 
 March 2, 1947 is the reference date. Open the R&D roadmap and choose **Game map** or **Photo catalog**. The standalone roadmap supports #game-map and #photos. Run `npm test` on Node 24 or later to rebuild both pages and exercise the map, research inventory and gameplay.
+
+## Map controls in 12.1
+
+In Explore, open Layers and enable Transit-focus. It turns on transit when needed and is cleared when transit is hidden or Progress is selected. Changes to layers and colors crossfade. Numbered markers fan out in lane order across a common row or column. Their locations are display offsets only.
+
+One oblong symbol spans all serving lanes at a shared boarding point. The drawing groups matching stop names on the same street axis within 12 ft along that axis. This display tolerance accommodates small differences in vehicle reference points. Distinct positions across an intersection keep separate symbols. No underlying stop records or checks are merged.
+
+Select a modeled stop on the SVG or in a route list. View route returns to the full modeled extent with the inspector still open. Wheel, keyboard and button zoom animate, while direct manipulation follows the fingers. Reduced motion disables the transitions.
 
 ## Scope of this milestone
 

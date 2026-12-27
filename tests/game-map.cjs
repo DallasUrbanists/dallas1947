@@ -18,9 +18,22 @@ module.exports=function testGameMap(step,select){
  assert.match(panel.innerHTML,/Building record/)
  assert.match(panel.innerHTML,/Photo reference/)
  click({gm:'home'})
+ click({gm:'layers'})
+ assert.match(select('#gmChoices').innerHTML,/Transit/)
  click({gm:'focus'})
  assert.equal((select('#gmKey').innerHTML.match(/data-go=/g)||[]).length,18)
  assert.match(canvas.innerHTML,/circle/)
+ // Elm & Akard is modeled on both approaches. One marker per platform,
+ // with only its own serving routes. Zooming cannot merge the platforms.
+ const sharedHit=canvas.innerHTML.match(/<rect [^>]*data-feature="(\d+)" data-lines="1 20 23 24 27"[^>]*><title>Elm &amp; Akard/)
+ assert(sharedHit)
+ assert.match(canvas.innerHTML,/<rect [^>]*data-lines="22 34"[^>]*><title>Elm &amp; Akard/)
+ const marker={button:0,pointerId:6,target:{closest:()=>({dataset:{feature:sharedHit[1]}})},clientX:612,clientY:304}
+ canvas.onpointerdown(marker);canvas.onpointerup(marker);step('0')
+ assert.match(panel.innerHTML,/Shared stop/)
+ assert.equal((panel.innerHTML.match(/View route/g)||[]).length,5)
+ assert.match(canvas.innerHTML,/<rect [^>]*rx="7"[^>]*data-lines="1 20 23 24 27"/)
+ click({gm:'home'})
  click({gm:'progress'})
  assert.equal(select('[data-gm="focus"]').hidden,true)
  assert.equal((select('#gmKey').innerHTML.match(/<i /g)||[]).length,7)
@@ -40,6 +53,55 @@ module.exports=function testGameMap(step,select){
  assert.match(query('Route 16'),/Seventh/)
  click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
  assert.match(panel.innerHTML,/Modeled stops/)
+ assert(panel.innerHTML.indexOf('Modeled stops')<panel.innerHTML.indexOf('Roadmap checks'))
+ const routeImage=canvas.innerHTML
+ const go=()=>click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
+ go()
+ assert.match(panel.innerHTML,/View route 16/)
+ assert.match(canvas.innerHTML,/r="7"/)
+ // Exercise the direct SVG hit as well as the list button.
+ const id=canvas.innerHTML.match(/<circle [^>]*r="7" data-feature="(\d+)"/)[1]
+ const hit={button:0,pointerId:7,target:{closest:()=>({dataset:{feature:id}})},clientX:180,clientY:300}
+ go()
+ assert.equal(canvas.innerHTML===routeImage,true)
+ canvas.onpointerdown(hit);canvas.onpointerup(hit);step('0')
+ assert.match(panel.innerHTML,/View route 16/)
+ assert.match(canvas.innerHTML,/r="7"/)
+ go()
+ const layout=step('gameCallouts')
+ for(const h of [true,false])for(const sign of [-1,1]){
+  const ends=[1,-2,2,-1,0].map(n=>({h,sign,tolerance:4,base:[220,200],f:{n},
+    p:h?[220+n,200+5*n]:[220+5*n,200-n]}))
+  const slots=layout(ends,440,400,[])
+  assert.equal(slots.map(x=>x.f.n).join(','),'-2,-1,0,1,2')
+  assert.equal(new Set(slots.map(x=>h?x.a:x.b)).size,1)
+  assert(slots.every((x,i)=>!i||h&&x.b-slots[i-1].b>=24||!h&&x.a-slots[i-1].a>=24))
+ }
+ // Three nearby eastbound groups terminate together. Their callouts
+ // must share a column with no reversal or overlap between streets.
+ const shared=[]
+ for(const [street,size] of [4,4,5].entries()){
+  const base=[340+street*9,128+street*36]
+  for(let n=0;n<size;n++)shared.unshift({h:true,sign:1,tolerance:3,base,
+   p:[base[0]+n,base[1]+4*n],f:{n:street*10+n}})
+ }
+ const stack=layout(shared,480,520,[],[[327,0,480,65]])
+ assert.equal(new Set(stack.map(e=>e.a)).size,1)
+ assert(stack.every((e,i)=>e.b>65&&(!i||e.b-stack[i-1].b>=24&&e.f.n>stack[i-1].f.n)))
+ // Simulate frame timestamps to verify eased changes and a second zoom tick.
+ step(`this.clock=0;this.matchMedia=()=>({matches:false});this.performance={now:()=>clock};
+  this.oldRAF=requestAnimationFrame;this.requestAnimationFrame=fn=>{this.nextFrame=fn;return 1}`)
+ const tick=()=>step('clock+=64;nextFrame(clock)')
+ const initial=canvas.innerHTML
+ click({gm:'in'});tick()
+ assert.notEqual(initial===canvas.innerHTML,true)
+ const during=canvas.innerHTML
+ click({gm:'in'});tick();tick();tick();tick()
+ assert.notEqual(during===canvas.innerHTML,true)
+ assert(!/NaN|Infinity/.test(canvas.innerHTML))
+ step('this.requestAnimationFrame=oldRAF;this.matchMedia=()=>({matches:true})')
+ click({gm:'home'})
+ assert.notEqual(canvas.innerHTML===during,true)
  click({gm:'layers'})
  select('#gmLayers').onchange({target:{dataset:{show:'route'},checked:false}});step('0')
  assert(!canvas.innerHTML.includes('Model limit'))
