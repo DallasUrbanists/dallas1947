@@ -13,7 +13,7 @@ function mapServices(){
  }
  const path=[rail(0),...runs.slice(1).map((r,k)=>r.horizontal?
   {x:runs[k].x,z:r.z}:{x:r.x,z:runs[k].z}),rail(TRIPS.span)].map(p=>[p.x,p.z])
- lines.push({id:-1,line:'16',name:'Seventh · Illustrative shuttle',path})
+ lines.push({id:-1,line:'16',name:'Seventh',path})
  return lines.sort((a,b)=>Number(a.line)-Number(b.line))
 }
 

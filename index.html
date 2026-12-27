@@ -222,16 +222,18 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
 #tutorialAgain{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 0;font-size:14px}
 #tutorialAgain svg{width:18px;height:18px}
 .notesTitle{font:700 22px Georgia;color:#21483e}
-#sheet[data-view=time] .selectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#sheet[data-view=time] .selectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.2fr);gap:4px;max-height:none;overflow:visible}
 #sheet[data-view=time] .selectors .chip{min-width:0;white-space:normal;padding:7px 2px;text-wrap:balance}
-.typicalOption{display:flex;gap:12px;align-items:center;color:#4b5c4c;font:13px/1.35 "Segoe UI",Arial,sans-serif}
-.typicalOption button{flex:0 0 auto}
+#sheet[data-view=time] .selectors .chip{height:100%;min-height:50px;line-height:1.25}
+#sheet[data-view=time] .selectors span{display:block;font-size:.87em;font-weight:400}
+#sheet[data-view=time] #go{display:block;width:100%;margin:16px 0 0;min-height:46px;text-transform:uppercase}
+#sheet[data-view=time] #go:disabled{background:#ded6c3;color:#645e50;border-color:#c4bca9;box-shadow:none;cursor:default;transform:none}
 .timeLabel,.tripFields label{display:block;font:600 13px/1.4 "Segoe UI",Arial,sans-serif;color:#425449}
 .timeEntry,.timePresets,.placeSearch,.tripFields{display:flex;gap:8px;align-items:center}
 .timeEntry{margin-top:6px}
 .timeEntry input,.placeSearch input,.tripFields select{font:16px "Segoe UI",Arial,sans-serif;background:#fff9e9;border:1px solid #a99372;color:#183e35;border-radius:5px;min-height:46px;padding:9px 12px;width:100%;min-width:0}
 .timeEntry input{flex:1;font-variant-numeric:tabular-nums;font-size:18px}
-.timeEntry .primary,.mapActions .primary{width:auto;min-height:46px;margin:0;letter-spacing:.04em;white-space:nowrap;padding:12px 15px;font-size:13px}
+.mapActions .primary{width:auto;min-height:46px;margin:0;letter-spacing:.04em;white-space:nowrap;padding:12px 15px;font-size:13px}
 .timePresets{margin:10px 0 16px;flex-wrap:wrap;gap:5px}
 .timePresets .chip{flex:1 0 auto}
 #dialog .timeNote{font-size:13px;color:#5e5542;margin:12px 0 0}
@@ -306,7 +308,7 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
  #cityMap{height:clamp(232px,38dvh,340px)}
  #sheet #dialog .dialogBar{gap:6px}
  #sheet #dialog #panelTitle{font-size:19px}
- #sheet .timeEntry .primary{padding:10px;font-size:12px}
+ #sheet[data-view=time] .selectors .chip{font-size:clamp(11px,3.5vw,14px);padding:5px 1px}
  #intro footer{gap:7px}
  #intro footer .brand,#intro footer #about{font-size:clamp(11px,3.22vw,13px)}
 }
@@ -5249,7 +5251,6 @@ function networkPage(){
  dispatchView()
 }
 
-let markedDay=3
 function dallasTime(now=new Date()){
  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).formatToParts(now)
  return Number(parts.find(p=>p.type==='hour').value)*3600+Number(parts.find(p=>p.type==='minute').value)*60
@@ -5273,35 +5274,56 @@ function rememberGameTime(){
  try{localStorage.setItem(gameTimeKey,String(minute))}catch{}
 }
 function timePage(){
+ // Keep the title scene and saved minute untouched until the player applies the draft.
+ const initialDay=activeDay,initialTime=mode==='intro'?startingGameTime():sec
+ const minute=Math.floor(initialTime/60)
+ let day=initialDay
  const shortcuts=[['Current time',null],['8 AM',8],['Noon',12],['5 PM',17],['7 PM',19]]
- const time=String(Math.floor(sec/3600)).padStart(2,'0')+':'+String(Math.floor(sec/60)%60).padStart(2,'0')
- $('contents').innerHTML=calendarTabs()+
-   '<label for="picker" class="timeLabel">Dallas time</label><div class="timeEntry"><input type="time" id="picker" required value="'+time+'"><button class="primary" id="go">Load time</button></div>'+
-   '<div class="timePresets">'+shortcuts.map(([label,h],i)=>'<button class="chip" id="preset'+i+'"'+(i===0?' title="Current time in Dallas"':'')+'>'+label+'</button>').join('')+'</div>'+
-   '<p class="timeNote">Loading a time resets traffic and pedestrians.'+(aboard()?' You’ll return to the last stop.':mode==='coach'?' You’ll return to Union Terminal.':mode==='local'?' You’ll step off at a stop.':'')+'</p>'
- bindCalendar()
- function loadTime(t){activeDay=markedDay;jump(t)}
- $('go').onclick=()=>{const val=$('picker').valueAsNumber;if(Number.isFinite(val))loadTime(val/1000);else $('picker').reportValidity()}
- shortcuts.forEach(([,h],i)=>$('preset'+i).onclick=()=>loadTime(h===null?dallasTime():Number(h)*3600))
-}
-function calendarTabs(){
- markedDay=activeDay
- const option=(label,i)=>'<button id="day'+i+'" aria-pressed="'+(i===markedDay)+'" class="chip '+(i===markedDay?'picked':'')+'">'+label+'</button>'
- return '<div class="selectors">'+dayLabel.slice(0,3).map(option).join('')+'</div>'+
-   '<div class="typicalOption">'+option(dayLabel[3],3)+'<span>A repeating day with its own transit schedule and street activity.</span></div><div id="today" class="notice"></div>'
-}
-function bindCalendar(){
- function describe(){
-   let value=$('picker').valueAsNumber,t=Number.isFinite(value)?value/1000:sec
-   const activity=weekendDemand(t,markedDay,player.x,player.z).reason
-   $('today').textContent=markedDay===3?'Illustrative day · '+activity:activity+' · '+weekendNotice(t,markedDay)
- }
- dayLabel.forEach((v,k)=>$('day'+k).onclick=()=>{
-   markedDay=k
-   dayLabel.forEach((v,j)=>{$('day'+j).className='chip '+(j===k?'picked':'');$('day'+j).setAttribute('aria-pressed',String(j===k))})
-   describe()
+ const time=String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0')
+ const options=dayLabel.map((label,i)=>{
+  const [name,date]=label.split(' · ')
+  return '<button id="day'+i+'" class="chip" aria-label="'+label+'">'+name+(date?'<span>'+date+'</span>':'')+'</button>'
  })
- $('picker').oninput=describe;describe()
+ $('contents').innerHTML='<div class="selectors" role="group" aria-label="Day">'+options.join('')+'</div>'+
+   '<div id="today" class="notice" aria-live="polite"></div>'+
+   '<label for="picker" class="timeLabel">Dallas time</label><div class="timeEntry"><input type="time" id="picker" required value="'+time+'"></div>'+
+   '<div class="timePresets">'+shortcuts.map(([label,h],i)=>'<button class="chip" id="preset'+i+'"'+(i===0?' title="Current time in Dallas"':'')+'>'+label+'</button>').join('')+'</div>'+
+   '<p class="timeNote">'+(mode==='intro'?'Start exploring at the selected day and time.':'Loading resets traffic and pedestrians.'+(aboard()?' You’ll return to the last stop.':mode==='coach'?' You’ll return to Union Terminal.':mode==='local'?' You’ll step off at a stop.':''))+'</p>'+
+   '<button class="primary" id="go" disabled>Load time</button>'
+ const picker=$('picker'),go=$('go')
+ picker.valueAsNumber=minute*60000
+ function update(){
+  const value=picker.valueAsNumber/1000
+  const valid=Number.isFinite(value)&&value>=0&&value<86400&&picker.validity?.valid!==false
+  const dayChanged=day!==initialDay,timeChanged=valid&&Math.floor(value/60)!==minute
+  go.disabled=!valid||!(dayChanged||timeChanged)
+  go.textContent=dayChanged?(timeChanged?'Load day and time':'Load day'):'Load time'
+  dayLabel.forEach((_,i)=>{
+   const button=$('day'+i)
+   button.className='chip'+(day===i?' picked':'')
+   button.setAttribute('aria-pressed',String(day===i))
+  })
+  const t=valid?value:initialTime
+  const activity=weekendDemand(t,day,player.x,player.z).reason
+  $('today').textContent=day===3?'A repeating day with its own transit schedule and street activity. '+activity:activity+' · '+weekendNotice(t,day)
+  return timeChanged?value:initialTime
+ }
+ dayLabel.forEach((_,i)=>$('day'+i).onclick=()=>{day=i;update()})
+ shortcuts.forEach(([,h],i)=>$('preset'+i).onclick=()=>{
+  picker.valueAsNumber=(h===null?dallasTime():Number(h)*3600)*1000
+  update()
+ })
+ picker.oninput=picker.onchange=update
+ go.onclick=()=>{
+  const t=update()
+  if(go.disabled)return
+  uiLaunch(()=>{
+   activeDay=day
+   if(mode==='intro')start(t)
+   else jump(t)
+  })
+ }
+ update()
 }
 const terminalViews={'Union Terminal':[-145.7,-224,-2.04,-.035],'Greyhound':[227.3,-19,2.99,.036],'Interurban':[820.5,-151,.9,.03]}
 function goTerminal(key,call=null){
@@ -8453,6 +8475,31 @@ const stopNotes=[
  'Look for water tanks and freight sheds between Wood and Young.',
  'Walk west via Young to Union Terminal or stay aboard to return to St. Paul.'
 ]
+// The 1946 photograph (D22) documents the southbound turn. Follow only
+// that direction for the tour. The car's return is a gameplay convenience.
+let seventhTour=false,seventhStop=-1
+function rideSeventh(){
+ start(originTime+1)
+ leave(0)
+ board()
+ crossing=null
+ seventhTour=aboard()
+ seventhStop=0
+ notify('Line 16 · Seventh  /  Main at St. Paul')
+}
+function updateSeventhTour(){
+ if(!aboard()){seventhTour=false;return}
+ if(!train.open||train.i===seventhStop)return
+ seventhStop=train.i
+ if(train.i===LAST||train.dir<0){
+  seventhTour=false
+  notify('End of the downtown ride · Step off or stay aboard for the return')
+ }else if(train.i===CORNER){
+  notify('Commerce & Record · Car 620 was photographed making this turn in 1946.')
+ }else if(train.i===1||train.i===3||train.i===9){
+  notify(stopNotes[train.i])
+ }
+}
 function shuttleCard(i){
  const out=$('tripCard'),q=platforms[i]
  let actions='<button class="chip" id="land">Explore on foot</button>'
@@ -8461,7 +8508,7 @@ function shuttleCard(i){
   actions+='<button class="chip tripRide" id="take'+dir+'">Ride to '+destination(dir)+'<small>'+(wait?'Load '+clock(mod(sec+wait,86400),false):'Board now')+'</small></button>'
  }
  out.innerHTML='<div class="placeSummary"><div><h3>'+stops[i]+'</h3><p>'+countdown(i)+' · '+Math.round(dist(metres(camera()),metres(q)))+' m away</p></div><div class="mapActions">'+actions+'</div></div>'+
-   '<details><summary>Stop and route notes</summary><p>'+stopNotes[i]+'</p><p>The 14-stop Seventh line shuttle and timing are illustrative. A ride loads its boarding time. The photographed Commerce and Record turn informs this route, but March 1947 service remains uncertain.</p></details>'
+   '<details><summary>Stop and route notes</summary><p>'+stopNotes[i]+'</p><p>Line 16 Seventh was a Dallas streetcar route. A 1946 photograph shows car 620 turning from Commerce onto Record. The approach, stops, timing and return trip are reconstructed for play. D22 · D35 · D53 · D78.</p></details>'
  $('land').onclick=()=>{leave(i);resume();notify(stops[i])}
  for(const dir of [1,-1])if(i+dir>=0&&i+dir<=LAST)$('take'+dir).onclick=()=>{
    meet(i,dir);board();crossing=null
@@ -8483,7 +8530,7 @@ function mapServices(){
  }
  const path=[rail(0),...runs.slice(1).map((r,k)=>r.horizontal?
   {x:runs[k].x,z:r.z}:{x:r.x,z:runs[k].z}),rail(TRIPS.span)].map(p=>[p.x,p.z])
- lines.push({id:-1,line:'16',name:'Seventh · Illustrative shuttle',path})
+ lines.push({id:-1,line:'16',name:'Seventh',path})
  return lines.sort((a,b)=>Number(a.line)-Number(b.line))
 }
 
@@ -9506,14 +9553,14 @@ function uiPage(which){
    uiItem('menuProject','About the project','Evidence and reconstruction notes','info')+
    uiItem('menuHome','Return to title screen',playing?'End this exploration':'Choose how to start','home')+'</div>'
    const openGamePage=page=>playing?show(page):uiLaunch(()=>{start();show(page)})
-   uiBind('menuMap',()=>openGamePage('places'));uiBind('menuTime',()=>openGamePage('time'))
+   uiBind('menuMap',()=>openGamePage('places'));uiBind('menuTime',()=>show('time'))
    uiBind('menuSettings',()=>show('settings'));uiBind('menuProject',()=>show('about'));uiBind('menuHome',()=>playing?show('confirm-home'):resume())
  }else if(which==='experience'){
    out.innerHTML=uiSub('Start anywhere in the reconstructed city.')+'<h3 class="groupHead">Explore places</h3><div class="experienceGrid">'+
    uiItem('placeRecord','Commerce & Record','A street corner and streetcar turn')+uiItem('stpaul','St. Paul','Titche-Goettinger and Main Street')+uiItem('ervay','Ervay','Neiman Marcus and the Mercantile')+uiItem('akard','Akard','The Adolphus and Magnolia')+uiItem('visit','Skillern’s','Step inside the corner drugstore')+uiItem('shopWindows','Neiman Marcus','Browse imagined spring window displays')+'</div><h3 class="groupHead">Ride and discover transit</h3><div class="experienceGrid">'+
-   uiItem('quick','Ride all 14 stops','The illustrative Car 620 shuttle','tram')+uiItem('tour','City lines','Local streetcars, trolley coaches and buses','tram')+uiItem('terminalStart','Union Terminal','Explore the passenger rail demonstration','tram')+uiItem('terminalBoard','Terminal boards','Regional rail, buses and interurban services','clock')+'</div><h3 class="groupHead">Choose the time</h3>'+uiItem('dates','Day & time','February 28, March 1, March 2 or Typical day','clock')
-   const go=(id,fn)=>uiBind(id,()=>uiLaunch(()=>{start(id==='quick');fn?.()}))
-   go('placeRecord',null);go('stpaul',()=>visitSite(0));go('ervay',ervayStart);go('akard',akardStart);go('visit',shopStart);go('shopWindows',()=>visitNeiman(true));go('quick',null);go('tour',()=>show('lines'));go('terminalStart',meetTrain);go('terminalBoard',()=>show('departures'));go('dates',()=>show('time'))
+   uiItem('quick','Ride Line 16 · Seventh','Main &amp; St. Paul to Record &amp; Young via Commerce','tram')+uiItem('tour','City lines','Local streetcars, trolley coaches and buses','tram')+uiItem('terminalStart','Union Terminal','Explore the passenger rail demonstration','tram')+uiItem('terminalBoard','Terminal boards','Regional rail, buses and interurban services','clock')+'</div><h3 class="groupHead">Choose the time</h3>'+uiItem('dates','Day & time','February 28, March 1, March 2 or Typical day','clock')
+   const go=(id,fn)=>uiBind(id,()=>uiLaunch(()=>{start();fn?.()}))
+   go('placeRecord',null);go('stpaul',()=>visitSite(0));go('ervay',ervayStart);go('akard',akardStart);go('visit',shopStart);go('shopWindows',()=>visitNeiman(true));uiBind('quick',()=>uiLaunch(rideSeventh));go('tour',()=>show('lines'));go('terminalStart',meetTrain);go('terminalBoard',()=>show('departures'));uiBind('dates',()=>show('time'))
  }else if(which==='settings'){
    out.innerHTML='<h3 class="groupHead">Input method</h3><p class="uiSub">Choose how you move and look. You can change this at any time.</p><div class="profileOptions">'+
    [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p><h3 class="groupHead">Game controls</h3><div class="navList">'+
@@ -9568,6 +9615,7 @@ function uiAfterPanel(which){
  $('sheet').setAttribute('data-view',which)
  const name=screenNames[which]||'Visitor information'
  $('panelTitle').textContent=name
+ $('close').textContent=mode==='intro'?'Title screen':'Resume game'
  $('dialog').setAttribute('aria-label',name)
  $('back').hidden=which==='game-menu';$('uiTabs').hidden=!uiMapPages.includes(which)
  for(const [id,p] of uiMapTabs)$(id).setAttribute('aria-pressed',String(which===p))
@@ -9684,17 +9732,18 @@ function board(){
  notify('On board  ·  Walk the aisle or take a seat')
 }
 function leave(i){
+ seventhTour=false
  viewing=false
  let s=platforms[i]
  player={x:s.x,z:s.z,yaw:i===0?1.03:i===1?PI+.947:i===2?PI-.87:i===3?PI+.68:s.vertical?1.18:PI-.48,pitch:i===0?.377:i<=2?.17:.012};mode='foot';bench=null
 }
-function start(direct=false){
+function start(time=startingGameTime()){
+ seventhTour=false
  uiClearPanel();uiFocus=null;
  viewing=false;crossing=null;bench=null;served=false;walking=false;$('notify').hidden=true;noticeEnd=0
- sec=startingGameTime();refresh();keys.clear()
+ sec=time;refresh();keys.clear()
  player={x:34.7,z:9.01,yaw:2.202,pitch:0}
  mode='foot';last=performance.now();$('intro').hidden=true;$('hud').hidden=false
- if(direct){sec=originTime+1;refresh();leave(0);board();crossing=null}
  rememberGameTime();cvs.focus()
  uiPaintLesson();beginSession()
 }
@@ -9848,7 +9897,7 @@ function updateHud(cam){
  $('clock').textContent=dayLabel[activeDay]+' · '+clock(sec,false)
  $('hint').textContent=txt;$('prompt').hidden=!txt||!!crossing
  const d=Math.round(dist(metres(player),metres(platforms[i])))
- $('where').textContent=aboard()?'Car 620  ·  To '+destination(train.dir):mode==='bench'?'Seated on bench':locationName(player)
+ $('where').textContent=aboard()?'Seventh  ·  To '+destination(train.dir):mode==='bench'?'Seated on bench':locationName(player)
  $('route').textContent=aboard()?(train.waiting?stops[i]+'  ·  Departs in '+waitText(train.left):'Next  ·  '+stops[train.next]+' in '+waitText(train.eta)):d+' m to stop  ·  '+countdown(i)
  const inside=inStore(player)&&mode==='foot'&&!viewing
  const station=mode==='coach'||player.x< -91
@@ -9935,10 +9984,10 @@ function show(which){
  }else if(which==='places'){
   uiLearn('map');fieldGuide()
  }else if(which==='help'){
-   out.innerHTML=uiSub(uiProfile==='touch'?'Use the on-screen direction buttons to walk. Drag the scene to look around. Tap the interaction prompt to board, talk or explore.':'Walk with W A S D. Move the mouse or arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. The 14-stop ride and some operations are illustrative.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
+   out.innerHTML=uiSub(uiProfile==='touch'?'Use the on-screen direction buttons to walk. Drag the scene to look around. Tap the interaction prompt to board, talk or explore.':'Walk with W A S D. Move the mouse or arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. Line 16 Seventh follows a reconstructed downtown segment. Stops and timing are modeled.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
    $('info').onclick=()=>show('about')
  }else{
- out.innerHTML='<p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>The turn.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> Fourteen illustrative stops connect Main at St. Paul to Record at Young on a reversible shuttle. The timetable and the assignment of car 620 are provisional.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 04 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
+ out.innerHTML='<p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>Line 16 · Seventh.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on the Ervay–Seventh line on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> The game models 14 stops from Main at St. Paul to Record at Young. The return trip, timings and assignment of car 620 are illustrative.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 05 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
  }
  uiAfterPanel(which)
  if(search){$('findPlace').focus();$('browsePlaces').onclick()}
@@ -10048,6 +10097,7 @@ function tick(now){
     changeClock(delta)
     rememberGameTime()
     refresh()
+    if(seventhTour)updateSeventhTour()
     let dt=Math.min(delta,.16)
     while(dt>0&&!crossing){move(Math.min(.025,dt));dt-=.025}
   }

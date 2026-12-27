@@ -56,6 +56,31 @@ const stopNotes=[
  'Look for water tanks and freight sheds between Wood and Young.',
  'Walk west via Young to Union Terminal or stay aboard to return to St. Paul.'
 ]
+// The 1946 photograph (D22) documents the southbound turn. Follow only
+// that direction for the tour. The car's return is a gameplay convenience.
+let seventhTour=false,seventhStop=-1
+function rideSeventh(){
+ start(originTime+1)
+ leave(0)
+ board()
+ crossing=null
+ seventhTour=aboard()
+ seventhStop=0
+ notify('Line 16 · Seventh  /  Main at St. Paul')
+}
+function updateSeventhTour(){
+ if(!aboard()){seventhTour=false;return}
+ if(!train.open||train.i===seventhStop)return
+ seventhStop=train.i
+ if(train.i===LAST||train.dir<0){
+  seventhTour=false
+  notify('End of the downtown ride · Step off or stay aboard for the return')
+ }else if(train.i===CORNER){
+  notify('Commerce & Record · Car 620 was photographed making this turn in 1946.')
+ }else if(train.i===1||train.i===3||train.i===9){
+  notify(stopNotes[train.i])
+ }
+}
 function shuttleCard(i){
  const out=$('tripCard'),q=platforms[i]
  let actions='<button class="chip" id="land">Explore on foot</button>'
@@ -64,7 +89,7 @@ function shuttleCard(i){
   actions+='<button class="chip tripRide" id="take'+dir+'">Ride to '+destination(dir)+'<small>'+(wait?'Load '+clock(mod(sec+wait,86400),false):'Board now')+'</small></button>'
  }
  out.innerHTML='<div class="placeSummary"><div><h3>'+stops[i]+'</h3><p>'+countdown(i)+' · '+Math.round(dist(metres(camera()),metres(q)))+' m away</p></div><div class="mapActions">'+actions+'</div></div>'+
-   '<details><summary>Stop and route notes</summary><p>'+stopNotes[i]+'</p><p>The 14-stop Seventh line shuttle and timing are illustrative. A ride loads its boarding time. The photographed Commerce and Record turn informs this route, but March 1947 service remains uncertain.</p></details>'
+   '<details><summary>Stop and route notes</summary><p>'+stopNotes[i]+'</p><p>Line 16 Seventh was a Dallas streetcar route. A 1946 photograph shows car 620 turning from Commerce onto Record. The approach, stops, timing and return trip are reconstructed for play. D22 · D35 · D53 · D78.</p></details>'
  $('land').onclick=()=>{leave(i);resume();notify(stops[i])}
  for(const dir of [1,-1])if(i+dir>=0&&i+dir<=LAST)$('take'+dir).onclick=()=>{
    meet(i,dir);board();crossing=null

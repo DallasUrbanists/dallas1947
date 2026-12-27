@@ -1,4 +1,3 @@
-let markedDay=3
 function dallasTime(now=new Date()){
  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).formatToParts(now)
  return Number(parts.find(p=>p.type==='hour').value)*3600+Number(parts.find(p=>p.type==='minute').value)*60
@@ -22,35 +21,56 @@ function rememberGameTime(){
  try{localStorage.setItem(gameTimeKey,String(minute))}catch{}
 }
 function timePage(){
+ // Keep the title scene and saved minute untouched until the player applies the draft.
+ const initialDay=activeDay,initialTime=mode==='intro'?startingGameTime():sec
+ const minute=Math.floor(initialTime/60)
+ let day=initialDay
  const shortcuts=[['Current time',null],['8 AM',8],['Noon',12],['5 PM',17],['7 PM',19]]
- const time=String(Math.floor(sec/3600)).padStart(2,'0')+':'+String(Math.floor(sec/60)%60).padStart(2,'0')
- $('contents').innerHTML=calendarTabs()+
-   '<label for="picker" class="timeLabel">Dallas time</label><div class="timeEntry"><input type="time" id="picker" required value="'+time+'"><button class="primary" id="go">Load time</button></div>'+
-   '<div class="timePresets">'+shortcuts.map(([label,h],i)=>'<button class="chip" id="preset'+i+'"'+(i===0?' title="Current time in Dallas"':'')+'>'+label+'</button>').join('')+'</div>'+
-   '<p class="timeNote">Loading a time resets traffic and pedestrians.'+(aboard()?' You’ll return to the last stop.':mode==='coach'?' You’ll return to Union Terminal.':mode==='local'?' You’ll step off at a stop.':'')+'</p>'
- bindCalendar()
- function loadTime(t){activeDay=markedDay;jump(t)}
- $('go').onclick=()=>{const val=$('picker').valueAsNumber;if(Number.isFinite(val))loadTime(val/1000);else $('picker').reportValidity()}
- shortcuts.forEach(([,h],i)=>$('preset'+i).onclick=()=>loadTime(h===null?dallasTime():Number(h)*3600))
-}
-function calendarTabs(){
- markedDay=activeDay
- const option=(label,i)=>'<button id="day'+i+'" aria-pressed="'+(i===markedDay)+'" class="chip '+(i===markedDay?'picked':'')+'">'+label+'</button>'
- return '<div class="selectors">'+dayLabel.slice(0,3).map(option).join('')+'</div>'+
-   '<div class="typicalOption">'+option(dayLabel[3],3)+'<span>A repeating day with its own transit schedule and street activity.</span></div><div id="today" class="notice"></div>'
-}
-function bindCalendar(){
- function describe(){
-   let value=$('picker').valueAsNumber,t=Number.isFinite(value)?value/1000:sec
-   const activity=weekendDemand(t,markedDay,player.x,player.z).reason
-   $('today').textContent=markedDay===3?'Illustrative day · '+activity:activity+' · '+weekendNotice(t,markedDay)
- }
- dayLabel.forEach((v,k)=>$('day'+k).onclick=()=>{
-   markedDay=k
-   dayLabel.forEach((v,j)=>{$('day'+j).className='chip '+(j===k?'picked':'');$('day'+j).setAttribute('aria-pressed',String(j===k))})
-   describe()
+ const time=String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0')
+ const options=dayLabel.map((label,i)=>{
+  const [name,date]=label.split(' · ')
+  return '<button id="day'+i+'" class="chip" aria-label="'+label+'">'+name+(date?'<span>'+date+'</span>':'')+'</button>'
  })
- $('picker').oninput=describe;describe()
+ $('contents').innerHTML='<div class="selectors" role="group" aria-label="Day">'+options.join('')+'</div>'+
+   '<div id="today" class="notice" aria-live="polite"></div>'+
+   '<label for="picker" class="timeLabel">Dallas time</label><div class="timeEntry"><input type="time" id="picker" required value="'+time+'"></div>'+
+   '<div class="timePresets">'+shortcuts.map(([label,h],i)=>'<button class="chip" id="preset'+i+'"'+(i===0?' title="Current time in Dallas"':'')+'>'+label+'</button>').join('')+'</div>'+
+   '<p class="timeNote">'+(mode==='intro'?'Start exploring at the selected day and time.':'Loading resets traffic and pedestrians.'+(aboard()?' You’ll return to the last stop.':mode==='coach'?' You’ll return to Union Terminal.':mode==='local'?' You’ll step off at a stop.':''))+'</p>'+
+   '<button class="primary" id="go" disabled>Load time</button>'
+ const picker=$('picker'),go=$('go')
+ picker.valueAsNumber=minute*60000
+ function update(){
+  const value=picker.valueAsNumber/1000
+  const valid=Number.isFinite(value)&&value>=0&&value<86400&&picker.validity?.valid!==false
+  const dayChanged=day!==initialDay,timeChanged=valid&&Math.floor(value/60)!==minute
+  go.disabled=!valid||!(dayChanged||timeChanged)
+  go.textContent=dayChanged?(timeChanged?'Load day and time':'Load day'):'Load time'
+  dayLabel.forEach((_,i)=>{
+   const button=$('day'+i)
+   button.className='chip'+(day===i?' picked':'')
+   button.setAttribute('aria-pressed',String(day===i))
+  })
+  const t=valid?value:initialTime
+  const activity=weekendDemand(t,day,player.x,player.z).reason
+  $('today').textContent=day===3?'A repeating day with its own transit schedule and street activity. '+activity:activity+' · '+weekendNotice(t,day)
+  return timeChanged?value:initialTime
+ }
+ dayLabel.forEach((_,i)=>$('day'+i).onclick=()=>{day=i;update()})
+ shortcuts.forEach(([,h],i)=>$('preset'+i).onclick=()=>{
+  picker.valueAsNumber=(h===null?dallasTime():Number(h)*3600)*1000
+  update()
+ })
+ picker.oninput=picker.onchange=update
+ go.onclick=()=>{
+  const t=update()
+  if(go.disabled)return
+  uiLaunch(()=>{
+   activeDay=day
+   if(mode==='intro')start(t)
+   else jump(t)
+  })
+ }
+ update()
 }
 const terminalViews={'Union Terminal':[-145.7,-224,-2.04,-.035],'Greyhound':[227.3,-19,2.99,.036],'Interurban':[820.5,-151,.9,.03]}
 function goTerminal(key,call=null){
