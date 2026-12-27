@@ -4,7 +4,7 @@ An interactive historical reconstruction of downtown Dallas in 1947, produced by
 
 Play at [Dallas1947.com](https://dallas1947.com/). This repository contains the browser game and the source files required to rebuild the standalone static page. Research notes, archival comparison images, raw source scans, private validation artifacts, and internal source archives are maintained separately.
 
-## Roadmap prototype 02
+## Reconstructing Dallas · Roadmap 05
 
 Run `node build.mjs` to generate the standalone game and `roadmap/index.html` together. The roadmap also opens directly from the title screen, with R during play, or by loading `index.html#roadmap`. Escape closes a detail panel first, then returns to the game. Both documents work offline. Run `node roadmap/build.mjs` for a quick roadmap-only preview while editing. Rebuild both documents before committing.
 
@@ -15,7 +15,17 @@ The north-up atlas uses local metres and ships as self-contained WGS84 vectors. 
 - The **City limits** comparison is optional and requires a connection to the [City of Dallas GIS](https://services2.arcgis.com/rwnOSbfKSwyTBcwN/ArcGIS/rest/services/Annexations/FeatureServer). It uses dated annexations and deannexations on a 15 m grid, omits ambiguous dates and rejects partial or implausible results. Even a successful estimate needs validation against the municipal plate. All core layers are offline. Private registration details stay with the matching research ledger.
 - When refreshing the survey, reconcile primary IDs, per-block guide totals, evidence, source sheets and names, regenerate both documents, then run `npm test`. No raw scans are distributed.
 
-Neighborhood scores use a sample of checks in `roadmap/data.js`. Each parent averages its immediate children. Physical Structures and Systems carry equal weight. Research credit requires probable or confirmed evidence. A full build can be provisional. Completion requires both credits and a reviewed match. The displayed building inventory and pavement widths come from the game's public data. The Route 10 service example uses the Transportation 01 assumptions. A published milestone can still have open research questions.
+Select a surveyed section to see its presence, plan and height checks. In **Progress**, expand Buildings or Streets & sidewalks to compare attributes across the whole inventory. Search by name, street, source ID or survey ID. Select **Timeline** to narrow the work by phase and neighborhood. Each check links back to its milestone. The six areas outside Downtown have planning entries until their surveys begin.
+
+Scores measure tracked scope. A check earns research credit with confirmed or probable evidence. A provisional but implemented feature earns build credit. Only a reviewed match earns completion credit. For example, a listed departure and actual operation are distinct claims. The presence rating on a map footprint leaves its geometry and height open. The groups average their direct children with equal weights, so Physical Structures and Systems each count for half. Building and street inventories pool their checks within each category, keeping small blocks from outweighing large ones. A milestone counts each assigned check once. Filters never change the neighborhood score.
+
+### Updating progress
+
+- `npm run roadmap:sync` rebuilds the standalone game and roadmap, then checks both. The same synchronization runs in a normal game build. No server, network connection or private file is required.
+- `npm run roadmap:check` verifies the committed pages without rebuilding them. It also exercises missing citations, invalid survey joins and changes to a height, a street, a show time and a presence assessment. Run `npm test` for the full build and runtime tests.
+- `roadmap/build.mjs` fingerprints the inputs and gathers the public survey, actual model sections, streets, transport data, calendar and implementation checks. The browser and validator use one scoring function. The build record lists counts and the input fingerprint. A new build picks up implementation changes. Historical judgments still need review.
+- For a new survey, reconcile `roadmap/survey.json`, the game model and guide by primary ID and block. During the private integration only, `npm run roadmap:sync -- --manifest path/to/manifest.json` validates all primary IDs before importing just their unqualified D08 height readings in feet. A numerical agreement with a revised sheet cannot establish the March 1947 height. Keep the manifest outside the repository.
+- Review new research before updating the registered confidence fields, the comparisons in `roadmap/streets.mjs`, `roadmap/transport.mjs` or `roadmap/city-life.mjs`, and the public titles, dates and links in `roadmap/sources.json`. Preserve stable check keys. Update milestone and release labels in `roadmap/data.js` and `roadmap/app.js` with each release. Publish only reviewed public derivatives and both rebuilt HTML files.
 
 ## Build
 

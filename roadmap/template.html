@@ -12,7 +12,7 @@
   <div class="wordmark"><svg width="37" height="37" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
    <path d="M7 8Q21 3 35 8V28Q35 33 31 33H11Q7 33 7 28Z M7 20H35M7 10H35M16 10V20M26 10V20M14 33L8 40M28 33L34 40M10 37H32M16 6L13 2H29L26 6"/>
    <circle cx="21" cy="26.5" r="3.2"/><path d="M10 26H14M28 26H32"/></svg>Dallas <i>1947</i></div>
-  <span class="stamp">Prototype 02</span>
+  <span class="stamp">Development · 05</span>
   <a class="return" id="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Back to game</a>
  </div>
 </header>
@@ -53,26 +53,29 @@
    </aside>
   </div>
   <div class="mapkey"><span id="mapGuide"></span><button data-action="limits" title="Query municipal GIS online">City limits ↗</button><button data-action="sources">Sources &amp; legend</button></div>
-  <div class="register"><div class="sectiontitle"><h2>Neighborhood index</h2><span>Seven initial areas · The goal is all of Dallas within its 1947 city limits.</span></div>
+  <div class="register"><div class="sectiontitle"><h2>Neighborhood index</h2><span>Seven project areas · The long-term goal is the full city within its 1947 limits.</span></div>
   <div id="districtRows"></div></div>
  </section>
  <section id="progress" aria-label="Progress by deliverable" hidden>
+  <div class="sectiontitle"><h2>Progress by deliverable</h2><select id="districtSelect" aria-label="Neighborhood"></select></div>
   <div class="toolbar">
-   <select id="districtSelect" aria-label="Neighborhood"></select>
-   <input type="search" id="search" placeholder="Find a street, route or building…" aria-label="Search deliverables">
+   <input type="search" id="search" placeholder="Find a building, street, route or source…" aria-label="Search deliverables">
    <select id="filter" aria-label="Filter deliverables">
-    <option value="all">All deliverables</option><option value="research">Needs research</option><option value="ready">Ready to build</option><option value="assumed">Built using assumptions</option><option value="complete">Historically supported build</option><option value="revise">Needs revision</option>
+    <option value="all">All statuses</option><option value="research">Needs research</option><option value="ready">Ready to build</option><option value="unbuilt">Unbuilt or partial</option><option value="assumed">Built using assumptions</option><option value="review">Awaiting comparison</option><option value="complete">Historically supported build</option><option value="disputed">Disputed evidence</option><option value="revise">Needs revision</option>
    </select>
+   <select id="milestoneSelect" aria-label="Filter by milestone"></select>
    <button class="plain" id="expand" data-action="expand">Expand all</button>
   </div>
+  <div id="scope"></div>
   <div id="grid"></div>
  </section>
  <section id="timeline" aria-label="Timeline of milestones" hidden>
-  <div class="sectiontitle"><h2>Development timeline</h2><span>Proposed priorities · Future milestones have no fixed release dates.</span></div>
+  <div class="sectiontitle"><h2>Development timeline</h2><select id="timelineDistrict" aria-label="Timeline neighborhood"></select></div>
   <div id="phaseFilter" role="group" aria-label="Filter milestones"></div>
+  <p id="timelineGuide" class="fine">Priorities follow milestones. Future work has no fixed release dates.</p>
   <div id="milestones"></div>
  </section>
- <footer><span>Dallas Urbanists &nbsp; / &nbsp; Dallas 1947</span><button data-action="help">About the sample data</button></footer>
+ <footer><span>Dallas Urbanists &nbsp; / &nbsp; Dallas 1947</span><button id="revision" data-action="sync"></button><button data-action="help">How progress is measured</button></footer>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="paper"><button data-action="dismiss" aria-label="Close details" class="close">×</button><div id="article"></div></div></dialog>
 <script>

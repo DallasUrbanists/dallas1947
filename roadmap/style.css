@@ -188,3 +188,66 @@ footer button{text-decoration:underline}
 #limitResult{padding:12px;background:#ebe6d3;border:1px solid var(--line);font-size:14px}
 #cityExtent{display:block;width:100%;height:auto;margin-bottom:9px}
 @media(max-width:600px){#mapGuide{width:100%}.mapkey{justify-content:start}}
+
+/* The same evidence controls are used in the atlas, inventory and timeline. */
+#mapGuide{line-height:1.3}.confirmed{--c:#265842}
+.footnote{margin:13px 0 0}.total:hover{background:#204c42}
+.sectionChecks{width:100%;display:block;font-size:14px;color:var(--brick);font-weight:600;margin-bottom:13px}
+.sectionChecks:hover>span:first-child{text-decoration:underline}
+.sectionMeters,.timelineMeters{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;color:var(--ink)}
+.sectionMeters{margin-top:8px;gap:10px}
+.sectionMeters .meter,.timelineMeters .meter{display:grid;grid-template-columns:1fr auto;gap:5px 9px;align-items:baseline;font-size:14px}
+.sectionMeters .meter{font-size:12px;gap:4px;grid-template-columns:1fr}
+.sectionMeters .meter b,.timelineMeters .meter b{width:auto;order:0;text-align:left}
+.sectionMeters .meter b{font-size:15px}
+.sectionMeters .track,.timelineMeters .track{grid-column:1/-1;height:6px}
+.timelineMeters .meter b{font-size:17px}
+.viewSite .facts{margin-block:8px}.viewSite .facts>div{padding-block:5px}.viewSite h2{margin-block:8px}
+.viewSite .note{padding-top:8px;margin-bottom:12px}
+#scope{display:flex;align-items:center;gap:14px;margin:0 0 12px;min-height:33px;flex-wrap:wrap}
+#scope .paging{margin-left:auto;align-items:center;font-size:13px}
+.scopeChip{background:#e5e7d5;padding:6px 12px;font-weight:600;border-radius:4px;font-size:14px}
+.pageNav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;font-size:14px}
+.name .crumb{font-size:12px;color:#7a482e;line-height:1.4;margin-bottom:4px}
+.category .name small{color:#455750}
+#phaseFilter{margin-bottom:12px}#phaseFilter small{padding-left:3px;font-size:12px;font-weight:400}
+#timelineGuide{margin-bottom:26px}
+.milestone>div{min-width:0}.milestone details{margin-top:17px}
+.timelineArea{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 6px;width:100%}
+.timelineArea:hover,.previewChecks button:hover{text-decoration:none;background:#f1ebd8}
+.previewChecks{padding:5px 0}.previewChecks button{width:100%;padding:8px 6px}
+.recordLinks{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.sourceLink{display:flex;padding:10px 0;border-bottom:1px solid var(--line);gap:14px;font-size:14px;text-decoration:none;line-height:1.3}
+.sourceLink:hover span{text-decoration:underline}.sourceLink small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.sourceLink b{flex:0 0 56px}.citations[open]{margin-bottom:18px}
+.paper h2,.paper p,.sourceLink,.timelineArea,.recordLinks,.previewChecks{overflow-wrap:anywhere}
+.status>div{min-width:0;overflow-wrap:anywhere}.status{flex-wrap:wrap}
+#siteQuery{margin-top:8px}
+#revision{font-variant-numeric:tabular-nums}
+@media(max-width:979px){
+ .sectionMeters .meter{grid-template-columns:1fr auto}.summary.viewSite .findSite{margin-bottom:12px}
+ #progress .toolbar{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+ #progress .toolbar input{grid-column:1/3;grid-row:1;width:100%;min-width:0}
+ #progress .toolbar select{width:100%;min-width:0;font-size:14px;padding:8px}
+ #progress #filter{grid-column:1/2;grid-row:2}
+ #milestoneSelect{grid-column:2/4;grid-row:2}
+ #progress #expand{grid-column:3;grid-row:1}
+}
+@media(max-width:719px){
+ .sectionMeters .meter,.timelineMeters .meter{grid-template-columns:1fr}
+ .timelineMeters{gap:12px}.timelineMeters .meter{font-size:12px}
+ .timelineArea{align-items:flex-start;flex-direction:column;gap:3px}
+ .name .crumb{font-size:11px}.leaf .chev{min-width:8px}
+ #progress .sectiontitle,#timeline .sectiontitle{gap:9px;margin-bottom:12px}
+ .sectiontitle select{width:100%}#scope{gap:8px}
+ #phaseFilter{gap:5px}#phaseFilter button{padding:8px}
+ #phaseFilter small{font-size:11px}
+ .sectionMeters .meter{font-size:12px}footer{flex-wrap:wrap;gap:8px}
+ .row.total strong{overflow-wrap:anywhere}.paper{padding-top:31px}
+}
+
+.sliceTitle{padding:14px 20px 8px;color:var(--muted);background:#f6f1e2;border-bottom:1px solid var(--line)}
+.row.slice{background:#fbf8ed}
+.row.slice .name{padding-left:28px}
+.row.slice:hover{background:#f1ebd8}
+@media(max-width:719px){.sliceTitle{padding:10px 6px}.row.slice .name{padding-left:6px}}

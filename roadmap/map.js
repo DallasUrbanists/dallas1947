@@ -22,7 +22,7 @@ function makeAtlas(){
  const ink={side:path(atlas.minor),avenue:path(atlas.roads),channel:path([atlas.river]),relic:path(atlas.relic),
   levee:path(atlas.levees),lake:path([atlas.lake],true),parks:path(atlas.parks,true),rails:path(atlas.rails.map(r=>r.points)),
   wall:path(atlas.wall),streets:path(atlas.streets.map(s=>s.points))}
- const palette={probable:['#6b9681','#336252'],inferred:['#d9ae70','#966c36'],unresolved:['#c2beae','#817e73']}
+ const palette={confirmed:['#265842','#0b382a'],probable:['#6b9681','#336252'],inferred:['#d9ae70','#966c36'],unresolved:['#c2beae','#817e73']}
  const labels=districts.map((d,i)=>{
   const b=document.createElement('button')
   b.className='pin';b.dataset.pick=i
@@ -84,7 +84,7 @@ function makeAtlas(){
   canvas.focus({preventScroll:true})
  }
  function explore(){
-  s=0;focus(sites.findIndex(b=>b.id==='C9-P17'))
+  s=0;focus(Math.max(0,sites.findIndex(b=>b.id==='C9-P17')))
  }
  function step(n){
   if(study)focus(((chosen?.i??(n>0?-1:0))+n+sites.length)%sites.length)
@@ -103,8 +103,9 @@ function makeAtlas(){
    (b?'<p>'+escape((b.name?b.address:b.address.split(' / ').slice(1).join(' / '))||'Block '+b.block+' · Downtown Dallas')+'</p>'+
    '<dl class="facts"><div><dt>Survey section</dt><dd>'+b.id+'</dd></div><div><dt>1947 evidence</dt><dd>'+badge+'</dd></div><div><dt>In the game</dt><dd>'+(b.status==='predecessor'?'Earlier structure':'Shown')+'</dd></div><div><dt>Sanborn sheet</dt><dd>'+escape(b.sheet)+'</dd></div></dl>':
    '<p>Choose a footprint to see its address, section ID and research status. Each outline is a surveyed building section. A single property can have several sections.</p>')+
+   (b?'<button class="sectionChecks" data-section="'+b.id+'"><span>Section progress '+arrow+'</span><span class="sectionMeters">'+meters(bySection.get(b.id).score,true)+'</span></button>':'')+
    '<button class="plain findSite" data-action="find">Search '+sites.length+' building sections '+arrow+'</button>'+
-   '<p class="note">'+(b?'The survey uses Sanborn sheets revised through May 1950. Evidence refers to this section’s presence in March 1947.':'The survey covers '+snapshot.blocks+' blocks. Only sections shown in the game are drawn.')+'</p>'
+   '<p class="note">'+(b?'Evidence rates presence in March 1947. Progress also includes the footprint and height.':'The survey covers '+snapshot.blocks+' blocks. Only sections shown in the game are drawn.')+'</p>'
   $('#details').innerHTML='Back to neighborhoods '+arrow
   return true
  }
@@ -130,7 +131,7 @@ function makeAtlas(){
   '<p>Drag to pan. Use the wheel, pinch or double-click to zoom. With the map focused, use the arrow keys, +, − and Home. Select Surveyed buildings to inspect the Downtown footprints.</p>'+
   '<h3>Downtown survey</h3><div class="swatches">'+Object.keys(palette).map(k=>'<span class="'+k+'">'+k+'</span>').join('')+'</div>'+
   '<p>Each outline is a section from the Downtown survey, aligned to the project’s geographic coordinates. The gold outline marks your selection. The survey draws on Sanborn maps revised through May 1950 and earlier evidence. Color describes evidence of presence in March 1947. It does not verify every tenant, height or façade.</p>'+
-  '<p>'+sites.length+' sections are shown. Two held and twelve excluded sections stay off the map. The neighborhood percentages are sample scores.</p>'+
+  '<p>'+sites.length+' sections are shown. The map omits '+snapshot.held+' held and '+snapshot.excluded+' excluded sections. Neighborhood percentages measure tracked work across both physical structures and systems.</p>'+
   '<h3>Streets, river and railways</h3><p>City of Dallas, Department of Public Works, September 1934, copied for the 1940 census. See the University of Texas at Austin scans, sheets '+[5,8,11,14,16].map(n=>link(census+n+'.jpg',n===16?'16 (title)':n)).join(', ')+'.</p>'+
   '<p>Blue follows the diverted Trinity. Fine blue lines show earlier bends and tributaries. Tracks with cross ties mark railway corridors. The fine street lines come from the printed grid, with selected main roads traced by hand. Generalized lines can include gaps, map marks and registration error beyond Downtown. The survey takes precedence at building scale. The six freight traces at Wall and Santa Fe Junction are a separate study based on an undated railway plan, the 1944 crossing study and the 1945 aerial. No line establishes service on the target weekend.</p>'+
   '<h3>Project areas</h3><p>Names locate the seven areas in the roadmap. They include modern names and imply no official neighborhood boundaries. This study covers central Dallas. The precise March 1947 municipal boundary still needs verification.</p>')
@@ -244,7 +245,8 @@ function makeAtlas(){
   stroke(ink.streets,'#fff9e9',Math.max(1.6,5*s))
   const visible=sites.filter(b=>b.bounds[0][0]<=cx+w/(2*s)&&b.bounds[0][1]>=cx-w/(2*s)&&b.bounds[1][0]<=cy+h/(2*s)&&b.bounds[1][1]>=cy-h/(2*s))
   for(const b of visible){
-   const [body,border]=study?palette[b.confidence]:['#448261','#234e40']
+   const value=bySection.get(b.id).score[metric]
+   const [body,border]=study?palette[b.confidence]:[value?['#417a90','#bd782a','#448261'][metric]:'#a79e86',value?'#234e40':'#756f60']
    fill(b.shape,body)
    stroke(b.shape,border,study?clamp(s*.55,.65,1.55):.48)
   }
@@ -310,7 +312,7 @@ function makeAtlas(){
   const length=[1000,500,250,100,50,25,10,5,2,1].find(v=>v*s<(w<560?58:98))
   $('#scale').textContent=length===1000?'1 km':length+' m'
   $('#scale').style.width=length*s+'px'
-  const guide=study?'<span class="swatches"><span class="probable">Probable</span><span class="inferred">Inferred</span><span class="unresolved">Unresolved</span></span>':'1934 city map · 1940 census edition · Sample scores'
+  const guide=study?'<span class="swatches">'+(sites.some(b=>b.confidence==='confirmed')?'<span class="confirmed">Confirmed</span>':'')+'<span class="probable">Probable</span><span class="inferred">Inferred</span><span class="unresolved">Unresolved</span></span>':'1934 city map · 1940 census edition'
   if($('#mapGuide').dataset.mode!==String(study)){
    $('#mapGuide').innerHTML=guide;$('#mapGuide').dataset.mode=study
   }
