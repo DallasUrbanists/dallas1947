@@ -194,6 +194,12 @@ void main(){
  float mist=weather.y*(.0014*warm+.003*weather.x);
  float haze=1.-exp(-(.0023+mist)*max(d-6.,0.)-.000018*d*d);
  res=mix(res,air,haze*(1.-.69*smoothstep(16.,88.,location.y)));
+ // Incandescent bill faces and lamps. Warm spill fades at the canopy ends.
+ if(letter.x== -7.25)res=mix(res,col*vec3(1.24,1.13,.94),1.-day);
+ if(location.x>1173. && location.x<1199. && location.z>176. && location.z<184. && location.y<5.4){
+  float pool=(1.-smoothstep(9.,12.,abs(location.x-1185.72)))*(1.-smoothstep(1.55,4.,abs(location.z-180.49)));
+  res+=col*vec3(.65,.42,.19)*pool*(1.-day);
+ }
  if(paint.r>2.)res=air;
  if(paint.r>2. || location.y>92.){
    vec3 toSign=neon+delta;
@@ -445,15 +451,15 @@ function graphics(useBabylon){
  // Reserve every close-up sign before uploading the fixed texture.
  for(let k=0;k<16;k++)if(k%3===2)shop(new Batch(),0,12.77,8,k,true,'TAILOR')
  const coarse=blocks.map(b=>districtBlock(b,false))
- const unionLow=finishAdolphus(buildUnion(0)),mercLow=finishAdolphus(buildMerc(0)),hotelLow=finishAdolphus(buildAdolphus(0)),magnoliaLow=finishAdolphus(buildMagnolia(0)),lifeLow=finishAdolphus(buildLife(0)),gulfLow=finishAdolphus(buildGulf(0)),kirbyLow=finishAdolphus(buildKirby(0)),courtLow=finishAdolphus(buildCourthouse(0)),cityLow=finishAdolphus(buildMunicipal(0))
- rideRoof=rideRoofMap([...coarse,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow,models[1],models[10],models[12],...Object.values(storeWalls)])
- const field=urbanField([...coarse,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow]),sheet=materialSheet()
+ const majesticLow=finishAdolphus(buildMajestic(0)),unionLow=finishAdolphus(buildUnion(0)),mercLow=finishAdolphus(buildMerc(0)),hotelLow=finishAdolphus(buildAdolphus(0)),magnoliaLow=finishAdolphus(buildMagnolia(0)),lifeLow=finishAdolphus(buildLife(0)),gulfLow=finishAdolphus(buildGulf(0)),kirbyLow=finishAdolphus(buildKirby(0)),courtLow=finishAdolphus(buildCourthouse(0)),cityLow=finishAdolphus(buildMunicipal(0))
+ rideRoof=rideRoofMap([...coarse,majesticLow,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow,models[1],models[10],models[12],...Object.values(storeWalls)])
+ const field=urbanField([...coarse,majesticLow,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow]),sheet=materialSheet()
  const r=useBabylon?babylon((window as any).BABYLON,field,sheet):direct(field,sheet)
  const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
  const drawFurniture=r.create(furniture,true),drawRails=r.create(projectBatch(overhead))
  const fades=storeWallFades()
  const storeDraws=Object.entries(storeWalls).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
- const drawUnion=landmarkRenderer(r,unionLow,buildUnion),drawMerc=landmarkRenderer(r,mercLow,buildMerc)
+ const drawMajestic=landmarkRenderer(r,majesticLow,buildMajestic),drawUnion=landmarkRenderer(r,unionLow,buildUnion),drawMerc=landmarkRenderer(r,mercLow,buildMerc)
  const vehicles=new Map(),occupied=riderDraws(r)
  function moving(k,v){
    const q=poseM(v)
@@ -483,6 +489,7 @@ function graphics(useBabylon){
    drawKirby(eye,benchmark)
    drawCourt(eye,benchmark)
    drawCity(eye,benchmark)
+   drawMajestic(eye,benchmark)
    drawGulf(eye,benchmark)
    drawUnion(eye,benchmark)
    if(drawMerc(eye,benchmark)){merc.seek(t);draws[16]([0,0,0,0])}

@@ -78,6 +78,50 @@ assert.equal(ids.load.hidden,true,'Boot must hide loading/error status')
 assert.equal(ids.actions.hidden,false,'Boot must reveal playable title actions')
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
+// A10 office front, auditorium and the canopy above the through sidewalk.
+{
+ const checks=state(`(()=>{
+  const row=guideDestinations().find(e=>e.name==='Majestic Theatre')
+  if(!row||row.key!=='A10'||!openPoint(row)||curb(row)<7.7)throw Error('Elm map arrival')
+  const [left,right]=SECTIONS.A10.find(e=>e.id==='A10-P08').p.map(([x,z])=>metres({x,z}))
+  const width=Math.hypot(right.x-left.x,right.z-left.z),ux=(right.x-left.x)/width,uz=(right.z-left.z)/width
+  const point=(x,d)=>fromMetres({x:left.x+(width/2+x)*ux+d*uz,z:left.z+(width/2+x)*uz-d*ux})
+  for(const [x,d] of [[-6.31,.54],[-4.34,.41],[4.34,.41],[8.21,.31],[-9.49,.3],[14.7,.3],[12.1,.28]]){
+   if(openPoint(point(x,d))||cameraSolidPoint(point(x,d)))throw Error('Majestic case collision '+x)
+  }
+  for(let j=-60;j<=60;j++){
+   const q=point(j/4,Math.abs(j)<=13?.32:1.1)
+   if(!openPoint(q)||!cameraSolidPoint(q))throw Error('Majestic pedestrian clearance '+j)
+  }
+  for(let x=1015.75;x<=1030.6;x+=.21)if(!surveyWalk({x,z:185.93}))throw Error('Closed Elm sidewalk')
+  if(surveyWalk({x:1023,z:193})||surveyWalk({x:1023,z:218}))throw Error('Missing house collision')
+  return [0,1,2].map(i=>{
+   const {p,c,uv}=finishAdolphus(buildMajestic(i))
+   if(!p.every(Number.isFinite)||p.length!==c.length||p.length*2!==uv.length*3)throw Error('Majestic buffers')
+   const arches=new Set(),urns=new Set(),doors=new Set()
+   let high=0,lamps=0,east=0,west=0,min=10
+   const [a,b]=SECTIONS.A10.find(e=>e.id==='A10-P08').p.map(([x,z])=>metres({x,z}))
+   const len=Math.hypot(b.x-a.x,b.z-a.z),u=(b.x-a.x)/len,v=(b.z-a.z)/len
+   for(let j=0;j<p.length;j+=3){
+    const X=p[j]-a.x,Z=p[j+2]-a.z,y=p[j+1],x=X*u+Z*v-len/2,d=X*v-Z*u
+    if(uv[j/3*2]===-3&&![0,1].includes(uv[j/3*2+1]))throw Error('Missing office window lighting')
+    if(d>1.5){
+     min=Math.min(y,min)
+     if(y>22.91){high++;if(x>.24)east++;if(x<-.24)west++}
+     if(uv[j/3*2]===-7.25&&y>4.2&&d<3.92)lamps++
+    }
+    if(d>-.01&&d<.4&&y>16.71&&y<17.12)for(let k of [-12,-7,-3.5,0,3.5,7,12])if(Math.abs(x-k)<.23)arches.add(k)
+    if(Math.abs(y-(i===2?22.898:22.891))<.001&&Math.abs(d-.013)<.001)urns.add(Math.round(x*10))
+    if(y<.6&&d<-.72&&d>-.86)for(let k=0;k<8;k++)if(Math.abs(x-(k-3.5)*7.33/8)<.45)doors.add(k)
+   }
+   if(arches.size!==7||urns.size!==12||doors.size!==8||min<3.3||lamps<80||!east||!west||!high)throw Error('Majestic geometry '+[i,arches.size,urns.size,doors.size,min,lamps,east,west])
+   if(p.length/9>[8500,34000,115000][i])throw Error('Majestic budget')
+   return p.length/9
+  })
+ })()`)
+ console.log('Majestic blade, canopy lamps, entry, arches, urns, street and map passed',checks)
+}
+
 // Old Red. Test the committed module in the projected C1 frame.
 {
  const report=state(`(()=>{
@@ -811,7 +855,7 @@ ids.chooseExperience.onclick();ids.stpaul.onclick();frame(t+=15)
 assert.match(ids.storeGuide.textContent,/Titche/)
 press('b');assert.match(ids.placeResults.innerHTML,/Ferris Plaza/);assert.match(ids.placeResults.innerHTML,/Hotel Southland/)
 assert.match(ids.placeResults.innerHTML,/First Presbyterian/);assert.match(ids.placeResults.innerHTML,/Interurban yard/);assert.match(ids.placeResults.innerHTML,/Cokesbury/)
-assert.equal(state('guideDestinations().length'),88)
+assert.equal(state('guideDestinations().length'),89)
 ids.findPlace.value='republic';ids.findPlace.oninput();assert.match(ids.placeResults.innerHTML,/Republic National/)
 ids.result23.onclick();assert.match(ids.placeCard.innerHTML,/Field guide/);ids.visitPlace.onclick();frame(t+=25);assert.equal(ids.sheet.hidden,true)
 press('m');visit(19);frame(t+=25)
@@ -889,7 +933,7 @@ const overview=state('placeGroups(placeTree(guideDestinations().map(mapPoint),gu
 const terminalIds=state('guideDestinations().flatMap((p,i)=>p.terminal?[i]:[])')
 assert.equal(terminalIds.length,3)
 const counts=overview.flatMap(n=>n.indices).concat(terminalIds)
-assert.equal(counts.length,88);assert.equal(new Set(counts).size,88)
+assert.equal(counts.length,89);assert.equal(new Set(counts).size,89)
 const cluster=overview.find(g=>g.indices.length>3)
 const button=ids['cluster'+cluster.indices[0]]
 assert.equal(button.hidden,false);assert.equal(Number(button.textContent),cluster.indices.length)
@@ -1022,7 +1066,7 @@ for(const key of names){
  assert.equal(typical.calls.filter(c=>c.day!==3).length,rows.length)
 }
 assert.equal(dated,345)
-for(let i=0;i<88;i++){
+for(let i=0;i<89;i++){
  const marker=ids['marker'+i]
  if(terminalIds.includes(i)){
   assert.equal(marker.hidden,false)
@@ -1112,7 +1156,7 @@ reduced=true;measuredHeight=340;ids.menuHome.onclick()
 assert.equal(transitions.length,3);ids.close.onclick()
 assert.equal(state('dialogHeight'),0)
 console.log('Verified menu height changes, interruption, inline resize and reduced motion with simulated measurements')
-console.log('Verified the searchable map, all 88 destinations, pan/zoom/pinch, 18 lines, day/time presets, switch and direct project notes')
+console.log('Verified the searchable map, all 89 destinations, pan/zoom/pinch, 18 lines, day/time presets, switch and direct project notes')
 console.log('Verified look toggle, release, menus, fallback, fountain visit and audio event wiring')
 console.log('Packaged offline module: launched, drew scene, boarded, seated and exited via controls.',calls,'draw calls across test frames.')
 const menuMedia=env.window.matchMedia

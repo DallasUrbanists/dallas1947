@@ -133,6 +133,7 @@ function guideDestinations(){
  for(const entry of [
   ['C9','Southwestern Life','See the unfinished annex east of Main and Akard',693,98.3,2.14,.53],
   ['B7E','Gulf States Building','Look across Main at the former Marvin Building and its north entrance on Akard',713,76,-.63,.40],
+  ['A10','Majestic Theatre','1925 Elm Street · Look up at the illuminated blade and under the canopy',1034,166,-.756,.326],
  ]){
   const [key,name,note,x,z]=entry
   items.push({key,name,note,x,z,rank:null,visit:()=>visitSite(-1,entry)})

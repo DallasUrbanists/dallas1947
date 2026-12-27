@@ -28,11 +28,30 @@ for(const [b,shapes] of Object.entries(PARCELS.collision) as any){
  }
 }
 const woodSupports=['F5E','F5W','F6','F7E','F8'].flatMap(k=>SECTIONS[k].flatMap(r=>r.columns?r.columns.map(([x,z])=>[x,z,.61]):r.f==='motor'||r.id==='F5E-P06'?r.p.map(([x,z])=>[x,z,.31]):[]))
+// Project onto the surveyed Elm frontage, which is slightly oblique.
+// Distances are measured out from P08, with ~20 cm of clearance beyond
+// the casework. Keep the centre clear all the way to the survey wall.
+const majesticFrontBlocks=(()=>{
+ const [a,b]=SECTIONS.A10.find(r=>r.id==='A10-P08').p.map(([x,z])=>metres({x,z}))
+ const w=Math.hypot(b.x-a.x,b.z-a.z),u=(b.x-a.x)/w,v=(b.z-a.z)/w
+ return p=>{
+  const m=metres(p),dx=m.x-a.x,dz=m.z-a.z,d=dx*v-dz*u
+  if(d<0||d>=.76)return false
+  const x=dx*u+dz*v-w/2,t=Math.abs(x)
+  if(t<3.57||t>w/2+.18)return false
+  if(Math.abs(x+6.31)<1.35)return true // ticket counter
+  if(Math.abs(t-4.34)<.78)return d<.65 // poster cases
+  if(Math.abs(t-9.49)<.8||Math.abs(t-14.7)<.69)return d<.52
+  if(Math.abs(x-8.21)<1.08)return d<.51 // office entry
+  return d<.36 // display glazing and frames
+ }
+})()
 // Smooth survey walls omit the projections of the entrance frames.
 // These envelopes are in projected metres, measured across the three
 // meshes at head height with clearance for the near plane. Preserve
 // the recessed centre of each entry and the curbside through path.
 function entranceProjectionBlocks(p){
+ if(p.x>1012&&p.x<1036&&p.z>183&&p.z<192)return majesticFrontBlocks(p)
  if(p.x<620||p.x>770||p.z<7||p.z>140)return false
  const {x,z}=metres(p)
  // Adolphus on Commerce, Main and Akard.
@@ -443,6 +462,7 @@ function* districtSurvey(g,zones,close){
   const mainBatch=g
   for(const r of SECTIONS[zone]){
    // The ambiguous C12-X03 line is not evidence of an awning across City Hall.
+   if(zone==='A10'&&majesticPart(r.id))continue
    if(r.id==='C12-P01'||r.id==='C12-X03'||r.id==='C1-P01'||zone==='C10'&&mercPart(r.id)||zone==='C8'&&adolphusPart(r.id)||zone==='C9'&&(magnoliaPart(r.id)||lifePart(r.id))||zone==='B8W'&&kirbyPart(r.id)||zone==='B7E'&&gulfPart(r.id))continue
    // Keep the two potential foreground buildings independent of the rest
    // of this block, without changing any surveyed vertices or collisions.
