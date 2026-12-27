@@ -177,22 +177,22 @@ button.chip:hover,button.picked{color:#fff1d5;background:#17433c;border-color:#1
 #cameraMode{font-size:12px;font-weight:600}
 @media(max-width:760px),(pointer:coarse){#sheet.cameraSheet{justify-items:center;align-items:end;padding:0 0 8px;background:linear-gradient(0deg,#0c211f66,transparent)}#sheet.cameraSheet article{max-height:62vh;padding:18px}#sheet.cameraSheet h2{font-size:24px;margin-bottom:10px}.cameraChoices{margin-bottom:10px}#cameraBtn{min-height:35px}#cameraBtn svg{display:none}}
 </style></head>
-<body><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera settings, Q to switch perspective. Press L to toggle mouse look, or use arrow keys."></canvas><div class="wash"></div>
+<body><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera settings, Q to switch perspective. Drag or use arrow keys to look around. L toggles mouse look in first person."></canvas><div class="wash"></div>
 <section id="intro">
 <div class="seal"><span class="badge">16</span><div><div class="micro">Streetcar line</div><div class="dest">Seventh</div></div></div>
 <div class="kicker">Feb 28 &nbsp;–&nbsp; March 2</div><h1>Dallas<br><em>1947</em></h1>
 <p>Streetcars, trolley coaches &amp; buses</p>
 <div id="load">Preparing the street…</div>
 <div class="actions" id="actions" hidden><button class="primary" id="tour">Explore city lines →</button><button class="outline" id="dates">Choose day &amp; time</button><button class="outline" id="stpaul">Explore St. Paul</button><button class="outline" id="quick">Ride all 14 stops &nbsp; →</button><button class="outline" id="guide">Field guide</button><button class="outline" id="ervay">Explore Ervay</button><button class="outline" id="shopWindows">Neiman Marcus</button><button class="outline" id="akard">Explore Akard</button><button class="outline" id="enter">Commerce &amp; Record</button><button class="outline" id="visit">Visit Skillern’s</button></div>
-<footer><span class="micro">Building Sync 005 · Camera 04 &nbsp; / &nbsp; Private study</span><button class="micro under" id="about">About the reconstruction</button></footer>
+<footer><span class="micro">Building Sync 005 · Camera 05 &nbsp; / &nbsp; Private study</span><button class="micro under" id="about">About the reconstruction</button></footer>
 </section>
 <section id="hud" hidden>
  <div class="top"><div class="panel"><div class="badge" id="lineNo">16</div><div><b id="where"></b><small id="route"></small></div></div>
  <div class="tools">
  <button class="tool" id="bankBtn" title="Mercantile clock (C)" aria-label="Mercantile clock"><svg viewBox="0 0 24 24"><path d="M5 22V6h14v16M8 6V3h8v3M12 3V0M8 20h8"/><circle cx="12" cy="12" r="4"/><path d="M12 9v3l2 1"/></svg><kbd>C</kbd></button>
  <button class="tool" id="skyBtn" title="View Pegasus (G)" aria-label="View Pegasus"><svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M2 16l3-11h5v11m4 0V5h5l3 11M10 9h4M10 14h4"/></svg><kbd>G</kbd></button>
- <button class="tool" id="cameraBtn" title="Player camera (K)" aria-label="Camera settings"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="12" cy="12.5" r="4"/><path d="M7 5l2-3h6l2 3"/></svg><span id="cameraMode">1P</span><kbd>K</kbd></button>
- <button class="tool" id="lookBtn" title="Toggle mouse look (L)" aria-label="Mouse look" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M6 10h12"/></svg><span id="lookState">Mouse look</span><kbd>L</kbd></button>
+ <button class="tool" id="cameraBtn" title="Player camera (K)" aria-label="Camera settings"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="12" cy="12.5" r="4"/><path d="M7 5l2-3h6l2 3"/></svg><span id="cameraMode">3P</span><kbd>K</kbd></button>
+ <button class="tool" id="lookBtn" hidden disabled title="Toggle mouse look (L)" aria-label="Mouse look" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M6 10h12"/></svg><span id="lookState">Mouse look</span><kbd>L</kbd></button>
 <button class="tool" id="speaker" title="Sound (V)" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
 <button class="tool" aria-label="City lines and terminals (N)" id="networkBtn" title="City lines and terminals (N)">Lines <kbd>N</kbd></button><button class="tool" id="timeBtn" aria-label="Choose time" title="Change time (T)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="clock"></span></button>
  <button class="tool" id="mapBtn" aria-label="Route map" title="Route map (M)"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg></button>
@@ -202,7 +202,7 @@ button.chip:hover,button.picked{color:#fff1d5;background:#17433c;border-color:#1
  <button id="storeGuide" hidden>Skillern’s • View map</button><div class="cross"></div><div id="notify" hidden></div>
  <div id="windowTour" hidden><button id="windowPrev" aria-label="Previous window" title="Previous window (left arrow)">←</button><div><div class="micro">Spring collection &nbsp;·&nbsp; 1947</div><b id="windowName"></b></div><button id="windowNext" aria-label="Next window" title="Next window (right arrow)">→</button></div>
  <button id="prompt"><kbd>E</kbd><span id="hint"></span></button>
- <div id="stats" hidden></div><div class="bottom"><div id="tips"><kbd>WASD</kbd> Walk <kbd>Shift</kbd> Run <span id="lookHint"><kbd>L</kbd> Mouse look &nbsp; <kbd>Esc</kbd> Cursor</span><span id="dragHint" hidden>Drag to turn · Scroll to zoom</span> <kbd>M</kbd> Map <kbd>T</kbd> Time <kbd>G</kbd> Pegasus <kbd>C</kbd> Clock</div><span id="compass"></span></div>
+ <div id="stats" hidden></div><div class="bottom"><div id="tips"><kbd>WASD</kbd> Walk <kbd>Shift</kbd> Run <span id="lookHint" hidden><kbd>L</kbd> Mouse look &nbsp; <kbd>Esc</kbd> Cursor</span><span id="dragHint">Drag to turn · Scroll to zoom</span> <kbd>M</kbd> Map <kbd>T</kbd> Time <kbd>G</kbd> Pegasus <kbd>C</kbd> Clock</div><span id="compass"></span></div>
  <div class="mobile"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button><button data-key="shift">Run</button></div>
 </section>
 <section id="sheet" hidden><article role="dialog" aria-modal="true" aria-label="Visitor information"><button id="close" aria-label="Close">×</button><div id="contents"></div></article></section>
@@ -5330,8 +5330,40 @@ function storeAction(){
  if(dist(player,threshold)<2.9)return 'Enter Skillern’s'
  return ''
 }
+// The 3P action walks through the same opening as keyboard movement. Route
+// through the centre of the doorway before crossing from either side.
+let storeRoute=null
+function beginStoreWalk(entering){
+ const points=[]
+ if(Math.abs(player.x-threshold.x)>.70)
+  points.push({x:threshold.x,z:entering?Math.min(player.z,11.26):Math.max(player.z,13.32)})
+ points.push({x:threshold.x,z:entering?13.61:10.69})
+ storeRoute={actor:player,points:points.map(metres)}
+}
+function stepStoreWalk(dt){
+ const a=metres(player),b=storeRoute.points[0],distance=dist(a,b)
+ const step=Math.min(distance,dt*2.65),t=distance?step/distance:1
+ const p=fromMetres({x:mix(a.x,b.x,t),z:mix(a.z,b.z,t)})
+ if(!openPoint(p)){storeRoute=null;walking=false;return}
+ const before=inStore(player)
+ Object.assign(player,p)
+ walking=step>0
+ if(walking){
+  walkCycle+=step*4.5
+  avatarYaw=angleToward(avatarYaw,Math.atan2(b.x-a.x,b.z-a.z),1-Math.exp(-dt*14))
+ }
+ if(before!==inStore(player)){
+  syncIndoorCamera();chime()
+  if(!before)notify('Skillern’s · Walk up to the soda fountain')
+ }
+ if(t===1){storeRoute.points.shift();if(!storeRoute.points.length)storeRoute=null}
+}
 let served=false
 function handleStore(cmd){
+ if(cameraSettings.mode==='third'&&(cmd==='Enter Skillern’s'||cmd==='Step outside')){
+  if(!storeRoute)beginStoreWalk(cmd==='Enter Skillern’s')
+  return
+ }
  if(cmd==='Enter Skillern’s'){Object.assign(player,{x:18.4,z:13.61,yaw:0,pitch:0});syncIndoorCamera();chime();notify('Skillern’s · Walk up to the soda fountain')}
  if(cmd==='Step outside'){Object.assign(player,{x:18.4,z:10.69,yaw:PI,pitch:0});syncIndoorCamera();chime()}
  if(cmd==='Talk to Ruth'){
@@ -5384,6 +5416,22 @@ function storeCutaway(cam){
  return {front,west,east,back,upper:front||west||east||back||cam.y>3.0,
   // C2-P11 wraps the north and east walls. C2-P06 is across its narrow rear wing.
   adjoining:cam.x>24.48||cam.z>24.48,north:cam.z>28.7}
+}
+// Independent reversible fades retain their progress when the player turns
+// back mid-transition. Only the selected architecture ever becomes transparent.
+function storeWallFades(){
+ const progress={front:0,west:0,east:0,back:0,upper:0,adjoining:0,north:0}
+ const alpha={...progress}
+ let last=performance.now()
+ return (hidden,now=performance.now())=>{
+  const step=clamp((now-last)/360,0,1)
+  last=now
+  for(const key of Object.keys(progress)){
+   const t=progress[key]=clamp(progress[key]+(hidden?.[key]?step:-step),0,1)
+   alpha[key]=1-t*t*(3-2*t)
+  }
+  return alpha
+ }
 }
 function buildStore(room      ,walls){
  let g=walls.upper
@@ -8256,6 +8304,7 @@ varying vec3 delta;
 uniform sampler2D page;
 uniform vec4 sun;
 uniform vec4 reveal;
+uniform float wallAlpha;
 float hash2(vec2 x){return fract(sin(dot(x,vec2(17.213,71.619)))*4401.395);}
 // Screen-door alpha coverage is order-independent, so objects between the
 // camera and the avatar remain visible without writing depth over every pixel.
@@ -8391,7 +8440,7 @@ void main(){
  if(letter.y< -9.)res=mix(col*vec3(1.35,1.25,1.2),air,haze*.079);
 
  float noise=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5;
- gl_FragColor=vec4(res+noise*.019,1.);
+ gl_FragColor=vec4(res+noise*.019,wallAlpha);
 }`
 let cvs=document.getElementById('view')                     
 function direct(){
@@ -8412,6 +8461,8 @@ function direct(){
  gl.generateMipmap(gl.TEXTURE_2D)
  const uniform=name=>gl.getUniformLocation(program,name)
  let eu=uniform('eye'),lu=uniform('lens'),su=uniform('sun'),pu=uniform('place'),ru=uniform('reveal')
+ const opacity=uniform('wallAlpha'),translucent=[]
+ gl.uniform1f(opacity,1)
  let reveal=[0,0,0,0],noReveal=[0,0,0,0]
  return {
   resize(w,h){cvs.width=w;cvs.height=h;gl.viewport(0,0,w,h)},
@@ -8425,17 +8476,33 @@ function direct(){
     binds.push(()=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf);if(b.dirty&&attr==='position'){gl.bufferSubData(gl.ARRAY_BUFFER,0,b.p);b.dirty=false}gl.vertexAttribPointer(a,k,gl.FLOAT,false,0,0)})
    }
    const n=b.p.length/3
-   const submit=(p,eligible=fadeable)=>{gl.uniform4fv(pu,p);gl.uniform4fv(ru,eligible?reveal:noReveal);for(let f of binds)f();gl.drawArrays(gl.TRIANGLES,0,n)}
+   const draw=(p,eligible)=>{gl.uniform4fv(pu,p);gl.uniform4fv(ru,eligible?reveal:noReveal);for(let f of binds)f();gl.drawArrays(gl.TRIANGLES,0,n)}
+   const submit=(p,eligible=fadeable,alpha=1)=>{
+    if(alpha===1)draw(p,eligible)
+    else if(alpha>0)translucent.push({draw,p,alpha})
+   }
    submit.dispose=()=>{for(const b of buffers)gl.deleteBuffer(b)}
    return submit
-  },end(){}
+  },
+  end(){
+   if(!translucent.length)return
+   // Resolve the nearest facade surface first so trim, signs, window cases and
+   // back faces fade as a single layer over the already-drawn room and player.
+   gl.colorMask(false,false,false,false)
+   for(const part of translucent)part.draw(part.p,false)
+   gl.colorMask(true,true,true,true)
+   gl.depthFunc(gl.EQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
+   for(const part of translucent){gl.uniform1f(opacity,part.alpha);part.draw(part.p,false)}
+   gl.disable(gl.BLEND);gl.depthFunc(gl.LESS);gl.uniform1f(opacity,1)
+   translucent.length=0
+  }
  }
 }
 function babylon(B){
  const engine=new B.Engine(cvs,true,{preserveDrawingBuffer:true,stencil:false})
  const scene=new B.Scene(engine)
  scene.activeCamera=new B.FreeCamera('Rider',new B.Vector3(0,1,0),scene)
- const opts={attributes:['position','tint','uv'],uniforms:['eye','lens','sun','place','reveal'],samplers:['page']}
+ const opts={attributes:['position','tint','uv'],uniforms:['eye','lens','sun','place','reveal','wallAlpha'],samplers:['page']}
  let tex=new B.DynamicTexture('Storefront signs',atlas,scene,true,B.Texture.TRILINEAR_SAMPLINGMODE)
  tex.update(false)
  let eye,lens,sun,reveal
@@ -8449,7 +8516,7 @@ function babylon(B){
    let base=new B.Mesh('District',scene);base.setEnabled(false)
    base.setVerticesData('position',b.p,!!b.dynamic,3);base.setVerticesData('tint',b.c,false,3);base.setVerticesData('uv',b.uv,false,2)
    base.setIndices(Array.from({length:b.p.length/3},(_,i)=>i))
-   const submit=(p,eligible=fadeable)=>{
+   const submit=(p,eligible=fadeable,alpha=1)=>{
     let i=record.n++
     if(b.dirty){base.updateVerticesData('position',b.p,false,false);b.dirty=false}
     if(!record.pool[i]){
@@ -8460,6 +8527,9 @@ function babylon(B){
      record.pool.push(mesh)
     }
     let m=record.pool[i];m.setEnabled(true)
+    m.material.alpha=alpha
+    m.material.needDepthPrePass=alpha<1
+    m.material.setFloat('wallAlpha',alpha)
     for(let [k,v] of [['eye',eye],['sun',sun],['lens',lens],['place',p],['reveal',eligible?reveal:noReveal]]       )m.material.setVector4(k,B.Vector4.FromArray(v))
    }
    submit.dispose=()=>{
@@ -8478,13 +8548,19 @@ function babylon(B){
 // Keep rough silhouettes in the district. Swap in full façades on approach.
 // Hysteresis avoids reloading a mesh on each frame at the threshold.
 let detailedCount=0
+function drawArchitecture(parts,pos,opacity){
+ for(const part of parts){
+  const alpha=opacity[part.name]
+  if(alpha>0)part.submit(pos,false,alpha)
+ }
+}
 function createBlock(r,batch){
  const draw=r.create(projectBatch(batch))
  if(!batch.cutaways)return draw
  const extra=Object.entries(batch.cutaways).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
- const submit=(pos,hidden)=>{
+ const submit=(pos,opacity)=>{
   draw(pos)
-  for(const part of extra)if(!hidden?.[part.name])part.submit(pos)
+  drawArchitecture(extra,pos,opacity)
  }
  submit.dispose=()=>{draw.dispose();for(const part of extra)part.submit.dispose()}
  return submit
@@ -8497,7 +8573,7 @@ function makeBlockCache(r,coarse){
  const base=new Map()
  for(const b of coarse)for(const key of ['p','c','uv'])b[key]=Float32Array.from(b[key])
  const queue=new Map()
- const update=(cam,hidden)=>{
+ const update=(cam,opacity)=>{
   const want=[]
   for(let j=0;j<blocks.length;j++){
     let b=blocks[j],d=blockDistance(b,cam)
@@ -8526,7 +8602,7 @@ function makeBlockCache(r,coarse){
     if(d>206&&!(block.b===0&&(block.a===8||block.a===10)&&d<364))continue
     if(!full.has(j)&&!base.has(j))base.set(j,r.create(projectBatch(coarse[j])))
     const submit=full.get(j)||base.get(j)
-    submit(pos,hidden)
+    submit(pos,opacity)
   }
   detailedCount=full.size
  }
@@ -8572,6 +8648,7 @@ function graphics(useBabylon){
  const r=useBabylon?babylon((window       ).BABYLON):direct()
  const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
  const drawFurniture=r.create(furniture,true)
+ const fades=storeWallFades()
  const storeDraws=Object.entries(storeWalls).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
  const vehicles=new Map()
  function moving(k,v){
@@ -8591,9 +8668,9 @@ function graphics(useBabylon){
    let eye=projectedCamera(cam,train),tr=poseM(train)
    r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,0],[bright,warm,0,0],cameraReveal())
    draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0]);drawFurniture([0,0,0,0])
-   const hidden=storeCutaway(cam)
-   for(const wall of storeDraws)if(!hidden?.[wall.name])wall.submit([0,0,0,0])
-   neighborhoods(cam,hidden);draws[2]([tr.x,0,tr.z,tr.yaw])
+   const opacity=fades(storeCutaway(cam))
+   drawArchitecture(storeDraws,[0,0,0,0],opacity)
+   neighborhoods(cam,opacity);draws[2]([tr.x,0,tr.z,tr.yaw])
    for(let s of [-1,1])for(let e of [-1,1])for(let j of [-1,1]){
      let p=world(tr,s*1.204,5.697*e+j*(.286+(s===1?train.door:0)*.538))
      draws[3]([p.x,0,p.z,tr.yaw])
@@ -8781,22 +8858,36 @@ function pourSoda(){
 }
 function soundFrame(cam){if(acoustics&&!muted)acoustics.step(cam)}
 
-/** Player Camera 04. Perspective preference is independent of the active camera rig.
+/** Player Camera 05. Perspective preference is independent of the active camera rig.
  * All world or vehicle-local distances are measured in physical metres. */
 const CAMERA_KEY='dallas1947.playerCamera.v1'
-const CAMERA_DEFAULT={mode:'first',fov:64,distance:3.5,assist:'balanced',vehicle:'contextual'}
+const CAMERA_DEFAULT={mode:'third',fov:64,distance:3.5,assist:'balanced',vehicle:'contextual'}
 function readCameraSettings(){
  try{
   const s=JSON.parse(localStorage.getItem(CAMERA_KEY)||'{}')
-  return {mode:s.mode==='third'?'third':'first',fov:Number.isFinite(s.fov)?clamp(s.fov,45,110):64,distance:Number.isFinite(s.distance)?clamp(s.distance,1.5,8):3.5,assist:['minimal','balanced','cinematic'].includes(s.assist)?s.assist:'balanced',vehicle:['contextual','interior','exterior','cinematic'].includes(s.vehicle)?s.vehicle:'contextual'}
+  return {mode:CAMERA_DEFAULT.mode,fov:Number.isFinite(s.fov)?clamp(s.fov,45,110):64,distance:Number.isFinite(s.distance)?clamp(s.distance,1.5,8):3.5,assist:['minimal','balanced','cinematic'].includes(s.assist)?s.assist:'balanced',vehicle:['contextual','interior','exterior','cinematic'].includes(s.vehicle)?s.vehicle:'contextual'}
  }catch{return {...CAMERA_DEFAULT}}
 }
 let cameraSettings=readCameraSettings()
 let cameraBlend=0,boomFraction=0,displayZoom=1.61,displayDistance=3.5,avatarYaw=0,avatarVisible=false
 let cameraContext='',lastAnchor=null,orbitAngle=0,orbitSide=1,orbitLift=0,orbitChoice=null
 let cameraAvatar=null,activeCameraRig='first',manualLookAt=-Infinity
-function storeCameraSettings(){try{localStorage.setItem(CAMERA_KEY,JSON.stringify(cameraSettings))}catch{}}
-function setCameraMode(mode){cameraSettings.mode=mode==='third'?'third':'first';if(mode==='third')crossing=null;syncIndoorCamera();storeCameraSettings();paintCameraPanel()}
+// Perspective is session-only. Retain the other adjustments across launches.
+function storeCameraSettings(){
+ const {mode,...preferences}=cameraSettings
+ try{localStorage.setItem(CAMERA_KEY,JSON.stringify(preferences))}catch{}
+}
+function setCameraMode(next){
+ const third=next==='third'
+ cameraSettings.mode=third?'third':'first'
+ storeRoute=null
+ if(third){crossing=null;releaseLook(true)}
+ else{
+  entryView=null;paintLook()
+  if(window.matchMedia?.('(pointer:fine)').matches!==false)tryLook()
+ }
+ syncIndoorCamera();storeCameraSettings();paintCameraPanel()
+}
 function changeCameraDistance(distance){
  const next=clamp(distance,1.5,8)
  if(indoorRig&&next!==cameraSettings.distance){
@@ -8810,7 +8901,7 @@ function lensForFov(fov){return 1/Math.tan(fov*PI/360)}
 function thirdAvailable(){return mode!=='intro'&&!viewing}
 function resetOrbit(){orbitAngle=0;orbitSide=1;orbitLift=0;orbitChoice=null;boomFraction=0}
 function resetCameraRig(){
- entryView=null;syncIndoorCamera()
+ entryView=null;storeRoute=null;syncIndoorCamera()
  cameraBlend=0;displayZoom=lensForFov(cameraSettings.fov);displayDistance=cameraSettings.distance
  avatarVisible=false;cameraAvatar=null;avatarYaw=player.yaw;cameraContext='';lastAnchor=null;activeCameraRig='first';resetOrbit()
 }
@@ -8921,15 +9012,9 @@ function syncIndoorCamera(){
  cameraContext='';resetOrbit()
  if(inside){
   const view=entryView||{yaw:player.yaw,pitch:player.pitch-.13,radius:cameraSettings.distance,zoom:lensForFov(64)}
-  indoorRig={...view,pitch:indoorPitch(view.pitch,view.radius),restore:wantsLook}
+  indoorRig={...view,pitch:indoorPitch(view.pitch,view.radius)}
   entryView=null
-  releaseLook(true)
- }else{
-  wantsLook=indoorRig.restore
-  indoorRig=null
-  paintLook()
-  if(wantsLook&&window.matchMedia?.('(pointer:fine)').matches!==false)tryLook()
- }
+ }else indoorRig=null
 }
 function turnPlayer(yawDelta,pitchDelta){
  if(indoorRig){
@@ -8979,6 +9064,11 @@ function playerCamera(base,dt=0){
  if(Math.abs(displayDistance-cameraSettings.distance)<.002)displayDistance=cameraSettings.distance
  const identity=p=>p
  let anchor={...anchorWorld,y:base.y},yaw=base.yaw,pitch=clamp(base.pitch-.13,-.68,.55)
+ // Ease the street aim onto the same torso pivot before reaching the door.
+ // At the threshold both rigs now describe the same eye vector, with no bob.
+ const nearDoor=mode==='foot'?clamp((7-dist(player,threshold))/4,0,1):0
+ const center=nearDoor*nearDoor*(3-2*nearDoor)
+ if(center)anchor.y=mix(base.y,cameraAvatar.y+1.636,center)
  let safe=cameraSolidPoint,project=fromMetres
  let d=displayDistance*cameraBlend
  if(v){
@@ -9031,8 +9121,13 @@ function playerCamera(base,dt=0){
  const target=external?{x:anchor.x,z:anchor.z,y:anchor.y-.80}:{
   x:anchor.x+sin(heading)*(space==='street'?1.25:.42),z:anchor.z+cos(heading)*(space==='street'?1.25:.42),y:anchor.y-.36
  }
+ if(center){
+  target.x=mix(target.x,cameraAvatar.x,center)
+  target.z=mix(target.z,cameraAvatar.z,center)
+  target.y=mix(target.y,cameraAvatar.y+torsoHeight,center)
+ }
  const dx=target.x-q.x,dz=target.z-q.z
- const aimYaw=Math.atan2(dx,dz),aimPitch=clamp(Math.atan2(target.y-q.y,Math.hypot(dx,dz)),-1.24,1.24)
+ const aimYaw=Math.atan2(dx,dz),aimPitch=clamp(Math.atan2(target.y-q.y,Math.hypot(dx,dz)),center===1?-1.4:-1.24,1.24)
  avatarVisible=third&&!external&&Math.hypot(q.x-anchor.x,q.z-anchor.z)>.62
  if(v){
   const p=world(v.car,q.x,q.z),metric=vehiclePhysical(v,{...q,yaw:aimYaw})
@@ -9059,7 +9154,7 @@ function paintCameraPanel(){
  $('cameraFov').value=String(cameraSettings.fov);$('cameraDistance').value=String(cameraSettings.distance)
  $('cameraFovValue').textContent=Math.round(cameraSettings.fov)+'°';$('cameraDistanceValue').textContent=cameraSettings.distance.toFixed(1)+' m'
  $('cameraAssist').value=cameraSettings.assist;$('cameraVehicle').value=cameraSettings.vehicle
- $('cameraStatus').textContent=isThird?'Indoors, drag to turn and scroll or pinch to zoom. WASD follows the view. Mouse look pauses until you leave.':'First person stays selected until you switch.'
+ $('cameraStatus').textContent=isThird?'Drag to turn. Scroll or pinch to zoom. Indoors, WASD follows the view. Mouse look is available in first person only.':'Press L for mouse look. The game starts in third person on reload.'
 }
 function cameraPage(){
  $('contents').innerHTML='<div class="micro">Dallas 1947 / Camera</div><h2>Player camera</h2><div class="cameraChoices" role="group" aria-label="Camera perspective"><button id="cameraFirst" aria-pressed="false">First person</button><button id="cameraThird" aria-pressed="false">Third person</button></div><div id="cameraFovRow" class="cameraSetting"><label for="cameraFov">Vertical field of view <output id="cameraFovValue"></output></label><input id="cameraFov" type="range" min="45" max="110" step="1"><div class="cameraEnds"><span>Narrow</span><span>Wide</span></div></div><div id="cameraDistanceRow" class="cameraSetting"><label for="cameraDistance">Camera distance <output id="cameraDistanceValue"></output></label><input id="cameraDistance" type="range" min="1.5" max="8" step=".1"><div class="cameraEnds"><span>Close</span><span>Far</span></div><label for="cameraAssist">Automatic camera assistance</label><select id="cameraAssist"><option value="minimal">Minimal</option><option value="balanced">Balanced</option><option value="cinematic">Cinematic</option></select><label for="cameraVehicle">Vehicle camera</label><select id="cameraVehicle"><option value="contextual">Context-sensitive</option><option value="interior">Prefer interior</option><option value="exterior">Exterior follow</option><option value="cinematic">Cinematic travel</option></select><p class="fine">Scroll or pinch to zoom. Camera clears corners before shortening; foreground props fade when they block you. J cycles vehicle views.</p></div><p id="cameraStatus" role="status" class="fine"></p><button id="cameraReset" class="under">Reset camera settings</button><button class="primary" id="cameraDone">Return to Dallas</button>'
@@ -9068,7 +9163,7 @@ function cameraPage(){
  $('cameraDistance').oninput=()=>changeCameraDistance(Number($('cameraDistance').value))
  $('cameraAssist').onchange=()=>{cameraSettings.assist=$('cameraAssist').value;storeCameraSettings();orbitChoice=null;paintCameraPanel()}
  $('cameraVehicle').onchange=()=>{cameraSettings.vehicle=$('cameraVehicle').value;storeCameraSettings();cameraContext='';paintCameraPanel()}
- $('cameraReset').onclick=()=>{cameraSettings={...CAMERA_DEFAULT};syncIndoorCamera();storeCameraSettings();paintCameraPanel()}
+ $('cameraReset').onclick=()=>{cameraSettings={...CAMERA_DEFAULT};if(indoorRig)indoorRig.radius=cameraSettings.distance;setCameraMode(cameraSettings.mode)}
  $('cameraDone').onclick=resume;paintCameraPanel()
 }
 function toggleCamera(){setCameraMode(cameraSettings.mode==='first'?'third':'first');notify(cameraSettings.mode==='third'?'Third person':'First person')}
@@ -9284,13 +9379,17 @@ function openPoint(p){
  return true
 }
 function move(dt){
- if(viewing)return
+ if(viewing){storeRoute=null;return}
  const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b))
  if(axis('arrowright','arrowleft')||axis('arrowup','arrowdown'))manualLookAt=performance.now()
  syncIndoorCamera()
  if(axis('arrowright','arrowleft')||axis('arrowup','arrowdown'))turnPlayer(axis('arrowright','arrowleft')*dt*1.87,axis('arrowup','arrowdown')*dt*1.1)
  let f=axis('w','s'),s=axis('d','a'),speed=keys.has('shift')?4.9:1.88
  walking=false
+ if(storeRoute){
+  if(mode!=='foot'||storeRoute.actor!==player||f||s)storeRoute=null
+  else return stepStoreWalk(dt)
+ }
  if(mode==='local'){
   if(!satDown)aisle=clamp(aisle+(f*cos(player.yaw)-s*sin(player.yaw))*dt*1.42,-riding.half+1.55,riding.door-.62)
  }else if(mode==='coach'&&!coachSeat){
@@ -9445,7 +9544,7 @@ function show(which){
  }else if(which==='map'){
   routeMap(i)
  }else if(which==='help'){
-  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Lines and connections','N'],['Walk / run','W A S D / Shift'],['Building field guide','B'],['Look around','Drag or arrow keys'],['Mouse look / release','L / Esc'],['Camera settings / switch view','K / Q'],['Vehicle camera','J'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Mouse look starts on desktop. Press L to toggle. In third person indoors, mouse look pauses. Drag to turn the camera, scroll to zoom and use WASD relative to the view. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. Look toward a window and press E for a seat. Press E when the doors open at another stop to get off. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
+  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Lines and connections','N'],['Walk / run','W A S D / Shift'],['Building field guide','B'],['Look around','Drag or arrow keys'],['First-person mouse look / release','L / Esc'],['Camera settings / switch view','K / Q'],['Vehicle camera','J'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Dallas starts in third person. Drag to turn and scroll to zoom. Indoors, WASD follows the view. Switch to first person with Q to use mouse look. Press L to toggle it. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. Look toward a window and press E for a seat. Press E when the doors open at another stop to get off. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
   $('info').onclick=()=>show('about')
   $('home').onclick=()=>{viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false}
  }else{
@@ -9481,7 +9580,7 @@ $('sheet').onclick=e=>{if(e.target===$('sheet'))resume()}
 $('close').onclick=resume
 addEventListener('keydown',(e              )=>{
  let k=e.key.toLowerCase()
- if(k==='escape'){if(panel)resume();else if(mode!=='intro'&&!indoorRig)releaseLook();return}
+ if(k==='escape'){if(panel)resume();else if(mode!=='intro'&&mouseLookAllowed())releaseLook();return}
  if(panel==='camera'&&k==='k'){resume();return}
  if(panel==='guide'&&k==='b'){resume();return}
  if(panel){if(k==='enter'&&panel==='time'&&document.activeElement===$('picker'))$('go').click();return}
@@ -9519,13 +9618,13 @@ function look(dx,dy){
  manualLookAt=performance.now();turnPlayer(dx*.004,-dy*.003)
 }
 cvs.onpointerdown=e=>{
- if(document.pointerLockElement||panel||mode==='intro')return
+ if(document.pointerLockElement||panel||mode==='intro'||(e.pointerType==='mouse'&&e.button>0))return
  if(cameraTouchDown(e))return
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:0};cvs.setPointerCapture(e.pointerId)
 }
 cvs.onpointermove=e=>{
  if(cameraTouchMove(e))return
- if(fallbackLook&&e.pointerType==='mouse'&&!document.pointerLockElement){look(e.movementX||0,e.movementY||0);return}
+ if(mouseLookAllowed()&&fallbackLook&&e.pointerType==='mouse'&&!document.pointerLockElement){look(e.movementX||0,e.movementY||0);return}
  if(!drag||drag.id!==e.pointerId||document.pointerLockElement)return
  let dx=e.clientX-drag.x,dy=e.clientY-drag.y
  drag.x=e.clientX;drag.y=e.clientY;drag.moved+=Math.abs(dx)+Math.abs(dy)
@@ -9533,12 +9632,12 @@ cvs.onpointermove=e=>{
 }
 cvs.onpointerup=e=>{
  if(cameraTouchEnd(e))return
- if(drag&&drag.moved<5&&e.pointerType==='mouse'&&!fallbackLook)flipLook()
+ if(mouseLookAllowed()&&drag&&drag.moved<5&&e.pointerType==='mouse'&&!fallbackLook)flipLook()
  drag=null
 }
 cvs.onpointercancel=e=>{cameraTouchEnd(e);drag=null}
 cvs.onwheel=e=>{if(!panel&&thirdAvailable()&&cameraSettings.mode==='third'){e.preventDefault();let unit=e.deltaMode===1?16:e.deltaMode===2?500:1;changeCameraDistance(cameraSettings.distance+e.deltaY*unit*.006)}}
-document.addEventListener('mousemove',e=>{if(!indoorRig&&document.pointerLockElement===cvs)look(e.movementX,e.movementY)})
+document.addEventListener('mousemove',e=>{if(mouseLookAllowed()&&document.pointerLockElement===cvs)look(e.movementX,e.movementY)})
 for(let el of document.querySelectorAll             ('[data-key]')){
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys.add(el.dataset.key)}
  el.onlostpointercapture=()=>keys.delete(el.dataset.key)
@@ -9603,14 +9702,15 @@ async function boot(){
 
 // A user gesture begins capture. Do not recapture after an explicit Escape.
 let wantsLook=true, fallbackLook=false, capturing=false, inFlight=0, suspended=false
+function mouseLookAllowed(){return cameraSettings.mode==='first'}
 function paintLook(){
  const on=capturing||fallbackLook
- $('lookBtn').disabled=!!indoorRig
- $('lookHint').hidden=!!indoorRig
- $('dragHint').hidden=!indoorRig
+ const enabled=mouseLookAllowed()
+ $('lookBtn').disabled=$('lookBtn').hidden=$('lookHint').hidden=!enabled
+ $('dragHint').hidden=enabled
  $('lookBtn').setAttribute('aria-pressed',String(on))
  $('lookState').textContent=on?(fallbackLook?'Hover look':'Mouse look on'):'Mouse look off'
- $('lookBtn').title=indoorRig?'Mouse look paused indoors. Drag to turn.':on?'L · Release cursor':'L · Turn on mouse look'
+ $('lookBtn').title=on?'L · Release cursor':'L · Turn on mouse look'
 }
 function releaseLook(keep=false){
  inFlight++
@@ -9621,12 +9721,12 @@ function releaseLook(keep=false){
  paintLook()
 }
 function tryLook(){
- if(indoorRig||!wantsLook||mode==='intro'||panel)return
+ if(!mouseLookAllowed()||!wantsLook||mode==='intro'||panel)return
  suspended=false
  if(document.pointerLockElement===cvs){capturing=true;paintLook();return}
  const id=++inFlight
  function hoverInstead(){
-  if(indoorRig||id!==inFlight||!wantsLook||panel||mode==='intro'||document.pointerLockElement===cvs)return
+  if(!mouseLookAllowed()||id!==inFlight||!wantsLook||panel||mode==='intro'||document.pointerLockElement===cvs)return
   fallbackLook=true;paintLook()
   notify('Move the mouse over the scene to look · L turns it off')
  }
@@ -9637,13 +9737,13 @@ function tryLook(){
  }catch{hoverInstead()}
 }
 function flipLook(){
- if(indoorRig||panel||mode==='intro')return
+ if(!mouseLookAllowed()||panel||mode==='intro')return
  if(capturing||fallbackLook||document.pointerLockElement===cvs){releaseLook();notify('Cursor free · L turns mouse look on')}
  else{wantsLook=true;tryLook()}
 }
 document.addEventListener('pointerlockchange',()=>{
  if(document.pointerLockElement===cvs){
-  if(indoorRig||suspended||!wantsLook||panel||mode==='intro'){document.exitPointerLock();return}
+  if(!mouseLookAllowed()||suspended||!wantsLook||panel||mode==='intro'){document.exitPointerLock();return}
   capturing=true;fallbackLook=false;drag=null
  }else if(capturing){
   capturing=false
@@ -9652,7 +9752,7 @@ document.addEventListener('pointerlockchange',()=>{
  paintLook()
 })
 document.addEventListener('pointerlockerror',()=>{
- if(!indoorRig&&!suspended&&wantsLook&&!panel&&mode!=='intro'&&!capturing){fallbackLook=true;paintLook()}
+ if(mouseLookAllowed()&&!suspended&&wantsLook&&!panel&&mode!=='intro'&&!capturing){fallbackLook=true;paintLook()}
 })
 $('lookBtn').onclick=flipLook
 $('storeGuide').onclick=()=>show('map')
@@ -9664,6 +9764,7 @@ addEventListener('keydown',(e              )=>{
  if(e.key.toLowerCase()==='v'&&!panel)toggleAudio()
 })
 function beginSession(){
+ paintLook()
  // Request pointer lock directly inside the initiating click.
  if(window.matchMedia?.('(pointer:fine)').matches!==false)tryLook()
  enableAudio()

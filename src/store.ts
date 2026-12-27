@@ -28,8 +28,40 @@ function storeAction(){
  if(dist(player,threshold)<2.9)return 'Enter Skillern’s'
  return ''
 }
+// The 3P action walks through the same opening as keyboard movement. Route
+// through the centre of the doorway before crossing from either side.
+let storeRoute=null
+function beginStoreWalk(entering){
+ const points=[]
+ if(Math.abs(player.x-threshold.x)>.70)
+  points.push({x:threshold.x,z:entering?Math.min(player.z,11.26):Math.max(player.z,13.32)})
+ points.push({x:threshold.x,z:entering?13.61:10.69})
+ storeRoute={actor:player,points:points.map(metres)}
+}
+function stepStoreWalk(dt){
+ const a=metres(player),b=storeRoute.points[0],distance=dist(a,b)
+ const step=Math.min(distance,dt*2.65),t=distance?step/distance:1
+ const p=fromMetres({x:mix(a.x,b.x,t),z:mix(a.z,b.z,t)})
+ if(!openPoint(p)){storeRoute=null;walking=false;return}
+ const before=inStore(player)
+ Object.assign(player,p)
+ walking=step>0
+ if(walking){
+  walkCycle+=step*4.5
+  avatarYaw=angleToward(avatarYaw,Math.atan2(b.x-a.x,b.z-a.z),1-Math.exp(-dt*14))
+ }
+ if(before!==inStore(player)){
+  syncIndoorCamera();chime()
+  if(!before)notify('Skillern’s · Walk up to the soda fountain')
+ }
+ if(t===1){storeRoute.points.shift();if(!storeRoute.points.length)storeRoute=null}
+}
 let served=false
 function handleStore(cmd){
+ if(cameraSettings.mode==='third'&&(cmd==='Enter Skillern’s'||cmd==='Step outside')){
+  if(!storeRoute)beginStoreWalk(cmd==='Enter Skillern’s')
+  return
+ }
  if(cmd==='Enter Skillern’s'){Object.assign(player,{x:18.4,z:13.61,yaw:0,pitch:0});syncIndoorCamera();chime();notify('Skillern’s · Walk up to the soda fountain')}
  if(cmd==='Step outside'){Object.assign(player,{x:18.4,z:10.69,yaw:PI,pitch:0});syncIndoorCamera();chime()}
  if(cmd==='Talk to Ruth'){
@@ -82,6 +114,22 @@ function storeCutaway(cam){
  return {front,west,east,back,upper:front||west||east||back||cam.y>3.0,
   // C2-P11 wraps the north and east walls. C2-P06 is across its narrow rear wing.
   adjoining:cam.x>24.48||cam.z>24.48,north:cam.z>28.7}
+}
+// Independent reversible fades retain their progress when the player turns
+// back mid-transition. Only the selected architecture ever becomes transparent.
+function storeWallFades(){
+ const progress={front:0,west:0,east:0,back:0,upper:0,adjoining:0,north:0}
+ const alpha={...progress}
+ let last=performance.now()
+ return (hidden,now=performance.now())=>{
+  const step=clamp((now-last)/360,0,1)
+  last=now
+  for(const key of Object.keys(progress)){
+   const t=progress[key]=clamp(progress[key]+(hidden?.[key]?step:-step),0,1)
+   alpha[key]=1-t*t*(3-2*t)
+  }
+  return alpha
+ }
 }
 function buildStore(room:Batch,walls){
  let g=walls.upper

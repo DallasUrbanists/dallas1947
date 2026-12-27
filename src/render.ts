@@ -31,6 +31,7 @@ varying vec3 delta;
 uniform sampler2D page;
 uniform vec4 sun;
 uniform vec4 reveal;
+uniform float wallAlpha;
 float hash2(vec2 x){return fract(sin(dot(x,vec2(17.213,71.619)))*4401.395);}
 // Screen-door alpha coverage is order-independent, so objects between the
 // camera and the avatar remain visible without writing depth over every pixel.
@@ -166,7 +167,7 @@ void main(){
  if(letter.y< -9.)res=mix(col*vec3(1.35,1.25,1.2),air,haze*.079);
 
  float noise=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5;
- gl_FragColor=vec4(res+noise*.019,1.);
+ gl_FragColor=vec4(res+noise*.019,wallAlpha);
 }`
 let cvs=document.getElementById('view') as HTMLCanvasElement
 function direct(){
@@ -187,6 +188,8 @@ function direct(){
  gl.generateMipmap(gl.TEXTURE_2D)
  const uniform=name=>gl.getUniformLocation(program,name)
  let eu=uniform('eye'),lu=uniform('lens'),su=uniform('sun'),pu=uniform('place'),ru=uniform('reveal')
+ const opacity=uniform('wallAlpha'),translucent=[]
+ gl.uniform1f(opacity,1)
  let reveal=[0,0,0,0],noReveal=[0,0,0,0]
  return {
   resize(w,h){cvs.width=w;cvs.height=h;gl.viewport(0,0,w,h)},
@@ -200,17 +203,33 @@ function direct(){
     binds.push(()=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf);if(b.dirty&&attr==='position'){gl.bufferSubData(gl.ARRAY_BUFFER,0,b.p);b.dirty=false}gl.vertexAttribPointer(a,k,gl.FLOAT,false,0,0)})
    }
    const n=b.p.length/3
-   const submit=(p,eligible=fadeable)=>{gl.uniform4fv(pu,p);gl.uniform4fv(ru,eligible?reveal:noReveal);for(let f of binds)f();gl.drawArrays(gl.TRIANGLES,0,n)}
+   const draw=(p,eligible)=>{gl.uniform4fv(pu,p);gl.uniform4fv(ru,eligible?reveal:noReveal);for(let f of binds)f();gl.drawArrays(gl.TRIANGLES,0,n)}
+   const submit=(p,eligible=fadeable,alpha=1)=>{
+    if(alpha===1)draw(p,eligible)
+    else if(alpha>0)translucent.push({draw,p,alpha})
+   }
    submit.dispose=()=>{for(const b of buffers)gl.deleteBuffer(b)}
    return submit
-  },end(){}
+  },
+  end(){
+   if(!translucent.length)return
+   // Resolve the nearest facade surface first so trim, signs, window cases and
+   // back faces fade as a single layer over the already-drawn room and player.
+   gl.colorMask(false,false,false,false)
+   for(const part of translucent)part.draw(part.p,false)
+   gl.colorMask(true,true,true,true)
+   gl.depthFunc(gl.EQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
+   for(const part of translucent){gl.uniform1f(opacity,part.alpha);part.draw(part.p,false)}
+   gl.disable(gl.BLEND);gl.depthFunc(gl.LESS);gl.uniform1f(opacity,1)
+   translucent.length=0
+  }
  }
 }
 function babylon(B){
  const engine=new B.Engine(cvs,true,{preserveDrawingBuffer:true,stencil:false})
  const scene=new B.Scene(engine)
  scene.activeCamera=new B.FreeCamera('Rider',new B.Vector3(0,1,0),scene)
- const opts={attributes:['position','tint','uv'],uniforms:['eye','lens','sun','place','reveal'],samplers:['page']}
+ const opts={attributes:['position','tint','uv'],uniforms:['eye','lens','sun','place','reveal','wallAlpha'],samplers:['page']}
  let tex=new B.DynamicTexture('Storefront signs',atlas,scene,true,B.Texture.TRILINEAR_SAMPLINGMODE)
  tex.update(false)
  let eye,lens,sun,reveal
@@ -224,7 +243,7 @@ function babylon(B){
    let base=new B.Mesh('District',scene);base.setEnabled(false)
    base.setVerticesData('position',b.p,!!b.dynamic,3);base.setVerticesData('tint',b.c,false,3);base.setVerticesData('uv',b.uv,false,2)
    base.setIndices(Array.from({length:b.p.length/3},(_,i)=>i))
-   const submit=(p,eligible=fadeable)=>{
+   const submit=(p,eligible=fadeable,alpha=1)=>{
     let i=record.n++
     if(b.dirty){base.updateVerticesData('position',b.p,false,false);b.dirty=false}
     if(!record.pool[i]){
@@ -235,6 +254,9 @@ function babylon(B){
      record.pool.push(mesh)
     }
     let m=record.pool[i];m.setEnabled(true)
+    m.material.alpha=alpha
+    m.material.needDepthPrePass=alpha<1
+    m.material.setFloat('wallAlpha',alpha)
     for(let [k,v] of [['eye',eye],['sun',sun],['lens',lens],['place',p],['reveal',eligible?reveal:noReveal]] as any)m.material.setVector4(k,B.Vector4.FromArray(v))
    }
    submit.dispose=()=>{
@@ -253,13 +275,19 @@ function babylon(B){
 // Keep rough silhouettes in the district. Swap in full façades on approach.
 // Hysteresis avoids reloading a mesh on each frame at the threshold.
 let detailedCount=0
+function drawArchitecture(parts,pos,opacity){
+ for(const part of parts){
+  const alpha=opacity[part.name]
+  if(alpha>0)part.submit(pos,false,alpha)
+ }
+}
 function createBlock(r,batch){
  const draw=r.create(projectBatch(batch))
  if(!batch.cutaways)return draw
  const extra=Object.entries(batch.cutaways).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
- const submit=(pos,hidden)=>{
+ const submit=(pos,opacity)=>{
   draw(pos)
-  for(const part of extra)if(!hidden?.[part.name])part.submit(pos)
+  drawArchitecture(extra,pos,opacity)
  }
  submit.dispose=()=>{draw.dispose();for(const part of extra)part.submit.dispose()}
  return submit
@@ -272,7 +300,7 @@ function makeBlockCache(r,coarse){
  const base=new Map()
  for(const b of coarse)for(const key of ['p','c','uv'])b[key]=Float32Array.from(b[key])
  const queue=new Map()
- const update=(cam,hidden)=>{
+ const update=(cam,opacity)=>{
   const want=[]
   for(let j=0;j<blocks.length;j++){
     let b=blocks[j],d=blockDistance(b,cam)
@@ -301,7 +329,7 @@ function makeBlockCache(r,coarse){
     if(d>206&&!(block.b===0&&(block.a===8||block.a===10)&&d<364))continue
     if(!full.has(j)&&!base.has(j))base.set(j,r.create(projectBatch(coarse[j])))
     const submit=full.get(j)||base.get(j)
-    submit(pos,hidden)
+    submit(pos,opacity)
   }
   detailedCount=full.size
  }
@@ -347,6 +375,7 @@ function graphics(useBabylon){
  const r=useBabylon?babylon((window as any).BABYLON):direct()
  const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
  const drawFurniture=r.create(furniture,true)
+ const fades=storeWallFades()
  const storeDraws=Object.entries(storeWalls).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
  const vehicles=new Map()
  function moving(k,v){
@@ -366,9 +395,9 @@ function graphics(useBabylon){
    let eye=projectedCamera(cam,train),tr=poseM(train)
    r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,0],[bright,warm,0,0],cameraReveal())
    draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0]);drawFurniture([0,0,0,0])
-   const hidden=storeCutaway(cam)
-   for(const wall of storeDraws)if(!hidden?.[wall.name])wall.submit([0,0,0,0])
-   neighborhoods(cam,hidden);draws[2]([tr.x,0,tr.z,tr.yaw])
+   const opacity=fades(storeCutaway(cam))
+   drawArchitecture(storeDraws,[0,0,0,0],opacity)
+   neighborhoods(cam,opacity);draws[2]([tr.x,0,tr.z,tr.yaw])
    for(let s of [-1,1])for(let e of [-1,1])for(let j of [-1,1]){
      let p=world(tr,s*1.204,5.697*e+j*(.286+(s===1?train.door:0)*.538))
      draws[3]([p.x,0,p.z,tr.yaw])

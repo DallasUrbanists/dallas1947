@@ -8,9 +8,13 @@ const register=(obj,k,v)=>(obj[k]??=[]).push(v)
 const listeners=new Proxy({},{get:(obj,k)=>e=>handlers[k]?.forEach(f=>f(e))})
 let frame,calls=0,live=0,peak=0,released=0,uploads=0,bytes=0,peakBytes=0,bound
 const buffers=new Map(),arrays=new WeakMap()
-let position,atOrigin=false,submitted=null
+let position,atOrigin=false,submitted=null,alpha=1,blending=false,partialDraws=0
 let revealUniform=0,revealDraws=0,opaqueDraws=0,shaderSources=[]
 const gl=new Proxy({
+ BLEND:3042,
+ enable(cap){if(cap===this.BLEND)blending=true},
+ disable(cap){if(cap===this.BLEND)blending=false},
+ uniform1f(name,value){assert.equal(name,'wallAlpha');assert(value>=0&&value<=1);alpha=value},
  createBuffer(){const b={};buffers.set(b,0);live++;peak=Math.max(peak,live);return b},
  bindBuffer(_,b){bound=b},
  getAttribLocation:(_,name)=>name,
@@ -21,7 +25,7 @@ const gl=new Proxy({
  getUniformLocation:(_,name)=>name,
  shaderSource:(_,source)=>shaderSources.push(source),
  uniform4fv:(u,v)=>{assert(v.length===4&&v.every(Number.isFinite));if(u==='reveal')revealUniform=v[3];if(u==='place')atOrigin=v.every(x=>!x)},
- drawArrays:(mode,start,n)=>{assert(n>0);if(submitted&&atOrigin&&!revealUniform)submitted.push(position);calls++;if(revealUniform)revealDraws++;else opaqueDraws++}
+ drawArrays:(mode,start,n)=>{assert(n>0);if(alpha<1){assert(blending&&atOrigin);partialDraws++}if(submitted&&atOrigin&&!revealUniform)submitted.push(position);calls++;if(revealUniform)revealDraws++;else opaqueDraws++}
 },{get:(obj,p)=>p in obj?obj[p]:noop})
 const el=()=>({style:{},setAttribute(k,v){this[k]=v},append:child=>{ids[child.id]=child},focus:noop,getContext:s=>s==='2d'?{fillRect:noop,fillText:noop}:gl})
 const ids=Object.fromEntries([...html.matchAll(/ id="(.*?)"/g)].map(r=>[r[1],el()]))
@@ -30,7 +34,7 @@ for(let name of ['take1','take-1','land','gotoTitche','showGuide','gotoErvay','g
 for(let i=0;i<4;i++)ids['day'+i]=el()
 for(let i=0;i<8;i++)ids['chapter'+i]=el()
 for(let i=0;i<84;i++)ids['view'+i]=el()
-let document={getElementById:k=>ids[k],createElement:el,querySelectorAll:()=>[],addEventListener:(k,v)=>register(docs,k,v)}
+let document={pointerLockElement:null,getElementById:k=>ids[k],createElement:el,querySelectorAll:()=>[],addEventListener:(k,v)=>register(docs,k,v)}
 function changeLock(e){document.pointerLockElement=e;docs.pointerlockchange.forEach(f=>f())}
 ids.view.requestPointerLock=()=>changeLock(ids.view)
 document.exitPointerLock=()=>changeLock(null)
@@ -90,6 +94,11 @@ assert.equal(ids.hud.hidden,false)
 assert.match(ids.where.textContent,/620/)
 assert(calls>10)
 function press(key){listeners.keydown({key,preventDefault:noop});listeners.keyup({key})}
+assert.equal(ids.cameraMode.textContent,'3P')
+assert.equal(document.pointerLockElement,null)
+assert(ids.lookBtn.hidden&&ids.lookBtn.disabled)
+press('l');ids.lookBtn.onclick();assert.equal(document.pointerLockElement,null)
+press('q')
 assert.equal(document.pointerLockElement,ids.view)
 assert(tones>=10&&changes>10)
 press('p');frame(t+=1030);assert.match(ids.stats.textContent,/fps/);press('p');assert(ids.stats.hidden)
@@ -200,9 +209,11 @@ press('k');ids.cameraFov.value='100';ids.cameraFov.oninput();ids.cameraDone.oncl
 for(let i=0;i<6;i++)frame(t+=100)
 assert(Math.abs(run('camera().zoom-lensForFov(100)'))<.002)
 assert.equal(run('readCameraSettings().fov'),100)
+assert.equal(run('readCameraSettings().mode'),'third')
+assert.equal(run(`(()=>{const old=localStorage.getItem(CAMERA_KEY);localStorage.setItem(CAMERA_KEY,JSON.stringify({mode:'first'}));const pref=readCameraSettings();localStorage.setItem(CAMERA_KEY,old);return pref.mode})()`),'third')
 press('q');ids.quick.onclick();frame(t+=25)
 assert.equal(run('thirdAvailable()'),true);assert.equal(run('activeCameraRig'),'vehicle interior');assert(run('avatarVisible'));assert.equal(run('cameraSettings.mode'),'third')
-press('k');ids.cameraReset.onclick();assert.equal(run('cameraSettings.fov'),64);assert.equal(run('cameraSettings.distance'),3.5);assert.equal(run('cameraSettings.mode'),'first')
+press('k');ids.cameraReset.onclick();assert.equal(run('cameraSettings.fov'),64);assert.equal(run('cameraSettings.distance'),3.5);assert.equal(run('cameraSettings.mode'),'third')
 ids.cameraDone.onclick()
 console.log('Camera mode, FOV, boom zoom, avatar draw, camera collision, transport third-person and persistence passed.')
 
@@ -271,6 +282,7 @@ assert.equal(run('cameraSettings.distance'),3.5)
 // Test the AVATAR sightline against opaque fixed triangles actually submitted
 // by the standalone renderer. Ray and vertices are in projected metres.
 function checkSightline(label){
+ t+=400
  submitted=[]
  const [x,y,z,ax,ay,az]=run(`(()=>{
   const c=camera(),e=projectedCamera(c,train),a=cameraAvatar
@@ -296,22 +308,56 @@ function checkSightline(label){
  }
  submitted=null
 }
-// Cross the actual threshold, with a nonzero shoulder correction and pointer lock.
+// Check both sides of the doorway, including the camera position relative to the
+// moving avatar. Preserving just yaw, pitch and radius missed the Camera 04 jump.
+const fade=run('storeWallFades()')
+assert.equal(fade({front:true},t).front,1)
+assert(Math.abs(fade({front:true},t+180).front-.5)<1e-6)
+assert.equal(fade({front:true},t+360).front,0)
+assert.equal(fade(null,t+540).front,.5)
+assert(fade({front:true},t+630).front<.5)
+assert.equal(fade(null,t+1030).front,1)
+assert.equal(fade({front:true},t+1210).west,1)
+
 ids.view.requestPointerLock=()=>changeLock(ids.view)
-run("releaseLook();shopStart();player.z=11.99;player.pitch=-.33;resetCameraRig()")
-press('l');assert.equal(document.pointerLockElement,ids.view)
+run("shopStart();player.z=11.99;player.pitch=-.33;resetCameraRig()")
+press('l');assert.equal(document.pointerLockElement,null)
+assert(ids.lookBtn.hidden&&!ids.dragHint.hidden)
+const freeYaw=run('player.yaw')
+ids.view.onpointermove({pointerType:'mouse',movementX:100,movementY:0})
+ids.view.onpointerdown({pointerType:'mouse',pointerId:7,clientX:100,clientY:250})
+ids.view.onpointerup({pointerType:'mouse',pointerId:7})
+assert.equal(run('player.yaw'),freeYaw)
+assert(!run('fallbackLook||capturing'))
+press('q');press('l')
+assert.equal(document.pointerLockElement,ids.view)
+press('q')
+assert.equal(document.pointerLockElement,null)
+assert(ids.lookBtn.hidden)
+run('resetCameraRig()')
 advance()
 const pose=()=>run(`(()=>{
  const cam=camera(.12),eye=projectedCamera(cam,train),a=cameraAvatar
  const dx=a.x-eye.x,dz=a.z-eye.z,dy=a.y+torsoHeight-cam.y
- return {yaw:cam.yaw,pitch:cam.pitch,radius:Math.hypot(dx,dz,dy),zoom:cam.zoom,
+ return {dx,dy,dz,yaw:cam.yaw,pitch:cam.pitch,radius:Math.hypot(dx,dz,dy),zoom:cam.zoom,
   lateral:dx*cos(cam.yaw)-dz*sin(cam.yaw),vertical:dy*cos(cam.pitch)-Math.hypot(dx,dz)*sin(cam.pitch)}
 })()`)
 const sameView=(a,b)=>{
- for(const k of ['yaw','pitch','radius','zoom'])assert(Math.abs(a[k]-b[k])<.00005,k+': '+a[k]+' vs '+b[k])
+ for(const k of ['yaw','pitch','radius','zoom','dx','dy','dz'])assert(Math.abs(a[k]-b[k])<.00005,k+': '+a[k]+' vs '+b[k])
  assert(Math.abs(b.lateral)+Math.abs(b.vertical)<.00001,'avatar centred')
 }
+// Compare a fixed sidewalk point at the same player position under each rig.
+for(const distance of [1.5,3.5,8])for(const pitch of [-.62,0,.36]){
+ run(`player.pitch=${pitch};cameraSettings.distance=${distance};resetCameraRig();walking=true;walkCycle=.88`)
+ const before=pose()
+ run('player.z=12.001;syncIndoorCamera()')
+ sameView(before,pose())
+ run('player.z=11.99;syncIndoorCamera()')
+}
+run('cameraSettings.distance=3.5;player.pitch=-.33;resetCameraRig()')
 const entry=pose()
+run('draw(sec,camera(),train,travelers,traffic)')
+const partialBefore=partialDraws
 run('keys.add("w");move(.025);keys.clear()')
 assert(run('inStore(player)'))
 sameView(entry,pose())
@@ -323,6 +369,7 @@ changeLock(ids.view);docs.pointerlockerror.forEach(f=>f())
 assert.equal(document.pointerLockElement,null)
 assert(!run('fallbackLook||capturing'))
 checkThird('Skillern doorway','building interior')
+assert(partialDraws>partialBefore&&!blending&&alpha===1)
 checkSightline('entrance')
 run('player.x=18.4;player.z=16.8')
 checkThird('Skillern counter','building interior')
@@ -355,22 +402,31 @@ run('Object.assign(player,{x:23,z:18});Object.assign(indoorRig,{yaw:-PI*.75,pitc
 checkSightline('adjoining building')
 run('Object.assign(player,{x:18.4,z:18});Object.assign(indoorRig,{yaw:PI,pitch:-.55,radius:8})')
 checkSightline('prescription wall')
-run('handleStore("Step outside")')
-assert.equal(document.pointerLockElement,ids.view)
-assert.equal(ids.lookBtn.disabled,false)
+run('player.x=18.4;player.z=12.3;handleStore("Step outside");for(let i=0;i<100;i++)move(.02)')
+assert.equal(document.pointerLockElement,null)
+assert.equal(ids.lookBtn.disabled,true)
 assert.equal(run('storeCutaway(camera())'),null)
 checkThird('Skillern exit','street')
 press('l')
 run("shopStart();player.z=10.69;player.yaw=.36;camera(.2)")
 const actionEntry=pose()
+const startZ=run('player.z')
 run('handleStore(storeAction())')
+assert.equal(run('player.z'),startZ,'E does not teleport')
+let steps=0
+while(run('storeRoute!==null')&&steps++<130){
+ const step=run('(()=>{const p=metres(player);move(.02);return dist(p,metres(player))})()')
+ assert(step<=.054)
+ sameView(actionEntry,pose())
+}
+assert(steps>10&&steps<130&&run('inStore(player)'))
 sameView(actionEntry,pose())
-press('q');assert.equal(ids.lookBtn.disabled,false)
+press('q');assert.equal(ids.lookBtn.disabled,false);assert.equal(document.pointerLockElement,ids.view)
 press('q');assert.equal(ids.lookBtn.disabled,true)
 run('player.z=12.01;keys.add("s");move(.025);keys.clear()')
-assert(!run('indoorRig||inStore(player)||wantsLook||capturing||fallbackLook'))
+assert(!run('indoorRig||inStore(player)||capturing||fallbackLook'))
 assert.equal(document.pointerLockElement,null)
-console.log('Skillern walk and action entry, centred view, drag, zoom, WASD, wall cutaways, dialogue, toggles and mouse restore passed.')
+console.log('Skillern walk and action entry, centred view, drag, zoom, WASD, smooth wall fades, dialogue, 3P drag-only controls and camera continuity passed.')
 run('atTerminal();resetCameraRig()')
 checkThird('Union Terminal platform','terminal')
 run('rideTrain()')
