@@ -25,7 +25,8 @@ const roadmapSource='const ROADMAP_PAGE='+JSON.stringify(roadmapHTML).replaceAll
 const html=read('src/frame.html').replace('/*GAME*/',()=>roadmapSource+source)
 fs.mkdirSync('dist',{recursive:true})
 fs.mkdirSync('dist/roadmap/tiles',{recursive:true})
-for(const [id] of JSON.parse(read('roadmap/vicinity.json'))){
+const cityTiles=JSON.parse(read('roadmap/registration.json')).tiles
+for(const [id] of [...JSON.parse(read('roadmap/vicinity.json')),...cityTiles]){
  const path='roadmap/tiles/'+id+'.webp'
  fs.copyFileSync(path,'dist/'+path)
 }

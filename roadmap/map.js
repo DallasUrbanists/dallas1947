@@ -143,6 +143,17 @@ function makeAtlas(){
   cx=(l+r)/2;cy=(b+t)/2
   showNeighborhood()
  }
+ function locate(id){
+  size()
+  const [[l,r],[t,b]]=reference.extent(id)
+  reset()
+  cx=(l+r)/2;cy=(t+b)/2
+  s=Math.max(.09,Math.min(.55,w*.91/(r-l),h*.9/(b-t)))
+  layers.history=true;printMode.value='auto'
+  if(!Number(opacity.value))opacity.value='85'
+  whole=false
+  showNeighborhood()
+ }
  function layersChanged(){
   hover=overRoad=null;tip.hidden=true;canvas.classList.remove('over')
  }
@@ -159,7 +170,7 @@ function makeAtlas(){
  function block(n){frame([n.name.slice(6)])}
  function centerDistrict(i){
   if(i===0)return frame([...blocks.keys()])
-  size();[cx,cy]=project(districts[i].slice(2,4));s=Math.max(cityScale(),.09);showNeighborhood()
+  size();[cx,cy]=project(districts[i].slice(2,4));s=Math.max(cityScale(),.18);showNeighborhood()
  }
  const anchors=[]
  function anchor(kind,id,code,title){
@@ -300,6 +311,8 @@ function makeAtlas(){
   const link=(href,name)=>'<a rel="noreferrer" target="_blank" href="'+escape(href)+'">'+name+'</a>'
   display('<div class="caps">Map notes · March 2, 1947</div><h2 id="modalTitle">Reading the map</h2>'+
    '<h3>Dallas Vicinity · 1950 census</h3><p>'+link(snapshot.references.D300[2],'D300 · National Archives 44271263')+' pairs page 2 (north) with page 1 (south). The stitched map uses both full scans at about 8 ft per pixel. Positions across Dallas can differ by hundreds of feet. Folds, marks and missing ink remain, and the underlying map date is unresolved.</p>'+
+   '<h3>Dallas city sheets · 1950 census</h3><p>Auto detail loads all 16 city sheets as you zoom. Toggle Vicinity only to compare. The original folds and gaps remain visible. A sheet can cross several districts.</p>'+
+   '<p>We matched printed street junctions, water features and boundary turns to the vicinity map and neighboring sheets. When we left out one vicinity point at a time, the median difference was 168 ft and the largest was 789 ft. The eastern joins and the West Fork fold need further checks. These later maps cannot establish a 1947 boundary or a road width.</p>'+
    '<h3>Downtown · September 28, 1949</h3><p>Auto detail brings in '+link(snapshot.references.D301[2],'D301 · sheet 8')+' between Houston and Harwood at about 2.2 ft per pixel. Choose Vicinity only to compare the two maps. Adjust opacity to read the survey over the print.</p>'+
    '<p>At Downtown crossings left out of the alignment, the typical offset (root mean square) was 21 ft on the vicinity sheet and 19 ft on sheet 8. The measurements compare printed streets to our survey corridors. Individual corners can differ more.</p>'+
    '<p>Neither map establishes conditions on March 2, 1947. Printed boundaries, tracks and streets add no progress credit. Survey outlines and street labels stay sharp when the printed map reaches its limit.</p>'+
@@ -602,5 +615,5 @@ function makeAtlas(){
  })
  reference.ready(schedule)
  new ResizeObserver(schedule).observe(canvas)
- return {frame,centerDistrict,block,sheets,layersChanged,findRoad,selectRoad,roadFocus,street:()=>selected,gaps,render,reset,zoom,focus,detail,step,explore,find,sources,isStudy:()=>study}
+ return {locate,frame,centerDistrict,block,sheets,layersChanged,findRoad,selectRoad,roadFocus,street:()=>selected,gaps,render,reset,zoom,focus,detail,step,explore,find,sources,isStudy:()=>study}
 }

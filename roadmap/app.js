@@ -232,6 +232,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b)return
  const a=b.dataset
+ if(a.locate){book='';modal.close();page('neighborhoods');chart.locate(+a.locate);return}
  if(a.sheet)return census(+a.sheet)
  if(navigate(a))return
  if(a.tab){book='';page(a.tab)}
@@ -278,7 +279,7 @@ document.addEventListener('click',e=>{
   if(i!==district||blockScope&&!blockScope.leaves.includes(n))setDistrict(i)
   showMilestone(n.phase)
  }
- if(a.locate){modal.close();gridFocus(records.get(a.locate))}
+ if(a.locate){book='';modal.close();gridFocus(records.get(a.locate))}
 })
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape'||modal.open)return

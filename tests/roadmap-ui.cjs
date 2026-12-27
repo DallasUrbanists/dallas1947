@@ -9,7 +9,7 @@ module.exports=async function checkMap(page){
  class Image{
   set src(value){
    this.inline=value.startsWith('data:image/webp;base64,UklGR')
-   assert(this.inline||/^tiles\/[124]-\d-\d\.webp$/.test(value))
+   assert(this.inline||/^tiles\/(?:[124]-\d-\d|p\d+(?:-\d+)?)\.webp$/.test(value))
    this.onload()
   }
  }
@@ -173,7 +173,24 @@ module.exports=async function checkMap(page){
   activate({action:'census'})
   activate({sheet:'16'})
   assert.match(select('#article').innerHTML,/Sheet 16 of 16/)
-  activate({action:'dismiss'})
+  for(let i=0;i<16;i++){
+   step('chart.centerDistrict('+i+');paintMap()')
+   assert.match(select('#mapDate').textContent,/1950 census/)
+  }
+  for(let id=1;id<=17;id++){
+   const sheet=id===17?13:id
+   activate({sheet:String(sheet)})
+   assert(select('#article').innerHTML.includes('data-locate="'+id+'"'))
+   activate({locate:String(id)})
+   step('paintMap()')
+   assert.match(select('#mapDate').textContent,/1950 census/)
+   assert.equal(select('#printMode').value,'auto')
+   step('chart.zoom(6);paintMap()')
+   select('#printMode').value='vicinity'
+   step('paintMap()')
+   assert.match(select('#mapDate').textContent,/Vicinity/)
+   select('#printMode').value='auto'
+  }
   step('actions.home()')
  }
  // Simulate asynchronous tile delivery and a missing optional file. The
@@ -200,8 +217,9 @@ module.exports=async function checkMap(page){
  assert.equal(requests.length,0)
  view.s=1
  map.paint(ctx,view)
- assert.equal(requests.length,2)
- assert(requests.every(([url])=>url.startsWith('data:image/webp;')))
+ assert.equal(requests.filter(([url])=>url.startsWith('data:image/webp;')).length,2)
+ assert(requests.length<=4)
+ assert(requests.some(([url])=>url==='roadmap/tiles/p8.webp'))
  for(const [,img] of requests)img.onload()
  assert.match(map.paint(ctx,view),/sheet 8/)
 }

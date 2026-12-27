@@ -178,7 +178,11 @@ function census(page=8){
  const url='https://commons.wikimedia.org/wiki/File:1950_Census_Enumeration_District_Maps_-_Texas_(TX)_-_Dallas_County_-_Dallas_-_ED_259-1_to_581_-_NARA_-_44271246_(page_'+page+').jpg'
  display('<div class="caps">1950 census · D301 · Dallas</div><h2 id="modalTitle">Sheet '+page+' of 16</h2>'+
   '<div class="index10">'+Object.keys(censusSheets).map(k=>'<button data-sheet="'+k+'" aria-pressed="'+(+k===page)+'">'+k+'</button>').join('')+'</div>'+
-  '<p class="fine">'+(page===8?'Downtown inset registered at the surveyed crossings only.':'Registration pending. Check adjoining sheets and street controls before overlaying this print.')+'</p>'+
+  snapshot.plates.filter(p=>p.sheet===page).map(p=>
+   '<p><button class="plain" data-locate="'+p.id+'">'+(p.id===17?'Locate lake inset':'Locate on map')+' →</button></p>'+
+   '<p class="fine">'+esc(p.evidence)+' · '+p.count+' alignment points · '+p.rms+' ft root mean square difference</p>').join('')+
+  '<p class="fine">Fit measures agreement at the points used. Positions elsewhere can differ by hundreds of feet.'+
+  (page===8?' The surveyed Downtown inset keeps its own alignment.':'')+'</p>'+
   '<a class="plain" href="'+url+'" target="_blank" rel="noreferrer">Open full-resolution source ↗</a>'+
   '<img class="folioMap" src="data:image/jpeg;base64,'+censusSheets[page]+'" alt="Dallas census page '+page+' in its original orientation">'+
   '<p class="fine">National Archives 44271246 · U.S. Census Bureau. Sheet numbers are separate from project districts. The 1950 ink is reference material only.</p>')

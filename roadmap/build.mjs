@@ -57,7 +57,19 @@ export function inventory(load=safePath){
  const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
  if(digest(JSON.stringify(tiles))!=='9bcd7be57f417a2270a6943cccd0c898e96e86ca4402a12bb8dac9047e9b7a1b')
   throw Error('Unexpected D300/D301 tile inventory')
- for(const [id,sha] of tiles){
+ const registration=JSON.parse(read('roadmap/registration.json'))
+ const expected=[]
+ snapshot.plates=registration.plates.map(({id,sheet,extent,tiles,cut,matrix,warp,evidence,controls,rms,native,scan},index)=>{
+  if(id!==index+1||sheet!==(id===17?13:id)||matrix.length!==6||matrix[0]*matrix[3]<=matrix[1]*matrix[2]||
+     warp.length!==25||!controls.every(n=>registration.pairs[n])||controls.length<3||!cut.length||
+     !/^[a-f0-9]{64}$/.test(scan)||![extent,...tiles].every(([x,y,w,h])=>x>=0&&y>=0&&w>0&&h>0&&x+w<=native[0]&&y+h<=native[1]))
+   throw Error('Invalid D301 registration '+id)
+  expected.push('p'+id,...tiles.map((_,j)=>'p'+id+'-'+j))
+  return {id,sheet,extent,tiles,cut,matrix,warp,evidence,count:controls.length,rms}
+ })
+ if(snapshot.plates.length!==17||expected.join()!==registration.tiles.map(t=>t[0]).join())
+  throw Error('Incomplete D301 mosaic')
+ for(const [id,sha] of [...tiles,...registration.tiles]){
   const bytes=load('roadmap/tiles/'+id+'.webp')
   if(digest(bytes)!==sha)throw Error('Incorrect census tile '+id)
   if(id.startsWith('8-')||id==='city'||id==='1-4-4')basemapImages[id]=bytes.toString('base64')
