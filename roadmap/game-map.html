@@ -1,5 +1,5 @@
  <section id="game-map" hidden aria-label="Game map of Dallas, March 2, 1947">
-  <svg id="gmBase" aria-hidden="true" fill="none"><g id="gmReference"><g id="gmNetwork" class="gmNetwork"></g></g></svg>
+  <svg id="gmBase" aria-hidden="true" fill="none"><g id="gmReference"><path id="gmCorridors" fill-rule="evenodd" vector-effect="non-scaling-stroke"/><g id="gmNetwork" class="gmNetwork"></g></g></svg>
   <svg id="gmCanvas" role="group" tabindex="0" aria-label="Game map. Arrow keys to pan, plus or minus to zoom. Search for individual features."></svg>
   <svg id="gmVeil" aria-hidden="true" fill="none">
    <g id="gmTerritory">
@@ -23,6 +23,13 @@
    <button data-gm="close" class="gmClose" aria-label="Close panel">×</button>
    <strong>Map layers</strong>
    <button data-gm="city">Fit Dallas limits</button>
+   <fieldset id="gmStudy">
+    <legend>Phase 0 street study</legend>
+    <label><input type="checkbox" data-show="study">Street comparison</label>
+    <label><input type="checkbox" data-show="corridors">Freeway corridors</label>
+    <label><input type="checkbox" data-show="removed">Show removed roads</label>
+    <small id="gmReviewCount"></small>
+   </fieldset>
    <div id="gmChoices"></div>
    <button class="gmFocus" data-gm="focus" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 11h14M9 14v1m6-1v1M9 18l-3 4m9-4 3 4"/></svg>Transit-focus</button>
    <button data-gm="about">Coverage and sources →</button>

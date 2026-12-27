@@ -54,7 +54,15 @@ def ring(r):
     return p
 edge, *red = map(ring,data['outline'])
 orange = list(map(ring,data['unnamed']))
-assert len(red)==4 and len(orange)==6
+assert len(red)==6 and len(orange)==6
+big,small = red[:2]
+assert 238 < big.area/43560 < 240 and 3.5 < small.area/43560 < 3.7
+# Both joins are now solid. Keep both pockets unshaded by the orange overlay.
+mask = sh.Polygon(edge.exterior,[p.exterior for p in red])
+for pt in [(-10700,2370),(-21776,8120),(-22600,8627)]:
+    assert mask.covers(sh.Point(pt)),pt
+for pt in [(-22018,8480),(-8640,3050),(-9045,4447)]:
+    assert not mask.covers(sh.Point(pt)),pt
 assert sh.Polygon(edge.exterior,[p.exterior for p in red+orange]).is_valid
 assert sh.union_all(red).disjoint(sh.union_all(orange))
-print('Source clip unchanged. Reviewed 49 gaps and 1 island. Four named exclusions, six optional tracts.')
+print('Source clip unchanged. Reviewed 49 gaps and 1 island. Four named exclusions, two Cut-Off pockets, six optional tracts.')

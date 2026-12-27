@@ -122,11 +122,37 @@ def trim(ring):
     assert body.is_valid and not body.interiors and abs(body.area-rounded.area)<500
     return [int(v) for xy in body.exterior.coords for v in xy]
 
+def cutoff(outer):
+    # Extend only the two ends of the 1946 Fort Worth Cut-Off road strips.
+    # The western join of tract 3 was already closed in screen_geometry.
+    # D291 additions 482/383 and 479/392, checked against D166 and D301/7.
+    points = list(zip(outer[::2],outer[1::2]))
+    original = Polygon(points)
+    pockets = []
+    for start, end, mouth, inside in [
+        ((-10687,2295),(-10703,4071),(-10708,2295),(-10707,2470)),
+        ((-21776,8623),(-21780,8066),(-21772,8066),(-21773,8196)),
+    ]:
+        i,j = points.index(start), points.index(end)
+        if i>=j:
+            raise ValueError('Fort Worth Cut-Off geometry needs review')
+        if start[0] == -10687:
+            pocket = [inside,*points[i+1:j+1],inside]
+            points[i+1:j+1] = [mouth]
+        else:
+            pocket = [inside,*points[i:j],inside]
+            points[i:j] = [mouth]
+        pockets.append(pocket)
+    result = Polygon(points,pockets)
+    assert result.is_valid and result.covers(original.representative_point())
+    assert original.difference(result).area<1000 and 3000<result.area-original.area<5000
+    return [[v for xy in seq for v in xy] for seq in [points,*pockets]]
+
 def reviewed(cleaned):
     outer, candidates = inventory(cleaned)
     return dict(places=PLACES,
                 districts=[[NAMED[6],-96.83563,32.82268]],
-                outline=[trim(outer),*(trim(candidates[i]) for i in NAMED)],
+                outline=[*cutoff(trim(outer)),*(trim(candidates[i]) for i in NAMED)],
                 unnamed=[local(candidates[i].exterior.coords) for i in UNNAMED])
 
 def main(folder):

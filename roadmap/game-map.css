@@ -122,7 +122,18 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
 .gmLimits{stroke:var(--limit-ink);stroke-width:2.1;opacity:0}
 .limits .gmLimits{opacity:1}
 .gmNetwork{stroke:#49667b;stroke-width:1.55;opacity:0}
-.gmRoad1{stroke-dasharray:3 4;opacity:.68}
+.gmRoad1,.gmRoad4{stroke:#593983;stroke-dasharray:5 3;opacity:0;visibility:hidden}
+.removed .gmRoad1,.removed .gmRoad4{opacity:1;visibility:visible}
+.removed .gmRoad4{opacity:.5}
+.detail .gmRoad3{stroke-width:2.1}
+#gmCorridors{fill:#8159aa;fill-opacity:.28;stroke:#70508b;stroke-opacity:.76;stroke-width:1.2;opacity:0}
+.corridors #gmCorridors{opacity:1}
+#gmStudy{border:0;border-bottom:1px solid #ddd6c5;padding:0 0 10px;margin:10px 0 4px;min-width:0}
+#gmStudy legend{font:700 11px/1.4 "Segoe UI",sans-serif;color:var(--brick);text-transform:uppercase;letter-spacing:.07em;padding:0}
+#gmStudy small{display:block;font-size:13px;line-height:1.35;margin:2px 0}
+#gmStudy label:after{content:"";margin-left:auto;width:15px;border-top:2px solid #49667b}
+#gmStudy label:has([data-show="corridors"]):after{height:11px;border:1px solid #70508b;background:#8159aa47;border-radius:3px}
+#gmStudy label:has([data-show="removed"]):after{border-top:2px dashed #593983}
 .gmRoad2{opacity:.39}
 .wide .gmNetwork{stroke-width:.85}
 .modern .gmNetwork{opacity:.74}
@@ -143,7 +154,7 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
  #gmBar button span{display:none}
 }
 @media(prefers-reduced-motion:no-preference){
- .gmLimits,.gmNetwork{transition:opacity .28s ease,stroke-width .24s ease,visibility .28s}
+ .gmLimits,.gmNetwork,#gmCorridors,.gmRoad1,.gmRoad4{transition:opacity .28s ease,stroke-width .24s ease,visibility .28s}
  #gmBar button,.gmZoom button,#gmLayers button,.gmTools button{transition:color .22s,background-color .22s}
  #gmTip,.gmPop,#gmKey,#gmBar button,#game-map{
   transition:opacity .19s ease,translate .19s ease,display .19s allow-discrete,background-color .22s,color .22s

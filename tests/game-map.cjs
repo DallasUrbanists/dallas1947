@@ -9,7 +9,7 @@ module.exports=function testGameMap(step,select){
  map.addEventListener=(k,fn)=>actions[k]=fn
  const click=dataset=>{actions.click({target:{closest:()=>({dataset})}});step('0')}
  const attrs={}
- for(const id of ['gmTint','gmTerritory','gmOutline','gmTowns','gmUnnamed']){
+ for(const id of ['gmTint','gmTerritory','gmOutline','gmTowns','gmUnnamed','gmCorridors']){
   attrs[id]={}
   select('#'+id).setAttribute=(k,v)=>attrs[id][k]=v
  }
@@ -33,7 +33,7 @@ module.exports=function testGameMap(step,select){
  assert(data.roads.every(r=>!['PAPER','CAD ONLY'].includes(r[3])&&r[6].every(line=>line.length>=4&&!(line.length%2)&&line.every(Number.isFinite))))
  const display=step('cityDisplay')
  assert.equal(display.places.length,16)
- assert.equal(display.outline.length,5)
+ assert.equal(display.outline.length,7)
  assert.equal(display.unnamed.length,6)
  assert.equal(display.districts[0][0],"Fresh Water Supply District No. 7")
  assert([...display.outline,...display.unnamed].every(r=>r.length>=8&&r[0]===r.at(-2)&&r[1]===r.at(-1)))
@@ -77,12 +77,35 @@ module.exports=function testGameMap(step,select){
  click({gm:'compare'})
  assert.match(classes.class,/modern/)
  assert.match(select('#gmNetwork').innerHTML,/gmRoad2/)
+ const review=step('roadReview')
+ assert.equal(review.extra.length,10941)
+ assert.equal(Object.keys(review.removed).length,3805)
+ assert.equal(review.pending.length,880)
+ assert.equal((attrs.gmCorridors.d.match(/Z/g)||[]).length,review.hull.length)
+ assert.doesNotMatch(classes.class,/removed|corridors/)
+ assert.doesNotMatch(query('GIS 34532'),/Modern GIS #34532\b/)
+ assert.match(query('GIS 55975'),/S GOOD LATIMER EXPY/)
+ toggle('corridors',true)
+ assert.match(classes.class,/corridors/)
+ toggle('removed',true)
+ assert.match(classes.class,/removed/)
+ assert.match(query('GIS 34532'),/N CENTRAL EXPY NB/)
+ click({go:panel.innerHTML.match(/data-go="(g\d+)"/)[1]})
+ assert.match(panel.innerHTML,/Freeway lanes removed/)
+ assert.match(panel.innerHTML,/MapServer\/0/)
+ toggle('removed',false)
+ assert(panel.hidden)
+ assert.doesNotMatch(query('GIS 34532'),/Modern GIS #34532\b/)
+ toggle('study',false)
+ assert.match(classes.class,/corridors/)
+ assert.doesNotMatch(classes.class,/modern/)
+ toggle('study',true)
  assert.match(query('Stevens Village'),/Modern GIS #96/)
  click({go:panel.innerHTML.match(/data-go="(g\d+)"/)[1]})
  assert.match(panel.innerHTML,/Excluded from progress/)
  assert.match(canvas.innerHTML,/STEVENS VILLAGE DR|#0b5a80/)
  click({gm:'progress'})
- assert.doesNotMatch(classes.class,/modern/)
+ assert.doesNotMatch(classes.class,/modern|corridors|removed/)
  assert(panel.hidden)
  assert.doesNotMatch(query('Stevens Village'),/Modern GIS/)
  click({gm:'explore'})

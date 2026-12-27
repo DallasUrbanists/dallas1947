@@ -45,9 +45,13 @@ function gameReference(source,layer){
   box[0]=Math.min(box[0],ring[i]);box[1]=Math.min(box[1],ring[i+1])
   box[2]=Math.max(box[2],ring[i]);box[3]=Math.max(box[3],ring[i+1])
  }
+ const pending=new Set(roadReview.pending)
+ let showRemoved=false
+ const included=f=>!f.excluded||showRemoved
+ $('#gmCorridors').setAttribute('d',path(roadReview.hull))
  function prepare(){
   if(roads.length)return
-  for(const [oid,seg,name,kind,fcc,context,parts] of source.roads){
+  for(const [oid,seg,name,kind,fcc,context,parts,sourceLayer=2] of source.roads.concat(roadReview.extra)){
    const paths=parts.map(flat=>{
     const p=[]
     for(let i=0;i<flat.length;i+=2)p.push([flat[i],flat[i+1]])
@@ -57,17 +61,19 @@ function gameReference(source,layer){
    const bounds=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
    const center=[(bounds[0]+bounds[2])/2,(bounds[1]+bounds[3])/2]
    const id='gis/'+oid+(context?'/park':'')
-   const sub=(context?'Park Cities':'Dallas')+' · Modern GIS #'+oid
-   const f={id,sub,name,label:name,kind,fcc,seg,context,paths,box:bounds,center,type:'gis',
+   const excluded=roadReview.removed[oid]
+   const review=pending.has(oid)
+   const sub=(context?'Park Cities':'Dallas')+' · Modern GIS #'+oid+(excluded?' · Removed':review?' · Check connection':'')
+   const f={id,sub,excluded,review,sourceLayer,name,label:name,kind,fcc,seg,context,paths,box:bounds,center,type:'gis',
     terms:searchText([name,'GIS',oid,seg].join(' ')),n:'g'+roads.length}
    roads.push(f)
    const tileId=center.map(v=>Math.floor(v/size)).join()
    let tile=tiles.get(tileId)
-   if(!tile)tiles.set(tileId,tile={box:bounds.slice(),ink:['','',''],items:[]})
+   if(!tile)tiles.set(tileId,tile={box:bounds.slice(),ink:['','','','',''],items:[]})
    tile.items.push(f)
    bounds.forEach((v,i)=>tile.box[i]=(i<2?Math.min:Math.max)(tile.box[i],v))
-   const major=kind==='RAMP'||/^A1/.test(fcc)||/\b(FWY|EXPY|RAMP|ACRD|I \d+)\b/.test(name)
-   tile.ink[context?2:major?1:0]+=parts.map(flat=>'M'+flat.join(' ')).join('')
+   const style=excluded?(context?4:1):context?2:sourceLayer===1?3:0
+   tile.ink[style]+=parts.map(flat=>'M'+flat.join(' ')).join('')
   }
   for(const tile of tiles.values()){
    tile.svg=tile.ink.map((d,i)=>d?'<path vector-effect="non-scaling-stroke" class="gmRoad'+i+'" d="'+d+'"/>':'').join('')
@@ -76,7 +82,8 @@ function gameReference(source,layer){
  }
  const network=$('#gmNetwork')
  let last='',nearby=[]
- function draw(x,y,s,w,h,limits,compare,dim,shade,unnamed){
+ function draw(x,y,s,w,h,limits,compare,dim,shade,unnamed,corridors,removed){
+  showRemoved=removed
   const u=w/2-x*s,v=h/2-y*s
   const transform='translate('+u+' '+v+') scale('+s+')'
   layer.setAttribute('transform',transform)
@@ -90,12 +97,12 @@ function gameReference(source,layer){
    nearby=keys.map(k=>tiles.get(k))
    network.innerHTML=nearby.map(t=>t.svg).join('')
   }
-  layer.setAttribute('class',(s<.017?'wide':'detail')+(dim?' dim':'')+(limits?' limits':'')+(compare?' modern':''))
+  layer.setAttribute('class',(s<.017?'wide':'detail')+(dim?' dim':'')+(limits?' limits':'')+(compare?' modern':'')+(corridors?' corridors':'')+(removed?' removed':''))
  }
  function nearest([x,y],radius){
   let hit
   const close=([l,t,r,b])=>r>=x-radius&&l<=x+radius&&t<=y+radius&&b>=y-radius
-  for(const tile of nearby)if(close(tile.box))for(const f of tile.items)if(close(f.box)){
+  for(const tile of nearby)if(close(tile.box))for(const f of tile.items)if(included(f)&&close(f.box)){
    for(const path of f.paths)for(let i=1;i<path.length;i++){
     const [u,v]=path[i-1],dx=path[i][0]-u,dy=path[i][1]-v
     const t=Math.max(0,Math.min(1,((x-u)*dx+(y-v)*dy)/(dx*dx+dy*dy)))
@@ -106,7 +113,7 @@ function gameReference(source,layer){
   return hit
  }
  function labels(project,candidates){
-  for(const tile of nearby)for(const f of tile.items)for(const line of f.paths){
+  for(const tile of nearby)for(const f of tile.items)if(included(f))for(const line of f.paths){
    const a=project(line[0]),b=project(line.at(-1))
    const len=Math.hypot(a[0]-b[0],a[1]-b[1])
    if(len<Math.max(85,f.name.length*8+28))continue
@@ -115,5 +122,5 @@ function gameReference(source,layer){
    candidates.push({f,pts,len})
   }
  }
- return {box,draw,nearest,roads,labels,placeNames}
+ return {box,draw,included,nearest,roads,labels,placeNames}
 }

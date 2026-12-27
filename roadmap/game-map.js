@@ -92,6 +92,10 @@ function createGameView(){
  const names={limits:'1947 limits · provisional',shade:'Shade outside Dallas',street:'Streets & passages',building:'Buildings',water:'Waterways',route:'Transit',labels:'Place names',unnamed:'Unnamed boundaries'}
  const visible=Object.fromEntries(Object.keys(names).map(k=>[k,true]))
  visible.unnamed=false
+ visible.corridors=false
+ visible.removed=false
+ const removedCount=Object.keys(roadReview.removed).length.toLocaleString('en-US')
+ $('#gmReviewCount').textContent=removedCount+' modern road segments set aside for historical review.'
  const items=[],index=new Map(),colors=['#ad3924','#006560','#7044a5','#985715','#25438d','#963e72','#327532','#9c312e','#2c658a','#584097','#87511b','#046955','#843a67','#25458c','#6e5913','#8a353f','#546427','#2d6680']
  const ft=1/.3048
  const project=([lon,lat])=>[(lon+96.7998)*93684*ft,(32.7776-lat)*110906*ft]
@@ -167,7 +171,12 @@ function createGameView(){
   const b=control('compare')
   b.hidden=progress||focus
   b.setAttribute('aria-pressed',comparing())
-  b.textContent=comparing()?'Modern streets · unverified':'Compare GIS'
+  b.textContent=comparing()?(visible.removed?'All modern streets':'Phase 0 · unverified'):'Compare GIS'
+  $('#gmStudy').hidden=progress||focus
+  for(const k of ['study','corridors','removed']){
+   const input=$('#gmStudy').querySelector('[data-show="'+k+'"]')
+   if(input)input.checked=k==='study'?compare:visible[k]
+  }
  }
  function cityView(){
   clear()
@@ -248,7 +257,7 @@ function createGameView(){
   W=canvas.clientWidth;H=canvas.clientHeight
   if(!scale){
    if(root.hasAttribute?.('data-review-city')){
-    compare=true;visible.route=false
+    compare=true;visible.route=false;visible.corridors=true
     ;[cx,cy,scale]=fit([reference])
    }else [cx,cy,scale]=home()
    compareButton()
@@ -266,7 +275,7 @@ function createGameView(){
  const chip=f=>'<span class="gmStatus"><i style="background:'+status(f)+'"></i>'+mapStates[f.assessment.state][1]+'</span>'
  function draw(){
   if(root.hidden||!W)return
-  reference.draw(cx,cy,scale,W,H,visible.limits,comparing(),focus,visible.shade,visible.unnamed)
+  reference.draw(cx,cy,scale,W,H,visible.limits,comparing(),focus,visible.shade,visible.unnamed,visible.corridors&&!progress&&!focus,visible.removed)
   const leaders=[],boxes=[],labels=[],fills=[],cases=[],roads=[],water=[],dots=[],lines=[],endpoints=[],hits=[],candidates=[],highlight=[]
   function reserve(x,y,w,h){
    const box=[x-w/2,y-h/2,x+w/2,y+h/2]
@@ -440,7 +449,11 @@ function createGameView(){
  function describe(f){
   if(f.district)return panel('<strong>Water district · probable extent</strong><h2>'+esc(f.name)+'</h2><p>This tract along Maple Avenue appears to have been outside Dallas in March 1947. The City indexed its December 1950 annexation under the district’s name.</p><p>The red outline shows the gap in the Dallas records. The water district was a service district, and its full boundary may have differed.</p><p><a href="https://openjurist.org/110/sw2d/187/dallas-cty-f-w-s-v-mercantile-s" target="_blank" rel="noopener">1937 boundary description ↗</a> · <a href="https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf" target="_blank" rel="noopener">City index, ordinance 4981 ↗</a></p>')
   if(f.type==='municipality')return panel('<strong>Nearby municipality</strong><h2>'+esc(f.name)+'</h2><p>Outside Dallas on March 2, 1947.</p><p>The label marks the approximate town center. The outline shows Dallas jurisdiction only.</p><p>U.S. Census · 1940 and 1950 population tables and 1950 Dallas Vicinity sheets.</p>')
-  if(f.type==='gis')return panel('<strong>Modern GIS · unverified</strong><h2>'+esc(f.name)+'</h2><p>'+esc(f.sub)+' · Segment '+esc(String(f.seg))+'</p><p>'+esc(f.kind)+' · '+esc(f.fcc)+'</p><p>'+(f.context?'Outside Dallas. ':'')+'Current centerline only. Presence, alignment, name and width on March 2, 1947 remain unconfirmed. Excluded from progress.</p><a target="_blank" rel="noopener" href="https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasAreaRoads/MapServer/2">City of Dallas · Roads ↗</a>')
+  if(f.type==='gis'){
+   const label={main:'Freeway lanes',ramp:'Freeway ramp or access road',frontage:'Freeway frontage road',connector:'Connecting ramp'}[f.excluded]
+   const reason=label?'<p>'+label+' removed from the Phase 0 comparison. Earlier streets may have followed this alignment.</p>':f.review?'<p>Possible connector. Its relationship to a freeway needs checking.</p>':''
+   return panel('<strong>'+(label?'Removed road':'Modern GIS · unverified')+'</strong><h2>'+esc(f.name)+'</h2><p>'+esc(f.sub)+' · Segment '+esc(String(f.seg))+'</p><p>'+esc(f.kind)+' · '+esc(f.fcc)+'</p>'+reason+'<p>'+(f.context?'Outside Dallas. ':'')+'Current centerline only. Presence, alignment, name and width on March 2, 1947 remain unconfirmed. Excluded from progress.</p><a target="_blank" rel="noopener" href="https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasAreaRoads/MapServer/'+f.sourceLayer+'">City of Dallas · Roads ↗</a>')
+  }
   const serving=f.parent?[f,...f.platform.members.filter(s=>s!==f)]:[]
   const subtitle=serving.length>1?'Shared stop · Routes '+serving.map(s=>s.parent.line).join(', '):f.sub
   const image=photos.find(p=>byBuilding.has(f.id)&&byBuilding.get(p.site)===byBuilding.get(f.id))
@@ -490,7 +503,7 @@ function createGameView(){
   if(!q){clear();return}
   const results=items.filter(f=>f.terms.includes(q)&&(!f.platform||f.platform.members.find(s=>s.terms.includes(q))===f)).sort((a,b)=>rank(b)-rank(a))
   if(comparing()){
-   const modern=reference.roads.filter(f=>f.terms.includes(q))
+   const modern=reference.roads.filter(f=>reference.included(f)&&f.terms.includes(q))
    modern.sort((a,b)=>Math.hypot(cx-a.center[0],cy-a.center[1])-Math.hypot(cx-b.center[0],cy-b.center[1]))
    results.push(...modern)
   }
@@ -528,6 +541,7 @@ function createGameView(){
   if(gm==='city')return cityView()
   if(gm==='compare'){
    compare=!compare
+   if(!compare)visible.removed=false
    if(selected?.type==='gis'||input.value)clear()
    compareButton();queue();return
   }
@@ -544,12 +558,16 @@ function createGameView(){
   if(gm==='progress'||gm==='explore'){fade();progress=gm==='progress';focus=false;update()}
   if(gm==='home'||gm==='outlook'){clear();move(gm==='home'?home():fit([...features,reference]),540)}
   if(gm==='close')clear()
-  if(gm==='about')display('<div class="caps">Game map · Prototype 13.2</div><h2 id="modalTitle">What’s on the map</h2><p>March 2, 1947 is the target date. The Downtown survey supplies footprints and street corridors. Regional streets and water are observations from 1934. Gaps indicate missing evidence.</p><p>Street widths use modeled curb distances or provisional estimates in feet. Parks and rail infrastructure await registration. Blank land does not imply an empty block.</p><h3>Dallas limits · provisional</h3><p>The red outline follows '+phaseZero.stats.counts.add+' additions and '+phaseZero.stats.counts.remove+' removals effective through March 2. Ordinance 3973 is included. Ordinance 4025 took effect March 31. The red shade marks land outside Dallas, including other towns and unincorporated areas. Nearby place names are approximate. No dividing line is assumed between Highland Park and University Park.</p><p>Named exclusions include a probable portion of Fresh Water Supply District No. 7. Zoom in near Maple Avenue or search for the district to see its history.</p><p>Turn on <b>Unnamed boundaries</b> in Layers to see six tracts in orange. Annexation records support these exclusions, but their exact edges and names remain uncertain. Unsupported gaps and stray lines are omitted. Unshaded land alone does not establish jurisdiction. Street clipping and area totals use the unchanged source geometry.</p><p>The reconstruction measures '+phaseZero.stats.sqmi.toFixed(3)+' square miles. Winter’s January 1 table gives 93.110. The discrepancy remains unresolved. No land was added to match the table.</p><p><a href="https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/Annexations/FeatureServer" target="_blank" rel="noopener">City annexations ↗</a> · <a href="https://deepblue.lib.umich.edu/bitstream/handle/2027.42/156545/0001717.pdf#page=31" target="_blank" rel="noopener">Winter, Table 5 ↗</a></p><p>Place labels · U.S. Census <a href="https://www2.census.gov/library/publications/decennial/1940/population-volume-1/33973538v1ch09.pdf#page=51" target="_blank" rel="noopener">1940 Table 7-D ↗</a>, <a href="https://www2.census.gov/library/publications/decennial/1950/population-volume-1/vol-01-46.pdf#page=19" target="_blank" rel="noopener">1950 Dallas County ↗</a> and the Dallas Vicinity sheets.</p><h3>Modern comparison</h3><p>Compare GIS overlays current <a href="https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasAreaRoads/MapServer/2" target="_blank" rel="noopener">City road records ↗</a> in slate blue. Fainter streets show the Park Cities. Dashed routes flag possible freeways and ramps. Zoom in and click a line or search by name or GIS number. Modern features carry no historical status and are hidden in Progress and Transit-focus.</p><p>Numbers mark the ends of modeled transit segments. Zoom in for stops. Transit-focus separates services by color.</p><p>Progress measures research and construction together. A finished search may include justified estimates. Only an explicit maintainer review can mark work approved.</p>'+mapStates.map(([c,n])=>'<p class="gmStatus"><i style="background:'+c+'"></i>'+n+'</p>').join(''))
+  if(gm==='about')display('<div class="caps">Game map · Prototype 14</div><h2 id="modalTitle">What’s on the map</h2><p>March 2, 1947 is the target date. The Downtown survey supplies footprints and street corridors. Regional streets and water are observations from 1934. Gaps indicate missing evidence.</p><p>Street widths use modeled curb distances or provisional estimates in feet. Parks and rail infrastructure await registration. Blank land does not imply an empty block.</p><h3>Dallas limits · provisional</h3><p>The red outline follows '+phaseZero.stats.counts.add+' additions and '+phaseZero.stats.counts.remove+' removals effective through March 2. Ordinance 3973 is included. Ordinance 4025 took effect March 31. The red shade marks land outside Dallas, including other towns and unincorporated areas. Nearby place names are approximate. No dividing line is assumed between Highland Park and University Park.</p><p>The two pockets by the Fort Worth Cut-Off remain outside Dallas. The drawing closes narrow joins along the road Dallas annexed in 1946. Exact strip ends and the southern edge near Junior Drive need plat verification.</p><p>Named exclusions include a probable portion of Fresh Water Supply District No. 7. Zoom in near Maple Avenue or search for the district to see its history.</p><p>Turn on <b>Unnamed boundaries</b> in Layers to see six tracts in orange. Annexation records support these exclusions, but their exact edges and names remain uncertain. Unsupported gaps and stray lines are omitted. Unshaded land alone does not establish jurisdiction. Street clipping and area totals use the unchanged source geometry.</p><p>The reconstruction measures '+phaseZero.stats.sqmi.toFixed(3)+' square miles. Winter’s January 1 table gives 93.110. The discrepancy remains unresolved. No land was added to match the table.</p><p><a href="https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/Annexations/FeatureServer" target="_blank" rel="noopener">City annexations ↗</a> · <a href="https://deepblue.lib.umich.edu/bitstream/handle/2027.42/156545/0001717.pdf#page=31" target="_blank" rel="noopener">Winter, Table 5 ↗</a></p><p>Place labels · U.S. Census <a href="https://www2.census.gov/library/publications/decennial/1940/population-volume-1/33973538v1ch09.pdf#page=51" target="_blank" rel="noopener">1940 Table 7-D ↗</a>, <a href="https://www2.census.gov/library/publications/decennial/1950/population-volume-1/vol-01-46.pdf#page=19" target="_blank" rel="noopener">1950 Dallas County ↗</a> and the Dallas Vicinity sheets.</p><h3>Phase 0 · Street comparison</h3><p>Compare GIS shows unverified modern <a href="https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasAreaRoads/MapServer" target="_blank" rel="noopener">Dallas street records ↗</a> in blue. The Park Cities appear lighter. We set aside '+removedCount+' freeway, ramp and frontage segments across both areas. Turn on <b>Show removed roads</b> to see and search them as dashed lines.</p><p><b>Freeway corridors</b> shows the purple areas to check against period maps for streets that were cut or lost. They follow the removed lines with search margins of 24 to 85 feet. They do not establish historical widths, demolition limits or replacement streets.</p><p>Other connectors still need research. Tap a line at close zoom or search by street or GIS number. Modern comparisons stay out of progress totals and disappear in Progress and Transit-focus.</p><p>Numbers mark the ends of modeled transit segments. Zoom in for stops. Transit-focus separates services by color.</p><p>Progress measures research and construction together. A finished search may include justified estimates. Only an explicit maintainer review can mark work approved.</p>'+mapStates.map(([c,n])=>'<p class="gmStatus"><i style="background:'+c+'"></i>'+n+'</p>').join(''))
  })
  menu.onchange=e=>{
   fade()
   const k=e.target.dataset.show
-  visible[k]=e.target.checked
+  if(k==='study')compare=e.target.checked
+  else visible[k]=e.target.checked
+  if(k==='removed'&&visible.removed)compare=true
+  if(!compare)visible.removed=false
+  if(selected?.type==='gis'||input.value)clear()
   if(k==='route'&&!visible.route)focus=false
   update()
  }
