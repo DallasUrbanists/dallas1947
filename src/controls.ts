@@ -1,10 +1,12 @@
 // A user gesture begins capture. Do not recapture after an explicit Escape.
 let wantsLook=true, fallbackLook=false, capturing=false, inFlight=0, suspended=false
 function paintLook(){
+ if(uiProfile==='touch'){
+  $('view').setAttribute('aria-label','First-person Dallas. Use the '+moveSide()+(uiPrefs.buttons?' arrows':' stick')+' to move and drag the scene to look. Open Menu for settings.')
+  return
+ }
  const on=capturing||fallbackLook
- $('lookBtn').setAttribute('aria-pressed',String(on))
- $('lookState').textContent=on?(fallbackLook?'Hover look':'Mouse look on'):'Mouse look off'
- $('lookBtn').title=on?'L · Release cursor':'L · Turn on mouse look'
+ $('view').setAttribute('aria-label','First-person 3D Dallas. '+(on?'Mouse look active. Press Escape to release cursor.':'Click the scene or use arrow keys to look.')+' Press M for map, Escape or captured Tab for menu.')
 }
 function releaseLook(keep=false){
  inFlight++
@@ -15,7 +17,7 @@ function releaseLook(keep=false){
  paintLook()
 }
 function tryLook(){
- if(!wantsLook||mode==='intro'||panel)return
+ if(!wantsLook||mode==='intro'||panel||uiProfile!=='desktop')return
  suspended=false
  if(document.pointerLockElement===cvs){capturing=true;paintLook();return}
  const id=++inFlight
@@ -46,19 +48,17 @@ document.addEventListener('pointerlockchange',()=>{
  paintLook()
 })
 document.addEventListener('pointerlockerror',()=>{
- if(!suspended&&wantsLook&&!panel&&mode!=='intro'&&!capturing){fallbackLook=true;paintLook()}
+ if(uiProfile==='desktop'&&!suspended&&wantsLook&&!panel&&mode!=='intro'&&!capturing){fallbackLook=true;paintLook()}
 })
-$('lookBtn').onclick=flipLook
-$('storeGuide').onclick=()=>show('map')
-$('speaker').onclick=toggleAudio
-$('visit').onclick=()=>{start();shopStart()}
-// Keep the roadmap above the existing scene, including when WebGL cannot
-// start. Its own document handles scrolling, filters, and keyboard navigation.
+// Keep the roadmap above the game. A visit from the menu returns to
+// that same menu, preserving its focus and the existing pause.
 const roadmapDialog=$('roadmapDialog') as HTMLDialogElement
 const roadmapFrame=$('roadmapFrame') as HTMLIFrameElement
-let roadmapOpenedAt=0
+let roadmapOpenedAt=0,roadmapFromMenu=false
 function openRoadmap(){
- if(panel)return
+ if(panel&&panel!=='game-menu')return
+ roadmapFromMenu=panel==='game-menu'
+ if(!roadmapFromMenu)uiBeforePanel('roadmap')
  roadmapOpenedAt=performance.now()
  panel='roadmap'
  keys.clear()
@@ -74,15 +74,15 @@ function closeRoadmap(){
  if(crossing)crossing.start+=elapsed
  if(noticeEnd)noticeEnd+=elapsed
  roadmapDialog.close()
+ if(roadmapFromMenu){panel='game-menu';$('roadmapBtn').focus();return}
  resume()
  if(mode==='intro')$('roadmap').focus()
 }
-$('roadmap').onclick=$('roadmapBtn').onclick=openRoadmap
+$('roadmap').onclick=openRoadmap
 roadmapDialog.oncancel=e=>{e.preventDefault();closeRoadmap()}
 addEventListener('message',(e:MessageEvent)=>{
  if(e.source===roadmapFrame.contentWindow&&e.data==='dallas1947:close-roadmap')closeRoadmap()
 })
-if(typeof location!=='undefined'&&location.hash==='#roadmap')openRoadmap()
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
  if(e.key.toLowerCase()==='r'&&!panel){e.preventDefault();openRoadmap();return}
@@ -92,11 +92,14 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
 })
 function beginSession(){
  // Request pointer lock directly inside the initiating click.
- if(window.matchMedia?.('(pointer:fine)').matches!==false)tryLook()
+ if(uiProfile==='desktop'){wantsLook=true;tryLook()}
+ else autoMotion()
  enableAudio()
 }
-function soundAndLookOnClose(){
- if(mode!=='intro'&&wantsLook&&window.matchMedia?.('(pointer:fine)').matches!==false)tryLook()
+function soundAndLookOnClose(recapture=false){
+ if(mode!=='intro'&&recapture&&wantsLook&&uiProfile==='desktop')tryLook()
  audioPause(false)
 }
-boot().catch(e=>{$('load').hidden=false;$('load').textContent=e.message;console.error(e)})
+uiSetProfile(uiPrefs.profile==='touch'||uiPrefs.profile==='desktop'?uiPrefs.profile:uiDetect()==='touch'?'touch':'desktop')
+if(typeof location!=='undefined'&&location.hash==='#roadmap')openRoadmap()
+boot().catch(e=>{console.error(e);recoverGraphics()})

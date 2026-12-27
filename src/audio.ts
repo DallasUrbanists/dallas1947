@@ -118,8 +118,7 @@ function audioPause(pause){
 function toggleAudio(){
  muted=!muted
  if(!muted)enableAudio()
- $('speaker').setAttribute('aria-pressed',String(!muted))
- $('waves').setAttribute('d',muted?'M16 9l6 6m0-6l-6 6':'M16 8q4 4 0 8m3-11q7 7 0 14')
+ $('speaker')?.setAttribute('aria-checked',String(!muted))
  audioPause(!!panel)
  notify(muted?'Sound off · V to restore':'Sound on · V to mute')
 }
