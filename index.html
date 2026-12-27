@@ -16226,7 +16226,7 @@ function uiHud(){
  if(!$('exit').hidden&&!$('prompt').hidden&&$('hint').textContent.startsWith('Step off'))$('exit').hidden=true
 }
 
-/** Player Camera 13. Perspective preference is independent of the active camera rig.
+/** Player Camera 14. Perspective preference is independent of the active camera rig.
  * All world or vehicle-local distances are measured in physical metres. */
 const maxRideDistance=40,maxTrainDistance=70
 const CAMERA_KEY='dallas1947.playerCamera.v1'
@@ -16573,7 +16573,7 @@ function paintCameraPanel(){
  $('cameraAssist').value=cameraSettings.assist;$('cameraVehicle').value=cameraSettings.vehicle
  const touch=uiProfile==='touch'
  $('cameraStatus').textContent=touch
-  ? (isThird?'Drag to turn. Pinch to zoom.'+(orbit?' Use the on-screen prompts to sit, stand or exit.':''):'Drag to look around. The game starts in third person on reload.')
+  ? (isThird?'Drag to turn. Pinch to zoom.'+(orbit?' Use the on-screen prompts to sit, stand or exit.':''):'Drag to look around. Spread two fingers to zoom in or pinch together to zoom out. The game starts in third person on reload.')
   : orbit?'Drag to orbit. Scroll or pinch to zoom up to '+rideDistanceMax()+' m. E to sit or stand. X to exit when doors open.':isThird?'Drag to turn. Scroll or pinch to zoom. On foot, WASD follows the view. Mouse look is available in first person only.':'Scroll up to narrow the field of view or down to widen it. Press L for mouse look.'
 }
 function changeCameraFov(value){
@@ -16615,7 +16615,12 @@ function cameraTouchMove(e){
  touchPoints.set(e.pointerId,{x:e.clientX,y:e.clientY})
  if(touchPoints.size<2)return false
  let gap=touchGap()
- if(pinchGap>0&&gap>0&&cameraSettings.mode==='third'&&thirdAvailable())changeCameraDistance(currentDistance()*pinchGap/gap)
+ if(pinchGap>0&&gap>0&&!panel&&thirdAvailable()){
+  const ratio=pinchGap/gap
+  if(cameraSettings.mode==='third')changeCameraDistance(currentDistance()*ratio)
+  // Scale the focal length with finger separation, then convert back to degrees.
+  else changeCameraFov(Math.atan(ratio/lensForFov(cameraSettings.fov))*360/PI)
+ }
  pinchGap=gap;return true
 }
 function cameraTouchEnd(e){
