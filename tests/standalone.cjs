@@ -74,6 +74,39 @@ assert.equal(ids.load.hidden,true,'Boot must hide loading/error status')
 assert.equal(ids.actions.hidden,false,'Boot must reveal playable title actions')
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
+// Adolphus 01. Exercise the actual packaged generator and renderer, including
+// changing the preference while work is being streamed and leaving the scene.
+{
+ const counts=Array.from(state('[0,1,2].map(i=>{const b=finishAdolphus(buildAdolphus(i)); if(!b.surveyMetres||b.p.length!==b.c.length||b.p.length*2!==b.uv.length*3||!b.p.every(Number.isFinite)||!b.c.every(Number.isFinite))throw Error("hotel geometry");return b.p.length/9})'))
+ assert(counts[0]>=6000&&counts[0]<11500&&counts[1]>counts[0]*2&&counts[1]<40000&&counts[2]>counts[1]*3&&counts[2]<145000)
+ assert.equal(state('SECTIONS.C8.filter(r=>adolphusPart(r.id)).length'),21)
+ assert.equal(state('landmarkBudget()'),1)
+ const hotelCheck=state(`(()=>{
+  const low=finishAdolphus(buildAdolphus(0)),p={x:705,z:8}
+  if(rideRoof(689,18)<55||!adolphusPost(fromMetres({x:615.48,z:8.63})))throw Error('roof or post')
+  let live=0,draws=0
+  const draw=landmarkRenderer({create(b){
+   live++;const submit=()=>{draws++}
+   submit.dispose=()=>{live--};return submit
+  }},low)
+  uiPrefs.landmark='High'
+  draw(p);if(adolphusVisible!==0)throw Error('immediate fallback')
+  for(let i=0;i<48;i++)draw(p)
+  if(adolphusVisible!==2||live>2)throw Error('high')
+  for(let i=0;i<42;i++)draw({x:850,z:8})
+  if(adolphusVisible!==1)throw Error('medium in distance')
+  draw({x:963,z:8})
+  if(adolphusVisible!==0)throw Error('long view')
+  draw(p);uiPrefs.landmark='Low';draw(p)
+  if(adolphusVisible!==0||live!==1)throw Error('cancel pending')
+  draw({x:1300,z:0})
+  if(adolphusVisible!==-1||live!==0)throw Error('eviction')
+  delete uiPrefs.landmark
+  return draws
+ })()`)
+ assert.equal(hotelCheck,94)
+ console.log('Adolphus meshes, posts, skyline, budget switching and eviction passed',counts)
+}
 function selectLine(id){
  ids.chooseLine.value=String(id);ids.chooseLine.onchange()
 }
@@ -311,6 +344,9 @@ assert.equal(state('panel'),'game-menu')
 header('Game menu');assert.match(ids.contents.innerHTML,/class="navItem" id="menuHome"/)
 ids.menuHome.onclick();ids.cancelHome.onclick();header('Game menu')
 ids.menuSettings.onclick();assert.match(ids.contents.innerHTML,/Input method/);assert.match(ids.contents.innerHTML,/role="switch"/)
+ids.landmark2.onclick();assert.equal(state("landmarkBudget()"),2);assert.equal(ids.landmark2['aria-pressed'],'true')
+assert.equal(JSON.parse(storage.get(state('uiPrefsKey'))).landmark,'High')
+ids.landmark1.onclick();assert.equal(state('landmarkBudget()'),1)
 ids.speaker.onclick();assert.equal(ids.speaker['aria-checked'],'false');assert.equal(state('panel'),'settings')
 ids.speaker.onclick();assert.equal(ids.speaker['aria-checked'],'true')
 ids.back.onclick();header('Game menu')

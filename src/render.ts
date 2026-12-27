@@ -20,6 +20,8 @@ void main(){
  float f=d*cos(lens.x)+v.y*sin(lens.x);
  float y=-d*sin(lens.x)+v.y*cos(lens.x);
  gl_Position=vec4((v.x*cos(eye.w)-v.z*sin(eye.w))*lens.y/lens.z,y*lens.y,1.00036*f-.118,f);
+ // The sky must stay behind distant landmarks beyond the old sky cube.
+ if(tint.r>2.)gl_Position.z=.999999*f;
  paint=tint;letter=uv;
 }`
 const fs=`
@@ -411,7 +413,8 @@ function graphics(useBabylon){
  // Reserve every close-up sign before uploading the fixed texture.
  for(let k=0;k<16;k++)if(k%3===2)shop(new Batch(),0,12.77,8,k,true,'TAILOR')
  const coarse=blocks.map(b=>districtBlock(b,false))
- rideRoof=rideRoofMap([...coarse,models[1],models[10],models[12],models[16],...Object.values(storeWalls)])
+ const hotelLow=finishAdolphus(buildAdolphus(0))
+ rideRoof=rideRoofMap([...coarse,hotelLow,models[1],models[10],models[12],models[16],...Object.values(storeWalls)])
  const r=useBabylon?babylon((window as any).BABYLON):direct()
  const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
  const drawFurniture=r.create(furniture,true),drawRails=r.create(projectBatch(overhead))
@@ -427,7 +430,7 @@ function graphics(useBabylon){
    vehicles.get(k)([q.x,0,q.z,q.yaw],!seatedView())
  }
  const wires=new Map(),signals=new Map()
- const neighborhoods=makeBlockCache(r,coarse)
+ const neighborhoods=makeBlockCache(r,coarse),drawHotel=landmarkRenderer(r,hotelLow)
  function resize(){
    let factor=Math.min(window.devicePixelRatio,1.5,1950/innerWidth)
    r.resize(Math.round(innerWidth*factor),Math.round(innerHeight*factor))
@@ -442,6 +445,7 @@ function graphics(useBabylon){
    const opacity=fades(storeCutaway(cam))
    drawArchitecture(storeDraws,[0,0,0,0],opacity)
    neighborhoods(cam,opacity)
+   drawHotel(eye)
    const pcc=rideFrame?.v.key==='pcc'
    const tramPlace=[tr.x,0,tr.z,tr.yaw]
    if(pcc)occupied.draw(models[2],tramPlace)
