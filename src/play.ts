@@ -400,7 +400,12 @@ $('lessonDismiss').onclick=uiDismissLesson
 for(const [id,p] of uiMapTabs)$(id).onclick=()=>{if(panel!==p)show(p)}
 $('sheet').onclick=e=>{if(!trial&&e.target===$('sheet'))resume()}
 $('close').onclick=()=>resume()
-$('back').onclick=()=>{if(panel==='graphics'){show('settings');$('openGraphics').focus()}else openGameMenu()}
+$('back').onclick=()=>{
+ if(panel==='graphics'||panel==='camera'){
+  const target=panel==='camera'?'openCamera':'openGraphics'
+  show('settings');$(target).focus()
+ }else openGameMenu()
+}
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(panel==='roadmap')return // Escape belongs to the native dialog.
  let k=e.key.toLowerCase()
@@ -473,7 +478,13 @@ cvs.onpointerup=e=>{
  drag=null
 }
 cvs.onpointercancel=cvs.onlostpointercapture=e=>{cameraTouchEnd(e);if(drag?.id===e.pointerId)drag=null}
-cvs.onwheel=e=>{if(!panel&&thirdAvailable()&&cameraSettings.mode==='third'){e.preventDefault();let unit=e.deltaMode===1?16:e.deltaMode===2?500:1;changeCameraDistance(currentDistance()+e.deltaY*unit*.006)}}
+cvs.onwheel=e=>{
+ if(panel||!thirdAvailable()||e.ctrlKey||e.metaKey||!e.deltaY)return
+ e.preventDefault()
+ const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?500:1)
+ if(cameraSettings.mode==='third')changeCameraDistance(currentDistance()+delta*.006)
+ else changeCameraFov(cameraSettings.fov+delta*.04)
+}
 document.addEventListener('mousemove',e=>{if(mouseLookAllowed()&&document.pointerLockElement===cvs)look(e.movementX,e.movementY)})
 let diagnostics=false,runSeconds=0,framesMs=[],slow=0,reportAt=0
 function recordFrame(delta,now){
