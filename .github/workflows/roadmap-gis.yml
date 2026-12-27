@@ -1,24 +1,33 @@
-name: Phase 0 municipal source check
+name: Phase 0 source reconciliation
 on:
   push:
     branches: [feature/development-roadmap]
-    paths: ['roadmap/gis/fetch.py', '.github/workflows/roadmap-gis.yml']
+    paths: ['roadmap/gis/normalize.py', '.github/workflows/roadmap-gis.yml']
 permissions:
+  actions: read
   contents: read
 jobs:
-  sources:
+  snapshot:
+    strategy:
+      matrix:
+        layer: [events, streets]
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           sparse-checkout: roadmap/gis
-      - name: Check public Dallas data and collect the source snapshot
-        run: python3 -u roadmap/gis/fetch.py gis-input
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - uses: actions/download-artifact@v4
         with:
           name: dallas-gis-input
           path: gis-input
-          retention-days: 2
+          run-id: 52168468328
+          github-token: ${{ github.token }}
+      - name: Reconcile municipal features and emit portable public data report
+        run: python3 roadmap/gis/normalize.py gis-input ${{ matrix.layer }} --report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: normalized-${{ matrix.layer }}
+          path: '*.json.gz'
+          retention-days: 3
