@@ -1,6 +1,9 @@
 // WGS84, north up. Local tangent-plane metres at the center of the study.
 function makeAtlas(){
  const canvas=$('#basemap'),ctx=canvas.getContext('2d'),plate=$('.plate'),tip=$('#mapTip')
+ const reference=makeBasemap()
+ let failed=false
+ const hasProgress=()=>layers.research||layers.build
  const project=([lng,lat])=>[(lng+96.7998)*93684,(32.7776-lat)*110906]
  const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
@@ -29,14 +32,18 @@ function makeAtlas(){
   const title=r.name||'Unnamed street'
   const address=r.sheet?'1934 · Sheet '+r.sheet:'Downtown · Sanborn '+r.sheets.join(', ')
   const terms=searchText([title,address,r.id,r.note||'',...rows.map(n=>n.parent.parent.name)].join(' '))
-  return {...r,rows,xy,bounds,title,address,terms,shape:path([r.points])}
+  // Only a joined, implemented existence check can put a street on the build layer.
+  const status=rows.filter(n=>n.key.startsWith('street/existence/'))
+  const built=status.length>0&&status.every(n=>n.score[1])
+  return {...r,rows,xy,bounds,title,address,terms,built,shape:path([r.points])}
  }).sort((a,b)=>Number(!!a.sheet)-Number(!!b.sheet)||a.title.localeCompare(b.title,'en',{numeric:true})||a.id.localeCompare(b.id,'en',{numeric:true}))
+ const onMap=r=>layers.research||layers.build&&r.built
  const byRoad=new Map(roads.map(r=>[r.id,r]))
  function selectRoad(id,center=true){
   const r=byRoad.get(id)
   if(!r)return
-  selected=r;chosen=hover=overRoad=null;tip.hidden=true
-  district=r.sheet?regionalIndex:0;resetFilters()
+  whole=false;selected=r;chosen=hover=overRoad=null;tip.hidden=true
+  blockScope=null;district=r.sheet?regionalIndex:0;timelineDistrict.value=String(district);resetFilters()
   if(center){
    size()
    const [[a,b],[c,d]]=r.bounds
@@ -51,6 +58,7 @@ function makeAtlas(){
   const [x,y]=world(p)
   let best=null,margin=tolerance/s
   for(const r of roads){
+   if(!onMap(r))continue
    const [[a,b],[c,d]]=r.bounds
    if(x<a-margin||x>b+margin||y<c-margin||y>d+margin)continue
    for(let j=1;j<r.xy.length;j++){
@@ -108,7 +116,8 @@ function makeAtlas(){
   $('#mapLabels').append(b)
   return b
  })
- let w=0,h=0,cx=0,cy=0,s=0,base=0,study=false,chosen=null,hover=null,pending=0
+ const origin=project([-96.8,32.79])
+ let w=0,h=0,[cx,cy]=origin,s=0,base=0,study=false,chosen=null,hover=null,pending=0,whole=false
  const maximum=9
  const screen=([x,y])=>[(x-cx)*s+w/2,(y-cy)*s+h/2]
  const world=([x,y])=>[(x-w/2)/s+cx,(y-h/2)/s+cy]
@@ -119,17 +128,40 @@ function makeAtlas(){
   const dx=Math.min(w/s*.33,(right-left)/2),dy=Math.min(h/s*.33,(bottom-top)/2)
   cx=clamp(cx,left+dx,right-dx);cy=clamp(cy,top+dy,bottom-dy)
  }
- const cityScale=()=>Math.min(w/7540,h/5530)
- const buildingScale=()=>Math.min(.32,base*3.1)
+ const cityScale=()=>Math.min(w/18500,h/26800)
+ const buildingScale=()=>.18
+ const sheetScale=()=>Math.min(w/51000,h/52500)
  function reset(){
-  cx=cy=0;s=base;selected=overRoad=chosen=hover=null;study=false;tip.hidden=true
+  whole=false;[cx,cy]=origin;s=cityScale();selected=overRoad=chosen=hover=null;study=false;tip.hidden=true
+ }
+ function sheets(){
+  size();reset()
+  whole=true;s=base=sheetScale()
+  const [[l,b],[r,t]]=atlas.coverage.map(project)
+  cx=(l+r)/2;cy=(b+t)/2
+  showNeighborhood()
+ }
+ function layersChanged(){
+  hover=overRoad=null;tip.hidden=true;canvas.classList.remove('over')
+ }
+ function block(n){
+  const members=sites.filter(b=>bySection.get(b.id).path.includes(n.name))
+  if(!members.length)return
+  size()
+  const [x,y]=[0,1].map(i=>members.flatMap(b=>b.bounds[i]))
+  cx=(Math.min(...x)+Math.max(...x))/2;cy=(Math.min(...y)+Math.max(...y))/2
+  s=clamp(Math.min(w*.71/(Math.max(...x)-Math.min(...x)),h*.6/(Math.max(...y)-Math.min(...y))),.35,4)
+  study=true
+  showNeighborhood()
  }
  function size(){
   const b=canvas.getBoundingClientRect()
   if(!b.width||!b.height)return false
-  const wasHome=!base||s<=base+.00001
-  w=b.width;h=b.height;base=cityScale()
-  if(wasHome)s=base
+  const wasHome=!s||Math.abs(s-cityScale())<.00001
+  w=b.width;h=b.height;base=sheetScale()
+  if(whole)s=base
+  else if(wasHome)s=cityScale()
+  else s=Math.max(s,base)
   const k=Math.min(3,devicePixelRatio||1)
   if(canvas.width!==Math.round(w*k)||canvas.height!==Math.round(h*k)){
    canvas.width=Math.round(w*k);canvas.height=Math.round(h*k)
@@ -140,8 +172,9 @@ function makeAtlas(){
   const before=study
   study=s>=buildingScale() && Math.abs(cx)<840+w/(2*s) && Math.abs(cy+240)<505+h/(2*s)
   if(!study)chosen=null
-  if(study&&!before&&!selected){district=0;resetFilters();$('#districtSelect').value=0}
-  if(s<=base+.00001){cx=cy=0;s=base;if(selected){selected=null;showNeighborhood();return}}
+  if(study&&!before&&!selected){district=0;resetFilters();$('#districtSelect').value=timelineDistrict.value='0'}
+  if(s<=base+.00001){sheets();return}
+  whole=false
   contain()
   if(before!==study){showNeighborhood();return}
   schedule()
@@ -156,7 +189,9 @@ function makeAtlas(){
  function focus(i,center=true){
   const b=sites[i]
   selected=overRoad=null
-  district=0;$('#districtSelect').value=0;resetFilters()
+  whole=false
+  if(blockScope&&!bySection.get(b.id).path.includes(blockScope.name))blockScope=null
+  district=0;$('#districtSelect').value=timelineDistrict.value='0';resetFilters()
   chosen=b;study=true
   if(center){cx=b.x;cy=b.y;s=Math.max(s,Math.min(2.7,Math.max(1.55,w/375)))}
   tip.hidden=true;hover=overRoad=null
@@ -175,11 +210,11 @@ function makeAtlas(){
   const p=$('.summary')
   p.classList.toggle('viewSite',study||!!selected)
   p.classList.toggle('viewStreet',!!selected)
-  for(const [k,label] of [['#prev','Previous'],['#next','Next']])$(k).setAttribute('aria-label',label+(selected?' street section':study?' building section':' neighborhood'))
+  for(const [k,label] of [['#prev','Previous'],['#next','Next']])$(k).setAttribute('aria-label',label+(selected?' street section':study?' building section':' district'))
   if(selected)return roadInfo(selected)
   if(!study)return false
   const b=chosen
-  const title=b?.name||b?.address?.split(' / ')[0]||(b?'Building '+b.id:'Downtown survey')
+  const title=b?.name||b?.address?.split(' / ')[0]||(b?'Building '+b.id:blockScope?.name||'Downtown survey')
   const note=!b?'Blank areas have no verified map detail. Select Why the gaps? to learn more.':
    b.status==='predecessor'?'This outline is from the revised Sanborn sheet. The earlier building’s exact footprint is unknown.':
    palette[b.confidence][0]?'Presence is supported. The outline follows the revised Sanborn sheet. The exact 1947 edges and height remain open.':
@@ -189,11 +224,12 @@ function makeAtlas(){
   $('#overview').innerHTML='<h2>'+escape(title)+'</h2>'+
    (b?'<p>'+escape((b.name?b.address:b.address.split(' / ').slice(1).join(' / '))||'Block '+b.block+' · Downtown Dallas')+'</p>'+
    '<dl class="facts"><div><dt>Survey section</dt><dd>'+b.id+'</dd></div><div><dt>1947 evidence</dt><dd>'+badge+'</dd></div><div><dt>In the game</dt><dd>'+(b.status==='predecessor'?'Earlier structure':'Shown')+'</dd></div><div><dt>Sanborn sheet</dt><dd>'+escape(b.sheet)+'</dd></div></dl>':
+   (blockScope?'<p>Downtown · Neighborhood unassigned · '+tally(blockScope.leaves.length)+'</p><button class="sectionChecks" data-blockchecks="'+blockScope.id+'"><span>Block progress '+arrow+'</span><span class="sectionMeters">'+meters(blockScope.score,true)+'</span></button>':'')+
    '<p>Choose a footprint to see its address, section ID and research status. Each outline is a surveyed building section. A single property can have several sections.</p>')+
    (b?'<button class="sectionChecks" data-section="'+b.id+'"><span>Section progress '+arrow+'</span><span class="sectionMeters">'+meters(bySection.get(b.id).score,true)+'</span></button>':'')+
    '<button class="plain findSite" data-action="find">Search '+sites.length+' building sections '+arrow+'</button>'+
    '<p class="note">'+note+'</p>'
-  $('#details').innerHTML='Back to neighborhoods '+arrow
+  $('#details').innerHTML='Back to districts '+arrow
   return true
  }
  function find(){
@@ -225,7 +261,10 @@ function makeAtlas(){
   const census=snapshot.references.D290[2]+'dallas-texas-census-enumeration_districts-1940-'
   const link=(href,name)=>'<a rel="noreferrer" target="_blank" href="'+escape(href)+'">'+name+'</a>'
   display('<div class="caps">Map notes · March 2, 1947</div><h2 id="modalTitle">Reading the map</h2>'+
-   '<p>Seven labels locate project areas. Their percentages cover tracked work. The Downtown survey contains '+sites.length+' visible sections. It omits '+snapshot.held+' held and '+snapshot.excluded+' excluded sections.</p>'+
+   '<h3>Dallas Vicinity · 1950 census</h3><p>'+link(snapshot.references.D300[2],'D300 · National Archives 44271263')+' pairs page 2 (north) with page 1 (south). The two reduced scans share a geographic frame. The join and positions are approximate. The reduced previews cover about 171 ft per pixel. Locations can differ by hundreds of feet. Use survey outlines for individual buildings. Folds, annotations and missing detail remain. The date of the underlying map is unresolved.</p>'+
+   '<p>Use the 1950 basemap alone to inspect what the sheets show. Its ink, including enumeration lines, adds no March 1947 evidence or build credit. The overlays use separately recorded locations. At block scale the reference fades behind them.</p>'+
+   '<h3>Research and build</h3><p>Green marks show the surveyed evidence. Copper outlines show sections present in the game and street corridors with implemented surfaces. A built shape can still need verification. An outline locates a survey section, without certifying the modeled edges or widths.</p>'+
+   '<p>Sixteen numbered locators identify project districts. Their percentages cover tracked work. The Downtown survey contains '+sites.length+' visible sections. It omits '+snapshot.held+' held and '+snapshot.excluded+' excluded sections.</p>'+
    '<h3>Building outlines</h3><div class="swatches">'+legend()+'</div>'+
    '<p>Solid shapes mark probable or confirmed presence. Hollow shapes mark limited evidence. Dashed outlines mark unresolved presence. A gold border highlights your selection.</p>'+
    '<p>Outlines follow the surveyed Sanborn plans. Sheets in '+link(snapshot.references.D08[2],'D08')+' carry revisions through May 1950. The '+link(snapshot.references.D09[2],'earlier D09 volume')+' provides a comparison. Neither sheet alone fixes every building’s shape on March 2, 1947.</p>'+
@@ -239,34 +278,71 @@ function makeAtlas(){
   return Object.keys(palette).filter(k=>sites.some(b=>b.confidence===k)).map(k=>'<span class="'+k+'">'+k+'</span>').join('')
  }
  function placeLabels(){
-  const compact=w<560
   plate.classList.toggle('detail',study)
-  $('#study').hidden=!study&&!selected;$('#layer').hidden=study||!!selected
-  $('.inspect').hidden=study||!!selected
+  $('#study').hidden=!study&&!selected
+  $('.inspect').hidden=study||!!selected||!hasProgress()||whole
+  // Keep numbers attached to their own anchors. A short leader is a
+  // locator only. No line connects one district to another.
   const boxes=[]
-  for(const [i,d] of districts.entries()){
-   const b=labels[i]
-   b.hidden=study||!!selected||s>base*2.7
-   if(b.hidden)continue
-   const [x,y]=screen(project(d.slice(2,4)))
-   if(x<0||y<0||x>w||y>h){b.hidden=true;continue}
-   const v=pct(scores(d)[metric])
-   b.setAttribute('aria-pressed',district===i)
-   b.setAttribute('aria-label',d[1]+', '+metrics[metric]+' '+v)
-   if(b.dataset.value!==v){b.innerHTML=d[1]+'<small>'+v+'</small>';b.dataset.value=v}
-   const r=b.offsetWidth/2+3
-   const [dx,dy]=(compact?[[0,-48],[-36,-56],[-13,-48],[42,0],[20,39],[0,25],[-5,43]]:
-    [[0,-62],[-35,6],[0,7],[27,4],[0,12],[5,6],[-5,-14]])[i]
-   const u=clamp(x+dx,r+12,w-r-(compact&&i===2?23:12))
-   let t=clamp(y+dy,compact?(i===2?84:66):62,h-83)
-   for(let j=0;j<5;j++){
-    const clash=boxes.find(k=>Math.abs(k.x-u)<k.r+r&&Math.abs(k.y-t)<(compact?43:55))
-    if(!clash)break
-    t=clash.y+(t>clash.y?1:-1)*(compact?44:56)
+  const points=districts.map(d=>screen(project(d.slice(2,4))))
+  // At the city view distribute names on either side of the survey so
+  // the controls never cover Downtown's street and building progress.
+  const layout=new Map()
+  if(w>=560&&s<=cityScale()*1.15){
+   const middle=screen(origin)[0]
+   for(const side of [-1,1]){
+    const group=points.map(([x,y],i)=>({i,x,y})).filter(p=>p.x>=0&&p.x<=w&&p.y>=0&&p.y<=h&&
+     (p.x<middle?-1:1)===side).sort((a,b)=>a.y-b.y)
+    let last=side>0?40:-6
+    const dy=33
+    for(const p of group){p.v=Math.max(last+dy,p.y);last=p.v}
+    let bottom=h-76
+    for(const p of group.reverse()){
+     p.v=Math.min(bottom,p.v)
+     bottom=p.v-dy
+     layout.set(p.i,{side,v:p.v,middle})
+    }
    }
-   if(t<40||t>h-68){b.hidden=true;continue}
-   b.style.left=u+'px';b.style.top=t+'px'
-   boxes.push({x:u,y:t,r})
+  }
+  const indices=labels.map((_,i)=>i).sort((a,b)=>Number(b===district)-Number(a===district))
+  for(const i of indices){
+   const b=labels[i],d=districts[i],[x,y]=points[i]
+   b.hidden=!hasProgress()||whole||study||!!selected||s>.15||x<0||y<0||x>w||y>h
+   if(b.hidden)continue
+   const name=d[1],number=String(i+1).padStart(2,'0')
+   const showName=district===i||layout.has(i)||w>=560&&s>.032
+   const detail=[layers.research?'Research '+pct(scores(d)[0]):'',layers.build?'Built '+pct(scores(d)[1]):''].filter(Boolean).join(', ')
+   b.setAttribute('aria-pressed',district===i)
+   b.setAttribute('aria-label',name+', '+detail)
+   b.title=name+' · '+detail
+   b.textContent=number+(showName?'  '+name:'')
+   const r=b.offsetWidth/2+2
+   let spot
+   if(layout.has(i)){
+    const {v,middle,side}=layout.get(i)
+    const u=middle+side*(r+Math.max(68,Math.abs(x-middle)+17))
+    spot=[clamp(u,12+r,w-12-r),v]
+   }
+   for(const radius of [0,28,44,62,82,108,134]){
+    if(spot)break
+    for(let j=0;j<12;j++){
+     const a=(j*5+i)*Math.PI/6
+     const u=clamp(x+radius*Math.cos(a),r+10,w-r-10),v=clamp(y+radius*Math.sin(a),26,h-77)
+     const [centerX,centerY]=points[0]
+     if(Math.abs(centerX-u)<r+18&&Math.abs(centerY-v)<32)continue
+     if(u+r>w-78&&v<94||boxes.some(k=>Math.abs(k.x-u)<k.r+r&&Math.abs(k.y-v)<32))continue
+     spot=[u,v];break
+    }
+    if(spot)break
+   }
+   if(!spot){b.hidden=true;continue}
+   const [u,v]=spot
+   if(Math.hypot(x-u,y-v)>9){
+    ctx.save();ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.lineWidth=2.6;ctx.strokeStyle='#fff9e4cc';ctx.stroke()
+    ctx.lineWidth=1.15;ctx.strokeStyle='#23463d';ctx.stroke()
+    ctx.beginPath();ctx.arc(x,y,2.6,0,2*Math.PI);ctx.fillStyle='#163e34';ctx.fill();ctx.restore()
+   }
+   b.style.left=u+'px';b.style.top=v+'px';boxes.push({x:u,y:v,r})
   }
  }
  function render(){
@@ -276,31 +352,46 @@ function makeAtlas(){
   ctx.fillStyle='#eee8d5';ctx.fillRect(0,0,w,h)
   ctx.lineJoin='round';ctx.lineCap='butt'
   ctx.save();ctx.translate(w/2-s*cx,h/2-s*cy);ctx.scale(s,s)
+  let painted=false
+  if(layers.history){
+   ctx.save()
+   ctx.globalAlpha=hasProgress()?(s>.15 ? .16 : s>.05 ? .42 : .78):1
+   painted=reference.paint(ctx)
+   ctx.restore()
+  }
   function stroke(p,color,width,dash=[]){
    ctx.strokeStyle=color;ctx.lineWidth=width/s;ctx.setLineDash(dash.map(v=>v/s));ctx.stroke(p);ctx.setLineDash([])
   }
   function fill(p,c){ctx.fillStyle=c;ctx.fill(p,'evenodd')}
-  for(const feature of water){
+  if(layers.research)for(const feature of water){
    if(feature.kind==='lake')fill(feature.shape,'#a3c5c2')
    stroke(feature.shape,feature.kind==='river'?'#43818a':feature.kind==='former'?'#799e9d':'#558d98',
     feature.kind==='river'?3.5:1.6,feature.kind==='former'?[5,3]:[])
   }
   for(const r of roads){
+   if(!onMap(r))continue
    const width=r.sheet?clamp(5*s,1.1,1.8):clamp(4*s,.65,1.65)
-   stroke(r.shape,r.sheet?'#fdf8eb':'#fff9e8',width+1.8)
-   stroke(r.shape,r.sheet?'#a7987e':'#7a684f',width)
+   stroke(r.shape,'#fff9e8',width+1.8)
+   if(layers.research)stroke(r.shape,r.sheet?'#8c8170':'#245448',width)
+   if(layers.build&&r.built)stroke(r.shape,'#a34522',layers.research?width*.55:width)
   }
-  for(const r of [overRoad,selected])if(r){
+  for(const r of [overRoad,selected])if(r&&onMap(r)){
    stroke(r.shape,'#ffecc9',6)
    stroke(r.shape,r===selected?'#b43f20':'#ce8a30',3)
   }
-  const visible=sites.filter(b=>b.bounds[0][0]<=cx+w/(2*s)&&b.bounds[0][1]>=cx-w/(2*s)&&b.bounds[1][0]<=cy+h/(2*s)&&b.bounds[1][1]>=cy-h/(2*s))
+  const visible=!hasProgress()?[]:sites.filter(b=>b.bounds[0][0]<=cx+w/(2*s)&&b.bounds[0][1]>=cx-w/(2*s)&&b.bounds[1][0]<=cy+h/(2*s)&&b.bounds[1][1]>=cy-h/(2*s))
   for(const b of visible){
    const [body,border]=palette[b.confidence]
-   if(body)fill(b.shape,body)
-   stroke(b.shape,border,study?clamp(s*.6,.8,1.55):.52,b.confidence==='unresolved'?[3,2]:[])
+   if(layers.research){
+    if(body)fill(b.shape,body)
+    stroke(b.shape,border,study?clamp(s*.6,.8,1.55):.52,b.confidence==='unresolved'?[3,2]:[])
+   }
+   if(layers.build){
+    // Preserve hollow interiors where evidence is uncertain.
+    stroke(b.shape,layers.research?'#cc6a2c':'#8f391a',study?clamp(s*.7,1.05,1.95):.65,layers.research?[4,3]:[])
+   }
   }
-  if(study)for(const b of [chosen,hover]){
+  if(study&&hasProgress())for(const b of [chosen,hover]){
    if(!b)continue
    // Selection never fills a plan whose target-date presence is in doubt.
    stroke(b.shape,'#173f37',4)
@@ -356,14 +447,14 @@ function makeAtlas(){
     if(occupied.length>start)used.add(r.name)
    }
   }
-  along(water,true)
-  along(roads,false)
-  if(study){
+  if(layers.research)along(water,true)
+  along(roads.filter(onMap),false)
+  if(study&&hasProgress()){
    if(chosen?.name)type(chosen.name,[chosen.x,chosen.y],-.244,14,'#143d32',true,true)
    if(s>1.05){
     const named=new Set([chosen?.name])
     for(const b of visible){
-     if(!b.name||!palette[b.confidence][0]||named.has(b.name))continue
+     if(!b.name||layers.research&&!palette[b.confidence][0]||named.has(b.name))continue
      named.add(b.name)
      if(b.name.length>26)continue
      type(b.name,[b.x,b.y],-.244,12,'#143d32',true)
@@ -373,18 +464,29 @@ function makeAtlas(){
   placeLabels()
   $('[data-action="out"]').disabled=s<=base+.00001
   $('[data-action="in"]').disabled=s>=maximum
-  const feet=[10560,5280,2640,1320,1000,500,250,100,50,25,10,5].find(v=>v*.3048*s<=(w<560?63:100))||5
+  const feet=[105600,52800,26400,10560,5280,2640,1320,1000,500,250,100,50,25,10,5].find(v=>v*.3048*s<=(w<560?63:100))||5
   $('#scale').textContent=feet>=5280?feet/5280+' mi':feet===2640?'½ mi':feet===1320?'¼ mi':feet.toLocaleString('en-US')+' ft'
   $('#scale').style.width=feet*.3048*s+'px'
-  const mode=study&&visible.length?'survey':'overview'
+  $('#emptyMap').hidden=layers.history||hasProgress()
+  const notice=!layers.history?'':failed?'1950 sheets unavailable. Survey layers still work.':!painted?'Loading both 1950 sheets…':
+   '1950 Dallas Vicinity · Approximate join. '+(s>.09?'Beyond scan detail at this scale.':'Positions can differ by hundreds of feet. Reference only.')
+  const hidden=selected&&!onMap(selected)||study&&!hasProgress()
+  const status=hidden?'Selection hidden. Enable research to see it.':whole&&!layers.history?'Enable the 1950 basemap to see the sheets.':''
+  const message=[notice,status].filter(Boolean).join(' ')
+  if($('#mapDate').textContent!==message)$('#mapDate').textContent=message
+  const key=[]
+  if(layers.research)key.push(study&&visible.length?'<span class="swatches">'+legend()+'</span>':
+   '<span class="riverKey">Water · 1934</span><span class="roadKey">Documented streets</span>')
+  if(layers.build)key.push('<span class="builtKey">Built</span>')
+  const mode=key.join(' ')
   if($('#mapGuide').dataset.mode!==mode){
-   $('#mapGuide').innerHTML=mode==='survey'?'<span class="swatches">'+legend()+'</span>':
-    '<span class="riverKey">Water · 1934</span><span class="roadKey">Streets · symbolic width</span>'
+   $('#mapGuide').innerHTML=mode
    $('#mapGuide').dataset.mode=mode
   }
  }
  function schedule(){if(!pending)pending=requestAnimationFrame(()=>{pending=0;render()})}
  function hit(p){
+  if(!hasProgress())return null
   const [x,y]=world(p)
   for(let i=sites.length-1;i>=0;i--){
    const b=sites[i],[[a,c],[d,f]]=b.bounds
@@ -460,6 +562,7 @@ function makeAtlas(){
   else return
   e.preventDefault()
  })
+ reference.ready(ok=>{failed=!ok;schedule()})
  new ResizeObserver(schedule).observe(canvas)
- return {findRoad,selectRoad,roadFocus,street:()=>selected,gaps,render,reset,zoom,focus,detail,step,explore,find,sources,isStudy:()=>study}
+ return {block,sheets,layersChanged,findRoad,selectRoad,roadFocus,street:()=>selected,gaps,render,reset,zoom,focus,detail,step,explore,find,sources,isStudy:()=>study}
 }

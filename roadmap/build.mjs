@@ -48,19 +48,23 @@ export function inventory(load=safePath){
      (['Lane','Prather'].includes(r.name)&&!survey.includes('g.tile(cx,-44,')))continue
   extraSurfaces[id]=true
  }
- const snapshot={extraSurfaces,blocks:blocks.length,shown:sum('shown'),eligible:sum('total')-sum('excluded'),
+ const snapshot={districts:JSON.parse(read('roadmap/districts.json')),extraSurfaces,blocks:blocks.length,shown:sum('shown'),eligible:sum('total')-sum('excluded'),
   held:sum('held'),excluded:sum('excluded'),streets:roads,physical,systems:[...transport(read),...systems],
   references:JSON.parse(read('roadmap/sources.json'))}
+ const basemapImages=JSON.parse(read('roadmap/vicinity.json'))
+ const digests=["ea08b03239cd188c4f7d5cdfebb3b994aafcf88724083c50557c5219654dfb10", "595c8ff112528dfcdbef70d1e200f2bf30ef367cdf3e4b82777cce87c67fe5e6"]
+ if(basemapImages.length!==2||!digests.every((d,i)=>createHash('sha256').update(Buffer.from(basemapImages[i],'base64')).digest('hex')===d))
+  throw Error('Unexpected D300 reference images')
  const hash=createHash('sha256')
- for(const name of ['survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','build.mjs'])read('roadmap/'+name)
+ for(const name of ['survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','basemap.js','build.mjs'])read('roadmap/'+name)
  for(const k of [...inputs.keys()].sort())hash.update(k+'\0').update(k.endsWith('.glb')?inputs.get(k):read(k)).update('\0')
  snapshot.revision=hash.digest('hex').slice(0,10)
- return {snapshot,atlas}
+ return {snapshot,atlas,basemapImages}
 }
 // Run the same scoring model in CI and in either browser view. A bad join must fail before writing either page.
 export function model({snapshot,atlas}){
  const scope={snapshot,atlas}
- vm.runInNewContext(readText('data.js')+'\nObject.assign(this,{trees,city,citywide,tasks,byKey,bySection,records,siteIndex,milestones,cite,counts,streetIndex,streetFields,regionalIndex,beyond})',scope)
+ vm.runInNewContext(readText('data.js')+'\nObject.assign(this,{trees,city,citywide,tasks,byKey,bySection,records,siteIndex,milestones,cite,counts,streetIndex,streetFields,regionalIndex,beyond,areas,blockIndex,areaTerms})',scope)
  return scope
 }
 function checkGeography({atlas,snapshot}){
@@ -68,9 +72,23 @@ function checkGeography({atlas,snapshot}){
  // independent, including runs of the same street on different sheets.
  const fields=(obj,names)=>Object.keys(obj).sort().join(',')===names
  const point=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>-96.87&&p[0]<-96.74&&p[1]>32.72&&p[1]<32.84
- if(!fields(atlas,'buildings,coverage,downtown,regional,water')||atlas.coverage.length!==2||!atlas.coverage.every(point))
+ if(!fields(atlas,'buildings,coverage,downtown,regional,water')||JSON.stringify(atlas.coverage)!=='[[-97.04,32.545],[-96.516,32.99]]')
   throw Error('Unreviewed progress map layer or invalid extent')
- if(!snapshot.references.D290||!snapshot.references.D08||!snapshot.references.D09)throw Error('Missing map citations')
+ const names=['Downtown','Deep Ellum','North Dallas','Little Mexico (El Barrio)','Oak Lawn','East Dallas',
+  'The Cedars','Fair Park','South Dallas','Oak Cliff','Love Field','Preston Hollow','Vickery','White Rock Lake','Lisbon','Honey Springs']
+ const validName=d=>typeof d.name==='string'&&d.name.trim()&&Array.isArray(d.aliases)&&d.aliases.every(s=>typeof s==='string'&&s.trim())&&
+  ['Confirmed','Probable','Inferred','Unknown'].includes(d.nameConfidence)&&d.boundaryConfidence==='Unknown'
+ const ids=new Set()
+ if(snapshot.districts.length!==names.length)throw Error('Unexpected district count')
+ for(const [i,d] of snapshot.districts.entries()){
+  if(!fields(d,'aliases,boundaryConfidence,description,historicalName,id,lat,lon,name,nameConfidence,neighborhoods,sources')||
+    d.name!==names[i]||!validName(d)||!d.description||!d.historicalName||ids.has(d.id)||!/^[a-z-]+$/.test(d.id)||
+    !Number.isFinite(d.lon)||!Number.isFinite(d.lat)||d.lon<=-97.04||d.lon>=-96.516||d.lat<=32.545||d.lat>=32.99||
+    !d.neighborhoods.every(n=>fields(n,'aliases,boundaryConfidence,name,nameConfidence')&&validName(n))||
+    !d.sources.every(url=>/^https?:\/\//.test(url)&&!new URL(url).username))throw Error('Invalid district or unsupported boundary '+d.id)
+  ids.add(d.id)
+ }
+ if(!snapshot.references.D300||!snapshot.references.D290||!snapshot.references.D08||!snapshot.references.D09)throw Error('Missing map citations')
  const seen=new Set()
  for(const layer of ['downtown','regional','water']){
   if(!atlas[layer].length)throw Error('Missing layer '+layer)
@@ -120,7 +138,8 @@ export function renderRoadmap(data=inventory()){
  validate(data)
  const parts={styles:readText('style.css'),skyline:readText('skyline.svg'),map:readText('map.svg'),
   code:'const snapshot = '+json(data.snapshot)+';\nconst atlas = '+json(data.atlas)+';\n'+
-   ['data.js','map.js','app.js'].map(readText).join('\n')}
+   'const basemapImages = '+json(data.basemapImages)+';\n'+
+   ['data.js','basemap.js','map.js','app.js'].map(readText).join('\n')}
  return readText('template.html').replace(/<!--:(\w+)-->/g,(_,key)=>parts[key])
 }
 export function buildRoadmap(){

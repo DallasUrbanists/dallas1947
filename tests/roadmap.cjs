@@ -2,6 +2,7 @@
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const vm=require('node:vm')
+const sha256=text=>require('node:crypto').createHash('sha256').update(text).digest('hex')
 const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
 
 ;(async()=>{
@@ -14,15 +15,57 @@ const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
  assert(JSON.parse(game.match(/const ROADMAP_PAGE=(.*);\n/)[1])===page,'Embedded roadmap differs from public page.')
  if(fs.existsSync('dist/index.html'))assert(game===fs.readFileSync('dist/index.html','utf8'),'Offline game differs from root.')
  new vm.Script(page.split('<script>')[1].split('</script>')[0])
- require('./roadmap-ui.cjs')(page)
+ await require('./roadmap-ui.cjs')(page)
  const m=validate(data)
  const {atlas,snapshot,trees,city,tasks,records,byKey,bySection,siteIndex,counts,milestones}=m
  const score=(key,state=m)=>Array.from(state.byKey.get(key).score)
- assert.equal(trees.length,8)
- assert.equal(m.regionalIndex,7)
+ const districts=snapshot.districts
+ const names=['Downtown','Deep Ellum','North Dallas','Little Mexico (El Barrio)','Oak Lawn','East Dallas',
+  'The Cedars','Fair Park','South Dallas','Oak Cliff','Love Field','Preston Hollow','Vickery',
+  'White Rock Lake','Lisbon','Honey Springs']
+ assert.deepEqual(districts.map(d=>d.name),names)
+ assert.equal(new Set(districts.map(d=>d.id)).size,16)
+ assert.equal(m.regionalIndex,16)
+ assert.equal(trees.length,17)
+ assert.deepEqual(Array.from(trees.slice(0,m.regionalIndex),d=>d.name),names)
+ assert.equal(city,trees[0])
+ assert.equal(districts[0].id,'downtown')
+ for(const [i,d] of districts.entries()){
+  assert(Array.isArray(d.aliases)&&Array.isArray(d.neighborhoods),d.name)
+  assert(d.historicalName&&d.sources.length,d.name)
+  for(const place of [d,...d.neighborhoods]){
+   assert(['Probable','Inferred'].includes(place.nameConfidence),place.name)
+   assert.equal(place.boundaryConfidence,'Unknown',place.name)
+   assert(!['geometry','polygon','points','rings','bounds'].some(key=>key in place),place.name)
+  }
+  if(i){
+   assert.equal(trees[i].leaves.length,6)
+   assert(trees[i].leaves.every(t=>t.key.startsWith('plan/'+d.id+'/')),d.name)
+  }
+ }
+ for(const [alias,id] of [['uptown','north'],['uptown','little-mexico'],['old east dallas','east'],
+  ['west end historic district','downtown'],['tenth street','cliff']]){
+  const district=trees[districts.findIndex(d=>d.id===id)]
+  assert(district?.leaves.every(t=>t.search.includes(alias)),alias+' should find '+id)
+ }
  assert(trees.slice(1).every(n=>n.score.every(v=>!v)))
  assert.equal(city.children.length,2)
+ assert.equal(city.leaves.length,3748)
+ assert.deepEqual(Array.from(counts(city.leaves)),[806,3690,791])
+ assert.deepEqual(Array.from(city.score,n=>Math.round(100*n)),[25,86,16])
+ assert.equal(tasks.length,5653)
  assert.equal(tasks.length,byKey.size)
+ // Prototype 07 had 5,599 checks. Only the six unstarted Uptown plan rows
+ // were retired. Compare all other keys, statuses, priorities and scores in
+ // deterministic key order, excluding the ten newly introduced plans.
+ const retained=[...byKey.keys()].filter(k=>!k.startsWith('plan/')||/^plan\/(east|deep|south|cedars|cliff)\//.test(k))
+  .sort().map(key=>{
+   const {evidence,build,review,phase,score}=byKey.get(key)
+   return [key,evidence,build,review,phase,score]
+  })
+ assert.equal(retained.length,5593)
+ assert.equal(sha256(JSON.stringify(retained)),'c90884cdb696850a116748d230ac4a4b28be79324dab49cab7bca84ba07ed1ac',
+  'Review changes to Prototype 07 progress before accepting a new baseline')
  assert.equal(milestones.reduce((n,_,i)=>n+tasks.filter(t=>t.phase===i).length,0),tasks.length)
  assert(!/libfile_|C:\\Users\\|@gmail\.com|@dallasurbanists\./i.test(page),'Private references in public data')
  for(const n of records.values()){
@@ -38,11 +81,19 @@ const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
  }
  for(const i of [0,1,2]){
   assert.equal(city.score[i],(city.children[0].score[i]+city.children[1].score[i])/2)
-  assert.equal(m.citywide[i],city.score[i]/m.regionalIndex)
+  assert.equal(m.citywide[i],city.score[i]/16,'Each district counts once. Regional observations are separate.')
  }
  const ll=([x,y])=>x>-96.87&&x< -96.74&&y>32.72&&y<32.84
  assert(atlas.buildings.every(b=>b.rings.length&&b.rings.every(r=>r.length>=3&&r.every(ll))))
  assert.equal(new Set(atlas.buildings.map(b=>b.block)).size,snapshot.blocks)
+ // D6E contains only excluded section D6E-P01. Keep it in survey coverage
+ // without manufacturing a scored building or an empty progress denominator.
+ assert.equal(snapshot.blocks,82)
+ assert.equal(m.blockIndex.length,81)
+ const blocks=new Map(Array.from(m.blockIndex,b=>[b.name,b]))
+ assert.equal(blocks.size,m.blockIndex.length)
+ assert(!blocks.has('Block D6E'))
+ assert(m.blockIndex.every(b=>b.parent.name==='Neighborhood unassigned'))
  assert.equal(atlas.buildings.length,snapshot.eligible+snapshot.excluded)
  assert.equal(siteIndex.size,snapshot.shown)
  assert.equal(bySection.size,snapshot.eligible)
@@ -56,7 +107,7 @@ const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
  }
  for(const [key,sha] of Object.entries(hashes)){
   const raw=fs.readFileSync('roadmap/'+key+'.json','utf8').replaceAll('\r','')
-  assert.equal(require('node:crypto').createHash('sha256').update(raw).digest('hex'),sha)
+  assert.equal(sha256(raw),sha)
  }
  assert.equal(atlas.water.length,31)
  assert.equal(atlas.water.flatMap(w=>w.points).length,313)
@@ -89,6 +140,8 @@ const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
   assert.equal(bySection.has(b.id),b.status!=='excluded')
   if(b.status==='excluded')continue
   const n=bySection.get(b.id)
+  const block=blocks.get('Block '+b.block)
+  assert(block&&n.leaves.every(t=>block.leaves.includes(t)),b.id+' must remain in block '+b.block)
   assert.equal(n.leaves.length,3)
   assert(n.leaves.every(t=>!!t.score[1]===siteIndex.has(b.id)))
   assert.equal(n.leaves[0].score[0],+['confirmed','probable'].includes(b.confidence))
@@ -142,9 +195,20 @@ const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
  assert(promoted.city.score[0]>city.score[0]&&promoted.city.score[2]>city.score[2])
  assert.equal(promoted.city.score[1],city.score[1])
  assert.throws(()=>change('roadmap/survey.json',t=>{t.streets=[]}),/registered building sections/)
- for(const key of ['roads','streets','minor','rails','wall','paths','parks','limits']){
+ for(const key of ['roads','streets','minor','rails','wall','paths','parks','limits','districts','neighborhoods']){
   assert.throws(()=>change('roadmap/geography.json',t=>{t[key]=[t.coverage]}),/Unreviewed progress map layer/)
  }
+ const revisedName=change('roadmap/districts.json',t=>{t[0].nameConfidence='Confirmed'})
+ assert.equal(revisedName.areas[0].boundaryConfidence,'Unknown')
+ assert.deepEqual(Array.from(revisedName.citywide),Array.from(m.citywide))
+ assert.throws(()=>change('roadmap/districts.json',t=>{t[0].polygon=atlas.coverage}),/unsupported boundary/)
+ assert.throws(()=>change('roadmap/districts.json',t=>{t[0].boundaryConfidence='Confirmed'}),/unsupported boundary/)
+ assert.throws(()=>change('roadmap/districts.json',t=>{
+  t.find(d=>d.neighborhoods.length).neighborhoods[0].polygon=atlas.coverage
+ }),/unsupported boundary/)
+ assert.throws(()=>change('roadmap/districts.json',t=>{t[1].id=t[0].id}),/Invalid district/)
+ assert.throws(()=>change('roadmap/vicinity.json',t=>t.reverse()),/Unexpected D300/)
+ assert.throws(()=>change('roadmap/sources.json',t=>{delete t.D300}),/citations/)
  assert.throws(()=>change('roadmap/nature.json',t=>{delete t[0].sheet}),/Missing D290/)
  assert.throws(()=>change('roadmap/regional.json',t=>{delete t[0].sheet}),/Missing D290/)
  assert.throws(()=>change('roadmap/downtown.json',t=>{t[0].sheets=[]}),/Invalid Sanborn/)
@@ -152,7 +216,8 @@ const json=path=>JSON.parse(fs.readFileSync(path,'utf8'))
  assert.throws(()=>change('roadmap/sources.json',t=>{delete t.D08}),/citations/)
  assert.deepEqual(surveyHeights([{id:'C9-P17',role:'P',basis:'D08 336 ft',notes:'private'},
   {id:'C9-P18',role:'P',basis:'D08 45 ft estimated'}]),{'C9-P17':336})
- console.log('Roadmap verified', {revision:snapshot.revision,areas:trees.length,milestones:milestones.length,
+ console.log('Roadmap verified', {revision:snapshot.revision,districts:districts.length,totalChecks:tasks.length,
+  retainedChecks:retained.length,milestones:milestones.length,
   checks:city.leaves.length,counts:counts(city.leaves),weightedPercent:city.score.map(n=>Math.round(100*n)),
   eligible:snapshot.eligible,shown:siteIndex.size,segments:activeStreets.length/5})
 })().catch(e=>{console.error(e);process.exitCode=1})

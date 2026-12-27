@@ -1,12 +1,6 @@
-const districts = [
- ['downtown','Downtown',-96.8003,32.7801,'The first playable district spans the streetcar corridor, commercial blocks and Union Station.'],
- ['uptown','Uptown',-96.8031,32.7972,'Trace the streets north of Downtown and study routes serving State–Thomas.'],
- ['east','Old East Dallas',-96.7768,32.7974,'Compare East Dallas street grids, homes and commercial corridors with period maps.'],
- ['deep','Deep Ellum',-96.7831,32.7831,'Connect the business district east of Downtown to its rail and transit history.'],
- ['south','South Dallas',-96.7728,32.7656,'Survey residential blocks, local businesses and connections toward Fair Park.'],
- ['cedars','The Cedars',-96.7939,32.768,'Trace the street grid south of Downtown and its connections across the tracks.'],
- ['cliff','Oak Cliff',-96.8245,32.7568,'Study the river crossings and the transit connections to neighborhoods west of the Trinity.']
-]
+// Districts organize evidence. A locator confers no coverage or progress.
+const areas=snapshot.districts
+const districts=areas.map(d=>[d.id,d.name,d.lon,d.lat,d.description])
 // A check represents a single testable statement. The unit of historical evidence may
 // be much narrower than the modeled object (e.g. presence versus height).
 const metrics=['Research','Built','Complete']
@@ -64,8 +58,12 @@ function buildings(){
   if(!sites.has(k))sites.set(k,[])
   sites.get(k).push(sectionRow(b))
  }
- return group('Buildings',Array.from(blocks,([block,sites])=>group('Block '+block,
-  Array.from(sites,([name,rows])=>rows.length===1?rows[0]:group(name,rows,true)),true)),true)
+ // Keep the original block IDs. A named neighborhood needs an explicit
+ // source for the block assignment. Never infer it from a nearby label.
+ const surveyed=Array.from(blocks,([block,sites])=>group('Block '+block,
+  Array.from(sites,([name,rows])=>rows.length===1?rows[0]:group(name,rows,true)),true))
+ const unassigned=group('Neighborhood unassigned',surveyed,true)
+ return group('Buildings',[unassigned],true)
 }
 // One statement per field. A plan can establish a named street without
 // establishing its centerline, legal dedication, pavement or curb positions.
@@ -155,11 +153,14 @@ const counts=items=>metrics.map((_,i)=>items.reduce((v,n)=>v+n.score[i],0))
 const format=n=>n.toLocaleString('en-US')
 const siteIndex=new Map(atlas.buildings.filter(b=>b.pieces>0).map((b,i)=>[b.id,i]))
 const cite=check=>[...new Set(check.record.join(' ').match(/\bD\d{2,3}\b/g)||[])]
-const searchText=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9½]+/g,' ').trim()
+const searchText=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+const placeTerms=d=>searchText([d.name,d.historicalName,...d.aliases].join(' '))
+const blockIndex=city.children[0].children[0].children[0].children
+const areaTerms=areas.map(d=>[placeTerms(d),...d.neighborhoods.map(placeTerms)].join(' '))
 for(const n of tasks){
  for(const id of n.links||[]){
   if(!streetIndex.has(id))streetIndex.set(id,[])
   streetIndex.get(id).push(n)
  }
- n.search=searchText([...n.path,n.parent?.caption||'',n.key,n.evidence,n.build,n.record[0],n.site||''].join(' '))
+ n.search=searchText([...n.path,areaTerms[Number(n.id.split('-')[0])]||'',n.parent?.caption||'',n.key,n.evidence,n.build,n.record[0],n.site||''].join(' '))
 }
