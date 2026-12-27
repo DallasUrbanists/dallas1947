@@ -103,7 +103,7 @@ body:has(#skyBtn[hidden]) #hud .cross{display:none}
 .choices button:hover{background:#163f3b;color:white}
 .fine{font-size:11px;border-top:1px solid #ab875866;padding-top:6px}
 #journey{position:absolute;left:22px;top:99px;background:#173632eb;color:var(--paper);padding:10px 15px;pointer-events:auto;border-left:3px solid var(--amber);text-align:left;border-radius:2px;width:258px}
-#journey label{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px;cursor:pointer}
+#journey label{display:flex;gap:6px;justify-content:space-between;align-items:center;font-weight:600;font-size:13px;cursor:pointer}
 #journey em{font-style:normal;font-size:10px;letter-spacing:.06em;color:#f4ca7b;text-transform:uppercase}
 .track{height:3px;position:relative;margin:12px 6px 7px;background:#ded6bb77}
 #routeRun{background:var(--amber);height:3px}
@@ -184,7 +184,7 @@ button.chip:hover,button.picked{color:#fff1d5;background:#17433c;border-color:#1
 <p>Streetcars, trolley coaches &amp; buses</p>
 <div id="load">Preparing the street…</div>
 <div class="actions" id="actions" hidden><button class="primary" id="tour">Explore city lines →</button><button class="outline" id="dates">Choose day &amp; time</button><button class="outline" id="stpaul">Explore St. Paul</button><button class="outline" id="quick">Ride all 14 stops &nbsp; →</button><button class="outline" id="guide">Field guide</button><button class="outline" id="ervay">Explore Ervay</button><button class="outline" id="shopWindows">Neiman Marcus</button><button class="outline" id="akard">Explore Akard</button><button class="outline" id="enter">Commerce &amp; Record</button><button class="outline" id="visit">Visit Skillern’s</button></div>
-<footer><span class="micro">Building Sync 005 · Camera 08 &nbsp; / &nbsp; Private study</span><button class="micro under" id="about">About the reconstruction</button></footer>
+<footer><span class="micro">Building Sync 005 · Camera 09 &nbsp; / &nbsp; Private study</span><button class="micro under" id="about">About the reconstruction</button></footer>
 </section>
 <section id="hud" hidden>
  <div class="top"><div class="panel"><div class="badge" id="lineNo">16</div><div><b id="where"></b><small id="route"></small></div></div>
@@ -198,7 +198,7 @@ button.chip:hover,button.picked{color:#fff1d5;background:#17433c;border-color:#1
  <button class="tool" id="mapBtn" aria-label="Route map" title="Route map (M)"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg></button>
  <button class="tbtn" id="helpBtn" aria-label="Controls" title="Controls (H)">?</button>
  </div></div>
- <button id="journey" hidden aria-label="Open route map"><label><span id="endOfLine"></span><em>Route · M</em></label><div class="track"><div id="routeRun"></div><i style="left:0.0000%"></i><i style="left:7.6923%"></i><i style="left:15.3846%"></i><i style="left:23.0769%"></i><i style="left:30.7692%"></i><i style="left:38.4615%"></i><i style="left:46.1538%"></i><i style="left:53.8462%"></i><i style="left:61.5385%"></i><i style="left:69.2308%"></i><i style="left:76.9231%"></i><i style="left:84.6154%"></i><i style="left:92.3077%"></i><i style="left:100.0000%"></i><span id="bead"></span></div></button>
+ <button id="journey" hidden aria-label="Open route map"><label><span id="endOfLine"></span><em id="routeKey">Route · M</em></label><div class="track"><div id="routeRun"></div><span id="routeDots"></span><span id="bead"></span></div></button>
  <button id="storeGuide" hidden>Skillern’s • View map</button><div class="cross"></div><div id="notify" hidden></div>
  <div id="windowTour" hidden><button id="windowPrev" aria-label="Previous window" title="Previous window (left arrow)">←</button><div><div class="micro">Spring collection &nbsp;·&nbsp; 1947</div><b id="windowName"></b></div><button id="windowNext" aria-label="Next window" title="Next window (right arrow)">→</button></div>
  <button id="prompt"><kbd>E</kbd><span id="hint"></span></button>
@@ -3527,10 +3527,10 @@ function shop(g      ,x,w,h,k,detailed=true,custom=""){
  }
 }
 
-function town(furniture,wallsBySide){
+function town(furniture,wallsBySide,overhead=null){
  let g=new Batch()
  buildStore(g,wallsBySide)
- g.set();localWires(g,furniture);g.set();if(MILESTONE>=4)regionalFixtures(g);g.set();curbFurniture(furniture)
+ g.set();localWires(overhead||g,furniture);g.set();if(MILESTONE>=4)regionalFixtures(g);g.set();curbFurniture(furniture)
  g.set()
  g.tile(490,-30,1980,1300,-.002,'7a7974')
  for(const b of cells){
@@ -3584,7 +3584,7 @@ function town(furniture,wallsBySide){
      g.cable([p.x,5.79,p.z],end,.028,ink)
    }
  }
- drawReferenceRails(base)
+ drawReferenceRails(overhead||base)
  for(let i=0;i<platforms.length;i++){
    let p=platforms[i]
    g.set(p.x,p.z,p.vertical?PI/2:PI)
@@ -4996,7 +4996,9 @@ function connectionHud(){
    $('storeGuide').hidden=true
    $('exit').hidden=!a.open
    $('journey').hidden=false
-   $('endOfLine').textContent=(a.open?'At ':'Next ')+(a.stop+1)+' of '+r.stops.length+' · N for connections'
+   routeMarkers(r.stops,true)
+   $('journey').title=a.name+' · N for connections'
+   $('endOfLine').textContent=(a.open?'At ':'Next ')+(a.stop+1)+' of '+r.stops.length
    $('routeRun').style.width=clamp(100*(a.s-r.stops[0].s)/(r.stops.at(-1).s-r.stops[0].s),0,100)+'%'
    $('bead').style.left=$('routeRun').style.width
  }else if(mode==='foot'&&!viewing){
@@ -5062,7 +5064,7 @@ function dispatchView(i=chosenLine,j=chosenStop){
  '<div class="selectors">'+calls+'</div><div class="navBar"><button class="under" id="goSide">Visit '+q.name+'</button>'+
  (!last&&next?'<button class="primary" id="goCar">Meet this '+typeLabel[r.kind].toLowerCase()+' · '+clock(next.time,false)+' →</button>':'')+'</div>'+
  (links?'<div class="selectors">Nearby &nbsp; '+links+'</div>':'')+
- '<details><summary>Route evidence &amp; access</summary><p>'+r.note+' '+r.ids+' · '+r.confidence+'. Stops, intervals, assignment and loads are modeled. Nearby distances are straight-line estimates. Use E to board, sit or leave and X to leave at any open stop. Cars continue beyond this window of downtown.</p><p>Segregation constrained Black passengers’ access and seating in Dallas. The game does not enforce racial restrictions. Vehicle-specific rules, fares and transfer eligibility remain unresolved. A connection here indicates proximity only.</p></details>'
+ '<details><summary>Route evidence &amp; access</summary><p>'+r.note+' '+r.ids+' · '+r.confidence+'. Stops, intervals, assignment and loads are modeled. Nearby distances are straight-line estimates. In third person, E boards, sits or stands. X exits at an open stop. Cars continue beyond this window of downtown.</p><p>Segregation constrained Black passengers’ access and seating in Dallas. The game does not enforce racial restrictions. Vehicle-specific rules, fares and transfer eligibility remain unresolved. A connection here indicates proximity only.</p></details>'
  localRoutes.forEach((a,k)=>$('line'+k).onclick=()=>{
    let near=0,p=riding||(aboard()?train:player)
    a.stops.slice(0,-1).forEach((v,n)=>{if(dist(p,v)<dist(p,a.stops[near]))near=n})
@@ -8190,10 +8192,22 @@ function countdown(i){
  let next=nextArrival(i,sec)
  return destination(next.dir)+' · Due in '+waitText(next.seconds)
 }
+let displayedStops=null
+function routeMarkers(points,localLine){
+ if(displayedStops===points)return
+ displayedStops=points
+ $('routeKey').textContent=localLine?'Lines · N':'Route · M'
+ $('journey').setAttribute('aria-label',localLine?'Open city lines':'Open route map')
+ $('routeDots').innerHTML=points.map((q,i)=>{
+  const f=localLine?(q.s-points[0].s)/(points.at(-1).s-points[0].s):i/(points.length-1)
+  return '<i style="left:'+100*f+'%"></i>'
+ }).join('')
+}
 function routeStrip(){
  const el=$('journey')
  el.hidden=!aboard()
  if(el.hidden)return
+ routeMarkers(stops,false)
  const i=train.i,d=train.dir,p=Math.abs((train.s-platforms[i].s)/(platforms[train.next].s-platforms[i].s))
  $('endOfLine').textContent=(train.waiting?'Stop '+(i+1):'Next '+(train.next+1))+' of '+stops.length
  $('routeRun').style.width=((i+d*p)/LAST*100)+'%'
@@ -8318,6 +8332,7 @@ varying vec3 delta;
 uniform sampler2D page;
 uniform vec4 sun;
 uniform vec4 reveal;
+uniform vec4 rideAxis;
 uniform float wallAlpha;
 float hash2(vec2 x){return fract(sin(dot(x,vec2(17.213,71.619)))*4401.395);}
 // Screen-door alpha coverage is order-independent, so objects between the
@@ -8335,11 +8350,20 @@ void main(){
  // While riding, open a sightline through foreground scenery only.
  // The occupied body is submitted separately with its own face opacity.
  if(reveal.w>1.5 && location.y>reveal.w-2.+.08){
-  vec2 line=reveal.xy-(location-delta).xz;
-  float u=dot(delta.xz,line)/max(.001,dot(line,line));
-  float w=mix(.4,reveal.z,clamp(u,0.,1.));
-  float outside=length(delta.xz-u*line);
-  if(u>=0. && u<.99 && outside<w && coverageThreshold(gl_FragCoord.xy)<1.-smoothstep(.76*w,w,outside))discard;
+  // Closest point on the protected segment to this view ray. A plan
+  // view alone used to erase whole strips of wires, signs and canopy.
+  vec3 rayDir=normalize(delta);
+  vec3 centre=vec3(reveal.x,rideAxis.w,reveal.y)-(location-delta);
+  vec3 axis=rideAxis.xyz;
+  vec3 across=axis-rayDir*dot(axis,rayDir);
+  float h=clamp(-dot(centre,across)/max(.00001,dot(across,across)),-1.,1.);
+  vec3 target=centre+axis*h;
+  float depth=dot(rayDir,target);
+  if(depth>length(delta)+.025){
+   float miss=length(target-depth*rayDir);
+   float opacity=smoothstep(.82*reveal.z,reveal.z,miss);
+   if(coverageThreshold(gl_FragCoord.xy)>opacity)discard;
+  }
  }else if(reveal.w>.5 && reveal.w<1.5 && location.y>.17){
   vec2 eyeXZ=(location-delta).xz;
   vec2 line=reveal.xy-eyeXZ;
@@ -8482,13 +8506,13 @@ function direct(){
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas)
  gl.generateMipmap(gl.TEXTURE_2D)
  const uniform=name=>gl.getUniformLocation(program,name)
- let eu=uniform('eye'),lu=uniform('lens'),su=uniform('sun'),pu=uniform('place'),ru=uniform('reveal')
+ let eu=uniform('eye'),lu=uniform('lens'),su=uniform('sun'),pu=uniform('place'),ru=uniform('reveal'),au=uniform('rideAxis')
  const opacity=uniform('wallAlpha'),translucent=[]
  gl.uniform1f(opacity,1)
  let reveal=[0,0,0,0],noReveal=[0,0,0,0]
  return {
   resize(w,h){cvs.width=w;cvs.height=h;gl.viewport(0,0,w,h)},
-  start(e,l,s,o){reveal=o;gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4fv(eu,e);gl.uniform4fv(lu,l);gl.uniform4fv(su,s)},
+  start(e,l,s,o){reveal=o;gl.uniform4fv(au,rideFrame?.axis??noReveal);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4fv(eu,e);gl.uniform4fv(lu,l);gl.uniform4fv(su,s)},
   create(b,fadeable=false){
    let binds=[],buffers=[]
    for(let [attr,arr,k] of [['position',b.p,3],['tint',b.c,3],['uv',b.uv,2]]       ){
@@ -8524,7 +8548,7 @@ function babylon(B){
  const engine=new B.Engine(cvs,true,{preserveDrawingBuffer:true,stencil:false})
  const scene=new B.Scene(engine)
  scene.activeCamera=new B.FreeCamera('Rider',new B.Vector3(0,1,0),scene)
- const opts={attributes:['position','tint','uv'],uniforms:['eye','lens','sun','place','reveal','wallAlpha'],samplers:['page']}
+ const opts={attributes:['position','tint','uv'],uniforms:['eye','lens','sun','place','reveal','rideAxis','wallAlpha'],samplers:['page']}
  let tex=new B.DynamicTexture('Storefront signs',atlas,scene,true,B.Texture.TRILINEAR_SAMPLINGMODE)
  tex.update(false)
  let eye,lens,sun,reveal
@@ -8552,7 +8576,7 @@ function babylon(B){
     m.material.alpha=alpha
     m.material.needDepthPrePass=alpha<1
     m.material.setFloat('wallAlpha',alpha)
-    for(let [k,v] of [['eye',eye],['sun',sun],['lens',lens],['place',p],['reveal',eligible?reveal:noReveal]]       )m.material.setVector4(k,B.Vector4.FromArray(v))
+    for(let [k,v] of [['eye',eye],['sun',sun],['lens',lens],['place',p],['reveal',eligible?reveal:noReveal],['rideAxis',rideFrame?.axis??noReveal]]       )m.material.setVector4(k,B.Vector4.FromArray(v))
    }
    submit.dispose=()=>{
      list.splice(list.indexOf(record),1)
@@ -8634,6 +8658,9 @@ function makeBlockCache(r,coarse){
  update.loaded=()=>full.size
  return update
 }
+// Street furniture, passing traffic, riders and roof equipment stay whole
+// in exterior views. Only architecture can obscure the entire vehicle.
+function seatedView(){return rideFrame?.t===1}
 function graphics(useBabylon){
  seed=1947
  const sky=new Batch()
@@ -8642,8 +8669,8 @@ function graphics(useBabylon){
  const hands=[clockHand(true),clockHand(false)]
  setHands(hands,0)
  const storeWalls={front:new Batch(),awning:new Batch(),west:new Batch(),back:new Batch(),east:new Batch(),upper:new Batch()}
- const furniture=new Batch()
- const models=[sky,town(furniture,storeWalls),buildTram(),doorPanel(),...[0,1,2,3,4].map(sedan),sodaGlass(),akard(),pegasus(),terminal(),railcar(true),railcar(false),coachDoor(),eastEnd(),...hands]
+ const furniture=new Batch(),overhead=new Batch()
+ const models=[sky,town(furniture,storeWalls,overhead),buildTram(),doorPanel(),...[0,1,2,3,4].map(sedan),sodaGlass(),akard(),pegasus(),terminal(),railcar(true),railcar(false),coachDoor(),eastEnd(),...hands]
  for(let k of [1,10,12,16])projectBatch(models[k])
  projectBatch(furniture)
  const body=new Map()
@@ -8665,14 +8692,14 @@ function graphics(useBabylon){
     let pt=inCarM({x:place[0],z:place[2],yaw:place[3]},train)
     q=[pt.x,place[1],pt.z,pt.yaw]
    }
-   castBatches.get(b)(q,fadeable)
+   castBatches.get(b)(q,fadeable&&!seatedView())
  }
  // Reserve every close-up sign before uploading the fixed texture.
  for(let k=0;k<16;k++)if(k%3===2)shop(new Batch(),0,12.77,8,k,true,'TAILOR')
  const coarse=blocks.map(b=>districtBlock(b,false))
  const r=useBabylon?babylon((window       ).BABYLON):direct()
  const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
- const drawFurniture=r.create(furniture,true)
+ const drawFurniture=r.create(furniture,true),drawRails=r.create(projectBatch(overhead))
  const fades=storeWallFades()
  const storeDraws=Object.entries(storeWalls).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
  const vehicles=new Map(),occupied=riderDraws(r)
@@ -8682,7 +8709,7 @@ function graphics(useBabylon){
     occupied.draw(body.get(k),[q.x,0,q.z,q.yaw]);return
    }
    if(!vehicles.has(k))vehicles.set(k,r.create(body.get(k),true))
-   vehicles.get(k)([q.x,0,q.z,q.yaw])
+   vehicles.get(k)([q.x,0,q.z,q.yaw],!seatedView())
  }
  const wires=new Map(),signals=new Map()
  const neighborhoods=makeBlockCache(r,coarse)
@@ -8696,19 +8723,19 @@ function graphics(useBabylon){
    let eye=projectedCamera(cam,train),tr=poseM(train)
    r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,0],[bright,warm,0,0],cameraReveal())
    if(!rideFrame)occupied.release()
-   draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0],!!rideFrame);drawFurniture([0,0,0,0])
+   draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0],!!rideFrame);drawFurniture([0,0,0,0],!seatedView());drawRails([0,0,0,0])
    const opacity=fades(storeCutaway(cam))
    drawArchitecture(storeDraws,[0,0,0,0],opacity)
    neighborhoods(cam,opacity)
    const pcc=rideFrame?.v.key==='pcc'
    const tramPlace=[tr.x,0,tr.z,tr.yaw]
    if(pcc)occupied.draw(models[2],tramPlace)
-   else draws[2](tramPlace)
+   else draws[2](tramPlace,!seatedView())
    for(let s of [-1,1])for(let e of [-1,1])for(let j of [-1,1]){
      let p=world(tr,s*1.204,5.697*e+j*(.286+(s===1?train.door:0)*.538))
-     draws[3]([p.x,0,p.z,tr.yaw],!pcc,pcc?cabinOpacity(s>0?'right':'left'):1)
+     draws[3]([p.x,0,p.z,tr.yaw],!pcc&&!seatedView(),pcc?cabinOpacity(s>0?'right':'left'):1)
    }
-   for(let p of cars)if(dist(cam,p)<128){if(p.key>4)moving('auto'+p.key,p);else draws[4+p.key](placement([p.x,0,p.z,p.yaw]))}
+   for(let p of cars)if(dist(cam,p)<128){if(p.key>4)moving('auto'+p.key,p);else draws[4+p.key](placement([p.x,0,p.z,p.yaw]),!seatedView())}
    if(blockDistance({x:792,z:44,joined:true},cam)<364){
     draws[10]([0,0,0,0]);draws[11](placement(mount(t)))
    }
@@ -8723,14 +8750,14 @@ function graphics(useBabylon){
       const coach=i===1&&rideFrame?.v.key==='coach'
       const coachPlace=[p.x,0,p.z,p.yaw]
       if(coach)occupied.draw(models[14],coachPlace)
-      else draws[i?14:13](coachPlace)
-      if(i){let q=doorPose(p,t);draws[15]([q.x,0,q.z,q.yaw],!coach,coach?cabinOpacity("right"):1)}
+      else draws[i?14:13](coachPlace,!seatedView())
+      if(i){let q=doorPose(p,t);draws[15]([q.x,0,q.z,q.yaw],!coach&&!seatedView(),coach?cabinOpacity("right"):1)}
     }
    }
    const nearby=services.filter(v=>dist(v,cam)<188)
    for(let v of nearby)moving(v.route*2+Number(v.open),v)
    for(let a of regional)if(a.kind!=='person'&&dist(a,cam)<155){
-     if(a.kind==='taxi')draws[7](placement([a.x,0,a.z,a.yaw]))
+     if(a.kind==='taxi')draws[7](placement([a.x,0,a.z,a.yaw]),!seatedView())
      else moving(a.kind,a)
    }
    if(typeof drawSignalPhase==='function'){
@@ -8739,7 +8766,7 @@ function graphics(useBabylon){
       const heads=new Batch();drawSignalPhase(heads,t,null)
       signals.set(aspect,r.create(projectBatch(heads),true))
     }
-    signals.get(aspect)([0,0,0,0])
+    signals.get(aspect)([0,0,0,0],!seatedView())
    }
    const g=new Batch();drawLocalPoles(g,nearby,train)
    const id=g.p.length
@@ -8748,7 +8775,7 @@ function graphics(useBabylon){
       const b={...g,p:new Float32Array(g.p),dynamic:true,dirty:false}
       wires.set(id,[b,r.create(b,true)])
      }
-     const [b,f]=wires.get(id);b.p.set(g.p);b.dirty=true;f([0,0,0,0])
+     const [b,f]=wires.get(id);b.p.set(g.p);b.dirty=true;f([0,0,0,0],!seatedView())
    }
    drawCast(t,cam,train,persons,submit)
    if(served)draws[9](placement([18.062,1.196,19.315,0]))
@@ -8894,15 +8921,15 @@ function pourSoda(){
 }
 function soundFrame(cam){if(acoustics&&!muted)acoustics.step(cam)}
 
-/** Player Camera 08. Perspective preference is independent of the active camera rig.
+/** Player Camera 09. Perspective preference is independent of the active camera rig.
  * All world or vehicle-local distances are measured in physical metres. */
-const maxRideDistance=40
+const maxRideDistance=40,maxTrainDistance=70
 const CAMERA_KEY='dallas1947.playerCamera.v1'
 const CAMERA_DEFAULT={mode:'third',fov:64,distance:3.5,assist:'balanced',vehicle:'contextual'}
 function readCameraSettings(){
  try{
   const s=JSON.parse(localStorage.getItem(CAMERA_KEY)||'{}')
-  return {mode:CAMERA_DEFAULT.mode,rideDistance:Number.isFinite(s.rideDistance)?clamp(s.rideDistance,1.5,maxRideDistance):null,fov:Number.isFinite(s.fov)?clamp(s.fov,45,110):64,distance:Number.isFinite(s.distance)?clamp(s.distance,1.5,8):3.5,assist:['minimal','balanced','cinematic'].includes(s.assist)?s.assist:'balanced',vehicle:['contextual','interior','exterior','cinematic'].includes(s.vehicle)?s.vehicle:'contextual'}
+  return {mode:CAMERA_DEFAULT.mode,trainDistance:Number.isFinite(s.trainDistance)?clamp(s.trainDistance,11,maxTrainDistance):null,rideDistance:Number.isFinite(s.rideDistance)?clamp(s.rideDistance,1.5,maxRideDistance):null,fov:Number.isFinite(s.fov)?clamp(s.fov,45,110):64,distance:Number.isFinite(s.distance)?clamp(s.distance,1.5,8):3.5,assist:['minimal','balanced','cinematic'].includes(s.assist)?s.assist:'balanced',vehicle:['contextual','interior','exterior','cinematic'].includes(s.vehicle)?s.vehicle:'contextual'}
  }catch{return {...CAMERA_DEFAULT}}
 }
 let cameraSettings=readCameraSettings()
@@ -8928,9 +8955,10 @@ function setCameraMode(next){
 function changeCameraDistance(distance){
  const orbit=activeRideOrbit()
  if(orbit){
-  orbit.radius=clamp(distance,rideDistanceMin(),maxRideDistance)
+  orbit.radius=clamp(distance,rideDistanceMin(),rideDistanceMax())
   if(orbit===rideView.follow){
-   cameraSettings.rideDistance=orbit.radius;storeCameraSettings()
+   const key=rideView.key==='coach'?'trainDistance':'rideDistance'
+   cameraSettings[key]=orbit.radius;storeCameraSettings()
   }else orbit.pitch=ridePitch(orbit.pitch,orbit.radius)
   paintCameraPanel();return
  }
@@ -9068,7 +9096,7 @@ function chooseOrbit(anchor,yaw,pitch,d,safe,project,space,old=null,assist='bala
  return best
 }
 function avatarFor(base){
- const p=metres(base),ground=curb(base)<7.7?.013:.155
+ const p=metres(base),ground=base.x< -91?.237:curb(base)<7.7?.013:.155
  return {...p,y:ground,yaw:mode==='bench'?bench.yaw:avatarYaw,clip:mode==='bench'?'sit':walking?'walk':'idle',reference:base}
 }
 // Freeze the rendered view, including any street corner correction. Keep the
@@ -9210,8 +9238,8 @@ function cameraReveal(){
  if(!avatarVisible||!cameraAvatar||!thirdAvailable()||cameraBlend<=0)return [0,0,0,0]
  if(rideFrame){
   const {focus,t,v}=rideFrame
-  // Encode the deck height above the 0 (off) and 1 (pedestrian) modes.
-  return [focus.x,focus.z,mix(.72,v.half*.88,t),2+v.floor]
+  // Radius around the upright avatar or the long axis of the vehicle.
+  return [focus.x,focus.z,mix(.49,v.width+.95,t),2+v.floor]
  }
  return [cameraAvatar.x,cameraAvatar.z,cameraBlend,1]
 }
@@ -9222,11 +9250,11 @@ function paintCameraPanel(){
  first.setAttribute('aria-pressed',String(!isThird));third.setAttribute('aria-pressed',String(isThird))
  $('cameraFovRow').hidden=isThird;$('cameraDistanceRow').hidden=!isThird
  const orbit=activeRideOrbit(),slider=$('cameraDistance')
- slider.min=String(orbit?rideDistanceMin():1.5);slider.max=String(orbit?maxRideDistance:8)
+ slider.min=String(orbit?rideDistanceMin():1.5);slider.max=String(orbit?rideDistanceMax():8)
  $('cameraFov').value=String(cameraSettings.fov);slider.value=String(currentDistance())
  $('cameraFovValue').textContent=Math.round(cameraSettings.fov)+'°';$('cameraDistanceValue').textContent=currentDistance().toFixed(1)+' m'
  $('cameraAssist').value=cameraSettings.assist;$('cameraVehicle').value=cameraSettings.vehicle
- $('cameraStatus').textContent=orbit?'Drag to orbit. Scroll or pinch to zoom up to 40 m. E to sit or stand. X to exit when doors open.':isThird?'Drag to turn. Scroll or pinch to zoom. On foot, WASD follows the view. Mouse look is available in first person only.':'Press L for mouse look. The game starts in third person on reload.'
+ $('cameraStatus').textContent=orbit?'Drag to orbit. Scroll or pinch to zoom up to '+rideDistanceMax()+' m. E to sit or stand. X to exit when doors open.':isThird?'Drag to turn. Scroll or pinch to zoom. On foot, WASD follows the view. Mouse look is available in first person only.':'Press L for mouse look. The game starts in third person on reload.'
 }
 function cameraPage(){
  $('contents').innerHTML='<div class="micro">Dallas 1947 / Camera</div><h2>Player camera</h2><div class="cameraChoices" role="group" aria-label="Camera perspective"><button id="cameraFirst" aria-pressed="false">First person</button><button id="cameraThird" aria-pressed="false">Third person</button></div><div id="cameraFovRow" class="cameraSetting"><label for="cameraFov">Vertical field of view <output id="cameraFovValue"></output></label><input id="cameraFov" type="range" min="45" max="110" step="1"><div class="cameraEnds"><span>Narrow</span><span>Wide</span></div></div><div id="cameraDistanceRow" class="cameraSetting"><label for="cameraDistance">Camera distance <output id="cameraDistanceValue"></output></label><input id="cameraDistance" type="range" min="1.5" max="8" step=".1"><div class="cameraEnds"><span>Close</span><span>Far</span></div><label for="cameraAssist">Automatic camera assistance</label><select id="cameraAssist"><option value="minimal">Minimal</option><option value="balanced">Balanced</option><option value="cinematic">Cinematic</option></select><label for="cameraVehicle">Vehicle camera</label><select id="cameraVehicle"><option value="contextual">Automatic · Aisle / seated</option><option value="interior">Keep cutaway</option><option value="exterior">Keep exterior</option><option value="cinematic">Cinematic travel</option></select><p class="fine">Scroll or pinch to zoom. Camera clears corners before shortening; foreground props fade when they block you. Automatic keeps the boarding view until you sit, then follows the vehicle. J cycles views.</p></div><p id="cameraStatus" role="status" class="fine"></p><button id="cameraReset" class="under">Reset camera settings</button><button class="primary" id="cameraDone">Return to Dallas</button>'
@@ -9299,9 +9327,13 @@ function beginRideCamera(v=vehicleCameraInfo(),view=entryView){
  const radius=view?.radius??cameraSettings.distance
  const aisleView={yaw:view?view.yaw-pose.yaw:reverse-.98,pitch:view?.pitch??-.38,radius}
  // Start over the street even when a narrow viewport requires a long pullback.
- const distance=Math.max(Math.ceil(v.half+1),cameraSettings.rideDistance??fit)
- const offset=Math.asin(Math.min(.63,6/(distance*cos(.42))))
- const follow={yaw:reverse-offset,pitch:-.42,radius:distance}
+ // The Union Terminal consist spans three cars. Fit its near end below
+ // the HUD, and keep its zoom preference separate from short city rides.
+ const rail=v.key==='coach'
+ const distance=rail?cameraSettings.trainDistance??56:
+  Math.max(Math.ceil(v.half+1),cameraSettings.rideDistance??fit)
+ const offset=rail?Math.min(.52,aspect*.42):Math.asin(Math.min(.63,6/(distance*cos(.42))))
+ const follow={yaw:reverse-offset,pitch:rail?-.48:-.42,radius:distance}
  const outside=outsideRide(v)
  rideView={key:v.key,aisleView,follow,blend:Number(outside),stand:null,zoom:view?.zoom??lens,
   cut:{left:0,right:0,front:0,rear:0,roof:0},fresh:true}
@@ -9314,6 +9346,9 @@ function activeRideOrbit(){
  return outsideRide(v)?rideView.follow:rideView.aisleView
 }
 function currentDistance(){return activeRideOrbit()?.radius??cameraSettings.distance}
+function rideDistanceMax(){
+ return rideView?.key==='coach'&&activeRideOrbit()===rideView.follow?maxTrainDistance:maxRideDistance
+}
 function rideDistanceMin(){
  const v=vehicleCameraInfo()
  return v&&outsideRide(v)?Math.ceil(v.half+1):1.5
@@ -9342,7 +9377,11 @@ function vehicleCamera(base,v,dt){
   cut[name]=state.fresh?target:clamp(cut[name]+(target?1:-1)*dt/.36,0,1)
  }
  state.fresh=false
- rideFrame={v,cut,focus:world(pose,anchor.x,anchor.z),t}
+ // A vertical segment as we walk, a horizontal segment along the car
+ // when seated. Projecting it in 3D keeps the street above the car intact.
+ const span=t*(v.key==='coach'?30.7:v.half-.35)
+ rideFrame={v,cut,focus:world(pose,anchor.x,anchor.z),t,
+  axis:[span*sin(pose.yaw),.59*(1-t),span*cos(pose.yaw),anchor.y]}
  cameraAvatar={...world(pose,passenger.x,passenger.z),y:v.seated?v.seatFloor:v.floor,
   yaw:pose.yaw+(v.seated?0:player.yaw),clip:v.seated?'sit':walking?'walk':'idle',reference:base}
  avatarVisible=true
@@ -9362,10 +9401,13 @@ function partitionCabin(batch,v){
   const side=Math.min(Math.abs(p[i]),Math.abs(p[i+3]),Math.abs(p[i+6]))
   const end=Math.min(Math.abs(p[i+2]),Math.abs(p[i+5]),Math.abs(p[i+8]))
   let dest=parts.base
-  if(bottom>=v.ceiling-.08)dest=parts.roof
+  // The suspended luggage racks run the length of the railway coach.
+  // Hide them as a unit with the roof in an elevated aisle view.
+  const rack=v.key==='coach'&&bottom>3.48&&top<3.6&&side>.9&&end>8
+  if(rack||bottom>=v.ceiling-.08)dest=parts.roof
   else if(top>v.floor+.04){
-   if(end>v.half-.53)dest=z>0?parts.front:parts.rear
-   else if(side>v.width-.14)dest=x>0?parts.right:parts.left
+   if(Math.abs(z)>v.half-.53&&end>v.half-.53)dest=z>0?parts.front:parts.rear
+   else if(Math.abs(x)>v.width-.14&&side>v.width-.14)dest=x>0?parts.right:parts.left
   }
   for(let j=i;j<i+9;j++)dest.p.push(p[j]),dest.c.push(batch.c[j])
   for(let j=i/3*2;j<i/3*2+6;j++)dest.uv.push(batch.uv[j])

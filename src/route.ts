@@ -23,10 +23,22 @@ function countdown(i){
  let next=nextArrival(i,sec)
  return destination(next.dir)+' · Due in '+waitText(next.seconds)
 }
+let displayedStops=null
+function routeMarkers(points,localLine){
+ if(displayedStops===points)return
+ displayedStops=points
+ $('routeKey').textContent=localLine?'Lines · N':'Route · M'
+ $('journey').setAttribute('aria-label',localLine?'Open city lines':'Open route map')
+ $('routeDots').innerHTML=points.map((q,i)=>{
+  const f=localLine?(q.s-points[0].s)/(points.at(-1).s-points[0].s):i/(points.length-1)
+  return '<i style="left:'+100*f+'%"></i>'
+ }).join('')
+}
 function routeStrip(){
  const el=$('journey')
  el.hidden=!aboard()
  if(el.hidden)return
+ routeMarkers(stops,false)
  const i=train.i,d=train.dir,p=Math.abs((train.s-platforms[i].s)/(platforms[train.next].s-platforms[i].s))
  $('endOfLine').textContent=(train.waiting?'Stop '+(i+1):'Next '+(train.next+1))+' of '+stops.length
  $('routeRun').style.width=((i+d*p)/LAST*100)+'%'

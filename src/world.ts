@@ -178,10 +178,10 @@ function shop(g:Batch,x,w,h,k,detailed=true,custom=""){
  }
 }
 
-function town(furniture,wallsBySide){
+function town(furniture,wallsBySide,overhead=null){
  let g=new Batch()
  buildStore(g,wallsBySide)
- g.set();localWires(g,furniture);g.set();if(MILESTONE>=4)regionalFixtures(g);g.set();curbFurniture(furniture)
+ g.set();localWires(overhead||g,furniture);g.set();if(MILESTONE>=4)regionalFixtures(g);g.set();curbFurniture(furniture)
  g.set()
  g.tile(490,-30,1980,1300,-.002,'7a7974')
  for(const b of cells){
@@ -235,7 +235,7 @@ function town(furniture,wallsBySide){
      g.cable([p.x,5.79,p.z],end,.028,ink)
    }
  }
- drawReferenceRails(base)
+ drawReferenceRails(overhead||base)
  for(let i=0;i<platforms.length;i++){
    let p=platforms[i]
    g.set(p.x,p.z,p.vertical?PI/2:PI)

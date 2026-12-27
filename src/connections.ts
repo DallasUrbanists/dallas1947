@@ -85,7 +85,9 @@ function connectionHud(){
    $('storeGuide').hidden=true
    $('exit').hidden=!a.open
    $('journey').hidden=false
-   $('endOfLine').textContent=(a.open?'At ':'Next ')+(a.stop+1)+' of '+r.stops.length+' · N for connections'
+   routeMarkers(r.stops,true)
+   $('journey').title=a.name+' · N for connections'
+   $('endOfLine').textContent=(a.open?'At ':'Next ')+(a.stop+1)+' of '+r.stops.length
    $('routeRun').style.width=clamp(100*(a.s-r.stops[0].s)/(r.stops.at(-1).s-r.stops[0].s),0,100)+'%'
    $('bead').style.left=$('routeRun').style.width
  }else if(mode==='foot'&&!viewing){
@@ -151,7 +153,7 @@ function dispatchView(i=chosenLine,j=chosenStop){
  '<div class="selectors">'+calls+'</div><div class="navBar"><button class="under" id="goSide">Visit '+q.name+'</button>'+
  (!last&&next?'<button class="primary" id="goCar">Meet this '+typeLabel[r.kind].toLowerCase()+' · '+clock(next.time,false)+' →</button>':'')+'</div>'+
  (links?'<div class="selectors">Nearby &nbsp; '+links+'</div>':'')+
- '<details><summary>Route evidence &amp; access</summary><p>'+r.note+' '+r.ids+' · '+r.confidence+'. Stops, intervals, assignment and loads are modeled. Nearby distances are straight-line estimates. Use E to board, sit or leave and X to leave at any open stop. Cars continue beyond this window of downtown.</p><p>Segregation constrained Black passengers’ access and seating in Dallas. The game does not enforce racial restrictions. Vehicle-specific rules, fares and transfer eligibility remain unresolved. A connection here indicates proximity only.</p></details>'
+ '<details><summary>Route evidence &amp; access</summary><p>'+r.note+' '+r.ids+' · '+r.confidence+'. Stops, intervals, assignment and loads are modeled. Nearby distances are straight-line estimates. In third person, E boards, sits or stands. X exits at an open stop. Cars continue beyond this window of downtown.</p><p>Segregation constrained Black passengers’ access and seating in Dallas. The game does not enforce racial restrictions. Vehicle-specific rules, fares and transfer eligibility remain unresolved. A connection here indicates proximity only.</p></details>'
  localRoutes.forEach((a,k)=>$('line'+k).onclick=()=>{
    let near=0,p=riding||(aboard()?train:player)
    a.stops.slice(0,-1).forEach((v,n)=>{if(dist(p,v)<dist(p,a.stops[near]))near=n})

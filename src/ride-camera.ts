@@ -25,9 +25,13 @@ function beginRideCamera(v=vehicleCameraInfo(),view=entryView){
  const radius=view?.radius??cameraSettings.distance
  const aisleView={yaw:view?view.yaw-pose.yaw:reverse-.98,pitch:view?.pitch??-.38,radius}
  // Start over the street even when a narrow viewport requires a long pullback.
- const distance=Math.max(Math.ceil(v.half+1),cameraSettings.rideDistance??fit)
- const offset=Math.asin(Math.min(.63,6/(distance*cos(.42))))
- const follow={yaw:reverse-offset,pitch:-.42,radius:distance}
+ // The Union Terminal consist spans three cars. Fit its near end below
+ // the HUD, and keep its zoom preference separate from short city rides.
+ const rail=v.key==='coach'
+ const distance=rail?cameraSettings.trainDistance??56:
+  Math.max(Math.ceil(v.half+1),cameraSettings.rideDistance??fit)
+ const offset=rail?Math.min(.52,aspect*.42):Math.asin(Math.min(.63,6/(distance*cos(.42))))
+ const follow={yaw:reverse-offset,pitch:rail?-.48:-.42,radius:distance}
  const outside=outsideRide(v)
  rideView={key:v.key,aisleView,follow,blend:Number(outside),stand:null,zoom:view?.zoom??lens,
   cut:{left:0,right:0,front:0,rear:0,roof:0},fresh:true}
@@ -40,6 +44,9 @@ function activeRideOrbit(){
  return outsideRide(v)?rideView.follow:rideView.aisleView
 }
 function currentDistance(){return activeRideOrbit()?.radius??cameraSettings.distance}
+function rideDistanceMax(){
+ return rideView?.key==='coach'&&activeRideOrbit()===rideView.follow?maxTrainDistance:maxRideDistance
+}
 function rideDistanceMin(){
  const v=vehicleCameraInfo()
  return v&&outsideRide(v)?Math.ceil(v.half+1):1.5
@@ -68,7 +75,11 @@ function vehicleCamera(base,v,dt){
   cut[name]=state.fresh?target:clamp(cut[name]+(target?1:-1)*dt/.36,0,1)
  }
  state.fresh=false
- rideFrame={v,cut,focus:world(pose,anchor.x,anchor.z),t}
+ // A vertical segment as we walk, a horizontal segment along the car
+ // when seated. Projecting it in 3D keeps the street above the car intact.
+ const span=t*(v.key==='coach'?30.7:v.half-.35)
+ rideFrame={v,cut,focus:world(pose,anchor.x,anchor.z),t,
+  axis:[span*sin(pose.yaw),.59*(1-t),span*cos(pose.yaw),anchor.y]}
  cameraAvatar={...world(pose,passenger.x,passenger.z),y:v.seated?v.seatFloor:v.floor,
   yaw:pose.yaw+(v.seated?0:player.yaw),clip:v.seated?'sit':walking?'walk':'idle',reference:base}
  avatarVisible=true
@@ -88,10 +99,13 @@ function partitionCabin(batch,v){
   const side=Math.min(Math.abs(p[i]),Math.abs(p[i+3]),Math.abs(p[i+6]))
   const end=Math.min(Math.abs(p[i+2]),Math.abs(p[i+5]),Math.abs(p[i+8]))
   let dest=parts.base
-  if(bottom>=v.ceiling-.08)dest=parts.roof
+  // The suspended luggage racks run the length of the railway coach.
+  // Hide them as a unit with the roof in an elevated aisle view.
+  const rack=v.key==='coach'&&bottom>3.48&&top<3.6&&side>.9&&end>8
+  if(rack||bottom>=v.ceiling-.08)dest=parts.roof
   else if(top>v.floor+.04){
-   if(end>v.half-.53)dest=z>0?parts.front:parts.rear
-   else if(side>v.width-.14)dest=x>0?parts.right:parts.left
+   if(Math.abs(z)>v.half-.53&&end>v.half-.53)dest=z>0?parts.front:parts.rear
+   else if(Math.abs(x)>v.width-.14&&side>v.width-.14)dest=x>0?parts.right:parts.left
   }
   for(let j=i;j<i+9;j++)dest.p.push(p[j]),dest.c.push(batch.c[j])
   for(let j=i/3*2;j<i/3*2+6;j++)dest.uv.push(batch.uv[j])

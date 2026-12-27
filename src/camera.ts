@@ -1,12 +1,12 @@
-/** Player Camera 08. Perspective preference is independent of the active camera rig.
+/** Player Camera 09. Perspective preference is independent of the active camera rig.
  * All world or vehicle-local distances are measured in physical metres. */
-const maxRideDistance=40
+const maxRideDistance=40,maxTrainDistance=70
 const CAMERA_KEY='dallas1947.playerCamera.v1'
 const CAMERA_DEFAULT={mode:'third',fov:64,distance:3.5,assist:'balanced',vehicle:'contextual'}
 function readCameraSettings(){
  try{
   const s=JSON.parse(localStorage.getItem(CAMERA_KEY)||'{}')
-  return {mode:CAMERA_DEFAULT.mode,rideDistance:Number.isFinite(s.rideDistance)?clamp(s.rideDistance,1.5,maxRideDistance):null,fov:Number.isFinite(s.fov)?clamp(s.fov,45,110):64,distance:Number.isFinite(s.distance)?clamp(s.distance,1.5,8):3.5,assist:['minimal','balanced','cinematic'].includes(s.assist)?s.assist:'balanced',vehicle:['contextual','interior','exterior','cinematic'].includes(s.vehicle)?s.vehicle:'contextual'}
+  return {mode:CAMERA_DEFAULT.mode,trainDistance:Number.isFinite(s.trainDistance)?clamp(s.trainDistance,11,maxTrainDistance):null,rideDistance:Number.isFinite(s.rideDistance)?clamp(s.rideDistance,1.5,maxRideDistance):null,fov:Number.isFinite(s.fov)?clamp(s.fov,45,110):64,distance:Number.isFinite(s.distance)?clamp(s.distance,1.5,8):3.5,assist:['minimal','balanced','cinematic'].includes(s.assist)?s.assist:'balanced',vehicle:['contextual','interior','exterior','cinematic'].includes(s.vehicle)?s.vehicle:'contextual'}
  }catch{return {...CAMERA_DEFAULT}}
 }
 let cameraSettings=readCameraSettings()
@@ -32,9 +32,10 @@ function setCameraMode(next){
 function changeCameraDistance(distance){
  const orbit=activeRideOrbit()
  if(orbit){
-  orbit.radius=clamp(distance,rideDistanceMin(),maxRideDistance)
+  orbit.radius=clamp(distance,rideDistanceMin(),rideDistanceMax())
   if(orbit===rideView.follow){
-   cameraSettings.rideDistance=orbit.radius;storeCameraSettings()
+   const key=rideView.key==='coach'?'trainDistance':'rideDistance'
+   cameraSettings[key]=orbit.radius;storeCameraSettings()
   }else orbit.pitch=ridePitch(orbit.pitch,orbit.radius)
   paintCameraPanel();return
  }
@@ -172,7 +173,7 @@ function chooseOrbit(anchor,yaw,pitch,d,safe,project,space,old=null,assist='bala
  return best
 }
 function avatarFor(base){
- const p=metres(base),ground=curb(base)<7.7?.013:.155
+ const p=metres(base),ground=base.x< -91?.237:curb(base)<7.7?.013:.155
  return {...p,y:ground,yaw:mode==='bench'?bench.yaw:avatarYaw,clip:mode==='bench'?'sit':walking?'walk':'idle',reference:base}
 }
 // Freeze the rendered view, including any street corner correction. Keep the
@@ -314,8 +315,8 @@ function cameraReveal(){
  if(!avatarVisible||!cameraAvatar||!thirdAvailable()||cameraBlend<=0)return [0,0,0,0]
  if(rideFrame){
   const {focus,t,v}=rideFrame
-  // Encode the deck height above the 0 (off) and 1 (pedestrian) modes.
-  return [focus.x,focus.z,mix(.72,v.half*.88,t),2+v.floor]
+  // Radius around the upright avatar or the long axis of the vehicle.
+  return [focus.x,focus.z,mix(.49,v.width+.95,t),2+v.floor]
  }
  return [cameraAvatar.x,cameraAvatar.z,cameraBlend,1]
 }
@@ -326,11 +327,11 @@ function paintCameraPanel(){
  first.setAttribute('aria-pressed',String(!isThird));third.setAttribute('aria-pressed',String(isThird))
  $('cameraFovRow').hidden=isThird;$('cameraDistanceRow').hidden=!isThird
  const orbit=activeRideOrbit(),slider=$('cameraDistance')
- slider.min=String(orbit?rideDistanceMin():1.5);slider.max=String(orbit?maxRideDistance:8)
+ slider.min=String(orbit?rideDistanceMin():1.5);slider.max=String(orbit?rideDistanceMax():8)
  $('cameraFov').value=String(cameraSettings.fov);slider.value=String(currentDistance())
  $('cameraFovValue').textContent=Math.round(cameraSettings.fov)+'°';$('cameraDistanceValue').textContent=currentDistance().toFixed(1)+' m'
  $('cameraAssist').value=cameraSettings.assist;$('cameraVehicle').value=cameraSettings.vehicle
- $('cameraStatus').textContent=orbit?'Drag to orbit. Scroll or pinch to zoom up to 40 m. E to sit or stand. X to exit when doors open.':isThird?'Drag to turn. Scroll or pinch to zoom. On foot, WASD follows the view. Mouse look is available in first person only.':'Press L for mouse look. The game starts in third person on reload.'
+ $('cameraStatus').textContent=orbit?'Drag to orbit. Scroll or pinch to zoom up to '+rideDistanceMax()+' m. E to sit or stand. X to exit when doors open.':isThird?'Drag to turn. Scroll or pinch to zoom. On foot, WASD follows the view. Mouse look is available in first person only.':'Press L for mouse look. The game starts in third person on reload.'
 }
 function cameraPage(){
  $('contents').innerHTML='<div class="micro">Dallas 1947 / Camera</div><h2>Player camera</h2><div class="cameraChoices" role="group" aria-label="Camera perspective"><button id="cameraFirst" aria-pressed="false">First person</button><button id="cameraThird" aria-pressed="false">Third person</button></div><div id="cameraFovRow" class="cameraSetting"><label for="cameraFov">Vertical field of view <output id="cameraFovValue"></output></label><input id="cameraFov" type="range" min="45" max="110" step="1"><div class="cameraEnds"><span>Narrow</span><span>Wide</span></div></div><div id="cameraDistanceRow" class="cameraSetting"><label for="cameraDistance">Camera distance <output id="cameraDistanceValue"></output></label><input id="cameraDistance" type="range" min="1.5" max="8" step=".1"><div class="cameraEnds"><span>Close</span><span>Far</span></div><label for="cameraAssist">Automatic camera assistance</label><select id="cameraAssist"><option value="minimal">Minimal</option><option value="balanced">Balanced</option><option value="cinematic">Cinematic</option></select><label for="cameraVehicle">Vehicle camera</label><select id="cameraVehicle"><option value="contextual">Automatic · Aisle / seated</option><option value="interior">Keep cutaway</option><option value="exterior">Keep exterior</option><option value="cinematic">Cinematic travel</option></select><p class="fine">Scroll or pinch to zoom. Camera clears corners before shortening; foreground props fade when they block you. Automatic keeps the boarding view until you sit, then follows the vehicle. J cycles views.</p></div><p id="cameraStatus" role="status" class="fine"></p><button id="cameraReset" class="under">Reset camera settings</button><button class="primary" id="cameraDone">Return to Dallas</button>'
