@@ -82,16 +82,16 @@ function shopPage(which){
  let out=$('contents')
  const close='<button class="primary" id="done">Keep exploring</button>'
  let body=''
- if(which==='history')body='<h2>The corner drugstore</h2><p>Look for the lamp at the northeast corner of Commerce and Record. In Richard H. Young’s May 1946 photo, Skillern’s is just behind it. Across Commerce were Yonack Liquor and the Plaza Hotel.</p><p>The corner location is documented. The shop plan, soda fountain, clerk and Sunday hours are imagined. The shelves take a cue from a newspaper ad that featured Pyrex bowls.</p><p>Segregation shaped where Black Dallasites could sit, shop and eat. This scene does not establish who was served at this counter.</p><div class="micro">D22 · D23 &nbsp; / &nbsp; May 10, 1946</div>'
- if(which==='menu')body='<h2>At the fountain</h2><p>From the counter card</p>'+[['Chocolate malt','Cold'],['Cherry phosphate','Fizzy'],['Vanilla soda','Ice cream'],['Coffee','Hot']].map(([a,b])=>'<div class="row"><strong>'+a+'</strong><i>'+b+'</i></div>').join('')+'<p>Ask Ruth about a cherry phosphate at the center of the counter.</p><p class="tag">Illustrative menu</p>'
- if(which==='goods')body='<h2>Bowls in the window</h2><p>The advertisement reproduced alongside Young’s photograph promotes Pyrex bowls. A drugstore could sell a great deal more than prescriptions.</p><p>These colors and this display are an interpretation. The ad alone cannot tell us what this branch stocked on March 2.</p><div class="micro">D23 · Skillern’s newspaper advertisement</div>'
+ if(which==='history')body='<p>Look for the lamp at the northeast corner of Commerce and Record. In Richard H. Young’s May 1946 photo, Skillern’s is just behind it. Across Commerce were Yonack Liquor and the Plaza Hotel.</p><p>The corner location is documented. The shop plan, soda fountain, clerk and Sunday hours are imagined. The shelves take a cue from a newspaper ad that featured Pyrex bowls.</p><p>Segregation shaped where Black Dallasites could sit, shop and eat. This scene does not establish who was served at this counter.</p><div class="micro">D22 · D23 &nbsp; / &nbsp; May 10, 1946</div>'
+ if(which==='menu')body='<p>From the counter card</p>'+[['Chocolate malt','Cold'],['Cherry phosphate','Fizzy'],['Vanilla soda','Ice cream'],['Coffee','Hot']].map(([a,b])=>'<div class="row"><strong>'+a+'</strong><i>'+b+'</i></div>').join('')+'<p>Ask Ruth about a cherry phosphate at the center of the counter.</p><p class="tag">Illustrative menu</p>'
+ if(which==='goods')body='<p>The advertisement reproduced alongside Young’s photograph promotes Pyrex bowls. A drugstore could sell a great deal more than prescriptions.</p><p>These colors and this display are an interpretation. The ad alone cannot tell us what this branch stocked on March 2.</p><div class="micro">D23 · Skillern’s newspaper advertisement</div>'
  if(body){
   out.innerHTML='<div class="micro">Skillern’s &nbsp; / &nbsp; Commerce Street</div>'+body+close
   $('done').onclick=resume
   return
  }
  if(draw&&(which==='talk'||which==='soda'))draw(sec,camera(),train,travelers,traffic)
- const intro='<div class="nameplate"><i>R</i><div><h2>Ruth</h2><small>Fountain clerk · Fictional character</small></div></div>'
+ const intro='<div class="nameplate"><i>R</i><div><small>Fountain clerk · Fictional character</small></div></div>'
  let arrival=arrivalIn(CORNER,sec)+.69
  const directions='Step out the way you came, turn left and follow the awnings. You’ll see the stop beside the bench. '
  let message={

@@ -213,20 +213,34 @@ function direct(){
   resize(w,h){cvs.width=w;cvs.height=h;gl.viewport(0,0,w,h)},
   start(e,l,s,o){reveal=o;gl.uniform4fv(au,rideFrame?.axis??noReveal);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4fv(eu,e);gl.uniform4fv(lu,l);gl.uniform4fv(su,s)},
   create(b,fadeable=false){
-   let binds=[],buffers=[]
-   for(let [attr,arr,k] of [['position',b.p,3],['tint',b.c,3],['uv',b.uv,2]] as any){
-    let buf=gl.createBuffer(),a=gl.getAttribLocation(program,attr)
-    buffers.push(buf);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,arr instanceof Float32Array?arr:new Float32Array(arr),b.dynamic&&attr==='position'?gl.DYNAMIC_DRAW:gl.STATIC_DRAW)
-    gl.enableVertexAttribArray(a)
-    binds.push(()=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf);if(b.dirty&&attr==='position'){gl.bufferSubData(gl.ARRAY_BUFFER,0,b.p);b.dirty=false}gl.vertexAttribPointer(a,k,gl.FLOAT,false,0,0)})
-   }
+   // Cutaway panels add draw calls. Share one static buffer for tint and UV
+   // data while keeping positions independently updatable for animated meshes.
+   const positions=gl.createBuffer(),surface=gl.createBuffer()
+   const pos=gl.getAttribLocation(program,'position'),tint=gl.getAttribLocation(program,'tint'),uv=gl.getAttribLocation(program,'uv')
+   const paint=new Float32Array(b.c.length+b.uv.length)
+   paint.set(b.c);paint.set(b.uv,b.c.length)
+   const uvOffset=b.c.length*Float32Array.BYTES_PER_ELEMENT
+   gl.bindBuffer(gl.ARRAY_BUFFER,positions)
+   gl.bufferData(gl.ARRAY_BUFFER,b.p instanceof Float32Array?b.p:new Float32Array(b.p),b.dynamic?gl.DYNAMIC_DRAW:gl.STATIC_DRAW)
+   gl.bindBuffer(gl.ARRAY_BUFFER,surface)
+   gl.bufferData(gl.ARRAY_BUFFER,paint,gl.STATIC_DRAW)
+   for(const a of [pos,tint,uv])gl.enableVertexAttribArray(a)
    const n=b.p.length/3
-   const draw=(p,eligible)=>{gl.uniform4fv(pu,p);gl.uniform4fv(ru,eligible?reveal:noReveal);for(let f of binds)f();gl.drawArrays(gl.TRIANGLES,0,n)}
+   const draw=(p,eligible)=>{
+    gl.uniform4fv(pu,p);gl.uniform4fv(ru,eligible?reveal:noReveal)
+    gl.bindBuffer(gl.ARRAY_BUFFER,positions)
+    if(b.dirty){gl.bufferSubData(gl.ARRAY_BUFFER,0,b.p);b.dirty=false}
+    gl.vertexAttribPointer(pos,3,gl.FLOAT,false,0,0)
+    gl.bindBuffer(gl.ARRAY_BUFFER,surface)
+    gl.vertexAttribPointer(tint,3,gl.FLOAT,false,0,0)
+    gl.vertexAttribPointer(uv,2,gl.FLOAT,false,0,uvOffset)
+    gl.drawArrays(gl.TRIANGLES,0,n)
+   }
    const submit=(p,eligible=fadeable,alpha=1)=>{
     if(alpha===1)draw(p,eligible)
     else if(alpha>0)translucent.push({draw,p,alpha})
    }
-   submit.dispose=()=>{for(const b of buffers)gl.deleteBuffer(b)}
+   submit.dispose=()=>{gl.deleteBuffer(positions);gl.deleteBuffer(surface)}
    return submit
   },
   end(){

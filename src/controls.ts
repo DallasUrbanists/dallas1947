@@ -1,11 +1,17 @@
 // A user gesture begins capture. Do not recapture after an explicit Escape.
 let wantsLook=true, fallbackLook=false, capturing=false, inFlight=0, suspended=false
-function mouseLookAllowed(){return cameraSettings.mode==='first'}
+function mouseLookAllowed(){return uiProfile==='desktop'&&cameraSettings.mode==='first'}
 function paintLook(){
- const on=capturing||fallbackLook
  const enabled=mouseLookAllowed()
- $('lookBtn').disabled=$('lookBtn').hidden=$('lookHint').hidden=!enabled
- $('dragHint').hidden=enabled
+ $('lookBtn').disabled=$('lookBtn').hidden=!enabled
+ if(uiProfile==='touch'){
+  $('view').setAttribute('aria-label',(cameraSettings.mode==='third'?'Third':'First')+'-person Dallas. Use the '+moveSide()+(uiPrefs.buttons?' arrows':' stick')+' to move and drag the scene to look. Open Menu for settings.')
+  return
+ }
+ const on=capturing||fallbackLook
+ $('view').setAttribute('aria-label','Third-person Dallas. Drag or use arrows to turn. Scroll to zoom. K for camera settings.')
+ if(!enabled)return
+ $('view').setAttribute('aria-label','First-person 3D Dallas. '+(on?'Mouse look active. Press Escape to release cursor.':'Click the scene or use arrow keys to look.')+' Press M for map, Escape or captured Tab for menu.')
  $('lookBtn').setAttribute('aria-pressed',String(on))
  $('lookState').textContent=on?(fallbackLook?'Hover look':'Mouse look on'):'Mouse look off'
  $('lookBtn').title=on?'L · Release cursor':'L · Turn on mouse look'
@@ -52,10 +58,6 @@ document.addEventListener('pointerlockchange',()=>{
 document.addEventListener('pointerlockerror',()=>{
  if(mouseLookAllowed()&&!suspended&&wantsLook&&!panel&&mode!=='intro'&&!capturing){fallbackLook=true;paintLook()}
 })
-$('lookBtn').onclick=flipLook
-$('storeGuide').onclick=()=>show('map')
-$('speaker').onclick=toggleAudio
-$('visit').onclick=()=>{start();shopStart()}
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||mode==='intro')return
  if(e.key.toLowerCase()==='l'&&!panel){e.preventDefault();flipLook()}
@@ -64,11 +66,13 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
 function beginSession(){
  paintLook()
  // Request pointer lock directly inside the initiating click.
- if(window.matchMedia?.('(pointer:fine)').matches!==false)tryLook()
+ if(uiProfile==='desktop'){wantsLook=true;tryLook()}
+ else autoMotion()
  enableAudio()
 }
-function soundAndLookOnClose(){
- if(mode!=='intro'&&wantsLook&&window.matchMedia?.('(pointer:fine)').matches!==false)tryLook()
+function soundAndLookOnClose(recapture=false){
+ if(mode!=='intro'&&recapture&&wantsLook&&uiProfile==='desktop')tryLook()
  audioPause(false)
 }
-boot().catch(e=>{$('load').hidden=false;$('load').textContent=e.message;console.error(e)})
+uiSetProfile(uiPrefs.profile==='touch'||uiPrefs.profile==='desktop'?uiPrefs.profile:uiDetect()==='touch'?'touch':'desktop')
+boot().catch(e=>{console.error(e);recoverGraphics()})
