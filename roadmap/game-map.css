@@ -119,19 +119,19 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
 #gmReference:not(.modern) .gmNetwork{visibility:hidden}
 #gmReference.modern .gmNetwork{visibility:visible}
 .gmGhost{background:transparent}
-.gmLimits{stroke:#963d27;stroke-width:2.1;opacity:0}
+.gmLimits{stroke:var(--limit-ink);stroke-width:2.1;opacity:0}
 .limits .gmLimits{opacity:1}
 .gmNetwork{stroke:#49667b;stroke-width:1.55;opacity:0}
 .gmRoad1{stroke-dasharray:3 4;opacity:.68}
 .gmRoad2{opacity:.39}
 .wide .gmNetwork{stroke-width:.85}
 .modern .gmNetwork{opacity:.74}
-.dim .gmLimits{opacity:.35}
+
 #gmBar [data-gm="compare"]{font:600 13px/1.4 "Segoe UI",Arial,sans-serif;min-height:35px}
 #gmBar [data-gm="compare"]:before{content:"";width:16px;height:3px;background:#49667b}
 #gmBar [data-gm="compare"][aria-pressed=true]{background:#254a60;color:#fff}
 #gmBar [data-gm="compare"][aria-pressed=true]:before{background:#cde6f4}
-#gmBar [data-gm="about"]:before{content:"";width:16px;height:3px;background:#963d27}
+#gmBar [data-gm="about"]:before{content:"";width:16px;height:3px;background:var(--limit-ink)}
 #gmLayers [data-gm="city"]{border-top:0;border-bottom:1px solid #ddd6c5;color:#903921}
 @media(max-width:790px){
  #gmBar{flex-wrap:wrap;max-width:calc(100% - 80px);gap:5px}
@@ -153,4 +153,20 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
   :is(#gmTip,.gmPop,#gmKey,#gmBar button,#game-map):not([hidden]){opacity:0;translate:0 4px}
 
  }
+}
+
+/* The exterior mask shares the boundary ink. The street surface and source
+   clip are independent of this visual generalization. */
+#game-map{--limit-ink:#963d27}
+#gmVeil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke-linejoin:round}
+#gmTint{fill:var(--limit-ink);opacity:0}
+.shade #gmTint{opacity:.5}
+#gmTowns{opacity:0}
+#gmTowns.on{opacity:1}
+#gmTowns text{fill:#4f2117;stroke:#fff7e7;stroke-width:3.6;paint-order:stroke;letter-spacing:.02em;text-anchor:middle;font:700 15px Georgia,serif}
+#gmTowns.overview text{font-size:13px;stroke-width:3}
+#gmLayers label:last-child{border-top:1px solid #ddd6c5;font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+ #gmTint,#gmTowns{transition:opacity .28s ease}
+ #gmTowns text{transition:font-size .2s}
 }

@@ -1,6 +1,13 @@
  <section id="game-map" hidden aria-label="Game map of Dallas, March 2, 1947">
-  <svg id="gmBase" aria-hidden="true" fill="none"><g id="gmReference"><g id="gmNetwork" class="gmNetwork"></g><path id="gmOutline" class="gmLimits" vector-effect="non-scaling-stroke"/></g></svg>
+  <svg id="gmBase" aria-hidden="true" fill="none"><g id="gmReference"><g id="gmNetwork" class="gmNetwork"></g></g></svg>
   <svg id="gmCanvas" role="group" tabindex="0" aria-label="Game map. Arrow keys to pan, plus or minus to zoom. Search for individual features."></svg>
+  <svg id="gmVeil" aria-hidden="true" fill="none">
+   <g id="gmTerritory">
+    <path id="gmTint" fill-rule="evenodd"/>
+    <path id="gmOutline" class="gmLimits" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g id="gmTowns"></g>
+  </svg>
   <div class="gmTools">
    <div class="gmFind gmCard">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>

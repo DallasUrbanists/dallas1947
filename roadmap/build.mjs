@@ -77,7 +77,7 @@ export function inventory(load=safePath){
   if(id.startsWith('8-')||id==='city'||id==='1-4-4')basemapImages[id]=bytes.toString('base64')
  }
  const hash=createHash('sha256')
- for(const name of ['phase0.json','game-reference.js','game-data.mjs','game-status.js','game-map.js','game-map.css','game-map.html','survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','geography.js','basemap.js','build.mjs'])read('roadmap/'+name)
+ for(const name of ['display.json','phase0.json','game-reference.js','game-data.mjs','game-status.js','game-map.js','game-map.css','game-map.html','survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','geography.js','basemap.js','build.mjs'])read('roadmap/'+name)
  for(const k of [...inputs.keys()].sort())hash.update(k+'\0').update(k.endsWith('.glb')?inputs.get(k):read(k)).update('\0')
  snapshot.revision=hash.digest('hex').slice(0,10)
  return {snapshot,atlas,basemapImages}
@@ -161,6 +161,7 @@ export function renderRoadmap(data=inventory()){
  if(Object.keys(census).length!==16||!Array.from({length:16},(_,i)=>census[i+1]).every(s=>s?.startsWith('/9j/')))throw Error('Invalid D301 pages')
  const parts={game:readText('game-map.html'),styles:readText('style.css')+readText('game-map.css'),skyline:readText('skyline.svg'),map:readText('map.svg'),
   code:'const snapshot = '+json(data.snapshot)+';\nconst atlas = '+json(data.atlas)+';\n'+
+   'const cityDisplay = '+json(JSON.parse(readText('display.json')))+';\n'+
    'const phaseZero = '+json(JSON.parse(readText('phase0.json')))+';\n'+
    'const censusSheets = '+json(census)+';\n'+
    'const basemapImages = '+json(data.basemapImages)+';\n'+

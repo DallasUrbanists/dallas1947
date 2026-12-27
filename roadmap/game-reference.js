@@ -2,7 +2,39 @@
 // panning the camera doesn't rebuild 30,000 objects each animation frame.
 function gameReference(source,layer){
  const size=3200,tiles=new Map(),roads=[]
- const outline=source.outline.map(flat=>'M'+flat.join(' ')+'Z').join('')
+ const path=rings=>rings.map(flat=>'M'+flat.join(' ')+'Z').join('')
+ const outlines=[path(cityDisplay.outline),path(source.outline)]
+ const territory=$('#gmTerritory'),towns=$('#gmTowns'),tint=$('#gmTint')
+ let previous=null
+ // Keep the inverse fill unbounded, even when the view pans off the atlas.
+ // Only rebuild the compound path on a source change or a very distant pan.
+ function territoryView(x,y,s,w,h,transform,limits,shade,raw,motionOK){
+  const radius=Math.max(w,h)/s
+  if(!previous||previous.raw!==raw||Math.max(Math.abs(x-previous.x),Math.abs(y-previous.y))+radius>previous.range){
+   const range=Math.max(200000,4*radius,Math.abs(x)+100000,Math.abs(y)+100000)
+   if(previous&&previous.raw!==raw&&motionOK())territory.animate?.([{opacity:.35},{opacity:1}],{duration:240})
+   const edge=outlines[+raw]
+   tint.setAttribute('d','M'+(x-range)+' '+(y-range)+'h'+2*range+'v'+2*range+'h-'+2*range+'Z'+edge)
+   $('#gmOutline').setAttribute('d',edge)
+   previous={x,y,range,raw}
+  }
+  territory.setAttribute('transform',transform)
+  territory.setAttribute('class',(limits?'limits ':'')+(shade?'shade':''))
+ }
+ function placeNames(places,screen,reserve,enabled,scale){
+  const text=[]
+  for(const f of places){
+   const [x,y]=screen(f.center)
+   const w=f.name.length*(scale<.009?7:8)+10
+   // Separate the two Park Cities vertically at overview scale.
+   const shift=Math.max(0,12-3100*scale)
+   const cy=y+(f.name==='Highland Park'?shift:f.name==='University Park'?-shift:0)
+   if(enabled&&!reserve(x,cy,w,18))continue
+   text.push('<text x="'+x+'" y="'+(cy+4)+'">'+esc(f.name)+'</text>')
+  }
+  towns.setAttribute('class',(scale<.009?'overview ':'')+(enabled?'on':''))
+  towns.innerHTML=text.join('')
+ }
  const box=[Infinity,Infinity,-Infinity,-Infinity]
  for(const ring of source.outline)for(let i=0;i<ring.length;i+=2){
   box[0]=Math.min(box[0],ring[i]);box[1]=Math.min(box[1],ring[i+1])
@@ -37,12 +69,13 @@ function gameReference(source,layer){
    delete tile.ink
   }
  }
- $('#gmOutline').setAttribute('d',outline)
  const network=$('#gmNetwork')
  let last='',nearby=[]
- function draw(x,y,s,w,h,limits,compare,dim){
+ function draw(x,y,s,w,h,limits,compare,dim,shade,raw,motionOK){
   const u=w/2-x*s,v=h/2-y*s
-  layer.setAttribute('transform','translate('+u+' '+v+') scale('+s+')')
+  const transform='translate('+u+' '+v+') scale('+s+')'
+  layer.setAttribute('transform',transform)
+  territoryView(x,y,s,w,h,transform,limits,shade,raw,motionOK)
   const inView=([l,t,r,b])=>r*s+u>=-12&&b*s+v>=-12&&l*s+u<=w+12&&t*s+v<=h+12
   if(compare)prepare()
   const keys=compare?[...tiles.keys()].filter(k=>inView(tiles.get(k).box)):[]
@@ -77,5 +110,5 @@ function gameReference(source,layer){
    candidates.push({f,pts,len})
   }
  }
- return {box,draw,nearest,roads,labels}
+ return {box,draw,nearest,roads,labels,placeNames}
 }
