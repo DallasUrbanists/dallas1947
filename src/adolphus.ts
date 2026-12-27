@@ -1,4 +1,4 @@
-// Adolphus 01 • Dallas block 70. D08 sheet 7, D48 item 12, D19.
+// Adolphus 03 • Dallas block 70. D08 sheet 7, D48 item 12, D19.
 // The building has a separate draw call. Survey coordinates are projected ONCE.
 // Styling uses real metres including relief depths. All three budgets share the
 // same surveyed rings, setbacks, floors and collision layer.
@@ -157,13 +157,216 @@ function* buildAdolphus(level,comparison=null){
   }
   if(hi)bulb(x,y+.19*s,d+.03,.17*s,.37*s,pale)
  }
- function archBay(x,w,base,top,rich=true){
+ const {leaf,scroll,fan,statue,frame,flower}=streetCarving({hi,mid,pos,face,trim,line,loop,rect,stone,pale,edge,deep})
+ // D48, item 12. The original Akard entrance and the later Commerce
+ // lobby occupy different bays. No retail plinth crosses either doorway.
+ function entry(x,w,d,large=false){
+  const h=large?3.798:3.61,brass='c09a60',oak='554034',base=.15
+  const opening=w*.84,n=large?4:2,step=opening/n
+  rect(x,(h+base)/2,d,w,h-base,oak)
+  for(let i=0;i<n;i++){
+   const t=x+(i-(n-1)*.5)*step
+   rect(t,1.451,d+.029,step-.057,2.602,bronze)
+   rect(t,1.554,d+.045,step-.171,2.023,'29383e',1,-3)
+   rect(t,.312,d+.053,step-.084,.324,'855d3e')
+   rect(t,(h+2.826)/2,d+.026,step-.068,h-2.826,'344045',1,-3)
+   if(mid){
+    const k=t+(i%2?-.322:.322)*step
+    if(hi)frame(t,1.552,d+.089,step-.092,2.187,.051,-.038,brass)
+    else rect(k,1.24,d+.138,.045,.462,gold)
+    if(hi){
+     trim(k,1.253,d+.094,.116,.638,.042,brass)
+     for(let y of [1.031,1.466])trim(k,y,d+.17,.064,.041,.094,gold)
+     trim(k,1.249,d+.182,.041,.497,.045,brass)
+     frame(t,.311,d+.081,step-.158,.218,.032,-.019,brass)
+     for(let s of [-1,1])rect(t+s*.37*step,1.52,d+.062,.029,1.91,bronze)
+     for(let y of [.75,2.332])rect(t,y,d+.069,step-.16,.033,bronze)
+     loop(t,(h+2.826)/2,d+.069,.305*step,.256,.034,brass,0,2*PI,14)
+     rect(t,(h+2.826)/2,d+.072,.04,h-2.855,brass)
+    }
+   }
+  }
+  trim(x,2.782,d+.157,opening+.05,.115,.153,bronze)
+  for(let s of [-1,1]){
+   const t=x+s*w*.47
+   trim(t,(h+base)/2,d+.208,.132*w,h-base,.296,rose)
+   trim(t,.393,d+.284,.147*w,.486,.322,'773f36')
+   trim(t,h-.14,d+.31,.159*w,.241,.34,edge)
+   if(mid){
+    trim(t-s*w*.053,1.969,d+.233,.052,2.675,.199,sand)
+    if(hi){
+     trim(t,h-.319,d+.324,.154*w,.061,.332,stone)
+     trim(t,.69,d+.313,.151*w,.097,.309,edge)
+     frame(t,1.996,d+.249,w*.08,2.296,.056,-.031,'b37e59')
+    }
+   }
+  }
+  trim(x,h+.047,d+.347,w+.22,.127,.388,rose)
+ }
+ function crest(x,y,d,k){
+  loop(x,y,d,.352*k,.426*k,0,edge,0,2*PI,12)
+  loop(x,y,d+.04,.316*k,.386*k,.059*k,pale,0,2*PI,15)
+  if(!hi)return
+  for(let s of [-1,1]){
+   scroll(x+.326*s*k,y+.194*k,d+.068,.163*k,s,stone,PI*.38,.26)
+   leaf(x+s*.045*k,y-.403*k,d+.048,s===1?.783:2.359,.425*k,.139*k,.114*k,pale)
+  }
+  fan(x,y+.301*k,d+.058,.54*k,.264*k,5)
+  flower(x,y,d+.061,.171*k,7)
+ }
+ function forged(x,y,w,d){
+  // Wrought bronze, with a letter A inside a pierced central oval.
+  const c='5d4937'
+  for(let h of [0,.609,.696])rect(x,y+h,d,w,.047,c)
+  for(let i of [-2,-1,1,2]){
+   const q=x+w*.218*i
+   rect(q,y+.337,d,.034,.68,bronze)
+   if(hi)for(let j of [-1,1])scroll(q-.079*Math.sign(i),y+.343+.142*j,d+.026,.124,j,bronze,.44*j,.237)
+  }
+  loop(x,y+.344,d+.039,.253,.318,.042,c,0,2*PI,hi?14:8)
+  for(let s of [-1,1])line(x+s*.126,y+.174,x,y+.542,d+.046,.039,gold)
+  rect(x,y+.289,d+.051,.166,.036,gold)
+ }
+ function balconyCarving(x,w,base,y,top,ornament){
+  const r=w/2
+  // The circular muntin crosses the spring line. A ribbed classical
+  // surround follows the arch back toward the fanlight.
+  if(mid){
+   loop(x,y,.249,.346,.349,.041,bronze,0,PI*2,hi?20:8)
+   for(let s of [-1,1]){
+    const a=x+s*.365*w
+    if(!hi){
+     rect(a,base+.13,.532,.415,.146,stone)
+     rect(a,ornament-.237,.528,.373,.073,edge)
+    }else{
+     trim(a,base+.13,.747,.415,.146,.379,stone)
+     trim(a,ornament-.237,.759,.373,.073,.36,edge)
+     for(let Y of [base+.249,ornament-.357])trim(a,Y,.701,.333,.052,.347,pale)
+     trim(x+s*.142*w,base+(ornament-base)*.42,.232,.044,(ornament-base)*.77,.065,bronze)
+    }
+   }
+   if(!hi)return
+  }else return
+  for(let i=0;i<17;i++){
+   const t=PI*(i+.5)/17
+   line(x+(r+.083)*cos(t),y+(r+.083)*sin(t),x+(r+.221)*cos(t),y+(r+.221)*sin(t),.392,.016,deep)
+  }
+  for(let i=-6;i<=6;i++)rect(x+w*.074*i,ornament-.062,.678,w*.041,.12,pale)
+  trim(x,ornament+.234,.783,w+.12,.054,.145,edge)
+  trim(x,top+.214,.557,.337,.472,.383,stone)
+  for(let s of [-1,1]){
+   const u=x+s*(r+.48)
+   trim(u,y-1.26,.337,.298,3.214,.336,edge)
+   frame(u,y-1.26,.369,.318,3.214,.046,-.062,stone)
+   trim(u,y+.301,.558,.336,.105,.337,stone)
+   // Beaded spine joining the two rows of overlapping stone leaves.
+   for(let j=0;j<5;j++){
+    const sy=y-2.465+.428*j
+    line(u-.064,sy-.116,u+.064,sy+.116,.424,.028,stone)
+    loop(u,sy,.447,.042,.058,0,pale,0,PI*2,7)
+   }
+   for(let i=0;i<6;i++){
+    const dir=i%2===0?1:-1
+    leaf(u-.044*dir,y-2.73+i*.428,.391,PI*.5-dir*.332,.446,.216,.084,pale)
+    leaf(u+.039*dir,y-2.682+i*.428,.389,PI*.5+dir*.542,.272,.132,.053,stone)
+   }
+   // Shoulders, head and projecting shell above each console.
+   lathe(u,y+.312,.416,[[0,.101],[.124,.217],[.221,.185],[.262,.068],[.312,.076],[.365,.128],[.512,.146],[.601,.076],[.618,0]],stone,8)
+   leaf(u,y+.716,.543,PI/2,.121,.061,.052,stone)
+   for(let t of [-1,1])leaf(u,y+.808,.536,PI/2+t*.989,.151,.102,.088,pale)
+   scroll(x+.175*s,top+.257,.613,.121,s,pale)
+  }
+  fan(x,top+.418,.612,.741,.396,9)
+  for(let sign of [-1,1]){
+   scroll(x+.236*sign,top+.437,.641,.124,sign,stone)
+   leaf(x+.045*sign,top+.403,.669,PI/2-sign*.496,.253,.095,.051,pale)
+  }
+  trim(x,top+.419,.644,.537,.057,.217,pale)
+ }
+ // The arched Akard composition, the two relief panels, and the
+ // paired figures above are specific to this elevation.
+ function akardPortal(x){
+  const y=9.632
+  rect(x,7.18,.063,4.212,5.912,stone)
+  rect(x,7.142,.124,3.528,4.991,glass,1,-3)
+  loop(x,y,.132,1.774,1.137,0,glass,0,PI,mid?21:9)
+  loop(x,y,.493,2.135,1.486,.362,stone,0,PI,hi?24:12,.367)
+  trim(x,4.559,.697,4.547,.245,.766,stone)
+  for(let s of [-1,1])trim(x+1.948*s,7.115,.491,.347,5.038,.423,pale)
+  if(!mid)return
+  for(let j=-3;j<=3;j++)rect(x+j*.445,7.14,.177,.061,4.951,bronze)
+  for(let h of [5.617,6.814,8.134,9.621])rect(x,h,.192,3.494,.061,bronze)
+  for(let i=1;i<=7;i++){
+   const t=PI*i/8
+   line(x,y,x+1.753*cos(t),y+1.132*sin(t),.176,.039,bronze)
+  }
+  forged(x,4.705,3.523,.658)
+  for(let s of [-1,1]){
+   const u=x+s*2.308
+   trim(u,7.982,.438,.585,4.171,.434,stone)
+   frame(u,8.011,.496,.628,4.059,.066,-.081,pale)
+   trim(u,5.819,.517,.729,.157,.494,edge)
+   trim(u,10.117,.557,.701,.144,.516,stone)
+   if(hi){
+    trim(u,6.996,.707,.621,.115,.343,stone)
+    statue(u,7.041,.482,1.946,s,s===1?'wing':'torch')
+    for(const sign of [-1,1]){
+     scroll(u+sign*.145,6.84,.551,.145,sign,pale)
+     leaf(u+sign*.021,8.997,.51,PI/2-sign*.687,.339,.152,.054,pale)
+    }
+    fan(u,6.337,.531,.522,.698,5)
+    leaf(u,9.226,.49,PI/2,.573,.321,.101,stone)
+    statue(x+s*.836,11.215,.669,1.335,s,s===1?'torch':'wing')
+   }
+  }
+  trim(x,11.209,.974,3.167,.17,1.024,stone)
+  crest(x,11.801,.82,1.241)
+ }
+ function marquee(w){
+  // X04 is the copper canopy above the 1926 lobby, suspended on chains.
+  const copper='956643',verdigris='47736b'
+  trim(w/2,4.134,.076,w+.1,.231,.266,copper)
+  for(const h of [3.913,4.278])trim(w/2,h,.116,w+.147,.064,.195,bronze)
+  if(!mid)return
+  for(let i of [0,1,2,3]){
+   const u=w*(i+.5)/4
+   trim(u,3.934,-.23,w*.233,.058,3.081,verdigris)
+   if(hi){
+    for(let j=0;j<4;j++){
+     const d=-.321-j*.731
+     face(pos(u-.583,3.892,d),pos(u+.583,3.892,d),pos(u+.583,3.892,d-.631),pos(u-.583,3.892,d-.631),'aa7c50')
+     lathe(u,3.768,d-.275,[[0,.058],[.039,.091],[.121,.11]],'efd4a1',7)
+    }
+   }
+  }
+  for(let t of [.086,.914]){
+   const u=w*t
+   for(let i=0;i<2;i++){
+    const x=u+i*.034
+    face(pos(x,4.133,-.066),pos(x+.039,4.133,-.066),pos(x+.039,6.82,-3.297),pos(x,6.82,-3.297),bronze)
+   }
+   if(hi)for(let i=0;i<18;i++){
+    const k=(i+.5)/18
+    trim(u+.031,4.164+2.631*k,-.066-3.191*k,.086,.072,.093,'a4784f')
+   }
+  }
+  for(let i=0;i<11;i++){
+   const u=(i+.5)*w/11
+   fan(u,4.257,.118,.496,.327,hi?7:3,'cc9b66')
+   if(hi){
+    for(let s of [-1,1])scroll(u+.165*s,4.135,.156,.101,s,'d6a164')
+    leaf(u,4.062,.133,PI/2,.177,.131,.074,gold)
+   }
+  }
+ }
+
+ function archBay(x,w,base,top,rich=true,figures=false){
   const r=w*.5,y=top-r,h=y-base,m=x
   rect(m,base+h/2,.091,w,h,shade)
   loop(x,y,.091,r,r,0,glass,0,PI)
   const border=(D,R,b,t,col)=>{
    for(let s of [-1,1])trim(x+s*(R-t*.5),y-h*.5,D,t,h,D-.02,col)
-   loop(x,y,D,R,R,t,col,0,PI,hi?28:mid?14:6,b)
+   loop(x,y,D,R,R,t,col,0,PI,hi?28:mid?11:6,hi||D<.4?b:0)
   }
   border(.35,r+.29,.29,.30,edge)
   if(mid)border(.46,r+.32,.12,.091,pale)
@@ -193,18 +396,12 @@ function* buildAdolphus(level,comparison=null){
   }
   trim(x,rail+H,.65,w,.21,.54,stone)
   trim(x,rail+H+.16,.76,w+.18,.105,.6,pale)
-  shield(x,rail+H+.47,.77,.9)
-  shield(x,top+.27,.49,1.02)
-  if(hi){
-   for(let s of [-1,1]){
-    let q=x+s*(r+.48)
-    trim(q,y-1.18,.28,.245,3.36,.29,edge)
-    for(let j=0;j<7;j++)shield(q,y-.42*j,.33,.39)
-    bulb(q,y+.44,.44,.216,.54,stone)
-    trim(q,y+.288,.52,.45,.18,.49,pale)
-    for(let j=0;j<3;j++)line(x+s*(.11+j*.13),top+.2,x+s*(.17+j*.13),top+.58-j*.065,.62,.069,pale)
-   }
-  }
+  if(hi&&figures){
+   for(let s of [-1,1])statue(x+s*.312,rail+H+.225,.668,.701,s,'seated',true)
+   fan(x,rail+H+.218,.804,.319,.283,5)
+  }else if(mid)crest(x,rail+H+.58,.753,.83)
+  else shield(x,rail+H+.47,.77,.9)
+  balconyCarving(x,w,rail,y,top,rail+H)
  }
  // Survey rings keep the courtyards and service notches. Upper P23 is replaced
  // above the granite cornice by the sloping roof and central crown.
@@ -239,7 +436,7 @@ function* buildAdolphus(level,comparison=null){
  function baseFront(W,east){
   rect(W/2,2.16,.031,W,4.34,rose)
   rect(W/2,8.72,.035,W,8.96,stone)
-  for(let y of [.38,3.82,4.17,12.82,13.18])course(W,y,y===4.17?.31:.195,y===4.17?.56:.31,y<4?rose:stone)
+  for(let y of (east?[3.82,4.17,12.82,13.18]:[.38,3.82,4.17,12.82,13.18]))course(W,y,y===4.17?.31:.195,y===4.17?.56:.31,y<4?rose:stone)
   if(hi){
    for(let j=0;j<17;j++)rect(W/2,4.45+j*.496,.046,W,.018,edge)
    for(let j=0;j<8;j++)rect(W/2,.2+j*.47,.044,W,.015,'694337')
@@ -247,24 +444,36 @@ function* buildAdolphus(level,comparison=null){
   let bays=east?[.085,.215,.346,.5,.654,.785,.915]:[.069,.222,.361,.5,.639,.778,.931]
   for(let [j,t] of bays.entries()){
    let x=t*W,w=east?2.4:2.67
+   if(east&&j===3){
+    entry(x,3.334,.121)
+    akardPortal(x)
+    continue
+   }
    if(!comparison||east||j!==1&&j!==3&&j!==5){
     pane(x,1.97,w,3.21,1,.11)
     rect(x,3.19,.238,w,.071,rose)
     if(hi){rect(x,2.09,.15,w,1.96,'33383c');for(let t of [-1,0,1])rect(x+t*w*.35,2.02,.206,.065,2.27,iron)}
+    if(hi){
+     frame(x,1.94,.317,w+.192,3.361,.081,-.088,'aa6c54')
+     for(let l=-1;l<=1;l++)rect(x+l*.316*w,3.359,.221,.046,.384,bronze)
+     for(let h of [.612,3.116])rect(x,h,.255,w,.049,'b59867')
+    }
     if(mid)for(let s of [-1,1]){
      trim(x+s*(w/2+.136),2.11,.32,.245,3.77,.33,rose)
      trim(x+s*(w/2+.136),.54,.39,.34,.62,.36,'754436')
      trim(x+s*(w/2+.136),3.59,.44,.41,.37,.43,sand)
     }
    }
-   if(!east&&j>0&&j<6){archBay(x,W*.103,4.72,11.51);continue}
-   if(east&&j===3){
-    archBay(x,3.9,4.7,10.92)
-    ped(x,11.08,4.42,.87,.63)
-    shield(x,11.7,.78,1.13);continue
+   if(!east&&j>0&&j<6){archBay(x,W*.103,4.72,11.51,true,j%2===0);continue}
+   pane(x,6.49,1.48,3.43,2,.12,!east)
+   pane(x,10.73,1.39,2.42,2,.13,!east)
+   if(east&&mid){
+    forged(x,4.834,1.543,.416);forged(x,9.523,1.473,.481)
+    if(hi){
+     frame(x,10.712,.296,1.698,2.636,.105,-.116,stone)
+     for(let s of [-1,1])scroll(x+s*.982,8.125,.609,.138,s,stone)
+    }
    }
-   pane(x,6.49,1.48,3.43,2,.12,true)
-   pane(x,10.73,1.39,2.42,2,.13,true)
    if(j%2===0)ped(x,8.35,2.68,.69,.44)
    else loop(x,7.93,.43,1.37,.97,.18,stone,0,PI,mid?15:6,.28)
    if(mid)for(let s of [-1,1]){
@@ -284,7 +493,18 @@ function* buildAdolphus(level,comparison=null){
      shield(x,4.943,1.08,.38)
     }
    }
-  }else course(W,9.24,.153,.32)
+  }else{
+   for(let s of [-1,1]){
+    const length=W/2-2.631,u=W/2+s*(W/2-length/2)
+    trim(u,9.213,.348,length,.247,.326,edge)
+    trim(u,9.348,.426,length,.059,.422,pale)
+    if(hi)for(let i=0;i<18;i++){
+     let t=u-length/2+(i+.5)*length/18
+     leaf(t-.214,9.145,.362,.306,.451,.15,.046,pale)
+     leaf(t+.034,9.247,.362,3.526,.211,.115,.061,stone)
+    }
+   }
+  }
   for(let x of [.61,W-.61])shield(x,4.93,.46,1.46)
  }
  function* shaft(W){
@@ -468,12 +688,13 @@ function* buildAdolphus(level,comparison=null){
    loop(x,12.09,.41,.96,.97,.167,pale)
   }
   archBay(W*.5,4.056,4.61,11.33)
-  pane(W*.5,2.03,4.53,3.72,1,.11)
+  entry(W*.5,4.533,.159,true)
   const [x,z]=rings.X04.p[3]
   wall([x,z],rings.X04.p[0])
   let span=Math.hypot(rings.X04.p[0][0]-x,rings.X04.p[0][1]-z)
   trim(span/2,4.09,0,span,.245,3.69,'aa704b',1,true)
-  if(mid)for(let i=0;i<13;i++){
+  marquee(span)
+  if(hi)for(let i=0;i<13;i++){
    loop((i+.5)*span/13,4.19,.042,.149,.25,0,'b68255',0,PI,8)
    if(hi&&i%2===0)bulb((i+.5)*span/13,3.72,-.15,.096,.215,'ffe0a2')
   }
@@ -552,6 +773,10 @@ function* buildAdolphus(level,comparison=null){
    if(mid){
     for(let s of [-1,1])line(x,3.08,x+s*.82,3.82,3.47,.078,iron)
     trim(x,4.61,3.74,.11,1.06,.17,iron)
+    if(hi){
+     for(let s of [-1,1])scroll(x+s*.273,3.582,3.502,.231,s,bronze,PI*.5,.206)
+     for(let y of [.459,3.229,3.685])lathe(x,y,3.46,[[0,.157],[.083,.157]],bronze,9)
+    }
    }
    if(i===0||i===3||i===6||i===9){
     lathe(x,4.92,3.54,[[0,.062],[1.01,.062],[1.14,.185]],iron,8)
@@ -569,7 +794,12 @@ function* buildAdolphus(level,comparison=null){
     rect(x,12.01,.13,2.52,.37,edge)
     for(let s of [-1,1])rect(x+s*1.77,10.48,.09,.49,1.19,deep)
    }
-   if(hi)for(let j=-2;j<=2;j++)rect(x+j*.37,6.27,.173,.044,3.3,iron)
+   if(hi){
+    for(let j=-2;j<=2;j++)rect(x+j*.37,6.27,.173,.044,3.3,iron)
+    frame(x,6.289,.326,2.394,3.706,.095,-.135,stone)
+    for(let t of [-1,1])scroll(x+t*1.132,7.966,.432,.161,t,stone)
+    frame(x,12.026,.158,2.494,.382,.073,-.034,stone)
+   }
   }
   course(W,8.88,.178);course(W,11.66,.168);course(W,12.55,.4,.62)
   shell('X03',4.09,iron,3.92,'4a4341');wall(low,high)
@@ -579,6 +809,22 @@ function* buildAdolphus(level,comparison=null){
   trim(W/2,8.29,3.873,6.215,.407,3.98,iron,1,true)
   trim(W/2,8.46,3.994,6.55,.099,4.11,edge,1,true)
   for(let s of [-1,1])lathe(W/2+s*2.81,4.09,3.53,[[0,.094],[4.14,.094]],iron,8)
+  if(hi){
+   for(let i=0;i<26;i++)trim(W/2+(i-12.5)*.244,8.534,3.989,.142,.147,.196,stone)
+   for(let i=-2;i<=2;i++){
+    const x=W/2+i*1.183
+    trim(x-.578,8.036,3.836,.079,.117,3.784,bronze)
+    for(let j=0;j<3;j++){
+     const d=.18+j*1.242
+     face(pos(x-.494,8.053,d),pos(x+.494,8.053,d),pos(x+.494,8.053,d+1.138),pos(x-.494,8.053,d+1.138),'99785a')
+    }
+   }
+   for(let s of [-1,1]){
+    const x=W/2+s*2.81
+    for(let h of [4.27,7.753])lathe(x,h,3.53,[[0,.167],[.126,.167],[.179,.139]],bronze,9)
+    for(let t of [-1,1])scroll(x+t*.16,7.873,3.597,.153,t,gold)
+   }
+  }
   if(mid)title('ADOLPHUS',W/2,8.295,3.88,4.22,.31,gold)
   for(let id of ['P16','P18']){
    const arm=rings[id]
@@ -665,17 +911,42 @@ function* buildAdolphus(level,comparison=null){
    trim(x,8.214,.347,3.212,.209,.339,stone)
    if(mid)for(let s of [-1,1])trim(x+1.501*s,6.34,.31,.203,3.72,.29,edge)
   }
-  pane(center,2.089,3.284,3.74,1,.132)
+  entry(center,3.284,.132,true)
   archBay(center,3.09,4.07,9.265,false)
   rect(center,6.18,.141,2.988,4.15,night)
   if(mid){
    shield(center,9.55,.556,.983)
-   for(let s of [-1,1])for(let j=0;j<6;j++)shield(center+1.983*s,5.16+.442*j,.444,.482)
+   for(let s of [-1,1])for(let j=0;j<6;j++){
+    const t=center+1.983*s,y=5.16+.442*j
+    if(hi)shield(t,y,.444,.482)
+    else rect(t,y,.444,.299,.296,pale)
+   }
+   if(hi){
+    for(let j=-2;j<=2;j++)rect(center+j*.492,6.136,.174,.059,4.008,bronze)
+    for(let y of [5.739,6.913,7.815])rect(center,y,.192,2.966,.066,bronze)
+    for(let j=1;j<8;j++)line(center,7.72,center+1.51*cos(j*PI/8),7.72+1.51*sin(j*PI/8),.209,.053,bronze)
+    loop(center,7.721,.218,.423,.422,.058,bronze,0,PI,13)
+   }
   }
   shell('X02',4.09,edge,3.92);wall(rings.P11.p[2],rings.P09.p[3])
-  trim(center,4.419,1.54,5.707,.722,1.756,'d7c49f',1,true)
+  trim(center,4.611,1.54,5.707,.77,1.756,'d7c49f',1,true)
   trim(center,4.071,1.61,5.94,.119,1.74,iron,1,true)
-  title('ADOLPHUS HOTEL',center,4.437,1.568,5.476,.506,grape)
+  title('ADOLPHUS HOTEL',center,4.625,1.568,5.476,.437,grape)
+  if(hi){
+   // Opal pendants hung inside the polygonal X02 projection.
+   const [ax,az]=rings.P11.p[2],[bx,bz]=rings.P09.p[3]
+   for(let j of [0,4,5,6,7]){
+    const p=rings.X02.p[j],q=rings.X02.p[(j+1)%8]
+    const X=(p[0]+q[0])/2-ax,Z=(p[1]+q[1])/2-az
+    const u=(X*(bx-ax)+Z*(bz-az))/W,d=(X*(bz-az)-Z*(bx-ax))/W
+    lathe(u,3.733,d-.211,[[0,.044],[.052,.101],[.192,.112]],'f4d89a',7)
+    lathe(u,3.861,d-.211,[[0,.11],[.064,.144]],bronze,8)
+   }
+   trim(center,4.969,1.634,5.841,.064,1.706,bronze)
+   trim(center,4.243,1.636,5.841,.044,1.706,bronze)
+   trim(center,4.153,1.53,5.76,.154,1.66,edge)
+   frame(center,4.603,1.587,5.608,.627,.047,-.041,edge)
+  }
   const x=center-1.637
   trim(x,6.996,1.756,1.113,4.58,1.626,'ba9c68',1,true)
   loop(x,9.249,1.777,.557,.489,0,'bd9e69',0,PI,mid?16:6,1.8)
@@ -709,23 +980,28 @@ function adolphusDetail(budget,d,prev){
  if(budget>=1&&d<((budget===2?211:87)+(prev>0?13:0)))return 1
  return 0
 }
-function landmarkRenderer(renderer,coarse,magnolia=false){
+function landmarkRenderer(renderer,coarse,build=buildAdolphus){
+ const hotel=build===buildAdolphus
+ const [x0,x1,z0,z1]=hotel?[615,699.4,12,72]:build===buildMunicipal?[1244,1277,11,75]:build===buildCourthouse?[-72,-14,34,71]:build===buildUnion?[-204,-104,-255,-162]:build===buildMerc?[956,995,12,72]:build===buildLife?[714,764,42,73]:build===buildGulf?[686,700,97,128]:build===buildKirby?[714,751,94,128]:[715,753,12,42]
  let far=null,detail=null,current=0,pending=null,next=0
  const zero=[0,0,0,0]
  return (eye,benchmark=false)=>{
-  const d=magnolia?Math.hypot(Math.max(0,715-eye.x,eye.x-753),Math.max(0,12-eye.z,eye.z-42)):Math.hypot(Math.max(0,615-eye.x,eye.x-699.4),Math.max(0,12-eye.z,eye.z-72))
-  const target=magnolia&&d<435?Math.max(0,adolphusDetail(landmarkBudget(),d,current)):adolphusDetail(landmarkBudget(),d,current)
+  const d=Math.hypot(Math.max(0,x0-eye.x,eye.x-x1),Math.max(0,z0-eye.z,eye.z-z1))
+  const wanted=adolphusDetail(landmarkBudget(),d,current)
+  const target=!hotel&&d<435?Math.max(0,wanted):wanted
   if(next!==target){next=target;pending=null}
-  if(target<current){
+  // Low is resident. Keep High drawing once per frame until Medium is
+  // ready, even if a quality change is cancelled halfway through a build.
+  if(target<current&&target<=0){
    detail?.dispose();detail=null;current=0
   }
   if(target<0){
    if(far&&d>335){far.dispose();far=null}
-   if(!magnolia)adolphusVisible=-1;return
+   if(hotel)adolphusVisible=-1;return
   }
   if(current!==target){
    // A map jump always has coverage. Build fine surfaces over several frames.
-   pending??=magnolia?buildMagnolia(target):buildAdolphus(target)
+   pending??=build(target)
    let step=pending.next()
     // Finish streaming before the timed camera sample, even on slow devices.
     if(benchmark)while(!step.done)step=pending.next()
@@ -734,9 +1010,10 @@ function landmarkRenderer(renderer,coarse,magnolia=false){
     detail?.dispose();detail=draw;current=target;pending=null
    }
   }
-  if(!magnolia)adolphusVisible=current
+  if(hotel)adolphusVisible=current
   const draw=detail??(far??=renderer.create(coarse))
   draw(zero,!!rideFrame)
+  return true
  }
 }
 // Guard only the ten iron supports under the terrace. Keep the through path

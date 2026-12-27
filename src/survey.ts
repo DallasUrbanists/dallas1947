@@ -28,12 +28,40 @@ for(const [b,shapes] of Object.entries(PARCELS.collision) as any){
  }
 }
 const woodSupports=['F5E','F5W','F6','F7E','F8'].flatMap(k=>SECTIONS[k].flatMap(r=>r.columns?r.columns.map(([x,z])=>[x,z,.61]):r.f==='motor'||r.id==='F5E-P06'?r.p.map(([x,z])=>[x,z,.31]):[]))
+// Smooth survey walls omit the projections of the entrance frames.
+// These envelopes are in projected metres, measured across the three
+// meshes at head height with clearance for the near plane. Preserve
+// the recessed centre of each entry and the curbside through path.
+function entranceProjectionBlocks(p){
+ if(p.x<620||p.x>770||p.z<7||p.z>140)return false
+ const {x,z}=metres(p)
+ // Adolphus on Commerce, Main and Akard.
+ if(x>658.9&&x<667.9&&z>11.99&&z<12.84)
+  return z>(x>661.96&&x<664.74?12.16:11.99)
+ if(x>665.7&&x<674.3&&z>71.6&&z<72.38)
+  return z<(x>669.05&&x<671.03?72.19:72.38)
+ if(z>22&&z<30.5&&x>699.15&&x<699.87)
+  return x<(z>25.38&&z<27.47?699.69:699.87)
+ // Kirby jambs and Magnolia's two projecting circular shafts.
+ if(x>745.06&&x<750.54&&z>96.44&&z<97.46){
+  return z>(Math.abs(x-746.1)<.48||Math.abs(x-750.04)<.46?96.44:96.74)
+ }
+ if(x>727.8&&x<734.26&&z>10.85&&z<12.12){
+  return z>11.53||(x-728.76)**2+(z-11.68)**2<.76**2||(x-733.27)**2+(z-11.69)**2<.76**2
+ }
+ // Southwestern Life piers and the splayed Gulf States corner.
+ if(x>714.27&&x<714.95&&[59.85,65.67].some(c=>Math.abs(z-c)<.53))return true
+ if(x>698.46&&x<699.74&&z>117&&z<124.36){
+  if(z>119.4&&z<120.3||z>122.05&&z<123.08)return false
+  return true
+ }
+ return false
+}
 function surveyWalk({x,z}){
  if(z< -184&&x<260&&plazaObstacles.some(([u,v,d])=>(u-x)**2+(v-z)**2<d*d))return false
  if(z< -188&&x>715&&woodSupports.some(([u,v,d])=>(u-x)**2+(v-z)**2<d*d)) return false
  const a=Math.floor(x/88),b=Math.floor(z/88)
  if(!(b===2&&(a===5||a===9))&&!byCell.has(a+'/'+b)&&!((b===-2||b===-3)&&(a===5||a===6)||Math.abs(b)===1&&a===5||b===0&&a===9))return false
- if(x>1067.53&&x<1071&&z>30.7&&z<57.7)return false
  for(const row of shellCells.get(Math.floor(x/8)*1000+Math.floor(z/4))||[]){
   let inside=false
   for(const [u,v,h,k,dx,dz,inv] of row){
@@ -150,14 +178,6 @@ function landmarkFront(g,r,w,j,close){
   let n=Math.max(1,Math.round(w/3))
   veneer(g,'wilson'+n,w,n*3,r.h/33.26,q=>wilsonFace(q,n*3,n,false))
   return true
- }
- if(i==='C12-P01'&&j===1&&w>20){
-  veneer(g,'hall'+close,w,54,1,q=>hallColumns(q,close),0,.8)
-  return true
- }
- if(i==='C10-P06'&&j===1&&w>28||i==='C10-P02'&&j===2||i==='C10-P08'&&j===0){
-  veneer(g,'bank'+j,w,j===1?64:36,1,q=>bankFace(q,j))
-  return 'bank'
  }
  return false
 }
@@ -292,7 +312,6 @@ function streetFace(g,r,w,lo,hi,publicSide,close,hash){
  const trim=f==='kirby'||west||ash?'f3e4cf':hash%2?'dfc79f':'e1c9a7'
  const load=f==='works'||f==='college',gothic=f==='kirby'||f==='praetorian'
  let plinth=Math.min(h-.19,r.n>1?Math.min(5.024,h/r.n+1.05):h-.11)
- if(special==='bank')plinth=27.48
  if(special==='upper')plinth=14.42
  const first=lo<.2
  if(front&&!special&&w>1.04&&!civic){
@@ -423,7 +442,8 @@ function* districtSurvey(g,zones,close){
   let progress=0
   const mainBatch=g
   for(const r of SECTIONS[zone]){
-   if(zone==='C8'&&adolphusPart(r.id)||zone==='C9'&&magnoliaPart(r.id))continue
+   // The ambiguous C12-X03 line is not evidence of an awning across City Hall.
+   if(r.id==='C12-P01'||r.id==='C12-X03'||r.id==='C1-P01'||zone==='C10'&&mercPart(r.id)||zone==='C8'&&adolphusPart(r.id)||zone==='C9'&&(magnoliaPart(r.id)||lifePart(r.id))||zone==='B8W'&&kirbyPart(r.id)||zone==='B7E'&&gulfPart(r.id))continue
    // Keep the two potential foreground buildings independent of the rest
    // of this block, without changing any surveyed vertices or collisions.
    const part=r.id==='C2-P11'?'adjoining':r.id==='C2-P06'?'north':null

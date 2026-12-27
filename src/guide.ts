@@ -2,16 +2,16 @@
 // the streetcar, including when the player has set a custom hour.
 const visits=[
  ['B10','Titche-Goettinger','Main at St. Paul · Seven floors of shopping',953,78.9,.892,.377],
- ['C12','City Hall','Look up the steps on Harwood',1046,24,1.142,.314],
- ['C10','Mercantile National Bank','C opens the rooftop clock view',869,97.91,2.533,.599],
+ ['C12','City Hall','The Municipal Building on Harwood',1046,13.7,.78,.32],
+ ['C10','Mercantile National Bank','C opens the rooftop clock view',860,97.7,2.27,.52],
  ['C9','Neiman Marcus','Walk west along the windows on Main',889.7,98.61,PI+1.038,.258],
  ['B8','Wilson Building','Three wings along Ervay',889.84,121.96,-1.337,.519],
- ['B8','Kirby Building','Gothic terra cotta at Main and Akard',684,77.98,.9,.594],
- ['C9','Magnolia Building','G opens a close view of Pegasus',693,-9.8,.736,.665],
- ['C8','Adolphus Hotel','Find the steep roof above Commerce',715,-9.91,-.821,.547],
+ ['B8','Kirby Building','A. Harris, the Gothic tower and the 1509 Main arch',684,77.98,.9,.594],
+ ['C9','Magnolia Building','G opens a close view of Pegasus',688,-9.12,.896,.56],
+ ['C8','Adolphus Hotel','Find the steep roof above Commerce',719.5,-9.11,-.964,.52],
  ['B1','Criminal Courts','The 1914 building on Main',-45,78.21,-2.6,.364],
  ['B1','County Records','An earlier skyline before the annex',10,114,-1.078,.393],
- ['C1','Old Red Courthouse','Eight conical turrets · No central clock',10,73,-2.069,.296],
+ ['C1','Old Red Courthouse','Eight turrets, four winged wyverns and the clockless roof',10,73,-2.069,.296],
  ['A1','501 Elm','Warehouse at Houston and Elm',-11.3,166.29,-.88,.324],
  ['D5','Baker Hotel','The corner at Commerce and Akard',693,9.9,2.29,.565],
  ['D5','Dallas Power & Light','Setback tower on Jackson',803,-97.95,.305,.662],
@@ -90,10 +90,10 @@ const visits=[
 function atTitche({x,z}){
  return x>=980&&x<=998.5&&(z>97.18&&z<=100||z>=161.8&&z<167.85)||x>976.04&&x<=980&&z>=100&&z<=164
 }
-function visitSite(i){
- if(mode==='intro'){uiLaunch(()=>{start();visitSite(i)});return}
+function visitSite(i,entry=visits[i]){
+ if(mode==='intro'){uiLaunch(()=>{start();visitSite(i,entry)});return}
  viewing=false;crossing=null;bench=null;walking=false;mode='foot'
- const [code,title,note,x,z,yaw,pitch]=visits[i]
+ const [code,title,note,x,z,yaw,pitch]=entry
  player={x,z,yaw,pitch}
  resume()
  notify(title+'  ·  '+(i===0?'Cross Main for the display windows':note))
@@ -129,6 +129,14 @@ function guideDestinations(){
   {key:'',name:'Skillern’s',note:'Commerce & Record · Visit the corner drugstore',x:18.4,z:8.52,rank:0,visit:()=>{viewing=false;shopStart();resume()}},
   {key:'',name:'Union Terminal',terminal:'Union Terminal',note:'Track 1 · Ride the illustrative passenger train',...berth,rank:1,visit:meetTrain}
  )
+ // Append landmark visits after the two special stops to preserve saved indices.
+ for(const entry of [
+  ['C9','Southwestern Life','See the unfinished annex east of Main and Akard',693,98.3,2.14,.53],
+  ['B7E','Gulf States Building','Look across Main at the former Marvin Building and its north entrance on Akard',713,76,-.63,.40],
+ ]){
+  const [key,name,note,x,z]=entry
+  items.push({key,name,note,x,z,rank:null,visit:()=>visitSite(-1,entry)})
+ }
  return items
 }
 function guideNotes(key){
