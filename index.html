@@ -419,6 +419,45 @@ body[data-input=touch] #hud[data-context=view] #windowTour{bottom:calc(var(--bas
  body[data-input=touch] #training{max-width:min(42vw,270px);padding:4px 10px;bottom:calc(var(--base) + 64px)}
  body[data-input=touch] #lessonText{font-size:12px}
 }
+.comfort{padding:0 4px;border-block:1px solid #b89d7466}
+.comfort summary,.adjust{font:600 15px/1.35 system-ui;color:#193d36;padding:14px 4px;cursor:pointer}
+.adjust{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-block:6px}
+.adjust select{min-height:44px;padding:6px 12px;border-radius:5px;color:inherit;background:#fff9eb;border:1px solid #847f65;font:inherit}
+.comfort button{width:100%;min-height:44px;margin-block:4px}
+.comfort .uiSub{font-size:14px;margin:8px 4px}
+#fullSwitch:disabled{opacity:.74;cursor:default}
+#fullStatus:empty{display:none}
+#hud[data-size=compact]{--pad:clamp(82px,min(25vw,27dvh),118px)!important}
+#hud[data-size=large]{--pad:clamp(104px,min(34vw,38dvh),176px)!important}
+#hud[data-buttons=true]{--pad:clamp(132px,min(34vw,38dvh),166px)!important;--side:clamp(4px,2vw,24px)!important}
+#hud[data-buttons=true][data-size=compact]{--pad:132px!important}
+#hud[data-buttons=true][data-size=large]{--pad:clamp(132px,min(39vw,42dvh),190px)!important}
+.arrows,#hud[data-buttons=true] .stick>i,#hud[data-buttons=true] .stick>span{display:none}
+#hud[data-buttons=true] .stick{background:none;border:none;box-shadow:none;pointer-events:none}
+#hud[data-buttons=true] .arrows{display:grid;width:100%;height:100%;grid-template:repeat(3,1fr)/repeat(3,1fr)}
+.arrows button,#allowMotion{color:#fff5da;background:#102c29ed;border:1px solid #f9d89a;border-radius:12px;pointer-events:auto;font-size:21px;touch-action:none}
+.arrows button:active{background:#99572b}
+.arrows button:first-child{grid-column:2}
+.arrows button:nth-child(2){grid-area:2/1}
+.arrows button:nth-child(3){grid-area:2/3}
+.arrows button:last-child{grid-area:3/2}
+#allowMotion{font:600 14px system-ui;min-height:44px;padding:6px 12px;margin-top:6px;width:100%}
+#hud[data-reticle=false] .cross,#hud:has(+ #sheet:not([hidden])) .cross{display:none}
+#hud .tools .tool{min-width:44px;min-height:44px}
+#hud[data-buttons=true] .arrows:before{content:attr(data-title);grid-area:2/2;place-self:center;padding:3px;color:white;background:#112925cf;font:600 11px system-ui;border-radius:3px}
+@media(max-height:480px){#hud #allowMotion{display:none}}
+body[data-input=touch] #hud #lessonDismiss,body[data-input=touch] .chip,body[data-input=touch] .dialogBar button,body[data-input=touch] .mapTools button{min-width:44px;min-height:44px}
+body[data-reduced=true] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+body[data-map-only=true] :is(.mapActions,#scheduleList button[id^=see],button[id^=see][aria-label^=Observe],#titleSettings){display:none!important}
+@media(max-width:540px){
+ body[data-input=touch] #hud[data-buttons=true] #exit,body[data-input=touch] #hud[data-size=large] #exit{max-width:80vw;bottom:calc(var(--base) + var(--pad) + 8px)!important}
+ body[data-input=touch] #hud:is([data-buttons=true],[data-size=large]) #prompt:not([hidden])~#exit{bottom:calc(var(--base) + var(--pad) + 72px)!important}
+ body[data-input=touch] #hud:has(#exit:not([hidden])) #training{display:none}
+}
+@media(max-height:480px) and (min-width:541px){
+ body[data-input=touch] #training{max-width:min(36vw,255px)}
+ #hud[data-buttons=true] #training{display:none}
+}
 </style></head>
 <body data-input="desktop"><canvas id="view" tabindex="0" aria-label="First-person 3D Dallas. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div class="wash"></div>
 <section id="intro" aria-label="Dallas 1947 title screen">
@@ -432,11 +471,11 @@ body[data-input=touch] #hud[data-context=view] #windowTour{bottom:calc(var(--bas
  <div class="tools"><button class="tool" id="mapBtn" aria-label="Map and transit" title="Map (M)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>Map</button><button class="tool" id="menuBtn" title="Game menu (Esc or Tab when captured)" aria-label="Game menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button></div></div>
  <span id="storeGuide" hidden></span><div class="cross" aria-hidden="true"></div><div id="notify" role="status" hidden></div>
  <div id="windowTour" hidden><button id="windowPrev" aria-label="Previous window" title="Previous window (left arrow)">←</button><div><div class="micro">Spring collection · 1947</div><b id="windowName"></b></div><button id="windowNext" aria-label="Next window" title="Next window (right arrow)">→</button></div>
- <button id="prompt" hidden><kbd aria-hidden="true">E</kbd><span id="hint"></span></button><div id="stats" hidden></div>
- <div id="training" hidden><div class="lessonTop"><span>How to play · <span id="lessonStep"></span></span><button id="lessonDismiss" aria-label="Dismiss tutorial">×</button></div><div id="lessonText"></div></div>
+ <button id="prompt" hidden><kbd aria-hidden="true">E</kbd><span id="hint" aria-live="polite"></span></button><div id="stats" hidden></div>
+ <div id="training" hidden><div class="lessonTop"><span>How to play · <span id="lessonStep"></span></span><button id="lessonDismiss" aria-label="Dismiss tutorial">×</button></div><div id="lessonText" role="status"></div><button hidden id="allowMotion">Enable gyroscope look</button></div>
  <div class="sticks" role="group" aria-label="Touch controls">
-  <div id="walkPad" class="stick" role="group" aria-label="Move. Push to the edge to run."><i id="walkPadKnob"></i><span>Move</span></div>
-  <div id="aimPad" class="stick" role="group" aria-label="Look around"><i id="aimPadKnob"></i><span>Look</span></div>
+  <div id="walkPad" class="stick" role="group" aria-label="Move. Push to the edge to run."><i id="walkPadKnob"></i><span>Move</span><div class="arrows" id="walkPadArrows" data-title="Move"></div></div>
+  <div id="aimPad" class="stick" role="group" aria-label="Look around"><i id="aimPadKnob"></i><span>Look</span><div class="arrows" id="aimPadArrows" data-title="Look"></div></div>
  </div>
 </section>
 <section id="sheet" hidden><article id="dialog" role="dialog" aria-modal="true" aria-label="Visitor information"><div id="dialogBody"><div class="dialogBar"><button id="back" hidden>Game menu</button><h2 id="panelTitle">Game menu</h2><button id="close">Resume game</button></div><nav id="uiTabs" aria-label="Map and transit sections" hidden><button id="navPlaces">Places</button><button id="navTransit">Transit</button><button id="navTerminals">Terminals</button></nav><div id="contents"></div></div></article></section>
@@ -5431,7 +5470,7 @@ function terminalSchedule(key){
  function scrollNext(smooth=false){
   const row=next<0?null:$('call'+next)
   const top=row?Math.max(0,row.offsetTop-$('date'+calls[next].day).offsetHeight):list.scrollHeight
-  if(smooth&&!uiMedia('(prefers-reduced-motion: reduce)')&&list.scrollTo)list.scrollTo({top,behavior:'smooth'})
+  if(smooth&&!reduced()&&list.scrollTo)list.scrollTo({top,behavior:'smooth'})
   else list.scrollTop=top
  }
  button.onclick=()=>scrollNext(true)
@@ -8254,8 +8293,8 @@ function fieldGuide(){
    guideNotes(p.key)
   $('visitPlace').onclick=p.visit
   if(extra)$('specialVisit').onclick=extra[1]
-  if(center)$('visitPlace').focus({preventScroll:true})
-  card.scrollIntoView?.({block:'nearest',behavior:uiMedia('(prefers-reduced-motion: reduce)')?'instant':'smooth'})
+  if(center){card.tabIndex=-1;(mapOnly?card:$('visitPlace')).focus({preventScroll:true})}
+  card.scrollIntoView?.({block:'nearest',behavior:reduced()?'instant':'smooth'})
  }
  const focus=mountCityMap(points,i=>choose(i))
  const normalize=s=>String(s).toLowerCase().replace(/[’'.-]/g,'')
@@ -8831,7 +8870,7 @@ function mountCityMap(points,select,options    ={}){
    paint()
    if(t<1)requestAnimationFrame(step)
   }
-  if(uiMedia('(prefers-reduced-motion: reduce)'))step(start+360)
+  if(reduced())step(start+360)
   else requestAnimationFrame(step)
  }
  function fitTerminals(){
@@ -9558,6 +9597,75 @@ function uiDetect()                      {
 }
 const moveSide=()=>uiPrefs.moveSide==='left'?'left':'right'
 const lookSide=()=>moveSide()==='left'?'right':'left'
+
+// Preferences change input rates only. World distances and speed limits stay fixed.
+const reduced=()=>uiPrefs.reduced??uiMedia('(prefers-reduced-motion: reduce)')
+const sensitivity=()=>Number(uiPrefs.gain||100)/100
+const vertical=()=>uiPrefs.invert?-1:1
+function applyComfort(){
+ const hud=$('hud')
+ hud.setAttribute('data-reticle',String(uiPrefs.reticle!==false))
+ hud.setAttribute('data-size',uiPrefs.size||'regular')
+ hud.setAttribute('data-buttons',String(!!uiPrefs.buttons))
+ document.body?.setAttribute('data-reduced',String(reduced()))
+ $('walkPad').setAttribute('aria-label',uiPrefs.buttons?'Move':'Move. Push to the edge to run.')
+ paintLook()
+ uiPaintLesson()
+}
+function comfortPanel(){
+ const touch=uiProfile==='touch'
+ const choice=(id,label,options,current)=>'<label class="adjust">'+label+'<select id="'+id+'">'+options.map(([key,name])=>'<option value="'+key+'"'+(current===key?' selected':'')+'>'+name+'</option>').join('')+'</select></label>'
+ const flag=(id,label,on)=>'<button class="navItem soundSwitch" id="'+id+'" role="switch" aria-checked="'+on+'"><span class="navSymbol">'+uiIcon('controls')+'</span><strong>'+label+'</strong><span class="switchTrack" aria-hidden="true"></span></button>'
+ return '<details class="comfort" id="comfort"><summary>Camera & accessibility</summary>'+
+ choice('gain','Look sensitivity',[[50,'50%'],[75,'75%'],[100,'100%'],[125,'125%'],[150,'150%'],[200,'200%']],uiPrefs.gain||100)+
+ flag('reticle','Show center dot',uiPrefs.reticle!==false)+flag('invert','Invert vertical look',!!uiPrefs.invert)+flag('reduced','Reduce motion',reduced())+
+ '<p class="uiSub">Skip walking bob, boarding transitions and animated menu and map changes.</p>'+
+ (touch?choice('size','Control size',[['compact','Small'],['regular','Standard'],['large','Large']],uiPrefs.size||'regular')+
+ choice('dead','Joystick dead zone',[[6,'6%'],[12,'12%'],[20,'20%'],[30,'30%']],uiPrefs.dead||12)+
+ flag('run','Always run on foot',!!uiPrefs.run)+flag('buttons','Directional buttons',!!uiPrefs.buttons)+
+ '<p class="uiSub">Tap an arrow for one step or turn. Hold to keep going. Turn off Gyroscope look to use the Look arrows.</p>':'')+
+ '<button class="chip" id="resetPrefs">Reset control preferences</button></details>'
+}
+function bindComfort(){
+ for(const key of ['gain','dead','size']){
+  const el=$(key)
+  if(el)el.onchange=()=>{uiPrefs[key]=key==='size'?el.value:Number(el.value);uiSave();applyComfort()}
+ }
+ for(const key of ['reticle','invert','reduced','run','buttons'])uiBind(key,()=>{
+  uiPrefs[key]=!(key==='reduced'?reduced():key==='reticle'?uiPrefs.reticle!==false:uiPrefs[key])
+  $(key).setAttribute('aria-checked',String(uiPrefs[key]))
+  uiSave();applyComfort()
+ })
+ uiBind('resetPrefs',()=>{
+  uiPrefs={tutorial:uiPrefs.tutorial};uiSave()
+  disableMotion();autoTried=false
+  const detected=uiDetect()
+  uiSetProfile(detected==='uncertain'?uiProfile:detected)
+  uiPage('settings');$('profile-auto').focus()
+ })
+}
+const fullDoc=document       
+const fullRoot=fullDoc.documentElement
+const isFull=()=>!!(fullDoc.fullscreenElement||fullDoc.webkitFullscreenElement)
+function syncFullscreen(message=''){
+ const btn=$('fullSwitch')
+ if(!btn)return
+ const available=!!((fullRoot?.requestFullscreen&&fullDoc.fullscreenEnabled!==false&&fullDoc.exitFullscreen)||
+  (fullRoot?.webkitRequestFullscreen&&fullDoc.webkitFullscreenEnabled!==false&&fullDoc.webkitExitFullscreen))
+ btn.disabled=!available
+ btn.setAttribute('aria-checked',String(isFull()))
+ $('fullStatus').textContent=available?message:'Unavailable in this browser.'
+}
+async function toggleFullscreen(){
+ try{
+  if(isFull())await (fullDoc.exitFullscreen||fullDoc.webkitExitFullscreen).call(fullDoc)
+  else await (fullRoot.requestFullscreen||fullRoot.webkitRequestFullscreen).call(fullRoot)
+  syncFullscreen()
+ }catch{syncFullscreen('Fullscreen was blocked by your browser.')}
+}
+for(const name of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(name,()=>{resetTouch();syncFullscreen()})
+for(const name of ['fullscreenerror','webkitfullscreenerror'])document.addEventListener(name,()=>syncFullscreen('Fullscreen was blocked by your browser.'))
+
 function layoutSticks(){
  $('walkPad').setAttribute('data-side',moveSide())
  $('aimPad').setAttribute('data-side',lookSide())
@@ -9567,15 +9675,15 @@ function uiSetProfile(p          ,remember=false){
  resetTouch()
  uiProfile=p
  layoutSticks()
- if(p!=='touch')disableMotion()
+ if(p!=='touch'){disableMotion();autoTried=false}
+ else if(mode!=='intro')autoMotion()
  if(remember){uiPrefs.profile=p;uiSave()}
  if(document.body)document.body.dataset.input=p
  keys.clear();drag=null
  if(p==='touch'&&(capturing||fallbackLook))releaseLook(false)
  if(p==='desktop'&&mode==='intro')wantsLook=true
  $('exit').textContent=p==='desktop'?'X · Exit':'Exit'
- paintLook()
- uiPaintLesson()
+ applyComfort()
 }
 function uiLaunch(action         ){
  if(mode!=='intro'){action();return}
@@ -9591,6 +9699,7 @@ function uiFinishChoice(p          ){
  if(action)action();else resume()
 }
 const uiIcon=(name       )=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+({
+ full:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
  home:'<path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/>',
  sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>',
  map:'<path d="m3 5 6-2 6 3 6-3v16l-6 3-6-3-6 2zM9 3v16M15 6v16"/>',
@@ -9621,8 +9730,11 @@ function uiPage(which){
    uiItem('menuTime','Day & time','Explore the historical weekend','clock')+
    uiItem('menuSettings','Settings & controls','Input, sound and help','controls')+
    uiItem('menuProject','About the project','Evidence and reconstruction notes','info')+
+   '<button class="navItem soundSwitch" id="fullSwitch" role="switch" aria-label="Fullscreen" aria-describedby="fullStatus"><span class="navSymbol">'+uiIcon('full')+'</span><span><strong>Fullscreen</strong><small id="fullStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>'+
    uiItem('menuHome','Return to title screen',playing?'End this exploration':'Choose how to start','home')+'</div>'
-   const openGamePage=page=>playing?show(page):uiLaunch(()=>{start();show(page)})
+   uiBind('fullSwitch',toggleFullscreen);syncFullscreen()
+   if(mapOnly){$('menuTime').hidden=true;$('menuSettings').hidden=true}
+   const openGamePage=page=>playing||mapOnly?show(page):uiLaunch(()=>{start();show(page)})
    uiBind('menuMap',()=>openGamePage('places'));uiBind('menuTime',()=>show('time'))
    uiBind('menuSettings',()=>show('settings'));uiBind('menuProject',()=>show('about'));uiBind('menuHome',()=>playing?show('confirm-home'):resume())
  }else if(which==='experience'){
@@ -9638,10 +9750,11 @@ function uiPage(which){
    '<h3 class="groupHead">Game controls</h3><div class="navList">'+
    (uiProfile==='touch'?'<button class="navItem soundSwitch" id="motionSwitch" role="switch" aria-label="Gyroscope look" aria-describedby="motionStatus"><span class="navSymbol">'+uiIcon('controls')+'</span><span><strong>Gyroscope look</strong><small id="motionStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>':'')+
    '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
+   comfortPanel()+
    uiItem('controlsHelp','How to play','Movement, interaction and shortcuts','help')+
    '<button id="tutorialAgain" class="uiQuiet">'+uiIcon('play')+' Show tutorial again</button></div>'
    for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{if(p==='auto'){delete uiPrefs.profile;uiSave();const detected=uiDetect();if(detected!=='uncertain')uiSetProfile(detected)}else uiSetProfile(p             ,true);uiPage('settings');$('profile-'+p).focus()})
-   $('profileNote').textContent=uiProfile==='touch'?'Push the Move stick to the edge to run. Look stays on the opposite side.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
+   $('profileNote').textContent=uiProfile==='touch'?'Move and Look use opposite sides. Adjust speed and layout below.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
    if(uiProfile==='touch'){
     layoutSticks()
     for(const side of ['left','right'])uiBind('move-'+side,()=>{
@@ -9650,17 +9763,18 @@ function uiPage(which){
      uiPrefs.moveSide=side;uiSave()
      layoutSticks();paintLook();uiPaintLesson()
     })
-    uiBind('motionSwitch',toggleMotion);paintMotion()
+    uiBind('motionSwitch',()=>toggleMotion());paintMotion()
    }
+   bindComfort()
    uiBind('speaker',toggleAudio)
    uiBind('controlsHelp',()=>show('help'))
    uiBind('tutorialAgain',()=>{uiPrefs.tutorial=false;uiLesson=0;uiSave();resume();uiPaintLesson()})
  }else if(which==='input-choice'){
-   out.innerHTML=uiSub('Choose your controls. You can change them anytime in Settings.')+'<div class="navList">'+uiItem('chooseDesktop','Keyboard & mouse','Walk with WASD and look with the mouse','controls')+uiItem('chooseTouch','Touch controls','Use two sticks or enable motion in Settings','controls')+'</div>'
+   out.innerHTML=uiSub('Choose your controls. You can change them anytime in Settings.')+'<div class="navList">'+uiItem('chooseDesktop','Keyboard & mouse','Walk with WASD and look with the mouse','controls')+uiItem('chooseTouch','Touch controls','Move by touch and look by motion or touch','controls')+'</div>'
    uiBind('chooseDesktop',()=>uiFinishChoice('desktop'));uiBind('chooseTouch',()=>uiFinishChoice('touch'))
  }else if(which==='confirm-home'){
    out.innerHTML=uiSub('This ends the current exploration. Your control preferences will be kept.')+'<button class="primary" id="confirmHome">Return to title</button><button class="uiQuiet" id="cancelHome">Keep exploring</button>'
-   uiBind('confirmHome',()=>{rememberGameTime();disableMotion();viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',openGameMenu)
+   uiBind('confirmHome',()=>{rememberGameTime();disableMotion();autoTried=false;viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',openGameMenu)
  }
 }
 const uiNewPages=['game-menu','experience','settings','input-choice','confirm-home']
@@ -9679,7 +9793,7 @@ function measureDialog(){
  dialogMotion?.cancel();dialogMotion=null
  const to=box.getBoundingClientRect().height
  dialogHeight=to
- if(!from||Math.abs(from-to)<1||uiMedia('(prefers-reduced-motion: reduce)')||!box.animate)return
+ if(!from||Math.abs(from-to)<1||reduced()||!box.animate)return
  const motion=box.animate([{height:from+'px'},{height:to+'px'}],{duration:240,easing:'cubic-bezier(.2,.75,.25,1)'})
  dialogMotion=motion
  motion.onfinish=()=>{if(dialogMotion===motion)dialogMotion=null}
@@ -9729,8 +9843,9 @@ function uiPaintLesson(){
  const el=$('training');if(!el)return
  el.hidden=!!uiPrefs.tutorial||mode==='intro'||uiLesson>=4
  if(el.hidden)return
- const messages=uiProfile==='touch'?['Move with the '+moveSide()+' stick. Push to the edge to run.',motionState==='active'?'Turn your phone to look around.':'Use the '+lookSide()+' stick to look. Try Gyroscope look in Settings.','Tap an action when you approach a person, shop or vehicle.','Open Map to discover places and transit.']:['Use W A S D to walk. Hold Shift to run.','Move the mouse or use arrow keys to look.','Press E when an interaction appears.','Press M or open Map to discover the city.']
- $('lessonText').textContent=messages[uiLesson];$('lessonStep').textContent=(uiLesson+1)+' / 4'
+ const messages=uiProfile==='touch'?[uiPrefs.buttons?'Tap or hold the '+moveSide()+' arrows to move.':'Move with the '+moveSide()+' stick. Push to the edge to run.',motionState==='active'?'Turn your phone to look around.':'Use the '+lookSide()+(uiPrefs.buttons?' arrows to look.':' stick to look.'),'Tap an action when you approach a person, shop or vehicle.','Open Map to discover places and transit.']:['Use W A S D to walk. Hold Shift to run.','Move the mouse or use arrow keys to look.','Press E when an interaction appears.','Press M or open Map to discover the city.']
+ if($('lessonText').textContent!==messages[uiLesson])$('lessonText').textContent=messages[uiLesson]
+ $('lessonStep').textContent=(uiLesson+1)+' / 4'
 }
 function uiLearn(event       ){if(uiPrefs.tutorial)return;const expected=['move','look','interact','map'][uiLesson];if(event===expected){uiLesson++;if(uiLesson===4){uiPrefs.tutorial=true;uiSave()}uiPaintLesson()}}
 function uiDismissLesson(){uiPrefs.tutorial=true;uiSave();uiPaintLesson()}
@@ -9751,7 +9866,7 @@ function crossDoor(from,into,dir){
  const h=world(train,1.385,endSign*5.7)
  const a=world(train,.09,endSign*5.7)
  const street=world(train,2.5,endSign*5.7)
- if(!last||train.left<1.83||dist(from,into)>10.4){crossing=null;return}
+ if(reduced()||!last||train.left<1.83||dist(from,into)>10.4){crossing=null;return}
  let path=[{...street,y:1.67},{...h,y:2.053},{...a,y:2.414}]
  crossing={from,points:[from,...(dir===1?path:path.reverse()),into],start:performance.now(),into}
 }
@@ -9924,11 +10039,12 @@ function openPoint(p){
 function move(dt){
  if(viewing)return
  const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b))
- player.yaw+=axis('arrowright','arrowleft')*dt*1.87
- player.pitch=clamp(player.pitch+axis('arrowup','arrowdown')*dt*1.1,-1.32,1.3)
+ player.yaw+=axis('arrowright','arrowleft')*dt*1.87*sensitivity()
+ player.pitch=clamp(player.pitch+axis('arrowup','arrowdown')*dt*1.1*sensitivity()*vertical(),-1.32,1.3)
  touchLook(dt)
  let f=clamp(axis('w','s')-walkPad.y,-1,1),s=clamp(axis('d','a')+walkPad.x,-1,1)
  const speed=keys.has('shift')?4.9:touchRunSpeed()
+ walkKeys.tick(dt);aimKeys.tick(dt)
  walking=false
  if(f||s)uiLearn('move')
  if(axis('arrowright','arrowleft')||axis('arrowup','arrowdown'))uiLearn('look')
@@ -9964,7 +10080,7 @@ function camera(){
  if(viewing==='horse')return horseView()
  if(viewing==='bank')return bankView()
  if(viewing==='windows')return windowView(windowNo)
- let v={...player,y:1.636+(curb(player)>7.68?.15:0)+(walking?.024*sin(walkCycle):0),zoom:1.61}
+ let v={...player,y:1.636+(curb(player)>7.68?.15:0)+(walking&&!reduced()?.024*sin(walkCycle):0),zoom:1.61}
  if(mode==='intro'){
    let aspect=innerWidth/innerHeight
    return {x:950,y:2.59,z:85.9,yaw:aspect<1?.943:.827,pitch:aspect<1?.212:.292,zoom:aspect<1?1.15:1.57}
@@ -9983,7 +10099,8 @@ function camera(){
 function updateHud(cam){
  const i=aboard()?train.i:nearest(player),txt=action()
  $('clock').textContent=dayLabel[activeDay]+' · '+clock(sec,false)
- $('hint').textContent=txt;$('prompt').hidden=!txt||!!crossing
+ if($('hint').textContent!==txt)$('hint').textContent=txt
+ $('prompt').hidden=!txt||!!crossing
  const d=Math.round(dist(metres(player),metres(platforms[i])))
  $('where').textContent=aboard()?'Seventh  ·  To '+destination(train.dir):mode==='bench'?'Seated on bench':locationName(player)
  $('route').textContent=aboard()?(train.waiting?stops[i]+'  ·  Departs in '+waitText(train.left):'Next  ·  '+stops[train.next]+' in '+waitText(train.eta)):d+' m to stop  ·  '+countdown(i)
@@ -10072,10 +10189,10 @@ function show(which){
  }else if(which==='places'){
   uiLearn('map');fieldGuide()
  }else if(which==='help'){
-   out.innerHTML=uiSub(uiProfile==='touch'?'Move with your '+moveSide()+' thumb. Push to the edge to run. Use the '+lookSide()+' stick or drag the scene to look. Turn on Gyroscope look in Settings to aim by moving your phone. Tap the action prompt to interact.':'Walk with W A S D. Move the mouse or arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. Line 16 Seventh follows a reconstructed downtown segment. Stops and timing are modeled.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
+   out.innerHTML=uiSub(uiProfile==='touch'?'Move on the '+moveSide()+'. '+(uiPrefs.buttons?'Tap or hold the arrows.':'Push the stick to the edge to run.')+' Turn your phone to look when motion is active. Otherwise use the '+lookSide()+' controls or drag the scene. Tap the action prompt to interact.':'Walk with W A S D. Move the mouse or arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. Line 16 Seventh follows a reconstructed downtown segment. Stops and timing are modeled.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
    $('info').onclick=()=>show('about')
  }else{
- out.innerHTML='<p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>Line 16 · Seventh.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on the Ervay–Seventh line on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> The game models 14 stops from Main at St. Paul to Record at Young. The return trip, timings and assignment of car 620 are illustrative.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 08 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
+ out.innerHTML='<p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>Line 16 · Seventh.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on the Ervay–Seventh line on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> The game models 14 stops from Main at St. Paul to Record at Young. The return trip, timings and assignment of car 620 are illustrative.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 09 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
  }
  uiAfterPanel(which)
  if(search){$('findPlace').focus();$('browsePlaces').onclick()}
@@ -10142,7 +10259,7 @@ let drag=null
 function look(dx,dy){
  if(viewing||mode==='intro'||panel||crossing)return
  if(dx||dy)uiLearn('look')
- player.yaw+=dx*.004;player.pitch=clamp(player.pitch-dy*.003,-1.32,1.3)
+ player.yaw+=dx*.004*sensitivity();player.pitch=clamp(player.pitch-dy*.003*sensitivity()*vertical(),-1.32,1.3)
 }
 cvs.onpointerdown=e=>{
  if(drag||document.pointerLockElement||panel||mode==='intro')return
@@ -10175,10 +10292,31 @@ function recordFrame(delta,now){
    framesMs=[];reportAt=now
  }
 }
+let mapOnly=false,slowFor=0,slowWarned=false
+function recoverGraphics(){
+ if(mapOnly)return
+ mapOnly=true
+ disableMotion();releaseLook();audioPause(true);keys.clear()
+ uiClearPanel();mode='intro';viewing=false;engineName='Map only'
+ document.body?.setAttribute('data-map-only','true')
+ $('intro').hidden=false;$('hud').hidden=true;$('load').hidden=false
+ $('load').textContent='3D graphics are unavailable. Explore the map, field guide and timetables here, or reload to retry WebGL.'
+ $('actions').hidden=false
+ $('enter').textContent='Browse city map'
+ $('enter').onclick=()=>show('places')
+ $('chooseExperience').textContent='Retry 3D'
+ $('chooseExperience').onclick=()=>location.reload()
+ $('enter').focus()
+}
 function tick(now){
+ if(mapOnly)return
  let delta=Math.max(0,(now-last)/1000);last=now
  if(!panel&&!document.hidden){
   if(mode!=='intro'){
+    if(!slowWarned&&delta>0&&delta<1){
+     slowFor=Math.max(0,slowFor+(delta>0.1?delta:-delta*2))
+     if(slowFor>6){slowWarned=true;notify('3D is running slowly. Open Map to explore without moving.')}
+    }
     changeClock(delta)
     rememberGameTime()
     refresh()
@@ -10218,6 +10356,7 @@ async function boot(){
    old.replaceWith(next);cvs=next
    prepare(false)
  }
+ cvs.addEventListener?.('webglcontextlost',recoverGraphics)
  $('load').hidden=true;$('actions').hidden=false
  requestAnimationFrame(tick)
 }
@@ -10229,6 +10368,8 @@ function touchStick(id       ){
  const pad=$(id),knob=$(id+'Knob')
  const stick={x:0,y:0,pointer:null,reset}
  function reset(){
+  const directions=id==='walkPad'?walkKeys:aimKeys
+  directions.clear()
   const ptr=stick.pointer
   stick.pointer=null
   stick.x=stick.y=0
@@ -10241,13 +10382,14 @@ function touchStick(id       ){
   const box=pad.getBoundingClientRect(),radius=box.width*.34
   const x=e.clientX-box.left-box.width/2,y=e.clientY-box.top-box.height/2
   const d=Math.hypot(x,y),extent=Math.min(d,radius)
-  const gain=clamp((extent/radius-.12)/.88,0,1)/Math.max(1,d)
+  const dead=(uiPrefs.dead||12)/100
+  const gain=clamp((extent/radius-dead)/(1-dead),0,1)/Math.max(1,d)
   stick.x=x*gain;stick.y=y*gain
   const scale=extent/Math.max(1,d)
   knob.style.transform='translate('+x*scale+'px,'+y*scale+'px)'
  }
  pad.onpointerdown=e=>{
-  if(uiProfile!=='touch'||panel||mode==='intro'||viewing||pad.hidden||stick.pointer!==null||e.button!==0)return
+  if(uiPrefs.buttons||uiProfile!=='touch'||panel||mode==='intro'||viewing||pad.hidden||stick.pointer!==null||e.button!==0)return
   e.preventDefault()
   pad.setPointerCapture(e.pointerId)
   stick.pointer=e.pointerId
@@ -10261,11 +10403,44 @@ function touchStick(id       ){
  return stick
 }
 const walkPad=touchStick('walkPad'),aimPad=touchStick('aimPad')
+
+// Native buttons also accept keyboard and assistive-technology click events.
+function bindDirections(pad,stick,title){
+ let held=null,elapsed=0,remaining=0
+ const clear=()=>{held=null;elapsed=remaining=0}
+ const box=$(pad+'Arrows')
+ const directions=[['up',0,-1,'↑'],['left',-1,0,'←'],['right',1,0,'→'],['down',0,1,'↓']]         
+ box.innerHTML=directions.map(([name,x,y,symbol])=>'<button id="'+pad+name+'" aria-label="'+title+' '+(title==='Move'&&y?(y<0?'forward':'backward'):name)+'">'+symbol+'</button>').join('')
+ for(const [name,x,y] of directions){
+  const el=$(pad+name)
+  const allowed=()=>uiPrefs.buttons&&uiProfile==='touch'&&!panel&&!viewing&&!crossing&&mode!=='intro'&&!$(pad).hidden
+  const engage=()=>{stick.x=x;stick.y=y;elapsed=remaining=0}
+  el.onpointerdown=e=>{
+   if(!allowed()||held!==null||e.button!==0)return
+   e.stopPropagation();el.setPointerCapture(e.pointerId);held=e.pointerId;engage()
+  }
+  el.onpointerup=e=>{
+   if(held!==e.pointerId)return
+   held=null;remaining=Math.max(0,.15-elapsed)
+   if(!remaining)stick.reset()
+  }
+  el.onlostpointercapture=el.onpointercancel=e=>{if(held===e.pointerId)stick.reset()}
+  el.onclick=e=>{if(!e.detail&&allowed()&&held===null){engage();remaining=.15}}
+ }
+ return {clear,tick(dt){
+  if(held!==null)elapsed+=dt
+  if(remaining>0&&(remaining-=dt)<=0)stick.reset()
+ }}
+}
+const walkKeys=bindDirections('walkPad',walkPad,'Move'),aimKeys=bindDirections('aimPad',aimPad,'Look')
+
 function resetTouch(){
  walkPad.reset();aimPad.reset();drag=null
  resetSensorFrame()
 }
 function touchRunSpeed(){
+ if(uiProfile==='touch'&&uiPrefs.run)return 4.9
+ if(uiProfile==='touch'&&uiPrefs.buttons)return 1.88
  const strength=Math.hypot(walkPad.x,walkPad.y)
  return mix(1.88,4.9,clamp((strength-.78)/.22,0,1))
 }
@@ -10276,8 +10451,23 @@ function touchLook(dt       ){
  }
 }
 
-// Motion is enabled by a tap for this session only. Keep the right pad
-// until the sensor has actually delivered a valid sample.
+// Auto-start on touch only. Never request gated permission without a gesture.
+let autoTried=false,autoStarted=false
+function autoMotion(){
+ if(autoTried||uiProfile!=='touch'||uiPrefs.motion===false||motionState!=='off')return
+ const device=window       
+ if(device.isSecureContext===false||(!device.Gyroscope&&!device.DeviceOrientationEvent))return
+ if(device.DeviceOrientationEvent?.requestPermission&&uiPrefs.motion!==true){
+  $('allowMotion').hidden=false
+  return
+ }
+ autoTried=true
+ void toggleMotion(true)
+}
+$('allowMotion').onclick=()=>toggleMotion(false)
+function motionChoice(on){
+ uiPrefs.motion=on;uiSave();$('allowMotion').hidden=true
+}
 let motionState                                  ='off',motionMessage=''
 let motionToken=0,stopSensor=()=>{},sensorTimer=0
 let lastSample            =null,previousPose              =null
@@ -10293,11 +10483,12 @@ function paintMotion(){
  if(button){
   button.setAttribute('aria-checked',String(motionState!=='off'))
   $('motionStatus').textContent=motionMessage||(active?'Turn your phone to look. Drag the scene to adjust your view.':
-   motionState==='off'?'Optional for this session. The Look stick stays available without motion access.':'Waiting for motion access…')
+   motionState==='off'?'Turn on to allow motion access. You can always drag to look.':'Waiting for motion access…')
  }
  uiPaintLesson()
 }
 function disableMotion(reason=''){
+ $('allowMotion').hidden=true
  motionToken++
  if(sensorTimer)window.clearTimeout(sensorTimer)
  sensorTimer=0
@@ -10312,7 +10503,7 @@ function checkSignal(){
  sensorTimer=window.setTimeout(()=>{
   if(document.hidden)return
   if(lastSample!==null&&performance.now()-lastSample<1800){checkSignal();return}
-  disableMotion('No motion readings. Use the Look stick.')
+  disableMotion('No motion readings. Use the Look controls.')
  },2000)
 }
 function sensorDelta(x       ,y       ){
@@ -10324,13 +10515,13 @@ function sensorDelta(x       ,y       ){
 function sensorFrame(now       ){
  const dt=lastSample===null?0:(now-lastSample)/1000
  lastSample=now
- if(motionState==='waiting'){motionState='active';paintMotion()}
+ if(motionState==='waiting'){motionState='active';if(!autoStarted)motionChoice(true);paintMotion()}
  return dt>0&&dt<.2&&!panel&&!document.hidden&&!viewing&&!crossing&&mode!=='intro'?dt:0
 }
 function applyMotion(dt       ){
  if(motionState!=='active')return
  if(panel||document.hidden||viewing||crossing||mode==='intro'){pendingYaw=pendingPitch=0;return}
- if(lastSample!==null&&performance.now()-lastSample>1800){disableMotion('Motion signal lost. Use the Look stick.');return}
+ if(lastSample!==null&&performance.now()-lastSample>1800){disableMotion('Motion signal lost. Use the Look controls.');return}
  const blend=1-Math.exp(-dt*28)
  const yaw=pendingYaw*blend,pitch=pendingPitch*blend
  pendingYaw-=yaw;pendingPitch-=pitch
@@ -10342,15 +10533,20 @@ function motionPose(a       ,b       ,g       ){
  const k=PI/360,A=cos(a*k),B=cos(b*k),G=cos(g*k),u=sin(a*k),v=sin(b*k),w=sin(g*k)
  return [A*B*G-u*v*w,A*v*G-u*B*w,A*B*w+u*v*G,u*B*G+A*v*w]
 }
-async function toggleMotion(){
- if(motionState!=='off'){disableMotion();return}
+async function toggleMotion(automatic=false){
+ autoTried=true
+ $('allowMotion').hidden=true
+ if(motionState!=='off'){motionChoice(false);disableMotion();return}
  const device=window       ,Orientation=device.DeviceOrientationEvent
+ autoStarted=automatic===true
  const token=++motionToken
  motionMessage='';motionState='asking';paintMotion()
  const fail=(denied=false)=>{
-  if(token===motionToken)disableMotion(denied?'Motion access denied. Use the Look stick.':'Motion unavailable. Use the Look stick.')
+  if(token!==motionToken)return
+  if(denied)motionChoice(false)
+  disableMotion(denied?'Motion access denied. Use the Look controls.':'Motion unavailable. Use the Look controls.')
  }
- if(device.isSecureContext===false){disableMotion('Motion needs a secure connection. Use the Look stick.');return}
+ if(device.isSecureContext===false){disableMotion('Motion needs a secure connection. Use the Look controls.');return}
  try{
   if(Orientation?.requestPermission){
    const result=await Orientation.requestPermission()
@@ -10393,13 +10589,14 @@ document.addEventListener('visibilitychange',()=>{
  resetTouch()
  if(!document.hidden&&(motionState==='waiting'||motionState==='active'))checkSignal()
 })
-addEventListener('pagehide',()=>{resetTouch();disableMotion()})
+addEventListener('pagehide',()=>{resetTouch();disableMotion();autoTried=false})
+addEventListener('pageshow',()=>{if(mode!=='intro'&&!panel&&!window.DeviceOrientationEvent?.requestPermission)autoMotion()})
 
 // A user gesture begins capture. Do not recapture after an explicit Escape.
 let wantsLook=true, fallbackLook=false, capturing=false, inFlight=0, suspended=false
 function paintLook(){
  if(uiProfile==='touch'){
-  $('view').setAttribute('aria-label','First-person Dallas. Use the '+moveSide()+' stick to move and drag the scene to look. Open Menu for settings.')
+  $('view').setAttribute('aria-label','First-person Dallas. Use the '+moveSide()+(uiPrefs.buttons?' arrows':' stick')+' to move and drag the scene to look. Open Menu for settings.')
   return
  }
  const on=capturing||fallbackLook
@@ -10455,6 +10652,7 @@ addEventListener('keydown',(e              )=>{
 function beginSession(){
  // Request pointer lock directly inside the initiating click.
  if(uiProfile==='desktop'){wantsLook=true;tryLook()}
+ else autoMotion()
  enableAudio()
 }
 function soundAndLookOnClose(recapture=false){
@@ -10462,6 +10660,6 @@ function soundAndLookOnClose(recapture=false){
  audioPause(false)
 }
 uiSetProfile(uiPrefs.profile==='touch'||uiPrefs.profile==='desktop'?uiPrefs.profile:uiDetect()==='touch'?'touch':'desktop')
-boot().catch(e=>{$('load').hidden=false;$('load').textContent=e.message;console.error(e)})
+boot().catch(e=>{console.error(e);recoverGraphics()})
 </script>
 </body></html>

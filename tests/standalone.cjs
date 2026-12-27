@@ -20,7 +20,7 @@ const gl=new Proxy({
 const el=()=>({style:{},set innerHTML(value){this._html=value;for(const r of value.matchAll(/ id="(.*?)"/g))ids[r[1]]??=el()},get innerHTML(){return this._html},setAttribute(k,v){this[k]=v},append:child=>{ids[child.id]=child},focus:noop,getContext:s=>s==='2d'?{fillRect:noop,fillText:noop}:gl})
 const ids=Object.fromEntries([...html.matchAll(/ id="(.*?)"/g)].map(r=>[r[1],el()]))
 // Populated panels create their own controls through the mock innerHTML setter.
-let document={pointerLockElement:null,getElementById:k=>ids[k],createElement:el,querySelectorAll:()=>[],addEventListener:(k,v)=>register(docs,k,v)}
+let document={documentElement:el(),pointerLockElement:null,getElementById:k=>ids[k],createElement:el,querySelectorAll:()=>[],addEventListener:(k,v)=>register(docs,k,v)}
 function changeLock(e){document.pointerLockElement=e;docs.pointerlockchange.forEach(f=>f())}
 ids.view.requestPointerLock=()=>changeLock(ids.view)
 document.exitPointerLock=()=>changeLock(null)
@@ -623,6 +623,76 @@ async function testTouchControls(){
  await toggle();ids['profile-desktop'].onclick();off()
  assert.equal(state('uiProfile'),'desktop');assert.equal(timers.size,0)
  pad.onpointerdown(point(1,0,0));assert.equal(state('walkPad.pointer'),null)
+ // Touch startup requests no gated permission without an explicit gesture.
+ state('delete uiPrefs.motion;uiSave()')
+ win.DeviceOrientationEvent={requestPermission:async()=>{permission++;return 'denied'}}
+ const count=permission
+ ids['profile-touch'].onclick()
+ assert.equal(permission,count);assert.equal(ids.allowMotion.hidden,false)
+ await ids.allowMotion.onclick();off()
+ assert.equal(permission,count+1)
+ assert.equal(state('uiReadPrefs().motion'),false)
+ delete win.DeviceOrientationEvent
+ ids['profile-desktop'].onclick();ids['profile-touch'].onclick();off()
+ ids.resetPrefs.onclick()
+ assert.equal(state('motionState'),'waiting')
+ assert.equal(aim.hidden,false)
+ sensor.x=.05;sensor.y=0;sensor.onreading()
+ assert.equal(aim.hidden,true)
+ await toggle();off()
+ ids.close.onclick()
+ state("start(36000)");off()
+ assert.equal(state("uiReadPrefs().motion"),false)
+ ids.menuBtn.onclick();ids.menuSettings.onclick()
+ ids.gain.value='50';ids.gain.onchange();ids.invert.onclick()
+ assert.equal(state('reduced()'),true) // system setting from the menu tests
+ ids.reduced.onclick();assert.equal(state('reduced()'),false)
+ reduced=false
+ ids.reduced.onclick();ids.reticle.onclick()
+ ids.size.value='large';ids.size.onchange()
+ ids.dead.value='30';ids.dead.onchange()
+ ids.run.onclick();ids.buttons.onclick()
+ assert(state('reduced()&&uiReadPrefs().size==="large"&&uiReadPrefs().dead===30&&touchRunSpeed()===4.9'))
+ assert.equal(ids.hud['data-reticle'],'false')
+ ids.close.onclick()
+ state("player.yaw=0;player.pitch=0;look(10,10)")
+ assert.equal(state('player.yaw'),.02);assert.equal(state('player.pitch'),.015)
+ ids.walkPadup.onclick({detail:0});ids.aimPadleft.onclick({detail:0})
+ assert(state('walkPad.y===-1&&aimPad.x===-1'))
+ state('for(let n=0;n<10;n++)move(.02)')
+ assert(state('!walkPad.y&&!aimPad.x&&player.yaw<0'))
+ ids.walkPadup.setPointerCapture=noop
+ ids.walkPadup.onpointerdown({button:0,pointerId:25,stopPropagation:noop})
+ state('move(.02)');assert.equal(state('walkPad.y'),-1)
+ listeners.blur({});assert.equal(state('walkPad.y'),0)
+ state('crossDoor(camera(),camera(),1)');assert.equal(state('crossing'),null)
+ ids.menuBtn.onclick()
+ assert.equal(ids.fullSwitch.disabled,true)
+ document.documentElement.requestFullscreen=async()=>{document.fullscreenElement=document.documentElement}
+ document.exitFullscreen=async()=>{document.fullscreenElement=null}
+ state('syncFullscreen()')
+ assert.equal(ids.fullSwitch.disabled,false)
+ await ids.fullSwitch.onclick();assert.equal(ids.fullSwitch['aria-checked'],'true')
+ await ids.fullSwitch.onclick();assert.equal(ids.fullSwitch['aria-checked'],'false')
+ await ids.fullSwitch.onclick();await document.exitFullscreen()
+ docs.fullscreenchange.forEach(fn=>fn())
+ assert.equal(ids.fullSwitch['aria-checked'],'false')
+ document.documentElement.requestFullscreen=async()=>{throw Error('blocked')}
+ await ids.fullSwitch.onclick();assert.match(ids.fullStatus.textContent,/blocked/)
+ assert.equal(state('panel'),'game-menu')
+ ids.menuSettings.onclick();ids.resetPrefs.onclick()
+ assert(state('sensitivity()===1&&!uiPrefs.buttons&&!reduced()'))
+ sensor.onerror({error:{name:'NotAllowedError'}})
+ state('recoverGraphics()')
+ assert.equal(ids.enter.textContent,'Browse city map')
+ ids.enter.onclick();assert.equal(state('panel'),'places')
+ ids.browsePlaces.onclick();assert.match(ids.placeResults.innerHTML,/button/)
+ ids.navTransit.onclick();assert.equal(state('panel'),'lines')
+ ids.navTerminals.onclick();assert.equal(state('panel'),'departures')
+ ids.back.onclick();assert(ids.menuTime.hidden&&ids.menuSettings.hidden)
+ ids.menuProject.onclick();assert.match(ids.contents.innerHTML,/Dallas in motion/)
+ assert.equal(state('mode'),'intro')
+ console.log('Verified touch startup, saved opt-out, gated consent, directional buttons, accessibility, fullscreen and map-only recovery')
  console.log('Verified simultaneous analog movement and aim, sprint, release, input switching, rotation, permission and sensor fallbacks')
 }
 testTouchControls().catch(error=>{console.error(error);process.exitCode=1})

@@ -20,7 +20,7 @@ Run `npm test` for a standalone runtime smoke test using a minimal DOM and recor
 
 The public build uses `model/guide-index.json`, the generated aggregate guide counts. When a new verified building survey is integrated privately, regenerate that summary from the survey reconciliation before updating the game; private inputs are not published.
 
-## Player Interface 08 (feature prototype)
+## Player Interface 09 (feature prototype)
 
 Choose **Explore Dallas** for a quick start, or **Choose an experience** for a specific place or ride. Use **Menu** (Tab while exploring) for the city map, day and time, settings, project notes and return to title. Each panel shows its name in the header. **Game menu** returns to the same menu from the HUD, shortcuts or nested screens. Escape dismisses a map choice, releases the mouse or closes a panel. Menu resizing respects reduced motion.
 
@@ -37,7 +37,13 @@ The map follows [Idea Map’s shared corridor design](https://github.com/DallasU
 
 Settings can override the suggested keyboard or touch profile. In **Settings & controls → Touch controls → Move joystick**, choose **Left** or **Right**. Move defaults to the right, with Look opposite. This preference is saved locally for the current browser and site. Push to the rim to run. The Look stick turns and tilts the camera. Dragging the scene remains available. Both sticks reset on menu open, lost focus, screen rotation or interrupted touches.
 
-On a secure page with Touch controls, switch on **Gyroscope look** in Settings. Allow motion access if prompted. Hold the phone upright in portrait or landscape and turn to look. The Look stick returns if access is denied, readings stop or the switch is turned off. Sensor data stays on the device. Motion is off by default and resets on return to title. This prototype keeps the simulation geometry and schedules intact.
+Gyroscope look starts automatically in touch gameplay on supported secure pages. Where explicit permission is needed, tap **Enable gyroscope look** in the tutorial or use **Settings & controls → Gyroscope look**. The Look control stays available until valid readings arrive and returns on signal loss. Turning motion off is remembered on this site. Motion readings stay on the device.
+
+**Game menu → Fullscreen** follows browser fullscreen state. Exit with the same switch or the browser’s exit gesture. **Settings & controls → Camera & accessibility** adjusts look speed, vertical inversion, the center dot and reduced motion. Touch players can also choose directional buttons, size, joystick dead zone and automatic running. Reset restores control defaults without clearing the saved time.
+
+The title now has two main choices. Explore Dallas starts in one action, with one extra choice for ambiguous input. The eight permanent HUD tools are now Map and Menu. If WebGL fails, the title offers the searchable map, guide, timetables, project notes and a retry. No automatic quality changes or analytics.
+
+For release review, time an uncoached first walk, look, landmark search, boarding, exit and return to Menu. Record wrong turns and accessibility feedback. Check portrait and landscape, 200% zoom, simultaneous touches, permission denial, fullscreen exit and frame statistics (P) on actual devices.
 
 ### USB preview on Android
 

@@ -142,7 +142,7 @@ function mountCityMap(points,select,options:any={}){
    paint()
    if(t<1)requestAnimationFrame(step)
   }
-  if(uiMedia('(prefers-reduced-motion: reduce)'))step(start+360)
+  if(reduced())step(start+360)
   else requestAnimationFrame(step)
  }
  function fitTerminals(){

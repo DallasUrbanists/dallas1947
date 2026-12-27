@@ -126,7 +126,7 @@ function terminalSchedule(key){
  function scrollNext(smooth=false){
   const row=next<0?null:$('call'+next)
   const top=row?Math.max(0,row.offsetTop-$('date'+calls[next].day).offsetHeight):list.scrollHeight
-  if(smooth&&!uiMedia('(prefers-reduced-motion: reduce)')&&list.scrollTo)list.scrollTo({top,behavior:'smooth'})
+  if(smooth&&!reduced()&&list.scrollTo)list.scrollTo({top,behavior:'smooth'})
   else list.scrollTop=top
  }
  button.onclick=()=>scrollNext(true)

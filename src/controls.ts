@@ -2,7 +2,7 @@
 let wantsLook=true, fallbackLook=false, capturing=false, inFlight=0, suspended=false
 function paintLook(){
  if(uiProfile==='touch'){
-  $('view').setAttribute('aria-label','First-person Dallas. Use the '+moveSide()+' stick to move and drag the scene to look. Open Menu for settings.')
+  $('view').setAttribute('aria-label','First-person Dallas. Use the '+moveSide()+(uiPrefs.buttons?' arrows':' stick')+' to move and drag the scene to look. Open Menu for settings.')
   return
  }
  const on=capturing||fallbackLook
@@ -58,6 +58,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
 function beginSession(){
  // Request pointer lock directly inside the initiating click.
  if(uiProfile==='desktop'){wantsLook=true;tryLook()}
+ else autoMotion()
  enableAudio()
 }
 function soundAndLookOnClose(recapture=false){
@@ -65,4 +66,4 @@ function soundAndLookOnClose(recapture=false){
  audioPause(false)
 }
 uiSetProfile(uiPrefs.profile==='touch'||uiPrefs.profile==='desktop'?uiPrefs.profile:uiDetect()==='touch'?'touch':'desktop')
-boot().catch(e=>{$('load').hidden=false;$('load').textContent=e.message;console.error(e)})
+boot().catch(e=>{console.error(e);recoverGraphics()})

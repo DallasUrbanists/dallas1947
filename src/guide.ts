@@ -160,8 +160,8 @@ function fieldGuide(){
    guideNotes(p.key)
   $('visitPlace').onclick=p.visit
   if(extra)$('specialVisit').onclick=extra[1]
-  if(center)$('visitPlace').focus({preventScroll:true})
-  card.scrollIntoView?.({block:'nearest',behavior:uiMedia('(prefers-reduced-motion: reduce)')?'instant':'smooth'})
+  if(center){card.tabIndex=-1;(mapOnly?card:$('visitPlace')).focus({preventScroll:true})}
+  card.scrollIntoView?.({block:'nearest',behavior:reduced()?'instant':'smooth'})
  }
  const focus=mountCityMap(points,i=>choose(i))
  const normalize=s=>String(s).toLowerCase().replace(/[’'.-]/g,'')
