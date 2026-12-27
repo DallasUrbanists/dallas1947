@@ -19,13 +19,7 @@ const gl=new Proxy({
 },{get:(obj,p)=>p in obj?obj[p]:noop})
 const el=()=>({style:{},set innerHTML(value){this._html=value;for(const r of value.matchAll(/ id="(.*?)"/g))ids[r[1]]??=el()},get innerHTML(){return this._html},setAttribute(k,v){this[k]=v},append:child=>{ids[child.id]=child},focus:noop,getContext:s=>s==='2d'?{fillRect:noop,fillText:noop}:gl})
 const ids=Object.fromEntries([...html.matchAll(/ id="(.*?)"/g)].map(r=>[r[1],el()]))
-// The menu registry renders these controls only when their panel is open.
-for(let name of ['quick','tour','dates','placeRecord','stpaul','ervay','akard','visit','shopWindows','terminalStart','terminalBoard','menuResume','menuStart','menuMap','menuTime','menuGuide','menuSettings','menuProject','menuHome','speaker','controlsHelp','tutorialAgain','captureLook','profile-auto','profile-desktop','profile-touch','profileNote','chooseDesktop','chooseTouch','confirmHome','cancelHome','projectNotes','projectGuide'])ids[name]=el()
-for(let i=0;i<14;i++){ids['marker'+i]=el();ids['pick'+i]=el()}
-for(let name of ['take1','take-1','land','gotoTitche','showGuide','gotoErvay','gotoBank','gotoStore','gotoHorse','gotoAkard','gotoRail'])ids[name]=el()
-for(let i=0;i<4;i++)ids['day'+i]=el()
-for(let i=0;i<8;i++)ids['chapter'+i]=el()
-for(let i=0;i<84;i++)ids['view'+i]=el()
+// Populated panels create their own controls through the mock innerHTML setter.
 let document={getElementById:k=>ids[k],createElement:el,querySelectorAll:()=>[],addEventListener:(k,v)=>register(docs,k,v)}
 function changeLock(e){document.pointerLockElement=e;docs.pointerlockchange.forEach(f=>f())}
 ids.view.requestPointerLock=()=>changeLock(ids.view)
@@ -45,9 +39,32 @@ class AudioContext {
  createOscillator(){return this.node()}
  createBufferSource(){return this.node()}
 }
-const env={atob,console,document,window:{devicePixelRatio:1,AudioContext},performance:{now:()=>t},navigator:{onLine:false},location:{hash:''},addEventListener:(k,v)=>register(handlers,k,v),innerWidth:1280,innerHeight:720,requestAnimationFrame:f=>frame=f}
+class ResizeObserver{
+ constructor(fn){this.fn=fn}
+ observe(node){assert(node);node.measure=this.fn}
+ disconnect(){}
+}
+const env={atob,console,document,ResizeObserver,Date:class extends Date{constructor(...args){super(...(args.length?args:['2026-12-26T19:43:00Z']))}},window:{devicePixelRatio:1,AudioContext},performance:{now:()=>t},navigator:{onLine:false},location:{hash:''},addEventListener:(k,v)=>register(handlers,k,v),innerWidth:1280,innerHeight:720,requestAnimationFrame:f=>frame=f}
 let t=performance.now()
-vm.runInNewContext(code,env)
+vm.createContext(env)
+// The browser executes the standalone script as a strict ES module.
+vm.runInContext('"use strict";\n'+code,env)
+const state=expr=>vm.runInContext(expr,env)
+function selectLine(id){
+ ids.chooseLine.value=String(id);ids.chooseLine.onchange()
+}
+function shuttleStop(k){
+ if(!/id="chooseLine"/.test(ids.contents.innerHTML))ids.navTransit.onclick()
+ selectLine(-1);ids['marker'+k].onclick()
+}
+function visit(i,special=false){
+ ids['marker'+i].onclick()
+ ids[special?'specialVisit':'visitPlace'].onclick()
+}
+assert.match(html,/href="https:\/\/dallasurbanists\.org\/"[^>]*>A Dallas Urbanists project<\/a><span aria-hidden="true">·<\/span><button id="about">About the project/)
+assert.doesNotMatch(html,/id="navRoute"|id="captureLook"|id="menuGuide"|next boarding window/)
+assert.match(html,/id="close">Resume game/)
+ids.about.onclick();assert.match(ids.contents.innerHTML,/About the project[\s\S]+Dallas in motion[\s\S]+Richard H. Young/);ids.close.onclick()
 assert.equal(ids.actions.hidden,false)
 frame(t)
 ids.chooseExperience.onclick()
@@ -73,7 +90,7 @@ if(process.argv.includes('--soak')){
  for(let hr of [8,14,22,9,18,6]){
    press('t');ids.picker.valueAsNumber=hr*3600000;ids.go.onclick();frame(t+=20)
    assert.equal(ids.journey.hidden,true)
-   press('m');ids.pick3.onclick();ids.take1.onclick();frame(t+=15)
+   press('m');shuttleStop(3);ids.take1.onclick();frame(t+=15)
    assert.match(ids.where.textContent,/620/)
  }
  console.log('Day, evening and reverse clock seeks passed.')
@@ -105,37 +122,39 @@ assert.match(ids.hint.textContent,/Step off/)
 press('e')
 frame(t+=1800)
 assert.match(ids.where.textContent,/Main/)
-press('m');ids.pick11.onclick();ids['take-1'].onclick();frame(t+=14)
+press('m');shuttleStop(11);ids['take-1'].onclick();frame(t+=14)
 assert.match(ids.where.textContent,/St. Paul/)
 assert.match(ids.route.textContent,/Jackson/)
-press('m');ids.pick13.onclick();ids.land.onclick();frame(t+=18)
+press('m');shuttleStop(13);ids.land.onclick();frame(t+=18)
 assert.match(ids.storeGuide.textContent,/Young/)
-press('m');ids.gotoStore.onclick();frame(t+=16)
+press('m');visit(84);frame(t+=16)
 assert.match(ids.where.textContent,/Commerce/)
 
 ids.chooseExperience.onclick();ids.stpaul.onclick();frame(t+=15)
 assert.match(ids.storeGuide.textContent,/Titche/)
-press('b');ids.chapter7.onclick();assert.match(ids.contents.innerHTML,/Ferris Plaza/);ids.chapter2.onclick();assert.match(ids.contents.innerHTML,/Hotel Southland/)
-ids.chapter6.onclick();assert.match(ids.contents.innerHTML,/First Presbyterian/);ids.chapter5.onclick();assert.match(ids.contents.innerHTML,/Interurban yard/);ids.chapter3.onclick();assert.match(ids.contents.innerHTML,/Cokesbury/);ids.chapter2.onclick();ids.view23.onclick();frame(t+=25);assert.equal(ids.sheet.hidden,true)
-press('m');ids.showGuide.onclick();ids.chapter1.onclick();ids.view19.onclick();frame(t+=25)
-press('m');ids.gotoTitche.onclick();frame(t+=25);assert.match(ids.storeGuide.textContent,/Titche/)
+press('b');assert.match(ids.placeResults.innerHTML,/Ferris Plaza/);assert.match(ids.placeResults.innerHTML,/Hotel Southland/)
+assert.match(ids.placeResults.innerHTML,/First Presbyterian/);assert.match(ids.placeResults.innerHTML,/Interurban yard/);assert.match(ids.placeResults.innerHTML,/Cokesbury/)
+assert.equal(state('guideDestinations().length'),86)
+ids.findPlace.value='republic';ids.findPlace.oninput();assert.match(ids.placeResults.innerHTML,/Republic National/)
+ids.result23.onclick();assert.match(ids.placeCard.innerHTML,/Field guide/);ids.visitPlace.onclick();frame(t+=25);assert.equal(ids.sheet.hidden,true)
+press('m');visit(19);frame(t+=25)
+press('m');visit(0);frame(t+=25);assert.match(ids.storeGuide.textContent,/Titche/)
 ids.chooseExperience.onclick();ids.ervay.onclick();frame(t+=15)
 assert.match(ids.where.textContent,/Ervay/)
 press('c');frame(t+=25);assert.match(ids.where.textContent,/Mercantile/)
 press('e');frame(t+=25);assert.match(ids.where.textContent,/Ervay/)
-press('m');ids.gotoErvay.onclick();frame(t+=25);assert.match(ids.hint.textContent,/Browse/)
-press('e');frame(t+=25);assert.match(ids.windowName.textContent,/Spring/)
+press('m');visit(3,true);frame(t+=25);assert.match(ids.windowName.textContent,/Spring/)
 press('ArrowRight');frame(t+=22);assert.match(ids.windowName.textContent,/Travel/)
 ids.windowNext.onclick();frame(t+=25);assert.match(ids.windowName.textContent,/Millinery/)
 press('e');frame(t+=25)
-press('m');ids.gotoBank.onclick();frame(t+=25);assert.match(ids.where.textContent,/Mercantile/)
+press('m');visit(2,true);frame(t+=25);assert.match(ids.where.textContent,/Mercantile/)
 press('c');frame(t+=20);assert.match(ids.hint.textContent,/clock/)
 ids.chooseExperience.onclick();ids.akard.onclick();frame(t+=20)
 press('g');frame(t+=16);assert.match(ids.where.textContent,/Flying/)
 press('t');ids.picker.valueAsNumber=19*3600000;ids.go.onclick();frame(t+=24)
 assert.match(ids.where.textContent,/Flying/)
 press('e');frame(t+=20);assert.match(ids.where.textContent,/Akard/)
-press('m');ids.gotoRail.onclick();frame(t+=16);assert.match(ids.hint.textContent,/Board passenger/)
+press('m');visit(85);frame(t+=16);assert.match(ids.hint.textContent,/Board passenger/)
 press('e');frame(t+=32000);assert.match(ids.where.textContent,/Coach/)
 press('e');frame(t+=16);assert.match(ids.hint.textContent,/Stand up/)
 frame(t+=88000);press('x');frame(t+=16);assert.match(ids.hint.textContent,/Board passenger/)
@@ -155,12 +174,69 @@ changeLock(null);assert.match(ids.view['aria-label'],/Click the scene/)
 ids.view.requestPointerLock=undefined;press('l');assert.match(ids.view['aria-label'],/Mouse look active/)
 ids.view.onpointermove({pointerType:'mouse',movementX:16,movementY:0})
 press('l');assert.match(ids.view['aria-label'],/Click the scene/)
-ids.menuBtn.onclick();assert.match(ids.contents.innerHTML,/Resume exploration/)
-ids.menuSettings.onclick();assert.match(ids.contents.innerHTML,/Input method/)
-ids.back.onclick();assert.match(ids.contents.innerHTML,/Resume exploration/)
-ids.menuMap.onclick();assert.match(ids.contents.innerHTML,/Explore downtown/)
-ids.navTransit.onclick();assert.match(ids.contents.innerHTML,/City lines/)
-ids.navRoute.onclick();assert.match(ids.contents.innerHTML,/Seventh line/)
+ids.menuBtn.onclick();assert.match(ids.contents.innerHTML,/Game menu/);assert.match(ids.contents.innerHTML,/class="navItem" id="menuHome"/)
+ids.menuHome.onclick();ids.cancelHome.onclick();assert.match(ids.contents.innerHTML,/Game menu/)
+ids.menuSettings.onclick();assert.match(ids.contents.innerHTML,/Input method/);assert.match(ids.contents.innerHTML,/role="switch"/)
+ids.speaker.onclick();assert.equal(ids.speaker['aria-checked'],'false');assert.equal(state('panel'),'settings')
+ids.speaker.onclick();assert.equal(ids.speaker['aria-checked'],'true')
+ids.back.onclick();assert.match(ids.contents.innerHTML,/Game menu/)
+ids.menuMap.onclick();assert.match(ids.contents.innerHTML,/Find a place/)
+const original=ids.mapArt.viewBox
+ids.zoomMore.onclick();assert.notEqual(ids.mapArt.viewBox,original)
+ids.cityMap.onkeydown({key:'ArrowRight',preventDefault:noop});const panned=ids.mapArt.viewBox
+ids.zoomFit.onclick();assert.notEqual(ids.mapArt.viewBox,panned);assert.equal(ids.mapArt.viewBox,original)
+ids.cityMap.getBoundingClientRect=()=>({left:0,top:0})
+const pointer=(pointerId,clientX,clientY)=>({pointerId,clientX,clientY,button:0,target:ids.cityMap})
+ids.cityMap.onpointerdown(pointer(1,100,100));ids.cityMap.onpointerdown(pointer(2,200,100));ids.cityMap.onpointermove(pointer(2,280,100))
+assert.notEqual(ids.mapArt.viewBox,original)
+ids.cityMap.onpointercancel(pointer(2,280,100));ids.cityMap.onpointerup(pointer(1,100,100))
+ids.cityMap.onwheel({clientX:140,clientY:95,deltaY:-100,preventDefault:noop})
+assert(ids.mapArt.viewBox.split(' ').map(Number).every(Number.isFinite))
+ids.navTransit.onclick();assert.match(ids.contents.innerHTML,/Seventh/);assert.match(ids.contents.innerHTML,/Sunset/)
+for(let i=-1;i<17;i++){
+ selectLine(i)
+ const count=state(i<0?'stops.length':'localRoutes['+i+'].stops.length')
+ for(let k=0;k<count;k++){
+  ids.chooseStop.value=String(k);ids.chooseStop.onchange()
+  assert.match(ids.tripCard.innerHTML,/Explore on foot|Visit stop/)
+ }
+}
+selectLine(2);ids.marker0.onclick();ids.goCar.onclick();frame(t+=12);assert.equal(ids.sheet.hidden,true)
+press('n');ids.navTerminals.onclick();assert.match(ids.contents.innerHTML,/Terminal board/)
+ids.navPlaces.onclick();assert.equal(state('panel'),'places')
+for(let i=0;i<86;i++){ids['marker'+i].onclick();assert.match(ids.placeCard.innerHTML,/id="visitPlace"/)}
 ids.close.onclick();assert.equal(ids.sheet.hidden,true)
+for(const [i,seconds] of [13*3600+43*60,28800,43200,61200,68400].entries()){
+ press('t');assert.doesNotMatch(ids.contents.innerHTML,/Meet the|boarding window/);ids.day1.onclick()
+ ids['preset'+i].onclick();assert.equal(state('sec'),seconds);assert.equal(state('activeDay'),1);assert.equal(ids.sheet.hidden,true)
+}
+assert.equal(state("dallasTime(new Date('2026-07-05T05:15:00Z'))"),900)
+press('t');ids.picker.valueAsNumber=61320000;ids.go.onclick();assert.equal(state('sec'),61320)
+// Model the natural panel height and an interrupted in-flight animation separately.
+let measuredHeight=460,visibleHeight=null,reduced=false
+const transitions=[]
+env.window.matchMedia=q=>({matches:reduced&&q.includes('reduced-motion')})
+ids.dialog.getBoundingClientRect=()=>({height:visibleHeight??measuredHeight})
+ids.dialog.animate=(frames,options)=>{
+ const motion={frames,options,cancel(){this.cancelled=true;visibleHeight=null}}
+ transitions.push(motion)
+ return motion
+}
+ids.menuBtn.onclick();assert.equal(transitions.length,0)
+measuredHeight=360;ids.menuTime.onclick()
+assert.deepEqual(Array.from(transitions[0].frames,f=>f.height),['460px','360px'])
+assert(transitions[0].options.duration>0)
+visibleHeight=412;measuredHeight=460;ids.back.onclick()
+assert(transitions[0].cancelled)
+assert.deepEqual(Array.from(transitions[1].frames,f=>f.height),['412px','460px'])
+transitions[1].onfinish()
+measuredHeight=515;ids.dialogBody.measure()
+assert.deepEqual(Array.from(transitions[2].frames,f=>f.height),['460px','515px'])
+transitions[2].onfinish()
+reduced=true;measuredHeight=340;ids.menuHome.onclick()
+assert.equal(transitions.length,3);ids.close.onclick()
+assert.equal(state('dialogHeight'),0)
+console.log('Verified menu height changes, interruption, inline resize and reduced motion with simulated measurements')
+console.log('Verified the searchable map, all 86 destinations, pan/zoom/pinch, 18 lines, day/time presets, switch and direct project notes')
 console.log('Verified look toggle, release, menus, fallback, fountain visit and audio event wiring')
 console.log('Packaged offline module: launched, drew scene, boarded, seated and exited via controls.',calls,'draw calls across test frames.')

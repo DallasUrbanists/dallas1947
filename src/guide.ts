@@ -117,18 +117,74 @@ function buildingNote(key){
  const b=BLOCK_INDEX[key]
  return [key,b.shown+' of '+b.total+' primary sections shown',b.uncertain&&b.uncertain+' with uncertain dates',b.excluded&&b.excluded+' excluded',b.held&&b.held+' held for review'].filter(Boolean).join(' · ')
 }
-function fieldGuide(page=0){
- const bounds=[0,12,20,28,38,46,64,72,visits.length],tabs=['Main & Elm','South of Commerce','Lamar to Field','East survey','New blocks','Commerce & Jackson','Wood & Young','Ferris & Marilla']
- let html='<div class="micro">Dallas 1947 &nbsp; / &nbsp; On foot</div><h2 class="lineTitle">Downtown field guide</h2><button id="netGuide" class="under">Transportation · City lines, route evidence &amp; terminal board →</button><div class="guideNav">'
- tabs.forEach((t,k)=>html+='<button aria-pressed="'+(k===page)+'" id="chapter'+k+'">'+t+'</button>')
- html+='</div><div class="folio">'
- for(let i=bounds[page];i<bounds[page+1];i++){
-  const [key,name,note]=visits[i],scan=page>=2
-  html+='<button id="view'+i+'" class="'+(scan?'survey':'')+'"><span><b>'+name+'</b><small>'+note+'</small>'+(scan?'<small>'+buildingNote(key)+'</small>':'')+'</span>'+(scan?footprint(key):'<i>'+key+' →</i>')+'</button>'
+// Keep all guide entries and their original sidewalk poses. Markers represent
+// the visit point, not an assertion about a building's exact 1947 footprint.
+function guideDestinations(){
+ const featured=[0,10,6,43,3,1,72,65,39,41,13,18,77,64]
+ const items=visits.map(([key,name,note,x,z],i)=>({
+   key,name,note,x,z,rank:featured.includes(i)?featured.indexOf(i)+2:null,
+   visit:()=>visitSite(i)
+ }))
+ items.push(
+  {key:'',name:'Skillern’s',note:'Commerce & Record · Visit the corner drugstore',x:18.4,z:8.52,rank:0,visit:()=>{viewing=false;shopStart();resume()}},
+  {key:'',name:'Union Terminal',note:'Track 1 · Ride the illustrative passenger train',...berth,rank:1,visit:meetTrain}
+ )
+ return items
+}
+function fieldGuide(){
+ const points=guideDestinations()
+ const out=$('contents')
+ out.innerHTML='<div class="placeSearch"><input type="search" id="findPlace" placeholder="Find a place or street" aria-label="Find a place or street" autocomplete="off" aria-controls="placeResults"><button id="browsePlaces" class="chip" aria-expanded="false" aria-controls="placeResults">Browse</button><div id="placeResults" hidden></div></div>'+
+  mapMarkup()+'<div id="placeCard" aria-live="polite"></div>'+
+  '<div class="mapCaption"><span><i></i>You</span><span>Survey outlines · 1950 corrections</span></div>'
+ const input=$('findPlace'),results=$('placeResults'),browse=$('browsePlaces'),card=$('placeCard')
+ const specials={
+  2:['View clock',()=>{ervayStart();player={x:901,z:79.162,pitch:.335,yaw:PI};resume();toggleView('bank')}],
+  3:['Browse windows',()=>{visitNeiman(true);resume()}],
+  6:['View Pegasus',()=>{viewing=false;akardStart();resume();toggleView()}]
  }
- html+='</div><div class="fine">Choose a sidewalk view. '+(page>=2?''+Object.keys(BLOCK_INDEX).length+' historical blocks · '+Object.values(BLOCK_INDEX).reduce((n,b)=>n+b.total,0)+' primary sections assessed. Sanborn corrections run through May 1950. The 1947 reconstruction remains provisional.':'Preliminary exteriors on a simplified street grid. The window displays, colors and lettering are interpretations.')+' Press B to return.</div>'
- $('contents').innerHTML=html
- $('netGuide').onclick=()=>{if(mode==='intro')uiLaunch(()=>{start();show('lines')});else show('lines')}
- for(let k=0;k<tabs.length;k++)$('chapter'+k).onclick=()=>fieldGuide(k)
- for(let i=bounds[page];i<bounds[page+1];i++)$('view'+i).onclick=()=>visitSite(i)
+ function closeList(){results.hidden=true;browse.setAttribute('aria-expanded','false')}
+ function choose(i,center=false){
+  closeList()
+  input.value=''
+  const p=points[i],extra=specials[i],survey=p.key&&SECTIONS[p.key]&&BLOCK_INDEX[p.key]
+  focus(i,center)
+  card.innerHTML='<div class="placeSummary"><div><h3>'+p.name+'</h3><p>'+p.note+'</p></div><div class="mapActions">'+
+   (extra?'<button id="specialVisit" class="chip">'+extra[0]+'</button>':'')+
+   '<button id="visitPlace" class="primary">'+(i===points.length-1?'Meet train':'Visit')+'</button></div></div>'+
+   (survey?'<details><summary>Field guide · '+p.key+'</summary><div class="surveyFacts">'+footprint(p.key)+'<div>'+buildingNote(p.key)+'. Sanborn corrections extend through May 1950. The 1947 reconstruction is provisional.</div></div></details>':'')
+  $('visitPlace').onclick=p.visit
+  if(extra)$('specialVisit').onclick=extra[1]
+  if(center)$('visitPlace').focus({preventScroll:true})
+  card.scrollIntoView?.({block:'nearest',behavior:uiMedia('(prefers-reduced-motion: reduce)')?'instant':'smooth'})
+ }
+ const focus=mountCityMap(points,i=>choose(i))
+ const normalize=s=>String(s).toLowerCase().replace(/[’'.-]/g,'')
+ let matches=[]
+ function list(){
+  const query=normalize(input.value||'').trim().split(/\s+/)
+  matches=points.map((p,i)=>({p,i})).filter(({p})=>query.every(w=>normalize([p.name,p.note,p.key].join(' ')).includes(w)))
+    .sort((a,b)=>a.p.name.localeCompare(b.p.name))
+  results.innerHTML=matches.map(({p,i})=>'<button id="result'+i+'"><strong>'+p.name+'</strong><small>'+p.note+'</small></button>').join('')||'<p role="status">No matching places.</p>'
+  matches.forEach(({i})=>$('result'+i).onclick=()=>choose(i,true))
+  results.hidden=false;results.scrollTop=0;browse.setAttribute('aria-expanded','true')
+ }
+ input.oninput=list
+ input.onkeydown=e=>{
+  if(!['ArrowDown','Enter'].includes(e.key))return
+  e.preventDefault()
+  if(results.hidden)list()
+  if(!matches.length)return
+  const i=matches[0].i
+  if(e.key==='Enter')choose(i,true);else $('result'+i).focus()
+ }
+ browse.onclick=()=>{if(results.hidden)list();else closeList()}
+ $('cityMap').addEventListener?.('pointerdown',closeList)
+ results.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return
+  e.preventDefault()
+  const next=e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling
+  if(next)next.focus();else input.focus()
+ }
+ card.innerHTML='<p class="mapHint">Select a pin to visit a place. Zoom in for more destinations.</p>'
 }

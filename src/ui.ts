@@ -1,4 +1,4 @@
-// Phase 1: a single navigation shell and input-profile preference. The existing
+// Player interface: a single navigation shell and input-profile preference. The existing
 // simulation and input adapters remain the sole owners of movement and actions.
 type UIProfile='desktop'|'touch'
 const uiPrefsKey='dallas1947.interface.v1'
@@ -38,6 +38,8 @@ function uiFinishChoice(p:UIProfile){
  if(action)action();else resume()
 }
 const uiIcon=(name:string)=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+({
+ home:'<path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/>',
+ sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>',
  map:'<path d="m3 5 6-2 6 3 6-3v16l-6 3-6-3-6 2zM9 3v16M15 6v16"/>',
  play:'<path d="m9 5 11 7-11 7z"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/>',
@@ -55,15 +57,13 @@ function uiPage(which){
  const out=$('contents'),playing=mode!=='intro'
  if(which==='game-menu'){
    out.innerHTML=uiHeading(playing?'Game menu':'Dallas 1947')+'<div class="navList">'+
-   (playing?uiItem('menuResume','Resume exploration','Return to where you left off','play'):uiItem('menuStart','Explore Dallas','Enter the city','play'))+
-   uiItem('menuMap','Map & transit','Places, city lines and terminal boards','map')+
+   uiItem('menuMap','City map','Places, field guide and transit','map')+
    uiItem('menuTime','Day & time','Explore the historical weekend','clock')+
-   uiItem('menuGuide','Field guide','Buildings, landmarks and historical information','book')+
    uiItem('menuSettings','Settings & controls','Input, sound and help','controls')+
-   uiItem('menuProject','About the project','Evidence and reconstruction notes','info')+'</div>'+(playing?'<button id="menuHome" class="uiQuiet">Return to title screen</button>':'')
-   uiBind('menuStart',()=>uiLaunch(()=>start()));uiBind('menuResume',()=>resume(true))
+   uiItem('menuProject','About the project','Evidence and reconstruction notes','info')+
+   uiItem('menuHome','Return to title screen','End this exploration','home')+'</div>'
    uiBind('menuMap',()=>show('places'));uiBind('menuTime',()=>playing?show('time'):uiLaunch(()=>{start();show('time')}))
-   uiBind('menuGuide',()=>show('guide'));uiBind('menuSettings',()=>show('settings'));uiBind('menuProject',()=>show('project'));uiBind('menuHome',()=>show('confirm-home'))
+   uiBind('menuSettings',()=>show('settings'));uiBind('menuProject',()=>show('about'));uiBind('menuHome',()=>show('confirm-home'))
  }else if(which==='experience'){
    out.innerHTML=uiHeading('Choose an experience','Start anywhere in the reconstructed city.')+'<h3 class="groupHead">Explore places</h3><div class="experienceGrid">'+
    uiItem('placeRecord','Commerce & Record','A street corner and streetcar turn')+uiItem('stpaul','St. Paul','Titche-Goettinger and Main Street')+uiItem('ervay','Ervay','Neiman Marcus and the Mercantile')+uiItem('akard','Akard','The Adolphus and Magnolia')+uiItem('visit','Skillern’s','Step inside the corner drugstore')+uiItem('shopWindows','Neiman Marcus','Browse imagined spring window displays')+'</div><h3 class="groupHead">Ride and discover transit</h3><div class="experienceGrid">'+
@@ -72,13 +72,15 @@ function uiPage(which){
    go('placeRecord',null);go('stpaul',()=>{sec=originTime+3;refresh();visitSite(0)});go('ervay',()=>{sec=originTime+service[1].at+3;refresh();ervayStart()});go('akard',akardStart);go('visit',shopStart);go('shopWindows',()=>visitNeiman(true));go('quick',null);go('tour',()=>show('lines'));go('terminalStart',meetTrain);go('terminalBoard',()=>show('departures'));go('dates',()=>show('time'))
  }else if(which==='settings'){
    out.innerHTML=uiHeading('Settings & controls')+'<h3 class="groupHead">Input method</h3><p class="uiSub">Choose how you move and look. You can change this at any time.</p><div class="profileOptions">'+
-   [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p><h3 class="groupHead">Game controls</h3><div class="navList">'+uiItem('speaker',muted?'Sound off':'Sound on','Toggle city ambience','controls')+uiItem('controlsHelp','How to play','Movement, interaction and shortcuts','help')+uiItem('tutorialAgain','Show tutorial again','Restore the first-time movement hints','play')+'</div>'+(playing&&uiProfile==='desktop'?'<button class="uiQuiet" id="captureLook">Resume with mouse look</button>':'')
+   [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p><h3 class="groupHead">Game controls</h3><div class="navList">'+
+   '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
+   uiItem('controlsHelp','How to play','Movement, interaction and shortcuts','help')+
+   '<button id="tutorialAgain" class="uiQuiet">'+uiIcon('play')+' Show tutorial again</button></div>'
    for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{if(p==='auto'){delete uiPrefs.profile;uiSave();const detected=uiDetect();if(detected!=='uncertain')uiSetProfile(detected)}else uiSetProfile(p as UIProfile,true);uiPage('settings');$('profile-'+p).focus()})
-   $('profileNote').textContent=uiProfile==='touch'?'Touch profile: directional controls and drag to look. Dual joysticks and motion look are planned for later phases.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
-   uiBind('speaker',()=>{toggleAudio();uiPage('settings');$('speaker').focus()});uiBind('controlsHelp',()=>show('help'));uiBind('tutorialAgain',()=>{uiPrefs.tutorial=false;uiLesson=0;uiSave();resume();uiPaintLesson()});uiBind('captureLook',()=>{wantsLook=true;resume(true)})
- }else if(which==='project'){
-   out.innerHTML=uiHeading('About the project','A historical reconstruction by Dallas Urbanists.')+'<div class="navList">'+uiItem('projectNotes','Reconstruction notes','Research, historical uncertainty and sources','info')+uiItem('projectGuide','Field guide','Explore what we know about buildings and places','book')+'</div><div class="notice">The development roadmap and camera controls are being developed independently and will be integrated into this menu when ready.</div><div class="uiVersion">Player Interface 01 · Building Sync 005 · Transportation 01</div>'
-   uiBind('projectNotes',()=>show('about'));uiBind('projectGuide',()=>show('guide'))
+   $('profileNote').textContent=uiProfile==='touch'?'Touch profile: directional controls and drag to look.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
+   uiBind('speaker',toggleAudio)
+   uiBind('controlsHelp',()=>show('help'))
+   uiBind('tutorialAgain',()=>{uiPrefs.tutorial=false;uiLesson=0;uiSave();resume();uiPaintLesson()})
  }else if(which==='input-choice'){
    out.innerHTML=uiHeading('How would you like to explore?','Choose your controls. You can change them anytime in Settings.')+'<div class="navList">'+uiItem('chooseDesktop','Keyboard & mouse','Walk with WASD and look with the mouse','controls')+uiItem('chooseTouch','Touch controls','Move using the on-screen controls','controls')+'</div>'
    uiBind('chooseDesktop',()=>uiFinishChoice('desktop'));uiBind('chooseTouch',()=>uiFinishChoice('touch'))
@@ -87,24 +89,48 @@ function uiPage(which){
    uiBind('confirmHome',()=>{viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',()=>uiBack())
  }
 }
-const uiNewPages=['game-menu','experience','settings','project','input-choice','confirm-home']
-const uiMapPages=['places','lines','map','departures']
+const uiNewPages=['game-menu','experience','settings','input-choice','confirm-home']
+const uiMapTabs=[['navPlaces','places'],['navTransit','lines'],['navTerminals','departures']]
+const uiMapPages=uiMapTabs.map(([,page])=>page)
+// Observe the natural inner size so tabs, inline actions and disclosure rows
+// share one transition. Never derive the new height from an animated parent.
+let dialogHeight=0,dialogMotion:Animation|null=null
+function resetDialogMotion(){
+ dialogMotion?.cancel();dialogMotion=null;dialogHeight=0
+}
+function measureDialog(){
+ const box=$('dialog')
+ if($('sheet').hidden||!box.getBoundingClientRect)return
+ const from=dialogMotion?box.getBoundingClientRect().height:dialogHeight
+ dialogMotion?.cancel();dialogMotion=null
+ const to=box.getBoundingClientRect().height
+ dialogHeight=to
+ if(!from||Math.abs(from-to)<1||uiMedia('(prefers-reduced-motion: reduce)')||!box.animate)return
+ const motion=box.animate([{height:from+'px'},{height:to+'px'}],{duration:240,easing:'cubic-bezier(.2,.75,.25,1)'})
+ dialogMotion=motion
+ motion.onfinish=()=>{if(dialogMotion===motion)dialogMotion=null}
+}
+if(typeof ResizeObserver!=='undefined'){
+ const observer=new ResizeObserver(measureDialog)
+ observer.observe(document.getElementById('dialogBody'))
+}
 function uiBeforePanel(which:string,replace=false){
- if(!panel){uiTrail=[];uiFocus=document.activeElement}
+ if(!panel){resetDialogMotion();uiTrail=[];uiFocus=document.activeElement}
  else if(panel!==which&&!replace)uiTrail.push(panel)
+ disposeMap()
  if(which!=='input-choice')uiPending=null
 }
 function uiAfterPanel(which){
  $('intro').inert=true;$('hud').inert=true;cvs.inert=true
  $('sheet').setAttribute('data-view',which)
- $('dialog').setAttribute('aria-label',({places:'Map and places',map:'Streetcar route map',lines:'City lines',departures:'Terminal boards','game-menu':'Game menu',experience:'Choose an experience',settings:'Settings and controls',project:'About the project','input-choice':'Select controls','confirm-home':'Return to title',time:'Day and time',guide:'Field guide',help:'How to play'}[which]||'Visitor information'))
- $('back').hidden=!uiTrail.length;$('close').textContent=mode==='intro'?'Close':'Close';$('uiTabs').hidden=!uiMapPages.includes(which)
- for(const [id,p] of [['navPlaces','places'],['navTransit','lines'],['navRoute','map'],['navTerminals','departures']])$(id).setAttribute('aria-pressed',String(which===p))
- $('dialog').scrollTop=0;$('close').focus()
+ $('dialog').setAttribute('aria-label',({places:'City map and field guide',lines:'Transit map',departures:'Terminal boards','game-menu':'Game menu',experience:'Choose an experience',settings:'Settings and controls','input-choice':'Select controls','confirm-home':'Return to title',time:'Day and time',about:'About the project',help:'How to play'}[which]||'Visitor information'))
+ $('back').hidden=!uiTrail.length;$('uiTabs').hidden=!uiMapPages.includes(which)
+ for(const [id,p] of uiMapTabs)$(id).setAttribute('aria-pressed',String(which===p))
+ $('dialog').scrollTop=0;$('close').focus({preventScroll:true});measureDialog()
 }
 function uiBack(){if(uiTrail.length){const p=uiTrail.pop();show(p,true)}else resume()}
 function uiClearPanel(){
- panel='';uiTrail=[];uiPending=null;$('sheet').hidden=true;$('intro').inert=false;$('hud').inert=false;cvs.inert=false
+ disposeMap();resetDialogMotion();panel='';uiTrail=[];uiPending=null;$('sheet').hidden=true;$('intro').inert=false;$('hud').inert=false;cvs.inert=false
 }
 function uiRestoreFocus(){
  if(mode==='intro'){if(uiFocus&&uiFocus.isConnected!==false)uiFocus.focus();else $('enter').focus()}

@@ -104,65 +104,58 @@ function changeClock(dt){
  }
  sec=mod(t,86400)
 }
-function boardMap(r,j){
- const to=(x,z)=>[(coord(0,x,z)+114)*.602+7,189-coord(1,z,x)*.553]
- let s='<svg class="dispatchMap" viewBox="0 0 950 290" role="img" aria-label="Downtown routes. Selected route and boarding point emphasized."><rect width="950" height="290" fill="#e3d6b6"/>'
- for(const [key,a] of Object.entries(STREET.segments) as any){
-  if(!a.active)continue
-  let [dir,i,k]=key.split('/'),p=to(i*88,k*88),q=to(i*88+(dir==='H'?88:0),k*88+(dir==='H'?0:88))
-  s+='<path d="M'+p+' L'+q+'" stroke="#fff4d8" stroke-width="10"/>'
- }
- const line=(pts,c,w,o)=>'<polyline points="'+pts.map(p=>to(p.x,p.z).join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>'
- for(let l of localRoutes)if(l!==r)s+=line(l.points,lineInk[l.kind],2,.27)
- s+=line(route.map(([x,z])=>({x,z})),'#805821',2,.65)
- s+=line(r.points,lineInk[r.kind],5,1)
- const dot=(p,c,size)=>{let [x,y]=to(p.x,p.z);return '<circle cx="'+x+'" cy="'+y+'" r="'+size+'" fill="'+c+'" stroke="#fff9dc" stroke-width="2"/>'}
- for(let q of r.stops)s+=dot(q,lineInk[r.kind],4)
- for(let a of services)if(a.route===r.index)s+=dot(a,'#081f22',6)
- s+=dot(r.stops[j],'#dc7e13',8)+dot(riding||(aboard()?train:player),'#057485',6)
- for(let i of [-1,0,1,3,4,7,8,10,11,12,13]){
-  let [x]=to(i*88,0)
-  s+='<text x="'+x+'" y="'+(i%2===0?18:30)+'" font-size="12.5" text-anchor="middle">'+(streets[i]||'Houston')+'</text>'
- }
- for(let k=0;k<5;k++)s+='<text x="6" y="'+(to(0,(3-k)*88)[1]+4)+'" font-size="11">'+avenues[k-2]+'</text>'
- return s+'</svg>'
-}
+// The illustrative shuttle shares a picker with the local route fragments.
+// It retains its own schedule, directions and boarding semantics.
 function dispatchView(i=chosenLine,j=chosenStop){
- setLine(i,j)
+ const shuttle=i===-1,r=shuttle?null:localRoutes[i]
+ if(!shuttle)setLine(i,j)
+ const lines=localRoutes.map(l=>({id:l.index,line:l.line,name:l.destination}))
+ lines.push({id:-1,line:'16',name:'Seventh · Illustrative shuttle'})
+ lines.sort((a,b)=>Number(a.line)-Number(b.line))
+ const points=shuttle?platforms.map((p,k)=>({...rail(p.s),name:stops[k]})):r.stops
+ const path=shuttle?[rail(0),...route.slice(1,-1).map(([x,z])=>({x,z})),rail(TRIPS.span)]:r.points
+ const current=shuttle?[train]:services.filter(v=>v.route===i)
+ $('contents').innerHTML='<div class="tripFields"><label>Line<select id="chooseLine">'+
+   lines.map(l=>'<option value="'+l.id+'"'+(l.id===i?' selected':'')+'>'+l.line+' · '+l.name+'</option>').join('')+'</select></label>'+
+   '<label>Stop<select id="chooseStop">'+points.map((p,k)=>'<option value="'+k+'"'+(k===j?' selected':'')+'>'+(k+1)+' · '+p.name+'</option>').join('')+'</select></label></div>'+
+   mapMarkup()+'<div id="tripCard" aria-live="polite"></div><div class="mapCaption"><span><i></i>You</span><span>'+dayLabel[activeDay]+' · '+clock(sec,false)+' · Modeled service</span></div>'
+ const focus=mountCityMap(points,k=>pick(k),{line:path,selected:j,cars:current,ink:shuttle?'#973722':lineInk[r.kind]})
+ function pick(k){
+  $('chooseStop').value=String(k)
+  focus(k)
+  if(shuttle)shuttleCard(k);else{setLine(i,k);localTripCard(i,k)}
+ }
+ pick(j)
+ $('chooseStop').onchange=()=>pick(Number($('chooseStop').value))
+ $('chooseLine').onchange=()=>{
+  const id=Number($('chooseLine').value),p=riding||(aboard()?train:player)
+  let near=0
+  if(id===-1)near=nearest(p)
+  else localRoutes[id].stops.slice(0,-1).forEach((v,n)=>{if(dist(p,v)<dist(p,localRoutes[id].stops[near]))near=n})
+  dispatchView(id,near);$('chooseLine').focus({preventScroll:true})
+ }
+}
+function localTripCard(i,j){
  const r=localRoutes[i],q=r.stops[j],next=localNext(sec,activeDay,i,j)
- const chip=(id,text,sel)=>'<button class="chip '+(sel?'picked':'')+'" id="'+id+'">'+text+'</button>'
- const picks=localRoutes.map((a,k)=>chip('line'+k,a.line+' · '+a.destination,k===i)).join('')
- const calls=r.stops.map((s,k)=>chip('call'+k,s.name+(k===r.stops.length-1?' · End':''),k===j)).join('')
- let nearby=[]
+ const nearby=[]
  for(const other of localRoutes)if(other!==r)other.stops.slice(0,-1).forEach((v,n)=>{
-   let d=dist(metres(stopSpot(v)),metres(stopSpot(q)))
-   if(d<110)nearby.push({d,other,n})
+  const d=dist(metres(stopSpot(v)),metres(stopSpot(q)))
+  if(d<110)nearby.push({d,other,n})
  })
  nearby.sort((a,b)=>a.d-b.d)
- const links=nearby.slice(0,4).map(({d,other},k)=>chip('link'+k,other.line+' '+other.destination+' · '+Math.round(d)+' m',false)).join('')
+ const links=nearby.slice(0,4).map(({d,other},k)=>'<button class="chip" id="link'+k+'">'+other.line+' '+other.destination+' · '+Math.round(d)+' m</button>').join('')
  const last=j===r.stops.length-1
- const out=$('contents')
- out.innerHTML='<div class="micro">Dallas Railway &amp; Terminal Co. &nbsp; / &nbsp; '+dayLabel[activeDay]+' &nbsp; · &nbsp; '+clock(sec,false)+'</div>'+
- '<div class="navBar"><h2>City lines</h2><button class="under" id="pcc">16 · Seventh</button><button class="under" id="depot">Terminals</button><button class="under" id="days">Day &amp; time</button></div>'+
- '<div class="selectors">'+picks+'</div>'+boardMap(r,j)+
- '<div class="keyline"><span>● You &nbsp; <b style="color:#a96009">● Selected</b> &nbsp; <b style="color:#081f22">● In service</b></span><span>North ↑ &nbsp; / &nbsp; Estimated service</span></div>'+
- '<div class="navBar"><h3 style="color:'+lineInk[r.kind]+'">'+r.line+' &nbsp; '+r.destination+'</h3><b>'+typeLabel[r.kind]+' · '+(last?'Alight only':next?next.wait?'Due in '+waitText(next.wait):'Boarding':'No service')+'</b></div>'+
- '<div class="selectors">'+calls+'</div><div class="navBar"><button class="under" id="goSide">Visit '+q.name+'</button>'+
- (!last&&next?'<button class="primary" id="goCar">Meet this '+typeLabel[r.kind].toLowerCase()+' · '+clock(next.time,false)+' →</button>':'')+'</div>'+
- (links?'<div class="selectors">Nearby &nbsp; '+links+'</div>':'')+
- '<details><summary>Route evidence &amp; access</summary><p>'+r.note+' '+r.ids+' · '+r.confidence+'. Stops, intervals, assignment and loads are modeled. Nearby distances are straight-line estimates. Use E to board, sit or leave and X to leave at any open stop. Cars continue beyond this window of downtown.</p><p>Segregation constrained Black passengers’ access and seating in Dallas. The game does not enforce racial restrictions. Vehicle-specific rules, fares and transfer eligibility remain unresolved. A connection here indicates proximity only.</p></details>'
- localRoutes.forEach((a,k)=>$('line'+k).onclick=()=>{
-   let near=0,p=riding||(aboard()?train:player)
-   a.stops.slice(0,-1).forEach((v,n)=>{if(dist(p,v)<dist(p,a.stops[near]))near=n})
-   dispatchView(k,near)
- })
- r.stops.forEach((q,k)=>$('call'+k).onclick=()=>dispatchView(i,k))
- nearby.slice(0,4).forEach(({other,n},k)=>$('link'+k).onclick=()=>dispatchView(other.index,n))
+ $('tripCard').innerHTML='<div class="placeSummary"><div><h3>'+q.name+'</h3><p>'+typeLabel[r.kind]+' · '+(last?'Alight only':next?next.wait?'Due in '+waitText(next.wait):'Boarding':'No service')+'</p></div>'+
+  '<div class="mapActions"><button class="chip" id="goSide">Visit stop</button>'+
+  (!last&&next?'<button class="primary" id="goCar">Meet '+typeLabel[r.kind].toLowerCase()+' · '+clock(next.time,false)+'</button>':'')+'</div></div>'+
+  (links?'<details><summary>Nearby connections</summary><div class="selectors">'+links+'</div></details>':'')+
+  '<details><summary>Route evidence &amp; access</summary><p>'+r.note+' '+r.ids+' · '+r.confidence+'. Stops, intervals, assignment and loads are modeled. Nearby distances are straight-line estimates. Use E to board, sit or leave and X to leave at any open stop. Cars continue beyond this window of downtown.</p><p>Segregation constrained Black passengers’ access and seating in Dallas. The game does not enforce racial restrictions. Vehicle-specific rules, fares and transfer eligibility remain unresolved. A connection here indicates proximity only.</p></details>'
+ nearby.slice(0,4).forEach(({other,n},k)=>$('link'+k).onclick=()=>{dispatchView(other.index,n);$('chooseLine').focus()})
  $('goSide').onclick=()=>localStreet(i,j)
  if(!last&&next)$('goCar').onclick=()=>localStreet(i,j,true)
- $('pcc').onclick=()=>show('map');$('days').onclick=()=>show('time');$('depot').onclick=()=>show('departures')
 }
 function networkPage(){
+ if(aboard()){dispatchView(-1,train.waiting?train.i:train.next);return}
  const q=mode==='local'&&riding?[riding.route,riding.stop]:nearestConnection(player,16)
  if(q)setLine(...q)
  dispatchView()
