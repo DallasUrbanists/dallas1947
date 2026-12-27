@@ -122,6 +122,36 @@ const state=expr=>vm.runInContext(expr,env)
  })()`))
  console.log('Magnolia masses, mesh tiers, sign dimensions and rotation passed',tiers)
 }
+// Adolphus 02. Check the crest against the actual slate perimeter and
+// sample the recessed courts in the packaged mesh, at every detail level.
+{
+ const result=state(`[0,1,2].map(level=>{
+  const {p,uv,parts}=finishAdolphus(buildAdolphus(level))
+  const roof=parts.findIndex(([name])=>name.includes('slate roof'))
+  const rim=[],slate=[],bays=new Set()
+  for(let i=parts[roof][1]*9;i<parts[roof+1][1]*9;i+=3){
+   const x=p[i],y=p[i+1],z=p[i+2]
+   if(Math.abs(y-66.42)<.001&&uv[i/3*2]===-1)slate.push([x,z])
+   if(Math.abs(y-66.655)<.001)rim.push([x,z])
+  }
+  // Both ends of every run meet a corner, including the far return.
+  const near=([x,z],points)=>points.some(([a,b])=>Math.hypot(a-x,b-z)<.6)
+  const corners=new Set(slate.map(q=>q.join(',')))
+  const attached=corners.size===4&&rim.length>0&&rim.every(q=>near(q,slate))&&slate.every(q=>near(q,rim))
+  for(let i=0;i<parts[roof][1]*9;i+=9){
+   if(uv[i/3*2]!==-3)continue
+   const x=(p[i]+p[i+3]+p[i+6])/3,y=p[i+1],z=(p[i+2]+p[i+5]+p[i+8])/3
+   if(x>678.1&&x<687.2&&z>24.49&&z<24.9&&y>14&&y<50)bays.add(Math.floor((x-678.05)/3.07))
+   if(x>671.2&&x<687&&z>38.8&&z<39.3&&y>50&&y<57)bays.add(3+Math.floor((687.26-x)/3.22))
+  }
+  return {attached,bays:bays.size}
+ })`)
+ for(const tier of result){
+  assert(tier.attached,'Adolphus cresting must follow the slate roof')
+  assert.equal(tier.bays,8,'Keep the three inner and five upper bays facing Main')
+ }
+ console.log('Adolphus crest and Main Street court passed at all three detail levels')
+}
 // Adolphus 01. Exercise the actual packaged generator and renderer, including
 // changing the preference while work is being streamed and leaving the scene.
 {

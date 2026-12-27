@@ -223,9 +223,12 @@ function* buildAdolphus(level,comparison=null){
  function blank(x,z,w,d,h,col,y=0){
   wall([x,z],[x+w,z]);trim(w/2,(h+y)/2,0,w,h-y,d,col,1,true)
  }
- function rows(w,n,bottom,count,dy,size=1.12,high=1.76,style=0){
-  for(let j=0;j<count;j++)for(let i=0;i<n;i++)
-   pane(w*(i+.5)/n,bottom+dy*(j+.5),size,high,style)
+ function rows(w,n,bottom,count,dy,size=1.12,high=1.76,style=0,sill=false){
+  for(let j=0;j<count;j++)for(let i=0;i<n;i++){
+   const x=w*(i+.5)/n,y=bottom+dy*(j+.5)
+   pane(x,y,size,high,style)
+   if(mid&&sill)rect(x,y-high/2-.12,.15,size+.24,.13,edge)
+  }
  }
  // Ornament and sash pattern on the 1912 tower. Facade lengths come from
  // the two public edges, including the slight recorded change in alignment.
@@ -395,10 +398,15 @@ function* buildAdolphus(level,comparison=null){
  }
  function mansard(){
   wall(sw,se)
-  const roof=(j,i)=>{
+  const corner=(j,i)=>{
    const [y,x,z]=[[57.88,.88,.43],[59.93,1.52,1.06],[66.42,3.89,3.62]][j]
    return pos(i===0||i===3?x:A-x,y,i<2?-z:z-B)
   }
+  // wall() rotates the working frame. Freeze every corner in the original
+  // Commerce frame before the four separate runs of cresting change it.
+  const tiers=[0,1,2].map(j=>[0,1,2,3].map(i=>corner(j,i)))
+  const roof=(j,i)=>tiers[j][i]
+  face(roof(0,3),roof(0,2),roof(0,1),roof(0,0),deep,.78)
   for(let i=0;i<4;i++){
    let j=(i+1)%4
    for(let k=0;k<2;k++){
@@ -472,23 +480,48 @@ function* buildAdolphus(level,comparison=null){
  }
  mark('1912 · granite base and guest rooms')
  shell('P22',57.912,brick);shell('P23',57.907,brick)
- // West and north returns close the roof over the stepped service court.
- blank(671.18,16.46,24.54,19.76,57.9,brick,50.23)
- // Narrow upper service return at the join of the shafts. Leave the
- // plan-level lobby and its roof untouched.
+ // Preserve the P23 light court below the existing upper return. Its
+ // sash spacing, sill courses and soffit are inferred, not surveyed.
+ const court=rings.P23.p, join=original[8], west=[671.18,join[1]-.16]
+ blank(west[0],16.46,24.54,19.76,57.9,brick,50.23)
  blank(671.17,20.00,.38,11.56,50.24,brick,14.02)
- blank(674.7,35.98,19.6,1.48,57.9,brick,51.77)
+ const span=wall(join,west)
+ trim(span/2,54.065,-.56,span+.04,7.67,3.08,brick,1,true)
+ rect(span/2,54.065,-.54,span,7.66,brick,1,-2)
+ for(let i=0;i<5;i++){
+  let x=span*(i+.5)/5
+  for(let y of [51.95,55.18])pane(x,y,1.15,1.71,1,-.47)
+  // Each beam meets its own step in the back wall of the court.
+  const depth=join[1]-(i<3?court[0]:court[2])[1]
+  trim(x,50.16,-.6,.26,.25,depth-.42,edge,.82,true)
+ }
+ for(let y of [50.37,56.64,57.74])trim(span/2,y,-.22,span+.22,.26,.5,stone,1,true)
+ for(let t of [0,1])for(let i=0;i<3;i++){
+  const w=.38+i*.24
+  trim(t?span-w/2:w/2,49.59+i*.26,-.62,w,.29,2.76,edge,1,true)
+ }
+ yield
  for(let east of [false,true]){
   let w=facade(east)
   baseFront(w,east);yield
   yield* shaft(w);crown(w,east);yield
  }
  wall([671.15,20.05],sw);rows(7.39,3,14,13,3.27,1.04,1.59)
-  wall([671.18,36.19],[671.18,20.05]);rows(16.14,6,50.31,2,3.27,1.1,1.61)
-  wall([671.17,31.53],[671.17,20.0]);rows(11.53,4,14.08,11,3.27,1.04,1.59)
-  wall([678.05,24.49],[678.05,20.1]);rows(4.39,2,12.8,11,3.27,1.06,1.61)
-  wall([687.26,36.04],[687.26,24.64]);rows(11.4,4,13.27,11,3.27,1.07,1.61)
- wall(ne,original[8]);rows(12.04,4,4,16,3.28);for(let y of [13.23,42.13,45.96,55.84])course(12.04,y,.21)
+ const side=wall([west[0],west[1]-.56],[west[0],20.05])
+ rows(side,6,50.31,2,3.27,1.1,1.61)
+ course(side,57.74,.26)
+ wall([671.17,31.53],[671.17,20.0]);rows(11.53,4,14.08,11,3.27,1.04,1.59)
+ for(const [start,end,bays] of [
+  [join,court[0],5],[court[0],court[1],3],[court[1],court[2],2],
+  [court[2],court[3],2],[[671.55,20.05],[671.55,31.56],4]
+ ]){
+  const w=wall(start,end)
+  rows(w,bays,14.1,11,3.27,1.07,1.61,0,true)
+  for(let y of [14.22,43.53,49.97])course(w,y,.18,.18,edge)
+ }
+ const back=wall(ne,join)
+ rows(back,4,4,16,3.28,1.12,1.76,0,true)
+ for(let y of [13.23,43.36,46.64,56.64,57.74])course(back,y,.21)
  mark('1912 · slate roof and lantern')
  mansard();yield
  mark('1926 · Commerce lobby')
@@ -590,9 +623,31 @@ function* buildAdolphus(level,comparison=null){
   if(mid)for(let j=0;j<15;j++)trim(w*(j+.5)/15,70.175,.631,.236,.498,.648,stone)
   for(let [s,e,n] of [[[671.15,33.04],[671.15,39.37],2],[[671.15,39.37],[651.36,39.18],7],[[651.36,39.18],[651.36,34.54],2]]){
    let w=wall(s,e)
-   rows(w,n,14.1,18,3.085,1.22,1.95)
-   for(let h of [35.71,38.73,55.84,67.18,70.51])course(w,h,.182)
+   rows(w,n,14.1,18,3.085,1.22,1.95,0,true)
+   for(let h of [35.71,38.73,54.21,66.55,70.51])course(w,h,.182)
   }
+  // R21 and R22 rise to different service roof heights on D08. Keep
+  // the seven-bay shaft below, with smaller inferred vents above it.
+  const lower=rings.R21,upper=rings.R22
+  for(const [ring,first,last,bays] of [
+   [upper,5,0,2],[upper,0,3,3],[lower,1,3,4],[lower,3,4,2]
+  ]){
+   const w=wall(ring.p[first],ring.p[last]), h=ring.h
+   rows(w,bays,70.92,1,2.417,1.12,1.65,1)
+   course(w,73.56,.23,.31)
+   for(let i=0;i<bays;i++){
+    const x=w*(i+.5)/bays,y=h-1.78
+    rect(x,y,.083,.93,1.21,shade)
+    if(mid)for(let j=-3;j<=3;j++)rect(x,y+.14*j,.108,.87,.049,bronze)
+    trim(x,y-.66,.18,1.09,.115,.21,edge)
+    if(ring===upper)pane(x,y-3.06,.8,1.34,1)
+   }
+   course(w,h-.47,.19,.17,grape)
+   course(w,h-.109,.22,.29,stone)
+  }
+  // Continue the coping around the exposed step and southern edges.
+  for(const [r,i,j] of [[upper,3,4],[upper,4,5],[lower,4,0]])
+   course(wall(r.p[i],r.p[j]),r.h-.109,.22,.29,stone)
   yield
   mark('1926 · Main Street arcade')
   for(let id of ['P09','P10','P11'])shell(id,rings[id].h,stone)
