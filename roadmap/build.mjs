@@ -51,10 +51,17 @@ export function inventory(load=safePath){
  const snapshot={districts:JSON.parse(read('roadmap/districts.json')),extraSurfaces,blocks:blocks.length,shown:sum('shown'),eligible:sum('total')-sum('excluded'),
   held:sum('held'),excluded:sum('excluded'),streets:roads,physical,systems:[...transport(read),...systems],
   references:JSON.parse(read('roadmap/sources.json'))}
- const basemapImages=JSON.parse(read('roadmap/vicinity.json'))
- const digests=["ea08b03239cd188c4f7d5cdfebb3b994aafcf88724083c50557c5219654dfb10", "595c8ff112528dfcdbef70d1e200f2bf30ef367cdf3e4b82777cce87c67fe5e6"]
- if(basemapImages.length!==2||!digests.every((d,i)=>createHash('sha256').update(Buffer.from(basemapImages[i],'base64')).digest('hex')===d))
-  throw Error('Unexpected D300 reference images')
+ // The root file remains playable offline. Carry the overview, native
+ // Downtown tile and sheet 8 with it. Fetch other tiles only when visible.
+ const tiles=JSON.parse(read('roadmap/vicinity.json')),basemapImages={}
+ const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
+ if(digest(JSON.stringify(tiles))!=='9bcd7be57f417a2270a6943cccd0c898e96e86ca4402a12bb8dac9047e9b7a1b')
+  throw Error('Unexpected D300/D301 tile inventory')
+ for(const [id,sha] of tiles){
+  const bytes=load('roadmap/tiles/'+id+'.webp')
+  if(digest(bytes)!==sha)throw Error('Incorrect census tile '+id)
+  if(id.startsWith('8-')||id==='city'||id==='1-4-4')basemapImages[id]=bytes.toString('base64')
+ }
  const hash=createHash('sha256')
  for(const name of ['survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','basemap.js','build.mjs'])read('roadmap/'+name)
  for(const k of [...inputs.keys()].sort())hash.update(k+'\0').update(k.endsWith('.glb')?inputs.get(k):read(k)).update('\0')
@@ -88,7 +95,7 @@ function checkGeography({atlas,snapshot}){
     !d.sources.every(url=>/^https?:\/\//.test(url)&&!new URL(url).username))throw Error('Invalid district or unsupported boundary '+d.id)
   ids.add(d.id)
  }
- if(!snapshot.references.D300||!snapshot.references.D290||!snapshot.references.D08||!snapshot.references.D09)throw Error('Missing map citations')
+ if(!snapshot.references.D301||!snapshot.references.D300||!snapshot.references.D290||!snapshot.references.D08||!snapshot.references.D09)throw Error('Missing map citations')
  const seen=new Set()
  for(const layer of ['downtown','regional','water']){
   if(!atlas[layer].length)throw Error('Missing layer '+layer)

@@ -2,7 +2,8 @@
 function makeAtlas(){
  const canvas=$('#basemap'),ctx=canvas.getContext('2d'),plate=$('.plate'),tip=$('#mapTip')
  const reference=makeBasemap()
- let failed=false
+ const opacity=$('#opacity'),printMode=$('#printMode')
+ opacity.oninput=printMode.onchange=()=>schedule()
  const hasProgress=()=>layers.research||layers.build
  const project=([lng,lat])=>[(lng+96.7998)*93684,(32.7776-lat)*110906]
  const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -261,8 +262,10 @@ function makeAtlas(){
   const census=snapshot.references.D290[2]+'dallas-texas-census-enumeration_districts-1940-'
   const link=(href,name)=>'<a rel="noreferrer" target="_blank" href="'+escape(href)+'">'+name+'</a>'
   display('<div class="caps">Map notes · March 2, 1947</div><h2 id="modalTitle">Reading the map</h2>'+
-   '<h3>Dallas Vicinity · 1950 census</h3><p>'+link(snapshot.references.D300[2],'D300 · National Archives 44271263')+' pairs page 2 (north) with page 1 (south). The two reduced scans share a geographic frame. The join and positions are approximate. The reduced previews cover about 171 ft per pixel. Locations can differ by hundreds of feet. Use survey outlines for individual buildings. Folds, annotations and missing detail remain. The date of the underlying map is unresolved.</p>'+
-   '<p>Use the 1950 basemap alone to inspect what the sheets show. Its ink, including enumeration lines, adds no March 1947 evidence or build credit. The overlays use separately recorded locations. At block scale the reference fades behind them.</p>'+
+   '<h3>Dallas Vicinity · 1950 census</h3><p>'+link(snapshot.references.D300[2],'D300 · National Archives 44271263')+' pairs page 2 (north) with page 1 (south). The stitched map uses both full scans at about 8 ft per pixel. Positions across Dallas can differ by hundreds of feet. Folds, marks and missing ink remain, and the underlying map date is unresolved.</p>'+
+   '<h3>Downtown · September 28, 1949</h3><p>Auto detail brings in '+link(snapshot.references.D301[2],'D301 · sheet 8')+' between Houston and Harwood at about 2.2 ft per pixel. Choose Vicinity only to compare the two maps. Adjust opacity to read the survey over the print.</p>'+
+   '<p>At Downtown crossings left out of the alignment, the typical offset (root mean square) was 21 ft on the vicinity sheet and 19 ft on sheet 8. The measurements compare printed streets to our survey corridors. Individual corners can differ more.</p>'+
+   '<p>Neither map establishes conditions on March 2, 1947. Printed boundaries, tracks and streets add no progress credit. Survey outlines and street labels stay sharp when the printed map reaches its limit.</p>'+
    '<h3>Research and build</h3><p>Green marks show the surveyed evidence. Copper outlines show sections present in the game and street corridors with implemented surfaces. A built shape can still need verification. An outline locates a survey section, without certifying the modeled edges or widths.</p>'+
    '<p>Sixteen numbered locators identify project districts. Their percentages cover tracked work. The Downtown survey contains '+sites.length+' visible sections. It omits '+snapshot.held+' held and '+snapshot.excluded+' excluded sections.</p>'+
    '<h3>Building outlines</h3><div class="swatches">'+legend()+'</div>'+
@@ -352,13 +355,12 @@ function makeAtlas(){
   ctx.fillStyle='#eee8d5';ctx.fillRect(0,0,w,h)
   ctx.lineJoin='round';ctx.lineCap='butt'
   ctx.save();ctx.translate(w/2-s*cx,h/2-s*cy);ctx.scale(s,s)
-  let painted=false
-  if(layers.history){
-   ctx.save()
-   ctx.globalAlpha=hasProgress()?(s>.15 ? .16 : s>.05 ? .42 : .78):1
-   painted=reference.paint(ctx)
-   ctx.restore()
-  }
+  opacity.disabled=printMode.disabled=!layers.history
+  const amount=Number(opacity.value)
+  $('#opacityValue').textContent=amount+'%'
+  opacity.setAttribute('aria-valuetext',amount+'%')
+  const notice=!layers.history?'':amount===0?'1950 basemap · Opacity set to 0%.':
+   reference.paint(ctx,{cx,cy,w,h,s,k,opacity:amount/100,auto:printMode.value==='auto'})
   function stroke(p,color,width,dash=[]){
    ctx.strokeStyle=color;ctx.lineWidth=width/s;ctx.setLineDash(dash.map(v=>v/s));ctx.stroke(p);ctx.setLineDash([])
   }
@@ -383,7 +385,7 @@ function makeAtlas(){
   for(const b of visible){
    const [body,border]=palette[b.confidence]
    if(layers.research){
-    if(body)fill(b.shape,body)
+    if(body)fill(b.shape,layers.history&&amount&&study?body+'59':body)
     stroke(b.shape,border,study?clamp(s*.6,.8,1.55):.52,b.confidence==='unresolved'?[3,2]:[])
    }
    if(layers.build){
@@ -468,8 +470,6 @@ function makeAtlas(){
   $('#scale').textContent=feet>=5280?feet/5280+' mi':feet===2640?'½ mi':feet===1320?'¼ mi':feet.toLocaleString('en-US')+' ft'
   $('#scale').style.width=feet*.3048*s+'px'
   $('#emptyMap').hidden=layers.history||hasProgress()
-  const notice=!layers.history?'':failed?'1950 sheets unavailable. Survey layers still work.':!painted?'Loading both 1950 sheets…':
-   '1950 Dallas Vicinity · Approximate join. '+(s>.09?'Beyond scan detail at this scale.':'Positions can differ by hundreds of feet. Reference only.')
   const hidden=selected&&!onMap(selected)||study&&!hasProgress()
   const status=hidden?'Selection hidden. Enable research to see it.':whole&&!layers.history?'Enable the 1950 basemap to see the sheets.':''
   const message=[notice,status].filter(Boolean).join(' ')
@@ -562,7 +562,7 @@ function makeAtlas(){
   else return
   e.preventDefault()
  })
- reference.ready(ok=>{failed=!ok;schedule()})
+ reference.ready(schedule)
  new ResizeObserver(schedule).observe(canvas)
  return {block,sheets,layersChanged,findRoad,selectRoad,roadFocus,street:()=>selected,gaps,render,reset,zoom,focus,detail,step,explore,find,sources,isStudy:()=>study}
 }

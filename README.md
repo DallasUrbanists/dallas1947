@@ -4,7 +4,7 @@ An interactive historical reconstruction of downtown Dallas in 1947, produced by
 
 Play at [Dallas1947.com](https://dallas1947.com/). This repository contains the browser game and the source files required to rebuild the standalone static page. Research notes, archival comparison images, raw source scans, private validation artifacts, and internal source archives are maintained separately.
 
-## Reconstructing Dallas · Roadmap 08
+## Reconstructing Dallas · Roadmap 09
 
 Run `node build.mjs` to generate the standalone game and `roadmap/index.html` together. The roadmap also opens directly from the title screen, with R during play, or by loading `index.html#roadmap`. Escape closes a detail panel first, then returns to the game. Both documents work offline. Run `node roadmap/build.mjs` for a quick roadmap-only preview while editing. Rebuild both documents before committing.
 
@@ -16,7 +16,11 @@ Use **Find a district, neighborhood or block** from the district map, Progress o
 
 ### Map layers
 
-- **1950 basemap** pairs [D300, National Archives 44271263](https://catalog.archives.gov/id/44271263) page 2 (north) with page 1 (south). `roadmap/vicinity.json` contains only the reduced reference images. `roadmap/basemap.js` aligns their overlapping print, allowing for folds. **View both sheets** fits the joint extent. Turn off Research and Build to see the map alone. The join matches 17 points within a preview pixel. Absolute positions can differ by hundreds of feet. Each pixel covers about 171 ft. The underlying map date remains open.
+- **1950 basemap** pairs [D300, National Archives 44271263](https://catalog.archives.gov/id/44271263) page 2 (north) with page 1 (south). The original scans measure 20,203 × 10,769 and 20,231 × 11,185 pixels. A shared cut through their overlapping print uses 79 image matches. At folds, damaged or missing ink can still interrupt the join. The world frame is approximate, with a local correction at Downtown tapering into the regional registration. Offsets elsewhere may be hundreds of feet.
+- **Auto detail** blends in a cropped [D301 sheet 8](https://catalog.archives.gov/id/44271246) dated September 28, 1949 near the checked Houston–Harwood corridor. Select **Vicinity only** to compare. The opacity slider applies only to the paper. Street labels and survey outlines use the existing vector records. The print adds no 1947 evidence or progress.
+- Twelve Downtown crossings withheld from the D300 local fit had a root mean square offset of 21 ft against the survey corridors. Fourteen checks on D301 gave 19 ft. These are local comparisons, not a claim about parcel accuracy or other districts. No other city inset is registered yet.
+- `roadmap/vicinity.json` pins SHA-256 hashes for 138 derived WebP tiles and one inset. The atlas origin is 32.7776° N, 96.7998° W. The top left corner of the 20,480-pixel mosaic is 73,728 ft west and 77,600 ft north of it. Tile names encode reduction, column and row. Tiles span up to 2,048 pixels at 8, 16, 32 and 64 ft per pixel. See D300 and D301 in the project research register for the original files and registration procedure. No source masters are distributed.
+- The standalone game and roadmap carry the city overview, the central tile and sheet 8. Keep `roadmap/tiles/` beside the game for on-demand detail everywhere. The build copies the same layout to `dist/`. With only the HTML, missing tiles fall back to the overview. The public game uses the same local assets as the separate roadmap page.
 - **Research progress** shows survey evidence, earlier observations and unresolved claims. **Build progress** outlines the surveyed sections present in the model and marks the mapped street sections with implemented surfaces. All eight layer combinations work independently, including at building scale. Printed lines on the scans stay separate from progress geometry and never provide automatic 1947 credit.
 - The desktop and narrow layout tests exercise all district selections, aliases, blocks, layer states and street lookup. The model regression compares 5,593 retained keys and scores against 07. Six zero-credit Uptown planning rows were superseded by the expanded district inventory.
 

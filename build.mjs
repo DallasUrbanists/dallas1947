@@ -24,6 +24,11 @@ const roadmapHTML=buildRoadmap()
 const roadmapSource='const ROADMAP_PAGE='+JSON.stringify(roadmapHTML).replaceAll('<','\\u003c')+';\n'
 const html=read('src/frame.html').replace('/*GAME*/',()=>roadmapSource+source)
 fs.mkdirSync('dist',{recursive:true})
+fs.mkdirSync('dist/roadmap/tiles',{recursive:true})
+for(const [id] of JSON.parse(read('roadmap/vicinity.json'))){
+ const path='roadmap/tiles/'+id+'.webp'
+ fs.copyFileSync(path,'dist/'+path)
+}
 fs.writeFileSync('dist/index.html',html)
 fs.writeFileSync('index.html',html)
 console.log('Built',html.length,'characters,',model.length,'Blender primitives')

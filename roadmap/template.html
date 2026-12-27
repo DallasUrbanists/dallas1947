@@ -12,7 +12,7 @@
   <div class="wordmark"><svg width="37" height="37" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
    <path d="M7 8Q21 3 35 8V28Q35 33 31 33H11Q7 33 7 28Z M7 20H35M7 10H35M16 10V20M26 10V20M14 33L8 40M28 33L34 40M10 37H32M16 6L13 2H29L26 6"/>
    <circle cx="21" cy="26.5" r="3.2"/><path d="M10 26H14M28 26H32"/></svg>Dallas <i>1947</i></div>
-  <span class="stamp">Development · 08</span>
+  <span class="stamp">Development · 09</span>
   <a class="return" id="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Back to game</a>
  </div>
 </header>
@@ -37,6 +37,15 @@
    <button data-layer="history" aria-pressed="true">1950 basemap</button>
    <button data-layer="research" aria-pressed="true">Research<span> progress</span></button>
    <button data-layer="build" aria-pressed="true">Build<span> progress</span></button>
+   <div class="printSettings">
+    <label for="opacity">Opacity</label>
+    <input id="opacity" type="range" min="0" max="100" step="5" value="85" aria-label="Historical basemap opacity">
+    <output id="opacityValue" for="opacity">85%</output>
+    <select id="printMode" aria-label="Historical map detail">
+     <option value="auto">Auto detail</option>
+     <option value="vicinity">Vicinity only</option>
+    </select>
+   </div>
    <button class="sheetLink" data-action="sheets">View both sheets</button>
   </div>
   <div class="spread">

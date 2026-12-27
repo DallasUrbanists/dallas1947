@@ -7,7 +7,11 @@ module.exports=async function checkMap(page){
  const viewport={width:850,height:510,top:0,left:0}
  let strokes=[],images=[],click
  class Image{
-  set src(value){assert(value.startsWith('data:image/jpeg;base64,/9j/'));this.onload()}
+  set src(value){
+   this.inline=value.startsWith('data:image/webp;base64,UklGR')
+   assert(this.inline||/^tiles\/[124]-\d-\d\.webp$/.test(value))
+   this.onload()
+  }
  }
  class Path2D {
   moveTo(){this.starts=(this.starts||0)+1}
@@ -35,11 +39,14 @@ module.exports=async function checkMap(page){
   while(queue.length)queue.shift()()
   return v
  }
+ select('#opacity').value='85'
+ select('#printMode').value='auto'
  step(page.split('<script>')[1].split('</script>')[0])
  await new Promise(resolve=>setImmediate(resolve))
  const activate=dataset=>click({target:{closest:()=>({dataset})},detail:1})
  step("paintMap()")
- assert.deepEqual(images.slice(-6),[512,531,531,531,531,531])
+ assert(images.length&&images.every(n=>n>0))
+ assert.equal(select('#opacityValue').textContent,'85%')
  assert.match(select('#scale').textContent,/ mi$/)
  assert(strokes.filter(p=>p.starts===1).length>=557+31)
  for(const width of [850,360]){
@@ -50,7 +57,8 @@ module.exports=async function checkMap(page){
     if(step('layers.'+layer)!==!!(mask&(1<<i)))activate({layer})
    }
    strokes=[];images=[];step('paintMap()')
-   assert.equal(images.length,mask&1?6:0)
+   assert.equal(!!images.length,!!(mask&1))
+   assert.equal(select('#opacity').disabled,!(mask&1))
    assert.equal(select('#emptyMap').hidden,!!mask)
    const paths=strokes.filter(p=>p.starts)
    if(!(mask&6))assert.equal(paths.length,0)
@@ -118,8 +126,46 @@ module.exports=async function checkMap(page){
   activate({layer:'research'});activate({layer:'build'})
   strokes=[];images=[];step('paintMap()')
   assert.equal(strokes.length,0)
-  assert.equal(images.length,6)
+  assert(images.includes(1360))
+  assert.match(select('#mapDate').textContent,/sheet 8/)
+  select('#printMode').value='vicinity'
+  images=[];select('#printMode').onchange();step('paintMap()')
+  assert(images.length&&!images.includes(1360))
+  select('#opacity').value='0'
+  images=[];select('#opacity').oninput();step('paintMap()')
+  assert.equal(images.length,0)
+  assert.equal(select('#opacityValue').textContent,'0%')
+  select('#opacity').value='85';select('#printMode').value='auto'
+  step('paintMap()')
   assert.match(select('#mapDate').textContent,/Selection hidden/)
   activate({layer:'research'});activate({layer:'build'})
  }
+ // Simulate asynchronous tile delivery and a missing optional file. The
+ // embedded game resolves relative to the parent, not the roadmap page.
+ const requests=[]
+ env.parent={}
+ env.Image=class {set src(url){requests.push([url,this])}}
+ const map=step('makeBasemap()')
+ const view={cx:0,cy:0,k:1,w:420,h:360,s:.02,opacity:1,auto:true}
+ images=[];map.paint(ctx,view)
+ assert.equal(requests.length,1)
+ assert(requests[0][0].startsWith('data:image/webp;'))
+ requests.shift()[1].onload()
+ assert.match(map.paint(ctx,view),/Dallas Vicinity/)
+ assert.equal(requests.length,0)
+ view.s=.08
+ assert.match(map.paint(ctx,view),/Loading detail/)
+ assert.deepEqual(requests.map(r=>r[0]),['roadmap/tiles/4-0-1.webp','roadmap/tiles/4-1-1.webp'])
+ requests.shift()[1].onerror()
+ requests.shift()[1].onload()
+ images=[]
+ assert.match(map.paint(ctx,view),/Some detail unavailable/)
+ assert.equal(images.length,2)
+ assert.equal(requests.length,0)
+ view.s=1
+ map.paint(ctx,view)
+ assert.equal(requests.length,2)
+ assert(requests.every(([url])=>url.startsWith('data:image/webp;')))
+ for(const [,img] of requests)img.onload()
+ assert.match(map.paint(ctx,view),/sheet 8/)
 }
