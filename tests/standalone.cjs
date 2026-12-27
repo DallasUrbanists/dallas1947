@@ -7,18 +7,21 @@ const handlers={},docs={},noop=()=>{}
 const register=(obj,k,v)=>(obj[k]??=[]).push(v)
 const listeners=new Proxy({},{get:(obj,k)=>e=>handlers[k]?.forEach(f=>f(e))})
 let frame,calls=0,live=0,peak=0,released=0,uploads=0,bytes=0,peakBytes=0,bound
-const buffers=new Map()
+const buffers=new Map(),arrays=new WeakMap()
+let position,atOrigin=false,submitted=null
 let revealUniform=0,revealDraws=0,opaqueDraws=0,shaderSources=[]
 const gl=new Proxy({
  createBuffer(){const b={};buffers.set(b,0);live++;peak=Math.max(peak,live);return b},
  bindBuffer(_,b){bound=b},
- bufferData(_,data){assert(buffers.has(bound));bytes+=data.byteLength;buffers.set(bound,data.byteLength);uploads++;peakBytes=Math.max(peakBytes,bytes)},
+ getAttribLocation:(_,name)=>name,
+ vertexAttribPointer(name){if(name==='position')position=arrays.get(bound)},
+ bufferData(_,data){arrays.set(bound,data);assert(buffers.has(bound));bytes+=data.byteLength;buffers.set(bound,data.byteLength);uploads++;peakBytes=Math.max(peakBytes,bytes)},
  deleteBuffer(b){assert(buffers.has(b));live--;bytes-=buffers.get(b);buffers.delete(b);released++},
  getShaderParameter:()=>true,getProgramParameter:()=>true,
  getUniformLocation:(_,name)=>name,
  shaderSource:(_,source)=>shaderSources.push(source),
- uniform4fv:(u,v)=>{assert(v.length===4&&v.every(Number.isFinite));if(u==='reveal')revealUniform=v[3]},
- drawArrays:(mode,start,n)=>{assert(n>0);calls++;if(revealUniform)revealDraws++;else opaqueDraws++}
+ uniform4fv:(u,v)=>{assert(v.length===4&&v.every(Number.isFinite));if(u==='reveal')revealUniform=v[3];if(u==='place')atOrigin=v.every(x=>!x)},
+ drawArrays:(mode,start,n)=>{assert(n>0);if(submitted&&atOrigin&&!revealUniform)submitted.push(position);calls++;if(revealUniform)revealDraws++;else opaqueDraws++}
 },{get:(obj,p)=>p in obj?obj[p]:noop})
 const el=()=>({style:{},setAttribute(k,v){this[k]=v},append:child=>{ids[child.id]=child},focus:noop,getContext:s=>s==='2d'?{fillRect:noop,fillText:noop}:gl})
 const ids=Object.fromEntries([...html.matchAll(/ id="(.*?)"/g)].map(r=>[r[1],el()]))
@@ -265,12 +268,109 @@ run('player=realCorner.p;resetCameraRig()')
 checkThird('Surveyed corner','street')
 assert(run('boomFraction')>.9)
 assert.equal(run('cameraSettings.distance'),3.5)
-run("shopStart();player.z=10.69;handleStore(storeAction());resetCameraRig()")
+// Test the AVATAR sightline against opaque fixed triangles actually submitted
+// by the standalone renderer. Ray and vertices are in projected metres.
+function checkSightline(label){
+ submitted=[]
+ const [x,y,z,ax,ay,az]=run(`(()=>{
+  const c=camera(),e=projectedCamera(c,train),a=cameraAvatar
+  draw(sec,c,train,travelers,traffic)
+  return [e.x,c.y,e.z,a.x,a.y+torsoHeight,a.z]
+ })()`)
+ assert(submitted.length>5)
+ const dx=ax-x,dy=ay-y,dz=az-z
+ for(const p of submitted)for(let i=0;i<p.length;i+=9){
+  const a=p[i],b=p[i+1],c=p[i+2]
+  if(Math.min(a,p[i+3],p[i+6])>Math.max(x,ax)||Math.max(a,p[i+3],p[i+6])<Math.min(x,ax)||
+     Math.min(c,p[i+5],p[i+8])>Math.max(z,az)||Math.max(c,p[i+5],p[i+8])<Math.min(z,az))continue
+  // Möller–Trumbore intersection, limited to the eye-to-torso segment.
+  const u=p[i+3]-a,v=p[i+4]-b,w=p[i+5]-c,l=p[i+6]-a,m=p[i+7]-b,n=p[i+8]-c
+  const h=dy*n-dz*m,j=dz*l-dx*n,k=dx*m-dy*l,det=u*h+v*j+w*k
+  if(Math.abs(det)<1e-8)continue
+  const s=x-a,t=y-b,r=z-c,alpha=(s*h+t*j+r*k)/det
+  if(alpha<0||alpha>1)continue
+  const q=t*w-r*v,o=r*u-s*w,f=s*v-t*u,beta=(dx*q+dy*o+dz*f)/det
+  if(beta<0||alpha+beta>1)continue
+  const hit=(l*q+m*o+n*f)/det
+  assert(hit<=.001||hit>=.999,label+' obstructed at '+[x+hit*dx,y+hit*dy,z+hit*dz])
+ }
+ submitted=null
+}
+// Cross the actual threshold, with a nonzero shoulder correction and pointer lock.
+ids.view.requestPointerLock=()=>changeLock(ids.view)
+run("releaseLook();shopStart();player.z=11.99;player.pitch=-.33;resetCameraRig()")
+press('l');assert.equal(document.pointerLockElement,ids.view)
+advance()
+const pose=()=>run(`(()=>{
+ const cam=camera(.12),eye=projectedCamera(cam,train),a=cameraAvatar
+ const dx=a.x-eye.x,dz=a.z-eye.z,dy=a.y+torsoHeight-cam.y
+ return {yaw:cam.yaw,pitch:cam.pitch,radius:Math.hypot(dx,dz,dy),zoom:cam.zoom,
+  lateral:dx*cos(cam.yaw)-dz*sin(cam.yaw),vertical:dy*cos(cam.pitch)-Math.hypot(dx,dz)*sin(cam.pitch)}
+})()`)
+const sameView=(a,b)=>{
+ for(const k of ['yaw','pitch','radius','zoom'])assert(Math.abs(a[k]-b[k])<.00005,k+': '+a[k]+' vs '+b[k])
+ assert(Math.abs(b.lateral)+Math.abs(b.vertical)<.00001,'avatar centred')
+}
+const entry=pose()
+run('keys.add("w");move(.025);keys.clear()')
+assert(run('inStore(player)'))
+sameView(entry,pose())
+assert(run('storeCutaway(camera()).front && storeCutaway(camera()).upper'))
+assert.equal(document.pointerLockElement,null)
+assert.equal(ids.lookBtn.disabled,true)
+press('l');ids.lookBtn.onclick();press('escape')
+changeLock(ids.view);docs.pointerlockerror.forEach(f=>f())
+assert.equal(document.pointerLockElement,null)
+assert(!run('fallbackLook||capturing'))
 checkThird('Skillern doorway','building interior')
-run('player={x:18.4,z:16.8,yaw:0,pitch:0}')
+checkSightline('entrance')
+run('player.x=18.4;player.z=16.8')
 checkThird('Skillern counter','building interior')
+sameView(entry,pose())
+ids.view.onpointerdown({pointerType:'mouse',pointerId:8,clientX:500,clientY:300})
+ids.view.onpointermove({pointerType:'mouse',pointerId:8,clientX:130,clientY:390})
+ids.view.onpointerup({pointerType:'mouse',pointerId:8})
+const rotated=pose()
+assert(Math.abs(rotated.yaw-entry.yaw)>1.4 && rotated.pitch<entry.pitch)
+ids.view.onwheel({deltaY:130,preventDefault:noop})
+const adjusted=pose()
+assert(adjusted.radius>rotated.radius)
+run('player.z=18.4;handleStore("Talk to Ruth");resume();player.z=16.8')
+assert.equal(document.pointerLockElement,null)
+for(const [key,right,forward] of [['w',0,1],['s',0,-1],['d',1,0],['a',-1,0]]){
+ const d=run(`(()=>{
+  const before={...metres(player),yaw:camera().yaw}
+  keys.add("${key}");move(.1);keys.clear()
+  return local(before,metres(player))
+ })()`)
+ assert(Math.abs(d.x-right*.188)+Math.abs(d.z-forward*.188)<.00001,key+' follows screen axes')
+ sameView(adjusted,pose())
+}
+assert(run('storeCutaway({x:11,z:11}).front&&storeCutaway({x:11,z:11}).west'))
+assert(run('storeCutaway({x:26,z:26}).east&&storeCutaway({x:26,z:26}).back&&storeCutaway({x:26,z:26}).adjoining'))
+assert(run('Object.values(storeCutaway({x:18,z:16,y:2})).every(v=>!v)'))
+run('Object.assign(player,{x:13.4,z:13.4});Object.assign(indoorRig,{yaw:PI/4,pitch:-.65,radius:7})')
+checkSightline('front and west')
+run('Object.assign(player,{x:23,z:18});Object.assign(indoorRig,{yaw:-PI*.75,pitch:-.45,radius:8})')
+checkSightline('adjoining building')
+run('Object.assign(player,{x:18.4,z:18});Object.assign(indoorRig,{yaw:PI,pitch:-.55,radius:8})')
+checkSightline('prescription wall')
 run('handleStore("Step outside")')
-checkThird('Skillern exit','building interior')
+assert.equal(document.pointerLockElement,ids.view)
+assert.equal(ids.lookBtn.disabled,false)
+assert.equal(run('storeCutaway(camera())'),null)
+checkThird('Skillern exit','street')
+press('l')
+run("shopStart();player.z=10.69;player.yaw=.36;camera(.2)")
+const actionEntry=pose()
+run('handleStore(storeAction())')
+sameView(actionEntry,pose())
+press('q');assert.equal(ids.lookBtn.disabled,false)
+press('q');assert.equal(ids.lookBtn.disabled,true)
+run('player.z=12.01;keys.add("s");move(.025);keys.clear()')
+assert(!run('indoorRig||inStore(player)||wantsLook||capturing||fallbackLook'))
+assert.equal(document.pointerLockElement,null)
+console.log('Skillern walk and action entry, centred view, drag, zoom, WASD, wall cutaways, dialogue, toggles and mouse restore passed.')
 run('atTerminal();resetCameraRig()')
 checkThird('Union Terminal platform','terminal')
 run('rideTrain()')

@@ -253,6 +253,17 @@ function babylon(B){
 // Keep rough silhouettes in the district. Swap in full façades on approach.
 // Hysteresis avoids reloading a mesh on each frame at the threshold.
 let detailedCount=0
+function createBlock(r,batch){
+ const draw=r.create(projectBatch(batch))
+ if(!batch.cutaways)return draw
+ const extra=Object.entries(batch.cutaways).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
+ const submit=(pos,hidden)=>{
+  draw(pos)
+  for(const part of extra)if(!hidden?.[part.name])part.submit(pos)
+ }
+ submit.dispose=()=>{draw.dispose();for(const part of extra)part.submit.dispose()}
+ return submit
+}
 function makeBlockCache(r,coarse){
  const full=new Map()
  const pos=[0,0,0,0]
@@ -261,7 +272,7 @@ function makeBlockCache(r,coarse){
  const base=new Map()
  for(const b of coarse)for(const key of ['p','c','uv'])b[key]=Float32Array.from(b[key])
  const queue=new Map()
- const update=cam=>{
+ const update=(cam,hidden)=>{
   const want=[]
   for(let j=0;j<blocks.length;j++){
     let b=blocks[j],d=blockDistance(b,cam)
@@ -280,7 +291,7 @@ function makeBlockCache(r,coarse){
     while(d<=16||budget>0){
       let part=queue.get(j).next();budget--
       if(part.done){
-        full.set(j,r.create(projectBatch(part.value)));queue.delete(j);break
+        full.set(j,createBlock(r,part.value));queue.delete(j);break
       }
     }
   }
@@ -290,7 +301,7 @@ function makeBlockCache(r,coarse){
     if(d>206&&!(block.b===0&&(block.a===8||block.a===10)&&d<364))continue
     if(!full.has(j)&&!base.has(j))base.set(j,r.create(projectBatch(coarse[j])))
     const submit=full.get(j)||base.get(j)
-    submit(pos)
+    submit(pos,hidden)
   }
   detailedCount=full.size
  }
@@ -304,8 +315,9 @@ function graphics(useBabylon){
  sky.c.fill(4)
  const hands=[clockHand(true),clockHand(false)]
  setHands(hands,0)
+ const storeWalls={front:new Batch(),west:new Batch(),back:new Batch(),east:new Batch(),upper:new Batch()}
  const furniture=new Batch()
- const models=[sky,town(furniture),buildTram(),doorPanel(),...[0,1,2,3,4].map(sedan),sodaGlass(),akard(),pegasus(),terminal(),railcar(true),railcar(false),coachDoor(),eastEnd(),...hands]
+ const models=[sky,town(furniture,storeWalls),buildTram(),doorPanel(),...[0,1,2,3,4].map(sedan),sodaGlass(),akard(),pegasus(),terminal(),railcar(true),railcar(false),coachDoor(),eastEnd(),...hands]
  for(let k of [1,10,12,16])projectBatch(models[k])
  projectBatch(furniture)
  const body=new Map()
@@ -335,6 +347,7 @@ function graphics(useBabylon){
  const r=useBabylon?babylon((window as any).BABYLON):direct()
  const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
  const drawFurniture=r.create(furniture,true)
+ const storeDraws=Object.entries(storeWalls).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
  const vehicles=new Map()
  function moving(k,v){
    const q=poseM(v)
@@ -352,7 +365,10 @@ function graphics(useBabylon){
    let bright=phase(t),warm=1-clamp(1.25-Math.abs(12-t/3600)*.206,0,1)
    let eye=projectedCamera(cam,train),tr=poseM(train)
    r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,0],[bright,warm,0,0],cameraReveal())
-   draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0]);drawFurniture([0,0,0,0]);neighborhoods(cam);draws[2]([tr.x,0,tr.z,tr.yaw])
+   draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0]);drawFurniture([0,0,0,0])
+   const hidden=storeCutaway(cam)
+   for(const wall of storeDraws)if(!hidden?.[wall.name])wall.submit([0,0,0,0])
+   neighborhoods(cam,hidden);draws[2]([tr.x,0,tr.z,tr.yaw])
    for(let s of [-1,1])for(let e of [-1,1])for(let j of [-1,1]){
      let p=world(tr,s*1.204,5.697*e+j*(.286+(s===1?train.door:0)*.538))
      draws[3]([p.x,0,p.z,tr.yaw])

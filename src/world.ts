@@ -178,9 +178,9 @@ function shop(g:Batch,x,w,h,k,detailed=true,custom=""){
  }
 }
 
-function town(furniture){
+function town(furniture,wallsBySide){
  let g=new Batch()
- buildStore(g)
+ buildStore(g,wallsBySide)
  g.set();localWires(g,furniture);g.set();if(MILESTONE>=4)regionalFixtures(g);g.set();curbFurniture(furniture)
  g.set()
  g.tile(490,-30,1980,1300,-.002,'7a7974')

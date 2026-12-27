@@ -30,6 +30,7 @@ kbd{display:inline-block;color:var(--paper);padding:4px 7px;border-radius:4px;ba
 #prompt kbd{color:var(--ink);background:var(--amber);font-size:15px;padding:5px 9px}
 #notify{position:absolute;top:20%;left:50%;transform:translateX(-50%);padding:9px 18px;text-align:center}
 .cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:100%;background:var(--paper);box-shadow:0 0 2px 1px #30271680}
+#lookBtn:disabled{opacity:.55;cursor:default}
 #tips{font-size:13px;display:flex;gap:9px;align-items:center;padding:7px 12px;background:#12201dc9;border-radius:3px}#tips kbd{padding:2px 5px}
 #compass{font:bold 13px Georgia;text-shadow:0 1px 4px black;letter-spacing:.16em;background:var(--panel);padding:8px 13px;border-radius:4px}
 #sheet{background:#0a161878;display:grid;place-items:center;backdrop-filter:blur(6px)}
@@ -183,7 +184,7 @@ button.chip:hover,button.picked{color:#fff1d5;background:#17433c;border-color:#1
 <p>Streetcars, trolley coaches &amp; buses</p>
 <div id="load">Preparing the street…</div>
 <div class="actions" id="actions" hidden><button class="primary" id="tour">Explore city lines →</button><button class="outline" id="dates">Choose day &amp; time</button><button class="outline" id="stpaul">Explore St. Paul</button><button class="outline" id="quick">Ride all 14 stops &nbsp; →</button><button class="outline" id="guide">Field guide</button><button class="outline" id="ervay">Explore Ervay</button><button class="outline" id="shopWindows">Neiman Marcus</button><button class="outline" id="akard">Explore Akard</button><button class="outline" id="enter">Commerce &amp; Record</button><button class="outline" id="visit">Visit Skillern’s</button></div>
-<footer><span class="micro">Building Sync 005 · Camera 03.1 &nbsp; / &nbsp; Private study</span><button class="micro under" id="about">About the reconstruction</button></footer>
+<footer><span class="micro">Building Sync 005 · Camera 04 &nbsp; / &nbsp; Private study</span><button class="micro under" id="about">About the reconstruction</button></footer>
 </section>
 <section id="hud" hidden>
  <div class="top"><div class="panel"><div class="badge" id="lineNo">16</div><div><b id="where"></b><small id="route"></small></div></div>
@@ -201,7 +202,7 @@ button.chip:hover,button.picked{color:#fff1d5;background:#17433c;border-color:#1
  <button id="storeGuide" hidden>Skillern’s • View map</button><div class="cross"></div><div id="notify" hidden></div>
  <div id="windowTour" hidden><button id="windowPrev" aria-label="Previous window" title="Previous window (left arrow)">←</button><div><div class="micro">Spring collection &nbsp;·&nbsp; 1947</div><b id="windowName"></b></div><button id="windowNext" aria-label="Next window" title="Next window (right arrow)">→</button></div>
  <button id="prompt"><kbd>E</kbd><span id="hint"></span></button>
- <div id="stats" hidden></div><div class="bottom"><div id="tips"><kbd>WASD</kbd> Walk <kbd>Shift</kbd> Run <kbd>L</kbd> Mouse look <kbd>Esc</kbd> Cursor <kbd>M</kbd> Map <kbd>T</kbd> Time <kbd>G</kbd> Pegasus <kbd>C</kbd> Clock</div><span id="compass"></span></div>
+ <div id="stats" hidden></div><div class="bottom"><div id="tips"><kbd>WASD</kbd> Walk <kbd>Shift</kbd> Run <span id="lookHint"><kbd>L</kbd> Mouse look &nbsp; <kbd>Esc</kbd> Cursor</span><span id="dragHint" hidden>Drag to turn · Scroll to zoom</span> <kbd>M</kbd> Map <kbd>T</kbd> Time <kbd>G</kbd> Pegasus <kbd>C</kbd> Clock</div><span id="compass"></span></div>
  <div class="mobile"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button><button data-key="shift">Run</button></div>
 </section>
 <section id="sheet" hidden><article role="dialog" aria-modal="true" aria-label="Visitor information"><button id="close" aria-label="Close">×</button><div id="contents"></div></article></section>

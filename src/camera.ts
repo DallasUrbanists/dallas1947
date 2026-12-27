@@ -1,4 +1,4 @@
-/** Player Camera 03.1. Perspective preference is independent of the active camera rig.
+/** Player Camera 04. Perspective preference is independent of the active camera rig.
  * All world or vehicle-local distances are measured in physical metres. */
 const CAMERA_KEY='dallas1947.playerCamera.v1'
 const CAMERA_DEFAULT={mode:'first',fov:64,distance:3.5,assist:'balanced',vehicle:'contextual'}
@@ -13,12 +13,21 @@ let cameraBlend=0,boomFraction=0,displayZoom=1.61,displayDistance=3.5,avatarYaw=
 let cameraContext='',lastAnchor=null,orbitAngle=0,orbitSide=1,orbitLift=0,orbitChoice=null
 let cameraAvatar=null,activeCameraRig='first',manualLookAt=-Infinity
 function storeCameraSettings(){try{localStorage.setItem(CAMERA_KEY,JSON.stringify(cameraSettings))}catch{}}
-function setCameraMode(mode){cameraSettings.mode=mode==='third'?'third':'first';if(mode==='third')crossing=null;storeCameraSettings();paintCameraPanel()}
-function changeCameraDistance(distance){cameraSettings.distance=clamp(distance,1.5,8);storeCameraSettings();paintCameraPanel()}
+function setCameraMode(mode){cameraSettings.mode=mode==='third'?'third':'first';if(mode==='third')crossing=null;syncIndoorCamera();storeCameraSettings();paintCameraPanel()}
+function changeCameraDistance(distance){
+ const next=clamp(distance,1.5,8)
+ if(indoorRig&&next!==cameraSettings.distance){
+  // Start manual zoom at the actual entry radius, even after an outdoor collision.
+  indoorRig.radius=clamp(indoorRig.radius+next-cameraSettings.distance,.85,8.5)
+  indoorRig.pitch=indoorPitch(indoorRig.pitch,indoorRig.radius)
+ }
+ cameraSettings.distance=next;storeCameraSettings();paintCameraPanel()
+}
 function lensForFov(fov){return 1/Math.tan(fov*PI/360)}
 function thirdAvailable(){return mode!=='intro'&&!viewing}
 function resetOrbit(){orbitAngle=0;orbitSide=1;orbitLift=0;orbitChoice=null;boomFraction=0}
 function resetCameraRig(){
+ entryView=null;syncIndoorCamera()
  cameraBlend=0;displayZoom=lensForFov(cameraSettings.fov);displayDistance=cameraSettings.distance
  avatarVisible=false;cameraAvatar=null;avatarYaw=player.yaw;cameraContext='';lastAnchor=null;activeCameraRig='first';resetOrbit()
 }
@@ -30,18 +39,6 @@ function cameraSolidPoint(p){
  if(p.x>=12&&p.x<=24.8&&p.z>=12&&p.z<=24.8)return false
  if(p.z>11.31&&p.z<12&&Math.abs(p.x-18.4)<1.8&&Math.abs(p.x-18.4)>.79)return false
  return curb(p)<=11.51||surveyWalk(p)
-}
-// Skillern's doorway is continuous with the pavement. Tall fixtures and the room envelope
-// remain solid; shelves/counter are avoided at walking height, but a high view can clear them.
-function shopCameraSafe(p,y){
- if(p.x>=12&&p.x<=24.8&&p.z>=12&&p.z<=24.8){
-  if(y>4.03||p.x<12.55||p.x>24.15||p.z>23.45)return false
-  if(p.z<12.60&&Math.abs(p.x-18.4)>.78)return false
-  if(p.z<13.27&&Math.abs(p.x-18.4)>1.09)return false
-  if(y<2.15&&!storeWalk(p))return false
-  return true
- }
- return cameraSolidPoint(p)
 }
 function sweepOrbit(anchor,offset,safe,radius=.18,project=fromMetres){
  const length=Math.hypot(offset.x,offset.y,offset.z)
@@ -128,13 +125,56 @@ function avatarFor(base,vehicle){
  const p=metres(base),ground=curb(base)<7.7?.013:.155
  return {...p,y:ground,yaw:mode==='bench'?bench.yaw:avatarYaw,clip:mode==='bench'?'sit':walking?'walk':'idle',reference:base}
 }
+// Freeze the rendered view, including any street corner correction. Keep the
+// follow target at a constant height so the walking cycle cannot move the lens.
+const torsoHeight=.96
+let entryView=null,indoorRig=null
+function indoorPitch(pitch,radius){
+ return clamp(pitch,-1.4,Math.asin(Math.min(.99,(torsoHeight-.10)/radius)))
+}
+function syncIndoorCamera(){
+ const inside=mode==='foot'&&cameraSettings.mode==='third'&&inStore(player)
+ if(inside===!!indoorRig)return
+ cameraContext='';resetOrbit()
+ if(inside){
+  const view=entryView||{yaw:player.yaw,pitch:player.pitch-.13,radius:cameraSettings.distance,zoom:lensForFov(64)}
+  indoorRig={...view,pitch:indoorPitch(view.pitch,view.radius),restore:wantsLook}
+  entryView=null
+  releaseLook(true)
+ }else{
+  wantsLook=indoorRig.restore
+  indoorRig=null
+  paintLook()
+  if(wantsLook&&window.matchMedia?.('(pointer:fine)').matches!==false)tryLook()
+ }
+}
+function turnPlayer(yawDelta,pitchDelta){
+ if(indoorRig){
+  indoorRig.yaw+=yawDelta
+  indoorRig.pitch=indoorPitch(indoorRig.pitch+pitchDelta,indoorRig.radius)
+  player.yaw=indoorRig.yaw;player.pitch=indoorRig.pitch
+ }else{
+  player.yaw+=yawDelta;player.pitch=clamp(player.pitch+pitchDelta,-1.32,1.3)
+ }
+}
+function indoorCamera(base){
+ const {yaw,pitch,radius,zoom}=indoorRig
+ cameraAvatar=avatarFor(base,null);avatarVisible=true;cameraBlend=1
+ activeCameraRig='building interior'
+ const back=radius*cos(pitch)
+ const eye={x:cameraAvatar.x-back*sin(yaw),z:cameraAvatar.z-back*cos(yaw),yaw}
+ return {...base,...fromMetres(eye),cameraMetric:eye,y:cameraAvatar.y+torsoHeight-radius*sin(pitch),yaw,pitch,zoom}
+}
 function playerCamera(base,dt=0){
+ syncIndoorCamera()
+ entryView=null
  avatarVisible=false;cameraAvatar=null
  // User-selected landmarks are authored exhibit views, not an automatic perspective change.
  if(mode==='intro'||viewing){cameraContext='';cameraBlend=0;activeCameraRig='exhibit';resetOrbit();return base}
+ if(indoorRig)return indoorCamera(base)
  const third=cameraSettings.mode==='third',v=vehicleCameraInfo(base)
  let preference=cameraSettings.vehicle,external=!!v&&(preference==='exterior'||preference==='cinematic')
- const space=v?(external?'exterior':'cabin'):inStore(player)||Math.abs(player.x-18.4)<2&&Math.abs(player.z-12)<2?'shop':player.x< -91?'terminal':mode==='bench'?'bench':'street'
+ const space=v?(external?'exterior':'cabin'):player.x< -91?'terminal':mode==='bench'?'bench':'street'
  const context=v?v.key+':'+space:space
  const anchorWorld=metres(base)
  const jumped=lastAnchor&&!v&&Math.hypot(anchorWorld.x-lastAnchor.x,anchorWorld.z-lastAnchor.z)>10
@@ -156,7 +196,7 @@ function playerCamera(base,dt=0){
  if(Math.abs(displayDistance-cameraSettings.distance)<.002)displayDistance=cameraSettings.distance
  const identity=p=>p
  let anchor={...anchorWorld,y:base.y},yaw=base.yaw,pitch=clamp(base.pitch-.13,-.68,.55)
- let safe=space==='shop'?shopCameraSafe:cameraSolidPoint,project=fromMetres
+ let safe=cameraSolidPoint,project=fromMetres
  let d=displayDistance*cameraBlend
  if(v){
   anchor={...local(v.car,base),y:base.y};yaw=base.yaw-v.car.yaw;project=identity
@@ -186,7 +226,7 @@ function playerCamera(base,dt=0){
   chosen=chase;anchor=centerAnchor;yaw=localYaw;pitch=-.30
   d=gap;safe=worldSafe;project=identity
  }
- activeCameraRig=external?(preference==='cinematic'?'cinematic':'vehicle exterior'):space==='cabin'?'vehicle interior':space==='shop'?'building interior':space==='terminal'?'terminal':space==='bench'?'seated':'street'
+ activeCameraRig=external?(preference==='cinematic'?'cinematic':'vehicle exterior'):space==='cabin'?'vehicle interior':space==='terminal'?'terminal':space==='bench'?'seated':'street'
  // Retract while crossing a hard obstruction during the swing; never interpolate
  // a camera through masonry. Length restores gradually after the obstacle clears.
  const instant=changed||!orbitChoice
@@ -215,6 +255,10 @@ function playerCamera(base,dt=0){
   const p=world(v.car,q.x,q.z),metric=vehiclePhysical(v,{...q,yaw:aimYaw})
   return {...base,...p,y:q.y,yaw:aimYaw+v.car.yaw,pitch:aimPitch,zoom:external?lensForFov(64):lensForFov(76),cameraMetric:metric}
  }
+ if(mode==='foot'){
+  const radius=Math.hypot(q.x-cameraAvatar.x,q.z-cameraAvatar.z,q.y-cameraAvatar.y-torsoHeight)
+  entryView={yaw:aimYaw,pitch:aimPitch,radius,zoom:displayZoom}
+ }
  return {...base,...fromMetres(q),y:q.y,yaw:aimYaw,pitch:aimPitch,zoom:displayZoom}
 }
 // Soft foreground geometry receives the existing screen-door reveal only between
@@ -232,7 +276,7 @@ function paintCameraPanel(){
  $('cameraFov').value=String(cameraSettings.fov);$('cameraDistance').value=String(cameraSettings.distance)
  $('cameraFovValue').textContent=Math.round(cameraSettings.fov)+'°';$('cameraDistanceValue').textContent=cameraSettings.distance.toFixed(1)+' m'
  $('cameraAssist').value=cameraSettings.assist;$('cameraVehicle').value=cameraSettings.vehicle
- $('cameraStatus').textContent=isThird?'Third person stays selected on foot, indoors and aboard.':'First person stays selected until you switch.'
+ $('cameraStatus').textContent=isThird?'Indoors, drag to turn and scroll or pinch to zoom. WASD follows the view. Mouse look pauses until you leave.':'First person stays selected until you switch.'
 }
 function cameraPage(){
  $('contents').innerHTML='<div class="micro">Dallas 1947 / Camera</div><h2>Player camera</h2><div class="cameraChoices" role="group" aria-label="Camera perspective"><button id="cameraFirst" aria-pressed="false">First person</button><button id="cameraThird" aria-pressed="false">Third person</button></div><div id="cameraFovRow" class="cameraSetting"><label for="cameraFov">Vertical field of view <output id="cameraFovValue"></output></label><input id="cameraFov" type="range" min="45" max="110" step="1"><div class="cameraEnds"><span>Narrow</span><span>Wide</span></div></div><div id="cameraDistanceRow" class="cameraSetting"><label for="cameraDistance">Camera distance <output id="cameraDistanceValue"></output></label><input id="cameraDistance" type="range" min="1.5" max="8" step=".1"><div class="cameraEnds"><span>Close</span><span>Far</span></div><label for="cameraAssist">Automatic camera assistance</label><select id="cameraAssist"><option value="minimal">Minimal</option><option value="balanced">Balanced</option><option value="cinematic">Cinematic</option></select><label for="cameraVehicle">Vehicle camera</label><select id="cameraVehicle"><option value="contextual">Context-sensitive</option><option value="interior">Prefer interior</option><option value="exterior">Exterior follow</option><option value="cinematic">Cinematic travel</option></select><p class="fine">Scroll or pinch to zoom. Camera clears corners before shortening; foreground props fade when they block you. J cycles vehicle views.</p></div><p id="cameraStatus" role="status" class="fine"></p><button id="cameraReset" class="under">Reset camera settings</button><button class="primary" id="cameraDone">Return to Dallas</button>'
@@ -241,7 +285,7 @@ function cameraPage(){
  $('cameraDistance').oninput=()=>changeCameraDistance(Number($('cameraDistance').value))
  $('cameraAssist').onchange=()=>{cameraSettings.assist=$('cameraAssist').value;storeCameraSettings();orbitChoice=null;paintCameraPanel()}
  $('cameraVehicle').onchange=()=>{cameraSettings.vehicle=$('cameraVehicle').value;storeCameraSettings();cameraContext='';paintCameraPanel()}
- $('cameraReset').onclick=()=>{cameraSettings={...CAMERA_DEFAULT};storeCameraSettings();paintCameraPanel()}
+ $('cameraReset').onclick=()=>{cameraSettings={...CAMERA_DEFAULT};syncIndoorCamera();storeCameraSettings();paintCameraPanel()}
  $('cameraDone').onclick=resume;paintCameraPanel()
 }
 function toggleCamera(){setCameraMode(cameraSettings.mode==='first'?'third':'first');notify(cameraSettings.mode==='third'?'Third person':'First person')}

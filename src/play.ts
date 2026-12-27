@@ -180,8 +180,8 @@ function move(dt){
  if(viewing)return
  const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b))
  if(axis('arrowright','arrowleft')||axis('arrowup','arrowdown'))manualLookAt=performance.now()
- player.yaw+=axis('arrowright','arrowleft')*dt*1.87
- player.pitch=clamp(player.pitch+axis('arrowup','arrowdown')*dt*1.1,-1.32,1.3)
+ syncIndoorCamera()
+ if(axis('arrowright','arrowleft')||axis('arrowup','arrowdown'))turnPlayer(axis('arrowright','arrowleft')*dt*1.87,axis('arrowup','arrowdown')*dt*1.1)
  let f=axis('w','s'),s=axis('d','a'),speed=keys.has('shift')?4.9:1.88
  walking=false
  if(mode==='local'){
@@ -193,7 +193,8 @@ function move(dt){
  }else if(mode==='foot'){
    let interior=inStore(player),old=metres(player)
    let v=speed*dt/Math.max(1,Math.hypot(s,f))
-   let pos=fromMetres(world({...metres(player),yaw:player.yaw},s*v,f*v))
+   const heading=indoorRig?.yaw??player.yaw
+   let pos=fromMetres(world({...old,yaw:heading},s*v,f*v))
    if(openPoint({x:pos.x,z:player.z}))player.x=pos.x
    if(openPoint({x:player.x,z:pos.z}))player.z=pos.z
    if(!openPoint(player)){
@@ -206,10 +207,10 @@ function move(dt){
     }
     if(!openPoint(player))leave(nearest(player))
    }
-   if(inStore(player)!==interior)chime()
+   if(inStore(player)!==interior){syncIndoorCamera();chime()}
    walking=!!(f||s)
    if(thirdAvailable()){const actual=metres(player);walking=walking&&Math.hypot(actual.x-old.x,actual.z-old.z)>.0001
-    if(walking)avatarYaw=angleToward(avatarYaw,player.yaw+Math.atan2(s,f),1-Math.exp(-dt*14))
+    if(walking)avatarYaw=angleToward(avatarYaw,heading+Math.atan2(s,f),1-Math.exp(-dt*14))
    }
    if(walking)walkCycle+=dt*speed*4.5
    if((player.x>=-91||player.x< -147)&&Math.min(player.x-extent.west,extent.east-player.x,player.z-extent.south,extent.north-player.z)<.35&&walking&&performance.now()>noticeEnd)notify('Edge of the district  ·  M opens the map')
@@ -289,7 +290,7 @@ function updateHud(cam){
 function resume(){
  panel='';$('sheet').hidden=true;keys.clear();last=performance.now()
  if(mode!=='intro')cvs.focus()
- soundAndLookOnClose()
+ syncIndoorCamera();soundAndLookOnClose()
 }
 function jump(t,i=-1){
  if(mode==='local')stepDown()
@@ -337,7 +338,7 @@ function show(which){
  }else if(which==='map'){
   routeMap(i)
  }else if(which==='help'){
-  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Lines and connections','N'],['Walk / run','W A S D / Shift'],['Building field guide','B'],['Look around','Drag or arrow keys'],['Mouse look / release','L / Esc'],['Camera settings / switch view','K / Q'],['Vehicle camera','J'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Mouse look starts on desktop. Press L to toggle. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. Look toward a window and press E for a seat. Press E when the doors open at another stop to get off. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
+  out.innerHTML=kicker+'<h2>Explore Dallas</h2>'+[['Lines and connections','N'],['Walk / run','W A S D / Shift'],['Building field guide','B'],['Look around','Drag or arrow keys'],['Mouse look / release','L / Esc'],['Camera settings / switch view','K / Q'],['Vehicle camera','J'],['Pegasus / Mercantile clock','G / C'],['Change window display','← / →'],['Toggle sound','V'],['Frame statistics','P'],['Talk, board, sit, stand or exit','E'],['Leave at an open door','X'],['Map / time / help','M / T / H']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Mouse look starts on desktop. Press L to toggle. In third person indoors, mouse look pauses. Drag to turn the camera, scroll to zoom and use WASD relative to the view. On foot, press G to see Pegasus. Press G again to return. Set the time to 7 PM to see the neon. Press C for the Mercantile clock. Return with E. On Main, walk up to the Neiman-Marcus displays and press E to browse. Use the map for the landmarks, Skillern’s and Union Terminal.</p><p>Board beside a stop or an open door. Walk the aisle with W and S. Look toward a window and press E for a seat. Press E when the doors open at another stop to get off. Stay aboard for the return. On the map, pick a numbered stop and choose a direction to board there.</p><p>Walk west from Record at Young to Union Terminal. Find the train on the first platform or use the map to meet it. Press E to board, sit in motion, or step off on return.</p><button id="info" class="under">Reconstruction notes</button><button class="primary" id="home">Back to title</button>'
   $('info').onclick=()=>show('about')
   $('home').onclick=()=>{viewing=false;mode='intro';sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false}
  }else{
@@ -373,7 +374,7 @@ $('sheet').onclick=e=>{if(e.target===$('sheet'))resume()}
 $('close').onclick=resume
 addEventListener('keydown',(e:KeyboardEvent)=>{
  let k=e.key.toLowerCase()
- if(k==='escape'){if(panel)resume();else if(mode!=='intro')releaseLook();return}
+ if(k==='escape'){if(panel)resume();else if(mode!=='intro'&&!indoorRig)releaseLook();return}
  if(panel==='camera'&&k==='k'){resume();return}
  if(panel==='guide'&&k==='b'){resume();return}
  if(panel){if(k==='enter'&&panel==='time'&&document.activeElement===$('picker'))$('go').click();return}
@@ -408,7 +409,7 @@ document.addEventListener('visibilitychange',()=>{keys.clear();last=performance.
 let drag=null
 function look(dx,dy){
  if(viewing||mode==='intro'||panel||crossing)return
- manualLookAt=performance.now();player.yaw+=dx*.004;player.pitch=clamp(player.pitch-dy*.003,-1.32,1.3)
+ manualLookAt=performance.now();turnPlayer(dx*.004,-dy*.003)
 }
 cvs.onpointerdown=e=>{
  if(document.pointerLockElement||panel||mode==='intro')return
@@ -430,7 +431,7 @@ cvs.onpointerup=e=>{
 }
 cvs.onpointercancel=e=>{cameraTouchEnd(e);drag=null}
 cvs.onwheel=e=>{if(!panel&&thirdAvailable()&&cameraSettings.mode==='third'){e.preventDefault();let unit=e.deltaMode===1?16:e.deltaMode===2?500:1;changeCameraDistance(cameraSettings.distance+e.deltaY*unit*.006)}}
-document.addEventListener('mousemove',e=>{if(document.pointerLockElement===cvs)look(e.movementX,e.movementY)})
+document.addEventListener('mousemove',e=>{if(!indoorRig&&document.pointerLockElement===cvs)look(e.movementX,e.movementY)})
 for(let el of document.querySelectorAll<HTMLElement>('[data-key]')){
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys.add(el.dataset.key)}
  el.onlostpointercapture=()=>keys.delete(el.dataset.key)

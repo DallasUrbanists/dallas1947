@@ -2,9 +2,12 @@
 let wantsLook=true, fallbackLook=false, capturing=false, inFlight=0, suspended=false
 function paintLook(){
  const on=capturing||fallbackLook
+ $('lookBtn').disabled=!!indoorRig
+ $('lookHint').hidden=!!indoorRig
+ $('dragHint').hidden=!indoorRig
  $('lookBtn').setAttribute('aria-pressed',String(on))
  $('lookState').textContent=on?(fallbackLook?'Hover look':'Mouse look on'):'Mouse look off'
- $('lookBtn').title=on?'L · Release cursor':'L · Turn on mouse look'
+ $('lookBtn').title=indoorRig?'Mouse look paused indoors. Drag to turn.':on?'L · Release cursor':'L · Turn on mouse look'
 }
 function releaseLook(keep=false){
  inFlight++
@@ -15,12 +18,12 @@ function releaseLook(keep=false){
  paintLook()
 }
 function tryLook(){
- if(!wantsLook||mode==='intro'||panel)return
+ if(indoorRig||!wantsLook||mode==='intro'||panel)return
  suspended=false
  if(document.pointerLockElement===cvs){capturing=true;paintLook();return}
  const id=++inFlight
  function hoverInstead(){
-  if(id!==inFlight||!wantsLook||panel||mode==='intro'||document.pointerLockElement===cvs)return
+  if(indoorRig||id!==inFlight||!wantsLook||panel||mode==='intro'||document.pointerLockElement===cvs)return
   fallbackLook=true;paintLook()
   notify('Move the mouse over the scene to look · L turns it off')
  }
@@ -31,13 +34,13 @@ function tryLook(){
  }catch{hoverInstead()}
 }
 function flipLook(){
- if(panel||mode==='intro')return
+ if(indoorRig||panel||mode==='intro')return
  if(capturing||fallbackLook||document.pointerLockElement===cvs){releaseLook();notify('Cursor free · L turns mouse look on')}
  else{wantsLook=true;tryLook()}
 }
 document.addEventListener('pointerlockchange',()=>{
  if(document.pointerLockElement===cvs){
-  if(suspended||!wantsLook||panel||mode==='intro'){document.exitPointerLock();return}
+  if(indoorRig||suspended||!wantsLook||panel||mode==='intro'){document.exitPointerLock();return}
   capturing=true;fallbackLook=false;drag=null
  }else if(capturing){
   capturing=false
@@ -46,7 +49,7 @@ document.addEventListener('pointerlockchange',()=>{
  paintLook()
 })
 document.addEventListener('pointerlockerror',()=>{
- if(!suspended&&wantsLook&&!panel&&mode!=='intro'&&!capturing){fallbackLook=true;paintLook()}
+ if(!indoorRig&&!suspended&&wantsLook&&!panel&&mode!=='intro'&&!capturing){fallbackLook=true;paintLook()}
 })
 $('lookBtn').onclick=flipLook
 $('storeGuide').onclick=()=>show('map')
