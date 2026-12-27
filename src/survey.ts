@@ -155,10 +155,6 @@ function landmarkFront(g,r,w,j,close){
   veneer(g,'hall'+close,w,54,1,q=>hallColumns(q,close),0,.8)
   return true
  }
- if(i==='C8-P22'&&j===3&&w>15){
-  veneer(g,'adolphus',w,28,r.h/57.7,q=>hotelStonework(q,'hotel',3))
-  return true
- }
  if(i==='C9-P17'&&j===1&&w>20||i==='C9-P20'&&j===0){
   veneer(g,'mag'+j,w,j?32:34,1.11,q=>hotelStonework(q,'base',j))
   return 'upper'
@@ -431,6 +427,7 @@ function* districtSurvey(g,zones,close){
   let progress=0
   const mainBatch=g
   for(const r of SECTIONS[zone]){
+   if(zone==='C8'&&adolphusPart(r.id))continue
    // Keep the two potential foreground buildings independent of the rest
    // of this block, without changing any surveyed vertices or collisions.
    const part=r.id==='C2-P11'?'adjoining':r.id==='C2-P06'?'north':null
@@ -492,10 +489,6 @@ function* districtSurvey(g,zones,close){
   if(zone==='C9'){
     for(let j of [0,2,3])displays(g,j,close)
     g.set(728.48,12.31);veneer(g,'bridge',6.73,10.36,1,q=>{hotelStonework(q,'bridge');for(let i=0;i<q.p.length;i+=3){q.p[i]-=733;q.p[i+2]-=12}})
-  }
-  if(zone==='C8'){
-    g.set(682.87,27.17)
-    veneer(g,'dormers',14.25,24,1,q=>{hotelStonework(q,'dormers');for(let i=0;i<q.p.length;i+=3){q.p[i]-=680;q.p[i+2]-=26}},9.31,.749)
   }
   if(zone==='B10'){
     g.set(1042.41,116.66,-PI/2)

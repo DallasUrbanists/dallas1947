@@ -22,7 +22,7 @@ function graphicsPage(){
  out.innerHTML='<h3 class="groupHead" id="gradeTitle">Graphics quality</h3><div class="profileOptions" role="group" aria-labelledby="gradeTitle">'+
   ['auto','low','medium','high'].map(k=>option(k,gradeTitle(k),k===(Object.hasOwn(grades,uiPrefs.quality)?uiPrefs.quality:'auto'))).join('')+
   '</div><p class="profileNote">Auto suggests '+gradeTitle(suggested)+'. Using '+gradeTitle(quality)+' · '+cvs.width+' × '+cvs.height+' · '+grade().far+' m district view · '+grade().target+' fps goal.</p>'+
-  '<h3 class="groupHead">Effects</h3><div class="profileOptions" role="group" aria-label="Effects">'+
+  '<p class="profileNote">Adolphus detail · '+landmarkNames[landmarkBudget()]+(landmarkNames.includes(uiPrefs.landmark)?' (custom, set in Settings)':' (follows graphics)')+'</p><h3 class="groupHead">Effects</h3><div class="profileOptions" role="group" aria-label="Effects">'+
   buttons.map(([k,l])=>option(k,l,k==='wet'?!!uiPrefs.wet:uiPrefs[k]!==false)).join('')+
   '</div><p class="profileNote">Wet pavement applies only to Typical Dallas. Low uses simpler materials and lighting.</p>'+
   '<h3 class="groupHead">Adolphus benchmark</h3>'+
@@ -49,7 +49,7 @@ function startHotel(){
  resetDialogMotion()
  const effects=['shadows','materials','sky'].filter(k=>uiPrefs[k]!==false)
  trial={index:0,start:null,prev:null,times:[],rows:[],samples:[],
-  label:gradeTitle(gradeName())+' · '+cvs.width+' × '+cvs.height+' · '+engineName+' · '+(effects.join(', ')||'effects off')}
+  label:gradeTitle(gradeName())+' · Hotel '+landmarkNames[landmarkBudget()]+' · '+cvs.width+' × '+cvs.height+' · '+engineName+' · '+(effects.join(', ')||'effects off')}
  $('intro').hidden=true;$('hud').hidden=true
  $('sheet').setAttribute('data-running','true')
  $('contents').innerHTML='<div class="gfxProgress"><div><strong id="hotelView" role="status">Preparing the Adolphus</strong><progress id="hotelProgress" aria-label="Benchmark progress" max="4" value="0"></progress></div><button class="chip" id="stopHotel">Cancel</button></div>'

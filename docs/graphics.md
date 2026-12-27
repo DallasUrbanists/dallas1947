@@ -8,7 +8,7 @@ Open **Settings & controls → Graphics** from the title or game menu. Auto choo
 | Medium | 60 fps | 1950 | 2.20 MP | 73 | 206 | 10 |
 | High | 30 fps | 2880 | 4.50 MP | 96 | 320 | 18 |
 
-Distances use the existing block-distance calculation in the reference grid. Landmark anchors remain visible to 364. All profiles share the surveyed physical and collision layers. The existing two building meshes are reused with different budgets. This branch does not replace the hotel model. Performance targets require real hardware tests.
+Distances use the existing block-distance calculation in the reference grid. Landmark anchors remain visible to 364. All profiles share the surveyed physical and collision layers. Adolphus 01 uses its own three surveyed meshes. Landmark detail follows graphics by default. A manual choice in Settings overrides that linkage until Follow graphics is selected. The benchmark records both choices and completes the hotel mesh before sampling. Its roof field uses the already projected Low shell at all three levels. Performance targets require real hardware tests.
 
 ## Rendering
 

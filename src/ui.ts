@@ -57,7 +57,7 @@ function bindComfort(){
   uiSave();applyComfort()
  })
  uiBind('resetPrefs',()=>{
-  uiPrefs={tutorial:uiPrefs.tutorial};uiSave()
+  uiPrefs={tutorial:uiPrefs.tutorial,landmark:uiPrefs.landmark,quality:uiPrefs.quality,shadows:uiPrefs.shadows,materials:uiPrefs.materials,sky:uiPrefs.sky,wet:uiPrefs.wet};uiSave()
   disableMotion();autoTried=false
   const detected=uiDetect()
   uiSetProfile(detected==='uncertain'?uiProfile:detected)
@@ -171,6 +171,10 @@ function uiPage(which){
    [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p>'+
    (uiProfile==='touch'?'<div class="stickSetting"><strong id="stickLabel">Move joystick</strong><div role="group" aria-labelledby="stickLabel" class="profileOptions"><button class="chip" id="move-left">Left</button><button class="chip" id="move-right">Right</button></div></div>':'')+
    '<div class="navList">'+uiItem('openGraphics','Graphics','Quality, effects and the Adolphus benchmark','controls')+'</div>'+
+   '<h3 class="groupHead" id="landmarkLabel">Landmark detail</h3><div class="profileOptions" role="group" aria-labelledby="landmarkLabel">'+
+   '<button class="chip" id="landmarkAuto">Follow graphics</button>'+
+   landmarkNames.map((label,i)=>'<button class="chip" id="landmark'+i+'" aria-pressed="'+(landmarkBudget()===i)+'">'+label+'</button>').join('')+
+   '</div><p class="uiSub" id="detailNote" role="status"></p>'+
    '<h3 class="groupHead">Game controls</h3><div class="navList">'+
    (uiProfile==='touch'?'<button class="navItem soundSwitch" id="motionSwitch" role="switch" aria-label="Gyroscope look" aria-describedby="motionStatus"><span class="navSymbol">'+uiIcon('controls')+'</span><span><strong>Gyroscope look</strong><small id="motionStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>':'')+
    '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
@@ -189,6 +193,15 @@ function uiPage(which){
     })
     uiBind('motionSwitch',()=>toggleMotion());paintMotion()
    }
+   const showBudget=()=>{
+    const follows=!landmarkNames.includes(uiPrefs.landmark)
+    $('landmarkAuto').setAttribute('aria-pressed',String(follows))
+    landmarkNames.forEach((_,i)=>$('landmark'+i).setAttribute('aria-pressed',String(!follows&&i===landmarkBudget())))
+    $('detailNote').textContent='The Adolphus · '+landmarkNames[landmarkBudget()]+' · '+['Simple façades for phones.','Balanced detail for laptops.','Fine ironwork and longer views.'][landmarkBudget()]
+   }
+   uiBind('landmarkAuto',()=>{delete uiPrefs.landmark;uiSave();showBudget()})
+   landmarkNames.forEach((label,i)=>uiBind('landmark'+i,()=>{uiPrefs.landmark=label;uiSave();showBudget()}))
+   showBudget()
    bindComfort()
    uiBind('openGraphics',()=>show('graphics'))
    uiBind('speaker',toggleAudio)

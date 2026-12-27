@@ -166,6 +166,7 @@ function interact(){
  }
 }
 function openPoint(p){
+ if(adolphusPost(p))return false
  if(blockedByTransport(p))return false
  if(p.x< -91)return stationWalk(p)&&!traffic.some(a=>Math.abs(p.x-a.x)<2.67&&Math.abs(p.z-a.z)<1.22)
  if(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)return false
@@ -362,7 +363,7 @@ function show(which){
   $('seeWindows').onclick=()=>{resume();windowNo=0;toggleView('windows')}
   $('seeClock').onclick=()=>{resume();toggleView('bank')}
  }else if(which==='landmarks'){
-  out.innerHTML=kicker+'<p><b>The Adolphus</b> opened in 1912. Look up from Akard at the granite base, patterned brick, dormers and steep slate roof. The later wings extend toward Field and Main.</p><p><b>Magnolia Building</b> opened in 1922. By 1934, a rotating oil derrick sign crowned the tower. Two red enameled horses, each about 40 feet long, stood 14 feet apart.</p><p>These exterior studies follow the Dallas landmark nominations. The dimensions of the surrounding blocks and details of the signs are approximate.</p><button id="seeHorse" class="primary">View the flying red horse</button>'
+  out.innerHTML=kicker+'<p><b>The Adolphus</b> opened in 1912. Look up from Akard at the granite base, patterned brick, dormers and steep slate roof. Count the five tall arches on Commerce. Beyond the copper canopy, ten iron posts hold up the terrace. On Main, look for the Century sign at the arcade. The sign follows a photo from around 1946. Its color and the exact storefronts that weekend are uncertain. The office tower came in 1951.</p><p><b>Magnolia Building</b> opened in 1922. By 1934, a rotating oil derrick sign crowned the tower. Two red enameled horses, each about 40 feet long, stood 14 feet apart.</p><p>These exterior studies follow the Dallas landmark nominations. The dimensions of the surrounding blocks and details of the signs are approximate.</p><button id="seeHorse" class="primary">View the flying red horse</button>'
   $('seeHorse').onclick=()=>{resume();toggleView()}
  }else if(which==='time'){
   timePage()
@@ -483,7 +484,7 @@ function recordFrame(delta,now){
  if(now-reportAt>=1000){
    const n=framesMs.length,mean=framesMs.reduce((a,b)=>a+b,0)/n
    const p95=framesMs.sort((a,b)=>a-b)[Math.floor(n*.95)]
-   $('stats').textContent=engineName+' · '+Math.round(1000/mean)+' fps · p95 '+Math.round(p95)+' ms · '+detailedCount+' blocks · '+slow+' frames over 50 ms · '+waitText(runSeconds)
+   $('stats').textContent=engineName+' · '+Math.round(1000/mean)+' fps · p95 '+Math.round(p95)+' ms · '+detailedCount+' blocks · '+(adolphusVisible<0?'':landmarkNames[adolphusVisible]+' · ')+slow+' frames over 50 ms · '+waitText(runSeconds)
    framesMs=[];reportAt=now
  }
 }

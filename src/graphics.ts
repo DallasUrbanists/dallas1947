@@ -48,9 +48,10 @@ function urbanField(coarse){
    if(Math.max(a,b,c)<2.5)continue
    const x=p[i],z=p[i+2],u=p[i+3],v=p[i+5],s=p[i+6],t=p[i+8]
    if(Math.abs((u-x)*(t-z)-(s-x)*(v-z))<.05)continue
-   const X=coord(0,x,z)+256,Z=coord(1,z,x)+512
-   const U=coord(0,u,v)+256,V=coord(1,v,u)+512
-   const S=coord(0,s,t)+256,T=coord(1,t,s)+512
+   // Adolphus 01 has already projected its vertices into survey metres.
+   const X=(batch.surveyMetres?x:coord(0,x,z))+256,Z=(batch.surveyMetres?z:coord(1,z,x))+512
+   const U=(batch.surveyMetres?u:coord(0,u,v))+256,V=(batch.surveyMetres?v:coord(1,v,u))+512
+   const S=(batch.surveyMetres?s:coord(0,s,t))+256,T=(batch.surveyMetres?t:coord(1,t,s))+512
    const det=(U-X)*(T-Z)-(S-X)*(V-Z)
    if(Math.abs(det)<.05)continue
    const right=Math.min(w,Math.ceil(Math.max(X,U,S))),end=Math.min(h,Math.ceil(Math.max(Z,V,T)))
