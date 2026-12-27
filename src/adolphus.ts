@@ -654,23 +654,23 @@ function adolphusDetail(budget,d,prev){
  if(budget>=1&&d<((budget===2?211:87)+(prev>0?13:0)))return 1
  return 0
 }
-function landmarkRenderer(renderer,coarse){
+function landmarkRenderer(renderer,coarse,magnolia=false){
  let far=null,detail=null,current=0,pending=null,next=0
  const zero=[0,0,0,0]
  return (eye,benchmark=false)=>{
-  const d=Math.hypot(Math.max(0,615-eye.x,eye.x-699.4),Math.max(0,12-eye.z,eye.z-72))
-  const target=adolphusDetail(landmarkBudget(),d,current)
+  const d=magnolia?Math.hypot(Math.max(0,715-eye.x,eye.x-753),Math.max(0,12-eye.z,eye.z-42)):Math.hypot(Math.max(0,615-eye.x,eye.x-699.4),Math.max(0,12-eye.z,eye.z-72))
+  const target=magnolia&&d<435?Math.max(0,adolphusDetail(landmarkBudget(),d,current)):adolphusDetail(landmarkBudget(),d,current)
   if(next!==target){next=target;pending=null}
   if(target<current){
    detail?.dispose();detail=null;current=0
   }
   if(target<0){
    if(far&&d>335){far.dispose();far=null}
-   adolphusVisible=-1;return
+   if(!magnolia)adolphusVisible=-1;return
   }
   if(current!==target){
    // A map jump always has coverage. Build fine surfaces over several frames.
-   pending??=buildAdolphus(target)
+   pending??=magnolia?buildMagnolia(target):buildAdolphus(target)
    let step=pending.next()
     // Finish streaming before the timed camera sample, even on slow devices.
     if(benchmark)while(!step.done)step=pending.next()
@@ -679,7 +679,7 @@ function landmarkRenderer(renderer,coarse){
     detail?.dispose();detail=draw;current=target;pending=null
    }
   }
-  adolphusVisible=current
+  if(!magnolia)adolphusVisible=current
   const draw=detail??(far??=renderer.create(coarse))
   draw(zero,!!rideFrame)
  }
