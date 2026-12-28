@@ -172,7 +172,7 @@ module.exports=function testGameMap(step,select){
   assert.equal(Math.round(record[0][2]),369)
   const previous=mode==='drive'?3975020.555:3981260.685
   assert(Math.abs(previous-baseline[mode]-gain-record[0][2])<.02)
-  assert.equal(((reach-previous)/5280).toFixed(2),'14.90')
+  assert.equal(((reach-previous)/5280).toFixed(2),mode==='drive'?'20.40':'20.25')
   assert.equal((gain/5280).toFixed(2),'81.20')
  }
  // Follow paths through the delivered map in both responsive layouts.
@@ -186,11 +186,17 @@ module.exports=function testGameMap(step,select){
   assert.match(panel.innerHTML,/7 routes/)
   const lines=Array.from(panel.innerHTML.matchAll(/data-tram="(\d+)"/g),m=>m[1])
   assert.deepEqual(lines,'1 3 4 10 11 12 14 16 17 18'.split(' '))
-  for(const tram of lines){
+  click({gm:'coaches'})
+  assert.match(panel.innerHTML,/8 \/ 8/)
+  assert.match(panel.innerHTML,/78<\/b>stop visits/)
+  const coaches=Array.from(panel.innerHTML.matchAll(/data-tram="(\d+)"/g),m=>m[1])
+  assert.deepEqual(coaches,'20 22 23 24 27 31 34 35'.split(' '))
+  for(const tram of lines.concat(coaches)){
    click({tram})
    assert.match(panel.innerHTML,/Connected in travel order/)
-   assert.match(panel.innerHTML,/Run streetcar/)
-   if(tram==='3'){
+   assert.match(panel.innerHTML,lines.includes(tram)?/Run streetcar/:['24','34'].includes(tram)?/Run trolley coach/:/Run bus/)
+   assert.doesNotMatch(panel.innerHTML,/undefined|NaN/)
+   if(['3','20','24'].includes(tram)){
     // Set a bounded clock for the SVG player without replacing the map's
     // normal requestAnimationFrame queue or relying on real time.
     step('globalThis.performance={now:()=>0}')
@@ -257,10 +263,10 @@ module.exports=function testGameMap(step,select){
   click({gm:'repairZoom'})
   assert.match(panel.innerHTML,/Full area/)
   click({mode:'walk'})
-  assert.match(panel.innerHTML,/768.93 mi/)
+  assert.match(panel.innerHTML,/774.27 mi/)
   assert.match(panel.innerHTML,/S Lamar Street/)
   click({mode:'drive'})
-  assert.match(panel.innerHTML,/767.75 mi/)
+  assert.match(panel.innerHTML,/773.25 mi/)
   click({gm:'close'})
   click({gm:'routesCheck'})
   for(const mode of ['drive','walk']){
@@ -270,7 +276,7 @@ module.exports=function testGameMap(step,select){
    assert.match(panel.innerHTML,/mi<\/b>return/)
    assert.match(panel.innerHTML,/District checks/)
    assert.match(panel.innerHTML,/1.35 mi/)
-   assert.match(panel.innerHTML,mode==='drive'?/79.67%/:/79.69%/)
+   assert.match(panel.innerHTML,/80.06%/)
    assert.doesNotMatch(panel.innerHTML,/Infinity|undefined|NaN/)
    assert.match(canvas.innerHTML,/#00675d/)
   }
@@ -534,7 +540,10 @@ module.exports=function testGameMap(step,select){
  assert.equal(select('[data-gm="focus"]').hidden,true)
  assert.equal((select('#gmKey').innerHTML.match(/<i /g)||[]).length,7)
  click({gm:'outlook'})
- assert.match(canvas.innerHTML,/Model limit/)
+ assert(!canvas.innerHTML.includes('Model limit ·'))
+ for(const name of ['Beckley','Lakewood','Vickery','Capitol','Swiss','Hickory','Western Heights','Skillman']){
+  assert(canvas.innerHTML.includes('<title>'+name+' · '),name+' terminal')
+ }
  assert.match(select('#gmScale').innerHTML,/ mi/)
  assert(!canvas.innerHTML.includes('NaN'))
  canvas.clientWidth=360;canvas.clientHeight=590

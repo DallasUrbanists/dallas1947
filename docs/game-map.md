@@ -1,8 +1,31 @@
-# Game map · Prototype 12.1
+# Game map · Prototype 40
 
 March 2, 1947 is the reference date. Open the R&D roadmap and choose **Game map** or **Photo catalog**. The standalone roadmap supports #game-map and #photos. Run `npm test` on Node 24 or later to rebuild both pages and exercise the map, research inventory and gameplay.
 
-## Map controls in 12.1
+## Road vehicle trials
+
+Open **Game map → Layers → Bus & trolley coach tests**, choose a line and run, scrub or locate the vehicle. Streetcar tests remain separate. These are accelerated, single-vehicle tests in the roadmap. The playable 3D routes, schedules, boarding and evaluation scores retain their Downtown scope.
+
+| Line | Estimated movement | Map evidence and limits |
+|---|---|---|
+| 20 | Beckley → Skillman | Woodin, Fifth, Houston Street Viaduct and Gaston. East branch via Glendale and Bryan Parkway is an estimate. |
+| 22 | Skillman → Beckley | Returns via the viaduct and Marsalis, then follows Fifth and Beckley to Saner. |
+| 23 | Beckley → Lakewood | Gaston to Abrams, then west on Vickery. The loop handoff and Beckley pairing are provisional. |
+| 24 | Downtown → Capitol | Ross, Peak, Capitol and Henderson. Both turnbacks need confirmation. |
+| 27 | Downtown → Swiss | Good, Swiss, Collett and Sycamore. The western cut and outer turn are tentative. |
+| 31 | Downtown → Hickory | Commerce approach to Latimer, Logan, Oakland and Hickory. The return ends just short of Latimer. |
+| 34 | Vickery → Downtown | McCommas, McMillan, Henderson and Ross. Separate from 24 before the later through operation. |
+| 35 | Downtown → Western Heights | West Commerce viaduct via Edgefield and Walmsley toward Cement. The western alignment is approximate. |
+
+The primary reference is D35, the operator’s May 1942 map, red motor coach lines and Downtown inset. D36 supports electric trolley coach operation on 24 and 34 by March 1947. The 1949 notice D80 and later key D78 provide comparisons. They do not establish exact March 2 pairings, turns, stopping places, Sunday service or wire continuity. D300 and D301 supply street context. Trial names and staging positions can change independently of service IDs.
+
+### Reproduction and limits
+
+- Edit `roadmap/bus-extensions.json` in local survey feet. Each wing lists ordered spans from the Downtown cut outward. The first wing is traversed in reverse. The route test follows named Downtown links and checks the stop sequence before adding the wings.
+- Regenerate with `python -B roadmap/gis/phase_index.py STUDY WORK` and the archived survey inputs. The municipal network counts only clipped streets. A second graph covers the road corridors across the city limits. Each change of street must share a turn node within one foot. Private railway spans cannot carry a coach. The Beckley drainage crossing is inferred.
+- Set `DALLAS_BUS_EXPORT` and optionally `DALLAS_TRAM_EXPORT` to output paths before `npm test`. Exports include the unfitted street links, original stop associations and distance along the rounded trial path. Lengths exclude visual transit offsets. The trial turn radius is capped at 34 ft on roads and shortened where necessary. This tests connectivity, not engineering clearance, overhead power or real operating speed.
+
+## Map controls introduced in 12.1
 
 In Explore, open Layers and enable Transit-focus. It turns on transit when needed and is cleared when transit is hidden or Progress is selected. Changes to layers and colors crossfade. Numbered markers fan out in lane order across a common row or column. Their locations are display offsets only.
 

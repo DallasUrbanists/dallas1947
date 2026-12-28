@@ -1,6 +1,6 @@
 // Ordered Downtown street tests. A line can only use its own named links.
 // IDs survive graph rebuilds. Private node numbers never enter the handoff.
-function streetcarTests(routes,index,graph,drive){
+function streetcarTests(routes,index,graph,drive,road=false){
  const chain=(street,corners)=>{
   const ids=corners.split(' ')
   return ids.slice(1).map((b,i)=>'dt-'+street+'-'+ids[i]+'-'+b)
@@ -12,7 +12,16 @@ function streetcarTests(routes,index,graph,drive){
  const main=north.slice().reverse().concat(east.slice(1))
  const across=record.concat(commerce)
  const viaAustin=record.concat(commerce.slice(0,2),'dt-austin-commerce-main',east)
+ const elm=chain('elm','houston record market austin lamar poydras griffin murphy field exchangeplace akardn stone ervay stpaul harwood olive pearl pearln').concat('return-elm')
+ const houston=['estimate-e59d5a30899e53',...chain('houston','young wood jackson commerce main elm'),...elm]
+ const trolley=['return-lamar','dt-lamar-elm-pacific',...elm.slice(4,14),'dt-harwood-elm-pacific','trace-harwood']
  const plans={
+  20:houston,22:houston.slice().reverse(),23:houston,
+  24:trolley,34:trolley.slice().reverse(),
+  27:['bus-elmWest-1',...elm],
+  31:['bus-west-1','dt-commerce-houston-record',...commerce],
+  35:['return-lamar','dt-lamar-elm-pacific','dt-lamar-main-elm','dt-lamar-commerce-main',
+     ...commerce.slice(0,3).reverse(),'dt-commerce-houston-record','bus-west-1'],
   1:['trace-lamar-south',...chain('lamar','young wood jackson commerce main elm'),
      ...chain('elm','lamar poydras griffin murphy field exchangeplace akardn stone ervay stpaul'),
      'dt-stpaul-elm-pacific','trace-live-oak'],
@@ -88,7 +97,13 @@ function streetcarTests(routes,index,graph,drive){
      if(!(remaining>0&&remaining<distance(path[0],path[1])))throw Error('Review Live Oak limit')
      path=[path[0],point(path[0],path[1],remaining/distance(path[0],path[1]))]
     }else{
-     if(cut.gap>(id==='return-lamar'?60:16))throw Error('Review model edge on '+id)
+     if(cut.gap>(id==='return-lamar'?60:id==='trace-harwood'?140:id.startsWith('estimate-e59d5')?30:16))throw Error('Review model edge on '+id)
+     // The two schematic Commerce cuts differ by three feet. Both
+     // services change from Downtown to the same viaduct at this vertex.
+     if(id==='bus-west-1'){
+      if(distance(cut.xy,path[1])>4)throw Error('Review Commerce approach')
+      cut.xy=path[1]
+     }
      // Seventh's last curb point lies just past its schematic line end.
      // Include that station on the same block without extending the street.
      if(final&&Number(r.line)===16){
@@ -120,7 +135,7 @@ function streetcarTests(routes,index,graph,drive){
   let prior=-1
   const stops=r.stops.map(stop=>{
    const street=stop.name.split(' & ')[0]
-   const eligible=segments.filter(s=>s.street===street)
+   const eligible=segments.filter(s=>s.street===street||(road&&street==='Houston'&&s.street==='Houston St Viaduct'))
    const hit=locate(stop.center,eligible.map(s=>s.points))
    if(!hit)throw Error('Check stop street at '+stop.name)
    const seg=eligible[hit.i],at=seg.start+seg.length*hit.t
@@ -139,7 +154,8 @@ function streetcarTests(routes,index,graph,drive){
     for(let i=0;i<=n;i++){
      const xy=point(a,b,i/n)
      const limit=Number(r.line)===1&&distance(xy,r.paths.at(-1)[1])<280?220:
-       [3,4].includes(Number(r.line))&&distance(xy,index.get('return-lamar').paths[0][0])<240?60:40
+       [24,34].includes(Number(r.line))&&distance(xy,[1552,-2240])<250?140:
+       [3,4,24,34,35].includes(Number(r.line))&&distance(xy,index.get('return-lamar').paths[0][0])<240?60:40
      if(locate(xy,q).gap>limit)throw Error('Review route geometry on line '+r.line)
     }
    }
@@ -148,7 +164,7 @@ function streetcarTests(routes,index,graph,drive){
  }
  const results=[]
  for(const route of routes){
-  if(!route.tram)continue
+  if(Boolean(route.tram)===road)continue
   try{route.test=check(route)}
   catch(err){route.test={id:route.id,line:route.line,error:err.message}}
   results.push(route.test)

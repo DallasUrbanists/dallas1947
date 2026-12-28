@@ -4,15 +4,15 @@
 const tramFeet=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 const tramMix=(a,b,t)=>a.map((v,i)=>v+t*(b[i]-v))
 
-function streetcarRuns(trams,index,phase){
- const {extensions:x,graph}=phase
+function streetcarRuns(routes,index,phase){
  const excluded=new Set(phase.reach.restricted)
  const shared=new Map()
- function follow([id,start,end]){
+ function follow([id,start,end],x,graph,road){
   const f=index.get(id)
   if(!f||!['rail','street'].includes(f.type)||excluded.has(id))throw Error('Missing street or track · '+id)
   const path=f.paths[0]
   const edge=graph.links[id]
+  if(road&&f.type!=='street')throw Error('Road vehicle requires a street · '+id)
   if(f.type==='rail'){
    if(edge||!x.roads.some(r=>r.id===id&&r.rail))throw Error('Check exclusive track · '+id)
   }else if(!x.outside.includes(id)){
@@ -42,18 +42,32 @@ function streetcarRuns(trams,index,phase){
   const via=path.slice(Math.floor(Math.min(a,b))+1,Math.ceil(Math.max(a,b)))
   const points=[start,...(a>b?via.reverse():via),end].filter((p,i,pts)=>!i||tramFeet(pts[i-1],p)>.0001)
   if(points.length<2)throw Error('Empty segment · '+id)
-  return {id,street:f.name==='Unnamed street'?'McKinney':f.name,points,rail:f.type==='rail',reverse:a>b}
+  return {id,street:f.name==='Unnamed street'?(road?'West Commerce':'McKinney'):f.name,points,rail:f.type==='rail',reverse:a>b}
  }
  function trip(r){
   if(r.test.error)throw Error(r.test.error)
+  const road=!r.tram
+  const x=road?phase.bus:phase.extensions
+  const graph=road?phase.graph.coaches:phase.graph
   const keys=x.runs[r.line]
   const [from,to]=keys.map(k=>x.terminals[k])
   const arms=keys.map((k,i)=>{
    const ids=[x.adapters[r.line]?.[i],...x.wings[k].split(' ')].filter(Boolean)
-   return ids.flatMap(key=>x.spans[key].map(follow))
+   return ids.flatMap(key=>x.spans[key].map(span=>follow(span,x,graph,road)))
   })
   const core=r.test.links.map(link=>({...link,core:true}))
   const links=[...arms[0].reverse().map(l=>({...l,reverse:!l.reverse,points:l.points.slice().reverse()})),...core,...arms[1]]
+  // Test road vehicles on an unclipped graph with the same grade rules.
+  // A geometric crossing alone does not grant a turn.
+  if(road){
+   const nodes=id=>new Set(graph.links[id]?.flatMap(([a,b])=>[a,b]))
+   for(const [i,l] of links.entries()){
+    if(!i||l.id===links[i-1].id)continue
+    const prior=nodes(links[i-1].id)
+    if(![...nodes(l.id)].some(n=>prior.has(n)&&tramFeet(graph.nodes[n],l.points[0])<=1))
+     throw Error('Road turn unavailable · '+l.id)
+   }
+  }
   const segments=[],path=[]
   let feet=0,coreIndex=0,offset
   for(const l of links){
@@ -72,10 +86,10 @@ function streetcarRuns(trams,index,phase){
    }
    l.end=feet
   }
-  const {track,length}=roundStreetcarPath(path)
-  return {from,to,links,feet,segments,track,length,offset,note:x.notes[r.line]}
+  const {track,length}=roundStreetcarPath(path,road?34:42)
+  return {mode:r.mode,from,to,links,feet,segments,track,length,offset,note:x.notes[r.line]}
  }
- for(const r of trams){
+ for(const r of routes){
   try{
    const t=trip(r)
    r.trip=t
@@ -86,12 +100,12 @@ function streetcarRuns(trams,index,phase){
    const xs=t.track.map(p=>p[0]),ys=t.track.map(p=>p[1])
    r.box=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
    r.center=[(r.box[0]+r.box[2])/2,(r.box[1]+r.box[3])/2]
-   r.sub='Streetcar · Estimated through-run'
+   r.sub=r.mode+' · Estimated run'
    r.terms+=' '+[...t.from,...t.to].join(' ').toLowerCase()
    r.note=t.from.join(' · ')+' → '+t.to.join(' · ')+'. D35 · Estimated from the May 1942 map. '+t.note+' Only Downtown stops are modeled.'
   }catch(err){r.trip={error:err.message}}
  }
- for(const r of trams)for(const seg of r.trip.segments||[]){
+ for(const r of routes)for(const seg of r.trip.segments||[]){
   if(seg.part)continue
   const [a,b]=seg.points,u=b[0]-a[0],v=b[1]-a[1],d=Math.hypot(u,v)
   const ids=[...shared.get(seg.id)],lane=(ids.indexOf(r.line)-(ids.length-1)/2)*(seg.reverse?-1:1)
@@ -101,7 +115,7 @@ function streetcarRuns(trams,index,phase){
 
 // Replace angular intersections with tangent arcs on a separate running
 // path. Never move a surveyed street. Distances are cumulative survey feet.
-function roundStreetcarPath(path){
+function roundStreetcarPath(path,radiusFt=42){
  const pts=[]
  for(const p of path){
   while(pts.length>=2){
@@ -134,7 +148,7 @@ function roundStreetcarPath(path){
   const tan=Math.tan(Math.abs(turn)/2)
   // Cap the tangent at acute approaches, including the Colorado fork.
   // These are provisional fits for the preview, not engineering minima.
-  const cut=Math.min((Math.abs(turn)>2?28:42)*tan,.49*u,.49*v)
+  const cut=Math.min((Math.abs(turn)>2?28:radiusFt)*tan,.49*u,.49*v)
   const radius=cut/tan*Math.sign(turn)
   const p=tramMix(b,a,cut/u)
   const n=Math.ceil(Math.abs(turn)/.06)

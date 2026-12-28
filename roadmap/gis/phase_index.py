@@ -141,7 +141,8 @@ def main(study,out):
     # Additional streetcar corridors. The private viaduct is only in
     # the rail graph. Do not join road traffic across the river or yards.
     ext=get('streetcar-extensions')
-    for row in ext['roads']:
+    bus=get('bus-extensions')
+    for row in ext['roads']+bus['roads']:
         k=row['id']
         g=sh.LineString(row['points'])
         assert k not in current and g.is_simple and g.length>0,k
@@ -152,7 +153,7 @@ def main(study,out):
         assert not len(lake.query(g,predicate='intersects')),k
         current[k]=originals[k]=g
         associate(k,'streets',g)
-    for span in ext['spans'].values():
+    for span in [*ext['spans'].values(),*bus['spans'].values()]:
         for k,a,b in span:
             if k in current:
                 assert all(current[k].distance(sh.Point(p))<.01 for p in [a,b]),k
@@ -196,8 +197,16 @@ def main(study,out):
         assert total.buffer(.01).covers(lines[labels.index(k)]), k
     feet[0]=sum(g.length for g in new)
     graph=compile_graph(dict(zip(labels,lines)),total,edits,out)
+    # Preserve the clipped municipal graph above. Test full road corridors
+    # separately, including approaches beyond the statutory city polygon.
+    coach_ids={k for rows in bus['spans'].values() for k,a,b in rows}
+    coach_ids.update(k for k in current if k.startswith('dt-'))
+    coach_ids.update(['return-commerce','return-lamar','return-elm','trace-harwood','bus-elmWest-1'])
+    corridors={k:current[k] for k in coach_ids}
+    assert not coach_ids.intersection(reach['restricted'])
+    graph['coaches']=compile_graph(corridors,sh.box(*sh.total_bounds(list(corridors.values()))),edits,None)
     inputs = ['downtown','regional','coverage','trace-recovery','recovery','plan-buildings',
-              'infill','restored','outlying','restored-holds','street-edits','street-joins','street-repairs','streetcar-streets','streetcar-extensions','geo-study']
+              'infill','restored','outlying','restored-holds','street-edits','street-joins','street-repairs','streetcar-streets','streetcar-extensions','bus-extensions','geo-study']
     graph['inputs']={name:hashlib.sha256((ROOT/(name+'.json')).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
                      for name in inputs}
     print(graph['stats'])
