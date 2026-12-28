@@ -365,3 +365,9 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
 #gmLayers .gmRouteReview button{flex:1;min-width:0;padding:0;min-height:42px;border:1px solid #a79c87;border-radius:6px;text-align:center;background:#f3efdf;color:#123d34}
 #gmLayers .gmRouteReview button:hover,#gmLayers .gmRouteReview button:focus-visible{color:#fff;background:#123d34}
 #gmLayers label:has([data-show="archive"]){display:flex;align-items:center;gap:7px;min-height:44px;margin-bottom:6px}
+
+.gmCase{border-top:1px solid #c6bfac;padding:10px 0}
+.gmCase summary{cursor:pointer;font-weight:600}
+.gmCase summary small{display:block;margin:2px 0 0 16px;font-weight:400}
+.gmEvidence{padding:10px 12px;margin:10px 0;background:#f4efdf;border-left:3px solid var(--brick);line-height:1.4}
+.gmEvidence a{display:block;color:#154c43;text-decoration:underline;padding:6px 0;font-size:14px}

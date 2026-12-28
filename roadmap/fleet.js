@@ -36,7 +36,7 @@ const review47={
  ],
  "13": [
   3.52,
-  "Keep the Forest trial. The unclear sign and eastern limit need a period route order."
+  "Keep the Harwood trial for comparison only. D560 instead describes Forest via Exposition and Second to Myrtle."
  ],
  "15": [
   7.68,
@@ -96,7 +96,7 @@ Crosstown|Cole at Haskell|Parry at Exposition|D35 avoids Downtown. Follow Haskel
 Sunset|Second at Hatcher|Brooklyn at Pierce|D35 west on Commerce, south on Jefferson (Record), then Jefferson Boulevard, Marlborough and Brooklyn. D54 locates a 1947 Sunset car near Perkins. The precise Downtown movement remains open. D560 supports Pierce. The reverse of Second is a working estimate, consistent with the later D80 pairing.
 Hampton|Forney corridor at Dolphin|Brandon at Pierce|D35 shares Commerce and the Jefferson approach with Sunset but turns off earlier. Test Tyler, Burlington, Waverly and the Tate–Brandon jog. D560 supports Pierce. The precise Tyler turn and the later D80 pairing with Forney are provisional.
 Second|Brooklyn at Pierce|Second at Hatcher|D35 north on Jefferson (Record), east on Commerce, then Exposition, Parry and Second. D560 supports Hatcher. Test the Sunset pairing seen later in D80. The Fair Park approach and exact boarding point remain provisional.
-Forest ?|Commerce at Record|Forest near Second|D35 shows Forest north on Jefferson (Record) then east on Commerce. Harwood and Forest are a test connection. The sign is unclear and D78 uses a later number. Neither this number nor the endpoint is verified.
+Forest ?|Commerce at Record|Forest near Second|D35 shows Forest north on Jefferson (Record) then east on Commerce. Harwood and Forest are a test connection. D560 supports the earlier number but gives a conflicting path via Exposition and Second to Myrtle. March operation is unresolved.
 Forney|Brandon at Pierce|Forney corridor at Dolphin|D35 north on Jefferson (Record) and east on Commerce. At Parry take the Haskell branch toward Forney. D560 supports Dolphin. Test the reverse of Hampton. The eastern approach and the D80 pairing remain estimates.
 Trinity Heights|State at Haskell|Lancaster near Hobson|D35 west on Commerce and south on Record to the rail viaduct. Follow Eighth and Corinth toward Lancaster. D80 supports the earlier State pairing. Southern limit estimated, with no confirmed layover.
 Seventh|Colonial at Emery|Edgefield at Kings Highway|D22 and D53 support Ervay–Seventh. D35 and D560 favor Colonial to Emery beyond Forest. Follow Main, Market, Commerce, Record and Seventh. Edgefield is inferred. D608 describes a possible earlier turn at Tyler.
@@ -123,7 +123,89 @@ Western Heights|Lamar at Ross|Cement loop|D35 west on Commerce. At Houston test 
 
 // Each pair is an operating hypothesis, never a declaration of 1947 service.
 const fleetPairs=[[1,6],[2,16],[3,4],[5,15],[10,12],[11,14],[20,22]]
-const trialSigns=[13,18,19,30,32]
+// Identity, evidence for the particular Sunday and dispatch policy are separate.
+const sundaySources={
+ 35:['May 1942 · operator map and feeder key','https://theantiquarium.com/collections/city-maps-views/products/dallas-transportation-map-1942'],
+ 36:['May 1947 conversion · transit manual p. 115','https://library.ctr.utexas.edu/hostedpdfs/tti/1082-1f.pdf#page=135'],
+ 78:['June 1953 · downtown routing key','https://www.geographicus.com/P/AntiqueMap/dallas-mhwest-1953'],
+ 80:['Sept 10, 1949 · Dallas Express, p. 8','https://texashistory.unt.edu/ark:/67531/metapth1846533/m1/8/'],
+ 560:['1940 · retrospective streetcar index','https://www.tundria.com/trams/USA/Dallas-1940.php']
+}
+const sundayReview={
+ "13": {
+  "name": "Forest",
+  "title": "Earlier streetcar, Sunday unknown",
+  "identity": "Earlier route supported",
+  "sunday": "unknown",
+  "detail": "The 1940 reconstruction identifies 13 and the 1942 key lists Forest via Jefferson and Commerce. The map symbol near Fair Park appears to read 13. Neither gives a Sunday working for March 1947.",
+  "model": "The earlier account runs via Exposition and Second to Myrtle. The trial via Harwood to Second conflicts with that account. Treat its stops as a test only.",
+  "next": "Find a 1947 Forest routing order and Sunday car assignment.",
+  "refs": [
+   560,
+   35
+  ]
+ },
+ "18": {
+  "name": "Parkview",
+  "title": "Sunday service unlikely",
+  "identity": "Probable March streetcar",
+  "sunday": "unlikely",
+  "detail": "In 1942, feeder instructions for 46 and 48 sent rush-hour riders to Parkview but Sunday and off-peak riders to Mount Auburn. The reported May 1947 conversion of 18 to trolley coach supports a preceding streetcar line.",
+  "model": "Use 17 Mount Auburn as the Sunday connection in the model. The feeder instructions suggest limited service on 18 but cannot rule out every Sunday trip five years later.",
+  "next": "Check the Sunday car assignments for 17 and 18 before the May conversion.",
+  "refs": [
+   35,
+   36,
+   80
+  ]
+ },
+ "19": {
+  "name": "Abrams",
+  "title": "Later sign, March unconfirmed",
+  "identity": "Later numbered service",
+  "sunday": "unknown",
+  "detail": "The 1942 map shows Lakewood 23 and feeder 51 near Abrams. It does not identify a separate 19 there. The September 1949 change notice names Abrams on Elm. The June 1953 key supplies the number.",
+  "model": "Keep the later Hawkins and Pacific turn and Mockingbird limit for testing. Earlier service on the street does not establish this separate bus.",
+  "next": "Look for an Abrams inauguration date, destination number and Sunday bus sheet.",
+  "refs": [
+   35,
+   80,
+   78
+  ]
+ },
+ "30": {
+  "name": "Marsalis",
+  "title": "Later sign, March unconfirmed",
+  "identity": "Later numbered service",
+  "sunday": "unknown",
+  "detail": "The 1942 Beckley 22 loop already reached Marsalis and Saner. The September 1949 change notice names Marsalis on Elm. The June 1953 key supports 30.",
+  "model": "Retain the Beckley connection in the baseline. The later Houston viaduct trial would add a separate bus to Marsalis. A street name alone cannot establish that trip.",
+  "next": "Find the first separate Marsalis service order and its Sunday departures.",
+  "refs": [
+   35,
+   80,
+   78
+  ]
+ },
+ "32": {
+  "name": "University Park Express",
+  "title": "Express documented, Sunday unknown",
+  "identity": "Earlier express variants supported",
+  "sunday": "unknown",
+  "detail": "The 1942 map distinguishes 32N and 32S, with common downtown streets and separate University Park paths. The September 1949 notice still lists University Park expresses. Neither supplies Sunday hours for March 1947.",
+  "model": "The trial represents one working. It cannot stand for both variants. The word express alone does not establish a weekday restriction.",
+  "next": "Find day codes and Sunday or holiday restrictions for each variant.",
+  "refs": [
+   35,
+   80
+  ]
+ }
+}
+const trialSigns=Object.keys(sundayReview).map(Number)
+// false = baseline, true = stress test, a sign number adds that one trial.
+function runsOnSunday(n,scenario){
+ return !trialSigns.includes(n)||scenario===true||scenario===n
+}
 const fleetRecovery=300
 function fleetNetwork(routes){
  const lines=signReview.map(([name,from,to,note],i)=>{
@@ -137,7 +219,7 @@ function fleetNetwork(routes){
   const box=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
   const trial=trialSigns.includes(n)
   const holds=true
-  return {n,name,from,to,note:corridorNotes[n]||note,mode,pair,trip,service,box,fit,similar,overlap,trial,holds,
+  return {n,name,from,to,note:corridorNotes[n]||note,mode,pair,trip,service,box,fit,similar,overlap,trial,holds,review:sundayReview[n],
    source:trial?'Trial only':route.extension?'Junction estimates':corridorNotes[n]?'Reviewed estimate':'Prior model'}
  })
  for(const l of lines)if(l.pair){
@@ -147,9 +229,9 @@ function fleetNetwork(routes){
  }
  return lines
 }
-function fleetDay(lines,full){
+function fleetDay(lines,scenario=false){
  const fleet=[],starts=[]
- for(const line of lines)if(full||!line.trial)
+ for(const line of lines)if(runsOnSunday(line.n,scenario))
   for(const start of line.service.starts)starts.push({line,start})
  starts.sort((a,b)=>a.start-b.start||a.line.n-b.line.n)
  function assign(bus,line,start,back){

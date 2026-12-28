@@ -1,4 +1,20 @@
-# Game map · Prototype 49
+# Game map · Prototype 50
+
+**Game map → Layers → Five trial routes** opens the historical review for Sunday, March 2, 1947. **Sunday fleet** starts with 30 estimated destination signs. Add any one trial or select all 35 for a stress test. Selecting a held sign for inspection shows its dashed trace without dispatching vehicles. The study map, search, stops and single-line player retain all alternatives.
+
+| Sign | Route evidence | Sunday assessment |
+| --- | --- | --- |
+| 13 Forest | D560 describes a 1940 route via Exposition and Second to Myrtle. D35 lists Forest and appears to show 13 near Fair Park. | Unknown. The Harwood trial conflicts with that earlier path. Verify the alignment before relying on its times. |
+| 18 Parkview | D36 reports conversion in May 1947, supporting earlier rail service. | Unlikely. D35 feeders 46 and 48 direct Sunday riders to Mount Auburn. Five years separate those instructions from the target date. |
+| 19 Abrams | D35 shows other services along Abrams. D80 names Abrams in 1949 and D78 supports 19 in 1953. | Unknown. No separate 19 established in March. |
+| 30 Marsalis | D35 shows the Beckley 22 loop reaching Marsalis and Saner. D80 and D78 are later. | Unknown. Keep 22 without assuming a second bus. |
+| 32 University Park Express | D35 shows 32N and 32S. D80 refers to multiple expresses. | Unknown. No day codes found. One trial cannot represent both variants. |
+
+The evidence distinguishes a line’s existence from its Sunday schedule and actual dispatch. None of these five has a confirmed March 2 run or a confirmed suspension. The baseline is a modeling choice. No claim of confirmation for the other 30 is implied. D34 describes a 1942 reverse timetable, unavailable here. D80 mentions a Sunday **newspaper**. Its changes were effective September 12, 1949.
+
+The route-level review, source links and inclusion policy live in `roadmap/fleet.js`. A baseline day has 1,716 starts. Testing Parkview adds 58, each other trial adds 43. Keep the previous alignments, stops, travel times, simulation assumptions and the separate Typical Dallas model unchanged pending dated operating evidence.
+
+## Prototype 49
 
 Choose **Game map → Layers → Sunday stops**. The first 17 buttons cover the additions. **Other Sunday routes** holds the original 18. Pick a departure to update every stop and the terminal arrival. Click a stop for the other departures and any shared signs. For movement in clock time choose **Sunday fleet**. The single-line controls animate the geometry at an accelerated pace.
 

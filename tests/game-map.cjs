@@ -27,8 +27,27 @@ module.exports=function testGameMap(step,select){
  require('./corridors.cjs')(step)
  assert.match(canvas.innerHTML,/textPath/)
  assert(!/NaN|Infinity/.test(canvas.innerHTML))
+ for(const [width,height] of [[390,720],[1280,760]]){
+  canvas.clientWidth=width;canvas.clientHeight=height
+  click({gm:'evidence'})
+  assert.equal((panel.innerHTML.match(/class="gmCase"/g)||[]).length,5)
+  assert.match(panel.innerHTML,/Mount Auburn/)
+  assert.match(panel.innerHTML,/D560/)
+  for(const n of [13,18,19,30,32]){
+   click({scenario:String(n)})
+   assert(panel.innerHTML.includes('value="'+n+'" selected'))
+   assert.match(panel.innerHTML,/Sources and open question/)
+   assert(panel.innerHTML.includes(n===18?'1,774':'1,759'))
+  }
+  click({gm:'close'})
+ }
  click({gm:'fleet'})
  assert.match(panel.innerHTML,/All 35/)
+ assert.match(panel.innerHTML,/value="limited" selected/)
+ assert.match(panel.innerHTML,/1,716/)
+ click({fleet:'18'})
+ assert.match(panel.innerHTML,/Held · Run baseline/)
+ click({fleet:'0'})
  assert.match(canvas.innerHTML,/gmUnits/)
  assert.match(panel.innerHTML,/Inspect Triple Underpass/)
  click({gm:'plaza'})

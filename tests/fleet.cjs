@@ -8,6 +8,23 @@ module.exports=function verifyFleet(step){
  assert.notDeepEqual(lines[19].trip.track,lines[22].trip.track)
  // Every intermediate visit has the same distance and clock in the
  // published timetable, single-route player and fleet simulation.
+ const trials=[13,18,19,30,32]
+ assert.deepEqual(Array.from(lines.filter(l=>l.trial),l=>l.n),trials)
+ const baseline=day(lines)
+ assert.equal(baseline.starts.length,1716)
+ const sources=step('sundaySources')
+ for(const n of trials){
+  const l=lines[n-1]
+  assert.equal(l.review.sunday,n===18?'unlikely':'unknown')
+  assert(l.review.refs.length>=2&&l.review.refs.every(id=>sources[id][1].startsWith('https://')))
+  const test=day(lines,n)
+  assert.equal(test.starts.length,baseline.starts.length+l.service.starts.length)
+  for(const schedule of [baseline,test]){
+   const allowed=sign=>!trials.includes(sign)||(schedule===test&&sign===n)
+   assert(schedule.starts.every(s=>allowed(s.line.n)))
+   assert(schedule.fleet.every(bus=>bus.legs.every(leg=>allowed(leg.line.n))))
+  }
+ }
  const starts=day(lines,true)
  for(const l of lines){
   const bus=starts.fleet.find(b=>b.legs.some(a=>!a.back&&a.line===l))
