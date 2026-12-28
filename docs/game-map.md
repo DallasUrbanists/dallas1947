@@ -1,4 +1,26 @@
-# Game map · Prototype 44
+# Game map · Prototype 45
+
+## Phase 0 street selection
+
+Open **Game map → Layers**. Use **24**, **34** or **35** to run one line. The solid line shows the scheduled direction. A dashed trace shows where the estimated empty return differs. **Phase 1 street references** restores the wider inventory for comparison and search. The earlier citywide connectivity and mileage studies use that inventory and their earlier denominators. They do not measure completion of the smaller playable network.
+
+Keep all 194 Downtown survey records, the Triple Underpass approaches and portions serving the modeled transit network, including trial signs and their operating clearance. Keep the local stubs separate. The superseded straight viaduct is retained in the source history only. Keep private tracks distinct from public roads. Every other street remains available for later review. The archive toggle does not change vehicle paths.
+
+| Sign | Estimated run | Return assumption |
+| --- | --- | --- |
+| 24 Capitol | Lamar → Elm → Harwood → Ross → Peak → Capitol → Henderson → Vickery | Return via Homer and Goodwin to the pre-expressway approach. |
+| 34 Vickery | Monticello near Homer → diagonal approach → McCommas → McMillan → Henderson → Ross → Harwood → Elm → Lamar | Turn west at Monticello on the return. |
+| 35 Western Heights | Lamar → Commerce → Houston → Main portal → West Commerce → Edgefield → Walmsley → northern connection → West Commerce → Cement vicinity | Close the short western loop and return on two-way Main to Lamar. |
+
+D35 supplies the 1942 routing key and the street sequences near the terminals. D36 supports the trolley coach mode for 24 and 34. D62 establishes the plaza directions. D444 locates surviving streets. The March turns, street widths outside the plaza, western connector, precise end points, northern diagonal and choice of loop handoff remain provisional. Do not use the later D78 and D80 routings as proof of March service.
+
+The three running paths now come from the same ordered street links in the individual and Sunday views. Stops retain their original approach locations. Merge adjacent sections for review while retaining their source identifiers. The 44 ft estimate on interrupted Ross, Peak and Capitol sections joins neighboring provisional widths. Return time uses distance and assumed speed without passenger dwell. The resulting all-sign Sunday simulation uses 83 streetcars, 61 buses and 8 trolley coaches. This is a scheduling estimate.
+
+### Maintenance
+
+The corridor overlay in `roadmap/corridors.js` supplements the coach graph without editing the citywide input files. It allowlists complete records and separately clips partly served roads. Retain all route links, including those on the existing standalone trials, plus centerline overlaps with signed fleet paths. Avoid adding crossing streets just because they intersect. When an alignment changes, regenerate the selection and swept-body samples using the Prototype 45 research handoff, then run `npm test`. The archive holds the pinned input projection, checks, selection compiler and scope. The check includes all 35 outward paths plus three different empty returns at bends and intervals no longer than one foot. It excludes headroom, trolley wire, opposing traffic and unknown buildings.
+
+## Prototype 44 baseline
 
 ## Street alignment and vehicle clearance
 

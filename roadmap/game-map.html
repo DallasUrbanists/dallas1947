@@ -22,6 +22,13 @@
   </div>
   <div id="gmLayers" class="gmCard gmPop" hidden>
    <button data-gm="close" class="gmClose" aria-label="Close panel">×</button>
+   <strong>Review routes</strong>
+   <div class="gmRouteReview">
+    <button data-tram="24" aria-label="24 Capitol">24</button>
+    <button data-tram="34" aria-label="34 Vickery">34</button>
+    <button data-tram="35" aria-label="35 Western Heights">35</button>
+   </div>
+   <label><input type="checkbox" data-show="archive">Phase 1 street references</label>
    <strong>Map layers</strong>
    <button data-gm="fleet">Sunday fleet · 35 signs →</button>
    <button data-gm="streetcars">Streetcar tests · All lines →</button>
@@ -33,11 +40,11 @@
    <label><input type="checkbox" data-show="autoStreet">Raw Census fragments</label>
    <button data-gm="pilot">Census comparison →</button>
    <button data-gm="city">Fit Dallas limits</button>
-   <label id="phaseToggle"><input type="checkbox" id="gmCoverageCheck" data-show="coverage">Phase 0 coverage</label>
+   <label id="phaseToggle"><input type="checkbox" id="gmCoverageCheck" data-show="coverage">Citywide reference coverage</label>
    <button data-gm="coverage">Browse research cells →</button>
    <button data-gm="walk">Inspect restored streets →</button>
    <fieldset id="gmStudy">
-    <legend>Phase 0 street study</legend>
+    <legend>Citywide street references</legend>
     <label><input type="checkbox" data-show="study">Street comparison</label>
     <label><input type="checkbox" data-show="corridors">Freeway corridors</label>
     <label><input type="checkbox" data-show="removed">Show removed roads</label>

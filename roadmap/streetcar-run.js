@@ -5,6 +5,7 @@ const tramFeet=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 const tramMix=(a,b,t)=>a.map((v,i)=>v+t*(b[i]-v))
 
 function streetcarRuns(routes,index,phase){
+ const reviewed=corridorPlan(phase,index)
  const excluded=new Set(phase.reach.restricted)
  const shared=new Map()
  function follow([id,start,end],x,graph,road){
@@ -47,8 +48,9 @@ function streetcarRuns(routes,index,phase){
  function trip(r){
   if(r.test.error)throw Error(r.test.error)
   const road=!r.tram
-  const x=road?phase.bus:phase.extensions
-  const graph=road?phase.graph.coaches:phase.graph
+  const audited=!!corridorNotes[r.line]
+  const x=audited?reviewed.bus:road?phase.bus:phase.extensions
+  const graph=audited?reviewed.graph:road?phase.graph.coaches:phase.graph
   const keys=x.runs[r.line]
   const [from,to]=keys.map(k=>x.terminals[k])
   const arms=keys.map((k,i)=>{
@@ -56,6 +58,9 @@ function streetcarRuns(routes,index,phase){
    return ids.flatMap(key=>x.spans[key].map(span=>follow(span,x,graph,road)))
   })
   const core=r.test.links.map(link=>({...link,core:true}))
+  // The source Downtown model ends on the old local stub. Leave its
+  // stops intact and branch from Commerce at Houston for through travel.
+  if(+r.line===35&&core.pop()?.id!=='bus-west-1')throw Error('Review Houston junction')
   const links=[...arms[0].reverse().map(l=>({...l,reverse:!l.reverse,points:l.points.slice().reverse()})),...core,...arms[1]]
   // Test road vehicles on an unclipped graph with the same grade rules.
   // A geometric crossing alone does not grant a turn.
@@ -87,7 +92,8 @@ function streetcarRuns(routes,index,phase){
    l.end=feet
   }
   const {track,length}=roundStreetcarPath(path,road?34:42)
-  return {mode:r.mode,from,to,links,feet,segments,track,length,offset,note:x.notes[r.line]}
+  const returning=audited?corridorReturn(r.line,links,index):null
+  return {mode:r.mode,from,to,returning,links,feet,segments,track,length,offset,note:x.notes[r.line]}
  }
  for(const r of routes){
   try{

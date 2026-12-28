@@ -24,6 +24,7 @@ module.exports=function testGameMap(step,select){
  require('./through-runs.cjs')(step)
  require('./route-stops.cjs')(step)
  require('./fleet.cjs')(step)
+ require('./corridors.cjs')(step)
  assert.match(canvas.innerHTML,/textPath/)
  assert(!/NaN|Infinity/.test(canvas.innerHTML))
  click({gm:'fleet'})
@@ -41,6 +42,13 @@ module.exports=function testGameMap(step,select){
  assert.match(panel.innerHTML,/Myrtle/)
  click({gm:'close'})
  const query=q=>{search.value=q;search.oninput();step('0');return panel.innerHTML}
+ const archive=checked=>{select('#gmLayers').onchange({target:{dataset:{show:'archive'},checked}});step('0')}
+ assert.doesNotMatch(query('east-junius'),/data-go=/)
+ archive(true)
+ assert.match(query('east-junius'),/data-go=/)
+ archive(false)
+ assert.doesNotMatch(query('east-junius'),/data-go=/)
+ click({gm:'close'})
  const pilots=step('censusPilot')
  assert.equal(pilots.length,3)
  for(const [i,g] of pilots.entries()){
@@ -119,6 +127,7 @@ module.exports=function testGameMap(step,select){
   }
   assert.equal(endpoint,graph.links['return-houston'][0][0])
  }
+ archive(true)
  assert.match(query('N Houston St'),/Restored/)
  click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
  assert.match(panel.innerHTML,/Connecting sections/)
@@ -217,6 +226,7 @@ module.exports=function testGameMap(step,select){
   assert.match(panel.innerHTML,/Modeled stops · 58/)
   assert.equal((panel.innerHTML.match(/data-clock=/g)||[]).length,58)
   assert.match(panel.innerHTML,/Choose a departure/)
+  archive(false)
   click({gm:'coaches'})
   assert.match(panel.innerHTML,/8 \/ 8/)
   assert.match(panel.innerHTML,/292<\/b>stop visits/)
@@ -225,6 +235,7 @@ module.exports=function testGameMap(step,select){
   for(const tram of lines.concat(coaches)){
    click({tram})
    assert.match(panel.innerHTML,/Connected in travel order/)
+   if(['24','34','35'].includes(tram))assert.match(canvas.innerHTML,/data-return=/)
    assert.match(panel.innerHTML,lines.includes(tram)?/Run streetcar/:['24','34'].includes(tram)?/Run trolley coach/:/Run bus/)
    assert.doesNotMatch(panel.innerHTML,/undefined|NaN/)
    if(['3','20','24'].includes(tram)){
@@ -341,6 +352,7 @@ module.exports=function testGameMap(step,select){
  assert.match(query('American Seating'),/data-go=/)
  click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
  assert.match(panel.innerHTML,/May 1950/)
+ archive(true)
  assert.match(query('Clover Alley'),/Clover Alley/)
  const keys=new Set([...net.ids,...net.restored,...net.landscape])
  assert.equal(keys.size,net.roads.length+net.repairs.length+net.places.length)
@@ -350,6 +362,7 @@ module.exports=function testGameMap(step,select){
   assert(plates.every(i=>i>0&&i<=18)&&oids.every(i=>!hidden.has(String(i))))
   assert(width>0&&pts.length>=2&&pts.flat().every(Number.isFinite))
  }
+ archive(true)
  for(const id of [net.ids[0],net.restored[0],net.landscape[0]]){
   assert.match(query(id),/data-go=/)
   click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
@@ -415,9 +428,11 @@ module.exports=function testGameMap(step,select){
  assert(select('#gmCoverageKey').hidden)
  select('#gmLayers').onchange({target:{dataset:{show:'print'},checked:false}})
  click({gm:'finishCoverage'})
+ archive(true)
  assert.match(query('trace-cochran-east'),/Cochran/)
  assert.match(query('east-junius'),/Junius/)
  assert.match(query('sd-grand'),/Grand/)
+ archive(false)
  assert.match(query('geo-white-rock'),/White Rock Lake/)
  click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
  assert.match(panel.innerHTML,/D301|D300/)

@@ -48,7 +48,9 @@ module.exports=function throughRuns(step){
    out.push({line:r.line,from:t.from,to:t.to,note:t.note,feet:t.length,track:t.track,links:t.links,stops})
   }
   const data=road?phase.bus:phase.extensions
-  for(const item of data.roads)assert(used.has(item.id),item.id)
+  const retired=['bus-capitol-11','bus-west-18']
+  for(const item of data.roads)assert.equal(used.has(item.id),!retired.includes(item.id),item.id)
+  if(road)for(const id of ['R11-051','R11-052',...retired])assert(!used.has(id))
   function breaks(key,change){
    const features=new Map(index),copy=fleet.map(r=>({...r}))
    if(change)change(features)
@@ -59,8 +61,8 @@ module.exports=function throughRuns(step){
   if(road){
    assert.equal(breaks('bus-south-13'),'20,22,23')
    assert.equal(breaks('bus-ross-4'),'24,34')
-   assert.equal(breaks('bus-west-18'),'35')
-   assert.equal(breaks(null,m=>m.set('bus-west-18',{...m.get('bus-west-18'),type:'rail'})),'35')
+   assert.equal(breaks('p45-west'),'35')
+   assert.equal(breaks(null,m=>m.set('p45-west',{...m.get('p45-west'),type:'rail'})),'35')
    assert.equal(phase.graph.coaches.stats.groups,1)
   }else{
    assert.equal(breaks('car-viaduct-1'),'10,11,12,14,16,17,18')
