@@ -167,10 +167,10 @@ void main(){
  } else {
   res+=lamps*(1.-day)*vec3(.76,.47,.123);
   if(location.y>105.&&paint.r<2.)res+=vec3(.59,.028,.007)*(1.-day)*exp(-dot(neon,neon)*.012);
-  if(location.y>4.8 && letter.x< -2.5 && letter.x> -3.5){
+  if((location.y>4.8||letter.y>=2.) && letter.x< -2.5 && letter.x> -3.5){
     // A window with explicit occupancy keeps its arch and lower panes in sync.
     bool lit=letter.y>=0. ? letter.y>.5 : fract(sin(dot(floor(location*.313),vec3(3.,13.,37.)))*939.15)>.62;
-    if(lit)res+=vec3(.76,.45,.112)*(1.-day);
+    if(lit)res+=vec3(.76,.45,.112)*(1.-day)*(letter.y==3.?.54:letter.y==4.?1.22:1.);
   }
  }
  float m=min(cell.x,cell.y);
@@ -493,7 +493,7 @@ function graphics(useBabylon){
    drawKirby(eye,benchmark)
    drawCourt(eye,benchmark)
    drawCity(eye,benchmark)
-   for(const draw of drawSites)draw(eye,benchmark)
+   for(const [i,draw] of drawSites.entries())draw(eye,benchmark,streamedSites[i].name==='Skillern'?opacity.adjoining:1)
    drawMajestic(eye,benchmark)
    drawGulf(eye,benchmark)
    drawUnion(eye,benchmark)
