@@ -323,3 +323,8 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
 #gmInfo .gmRank button{justify-content:space-between;padding:10px 6px;text-align:left;font-size:14px}
 #gmInfo .gmRank button[aria-current=true]{background:#e6ede5}
 #gmInfo .gmRank b{font-variant-numeric:tabular-nums;color:#006256}
+
+#gmInfo .gmLeg{margin:8px 0 12px;font:20px/1.25 Georgia,serif;color:#123b34}
+#gmInfo [data-tram][data-leg]{min-height:40px}
+#gmInfo .gmStep [data-tram]{background:#14453c;color:white}
+#gmInfo .gmStep [data-tram]:hover{background:#246452}

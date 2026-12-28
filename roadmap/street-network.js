@@ -92,7 +92,7 @@ function streetNetwork({graph,edits},index){
    }
   }
   const result={out:Math.round(outward[target]),back:Math.round(inward[origin]),feet,total,
-    share:(100*feet/total).toFixed(2),streets,restricted,
+    nodes:Array.from(outward,Number.isFinite),share:(100*feet/total).toFixed(2),streets,restricted,
     districts:coverage.districts.map(([name,cell,inside,x,y])=>{
      let nearest=Infinity
      if(inside)for(let i=0;i<nodes.length;i++)if(Number.isFinite(outward[i]))nearest=Math.min(nearest,Math.hypot(nodes[i][0]-x,nodes[i][1]-y))

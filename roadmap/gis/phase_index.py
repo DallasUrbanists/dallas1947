@@ -117,6 +117,27 @@ def main(study,out):
     new=[current[k] for k in allnames]
     for k,g in zip(allnames,new,strict=True):
         associate(k,'streets',g)
+    # Keep the mileage-ranked replay reproducible. These are additional
+    # approaches to a model edge, not new links across rail or water.
+    approaches=get('streetcar-streets')
+    barriers=sh.STRtree(obstacles)
+    for row in approaches:
+        k=row['id']
+        origin=current[row['from']].coords[row['at']]
+        g=sh.LineString([origin,row['end']])
+        assert k not in current and total.covers(g) and g.length>0,k
+        # The separately drawn Record rail evidence ends at Young within
+        # survey rounding. Permit only that contact, never an onward crossing.
+        for i in barriers.query(g,predicate='dwithin',distance=row['width']/2):
+            other=barriers.geometries[i]
+            rail=next(r for r in get('geo-study')['features'] if r['id']==row['meetingRail'])
+            assert rail['kind']=='rail' and other.equals(sh.LineString(rail['points'])),k
+            assert other.boundary.distance(sh.Point(origin))<1 and not other.crosses(g),k
+            assert g.buffer(row['width']/2).intersection(other).within(sh.Point(origin).buffer(row['width']/2+1)),k
+        assert all(g.intersection(line).equals(sh.Point(origin)) for line in current.values() if g.intersects(line)),k
+        current[k]=originals[k]=g
+        row['points']=list(g.coords)
+        associate(k,'streets',g)
     lines=list(originals.values())+new
     labels=list(originals)+allnames
     building=active=road=0
@@ -158,7 +179,7 @@ def main(study,out):
     feet[0]=sum(g.length for g in new)
     graph=compile_graph(dict(zip(labels,lines)),total,edits,out)
     inputs = ['downtown','regional','coverage','trace-recovery','recovery','plan-buildings',
-              'infill','restored','outlying','restored-holds','street-edits','street-joins','street-repairs']
+              'infill','restored','outlying','restored-holds','street-edits','street-joins','street-repairs','streetcar-streets','geo-study']
     graph['inputs']={name:hashlib.sha256((ROOT/(name+'.json')).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
                      for name in inputs}
     print(graph['stats'])
@@ -187,7 +208,7 @@ def main(study,out):
            if token('estimate',[n,p,pts]) in edits['retire']}
     dump(ROOT/'network.json',dict(audit=audit,roads=network,ids=nkeys,restored=skeys,landscape=gkeys,
         edits=edits,prior=prior,joins=fixes,
-        reach=reach,graph=graph,widths=warnings,cells={i:{k:(len(v) if k=='ends' else v) for k,v in d.items() if v} for i,d in changes.items() if any(d.values())}))
+        approaches=approaches,reach=reach,graph=graph,widths=warnings,cells={i:{k:(len(v) if k=='ends' else v) for k,v in d.items() if v} for i,d in changes.items() if any(d.values())}))
 if __name__=='__main__':
     review=get('road-review')
     get_excluded=set(review['removed'])|set(get('surface')['later'])|set(map(str,review['pending']))

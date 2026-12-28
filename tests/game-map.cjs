@@ -13,7 +13,14 @@ module.exports=function testGameMap(step,select){
   attrs[id]={}
   select('#'+id).setAttribute=(k,v)=>attrs[id][k]=v
  }
+ // Capture controller inputs without adding test hooks to the delivered site.
+ step(`const runStreetcars=streetcarTests
+  streetcarTests=(...args)=>{
+   globalThis.streetcarFixture={check:runStreetcars,args}
+   return runStreetcars(...args)
+  }`)
  step("page('game-map')")
+ require('./streetcars.cjs')(step)
  assert.match(canvas.innerHTML,/textPath/)
  assert(!/NaN|Infinity/.test(canvas.innerHTML))
  const query=q=>{search.value=q;search.oninput();step('0');return panel.innerHTML}
@@ -158,8 +165,42 @@ module.exports=function testGameMap(step,select){
    assert(job.runs.every(run=>run.length>1))
   }
   const gain=repairs.reduce((sum,job)=>sum+job[mode],0)
-  assert(Math.abs(reach-baseline[mode]-gain)<.02)
+  const record=graph.links['record-south-young']
+  assert(record.length===1&&seen.has(record[0][1])&&!blocked.has('record-south-young'))
+  assert.equal(record[0][0],graph.links['dt-record-young-wood'][0][0])
+  assert.equal(Math.round(record[0][2]),369)
+  assert(Math.abs(reach-baseline[mode]-gain-record[0][2])<.02)
   assert.equal((gain/5280).toFixed(2),'81.20')
+ }
+ // Follow paths through the delivered map in both responsive layouts.
+ for(const [width,height] of [[390,720],[1280,760]]){
+  canvas.clientWidth=width;canvas.clientHeight=height
+  step("page('game-map')")
+  click({gm:'streetcars'})
+  assert.match(panel.innerHTML,/10 \/ 10/)
+  assert.match(panel.innerHTML,/122<\/b>stop visits/)
+  assert.doesNotMatch(panel.innerHTML,/ · 1 turns/)
+  assert.match(panel.innerHTML,/6 routes/)
+  const lines=Array.from(panel.innerHTML.matchAll(/data-tram="(\d+)"/g),m=>m[1])
+  assert.deepEqual(lines,'1 3 4 10 11 12 14 16 17 18'.split(' '))
+  for(const tram of lines){
+   click({tram})
+   assert.match(panel.innerHTML,/Connected in travel order/)
+   if(tram==='1')assert.match(panel.innerHTML,/St. Paul → Live Oak/)
+   if(tram==='16')assert.match(panel.innerHTML,/Main → Market → Commerce → Record/)
+   const total=Number(panel.innerHTML.match(/Step through (\d+) legs/)[1])
+   for(const leg of [0,total-1]){
+    click({tram,leg:String(leg)})
+    assert(panel.innerHTML.includes('Leg '+(leg+1)+' of '+total))
+    assert.match(canvas.innerHTML,/data-trace="streetcar"/)
+    assert(!/NaN|Infinity/.test(canvas.innerHTML))
+   }
+  }
+  click({gm:'streetcars'})
+  click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
+  assert.match(panel.innerHTML,/D301/)
+  assert.equal((panel.innerHTML.match(/data-tram=/g)||[]).length,6)
+  click({gm:'home'})
  }
  const spans=net.edits.crossings[0].ids.map(id=>graph.links[id])
  assert.equal(spans[0][0][0],graph.links['dt-houston-young-wood'][0][0])
@@ -181,10 +222,10 @@ module.exports=function testGameMap(step,select){
   click({gm:'repairZoom'})
   assert.match(panel.innerHTML,/Full area/)
   click({mode:'walk'})
-  assert.match(panel.innerHTML,/753.96 mi/)
+  assert.match(panel.innerHTML,/754.03 mi/)
   assert.match(panel.innerHTML,/S Lamar Street/)
   click({mode:'drive'})
-  assert.match(panel.innerHTML,/752.77 mi/)
+  assert.match(panel.innerHTML,/752.84 mi/)
   click({gm:'close'})
   click({gm:'routesCheck'})
   for(const mode of ['drive','walk']){
