@@ -169,6 +169,13 @@ const batch10Visits=[
  ['A11E','Anderson storefront','2101 Elm · Olive',1090,166.6,.91,.255],
  ['A3W','Avery','Market and Pacific',79.5,244,1.91123,.326],
  ['D4W','Baron Building','915 Jackson',362,-97.5,-1.00813,.255]]
+const elmCommerceVisits=[
+ ['D8','Purvin-Hexter','2038 Commerce · Pearl',1131,8.6,-3.09,.255],
+ ['A8','Rialto','1525–27 Elm · Theater entrance',784.2,166.6,.007,.276],
+ ['A6','Elm at Field','1215–19 Elm · Before the Rio Grande tower',608,166.5,-.5317,.27],
+ ['D3E','Roos-Freedman','800–802 Commerce · Garment factory',186,8.84,2.66,.277],
+ ['B7E','S. H. Kress','1404–10 Elm · Variety store',677.9,184.6,3.14,.36],
+ ['D3E','Justin McCarthy','805–07 Jackson · Garment factory',213,-96.7,0,.255]]
 function guideDestinations(){
  const featured=[0,10,6,43,3,1,72,65,39,41,13,18,77,64]
  const items=visits.map(([key,name,note,x,z],i)=>({
@@ -199,6 +206,7 @@ function guideDestinations(){
   ['C9','Edwards & Phillips','1608–10 Main · The two-story jewelry storefront',825.1,98.3,3.14,.16],
   ['C9','Great National Life','1604–06 Main · The Sumpter Building',811.6,98.3,3.14,.4],
   ['B10','White-Plaza Hotel','103 North Harwood · Look above the lobby for the bridge',1065.9,116.6,-1.57,.53],
+  ...elmCommerceVisits,
  ]){
   const [key,name,note,x,z]=entry
   items.push({key,name,note,x,z,rank:null,visit:()=>visitSite(-1,entry)})

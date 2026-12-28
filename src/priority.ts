@@ -62,7 +62,12 @@ const prioritySites=[
  ['Akard','A7',/^A7-P0[345]$/, .39],
  ['Anderson','A11E',/^A11E-P07$/, .39],
  ['Avery','A3W',/^A3W-P01$/, .39],
- ['Baron','D4W',/^D4W-P04$/, .39]
+ ['Baron','D4W',/^D4W-P04$/, .39],
+ ['Purvin','D8',/^D8-P11$/,.39],
+ ['Rialto','A8',/^A8-P09$/,.39],
+ ['Life1947','A6',/^A6-P16$/,.39],
+ ['Roos','D3E',/^D3E-P0[12]$/,.39],
+ ['Kress','B7E',/^B7E-(P0[23]|R0[12]|X01)$/,.39]
 ].map(([name,zone,pattern,margin])=>{
  const owns=(r)=>pattern.test(r.id)||(name==='Titche'&&r.f==='titche')
  const entries=SECTIONS[zone].filter(owns)
@@ -81,6 +86,7 @@ const prioritySites=[
  }
  const X=points.map(p=>p.x),Z=points.map(p=>p.z)
  function* raw(level){
+  if(['Purvin', 'Rialto', 'Life1947', 'Roos', 'Kress'].includes(name))return yield* buildElmCommerceLandmark(name,entries,level)
   if(name==='Sanger')return yield* buildSanger(level)
   if(['Wood','Bluitt','Gas','Reserve','Church'].includes(name))return yield* buildWoodLandmark(name,entries,level)
   if(['Bailey','Allen','Elm','Lone','Bell'].includes(name))return yield* buildTradeLandmark(name,entries,level)

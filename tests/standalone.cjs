@@ -241,8 +241,8 @@ const state=expr=>vm.runInContext(expr,env)
 {
  const report=state(`(()=>{
   // Map arrivals opposite a wall must keep the target in view when the boom retracts.
-  for(const name of ['County Records','Greyhound','Sanger Brothers','Titche-Goettinger','Ferris Plaza']){
-   const [,,,x,z,yaw,pitch]=visits.find(v=>v[1]===name)
+  for(const name of ['County Records','Greyhound','Sanger Brothers','Titche-Goettinger','Ferris Plaza',...elmCommerceVisits.map(v=>v[1])]){
+   const [,,,x,z,yaw,pitch]=[...visits,...elmCommerceVisits].find(v=>v[1]===name)
    if(!openPoint({x,z})||curb({x,z})<7.7)throw Error(name+' arrival off sidewalk')
    for(const distance of [1.5,2,4,CAMERA_DEFAULT.distance,8]){
     const camera=chooseOrbit({...metres({x,z}),y:1.786},yaw,pitch-.13,distance,cameraSolidPoint,fromMetres,'street')
@@ -260,13 +260,13 @@ const state=expr=>vm.runInContext(expr,env)
    }
   }
   if(new Set(prioritySites.map(s=>s.name)).size!==prioritySites.length)throw Error('Repeated priority site name')
-  if(Object.keys(REVIEW56).length!==56||prioritySites.slice(5).some(s=>!REVIEW56[s.name]))throw Error('Incomplete R3 landmark coverage')
+  if(Object.keys(REVIEW56).length!==56||prioritySites.slice(5,61).some(s=>!REVIEW56[s.name]))throw Error('Incomplete R3 landmark coverage')
   for(const row of guideDestinations().slice(91)){
    if(!openPoint(row)||curb(row)<7.68)throw Error('Blocked landmark arrival '+row.name)
   }
-  if(prioritySites.length!==61||prioritySections.size!==192||streamedSites.length!==68)throw Error('Priority coverage')
+  if(prioritySites.length!==66||prioritySections.size!==202||streamedSites.length!==73)throw Error('Priority coverage')
   if([...prioritySections].some(k=>nineParts.has(k)))throw Error('Repeated landmark')
-  if(!['B1-P04','B10-P02','B3E-P03','F1-P01','D3E-P04'].every(k=>prioritySections.has(k)))throw Error('Missing section')
+  if(!['B7E-P02', 'B7E-P03', 'B7E-R01', 'B7E-R02', 'B7E-X01', 'D3E-P01', 'D3E-P02', 'A6-P16', 'A8-P09', 'D8-P11','B1-P04','B10-P02','B3E-P03','F1-P01','D3E-P04'].every(k=>prioritySections.has(k)))throw Error('Missing section')
   try{
    for(const site of prioritySites){
     const low=finishAdolphus(site.build(0)),counts=[]
@@ -276,10 +276,19 @@ const state=expr=>vm.runInContext(expr,env)
      if(!surveyMetres||![p,c,uv].every(a=>a.every(Number.isFinite))||p.length!==c.length||uv.length*3!==p.length*2||
         !Number.isInteger(n)||n<100||n>[11000,42000,84000][i]||n<=(counts[i-1]||0))throw Error(site.name+' invalid mesh '+i+' '+n)
      counts.push(n)
-     if(REVIEW56[site.name]&&site.name!=='Skillern'){
+     if((REVIEW56[site.name]&&site.name!=='Skillern')||['Purvin', 'Rialto', 'Life1947', 'Roos', 'Kress'].includes(site.name)){
       let lit=0
       for(let v=0;v<uv.length;v+=6)if(uv[v]===-3&&uv[v+1]>=2||uv[v]===-7.25)lit++
       if(!lit)throw Error(site.name+' missing R3 night lighting at tier '+i)
+     }
+     if(['Purvin', 'Rialto', 'Life1947', 'Roos', 'Kress'].includes(site.name)){
+      const top={Purvin:8.534,Rialto:15.85,Life1947:13.411,Roos:13.411,Kress:22.555}[site.name]
+      let a=0
+      for(let k=0;k<p.length;k+=9){
+       if(site.name==='Life1947'&&p[k+1]>15)throw Error('Later Rio Grande tower in street scene')
+       if([1,4,7].every(j=>Math.abs(p[k+j]-top)<.002))a+=Math.abs((p[k+3]-p[k])*(p[k+8]-p[k+2])-(p[k+6]-p[k])*(p[k+5]-p[k+2]))/2
+      }
+      if(a<45)throw Error(site.name+' roof coverage')
      }
      if(site.name==='Ferris'){
       const f=metres({x:-44.75,z:-219.85})
@@ -303,6 +312,14 @@ const state=expr=>vm.runInContext(expr,env)
      if(seen.at(-1)!==counts[i])throw Error(site.name+' failed swap '+i)
     }
     if(seen.length!==4||releases!==2)throw Error(site.name+' buffer retention')
+    if(['Purvin', 'Rialto', 'Life1947', 'Roos', 'Kress'].includes(site.name)){
+     uiPrefs.landmark=landmarkNames[2]
+     for(const [d,tier] of [[119,2],[135,2],[139,1],[225,0],[210,1],[119,2],[140,1],[115,2],[230,0]]){
+      const start=seen.length,eye={x:site.bounds[0]-d,z:site.bounds[2]}
+      for(let j=0;j<40&&(!j||seen.at(-1)!==counts[tier]);j++)draw(eye)
+      if(seen.at(-1)!==counts[tier]||tier===1&&seen[start-1]===counts[2]&&seen.slice(start).includes(counts[0]))throw Error(site.name+' distance '+d)
+     }
+    }
    }
   }finally{uiPrefs.landmark=prev}
   if(signs.size!==keys)throw Error('Missing signs in resident atlas '+keys+' to '+signs.size)
@@ -314,6 +331,56 @@ const state=expr=>vm.runInContext(expr,env)
   return out
  })()`)
  console.log('Priority and R3 meshes, transitions, clearances and survey coverage',report)
+}
+
+// Follow actual survey edges, including faces split around party walls.
+{
+ const previous=state('uiPrefs.landmark')
+ try{
+ for(let detail=0;detail<3;detail++){
+  state('uiPrefs.landmark=landmarkNames['+detail+']')
+   const walks=state(`(()=>{
+   const results={}
+   for(const [zone,id,j,off] of [
+['B7E', 'P02', 2, 1.45],
+  ['B7E', 'P03', 0, 1.45],
+  ['B7E', 'P03', 2, 1.45],
+  ['D3E', 'P01', 0, 1.45],
+  ['D3E', 'P01', 1, 1.45],
+  ['D3E', 'P01', 3, 1.45],
+  ['D3E', 'P02', 1, 1.45],
+  ['D3E', 'P02', 3, 1.45],
+  ['A6', 'P16', 0, 1.45],
+  ['A6', 'P16', 1, 1.45],
+  ['A6', 'P16', 2, 1.45],
+  ['A8', 'P09', 0, 1.45],
+  ['A8', 'P09', 2, 1.45],
+  ['D8', 'P11', 1, 1.45],
+  ['D8', 'P11', 2, 1.45]]){
+    const r=SECTIONS[zone].find(r=>r.id===zone+'-'+id),[x,z,u,v]=r.edges[j]
+    const A=metres({x,z}),B=metres({x:u,z:v}),dx=B.x-A.x,dz=B.z-A.z,w=Math.hypot(dx,dz)
+    const sample=(u,d)=>{
+     const q={x:A.x+dx*u+d*dz/w,z:A.z+dz*u-d*dx/w}
+     const result=fromMetres(q),back=metres(result)
+     if(Math.hypot(back.x-q.x,back.z-q.z)>.001)throw Error('Unstable coordinate at '+r.id+' '+j+' '+u+' '+d)
+     return result
+    }
+    const closed=[]
+    for(const side of [1,-1])for(let i=0;i<=80;i++){
+     if(!openPoint(sample(side===1?i/80:1-i/80,off)))closed.push(i)
+    }
+    results[r.id+'/'+j+'@'+off]={closed,inside:openPoint(sample(.5,-.3))}
+   }
+   return results
+   })()`)
+   assert.equal(Object.keys(walks).length,15)
+   for(const [id,test] of Object.entries(walks)){
+    assert.equal(test.closed.length,0,id+' approach')
+    assert.equal(test.inside,false,id+' interior')
+   }
+ }
+ }finally{state('uiPrefs.landmark='+JSON.stringify(previous))}
+ console.log('15 two-way routes, 2430 samples per preset and six arrival positions')
 }
 
 // Nine studies. Only sites tied to registered survey sections stream in the city.
@@ -1004,7 +1071,7 @@ ids.chooseExperience.onclick();ids.stpaul.onclick();frame(t+=15)
 assert.match(ids.storeGuide.textContent,/Titche/)
 press('b');assert.match(ids.placeResults.innerHTML,/Ferris Plaza/);assert.match(ids.placeResults.innerHTML,/Hotel Southland/)
 assert.match(ids.placeResults.innerHTML,/First Presbyterian/);assert.match(ids.placeResults.innerHTML,/Interurban yard/);assert.match(ids.placeResults.innerHTML,/Cokesbury/)
-assert.equal(state('guideDestinations().length'),130)
+assert.equal(state('guideDestinations().length'),136)
 ids.findPlace.value='republic';ids.findPlace.oninput();assert.match(ids.placeResults.innerHTML,/Republic National/)
 ids.result23.onclick();assert.match(ids.placeCard.innerHTML,/Field guide/);ids.visitPlace.onclick();frame(t+=25);assert.equal(ids.sheet.hidden,true)
 press('m');visit(19);frame(t+=25)
@@ -1082,7 +1149,7 @@ const overview=state('placeGroups(placeTree(guideDestinations().map(mapPoint),gu
 const terminalIds=state('guideDestinations().flatMap((p,i)=>p.terminal?[i]:[])')
 assert.equal(terminalIds.length,3)
 const counts=overview.flatMap(n=>n.indices).concat(terminalIds)
-assert.equal(counts.length,130);assert.equal(new Set(counts).size,130)
+assert.equal(counts.length,136);assert.equal(new Set(counts).size,136)
 const cluster=overview.find(g=>g.indices.length>3)
 const button=ids['cluster'+cluster.indices[0]]
 assert.equal(button.hidden,false);assert.equal(Number(button.textContent),cluster.indices.length)
@@ -1215,7 +1282,7 @@ for(const key of names){
  assert.equal(typical.calls.filter(c=>c.day!==3).length,rows.length)
 }
 assert.equal(dated,345)
-for(let i=0;i<130;i++){
+for(let i=0;i<136;i++){
  const marker=ids['marker'+i]
  if(terminalIds.includes(i)){
   assert.equal(marker.hidden,false)
@@ -1305,7 +1372,7 @@ reduced=true;measuredHeight=340;ids.menuHome.onclick()
 assert.equal(transitions.length,3);ids.close.onclick()
 assert.equal(state('dialogHeight'),0)
 console.log('Verified menu height changes, interruption, inline resize and reduced motion with simulated measurements')
-console.log('Verified the searchable map, all 130 destinations, pan/zoom/pinch, 18 lines, day/time presets, switch and direct project notes')
+console.log('Verified the searchable map, all 136 destinations, pan/zoom/pinch, 18 lines, day/time presets, switch and direct project notes')
 console.log('Verified look toggle, release, menus, fallback, fountain visit and audio event wiring')
 console.log('Packaged offline module: launched, drew scene, boarded, seated and exited via controls.',calls,'draw calls across test frames.')
 const menuMedia=env.window.matchMedia
