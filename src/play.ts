@@ -318,7 +318,7 @@ function eyeCamera(){
  if(viewing==='horse')return horseView()
  if(viewing==='bank')return bankView()
  if(viewing==='windows')return windowView(windowNo)
- let v={...player,y:1.636+Math.max(0,courthouseFoot(player),municipalFoot(player))+(curb(player)>7.68?.15:0)+(walking&&!reduced()?.024*sin(walkCycle):0),zoom:1.61}
+ let v={...player,y:1.636+Math.max(0,courthouseFoot(player),municipalFoot(player),ferrisRise(player))+(curb(player)>7.68?.15:0)+(walking&&!reduced()?.024*sin(walkCycle):0),zoom:1.61}
  if(mode==='intro'){
    let aspect=innerWidth/innerHeight
    return {x:950,y:2.59,z:85.9,yaw:aspect<1?.943:.827,pitch:aspect<1?.212:.292,zoom:aspect<1?1.15:1.57}

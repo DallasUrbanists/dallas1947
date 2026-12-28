@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import shapely as sh
 from coverage import make_grid
+from street_graph import review as edit_roads, inventory, compile_graph
 from network import sources,exact
 from surface import get,dump,ROOT
 
@@ -49,8 +50,12 @@ def main(study,out):
     feet=Counter()
     nkeys=[];skeys=[];gkeys=[]
     new=[];allnames=[];provisional=[]
-    for name,park,width,plates,oids,pts,gap in network:
-        k=token('estimate',[name,park,pts])
+    edits=get('street-edits')
+    original=network
+    network=[]
+    for k,row in edit_roads(original, token, edits):
+        name,park,width,plates,oids,pts,gap=row
+        network.append(row)
         assert plates and oids and all(1<=p<=18 for p in plates)
         g=sh.LineString(pts)
         assert g.is_valid and g.length>=103
@@ -84,12 +89,20 @@ def main(study,out):
     lake=sh.STRtree(water)
     assert not len(lake.query(new,predicate='intersects')[0])
     # Endpoint coincidence reports geometric proximity only, not grade or routing.
-    lines=existing+new
+    originals=inventory(plan,baseline,holds,saved,skeys)
+    assert len(originals)==len(existing)
+    for key,change in edits['trim'].items():
+        anchor=change.get('startAt') or change['endAt']
+        assert originals[change['keep']].distance(sh.Point(anchor))<.01
+    for key,change in edits['retire'].items():
+        assert change['keep'] in originals
+    lines=list(originals.values())+new
+    labels=list(originals)+allnames
     topology=sh.STRtree(lines)
     ends=[];risk=[];warnings=Counter()
     for j,g in enumerate(lines):
         k=j-len(existing)
-        label=allnames[k] if k>=0 else 'source-'+str(j)
+        label=labels[j]
         if k>=0:
             for h in shapes.query(g,predicate='dwithin',distance=provisional[k]*.5):
                 d=buildings[h].distance(g)
@@ -111,6 +124,13 @@ def main(study,out):
             w=csv.writer(handle);w.writerow(head.split());w.writerows(data)
     total=sh.union_all(tree.geometries)
     assert all(total.covers(sh.LineString(r[1])) and not len(shapes.query(sh.LineString(r[1]),predicate='intersects')) for r in get('outlying'))
+    assert len(labels)==len(set(labels))
+    graph=compile_graph(dict(zip(labels,lines)),total,edits,out)
+    inputs = ['downtown','regional','coverage','trace-recovery','recovery','plan-buildings',
+              'infill','restored','outlying','restored-holds','street-edits']
+    graph['inputs']={name:hashlib.sha256((ROOT/(name+'.json')).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+                     for name in inputs}
+    print(graph['stats'])
     city=round(sum(total.intersection(g).length for g in lines)/5280,2)
     audit=dict(planOutlines=len(plan['additional']),activeCells=active,buildingCells=building,streetCells=road,streets=len(lines),aerials=air,
                cityMi=city,estimatedMi=round(feet[0]/5280,2),parkMi=round(feet[1]/5280,2),
@@ -128,12 +148,15 @@ def main(study,out):
             s=c['sections']+c['parts']+len(plan['cells'].get(c['id'],[]))
             g=len(c['geo'])+len(d['geo'])
             roads=len(set(c['streets']).difference(holds))+len(d['streets'])
-            need='locate period evidence' if not a+s+g+roads else 'check period street and land cover' if not roads else 'check freeway approaches' if c['freewayWindows'] else 'register plans or photography' if not a+s else 'check connections and footprint clearance'
+            need='locate period evidence' if not a+s+g+roads else 'check period street and land cover' if not roads else 'check freeway approaches' if c['freewayWindows'] else 'classify street ends and crossing levels' if d['ends'] else 'test through routes and walking access'
             w.writerow([c['id'],round(c['area']/43560,2),c['print'],roads,len(d['ends']),s,a,g,c['ids'],c['freewayWindows'],need])
     print(audit)
     dump(out/'phase-summary.json',audit)
+    prior={token('estimate',[n,p,pts]):pts for n,p,_,_,_,pts,_ in original
+           if token('estimate',[n,p,pts]) in edits['retire']}
     dump(ROOT/'network.json',dict(audit=audit,roads=network,ids=nkeys,restored=skeys,landscape=gkeys,
-        widths=warnings,cells={i:{k:(len(v) if k=='ends' else v) for k,v in d.items() if v} for i,d in changes.items() if any(d.values())}))
+        edits=edits,prior=prior,
+        graph=graph,widths=warnings,cells={i:{k:(len(v) if k=='ends' else v) for k,v in d.items() if v} for i,d in changes.items() if any(d.values())}))
 if __name__=='__main__':
     review=get('road-review')
     get_excluded=set(review['removed'])|set(get('surface')['later'])|set(map(str,review['pending']))

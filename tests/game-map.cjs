@@ -43,6 +43,77 @@ module.exports=function testGameMap(step,select){
  assert(study.cells.every(c=>!['gap','indexed'].includes(c.status)||c.observation))
  assert.equal(stats.aerials,step('structureStudy.additional.length'))
  assert.equal(stats.openEnds,study.cells.reduce((a,c)=>a+c.ends,0))
+ // P32. Test connectivity independently of visible road paint.
+ const graph=net.graph
+ assert.equal(graph.nodes.length,graph.stats.nodes)
+ const adjacent=graph.nodes.map(()=>new Set())
+ let feet=0,edgeCount=0
+ for(const [id,edges] of Object.entries(graph.links)){
+  assert(study.cells.some(c=>c.streets.includes(id)),id+' missing from spatial index')
+  for(const [a,b,len] of edges){
+   assert(graph.nodes[a]&&graph.nodes[b]&&len>0,id)
+   adjacent[a].add(b);adjacent[b].add(a)
+   feet+=len;edgeCount++
+  }
+ }
+ assert.equal(edgeCount,graph.stats.edges)
+ assert(Math.abs(feet/5280-stats.cityMi)<.01)
+ const unseen=new Set(adjacent.keys())
+ let groups=0
+ while(unseen.size){
+  const queue=[unseen.values().next().value]
+  for(const v of queue)if(unseen.delete(v))for(const w of adjacent[v])queue.push(w)
+  groups++
+ }
+ assert.equal(groups,graph.stats.groups)
+ assert(graph.withheld.every(([a,b])=>a!==b&&!adjacent[a].has(b)))
+ for(const id of Object.keys(net.edits.retire)){
+  assert(net.prior[id]&&!net.ids.includes(id)&&!graph.links[id])
+  assert(!study.cells.some(c=>c.streets.includes(id)))
+ }
+ for(const [id,r] of Object.entries(net.edits.trim)){
+  const row=net.roads[net.ids.indexOf(id)]
+  assert.equal(row[2],32)
+  assert.deepEqual(row[5].at(r.startAt?0:-1),r.startAt||r.endAt)
+  const peer=new Set(graph.links[r.keep].flatMap(([a,b])=>[a,b]))
+  assert(graph.links[id].some(([a,b])=>peer.has(a)||peer.has(b)),id)
+ }
+ for(const reverse of [false,true]){
+  const result=step("streetNetwork(phaseMap,new Map("+JSON.stringify(net.edits.loop.map(([id])=>[id,{}]))+")).connections('return-houston').length")
+  assert(result>=2)
+  const legs=reverse?net.edits.loop.slice().reverse().map(([id,a,b])=>[id,b,a]):net.edits.loop
+  let endpoint
+  for(const [id,a,b] of legs){
+   const edges=(a===-1||a===1&&b===0)?graph.links[id].slice().reverse().map(([u,v,d])=>[v,u,d]):graph.links[id]
+   // McKinney has one westmost link inside this test circuit.
+   const start=id==='return-mckinney'&&a===1?edges.length-1:0
+   const section=id==='return-mckinney'?[edges[start]]:edges
+   for(const [u,v] of section){
+    if(endpoint!==undefined)assert.equal(u,endpoint,id)
+    endpoint=v
+   }
+  }
+  assert.equal(endpoint,graph.links['return-houston'][0][0])
+ }
+ assert.match(query('N Houston St'),/Restored/)
+ click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
+ assert.match(panel.innerHTML,/Connecting sections/)
+ assert.match(panel.innerHTML,/Review|review/)
+ for(const [w,h] of [[390,720],[1280,760]]){
+  canvas.clientWidth=w;canvas.clientHeight=h
+  click({gm:'streetNetwork'})
+  assert.match(panel.innerHTML,/2,669 ft/)
+  assert.match(panel.innerHTML,/North Houston/)
+  assert.match(canvas.innerHTML,/#00675d/)
+  click({gm:'compareHouston'})
+  assert.match(canvas.innerHTML,/#ae3725/)
+  assert.match(panel.innerHTML,/Hide earlier/)
+  click({gm:'compareHouston'})
+  assert(!canvas.innerHTML.includes('#ae3725'))
+  click({gm:'close'})
+  assert(!canvas.innerHTML.includes('#00675d'))
+ }
+ click({gm:'home'})
  const outlines=net.plans.additional
  assert.equal(new Set(study.cells.flatMap(c=>c.plans)).size,stats.planOutlines)
  assert.equal(outlines.length,stats.planOutlines)

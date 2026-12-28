@@ -178,7 +178,7 @@ function chooseOrbit(anchor,yaw,pitch,d,safe,project,space,old=null,assist='bala
  return best
 }
 function avatarFor(base){
- const p=metres(base),ground=base.x< -91?.237:curb(base)<7.7?.013:.155+Math.max(0,courthouseFoot(base),municipalFoot(base))
+ const p=metres(base),ground=base.x< -91?.237:curb(base)<7.7?.013:.155+Math.max(0,courthouseFoot(base),municipalFoot(base),ferrisRise(base))
  return {...p,y:ground,yaw:mode==='bench'?bench.yaw:avatarYaw,clip:mode==='bench'?'sit':walking?'walk':'idle',reference:base}
 }
 // Freeze the rendered view, including any street corner correction. Keep the

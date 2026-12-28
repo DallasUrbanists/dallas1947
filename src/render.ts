@@ -380,6 +380,7 @@ function makeBlockCache(r,coarse){
  const update=(cam,opacity,benchmark=false)=>{
   const want=[],quality=grade()
   for(let j=0;j<blocks.length;j++){
+     if(!coarse[j].p.length)continue // Entire cell owned by separate landmark draws.
     let b=blocks[j],d=blockDistance(b,cam)
     if(d>364&&base.has(j)){base.get(j).dispose();base.delete(j)}
     if(d>quality.near+(benchmark?0:23)&&full.has(j)){full.get(j).dispose();full.delete(j)}
@@ -401,6 +402,7 @@ function makeBlockCache(r,coarse){
     }
   }
   for(let j=0;j<blocks.length;j++){
+     if(!coarse[j].p.length)continue // Entire cell owned by separate landmark draws.
     const block=blocks[j],d=blockDistance(block,cam)
     // Keep animated rooftop anchors and supporting geometry in the same view.
     if(d>quality.far&&!(block.b===0&&(block.a===8||block.a===10)&&d<364))continue
@@ -451,16 +453,16 @@ function graphics(useBabylon){
  // Reserve every close-up sign before uploading the fixed texture.
  for(let k=0;k<16;k++)if(k%3===2)shop(new Batch(),0,12.77,8,k,true,'TAILOR')
  const coarse=blocks.map(b=>districtBlock(b,false))
- const nineLow=nineSites.map(site=>finishAdolphus(site.build(0)))
+ const siteLow=streamedSites.map(site=>finishAdolphus(site.build(0)))
  const majesticLow=finishAdolphus(buildMajestic(0)),unionLow=finishAdolphus(buildUnion(0)),mercLow=finishAdolphus(buildMerc(0)),hotelLow=finishAdolphus(buildAdolphus(0)),magnoliaLow=finishAdolphus(buildMagnolia(0)),lifeLow=finishAdolphus(buildLife(0)),gulfLow=finishAdolphus(buildGulf(0)),kirbyLow=finishAdolphus(buildKirby(0)),courtLow=finishAdolphus(buildCourthouse(0)),cityLow=finishAdolphus(buildMunicipal(0))
- rideRoof=rideRoofMap([...coarse,...nineLow,majesticLow,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow,models[1],models[10],models[12],...Object.values(storeWalls)])
- const field=urbanField([...coarse,...nineLow,majesticLow,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow]),sheet=materialSheet()
+ rideRoof=rideRoofMap([...coarse,...siteLow,majesticLow,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow,models[1],models[10],models[12],...Object.values(storeWalls)])
+ const field=urbanField([...coarse,...siteLow,majesticLow,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow]),sheet=materialSheet()
  const r=useBabylon?babylon((window as any).BABYLON,field,sheet):direct(field,sheet)
  const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
  const drawFurniture=r.create(furniture,true),drawRails=r.create(projectBatch(overhead))
  const fades=storeWallFades()
  const storeDraws=Object.entries(storeWalls).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
- const drawNine=nineSites.map((site,i)=>landmarkRenderer(r,nineLow[i],site.build,site.bounds))
+ const drawSites=streamedSites.map((site,i)=>landmarkRenderer(r,siteLow[i],site.build,site.bounds))
  const drawMajestic=landmarkRenderer(r,majesticLow,buildMajestic),drawUnion=landmarkRenderer(r,unionLow,buildUnion),drawMerc=landmarkRenderer(r,mercLow,buildMerc)
  const vehicles=new Map(),occupied=riderDraws(r)
  function moving(k,v){
@@ -491,7 +493,7 @@ function graphics(useBabylon){
    drawKirby(eye,benchmark)
    drawCourt(eye,benchmark)
    drawCity(eye,benchmark)
-   for(const draw of drawNine)draw(eye,benchmark)
+   for(const draw of drawSites)draw(eye,benchmark)
    drawMajestic(eye,benchmark)
    drawGulf(eye,benchmark)
    drawUnion(eye,benchmark)

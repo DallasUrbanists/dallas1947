@@ -190,10 +190,6 @@ function surveyBounds(r){
 // Project the original elevation detailing onto the actual wall, keeping court returns intact.
 function landmarkFront(g,r,w,j,close){
  const i=r.id
- if(i==='B10-P02'&&(j===0&&w>10||j===1&&w>30)||i==='B10-P01'&&j===2&&w>10){
-  veneer(g,'titche'+j+close,w,j===1?64:36,r.h/33,q=>titcheFace(q,close,j))
-  return true
- }
  if(/^B8E-P(08|09|10)$/.test(i)&&w>3.5){
   let n=Math.max(1,Math.round(w/3))
   veneer(g,'wilson'+n,w,n*3,r.h/33.26,q=>wilsonFace(q,n*3,n,false))
@@ -269,6 +265,8 @@ function storeBays(g,r,w,h,j,close,main,hash,trim){
 }
 function streetFace(g,r,w,lo,hi,publicSide,close,hash){
  let f=r.f,j=mod(Math.round(g.origin.yaw/(PI/2)),4),h=r.h
+ if(r.id==='B1-P04')return recordsWall(g,w,hi,j,publicSide,g.detail)
+ if(f==='titche'&&titcheWall(g,r,w,lo,hi,publicSide,j,g.detail))return
  const front=publicSide&&lo<.2,west=f==='western',civic=f==='municipal',ash=f==='ashlar'
  let col=stoneByStyle[f]||periodBrick[hash%8]
  if(west&&j<2)col='a16d54'
@@ -392,7 +390,6 @@ function streetFace(g,r,w,lo,hi,publicSide,close,hash){
  if(front&&j===0&&w>4){
   if(r.id==='A10-P03')blade(g,w*.23,11,'TOWER','883126')
   if(r.id==='A8-P15')blade(g,0,9.35,'PALACE','174c51')
-  if(r.id==='B3E-P03')blade(g,w*.32,13,'SANGER','8b2921')
   if(r.id==='A1-P01')for(let y of [5.38,28.46])g.block(0,y,-.14,w,.43,.65,stone)
   if(r.id==='B1-P01'||r.id==='B1-P03')for(let k=-2;k<=2;k++){
    g.pole(k*w/5.4,4.91,-.412,.434,12.76,bone,10,.341)
@@ -409,7 +406,7 @@ function streetFace(g,r,w,lo,hi,publicSide,close,hash){
  if(front&&f==='plaza'&&j===0)blade(g,-w*.34,16,'PLAZA','365b52')
  if(r.fe&&!publicSide&&w>4&&h>7&&first&&close)escapeLadder(g,0,h)
 }
-function* districtSurvey(g,zones,close){
+function* districtSurvey(g,zones,close,only=null){
  for(const zone of zones){
   if(zone==='D5C'||zone==='D6W'){
    const cx=zone==='D5C'?837:928
@@ -442,7 +439,8 @@ function* districtSurvey(g,zones,close){
   const mainBatch=g
   for(const r of SECTIONS[zone]){
    // The ambiguous C12-X03 line is not evidence of an awning across City Hall.
-   if(nineParts.has(r.id))continue
+   if(only?!only(r):prioritySections.has(r.id))continue
+   if(r.id==='B10-X01'||nineParts.has(r.id))continue
    if(zone==='A10'&&majesticPart(r.id))continue
    if(r.id==='C12-P01'||r.id==='C12-X03'||r.id==='C1-P01'||zone==='C10'&&mercPart(r.id)||zone==='C8'&&adolphusPart(r.id)||zone==='C9'&&(magnoliaPart(r.id)||lifePart(r.id))||zone==='B8W'&&kirbyPart(r.id)||zone==='B7E'&&gulfPart(r.id))continue
    // Keep the two potential foreground buildings independent of the rest
@@ -503,7 +501,7 @@ function* districtSurvey(g,zones,close){
    }
    if(close&&++progress%5===0)yield null
   }
-  if(zone==='B10'){
+  if(!only&&zone==='B10'){
     g.set(1042.41,116.66,-PI/2)
     g.block(0,32.47,0,6.87,2.91,2.19,'c18a68')
     for(let i=-2;i<=2;i++)sash(g,i*1.26,32.49,.91,1.94,close)

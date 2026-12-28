@@ -1,0 +1,118 @@
+{
+  "target": "1947-03-02",
+  "sources": [
+    "D08",
+    "D290",
+    "D301",
+    "D444",
+    "D457"
+  ],
+  "retire": {
+    "estimate-04f60c2632fd68": {
+      "keep": "return-houston",
+      "reason": "The 113 ft offset fragment has no junctions. The period alignment already serves this block."
+    },
+    "estimate-ce93a0fb33aefd": {
+      "keep": "return-houston",
+      "reason": "Remove the repeated approach at McKinney. Preserve the lead north of McKinney for a grade check at Lamar Viaduct.",
+      "lead": [
+        [
+          -2817,
+          -2053
+        ],
+        [
+          -2789,
+          -2129
+        ],
+        [
+          -2794,
+          -2185
+        ],
+        [
+          -2798,
+          -2236
+        ],
+        [
+          -2798,
+          -2300
+        ],
+        [
+          -2800,
+          -2424
+        ],
+        [
+          -2809,
+          -2472
+        ]
+      ]
+    }
+  },
+  "trim": {
+    "estimate-c8ad2b60cf914d": {
+      "keep": "restore-b98018e5871f38",
+      "endAt": [
+        12554,
+        -4917
+      ]
+    },
+    "estimate-c6ccea1a0e31bf": {
+      "keep": "restore-03321637737523",
+      "startAt": [
+        9539,
+        7140
+      ]
+    },
+    "estimate-d168d5da7a4f26": {
+      "keep": "trace-akard-south",
+      "startAt": [
+        1993,
+        2373
+      ]
+    },
+    "estimate-3fec83fec166e4": {
+      "keep": "sd-harwood",
+      "endAt": [
+        4863,
+        1777
+      ]
+    }
+  },
+  "aliases": {
+    "return-houston": "N Houston St North Houston Street"
+  },
+  "tapers": {
+    "return-houston": {
+      "at": 0,
+      "from": "dt-houston-elm-pacific",
+      "feet": 110
+    }
+  },
+  "loop": [
+    [
+      "return-houston",
+      0,
+      -1
+    ],
+    [
+      "return-mckinney",
+      0,
+      1
+    ],
+    [
+      "return-record",
+      -1,
+      0
+    ],
+    [
+      "dt-pacific-houston-record",
+      -1,
+      0
+    ]
+  ],
+  "overpasses": [
+    "estimate-e59d5a30899e53",
+    "estimate-37cfe18284f9cc",
+    "estimate-a02d411ad153bf",
+    "R5-120"
+  ]
+}

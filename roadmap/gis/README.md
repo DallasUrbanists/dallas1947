@@ -345,3 +345,14 @@ conflicts and one outside candidate remain held. The nominal street edge
 queue has 25 pairs citywide. A footprint in any part of a half-mile cell
 counts once for presence. The change from 28 to 36 cells measures reach,
 not inventory completeness. No version of this dataset is a parcel survey.
+
+## Prototype 32 · Shared street network
+
+The Phase 0 acceptance target is plausible connected streets for walking and vehicle travel. Building placement and archival completion proceed separately. Keep existing surveys, clearances, evidence and check scores intact. Do not infer a sidewalk, grade, turning permission or operating service from a graph link.
+
+Run `python -B roadmap/gis/phase_index.py STUDY WORK` with the D291 limits, registered sheet cache and original `plan-network.json` in the work directory. Run `npm test` to rebuild both standalone pages and check the resulting graph. The map build rejects stale source digests. Rerunning the GIS step uses the original candidate set. Filtering the previous generated output would lose the earlier-line comparison.
+
+- `street-edits.json` uses immutable feature IDs and exact cut anchors. Retired estimates are retained for comparison only. The D290 and D301 Houston line is the primary path north of Pacific. Its inferred 32 ft width blends over 110 ft into the 52 ft surveyed-area estimate. This transition is provisional. The yard continuation beyond McKinney needs a grade check at Lamar Viaduct. Two Harwood approaches, Akard and Fitzhugh have redundant portions trimmed to existing shared junctions. Raw GIS evidence remains untouched.
+- `gis/street_graph.py` clips paths to the effective-date D291 mask before linking them. Index positions are internal. Save references by feature ID. Each link stores two node references and the path length in feet. Bends remain on the source geometry. Split interior crossings and T contacts, allow up to one foot of endpoint rounding, and withhold interior turns across flagged grade-sensitive spans. Other junctions are provisional. Diagnostic geometric groups include withheld crossings to permit comparison with Prototype 31. The actual provisional graph keeps them separate. Raw open ends include legitimate ends.
+- `street-network.js` resolves adjacency for the map and tests the Houston, McKinney, Record and Pacific circuit. Under Layers, select Street network to see the loop and toggle the two earlier strokes. Ordinary street records offer their adjacent sections. Geometry is independent of the gameplay traffic simulation. Public links do not grant access or overwrite live game roads.
+- Remaining work includes reconstruction of the Houston Street Viaduct and regional crossings, local gap review, independent walking and driving tests, and district acceptance. Retain unresolved leads rather than creating automatic rail or water crossings.

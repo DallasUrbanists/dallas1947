@@ -16,6 +16,7 @@ function letters(txt,fg,bg,font){
  return signs.get(key)
 }
 class Batch{
+ detail=0
  p:number[]=[]; c:number[]=[]; uv:number[]=[]
  origin:Pose={x:0,z:0,yaw:0}
  set(x=0,z=0,yaw=0){this.origin={x,z,yaw};return this}

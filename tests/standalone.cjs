@@ -236,6 +236,76 @@ const state=expr=>vm.runInContext(expr,env)
  console.log('City Hall default camera and entrance clearances passed',report)
 }
 
+// Five priority landmarks. Catch duplicate survey walls, missing transition
+// levels, sign atlas entries first appearing after upload and blocked routes.
+{
+ const report=state(`(()=>{
+  // Map arrivals opposite a wall must keep the target in view when the boom retracts.
+  for(const name of ['County Records','Greyhound','Sanger Brothers','Titche-Goettinger','Ferris Plaza']){
+   const [,,,x,z,yaw,pitch]=visits.find(v=>v[1]===name)
+   if(!openPoint({x,z})||curb({x,z})<7.7)throw Error(name+' arrival off sidewalk')
+   for(const distance of [1.5,2,4,CAMERA_DEFAULT.distance,8]){
+    const camera=chooseOrbit({...metres({x,z}),y:1.786},yaw,pitch-.13,distance,cameraSolidPoint,fromMetres,'street')
+    if(Math.abs(camera.a)>.01||camera.reach<1.4)throw Error(name+' map arrival turned away at '+distance)
+   }
+  }
+  const out={},prev=uiPrefs.landmark,keys=signs.size
+  for(let z of [-222,-217.32]){
+   let last=0
+   for(let i=0;i<=124;i++){
+    const p={x:-26.4+i*.1,z},y=ferrisRise(p)
+    if(!openPoint(p)||Math.abs(y-last)>.04||y<0||y>.92)throw Error('Ferris passage '+JSON.stringify(p))
+    if(i===49&&(Math.abs(y-.91)>.02||Math.abs(avatarFor(p).y-1.065)>.03))throw Error('Ferris landing')
+    last=y
+   }
+  }
+  if(prioritySites.length!==5||prioritySections.size!==27||streamedSites.length!==12)throw Error('Priority coverage')
+  if([...prioritySections].some(k=>nineParts.has(k)))throw Error('Repeated landmark')
+  if(!['B1-P04','B10-P02','B3E-P03','F1-P01','D3E-P04'].every(k=>prioritySections.has(k)))throw Error('Missing section')
+  try{
+   for(const site of prioritySites){
+    const low=finishAdolphus(site.build(0)),counts=[]
+    for(let i=0;i<=2;i++){
+     const {p,c,uv,surveyMetres}=i?finishAdolphus(site.build(i)):low
+     const n=p.length/9
+     if(!surveyMetres||![p,c,uv].every(a=>a.every(Number.isFinite))||p.length!==c.length||uv.length*3!==p.length*2||
+        !Number.isInteger(n)||n<100||n>[11000,42000,84000][i]||n<=(counts[i-1]||0))throw Error(site.name+' invalid mesh '+i+' '+n)
+     counts.push(n)
+     if(site.name==='Ferris'){
+      const f=metres({x:-44.75,z:-219.85})
+      let top=0
+      for(let j=0;j<p.length;j+=3)if(Math.hypot(p[j]-f.x,p[j+2]-f.z)<3.5)top=Math.max(top,p[j+1])
+      if(top<1.48||top>1.76)throw Error('Ferris basin height '+top)
+     }
+     if(site.name==='Greyhound'){
+      const left=metres({x:222,z:-34}).x,right=metres({x:232,z:-34}).x
+      for(let j=0;j<p.length;j+=3){
+       if(p[j]>left&&p[j]<right&&p[j+1]<3.45&&p[j+2]<-16&&p[j+2]>-67)throw Error('Blocked coach drive')
+      }
+     }
+    }
+    out[site.name]=counts
+    let seen=[],releases=0
+    const draw=landmarkRenderer({create(m){const f=()=>seen.push(m.p.length/9);f.dispose=()=>releases++;return f}},low,site.build,site.bounds)
+    for(const i of [0,2,1,0]){
+     uiPrefs.landmark=landmarkNames[i]
+     draw({x:site.bounds[0],z:site.bounds[2]},true)
+     if(seen.at(-1)!==counts[i])throw Error(site.name+' failed swap '+i)
+    }
+    if(seen.length!==4||releases!==2)throw Error(site.name+' buffer retention')
+   }
+  }finally{uiPrefs.landmark=prev}
+  if(signs.size!==keys)throw Error('Missing signs in resident atlas '+keys+' to '+signs.size)
+  for(const [x,z] of [[-21,-218],[-25,-219.6],[-20,-222],[-28,-219.6],[-11,132],[-23,99],[230,99],[253,-27],[989,99],[979,130],[989,164]]){
+   if(!openPoint({x,z}))throw Error('Blocked approach '+x+'/'+z)
+  }
+  for(let z=-73;z<=-14;z+=.5)for(let x of [224,227.3,231])if(!surveyWalk({x,z}))throw Error('Drive contact '+x+'/'+z)
+  for(let [x,z] of [[-44.75,-219.85],[-20,131],[985,129],[229,113],[240,-30]])if(openPoint({x,z}))throw Error('Missing collision '+x+'/'+z)
+  return out
+ })()`)
+ console.log('Priority five meshes, transitions, clearances and survey coverage',report)
+}
+
 // Nine studies. Only sites tied to registered survey sections stream in the city.
 {
  const report=state(`(()=>{
