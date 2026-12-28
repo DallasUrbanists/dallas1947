@@ -82,10 +82,10 @@ module.exports=function checkStops(step){
   advance(car,100,1e6)
   assert.equal(car.station,calls[0].at)
  }
- assert.equal(ids.size,864)
- assert.equal(platforms.size,529)
- assert.equal(feeders,30)
+ assert.equal(ids.size,823)
+ assert.equal(platforms.size,528)
+ assert.equal(feeders,24)
  if(process.env.DALLAS_STOP_EXPORT)fs.writeFileSync(process.env.DALLAS_STOP_EXPORT,
    JSON.stringify({revision:step('snapshot.revision'),units:'survey feet',calls:out}))
- console.log('Stop playback passed · 864 visits, 529 outer positions, 30 transfer references')
+ console.log('Stop playback passed · 823 visits, 528 outer positions, 24 transfer references')
 }

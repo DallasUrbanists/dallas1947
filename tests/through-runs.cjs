@@ -11,7 +11,7 @@ module.exports=function throughRuns(step){
   for(const r of fleet){
    const t=r.trip
    assert(!t.error,r.line+' '+t.error)
-   assert(t.length>({27:2.48,31:2.84}[r.line]??(road?3:7))*5280&&t.length<12*5280)
+   assert(t.length>({16:6.64,17:4.94,18:4.44,27:2.48,31:2.84}[r.line]??(road?3:7))*5280&&t.length<12*5280)
    if(road){
     assert([t.from[0],t.to[0]].includes(r.name.split(' · ')[1]))
     assert(t.length-r.test.feet>5280)
@@ -20,7 +20,8 @@ module.exports=function throughRuns(step){
     assert.equal(t.links.some(l=>l.street==='Houston St Viaduct'),[20,22,23].includes(+r.line))
     assert(r.test.stops.every((s,i,a)=>s.offset<=40&&(!i||s.at>a[i-1].at)))
    }else{
-    assert(t.offset>5280&&t.feet-t.offset-r.test.feet>5280)
+    if([17,18].includes(+r.line))assert(t.offset===0&&t.feet-r.test.feet>3*5280)
+    else assert(t.offset>5280&&t.feet-t.offset-r.test.feet>5280)
     assert.equal(t.to[0],r.name.split(' · ')[1])
    }
    let prev,prior
@@ -43,12 +44,12 @@ module.exports=function throughRuns(step){
    }
    assert.deepEqual(prior.xy,prev)
    assert.deepEqual(pose(t,0).xy,t.links[0].points[0])
-   assert.equal(t.links.some(l=>l.rail),!road&&Number(r.line)>=10)
+   assert.equal(t.links.some(l=>l.rail),[10,11,12,14,16].includes(+r.line))
    const stops=r.downtown.map(s=>({id:s.id,name:s.name,street:s.streetId,stationFt:s.at}))
    out.push({line:r.line,from:t.from,to:t.to,note:t.note,feet:t.length,track:t.track,links:t.links,stops})
   }
   const data=road?phase.bus:phase.extensions
-  const retired=['bus-capitol-11','bus-west-18','bus-elmWest-1','bus-west-1','bus-swiss-3','car-belmont-5','car-myrtle-4','car-myrtle-14']
+  const retired=['bus-gaston-2','bus-lake-10','bus-lake-8','bus-skill-5','car-forney-1','car-hampton-2','car-hampton-4','car-hampton-6','car-mount-1','car-second-5','car-second-7','bus-capitol-11','bus-west-18','bus-elmWest-1','bus-west-1','bus-swiss-3','car-belmont-5','car-myrtle-4','car-myrtle-14']
   for(const item of data.roads)assert.equal(used.has(item.id),!retired.includes(item.id),item.id)
   if(road)for(const id of ['R11-051','R11-052',...retired])assert(!used.has(id))
   function breaks(key,change){
@@ -59,6 +60,8 @@ module.exports=function throughRuns(step){
    return copy.filter(r=>r.trip.error).map(r=>r.line).join(',')
   }
   if(road){
+   assert.equal(breaks('p47-pacific'),'20,22,23')
+   assert.equal(breaks('p47-beacon'),'20,22')
    assert.equal(breaks('bus-south-13'),'20,22,23')
    assert.equal(breaks('bus-ross-4'),'24,34')
    assert.equal(breaks('p45-west'),'35')
@@ -69,8 +72,12 @@ module.exports=function throughRuns(step){
    assert.equal(breaks(null,m=>m.set('p45-west',{...m.get('p45-west'),type:'rail'})),'35')
    assert.equal(phase.graph.coaches.stats.groups,1)
   }else{
-   assert.equal(breaks('car-viaduct-1'),'10,11,12,14,16,17,18')
-   assert.equal(breaks('car-parry-1'),'11,14,16,17,18')
+   assert.equal(breaks('p47-seventh'),'16')
+   assert.equal(breaks('p47-haskell'),'11,14')
+   assert.equal(breaks('p47-second'),'10,12')
+   assert.equal(breaks('p47-lindsley'),'17')
+   assert.equal(breaks('car-viaduct-1'),'10,11,12,14,16')
+   assert.equal(breaks('car-parry-1'),'11,14,17,18')
    assert.equal(breaks('car-belmont-9'),'1')
    assert.equal(breaks('p46-exline'),'1')
    assert.equal(breaks('p46-bryan'),'1')

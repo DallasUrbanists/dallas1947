@@ -17,6 +17,30 @@ module.exports=function checkCorridors(step){
  for(const r of routes){
   const t=r.trip,n=+r.line
   for(const l of t.links)assert(active.has(l.id),l.id)
+  if([10,11,12,14,16,17,18,20,22,23].includes(n)){
+   assert.equal(fleet[n-1].trip,t)
+   const ids=new Set(t.links.map(l=>l.id))
+   assert(!r.calls.some(s=>s.retired))
+   if(n===10||n===11){
+    const reverse=fleet[n===10?11:13].trip.track
+    assert.equal(reverse.length,t.track.length)
+    t.track.forEach(([x,y],i)=>{
+     const p=reverse.at(-1-i)
+     assert(Math.hypot(x-p[0],y-p[1])<.01)
+    })
+   }
+   if(n===16)assert(ids.has('trace-ervay-south')&&ids.has('p47-seventh')&&near(t.track,[-13446,9001]))
+   if(n===17||n===18){
+    assert(!ids.has('car-viaduct-1')&&near(t.track,[-1837.246,924.089]))
+    assert(near(t.track,n===17?[17913,-9855]:[16089,-4526]))
+   }
+   if(n>=20){
+    for(const id of ['trace-preston-north','p47-pacific','estimate-7d2ac1c2028145'])assert(ids.has(id))
+    assert(!ids.has('trace-good'))
+    assert.equal(ids.has('p47-beacon'),n!==23)
+    assert.equal(ids.has('p47-llano'),n===23)
+   }
+  }
   if(![1,24,27,31,34,35].includes(n))continue
   assert.equal(fleet[n-1].trip,t,'both views must use the same trip')
   assert(fleet[n-1].holds)
@@ -55,5 +79,5 @@ module.exports=function checkCorridors(step){
    assert(near(t.returning.raw,[-3025,-309]))
   }
  }
- console.log('Scoped streets and shared runs passed for 1, 24, 27, 31, 34 and 35')
+ console.log('Scoped streets and shared runs passed for 16 reviewed destinations')
 }

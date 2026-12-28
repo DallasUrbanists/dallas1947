@@ -56,8 +56,10 @@ function streetcarRuns(routes,index,phase){
    note=corridorNotes[r.line]
    // These approved cuts are a separate directed graph. They may lie
    // between archived city nodes. Reject missing, restricted or moved roads.
-   const spans=rows=>rows.map(row=>follow(row,null,null,true))
-   links=spans(plan.out)
+   const spans=rows=>rows.map(row=>follow(row,phase.extensions,null,road))
+   // 10/12 and 11/14 share physical alignments. Keep sign-specific
+   // timings and visits, without maintaining two sets of street cuts.
+   links=spans(plan.reverseOf?streetItineraries[plan.reverseOf].out.slice().reverse().map(([k,a,b])=>[k,b,a]):plan.out)
    if(plan.back){
     const raw=[links.at(-1).points.at(-1)]
     for(const l of spans(plan.back)){
@@ -120,7 +122,11 @@ function streetcarRuns(routes,index,phase){
    }
    l.end=feet
   }
-  const {track,length}=roundStreetcarPath(path,road?34:42)
+  // Curve each physical pair in one order. Simplifying from opposite
+  // ends can otherwise move tangencies even on the same street cuts.
+  const run=roundStreetcarPath(plan?.reverseOf?path.slice().reverse():path,road?34:42)
+  const length=run.length
+  const track=plan?.reverseOf?run.track.reverse().map(([x,y,d])=>[x,y,length-d]):run.track
   return {mode:r.mode,from,to,returning,links,feet,segments,track,length,offset:offset??0,note}
  }
  for(const r of routes){

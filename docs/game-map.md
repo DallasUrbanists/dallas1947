@@ -1,4 +1,33 @@
-# Game map · Prototype 46
+# Game map · Prototype 47
+
+Open **Game map → Layers**. Choose a numbered destination, then **Inspect full corridor** for the street sequence or **Run** to follow the vehicle. The same street sections drive individual runs and the Sunday fleet. Trip lengths below compare the previous individual model with this reconstruction in miles. A destination number describes one direction. Matching ends do not necessarily imply matching paths.
+
+| Sign | Miles before → after | Modeled movement | Evidence and decision |
+| --- | --- | --- | --- |
+| 18 Parkview | 7.84 → 4.45 | Record south of Young → Commerce, Austin, Main, Exposition, Parry, Lindsley, Fairview → Culver | Remove the assumed Seventh approach. Cut back about 340 feet from the previous point near Winslow to the park junction. D35 and D560 support the Fairview branch. The park location alone cannot establish the car stop. Sunday service uncertain. |
+| 17 Mount Auburn | 8.29 → 4.96 | Same Record approach, then stay on Lindsley to Monte Vista | D35 and D560 favor continuing past Fairview. Refit the long straight section to the surviving bends. Keep the outer endpoint. |
+| 16 Seventh | 8.29 → 6.66 | Ervay at Forest → Main, Market, Commerce, Record, railway viaduct, Colorado, Bishop, Seventh, Edgefield → Kings Highway | Replace the older Mount Auburn origin with the Ervay connection. D22 and D53 outweigh the older pairing. Carry 2 back from the same point. D35 suggests a longer western arm than the former Tyler limit. An earlier turn at Seventh and Tyler remains possible. |
+| 12 Second | 10.27 → 10.27 | Brooklyn at Pierce → Marlborough, Jefferson, railway viaduct, Record, Commerce, Exposition, Parry, Second → Hatcher | Retain the ends supported by D35 and D560. Replace two straight approximations with the street bends. Hatcher is the historical cross street. |
+| 10 Sunset | 10.27 → 10.27 | Second at Hatcher → reverse of 12 → Brooklyn at Pierce | D54 shows Sunset service in 1947. D80 supports the pairing later. Use one path in reverse to prevent drift between directions. |
+| 14 Forney | 10.96 → 10.48 | Brandon at Pierce → Tate, Waverly, Burlington, Tyler, Jefferson, railway viaduct, Record, Commerce, Exposition, Parry, Haskell → Dolphin | Rebuild the turn toward the Forney corridor and keep the approximate eastern limit from D35 and D560. The modern Haskell alignment helps position the approach. |
+| 11 Hampton | 10.96 → 10.48 | Forney corridor at Dolphin → reverse of 14 → Brandon at Pierce | Leave Jefferson earlier than Sunset. Replace the detour through Marlborough and Clarendon. Preserve the Tate and Brandon naming break near Hollywood and move the endpoint about 130 feet. The Tyler connection is inferred. D80 is later evidence for the pairing. |
+| 22 Beckley | 10.42 → 10.25 | Skillman at Llano → Bryan Parkway, Beacon, Gaston, Pacific, Preston, Elm, Houston, viaduct, Marsalis, Sixth, Beckley, Woodin, Marsalis → Saner | D35 gives southbound Preston and westbound Elm. Use Woodin to approach the south end. The exact relief point is unknown. |
+| 23 Lakewood | 11.01 → 10.85 | Marsalis at Saner → same stem as 20 → Gaston, Abrams, Llano → Skillman | Stay on Gaston beyond Beacon. D35 names Llano and Abrams for feeder 51 and shows arrows on Llano. Test a shared handoff one block south of the previous Vickery area and a separate empty return via Woodin. |
+| 20 Skillman | 10.41 → 10.26 | Marsalis at Saner → west on Saner, Beckley, Sixth, Marsalis, Houston viaduct, Elm, Preston, Pacific, Gaston, Beacon, Bryan Parkway, Skillman → Llano | D35 favors Sixth over Fifth, Preston over Good and Beacon over Glendale. The south loop follows the Saner arrow. Llano is a working endpoint. |
+
+### What the evidence can establish
+
+The May 1942 Dallas Railway & Terminal map (D35) supplies the downtown directions, branches and transfer context. Jefferson in its downtown key corresponds to Record in the model. The 1946 Ervay–Seventh photograph (D22) documents the turn from Commerce to Record. The older operating pairs in D560, later notice D80 and retrospective equipment history D53 describe different dates. D36 places conversion of 17 and 18 after March 2. Record is the limit of the reconstructed approach for both signs. Their onward service and recovery remain open. D35 directs some Sunday transfers via Mount Auburn. The reduced simulation omits 18.
+
+The Kings Court Apartments nomination, p. 4, describes a Seventh and Tyler turn in an earlier development context. The I-30 East Corridor historic resources survey, p. 60, locates Parkview Park. Neither fixes a March 1947 terminal. D444 supplies modern street shape where consistent with the historical diagram. No new timetable, boarding location or street width is verified by this review.
+
+### Checks and scope
+
+Fourteen new street sections connect the selected portions of the inventory. Preserve the original fragments for comparison. Phase 0 draws 528 complete features and parts of 100 others, including the playable grid, Triple Underpass and transit approaches. The stop model has 823 visits on 18 detailed runs. In the 35-sign simulation the scheduled paths total 233.098 miles counting both directions. Six distinct returns add 29.423 miles.
+
+At 1,403,678 sampled positions the vehicle rectangles stayed within the modeled surface union and missed all 1,712 available footprint pieces. These checks cover estimated geometry only. They do not establish vehicle-to-vehicle clearance, rail engineering, unknown buildings or historical service. Removing a necessary link must disable the affected runs. Unit tests exercise both the shared and branching links.
+
+## Prototype 46 baseline
 
 In **Game map → Layers**, choose **1**, **27** or **31**. Use **Run** to follow the scheduled direction and **Inspect full corridor** for individual source segments. Dashed branches represent modeled empty returns. In Sunday fleet, 6 is the estimated reverse of 1. The operating points below keep the simulation continuous. They do not establish March 1947 layovers or exact stop locations.
 
