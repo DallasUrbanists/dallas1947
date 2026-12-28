@@ -395,3 +395,23 @@ Open Game map → Layers → Streetcar tests. Select a line and step through its
 * `streetcar.js` uses feature IDs in travel order. Each street must be reachable from the Downtown driving graph. Turns require the same graph node. Check endpoints and path length, followed by source fit in both directions at intervals of at most 10 ft. Use the existing 40 ft screen for stops on their named street and require increasing distance. Keep the original points for curb review. A successful path is a centerline test under two-way access assumptions. It cannot confirm rolling stock clearance, turning radius, sidewalk access, tracks, exact stops or service dates.
 * Follow north Lamar around the surveyed bend for lines 3 and 4 (up to 60 ft schematic divergence). On 1, carry the remaining modeled distance onto Live Oak after Pacific (up to 220 ft divergence in the last 280 ft). D35 and D78 support that turn. Keep the competing approaches open. For 16, include the last stop projection on the same Record block. The schematic limit is about 25 ft shorter. D22 supports the turn from Commerce in May 1946. D80 and D36 provide context about changes. Preserve pre-conversion uncertainty on 17 and 18. Keep stops and track evidence separate.
 * Run `npm test` with the optional `DALLAS_STREETCAR_EXPORT` environment variable set to a private JSON output path to regenerate the transit handoff. The stable line, feature and stop IDs are the join keys. Link points already follow travel order. All coordinates and cumulative distances are in local survey feet. Numbered model limits do not imply historical termini. For future routes, add reviewed chains and evidence to `streetcar.js`, then test missing links, denied access, invalid turns and displaced or out-of-order stops. Keep schedules and the three scene dates independent.
+
+## Prototype 39 · Through streetcars
+
+Game map → Layers → Streetcar tests shows ten destination numbers. Choose a line, run the streetcar, or scrub to a position. Find car pauses at street scale. Fit line restores the overview. The test uses the Phase 0 running path, independent of the playable Downtown simulation, passenger boarding and schedules.
+
+D35, Dallas Railway & Terminal Co., May 1942, is the main reference for the black rail branches. The inset informs Downtown turns. D300 and D301 anchor street estimates. D78 shows a later network. Treat route names as destinations. For the demo, pair both sides of Downtown as follows.
+
+| Numbers | Trial connection | Basis and open questions |
+| --- | --- | --- |
+| 1 | Myrtle to Belmont | Later pairing in D80. Confirm southern approach, Bryan jog and Matilda terminus. |
+| 3, 4 | Highland Park to Junius Heights and back | D35 and D80. Use Hillcrest to SMU beyond city limits and Tremont toward Gaston. The turn off Columbia needs confirmation. |
+| 10, 12 | Second to Sunset and back | D35 branches with a later D80 pairing. Check the Jefferson approach and Brooklyn limit. |
+| 11, 14 | Forney to Hampton and back | D35 branches with a later D80 pairing. Check the final turns into Brandon and the Forney end near Dolphin. |
+| 16, 17, 18 | Seventh to Mount Auburn or Parkview | Earlier arrangement used as a test fixture only. Review the 1946 Ervay and Seventh changes and the 1947 conversions before assigning service. |
+
+Each trip follows its retained Downtown checks between two ordered arms in `streetcar-extensions.json`. Every span refers to a stable feature and two stations on it. Interior geometry comes from the feature. The only tolerance between pieces is one foot, consistent with the road compiler. The city graph excludes the operator viaduct. Three street additions cross municipal limits and one context street is wholly outside. The rail graph explicitly carries those continuations. The short adapters on 16 reach the common Main and Record corridors without changing its survey stops.
+
+Run the Phase 38 build steps after changing the extensions. `phase_index.py` imports road repairs after replaying the previous increments. Run `npm test` with `DALLAS_TRAM_EXPORT` set to a private JSON path for all ten through-runs. `DALLAS_STREETCAR_EXPORT` still writes the Downtown subset. The new export includes ordered street sections and an independent rounded motion path in survey feet. Use `streetcarPose` with distance on that path. The stop measures refer to the unsmoothed chain. The drawing offsets are for legibility only.
+
+Playback is an accelerated geometry check. Curve radii are illustrative. Railroad grades, electrical equipment, switches, passing clearance, operating pairs, outer stop spacing and service on each of February 28, March 1 and March 2 remain unresolved. Keep the survey, the route model and each day's service evidence separate.

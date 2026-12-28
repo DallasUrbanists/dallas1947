@@ -138,6 +138,24 @@ def main(study,out):
         current[k]=originals[k]=g
         row['points']=list(g.coords)
         associate(k,'streets',g)
+    # Additional streetcar corridors. The private viaduct is only in
+    # the rail graph. Do not join road traffic across the river or yards.
+    ext=get('streetcar-extensions')
+    for row in ext['roads']:
+        k=row['id']
+        g=sh.LineString(row['points'])
+        assert k not in current and g.is_simple and g.length>0,k
+        assert not len(shapes.query(g,predicate='intersects')),k
+        if row.get('rail'):
+            associate(k,'geo',g)
+            continue
+        assert not len(lake.query(g,predicate='intersects')),k
+        current[k]=originals[k]=g
+        associate(k,'streets',g)
+    for span in ext['spans'].values():
+        for k,a,b in span:
+            if k in current:
+                assert all(current[k].distance(sh.Point(p))<.01 for p in [a,b]),k
     lines=list(originals.values())+new
     labels=list(originals)+allnames
     building=active=road=0
@@ -179,7 +197,7 @@ def main(study,out):
     feet[0]=sum(g.length for g in new)
     graph=compile_graph(dict(zip(labels,lines)),total,edits,out)
     inputs = ['downtown','regional','coverage','trace-recovery','recovery','plan-buildings',
-              'infill','restored','outlying','restored-holds','street-edits','street-joins','street-repairs','streetcar-streets','geo-study']
+              'infill','restored','outlying','restored-holds','street-edits','street-joins','street-repairs','streetcar-streets','streetcar-extensions','geo-study']
     graph['inputs']={name:hashlib.sha256((ROOT/(name+'.json')).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
                      for name in inputs}
     print(graph['stats'])

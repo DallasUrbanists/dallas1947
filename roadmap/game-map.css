@@ -328,3 +328,11 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
 #gmInfo [data-tram][data-leg]{min-height:40px}
 #gmInfo .gmStep [data-tram]{background:#14453c;color:white}
 #gmInfo .gmStep [data-tram]:hover{background:#246452}
+
+#gmInfo .gmJourney{border-block:1px solid #b9a87c;padding:9px 0 11px;font-weight:650;font-size:14px;color:#143e36}
+#gmInfo .gmTrack{display:flex;align-items:center;gap:10px;margin:6px 0}
+#gmInfo .gmTrack input{flex:1;min-width:0;accent-color:#135246;cursor:pointer;height:26px;margin:0}
+#gmInfo .gmTrack output{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#gmInfo .gmJourney button{flex:1;min-height:39px;margin:0}
+#gmInfo .gmJourney [data-gm=ride]{background:#14453c;color:white;flex:1.55}
+#gmInfo .gmJourney [data-gm=ride]:hover{background:#236553}
