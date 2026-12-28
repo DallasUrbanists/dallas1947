@@ -14,7 +14,7 @@ export function cityLife(read){
  const stations=has('fleet','function drawFixed','railCenters','function localWires')
  const horse=has('magnolia','function pegasus','for(let side of [-1,1])')&&has('render','placement(mount(t))')
  const distance=Number(source('magnolia').match(/side\*\(([0-9.]+)\+d/)?.[1])*2
- const display=has('survey','neimanFace')&&has('ervay','function neimanFace')
+ const display=has('neiman','function* buildNeiman','windowSet(q')&&has('ervay','function windowSet')
  const physical=[
   group('Landmarks & storefronts',
    group('Magnolia Building',

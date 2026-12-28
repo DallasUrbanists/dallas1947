@@ -9,7 +9,7 @@ const visits=[
  ['B8','Kirby Building','A. Harris, the Gothic tower and the 1509 Main arch',684,77.98,.9,.594],
  ['C9','Magnolia Building','G opens a close view of Pegasus',688,-9.12,.896,.56],
  ['C8','Adolphus Hotel','Find the steep roof above Commerce',719.5,-9.11,-.964,.52],
- ['B1','Criminal Courts','The 1914 building on Main',-45,78.21,-2.6,.364],
+ ['B1','Criminal Courts','The 1914 building on Main',-45,78.21,-.38,.39],
  ['B1','County Records','An earlier skyline before the annex',10,114,-1.078,.393],
  ['C1','Old Red Courthouse','Eight turrets, four winged wyverns and the clockless roof',10,73,-2.069,.296],
  ['A1','501 Elm','Warehouse at Houston and Elm',-11.3,166.29,-.88,.324],
@@ -134,6 +134,8 @@ function guideDestinations(){
   ['C9','Southwestern Life','See the unfinished annex east of Main and Akard',693,98.3,2.14,.53],
   ['B7E','Gulf States Building','Look across Main at the former Marvin Building and its north entrance on Akard',713,76,-.63,.40],
   ['A10','Majestic Theatre','1925 Elm Street · Look up at the illuminated blade and under the canopy',1034,166,-.756,.326],
+  ['B7W','Davis Building','Republic National Bank on Main',596,78.24,.982,.619],
+  ['A10','Tower Petroleum','Tower Theatre on Elm',985.32,166.055,.218,.682],
  ]){
   const [key,name,note,x,z]=entry
   items.push({key,name,note,x,z,rank:null,visit:()=>visitSite(-1,entry)})

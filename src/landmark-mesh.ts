@@ -13,6 +13,8 @@ function landmarkMesh(level,sections,include,budget,skipRoof=[]){
   function grow(a){let b=new Float32Array(a.length*2);b.set(a);return b}
   p=grow(p);c=grow(c);uv=grow(uv)
  }
+ let room=-1
+ function windowState(value){room=value}
  function mark(name){parts.push([name,n/9])}
  function point([x,z]){const a=metres({x,z});return [a.x,a.z]}
  for(const r of sections)if(include(r.id))rings[r.id.slice(r.id.indexOf('-')+1)]={...r,p:r.p.map(point)}
@@ -37,7 +39,7 @@ function landmarkMesh(level,sections,include,budget,skipRoof=[]){
   function add(pt){
    let j=n/3*2
    p[n]=pt[0];c[n++]=r;p[n]=pt[1];c[n++]=g;p[n]=pt[2];c[n++]=l
-   uv[j]=tex;uv[j+1]=-1
+   uv[j]=tex;uv[j+1]=tex===-3?room:-1
   }
   add(A);add(B);add(C)
   if(D){add(A);add(C);add(D)}
@@ -116,7 +118,7 @@ function landmarkMesh(level,sections,include,budget,skipRoof=[]){
   }
  }
  function finish(){return {p:p.slice(0,n),c:c.slice(0,n),uv:uv.slice(0,n/3*2),parts,surveyMetres:true}}
- return {hi,mid,stone,pale,edge,sand,deep,red,rose,grape,brick,mortar,iron,bronze,patina,slate,gold,shade,glass,night,sin,cos,PI,sqrt,mark,rings,wall,pos,face,rect,trim,line,loop,lathe,bulb,course,shell,blank,title,finish}
+ return {windowState,hi,mid,stone,pale,edge,sand,deep,red,rose,grape,brick,mortar,iron,bronze,patina,slate,gold,shade,glass,night,sin,cos,PI,sqrt,mark,rings,wall,pos,face,rect,trim,line,loop,lathe,bulb,course,shell,blank,title,finish}
 }
 
 // Close-range masonry in facade coordinates. The same tools work on the
