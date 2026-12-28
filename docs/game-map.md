@@ -1,4 +1,24 @@
-# Game map · Prototype 40
+# Game map · Prototype 41
+
+## Neighborhood stops
+
+Open **Game map → Layers**, choose either transit test group and select a line. Playback pauses briefly at each modeled stop. The next stop and mileage follow the position slider. Expand the ordered list to inspect a point, navigate to its neighbors or trace a leg. Zoom in to see shared markers. Search accepts street pairs such as “Gaston Fitzhugh”.
+
+The 200 original Downtown stop visits retain their IDs, locations and progress. There are 670 additional visits at 530 modeled positions. A visit is one line calling at one point in travel order. Calls at a shared approach can have a single marker. The first and last numbered symbols are still trial limits. No boarding is implied at those limits.
+
+### Historical interpretation
+
+- D35, the May 1942 operator map, gives feeder directions in its lower-right key. Entries 42, 45, 50 and 51 name Seventh and Bishop, Jefferson and Marlborough, Gaston and Abrams, and Llano and Abrams. Entries 46 and 55 distinguish Parkview at East Grand from Mount Auburn at Fairview and Lindsley. Entry 43 supplies a list of connections. Matching these to Fitzhugh crossings is an inference.
+- The transfer reference describes a location, even when another modeled line uses it. It cannot prove a particular trip or exact boarding position. D300 and D301 supply street context. Some labels are normalized names from the current street inventory. D36 informs mode selection. The 1949 and 1953 sources D80 and D78 remain comparisons only.
+- All extension positions are estimates. None certifies March 2 service, frequencies, curb access, fares or wire. No stop on a private viaduct or protected span is added. Long gaps remain across crossings and where named intersections are scarce, especially on Western Heights and Beckley.
+
+### Generating and verifying
+
+The generator intersects each directed extension with named street geometry. It prioritizes transfer references and major junctions. A 520 ft minimum between candidate junctions is a modeling choice, roughly a long block in the existing Downtown sample. Stops sit approximately 65 ft before a junction, projected onto the rounded vehicle path. Neither distance is a verified operating rule. The preview pause of 420 milliseconds is for reading the map.
+
+Use the matching paths in the Prototype 41 GIS archive or set DALLAS_TRAM_EXPORT, DALLAS_BUS_EXPORT and DALLAS_STOP_EXPORT to absolute files named runs.json, buses.json and calls.json before running npm test. Run the archive's extract.cjs with Node from the project root to export rendered.json beside it. Run `python roadmap/gis/route_stops.py WORK` with NumPy and Shapely 2. An optional second path writes a comparison file. Rebuild and test after changes. Reconcile position IDs by line before replacing any reviewed records. Each row stores position key, display name, distance from origin in feet, approach ID, junction street IDs and optional D35 feeder reference. Playback uses the rounded path, including the original Downtown stops projected in travel order.
+
+## Earlier corridor work
 
 March 2, 1947 is the reference date. Open the R&D roadmap and choose **Game map** or **Photo catalog**. The standalone roadmap supports #game-map and #photos. Run `npm test` on Node 24 or later to rebuild both pages and exercise the map, research inventory and gameplay.
 

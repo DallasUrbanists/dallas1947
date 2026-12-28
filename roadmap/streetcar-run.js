@@ -102,7 +102,7 @@ function streetcarRuns(routes,index,phase){
    r.center=[(r.box[0]+r.box[2])/2,(r.box[1]+r.box[3])/2]
    r.sub=r.mode+' · Estimated run'
    r.terms+=' '+[...t.from,...t.to].join(' ').toLowerCase()
-   r.note=t.from.join(' · ')+' → '+t.to.join(' · ')+'. D35 · Estimated from the May 1942 map. '+t.note+' Only Downtown stops are modeled.'
+   r.note=t.from.join(' · ')+' → '+t.to.join(' · ')+'. D35 · Estimated from the May 1942 map. '+t.note+' Stops beyond the Downtown model are estimates.'
   }catch(err){r.trip={error:err.message}}
  }
  for(const r of routes)for(const seg of r.trip.segments||[]){
