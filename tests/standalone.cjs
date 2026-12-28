@@ -240,6 +240,15 @@ const state=expr=>vm.runInContext(expr,env)
 // levels, sign atlas entries first appearing after upload and blocked routes.
 {
  const report=state(`(()=>{
+  // Map arrivals opposite a wall must keep the target in view when the boom retracts.
+  for(const name of ['County Records','Greyhound','Sanger Brothers','Titche-Goettinger','Ferris Plaza']){
+   const [,,,x,z,yaw,pitch]=visits.find(v=>v[1]===name)
+   if(!openPoint({x,z})||curb({x,z})<7.7)throw Error(name+' arrival off sidewalk')
+   for(const distance of [1.5,2,4,CAMERA_DEFAULT.distance,8]){
+    const camera=chooseOrbit({...metres({x,z}),y:1.786},yaw,pitch-.13,distance,cameraSolidPoint,fromMetres,'street')
+    if(Math.abs(camera.a)>.01||camera.reach<1.4)throw Error(name+' map arrival turned away at '+distance)
+   }
+  }
   const out={},prev=uiPrefs.landmark,keys=signs.size
   for(let z of [-222,-217.32]){
    let last=0
