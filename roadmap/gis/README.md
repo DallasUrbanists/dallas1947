@@ -266,3 +266,41 @@ in one cell. Another line lies within 80 ft for 1,327 ends. Never auto-join
 by proximity. Sixteen nominal-width conflicts remain on fitted runs.
 The original GIS decisions in the inspector retain their earlier review
 scope. An estimate changes neither those decisions nor research progress.
+
+## Prototype 30 · Deep Ellum
+
+Use the Prototype 29 pre-index network.json (the private list of runs) in WORK.
+Run python -B roadmap/gis/plan.py STUDY WORK and then
+python -B roadmap/gis/phase_index.py STUDY WORK before npm test. STUDY is
+the same limits.wkb and sheet.npy directory as before. The plan generator
+writes plan-network.json separately to keep the original input repeatable.
+The map build consumes the committed JSON without private files.
+
+Source D08, Dallas Sanborn volume 1, 1921 corrected through May 1950,
+https://www.loc.gov/item/sanborn08492_013/ . Sheets 19, 23 and 24 are read
+in separate 850 by 1000 reference frames. The selected vertices of each
+simplified mass and its printed block are in plan.py. Several bays can form
+one outline, one complex can have several sections and small rear features
+can be omitted. These are provisional shapes. Printed uses are search
+locators pending date checks. They confer no research or gameplay credit.
+No citywide change to the Census transform or original survey.
+
+The local fits use D444/D457 intersections for position only. Four, four
+and six controls with two, two and six withheld checks give 6.5, 4.3 and
+5.3 ft RMS respectively. Checks are local crossing residuals, not building
+accuracy. Exclude the altered St. Louis and Crowdus junction as a control.
+Modern routing there misses the plan grid by about 134 ft. Sheet 24 shows
+Crowdus continuing straight across Taylor Alley. Do not bend it to match.
+The Henry approach, western Eureka turn, diagonal at Eakins and names of
+the two approaches beyond Clover still need period comparisons.
+
+Keep original trace IDs as overrides. Clover and Virgil are distinct from
+Canton and Taylor. Reuse the two latter fitted corridors. Drop the two
+subsumed Crowdus and Walton stubs and hold R14-015. Screen 197 plan
+outlines for city containment and conflicts. Retain 161 (23, 57, 81).
+Hold 32 on earlier aerial estimates and four on street traces. Screen
+nominal edges separately. Eighteen outlines are within 16 ft of a trace,
+and four fitted-road edge pairs increase the city risk list to 20.
+Do not add these two overlapping warning counts. The 4,352 open ends
+include 1,322 with another line within 80 ft. The 495-cell index still
+has 33 cells without displayed features and 467 without footprints.

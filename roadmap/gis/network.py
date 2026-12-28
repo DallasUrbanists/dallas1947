@@ -318,7 +318,7 @@ def exact(p):
 special={'HYATT REGENCY HOTEL DR','MATILDA BRG','EMPIRE CENTRAL','MEDICAL DISTRICT DR',
          'VIA JESSE ELIAS DR','MEMORIAL DR','WELDON HOWELL PKWY','MARK TRAIL WAY',
          'SMU BLVD','GREAT TRINITY FOREST WAY','ROCKEFELLER BLVD'}
-def sources():
+def sources(plan=None):
     coverage=get('coverage')
     existing=get('recovery')+get('trace-recovery')
     for r in existing:
@@ -326,11 +326,16 @@ def sources():
             p=r['replacePoints']
             next(v for v in existing if v['id']==p['id']).update(p)
     holds=set(coverage['holds'])|set(optional('restored-holds',{}))|{i for r in existing for i in r.get('supersedes',[])}
+    if plan:holds.update(plan['holds'])
     historic=[sh.LineString(list(map(exact,r['points']))) for r in get('downtown')+get('regional') if r['id'] not in holds]
+    if plan:
+        for r in existing:r.update(plan['updates'].get(r['id'],{}))
+        historic.extend(sh.LineString(r[1]) for r in plan['extras'])
     historic+=[sh.LineString(r['points']) for r in existing+coverage['pilots']]
     restored=get('restored')+get('outlying')
     historic+=[sh.LineString(r[1]) for r in restored]
     structures=[r for r in get('survey')['buildings'] if r['status']=='shown']+get('accessories')+get('structure-study')['additional']+optional('period-buildings',{}).get('additional',[])
+    if plan:structures+=plan['additional']
     buildings=[sh.Polygon(list(map(exact,r['rings'][0]))).buffer(0) for r in structures]
     waters=[sh.Polygon(r['points']).buffer(0) for r in get('geo-study')['features'] if r['kind']=='water' and r['shape']=='polygon']
     waters.extend(sh.Polygon(r[2]).buffer(0) for r in optional('landscape',[]) if r[1]=='water')

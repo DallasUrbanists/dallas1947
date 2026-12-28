@@ -75,7 +75,7 @@ function coverageView({panel,button,screen,move,fit,reference,visible,index,cont
    section('Milestones & exceptions',rows(stat('Street survey area',s.streetsPct+'%')+stat('A · Network reviewed',s.networkPct+'%')+stat('Building survey area',s.buildingsPct+'%')+stat('B · All checks passed',s.validatedPct+'%')+stat('Open line ends',n(s.openEnds))+stat('Near misses within 80 ft',n(s.nearEnds))+stat('Estimated width conflicts',s.widthWarnings)+stat('Prior line overlap checks',s.similar)+stat('Footprint overlaps',s.overlaps)+stat('Street intrusions',s.intrusions)+stat('Rail intrusions',s.railConflicts))+'<p>Area uses signed-off cells only. An open end may mark the edge of the survey or a genuine dead end.</p>')+
    section('Original GIS comparison',rows(stat('City & Park Cities IDs',n(s.objects))+stat('Modern IDs assessed', (100*s.decided/s.objects).toFixed(1)+'%')+stat('Set aside',n(s.setAside))+stat('Already represented',n(s.covered))+stat('On hold',n(outstanding))+stat('Connector candidates',n(s.connectors))+stat('Connector groups',n(s.groups))+stat('Print gaps to inspect',s.windows)+stat('In freeway study areas',s.freewayWindows))+
    '<p>Modern sources count once across masks. Matching geometry is a comparison result. The historical map keeps the independently supported line.</p>')+
-   section('Sanborn & aerial sources',rows(stat('Survey blocks',structureStudy.summary.blocks)+stat('Sanborn sheets',structureStudy.summary.sheets)+stat('Primary sections shown',structureStudy.summary.shown+' / '+structureStudy.summary.primary)+stat('Secondary outlines',structureStudy.summary.secondary)+stat('Aerial estimates',s.aerials))+
+   section('Sanborn & aerial sources',rows(stat('Survey blocks',structureStudy.summary.blocks)+stat('Primary survey sheets',structureStudy.summary.sheets)+stat('Deep Ellum plan outlines',s.planOutlines)+stat('Primary sections shown',structureStudy.summary.shown+' / '+structureStudy.summary.primary)+stat('Secondary outlines',structureStudy.summary.secondary)+stat('Aerial estimates',s.aerials))+
     structureStudy.aerials.map(r=>'<p><b>'+esc(r.id+' · '+r.date+' · '+r.area)+'</b><br>'+esc(r.note)+'</p>').join('')+
     Object.entries(structureStudy.registration).map(([k,r])=>'<p>'+esc(k)+' · '+r.controls.length+' controls · '+r.checks.length+' separate checks · '+r.checkRmsFt+' ft check RMS</p>').join(''))+
    section('Held alignments & roofs',Object.entries({...coverage.holds,...structureStudy.aerialHolds}).map(([k,v])=>'<p><b>'+esc(k)+'</b> · '+esc(v)+'</p>').join(''))+
@@ -100,12 +100,12 @@ function coverageView({panel,button,screen,move,fit,reference,visible,index,cont
   show(tag('Research cell')+'<h2>'+id+'</h2><p class="phaseSummary"><i style="background:'+colors[c.status]+'"></i>'+titles[c.status]+' · '+(c.area/43560).toFixed(1)+' acres</p>'+
    (c.observation?'<p><b>Print review · D300'+(c.plates.length?' and D301':'')+'</b><br>'+esc(c.observation)+'</p>':'')+
    '<p class="gmAuditNote">'+next+'</p>'+
-   rows(stat('1950 city print available','~'+c.print+'%')+stat('Street traces & estimates',streets.length)+stat('Water, rail & places',geo.length)+stat('Sanborn primary',c.sections||'None shown')+stat('Secondary outlines',c.parts)+stat('Aerial estimates',c.air)+stat('Ends to check',c.ends)+stat('Print gaps to inspect',c.windows)+stat('Width checks',c.warnings.length))+
+   rows(stat('1950 city print available','~'+c.print+'%')+stat('Street traces & estimates',streets.length)+stat('Water, rail & places',geo.length)+stat('Sanborn primary',c.sections||'None shown')+stat('Secondary outlines',c.parts)+stat('Plan estimates',c.plans.length)+stat('Aerial estimates',c.air)+stat('Ends to check',c.ends)+stat('Print gaps to inspect',c.windows)+stat('Width checks',c.warnings.length))+
    button('data-gm="coverage"','← All Dallas cells')+
    (c.plates.length?button('data-gm="cellPrint"','Compare the 1950 sheet →'):'')+
    section('Review checklist · '+c.reviewed.length+' / 8',rows(['sources','streets','passages','freeways','rail','nature','buildings','validation'].map((k,i)=>stat(['Source coverage','Street alignments','Alleys & passages','Freeway displacement','Track & grade','Water & parks','Footprints','Validation'][i],c.reviewed.includes(k)?'Reviewed':'Open')).join('')))+
    section('Sources & alignment',sources.map(p=>'<p>D301 · sheet '+p.sheet+' · '+p.rms+' ft registration RMS across the plate.</p>').join('')+
-    (c.sheets.length?'<p>D08 · Sanborn sheets '+esc(c.sheets.join(', '))+'. Corrections through May 1950.</p>':'<p>No Sanborn building survey here.</p>')+
+    (c.sheets.length?'<p>D08 · Sanborn sheets '+esc(c.sheets.join(', '))+'. Corrections through May 1950.</p>':'<p>No primary block survey here.</p>')+
     (c.windows?'<p>'+c.windows+' printed gaps lack nearby modern surface streets. '+c.freewayWindows+' fall in freeway study areas. Folds, railways and map offsets can also trigger these checks.</p>':'')+
     (c.air?'<p>Estimated footprints from period aerial imagery. See individual source notes.</p>':'')+calibration+'<p>D291 · date-filtered municipal area. A cell can cross a district or share a feature with its neighbor.</p>')+
    section('Original GIS comparison · '+c.ids,rows(stat('Modern IDs held',c.held)+stat('Set aside',c.removed)+stat('Represented',c.matched)+stat('Check connectors',c.connectors))+
@@ -114,6 +114,7 @@ function coverageView({panel,button,screen,move,fit,reference,visible,index,cont
    (c.warnings.length?section('Check street widths',list(entries(c.warnings))):'')+
    (streets.length?section('Street traces & estimates',list(streets)): '')+
    (geo.length?section('Rail, water & places',list(geo)):'')+
+   (c.plans.length?section('Sanborn estimates · plans corrected through May 1950',list(entries(c.plans))):'')+
    (c.roofs?.length?section('Aerial footprints',list(entries(c.roofs))):'')+
    (c.blocks.length?section('Survey blocks',c.blocks.map(b=>button('data-record="'+indexForBlock(b)+'"','Block '+esc(b))).join('')):'')+
    button('data-gm="finishCoverage"','Hide coverage'),focus(c))

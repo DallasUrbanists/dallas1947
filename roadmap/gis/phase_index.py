@@ -25,12 +25,20 @@ def main(study,out):
         taken.add(k)
         for i in sorted(tree.query(geom,predicate='intersects')):
             changes[ids[i]][key].append(k)
-    network=json.loads((out/'network.json').read_bytes())
+    plan=get('plan-buildings')
+    network=json.loads((out/'plan-network.json').read_bytes())
     saved=get('restored')+get('outlying')
     places=get('landscape')
     roofs=get('period-buildings')
     holds=get('restored-holds')
-    existing,buildings,water=sources()
+    holds.update(plan['holds'])
+    existing,buildings,water=sources(plan)
+    for k,row in plan['updates'].items():
+        associate(k,'streets',sh.LineString(row['points']))
+    for j,row in enumerate(plan['extras']):
+        associate('plan-street-'+str(j),'streets',sh.LineString(row[1]))
+    for c in baseline['cells']:
+        c['streets']=[k for k in c['streets'] if k not in plan['updates']]
     feet=Counter()
     nkeys=[];skeys=[];gkeys=[]
     new=[];allnames=[];provisional=[]
@@ -58,7 +66,7 @@ def main(study,out):
     building=active=road=0
     for c in baseline['cells']:
         d=changes[c['id']]
-        b=c['blocks'] or c['air'] or d['roofs']
+        b=c['id'] in plan['cells'] or c['blocks'] or c['air'] or d['roofs']
         streets=set(c['streets']).difference(holds) or d['streets']
         building+=int(bool(b))
         road+=int(bool(streets))
@@ -97,7 +105,7 @@ def main(study,out):
     total=sh.union_all(tree.geometries)
     assert all(total.covers(sh.LineString(r[1])) and not len(shapes.query(sh.LineString(r[1]),predicate='intersects')) for r in get('outlying'))
     city=round(sum(total.intersection(g).length for g in lines)/5280,2)
-    audit=dict(activeCells=active,buildingCells=building,streetCells=road,streets=len(lines),aerials=air,
+    audit=dict(planOutlines=len(plan['additional']),activeCells=active,buildingCells=building,streetCells=road,streets=len(lines),aerials=air,
                cityMi=city,estimatedMi=round(feet[0]/5280,2),parkMi=round(feet[1]/5280,2),
                estimated=len(new),restorations=len(saved),additionalPlaces=len(places),
                openEnds=len(ends),nearEnds=sum(r[-1]!=None for r in ends),widthWarnings=len(risk),
@@ -110,7 +118,7 @@ def main(study,out):
         for c in sorted(baseline['cells'],key=lambda v:-v['area']):
             d=changes[c['id']]
             a=c['air']+len(d['roofs'])
-            s=c['sections']+c['parts']
+            s=c['sections']+c['parts']+len(plan['cells'].get(c['id'],[]))
             g=len(c['geo'])+len(d['geo'])
             roads=len(set(c['streets']).difference(holds))+len(d['streets'])
             need='locate period evidence' if not a+s+g+roads else 'check period street and land cover' if not roads else 'check freeway approaches' if c['freewayWindows'] else 'register plans or photography' if not a+s else 'check connections and footprint clearance'

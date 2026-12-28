@@ -77,7 +77,7 @@ export function inventory(load=safePath){
   if(id.startsWith('8-')||id==='city'||id==='1-4-4')basemapImages[id]=bytes.toString('base64')
  }
  const hash=createHash('sha256')
- for(const name of ['edge-review.json','network.json','outlying.json','restored.json','restored-holds.json','period-buildings.json','landscape.json','census-atlas.js','census-city.json','pilot.js','census-pilot.json','coverage.js','coverage.json','geo-study.json','structure-study.json','trace-recovery.json','accessories.json','recovery-fit.json','recovery.json','surface.json','changes.json','display.json','phase0.json','road-review.json','game-reference.js','game-data.mjs','game-status.js','game-map.js','game-map.css','game-map.html','survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','geography.js','basemap.js','build.mjs'])read('roadmap/'+name)
+ for(const name of ['plan-buildings.json','edge-review.json','network.json','outlying.json','restored.json','restored-holds.json','period-buildings.json','landscape.json','census-atlas.js','census-city.json','pilot.js','census-pilot.json','coverage.js','coverage.json','geo-study.json','structure-study.json','trace-recovery.json','accessories.json','recovery-fit.json','recovery.json','surface.json','changes.json','display.json','phase0.json','road-review.json','game-reference.js','game-data.mjs','game-status.js','game-map.js','game-map.css','game-map.html','survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','geography.js','basemap.js','build.mjs'])read('roadmap/'+name)
  for(const k of [...inputs.keys()].sort())hash.update(k+'\0').update(k.endsWith('.glb')?inputs.get(k):read(k)).update('\0')
  snapshot.revision=hash.digest('hex').slice(0,10)
  return {snapshot,atlas,basemapImages}
@@ -163,9 +163,11 @@ export function renderRoadmap(data=inventory()){
  for(const {replacePoints:r} of recovered)if(r)Object.assign(recovered.find(f=>f.id===r.id),r)
  const readMap=n=>JSON.parse(readText(n+'.json'))
  const coverage=readMap('coverage'),structure=readMap('structure-study'),period=readMap('period-buildings')
- const phase={...readMap('network'),repairs:readMap('restored').concat(readMap('outlying')),places:readMap('landscape')}
+ const plans=readMap('plan-buildings')
+ for(const r of recovered)Object.assign(r,plans.updates[r.id])
+ const phase={plans,...readMap('network'),repairs:readMap('restored').concat(readMap('outlying')),places:readMap('landscape')}
  if(phase.ids.length!==phase.roads.length||phase.repairs.length!==phase.restored.length||phase.places.length!==phase.landscape.length)throw Error('Rebuild phase_index.py after source changes')
- const held=readMap('restored-holds'),edgeNotes=readMap('edge-review')
+ const held={...readMap('restored-holds'),...plans.holds},edgeNotes=readMap('edge-review')
  Object.assign(coverage.holds,held)
  for(const [key,values] of Object.entries(coverage.links)){
   coverage.links[key]=values.filter(id=>!held[id])
@@ -174,16 +176,19 @@ export function renderRoadmap(data=inventory()){
  for(const c of coverage.cells){
   const d=phase.cells[c.id]||{}
   if(edgeNotes[c.id])c.observation=edgeNotes[c.id]
-  c.streets=c.streets.filter(id=>!held[id]).concat(d.streets||[])
+  c.plans=plans.cells[c.id]||[]
+  c.streets=c.streets.filter(id=>!held[id]&&!plans.updates[id]).concat(d.streets||[])
   c.geo.push(...d.geo||[])
   c.roofs=(c.roofs||[]).concat(d.roofs||[])
   c.air=c.roofs.length
   c.ends=d.ends||0
   if(['gap','indexed','partial','survey'].includes(c.status))
-   c.status=c.air||c.blocks.length?'survey':c.streets.length||c.geo.length?'partial':c.print<85?'gap':'indexed'
+   c.status=c.air||c.plans.length||c.blocks.length?'survey':c.streets.length||c.geo.length?'partial':c.print<85?'gap':'indexed'
  }
  if(coverage.cells.some(c=>['indexed','gap'].includes(c.status)&&!c.observation))throw Error('Missing map gap review')
  if(phase.audit.aerials!==structure.additional.length+period.additional.length)throw Error('Rebuild footprint coverage')
+ if(plans.additional.length!==phase.audit.planOutlines)throw Error('Stale plan coverage')
+ delete plans.cells
  delete phase.cells
  Object.assign(coverage.summary,phase.audit)
  structure.additional.push(...period.additional)
