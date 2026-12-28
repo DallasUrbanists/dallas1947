@@ -1,4 +1,54 @@
-# Game map · Prototype 47
+# Game map · Prototype 48
+
+Open **Game map → Layers** for **3**, **4** or **16**. Use **Fleet corridors** for the remaining signs in this review. Open **Route review** in the panel to compare the current estimate to Prototype 47. In the Sunday fleet, the all-sign scenario includes five trials. The reduced scenario omits 13, 18, 19, 30 and 32.
+
+## Junius Heights and Highland Park
+
+The matching paths are deliberate. The May 1942 operator key D35 gives south on Lamar and east on Main for 3, west on Main and north on Lamar for 4. The earlier pairing in D560 and the September 1949 grouping in D80 bracket the target. D155 documents westbound boarding at Main and Murphy before 1941. The later Cole Avenue name in D78 is retained as evidence of change. None proves every March 2 turn or stop.
+
+**3 eastbound** runs from Hillcrest at University by SMU via Hillcrest, Cole, Bowen, McKinney, Lamar, Main, Columbia, Beacon, Tremont and Paulus to Gaston. **4 westbound** uses the reverse physical cuts and separate visits, timing and destination sign. This removes drift between the vehicle paths. Both had run 9.46 miles. Each now covers 9.35 miles, counting one direction.
+
+- D35 shows the black rail trace meeting red service at University. Cut the previous extension to Daniel. The SMU destination in D560 supports the area. A dispatch order or dated track chart would settle the exact limit.
+- The prior Bowen jog was near Sneed. Use the D444 McKinney–Bowen and Bowen–Cole junctions. The 1942 diagram controls the choice of streets. The surviving axes control the fit.
+- Read the north turn on Columbia as Beacon. Henderson was the earlier model choice. Preserve Columbia at Henderson as a crossing, with no turn there. The east arm continues on Tremont and turns north on Paulus. The D35 feeder directions support the Gaston vicinity. D561 dates the disruptive Abrams extension much later, so remove the two Abrams crossing visits. Earlier descriptions of the columns and Ridgeway concern earlier development.
+- No direct Sunday trip sheet surfaced. Precise terminal tracks, boarding sides, layover locations and headways remain estimated. March 2 is a simulation. No Friday or Saturday operation is asserted here.
+
+## Remaining review
+
+The 20 signs below finish a review pass across all 35, including a second look at 16 for the Ervay connection. Signs 6, 13 and 30 retain their previous physical paths. Inferred working limits are suitable for vehicle testing. A downtown cut or shared terminal does not establish historical through service. Distances compare one modeled direction in miles.
+
+| Sign | Before → after | Modeled limits | Comparison and open question |
+| --- | --- | --- | --- |
+| 2 Ervay | 6.66 → 8.09 | Edgefield at Kings Highway → Colonial at Emery | D22 and D53 favor Ervay–Seventh. D35 turns via Record, Commerce, Austin and Main. D560 supports Colonial to Emery beyond the Forest junction. Exact terminal inferred. |
+| 3 Junius Heights | 9.46 → 9.35 | Hillcrest at University → Paulus at Gaston | D35 south on Lamar, east on Main. Continue by Columbia, Beacon, Tremont and Paulus to Gaston. D561 supports Tremont. D560 and the later D80 support pairing with Highland Park. Beacon replaces the Henderson detour. Exact stopping point inferred. |
+| 4 Highland Park | 9.46 → 9.35 | Paulus at Gaston → Hillcrest at University | D35 west on Main, north on Lamar. Follow McKinney, Bowen and Cole to Hillcrest at University by SMU. The black rail trace ends where red express service continues north. D155 supports westbound boarding. D78 uses the later Cole sign. University is an estimate. |
+| 5 State | 7.68 → 8.08 | Lancaster near Hobson → State at Haskell | D35 north on Austin via an estimated Wood turn, east Commerce, north Lamar, east Elm and north St. Paul. Restore State beyond Hall toward Haskell per D560. D80 describes the later end of State–Trinity Heights. |
+| 6 Myrtle | 9.63 → 9.63 | Matilda at Mockingbird → Myrtle at Lawrence | D35 uses Commerce and Austin. D153/154 favor a later Myrtle–Belmont working. Test the reverse of 1 through St. Paul, Elm and Lamar, then Forest and Myrtle. The westbound downtown turns remain provisional. |
+| 7 Harwood | 3.50 → 2.11 | Commerce at Market → Harwood at Grand | D35 east on Commerce and south on Harwood. Grand feeder 44 and D560 favor Grand over the Marburg extension. No confirmed Sunday transfer or March layover. |
+| 8 Oak Lawn | 5.04 → 4.89 | Commerce at Harwood → Prescott vicinity | D35 loop via Commerce, Lamar, Elm and St. Paul. Follow McKinney, Bowen, Cedar Springs and Throckmorton toward Prescott. The precise western bend and terminal are uncertain. D80 is later. |
+| 9 Crosstown | 4.30 → 2.73 | Cole at Haskell → Parry at Exposition | D35 avoids Downtown. Follow Haskell across the Cole and State lines toward Parry. Withdraw the unsupported Hall extension. The Cole handoff and eastern turn are model limits. |
+| 13 Forest ? | 3.52 → 3.52 | Commerce at Record → Forest near Second | D35 shows Forest north on Jefferson (Record) then east on Commerce. Harwood and Forest are a test connection. The sign is unclear and D78 uses a later number. Neither this number nor the endpoint is verified. |
+| 15 Trinity Heights | 7.68 → 8.09 | State at Haskell → Lancaster near Hobson | D35 west on Commerce and south on Record to the rail viaduct. Follow Eighth and Corinth toward Lancaster. D80 supports the earlier State pairing. Southern limit estimated, with no confirmed layover. |
+| 16 Seventh | 6.66 → 8.09 | Colonial at Emery → Edgefield at Kings Highway | D22 and D53 support Ervay–Seventh. D35 and D560 favor Colonial to Emery beyond Forest. Follow Main, Market, Commerce, Record and Seventh. Edgefield is inferred. D608 describes a possible earlier turn at Tyler. |
+| 19 Abrams ? | 5.79 → 5.69 | Elm at Houston → Abrams at Mockingbird | Later evidence only. D78 names Hawkins and Pacific after Elm. Test this turn in place of Good, then Gaston and Abrams. D80 does not confirm the number or extent in 1947. |
+| 21 Akard | 2.42 → 1.55 | Commerce at Market → Akard at Corinth | D35 east on Commerce and south on Akard. End at the Corinth crossing near Parnell. The earlier Lamar extension to Forest is unsupported. Exact loop unresolved. |
+| 25 Greenway | 6.95 → 6.93 | Elm at Akard → Lovers at Elsby | D35 east on Elm, north on Ervay. Test Douglas and University with the Kenwell, Newmore and Roper jog to Lovers. Approximate loop limit. D80 is later. |
+| 26 Lake | 3.47 → 3.71 | Field north of Elm → Maple Springs bend | D35 south on Field, west Elm and north Griffin. Test Maple toward the Lake and Maple Springs junction. The service split toward Denton Drive and exact endpoint remain uncertain. |
+| 28 Lemmon | 6.42 → 6.43 | Olive at Elm → Gilford approach | D35 shows southbound Olive and eastbound Elm. This outbound model retraces Olive, then uses McKinney, Bowen, Cole and Lemmon. The Hawkins loop and outer working at Gilford remain open. |
+| 29 Love Field | 5.49 → 5.26 | Elm at Akard → Thurston approach | D35 via Elm and Ervay. Model the 29W Maple approach toward Thurston. The other airport movements, including the Gilford branch, remain separate research questions. No confirmed airport boarding point. |
+| 30 Marsalis ? | 5.75 → 5.75 | Elm at Pearl → Marsalis at Saner | Test D78 west on Elm and south on Houston to Marsalis via the road viaduct. D80 mentions Marsalis later. Saner is a provisional limit and service under this sign in March is unverified. |
+| 32 University Park Express | 7.42 → 7.36 | Elm at Lamar → Southwestern at Hillcrest | D35 separates 32N and 32S. One test working uses Elm, Olive, McKinney, Bowen and Turtle Creek toward Preston and Southwestern. The Hillcrest cut, express stops and Sunday operation remain uncertain. |
+| 33 Kessler | 4.31 → 4.49 | Main near Pearl → Stewart at Windomere | D35 approaches west on Main. Use Market, Commerce, Houston viaduct and Colorado with the Edgefield and Stewart approach. Model a handoff at Windomere. The full loop and Kessler Parkway connection remain open. |
+
+## Geometry and verification
+
+D35 is a schematic. D560 is a retrospective 1940 reconstruction. D78 and D80 are later, and D444 supplies modern control points only. Keep the D22 photograph and D53 equipment history for the 2/16 pairing. The D104 estimates make modern Throckmorton pass through an Oak Lawn building. Retain both footprints and fit a provisional 32-foot section between them. The southern State extension through former blocks, the Oak Lawn bend toward Prescott, 9 at Cole, 21 near Parnell, the Lake and Love Field branches and the Kessler loop require dated detail. The model chooses one working for each. No additional branch or terminal loop should be inferred.
+
+Twenty-one sections were added or consolidated and 16 obsolete connection estimates moved to the Phase 1 reference layer. The active set has 517 whole and 105 partly used street or track IDs including 194 downtown features. This changes map service geometry only. The separate citywide route-finding benchmark and playable game streets keep their prior scope.
+
+Checks use the actual exported fleet paths, rounded controller tracks and the Phase 0 street subset. All 35 scheduled paths total 232.575 miles when counting each sign. Six additional return paths cover 29.423 miles. At 1,401,037 sampled positions, oriented vehicle rectangles cleared 1,712 available footprint pieces and stayed on the modeled road or track surface. Tests cover missing links, reciprocal alignment, 828 visits on 18 detailed services and both fleet scenarios. This does not measure encounters between moving vehicles, unknown buildings, overhead wire or rail engineering. The 17 fleet-only signs have timing allowances rather than a surveyed stop inventory.
+
+## Prototype 47 baseline
 
 Open **Game map → Layers**. Choose a numbered destination, then **Inspect full corridor** for the street sequence or **Run** to follow the vehicle. The same street sections drive individual runs and the Sunday fleet. Trip lengths below compare the previous individual model with this reconstruction in miles. A destination number describes one direction. Matching ends do not necessarily imply matching paths.
 

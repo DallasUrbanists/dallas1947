@@ -49,7 +49,7 @@ module.exports=function throughRuns(step){
    out.push({line:r.line,from:t.from,to:t.to,note:t.note,feet:t.length,track:t.track,links:t.links,stops})
   }
   const data=road?phase.bus:phase.extensions
-  const retired=['bus-gaston-2','bus-lake-10','bus-lake-8','bus-skill-5','car-forney-1','car-hampton-2','car-hampton-4','car-hampton-6','car-mount-1','car-second-5','car-second-7','bus-capitol-11','bus-west-18','bus-elmWest-1','bus-west-1','bus-swiss-3','car-belmont-5','car-myrtle-4','car-myrtle-14']
+  const retired=['car-junius-11','car-junius-13','car-park-10','car-park-4','car-park-6','car-park-8','car-park-9','bus-gaston-2','bus-lake-10','bus-lake-8','bus-skill-5','car-forney-1','car-hampton-2','car-hampton-4','car-hampton-6','car-mount-1','car-second-5','car-second-7','bus-capitol-11','bus-west-18','bus-elmWest-1','bus-west-1','bus-swiss-3','car-belmont-5','car-myrtle-4','car-myrtle-14']
   for(const item of data.roads)assert.equal(used.has(item.id),!retired.includes(item.id),item.id)
   if(road)for(const id of ['R11-051','R11-052',...retired])assert(!used.has(id))
   function breaks(key,change){
@@ -81,6 +81,11 @@ module.exports=function throughRuns(step){
    assert.equal(breaks('car-belmont-9'),'1')
    assert.equal(breaks('p46-exline'),'1')
    assert.equal(breaks('p46-bryan'),'1')
+   for(const street of ['p48-bowen','p48-columbia','p48-cole','p48-mckinney','east-beacon']){
+    assert.equal(breaks(street),'3,4')
+   }
+   assert.equal(breaks('p48-emery'),'16')
+   assert.equal(breaks('east-henderson'),'')
    const id='estimate-0a11a8690c9e9e'
    assert.equal(breaks(id,m=>m.set(id,{...m.get(id),paths:[[[0,0],[1,1]]]})),'3,4')
   }

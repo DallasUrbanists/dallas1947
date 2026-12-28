@@ -362,6 +362,6 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
 .gmKeyFleet b{color:#285989}.gmKeyFleet em{color:#693e77}.gmKeyFleet i{color:#8c452d}
 
 #gmLayers .gmRouteReview{display:flex;gap:6px;margin:6px 0}
-#gmLayers .gmRouteReview button{min-height:40px;border:1px solid #a79c87;border-radius:6px;text-align:center;background:#f3efdf;color:#123d34}
+#gmLayers .gmRouteReview button{flex:1;min-width:0;padding:0;min-height:42px;border:1px solid #a79c87;border-radius:6px;text-align:center;background:#f3efdf;color:#123d34}
 #gmLayers .gmRouteReview button:hover,#gmLayers .gmRouteReview button:focus-visible{color:#fff;background:#123d34}
 #gmLayers label:has([data-show="archive"]){display:flex;align-items:center;gap:7px;min-height:44px;margin-bottom:6px}

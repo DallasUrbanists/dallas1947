@@ -20,6 +20,21 @@ module.exports=function verifyFleet(step){
   assert(link.method!=='rail'||link.lines.every(n=>lines[n-1].mode==='Streetcar'))
  }
  const near=(n,x,y,r=15)=>lines[n-1].trip.track.some(([a,b])=>Math.hypot(x-a,y-b)<r)
+ const changes=step('review47')
+ assert.equal(Object.keys(changes).length,20)
+ for(const n of Object.keys(changes)){
+  const l=lines[n-1]
+  assert(l.note&&l.from&&l.to&&changes[n][0]>0)
+ }
+ for(const [n,x,y] of [[2,12089,11036],[5,3171,-9770],[7,6644,4189],[8,-2896,-16048],
+  [9,1296,-12023],[15,3171,-9770],[16,12089,11036],[21,3538,4193],[26,-7592,-15004],
+  [29,-16392,-20966],[33,-13574,8086]])assert(near(n,x,y),'terminal '+n)
+ assert(!near(7,11893,9260)&&!near(3,3956,-25142))
+ assert(near(5,-1450,159,42)&&!near(15,-1450,159,42))
+ assert(near(25,-8469,-26134,42))
+ assert(near(32,-473,-9428,42))
+ assert.equal(geo.links.find(l=>l.id==='p48-throck').width,32)
+ assert.deepEqual(Array.from(geo.links.find(l=>l.id==='p48-state').lines),[5,15])
  assert(near(27,-901,-1412)&&near(27,-834,-1145,19))
  assert(near(31,-2475,-449)&&near(31,3296,-1887,19))
  assert(near(35,-3025,-309)&&near(35,-3393,-143)&&near(35,-7187,1027))

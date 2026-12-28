@@ -17,17 +17,27 @@ module.exports=function checkCorridors(step){
  for(const r of routes){
   const t=r.trip,n=+r.line
   for(const l of t.links)assert(active.has(l.id),l.id)
-  if([10,11,12,14,16,17,18,20,22,23].includes(n)){
+  if([3,4,10,11,12,14,16,17,18,20,22,23].includes(n)){
    assert.equal(fleet[n-1].trip,t)
    const ids=new Set(t.links.map(l=>l.id))
    assert(!r.calls.some(s=>s.retired))
-   if(n===10||n===11){
-    const reverse=fleet[n===10?11:13].trip.track
+   if(n===3||n===10||n===11){
+    const reverse=fleet[n===3?3:n===10?11:13].trip.track
     assert.equal(reverse.length,t.track.length)
     t.track.forEach(([x,y],i)=>{
      const p=reverse.at(-1-i)
      assert(Math.hypot(x-p[0],y-p[1])<.01)
     })
+   }
+   if(n===3||n===4){
+    const streets=step('corridorSections')(t.links).map(s=>s.name)
+    if(n===4)streets.reverse()
+    for(const id of ['p48-bowen','p48-columbia','east-beacon','east-tremont-east'])assert(ids.has(id))
+    assert(!ids.has('east-henderson')&&!ids.has('car-park-9'))
+    assert(near(t.track,[3927,-24621])&&near(t.track,[13871,-12632]))
+    assert(!r.calls.some(s=>/Abrams|Henderson & Tremont|University/.test(s.name)))
+    assert(r.calls.some(s=>/Beacon/.test(s.name)))
+    for(const street of ['McKinney','Bowen','Cole','Lamar','Main','Beacon','Tremont'])assert(streets.includes(street),street)
    }
    if(n===16)assert(ids.has('trace-ervay-south')&&ids.has('p47-seventh')&&near(t.track,[-13446,9001]))
    if(n===17||n===18){
@@ -79,5 +89,5 @@ module.exports=function checkCorridors(step){
    assert(near(t.returning.raw,[-3025,-309]))
   }
  }
- console.log('Scoped streets and shared runs passed for 16 reviewed destinations')
+ console.log('Scoped streets and shared runs passed for 18 reviewed destinations')
 }

@@ -57,7 +57,7 @@ function streetcarRuns(routes,index,phase){
    // These approved cuts are a separate directed graph. They may lie
    // between archived city nodes. Reject missing, restricted or moved roads.
    const spans=rows=>rows.map(row=>follow(row,phase.extensions,null,road))
-   // 10/12 and 11/14 share physical alignments. Keep sign-specific
+   // 3/4, 10/12 and 11/14 share physical alignments. Keep sign-specific
    // timings and visits, without maintaining two sets of street cuts.
    links=spans(plan.reverseOf?streetItineraries[plan.reverseOf].out.slice().reverse().map(([k,a,b])=>[k,b,a]):plan.out)
    if(plan.back){
