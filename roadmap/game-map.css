@@ -204,3 +204,22 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
 #gmInfo [data-go]:hover,#gmInfo [data-gm=walk]:hover{color:var(--brick)}
 #gmInfo summary{cursor:pointer;color:var(--brick);padding:10px 0;font-weight:650}
 #gmInfo details{border-block:1px solid #d7d2c3;margin-top:6px}
+/* Survey index. A separate palette from the seven research/build states. */
+#gmCoverage {opacity:0;pointer-events:none}
+#gmCoverage.on {opacity:.54}
+#gmCoverageKey {position:absolute;left:var(--margin);bottom:calc(48px + var(--margin));padding:8px 13px;min-height:36px;gap:8px;color:#173c32;font-size:14px;font-weight:650}
+#gmCoverageKey i,.phaseLegend i,.phaseSummary i{display:inline-block;width:12px;height:12px;border-radius:2px;flex:none}
+#gmCoverageKey i{background:conic-gradient(#5489a2 25%,#c1ae7e 0 50%,#146451 0 75%,#b35838 0)}
+#phaseToggle{font-weight:650}
+#gmLayers [data-gm="coverage"]{color:var(--brick);padding-left:26px}
+.phaseIds text{stroke:#fff9ec;stroke-width:3px;fill:#153a30;font:600 12px/1 "Segoe UI",sans-serif;letter-spacing:.04em}
+.phaseLegend,.phaseRows{display:grid;gap:4px;font-size:14px;margin:12px 0}
+.phaseLegend>div,.phaseRows>div,.phaseSummary{display:flex;align-items:center;gap:9px}
+.phaseLegend b,.phaseRows dd{margin-left:auto;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.phaseRows>div{padding:4px 0;border-bottom:1px solid #ded7c6}
+.phaseRows dd{margin-top:0;margin-bottom:0}
+#gmInfo [data-cell],#gmInfo [data-modern]{text-align:left}
+#gmInfo [data-cell]:hover,#gmInfo [data-modern]:hover{color:#923c26}
+@media(prefers-reduced-motion:no-preference){#gmCoverage{transition:opacity .3s ease}}
+@media(max-width:700px){#gmCoverageKey{bottom:calc(78px + var(--margin));font-size:12px}}
+@media(max-height:590px){#gmCoverageKey{display:none}}

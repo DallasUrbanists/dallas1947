@@ -1,6 +1,6 @@
  <section id="game-map" hidden aria-label="Game map of Dallas, March 2, 1947">
   <canvas id="gmPrint" aria-hidden="true"></canvas>
-  <svg id="gmBase" aria-hidden="true" fill="none"><g id="gmReference"><path id="gmCorridors" fill-rule="evenodd" vector-effect="non-scaling-stroke"/><g id="gmNetwork" class="gmNetwork"></g></g></svg>
+  <svg id="gmBase" aria-hidden="true" fill="none"><g id="gmReference"><path id="gmCorridors" fill-rule="evenodd" vector-effect="non-scaling-stroke"/><g id="gmNetwork" class="gmNetwork"></g></g><g id="gmCoverage"></g></svg>
   <svg id="gmCanvas" role="group" tabindex="0" aria-label="Game map. Arrow keys to pan, plus or minus to zoom. Search for individual features."></svg>
   <svg id="gmVeil" aria-hidden="true" fill="none">
    <g id="gmTerritory">
@@ -24,6 +24,8 @@
    <button data-gm="close" class="gmClose" aria-label="Close panel">×</button>
    <strong>Map layers</strong>
    <button data-gm="city">Fit Dallas limits</button>
+   <label id="phaseToggle"><input type="checkbox" id="gmCoverageCheck" data-show="coverage">Phase 0 coverage</label>
+   <button data-gm="coverage">Browse research cells →</button>
    <button data-gm="walk">Inspect restored streets →</button>
    <fieldset id="gmStudy">
     <legend>Phase 0 street study</legend>
@@ -47,6 +49,7 @@
    <button data-gm="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button data-gm="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
   </div>
   <div id="gmBar"><button data-gm="compare" aria-pressed="false" title="Toggle modern GIS comparison">Modern GIS</button><button data-gm="about">Dallas <i>·</i> March 2, 1947 <span>Phase 0</span></button><span id="gmScale"></span></div>
+  <button id="gmCoverageKey" class="gmCard" data-gm="coverage" hidden><i></i>Coverage index</button>
   <div id="gmTip" hidden></div>
  </section>
  <section id="photos" hidden aria-label="Photo catalog">

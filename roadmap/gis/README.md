@@ -69,3 +69,39 @@ Study the map in Explore → Layers. **Street comparison** is a modern working l
 ### Replay
 
 Use a private work directory with the GIS 14 snapshot, the 15–19 study tables and the matching Transportation survey export. Use the committed tile set and Python with NumPy, OpenCV, pyproj and Shapely. Recalculate widths from the current roadmap model before a changed survey. The archive includes the width inputs and the extraction command. In order run print_study.py WORK, surface.py WORK, fit_survey.py TRANSPORT_EXPORT WORK and test_surface.py WORK under roadmap/gis. Then run npm test. Check current source version and reconcile changes before refreshing. The CSV records all screened fragments, including the retained uncertainties. The private source pixels and working mosaics stay out of the repository. A complete citywide inventory, manual dating of every street, all demolished crossings and block-by-block Sanborn coverage remain outstanding.
+
+## Prototypes 20–26 · March 2 reconstruction
+
+Open Game map → Layers → Browse research cells. The optional coverage display is independent of construction status. Choose a cell or type its ID, e.g. E02-N01. In the cell, expand Street decisions to compare a modern feature, or Print gaps to center a suspect passage on the scanned map. Each district has a locator. Preston Hollow's current locator falls outside the working mask. No boundary is inferred from an anchor.
+
+| Stage | Implementation | What remains open |
+| --- | --- | --- |
+| 20 | 495 permanent half-mile research cells, 16 district locators and local East Dallas / Deep Ellum checks | The historical limits are provisional. No cell has final sign-off. |
+| 21 | A row per clipped road fragment, unique ID totals, 872 connectors in 717 proximity groups | 36,921 source objects remain held. A 12 ft full-path match to existing named observations identifies a representation only. |
+| 22 | 75 new Downtown and approach runs from D301 with D290, D104, D01 and survey context. The combined 98 include the shortened McKinney and separate Cochran. | Other displacement corridors need tracing. Neither an approach nor a crossing proves access. |
+| 23 | 54 historical features with independent labels and grades, 18 East Dallas and 14 South Dallas runs | Open ends and dates remain uncertain. The 5 streetcar and 17 rail corridors are static observations. |
+| 24 | All 862 primary Sanborn sections and 371 secondary records checked. 18 street diagnostics cover 40 possible width conflicts. | Original survey coverage is only 82 blocks on 17 sheets. Widths remain provisional. |
+| 25 | 26 Oak Cliff and Fair Park runs, 22 aerial outlines. 4 ambiguous shapes held. | D01 and D104 are overlapping derivatives from one flight. Local fit gives no citywide footprint accuracy. |
+| 26 | Independent open-end, near-contact, duplicate, footprint, rail and municipal checks, plus regression tests | Network and building milestones remain open. |
+
+Use March 2 as the target. Source keys resolve to the project register. Modern D444, D456 and D457 are reference geometry. The 1934 Public Works base reused in 1940 (D290), 1945 flight, D08 corrections through May 1950 and D301 Census printing are distinct temporal observations. This work does not establish Sunday operations. D291 provides the effective-date polygon. Overrides to the boundary drawing do not modify the mask. Measurements on the grid use local feet and the area calculation returns to the state plane projection. Keep the area denominator independent of the display shape.
+
+Grid IDs are 1-based distances west/east and north/south from the existing atlas origin in 2,640 ft steps. Intersecting features may occur in multiple cells. Compute regional counts from distinct IDs, never by adding cell counts. About 95.6% of the study area has D301 image support sampled every 6 ft. That measures available print, including folds and labels. Limited coverage means less than 85% of a cell, unless observations have already started there. The reverse print pass finds paired edges at least 228 ft long without a nearby surviving GIS match over most of the sample. Its windows are inspection targets only. Several are levees or railway lines.
+
+For the East Dallas test, the local translation reduces three separate check errors from 130 to 61 ft RMS as a group. The atlas remains unchanged. South Dallas controls disagree by up to hundreds of feet. Follow the printed block sequence using surviving intersections, avoiding a blanket shift. For Deep Ellum, six D104 fit controls give 12.4 ft RMS and four omitted points give 20.8 ft. Inspect D301 Bopp and Canton against current names before asserting rename dates. The 1945 seating outline preserves the open Cotton Bowl field. The omitted roof near Exposition overlaps the generalized Santa Fe rail corridor. Ten uncertain D290 paths stay available in the district reference and are held on the Game map. Eleven more have specific replacement observations.
+
+### Repeat the audit
+
+Use the same private working directories as the preceding studies. INPUT holds the prior limits.wkb and plate arrays. Recreate ink.npy and sheet.npy with print_study.py if necessary. TRANSPORT must have the matching model/survey and reports/manifest.json. AIR is the private E6-E8 GIS ZIP. OUT is a private audit directory. Keep private images and CSV files outside the repository.
+
+```sh
+python -B roadmap/gis/trace_recovery.py --check --audit OUT
+python -B roadmap/gis/geography.py
+python -B roadmap/gis/structures.py TRANSPORT AIR
+python -B roadmap/gis/printed_gaps.py INPUT OUT
+python -B roadmap/gis/coverage.py INPUT OUT
+python -B roadmap/gis/test_coverage.py OUT
+npm test
+```
+
+The print pass uses the committed grid for windows. When changing the study mask, generate coverage once in a clean OUT directory before running the print pass, then regenerate after detection. Source order determines the compact roadRows lookup. Rebuild for any change to the survey, roads, trace inputs or review manifest. In coverage-review.json, key cells by permanent ID and each signed layer by sources, streets, passages, freeways, rail, nature, buildings or validation. Each sign-off requires reviewer, date, sources and scope. Keep an unresolved cell open. Do not sign off entire areas from sampled observations. Contact within one foot is a topology diagnostic, never a graph edge. No gameplay path, current transit schedule or building progress award changes.

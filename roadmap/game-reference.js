@@ -125,5 +125,5 @@ function gameReference(source,layer){
    candidates.push({f,pts,len})
   }
  }
- return {box,draw,included,nearest,roads,labels,placeNames}
+ return {box,draw,prepare,included,nearest,roads,labels,placeNames}
 }
