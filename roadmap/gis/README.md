@@ -304,3 +304,44 @@ and four fitted-road edge pairs increase the city risk list to 20.
 Do not add these two overlapping warning counts. The 4,352 open ends
 include 1,322 with another line within 80 ft. The 495-cell index still
 has 33 cells without displayed features and 467 without footprints.
+
+## Prototype 31 · Additional outlines and park views
+
+Regenerate with plan.py, infill.py, then phase_index.py, each with
+STUDY WORK as above. The final index merges infill.json at build time.
+Keep the P29 list of runs as the input for plan.py. The existing canonical
+survey and all primary progress checks are unchanged.
+
+* D08 sheets 17 and 18, from packet 12. Normalized to 850 by 1000 each,
+  join at Hawkins with local sheet 18 offset (620,370). Four controls at
+  Preston and Good on Elm and Commerce. Two held-out checks on Main use
+  Preston and the midpoint of the paired Good approaches (8.5 ft RMS).
+  The three Hawkins crossings are estimates between these ties. Do not
+  extend the fit beyond this corridor. The north tie to Pacific is weak.
+  The corrected edition includes changes through May 1950. D09 1921 shows
+  this block sequence earlier. They share a lineage. The open used-car
+  lots on Main are excluded. Published plan names are search aids only.
+* D01 / D104, 1945 verticals from the E6–E8 evidence package. Pick arrays
+  use pixels after cropping at originPx and scaling by scale. Each area
+  has four controls and two or four withheld checks. RMS measures the
+  registration of street crossings in feet. Shadows and roof edges may
+  shift a footprint. The coarser South Dallas trial is limited to prominent
+  masses. No infill by repetition. No Carroll output (76.8 ft check RMS).
+* Squire Haskins, July 1947, Cole-1947-07, Dallas Municipal Archives,
+  https://texashistory.unt.edu/ark:/67531/metapth1030287/ . Planimetric
+  approximation using four street corners in the 700 by 885 reference
+  view. The park building is about 33 ft from the independently fitted
+  1945 roof center. Use the July outline. Neither view measures walls.
+  Earlier mapping displaced the block southeast of the actual frontages.
+  The revised inner block preserves setbacks as estimates.
+* Barnes Aerial Surveys, City-1948, Dallas Municipal Archives,
+  https://texashistory.unt.edu/ark:/67531/metapth1030200/ . Trees and
+  obliquity obscure ground contacts. Hold as comparison evidence only.
+
+The filter screens the original survey, earlier estimates, active street
+centerlines, water, municipal limits and other accepted rings. It adds
+105 plan sections and 72 roof estimates. Ten earlier overlaps, 17 street
+conflicts and one outside candidate remain held. The nominal street edge
+queue has 25 pairs citywide. A footprint in any part of a half-mile cell
+counts once for presence. The change from 28 to 36 cells measures reach,
+not inventory completeness. No version of this dataset is a parcel survey.

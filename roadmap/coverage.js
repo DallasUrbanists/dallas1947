@@ -71,11 +71,14 @@ function coverageView({panel,button,screen,move,fit,reference,visible,index,cont
     '<h3>Review areas</h3>'+btn('E02-N01','Elm, Main & Commerce','Downtown to Deep Ellum')+btn('E04-N04','East Dallas','Residential calibration')+
    btn('E03-S02','South Dallas','Latimer & the I-45 corridor')+
    btn('W04-S05','Oak Cliff','1945 aerial · Jefferson')+btn('E05-N01','Fair Park','Cotton Bowl & Exposition')+
+   btn('E01-N06','Cole Park','1945 and July 1947 aerials')+
+   btn('W03-S08','Oak Cliff','Beckley and Illinois')+btn('W04-S04','Oak Cliff','Seventh and Bishop')+
+   btn('E06-N06','East Dallas','Goliad and Lakewood')+btn('E04-N01','South Dallas','Grand and Trunk')+
    btn('W01-N01','Downtown survey','Sanborn buildings and width checks')+
    section('Milestones & exceptions',rows(stat('Street survey area',s.streetsPct+'%')+stat('A · Network reviewed',s.networkPct+'%')+stat('Building survey area',s.buildingsPct+'%')+stat('B · All checks passed',s.validatedPct+'%')+stat('Open line ends',n(s.openEnds))+stat('Near misses within 80 ft',n(s.nearEnds))+stat('Estimated width conflicts',s.widthWarnings)+stat('Prior line overlap checks',s.similar)+stat('Footprint overlaps',s.overlaps)+stat('Street intrusions',s.intrusions)+stat('Rail intrusions',s.railConflicts))+'<p>Area uses signed-off cells only. An open end may mark the edge of the survey or a genuine dead end.</p>')+
    section('Original GIS comparison',rows(stat('City & Park Cities IDs',n(s.objects))+stat('Modern IDs assessed', (100*s.decided/s.objects).toFixed(1)+'%')+stat('Set aside',n(s.setAside))+stat('Already represented',n(s.covered))+stat('On hold',n(outstanding))+stat('Connector candidates',n(s.connectors))+stat('Connector groups',n(s.groups))+stat('Print gaps to inspect',s.windows)+stat('In freeway study areas',s.freewayWindows))+
    '<p>Modern sources count once across masks. Matching geometry is a comparison result. The historical map keeps the independently supported line.</p>')+
-   section('Sanborn & aerial sources',rows(stat('Survey blocks',structureStudy.summary.blocks)+stat('Primary survey sheets',structureStudy.summary.sheets)+stat('Deep Ellum plan outlines',s.planOutlines)+stat('Primary sections shown',structureStudy.summary.shown+' / '+structureStudy.summary.primary)+stat('Secondary outlines',structureStudy.summary.secondary)+stat('Aerial estimates',s.aerials))+
+   section('Sanborn & aerial sources',rows(stat('Survey blocks',structureStudy.summary.blocks)+stat('Primary survey sheets',structureStudy.summary.sheets)+stat('Additional plan outlines',s.planOutlines)+stat('Primary sections shown',structureStudy.summary.shown+' / '+structureStudy.summary.primary)+stat('Secondary outlines',structureStudy.summary.secondary)+stat('Aerial estimates',s.aerials))+
     structureStudy.aerials.map(r=>'<p><b>'+esc(r.id+' · '+r.date+' · '+r.area)+'</b><br>'+esc(r.note)+'</p>').join('')+
     Object.entries(structureStudy.registration).map(([k,r])=>'<p>'+esc(k)+' · '+r.controls.length+' controls · '+r.checks.length+' separate checks · '+r.checkRmsFt+' ft check RMS</p>').join(''))+
    section('Held alignments & roofs',Object.entries({...coverage.holds,...structureStudy.aerialHolds}).map(([k,v])=>'<p><b>'+esc(k)+'</b> · '+esc(v)+'</p>').join(''))+
@@ -107,7 +110,7 @@ function coverageView({panel,button,screen,move,fit,reference,visible,index,cont
    section('Sources & alignment',sources.map(p=>'<p>D301 · sheet '+p.sheet+' · '+p.rms+' ft registration RMS across the plate.</p>').join('')+
     (c.sheets.length?'<p>D08 · Sanborn sheets '+esc(c.sheets.join(', '))+'. Corrections through May 1950.</p>':'<p>No primary block survey here.</p>')+
     (c.windows?'<p>'+c.windows+' printed gaps lack nearby modern surface streets. '+c.freewayWindows+' fall in freeway study areas. Folds, railways and map offsets can also trigger these checks.</p>':'')+
-    (c.air?'<p>Estimated footprints from period aerial imagery. See individual source notes.</p>':'')+calibration+'<p>D291 · date-filtered municipal area. A cell can cross a district or share a feature with its neighbor.</p>')+
+    (c.air?'<p>Estimated roof outlines from period aerial imagery. See individual source notes.</p>':'')+calibration+'<p>D291 · date-filtered municipal area. A cell can cross a district or share a feature with its neighbor.</p>')+
    section('Original GIS comparison · '+c.ids,rows(stat('Modern IDs held',c.held)+stat('Set aside',c.removed)+stat('Represented',c.matched)+stat('Check connectors',c.connectors))+
     '<p>D444, D456 and D457. Select an ID to compare its modern geometry.</p>'+decisionButtons)+
    (c.printChecks?section('Print gaps · '+c.windows,c.printChecks.map(([plate,x,y,len,freeway],i)=>button('data-window="'+id+'/'+i+'"','Sheet '+snapshot.plates.find(p=>p.id===plate).sheet+' · '+len+' ft'+(freeway?' · freeway study':'')+'<small>Inspect map evidence '+(i+1)+'</small>')).join('')):'')+

@@ -32,7 +32,14 @@ def main(study,out):
     roofs=get('period-buildings')
     holds=get('restored-holds')
     holds.update(plan['holds'])
+    extra=get('infill')
+    plan['updates'].update(extra['updates'])
+    plan['additional'].extend(extra['plans'])
+    for cell,keys in extra['cells'].items():plan['cells'].setdefault(cell,[]).extend(keys)
+    roofs['additional'].extend(extra['additional'])
+    places[places.index(next(row for row in places if row[0]=='Cole Park'))]=extra['park']
     existing,buildings,water=sources(plan)
+    buildings.extend(sh.Polygon(list(map(exact,r['rings'][0]))) for r in extra['additional'])
     for k,row in plan['updates'].items():
         associate(k,'streets',sh.LineString(row['points']))
     for j,row in enumerate(plan['extras']):
@@ -62,7 +69,7 @@ def main(study,out):
         associate(k,'geo',shape)
     for r in roofs['additional']:
         associate(r['id'],'roofs',sh.Polygon(list(map(exact,r['rings'][0]))))
-    air=roofs['summary']['shown']+baseline['summary']['aerials']
+    air=len(roofs['additional'])+baseline['summary']['aerials']
     building=active=road=0
     for c in baseline['cells']:
         d=changes[c['id']]

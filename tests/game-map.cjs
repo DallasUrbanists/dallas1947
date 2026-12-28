@@ -46,8 +46,21 @@ module.exports=function testGameMap(step,select){
  const outlines=net.plans.additional
  assert.equal(new Set(study.cells.flatMap(c=>c.plans)).size,stats.planOutlines)
  assert.equal(outlines.length,stats.planOutlines)
- assert.deepEqual([...new Set(outlines.map(b=>b.sheet))].sort(),[19,23,24])
+ assert.deepEqual([...new Set(outlines.map(b=>b.sheet))].sort(),[17,18,19,23,24])
  assert(outlines.every(b=>study.cells.some(c=>c.plans.includes(b.id))&&b.rings[0].length>=3&&net.plans.registration[b.sheet].checkRmsFt<10))
+ assert(stats.buildingCells>=36&&stats.aerials>=226)
+ assert.match(query('Home Furniture'),/data-go=/)
+ click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
+ assert.match(panel.innerHTML,/D08 sheet 17/)
+ assert.match(query('Cole Park building'),/data-go=/)
+ click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
+ assert.match(panel.innerHTML,/metapth1030287/)
+ assert.match(panel.innerHTML,/July 1947/)
+ const park=net.places.find(r=>r[0]==='Cole Park')
+ assert.equal(park[2][0][0],1954)
+ for(const id of ['air-D01-trunk-01','air-D104-lakewood-02','air-D01-illinois-01','air-D01-seventh-01','air-D104-cole-01']){
+  assert(study.cells.some(c=>c.roofs.includes(id)))
+ }
  assert.match(query('American Seating'),/data-go=/)
  click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
  assert.match(panel.innerHTML,/May 1950/)

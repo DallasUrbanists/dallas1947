@@ -77,7 +77,7 @@ export function inventory(load=safePath){
   if(id.startsWith('8-')||id==='city'||id==='1-4-4')basemapImages[id]=bytes.toString('base64')
  }
  const hash=createHash('sha256')
- for(const name of ['plan-buildings.json','edge-review.json','network.json','outlying.json','restored.json','restored-holds.json','period-buildings.json','landscape.json','census-atlas.js','census-city.json','pilot.js','census-pilot.json','coverage.js','coverage.json','geo-study.json','structure-study.json','trace-recovery.json','accessories.json','recovery-fit.json','recovery.json','surface.json','changes.json','display.json','phase0.json','road-review.json','game-reference.js','game-data.mjs','game-status.js','game-map.js','game-map.css','game-map.html','survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','geography.js','basemap.js','build.mjs'])read('roadmap/'+name)
+ for(const name of ['infill.json','plan-buildings.json','edge-review.json','network.json','outlying.json','restored.json','restored-holds.json','period-buildings.json','landscape.json','census-atlas.js','census-city.json','pilot.js','census-pilot.json','coverage.js','coverage.json','geo-study.json','structure-study.json','trace-recovery.json','accessories.json','recovery-fit.json','recovery.json','surface.json','changes.json','display.json','phase0.json','road-review.json','game-reference.js','game-data.mjs','game-status.js','game-map.js','game-map.css','game-map.html','survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','geography.js','basemap.js','build.mjs'])read('roadmap/'+name)
  for(const k of [...inputs.keys()].sort())hash.update(k+'\0').update(k.endsWith('.glb')?inputs.get(k):read(k)).update('\0')
  snapshot.revision=hash.digest('hex').slice(0,10)
  return {snapshot,atlas,basemapImages}
@@ -163,9 +163,15 @@ export function renderRoadmap(data=inventory()){
  for(const {replacePoints:r} of recovered)if(r)Object.assign(recovered.find(f=>f.id===r.id),r)
  const readMap=n=>JSON.parse(readText(n+'.json'))
  const coverage=readMap('coverage'),structure=readMap('structure-study'),period=readMap('period-buildings')
- const plans=readMap('plan-buildings')
+ const plans=readMap('plan-buildings'),infill=readMap('infill')
+ Object.assign(plans.updates,infill.updates)
+ Object.assign(plans.registration,infill.fits)
+ plans.additional.push(...infill.plans)
+ for(const [cell,ids] of Object.entries(infill.cells))(plans.cells[cell]??=[]).push(...ids)
+ period.additional.push(...infill.additional)
+ Object.assign(period.registration,infill.registration)
  for(const r of recovered)Object.assign(r,plans.updates[r.id])
- const phase={plans,...readMap('network'),repairs:readMap('restored').concat(readMap('outlying')),places:readMap('landscape')}
+ const phase={plans,...readMap('network'),repairs:readMap('restored').concat(readMap('outlying')),places:readMap('landscape').map(row=>row[0]===infill.park[0]?infill.park:row)}
  if(phase.ids.length!==phase.roads.length||phase.repairs.length!==phase.restored.length||phase.places.length!==phase.landscape.length)throw Error('Rebuild phase_index.py after source changes')
  const held={...readMap('restored-holds'),...plans.holds},edgeNotes=readMap('edge-review')
  Object.assign(coverage.holds,held)
