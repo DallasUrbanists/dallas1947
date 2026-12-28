@@ -6,7 +6,63 @@ const prioritySites=[
  ['Ferris','F1',/^F1-/,0],
  ['Records','B1',/^B1-P04$/, .49],
  ['Sanger','B3E',/^B3E-/, .49],
- ['Titche','B10',/^B10-(X01|I01|I02)$/, .49]
+ ['Titche','B10',/^B10-(X01|I01|I02)$/, .49],
+ ['One','D4C',/^D4Cb-(P01|P02)$/,0],
+ ['Two','E4C',/^E4Cb-(P01|I0[1-4]|I16)$/,0],
+ ['Four','F4C',/^F4Ca-(P09|I07|I12)$/,0],
+ ['Edwards','C9',/^C9-P12$/,.31],
+ ['Sumpter','C9',/^C9-P11$/,.31],
+ ['Plaza','B10',/^B10-(P1[6-9]|R1[567]|X05)$/,.33],
+ ['Wood','F5W',/^F5W-P02$/, .34],
+ ['Bluitt','D8',/^D8-P10$/, .42],
+ ['Gas','E7',/^E7-P(0[4-9]|1[01])$/, .36],
+ ['Reserve','F5W',/^F5W-(P01|I01|X02)$/, .34],
+ ['Church','F7E',/^F7E-(P0[12]|I01|X0[12])$/, .36],
+ ['Bailey','E4W',/^E4W-(P0[1-3]|I0[1-5]|X02)$/, .39],
+ ['Allen','D6W',/^D6W-(P0[12]|I01)$/, .39],
+ ['Elm','A1',/^A1-P0[12]$/, .39],
+ ['Lone','E7',/^E7-(P1[23]|I12)$/, .39],
+ ['Bell','E5W',/^E5W-P0[3-8]$/, .39],
+ ['Katy','C3W',/^C3W-P06$/, .39],
+ ['Purse','A2',/^A2-P01$/, .39],
+ ['Scott','E1',/^E1-(P01|X01)$/, .39],
+ ['Santa','F4N',/^F4Na-(P02|X01)$/, .39],
+ ['Freight','F2',/^F2-P0[1-4]$/, .39],
+ ['Harris','B8W',/^B8W-(P02|P12|R06|R09)$/, .39],
+ ['Andrews','C8',/^C8-P12$/, .39],
+ ['Carson','B11',/^B11-(P16|X03)$/, .39],
+ ['Cokesbury','C11',/^C11-P0[45]$/, .39],
+ ['DallasBank','C9',/^C9-(P08|I82)$/, .39],
+ ['Dreyfuss','B9',/^B9-(P14|X01|X02)$/, .39],
+ ['Fidelity','C5',/^C5-(P01|P02|X01)$/, .39],
+ ['FirstBank','B7E',/^B7E-(P01|P0[678]|R0[4567])$/, .39],
+ ['CityBank','B6',/^B6-P06$/, .39],
+ ['Graham','C3W',/^C3W-P05$/, .39],
+ ['Maurice','B4',/^B4-(P07|X03)$/, .39],
+ ['LaMode','B9',/^B9-P1[789]$/, .39],
+ ['Praetorian','B8E',/^B8E-(P11|R0[789]|X01)$/, .39],
+ ['RioGrande','C6',/^C6-(P01|R01)$/, .39],
+ ['Southland','C7',/^C7-(P01|X0[12])$/, .39],
+ ['George','C5',/^C5-(P08|X03|X04)$/, .39],
+ ['TexasBank','C3E',/^C3E-(P0[456]|R0[123])$/, .39],
+ ['WoodFreight','E2',/^E2-(P06|P07|X01)$/, .39],
+ ['Bonnet','D4K',/^D4K-(P01|I08|I09)$/, .39],
+ ['Campbell','B11',/^B11-P01$/, .39],
+ ['Carnegie','D7',/^D7-P07$/, .39],
+ ['Columbia','F7W',/^F7W-P01$/, .39],
+ ['Labor','F6',/^F6-(P21|X05)$/, .39],
+ ['Jefferson','E1',/^E1-(P0[789]|P1[01]|X0[234])$/, .39],
+ ['Sharp','F3E',/^F3E-P05$/, .39],
+ ['Thomas','F4E',/^F4E-P02$/, .39],
+ ['Palace','A8',/^A8-P1[56]$/, .39],
+ ['Paramount','F8',/^F8-P0[456]$/, .39],
+ ['Perkins','E3W',/^E3W-(P02|I0[56]|X0[1-4])$/, .39],
+ ['Skillern','C2',/^C2-P11$/, 0],
+ ['Wyatt','F3W',/^F3W-(P01|I03)$/, .39],
+ ['Akard','A7',/^A7-P0[345]$/, .39],
+ ['Anderson','A11E',/^A11E-P07$/, .39],
+ ['Avery','A3W',/^A3W-P01$/, .39],
+ ['Baron','D4W',/^D4W-P04$/, .39]
 ].map(([name,zone,pattern,margin])=>{
  const owns=(r)=>pattern.test(r.id)||(name==='Titche'&&r.f==='titche')
  const entries=SECTIONS[zone].filter(owns)
@@ -17,19 +73,34 @@ const prioritySites=[
   points.push(...p)
   // Keep open drives, garden paths and overhead canopies out of wall tests.
   if(!margin||!r.n||r.y>1.7)continue
-  for(let j=0;j<p.length;j++){
-   const a=p[j],b=p[(j+1)%p.length],u=b.x-a.x,v=b.z-a.z,l=u*u+v*v
+  const outline=contactRings(zone,[r.p])[0].map(([x,z])=>metres({x,z}))
+  for(let j=0;j<outline.length;j++){
+   const a=outline[j],b=outline[(j+1)%outline.length],u=b.x-a.x,v=b.z-a.z,l=u*u+v*v
    if(l>.0001)edges.push({a,u,v,l})
   }
  }
  const X=points.map(p=>p.x),Z=points.map(p=>p.z)
- function* build(level){
+ function* raw(level){
   if(name==='Sanger')return yield* buildSanger(level)
+  if(['Wood','Bluitt','Gas','Reserve','Church'].includes(name))return yield* buildWoodLandmark(name,entries,level)
+  if(['Bailey','Allen','Elm','Lone','Bell'].includes(name))return yield* buildTradeLandmark(name,entries,level)
+  if(['Katy', 'Purse', 'Scott', 'Santa', 'Freight'].includes(name))return yield* buildRailLandmark(name,entries,level)
+  if(['Harris', 'Andrews', 'Carson', 'Cokesbury', 'DallasBank'].includes(name))return yield* buildMainStreetLandmark(name,entries,level)
+  if(['Dreyfuss', 'Fidelity', 'FirstBank', 'CityBank', 'Graham'].includes(name))return yield* buildMainWestLandmark(name,entries,level)
+  if(['Maurice', 'LaMode', 'Praetorian', 'RioGrande', 'Southland'].includes(name))return yield* buildMainHotelsLandmark(name,entries,level)
+  if(['George', 'TexasBank', 'WoodFreight', 'Bonnet', 'Campbell'].includes(name))return yield* buildHotelFreightLandmark(name,entries,level)
+  if(['Carnegie', 'Columbia', 'Labor', 'Jefferson', 'Sharp'].includes(name))return yield* buildSouthCivicLandmark(name,entries,level)
+  if(['Thomas', 'Palace', 'Paramount', 'Perkins', 'Skillern'].includes(name))return yield* buildExchangeRowLandmark(name,entries,level)
+  if(['Wyatt', 'Akard', 'Anderson', 'Avery', 'Baron'].includes(name))return yield* buildMarketRowLandmark(name,entries,level)
   const g=new Batch()
   g.detail=level
   yield* districtSurvey(g,[zone],level>0,owns)
   projectBatch(g)
   return {p:Float32Array.from(g.p),c:Float32Array.from(g.c),uv:Float32Array.from(g.uv),surveyMetres:true}
+ }
+ function* build(level){
+  const mesh=yield* raw(level)
+  return reviewedMesh(name,level,mesh)
  }
  return {name,edges,build,margin,bounds:[Math.min(...X),Math.max(...X),Math.min(...Z),Math.max(...Z)]}
 })

@@ -1,3 +1,5 @@
+const campbellVisit=['B11','Campbell Hotel','Elm at Harwood',1046,185,2.39,.46]
+const bonnetVisit=['D4K','Blue Bonnet Hotel','1302 Commerce · Kendall',516,9.6,2.28,.32]
 // The visitor lands on the pavement. All destinations work independently of
 // the streetcar, including when the player has set a custom hour.
 const visits=[
@@ -15,11 +17,11 @@ const visits=[
  ['A1','501 Elm','Warehouse at Houston and Elm',-11.3,166.29,-.88,.324],
  ['D5','Baker Hotel','The corner at Commerce and Akard',693,9.9,2.29,.565],
  ['D5','Dallas Power & Light','Setback tower on Jackson',803,-97.95,.305,.662],
- ['E5','Southwestern Bell','Telephone offices on South Akard',694,-109,2.131,.691],
+ ['E5','Southwestern Bell','Telephone offices on South Akard',694.5,-109,2.139,.591],
  ['E5','Interurban Building','Jackson front · Sheds toward Wood',783,-78,2.219,.384],
  ['D4','Santa Fe No. 1','Offices on Commerce, storage on Jackson',557,9.92,-1.979,.496],
  ['E4','Santa Fe No. 2','Showrooms and wholesale storage',430,-78,2.323,.353],
- ['F4','Santa Fe No. 3','Refrigerated warehouse',429,-166.21,2.273,.376],
+ ['F4','Santa Fe No. 3','Refrigerated warehouse',429,-167.21,2.253,.376],
  ['F4','Santa Fe No. 4','Six freight bays facing Young',608,-273.84,.796,.342],
  ['B4','Lamar to Poydras','Kahn and Hotel Maurice',280,78.53,.828,.358],
  ['B5','Poydras to Murphy','Long shop row north of Main',383,78.13,.931,.196],
@@ -41,38 +43,38 @@ const visits=[
  ['C11','St. Paul to Harwood','Cokesbury before the rear extension',987,97.88,2.68,.36],
  ['C12','Harwood to Pearl','Western Union at Main and Pearl',1117,97.75,2.74,.38],
  ['A10','Theatre Row','Look west along Elm for the Tower blade',1041,166,-.99,.38],
- ['A8','Palace Theatre','The entrance is narrower than the auditorium',827,166.4,.89,.23],
+ ['A8','Palace Theatre','The entrance is narrower than the auditorium',827,166.4,.89,.26],
  ['A9S','Live Oak','Follow the diagonal between the two blocks',890,185,.74,.15],
  ['B3E','Sanger Brothers','The department store faces Main',208,78,1.01,.39],
- ['B11','Campbell Hotel','Elm at Harwood',1046,185,2.39,.46],
+ campbellVisit,
  ['D3E','Greyhound','Walk south through the covered drive',225,8.4,3.02,.245],
  ['D4W','Wholesale Merchants','Commerce at Poydras',369,9.9,-2.03,.33],
  ['A11W','Olive Street','Walk north between the shop rows',1100,166,0,.19],
  ['D4C','Santa Fe No. 1','Poydras to Kendall · Two survey sheets',461,9.9,2.51,.63],
- ['D4K','Blue Bonnet Hotel','Along Kendall, looking east',519,-16,2.12,.23],
+ bonnetVisit,
  ['D4E','Commerce at Field','Garage courts west of Akard',596,9.83,2.07,.19],
  ['D5W','Baker Hotel','Look up the long Akard elevation',684,9.88,2.27,.55],
  ['D5C','Dallas Power & Light','Stepped tower facing Jackson',812,-97.92,-.04,.71],
  ['D5E','Lane to Ervay','The 1942 garage and shop row',867,9.92,-2.53,.2],
  ['D6W','Allen Building','The L-shaped tower above Ervay',862,9.96,2.33,.59],
  ['D6E','Prather Street','Possible earlier buildings from 1921',944,9.9,-2.84,.18],
- ['D7','Carnegie Library','The first library at Harwood',1065,-14,-2.01,.21],
- ['D8','2036 Commerce','The former Bluitt building',1123,9.8,2.99,.21],
- ['E5W','Southwestern Bell','The lower court on Wood',717,-185.9,.59,.55],
+ ['D7','Carnegie Library','The first library at Harwood',1048,-10,-1.86,.21],
+ ['D8','2036 Commerce','The former Bluitt building',1123,8.8,2.983,.255],
+ ['E5W','Southwestern Bell','The lower court on Wood',716,-185.9,.645,.55],
  ['E5E','Interurban yard','Three open train sheds · Walk north',820,-166,.01,.12],
  ['E4W','Higginbotham–Bailey','Three warehouse sections on Jackson',246,-78.15,2.13,.31],
  ['E4C','Santa Fe No. 2','Open freight bays along Wood',462,-186.4,.69,.53],
  ['E4E','Jackson garages','Across the parking yard at Field',664,-78.14,-2.72,.16],
  ['E6','Ervay at Wood','Hotel and former garage',869,-186,.83,.18],
- ['E7','Dallas Gas and Lone Star','The second-floor link on Harwood',1065.8,-107,-1.95,.51],
+ ['E7','Dallas Gas and Lone Star','The second-floor link on Harwood',1063.8,-107,-1.971,.51],
  ['E8','Film Exchange','Theatre supply district',1046,-155,1.12,.22],
  ['F7E','First Presbyterian','Wood and Harwood · Dome height estimated',1046,-186.6,-2.20,.362],
- ['F6','Dallas Labor Temple','Young Street · Three levels, 42 feet',935,-273.6,.45,.235],
+ ['F6','Dallas Labor Temple','Young Street · Three levels, 42 feet',946,-272.6,.02749,.255],
  ['F6','Hill Printing','416 Ervay · Stone pediment and transoms',870,-226,1.443,.072],
- ['F7W','Columbia Pictures','1818 Wood · Film vaults inside',984,-166,2.69,.095],
+ ['F7W','Columbia Pictures','1818 Wood · Film vaults inside',990,-166,2.902,.082],
  ['F8','Paramount exchange','Harwood front · Vaults toward Young',1046,-238,1.82,.187],
  ['F8','Film Row','Young Street · Gap at 2017',1110,-273.4,-.36,.115],
- ['F5W','Federal Reserve Bank','Akard at Wood · 1940 upper addition',694,-198,1.67,.459],
+ ['F5W','Federal Reserve Bank','Akard at Wood · 1940 upper addition',696,-198,1.674,.459],
  ['F5E','Browder at Wood','Open yard and parking sheds',814,-166,2.91,.095],
  ['F1','Ferris Plaza','Waiting station estimated from photographs',-77.9,-216.8,1.64,.081],
  ['E1','Hotel Jefferson','Stepped towers north of the plaza',-61,-185.8,.64,.55],
@@ -81,10 +83,10 @@ const visits=[
  ['E3E','Jackson factories','Five and eight floors facing Jackson',210,-78.1,2.83,.407],
  ['F2','Electric Express','Shed date uncertain · Open court',98,-226,-1.6,.108],
  ['F3W','Wyatt warehouse','Glazed truss above the two floors',78,-195,1.99,.197],
- ['F3E','Young at Lamar','Open filling station · Operator uncertain',273.9,-251,-1.24,.09],
+ ['F3E','Young at Lamar','Open filling station · Operator uncertain',273.9,-252,-1.125,.09],
  ['F4W','Wood warehouses','Stepped roofs and loading platform',279,-166.1,2.54,.18],
  ['F4C','Santa Fe No. 4','Six bays and paired drives on Young',489,-274,.76,.47],
- ['F4N','Santa Fe No. 3','East drive and cold storage on Wood',571,-166,-2.11,.324],
+ ['F4N','Santa Fe No. 3','East drive and cold storage on Wood',571.5,-167.5,-2.066,.324],
  ['F4E','Mike H. Thomas','Former Cotton Exchange to the east',640,-166,2.35,.405]
 ]
 function atTitche({x,z}){
@@ -117,8 +119,56 @@ function buildingNote(key){
  const b=BLOCK_INDEX[key]
  return [key,b.shown+' of '+b.total+' primary sections shown',b.uncertain&&b.uncertain+' with uncertain dates',b.excluded&&b.excluded+' excluded',b.held&&b.held+' held for review'].filter(Boolean).join(' · ')
 }
-// Keep all guide entries and their original sidewalk poses. Markers represent
+// Keep the original visit indices, including the two hotel entries. Markers represent
 // the visit point, not an assertion about a building's exact 1947 footprint.
+const woodStationVisit=['F5W','All American bus station','Wood Street · 1944–45 directory location, 1947 service unverified',761.2,-166.2,3.237,.186]
+const loneVisit=['E7','Lone Star Gas','1927 addition at Wood and Harwood',1065,-185,-.99,.43]
+const railVisits=[
+ ['C3W','Katy Building','Commerce at Market · Railroad offices',79, -10, .82,.47],
+ ['A2','Purse warehouse','Elm and Record · Wholesale furniture',-10,166,.79,.47],
+ ['E1','Scott Hotel','Houston at Jackson · Across from Union Terminal',-78,-79,2.68,.48],
+ ['F2','Texas Electric freight depot','Record Street · Freight yard east of Ferris Plaza',-10,-193,2.38,.135]
+]
+const mainStreetVisits=[
+ ['B8W','A. Harris Main annex','1511 Main · Art Deco façade',743,78.5,-.166,.42],
+ ['B8W','A. Harris Elm annex','1504 Elm · Gothic façade',728,184.95,3.393,.436],
+ ['C8','Andrews Building','Main and South Akard',712,96.05,-2.29112,.34],
+ ['B11','Carson Manor Hotel','2013 Main · Lobby between stores',1090,78.5,-.104,.32],
+ ['C11','Cokesbury','1908–10 Main · Bookstore',981,97.88,2.52,.4],
+ ['C9','Dallas National Bank','Main at Stone · Upper banking tower',778,97.61,2.81338,.59]
+]
+const mainWestVisits=[
+ ['B9','Dreyfuss and Son','1703 Main · Ervay corner',893,78.51,.325,.37],
+ ['C5','Fidelity Building','1000 Main · South Poydras',341,97.85,2.477,.55],
+ ['B7E','First National Bank','1401 Main · Exchange Place',658,78.46,.641,.59],
+ ['B7E','First National annex','1400 Elm · Exchange Place',665,184.7,3.33,.306],
+ ['B6','Former City National Bank','1201 Main · North Murphy',541,78.55,.579,.23],
+ ['C3W','Graham-Brown Shoe','708–714 Main · Austin Street',165,97.87,-2.59,.34]
+]
+const mainHotelVisits=[
+ ['B4','Hotel Maurice','909 Main · Poydras side',319,78.99,-.286,.385],
+ ['B9','La Mode','1801–05 Main · east of Ervay',909,78.6,.265,.255],
+ ['B8E','Praetorian Building','1601 Main · Stone Place',793,78.92,.563,.57],
+ ['C6','Rio Grande National Building','1100 Main · Martin Street',439,97.72,2.51,.435],
+ ['C7','Southland Hotel','1200 Main · South Murphy',518,97.52,2.51,.45],
+ ['C7','Southland on Commerce','1201 Commerce · South Murphy',518,-9.27,.532,.385]
+]
+const batch7Visits=[
+ ['C5','St. George Hotel','1018 Main · Martin',440,97.7,3.80,.255],
+ ['C3E','Texas Bank','810–14 Main · Lamar',276,97.7,4.095,.55],
+ ['C3E','Printing and vaults','801–15 Commerce · Austin',207,-9,.388,.26],
+ ['E2','Wood Street freight','Record to Market · former SP',24,-185.4,.50,.19],
+]
+const batch8Visits=[['E1','Jefferson on Record','312 Houston · East wing',9.5,-151,-1.723,.41]]
+const batch9Visits=[
+ ['C2','Skillern’s exterior','601 Commerce · Looking north',28,-8.9,-.2705,.255],
+ ['A8','Palace on Pacific','1624–34 Pacific · Auditorium',854,254.5,4.12,.314]]
+const batch10Visits=[
+ ['A7','Akard garages','1311–1407 Elm · south side of group',660,166.4,0,.25],
+ ['A7','Garages on Pacific','North side',660,254.6,3.14,.25],
+ ['A11E','Anderson storefront','2101 Elm · Olive',1090,166.6,.91,.255],
+ ['A3W','Avery','Market and Pacific',79.5,244,1.91123,.326],
+ ['D4W','Baron Building','915 Jackson',362,-97.5,-1.00813,.255]]
 function guideDestinations(){
  const featured=[0,10,6,43,3,1,72,65,39,41,13,18,77,64]
  const items=visits.map(([key,name,note,x,z],i)=>({
@@ -136,6 +186,19 @@ function guideDestinations(){
   ['A10','Majestic Theatre','1925 Elm Street · Look up at the illuminated blade and under the canopy',1034,166,-.756,.326],
   ['B7W','Davis Building','Republic National Bank on Main',596,78.24,.982,.619],
   ['A10','Tower Petroleum','Tower Theatre on Elm',985.32,166.055,.218,.682],
+  woodStationVisit,
+  loneVisit,
+  ...railVisits,
+  ...mainStreetVisits,
+  ...mainWestVisits,
+  ...mainHotelVisits,
+  ...batch7Visits,
+  ...batch8Visits,
+  ...batch9Visits,
+  ...batch10Visits,
+  ['C9','Edwards & Phillips','1608–10 Main · The two-story jewelry storefront',825.1,98.3,3.14,.16],
+  ['C9','Great National Life','1604–06 Main · The Sumpter Building',811.6,98.3,3.14,.4],
+  ['B10','White-Plaza Hotel','103 North Harwood · Look above the lobby for the bridge',1065.9,116.6,-1.57,.53],
  ]){
   const [key,name,note,x,z]=entry
   items.push({key,name,note,x,z,rank:null,visit:()=>visitSite(-1,entry)})
