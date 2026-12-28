@@ -27,7 +27,8 @@ const nineSites=[
 })
 function nineBlocks(p){
  const q=metres(p)
- for(const site of nineSites){
+ for(const site of streamedSites){
+  if(!site.margin)continue
   const [x0,x1,z0,z1]=site.bounds
   if(q.x<x0-1||q.x>x1+1||q.z<z0-1||q.z>z1+1)continue
   for(const {a,u,v,l} of site.edges){

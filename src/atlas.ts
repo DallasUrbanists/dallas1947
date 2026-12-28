@@ -15,111 +15,346 @@ function roofOutline(g,pts,h){
   a.splice(i,1)
  }
 }
-// B10. Original palazzo from Main to Elm. Nine / sixteen / nine bays,
-// display glazing under the second-floor arches, paired lights at the crown.
-function titcheFace(g,close,j){
- const w=j===1?64:36
- const limestone='f3e4ca',shadow='b29374',wine='842d39',bottle='20504a'
-  const bays=w/4
-  g.block(0,33.98,-.08,w+.44,.25,.48,bone)
-  if(j===3)return
-  g.front(0,2.69,-.026,w,5.03,bottle)
-  for(let y of [5.24,10.51,27.36,32.07])g.front(0,y,-.038,w,.17,shadow)
-  for(let i=0;i<=bays;i++){
-   let x=4*i-w/2
-   if(close||!(i%2)){
-    g.block(x,33.39,0,.52,1.18,.51,limestone)
-    g.block(x,34.1,0,.65,.27,.61,stone)
+// B10, D08 and D140. Keep the survey edges, including the two diagonal
+// display returns. Count 9 / 16 / 9 window axes across the complete fronts,
+// not once for every change in roof height. Design coordinates are per bay.
+function titcheWall(g,r,w,lo,hi,publicSide,j,level){
+ if(r.f!=='titche'||!publicSide||lo>.2)return false
+ const corner=Math.abs(sin(2*g.origin.yaw))>.45
+ const main=j===0,west=j===1
+ const n=corner?1:west?(w>30?13:3):main?(w>10?6:1):w>10?7:2
+ const start=corner?-1:west?(n===3?0:3):main?(n===6?0:g.origin.x<994.1?6:g.origin.x<997?7:8):n===7?2:0
+ const tall=hi>34
+ const parapet=Math.max(33.308,hi)
+ g.front(0,(parapet+7.36)/2,0,w,parapet-7.36,'e7deca')
+ if(hi<33.308)g.block(0,(hi+33.308)/2,.099,w,33.308-hi,.192,'c6b49f')
+ if(tall){
+  // Higher backs and service rooms rise independently behind the pilasters.
+  g.block(0,hi-.11,-.044,w,.21,.16,'c8bca4')
+ }
+ const first=g.p.length
+ veneer(g,'titche-'+[j,n,start,level].join('-'),w,n*4,1,q=>titcheFace(q,level,j,n,start))
+ // Miter each course where the street walls meet a clipped corner.
+ // Slide the ends to the angle bisector at their actual projection depth.
+ if(r.id==='B10-P01'||r.id==='B10-P02'){
+  const o=g.origin,dx=cos(o.yaw),dz=-sin(o.yaw)
+  const edges=r.edges.filter(e=>e[6])
+  for(let side of [-1,1]){
+   const x=o.x+side*w/2*dx,z=o.z+side*w/2*dz
+   const other=edges.find(e=>Math.hypot(x-e[side<0?2:0],z-e[side<0?3:1])<.005)
+   if(!other)continue
+   const a=other[2]-other[0],b=other[3]-other[1]
+   const slope=side*(dx*b-dz*a)/(Math.hypot(a,b)+dx*a+dz*b)
+   if(Math.abs(slope)<.05)continue
+   for(let i=first;i<g.p.length;i+=3){
+    const X=g.p[i]-o.x,Z=g.p[i+2]-o.z
+    if(g.p[i+1]<7.29||Math.abs(X*dx+Z*dz-side*w/2)>.103)continue
+    const delta=side*(w/2+(X*dz-Z*dx)*slope)-X*dx-Z*dz
+    g.p[i]+=dx*delta;g.p[i+2]+=dz*delta
    }
-   if(i===bays)break
-   x+=2
-   let entry=j===1?Math.abs(x)<3:x===0
-   if(close){
-    for(let t=-4;t<=4;t++)g.front(x+t*.39,33.44,-.093,.123,1.01,bone)
-    for(let k=-2;k<=2;k++)g.block(x+k*.749,32.05,-.21,.32,.35,.54,stone)
-   }
-   for(let f=0;f<4;f++){
-    const y=13.03+f*4.07
-    sash(g,x,y,2.17,2.95,close,'bd9865')
-    if(close){
-     g.front(x,y+.83,-.097,2.17,.064,stone)
-     g.front(x,y+1.55,-.092,2.54,.165,shadow)
-     g.block(x,y-1.51,-.117,2.58,.139,.317,limestone)
-     for(let s of [-1,1])g.front(x+s*1.17,y,-.095,.16,3.01,shadow)
-    }
-   }
-   for(let s of [-1,1]){
-    let u=x+s*.72
-    sash(g,u,29.31,1.196,2.205,close,stone)
-    arch(g,u,30.41,1.196,.74,shadow)
-   }
-   if(entry)continue
-   sash(g,x,7.24,2.92,2.79,close,brass)
-   arch(g,x,8.623,2.92,1.42,shadow)
-   g.front(x,2.3,-.079,3.62,3.91,glaze)
-   g.block(x-1.981,2.78,-.094,.326,5.48,.327,limestone)
-   if(close){
-    const style=mod(i+2*j,3),cloth=[wine,'ddaf65','427e77'][style]
-    g.front(x,1.87,-.09,3.33,2.85,['2a4343','603e3b','364457'][style])
-    fan(g,x,2.17,-.112,1.064,1.064,'dfbb85',18)
-    for(let k of [-1,0,1]){
-     const u=x+k*.856,y=1.94-.31*Math.abs(k)
-     g.front(u,.71,-.13,.795,.47,bone)
-     g.front(u,y-.13,-.136,.051,1.45,brass)
-     fan(g,u,y+.48,-.142,.161,.212,'e4c3a5',9)
-     fan(g,u,y+.65,-.15,.29,.061,cloth,8)
-     const c=k===0?cloth:k<0?'f7e3c7':'223337'
-     g.quad([[u-.21,y+.31,-.15],[u+.21,y+.31,-.15],[u+.137,y-.15,-.15],[u-.137,y-.15,-.15]],c)
-     g.quad([[u-.137,y-.14,-.15],[u+.137,y-.14,-.15],[u+.38,1,-.15],[u-.38,1,-.15]],c)
-    }
-    for(let t of [-1,1])oblique(g,[x+t*.78-.57,.46],[x+t*.78+.57,3.29],.039,'aa9b83',-.16)
-    g.front(x,.36,-.18,3.54,.277,bottle)
-   }
-   // Sloped canvas, gold piping and scalloped valance.
-   for(let k=0;k<7;k++){
-    let u=x-1.68+.48*k,c=k%2?'21594f':bottle
-    g.quad([[u,4.23,-.16],[u+.48,4.23,-.16],[u+.48,3.41,-1.55],[u,3.41,-1.55]],c)
-    g.front(u+.24,3.291,-1.55,.48,.24,c)
-    if(close)fan(g,u+.24,3.177,-1.551,.24,.126,c,6,PI,PI)
-   }
-   g.front(x,3.39,-1.563,3.36,.053,brass)
-   if(i%2===1)g.sign(x,4.808,-.166,3.334,.57,'Titche’s',cream,bottle,'italic bold 83px Georgia')
   }
-  const radius=j===1?3.42:2.08
+ }
+ return true
+}
+// Recessed shop frames and relief grilles. Display contents are inferred.
+function titcheDisplay(g,x,level,style,inset=0){
+ const high=level===2,metal='354344',nickel='aba68e',jade='344a48'
+ g.front(x,1.92,-.062,3.28,3.54,metal)
+ g.front(x,2.07,-.079,3.08,2.98,glaze)
+ g.block(x,.354,-.083,3.4,.413,.225,'282c2d')
+ g.block(x,3.731,-.106,3.45,.21,.302,metal)
+ // D539. The vent sits high, shifted toward the arch over each display.
+ const vx=x+inset
+ g.front(vx,5.625,-.063,1.714,1.94,'9f9485')
+ g.front(vx,5.625,-.078,1.388,1.655,metal)
+ if(level)for(let sign of [-1,1]){
+  g.block(vx+sign*.769,5.625,-.115,.109,1.911,.23,'f3e8d5')
+  g.block(vx,5.625+sign*.898,-.118,1.657,.118,.244,bone)
+  g.block(vx+sign*.691,5.625,-.099,.038,1.692,.107,'877868')
+ }
+ if(!level)return
+ g.front(x,2.02,-.091,3.01,2.89,[jade,'5c4540','354052'][style])
+ for(let s of [-1,1]){
+  g.block(x+s*1.579,2.067,-.116,.077,3.17,.153,nickel)
+
+ }
+ g.block(x,.577,-.117,3.34,.075,.211,nickel)
+
+ g.front(x,3.792,-.267,3.433,.047,nickel)
+ for(let t=-1;t<=1;t++){
+  const u=x+t*.85,y=1.834-.166*Math.abs(t)
+  const cloth=['773e3e','d2ac70','53857d'][(style+t+1)%3]
+  g.front(u,.783,-.11,.737,.32,bone)
+  g.front(u,1.311,-.119,.054,1.02,brass)
+  fan(g,u,y+.55,-.13,.15,.189,'e4bea0',8)
+  g.quad([[u-.252,y+.398,-.14],[u+.252,y+.398,-.14],[u+.123,y-.063,-.14],[u-.123,y-.063,-.14]],cloth)
+  g.quad([[u-.123,y-.066,-.141],[u+.123,y-.066,-.141],[u+.362,.944,-.141],[u-.362,.944,-.141]],cloth)
+  if(high){
+   fan(g,u,y+.716,-.15,.246,.067,cloth,8)
+   g.front(u,y-.049,-.155,.254,.059,brass)
+  }
+ }
+ if(!high)return
+ // Architrave and diamond grille, mitred lintel and projecting folded shade.
+ for(let i=-10;i<=10;i++){
+  const t=i*.138
+  for(let s of [-1,1])oblique(g,[vx+s*Math.max(-.66,t-.819),5.625+Math.max(-.819,-.66-t)],[vx+s*Math.min(.66,t+.819),5.625+Math.min(.819,.66-t)],.021,'979788',-.104)
+ }
+ g.front(x,3.521,-.181,3.15,.167,metal)
+ for(let k=-4;k<=4;k++){
+  const u=x+.348*k
+  g.quad([[u-.17,3.486,-.205],[u+.17,3.486,-.205],[u,3.389,-.205],[u,3.389,-.205]],metal)
+  g.front(u,3.858,-.19,.046,.113,nickel)
+ }
+ g.front(x,2.072,-.178,.034,2.878,nickel)
+}
+// A projecting archivolt with voussoir joints and a deep curved soffit.
+// Inner returns run down to the door glass rather than ending at the spring.
+function titcheArch(g,x,y,r,outer,d,back,c,n,gap=0){
+ const point=(i,s,z)=>[x+s*cos(i*PI/n),y+s*sin(i*PI/n),-z]
+ for(let i=0;i<n;i++){
+  const a=i+gap,b=i+1-gap
+  g.quad([point(a,r,d),point(a,outer,d),point(b,outer,d),point(b,r,d)],c,.997-.037*(i%2))
+  g.quad([point(a,r,back),point(a,r,d),point(b,r,d),point(b,r,back)],c,.72-.13*sin(a*PI/n))
+  g.quad([point(a,outer,d),point(a,outer,back),point(b,outer,back),point(b,outer,d)],c)
+ }
+}
+function titchePortal(g,j,level){
+ const high=level===2,dark='263536',metal='57594e',pale='f3ecdc'
+ const r=2.15,y=3.968,begin=g.p.length
+ g.front(0,2.05,-.062,4.42,3.82,dark)
+ fan(g,0,y,-.066,r,r,glaze,20,0,PI)
+ g.front(0,3.362,-.067,4.301,1.27,glaze)
+ const stop=g.p.length
+ const setback=.715
+ // Infill above the curved soffit, leaving the arched opening free.
+ for(let i=0;i<20;i++){
+  const p=t=>[r*cos(t*PI/20),y+r*sin(t*PI/20),0],a=p(i),b=p(i+1)
+  g.quad([a,b,[b[0],7.36,0],[a[0],7.36,0]],'e7deca')
+ }
+ for(let s of [-1,1]){
+  g.block(s*(r+.068),2.05,.317,.148,3.84,.79,'ab9b84')
+  g.block(s*(r+.028),2.05,.548,.072,3.84,.112,'827967')
+ }
+ g.block(0,.15,.302,4.372,.042,1.09,'ad9e8b')
+ titcheArch(g,0,y,r,2.36,.324,-setback,'c6b69b',18)
+ titcheArch(g,0,y,2.36,2.57,.397,.106,pale,18)
+ titcheArch(g,0,y,2.57,3.25,.127,.012,'b5a58e',16)
+ if(level)titcheArch(g,0,y,2.583,3.222,.193,.126,'e8dcc7',16,.032)
+ for(let s of [-1,1]){
+  g.block(s*2.245,2.05,-.183,.194,3.847,.28,'c6b69b')
+  g.block(s*2.453,2.05,-.198,.215,3.85,.403,pale)
+  if(high){
+   g.block(s*2.324,2.06,-.321,.079,3.81,.108,'eee6d6')
+   g.block(s*2.278,.504,-.169,.584,.706,.473,'c5bbaa')
+  }
+ }
+ const sashStart=g.p.length
+ // Grid of the arched metal sash and the metal transom below.
+ for(let i=-5;i<=5;i++){
+  const u=.38*i,h=y+Math.sqrt(r*r-u*u)
+  if(level||i%3===0)g.front(u,(2.82+h)/2,-.094,i%3===0?.084:.036,h-2.82,dark)
+ }
+ for(let k=-1;k<=3;k++){
+  const t=k*.533
+  g.front(0,y+t,-.101,t<0?2*r:2*Math.sqrt(r*r-t*t),.044,dark)
+ }
+ for(let k=-2;k<2;k++){
+  const x=(k+.5)*1.059
+  g.front(x,1.433,-.084,.944,2.378,'43575a')
+  g.front(x,.362,-.107,.945,.28,metal)
+  g.block(x+.502,1.455,-.122,.059,2.53,.097,metal)
+  if(level){
+   g.block(x,2.226,-.103,1.012,.077,.088,metal)
+   g.block(x+(k%2===0?.323:-.323),1.247,-.162,.042,.529,.152,brass)
+  }
+ }
+ g.block(0,2.713,-.142,4.306,.224,.221,dark)
+ g.front(0,2.667,-.261,4.274,.041,brass)
+ const sashStop=g.p.length
+ // Cattle/oil at Main, cotton/wheat at St. Paul, timber/industry at Elm.
+ for(let s of [-1,1]){
+  const u=s*3.752
+  g.block(u,6.188,-.075,.57,.57,.16,stone)
+  fan(g,u,6.188,-.154,.49,.49,'958774',16)
+  fan(g,u,6.188,-.181,.431,.431,pale,16)
+  if(level)tradeSeal(g,u,6.188,2*j+Number(j===2?s<0:s>0))
+ }
+ // The seal and scrolls are interpreted in low relief. No modern glass sign.
+ g.block(0,7.076,-.255,.615,1.117,.348,'b6a98e')
+ fan(g,0,7.076,-.419,.626,.793,'b3a28d',14)
+ fan(g,0,7.076,-.443,.469,.673,pale,14)
+ fan(g,0,7.076,-.455,.379,.542,'baa994',14)
+ fan(g,0,7.255,-.468,.161,.217,'ecdfc3',10)
+ fan(g,0,6.95,-.47,.244,.186,'e9dec7',10)
+ if(high){
+  // Incised bust and ribbon around the escutcheon.
+  for(let sign of [-1,1]){
+   fan(g,sign*.073,7.277,-.487,.043,.024,'927c68',7)
+   oblique(g,[sign*.21,7.136],[sign*.096,6.853],.043,bone,-.491)
+   for(let k=0;k<5;k++)fan(g,sign*(.158-.016*k),7.294+k*.034,-.485,.057,.043,'d3c4a5',7)
+  }
+  fan(g,0,7.221,-.493,.029,.052,'bcaa90',7)
+  g.front(0,7.158,-.495,.091,.024,'ab907a')
+ }
+ if(level){
+ titcheArch(g,0,y,2.291,2.371,.369,.309,'efe3cd',20)
+ for(let s of [-1,1])for(let t of [-1,1]){
+  const u=s*.392,v=7.09+t*.615
+  fan(g,u,v,-.48,.159,.154,'eee2c9',9)
+  fan(g,u,v,-.491,.093,.097,'8b7a67',8)
+  fan(g,u-.035*s,v,-.502,.062,.057,pale,7)
+  if(high)for(let i=0;i<5;i++){
+   const a=i*2*PI/5+PI/2,b=u+s*.343,h=v-t*.175
+   g.quad([[b,h,-.289],[b+.066*cos(a-.71),h+.066*sin(a-.71),-.289],[b+.155*cos(a),h+.155*sin(a),-.299],[b+.066*cos(a+.71),h+.066*sin(a+.71),-.289]],stone)
+  }
+ }
+ var rosetteStart=g.p.length
+ rosette(g,0,2.895,-.276,.204)
+ if(high)for(let k of [-2,-1,1,2]){
+  const u=k*.826
+  rosette(g,u,2.9,-.268,.119)
+  for(let s of [-1,1])for(let a=0;a<7;a++){
+   const q=t=>[u+s*(.139+.197*t),2.894+.093*sin(t*PI*1.7)]
+   oblique(g,q(a/7),q((a+1)/7),.028,brass,-.273)
+  }
+ }
+ }
+ // Local wall Z is positive into the room. Keep the projecting moulding
+ // clear of passing pedestrians while moving sash, doors and pulls together.
+ for(let i=begin+2;i<g.p.length;i+=3){
+  if(i<stop||(i>=sashStart&&i<sashStop)||(level&&i>=rosetteStart))g.p[i]+=setback
+  else if(g.p[i]<0&&g.p[i-1]<5.8)g.p[i]*=.525
+ }
+}
+function titcheFace(g,level,j,n,start){
+ const edge=start===-1,high=level===2,west=j===1,w=4*n
+ const limestone='ece2cb',shadow='ac9c87',wine='842d39'
+ const shift=(west?8:4.5)-start-n/2
+ const portal=!edge&&Math.abs(shift)<n/2
+ // Alternating tall and short rusticated courses. Stop both joints
+ // and backing stone at the opening instead of drawing across the glass.
+ const center=shift*4
+ function course(y,height,z,color){
+  if(!portal||y-height/2>6.15)g.front(0,y,z,w,height,color)
+  else for(let sign of [-1,1]){
+   const width=w/2-sign*center-2.15
+   if(width>0)g.front(center+sign*(2.15+width*.5),y,z,width,height,color)
+  }
+ }
+ course(3.739,7.242,0,'e7deca')
+ if(level){
+  for(let k=0,y=.759;y<11.28;k++){
+   const h=k%2?.322:.556
+   course(y,.032,-.016,'968b7b')
+   if(high){
+    course(y+.031,.026,-.017,'fcf4df')
+    const stride=k%2?1:4/3
+    for(let x=-w/2+(k%2?.46:.083);x<w/2;x+=stride)
+     if(!portal||Math.abs(x-center)>2.17||y>6.17)g.front(x,y+h/2,-.018,.026,h-.029,shadow)
+   }
+   y+=h
+  }
+ }
+ for(let y of [7.577,11.38,27.5,31.96,33.28]){
+  const deep=y>31?1.41:y>25?.85:.326
+  if(y>31&&level){
+   g.block(0,y-.116,-.31,w+.081,.095,1.276,'af9c83')
+   g.block(0,y+.184,-.383,w+.11,.099,1.418,bone)
+   for(let i=0;i<n*3;i++)g.block((i+.5)*4/3-w/2,y-.302,-.349,.243,.267,.847,'cfbfa9')
+  }
+  g.block(0,y,-.11,w+.06,.187,deep,limestone)
+  if(level){
+   g.block(0,y-.201,-.073,w+.057,.174,deep*.78,shadow)
+   g.block(0,y+.141,-.135,w+.07,.081,deep+.074,bone)
+   const count=y>25?5:12
+   for(let i=0;i<n*count;i++)g.front((i+.5)*4/count-w/2,y-.2,-.09-deep*.39,.46*4/count,.171,limestone)
+  }
+ }
+ for(let i=0;i<n;i++){
+  const b=i+start,x=4*i-w/2+2
+  for(let f=0;f<4;f++){
+   const y=13.57+f*3.91
+   sash(g,x,y,2.03,2.944,level,'857c6a')
+   if(level){
+    g.front(x,y+.87,-.097,2.03,.058,ink)
+    g.front(x,y+1.48,-.092,2.12,.123,shadow)
+    g.block(x,y-1.477,-.119,2.29,.118,.282,limestone)
+   }
+  }
   for(let s of [-1,1]){
-   g.block(s*(radius+.193),3.11,-.213,.58,6.22,.472,stone)
-   g.block(s*(radius+.193),6.2,-.228,.801,.324,.61,bone)
-   g.block(s*(w/2-.108),2.69,-.137,.47,5.38,.33,stone)
-   if(close)for(let y=6;y<32;y+=.8)g.front(s*(w/2-.147),y,-.083,.66,.074,shadow)
+   const u=x+s*.653
+   sash(g,u,29.404,1.112,1.832,level,stone)
+   arch(g,u,30.321,1.112,.616,shadow)
   }
-  g.front(0,3.12,-.283,radius*2,6.16,ink)
-  for(let [dr,dz,col] of [[.48,.39,shadow],[.34,.43,bone],[.115,.46,brass],[0,.48,bottle]])fan(g,0,6.1,-dz,radius+dr,3.688+dr,col,24,0,PI)
-  for(let k=0;k<17;k++){
-   let a=k*PI/16
-   oblique(g,[radius*cos(a),6.1+3.69*sin(a)],[(radius+.44)*cos(a),6.1+4.12*sin(a)],.067,shadow,-.505)
+  if(level){
+   g.block(x,29.56,-.126,.154,1.879,.295,bone)
+   g.block(x,30.322,-.133,.312,.124,.331,limestone)
+   if(high)rosette(g,x,30.868,-.138,.168)
+   for(let y of [28.03,32.57]){
+    g.front(x,y,-.019,3.41,.663,'9d9282')
+    for(let k=-4;k<=4;k++)g.front(x+k*.383,y,-.057,.144,.651,bone)
+   }
   }
-  fan(g,0,7.74,-.497,1.16,1.16,brass,20)
-  fan(g,0,7.74,-.515,1,1,wine,20)
-  g.sign(0,7.72,-.54,1.232,1.485,'T',cream,wine,'italic bold 87px Georgia')
-  for(let s of [-1,1]){
-   g.block(s*radius*.484,1.82,-.305,radius*.94,3.542,.139,bottle)
-   const before=g.origin,v=world(before,s*radius*.484,-.33)
-   g.set(v.x,v.z,before.yaw);door(g,0,radius*.9,brass);g.origin=before
+  // Second floor relieved round-head windows.
+  sash(g,x,8.995,2.007,2.241,level,'797267')
+  fan(g,x,10.087,-.071,1.003,1.002,glaze,10,0,PI)
+  g.front(x,10.084,-.112,2.014,.086,ink)
+  if(level){
+   titcheArch(g,x,10.087,1.004,1.222,.131,.032,'d2c0a8',9,.034)
+   g.front(x,10.527,-.098,.044,.922,ink)
+   if(!(b%2)||edge)for(let y of [7.78,11.586]){
+    g.pole(x-1.564,y,-.251,.152,.237,shadow,7,.249)
+    g.pole(x-1.564,y+.207,-.251,.261,.047,limestone,7)
+   }
   }
-  if(close)for(let s of [-1,1])tradeSeal(g,s*(radius+.235),2.31,2*j+Number(s>0))
-  g.sign(0,5.381,-.508,radius*1.94,1.082,'TITCHE-GOETTINGER',cream,bottle)
-  g.block(0,4.062,-1.233,2*radius+.75,.241,2.52,bottle)
-  g.front(0,3.951,-2.51,2*radius+.74,.341,brass)
-  g.sign(0,3.915,-2.525,2*radius+.56,.59,'T I T C H E ’ S',cream,wine)
-  if(j===0||j===2)blade(g,j===0?-15.82:15.82,13.72,'TITCHE’S',wine)
+  if(!edge&&Math.abs(b-(west?7.5:4))<(west?2:1.5))continue
+  const adjacent=!edge&&!west&&Math.abs(b-4)===2
+  const shiftShop=adjacent?Math.sign(4-b):0
+  titcheDisplay(g,x+shiftShop*1.626,level,mod(2*j+b,3),shiftShop*.76)
+ }
+ if(portal){
+  const o=g.origin
+  g.set(shift*4,0)
+  titchePortal(g,j,level)
+  if(west)for(let s of [-1,1])titcheDisplay(g,s*6.061,level,1,-s*.491)
+  g.origin=o
+ }
+ if(!edge&&!west&&n>3){
+  const x=j===0?-w/2+1.71:w/2-1.71
+  for(let y of [10.75,17.87])g.block(x,y,-.153,.253,.165,.35,ink)
+  blade(g,x,14.28,"TITCHE'S",wine)
+ }
+ // B10-X01. Approximate the cover at the east end of Main without
+ // enclosing it or bringing the postwar addition into the survey.
+ if(!edge&&j===0&&start===7){
+  g.block(0,3.993,-1.786,7.612,.194,3.712,'38423b')
+  g.block(0,3.993,-3.64,7.643,.29,.096,'726451')
+  if(level){
+   for(let s of [-1,1])g.cable([s*3.26,5.95,-.008],[s*3.26,4.098,-3.48],.049,ink)
+   for(let k=-3;k<=3;k++)g.block(k,3.852,-1.9,.068,.096,3.34,brass)
+  }
+ }
+ // Narrow iron service balcony supported over the west display bays.
+ if(west&&!edge&&n>3){
+  const u=-(n/2-1.5)*4
+  g.block(u,4.135,-.526,7.202,.177,1.175,'494539')
+  g.block(u,4.924,-1.014,7.21,.089,.075,ink)
+  for(let k=-5;k<=5;k++)g.block(u+k*.713,4.553,-1.014,.042,.728,.049,ink)
+  if(level)for(let s of [-1,1]){
+   g.block(u+s*3.559,4.926,-.516,.072,.087,1.02,ink)
+   g.cable([u+s*3.32,3.21,-.008],[u+s*3.32,4.086,-1.012],.076,ink)
+  }
+ }
 }
 // Interpretations of the six trades flanking the entry doors (NR 96000586).
 function tradeSeal(g,x,y,k){
- fan(g,x,y,-.501,.381,.381,brass,20)
- fan(g,x,y,-.512,.337,.337,ink,20)
- const line=(u,v,w,h,t=.033)=>oblique(g,[x+u,y+v],[x+w,y+h],t,gold,-.53)
+ const shadow='988366'
+ fan(g,x,y,-.201,.381,.381,bone,20)
+ fan(g,x,y,-.212,.337,.337,shadow,20)
+ const line=(u,v,w,h,t=.033)=>oblique(g,[x+u,y+v],[x+w,y+h],t,cream,-.23)
  if(k===0){
-  fan(g,x,y,-.526,.086,.163,brass,9)
+  fan(g,x,y,-.226,.086,.163,cream,9)
   for(let s of [-1,1]){
    line(0,.088,s*.185,.113,.057);line(s*.185,.113,s*.27,.22)
   }
@@ -129,7 +364,7 @@ function tradeSeal(g,x,y,k){
   line(-.12,.16,.12,.16)
  }else if(k===2){
   line(0,-.215,0,.1)
-  for(let s of [-1,0,1])fan(g,x+s*.108,y+.145-.097*Math.abs(s),-.538,.11,.103,cream,8)
+  for(let s of [-1,0,1])fan(g,x+s*.108,y+.145-.097*Math.abs(s),-.238,.11,.103,cream,8)
  }else if(k===3){
   line(0,-.25,0,.241)
   for(let s of [-1,1])for(let i=0;i<4;i++)line(0,-.15+i*.093,s*.114,-.033+i*.087,.043)
@@ -138,7 +373,7 @@ function tradeSeal(g,x,y,k){
   for(let s of [-1,1])for(let j=0;j<3;j++)line(0,.24-.123*j,s*(.126+.041*j),.071-.108*j,.047)
  }else{
   for(let i=0;i<8;i++)line(.126*cos(i*PI/4),.126*sin(i*PI/4),.238*cos(i*PI/4),.238*sin(i*PI/4),.072)
-  fan(g,x,y,-.55,.17,.17,gold);fan(g,x,y,-.56,.089,.089,ink)
+  fan(g,x,y,-.25,.17,.17,cream);fan(g,x,y,-.26,.089,.089,shadow)
  }
 }
 // Each building uses its own coordinate system, outward normal along -Z.
@@ -353,7 +588,7 @@ function freightFour(g,close){
    g.block(t,.637,-.614,w/n-.64,.88,1.29,stone)
   }
   g.block(0,28.96,0,w,.547,.548,bone)
-  if(!i)g.sign(-6.22,4.54,-.337,15,.96,'SANTA FE   •   No. 4',cream,ink)
+  if(!i)g.sign(-6.22,4.54,-.337,15,.96,'SANTA FE   Ã¢â‚¬Â¢   No. 4',cream,ink)
   g.set()
  }
 }
@@ -380,7 +615,7 @@ function* heritage(g,a,b,close){
    }
    break
   case '5/-2':
-   mass(484,-132,62,64,10,40.7,'a46747','mill','SANTA FE   •   No. 2',2)
+   mass(484,-132,62,64,10,40.7,'a46747','mill','SANTA FE   Ã¢â‚¬Â¢   No. 2',2)
    g.block(462,41.54,-144,13,2.38,19,terra);roofTank(g,471,-123,40.7);break
   case '5/-3':
    mass(484,-220,56,59,8,31.4,'ae7757','cold','COLD STORAGE',2)

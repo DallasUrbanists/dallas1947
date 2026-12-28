@@ -136,7 +136,7 @@ function population(){
   for(const p of persons){
    // Keep the narrow strip between the display camera and glass clear.
    if(viewing==='windows' && dist(p,cam)<4)continue
-   let id=p.id, ground=curb(p)<7.7?.013:.155
+   let id=p.id, ground=curb(p)<7.7?.013:.155+ferrisRise(p)
    show('street'+p.key,id,p.v,p.idle?'idle':'walk',p.anim,p.x,ground,p.z,p.yaw,true)
   }
   // Sample the modeled load on fixed seats. Keep the player's seat and aisle free.
