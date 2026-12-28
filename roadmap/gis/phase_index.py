@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import shapely as sh
 from coverage import make_grid
-from street_graph import review as edit_roads, inventory, compile_graph
+from street_graph import review as edit_roads, inventory, compile_graph, local_joins
 from network import sources,exact
 from surface import get,dump,ROOT
 
@@ -96,12 +96,31 @@ def main(study,out):
         assert originals[change['keep']].distance(sh.Point(anchor))<.01
     for key,change in edits['retire'].items():
         assert change['keep'] in originals
+    total=sh.union_all(tree.geometries)
+    active_lines={**originals,**dict(zip(allnames,new,strict=True))}
+    obstacles=list(buildings)+list(water)
+    for r in get('geo-study')['features']:
+        if r['kind'] in ('rail','water') and r['shape']=='line':
+            obstacles.append(sh.LineString(r['points']))
+        if r['kind']=='crossing':
+            obstacles.append(sh.Point(r['points'][0]).buffer(100))
+    fixes=[]; log=[]
+    for r,g in local_joins(active_lines,total,obstacles,get('street-joins'),log):
+        key=token('join',[r['ids'],r['from'],r['to']])
+        associate(key,'streets',g)
+        fixes.append(dict(id=key,name=r['name'],width=r['width'],points=list(g.coords),
+                          parents=r['ids'],kind=r['type']))
+        originals[key]=g
+    with (out/'join-review.csv').open('w',newline='') as handle:
+        writer=csv.writer(handle)
+        writer.writerow(['from','to','feet','decision'])
+        writer.writerows(log)
     lines=list(originals.values())+new
     labels=list(originals)+allnames
     topology=sh.STRtree(lines)
     ends=[];risk=[];warnings=Counter()
     for j,g in enumerate(lines):
-        k=j-len(existing)
+        k=j-len(originals)
         label=labels[j]
         if k>=0:
             for h in shapes.query(g,predicate='dwithin',distance=provisional[k]*.5):
@@ -122,17 +141,18 @@ def main(study,out):
                            ('open-ends','chain x_ft y_ft nearest_within_80_ft',ends)]:
         with (out/(file+'.csv')).open('w',newline='',encoding='utf-8') as handle:
             w=csv.writer(handle);w.writerow(head.split());w.writerows(data)
-    total=sh.union_all(tree.geometries)
     assert all(total.covers(sh.LineString(r[1])) and not len(shapes.query(sh.LineString(r[1]),predicate='intersects')) for r in get('outlying'))
     assert len(labels)==len(set(labels))
+    for k in edits['corrections']:
+        assert total.buffer(.01).covers(lines[labels.index(k)]), k
     graph=compile_graph(dict(zip(labels,lines)),total,edits,out)
     inputs = ['downtown','regional','coverage','trace-recovery','recovery','plan-buildings',
-              'infill','restored','outlying','restored-holds','street-edits']
+              'infill','restored','outlying','restored-holds','street-edits','street-joins']
     graph['inputs']={name:hashlib.sha256((ROOT/(name+'.json')).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
                      for name in inputs}
     print(graph['stats'])
     city=round(sum(total.intersection(g).length for g in lines)/5280,2)
-    audit=dict(planOutlines=len(plan['additional']),activeCells=active,buildingCells=building,streetCells=road,streets=len(lines),aerials=air,
+    audit=dict(localJoins=len(fixes),planOutlines=len(plan['additional']),activeCells=active,buildingCells=building,streetCells=road,streets=len(lines),aerials=air,
                cityMi=city,estimatedMi=round(feet[0]/5280,2),parkMi=round(feet[1]/5280,2),
                estimated=len(new),restorations=len(saved),additionalPlaces=len(places),
                openEnds=len(ends),nearEnds=sum(r[-1]!=None for r in ends),widthWarnings=len(risk),
@@ -155,7 +175,7 @@ def main(study,out):
     prior={token('estimate',[n,p,pts]):pts for n,p,_,_,_,pts,_ in original
            if token('estimate',[n,p,pts]) in edits['retire']}
     dump(ROOT/'network.json',dict(audit=audit,roads=network,ids=nkeys,restored=skeys,landscape=gkeys,
-        edits=edits,prior=prior,
+        edits=edits,prior=prior,joins=fixes,
         graph=graph,widths=warnings,cells={i:{k:(len(v) if k=='ends' else v) for k,v in d.items() if v} for i,d in changes.items() if any(d.values())}))
 if __name__=='__main__':
     review=get('road-review')

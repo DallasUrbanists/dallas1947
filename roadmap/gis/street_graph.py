@@ -16,7 +16,7 @@ def review(rows, token, edits):
     for name, park, width, plates, ids, pts, gap in rows:
         key = token('estimate', [name, park, pts])
         seen.add(key)
-        if key in edits['retire']:
+        if key in edits['retire'] or key in edits['substitute']:
             continue
         if key in edits['trim']:
             change = edits['trim'][key]
@@ -26,8 +26,18 @@ def review(rows, token, edits):
                 pts = pts[:pts.index(change['endAt'])+1]
             assert len(pts) > 1 and not park
             width = 32  # Match the retained inferred reach, pending curb evidence.
+        if key in edits['corrections']:
+            edit = edits['corrections'][key]
+            if 'first' in edit:
+                assert pts[0] == edit['first'], key
+                pts = edit['head'] + pts[edit.get('replaceStart',0):]
+            if 'last' in edit:
+                assert pts[-1] == edit['last'], key
+                pts = pts[:len(pts)-edit.get('replaceEnd',0)] + edit['tail']
+            width = edit.get('width',width)
+            assert sh.LineString(pts).is_simple and not park, key
         yield key, [name, park, width, plates, ids, pts, gap]
-    missing = (edits['retire'].keys() | edits['trim'].keys()) - seen
+    missing = (edits['retire'].keys() | edits['trim'].keys() | edits['corrections'].keys() | edits['substitute'].keys()) - seen
     if missing:
         raise ValueError(f'Review stale street edits {missing}')
 
@@ -174,3 +184,50 @@ def compile_graph(lines, mask, edits, out):
         for i,d in enumerate(conservative):
             w.writerow([i+1,round(d/5280,4),round(optimistic[i]/5280,4) if i<len(optimistic) else ''])
     return dict(nodes=points, links=links, withheld=pending, stats=stats)
+
+def local_joins(lines, mask, obstacles, candidates, report):
+    """Re-screen the fixed audit candidates against today's geometry.
+
+    No named road can be joined just for having the same name. Recheck both
+    approach vectors and reject a changed end, a competing crossing, a grade
+    hold, insufficient clearance, or a connection already covered by a source.
+    """
+    names=list(lines)
+    roads=sh.STRtree(list(lines.values()))
+    avoid=sh.STRtree(obstacles)
+    accepted=[]
+
+    def heading(g,p,target):
+        d=math.dist(p,target)
+        anchor=g.interpolate(min(45,g.length) if p==g.coords[0] else max(0,g.length-45))
+        return ((p[0]-anchor.x)*(target[0]-p[0])+(p[1]-anchor.y)*(target[1]-p[1])) >= math.cos(math.radians(20))*d*anchor.distance(sh.Point(p))
+    for r in candidates:
+        a,b=r['ids']
+        if a not in lines or b not in lines:
+            raise ValueError(f'Review obsolete street join {a} / {b}')
+        left,right=lines[a],lines[b]
+        p=min([left.coords[0],left.coords[-1]],key=lambda pt: math.dist(pt,r['from']))
+        start=sh.Point(p)
+        if r['type']=='short-T':
+            q=right.interpolate(right.project(start)).coords[0]
+        else:
+            q=min([right.coords[0],right.coords[-1]],key=lambda pt: math.dist(pt,r['to']))
+        g=sh.LineString([p,q])
+        reason=None
+        if math.dist(p,r['from'])>.02 or math.dist(q,r['to'])>.02:
+            reason='changed endpoint'
+        elif not (1<g.length<=(40 if r['type']=='short-T' else 80)):
+            reason='length'
+        elif not heading(left,p,q) or (r['type']!='short-T' and not heading(right,q,p)):
+            reason='direction'
+        elif not mask.covers(g) or len(avoid.query(g,predicate='dwithin',distance=r['width']/2)):
+            reason='boundary or obstacle'
+        elif any(names[i] not in [a,b] for i in roads.query(g,predicate='dwithin',distance=1)):
+            reason='third road'
+        elif any(g.intersects(prev) for prev in accepted):
+            reason='competing join'
+        report.append([a,b,round(g.length,2),reason or 'inferred'])
+        if not reason:
+            accepted.append(g)
+            yield r,g
+

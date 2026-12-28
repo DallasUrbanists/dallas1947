@@ -44,7 +44,64 @@ function streetNetwork({graph,edits},index){
   }
   return {runs,corners,length:Math.round(length),closed:first===last}
  }
- return {connections,trace,stats}
+ // A conservative, bidirectional routing trial, independent of the game.
+ // A road centerline tests continuity only. It cannot certify a sidewalk.
+ const trials=new Map()
+ function test(mode){
+  if(trials.has(mode))return trials.get(mode)
+  const adj=nodes.map(()=>[]),streets=new Set()
+  const restricted=new Set()
+  let total=0
+  if(mode==='drive'){
+   for(const key of Object.keys(links)){
+    const f=index.get(key)
+    if(!f)throw Error('Missing graph source '+key)
+    if(f.width<16||/walkway|pedestrian|footpath|stairs|passage/i.test(f.name))restricted.add(key)
+   }
+  }
+  for(const [id,edges] of Object.entries(links)){
+   if(restricted.has(id))continue
+   for(const [a,b,d] of edges){
+    adj[a].push([b,d,id]);adj[b].push([a,d,id]);total+=d
+   }
+  }
+  // Relax to stable distances. Node numbers never leave the current build.
+  function from(origin){
+   const dist=new Float64Array(nodes.length).fill(Infinity)
+   const pending=new Set([origin])
+   dist[origin]=0
+   for(const u of pending){
+    pending.delete(u)
+    for(const [v,d] of adj[u]){
+     if(dist[v]<=dist[u]+d)continue
+     dist[v]=dist[u]+d
+     pending.add(v)
+    }
+   }
+   return dist
+  }
+  const origin=links['return-houston'][0][0]
+  const target=links['estimate-a02d411ad153bf'].at(-1)[1]
+  const outward=from(origin),inward=from(target)
+  let feet=0
+  for(const id of Object.keys(links)){
+   if(restricted.has(id))continue
+   for(const [a,b,d] of links[id])if(Number.isFinite(outward[a])){
+    streets.add(id)
+    feet+=d
+   }
+  }
+  const result={out:Math.round(outward[target]),back:Math.round(inward[origin]),feet,total,
+    share:(100*feet/total).toFixed(2),streets,restricted,
+    districts:coverage.districts.map(([name,cell,inside,x,y])=>{
+     let nearest=Infinity
+     if(inside)for(let i=0;i<nodes.length;i++)if(Number.isFinite(outward[i]))nearest=Math.min(nearest,Math.hypot(nodes[i][0]-x,nodes[i][1]-y))
+     return {name,cell,inside,near:nearest<=1320}
+    })}
+  trials.set(mode,result)
+  return result
+ }
+ return {connections,trace,stats,test}
 }
 
 // Blend provisional widths into retained survey widths at their common node.

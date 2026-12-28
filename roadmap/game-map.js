@@ -110,6 +110,9 @@ function createGameView(){
    f.alias=phaseMap.edits.aliases[f.id]+' '+(f.alias||'')
    f.note+=' This centerline replaces two offset estimates. Use McKinney to reach Record. The northward continuation near the rail yard remains under review.'
   }
+  if(phaseMap.edits.corrections[f.id]){
+   f.note=phaseMap.edits.corrections[f.id].reason+' '+f.note
+  }
   const points=f.paths.flat(),xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
   f.box=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
   f.center=[(f.box[0]+f.box[2])/2,(f.box[1]+f.box[3])/2]
@@ -206,6 +209,12 @@ function createGameView(){
  }
  for(const r of atlas.water)if(!geoStudy.supersedes?.includes(r.id))add({type:'water',id:r.id,name:r.name||'Unnamed '+r.kind,sub:'1934 observation · sheet '+r.sheet,
   kind:r.kind,label:r.name,paths:[r.points.map(project)],note:'Only the observed reach is drawn. The banks and March 1947 course need confirmation.'})
+ for(const j of phaseMap.joins){
+  const [a,b]=j.parents.map(k=>index.get(k))
+  add({id:j.id,name:j.name,type:'street',recovered:true,width:j.width,paths:[j.points],label:'',
+   sub:'Estimated join · '+a.name+' / '+b.name,alias:a.id+' '+b.id,
+   note:'Short connection inferred from the alignment of nearby streets. Width shown provisionally at '+j.width+' ft. Access and construction date remain open.'})
+ }
  const routes=services.map((s,i)=>{
   const id='transit/local/'+s.line
   const checks=tasks.filter(c=>c.key.startsWith(id+'/')&&(!c.key.includes('1947-')||c.key.endsWith(review.asOf)))
@@ -234,6 +243,46 @@ function createGameView(){
  const network=streetNetwork(phaseMap,index)
  const circuit=network.trace(phaseMap.edits.loop)
  const pilotIds=phaseMap.edits.loop.map(r=>r[0])
+ let auditMode='drive'
+ function routeReview(site=0){
+  if(!selected)fade()
+  clear();focus=progress=compare=visible.coverage=visible.print=false
+  visible.street=visible.recovered=visible.network=true
+  update()
+  const crossing=phaseMap.edits.crossings[site]
+  const roads=crossing.ids.map(k=>index.get(k))
+  const runs=roads.map(r=>r.paths[0])
+  if(site===0){
+   for(const key of ['young-wood','wood-jackson','jackson-commerce','commerce-main','main-elm','elm-pacific']){
+    runs.push(index.get('dt-houston-'+key).paths[0])
+   }
+  }
+  if(site===2)runs[0]=runs[0].slice(-5)
+  selected={type:'checkRoute',site,runs,outside:crossing.outside}
+  const counts=network.stats,trip=network.test(auditMode)
+  const modes=[['drive','Vehicle'],['walk','Walking']]
+  const modeControl=modes.map(([value,label])=>button('data-mode="'+value+'" aria-pressed="'+(value===auditMode)+'"',label)).join('')
+  const districtList=trip.districts.filter(d=>d.inside)
+  const nearby=districtList.filter(d=>d.near).length
+  const stats=[['In-city street groups',counts.groups],['Local connections added',phaseMap.joins.length],['Open ends to classify',phaseMap.audit.openEnds],['Within 80 ft',phaseMap.audit.nearEnds]]
+  const links=phaseMap.edits.crossings.map((c,i)=>i===site?'':button('data-site="'+i+'"',esc(c.name)+' →')).join('')
+  panel('<strong>Phase 0 · Street connections</strong><h2>'+esc(crossing.name)+'</h2>'+
+    (site===0?'<p>Pacific at Houston to the Oak Cliff approach. The highlighted corridor connects across the Trinity.</p>'+
+     '<div class="streetModes">'+modeControl+'</div>'+
+     '<div class="gmAudit"><span><b>'+(trip.out/5280).toFixed(2)+' mi</b>outbound</span><span><b>'+(trip.back/5280).toFixed(2)+' mi</b>return</span><span><b>'+trip.share+'%</b>in reach</span></div>'+
+     '<p class="gmAuditNote">Share of eligible street mileage reachable from Pacific. '+(auditMode==='drive'?'Excludes narrow paths and pedestrian links.':'Tests street continuity on foot. Sidewalks and safe crossings still need review.')+' Both tests assume two-way access.</p>':'')+
+    '<p>'+esc(crossing.note)+'</p><h3>Review another corridor</h3>'+links+
+    button('data-gm="streetNetwork"','North Houston loop →')+
+    '<h3>Citywide review · Open</h3><dl class="phaseRows">'+stats.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v.toLocaleString('en-US')+'</dd></div>').join('')+'</dl>'+
+    '<details><summary>District checks · '+nearby+' of '+districtList.length+'</summary><p>A check looks for a connected junction within a quarter mile of the district locator. It does not measure coverage of the district.</p>'+
+     trip.districts.map(d=>button((d.inside?'data-cell':'data-locator')+'="'+d.cell+'"',esc(d.name)+'<small>'+(!d.inside?'Outside study area':d.near?'Connected junction nearby':'Check local access')+'</small>')).join('')+'</details>'+
+    '<details><summary>Review local connections</summary>'+phaseMap.joins.map(j=>button('data-go="'+index.get(j.id).n+'"',esc(j.name)+'<small>'+esc(index.get(j.id).sub)+'</small>')).join('')+'</details>'+
+    '<p>Grade holds keep some links separate. Open ends include real terminals, city edges and survey gaps. Street placement remains provisional.</p>'+
+    button('data-gm="coverage"','Browse the city grid →'))
+  if(W<=700)info.style.maxHeight='30%'
+  const pts=runs.flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
+  move(fit([{box:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}],true),560)
+ }
  function inspectNetwork(previous){
   if(!selected)fade()
   clear()
@@ -247,6 +296,7 @@ function createGameView(){
    '<div class="gmAudit"><span><b>'+circuit.length.toLocaleString('en-US')+' ft</b>loop</span><span><b>4</b>turns</span><span><b>32 ft</b>Houston</span></div>'+
    button('data-gm="compareHouston" aria-pressed="'+previous+'"',previous?'Hide earlier lines':'Compare earlier lines')+
    '<p class="gmAuditNote">'+(previous?'Dashed red shows the two former GIS estimates. ':'')+'One floating section and a repeated approach were removed. The continuation north of McKinney is held for review near Lamar Viaduct. Its crossing level is uncertain.</p>'+
+   button('data-gm="routesCheck"','Across the Trinity · route tests →')+
    '<h3>Explore the loop</h3>'+pilotIds.map(k=>button('data-go="'+index.get(k).n+'"',esc(index.get(k).name)+' →')).join('')+
    '<h3>Across Dallas</h3><dl class="phaseRows">'+
    [['Street links',counts.edges],['Nodes',counts.nodes],['Separate groups',counts.groups],['Open ends',phaseMap.audit.openEnds],['Within 80 ft',phaseMap.audit.nearEnds]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v.toLocaleString('en-US')+'</dd></div>').join('')+'</dl>'+
@@ -491,6 +541,11 @@ function createGameView(){
    }
    if(active(f))highlight.push(line+' fill="none" stroke="#122f2c" stroke-width="3" stroke-dasharray="7 3"/>')
   }
+  if(selected?.type==='checkRoute'&&visible.street){
+   const mark=(p,dash)=>'<path d="'+path(p.map(screen))+'" stroke="'+(dash?'#90441d':'#00675d')+'" stroke-width="4" stroke-dasharray="'+(dash?'7 6':'none')+'"/>'
+   for(const p of selected.runs)highlight.push(mark(p,false))
+   if(selected.outside)highlight.push(mark(selected.outside,true))
+  }
   if(selected?.type==='circuit'&&visible.street&&visible.recovered){
    const run=(p,color,weight,dash='')=>'<path d="'+path(p.map(screen))+'" stroke="'+color+'" stroke-width="'+weight+'" stroke-dasharray="'+dash+'"/>'
    for(const p of circuit.runs)highlight.push(run(p,'#fffdf6',7),run(p,'#00675d',4))
@@ -644,7 +699,7 @@ function createGameView(){
   key.hidden=!progress&&!focus
   key.innerHTML=progress?mapStates.map(([color,name])=>'<span><i style="background:'+color+'"></i>'+name+'</span>').join(''):
    focus?routes.map(r=>button('data-go="'+r.n+'" style="background:'+r.color+'" title="'+esc(r.name)+'" aria-label="'+esc(r.name)+'"',r.line)).join(''):''
-  if(selected&&selected.type!=='circuit'){describe(selected);if(W<=700)info.style.maxHeight='30%'}
+  if(selected&&!['checkRoute','circuit'].includes(selected.type)){describe(selected);if(W<=700)info.style.maxHeight='30%'}
   queue()
  }
  function describe(f){
@@ -780,6 +835,11 @@ function createGameView(){
   }
   if(gm==='atlas'){menu.hidden=true;control('layers').setAttribute('aria-expanded',false);control('layers').focus();openStreetAtlas();return}
   if(gm==='pilot'){menu.hidden=true;control('layers').setAttribute('aria-expanded',false);control('layers').focus();openCensusPilot();return}
+  if(b.dataset.mode&&['walk','drive'].includes(b.dataset.mode)){
+   auditMode=b.dataset.mode
+   return routeReview()
+  }
+  if(gm==='routesCheck'||b.dataset.site!=null)return routeReview(Number(b.dataset.site||0))
   if(gm==='streetNetwork'||gm==='compareHouston')return inspectNetwork(gm==='compareHouston'&&!selected?.previous)
   if(gm==='coverage'){compare=visible.corridors=visible.print=visible.removed=false;compareButton();return grid.overview()}
   if(gm==='finishCoverage'){fade();visible.coverage=false;clear();compareButton();return}
@@ -825,7 +885,7 @@ function createGameView(){
   if(gm==='progress'||gm==='explore'){fade();progress=gm==='progress';focus=false;update()}
   if(gm==='home'||gm==='outlook'){clear();move(gm==='home'?home():fit([...features,reference]),540)}
   if(gm==='close')clear()
-  if(gm==='about')display('<div class="caps">Game map · Prototype 32</div><h2 id="modalTitle">What’s on the map</h2><p>March 2, 1947 is the target date. Phase 0 now focuses on usable streets and walking connections. Building placement is tracked separately. Open Layers and choose Street network to compare North Houston. The Downtown survey supplies footprints and street corridors. Regional observations combine the 1934 map, 1945 aerials, the July 1947 Cole Park photograph and 1950 Census sheets. Gaps indicate missing evidence.</p><p>On estimated streets, contemporary GIS names help you find the corresponding corridor. Select a street to check its source and name status.</p><p>Street widths use modeled curb distances or provisional estimates in feet. Selected parks, rail corridors and crossings have individual evidence notes. The coverage grid in Layers reports survey work separately from build status. Blank land does not imply an empty block.</p><h3>Estimated streets</h3><p>The 1950 city and vicinity sheets guide estimates for March 1947. Modern GIS supplies a centerline and a search name. Street names and widths are provisional. Park Cities lines are lighter. Missing streets, passages and uncertain crossings are still under study. Zoom in to inspect each line or turn on the Census layer to compare the print.</p><h3>Dallas limits · provisional</h3><p>The red outline follows '+phaseZero.stats.counts.add+' additions and '+phaseZero.stats.counts.remove+' removals effective through March 2. Ordinance 3973 is included. Ordinance 4025 took effect March 31. The red shade marks land outside Dallas, including other towns and unincorporated areas. Nearby place names are approximate. No dividing line is assumed between Highland Park and University Park.</p><p>The two pockets by the Fort Worth Cut-Off remain outside Dallas. The drawing closes narrow joins along the road Dallas annexed in 1946. Exact strip ends and the southern edge near Junior Drive need plat verification.</p><p>Named exclusions include a probable portion of Fresh Water Supply District No. 7. Zoom in near Maple Avenue or search for the district to see its history.</p><p>Turn on <b>Unnamed boundaries</b> in Layers to see six tracts in orange. Annexation records support these exclusions, but their exact edges and names remain uncertain. Unsupported gaps and stray lines are omitted. Unshaded land alone does not establish jurisdiction. Street clipping and area totals use the unchanged source geometry.</p><p>The reconstruction measures '+phaseZero.stats.sqmi.toFixed(3)+' square miles. Winter’s January 1 table gives 93.110. The discrepancy remains unresolved. No land was added to match the table.</p><p><a href="https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/Annexations/FeatureServer" target="_blank" rel="noopener">City annexations ↗</a> · <a href="https://deepblue.lib.umich.edu/bitstream/handle/2027.42/156545/0001717.pdf#page=31" target="_blank" rel="noopener">Winter, Table 5 ↗</a></p><p>Place labels · U.S. Census <a href="https://www2.census.gov/library/publications/decennial/1940/population-volume-1/33973538v1ch09.pdf#page=51" target="_blank" rel="noopener">1940 Table 7-D ↗</a>, <a href="https://www2.census.gov/library/publications/decennial/1950/population-volume-1/vol-01-46.pdf#page=19" target="_blank" rel="noopener">1950 Dallas County ↗</a> and the Dallas Vicinity sheets.</p><h3>Street and footprint study</h3><p>Reconstructed approaches use the 1934 Public Works map and Census sheet 8. The <a target="_blank" rel="noopener" href="https://www.loc.gov/item/sanborn08492_013/">Sanborn volume ↗</a> includes corrections through May 1950. The existing Downtown survey covers 82 blocks. Accessory structures and open shelters are approximate components. No extra completion checks were added.</p><h3>Phase 0 · Street comparison</h3><p>Compare GIS shows unverified modern <a href="https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasAreaRoads/MapServer" target="_blank" rel="noopener">Dallas street records ↗</a> in blue. The Park Cities appear lighter. We set aside '+removedCount+' freeway, ramp and frontage segments across both areas. We also set aside '+Object.keys(surface.later).length+' modern surface segments at reviewed sites, including City Hall and Victory Park. Turn on <b>Show removed roads</b> to see and search them as dashed lines.</p><p><b>Freeway corridors</b> shows the purple areas to check against period maps for streets that were cut or lost. They follow the removed lines with search margins of 24 to 85 feet. They do not establish historical widths, demolition limits or replacement streets.</p><p>Use the 1950 Census map to compare printed blocks and roads. Hide weak and unresolved matches to keep only candidates near earlier lines or paired print edges. Short runs, print gaps and conflicting marks require inspection. A possible match is not proof. Other connectors still need research. Tap a line at close zoom or search by street or GIS number. Modern comparisons stay out of progress totals and disappear in Progress and Transit-focus.</p><p>Numbers mark the ends of modeled transit segments. Zoom in for stops. Transit-focus separates services by color.</p><p>Progress measures research and construction together. A finished search may include justified estimates. Only an explicit maintainer review can mark work approved.</p>'+mapStates.map(([c,n])=>'<p class="gmStatus"><i style="background:'+c+'"></i>'+n+'</p>').join(''))
+  if(gm==='about')display('<div class="caps">Game map · Prototype 36</div><h2 id="modalTitle">What’s on the map</h2><p>March 2, 1947 is the target date. Phase 0 now focuses on usable streets and walking connections. Building placement is tracked separately. Open Layers and choose Street network to compare North Houston. The Downtown survey supplies footprints and street corridors. Regional observations combine the 1934 map, 1945 aerials, the July 1947 Cole Park photograph and 1950 Census sheets. Gaps indicate missing evidence.</p><p>On estimated streets, contemporary GIS names help you find the corresponding corridor. Select a street to check its source and name status.</p><p>Street widths use modeled curb distances or provisional estimates in feet. Selected parks, rail corridors and crossings have individual evidence notes. The coverage grid in Layers reports survey work separately from build status. Blank land does not imply an empty block.</p><h3>Estimated streets</h3><p>The 1950 city and vicinity sheets guide estimates for March 1947. Modern GIS supplies a centerline and a search name. Street names and widths are provisional. Park Cities lines are lighter. Missing streets, passages and uncertain crossings are still under study. Zoom in to inspect each line or turn on the Census layer to compare the print.</p><h3>Dallas limits · provisional</h3><p>The red outline follows '+phaseZero.stats.counts.add+' additions and '+phaseZero.stats.counts.remove+' removals effective through March 2. Ordinance 3973 is included. Ordinance 4025 took effect March 31. The red shade marks land outside Dallas, including other towns and unincorporated areas. Nearby place names are approximate. No dividing line is assumed between Highland Park and University Park.</p><p>The two pockets by the Fort Worth Cut-Off remain outside Dallas. The drawing closes narrow joins along the road Dallas annexed in 1946. Exact strip ends and the southern edge near Junior Drive need plat verification.</p><p>Named exclusions include a probable portion of Fresh Water Supply District No. 7. Zoom in near Maple Avenue or search for the district to see its history.</p><p>Turn on <b>Unnamed boundaries</b> in Layers to see six tracts in orange. Annexation records support these exclusions, but their exact edges and names remain uncertain. Unsupported gaps and stray lines are omitted. Unshaded land alone does not establish jurisdiction. Street clipping and area totals use the unchanged source geometry.</p><p>The reconstruction measures '+phaseZero.stats.sqmi.toFixed(3)+' square miles. Winter’s January 1 table gives 93.110. The discrepancy remains unresolved. No land was added to match the table.</p><p><a href="https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/Annexations/FeatureServer" target="_blank" rel="noopener">City annexations ↗</a> · <a href="https://deepblue.lib.umich.edu/bitstream/handle/2027.42/156545/0001717.pdf#page=31" target="_blank" rel="noopener">Winter, Table 5 ↗</a></p><p>Place labels · U.S. Census <a href="https://www2.census.gov/library/publications/decennial/1940/population-volume-1/33973538v1ch09.pdf#page=51" target="_blank" rel="noopener">1940 Table 7-D ↗</a>, <a href="https://www2.census.gov/library/publications/decennial/1950/population-volume-1/vol-01-46.pdf#page=19" target="_blank" rel="noopener">1950 Dallas County ↗</a> and the Dallas Vicinity sheets.</p><h3>Street and footprint study</h3><p>Reconstructed approaches use the 1934 Public Works map and Census sheet 8. The <a target="_blank" rel="noopener" href="https://www.loc.gov/item/sanborn08492_013/">Sanborn volume ↗</a> includes corrections through May 1950. The existing Downtown survey covers 82 blocks. Accessory structures and open shelters are approximate components. No extra completion checks were added.</p><h3>Phase 0 · Street comparison</h3><p>Compare GIS shows unverified modern <a href="https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasAreaRoads/MapServer" target="_blank" rel="noopener">Dallas street records ↗</a> in blue. The Park Cities appear lighter. We set aside '+removedCount+' freeway, ramp and frontage segments across both areas. We also set aside '+Object.keys(surface.later).length+' modern surface segments at reviewed sites, including City Hall and Victory Park. Turn on <b>Show removed roads</b> to see and search them as dashed lines.</p><p><b>Freeway corridors</b> shows the purple areas to check against period maps for streets that were cut or lost. They follow the removed lines with search margins of 24 to 85 feet. They do not establish historical widths, demolition limits or replacement streets.</p><p>Use the 1950 Census map to compare printed blocks and roads. Hide weak and unresolved matches to keep only candidates near earlier lines or paired print edges. Short runs, print gaps and conflicting marks require inspection. A possible match is not proof. Other connectors still need research. Tap a line at close zoom or search by street or GIS number. Modern comparisons stay out of progress totals and disappear in Progress and Transit-focus.</p><p>Numbers mark the ends of modeled transit segments. Zoom in for stops. Transit-focus separates services by color.</p><p>Progress measures research and construction together. A finished search may include justified estimates. Only an explicit maintainer review can mark work approved.</p>'+mapStates.map(([c,n])=>'<p class="gmStatus"><i style="background:'+c+'"></i>'+n+'</p>').join(''))
  })
  menu.onchange=e=>{
   fade()

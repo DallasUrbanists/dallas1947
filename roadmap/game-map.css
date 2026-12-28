@@ -303,3 +303,7 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
 #streetAtlas footer{display:block;margin-top:0;font-size:14px}
 #streetAtlas .saBar label,#saFilters label{min-height:38px}
 #streetAtlas label:has(input:focus-visible){outline:2px solid #8c331d;outline-offset:1px}
+
+#gmInfo .streetModes{display:flex;gap:4px;margin:12px 0;padding:4px;background:#ebe8dc;border-radius:9px}
+#gmInfo .streetModes button{flex:1;margin:0;text-align:center;border:0;border-radius:6px;transition:color .2s,background .2s}
+#gmInfo .streetModes button[aria-pressed=true]{color:#fffdf3;background:#123b34}

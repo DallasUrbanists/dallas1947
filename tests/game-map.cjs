@@ -114,6 +114,45 @@ module.exports=function testGameMap(step,select){
   assert(!canvas.innerHTML.includes('#00675d'))
  }
  click({gm:'home'})
+ // Repaired crossings and the citywide acceptance review.
+ assert.equal(net.joins.length,stats.localJoins)
+ assert(stats.localJoins>70&&graph.stats.geometricPct>=70)
+ for(const join of net.joins){
+  const steps=graph.links[join.id]
+  assert(steps.length>0)
+  for(const [i,id] of join.parents.entries()){
+   const node=i?steps.at(-1)[1]:steps[0][0]
+   assert(graph.links[id].some(([a,b])=>a===node||b===node),join.id+' / '+id)
+  }
+ }
+ const spans=net.edits.crossings[0].ids.map(id=>graph.links[id])
+ assert.equal(spans[0][0][0],graph.links['dt-houston-young-wood'][0][0])
+ assert.equal(spans[0].at(-1)[1],spans[1][0][0])
+ assert.equal(spans[1].at(-1)[1],spans[2][0][0])
+ assert(graph.withheld.some(p=>p.includes(spans[0][0][1])))
+ for(const [w,h] of [[390,720],[1280,760]]){
+  canvas.clientWidth=w;canvas.clientHeight=h
+  click({gm:'routesCheck'})
+  for(const mode of ['drive','walk']){
+   click({mode})
+   assert.match(panel.innerHTML,/Houston Street Viaduct/)
+   assert.match(panel.innerHTML,/mi<\/b>outbound/)
+   assert.match(panel.innerHTML,/mi<\/b>return/)
+   assert.match(panel.innerHTML,/District checks/)
+   assert.match(panel.innerHTML,/1.35 mi/)
+   assert.match(panel.innerHTML,mode==='drive'?/70.26%/:/70.29%/)
+   assert.doesNotMatch(panel.innerHTML,/Infinity|undefined|NaN/)
+   assert.match(canvas.innerHTML,/#00675d/)
+  }
+  for(const [site,feature] of net.edits.crossings.entries()){
+   click({site:String(site)})
+   assert(panel.innerHTML.includes(feature.name))
+   assert.doesNotMatch(canvas.innerHTML,/Infinity|undefined|NaN/)
+   if(feature.outside)assert.match(canvas.innerHTML,/#90441d/)
+  }
+  click({gm:'close'})
+ }
+ click({gm:'home'})
  const outlines=net.plans.additional
  assert.equal(new Set(study.cells.flatMap(c=>c.plans)).size,stats.planOutlines)
  assert.equal(outlines.length,stats.planOutlines)

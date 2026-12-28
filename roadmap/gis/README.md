@@ -356,3 +356,23 @@ Run `python -B roadmap/gis/phase_index.py STUDY WORK` with the D291 limits, regi
 - `gis/street_graph.py` clips paths to the effective-date D291 mask before linking them. Index positions are internal. Save references by feature ID. Each link stores two node references and the path length in feet. Bends remain on the source geometry. Split interior crossings and T contacts, allow up to one foot of endpoint rounding, and withhold interior turns across flagged grade-sensitive spans. Other junctions are provisional. Diagnostic geometric groups include withheld crossings to permit comparison with Prototype 31. The actual provisional graph keeps them separate. Raw open ends include legitimate ends.
 - `street-network.js` resolves adjacency for the map and tests the Houston, McKinney, Record and Pacific circuit. Under Layers, select Street network to see the loop and toggle the two earlier strokes. Ordinary street records offer their adjacent sections. Geometry is independent of the gameplay traffic simulation. Public links do not grant access or overwrite live game roads.
 - Remaining work includes reconstruction of the Houston Street Viaduct and regional crossings, local gap review, independent walking and driving tests, and district acceptance. Retain unresolved leads rather than creating automatic rail or water crossings.
+
+## Prototypes 33–36 · Corridors, local joins and acceptance
+
+The cumulative review build covers the next four steps. Phase 0 remains open. Its completion criteria concern usable streets, including pedestrian travel. The game map remains independent of the live game router.
+
+### 33 · Connecting corridors
+
+The three road viaduct spans share endpoints from Young into Oak Cliff. D66, D01 and D301 sheet 8 support the Houston crossing. A provisional curved approach follows the historic viaduct. The grade hold prevents an interior turn onto Hotel Street. No links to the separate traction structure or tracks. Blackburn now continues through its 19 ft gap at the creek on the two aligned approaches. This is a provisional crossing, not a surveyed bridge. Northwest Highway meets Coit at one junction between the offset eastern and western segments on D301 sheets 1 and 2. The duplicate stubs are set aside. D01 roof clearances constrain Corinth at Ervay to an estimated 28 ft on the affected section. D68 supports a Corinth viaduct. The projected connection between approaches crosses the effective-date mask for most of its length. Show it only as a dashed review overlay, excluded from city mileage and routing.
+
+### 34 · Local repairs
+
+The frozen list in street-joins.json is a subset of the Street Audit 31 joins table. Start with candidates flagged for the short simulation, excluding fully unnamed pairs and held structures. Keep the original IDs, endpoints and evidence with the candidate. The compiler rechecks endpoints against current source lines, bearing within 20 degrees, 40 ft T connections or 80 ft facing gaps, spatial clearance, the effective mask, other roads and competing links. Unresolved cases remain in the private queue. Retain the source geometry. The short joining link inherits a provisional width no greater than 32 ft. The 27 ft Travis gap is a useful example. A connector records a spatial inference, never a new award for construction or verified research.
+
+### 35 · Mode tests
+
+Layers > Street connections opens the crossing review. A two-way weighted graph measures reach from Pacific at Houston. Vehicle tests exclude lines under 16 ft and labeled pedestrian routes. The walking screen includes them. Unknown direction is assumed two-way. Both models test links, independently of any game simulation. An independent priority-queue traversal checks the UI result. Distances follow the source lines. Treat grades, turning movements, sidewalk placement, pedestrian crossings and accessibility as unresolved until tested more closely.
+
+### 36 · Acceptance review
+
+Keep this milestone open. The map provides a district screen and offers access to the local joins. Each in-scope locator is tested within 1,320 ft of a connected node. The point is an index, never a district polygon. A check is a screening result. The release review must still explain each remaining end, resolve coverage and grade gaps, verify all intended cross-city routes, and test real pedestrian and vehicle movement and collision clearance before declaring Phase 0 complete. The transit screen counts route records separately from unique locations. A nearby street alone cannot establish boarding or sidewalk access.
