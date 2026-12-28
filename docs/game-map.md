@@ -1,3 +1,27 @@
+# Game map · Prototype 42
+
+## Sunday service scenario
+
+Choose Game map, Layers, then either transit test group and a directional run. Expand Full schedule for the frequency bands and departures. Select a start time to update the stop list. Shared stops show a separate departure board for each serving direction. Playback speed and historical progress measures are independent.
+
+This is an illustrative March 2, 1947 Dallas scenario. D34 catalogs a 1942 schedule on the reverse of a map but supplies no scan. D35 supplies geography only. D36 informs mode. D77 lists 251 streetcars, 30 trolley coaches and 248 buses systemwide. D250 discusses worker and shopping traffic without Sunday timings. No operating card, Texas Independence Day override, Saturday carry-in or actual movements are established. Do not substitute intercity timetables. Replace assumptions with dated run sheets where available.
+
+### Design choices
+
+Minutes between starts, Dallas local time. Periods are half-open. Each row represents a service budget for play testing. A typical daytime wait of half an interval under random arrivals gives 6, 7.5 or 10 minutes. Morning and evening waits are longer. No commuter peaks.
+
+| Lines | 6–9 am | 9 am–6 pm | 6–10 pm | 10 pm–midnight |
+|---|---:|---:|---:|---:|
+| 1, 3, 4, 11, 14 | 20 | 12 | 15 | 30 |
+| 10, 12, 16, 17, 18, 20, 22, 23, 24, 34 | 30 | 15 | 20 | 30 |
+| 27, 31, 35 | 30 | 20 | 30 | 60 |
+
+Start with 15 minutes. Test a tighter interval on five long rail runs with at least 57 stops and no competing line at their modeled origin. Keep 17 and 18 staggered on Seventh and 20 and 23 staggered on Marsalis. Use lower frequency on the three short bus runs with fewer than 25 calls. This is a service design hypothesis, not measured demand. Preserve paired intervals in both directions where modeled. Offsets in sundayPlan repeat across bands.
+
+Use 14 mph for rail including turns and junctions, 15 for wire-constrained coaches and 16 for buses. Add 15 seconds per call including the current departure. These rounded tuning assumptions produce roughly an hour on longer lines. Display times truncate to the minute. Starts belong to Sunday even when their stops fall on Monday. No reverse runs invented for missing directions. Peak simultaneous directional trips with five minutes of recovery are a lower-bound screen against D77, excluding deadheading, missing return legs and other services. No fleet assignment, guaranteed connection, fare, boarding or wire claim.
+
+Set DALLAS_SUNDAY_EXPORT to an absolute JSON path before npm test to export directional starts, arrival durations and all stop offsets in seconds. The schedule, including calendar rollover, is independent of device time zone.
+
 # Game map · Prototype 41
 
 ## Neighborhood stops

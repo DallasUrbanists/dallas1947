@@ -5,6 +5,34 @@ module.exports=function checkStops(step){
  const [routes,index]=step('streetcarFixture.args')
  const advance=step('advanceTransit'),pose=step('streetcarPose')
  const ids=new Set(),platforms=new Set(),out=[]
+ const board=[]
+ const time=step('sundayTime')
+ assert.equal(time(86400),'12:00 am Mon')
+ assert.equal(time(43200),'12:00 pm')
+ for(const r of routes){
+  const {starts,intervals,duration,calls,mph,dwell}=r.sunday
+  assert.equal(calls.length,r.calls.length)
+  assert(calls.at(-1)<duration)
+  assert(calls.every((x,i)=>x>(calls[i-1]||0)))
+  assert(starts[0]>=21600&&starts.at(-1)<86400)
+  assert.equal(intervals.length,4)
+  starts.forEach((x,i)=>{
+   if(i)assert.equal(x-starts[i-1],60*intervals[[32400,64800,79200].filter(t=>starts[i-1]>=t).length])
+  })
+  board.push({line:r.line,name:r.name,mode:r.mode,from:r.trip.from[1],to:r.trip.to[1],
+   mph,dwell,starts,intervals,duration,stops:r.calls.map((s,i)=>({id:s.id,name:s.name,departure:calls[i]}))})
+ }
+ assert.equal(new Set(board.map(x=>x.line)).size,18)
+ for(const [mode,limit] of Object.entries({'Streetcar':251,'Trolley coach':30,Bus:248})){
+  const events=board.filter(r=>r.mode===mode).flatMap(r=>r.starts.flatMap(t=>[[t,1],[t+r.duration+300,-1]]))
+  let active=0,peak=0
+  for(const [,d] of events.sort((a,b)=>a[0]-b[0]||a[1]-b[1]))peak=Math.max(peak,active+=d)
+  assert(active===0&&peak>0&&peak<limit)
+  console.log(mode,'peak directions plus 5 min recovery',peak)
+ }
+ if(process.env.DALLAS_SUNDAY_EXPORT)fs.writeFileSync(process.env.DALLAS_SUNDAY_EXPORT,
+  JSON.stringify({revision:step('snapshot.revision'),scenario:'Illustrative Sunday',date:'1947-03-02',
+   units:'Dallas seconds from midnight for starts, elapsed seconds for stops and duration, minutes for intervals',board}))
  let feeders=0
  for(const r of routes){
   const {trip,calls}=r

@@ -58,6 +58,7 @@ function routeStops(routes,register,index,add){
    s.ordinal=i+1
   })
   t.calls=r.calls
+  r.sunday=sundayService(r)
  }
 }
 
@@ -68,4 +69,42 @@ function advanceTransit(car,elapsed,speed){
  const call=car.trip.calls.find(s=>s.at>car.station&&s.at<=end)
  car.station=call?call.at:end
  if(call)car.hold=420
+}
+
+// Illustrative service day, local Dallas time. Never feed the historical checks.
+const sundayBands = [
+ [360,540,'6–9 am'],[540,1080,'9 am–6 pm'],
+ [1080,1320,'6–10 pm'],[1320,1440,'10 pm–midnight']
+]
+const sundayPatterns = {
+ trunk:[20,12,15,30],
+ local:[30,15,20,30],
+ branch:[30,20,30,60]
+}
+// The offset in minutes staggers shared starts (20/23 and 17/18).
+const sundayPlan = {
+ 1:['trunk',0],3:['trunk',3],4:['trunk',3],
+ 10:['local',0],12:['local',0],11:['trunk',6],14:['trunk',6],
+ 16:['local',0],17:['local',0],18:['local',7],
+ 20:['local',0],22:['local',0],23:['local',7],
+ 24:['local',4],34:['local',4],27:['branch',0],31:['branch',5],35:['branch',10]
+}
+function sundayService(r){
+ const [pattern,offset]=sundayPlan[r.line]
+ const intervals=sundayPatterns[pattern], starts=[]
+ sundayBands.forEach(([a,b],i)=>{
+  for(let m=a+offset;m<b;m+=intervals[i])starts.push(m*60)
+ })
+ // Running speed includes junction delay but excludes passenger dwell.
+ const mph={Streetcar:14,'Trolley coach':15,Bus:16}[r.mode]
+ const travel=ft=>Math.round(ft*3600/(5280*mph))
+ const dwell=15
+ const calls=r.calls.map((s,i)=>travel(s.at)+(i+1)*dwell)
+ const duration=travel(r.trip.length)+calls.length*dwell
+ return {pattern,intervals,starts,mph,dwell,calls,duration}
+}
+function sundayTime(seconds){
+ const m=Math.floor(seconds/60)
+ return (Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+
+  (m%1440<720?' am':' pm')+(m>=1440?' Mon':'')
 }

@@ -260,10 +260,49 @@ function createGameView(){
  const coachTests=streetcarTests(routes,index,phaseMap.graph,network.test('drive'),true)
  streetcarRuns(routes,index,phaseMap)
  routeStops(routes,phaseMap.stopRegister,index,add)
+ const selectedRuns=new Map()
+ function sundayBoard(r,stop){
+  if(!r?.sunday)return ''
+  const {starts,intervals,calls,duration}=r.sunday
+  const delay=stop?calls[stop.ordinal-1]:0
+  const series=starts.map(t=>sundayTime(t+delay))
+  const i=selectedRuns.get(r.line)??starts.findIndex(t=>t>=43200)
+  const direction=esc(r.trip.from[1])+' → '+esc(r.trip.to[1])
+  return '<section class="gmSunday"><strong>Sunday · Mar 2 · Estimate</strong>'+
+   '<p>Line '+r.line+' · '+direction+'</p>'+
+   '<b>'+series[0]+' – '+series.at(-1)+'</b><br>'+
+   (stop?'At this stop':'From the start')+' · '+starts.length+' departures'+
+   '<details><summary>Every '+intervals[1]+' min by day · Full schedule</summary>'+
+   '<p>Spacing at the start of the line</p>'+
+   sundayBands.map(([, ,label],k)=>'<div class="gmBand">'+label+'<b>'+intervals[k]+' min</b></div>').join('')+
+   '<p>Dallas time · '+(stop?'Departures here':'Departures from '+esc(r.trip.from[1]))+'</p>'+
+   '<div class="gmTimes">'+series.map(t=>'<span>'+t+'</span>').join('')+'</div>'+
+   '<p>Illustrative Sunday service. D77 gives fleet totals only. Times assume '+r.sunday.mph+' mph between stops and 15 seconds per stop. Exact trips, overnight service and holiday changes are unknown.</p></details>'+
+   (stop?'':'<label>Choose a departure<select data-sunday="'+r.n+'">'+starts.map((t,k)=>
+    '<option value="'+k+'"'+(k===i?' selected':'')+'>'+series[k]+' → '+sundayTime(t+duration)+'</option>').join('')+
+    '</select></label><small>Estimated times appear in the stop list. Playback runs separately.</small>')+'</section>'
+ }
+ function callTime(r,i){
+  const s=r.sunday
+  if(!s)return ''
+  const k=selectedRuns.get(r.line)??s.starts.findIndex(t=>t>=43200)
+  return '<b data-clock="'+i+'">'+sundayTime(s.starts[k]+s.calls[i])+'</b> · '
+ }
+ root.addEventListener('change',e=>{
+  const n=e.target.dataset?.sunday
+  if(n==null)return
+  const r=routes.find(x=>String(x.n)===n)
+  selectedRuns.set(r.line,Number(e.target.value))
+  const s=r.sunday
+  for(const el of info.querySelectorAll('[data-clock]')){
+   el.textContent=sundayTime(s.starts[Number(e.target.value)]+s.calls[Number(el.dataset.clock)])
+   if(el.animate&&motionOK())el.animate([{opacity:.3},{opacity:1}],{duration:180})
+  }
+ })
  function stopList(r){
   return '<strong>Modeled stops · '+r.calls.length+'</strong>'+
    '<p>'+r.stops.length+' Downtown · '+(r.calls.length-r.stops.length)+' estimated along the extensions. Distances from '+esc(r.trip.from?.[0]||'the start')+'.</p>'+
-   r.calls.map(s=>button('data-go="'+s.n+'" class="gmCall"',esc(s.name)+'<small>'+
+   r.calls.map((s,i)=>button('data-go="'+s.n+'" class="gmCall"',esc(s.name)+'<small>'+callTime(r,i)+
     (s.at==null?'':(s.at/5280).toFixed(2)+' mi · ')+(s.feeder?'1942 transfer reference · estimated':s.outer?'Estimated':'Downtown model')+'</small>')).join('')
  }
  const tramButton=(r,label,leg)=>button('data-tram="'+r.line+'"'+(leg==null?'':' data-leg="'+leg+'"'),label)
@@ -334,7 +373,7 @@ function createGameView(){
    '<div class="gmTrack"><input aria-label="'+r.mode+' position" type="range" id="gmSeek" value="0" min="0" max="1000"><output id="gmReadout">0.00 / '+mi(trip.length)+'</output></div>'+
    '<div class="gmNext" id="gmNext"></div><div class="gmStep">'+button('data-gm="ride"','Run '+r.mode.toLowerCase())+button('data-gm="locateCar"',coaches?'Locate':'Find car')+button('data-gm="whole"','Fit line')+'</div></div>'+
    '<p>'+esc(trip.from[1])+' → '+esc(trip.to[1])+'.</p>'+
-   '<p class="gmAuditNote">Estimated through-run · D35, May 1942. '+esc(trip.note)+' Playback is accelerated. Pauses are illustrative. Sunday service remains open.</p>'+
+   '<p class="gmAuditNote">Estimated through-run · D35, May 1942. '+esc(trip.note)+' Playback is accelerated. Pauses are illustrative. Exact Sunday service remains open.</p>'+sundayBoard(r)+
    '<details><summary>Inspect full corridor · '+trip.links.length+' sections</summary>'+trip.links.map(l=>button('data-go="'+index.get(l.id).n+'"',esc(l.street)+' · '+Math.round(l.end-l.start)+' ft<small>'+esc(l.rail?'Exclusive railway':l.id)+'</small>')).join('')+'</details>'+
    '<details><summary>All '+stops.length+' stops in travel order</summary>'+stopList(r)+'</details>'+
    '<div class="gmStep">'+tramButton(r,'Step through '+(stops.length-1)+' legs →',0)+'</div>'+
@@ -945,7 +984,7 @@ function createGameView(){
    (f.ordinal?'<strong>Stop '+f.ordinal+' of '+f.parent.calls.length+' · '+(f.at/5280).toFixed(2)+' mi</strong><div class="gmStep">'+
     [-1,1].map(d=>{const s=f.parent.calls[f.ordinal-1+d];return s?button('data-go="'+s.n+'"',d<0?'← Previous stop':'Next stop →'):''}).join('')+'</div>':'')+
    tramLinks(f)+
-   (f.calls?stopList(f):'')+
+   (f.calls?sundayBoard(f)+stopList(f):serving.map(s=>sundayBoard(s.parent,s)).join(''))+
    (f.checks.length?'<strong>Roadmap checks</strong>'+f.checks.map(c=>button('data-item="'+c.id+'"',esc(f.type==='street'?streetFields.find(s=>s[0]===c.key.split('/')[1])?.[1]||c.name:c.name)+'<small>'+esc([c.evidence,c.build,c.value].filter(Boolean).join(' · '))+'</small>')).join(''):''))
  }
  function pick(f,fly){
