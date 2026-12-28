@@ -6,6 +6,56 @@ module.exports=function verifyFleet(step){
  assert.equal(lines[0].pair,6)
  assert.equal(lines[15].pair,2)
  assert.notDeepEqual(lines[19].trip.track,lines[22].trip.track)
+ const geo=step('fleetGeometry')
+ assert.equal(geo.plaza.length,5)
+ assert.equal(new Set(geo.links.map(l=>l.id)).size,geo.links.length)
+ for(const {n,trip} of lines){
+  const c=geo.checks[n]
+  assert(c.samples>=trip.length-8 && Math.abs(c.length-trip.length)<.001,'Recheck swept body '+n)
+  assert(trip.track.every(([x,y,d],i)=>Number.isFinite(x+y+d)&&(!i||trip.track[i-1][2]<d)))
+ }
+ for(const link of geo.links){
+  assert(link.lines.length&&link.lines.every(n=>lines[n-1]))
+  assert(link.method!=='fit'||link.gis.length>0)
+  assert(link.method!=='rail'||link.lines.every(n=>lines[n-1].mode==='Streetcar'))
+ }
+ const near=(n,x,y,r=15)=>lines[n-1].trip.track.some(([a,b])=>Math.hypot(x-a,y-b)<r)
+ assert(near(27,-901,-1412)&&near(27,-834,-1145,19))
+ assert(near(31,-2475,-449)&&near(31,3296,-1887,19))
+ assert(near(35,-3025,-309)&&near(35,-3393,-143)&&near(35,-7187,1027))
+ const [main,elm,commerce]=['main','elm','commerce'].map(k=>geo.plaza.find(p=>p.id==='plaza-'+k))
+ assert.equal(main.flow,'both')
+ assert.equal(elm.flow,'west')
+ assert.equal(commerce.flow,'east')
+ const base=step('phaseMap.graph'),idx=step('streetcarFixture.args[1]')
+ const graph=step('plazaNetwork')(base,idx)
+ const {links,direction}=graph
+ assert(base.links['R11-051']&&!links['R11-051'])
+ const from=id=>links[id][0][0],to=id=>links[id].at(-1)[1]
+ const north='estimate-be0b0086b40be0',south='estimate-5c72ef783534a3',middle='estimate-787f535c532fd1'
+ assert.equal(from(elm.id),to('dt-houston-main-elm'))
+ assert.equal(to(elm.id),to(north))
+ assert.equal(from(main.id),to('dt-houston-commerce-main'))
+ assert.equal(to(main.id),to(middle))
+ assert.equal(from(middle),links[north][0][1])
+ assert.equal(from(commerce.id),to(south))
+ assert.equal(to(commerce.id),from('dt-houston-commerce-main'))
+ assert.equal(to('plaza-in'),from(south))
+ assert.equal(from('plaza-in'),to('plaza-west'))
+ assert.equal(from(north),to('plaza-west'))
+ assert.equal(from('plaza-west'),from('bus-west-3'))
+ assert.equal(direction[elm.id],1)
+ assert.equal(direction[north].at(-1),-1)
+ assert.equal(direction[main.id],undefined)
+ assert.equal(direction[south],1)
+ assert.equal(direction[commerce.id],1)
+ const reach=step('streetNetwork')({...step('phaseMap'),graph},idx)
+ for(const mode of ['drive','walk']){
+  const t=reach.test(mode)
+  for(const id of ['restore-a95c1ead66bdc7','restore-d13b4f4e3cbb7d',...geo.plaza.map(p=>p.id)])assert(t.streets.has(id),id)
+  console.log(mode,t.share,t.feet/5280)
+ }
+ if(process.env.DALLAS_TRACK_EXPORT)require('node:fs').writeFileSync(process.env.DALLAS_TRACK_EXPORT,JSON.stringify(lines.map(l=>l.trip.track)))
  const report={revision:step('snapshot.revision'),lines:lines.map(({trip,service,...l})=>({...l,feet:trip.length,minutes:service.intervals,departures:service.starts.length})),scenarios:[]}
  for(const full of [true,false]){
   const d=day(lines,full),units={},served=new Set(),events=[]

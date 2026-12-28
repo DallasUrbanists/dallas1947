@@ -1,4 +1,31 @@
-# Game map · Prototype 43
+# Game map · Prototype 44
+
+## Street alignment and vehicle clearance
+
+Choose **Game map → Layers → Sunday fleet → Inspect Triple Underpass**. The camera moves to Dealey Plaza. Select a sign to compare its prior conflicts and current clearance checks. Gold highlights show provisional links while the fleet is open. The citywide street inventory retains its own scope.
+
+### Western gateway
+
+The [National Park Service nomination, section 7, page 5](https://npgallery.nps.gov/NRHP/GetAsset/NHLS/93001607_text#page=5) (D62) describes three 40 ft roadways and earlier streets used for local access. Use westbound Elm, eastbound Commerce and two-way Main beneath the railroad. D444 supplies geometric references. The centerlines, fork, elevation and precise extent of local access remain estimates. The road graph has no connection to the railway. Rock Island and Industrial retain their junctions. The older mileage comparison still uses its original inventory.
+
+The [1942 DR&T operator map](https://theantiquarium.com/collections/city-maps-views/products/dallas-transportation-map-1942) (D35, lower-right key) gives Downtown directions. Distinguish these from estimated turnbacks on March 2, 1947.
+
+| Sign | Fleet path | Unresolved |
+| --- | --- | --- |
+| 27 Swiss | Griffin south from Pacific, Elm east, Good north | Actual start and western loop |
+| 31 Hickory | Main east from Houston, Hawkins south | Commerce connection to Latimer and exact turnback |
+| 35 Western Heights | West on Commerce to Houston, north to Main, west through the middle portal | D35 names Commerce. The move via Main is a directional fit, not a documented turn. |
+
+The original 18 stop studies retain their own geometry for comparison, including the superseded local approaches. The Sunday fleet uses the revised paths. It does not transfer those stop positions automatically.
+
+### Checks and assumptions
+
+* Refit 22 sign paths. Reuse unrounded street spans, project onto named approaches and rebuild turns with the existing 42 ft streetcar and 34 ft road vehicle targets. Short tangents and acute turns can reduce the radius. Compare prior and current tracks independently of screen offsets. The 40 ft proximity score uses the earlier map, excluding all new links.
+* The fleet overlay has 36 GIS fits and 37 estimated joins. Treat each 44 ft roadway as provisional. Reserve a 36 ft rail-only envelope for the final 110 ft of the Colorado approach, allowing a flared transition. The remainder of the exclusive railway stays 18 ft. This assumption needs a track plan. Stop streetcar centers 4 ft inside the terminal extent.
+* Test a 47 × 8.34 ft streetcar or a 35 × 8.5 ft coach at intervals of at most 1 ft plus vertices. Use the same 13 ft fore and aft heading samples as playback. Test entire rectangles against the road or rail areas and mapped footprints. Reversal of a centered rectangular body uses the same envelope. The screen does not cover passing, actual track speeds or steering, overhead wires, vertical clearance, terrain, missing buildings or collisions between vehicles.
+* Across all 35 signs, 14 earlier paths crossed 66 distinct footprint records. Earlier centerlines ran 26.48 directional miles outside mapped roadway or rail areas. The new 232.75 directional miles passed 1,243,657 sampled checks, including tests restricted to each sign’s own supplemental links. Shared mileage counts separately in each direction. Functional clearance depends on provisional links and widths.
+* Run `npm test` with `DALLAS_TRACK_EXPORT` and `DALLAS_FLEET_EXPORT` set to writable output files. Recheck the GIS sweep when geometry changes. The private GIS 44 archive holds the pinned input snapshot, street controls, before and after reports and scripts. Public source contains only the derived geometry, evidence notes and test results.
+
 
 ## Sunday fleet and route audit
 
@@ -15,7 +42,7 @@ The working set is an index of possible **destination numbers**. A number is not
 * Slots 13 (Forest number unresolved), 19 and 30 (later numbers), 18 and 32 (Sunday questions) run only in the full stress test. The reduced case is also speculative. No timetable changes are asserted. Route 32 represents one express path, not every variant.
 * D35 operative map references use the lower-right key, lower-left Downtown inset, and outer linework. D560 provides retrospective context only. D77 is a systemwide fleet screen.
 
-The coverage percentage measures each line within 40 feet of game streets or the dedicated railway viaduct. Shared mileage uses the same buffer around a second line and divides by the selected direction's length. Rounding to 100% does not establish centerline identity or historical verification. Dashed corridors use working control points, including missing street sections. They are not street repairs. Check the low street matches first, especially the northern expresses, Maple, Love Field and Oak Lawn. No building clearance, rail curvature, grade separation, trolley wire or turnback certification for new paths.
+Shared mileage uses a 40 ft buffer around the comparison path and divides by the selected direction's length. A rounded 100% overlap can include small divergences. Dashed lines use alternate or revised paths.
 
 ### Operations
 

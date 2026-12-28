@@ -61,8 +61,12 @@ function streetNetwork({graph,edits},index){
   }
   for(const [id,edges] of Object.entries(links)){
    if(restricted.has(id))continue
-   for(const [a,b,d] of edges){
-    adj[a].push([b,d,id]);adj[b].push([a,d,id]);total+=d
+   for(const [i,[a,b,d]] of edges.entries()){
+    const rule=mode==='drive'?graph.direction?.[id]:0
+    const dir=Array.isArray(rule)?rule[i]:rule
+    if(dir!==-1)adj[a].push([b,d,id])
+    if(dir!==1)adj[b].push([a,d,id])
+    total+=d
    }
   }
   // Relax to stable distances. Node numbers never leave the current build.
@@ -112,4 +116,45 @@ function streetTaper(pts,start,end,run){
  const dx=(u-x)/d,dy=(v-y)/d
  const point=(l,w)=>[x+dx*l-dy*w/2,y+dy*l+dx*w/2]
  return [point(0,start),point(Math.min(run,d),end),point(Math.min(run,d),-end),point(0,-start)]
+}
+
+// The original mileage benchmark and single-line stop tests remain reproducible.
+// For current routing, replace the straight west shortcut with three portals.
+// Join only specified street ends. The railway is on a different level.
+function plazaNetwork(graph,index){
+ const nodes=graph.nodes.slice(),links={...graph.links}
+ const north='estimate-be0b0086b40be0',middle='estimate-787f535c532fd1',south='estimate-5c72ef783534a3'
+ const end=(id,last=false)=>last?links[id].at(-1)[1]:links[id][0][0]
+ const at=point=>{
+  const i=nodes.findIndex(p=>tramFeet(p,point)<.1)
+  if(i<0)throw Error('Missing plaza node '+point)
+  return i
+ }
+ const direction={}
+ const len=pts=>pts.slice(1).reduce((d,p,i)=>d+tramFeet(pts[i],p),0)
+ const fork=index.get('plaza-in').paths[0][0]
+ const pts=index.get(north).paths[0]
+ if(tramFeet(pts[0],fork)>.01)throw Error('Missing West Commerce fork')
+ const u=nodes.push(fork)-1,b=links[north][0][1]
+ const cut=pts.findIndex(p=>tramFeet(p,nodes[b])<.1)
+ if(cut<1)throw Error('Elm and Main must converge west of the tracks')
+ links[north]=[[u,b,len(pts.slice(0,cut+1))],...links[north].slice(1)]
+ const west=end('R11-051')
+ delete links['R11-051']
+ const local=index.get('bus-west-1').paths[0].slice(0,2)
+ links['bus-west-1']=[[at(local[0]),nodes.push(local[1])-1,len(local)]]
+ for(const {id,points,flow} of fleetGeometry.plaza){
+  links[id]=[[at(points[0]),at(points.at(-1)),len(points)]]
+  if(flow!=='both')direction[id]=1
+ }
+ const approach=index.get('plaza-west').paths[0]
+ // Retain the two modeled junctions with Rock Island and Industrial.
+ links['plaza-west']=[[west,at(approach[2]),len(approach.slice(0,3))],
+  [at(approach[2]),at(approach[3]),len(approach.slice(2,4))],
+  [at(approach[3]),u,len(approach.slice(3))]]
+ direction[south]=1
+ // Elm continues west only until the merge with two-way Main.
+ direction[north]=[0,-1]
+ if(west!==end('plaza-west')||end(middle,true)!==end('plaza-main',true))throw Error('Check western gateway')
+ return {...graph,links,nodes,direction}
 }
