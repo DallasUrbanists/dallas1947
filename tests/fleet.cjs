@@ -25,6 +25,64 @@ module.exports=function verifyFleet(step){
    assert(schedule.fleet.every(bus=>bus.legs.every(leg=>allowed(leg.line.n))))
   }
  }
+ // Exercise every service date against the same paths, calls and operating rules.
+ const dates=step('serviceDates'),clock=step('serviceTime'),weekend={}
+ for(const [key,plan] of Object.entries(dates)){
+  const routes=build(step('streetcarFixture.all'),key)
+  const {starts,fleet,end}=day(routes,true),vehicles={},seen=new Set(),events=[]
+  assert.equal(new Set(starts.map(x=>x.line.n)).size,35)
+  assert.equal(clock(86400,key),'12:00 am '+plan.next)
+  assert.equal(day(routes,false).starts.filter(x=>x.line.trial).length,0)
+  let timedCalls=0,afterMidnight=0
+  for(const bus of fleet){
+   vehicles[bus.mode]=(vehicles[bus.mode]||0)+1
+   let prior
+   for(const leg of bus.legs){
+    const {start,end,back,line}=leg
+    events.push([bus.id,line.n,start,end,back])
+    assert.equal(line.mode,bus.mode)
+    if(prior){
+     assert(start>=prior.end+300)
+     const a=at(bus,prior.end),b=at(bus,start)
+     assert(Math.hypot(a.xy[0]-b.xy[0],a.xy[1]-b.xy[1])<.11)
+    }
+    prior=leg
+    assert.equal(at(bus,end).state,'Recovering')
+    if(back)continue
+    assert(line.service.starts.includes(start))
+    assert.equal(end-start,line.service.duration)
+    if(end>=86400)afterMidnight++
+    const id=line.n+'-'+start
+    assert(!seen.has(id));seen.add(id)
+    for(const [j,offset]of line.service.calls.entries()){
+     assert.equal(at(bus,start+offset-1).stop,line.trip.calls[j].name)
+     timedCalls++
+    }
+   }
+  }
+  assert.equal(seen.size,starts.length)
+  assert(afterMidnight>0)
+  assert(vehicles.Streetcar<=251&&vehicles.Bus<=248&&vehicles['Trolley coach']<=30)
+  const board=routes.map(({n,name,service:s,from,to,mode,trial,trip})=>{
+   const reference=lines[n-1].service
+   assert.deepEqual(s.calls,reference.calls)
+   assert.equal(s.duration,reference.duration)
+   assert(s.starts.length>0&&s.starts.at(-1)<86400)
+   assert(s.starts.some(t=>t>=43200))
+   assert.equal(s.pattern==='limited',key!=='sun'&&[18,32].includes(n))
+   s.starts.forEach((t,i)=>{if(i)assert(t>s.starts[i-1])})
+   for(const [k,[a,b]] of plan.bands.entries()){
+    const within=s.starts.filter(t=>t>=a*60&&t<b*60),h=s.intervals[k]
+    assert.equal(within.length,h?(b-a)/h:0)
+    within.slice(1).forEach((t,i)=>assert.equal(t-within[i],60*h))
+   }
+   return {n,name,from,to,mode,trial,...s,stops:trip.calls.map(c=>c.name)}
+  })
+  weekend[key]={...plan,board,events,end,vehicles,starts:seen.size,afterMidnight,timedCalls}
+  console.log('All signs',key,vehicles,seen.size,timedCalls,afterMidnight)
+ }
+ assert(weekend.fri.starts>weekend.sat.starts&&weekend.sat.starts>weekend.sun.starts)
+ if(process.env.DALLAS_WEEKEND_EXPORT)require('node:fs').writeFileSync(process.env.DALLAS_WEEKEND_EXPORT,JSON.stringify(weekend))
  const starts=day(lines,true)
  for(const l of lines){
   const bus=starts.fleet.find(b=>b.legs.some(a=>!a.back&&a.line===l))

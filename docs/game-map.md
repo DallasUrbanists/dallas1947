@@ -1,4 +1,24 @@
-# Game map · Prototype 50
+# Game map · Prototype 51
+
+Open **Game map → Layers** and choose Feb 28, Mar 1 or Mar 2. Switch dates on the fleet, a route or a stop. Select a route and choose a departure for its terminal arrival and intermediate times. The clock simulates all services in the selected scenario. Single-route playback remains accelerated.
+
+## Illustrative Dallas timetable, 1947
+
+All 35 destination signs share the same track, stops, running speeds, boarding dwell and five-minute recovery as Prototype 50. Friday and Saturday default to all signs for comparison, including the five trials. Sunday still starts with 30. Each date supports a 30-sign baseline, any one extra trial or all 35. The Sunday evidence view always opens on Sunday. Neither date selection nor playback changes the March 2 map, research scores, game calendar or Typical Dallas.
+
+| Departure date | Operating assumptions | Service windows for tests 18 and 32 |
+| --- | --- | --- |
+| Fri Feb 28 | First band at 5:30 am. Commute headways of 9, 10 and 15 minutes for trunks, locals and branches. | 6:30–9:30 am and 3:30–6:30 pm, every 15 minutes |
+| Sat Mar 1 | First band at 6 am. From 10 am to 6 pm use 10, 12 and 15 minutes. Higher evening frequencies than Sunday. | 7–10 am and noon–2 pm, every 20 minutes |
+| Sun Mar 2 | Unchanged four-band estimates from 6 am. No special holiday extras. | Optional all-day trials from Prototype 50 |
+
+Times are local to Dallas. Small route offsets stagger starts. The last origin departure is before midnight. The next weekday is printed for late calls, arrivals and returns. A vehicle finishing after midnight stays under its departure date. No Thursday carry-in or continuous overnight service is asserted. Empty returns do not create passenger departures.
+
+The May 31, 1946 Dallas Craftsman notice D250 describes morning and afternoon rush periods and suggests shopping between 10 and 4. The separate gameplay demand model emphasizes Saturday shopping and theaters. Neither supplies timetables. The D35 Parkview transfer instructions motivate a limited test. Applying limited hours to 32 is an assumption. D77 supplies a citywide scale check only. D260 describes relief duties, not public first departures. No dated operating sheets, school extras, special orders or actual movements are inferred.
+
+See serviceDates and serviceFor in roadmap/route-stops.js for the exact intervals. Set DALLAS_WEEKEND_EXPORT to an output path during npm test for machine-readable boards, offsets, fleet duties and totals. Event fields are vehicle, sign, start, end and empty return flag. Times are seconds from local service-day midnight and can exceed 86,400.
+
+## Prototype 50
 
 **Game map → Layers → Five trial routes** opens the historical review for Sunday, March 2, 1947. **Sunday fleet** starts with 30 estimated destination signs. Add any one trial or select all 35 for a stress test. Selecting a held sign for inspection shows its dashed trace without dispatching vehicles. The study map, search, stops and single-line player retain all alternatives.
 

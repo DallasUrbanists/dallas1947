@@ -93,11 +93,38 @@ const sundayPlan = {
  20:['local',0],22:['local',0],23:['local',7],
  24:['local',4],34:['local',4],27:['branch',0],31:['branch',5],35:['branch',10]
 }
-function sundayService(r){
- const [pattern,offset]=sundayPlan[r.line]
- const intervals=sundayPatterns[pattern], starts=[]
- sundayBands.forEach(([a,b],i)=>{
-  for(let m=a+offset;m<b;m+=intervals[i])starts.push(m*60)
+// Dallas local service dates. These are play-test plans, never archived schedules.
+// All intervals divide their bands. Zero means no dispatch in that band.
+// D250 supports separate commuting and shopping periods, not the interval values.
+const serviceDates={
+ fri:{date:'1947-02-28',label:'Friday · Feb 28',next:'Sat',
+  note:'Morning and afternoon commute peaks. D250 describes rush-hour demand. The exact hours and headways are estimates.',
+  bands:[[330,390,'5:30–6:30 am'],[390,570,'6:30–9:30 am'],[570,930,'9:30 am–3:30 pm'],
+         [930,1110,'3:30–6:30 pm'],[1110,1320,'6:30–10 pm'],[1320,1440,'10 pm–midnight']],
+  patterns:{trunk:[15,9,12,9,15,30],local:[30,10,15,10,15,30],branch:[30,15,20,15,30,60],
+            limited:[0,15,0,15,0,0]}},
+ sat:{date:'1947-03-01',label:'Saturday · Mar 1',next:'Sun',
+  note:'Extra midday service for shopping and a stronger evening for theater traffic. These are game demand assumptions.',
+  bands:[[360,420,'6–7 am'],[420,600,'7–10 am'],[600,720,'10 am–noon'],[720,840,'Noon–2 pm'],
+         [840,1080,'2–6 pm'],[1080,1320,'6–10 pm'],[1320,1440,'10 pm–midnight']],
+  patterns:{trunk:[20,12,10,10,10,12,20],local:[30,15,12,12,12,15,20],branch:[30,20,15,15,15,20,30],
+            limited:[0,20,0,20,0,0,0]}},
+ sun:{date:'1947-03-02',label:'Sunday · Mar 2',next:'Mon',
+  note:'Sunday estimates retain lighter early and late service. No special holiday trips are assumed.',
+  bands:sundayBands,patterns:sundayPatterns}
+}
+function sundayService(r){return serviceFor(r,'sun')}
+function serviceFor(r,date){
+ if(date==='sun'&&r.sunday)return r.sunday
+ const plan=serviceDates[date]
+ const [base,offset]=sundayPlan[r.line]
+ // D35 suggests peak work for 18. Applying a limited pattern to 32 is a scenario.
+ const pattern=date!=='sun'&&[18,32].includes(+r.line)?'limited':base
+ const intervals=plan.patterns[pattern],starts=[]
+ plan.bands.forEach(([a,b],i)=>{
+  const step=intervals[i]
+  if(!step)return
+  for(let m=a+offset;m<b;m+=step)starts.push(m*60)
  })
  // Running speed includes junction delay but excludes passenger dwell.
  const mph={Streetcar:14,'Trolley coach':15,Bus:16}[r.mode]
@@ -107,10 +134,11 @@ function sundayService(r){
  const duration=travel(r.trip.length)+calls.length*dwell
  return {pattern,intervals,starts,mph,dwell,calls,duration}
 }
-function sundayTime(seconds){
+function sundayTime(seconds){return serviceTime(seconds,'sun')}
+function serviceTime(seconds,date){
  const m=Math.floor(seconds/60)
  return (Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+
-  (m%1440<720?' am':' pm')+(m>=1440?' Mon':'')
+  (m%1440<720?' am':' pm')+(m>=1440?' '+serviceDates[date].next:'')
 }
 
 // Additional signs use the exact fleet centerlines. Never add roadmap credit

@@ -203,15 +203,15 @@ const sundayReview={
 }
 const trialSigns=Object.keys(sundayReview).map(Number)
 // false = baseline, true = stress test, a sign number adds that one trial.
-function runsOnSunday(n,scenario){
+function includesSign(n,scenario){
  return !trialSigns.includes(n)||scenario===true||scenario===n
 }
 const fleetRecovery=300
-function fleetNetwork(routes){
+function fleetNetwork(routes,date='sun'){
  const lines=signReview.map(([name,from,to,note],i)=>{
   const n=i+1,route=routes.find(r=>+r.line===n)
   if(!route?.sunday||!route.calls.length)throw Error('Missing scheduled stops on '+n)
-  const {mode,trip,sunday:service}=route
+  const {mode,trip}=route,service=serviceFor(route,date)
   const pair=fleetPairs.find(p=>p.includes(n))?.find(k=>k!==n)
   const [fit,similar,overlap]=fleetGeometry.stats[n]
   const extent=trip.returning?trip.track.concat(trip.returning.track):trip.track
@@ -231,7 +231,7 @@ function fleetNetwork(routes){
 }
 function fleetDay(lines,scenario=false){
  const fleet=[],starts=[]
- for(const line of lines)if(runsOnSunday(line.n,scenario))
+ for(const line of lines)if(includesSign(line.n,scenario))
   for(const start of line.service.starts)starts.push({line,start})
  starts.sort((a,b)=>a.start-b.start||a.line.n-b.line.n)
  function assign(bus,line,start,back){
