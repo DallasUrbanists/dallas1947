@@ -32,6 +32,42 @@ module.exports=function testGameMap(step,select){
  assert(pilots[2].runs.some(r=>r.rail&&r.prior.includes('D43')))
  assert.equal(pilots[2].runs.filter(r=>/^(Ross|San Jacinto)/.test(r.name)).length,4)
  const study=step('coverage'),stats=study.summary
+ // Phase 0 composite uses stable records. Area coverage counts each cell
+ // once even when it contains many sections or crosses another district.
+ const net=step('phaseMap')
+ assert(net.roads.length>3000&&net.ids.length===net.roads.length)
+ assert.equal(study.cells.filter(c=>c.streets.length).length,stats.streetCells)
+ assert.equal(study.cells.filter(c=>c.air||c.blocks.length).length,stats.buildingCells)
+ assert.equal(study.cells.filter(c=>c.geo.length||c.streets.length||c.air||c.blocks.length).length,stats.activeCells)
+ assert.equal(stats.activeCells+stats.unobserved,495)
+ assert(study.cells.every(c=>!['gap','indexed'].includes(c.status)||c.observation))
+ assert.equal(stats.aerials,step('structureStudy.additional.length'))
+ assert.equal(stats.openEnds,study.cells.reduce((a,c)=>a+c.ends,0))
+ const keys=new Set([...net.ids,...net.restored,...net.landscape])
+ assert.equal(keys.size,net.roads.length+net.repairs.length+net.places.length)
+ const hidden=new Set([...Object.keys(step('roadReview.removed')),...Object.keys(step('surface.later')),...step('roadReview.pending').map(String)])
+ for(const [,park,width,plates,oids,pts] of net.roads){
+  assert(park===0||park===1)
+  assert(plates.every(i=>i>0&&i<=18)&&oids.every(i=>!hidden.has(String(i))))
+  assert(width>0&&pts.length>=2&&pts.flat().every(Number.isFinite))
+ }
+ for(const id of [net.ids[0],net.restored[0],net.landscape[0]]){
+  assert.match(query(id),/data-go=/)
+  click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
+  assert.match(panel.innerHTML,/D30[01]/)
+  assert.doesNotMatch(canvas.innerHTML,/NaN|Infinity|undefined/)
+ }
+ assert.match(query('Al Lipscomb'),/Grand Ave/)
+ assert.match(query('area\/E04-S02'),/South Dallas/)
+ click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
+ assert.match(panel.innerHTML,/Half-mile cell/)
+ click({gm:'city'})
+ assert.match(canvas.innerHTML,/non-scaling-stroke/)
+ select('#gmLayers').onchange({target:{dataset:{show:'network'},checked:false}});step('0')
+ assert.doesNotMatch(canvas.innerHTML,/non-scaling-stroke/)
+ select('#gmLayers').onchange({target:{dataset:{show:'network'},checked:true}})
+ click({gm:'home'})
+
  assert.equal(study.size,2640)
  assert.equal(study.cells.length,495)
  assert.equal(new Set(study.cells.map(c=>c.id)).size,495)

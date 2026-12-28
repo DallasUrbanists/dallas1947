@@ -1,0 +1,126 @@
+"""Build the map overlay and recompute its spatial index from the frozen survey.
+python -B roadmap/gis/phase_index.py STUDY WORK
+"""
+import csv,hashlib,json,sys
+from collections import Counter,defaultdict
+from pathlib import Path
+import numpy as np
+import shapely as sh
+from coverage import make_grid
+from network import sources,exact
+from surface import get,dump,ROOT
+
+def token(prefix,data):
+    return prefix+'-'+hashlib.sha256(json.dumps(data,sort_keys=True).encode()).hexdigest()[:14]
+
+def main(study,out):
+    grid,tree=make_grid(study)
+    ids=list(grid)
+    baseline=get('coverage')
+    assert ids==[v['id'] for v in baseline['cells']]
+    changes=defaultdict(lambda:defaultdict(list))
+    taken=set()
+    def associate(k,key,geom):
+        assert k not in taken,k
+        taken.add(k)
+        for i in sorted(tree.query(geom,predicate='intersects')):
+            changes[ids[i]][key].append(k)
+    network=json.loads((out/'network.json').read_bytes())
+    saved=get('restored')+get('outlying')
+    places=get('landscape')
+    roofs=get('period-buildings')
+    holds=get('restored-holds')
+    existing,buildings,water=sources()
+    feet=Counter()
+    nkeys=[];skeys=[];gkeys=[]
+    new=[];allnames=[];provisional=[]
+    for name,park,width,plates,oids,pts,gap in network:
+        k=token('estimate',[name,park,pts])
+        assert plates and oids and all(1<=p<=18 for p in plates)
+        g=sh.LineString(pts)
+        assert g.is_valid and g.length>=103
+        feet[park]+=g.length
+        nkeys.append(k)
+        if not park:
+            associate(k,'streets',g)
+            new.append(g);allnames.append(k);provisional.append(width)
+    for name,pts,note in saved:
+        k=token('restore',[name,pts]);skeys.append(k)
+        associate(k,'streets',sh.LineString(pts))
+    for name,kind,pts,note in places:
+        k=token('terrain',[name,pts]);gkeys.append(k)
+        shape=sh.Point(pts[0]) if kind=='park-point' else sh.Polygon(pts) if kind in ('park','water') else sh.LineString(pts)
+        assert shape.is_valid,k
+        associate(k,'geo',shape)
+    for r in roofs['additional']:
+        associate(r['id'],'roofs',sh.Polygon(list(map(exact,r['rings'][0]))))
+    air=roofs['summary']['shown']+baseline['summary']['aerials']
+    building=active=road=0
+    for c in baseline['cells']:
+        d=changes[c['id']]
+        b=c['blocks'] or c['air'] or d['roofs']
+        streets=set(c['streets']).difference(holds) or d['streets']
+        building+=int(bool(b))
+        road+=int(bool(streets))
+        active+=int(bool(b or c['geo'] or streets or d['geo']))
+    assert len(set(nkeys+skeys+gkeys))==len(nkeys+skeys+gkeys)
+    assert not any(str(i) in get_excluded for row in network for i in row[4])
+    shapes=sh.STRtree(buildings)
+    lake=sh.STRtree(water)
+    assert not len(lake.query(new,predicate='intersects')[0])
+    # Endpoint coincidence reports geometric proximity only, not grade or routing.
+    lines=existing+new
+    topology=sh.STRtree(lines)
+    ends=[];risk=[];warnings=Counter()
+    for j,g in enumerate(lines):
+        k=j-len(existing)
+        label=allnames[k] if k>=0 else 'source-'+str(j)
+        if k>=0:
+            for h in shapes.query(g,predicate='dwithin',distance=provisional[k]*.5):
+                d=buildings[h].distance(g)
+                assert d>0,(label,h)
+                risk.append([label,int(h),round(d,2),provisional[k]])
+                warnings[label]+=1
+        for p in [g.coords[0],g.coords[-1]]:
+            pt=sh.Point(p)
+            if tree.query(pt,predicate='intersects').size==0:continue
+            ids_near=topology.query(pt,predicate='dwithin',distance=80)
+            dist=min((pt.distance(lines[m]) for m in ids_near if m!=j),default=None)
+            if dist is not None and dist<=1:continue
+            ends.append([label,*p,None if dist is None else round(dist,2)])
+            i=min(tree.query(pt,predicate='intersects'))
+            changes[ids[i]]['ends'].append(label)
+    for file,head,data in [('width-risk','chain footprint_index clearance_ft nominal_ft',risk),
+                           ('open-ends','chain x_ft y_ft nearest_within_80_ft',ends)]:
+        with (out/(file+'.csv')).open('w',newline='',encoding='utf-8') as handle:
+            w=csv.writer(handle);w.writerow(head.split());w.writerows(data)
+    total=sh.union_all(tree.geometries)
+    assert all(total.covers(sh.LineString(r[1])) and not len(shapes.query(sh.LineString(r[1]),predicate='intersects')) for r in get('outlying'))
+    city=round(sum(total.intersection(g).length for g in lines)/5280,2)
+    audit=dict(activeCells=active,buildingCells=building,streetCells=road,streets=len(lines),aerials=air,
+               cityMi=city,estimatedMi=round(feet[0]/5280,2),parkMi=round(feet[1]/5280,2),
+               estimated=len(new),restorations=len(saved),additionalPlaces=len(places),
+               openEnds=len(ends),nearEnds=sum(r[-1]!=None for r in ends),widthWarnings=len(risk),
+               unobserved=len(grid)-active,missingBuildings=len(grid)-building)
+    # Public summary counts records. Private review queue includes all
+    # municipal slivers, including those with no usable observation.
+    with (out/'next-cells.csv').open('w',newline='',encoding='utf8') as handle:
+        w=csv.writer(handle)
+        w.writerow('cell acres available_city_print_pct historic_and_estimated_lines open_ends survey_parts aerials places original_gis_count freeway_checks next'.split())
+        for c in sorted(baseline['cells'],key=lambda v:-v['area']):
+            d=changes[c['id']]
+            a=c['air']+len(d['roofs'])
+            s=c['sections']+c['parts']
+            g=len(c['geo'])+len(d['geo'])
+            roads=len(set(c['streets']).difference(holds))+len(d['streets'])
+            need='locate period evidence' if not a+s+g+roads else 'check period street and land cover' if not roads else 'check freeway approaches' if c['freewayWindows'] else 'register plans or photography' if not a+s else 'check connections and footprint clearance'
+            w.writerow([c['id'],round(c['area']/43560,2),c['print'],roads,len(d['ends']),s,a,g,c['ids'],c['freewayWindows'],need])
+    print(audit)
+    dump(out/'phase-summary.json',audit)
+    dump(ROOT/'network.json',dict(audit=audit,roads=network,ids=nkeys,restored=skeys,landscape=gkeys,
+        widths=warnings,cells={i:{k:(len(v) if k=='ends' else v) for k,v in d.items() if v} for i,d in changes.items() if any(d.values())}))
+if __name__=='__main__':
+    review=get('road-review')
+    get_excluded=set(review['removed'])|set(get('surface')['later'])|set(map(str,review['pending']))
+    main(*map(Path,sys.argv[1:]))
+

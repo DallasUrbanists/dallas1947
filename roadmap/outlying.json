@@ -1,0 +1,344 @@
+[
+ [
+  "Mountain Springs Blvd",
+  [
+   [
+    -22712,
+    32278
+   ],
+   [
+    -21748,
+    32275
+   ],
+   [
+    -20809,
+    32279
+   ]
+  ],
+  "D301/14 blocks 12 and 13, also D300. D444/D457 ties 98125 and 98127. The subdivision could have changed between 1947 and 1950."
+ ],
+ [
+  "Old Hickory Trail",
+  [
+   [
+    -20612,
+    31390
+   ],
+   [
+    -20809,
+    31714
+   ],
+   [
+    -20809,
+    32279
+   ],
+   [
+    -20809,
+    34120
+   ]
+  ],
+  "D301/14 blocks 11 and 12 plus D300. D444/D457 98124 and 97978 fix the approach from Ledbetter. Southern continuation estimated to Beach Grove."
+ ],
+ [
+  "Chattanooga Dr",
+  [
+   [
+    -21748,
+    32275
+   ],
+   [
+    -21748,
+    33255
+   ],
+   [
+    -21748,
+    34120
+   ]
+  ],
+  "D301/14 between blocks 12, 13 and 14. D300 agrees. Mountain Springs tie at D444/D457 98125. Southern end from the printed block proportions."
+ ],
+ [
+  "Fishing Well",
+  [
+   [
+    -22700,
+    33255
+   ],
+   [
+    -21748,
+    33255
+   ]
+  ],
+  "D301/14 horizontal passage separating blocks 13 and 14. D300 confirms the short link west from Chattanooga. Name spelling and access need review."
+ ],
+ [
+  "Beach Grove Dr",
+  [
+   [
+    -23021,
+    34120
+   ],
+   [
+    -22675,
+    34120
+   ],
+   [
+    -21748,
+    34120
+   ],
+   [
+    -20809,
+    34120
+   ],
+   [
+    -19938,
+    34120
+   ]
+  ],
+  "D301/14 below blocks 12 and 14. D300 confirms the offset junction and eastern stub. Inferred from the Ledbetter and Red Bird control rows. Name and stub length uncertain."
+ ],
+ [
+  "Westmoreland Ave",
+  [
+   [
+    -22726,
+    31385
+   ],
+   [
+    -22810,
+    32058
+   ],
+   [
+    -22712,
+    32278
+   ],
+   [
+    -22700,
+    33255
+   ],
+   [
+    -22675,
+    34120
+   ]
+  ],
+  "D301/14 west edge and D300 road south of Ledbetter. Boulder approach D444/D457 116769, Mountain Springs and Red Bird ties. Period name across the bend is uncertain. Later Westmoreland Road is farther west."
+ ],
+ [
+  "Red Bird Lane",
+  [
+   [
+    -24680.57,
+    36729.73
+   ],
+   [
+    -24334,
+    36730
+   ],
+   [
+    -22948,
+    36730
+   ],
+   [
+    -20800,
+    36720
+   ],
+   [
+    -17611,
+    36720
+   ]
+  ],
+  "D301/14 bottom edge and D300 Red Bird Lane to Hampton. Old Red Bird tie D444/D457 174416. D301 retains both sides of the fold. Endpoint at the diagonal road is approximate."
+ ],
+ [
+  "Hampton Rd",
+  [
+   [
+    -17618,
+    32911
+   ],
+   [
+    -17611,
+    34800
+   ],
+   [
+    -17611,
+    36720
+   ]
+  ],
+  "D301/14 and D300 from Ledbetter toward Red Bird. D444/D457 98484 and 98593 are location ties only. No freeway service lane assumed."
+ ],
+ [
+  "Coit Rd",
+  [
+   [
+    9131,
+    -37220
+   ],
+   [
+    9148,
+    -34870
+   ],
+   [
+    9176,
+    -31929
+   ]
+  ],
+  "D301/2 west of the Houston and Texas Central tracks between Walnut Hill and Northwest Highway. D300 shows the same crossing sequence. The older alignment is estimated between the modern junction areas, without freeway lanes. The road name and changes before 1950 need confirmation."
+ ],
+ [
+  "Westmoreland Ave",
+  [
+   [
+    -23021,
+    34120
+   ],
+   [
+    -22948,
+    36730
+   ]
+  ],
+  "D301/14 below Beach Grove, south to Red Bird. D300 shows this route west of the junction on the north side. The name may apply to the southern reach only."
+ ],
+ [
+  "Glen Links Dr",
+  [
+   [
+    10632,
+    -38489
+   ],
+   [
+    10982,
+    -38491
+   ],
+   [
+    11489,
+    -38493
+   ]
+  ],
+  "D301/2 labels Links west of Rambler. D300 shows the same crossing. Current Glen Lakes Drive is a location aid, D444/D457 19682. Verify lettering and the western crossing before extending."
+ ],
+ [
+  "Rambler Rd",
+  [
+   [
+    11489,
+    -38493
+   ],
+   [
+    11498,
+    -39182
+   ],
+   [
+    11505,
+    -39825
+   ]
+  ],
+  "D301/2 north of Links, also D300. D444/D457 165817 and 19677. Only the printed reach toward the northern approach is used."
+ ],
+ [
+  "Sherry Lane",
+  [
+   [
+    -2700,
+    -30768
+   ],
+   [
+    -2080,
+    -30766
+   ],
+   [
+    -1662,
+    -30765
+   ],
+   [
+    -1377,
+    -30765
+   ]
+  ],
+  "D301/6 blocks 16 and 17, D300 south of Luther. D444/D457 78912, 78906, 154652 and 78943. East end retained only to the last tie."
+ ],
+ [
+  "Fairdale Ave",
+  [
+   [
+    31583,
+    4043
+   ],
+   [
+    31927,
+    4034
+   ],
+   [
+    32112,
+    4035
+   ]
+  ],
+  "D301/15 east of Elva, near block 554. D444/D457 156526 and 38820. The printed curve north of here still needs registration."
+ ],
+ [
+  "Urban Ave",
+  [
+   [
+    31742,
+    2007
+   ],
+   [
+    31748,
+    2100
+   ],
+   [
+    31889,
+    2670
+   ],
+   [
+    31969,
+    2885
+   ],
+   [
+    32036,
+    3356
+   ],
+   [
+    32112,
+    4035
+   ]
+  ],
+  "D301/15 north to the bend at Fairdale by Elva. D444/D457 38267, 38064, 38210 and 39039 supply ties. Roadway reconstruction and the Fairdale return need review."
+ ],
+ [
+  "San Cristobal Dr",
+  [
+   [
+    24760,
+    -10450
+   ],
+   [
+    24952.94,
+    -10627.91
+   ]
+  ],
+  "D301/3 at Highland Road. D444/D457 31999 connects to the surviving approach. D300 and the city sheet disagree on the precise block position."
+ ],
+ [
+  "Highland Rd",
+  [
+   [
+    24625,
+    -10582
+   ],
+   [
+    24760,
+    -10450
+   ],
+   [
+    24861,
+    -10352
+   ],
+   [
+    24930,
+    -10287
+   ]
+  ],
+  "D301/3 west of San Rafael. D444/D457 55382, 155205 and 55383. Street names at the southwest end of the subdivision need confirmation."
+ ]
+]

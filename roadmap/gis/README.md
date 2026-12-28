@@ -177,3 +177,92 @@ Compact rows in census-city.json are plate, state, paired sample percent,
 x1, y1, x2, y2, followed only for GIS matches by modern label, ID(s) and
 four fitted coordinates. Coordinates are atlas feet. States 0 through 3
 mean outside, review, matched, and print estimate respectively.
+
+## Prototype 29 · 2026-12-27 · composite map for March 2, 1947
+
+Use Layers → Estimated streets for the broader network, Restored streets
+for individually interpreted reaches and Browse research cells for the
+coverage audit. The 16-sheet comparison and raw Census fragments remain
+separate. The private review opens at city scale with transit off.
+The game entry stays Downtown. All additions are provisional map records.
+They leave survey 26, gameplay, ridership, collisions and completion checks intact.
+
+### Rebuild
+
+Start with the D301 mosaic OUT of the previous step (here called CITY),
+the previously registered D300 tiles and the effective-date D291 study
+directory containing limits.wkb and sheet.npy (STUDY). Use an empty WORK
+directory and the same Python dependencies as the previous GIS passes.
+For the 1945 aerial photographs see [the local fit notes](period_buildings.md).
+
+    python -B roadmap/gis/restore.py --check
+    python -B roadmap/gis/landscape.py --check
+    python -B roadmap/gis/period_buildings.py AERIAL_FOLDER STUDY
+    python -B roadmap/gis/network.py profiles CITY WORK
+    python -B roadmap/gis/network.py fit CITY WORK
+    python -B roadmap/gis/network.py align CITY WORK
+    python -B roadmap/gis/network.py wide CITY WORK
+    python -B roadmap/gis/network.py align CITY WORK/vicinity
+    python -B roadmap/gis/network.py pack CITY WORK STUDY
+    python -B roadmap/gis/phase_index.py STUDY WORK
+    npm test
+    node tests/census-pilot.cjs
+    node tests/census-atlas.cjs
+
+Always refit from profiles if the modern rows, their order, tile images
+or registration change. Repack after any change to footprints, water or
+individually restored lines. The package in WORK is private. Its CSV
+includes unsuccessful matches, the two local offset files record the
+print transformations, and next-cells.csv retains all 495 cells.
+Only the derived network.json in roadmap is used by the game map.
+
+### Interpretation
+
+D301 Dallas city prints and D300 vicinity prints are two 1950 renderings.
+They do not establish the date of construction. D444 and D457 supply
+search paths and current locator names. The paired-stroke test samples
+13 sections per short run, checks persistence either side of the possible
+centerline and compares neighboring translations on one plate at a time.
+It measures the print after local translation and preserves the map
+coordinates of the modern template. Adjacent evidence helps with weak
+sections. Junctions and other interpolations require a continuous template
+and local evidence. No projected free-end extensions, grade decisions or
+in-game routing follow. The fit can still confuse lettering, rail and a
+parallel street. Individual historical names and dates need review.
+
+Each row contains GIS locator, outside-context flag, nominal width in ft,
+plate IDs (17 is the second part of sheet 13, 18 means D300), source IDs,
+map points in feet and an interpolation flag. The ID uses locator, context
+and line coordinates. Restore and terrain keys use name and geometry.
+Keep survey IDs separate. The two classes of arterials use a provisional
+44 ft ribbon, secondary roads 28 ft, recognized alleys 16 ft and walkways
+10 ft. None establishes sidewalk dimensions, materials or right of way.
+Parallel carriageways are filtered by same-name overlap, favoring the
+same geographical side. Some lateral displacement and duplicates remain.
+Known freeway, special-facility and later alignments are held. A modern name
+on a printed alignment is only a way to find the record.
+
+D301 print readings in restored.json add 104 runs, including 79 in freeway
+study buffers. Eleven conflicting D290 readings stay in the district archive.
+The 17 additional traces in outlying.json cite source junctions or block
+numbers. The Mountain Springs group uses the Ledbetter and Red Bird rows,
+surviving Old Hickory and Mountain Springs junctions and printed block
+proportions for the lost interior reaches. The names and construction date
+are inferred. edge-review.json records inspection of 38 low-coverage cells.
+No missing block is filled by extrapolating a grid. landscape.json adds 54
+records including 41 stream reaches and locators where a park shape cannot
+be defended. About 11.49 of the 32.92 traced channel miles are in Dallas.
+
+The March 2 mask remains provisional at 92.074 square miles. Measured
+inside it, 956.59 miles of linework include 754.27 miles of fitted estimates.
+Park Cities estimates add 85.92 miles outside the Dallas tally. Lengths are
+summed traces with possible overlap. Of 495 cells, 462 have geometry, 449
+have street traces, 28 have any building outlines and 33 have only review
+notes or source availability. These are coverage counts. Neither Phase 0
+milestone is signed off. There are 4,354 endpoints without another line
+within one foot in Dallas, including intentional termini, split geometry,
+boundary cuts and partial observations. An endpoint on a grid edge counts
+in one cell. Another line lies within 80 ft for 1,327 ends. Never auto-join
+by proximity. Sixteen nominal-width conflicts remain on fitted runs.
+The original GIS decisions in the inspector retain their earlier review
+scope. An estimate changes neither those decisions nor research progress.
