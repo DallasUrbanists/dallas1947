@@ -146,27 +146,12 @@ function buildStore(room:Batch,walls){
  let g=walls.upper
  const ivory='faeacb',green='174e45',mint='85b6a0',oak='8b5236',walnut='5f3929',metal='b3b7a8',cherry='a63326',brass='e4b968'
  g.set()
- // Masonry upper story, cornice and pilasters
- g.block(18.4,7.97,18.4,12.8,7.3,12.8,'ab6445')
- g.block(18.4,11.69,18.4,13.18,.32,13.18,ivory)
- g.block(18.4,11.96,18.4,12.91,.23,12.91,green)
- g.block(18.4,12.25,18.4,12.8,.42,12.8,'b57754')
+ // Sheet 2. Single 14 ft sales room, stepped up behind on Record.
  for(let side of [0,1]){
   g=walls.upper;g.set(18.4,18.4,side*PI/2)
-  for(let y of [6.19,9.46]){
-   for(let i=-2;i<=2;i++){
-    const x=i*2.47
-    g.front(x,y,-6.41,1.81,2.47,'613e37')
-    g.front(x,y,-6.44,1.58,2.28,'324c54')
-    g.front(x,y+.43,-6.46,1.46,1.02,'89a4a2')
-    g.block(x,y,-6.5,.072,2.34,.065,ivory)
-    g.block(x,y-.084,-6.5,1.62,.07,.077,ivory)
-    g.block(x,y-1.21,-6.54,1.98,.134,.27,ivory)
-    g.block(x,y+1.21,-6.54,1.98,.16,.27,stone)
-   }
-  }
-  for(let x=-6;x<=6;x+=.5)g.block(x,11.4,-6.46,.22,.29,.25,ivory)
-  g.block(0,4.48,-6.43,12.88,.18,.54,ivory)
+  g.block(0,4.475,-6.43,12.88,.18,.54,ivory)
+  g.block(0,4.6,-6.36,12.82,.085,.36,green)
+  for(let i=-12;i<=12;i++)g.block(i*.49,4.4,-6.672,.095,.115,.125,ivory)
   g=side?walls.west:walls.front;g.set(18.4,18.4,side*PI/2)
   g.block(0,3.74,-6.43,12.79,1.32,.32,green)
   g.sign(0,3.78,-6.609,7.84,1.08,'Skillern’s',ivory,green,'italic bold 91px Georgia')
@@ -187,7 +172,7 @@ function buildStore(room:Batch,walls){
    g.block(mid,.808,-6.32,4.94,.085,.52,brass)
    for(let v of [-2.43,0,2.43])g.block(mid+v,1.84,-6.36,.095,2.35,.109,brass)
    g.block(mid,2.519,-6.36,4.85,.068,.104,brass)
-   g.block(mid,.796,-5.976,4.8,.12,.71,oak)
+   g.block(mid,.796,-5.976,4.8,.12,.71,oak);g.front(mid,1.927,-5.567,4.875,2.352,'ffb062');g.block(mid,2.803,-6.031,3.746,.074,.255,'ffe8a6')
    for(let j=0;j<6;j++){
     let x=mid-1.87+j*.73,c=[cherry,green,'d99c4b','68959c'][j%4]
     g.block(x,1.09,-6.021,.49,.465,.31,c)
@@ -198,20 +183,12 @@ function buildStore(room:Batch,walls){
    g.block(0,1.6,-6.33,2.4,2.99,.11,green)
    g.sign(0,1.8,-6.402,2.26,.72,'RX',ivory,green,'bold 83px Georgia')
   }else{
-   g.block(0,2.91,-6.32,2.37,.35,.15,green)
+   g.block(0,2.91,-6.32,2.37,.35,.15,green);g.front(0,1.516,-5.45,2.34,2.74,'ffb062');g.block(0,1.47,-5.57,.087,2.69,.132,brass);g.block(0,.249,-5.51,2.36,.266,.174,green)
    g.sign(0,2.909,-6.405,2.21,.283,'SODA  FOUNTAIN',ivory,green,'bold 69px Georgia')
    for(let side of [-1,1])g.block(side*1.19,1.64,-6.37,.12,3,.27,green)
   }
  }
  g=walls.upper;g.set()
- // Curved canopy lights and a freestanding corner blade.
- g.block(12.52,5.93,10.76,.18,5.06,1.61,cherry)
- for(let i=0;i<2;i++)g.block(12.52,5.7+i*2.68,11.63,.12,.097,1.24,ink)
- for(let i of [-1,1]){
-  g.set(12.52+i*.104,10.76,-i*PI/2)
-  for(let j=0;j<5;j++)g.sign(0,7.825-j*.937,-.025,1.41,.899,'DRUGS'[j],ivory,cherry,'bold 91px Arial')
- }
- g.set()
  // Rest of envelope
  g=walls.back;g.set()
  g.block(18.4,2.25,23.81,12.8,4.27,.28,'ebd8ae')

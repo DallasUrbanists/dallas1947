@@ -236,7 +236,7 @@ const state=expr=>vm.runInContext(expr,env)
  console.log('City Hall default camera and entrance clearances passed',report)
 }
 
-// Five priority landmarks. Catch duplicate survey walls, missing transition
+// Priority and R3 landmarks. Catch duplicate survey walls, missing transition
 // levels, sign atlas entries first appearing after upload and blocked routes.
 {
  const report=state(`(()=>{
@@ -259,7 +259,12 @@ const state=expr=>vm.runInContext(expr,env)
     last=y
    }
   }
-  if(prioritySites.length!==5||prioritySections.size!==27||streamedSites.length!==12)throw Error('Priority coverage')
+  if(new Set(prioritySites.map(s=>s.name)).size!==prioritySites.length)throw Error('Repeated priority site name')
+  if(Object.keys(REVIEW56).length!==56||prioritySites.slice(5).some(s=>!REVIEW56[s.name]))throw Error('Incomplete R3 landmark coverage')
+  for(const row of guideDestinations().slice(91)){
+   if(!openPoint(row)||curb(row)<7.68)throw Error('Blocked landmark arrival '+row.name)
+  }
+  if(prioritySites.length!==61||prioritySections.size!==192||streamedSites.length!==68)throw Error('Priority coverage')
   if([...prioritySections].some(k=>nineParts.has(k)))throw Error('Repeated landmark')
   if(!['B1-P04','B10-P02','B3E-P03','F1-P01','D3E-P04'].every(k=>prioritySections.has(k)))throw Error('Missing section')
   try{
@@ -271,6 +276,11 @@ const state=expr=>vm.runInContext(expr,env)
      if(!surveyMetres||![p,c,uv].every(a=>a.every(Number.isFinite))||p.length!==c.length||uv.length*3!==p.length*2||
         !Number.isInteger(n)||n<100||n>[11000,42000,84000][i]||n<=(counts[i-1]||0))throw Error(site.name+' invalid mesh '+i+' '+n)
      counts.push(n)
+     if(REVIEW56[site.name]&&site.name!=='Skillern'){
+      let lit=0
+      for(let v=0;v<uv.length;v+=6)if(uv[v]===-3&&uv[v+1]>=2||uv[v]===-7.25)lit++
+      if(!lit)throw Error(site.name+' missing R3 night lighting at tier '+i)
+     }
      if(site.name==='Ferris'){
       const f=metres({x:-44.75,z:-219.85})
       let top=0
@@ -303,7 +313,7 @@ const state=expr=>vm.runInContext(expr,env)
   for(let [x,z] of [[-44.75,-219.85],[-20,131],[985,129],[229,113],[240,-30]])if(openPoint({x,z}))throw Error('Missing collision '+x+'/'+z)
   return out
  })()`)
- console.log('Priority five meshes, transitions, clearances and survey coverage',report)
+ console.log('Priority and R3 meshes, transitions, clearances and survey coverage',report)
 }
 
 // Nine studies. Only sites tied to registered survey sections stream in the city.
@@ -994,7 +1004,7 @@ ids.chooseExperience.onclick();ids.stpaul.onclick();frame(t+=15)
 assert.match(ids.storeGuide.textContent,/Titche/)
 press('b');assert.match(ids.placeResults.innerHTML,/Ferris Plaza/);assert.match(ids.placeResults.innerHTML,/Hotel Southland/)
 assert.match(ids.placeResults.innerHTML,/First Presbyterian/);assert.match(ids.placeResults.innerHTML,/Interurban yard/);assert.match(ids.placeResults.innerHTML,/Cokesbury/)
-assert.equal(state('guideDestinations().length'),91)
+assert.equal(state('guideDestinations().length'),130)
 ids.findPlace.value='republic';ids.findPlace.oninput();assert.match(ids.placeResults.innerHTML,/Republic National/)
 ids.result23.onclick();assert.match(ids.placeCard.innerHTML,/Field guide/);ids.visitPlace.onclick();frame(t+=25);assert.equal(ids.sheet.hidden,true)
 press('m');visit(19);frame(t+=25)
@@ -1072,7 +1082,7 @@ const overview=state('placeGroups(placeTree(guideDestinations().map(mapPoint),gu
 const terminalIds=state('guideDestinations().flatMap((p,i)=>p.terminal?[i]:[])')
 assert.equal(terminalIds.length,3)
 const counts=overview.flatMap(n=>n.indices).concat(terminalIds)
-assert.equal(counts.length,91);assert.equal(new Set(counts).size,91)
+assert.equal(counts.length,130);assert.equal(new Set(counts).size,130)
 const cluster=overview.find(g=>g.indices.length>3)
 const button=ids['cluster'+cluster.indices[0]]
 assert.equal(button.hidden,false);assert.equal(Number(button.textContent),cluster.indices.length)
@@ -1205,7 +1215,7 @@ for(const key of names){
  assert.equal(typical.calls.filter(c=>c.day!==3).length,rows.length)
 }
 assert.equal(dated,345)
-for(let i=0;i<91;i++){
+for(let i=0;i<130;i++){
  const marker=ids['marker'+i]
  if(terminalIds.includes(i)){
   assert.equal(marker.hidden,false)
@@ -1295,7 +1305,7 @@ reduced=true;measuredHeight=340;ids.menuHome.onclick()
 assert.equal(transitions.length,3);ids.close.onclick()
 assert.equal(state('dialogHeight'),0)
 console.log('Verified menu height changes, interruption, inline resize and reduced motion with simulated measurements')
-console.log('Verified the searchable map, all 91 destinations, pan/zoom/pinch, 18 lines, day/time presets, switch and direct project notes')
+console.log('Verified the searchable map, all 130 destinations, pan/zoom/pinch, 18 lines, day/time presets, switch and direct project notes')
 console.log('Verified look toggle, release, menus, fallback, fountain visit and audio event wiring')
 console.log('Packaged offline module: launched, drew scene, boarded, seated and exited via controls.',calls,'draw calls across test frames.')
 const menuMedia=env.window.matchMedia

@@ -12,7 +12,7 @@ const shellCells=new Map()
 for(const [b,shapes] of Object.entries(PARCELS.collision) as any){
  for(const rings of shapes){
   let [x,z,u,v]=PARCELS.frames[b],edges=[]
-  for(const pts of rings)for(let j=0;j<pts.length;j++){
+  for(const pts of contactRings(b,rings))for(let j=0;j<pts.length;j++){
    const [a,c]=pts[j],[h,k]=pts[(j+1)%pts.length],dx=h-a,dz=k-c
    if(dx||dz)edges.push([a,c,h,k,dx,dz,1/(dx*dx+dz*dz)])
   }
@@ -51,7 +51,12 @@ const majesticFrontBlocks=(()=>{
 // meshes at head height with clearance for the near plane. Preserve
 // the recessed centre of each entry and the curbside through path.
 function entranceProjectionBlocks(p){
- if(nineBlocks(p))return true
+ if(nineBlocks(p)||woodColumnContact(p))return true
+ // Library entrance within the Commerce setback, including the cheek walls.
+ if(p.x>1032&&p.x<1040&&p.z>-18&&p.z< -11){
+  const {x,z}=metres(p),u=Math.abs(x-1211.535)
+  if(u<4.78&&z< -17.07+(1211.535-x)*-.0078+(u<3.39?4.97:4.87))return true
+ }
  if(p.x>1012&&p.x<1036&&p.z>183&&p.z<192)return majesticFrontBlocks(p)
  if(p.x<620||p.x>770||p.z<7||p.z>140)return false
  const {x,z}=metres(p)
@@ -79,6 +84,7 @@ function entranceProjectionBlocks(p){
 }
 function surveyWalk({x,z}){
  if(z< -184&&x<260&&plazaObstacles.some(([u,v,d])=>(u-x)**2+(v-z)**2<d*d))return false
+ if(x>529&&x<576&&z< -187&&z> -211&&freezerSupports.some(([u,v])=>(u-x)**2+(v-z)**2<.42))return false
  if(z< -188&&x>715&&woodSupports.some(([u,v,d])=>(u-x)**2+(v-z)**2<d*d)) return false
  const a=Math.floor(x/88),b=Math.floor(z/88)
  if(!(b===2&&(a===5||a===9))&&!byCell.has(a+'/'+b)&&!((b===-2||b===-3)&&(a===5||a===6)||Math.abs(b)===1&&a===5||b===0&&a===9))return false
@@ -360,7 +366,7 @@ function streetFace(g,r,w,lo,hi,publicSide,close,hash){
  if(front&&f==='cokesbury'&&j===2){
    for(let x of [-1,1])g.block(2.26*x,2.33,-.132,.382,4.351,.391,'b99d7c')
  }
- 
+
  if(n>0&&top-bottom>1.6){
   let style=load?3:west||gothic||f==='sumpter'||f==='cokesbury'?2:f==='hotel'||f==='plaza'||f==='adolphus'?1:publicSide?hash%3:1
   lights(g,w,bottom,top,bays,n,style,col)
@@ -413,7 +419,7 @@ function* districtSurvey(g,zones,close,only=null){
    g.set();g.tile(cx,-44,5.94,72.6,.163,'79746e')
    for(const side of [-1,1])g.tile(cx+side*2.71,-44,.18,72.6,.171,'c6b89e')
   }
-  if(zone==='F4C')marillaRoad(g)
+  if(!only&&zone==='F4C')marillaRoad(g)
   if(zone==='F7W'){g.set();g.tile(1011,-220,5.21,72.6,.163,'7a7974');for(const x of [1008.5,1013.5])g.tile(x,-220,.17,72.6,.171,'c6b89e')}
   if(zone==='A11W'){g.set();g.tile(1100,220,5.2,72.6,.163,'7a7974')}
   if(zone==='A9N'){g.set();g.quad([[890,.163,188],[898,.163,188],[953,.163,252],[945,.163,252]],'7a7974')}
@@ -429,7 +435,6 @@ function* districtSurvey(g,zones,close,only=null){
     g.block(x,1.39,-126,.47,2.5,.54,'51645c')
    }
   }
-  if(zone==='A1'){g.set();roofTank(g,-65,207,31.09)}
   if(zone==='B7W'){
    g.set();g.tile(660.345,132,5.79,64,.163,'7a7974')
    for(let x of [657.76,662.94])g.tile(x,132,.15,64,.176,'aa9d89')
@@ -448,6 +453,7 @@ function* districtSurvey(g,zones,close,only=null){
    const part=r.id==='C2-P11'?'adjoining':r.id==='C2-P06'?'north':null
    const g=part&&close?((mainBatch.cutaways??={})[part]??=new Batch()):mainBatch
    g.set()
+   if(only&&(r.id==='F4Ca-I07'||sixFacade(g,r)))continue
    if(westernDetail(g,r,close))continue
    if(r.f==='reserveEntry'){reserveEntry(g,r);continue}
    if(r.f==='attic'){slab(g,r,r.h,'998e7e');for(let k=0;k<r.p.length;k++){const w=trimEdge(g,...r.p[k],...r.p[(k+1)%r.p.length]);g.front(0,(r.h+r.y)/2,0,w,r.h-r.y,'d1c3ae')}continue}

@@ -189,14 +189,21 @@ function freightRoof(g,r){
   return
  }
  const b=r.y,h=r.h-1.91
- g.block(x,b+1.54,z,w*.37,3.09,d*.54,'bc885b')
- g.block(x,b+3.14,z,w*.39,.21,d*.54,'80796a')
+ g.block(x,b+1.542,z,w*.134,3.14,d*.54,'bc885b')
+ g.block(x,b+3.14,z,w*.141,.21,d*.54,'80796a')
  for(let s of [-1,1]){
   const cx=x+w*.264*s,a=w*.198,q=d*.414
-  g.block(cx,(b+h)/2,z,2*a,h-b,q*2,'ceac7a')
+  for(let f of [-1,1]){
+    g.block(cx,b+2.787,z+f*q,2*a+.087,.138,.194,'e1cfaf')
+    for(let i=-1;i<=1;i++)g.block(cx+i*a*.57,b+3.477,z+f*q,a*.381,1.179,.112,'475957')
+    for(let i=-3;i<=3;i++)g.block(cx+f*a,b+3.474,z+i*q*.26,.121,1.156,1.766,'475957')
+    g.block(cx+f*(a-.46),b+5.417,z-q*.33,.697,3.543,1.012,'be956a')
+    g.block(cx+f*(a-.46),b+7.149,z-q*.33,.84,.213,1.127,'dec398')
+   }
+   g.block(cx,(b+h)/2-.015,z,2*a,h-b+.03,q*2,'ceac7a')
   for(let k of [-1,1]){
-   for(let i=-1;i<2;i++)g.block(cx+i*a*.57,b+2.04,z+k*q,a*.43,2.18,.09,'475957')
-   for(let i=-3;i<=3;i++)g.block(cx+k*a,b+2.04,z+i*q*.26,.1,2.18,1.92,'475957')
+   for(let i=-1;i<2;i++)g.block(cx+i*a*.57,b+1.515,z+k*q,a*.43,1.839,.09,'475957')
+   for(let i=-3;i<=3;i++)g.block(cx+k*a,b+1.515,z+i*q*.26,.1,1.839,1.92,'475957')
   }
   for(let k of [-1,1]){
    const ridge=[cx,r.h,z+k*(q-a)],p=[cx-a-.2,h,z+k*(q+.2)],q1=[cx+a+.2,h,z+k*(q+.2)]

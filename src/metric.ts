@@ -41,10 +41,28 @@ function fromMetres(p){
  let x=findAxis(0,p.x),z=p.x< -96?p.z:findAxis(1,p.z)
  for(let j=0;j<8;j++){
   let a=coord(0,x,z),b=coord(1,z,x)
-  if(Math.abs(a-p.x)+Math.abs(b-p.z)<.00001)break
+  if(Math.abs(a-p.x)+Math.abs(b-p.z)<.00001)return {x,z}
   let ax=(coord(0,x+.001,z)-a)*1000,bx=(coord(1,z,x+.001)-b)*1000,
       az=(coord(0,x,z+.001)-a)*1000,bz=(coord(1,z+.001,x)-b)*1000,k=ax*bz-az*bx
   x+=((p.x-a)*bz-(p.z-b)*az)/k;z+=((p.z-b)*ax-(p.x-a)*bx)/k
+ }
+ // On Kendall the narrow lane and the parcel differ in scale enough
+ // for Newton steps to alternate across the curb. Invert each linear
+ // interval with its cross street held fixed, then refresh that street.
+ function inverse(m,target,other){
+  const origin=88*Math.floor(findAxis(m,target)/88)
+  let lo=origin,a=coord(m,lo,other)
+  for(let j=1;j<knots.length;j++){
+   const hi=origin+knots[j],b=coord(m,hi,other)
+   if(a<=target&&target<=b&&b>a)return mix(lo,hi,(target-a)/(b-a))
+   lo=hi;a=b
+  }
+  return m?z:x
+ }
+ for(let j=0;j<6;j++){
+  x=inverse(0,p.x,z)
+  z=inverse(1,p.z,x)
+  if(Math.abs(coord(0,x,z)-p.x)+Math.abs(coord(1,z,x)-p.z)<.00001)break
  }
  return {x,z}
 }

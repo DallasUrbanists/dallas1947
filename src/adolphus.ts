@@ -985,7 +985,7 @@ function landmarkRenderer(renderer,coarse,build=buildAdolphus,bounds=null){
  const [x0,x1,z0,z1]=bounds?bounds:hotel?[615,699.4,12,72]:build===buildMajestic?[1015,1033,184,252]:build===buildMunicipal?[1244,1277,11,75]:build===buildCourthouse?[-72,-14,34,71]:build===buildUnion?[-204,-104,-255,-162]:build===buildMerc?[956,995,12,72]:build===buildLife?[714,764,42,73]:build===buildGulf?[686,700,97,128]:build===buildKirby?[714,751,94,128]:[715,753,12,42]
  let far=null,detail=null,current=0,pending=null,next=0
  const zero=[0,0,0,0]
- return (eye,benchmark=false)=>{
+ return (eye,benchmark=false,opacity=1)=>{
   const d=Math.hypot(Math.max(0,x0-eye.x,eye.x-x1),Math.max(0,z0-eye.z,eye.z-z1))
   const wanted=adolphusDetail(landmarkBudget(),d,current)
   const target=!hotel&&d<435?Math.max(0,wanted):wanted
@@ -1012,7 +1012,7 @@ function landmarkRenderer(renderer,coarse,build=buildAdolphus,bounds=null){
   }
   if(hotel)adolphusVisible=current
   const draw=detail??(far??=renderer.create(coarse))
-  draw(zero,!!rideFrame)
+  if(opacity>0)draw(zero,!!rideFrame,opacity)
   return true
  }
 }
