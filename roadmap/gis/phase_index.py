@@ -9,6 +9,7 @@ import shapely as sh
 from coverage import make_grid
 from street_graph import review as edit_roads, inventory, compile_graph, local_joins
 from network import sources,exact
+from street_reach import replay
 from surface import get,dump,ROOT
 
 def token(prefix,data):
@@ -62,7 +63,6 @@ def main(study,out):
         feet[park]+=g.length
         nkeys.append(k)
         if not park:
-            associate(k,'streets',g)
             new.append(g);allnames.append(k);provisional.append(width)
     for name,pts,note in saved:
         k=token('restore',[name,pts]);skeys.append(k)
@@ -75,14 +75,6 @@ def main(study,out):
     for r in roofs['additional']:
         associate(r['id'],'roofs',sh.Polygon(list(map(exact,r['rings'][0]))))
     air=len(roofs['additional'])+baseline['summary']['aerials']
-    building=active=road=0
-    for c in baseline['cells']:
-        d=changes[c['id']]
-        b=c['id'] in plan['cells'] or c['blocks'] or c['air'] or d['roofs']
-        streets=set(c['streets']).difference(holds) or d['streets']
-        building+=int(bool(b))
-        road+=int(bool(streets))
-        active+=int(bool(b or c['geo'] or streets or d['geo']))
     assert len(set(nkeys+skeys+gkeys))==len(nkeys+skeys+gkeys)
     assert not any(str(i) in get_excluded for row in network for i in row[4])
     shapes=sh.STRtree(buildings)
@@ -115,8 +107,26 @@ def main(study,out):
         writer=csv.writer(handle)
         writer.writerow(['from','to','feet','decision'])
         writer.writerows(log)
+    # Freeze earlier joins first. Apply reviewed repairs before spatial indexing.
+    rows={k:r for k,r in zip(nkeys,network,strict=True) if not r[1]}
+    current={**originals,**dict(zip(allnames,new,strict=True))}
+    for _,kind,pts,_ in places:
+        if kind not in ('park','park-point','water'):
+            obstacles.append(sh.LineString(pts))
+    reach=replay(current,rows,total,obstacles,edits,get('street-repairs'),out)
+    new=[current[k] for k in allnames]
+    for k,g in zip(allnames,new,strict=True):
+        associate(k,'streets',g)
     lines=list(originals.values())+new
     labels=list(originals)+allnames
+    building=active=road=0
+    for c in baseline['cells']:
+        d=changes[c['id']]
+        b=c['id'] in plan['cells'] or c['blocks'] or c['air'] or d['roofs']
+        streets=set(c['streets']).difference(holds) or d['streets']
+        building+=int(bool(b))
+        road+=int(bool(streets))
+        active+=int(bool(b or c['geo'] or streets or d['geo']))
     topology=sh.STRtree(lines)
     ends=[];risk=[];warnings=Counter()
     for j,g in enumerate(lines):
@@ -145,9 +155,10 @@ def main(study,out):
     assert len(labels)==len(set(labels))
     for k in edits['corrections']:
         assert total.buffer(.01).covers(lines[labels.index(k)]), k
+    feet[0]=sum(g.length for g in new)
     graph=compile_graph(dict(zip(labels,lines)),total,edits,out)
     inputs = ['downtown','regional','coverage','trace-recovery','recovery','plan-buildings',
-              'infill','restored','outlying','restored-holds','street-edits','street-joins']
+              'infill','restored','outlying','restored-holds','street-edits','street-joins','street-repairs']
     graph['inputs']={name:hashlib.sha256((ROOT/(name+'.json')).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
                      for name in inputs}
     print(graph['stats'])
@@ -176,7 +187,7 @@ def main(study,out):
            if token('estimate',[n,p,pts]) in edits['retire']}
     dump(ROOT/'network.json',dict(audit=audit,roads=network,ids=nkeys,restored=skeys,landscape=gkeys,
         edits=edits,prior=prior,joins=fixes,
-        graph=graph,widths=warnings,cells={i:{k:(len(v) if k=='ends' else v) for k,v in d.items() if v} for i,d in changes.items() if any(d.values())}))
+        reach=reach,graph=graph,widths=warnings,cells={i:{k:(len(v) if k=='ends' else v) for k,v in d.items() if v} for i,d in changes.items() if any(d.values())}))
 if __name__=='__main__':
     review=get('road-review')
     get_excluded=set(review['removed'])|set(get('surface')['later'])|set(map(str,review['pending']))

@@ -307,3 +307,19 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
 #gmInfo .streetModes{display:flex;gap:4px;margin:12px 0;padding:4px;background:#ebe8dc;border-radius:9px}
 #gmInfo .streetModes button{flex:1;margin:0;text-align:center;border:0;border-radius:6px;transition:color .2s,background .2s}
 #gmInfo .streetModes button[aria-pressed=true]{color:#fffdf3;background:#123b34}
+
+/* Mileage review shares the map's keyboard controls and motion settings. */
+#gmInfo .gmGain,#gmInfo .gmStep,#gmInfo .gmReach,#gmInfo .gmSwatches,#gmInfo .gmRank button{display:flex;align-items:center;gap:8px}
+#gmInfo .gmGain{color:#006256;margin:4px 0 10px;font-size:13px}
+#gmInfo .gmGain b{font:24px Georgia,serif;white-space:nowrap}
+#gmInfo .gmStep{gap:4px}
+#gmInfo .gmStep button{padding:8px 2px;background:#eeeadd;border:0;border-radius:6px;text-align:center;font-size:13px}
+#gmInfo .gmStep button:hover,#gmInfo .gmStep button[aria-pressed=true]{background:#183e35;color:#fff}
+#gmInfo .gmSwatches{gap:14px;font-size:12px;margin:12px 0}
+#gmInfo .gmSwatches span:before{content:"";display:inline-block;background:#00675d;vertical-align:middle;width:15px;height:4px;margin-right:5px;border-radius:2px}
+#gmInfo .gmSwatches span+span:before{background:#ab3f1c}
+#gmInfo .gmReach{justify-content:space-between;margin:8px 0;font-size:13px}
+#gmInfo .gmReach b{display:block;font:20px Georgia,serif}
+#gmInfo .gmRank button{justify-content:space-between;padding:10px 6px;text-align:left;font-size:14px}
+#gmInfo .gmRank button[aria-current=true]{background:#e6ede5}
+#gmInfo .gmRank b{font-variant-numeric:tabular-nums;color:#006256}

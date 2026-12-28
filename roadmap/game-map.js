@@ -187,10 +187,11 @@ function createGameView(){
  for(const [i,[gis,context,width,plates,oids,points,gap]] of phaseMap.roads.entries()){
   const id=phaseMap.ids[i],old=olderNames[gis],label=old||(laterName.test(gis)?'':modernTitle(gis))
   const sources=plates.map(p=>p===18?'D300':('D301/'+(snapshot.plates.find(s=>s.id===p)?.sheet??p))).join(', ')
+  const repair=phaseMap.reach.repairs.find(j=>j.ids.includes(id))
   const warning=phaseMap.widths[id]?' Nominal edges may overlap a footprint. Check clearance before building.':''
   add({type:'street',id,name:label||'Street near '+modernTitle(gis),label,alias:gis,network:true,regional:true,context,width,paths:[points],
     sub:(context?'Park Cities context':'Estimated corridor')+' · '+sources,
-    note:'Paired Census lines support this corridor. '+(gap?'Includes a short inferred section at a junction or between printed runs. ':'')+
+    note:(repair?'Estimated repair · '+repair.source+'. '+repair.note+' ':'Paired Census lines support this corridor. ')+(gap?'Includes a short inferred section at a junction or between printed runs. ':'')+
      'March 1947 continuity and exact alignment remain uncertain. '+(old?'Period name estimated from D300. ':'Current name for orientation only. ')+
      'Provisional width '+width+' ft. Paving, right-of-way and sidewalks unresolved.'+warning+' GIS '+oids.join(', ')+'.'})
  }
@@ -244,6 +245,50 @@ function createGameView(){
  const circuit=network.trace(phaseMap.edits.loop)
  const pilotIds=phaseMap.edits.loop.map(r=>r[0])
  let auditMode='drive'
+ // Source IDs stay stable across graph builds. The compiler measures each
+ // gain after prior repairs, including dependent approaches exactly once.
+ function mileageReview(key,detail=false){
+  const {repairs,baseline}=phaseMap.reach
+  const ranked=repairs.slice().sort((a,b)=>b[auditMode]-a[auditMode])
+  const job=key?ranked.find(j=>j.key===key):ranked[0]
+  if(!job)return
+  const rank=ranked.indexOf(job)
+  const trip=network.test(auditMode)
+  const mi=feet=>(feet/5280).toFixed(2)
+  const gains=auditMode==='walk'&&job.walking||job.gained
+  const area=gains.ids.map(id=>index.get(id).paths[0]).concat(gains.clips.map(([,pts])=>pts))
+  if(!selected)fade()
+  clear()
+  focus=progress=compare=visible.coverage=visible.print=false
+  visible.street=visible.recovered=visible.network=true
+  update()
+  selected={type:'mileage',job,area,detail}
+  const selectRepair=(j,text)=>button('data-repair="'+j.key+'"',text)
+  const metric=mi(trip.feet-baseline[auditMode])
+  const strip='<div class="gmReach"><span><b>+'+metric+' mi</b> gained</span><span><b>'+mi(trip.feet)+' mi</b> in reach</span></div>'
+  panel('<strong>Street repairs · '+(rank+1)+' of '+ranked.length+'</strong><h2>'+esc(job.name)+'</h2>'+
+   '<div class="gmGain"><b>+'+mi(job[auditMode])+' mi</b><span>newly reachable</span></div>'+
+   '<div class="gmStep">'+selectRepair(ranked.at(rank-1),'← Previous')+
+    button('data-gm="repairZoom" aria-pressed="'+detail+'"',detail?'Full area':'Zoom in')+
+    selectRepair(ranked[(rank+1)%ranked.length],'Next →')+'</div>'+
+   '<p class="gmSwatches"><span>Reconnected streets</span><span>Repair</span></p>'+
+   '<p>'+esc(job.note)+'</p><small>Estimated · '+esc(job.source)+'</small>'+
+   '<h3>From Pacific at Houston</h3>'+modeButtons()+strip+
+   '<p>Each gain includes the repaired stretch and streets it opened. Linked repairs count together. Both tests assume two-way travel. Sidewalks and turning rules still need review.</p>'+
+   '<h3>Ranked by miles gained</h3><div class="gmRank">'+
+   ranked.map((j,i)=>button('data-repair="'+j.key+'" aria-current="'+(i===rank)+'"',
+    '<span>'+esc(j.name)+'</span><b>+'+mi(j[auditMode])+'</b>')).join('')+'</div>'+
+   button('data-gm="routesCheck"','View route tests →'))
+  if(W<=700)info.style.maxHeight='34%'
+  const paths=detail?job.runs:job.runs.concat(area)
+  const pts=paths.flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
+  const pad=detail?80:210
+  move(fit([{box:[Math.min(...xs)-pad,Math.min(...ys)-pad,Math.max(...xs)+pad,Math.max(...ys)+pad]}],true),600)
+ }
+ function modeButtons(){
+  return '<div class="streetModes">'+[['drive','Vehicle'],['walk','Walking']].map(([value,label])=>
+   button('data-mode="'+value+'" aria-pressed="'+(value===auditMode)+'"',label)).join('')+'</div>'
+ }
  function routeReview(site=0){
   if(!selected)fade()
   clear();focus=progress=compare=visible.coverage=visible.print=false
@@ -260,18 +305,17 @@ function createGameView(){
   if(site===2)runs[0]=runs[0].slice(-5)
   selected={type:'checkRoute',site,runs,outside:crossing.outside}
   const counts=network.stats,trip=network.test(auditMode)
-  const modes=[['drive','Vehicle'],['walk','Walking']]
-  const modeControl=modes.map(([value,label])=>button('data-mode="'+value+'" aria-pressed="'+(value===auditMode)+'"',label)).join('')
   const districtList=trip.districts.filter(d=>d.inside)
   const nearby=districtList.filter(d=>d.near).length
   const stats=[['In-city street groups',counts.groups],['Local connections added',phaseMap.joins.length],['Open ends to classify',phaseMap.audit.openEnds],['Within 80 ft',phaseMap.audit.nearEnds]]
   const links=phaseMap.edits.crossings.map((c,i)=>i===site?'':button('data-site="'+i+'"',esc(c.name)+' →')).join('')
   panel('<strong>Phase 0 · Street connections</strong><h2>'+esc(crossing.name)+'</h2>'+
     (site===0?'<p>Pacific at Houston to the Oak Cliff approach. The highlighted corridor connects across the Trinity.</p>'+
-     '<div class="streetModes">'+modeControl+'</div>'+
+     modeButtons()+
      '<div class="gmAudit"><span><b>'+(trip.out/5280).toFixed(2)+' mi</b>outbound</span><span><b>'+(trip.back/5280).toFixed(2)+' mi</b>return</span><span><b>'+trip.share+'%</b>in reach</span></div>'+
      '<p class="gmAuditNote">Share of eligible street mileage reachable from Pacific. '+(auditMode==='drive'?'Excludes narrow paths and pedestrian links.':'Tests street continuity on foot. Sidewalks and safe crossings still need review.')+' Both tests assume two-way access.</p>':'')+
-    '<p>'+esc(crossing.note)+'</p><h3>Review another corridor</h3>'+links+
+    button('data-gm="mileage"','Street repairs · miles gained →')+
+   '<p>'+esc(crossing.note)+'</p><h3>Review another corridor</h3>'+links+
     button('data-gm="streetNetwork"','North Houston loop →')+
     '<h3>Citywide review · Open</h3><dl class="phaseRows">'+stats.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v.toLocaleString('en-US')+'</dd></div>').join('')+'</dl>'+
     '<details><summary>District checks · '+nearby+' of '+districtList.length+'</summary><p>A check looks for a connected junction within a quarter mile of the district locator. It does not measure coverage of the district.</p>'+
@@ -541,6 +585,16 @@ function createGameView(){
    }
    if(active(f))highlight.push(line+' fill="none" stroke="#122f2c" stroke-width="3" stroke-dasharray="7 3"/>')
   }
+  if(selected?.type==='mileage'&&visible.street&&visible.network){
+   const {area,job}=selected
+   const line=(p,ink,size)=>'<path d="'+path(p.map(screen))+'" stroke="'+ink+'" stroke-width="'+size+'"/>'
+   for(const p of area)highlight.push(line(p,'#00675d',scale<.05?2.4:4))
+   for(const p of job.runs){
+    highlight.push(line(p,'#fff9e9',8),line(p,'#ab3f1c',4.5))
+    const [x,y]=screen(p[Math.floor(p.length/2)])
+    if(scale<.12)highlight.push('<circle cx="'+x+'" cy="'+y+'" r="5" fill="#ab3f1c" stroke="#fff9e9" stroke-width="2"/>')
+   }
+  }
   if(selected?.type==='checkRoute'&&visible.street){
    const mark=(p,dash)=>'<path d="'+path(p.map(screen))+'" stroke="'+(dash?'#90441d':'#00675d')+'" stroke-width="4" stroke-dasharray="'+(dash?'7 6':'none')+'"/>'
    for(const p of selected.runs)highlight.push(mark(p,false))
@@ -699,7 +753,7 @@ function createGameView(){
   key.hidden=!progress&&!focus
   key.innerHTML=progress?mapStates.map(([color,name])=>'<span><i style="background:'+color+'"></i>'+name+'</span>').join(''):
    focus?routes.map(r=>button('data-go="'+r.n+'" style="background:'+r.color+'" title="'+esc(r.name)+'" aria-label="'+esc(r.name)+'"',r.line)).join(''):''
-  if(selected&&!['checkRoute','circuit'].includes(selected.type)){describe(selected);if(W<=700)info.style.maxHeight='30%'}
+  if(selected&&!['checkRoute','circuit','mileage'].includes(selected.type)){describe(selected);if(W<=700)info.style.maxHeight='30%'}
   queue()
  }
  function describe(f){
@@ -837,8 +891,11 @@ function createGameView(){
   if(gm==='pilot'){menu.hidden=true;control('layers').setAttribute('aria-expanded',false);control('layers').focus();openCensusPilot();return}
   if(b.dataset.mode&&['walk','drive'].includes(b.dataset.mode)){
    auditMode=b.dataset.mode
+   if(selected?.type==='mileage')return mileageReview(selected.job.key,selected.detail)
    return routeReview()
   }
+  if(gm==='mileage'||b.dataset.repair)return mileageReview(b.dataset.repair)
+  if(gm==='repairZoom'&&selected?.type==='mileage')return mileageReview(selected.job.key,!selected.detail)
   if(gm==='routesCheck'||b.dataset.site!=null)return routeReview(Number(b.dataset.site||0))
   if(gm==='streetNetwork'||gm==='compareHouston')return inspectNetwork(gm==='compareHouston'&&!selected?.previous)
   if(gm==='coverage'){compare=visible.corridors=visible.print=visible.removed=false;compareButton();return grid.overview()}

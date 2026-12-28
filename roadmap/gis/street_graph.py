@@ -178,11 +178,12 @@ def compile_graph(lines, mask, edits, out):
     stats = dict(nodes=len(points), edges=len(lengths), withheld=len(pending),
                  groups=len(conservative), largestMi=round(conservative[0]/5280,2),
                  geometricGroups=len(optimistic), geometricPct=round(100*optimistic[0]/total,2))
-    with (out/'street-groups.csv').open('w',newline='') as f:
-        w = csv.writer(f)
-        w.writerow(['rank','provisional_miles','all_crossings_miles'])
-        for i,d in enumerate(conservative):
-            w.writerow([i+1,round(d/5280,4),round(optimistic[i]/5280,4) if i<len(optimistic) else ''])
+    if out is not None:
+        with (out/'street-groups.csv').open('w',newline='') as f:
+            w = csv.writer(f)
+            w.writerow(['rank','provisional_miles','all_crossings_miles'])
+            for i,d in enumerate(conservative):
+                w.writerow([i+1,round(d/5280,4),round(optimistic[i]/5280,4) if i<len(optimistic) else ''])
     return dict(nodes=points, links=links, withheld=pending, stats=stats)
 
 def local_joins(lines, mask, obstacles, candidates, report):

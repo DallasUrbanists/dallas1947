@@ -125,6 +125,42 @@ module.exports=function testGameMap(step,select){
    assert(graph.links[id].some(([a,b])=>a===node||b===node),join.id+' / '+id)
   }
  }
+ // Rank only incremental mileage from Pacific at Houston, never the sum of
+ // nearby street lengths. A second traversal of the delivered graph must
+ // reproduce the compiler's totals, including the grade and access holds.
+ const {repairs,baseline,restricted}=net.reach
+ assert.equal(repairs.length,16)
+ assert.equal(new Set(repairs.map(r=>r.key)).size,repairs.length)
+ assert.equal(repairs[0].key,'mockingbird-west')
+ assert.equal((repairs[0].drive/5280).toFixed(2),'27.23')
+ for(const mode of ['drive','walk']){
+  const blocked=new Set(mode==='walk'?[]:restricted)
+  const byNode=Array.from(graph.nodes,()=>[])
+  for(const [k,edges] of Object.entries(graph.links)){
+   if(!blocked.has(k))for(const [a,b] of edges){byNode[a].push(b);byNode[b].push(a)}
+  }
+  const seen=new Set([graph.links['return-houston'][0][0]])
+  for(const v of seen)for(const w of byNode[v])seen.add(w)
+  let reach=0,prior=Infinity
+  const credited=new Set()
+  for(const [k,edges] of Object.entries(graph.links)){
+   if(!blocked.has(k))for(const [a,b,d] of edges)if(seen.has(a))reach+=d
+  }
+  for(const job of repairs){
+   assert(job[mode]>0&&job[mode]<=prior,job.key)
+   prior=job[mode]
+   const area=mode==='walk'&&job.walking||job.gained
+   for(const k of area.ids){
+    assert(!credited.has(k)&&!blocked.has(k)&&graph.links[k].every(([a,b])=>seen.has(a)&&seen.has(b)),k)
+    credited.add(k)
+   }
+   for(const k of job.ids)assert(graph.links[k].some(([a])=>seen.has(a)),k)
+   assert(job.runs.every(run=>run.length>1))
+  }
+  const gain=repairs.reduce((sum,job)=>sum+job[mode],0)
+  assert(Math.abs(reach-baseline[mode]-gain)<.02)
+  assert.equal((gain/5280).toFixed(2),'81.20')
+ }
  const spans=net.edits.crossings[0].ids.map(id=>graph.links[id])
  assert.equal(spans[0][0][0],graph.links['dt-houston-young-wood'][0][0])
  assert.equal(spans[0].at(-1)[1],spans[1][0][0])
@@ -132,6 +168,24 @@ module.exports=function testGameMap(step,select){
  assert(graph.withheld.some(p=>p.includes(spans[0][0][1])))
  for(const [w,h] of [[390,720],[1280,760]]){
   canvas.clientWidth=w;canvas.clientHeight=h
+  click({gm:'mileage'})
+  assert.match(panel.innerHTML,/Denton &amp; W Mockingbird/)
+  assert.match(panel.innerHTML,/27.23 mi/)
+  assert.match(panel.innerHTML,/81.20 mi/)
+  for(const job of repairs){
+   click({repair:job.key})
+   assert(panel.innerHTML.includes(job.name.replaceAll('&','&amp;')),job.key)
+   assert.match(canvas.innerHTML,/#ab3f1c/)
+   assert.doesNotMatch(canvas.innerHTML,/NaN|undefined|Infinity/)
+  }
+  click({gm:'repairZoom'})
+  assert.match(panel.innerHTML,/Full area/)
+  click({mode:'walk'})
+  assert.match(panel.innerHTML,/753.96 mi/)
+  assert.match(panel.innerHTML,/S Lamar Street/)
+  click({mode:'drive'})
+  assert.match(panel.innerHTML,/752.77 mi/)
+  click({gm:'close'})
   click({gm:'routesCheck'})
   for(const mode of ['drive','walk']){
    click({mode})
@@ -140,7 +194,7 @@ module.exports=function testGameMap(step,select){
    assert.match(panel.innerHTML,/mi<\/b>return/)
    assert.match(panel.innerHTML,/District checks/)
    assert.match(panel.innerHTML,/1.35 mi/)
-   assert.match(panel.innerHTML,mode==='drive'?/70.26%/:/70.29%/)
+   assert.match(panel.innerHTML,mode==='drive'?/78.71%/:/78.72%/)
    assert.doesNotMatch(panel.innerHTML,/Infinity|undefined|NaN/)
    assert.match(canvas.innerHTML,/#00675d/)
   }
