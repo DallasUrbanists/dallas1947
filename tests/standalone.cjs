@@ -236,6 +236,75 @@ const state=expr=>vm.runInContext(expr,env)
  console.log('City Hall default camera and entrance clearances passed',report)
 }
 
+// Nine studies. Only sites tied to registered survey sections stream in the city.
+{
+ const report=state(`(()=>{
+  const list=nineSites.concat([{name:'Rite',build:buildRite},{name:'Postal',build:buildPostal}])
+  const counts={},old=uiPrefs.landmark
+  if(nineSites.length!==7||nineParts.size!==46)throw Error('Nine survey coverage')
+  try{for(const site of list){
+   let low=finishAdolphus(site.build(0)),prev=0
+   const nums=counts[site.name]=[0,1,2].map(i=>{
+    const {p,c,uv}=i?finishAdolphus(site.build(i)):low,n=p.length/9
+    if(![p,c,uv].every(a=>a.every(Number.isFinite))||p.length!==c.length||p.length*2!==uv.length*3||n>[8500,42000,100000][i]||n<=prev)throw Error(site.name+' invalid tier '+i)
+    return prev=n
+   })
+   if(!site.bounds)continue
+   const seen=[],draw=landmarkRenderer({create(m){const f=()=>seen.push(m.p.length/9);f.dispose=()=>{};return f}},low,site.build,site.bounds)
+   for(let i of [0,2,1,0]){
+    uiPrefs.landmark=landmarkNames[i]
+    draw({x:site.bounds[0],z:site.bounds[2]},true)
+    if(seen.at(-1)!==nums[i])throw Error(site.name+' streaming tier '+i)
+   }
+   if(!site.edges.length||!nineBlocks(fromMetres(site.edges[0].a)))throw Error(site.name+' unprotected wall')
+  }}finally{uiPrefs.landmark=old}
+  return counts
+ })()`)
+ console.log('Nine landmark mesh and transition checks',report)
+}
+// Keep the concourse open at grade, with a continuous wall behind the seven
+// upper window bays. Check final Float32 triangles so a change to ring order,
+// wall direction or the shared trim helper cannot silently detach this wing.
+for(let detail=0;detail<3;detail++){
+ const {p,parts}=state('finishAdolphus(buildInterurban('+detail+'))')
+ const range=title=>{
+  const i=parts.findIndex(([name])=>name.startsWith(title))
+  assert(i>=0,title)
+  return [9*parts[i][1],parts[i+1]?9*parts[i+1][1]:p.length]
+ }
+ const skin=range('Continuous wings'),hall=range('Open concourse'),shops=range('Browder storefronts')
+ // Project a triangle onto two axes, return depth along the remaining one.
+ function depths([begin,end],a,b,x,y){
+  const c=3-a-b,out=[]
+  for(let i=begin;i<end;i+=9){
+   const u=p[i+3+a]-p[i+a],v=p[i+3+b]-p[i+b],w=p[i+6+a]-p[i+a],z=p[i+6+b]-p[i+b],det=u*z-w*v
+   if(Math.abs(det)<1e-7)continue
+   const dx=x-p[i+a],dy=y-p[i+b],j=(dx*z-dy*w)/det,k=(dy*u-dx*v)/det
+   if(j<-.00001||k<-.00001||j+k>1.00001)continue
+   out.push(p[i+c]+j*(p[i+3+c]-p[i+c])+k*(p[i+6+c]-p[i+c]))
+  }
+  return out
+ }
+ for(let col=0;col<7;col++){
+  const x=838.58+(col+.5)*26.853/7
+  for(let y of [7.69,11.082,14.435,17.451,20.467,23.483,26.499,29.11]){
+   let south=depths(skin,0,1,x,y)
+   assert(south.some(z=>z>-104&&z<-103.6)&&south.every(z=>z>-104),'Back the recessed window wall')
+  }
+  assert(depths(hall,0,1,x,1.7).every(z=>z>-100),'Keep the concourse open')
+  assert(depths(hall,0,2,x,-110).some(y=>Math.abs(y-5.78)<.01),'Continuous concourse soffit')
+  assert(depths(skin,0,2,x,-101).some(y=>Math.abs(y-29.261)<.01),'Roof over waiting hall')
+ }
+ assert(depths(skin,2,1,-105,17.5).some(x=>Math.abs(x-878.355)<.1),'East wall on surveyed line')
+ for(let bay of [0,1,3,4]){
+  const z=-89.623-(bay+.5)*24.049/5,wall=821.515-(bay+.5)*.468/5
+  const arm=depths(shops,2,1,z,4.94)
+  assert(arm.some(x=>x>=wall)&&arm.some(x=>x<wall-.12),'Awning ledger runs into transom')
+  assert(depths(shops,2,1,z,3.26).some(x=>x<wall-1.6),'Valance at leading edge')
+ }
+}
+console.log('Interurban rear walls, open passage, soffit, east facade and four awning connections passed at every level')
+
 // Sample the actual front surfaces in local facade coordinates. A continuous
 // stone band across the doorway used to hide the bottom 77 cm of each leaf.
 {
@@ -855,7 +924,7 @@ ids.chooseExperience.onclick();ids.stpaul.onclick();frame(t+=15)
 assert.match(ids.storeGuide.textContent,/Titche/)
 press('b');assert.match(ids.placeResults.innerHTML,/Ferris Plaza/);assert.match(ids.placeResults.innerHTML,/Hotel Southland/)
 assert.match(ids.placeResults.innerHTML,/First Presbyterian/);assert.match(ids.placeResults.innerHTML,/Interurban yard/);assert.match(ids.placeResults.innerHTML,/Cokesbury/)
-assert.equal(state('guideDestinations().length'),89)
+assert.equal(state('guideDestinations().length'),91)
 ids.findPlace.value='republic';ids.findPlace.oninput();assert.match(ids.placeResults.innerHTML,/Republic National/)
 ids.result23.onclick();assert.match(ids.placeCard.innerHTML,/Field guide/);ids.visitPlace.onclick();frame(t+=25);assert.equal(ids.sheet.hidden,true)
 press('m');visit(19);frame(t+=25)
@@ -933,7 +1002,7 @@ const overview=state('placeGroups(placeTree(guideDestinations().map(mapPoint),gu
 const terminalIds=state('guideDestinations().flatMap((p,i)=>p.terminal?[i]:[])')
 assert.equal(terminalIds.length,3)
 const counts=overview.flatMap(n=>n.indices).concat(terminalIds)
-assert.equal(counts.length,89);assert.equal(new Set(counts).size,89)
+assert.equal(counts.length,91);assert.equal(new Set(counts).size,91)
 const cluster=overview.find(g=>g.indices.length>3)
 const button=ids['cluster'+cluster.indices[0]]
 assert.equal(button.hidden,false);assert.equal(Number(button.textContent),cluster.indices.length)
@@ -1066,7 +1135,7 @@ for(const key of names){
  assert.equal(typical.calls.filter(c=>c.day!==3).length,rows.length)
 }
 assert.equal(dated,345)
-for(let i=0;i<89;i++){
+for(let i=0;i<91;i++){
  const marker=ids['marker'+i]
  if(terminalIds.includes(i)){
   assert.equal(marker.hidden,false)
@@ -1156,7 +1225,7 @@ reduced=true;measuredHeight=340;ids.menuHome.onclick()
 assert.equal(transitions.length,3);ids.close.onclick()
 assert.equal(state('dialogHeight'),0)
 console.log('Verified menu height changes, interruption, inline resize and reduced motion with simulated measurements')
-console.log('Verified the searchable map, all 89 destinations, pan/zoom/pinch, 18 lines, day/time presets, switch and direct project notes')
+console.log('Verified the searchable map, all 91 destinations, pan/zoom/pinch, 18 lines, day/time presets, switch and direct project notes')
 console.log('Verified look toggle, release, menus, fallback, fountain visit and audio event wiring')
 console.log('Packaged offline module: launched, drew scene, boarded, seated and exited via controls.',calls,'draw calls across test frames.')
 const menuMedia=env.window.matchMedia

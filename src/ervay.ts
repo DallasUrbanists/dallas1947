@@ -106,67 +106,6 @@ function windowSet(g,x,w,theme,full){
   g.sign(x,.497,-.033,1.6,.164,'Neiman-Marcus',brass,ebony,'italic 78px Georgia')
  }
 }
-function neimanFace(g,j){
- const span=j===3?64:36
-   if(j===1)return
-   let n=j===3?13:7,dw=span/n
-   for(let i=0;i<n;i++){
-    let x=(i-(n-1)*.5)*dw
-    for(let k=0;k<3;k++){
-     let y=[7.388,11.587,15.619][k],h=k===2?2.48:2.967
-     let w=dw-.98
-     g.front(x,y,-.025,w+.38,h+.41,'ad916d')
-     g.front(x,y,-.04,w+.24,h+.28,china)
-     g.front(x,y,-.064,w,h,'36444b')
-     for(let m=-1;m<=1;m++){
-      let a=x+m*w/3
-      g.front(a,y,-.076,w/3-.111,h-.13,(k+2*i+m)%4?'394958':'66797b')
-      g.front(a,y+.32,-.094,w/3,.085,ebony)
-      g.front(a,y,-.099,.038,h-.093,'c4b7a1')
-      if((k+i+m)%5===0)g.front(a,y+h/2-.311,-.111,w/3-.119,.582,'baa480')
-     }
-     g.block(x,y-h/2-.18,-.119,w+.43,.135,.33,biscuit)
-    }
-    g.front(x,9.45,-.1,dw-.6,.55,biscuit)
-    for(let r of [-1,1])g.front(x+r*.98,9.45,-.12,1.21,.385,china)
-    rosette(g,x,9.45,-.17,.383)
-    for(let r=-2;r<=2;r++)g.block(x+r*dw*.187,17.811,-.19,.228,.26,.48,china)
-    if(Math.abs(x)<.05){
-      g.front(x,2.07,.744,dw,3.86,'202f30')
-      for(let r=-1;r<=1;r++){
-       let a=x+r*1.309
-       g.front(a,1.73,.693,1.245,3.012,brass)
-       g.front(a,1.802,.674,1.142,2.734,'243843')
-       for(let s of [-1,1])g.block(a+s*.432,1.291,.585,.042,.71,.089,brass)
-      }
-      g.block(x,.177,.3,dw,.064,1.53,'cab19d')
-      for(let s of [-1,1])g.cable([x+2.51*s,3.76,-2.493],[x+2.51*s,5.45,0],.054,brass)
-      g.block(x,3.632,-1.253,6.847,.317,2.584,claret)
-      g.block(x,3.458,-1.253,6.89,.064,2.62,brass)
-      g.sign(x,3.69,-2.574,6.86,.635,'Neiman-Marcus',china,claret,'italic bold 84px Georgia')
-      for(let r=-8;r<=8;r++)g.block(x+r*.358,3.388,-2.38,.084,.086,.074,'fff9d3')
-    }else{
-      windowSet(g,x,dw-.516,mod(i+(j===3?1:0),3),j===2||j===3)
-      // Scalloped awnings with individual fabric panels.
-      for(let m=0;m<12;m++){
-       let a=x-dw*.5+.224+(dw-.448)*m/12,b=a+(dw-.448)/12
-       let c=m%2?'862d36':'762632'
-       g.quad([[a,4.007,-.12],[b,4.007,-.12],[b,3.47,-1.054],[a,3.47,-1.054]],c)
-       g.front((a+b)/2,3.423,-1.054,b-a,.111,c)
-       fan(g,(a+b)/2,3.386,-1.055,(b-a)/2,.114,c,7,PI,PI)
-      }
-    }
-   }
-   g.sign(0,4.123,-.138,13.912,.919,'N E I M A N  –  M A R C U S',china,ebony,'bold 82px Georgia')
-   for(let i=0;i<=n;i++){
-    let a=i*dw-span*.5
-    g.block(a,2.083,.469,.532,3.91,1.395,ebony)
-    g.block(a,2.119,-.241,.15,3.9,.043,brass)
-    g.block(a,11.209,-.05,.436,12.41,.243,china)
-    g.block(a,13.376,-.135,.69,.286,.316,china)
-    g.block(a,5.458,-.122,.82,.511,.371,biscuit)
-   }
-}
 function wilsonFace(g,w,n,low){
  const pale='e4ccaa'
  // Use the same occupancy for every pane and the arch of one window.
