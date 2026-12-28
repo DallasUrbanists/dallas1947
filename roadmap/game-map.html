@@ -1,6 +1,6 @@
  <section id="game-map" hidden aria-label="Game map of Dallas, March 2, 1947">
   <canvas id="gmPrint" aria-hidden="true"></canvas>
-  <svg id="gmBase" aria-hidden="true" fill="none"><g id="gmReference"><path id="gmCorridors" fill-rule="evenodd" vector-effect="non-scaling-stroke"/><g id="gmNetwork" class="gmNetwork"></g></g><g id="gmCoverage"></g></svg>
+  <svg id="gmBase" aria-hidden="true" fill="none"><g id="gmReference"><path id="gmCorridors" fill-rule="evenodd" vector-effect="non-scaling-stroke"/><g id="gmNetwork" class="gmNetwork"></g></g><g id="gmEstimates" opacity="0" style="transition:opacity .24s" pointer-events="none"><path stroke="#074fa1" vector-effect="non-scaling-stroke" stroke-width="2"/><path stroke="#006445" vector-effect="non-scaling-stroke" stroke-width="2"/></g><g id="gmCoverage"></g></svg>
   <svg id="gmCanvas" role="group" tabindex="0" aria-label="Game map. Arrow keys to pan, plus or minus to zoom. Search for individual features."></svg>
   <svg id="gmVeil" aria-hidden="true" fill="none">
    <g id="gmTerritory">
@@ -23,6 +23,8 @@
   <div id="gmLayers" class="gmCard gmPop" hidden>
    <button data-gm="close" class="gmClose" aria-label="Close panel">×</button>
    <strong>Map layers</strong>
+   <button data-gm="atlas">Census street atlas →</button>
+   <label><input type="checkbox" data-show="autoStreet">Estimated streets · 1947</label>
    <button data-gm="pilot">Census comparison →</button>
    <button data-gm="city">Fit Dallas limits</button>
    <label id="phaseToggle"><input type="checkbox" id="gmCoverageCheck" data-show="coverage">Phase 0 coverage</label>
@@ -81,4 +83,27 @@
    <p>D301 supplies the print. D444 and D457 locate surviving streets. D290 and the D104 aerial help interpret earlier alignments. The final layer assumes continuity unless contrary evidence exists. A crossing alone establishes neither grade nor access. These estimates leave game geometry and roadmap credit unchanged.</p>
   </details>
  </div>
+</dialog>
+<dialog id="streetAtlas" aria-labelledby="saTitle">
+ <header><h2 id="saTitle">Census street atlas</h2><button id="saClose" aria-label="Close atlas">×</button></header>
+ <div class="saBar"><select id="saSheet" aria-label="Census sheet"></select><strong id="saTotal"></strong>
+ <label><input id="saScan" type="checkbox" checked>1950 scan</label>
+ <label><input id="saAdjust" type="checkbox" checked>Adjust to GIS</label></div>
+ <div id="saFilters">
+ <label style="--line:#074fa1"><input id="sa2" type="checkbox" checked>GIS match <b id="saCount2"></b></label>
+ <label style="--line:#006445"><input id="sa3" type="checkbox" checked>Print estimate <b id="saCount3"></b></label>
+ <label style="--line:#a95300"><input id="sa1" type="checkbox">Review <b id="saCount1"></b></label>
+ <label style="--line:#645e56"><input id="sa0" type="checkbox">Context <b id="saCount0"></b></label></div>
+ <div id="saMap" tabindex="0" aria-label="Pan with arrow keys or drag. Tap a line for details.">
+ <canvas id="saPaper"></canvas>
+ <svg id="saLines" fill="none" stroke-width="2.6" stroke-linecap="round">
+ <path id="saGroup0" stroke="#645e56"/><path id="saGroup1" stroke="#a95300"/>
+ <path id="saGroup2" stroke="#074fa1"/><path id="saGroup3" stroke="#006445"/>
+ <path id="saHighlight" stroke="#9a1254" stroke-width="6"/></svg>
+ <div><button id="saPlus" aria-label="Zoom in">+</button><button id="saFit">Fit</button><button id="saMinus" aria-label="Zoom out">−</button></div>
+ <small id="saScale"></small></div>
+ <footer><p id="saNote" aria-live="polite"></p>
+ <details><summary>March 2, 1947 · How to read the estimates</summary>
+ <p>Blue matches printed lines to surviving roads. Switch off GIS adjustment to compare original positions. Green marks repeated street patterns without a modern match. Both are provisional. Orange flags uncertain lines and partial boundary crossings. Gray places outside Dallas are for context.</p>
+ <p>Each pair of ink edges contributes only its observed length. Some pairs could be rails, parcel outlines or printing artifacts. Ink percentage measures samples with contrast on both sides. It does not date a street. This study leaves crossings unconnected and preserves prior surveys and game progress.</p></details></footer>
 </dialog>

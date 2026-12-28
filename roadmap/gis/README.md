@@ -138,3 +138,42 @@ They measure neither city coverage nor the accuracy of every feature.
 Do not extrapolate corrections to adjoining panels. Review block order
 and major changes against earlier sources before expanding.
 
+
+## Prototype 28 · All-sheet Census extraction
+
+Open Game map → Layers → Census street atlas. The optional Estimated streets
+layer shows the provisional output on the game map in Explore. The atlas
+shows all 16 sheets and offers separate switches for the print, GIS
+adjustment, matched fragments, print estimates, review and outside context.
+The atlas starts on sheet 8. Choose All 16 sheets for regional scale.
+The three manually traced comparison windows remain separate benchmarks.
+
+From the repository root, use a fresh private OUT directory and the original
+private survey directory STUDY containing limits.wkb. Use Python, OpenCV,
+Shapely 2, NumPy and pyproj. Keep private rasters and the CSV outside Git.
+
+    python -B roadmap/gis/census_city.py mosaic OUT
+    python -B roadmap/gis/census_city.py detect OUT
+    python -B roadmap/gis/census_city.py pack OUT STUDY
+    npm test
+    node tests/census-pilot.cjs
+    node tests/census-atlas.cjs
+
+The wider 6 ft raster covers both parts of sheet 13. Each candidate is
+a centerline between opposite ink edges. Overlapping detection windows
+are deduplicated. Endpoints stay on the observed span. GIS adjustment uses
+only a nearby, nearly parallel named alignment, with rejected modern
+configurations excluded. Labels in blue refer to modern GIS. Green requires
+two additional parallel bands, at least 205 ft and strong contrast.
+Enclosed shapes, partial municipal intersections and ambiguous alternatives
+remain review items. Only estimates contained by the effective-date mask
+are offered on the map. Sheet 13 is outside that mask. Scores are print
+diagnostics, never historical probabilities. No routing graph, street
+widths, 1947 names, block polygons or research credit are inferred.
+False positives and omissions remain possible, especially near rails,
+lettering, tight curves, alleys, short blocks and paper joins.
+
+Compact rows in census-city.json are plate, state, paired sample percent,
+x1, y1, x2, y2, followed only for GIS matches by modern label, ID(s) and
+four fitted coordinates. Coordinates are atlas feet. States 0 through 3
+mean outside, review, matched, and print estimate respectively.

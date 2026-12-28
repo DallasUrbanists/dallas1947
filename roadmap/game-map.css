@@ -273,3 +273,33 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
 @media(prefers-reduced-motion:reduce){#cpStage,#cpStage>*,#cpStage g,#censusPilot button{transition:none}}
 
 #cpStage svg:not(.off) circle{pointer-events:all;cursor:pointer}
+#streetAtlas{margin:auto;width:min(1100px,98vw);height:min(970px,96dvh);max-width:none;max-height:none;border:0;border-radius:12px;padding:0;background:#fbf8ed;color:#12382f;overflow:auto;font-size:15px}
+#streetAtlas[open]{display:flex;flex-direction:column}
+#streetAtlas header,#saFilters,.saBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 18px;justify-content:space-between}
+#streetAtlas header{background:#103830;color:white}
+#streetAtlas h2{font:normal 26px Georgia;margin:0;color:white}
+#streetAtlas button,#saSheet{border:1px solid #bdc6bb;background:#fffdf6;color:#12382f;min-width:42px;min-height:42px;border-radius:7px;font-weight:700;padding:5px 10px}
+#streetAtlas label{display:flex;align-items:center;gap:6px;min-height:32px;cursor:pointer;font-weight:650;color:var(--line,#12382f)}
+#streetAtlas input{margin:0;min-width:0;min-height:0;padding:0;flex:none;width:18px;height:18px;accent-color:var(--line,#12382f)}
+#saFilters{border-top:1px solid #d8d4c8}
+#saFilters b{font-variant-numeric:tabular-nums}
+#saMap{position:relative;isolation:isolate;min-height:300px;flex:1;overflow:hidden;background:#ebe6d6;touch-action:none;cursor:grab}
+#saMap canvas,#saMap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#saMap path{vector-effect:non-scaling-stroke}
+#saMap div,#saScale{position:absolute;right:12px;bottom:12px;display:grid;gap:2px}
+#saScale{left:12px;right:auto;width:80px;text-align:center;background:#fffdf6;border-bottom:3px solid #12382f;padding:6px 0;font-weight:bold}
+#streetAtlas footer{padding:10px 18px;text-align:left;color:#12382f;background:#fbf8ed;line-height:1.4}
+#streetAtlas p{margin:0 0 6px}
+#streetAtlas summary{color:#8c331d;cursor:pointer;font-weight:bold}
+@media(prefers-reduced-motion:no-preference){#saMap path,#saPaper{transition:opacity .24s}}
+@media(max-width:740px){
+ #streetAtlas{width:100vw;height:100dvh;font-size:13px;border-radius:0}
+ #saFilters,.saBar{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px 10px}
+ #saSheet{width:100%;min-width:0;padding:2px 4px;font-size:13px}
+ #streetAtlas label{gap:4px}
+ #streetAtlas footer{padding:8px 12px}
+}
+#streetAtlas .saBar{--line:#12382f}
+#streetAtlas footer{display:block;margin-top:0;font-size:14px}
+#streetAtlas .saBar label,#saFilters label{min-height:38px}
+#streetAtlas label:has(input:focus-visible){outline:2px solid #8c331d;outline-offset:1px}

@@ -51,6 +51,7 @@ const majesticFrontBlocks=(()=>{
 // meshes at head height with clearance for the near plane. Preserve
 // the recessed centre of each entry and the curbside through path.
 function entranceProjectionBlocks(p){
+ if(nineBlocks(p))return true
  if(p.x>1012&&p.x<1036&&p.z>183&&p.z<192)return majesticFrontBlocks(p)
  if(p.x<620||p.x>770||p.z<7||p.z>140)return false
  const {x,z}=metres(p)
@@ -200,15 +201,6 @@ function landmarkFront(g,r,w,j,close){
  }
  return false
 }
-function displays(g,j,close){
- // The corner display occupies several adjacent pieces. Place a single continuous shopfront.
- if(j===2)g.set(854.09,75.991,PI+.003)
- else if(j===0)g.set(854,13.095,-.016)
- else g.set(866.88,44.61,-PI/2-.009)
- const w=j===3?59.78:25.91
- veneer(g,'neiman'+j,w,j===3?64:36,.924,q=>neimanFace(q,j))
- for(let h of [4.23,4.71,16.47,17.11])g.block(0,h,-.12,w+.17,.18,.47,china)
-}
 function brow(g,w,y,trim,close){
  g.front(0,y-.21,-.047,w,.21,'775b48')
  if(close){
@@ -277,7 +269,6 @@ function storeBays(g,r,w,h,j,close,main,hash,trim){
 }
 function streetFace(g,r,w,lo,hi,publicSide,close,hash){
  let f=r.f,j=mod(Math.round(g.origin.yaw/(PI/2)),4),h=r.h
- const nm=(r.f==='neiman'&&/P1[45]|P16|P34/.test(r.id)&&publicSide&&lo<.2&&(j===2||j===0||j===3))
  const front=publicSide&&lo<.2,west=f==='western',civic=f==='municipal',ash=f==='ashlar'
  let col=stoneByStyle[f]||periodBrick[hash%8]
  if(west&&j<2)col='a16d54'
@@ -286,17 +277,6 @@ function streetFace(g,r,w,lo,hi,publicSide,close,hash){
  const tint=rgb(col).map(v=>v*shade)
  const brick=!civic&&(!west||j<2)&&!['neiman','titche','ashlar','kirby','sumpter'].includes(f)
  const panel=(a,b)=>{if(b>a)g.quad([[-w/2,a,0],[w/2,a,0],[w/2,b,0],[-w/2,b,0]],col,shade,brick?[[-2,-1],[-2,-1],[-2,-1],[-2,-1]]:null)}
- if(nm){
-  panel(3.79,hi)
-  if(j!==3)g.front(0,2.02,1.279,w,4.04,'1f2a2c')
-  else{
-   g.front(0,2.02,1.279,w-3.06,4.04,'1f2a2c')
-   const end=r.id==='C9-P15'?1:-1
-   g.front(end*(w/2-.745),2.016,-.018,1.52,3.89,'302c24')
-   for(let k=0;k<3;k++)g.front(end*(w/2-.25-.42*k),2.01,-.036,.066,3.84,brass)
-  }
-  return
- }
  if(f==='hallroof'){panel(lo,hi);return}
  if(f==='oldred'){
   g.front(0,hi/2,0,w,hi,'a84229')
@@ -462,6 +442,7 @@ function* districtSurvey(g,zones,close){
   const mainBatch=g
   for(const r of SECTIONS[zone]){
    // The ambiguous C12-X03 line is not evidence of an awning across City Hall.
+   if(nineParts.has(r.id))continue
    if(zone==='A10'&&majesticPart(r.id))continue
    if(r.id==='C12-P01'||r.id==='C12-X03'||r.id==='C1-P01'||zone==='C10'&&mercPart(r.id)||zone==='C8'&&adolphusPart(r.id)||zone==='C9'&&(magnoliaPart(r.id)||lifePart(r.id))||zone==='B8W'&&kirbyPart(r.id)||zone==='B7E'&&gulfPart(r.id))continue
    // Keep the two potential foreground buildings independent of the rest
@@ -521,9 +502,6 @@ function* districtSurvey(g,zones,close){
     g.block(0,r.h+.52,0,.075,.066,rad*1.29,ink)
    }
    if(close&&++progress%5===0)yield null
-  }
-  if(zone==='C9'){
-    for(let j of [0,2,3])displays(g,j,close)
   }
   if(zone==='B10'){
     g.set(1042.41,116.66,-PI/2)
