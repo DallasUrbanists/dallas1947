@@ -32,14 +32,14 @@ function routeStops(routes,register,index,add){
   }
   const data=register[r.line]
   if(!data||Math.abs(data.feet-t.length)>.01)throw Error('Rebuild stop register for line '+r.line)
-  r.stops.forEach((s,i)=>{s.at=station(r.test.stops[i])})
-  const outer=data.rows.map(([key,name,at,streetId,on,cross,feeder])=>{
+  r.downtown.forEach(s=>{s.at=station(r.test.stops[r.stops.indexOf(s)])})
+  const outer=data.rows.map(([key,name,at,streetId,on,cross,feeder,downtown])=>{
    const pose=streetcarPose(t,at)
-   if(!index.has(on)||!index.has(cross)||!t.links.some(l=>l.id===streetId&&!l.rail&&!l.core))
+   if(!index.has(on)||!index.has(cross)||!t.links.some(l=>l.id===streetId&&!l.rail&&(!l.core||downtown)))
     throw Error('Check street reference at '+name)
    const note=feeder?'D35 · May 1942 · Feeder '+feeder+'. '+feederNotes[feeder]+' This is a location reference, not confirmation of this particular trip.':
     'D35 · D300 · D301 · Estimated from the route corridor and a mapped street junction.'
-   const s={id:r.id+'/outer/'+key,name,at,streetId,on,cross,feeder,outer:true,type:'stop',
+   const s={id:r.id+(downtown?'/main/':'/outer/')+key,name,at,streetId,on,cross,feeder,outer:!downtown,downtown,type:'stop',
     sub:r.mode+' · '+r.name+' · '+(feeder?'1942 transfer reference':'Estimated stop'),
     alias:'Route '+r.line+' '+(feeder?'feeder '+feeder:'')+' '+t.to[0],
     parent:r,paths:[[pose.xy]],started:!!feeder,
@@ -52,7 +52,8 @@ function routeStops(routes,register,index,add){
    s.platform=platform
    return s
   })
-  r.calls=r.stops.concat(outer).sort((a,b)=>a.at-b.at)
+  if(data.rows.some(row=>row[7]))r.downtown=outer.filter(s=>s.downtown)
+  r.calls=r.downtown.concat(outer.filter(s=>!s.downtown)).sort((a,b)=>a.at-b.at)
   r.calls.forEach((s,i)=>{
    if(!(s.at>0&&s.at<t.length&&(!i||s.at>r.calls[i-1].at)))throw Error('Invalid stop order '+s.id)
    s.ordinal=i+1

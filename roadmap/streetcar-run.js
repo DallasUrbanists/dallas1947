@@ -12,11 +12,11 @@ function streetcarRuns(routes,index,phase){
   const f=index.get(id)
   if(!f||!['rail','street'].includes(f.type)||excluded.has(id))throw Error('Missing street or track · '+id)
   const path=f.paths[0]
-  const edge=graph.links[id]
+  const edge=graph?.links[id]
   if(road&&f.type!=='street')throw Error('Road vehicle requires a street · '+id)
   if(f.type==='rail'){
    if(edge||!x.roads.some(r=>r.id===id&&r.rail))throw Error('Check exclusive track · '+id)
-  }else if(!x.outside.includes(id)){
+  }else if(graph&&!x.outside.includes(id)){
    if(!edge?.length)throw Error('Missing street links · '+id)
    const expected=x.clipped[id]
    let total=0
@@ -48,34 +48,63 @@ function streetcarRuns(routes,index,phase){
  function trip(r){
   if(r.test.error)throw Error(r.test.error)
   const road=!r.tram
-  const audited=!!corridorNotes[r.line]
-  const x=audited?reviewed.bus:road?phase.bus:phase.extensions
-  const graph=audited?reviewed.graph:road?phase.graph.coaches:phase.graph
-  const keys=x.runs[r.line]
-  const [from,to]=keys.map(k=>x.terminals[k])
-  const arms=keys.map((k,i)=>{
-   const ids=[x.adapters[r.line]?.[i],...x.wings[k].split(' ')].filter(Boolean)
-   return ids.flatMap(key=>x.spans[key].map(span=>follow(span,x,graph,road)))
-  })
-  const core=r.test.links.map(link=>({...link,core:true}))
-  // The source Downtown model ends on the old local stub. Leave its
-  // stops intact and branch from Commerce at Houston for through travel.
-  if(+r.line===35&&core.pop()?.id!=='bus-west-1')throw Error('Review Houston junction')
-  const links=[...arms[0].reverse().map(l=>({...l,reverse:!l.reverse,points:l.points.slice().reverse()})),...core,...arms[1]]
-  // Test road vehicles on an unclipped graph with the same grade rules.
-  // A geometric crossing alone does not grant a turn.
-  if(road){
-   const nodes=id=>new Set(graph.links[id]?.flatMap(([a,b])=>[a,b]))
-   for(const [i,l] of links.entries()){
-    if(!i||l.id===links[i-1].id)continue
-    const prior=nodes(links[i-1].id)
-    if(![...nodes(l.id)].some(n=>prior.has(n)&&tramFeet(graph.nodes[n],l.points[0])<=1))
-     throw Error('Road turn unavailable · '+l.id)
+  const plan=streetItineraries[r.line]
+  const audited=!plan&&!!corridorNotes[r.line]
+  let links,from,to,note,returning=null
+  if(plan){
+   ;[from,to]=plan.terminals
+   note=corridorNotes[r.line]
+   // These approved cuts are a separate directed graph. They may lie
+   // between archived city nodes. Reject missing, restricted or moved roads.
+   const spans=rows=>rows.map(row=>follow(row,null,null,true))
+   links=spans(plan.out)
+   if(plan.back){
+    const raw=[links.at(-1).points.at(-1)]
+    for(const l of spans(plan.back)){
+     if(tramFeet(raw.at(-1),l.points[0])>.1)throw Error('Broken return turn at '+l.id)
+     raw.push(...l.points.slice(1))
+    }
+    if(tramFeet(raw.at(-1),links[0].points[0])>.1)throw Error('Return misses departure')
+    returning={...roundStreetcarPath(raw,34),raw}
    }
+  }else{
+   const x=audited?reviewed.bus:road?phase.bus:phase.extensions
+   const graph=audited?reviewed.graph:road?phase.graph.coaches:phase.graph
+   const keys=x.runs[r.line]
+   ;[from,to]=keys.map(k=>x.terminals[k])
+   const arms=keys.map((k,i)=>{
+    const ids=[x.adapters[r.line]?.[i],...x.wings[k].split(' ')].filter(Boolean)
+    return ids.flatMap(key=>x.spans[key].map(span=>follow(span,x,graph,road)))
+   })
+   const core=r.test.links.map(link=>({...link,core:true}))
+   // The source Downtown model ends on the old local stub. Leave its
+   // stops intact and branch from Commerce at Houston for through travel.
+   if(+r.line===35&&core.pop()?.id!=='bus-west-1')throw Error('Review Houston junction')
+   links=[...arms[0].reverse().map(l=>({...l,reverse:!l.reverse,points:l.points.slice().reverse()})),...core,...arms[1]]
+   // Test road vehicles on an unclipped graph with the same grade rules.
+   // A geometric crossing alone does not grant a turn.
+   if(road){
+    const nodes=id=>new Set(graph.links[id]?.flatMap(([a,b])=>[a,b]))
+    for(const [i,l] of links.entries()){
+     if(!i||l.id===links[i-1].id)continue
+     const prior=nodes(links[i-1].id)
+     if(![...nodes(l.id)].some(n=>prior.has(n)&&tramFeet(graph.nodes[n],l.points[0])<=1))
+      throw Error('Road turn unavailable · '+l.id)
+    }
+   }
+   note=x.notes[r.line]
+   if(audited)returning=corridorReturn(r.line,links,index)
   }
   const segments=[],path=[]
   let feet=0,coreIndex=0,offset
   for(const l of links){
+   // Keep the original offsets where a surveyed street still matches.
+   const j=plan?r.test.links.findIndex(k=>k.id===l.id&&tramFeet(k.points[0],l.points[0])<.1&&tramFeet(k.points.at(-1),l.points.at(-1))<.1):-1
+   if(j>=0){
+    l.core=true
+    coreIndex=r.test.links.slice(0,j).reduce((v,k)=>v+k.points.length-1,0)
+    offset??=feet-r.test.links[j].start
+   }
    if(l.core)offset??=feet
    l.start=feet
    if(!path.length)path.push(l.points[0])
@@ -92,8 +121,7 @@ function streetcarRuns(routes,index,phase){
    l.end=feet
   }
   const {track,length}=roundStreetcarPath(path,road?34:42)
-  const returning=audited?corridorReturn(r.line,links,index):null
-  return {mode:r.mode,from,to,returning,links,feet,segments,track,length,offset,note:x.notes[r.line]}
+  return {mode:r.mode,from,to,returning,links,feet,segments,track,length,offset:offset??0,note}
  }
  for(const r of routes){
   try{
@@ -103,7 +131,8 @@ function streetcarRuns(routes,index,phase){
     if(!shared.has(l.id))shared.set(l.id,new Set())
     shared.get(l.id).add(r.line)
    }
-   const xs=t.track.map(p=>p[0]),ys=t.track.map(p=>p[1])
+   const extent=t.returning?t.track.concat(t.returning.track):t.track
+   const xs=extent.map(p=>p[0]),ys=extent.map(p=>p[1])
    r.box=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
    r.center=[(r.box[0]+r.box[2])/2,(r.box[1]+r.box[3])/2]
    r.sub=r.mode+' · Estimated run'

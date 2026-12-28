@@ -11,7 +11,7 @@ module.exports=function throughRuns(step){
   for(const r of fleet){
    const t=r.trip
    assert(!t.error,r.line+' '+t.error)
-   assert(t.length>(road?3:7)*5280&&t.length<12*5280)
+   assert(t.length>({27:2.48,31:2.84}[r.line]??(road?3:7))*5280&&t.length<12*5280)
    if(road){
     assert([t.from[0],t.to[0]].includes(r.name.split(' · ')[1]))
     assert(t.length-r.test.feet>5280)
@@ -44,11 +44,11 @@ module.exports=function throughRuns(step){
    assert.deepEqual(prior.xy,prev)
    assert.deepEqual(pose(t,0).xy,t.links[0].points[0])
    assert.equal(t.links.some(l=>l.rail),!road&&Number(r.line)>=10)
-   const stops=r.test.stops.map(s=>({id:s.id,name:s.name,street:s.streetId,centerlineFt:t.offset+s.at}))
+   const stops=r.downtown.map(s=>({id:s.id,name:s.name,street:s.streetId,stationFt:s.at}))
    out.push({line:r.line,from:t.from,to:t.to,note:t.note,feet:t.length,track:t.track,links:t.links,stops})
   }
   const data=road?phase.bus:phase.extensions
-  const retired=['bus-capitol-11','bus-west-18']
+  const retired=['bus-capitol-11','bus-west-18','bus-elmWest-1','bus-west-1','bus-swiss-3','car-belmont-5','car-myrtle-4','car-myrtle-14']
   for(const item of data.roads)assert.equal(used.has(item.id),!retired.includes(item.id),item.id)
   if(road)for(const id of ['R11-051','R11-052',...retired])assert(!used.has(id))
   function breaks(key,change){
@@ -62,12 +62,18 @@ module.exports=function throughRuns(step){
    assert.equal(breaks('bus-south-13'),'20,22,23')
    assert.equal(breaks('bus-ross-4'),'24,34')
    assert.equal(breaks('p45-west'),'35')
+   assert.equal(breaks('p46-hawkins'),'31')
+   assert.equal(breaks('east-worth'),'')
+   assert.equal(breaks('estimate-4067f343a65d56'),'27')
+   assert.equal(breaks('restore-71f6d179a52a5c'),'31')
    assert.equal(breaks(null,m=>m.set('p45-west',{...m.get('p45-west'),type:'rail'})),'35')
    assert.equal(phase.graph.coaches.stats.groups,1)
   }else{
    assert.equal(breaks('car-viaduct-1'),'10,11,12,14,16,17,18')
    assert.equal(breaks('car-parry-1'),'11,14,16,17,18')
    assert.equal(breaks('car-belmont-9'),'1')
+   assert.equal(breaks('p46-exline'),'1')
+   assert.equal(breaks('p46-bryan'),'1')
    const id='estimate-0a11a8690c9e9e'
    assert.equal(breaks(id,m=>m.set(id,{...m.get(id),paths:[[[0,0],[1,1]]]})),'3,4')
   }
@@ -75,7 +81,7 @@ module.exports=function throughRuns(step){
   if(file)fs.writeFileSync(file,JSON.stringify({
    schema:road?'dallas1947/coach-runs/1':'dallas1947/streetcar-runs/1',revision:step('snapshot.revision'),date:data.asOf,
    assumptions:'Estimated through-runs. D35 and provisional connections. No timetable or implied service day.',
-   units:'Survey feet, east and south. Track rows are x, y, distance. Stops are on the unrounded link chain.',
+   units:'Survey feet, east and south. Track rows are x, y, distance. Stops use running distance.',
    routes:out
   }))
   console.log((road?'Coaches':'Streetcars')+' passed · '+used.size+' features · '+out.length+' arrivals · broken links rejected')

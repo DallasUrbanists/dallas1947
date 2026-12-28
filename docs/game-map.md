@@ -1,4 +1,22 @@
-# Game map · Prototype 45
+# Game map · Prototype 46
+
+In **Game map → Layers**, choose **1**, **27** or **31**. Use **Run** to follow the scheduled direction and **Inspect full corridor** for individual source segments. Dashed branches represent modeled empty returns. In Sunday fleet, 6 is the estimated reverse of 1. The operating points below keep the simulation continuous. They do not establish March 1947 layovers or exact stop locations.
+
+| Destination | Previous individual run | Revised run on March 2 scenario | Evidence and unresolved choices |
+| --- | --- | --- | --- |
+| 1 Belmont | 9.60 mi. Crossed from Live Oak to Bryan at Peak. Cut diagonally across the Myrtle jog. | 9.63 mi, 58 calls. Myrtle at Lawrence → Exline jog → Forest → Lamar → Elm → St. Paul → Live Oak → Cantegral → Bryan → Matilda at Mockingbird. | D153 and D154 describe the same Dec 13, 1946 passenger trip. Favor that Myrtle–Belmont working over the older Ervay approach. D35 shows the jog toward Bryan much earlier than Peak. Cantegral is a fit between surviving anchors. D560 corroborates the endpoint streets, not precise track or boarding locations. |
+| 27 Swiss | 3.36 mi. Started west of Houston on local Elm. Continued beyond Peak to Collett and Sycamore. | 2.49 mi, 18 calls. Griffin at Pacific → Elm → Good → Swiss → Peak at Worth. Return via Worth and Washington to Swiss. | D35 key names Griffin, Elm and Good. Follow the red line around the Peak and Worth blocks. The nearby Fitzhugh service is separate. Test one direction around the loop. Exact layover, loop direction and reverse running Downtown remain open. |
+| 31 Hickory | 3.12 mi. Local Commerce stub west of Houston to Commerce and Latimer. The Hickory end stopped about 24 ft short of the junction. | 2.85 mi, 23 calls. Main at Houston → Hawkins → Canton → Latimer → Logan → Oakland at Hickory. Return on Hickory through the Latimer junction, back via Canton and Hawkins, then Commerce and Houston. | D35's lower-right key says east on Main and south on Hawkins. This supersedes the earlier project table's Commerce transcription for D35. The inset and outer diagram support the general approach and loop. Hawkins south of Commerce, Canton tie, loop handoff and return are estimates. No evidence here requires a Triple Underpass trip. |
+
+### Evidence and checks
+
+The May 1942 operator map (D35) predates the simulation. The 1940 retrospective (D560) helps identify streets. D444 modern centerlines locate surviving pieces, including the Exline offset, Bryan and Lamar. Do not backdate the September 1949 change notice (D80) or the June 1953 key (D78). Neither establishes the March 1947 timetable. Consult the private research register for source locators.
+
+The fleet already tried Griffin and Main in Prototype 45. This revision reconciles those experiments with the individual lines and stop lists. The previous Downtown inputs remain available in the archived survey. Displaced calls no longer appear in the running list or search. Street IDs survive grouping and superseded road sections stay in the Phase 1 inventory. The operating overlay is separate from the citywide reference graph and gameplay.
+
+All 35 signed paths and five distinct empty returns were checked against the scoped geometry at vertices and intervals of at most one foot. Across 1,342,984 vehicle positions the estimated rectangular envelopes stayed within the modeled corridors and missed all 1,712 mapped footprint pieces. This check excludes other vehicles, overhead, unknown buildings, dynamic articulation and real turning constraints. The all-sign scenario uses 83 streetcars, 59 buses and 8 trolley coaches. The 18 stop-level services have 864 modeled visits. No newly verified boarding poles or completed historical checks are claimed.
+
+## Prototype 45 baseline
 
 ## Phase 0 street selection
 
