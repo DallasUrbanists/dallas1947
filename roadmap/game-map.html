@@ -23,6 +23,7 @@
   <div id="gmLayers" class="gmCard gmPop" hidden>
    <button data-gm="close" class="gmClose" aria-label="Close panel">×</button>
    <strong>Map layers</strong>
+   <button data-gm="pilot">Census comparison →</button>
    <button data-gm="city">Fit Dallas limits</button>
    <label id="phaseToggle"><input type="checkbox" id="gmCoverageCheck" data-show="coverage">Phase 0 coverage</label>
    <button data-gm="coverage">Browse research cells →</button>
@@ -61,3 +62,23 @@
   <p>These photographs are available through their source collections.</p>
   <div id="gmArchive"></div>
  </section>
+<dialog id="censusPilot" aria-labelledby="cpTitle">
+ <header><div><small>PHASE 0 &nbsp; / &nbsp; MARCH 2, 1947</small><h2 id="cpTitle">Census comparison</h2></div><button id="cpClose" aria-label="Close comparison">×</button></header>
+ <div id="cpAreas" role="group" aria-label="Study areas"></div>
+ <div id="cpLayers" role="group" aria-label="Independent map layers"></div>
+ <div id="cpView" tabindex="0" aria-label="Street comparison. Drag or use arrow keys to pan. Select a trace below for evidence.">
+  <div id="cpStage"><canvas id="cpScan"></canvas><svg id="cpRaw"></svg><svg id="cpFit"></svg><svg id="cpFinal"></svg></div>
+  <span id="cpEmpty" hidden>Choose a layer above</span>
+  <small id="cpPaper"></small><small id="cpScale"></small>
+  <div id="cpZoom"><button id="cpMore" aria-label="Zoom in">+</button><button id="cpReset">Fit</button><button id="cpLess" aria-label="Zoom out">−</button></div>
+ </div>
+ <div id="cpInfo">
+  <select id="cpLine" aria-label="Highlight a trace"></select>
+  <strong id="cpStats"></strong><p id="cpNote" aria-live="polite"></p>
+  <details><summary>How to read this pilot</summary>
+   <p>Turn layers on separately to compare the 1950 Census print, hand-traced centerlines, local GIS alignment and the March 2 estimate. Dashed lines are rail. Pick a street to dim other traces. The sample omits unstudied streets.</p>
+   <p>RMS is the typical position error before and after adjustment with each control left out in turn. It measures agreement at these points only. The controls cluster north of the paper break along Central. The entire southern approach has no local adjustment.</p>
+   <p>D301 supplies the print. D444 and D457 locate surviving streets. D290 and the D104 aerial help interpret earlier alignments. The final layer assumes continuity unless contrary evidence exists. A crossing alone establishes neither grade nor access. These estimates leave game geometry and roadmap credit unchanged.</p>
+  </details>
+ </div>
+</dialog>

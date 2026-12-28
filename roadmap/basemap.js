@@ -196,5 +196,5 @@ function makeBasemap(){
   const note=coarse?'Some detail unavailable.':loading?'Loading detail…':s>(detail||shown.length?1.5:.41)?'Enlarged beyond scan detail.':'Reference only.'
   return label+' · '+note
  }
- return {paint,extent,ready:cb=>{repaint=cb}}
+ return {paint,extent,pilot:(ctx,view,k)=>drawPages(ctx,view,k,get),ready:cb=>{repaint=cb}}
 }

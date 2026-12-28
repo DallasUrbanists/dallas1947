@@ -77,7 +77,7 @@ export function inventory(load=safePath){
   if(id.startsWith('8-')||id==='city'||id==='1-4-4')basemapImages[id]=bytes.toString('base64')
  }
  const hash=createHash('sha256')
- for(const name of ['coverage.js','coverage.json','geo-study.json','structure-study.json','trace-recovery.json','accessories.json','recovery-fit.json','recovery.json','surface.json','changes.json','display.json','phase0.json','road-review.json','game-reference.js','game-data.mjs','game-status.js','game-map.js','game-map.css','game-map.html','survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','geography.js','basemap.js','build.mjs'])read('roadmap/'+name)
+ for(const name of ['pilot.js','census-pilot.json','coverage.js','coverage.json','geo-study.json','structure-study.json','trace-recovery.json','accessories.json','recovery-fit.json','recovery.json','surface.json','changes.json','display.json','phase0.json','road-review.json','game-reference.js','game-data.mjs','game-status.js','game-map.js','game-map.css','game-map.html','survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','geography.js','basemap.js','build.mjs'])read('roadmap/'+name)
  for(const k of [...inputs.keys()].sort())hash.update(k+'\0').update(k.endsWith('.glb')?inputs.get(k):read(k)).update('\0')
  snapshot.revision=hash.digest('hex').slice(0,10)
  return {snapshot,atlas,basemapImages}
@@ -166,6 +166,7 @@ export function renderRoadmap(data=inventory()){
    'const cityDisplay = '+json(JSON.parse(readText('display.json')))+';\n'+
    'const accessories = '+json(JSON.parse(readText('accessories.json')))+';\n'+
    'const surveyFit = '+json(JSON.parse(readText('recovery-fit.json')))+';\n'+
+   'const censusPilot = '+json(JSON.parse(readText('census-pilot.json')))+';\n'+
    'const coverage = '+json(JSON.parse(readText('coverage.json')))+';\n'+
    'const structureStudy = '+json(JSON.parse(readText('structure-study.json')))+';\n'+
    'const geoStudy = '+json(JSON.parse(readText('geo-study.json')))+';\n'+
@@ -176,7 +177,7 @@ export function renderRoadmap(data=inventory()){
    'const phaseZero = '+json(JSON.parse(readText('phase0.json')))+';\n'+
    'const censusSheets = '+json(census)+';\n'+
    'const basemapImages = '+json(data.basemapImages)+';\n'+
-   ['data.js','geography.js','basemap.js','map.js','directory.js','game-status.js','game-reference.js','coverage.js','game-map.js','app.js'].map(readText).join('\n')}
+   ['data.js','geography.js','basemap.js','map.js','directory.js','game-status.js','game-reference.js','coverage.js','pilot.js','game-map.js','app.js'].map(readText).join('\n')}
  return readText('template.html').replace(/<!--:(\w+)-->/g,(_,key)=>parts[key])
 }
 export function buildRoadmap(){

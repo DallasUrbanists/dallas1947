@@ -17,6 +17,20 @@ module.exports=function testGameMap(step,select){
  assert.match(canvas.innerHTML,/textPath/)
  assert(!/NaN|Infinity/.test(canvas.innerHTML))
  const query=q=>{search.value=q;search.oninput();step('0');return panel.innerHTML}
+ const pilots=step('censusPilot')
+ assert.equal(pilots.length,3)
+ for(const [i,g] of pilots.entries()){
+  assert.equal(g.runs.length,[12,9,19][i])
+  assert.equal(g.controls,g.evidence.length)
+  assert(g.after<g.before)
+  for(const r of g.runs){
+   assert(r.plates.length&&r.edges>=0&&r.edges<=100)
+   for(const path of [r.raw,r.fit,r.final])assert(path.length>1&&path.flat().every(Number.isFinite))
+   assert(!/EXPY|freeway/i.test(r.name))
+  }
+ }
+ assert(pilots[2].runs.some(r=>r.rail&&r.prior.includes('D43')))
+ assert.equal(pilots[2].runs.filter(r=>/^(Ross|San Jacinto)/.test(r.name)).length,4)
  const study=step('coverage'),stats=study.summary
  assert.equal(study.size,2640)
  assert.equal(study.cells.length,495)

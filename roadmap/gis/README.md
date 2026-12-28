@@ -105,3 +105,36 @@ npm test
 ```
 
 The print pass uses the committed grid for windows. When changing the study mask, generate coverage once in a clean OUT directory before running the print pass, then regenerate after detection. Source order determines the compact roadRows lookup. Rebuild for any change to the survey, roads, trace inputs or review manifest. In coverage-review.json, key cells by permanent ID and each signed layer by sources, streets, passages, freeways, rail, nature, buildings or validation. Each sign-off requires reviewer, date, sources and scope. Keep an unresolved cell open. Do not sign off entire areas from sampled observations. Contact within one foot is a topology diagnostic, never a graph edge. No gameplay path, current transit schedule or building progress award changes.
+
+## Prototype 27 · Census comparison
+
+Game map → Layers → Census comparison opens an independent SVG study. Each of
+the three samples starts with hand-picked D301 street and rail centers on
+the registered six-foot print. Raw paths, adjusted paths and the proposed
+March 2 paths are separate. These observations do not update gameplay,
+street widths, approved footprints, route schedules or research credit.
+
+Run `python -B roadmap/gis/census_pilot.py INPUT` against the private
+print_study arrays. Build with `npm test` and run `node tests/census-pilot.cjs`.
+The private input arrays and original scans stay out of the repository.
+The generator samples opposing ink at 24-foot intervals. Labels, folds,
+enumeration lines and other features affect this diagnostic. Never turn
+a positive ink response into a street. Modern D444 and D457 support
+location only. Use shared junctions and up to four nearby inverse-square
+weighted offsets. Additional same-name matches are limited to 45 feet
+and an absolute tangent cosine of at least 0.95. Retain ambiguous gaps.
+
+The 12 eastern Downtown runs use nine paired crossings and earlier
+D104 / D290 studies. Junius Heights uses 15 junctions across nine runs.
+Central uses 18 controls, primarily north of Hall. Its 19 paths include
+the railroad. Use D43 for the January 31 Hall underpass start and
+March 3 first rail removal. The Hall symbol is approximate. Avoid
+asserting access or a street connection across the Ross and San Jacinto
+paper break. The southern approach remains unadjusted.
+
+Compare RMS distance in feet before local fitting with leave-one-out
+errors at the same controls. Values describe registration in this sample.
+They measure neither city coverage nor the accuracy of every feature.
+Do not extrapolate corrections to adjoining panels. Review block order
+and major changes against earlier sources before expanding.
+
