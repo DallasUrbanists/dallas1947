@@ -2,7 +2,11 @@ const assert=require('node:assert/strict')
 const fs=require('node:fs')
 
 module.exports=function checkStops(step){
- const [routes,index]=step('streetcarFixture.args')
+ const [original,index]=step('streetcarFixture.args')
+ const routes=step('streetcarFixture.all')
+ assert.equal(routes.length,35)
+ assert.equal(original.length,18)
+ assert.equal(routes.filter(r=>r.extension).length,17)
  const advance=step('advanceTransit'),pose=step('streetcarPose')
  const ids=new Set(),platforms=new Set(),out=[]
  const board=[]
@@ -19,10 +23,10 @@ module.exports=function checkStops(step){
   starts.forEach((x,i)=>{
    if(i)assert.equal(x-starts[i-1],60*intervals[[32400,64800,79200].filter(t=>starts[i-1]>=t).length])
   })
-  board.push({line:r.line,name:r.name,mode:r.mode,from:r.trip.from[1],to:r.trip.to[1],
+  board.push({trial:step("trialSigns").includes(+r.line),pattern:r.sunday.pattern,line:r.line,name:r.name,mode:r.mode,from:r.trip.from[1],to:r.trip.to[1],
    mph,dwell,starts,intervals,duration,stops:r.calls.map((s,i)=>({id:s.id,name:s.name,departure:calls[i]}))})
  }
- assert.equal(new Set(board.map(x=>x.line)).size,18)
+ assert.equal(new Set(board.map(x=>x.line)).size,35)
  for(const [mode,limit] of Object.entries({'Streetcar':251,'Trolley coach':30,Bus:248})){
   const events=board.filter(r=>r.mode===mode).flatMap(r=>r.starts.flatMap(t=>[[t,1],[t+r.duration+300,-1]]))
   let active=0,peak=0
@@ -47,7 +51,16 @@ module.exports=function checkStops(step){
    assert(s.at>0&&s.at<trip.length)
    assert(!i||s.at>calls[i-1].at)
    const {xy}=pose(trip,s.at)
-   if(s.outer){
+   if(r.extension){
+    assert.equal(s.checks.length,0)
+    assert.equal(index.get(s.on).type,'street')
+    assert(step('phaseStreetPaths')(index.get(s.on),false).length)
+    assert(Number.isInteger(s.cross)||index.get(s.cross).type==='street')
+    assert(!/Viaduct|Freeway/.test(index.get(s.on).name))
+    assert(s.note.includes('unverified'))
+    assert(s.platform.members.every(m=>m.name===s.name&&step('tramFeet')(pose(m.parent.trip,m.at).xy,s.center)<12))
+    assert(Math.hypot(s.center[0]-xy[0],s.center[1]-xy[1])<.01)
+   }else if(s.outer){
     platforms.add(s.platform)
     if(s.feeder)feeders++
     assert(s.platform.members.every(o=>o.outer&&o.name===s.name&&
@@ -60,7 +73,7 @@ module.exports=function checkStops(step){
     assert(s.note.includes('D35')&&s.note.includes('unverified'))
    }
    out.push({line:r.line,id:s.id,name:s.name,order:s.ordinal,at:s.at,xy,mode:r.mode,
-    source:s.outer?'estimate':'Downtown',platform:s.platform.members.map(p=>p.id).sort()[0],
+    reference:s.ref,source:r.extension?'estimate':s.outer?'estimate':'Downtown',platform:s.platform.members.map(p=>p.id).sort()[0],
     street:s.streetId,on:s.on,cross:s.cross,feeder:s.feeder,note:s.note})
   }
   // A frame longer than a block must still stop at the first visit.
@@ -82,10 +95,14 @@ module.exports=function checkStops(step){
   advance(car,100,1e6)
   assert.equal(car.station,calls[0].at)
  }
- assert.equal(ids.size,828)
+ assert.equal(ids.size,1272)
+ assert.equal(out.filter(s=>s.reference==='court').length,2)
+ assert.equal(out.filter(s=>s.line==='32').length,15)
+ assert(out.some(s=>s.line==='2'&&s.name==='Seventh & Bishop'&&s.reference==='42'))
+ assert(out.some(s=>s.line==='6'&&s.name==='Bryan & Fitzhugh'&&s.reference==='43'))
  assert.equal(platforms.size,533)
  assert.equal(feeders,24)
  if(process.env.DALLAS_STOP_EXPORT)fs.writeFileSync(process.env.DALLAS_STOP_EXPORT,
    JSON.stringify({revision:step('snapshot.revision'),units:'survey feet',calls:out}))
- console.log('Stop playback passed · 828 visits, 533 outer positions, 24 transfer references')
+ console.log('Stop playback passed · 1272 visits across 35 signs')
 }

@@ -1,11 +1,34 @@
 const assert=require('node:assert/strict')
 module.exports=function verifyFleet(step){
  const build=step('fleetNetwork'),day=step('fleetDay'),at=step('fleetAt')
- const lines=build(step('streetcarFixture.args[0]'))
+ const lines=build(step('streetcarFixture.all'))
  assert.equal(lines.length,35)
  assert.equal(lines[0].pair,6)
  assert.equal(lines[15].pair,2)
  assert.notDeepEqual(lines[19].trip.track,lines[22].trip.track)
+ // Every intermediate visit has the same distance and clock in the
+ // published timetable, single-route player and fleet simulation.
+ const starts=day(lines,true)
+ for(const l of lines){
+  const bus=starts.fleet.find(b=>b.legs.some(a=>!a.back&&a.line===l))
+  const leg=bus.legs.find(a=>!a.back&&a.line===l)
+  const {service:s,trip:t}=l
+  assert.equal(s.calls.length,t.calls.length)
+  for(const [j,stop] of t.calls.entries()){
+   const depart=leg.start+s.calls[j]
+   for(const instant of [depart-s.dwell,depart-.01]){
+    const state=at(bus,instant)
+    assert.equal(state.state,'At stop')
+    assert.equal(state.stop,stop.name)
+    assert(Math.abs(state.station-stop.at)<.001)
+   }
+   assert.equal(at(bus,depart).state,'In service')
+  }
+  const last=l.service.starts.at(-1)
+  assert.equal(l.service.starts.filter(t=>t===last).length,1)
+ }
+ for(const b of starts.fleet)for(const a of b.legs)if(a.back)
+  assert.equal(at(b,a.start+(a.end-a.start)/2).state,'Returning')
  const geo=step('fleetGeometry')
  assert.equal(geo.plaza.length,5)
  assert.equal(new Set(geo.links.map(l=>l.id)).size,geo.links.length)

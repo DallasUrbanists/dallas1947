@@ -112,3 +112,109 @@ function sundayTime(seconds){
  return (Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+
   (m%1440<720?' am':' pm')+(m>=1440?' Mon':'')
 }
+
+// Additional signs use the exact fleet centerlines. Never add roadmap credit
+// or imply boarding rights from the fact that a crossing is mapped.
+const scheduleEvidence={
+ '42':'D35 · Feeder 42 names Seventh and Bishop. The transfer point is approximate.',
+ '43':'D35 · Feeder 43 lists Belmont. This reverse-direction crossing is inferred.',
+ court:'D153 and D154 describe one 1946 Myrtle–Belmont trip. This opposite-direction stop is inferred.',
+ control:'D35 corridor with a D444 modern crossing used only to estimate position.',
+ bend:'D35 · Estimated airport approach at the bend. No terminal boarding record.'
+}
+const terminalContext={
+ 2:'Feeder 53 directs riders to the end of Ervay for Fruitdale.',
+ 7:'Feeder 44 directs riders to the end of Harwood for Grand.',
+ 25:'Feeder 40 lists the Greenway terminal as a transfer for Bluff View.',
+ 28:'Feeder 40 lists the Lemmon terminal as a transfer for Bluff View.',
+ 33:'Feeder 56 mentions the Kessler connection at Edgefield and Stewart.'
+}
+function extendSunday(routes,register,index,add,colors){
+ const result=routes.slice()
+ const platforms=new Map()
+ function remember(s){
+  if(!platforms.has(s.name))platforms.set(s.name,[])
+  platforms.get(s.name).push(s)
+ }
+ for(const r of routes)for(const s of r.calls)remember(s)
+ for(const [i,[name,from,to,note]] of signReview.entries()){
+  const n=i+1,line=String(n)
+  if(routes.some(r=>+r.line===n))continue
+  const rec=register[n],mode=n<=18?'Streetcar':'Bus',trial=trialSigns.includes(n)
+  const pts=n===6?routes.find(r=>+r.line===1).trip.track.slice().reverse():fleetGeometry.paths[n]
+  let length=0
+  const track=pts.map(([x,y],k)=>{
+   if(k)length+=tramFeet([x,y],pts[k-1])
+   return [x,y,length]
+  })
+  if(!rec?.visits?.length||Math.abs(rec.feet-length)>.01)throw Error('Rebuild service '+n)
+  const id='transit/local/'+n
+  const trip={track,length,mode,from:[from,from],to:[to,to],note}
+  const r={id,type:'route',line,mode,tram:mode==='Streetcar',trial,extension:true,
+   name:line+' · '+name,sub:mode+(trial?' · Trial only':' · Estimated run'),
+   alias:'Route '+line+' '+name+' '+from+' '+to,paths:[track],trip,
+   color:colors[(n+7)%colors.length],started:true,note:from+' → '+to+'. '+note}
+  add(r)
+  r.calls=rec.visits.map(([at,label,on,cross,ref,downtown,shared],j)=>{
+   const pose=streetcarPose(trip,at)
+   if(!(at>0&&at<length&&(!j||rec.visits[j-1][0]<at))||
+    !phaseStreetPaths(index.get(on),false).length||(!Number.isInteger(cross)&&!index.has(cross)))
+    throw Error('Check '+line+' at '+label)
+   const source=scheduleEvidence[ref]||'Estimated from a mapped crossing along the modeled corridor.'
+   const s={id:id+'/call/'+on+'/'+cross,type:'stop',name:label,at,ordinal:j+1,parent:r,
+    sub:r.sub+' · '+r.name,alias:r.alias,paths:[[pose.xy]],on,cross,streetId:on,ref,
+    outer:!downtown,downtown,started:!!ref,
+    note:source+(shared?' Aligned to the existing Downtown platform.':' Placed about 65 ft before the junction.')+' Exact curb and March 2 operation unverified.'}
+   add(s)
+   const nearby=platforms.get(label)?.find(p=>!!p.outer===s.outer&&
+    p.platform.members.every(v=>v.parent!==r&&tramFeet(downtown?streetcarPose(v.parent.trip,v.at).xy:v.center,s.center)<(downtown?12:1.99)))
+   s.platform=nearby?.platform||{name:label,angle:(pose.heading+90)*Math.PI/180,members:[]}
+   s.platform.members.push(s)
+   remember(s)
+   return s
+  })
+  r.downtown=r.calls.filter(s=>s.downtown)
+  trip.calls=r.calls
+  r.sunday=sundayService(r)
+  result.push(r)
+ }
+ return result.sort((a,b)=>a.line-b.line)
+}
+
+// Use a small spatial index to assign additional display lanes outside
+// existing ones. Offsets affect SVG rendering only, never the vehicle path.
+function sundayLanes(routes){
+ const cells=new Map(),key=(x,y)=>Math.floor(x/200)+','+Math.floor(y/200)
+ for(const r of routes.filter(r=>!r.extension).concat(routes.filter(r=>r.extension))){
+  if(r.trip.error)continue
+  const segments=r.trip.segments||[]
+  if(r.extension){
+   const track=r.trip.track
+   for(let i=1;i<track.length;i++){
+    const a=track[i-1],b=track[i],dx=b[0]-a[0],dy=b[1]-a[1],d=b[2]-a[2]
+    const normal=[-dy/d,dx/d],occupied=[]
+    const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2
+    for(const s of cells.get(key(x,y))||[]){
+     const [u,v]=s.points,px=v[0]-u[0],py=v[1]-u[1],len=Math.hypot(px,py)
+     if(Math.abs(normal[0]*px+normal[1]*py)>.18*len)continue
+     const t=Math.max(0,Math.min(1,((x-u[0])*px+(y-u[1])*py)/(len*len)))
+     if(Math.hypot(x-u[0]-t*px,y-u[1]-t*py)>5)continue
+     const [nx,ny]=s.part.normal||(s.part.h?[.24254,.97014]:[.97014,-.24254])
+     occupied.push(s.part.lane*(normal[0]*nx+normal[1]*ny))
+    }
+    const lane=occupied.length?1+Math.round(2*Math.max(...occupied))/2:0
+    segments.push({points:[a,b],part:{lane,normal,h:Math.abs(dx)>Math.abs(dy)}})
+   }
+   r.trip.segments=segments
+  }
+  for(const s of segments){
+   const [a,b]=s.points
+   for(let x=Math.floor((Math.min(a[0],b[0])-5)/200);x<=Math.floor((Math.max(a[0],b[0])+5)/200);x++)
+    for(let y=Math.floor((Math.min(a[1],b[1])-5)/200);y<=Math.floor((Math.max(a[1],b[1])+5)/200);y++){
+     const k=x+','+y
+     if(!cells.has(k))cells.set(k,[])
+     cells.get(k).push(s)
+    }
+  }
+ }
+}

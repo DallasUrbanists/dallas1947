@@ -1,6 +1,31 @@
-# Game map · Prototype 48
+# Game map · Prototype 49
 
-Open **Game map → Layers** for **3**, **4** or **16**. Use **Fleet corridors** for the remaining signs in this review. Open **Route review** in the panel to compare the current estimate to Prototype 47. In the Sunday fleet, the all-sign scenario includes five trials. The reduced scenario omits 13, 18, 19, 30 and 32.
+Choose **Game map → Layers → Sunday stops**. The first 17 buttons cover the additions. **Other Sunday routes** holds the original 18. Pick a departure to update every stop and the terminal arrival. Click a stop for the other departures and any shared signs. For movement in clock time choose **Sunday fleet**. The single-line controls animate the geometry at an accelerated pace.
+
+## Sunday, March 2, 1947 · Dallas local time
+
+All 35 destination signs now use the same stop model in the route inspector and fleet. The 17 additions contribute 444 intermediate visits, 867 starts and 23,556 timed calls. Across all 35 signs the model has 1,272 intermediate visits, 936 display platforms, 1,946 origin departures and 75,472 timed calls. Origins and terminal arrivals are separate from intermediate calls. Twenty-four starts finish on Monday. Sunday owns the simulated starts, and Monday arrivals retain their calendar date.
+
+| Pattern | Signs added | 6–9 am | 9 am–6 pm | 6–10 pm | 10 pm–midnight |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Trunk | 6 | 20 min | 12 min | 15 min | 30 min |
+| Local | 2, 5, 7, 8, 9, 15, 28 | 30 min | 15 min | 20 min | 30 min |
+| Branch | 13, 19, 21, 25, 26, 29, 30, 32, 33 | 30 min | 20 min | 30 min | 60 min |
+
+These are the earlier fleet scenario's starting intervals and staggered offsets. Frequent service on 6 matches its modeled partner 1. The local tier covers established corridors and matches 2 with 16 and 5 with 15. The branch tier limits assumed service on shorter, peripheral and uncertain workings. These are simulation choices. There is no dated run card establishing these hours, speeds, stops or a Sunday or holiday exception. D77 records vehicles only. D250 concerns shopping and worker demand. No weekday peak rule was applied.
+
+## Placement and evidence
+
+- Read D35, May 1942 operator key, for corridors and transfer references. Feeder 42 names Seventh and Bishop. Feeder 43 lists Belmont and the reverse-direction Bryan crossing is inferred. See also 40 for Lemmon and Greenway, 44 for Harwood, 53 for Ervay and 56 for Kessler. These references confer no boarding rights or timed transfers.
+- D153 and D154 concern a single 1946 trip. Lamar at Young and Main are useful anchors for 6 in the opposite direction. D22 and D53 inform the 2/16 pairing. D78 and D80 describe later networks. Keep the earlier route qualifications below.
+- The new calls follow mapped approaches at about 65 feet before selected junctions. Prioritize intersecting services and major streets. Use a minimum separation of 320 feet in the core, 570 feet elsewhere and 1,850 feet on the express trial before fitting to established platforms. Match 68 Downtown visits to earlier same-direction stations. D444 supplies approximate crossing coordinates only. The junctions can be reference streets outside the active scope. No new street or track geometry was added.
+- The Trinity viaducts have no intermediate boarding. Sparse coverage near Corinth south of Morrell and along the Gilford airport approach remains open. Seek period stop orders, a timed Sunday sheet, holiday amendments and dated terminal plans.
+- Each new register visit contains distance in feet, display name, approach ID, cross street ID or numerical D444 control, evidence key, Downtown flag and optional platform fit flag. Empty evidence keys indicate junction estimates. All trip IDs derive from the sign and start second. Platform sharing does not merge visits.
+- Use 14 mph by streetcar, 15 by trolley coach and 16 by bus, including junction delay. Allow 15 seconds per call and five minutes for recovery. The vehicle reaches each call 15 seconds before its departure. Empty returns make no passenger stops. The all-sign case uses 83 streetcars, 55 buses and 8 trolley coaches. Omitting trials 13, 18, 19, 30 and 32 gives 1,716 starts with 75 streetcars, 43 buses and 8 trolley coaches. No overnight carry-in or actual historical dispatch is asserted.
+
+Run `npm test` with DALLAS_STOP_EXPORT, DALLAS_SUNDAY_EXPORT and DALLAS_FLEET_EXPORT set to three distinct JSON output paths for the stop, timetable and fleet records. The estimates belong to the roadmap. The playable simulation, dated research checks and Typical Dallas are independent.
+
+## Archive · Prototype 48
 
 ## Junius Heights and Highland Park
 

@@ -19,7 +19,7 @@ module.exports=function testGameMap(step,select){
    globalThis.streetcarFixture={check:runStreetcars,args}
    return runStreetcars(...args)
   }`)
- step("page('game-map')")
+ step("page('game-map'); streetcarFixture.all=[...streetcarFixture.args[1].values()].filter(f=>f.type==='route')")
  require('./streetcars.cjs')(step)
  require('./through-runs.cjs')(step)
  require('./route-stops.cjs')(step)
@@ -208,13 +208,26 @@ module.exports=function testGameMap(step,select){
  for(const [width,height] of [[390,720],[1280,760]]){
   canvas.clientWidth=width;canvas.clientHeight=height
   step("page('game-map')")
+  for(const r of step('streetcarFixture.all').filter(r=>r.extension)){
+   click({tram:r.line})
+   assert.match(panel.innerHTML,/Choose a departure/)
+   assert.match(panel.innerHTML,/Arrival · /)
+   assert.match(panel.innerHTML,/Full schedule/)
+   assert.equal(panel.innerHTML.includes('Trial only'),r.trial)
+   assert.equal((panel.innerHTML.match(/data-clock=/g)||[]).length,r.calls.length+1)
+   assert.doesNotMatch(panel.innerHTML,/undefined|NaN/)
+   assert.doesNotMatch(canvas.innerHTML,/NaN|Infinity/)
+   click({go:String(r.calls[0].n)})
+   assert.match(panel.innerHTML,/At this stop/)
+
+  }
   click({gm:'streetcars'})
-  assert.match(panel.innerHTML,/10 \/ 10/)
-  assert.match(panel.innerHTML,/538<\/b>stop visits/)
+  assert.match(panel.innerHTML,/18<\/b>destination signs/)
+  assert.match(panel.innerHTML,/771<\/b>stop visits/)
   assert.doesNotMatch(panel.innerHTML,/ · 1 turns/)
   assert.match(panel.innerHTML,/7 routes/)
   const lines=Array.from(panel.innerHTML.matchAll(/data-tram="(\d+)"/g),m=>m[1])
-  assert.deepEqual(lines,'1 3 4 10 11 12 14 16 17 18'.split(' '))
+  assert.deepEqual(lines,Array.from({length:18},(_,i)=>String(i+1)))
   const searchResults=query('Gaston Fitzhugh')
   assert.match(searchResults,/Gaston &amp; Fitzhugh/)
   const stop=step("streetcarFixture.args[0].find(r=>r.line=='20').calls.find(s=>s.name==='Gaston & Fitzhugh')")
@@ -224,25 +237,25 @@ module.exports=function testGameMap(step,select){
   assert.match(panel.innerHTML,/Next stop/)
   assert.match(panel.innerHTML,/At this stop/)
   assert.match(panel.innerHTML,/Full schedule/)
-  assert.match(canvas.innerHTML,/data-lines="20 23"/)
+  assert.match(canvas.innerHTML,/data-lines="19 20 23"/)
   click({go:String(stop.parent.n)})
   assert.match(panel.innerHTML,/1942 transfer reference/)
   assert.match(panel.innerHTML,/Modeled stops · 60/)
-  assert.equal((panel.innerHTML.match(/data-clock=/g)||[]).length,60)
+  assert.equal((panel.innerHTML.match(/data-clock=/g)||[]).length,61)
   assert.match(panel.innerHTML,/Choose a departure/)
   archive(false)
   click({gm:'coaches'})
-  assert.match(panel.innerHTML,/8 \/ 8/)
-  assert.match(panel.innerHTML,/290<\/b>stop visits/)
+  assert.match(panel.innerHTML,/17<\/b>destination signs/)
+  assert.match(panel.innerHTML,/501<\/b>stop visits/)
   const coaches=Array.from(panel.innerHTML.matchAll(/data-tram="(\d+)"/g),m=>m[1])
-  assert.deepEqual(coaches,'20 22 23 24 27 31 34 35'.split(' '))
+  assert.deepEqual(coaches,Array.from({length:17},(_,i)=>String(i+19)))
   for(const tram of lines.concat(coaches)){
    click({tram})
    assert.match(panel.innerHTML,/Connected in travel order/)
    if(['23','24','27','31','34','35'].includes(tram))assert.match(canvas.innerHTML,/data-return=/)
    assert.match(panel.innerHTML,lines.includes(tram)?/Run streetcar/:['24','34'].includes(tram)?/Run trolley coach/:/Run bus/)
    assert.doesNotMatch(panel.innerHTML,/undefined|NaN/)
-   if(['3','20','24'].includes(tram)){
+   if(['2','3','20','24','32'].includes(tram)){
     // Set a bounded clock for the SVG player without replacing the map's
     // normal requestAnimationFrame queue or relying on real time.
     step('globalThis.performance={now:()=>0}')
@@ -573,18 +586,18 @@ module.exports=function testGameMap(step,select){
  click({gm:'layers'})
  assert.match(select('#gmChoices').innerHTML,/Transit/)
  click({gm:'focus'})
- assert.equal((select('#gmKey').innerHTML.match(/data-go=/g)||[]).length,18)
+ assert.equal((select('#gmKey').innerHTML.match(/data-go=/g)||[]).length,35)
  assert.match(canvas.innerHTML,/circle/)
  // Elm & Akard is modeled on both approaches. One marker per platform,
  // with only its own serving routes. Zooming cannot merge the platforms.
- const sharedHit=canvas.innerHTML.match(/<rect [^>]*data-feature="(\d+)" data-lines="1 20 23 24 27"[^>]*><title>Elm &amp; Akard/)
+ const sharedHit=canvas.innerHTML.match(/<rect [^>]*data-feature="(\d+)" data-lines="1 5 8 19 20 23 24 27 32"[^>]*><title>Elm &amp; Akard/)
  assert(sharedHit)
- assert.match(canvas.innerHTML,/<rect [^>]*data-lines="22 34"[^>]*><title>Elm &amp; Akard/)
+ assert.match(canvas.innerHTML,/<rect [^>]*data-lines="6 15 22 30 34"[^>]*><title>Elm &amp; Akard/)
  const marker={button:0,pointerId:6,target:{closest:()=>({dataset:{feature:sharedHit[1]}})},clientX:612,clientY:304}
  canvas.onpointerdown(marker);canvas.onpointerup(marker);step('0')
  assert.match(panel.innerHTML,/Shared stop/)
- assert.equal((panel.innerHTML.match(/View route/g)||[]).length,5)
- assert.match(canvas.innerHTML,/<rect [^>]*rx="7"[^>]*data-lines="1 20 23 24 27"/)
+ assert.equal((panel.innerHTML.match(/View route/g)||[]).length,9)
+ assert.match(canvas.innerHTML,/<rect [^>]*rx="7"[^>]*data-lines="1 5 8 19 20 23 24 27 32"/)
  click({gm:'home'})
  click({gm:'progress'})
  assert.equal(select('[data-gm="focus"]').hidden,true)
@@ -597,7 +610,7 @@ module.exports=function testGameMap(step,select){
  assert.match(select('#gmScale').innerHTML,/ mi/)
  assert(!canvas.innerHTML.includes('NaN'))
  canvas.clientWidth=360;canvas.clientHeight=590
- step("page('game-map')")
+ step("page('game-map'); streetcarFixture.all=[...streetcarFixture.args[1].values()].filter(f=>f.type==='route')")
  click({gm:'home'})
  click({gm:'in'})
  assert.match(select('#gmScale').innerHTML,/ ft/)

@@ -12,7 +12,7 @@ module.exports=function checkCorridors(step){
   assert(paths(index.get(id),true).length)
  }
  assert.equal(paths(index.get('R11-051'),true).length,0)
- const fleet=step('fleetNetwork')(routes)
+ const fleet=step('fleetNetwork')(step('streetcarFixture.all'))
  const near=(pts,[x,y])=>pts.some(p=>Math.hypot(p[0]-x,p[1]-y)<.1)
  for(const r of routes){
   const t=r.trip,n=+r.line
