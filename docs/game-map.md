@@ -1,3 +1,30 @@
+# Game map · Prototype 43
+
+## Sunday fleet and route audit
+
+Open Game map → Layers → Sunday fleet. Choose the full 35-number experiment or the narrower 30-sign experiment. Start playback, scrub Sunday into Monday, inspect a sign or tap a vehicle to see its duty. Use the individual streetcar and coach tests to compare the earlier 18 paths. The fleet overlay is independent of gameplay, scored research, historical schedules, and the street inventory.
+
+### Audit method
+
+The working set is an index of possible **destination numbers**. A number is not necessarily a whole line. D35 (May 1942) maps branches and Downtown turns. D78 (June 1953) is later comparison evidence. Neither establishes the March 2, 1947 assignments. The route-by-route notes, trial identifiers, alignment coordinates and coverage measurements live in roadmap/fleet.js. The GIS 43 review archive contains the full audit, geometry controls and duty exports.
+
+* D153 and D154 concern one 1946 incident. They link Myrtle to Belmont. Sign 6 tests returning along 1 with reversed calls. The exact Downtown return via Austin is open.
+* D80 (September 10, 1949, Dallas Express p. 8) names Junius Heights–Highland Park, Sunset–Second and Hampton–Forney. Their opposite signs use the same modeled corridors. The later Main assignments cannot settle the earlier Commerce approaches. D80 also announces the end of State–Trinity Heights, tested here as 5/15. Common tracks do not establish identical stopping patterns.
+* D22 and D53 favor testing Ervay–Seventh in 1946 over backdating the later Seventh–Oak Lawn pairing. Test 2/16 on that basis. Compare 16–18 in the earlier single-line tests. In the fleet, 17 and 18 have a provisional Downtown turnback. D36 places their conversion after March. D35 feeder directions 46 and 48 route Sunday transfers via Mount Auburn, a reason for caution about Parkview.
+* D35 shows the Elm and Gaston trunk, Skillman and the Abrams side of the Lakewood loop. The 20/22 cycle and an extra 23 branch are provisional. D80 groups services without specifying dispatches. The projected loop handoff is not a proven layover.
+* Slots 13 (Forest number unresolved), 19 and 30 (later numbers), 18 and 32 (Sunday questions) run only in the full stress test. The reduced case is also speculative. No timetable changes are asserted. Route 32 represents one express path, not every variant.
+* D35 operative map references use the lower-right key, lower-left Downtown inset, and outer linework. D560 provides retrospective context only. D77 is a systemwide fleet screen.
+
+The coverage percentage measures each line within 40 feet of game streets or the dedicated railway viaduct. Shared mileage uses the same buffer around a second line and divides by the selected direction's length. Rounding to 100% does not establish centerline identity or historical verification. Dashed corridors use working control points, including missing street sections. They are not street repairs. Check the low street matches first, especially the northern expresses, Maple, Love Field and Oak Lawn. No building clearance, rail curvature, grade separation, trolley wire or turnback certification for new paths.
+
+### Operations
+
+Prior Sunday start times retained. Added signs use the existing 12/15/20-minute daytime patterns. Paired signs use the same frequency. New unpaired city service generally uses the branch budget except the longer Oak Lawn, Harwood, Crosstown and Lemmon services. No frequency comes from a map. Where stop records do not transfer, allow 15 seconds per 930 ft (2,800 ft on the express) within overall running time, without creating new stop claims. Detailed runs hold at their modeled calls. Empty return timing is a conservative travel allowance.
+
+Assign in time order, using the earliest ready vehicle at the matching terminal and sign. Allow five minutes after each arrival. Vehicles with no opposing sign return empty along their modeled path, recover and re-enter the pool. Paired signs consume existing starts. Idle vehicles remain at the terminal until their next duty. After final recovery they go off duty in place. The test starts with staged vehicles and omits depot movements, actual turn geometry, driver scheduling, traffic interactions and Saturday carry-in. It does not imply overnight service. All times are Dallas local.
+
+Run npm test with DALLAS_FLEET_EXPORT set to an absolute JSON path to export both scenarios. Each event encodes vehicle, sign, start and end in local seconds from midnight, then the empty-return flag. Tests check coverage, unique dispatches, terminal continuity, same-mode reuse, sampled positions and recovery windows.
+
 # Game map · Prototype 42
 
 ## Sunday service scenario

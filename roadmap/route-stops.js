@@ -83,6 +83,9 @@ const sundayPatterns = {
 }
 // The offset in minutes staggers shared starts (20/23 and 17/18).
 const sundayPlan = {
+ 2:['local',0],5:['local',2],6:['trunk',0],7:['local',5],8:['local',9],9:['local',6],
+ 13:['branch',4],15:['local',2],19:['branch',8],21:['branch',3],25:['branch',6],
+ 26:['branch',12],28:['local',8],29:['branch',9],30:['branch',10],32:['branch',14],33:['branch',2],
  1:['trunk',0],3:['trunk',3],4:['trunk',3],
  10:['local',0],12:['local',0],11:['trunk',6],14:['trunk',6],
  16:['local',0],17:['local',0],18:['local',7],

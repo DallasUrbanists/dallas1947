@@ -348,3 +348,15 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
 #gmInfo .gmTimes{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;font-size:13px}
 #gmInfo .gmSunday summary{cursor:pointer;padding:10px 0;font-weight:bold}
 #gmInfo .gmSunday small{display:block;line-height:1.4}
+
+#gmInfo .gmDispatch{background:#f3eddd;border-top:2px solid #bb903c;padding:10px 12px;margin:12px 0;font-variant-numeric:tabular-nums}
+#gmInfo .gmDispatch select{background:#fffef7;color:#123a33;font:inherit;width:100%;padding:7px;margin:3px 0;border:1px solid #b5a988;border-radius:5px}
+#gmInfo .gmDial{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+#gmInfo .gmDial output{font:22px Georgia,serif;color:#123a33}
+#gmInfo .gmDial select{width:82px}
+#gmClock{width:100%;accent-color:#165449;cursor:pointer}
+#gmInfo .gmDispatch button{flex:1;min-height:40px;text-align:center}
+#gmInfo [data-gm=playFleet]{background:#12493e;color:#fff}
+#gmCounts{font-size:13px;line-height:1.55;margin-top:7px;color:#143e37}
+#gmInfo .gmKeyFleet{color:#125448;font-weight:bold}
+.gmKeyFleet b{color:#285989}.gmKeyFleet em{color:#693e77}.gmKeyFleet i{color:#8c452d}
