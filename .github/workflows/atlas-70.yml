@@ -1,0 +1,25 @@
+name: Verify Atlas 70 standalone
+on:
+  push:
+    branches: [build/atlas-70-private]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Stage only the verified standalone file
+        run: |
+          git hash-object index.html
+          echo '7df8571e323a17123bc5a5b86abc5df57f3348f9a2487326d7e08cf42177ea8f  atlas/index.html' | sha256sum -c -
+          node tests/paper.cjs
+          sha256sum index.html
+          git add index.html atlas/index.html
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Build verified Atlas 70 root'
+          git push origin HEAD:build/atlas-70-private
