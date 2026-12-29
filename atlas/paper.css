@@ -81,8 +81,8 @@
 .paperDialog #rideWay{font:600 14px system-ui;margin-left:.5em;white-space:nowrap}
 .journeyLine{font-size:1.12em;margin:0 0 14px}
 .dayChoice{position:relative;display:inline-block}
-.dayChoice:after{content:"\25be";position:absolute;right:0;top:2px;pointer-events:none}
-.paperDialog #rideDay{appearance:none;padding-right:17px}
+.dayChoice:after{content:"";position:absolute;right:.18em;top:50%;transform:translateY(-30%);border:.36em solid transparent;border-top:.46em solid currentColor;pointer-events:none}
+.paperDialog #rideDay{appearance:none;field-sizing:content;color-scheme:light;text-transform:uppercase;padding:3px 1.35em 3px 0;line-height:1.55}
 .issue{text-transform:none;letter-spacing:.03em}
 .print .mast small{line-height:1.55}
 @media(max-width:520px){.print .mast>span{display:grid;min-width:48px;min-height:42px;padding:4px;font-size:11px}.print .mast{gap:12px;letter-spacing:.025em}.print .mast small{font-size:10px;letter-spacing:.04em}.paperDialog #rideWay{margin-left:0}}
@@ -104,3 +104,8 @@
 .print .timesheet thead [data-hour]{white-space:nowrap}
 .print .timesheet tbody th{overflow-wrap:anywhere}
 .print .timesheet .note{max-width:100%}
+
+.print .mast small>span,.dayChoice{white-space:nowrap}
+.paperDialog #rideDay option{color:var(--ink);background:#fffdf4;font:600 14px system-ui;text-transform:none}
+.paperDialog #rideDay option:checked{background:var(--ink);color:white}
+.print .mast small{white-space:normal}

@@ -10,6 +10,15 @@ assert.equal(targetHour([6,10,14],12),2)
 assert.equal(targetHour([6,10,14],22),2)
 book=city.routes.map(r=>({...r,plate:r.mode==='Streetcar'?'tram':'bus',points:[r.from,r.to],companies:['drt'],group:'Local'})).concat(linesCatalog.services)
 assert.equal(new Set(book.map(pamphletId)).size,81)
+for(const labels of [['Weekday','Weekend'],['Monday-Thursday','Friday','Saturday','Sunday'],['Weekday','Saturday','Sunday'],['Daily']]){
+ const r={schedules:labels.map((label,i)=>({label,key:'s'+i,day:i%3}))}
+ for(const schedule of r.schedules){
+  paper={r,schedule}
+  assert.equal(chooseSchedule(r,schedule.key),schedule)
+  assert.equal(paperControls().includes('<select'),labels.length>1)
+  assert(paperControls().includes(schedule.label+' schedule'))
+ }
+}
 for(const r of book)for(let day=0;day<3;day++){
  const b=boardFor(r,day,false)
  if(!b)continue
