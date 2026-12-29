@@ -548,8 +548,7 @@ cvs.onwheel=e=>{
  if(panel||!thirdAvailable()||e.ctrlKey||e.metaKey||!e.deltaY)return
  e.preventDefault()
  const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?500:1)
- if(cameraSettings.mode==='third')changeCameraDistance(currentDistance()+delta*.006)
- else changeCameraFov(cameraSettings.fov+delta*.04)
+ zoomPerspective(delta)
 }
 document.addEventListener('mousemove',e=>{if(mouseLookAllowed()&&document.pointerLockElement===cvs)look(e.movementX,e.movementY)})
 let diagnostics=false,runSeconds=0,framesMs=[],slow=0,reportAt=0

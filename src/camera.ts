@@ -18,11 +18,11 @@ function storeCameraSettings(){
  const {mode,...preferences}=cameraSettings
  try{localStorage.setItem(CAMERA_KEY,JSON.stringify(preferences))}catch{}
 }
-function setCameraMode(next){
+function setCameraMode(next,keepPinch=false){
  const third=next==='third'
  cameraSettings.mode=third?'third':'first'
  storeRoute=null
- if(third){crossing=null;releaseLook(true)}
+ if(third){crossing=null;releaseLook(true,keepPinch)}
  else{
   entryView=null;paintLook()
   if(window.matchMedia?.('(pointer:fine)').matches!==false)tryLook()
@@ -386,16 +386,31 @@ function cameraTouchDown(e){
  cvs.setPointerCapture(e.pointerId);drag=null;pinchGap=touchGap()
  return true
 }
+// Stop at each endpoint first. Only further zoom input changes perspective.
+// Keep the live pinch pair so the same gesture can continue in the new view.
+function zoomPerspective(delta,pinch=false){
+ if(!delta)return
+ if(cameraSettings.mode==='third'){
+  const d=currentDistance(),min=activeRideOrbit()?rideDistanceMin():1.5
+  if(delta<0&&d<=min){
+   setCameraMode('first')
+   changeCameraFov(110)
+  }else changeCameraDistance(pinch?d*(1+delta):d+delta*.006)
+ }else{
+  const fov=cameraSettings.fov
+  if(delta>0&&fov>=110){
+   setCameraMode('third',pinch)
+   changeCameraDistance(activeRideOrbit()?rideDistanceMin():1.5)
+  }else changeCameraFov(pinch?Math.atan((1+delta)/lensForFov(fov))*360/PI:fov+delta*.04)
+ }
+}
 function cameraTouchMove(e){
  if(!touchPoints.has(e.pointerId))return false
  touchPoints.set(e.pointerId,{x:e.clientX,y:e.clientY})
  if(touchPoints.size<2)return false
  let gap=touchGap()
  if(pinchGap>0&&gap>0&&!panel&&thirdAvailable()){
-  const ratio=pinchGap/gap
-  if(cameraSettings.mode==='third')changeCameraDistance(currentDistance()*ratio)
-  // Scale the focal length with finger separation, then convert back to degrees.
-  else changeCameraFov(Math.atan(ratio/lensForFov(cameraSettings.fov))*360/PI)
+  zoomPerspective(pinchGap/gap-1,true)
  }
  pinchGap=gap;return true
 }

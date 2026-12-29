@@ -16,11 +16,12 @@ function paintLook(){
  $('lookState').textContent=on?(fallbackLook?'Hover look':'Mouse look on'):'Mouse look off'
  $('lookBtn').title=on?'L · Release cursor':'L · Turn on mouse look'
 }
-function releaseLook(keep=false){
+function releaseLook(keep=false,keepPinch=false){
  inFlight++
  suspended=keep
  if(!keep)wantsLook=false
- fallbackLook=false;capturing=false;clearCameraTouches()
+ fallbackLook=false;capturing=false
+ if(!keepPinch)clearCameraTouches()
  if(document.pointerLockElement===cvs)document.exitPointerLock()
  paintLook()
 }
