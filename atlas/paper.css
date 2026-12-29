@@ -34,3 +34,17 @@
 .bands span{border-top:6px solid var(--ink);min-width:95px;font:600 13px system-ui;padding-top:4px}
 .bands span:nth-child(even){border-color:var(--trim)}
 .paperTools select{min-width:0;max-width:100%}
+.annotationTools,.proof{font:15px/1.5 system-ui}
+.annotationTools{margin-top:22px}
+.legend{display:flex;gap:12px;flex-wrap:wrap}
+.paperDialog .note{display:inline;padding:0;border:0;background:none;text-align:inherit;font:inherit;color:inherit;border-radius:0;text-decoration-line:underline;text-underline-offset:3px}
+.paperDialog .Verified{color:#146039;text-decoration-style:solid}
+.paperDialog .Estimated{color:#144f90;text-decoration-style:dashed}
+.paperDialog .Extrapolated{color:#893d00;text-decoration-style:dotted}
+.paperDialog .Invented{color:#99202b;text-decoration-style:double}
+.timesheet thead:has(.note) th{background:#f6edd9;color:#202924}
+.note:is(:hover,[aria-current]){background:#ffe393;outline:2px solid #be882e}
+.proof{flex:0 0 33%;padding:20px;box-sizing:border-box;overflow:auto;background:#fdf8ec;border-left:2px solid #cabc9d;overflow-wrap:anywhere}
+.fold:has(.proof){width:min(96vw,1500px)}
+.proof h4{margin:18px 0 4px;color:#18453f}
+@media(max-width:740px){.proof{position:absolute;inset:6% 3%;z-index:9;box-shadow:0 0 0 100vmax #041c1bd9}.fold:has(.proof){width:100%}}

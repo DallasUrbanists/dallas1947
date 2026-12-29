@@ -5,7 +5,7 @@ function paperClaim(key,value,kind='Estimated',why='',sources=[],related=[]){
  const id=paper.id+'/'+key
  const record={id,service:paper.id,value,kind,why,sources,related,period:paperDays[paper.day]+', 1947',assessed:'2026-12-29'}
  paper.claims.set(id,record)
- return esc(value)
+ return paper.notes?'<button class="note '+kind+'" data-fact="'+esc(id)+'" aria-label="'+esc(value)+' · '+kind+'">'+esc(value)+'</button>':esc(value)
 }
 function paperMotion(close){
  const {face,card,dialog}=paper
@@ -35,8 +35,12 @@ function openPaper(r,card,route){
  document.body.append(dialog)
  paper={id:pamphletId(r),r,card,dialog,face:dialog.firstChild,day:selectedDay,claims:new Map(),overflow:document.documentElement.style.overflow}
  document.documentElement.style.overflow='hidden'
- dialog.oncancel=e=>{e.preventDefault();navigateAtlas('routes')}
- dialog.onclick=e=>{if(e.target===dialog||e.target.closest('[data-close]'))navigateAtlas('routes')}
+ dialog.oncancel=e=>{e.preventDefault();navigateAtlas(paper.drawer?paper.path:'routes')}
+ dialog.onclick=e=>{
+  const fact=e.target.closest('[data-fact]')
+  if(fact)return navigateAtlas(paper.path+'/fact/'+fact.dataset.fact.split('/')[1])
+  if(e.target.closest('[data-hide]'))return navigateAtlas(paper.path)
+  if(e.target===dialog||e.target.closest('[data-close]'))navigateAtlas('routes')}
  paperRoute(route)
  dialog.showModal()
  paperMotion(false)
@@ -45,7 +49,7 @@ function openPaper(r,card,route){
 function paperRoute(route){
  const {face}=paper,r=paper.active
  face.firstChild.style.setProperty('--ink',({ter:'#702134',sp:'#78321b'})[r.companies[0]]||'#17493e')
- face.firstChild.innerHTML='<div class="paperTools">'+paperControls()+'<button data-close>Close ×</button></div><section class="print"><header>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'</header><h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1><p>'+r.points.map((s,i)=>paperClaim('point'+i,s)).join(' — ')+'</p>'+passengerGuide(r)+timetable()+'<footer>Dallas 1947 · Reconstructed passenger guide</footer></section>'
+ face.firstChild.innerHTML='<div class="paperTools">'+paperControls()+'<button data-close>Close ×</button></div><section class="print"><header>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'</header><h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1><p>'+r.points.map((s,i)=>paperClaim('point'+i,s)).join(' — ')+'</p>'+passengerGuide(r)+timetable()+noteTools()+'<footer>Dallas 1947 · Reconstructed passenger guide</footer></section>'
 }
 
 function passengerGuide(r){
@@ -84,6 +88,13 @@ function corridor(r,day,back){
 function paperRoute(route){
  const [,,day,direction,trip]=route.split('/')
  const p=paper
+ if(p.path===route.split('/fact/')[0]){
+  const key=route.split('/fact/')[1]
+  if(key)return showFact(key)
+  return hideFact()
+ }
+ hideFact()
+ p.path=route.split('/fact/')[0]
  p.day=serviceDays.includes(day)?serviceDays.indexOf(day):selectedDay
  p.reverse=returnLine(p.r)
  p.back=!!p.reverse&&direction==='return'
@@ -91,7 +102,15 @@ function paperRoute(route){
  p.board=boardFor(p.active,p.day,p.back)
  p.trip=trip
  p.claims.clear()
+ const top=p.face.firstChild.scrollTop,old=p.face.querySelector('.timesheet')
+ if(route.includes('/fact/'))p.notes=true
  paintPaper()
+ p.face.firstChild.scrollTop=top
+ const fresh=p.face.querySelector('.timesheet')
+ if(old&&fresh){fresh.scrollTop=old.scrollTop;fresh.scrollLeft=old.scrollLeft}
+ const notes=p.face.querySelector('#annotationMode')
+ notes.onchange=()=>{p.notes=notes.checked;p.focus='annotationMode';p.path=null;paperRoute(route.split('/fact/')[0])}
+ if(route.includes('/fact/'))showFact(route.split('/fact/')[1])
  p.face.querySelectorAll('select').forEach(el=>el.onchange=()=>{
   p.focus=el.id
   navigateAtlas('routes/'+p.id+'/'+$('#rideDay').value+'/'+$('#rideWay').value)
@@ -147,4 +166,63 @@ function timetable(){
   const offset=b.byTrip?.[j]?.[i]??offsets[i]
   return '<td>'+paperClaim(tag+j+'-'+i,paperTime(t+offset),b.grade?.(j,i)||kind,method+' Trip '+(j+1)+' from '+names[0]+' at '+paperTime(t)+' plus '+offset+' seconds to '+n+'.',refs,[tag+'first',tag+'duration'])+'</td>'
  }).join('')+'</tr>').join('')+'</tbody></table></div>'
+}
+const paperSources={
+ city:'City of Dallas · Thematic Historic Context Statements II, p. 145 · Dallas streetcars under Jim Crow',
+ D35:'Dallas Transportation Map, May 1942 · boarding directions',
+ D78:'DR&T Dallas map, 1953 · downtown boarding key',
+ D250:'Dallas Craftsman 35/21, 1946 · DR&T, To Shoppers · two commuter peaks',
+ D56:'G. C. Werner, Handbook of Texas · Texas Electric Railway · surviving corridors',
+ D121:'Plano Interurban Railway Museum · Myers finding aid · 1943–44 division schedules, not the 1947 timetable',
+ D265:'Southern Pacific, June 2, 1946 · equipment and Houston table M',
+ D266:'Southern Pacific, July 10, 1947 · Dallas and Houston service',
+ D238:'Burlington Route, February–April 1947 · corrected February 23 · tables 76 and 79, pp. 31–36',
+ D96:'Missouri Pacific Lines, April 1947 · Texas & Pacific table 24 dated February 23',
+ D97:'Dallas Union Terminal, June 1943 · timetable 133, train listings',
+ D248:'New York Central, January 19, 1947 · Form 1001, Texas Special connections',
+ D286:'Santa Fe, September 29, 1946 · Dallas listings',
+ D287:'Santa Fe, April 4, 1948 · Dallas listings',
+ D82:'Southwestern Greyhound, June 1947 · tables 16, 20, 22, 28–32 and 47. Later revisions possible.',
+ D91:'Russell’s Guide, July 1948 · table 4407, p. 637, effective July 20, 1947',
+ D85:'Celina Record, September 6, 1945 · p. 3 bus advertisement',
+ D90:'Railroad Commission v. Metro Bus Lines · Jefferson Highway and US 80, 1941–45',
+ D92:'Abilene Reporter-News, January 1, 1947 · Dallas cancellations',
+ D83:'Santa Fe Trailways, July 1945 · tables 22 and 45',
+ D84:'American–Burlington Buslines, winter 1947–48 · table 10',
+ D30:'Dallas City Directory 1944–45 · p. 425 Greyhound',
+ D55:'City of Dallas · Interurban Building landmark nomination, terminal history'
+}
+function noteTools(){
+ return '<div class="annotationTools"><label><input type="checkbox" id="annotationMode" '+(paper.notes?'checked':'')+'> Show inline annotations</label>'+
+ (paper.notes?'<div class="legend">'+['Verified','Estimated','Extrapolated','Invented'].map((k,i)=>'<span class="'+k+'">'+k+' · '+['direct record','service clues','comparison','game choice'][i]+'</span>').join('')+'</div>':'')+'</div>'
+}
+function hideFact(){
+ const p=paper
+ if(!p.drawer)return
+ p.drawer.remove();p.drawer=null;p.face.firstChild.inert=false
+ p.highlight?.removeAttribute('aria-current');p.highlight?.focus({preventScroll:true})
+}
+function showFact(key){
+ const p=paper,id=p.id+'/'+key,c=p.claims.get(id)
+ if(!c)return
+ if(!p.drawer){
+  p.drawer=document.createElement('aside');p.drawer.className='proof';p.face.append(p.drawer)
+ }
+ p.highlight?.removeAttribute('aria-current')
+ p.highlight=p.face.querySelector('[data-fact="'+id+'"]')
+ p.highlight?.setAttribute('aria-current','true')
+ const sources=c.sources.map(k=>paperSources[k]).filter(Boolean)
+ const narrow=window.matchMedia('(max-width:740px)').matches
+ p.face.firstChild.inert=narrow
+ const d=p.drawer
+ d.setAttribute('role',narrow?'dialog':'complementary');d.setAttribute('aria-label','Evidence and rationale')
+ d.innerHTML='<button data-hide>Close notes ×</button><h2>Evidence & rationale</h2><b class="'+c.kind+'">'+c.kind+'</b><h3>'+esc(c.value)+'</h3>'+
+ '<p>'+esc(p.active.name)+' · '+esc(p.active.companies.map(k=>linesCatalog.carriers[k]).join(' / '))+' · to '+esc(p.active.points.at(-1))+' · '+esc(c.period)+'</p>'+
+ '<h4>What we know</h4>'+(sources.length?sources.map(s=>'<p>'+esc(s)+'</p>').join(''):'No independent record cited for this detail.')+
+ '<h4>Why this value</h4>'+esc(c.why||'The Atlas route inventory supplies this label. Its exact usage on this date has not been established.')+
+ (c.related.length?'<h4>Related assumptions</h4>'+c.related.map(k=>esc(p.claims.get(p.id+'/'+k)?.value||k)).join(' · '):'')+
+ '<h4>What would verify this?</h4>'+(c.kind==='Verified'?'Directly supported within the scope described above.':'An effective carrier timetable, tariff or operating order covering this date and direction.')+
+ '<p>Assessed '+c.assessed+'</p>'
+ d.scrollTop=0
+ d.firstChild.focus({preventScroll:true})
 }
