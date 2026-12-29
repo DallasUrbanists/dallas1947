@@ -86,7 +86,7 @@ for(const r of book)for(let day=0;day<3;day++){
   assert(html.includes('data-fact=')&&html.includes('annotationMode')&&html.includes('timesheet'))
   assert.equal((html.match(/<td /g)||[]).length,board.starts.length*board.names.length)
   assert(!html.includes('libfile_'))
-  assert(!/undefined|NaN|Infinity/.test(html),a.name)
+  assert(!/undefined|NaN|Infinity/.test(html.replace(/data:image[/]webp;base64,[A-Za-z0-9+/=]+/g,'')),a.name)
   if(!back||!r.line)for(const c of paper.claims.values()){
    if(day&& !/^[0-2]-|^date$/.test(c.id.split('/')[1]) || back&&r.line)continue
    for(const bucket of [stats.claims,stats.groups[r.group]??={},stats.companies[r.companies.join('+')]??={}])bucket[c.kind]=(bucket[c.kind]||0)+1

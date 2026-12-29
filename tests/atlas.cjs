@@ -54,12 +54,12 @@ module.exports=async function testAtlas(game){
   function select(k){
    if(!els.has(k))els.set(k,{dataset:{},clientWidth:width,clientHeight:height,offsetHeight:150,
     hidden:['#buildingDirectory','#gmLayers','#gmInfo','#gmTip','#gmKey','#photos'].includes(k),innerHTML:'',style:{},setAttribute(a,v){this[a]=v},addEventListener(a,f){this['on'+a]=f},
-    replaceChildren:noop,focus:noop,hasAttribute:()=>false,querySelectorAll:()=>[],getBoundingClientRect:()=>({left:0,top:0,width,height}),
+    insertBefore:noop,replaceChildren:noop,focus:noop,hasAttribute:()=>false,querySelectorAll:()=>[],getBoundingClientRect:()=>({left:0,top:0,width,height}),
     showModal(){this.open=true},close(){this.open=false}})
    return els.get(k)
   }
   const tabs=['game-map','photos','buildings','routes'].map(tab=>({dataset:{tab},setAttribute:noop}))
-  const env={document:{querySelector:select,querySelectorAll:s=>s==='[data-tab]'?tabs:[],addEventListener:noop},
+  const env={document:{createElement:tag=>select('new-'+tag),querySelector:select,querySelectorAll:s=>s==='[data-tab]'?tabs:[],addEventListener:noop},
    location:{hash:''},history:{pushState(a,b,h){env.location.hash=h}},window:{scrollTo:noop,addEventListener(k,f){this[k]=f}},ResizeObserver:class{observe(){}},
    requestAnimationFrame:f=>pending.push(f),matchMedia:()=>({matches:true}),console}
   vm.createContext(env)
@@ -75,7 +75,7 @@ module.exports=async function testAtlas(game){
   function toggle(show,checked){menu.onchange({target:{dataset:{show},checked}});flush()}
   flush()
   const labels=select('#gmChoices').innerHTML.replace(/<[^>]+>/g,'|').split('|').filter(Boolean)
-  assert.deepEqual(labels,['Dallas city limits','Shade outside Dallas','Streets','Buildings','Waterways','Parks &amp; grounds','Rail infrastructure','Place names','Transit routes','Transit markers','Transit-focus'])
+  assert.deepEqual(labels,['Dallas city limits','Shade outside Dallas','Streets','Buildings','Waterways','Parks &amp; grounds','Rail infrastructure','Place names','Transit routes','Offset transit routes','Transit markers','Transit-focus'])
   click({gm:'layers'});assert(!menu.hidden)
   for(const k of ['limits','shade','street','building','water','park','rail','labels','route','markers','focus']){
    toggle(k,false);toggle(k,true)
@@ -119,8 +119,9 @@ module.exports=async function testAtlas(game){
   assert.equal((cards.innerHTML.match(/class="cardMarks"/g)||[]).length,marked)
   assert.equal((cards.innerHTML.match(/data-carrier="drt"/g)||[]).length,35)
   assert.equal(vm.runInContext("cardMarks({companies:['unknown']})",env),'')
-  assert.equal(new Set(cards.innerHTML.match(/data:image\/webp;base64,[A-Za-z0-9+/=]+/g)).size,12)
-  assert.equal(marked,74)
+  assert.equal(new Set(cards.innerHTML.match(/data:image\/webp;base64,[A-Za-z0-9+/=]+/g)).size,13)
+  assert.equal(marked,75)
+  assert.equal((cards.innerHTML.match(/data-carrier="celina"/g)||[]).length,1)
   assert(cards.innerHTML.includes('<span class="cardStop">Van Horn</span>'))
   assert(cards.innerHTML.includes('<span>Two ways</span>'))
   assert.match(cards.innerHTML,/One way.*Starts from.*Ends at/)
@@ -177,5 +178,5 @@ module.exports=async function testAtlas(game){
   env.location.hash='#photos';env.window.hashchange();assert(root.hidden)
   tabs[0].onclick();flush();assert(!root.hidden)
  }
- console.log('Atlas passed · four tabs, eleven layers, split transit, photo placeholder, search, desktop and phone')
+ console.log('Atlas passed · four tabs, twelve layers, split transit, photo placeholder, search, desktop and phone')
 }
