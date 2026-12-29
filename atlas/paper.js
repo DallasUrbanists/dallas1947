@@ -132,12 +132,13 @@ function localBoard(r,day){
  let method='Modeled dispatch times and running times. Minute displays truncate seconds.'
  if(other){
   const first=localLeg(other,day,true)
-  const same=first.names.at(-1)===leg.names[0]
-  const link=same?0:180
-  const shift=first.offsets.at(-1)+link
-  leg.names=first.names.concat(leg.names.slice(+same))
-  leg.offsets=first.offsets.concat(leg.offsets.slice(+same).map(t=>shift+t))
-  method='Provisional through service. The opposite branch is reversed before the outbound leg. Departure slots are reused at the outer terminal.'+(link?' Allow three estimated minutes between downtown stops.':'')
+  const joint=id===7||id===8?'Commerce & Akard':'Elm & Akard'
+  const i=first.names.indexOf(joint),j=leg.names.indexOf(joint)
+  if(i<0||j<0)throw Error('Missing passenger interchange: '+joint)
+  const shift=first.offsets[i]-leg.offsets[j]
+  leg.names=first.names.slice(0,i).concat(leg.names.slice(j))
+  leg.offsets=first.offsets.slice(0,i).concat(leg.offsets.slice(j).map(t=>shift+t))
+  method='Provisional through service via '+joint+'. Reverse the opposite branch to the shared stop, then use outbound running times. Departure slots are reused at the outer terminal.'
   if(id===7||id===8){
    refs.push('harwood1919')
    method+=' Harwood and Oak Lawn were paired in 1919. Different pairings appear in 1949. March 1947 is unresolved.'
