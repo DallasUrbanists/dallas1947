@@ -54,3 +54,13 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 .mast .cardMarks+div{min-width:0;overflow-wrap:anywhere}
 .linePlate .cardMarks span[data-carrier=swg]{width:32cqw}
 @media(max-width:520px){.print .mast small>span{white-space:normal}}
+
+.print .mast .markNote{display:block;background:none;border:0;border-bottom:2px dotted currentColor;color:var(--ink);padding:0;cursor:pointer;flex:none}
+.print .mast .markNote:is(:hover,:focus-visible,[aria-current]){outline:2px solid var(--trim);outline-offset:2px}
+.mast .markNote+div{min-width:0;overflow-wrap:anywhere}
+.markCompare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.markCompare figure{margin:0;background:#eeeadd;text-align:center;padding:7px;font:600 12px system-ui;color:#203e34}
+.markCompare img{display:block;width:100%;height:72px;object-fit:contain;margin-bottom:6px}
+.proof .markCompare+p a{color:#174d40;text-decoration:underline}
+@media(max-width:740px){.paperDialog[open]{grid-template-columns:minmax(0,1fr)}.paperDialog .fold{min-width:0}.paperDialog .proof{max-width:94vw}}
+.proof [data-hide]+h2{margin-top:14px}
