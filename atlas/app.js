@@ -171,7 +171,7 @@ function openMap(){
  })
  sync()
  new ResizeObserver(resize).observe(canvas)
- return {resize,search,submit}
+ return {resize,search,submit,selectLine:line=>pick(allRoutes.find(r=>String(r.line)===line))}
 }
 
 let mapQuery=''
@@ -207,14 +207,16 @@ function page(route){
  }
  searchBox.hidden=true
  showBuildings(tab,key)
+ if(tab==='routes')showRoutes()
  if(tab==='game-map'){
   searchMode('Search the game map','Street, building, stop or route',mapQuery,map.search,map.submit)
   map.resize()
+  if(pendingLine){map.selectLine(pendingLine);pendingLine=null}
  }
  window.scrollTo(0,0)
 }
 const embedded=window.location?.href==='about:srcdoc'
-const validRoute=s=>/^(?:game-map|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
+const validRoute=s=>/^(?:game-map|routes|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
 const readTab=()=>validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
  window.addEventListener('message',e=>{

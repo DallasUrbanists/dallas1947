@@ -68,6 +68,7 @@ let atlasOpenedAt=0,atlasFromMenu=false
 function atlasTab(){
  if(typeof location==='undefined')return ''
  if(/^#atlas\/buildings(?:\/[a-zA-Z0-9-]+)?$/.test(location.hash))return location.hash.slice(7)
+ if(location.hash==='#atlas/routes')return 'routes'
  return location.hash==='#atlas/photos'?'photos':
   ['#atlas','#atlas/game-map'].includes(location.hash)?'game-map':''
 }
@@ -107,7 +108,7 @@ addEventListener('message',(e:MessageEvent)=>{
  if(e.source!==atlasFrame.contentWindow||!atlasDialog.open)return
  if(e.data==='dallas1947:close-atlas')return closeAtlas()
  if(e.data==='atlas:ready')return syncAtlas()
- if(typeof e.data!=='string'||!/^atlas:(photos|game-map|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(e.data))return
+ if(typeof e.data!=='string'||!/^atlas:(routes|photos|game-map|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(e.data))return
  const tab=e.data.slice(6)
  if(tab!==atlasTab())history.pushState(null,'','#atlas/'+tab)
  syncAtlas()

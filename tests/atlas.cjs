@@ -8,7 +8,7 @@ module.exports=async function testAtlas(game){
  for(const path of ['atlas/index.html','roadmap/index.html']){
   if(fs.existsSync('dist/index.html'))assert.equal(fs.readFileSync('dist/'+path,'utf8'),fs.readFileSync(path,'utf8'))
  }
- assert.equal((page.match(/<button [^>]*data-tab=/g)||[]).length,3)
+ assert.equal((page.match(/<button [^>]*data-tab=/g)||[]).length,4)
  const script=page.split('<script>')[1].split('</script>')[0]
  const data=JSON.parse(script.split('const city=')[1].split(';\n')[0])
  const audit=/\b(roadmap|research|provisional|unverified|verified|trial|evidence|estimated?|assumed|D\d{2,}|GIS|progress|phase 0|source|audit|coverage|placeholder)\b/i
@@ -58,7 +58,7 @@ module.exports=async function testAtlas(game){
     showModal(){this.open=true},close(){this.open=false}})
    return els.get(k)
   }
-  const tabs=['game-map','photos','buildings'].map(tab=>({dataset:{tab},setAttribute:noop}))
+  const tabs=['game-map','photos','buildings','routes'].map(tab=>({dataset:{tab},setAttribute:noop}))
   const env={document:{querySelector:select,querySelectorAll:s=>s==='[data-tab]'?tabs:[],addEventListener:noop},
    location:{hash:''},history:{pushState(a,b,h){env.location.hash=h}},window:{scrollTo:noop,addEventListener(k,f){this[k]=f}},ResizeObserver:class{observe(){}},
    requestAnimationFrame:f=>pending.push(f),matchMedia:()=>({matches:true}),console}
@@ -109,6 +109,30 @@ module.exports=async function testAtlas(game){
     assert.match(info.innerHTML,/View route/)
    }
   }
+  tabs[3].onclick()
+  assert.equal(env.location.hash,'#routes')
+  const cards=select('#routeCards'),operator=select('#routeCompany')
+  assert.equal((operator.innerHTML.match(/<option/g)||[]).length,17)
+  assert.equal((cards.innerHTML.match(/data-line=/g)||[]).length,35)
+  assert.equal((cards.innerHTML.match(/<article/g)||[]).length,81)
+  assert.equal((cards.innerHTML.match(/<dt>Principal stops/g)||[]).length,46)
+  assert.equal((cards.innerHTML.match(/<img /g)||[]).length,81)
+  assert.match(cards.innerHTML,/data:image\/png;base64,/)
+  assert(!cards.innerHTML.includes('undefined'))
+  operator.value='frisco';operator.onchange()
+  assert.match(cards.innerHTML,/Texas Special/)
+  assert.match(cards.innerHTML,/Principal stops/)
+  select('#routeReset').onclick()
+  search.value='Garland';search.oninput()
+  assert.match(cards.innerHTML,/Paris line/)
+  search.value='Route 13';search.oninput()
+  assert.match(cards.innerHTML,/Forest at Myrtle/)
+  assert(!cards.innerHTML.includes('Principal stops'))
+  cards.onclick({target:{closest:()=>({dataset:{line:'13'}})}});flush()
+  assert.equal(env.location.hash,'#game-map')
+  assert.match(info.innerHTML,/Forest at Myrtle/)
+  env.location.hash='#routes';env.window.hashchange()
+  assert.equal(search.value,'Route 13')
   tabs[2].onclick()
   assert.equal(env.location.hash,'#buildings')
   assert.equal(select('.resultCount').textContent,'133 of 133 buildings')
@@ -135,5 +159,5 @@ module.exports=async function testAtlas(game){
   env.location.hash='#photos';env.window.hashchange();assert(root.hidden)
   tabs[0].onclick();flush();assert(!root.hidden)
  }
- console.log('Atlas passed · three tabs, eleven layers, split transit, photo placeholder, search, desktop and phone')
+ console.log('Atlas passed · four tabs, eleven layers, split transit, photo placeholder, search, desktop and phone')
 }

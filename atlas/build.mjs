@@ -1,3 +1,4 @@
+import {vehicles} from './vehicles.mjs'
 import {modelSource} from './models.mjs'
 import {portraits} from './portraits.mjs'
 import fs from 'node:fs'
@@ -70,8 +71,14 @@ export function buildAtlas(model,files){
  const directory=JSON.stringify(records).replaceAll('<','\\u003c')
 
  const payload=JSON.stringify(playerData(model)).replaceAll('<','\\u003c')
- const code=source+'\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js'))
- const styles=shared('style.css')+shared('game-map.css')+read('style.css')+read('directory.css')
+ const {carriers,services}=JSON.parse(read('services.json'))
+ const plates=vehicles()
+ for(const r of services){
+  if(!plates[r.plate]||!r.companies.length||r.companies.some(k=>!carriers[k])||r.points.length<2||!r.references.length)throw Error('Incomplete service: '+r.name)
+ }
+ const routes=JSON.stringify({carriers,plates,services:services.map(({references,...record})=>record)})
+ const code=source+'\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+'const linesCatalog='+routes+';\n'+read('routes.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js'))
+ const styles=shared('style.css')+shared('game-map.css')+read('style.css')+read('directory.css')+read('routes.css')
  const html=read('template.html').replace('<!--:styles-->',()=>styles).replace('/*:code*/',()=>code)
  fs.writeFileSync(here('index.html'),html)
  return html
