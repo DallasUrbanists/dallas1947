@@ -6,8 +6,19 @@ function cardDirection(r){
  const reverse=returnLine(r)
  return reverse&&(!r.line||reverse.line==r.line)?'Two ways':'One way'
 }
+function cardStop(name){
+ return '<span class="cardStop">'+esc(name)+'</span>'
+}
+function cardMarks(r){
+ const style=r.line?'city':r.plate==='interurban'?'electric':r.group==='Railroad'?'rail':'road'
+ const marks=r.companies.map(id=>{
+  const [label,ink,trim]=printers[id]
+  return '<span style="--ink:'+ink+';--trim:'+trim+'">'+esc(label)+'</span>'
+ })
+ return '<div class="cardMarks '+style+'" aria-hidden="true">'+marks.join('')+'</div>'
+}
 function cardTerminals(kind,start,end){
- const a=esc(start),b=esc(end)
+ const a=cardStop(start),b=cardStop(end)
  if(kind==='One way')return '<dt>Starts from</dt><dd>'+a+'</dd><dt>Ends at</dt><dd>'+b+'</dd>'
  if(kind==='Loop')return '<dt>Starts and ends at</dt><dd>'+a+'</dd>'
  return '<dt>Terminals</dt><dd>'+a+' <span aria-hidden="true">&harr;</span> '+b+'</dd>'
@@ -29,9 +40,9 @@ function showRoutes(){
  function card(r){
   const vehicle=profiles[r.plate],kind=cardDirection(r)
   const [start,...rest]=r.points,end=rest.pop()
-  const stops=rest.length?rest.map(esc).join(' · '):'Only terminals listed'
-  return '<article class="lineCard" data-paper="'+pamphletId(r)+'"><div class="linePlate"><img loading="lazy" alt="'+esc(vehicle)+' approaching on '+(r.plate==='bus'||r.plate==='coach'||r.plate==='trolley'?'the road':'rails')+'" src="'+plates[r.image]+'"></div>'+
-   '<div class="lineBody"><div class="lineKind">'+r.group+' · '+vehicle+' &middot; '+kind+'</div><h2>'+
+  const stops=rest.length?rest.map(cardStop).join(' · '):'Only terminals listed'
+  return '<article class="lineCard" data-paper="'+pamphletId(r)+'"><div class="linePlate"><img loading="lazy" alt="'+esc(vehicle)+' approaching on '+(r.plate==='bus'||r.plate==='coach'||r.plate==='trolley'?'the road':'rails')+'" src="'+plates[r.image]+'">'+cardMarks(r)+'</div>'+
+   '<div class="lineBody"><div class="lineKind">'+r.group+' · '+vehicle+' &middot; <span>'+kind+'</span></div><h2>'+
    (r.line?'<span style="background:'+esc(r.color)+'">'+esc(r.line)+'</span>':'')+esc(r.name)+'</h2>'+
    '<p>'+esc(companyName(r))+'</p><dl>'+cardTerminals(kind,start,end)+
    (r.line?'':'<dt>Principal stops</dt><dd>'+stops+'</dd>')+'</dl>'+
