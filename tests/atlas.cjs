@@ -117,6 +117,15 @@ module.exports=async function testAtlas(game){
   assert.equal((cards.innerHTML.match(/<article/g)||[]).length,81)
   assert.equal((cards.innerHTML.match(/<dt>Principal stops/g)||[]).length,46)
   assert.equal((cards.innerHTML.match(/<img /g)||[]).length,81)
+  const pictures=[...cards.innerHTML.matchAll(/src="(data:image\/png;base64,[^"]+)"/g)].map(m=>m[1])
+  assert.equal(pictures.length,81)
+  assert.equal(new Set(pictures.slice(0,35)).size,35)
+  assert(new Set(pictures).size>=65)
+  for(const img of pictures){
+   const png=Buffer.from(img.split(',')[1],'base64')
+   assert.equal(png.readUInt32BE(16),800)
+   assert.equal(png.readUInt32BE(20),370)
+  }
   assert.match(cards.innerHTML,/data:image\/png;base64,/)
   assert(!cards.innerHTML.includes('undefined'))
   operator.value='frisco';operator.onchange()

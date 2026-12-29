@@ -1,116 +1,355 @@
-// Orthographic profile thumbnails. Local geometry comes from the playable fleet.
-// Additional catalogue models illustrate vehicle classes, not individual fleet numbers.
-import fs from 'node:fs'
-import vm from 'node:vm'
-import {crc32,deflateSync} from 'node:zlib'
-const read=name=>fs.readFileSync(new URL('../'+name,import.meta.url),'utf8')
-const num=n=>{const b=Buffer.alloc(4);b.writeUInt32BE(n);return b}
-function chunk(name,body){
- const b=Buffer.concat([Buffer.from(name),body])
- return Buffer.concat([num(body.length),b,num(crc32(b))])
+import {scene} from './scene.mjs'
+const ink='192828',rubber='20252a',glass='264555',edge='a1afb0',silver='cad2ce',cream='fff0ca',gold='ecbd62',light='fff6cf'
+const red='a93024',green='294539',black='283338'
+// Each coach family has its own belt, window band, roof, lettering and proportions.
+// Less photographed regional fleets use period analogues. See private equipment ledger.
+const fleets={
+ tram:['a93420','ffe2ac','857461','DALLAS RAILWAY',6.15,11],
+ pcc:['bc302a','fff8e4','c1cbc8','DALLAS',7.15,12],
+ trolley:['ab3323','ffe7ba','b9b6a2','DALLAS RAILWAY',5.52,8],
+ bus:['9c3829','f9e1b6','b3aa90','DALLAS',4.68,7],
+ denison:['ae3422','fbe0a4','766755','TEXAS ELECTRIC',8.12,15],
+ waco:['b42f1d','fce3b4','817865','TEXAS ELECTRIC',7.8,14],
+ tmc:['204d62','f7e3b8','d4c9b1','TEXAS MOTOR COACHES',5.25,8],
+ metro:['35584d','ebddb4','bbb6a5','METRO BUS LINES',4.43,8],
+ celina:['823726','e9d6a4','9e8971','DALLAS - CELINA - SHERMAN',4.2,6],
+ swg:['174472','e9eee6','c2cacc','GREYHOUND',5.35,8],
+ ct:['a42423','fff0cd','e1d5bc','CONTINENTAL TRAILWAYS',5.53,9],
+ sft:['9f3122','f8da87','c7bba5','SANTA FE TRAILWAYS',5.36,8],
+ aa:['1d3f64','fcf5dd','e0e0d3','ALL AMERICAN',5.29,8]
 }
-const ink='293435',brass='e4b660',ivory='eee2bc',glass='405a60',steel='929d99'
-function mesh(){
- const faces=[]
- function quad(points,c,light=1){faces.push([points,c,light])}
- function block(x,y,z,w,h,l,c){
-  const corner=i=>[x+(i&1?w:-w)/2,y+(i&2?h:-h)/2,z+(i&4?l:-l)/2]
-  for(const [ix,light] of [[[1,3,7,5],1],[[2,3,7,6],1.13],[[0,1,3,2],.72],[[4,5,7,6],.83]])
-   quad(ix.map(corner),c,light)
+function way(g,{rail,street,wire,half,train}){
+ const {box:b,rod,face}=g
+ function strip(x,w,y,c,a=-110,d=8){
+  face([[x-w,y,a],[x+w,y,a],[x+w,y,d],[x-w,y,d]],c)
  }
- function disc(x,y,z,r,c){
-  const p=i=>[x,y+r*Math.cos(i*Math.PI/15),z+r*Math.sin(i*Math.PI/15)]
-  for(let i=0;i<30;i++)quad([[x,y,z],p(i),p(i+1),[x,y,z]],c)
+ if(street){
+  strip(0,6,-.072,'a8a69b')
+  for(let x of [-4.6,4.6]){
+   strip(x,1,-.031,'d0c5ad')
+   strip(x*.77,.09,-.048,'827f72')
+   strip(x*.81,.06,-.019,'f0e0c0')
+  }
+  for(let i=-80;i<10;i+=4)strip(2.33,.05,-.06,'eee0bb',i,i+2.4)
+ }else{
+  strip(0,3,-.31,'b2a78e')
+  strip(0,2.24,-.295,'968d7c')
+  for(let z=-92;z<10;z+=.71)b(0,-.205,z,2.6,.135,.235,'665649')
  }
- function wheel(z,r){
-  for(const [dx,k,c] of [[0,1,ink],[.02,.7,steel],[.04,.56,'394244'],[.06,.24,brass]])disc(1.25+dx,r,z,r*k,c)
+ // Ground contact and cast shadow.
+ strip(-.42,train?1.94:1.59,street?-.04:-.119,'716e60',train?-91:-half,train?.38:half+.08)
+ strip(0,1.21,street?-.032:-.11,'393832',train?-92:-half+.14,train?.04:half-.14)
+ if(rail)for(const x of [-.76,.76]){
+  strip(x,.108,-.025,'48453e')
+  b(x,-.08,-49,.11,.133,118,'4d4841')
+  strip(x,.062,0,'c3c2ae')
+  strip(x+.036,.013,.003,'f8efd5')
  }
- function bar(x,y,z,Y,Z,w,c){
-  const s=w/Math.hypot(Y-y,Z-z)/2,a=s*(Z-z),b=s*(y-Y)
-  quad([[x,y-a,z-b],[x,y+a,z+b],[x,Y+a,Z+b],[x,Y-a,Z-b]],c)
+ if(wire){
+  for(let z=-71;z<6;z+=13){
+   b(-3.25,2.98,z,.105,6,.105,'555c53')
+   rod([-3.25,5.74,z],[2,5.74,z],.046,ink)
+   rod([-3.25,4.7,z],[-1.34,5.74,z],.045,ink)
+   for(const x of wire)rod([x,5.74,z],[x,5.06,z],.035,ink)
+  }
+  for(const x of wire)rod([x,5.06,-98],[x,5.06,10],.034,'2a362e')
  }
- return {faces,block,quad,wheel,bar,disc,set(){},sign(){},pole(x,y,z,w,h,c){block(x,y+h/2,z,w,h,w,c)}}
 }
-function profile(g){
- const W=640,H=218,buf=Buffer.alloc((4*W+1)*H),depth=new Float32Array(W*H).fill(-Infinity)
- const pts=g.faces.flatMap(f=>f[0]),span=k=>Math.max(...pts.map(p=>p[k]))-Math.min(...pts.map(p=>p[k]))
- const s=Math.min((W-16)/span(2),(H-10)/span(1))
- const project=([x,y,z])=>[W/2+s*(z-.025*x),H-6-s*(y-.033*x),x+.025*z+.033*y]
- for(const [ps,c,k] of g.faces){
-  const rgb=[0,2,4].map(i=>Math.min(255,Math.round(parseInt(c.slice(i,i+2),16)*k)))
-  const [a,b,d,e]=ps.map(project)
-  for(const [p,q] of [[b,d],[d,e]]){
-   const [x,y,z]=a,u=p[0]-x,v=p[1]-y,h=q[0]-x,j=q[1]-y,det=u*j-v*h
-   if(Math.abs(det)<1e-7)continue
-   for(let Y=Math.max(0,Math.ceil(y+Math.min(0,v,j)));Y<=Math.min(H-1,y+Math.max(0,v,j));Y++)
-    for(let X=Math.max(0,Math.ceil(x+Math.min(0,u,h)));X<=Math.min(W-1,x+Math.max(0,u,h));X++){
-     const m=((X-x)*j-(Y-y)*h)/det,n=((Y-y)*u-(X-x)*v)/det
-     if(m<0||n<0||m+n>1)continue
-     const i=Y*W+X,t=z+m*(p[2]-z)+n*(q[2]-z)
-     if(t<depth[i])continue
-     depth[i]=t;buf.set([...rgb,255],4*i+Y+1)
-    }
+function wheel(g,z,r,x=1,road=false,driver=false){
+ const {tube:t,rod}=g
+ const disc=(o,k,c)=>t(x+o,r,z,k*r,.04,c,'x')
+ t(x-.14,r,z,r,.29,road?rubber:'303534','x')
+ disc(.01,road?.66:1,road?'11191c':'b3b1a0')
+ disc(.037,road?.59:.89,road?'858986':rubber)
+ if(driver)for(let i=0;i<16;i++){
+  const a=i*Math.PI/8
+  rod([x+.073,r,z],[x+.073,r+.86*r*Math.cos(a),z+.86*r*Math.sin(a)],.076,'586264')
+ }
+ disc(.059,.39,'424947');disc(.082,.212,driver?gold:silver)
+}
+function lamp(g,x,y,z,r){
+ g.tube(x,y,z,r,.098,ink)
+ g.tube(x,y,z+.045,r*.85,.075,'ddad58')
+ g.tube(x,y,z+.083,r*.63,.025,'ffffcf')
+}
+export function transit(model,sign){
+ const [paint,belt,roof,label,h,count]=fleets[model],inter=['denison','waco'].includes(model)
+ const pcc=model==='pcc',rail=inter||pcc||model==='tram',trolley=model==='trolley'
+ const wire=trolley?[-.32,.32]:rail?[0]:null,classic=inter||model==='tram'
+ const coach=!rail&&!trolley&&!['bus','metro'].includes(model),ribbed=['swg','aa'].includes(model)
+ const g=scene(false,h,wire),{box:b,face,rod,tube:t,type}=g
+ way(g,{rail,street:!inter,wire,half:h})
+ const top=inter?3.72:rail?3.15:coach?2.99:2.85,base=rail?.84:.58,w=inter?1.4:1.22,win=top-1.48
+ const bevel=classic?.28:.39
+ function band(y,Y,c,shrink=0){
+  const a=w-shrink,d=h-shrink,f=a-bevel,u=d-bevel
+  b(0,(y+Y)/2,-shrink,a*2,Y-y,2*u,c)
+  b(0,(y+Y)/2,u+.5*bevel,f*2,Y-y,bevel,c)
+  for(const i of [-1,1]){
+   face([[i*a,y,u],[i*f,y,d],[i*f,Y,d],[i*a,Y,u]],c,i===1?.97:.76)
+   face([[i*a,Y,u],[i*f,Y,d],[i*f,Y,u]],c,1.1)
   }
  }
- return 'data:image/png;base64,'+Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',Buffer.concat([num(W),num(H),Buffer.from([8,6,0,0,0])])),chunk('IDAT',deflateSync(buf)),chunk('IEND',Buffer.alloc(0))]).toString('base64')
-}
-function regional(g,kind){
- const {block:b,wheel,bar,disc}=g
- const coach=kind==='coach',inter=kind==='interurban',motor=kind==='motor',steam=kind==='steam'
- const h=coach?5.3:inter?8:10
- const paint=coach?'2f5473':inter?'963f28':motor?'425c42':steam?'303b3b':'9daaa9'
- b(0,.75,0,2,.45,2*h-.55,ink)
- if(steam){
-  for(const z of [-8.7,-7.4,-3.1,-1.9,8,9.1])wheel(z,.53)
-  for(const z of [-.2,1.92,4.04,6.16])wheel(z,1.04)
-  b(0,2.42,-6.42,2.6,2.91,6.9,paint);b(0,4,-6.44,2.5,.46,6.4,ink)
-  b(1.32,2.05,-6.44,.05,.08,6.7,brass)
-  b(0,2.93,-1.57,2.7,2.6,2.64,paint);b(0,4.31,-1.57,2.95,.2,3.05,ink)
-  for(const z of [-2.22,-1.4])b(1.36,3.48,z,.07,.8,.65,ivory)
-  for(let j=-5;j<=5;j++)b(0,2.94+j*.187,4.22,2.5*Math.sqrt(1-(j/5.6)**2),.2,9.35,j>2?'586362':paint)
-  for(let z=1;z<9;z+=1.65)b(0,2.92,z,2.53,1.95,.067,steel)
-  for(const z of [1,3.6,7.96])b(0,4.11,z,.88,.65,.9,paint)
-  b(0,4.46,7.96,1,.1,1.12,ink);b(0,3.38,9,.9,.46,.34,brass)
-  b(0,2.03,4.34,2.86,.14,10,brass);b(0,1.04,9.5,2.64,.61,.76,paint)
-  bar(1.5,.75,-.2,.75,6.2,.16,steel);bar(1.51,.75,1.9,1.43,7.67,.2,ivory)
-  return
+ b(0,.59,0,1.9,.55,2*h-.33,ink)
+ for(const i of [-1,1]){
+  const center=i*(h-(rail?2.02:2.04))
+  if(rail)b(1,.61,center,.28,.36,2.44,black)
+  for(const offset of rail?[-.83,.83]:[0])wheel(g,center+offset,rail?.40:.51,rail?1.04:1.27,!rail)
  }
- const trim=inter||motor?ivory:'dbe0d7',r=coach?.52:.48,roof=coach?3.02:3.73
- for(const side of [-1,1])for(const dz of coach?[0]:[-.86,.86])wheel(side*(h-2)+dz,r)
- b(0,(roof+.87)/2,0,2.5,roof-.87,2*h-.17,paint)
- b(0,roof-.78,0,2.55,1.5,2*h-.24,trim)
- for(let j=0;j<4;j++)b(0,roof+j*.085,0,2.51-j*.3,.1,2*h-.3-j*.29,inter?'79746a':trim)
- if(inter||motor)b(0,roof+.33,0,1.64,.22,2*h-2,paint)
- b(1.28,roof-1.52,0,.05,.11,2*h-.17,inter?brass:'963f28')
- for(let j=0;j<=(coach?2:6);j++)b(1.26,1.11+.106*j,0,.04,.037,2*h-.35,trim)
- const count=coach?9:inter?15:17
- for(let j=0;j<count;j++){
-  const z=(j-(count-1)/2)*(2*h-.57)/count,w=(2*h-.57)/count-.14
-  if(j===count-1||(!coach&&!j)){
-   b(1.29,1.88,z,.06,2.47,w,ink);b(1.33,2.43,z,.06,1.04,w-.13,glass)
+ band(base,win,paint);band(win,top,belt)
+ band(base,base+.096,ink);band(win-.085,win-.05,classic?gold:cream)
+ band(top-.075,top,paint)
+ for(let j=0;j<6;j++)band(top+j*.049,top+(j+1)*.049,roof,.016*j*j)
+ if(classic){
+  b(0,top+.34,0,1.44,.22,2*h-1.7,ink)
+  b(0,top+.46,0,1.65,.08,2*h-1.53,roof)
+  for(let z=-h+1;z<h-.8;z+=.41)b(.74,top+.356,z,.065,.16,.045,belt)
+ }else for(let i=-1;i<2;i++)b(0,top+.265,i*1.73,.9,.13,.64,roof)
+ if(wire)for(let x of wire){
+  b(x,top+.47,-.44,.21,.29,.49,ink)
+  rod([x,top+.56,-.44],[x,5.024,-h+.22],.062,'3e4841')
+  t(x,5.016,-h+.22,.071,.115,ink,'x')
+ }
+ const sx=w+.026
+ const pane=(a,y,z,height,len)=>{
+  b(a,y,z,.04,height,len,ink)
+  b(a+.022,y,z,.021,height-.076,len-.074,glass)
+  b(a+.035,y+.21*height,z,.012,.033,len,edge)
+  face([[a+.039,y-height*.44,z-len*.43],[a+.039,y-height*.44,z-len*.18],[a+.039,y+height*.44,z+len*.38],[a+.039,y+height*.44,z+len*.12]],'506977')
+ }
+ const step=(h*2-2*bevel-.14)/count
+ for(let i=0;i<count;i++){
+  const z=(i-(count-1)/2)*step
+  if(model==='denison'&&i>=count-5&&i<count-1){
+   if(i===count-4){
+    b(sx,win+.09,z, .06,top-base-.12,step*1.49,black)
+    for(let j=-3;j<=3;j++)b(sx+.05,win+.09+j*.29,z,.05,.26,step*1.36,paint)
+    pane(sx+.09,win+.62,z,.52,.72)
+   }
+   if(i===count-2)pane(sx,win+.7,z,.57,step*.7)
+  }else if(i===count-1||(!coach&&(!i&&classic||i===Math.floor(count/2)-1&&!classic&&!pcc))){
+   b(sx,(base+top-.28)/2,z,.06,top-base-.14,step-.06,ink)
+   for(const j of [-1,1])pane(sx+.044,win+.65,z+j*step*.218,1.08,step*.41)
+   b(sx+.054,base+.05,z,.17,.08,step-.06,edge)
+  }else pane(sx,win+.675,z,1.084,step-.087)
+ }
+ const mid=(base+win)/2
+ if(coach){
+  for(let j=0;j<7;j++)b(sx,base+.15+j*.058,-.12,.031,.047,2*h-3.4,ribbed?j%2?edge:silver:paint)
+  b(sx,win-.23,-.25,.03,.31,2*h-3.2,model==='aa'?red:paint)
+ }
+ const centerDoor=trolley||model==='bus'||model==='metro'
+ type(label,w+.06,coach?win-.23:mid,centerDoor?h*.34:-.29,h*(centerDoor?.42:1.18),centerDoor?.141:.191,cream,true)
+ if(coach||trolley||pcc){
+  for(const i of [-1,1]){
+   for(let j=0;j<3;j++)rod([0,win-.37-j*.057,h+.073],[i*.8,win-.16-j*.052,h+.056],.03,silver)
+   t(i*.673,top+.094,h-.015,.041,.076,gold)
+   rod([i*w,win+1.06,h-.28],[i*(w+.17),win+.99,h+.03],.027,ink)
+   b(i*(w+.17),win+.88,h+.035,.122,.23,.052,ink)
+  }
+  if(model==='aa'||model==='swg'||model==='sft'){
+   const stripe=model==='swg'?silver:red
+   for(const j of [-1,1])rod([sx+.032,win-.17+j*.046,-h+.52],[sx+.032,top-.12+j*.046,-h+1.83],.066,stripe)
+  }
+ }
+ // Split windshield, inset destination blind, wipers and bumper.
+ const fw=w-bevel
+ for(let i of [-1,1]){
+  b(i*fw/2,win+.58,h+.01,fw-.028,1.046,.05,ink)
+  b(i*fw/2,win+.58,h+.04,fw-.098,.96,.02,glass)
+  b(i*fw/2,win+.91,h+.056,fw-.11,.22,.016,'506a74')
+  rod([i*fw*.76,win+.1,h+.078],[i*fw*.23,win+.66,h+.078],.029,ink)
+  face([[i*(w+.01),win+.085,h-bevel],[i*(fw+.01),win+.085,h],[i*(fw+.01),win+1.07,h],[i*(w+.01),win+1.07,h-bevel]],'405964')
+ }
+ b(0,top-.146,h+.04,w*1.73,.47,.13,paint)
+ b(0,top-.146,h+.119,w*1.63,.382,.05,'101c1e')
+ type(sign,0,top-.146,h+.153,w*1.53,.249,'fff4c5')
+ if(model==='celina'){
+  b(0,1,h+.27,1.32,.81,.58,paint)
+  for(let i=-5;i<=5;i++)b(.094*i,1,h+.57,.044,.69,.035,edge)
+  for(const i of [-1,1])lamp(g,i*.77,1.17,h+.44,.156)
+  b(0,.55,h+.68,2.21,.136,.19,edge)
+ }else if(!classic){
+  for(const x of [-.65,.65])lamp(g,x,mid,h+.034,.135)
+  for(let j=-1;j<=1;j++)b(0,mid+j*.07,h+.062,.78,.032,.04,silver)
+  b(0,base+.069,h+.076,2.14,.133,.19,edge)
+  b(0,base+.12,h+.17,2.11,.037,.025,silver)
+ }else{
+  lamp(g,0,mid+.044,h+.04,.201)
+  b(0,base,h,2.32,.15,.29,black)
+  for(let j=-5;j<=5;j++)rod([j*.173,.77,h],[j*.215,.22,h+.31],.042,ink)
+  b(0,.22,h+.31,2.24,.07,.1,ink)
+ }
+ return g.png()
+}
+
+
+// A short perspective consist. Road, power family and car finish are independent.
+const railroads={
+ tp:['TEXAS & PACIFIC','283c36','455043'],katy:['M-K-T','283832','3f513b'],
+ frisco:['FRISCO','303539','43483d'],sp:['SOUTHERN PACIFIC','2c3333','434b3d'],
+ sf:['SANTA FE','303333','405040'],bri:['BURLINGTON','aebbbf','b9c4c1'],
+ fw:['FORT WORTH & DENVER','2f3838','344536']
+}
+export function train(name,id){
+ const rocket=name==='Twin Star Rocket',day=['Sunbeam','Hustler'].includes(name)
+ const motor=name==='Houston motor train',diesel=rocket||name.includes('Zephyr')
+ const [line,base,coach]=railroads[id]
+ const legend=rocket?'ROCK ISLAND':diesel?'BURLINGTON':line
+ const paint=day?'bf361a':rocket?'b3271a':diesel?silver:motor?green:base
+ const trim=day?'ff952b':diesel?rocket?'f5d39b':'a42a21':gold
+ const g=scene(true),{box:b,rod,face,type,tube:t}=g
+ way(g,{rail:true,train:true})
+ function trucks(center){
+  b(1.04,.695,center,.28,.475,3.29,black)
+  for(let z of [center-1.04,center+1.04]){
+   wheel(g,z,.477,1.127)
+   b(1.234,.504,z,.158,.201,.317,edge)
+  }
+  b(1.235,.806,center,.149,.103,2.62,'686c65')
+ }
+ function body(z,len,color,roof){
+  b(0,.887,z,2.34,.385,len+.48,ink)
+  b(0,2.48,z,2.97,3.02,len,color)
+  for(let j=0;j<6;j++)b(0,4+j*.068,z,3.02-.064*j*j,.096,len,roof)
+  for(let j of [-1,1])trucks(z+j*(len/2-2.55))
+  b(0,.626,z,1.88,.616,len*.408,black)
+ }
+ function flutes(z,l){
+  for(let j=0;j<10;j++)b(1.499,1.148+j*.104,z,.041,.041,l,j%2?edge:'e2e6db')
+ }
+ function car(start,first){
+  const z=start-10.3,mail=first&&/Mail|mixed|connection/.test(name)
+  body(z,20,day?paint:diesel?silver:coach,diesel?edge:ink)
+  if(!diesel&&!day)b(0,4.34,z,1.93,.28,18.4,black)
+  if(diesel)flutes(z,19.94)
+  if(day)b(1.49,2.76,z,.03,1.33,19.94,trim)
+  b(1.494,2.175,z,.04,.055,19.9,day?cream:trim)
+  type(legend,1.52,3.716,z,7,.25,diesel?ink:cream,true)
+  for(let i=-7;i<=7;i++){
+   const pos=z+1.27*i
+   if(mail&&i>0){
+    if(i===4)b(1.5,2.22,pos,.072,2.32,2.6,ink)
+    continue
+   }
+   b(1.499,2.81,pos,.056,1.03,1.036,ink)
+   b(1.537,2.815,pos,.033,.881,.93,(i%3)?'44575f':'cdaf73')
+   b(1.552,3.04,pos,.041,.05,.99,edge)
+  }
+ }
+ const end=motor?-18:diesel?-19.5:-24
+ for(let j=0;j<3;j++)car(end-j*20.6,j===0)
+ if(motor||diesel){
+  const z=end/2-1,len=-end-2
+  body(z,len,paint,diesel?edge:ink)
+  if(diesel)flutes(z,len)
+  for(let j=0;j<10;j++){
+   const pos=-4.57-j*1.24
+   b(1.495,2.752,pos,.04,motor?1.036:.68,motor?.94:.688,ink)
+   if(motor)b(1.54,2.752,pos,.046,.838,.837,glass)
+   else t(1.542,2.752,pos,.304,.058,glass,'x')
+  }
+  for(let j=0;j<6;j++)b(1.506,3.37+j*.072,z,.044,.036,len-.1,'657375')
+  b(1.502,2.138,z,.05,.35,len,trim)
+  type(legend,1.539,2.142,z,7,.255,cream,true)
+  b(1.52,2.74,-3.12,.069,.94,1.31,ink)
+  b(1.556,2.74,-3.13,.037,.83,1.2,glass)
+  // Curved nose cut back to the windscreen.
+  for(let j=0;j<86;j++){
+   const y=1+j*.0395,tip=motor?-.64:y<2.48?0:-(y-2.48)*1.084
+   const c=j<6?black:j>=24&&j<=28?trim:j>74?edge:paint
+   for(let i=0;i<9;i++){
+    const v=tip-.04-i*.115
+    b(0,y,(v-2.06)/2,2.98-(8-i)**2*.018,.043,v+2.06,c)
+   }
+  }
+  for(const a of [-1,1]){
+   const pt=(x,y)=>[x*a,y,motor?-.695:-(y-2.48)*1.084-.037]
+   face([pt(.041,2.79),pt(1.184,2.79),pt(1.088,3.69),pt(.041,3.69)],ink)
+   face([pt(.106,2.863),pt(.913,2.863),pt(.884,3.61),pt(.106,3.61)].map(([x,y,z])=>[x,y,z+.031]),glass)
+   rod([a*1.39,1.37,-.73],[a*1.39,2.44,-.73],.062,edge)
+  }
+  b(0,.712,-.64,2.66,.72,1.13,black)
+  lamp(g,0,2.36,motor?-.62:.02,.264)
+  b(0,1.521,motor?-.664:0,1.3,.508,.11,ink)
+  type(motor?'HOUSTON':rocket?'ROCKET':'ZEPHYR',0,1.52,motor?-.597:.067,1.136,.25,cream)
+ }else{
+  // Coal/oil tender, cab and boiler. Heavy T&P Mountain versus Pacific families.
+  body(-19.21,8.71,day?paint:base,ink)
+  b(0,4.24,-18.57,2.01,.39,6.05,black)
+  if(day)b(1.502,2.497,-19.21,.049,1.23,8.71,trim)
+  type(line,1.551,2.508,-19.21,7.92,.47,cream,true)
+  b(0,1.134,-7.44,2.06,.58,13.73,ink)
+  b(0,2.93,-12.65,3.01,3.56,3.53,paint)
+  b(0,4.782,-12.78,3.32,.17,4.08,black)
+  for(const z of [-13.49,-12.24]){
+   b(1.514,3.712,z,.073,1.21,1.07,trim)
+   b(1.557,3.712,z,.066,1.11,.95,glass)
+  }
+  for(const z of [-13.18,-2.47,-1.12])wheel(g,z,.531,1.18)
+  const heavy=id==='tp',n=heavy?4:3,r=heavy?.956:1.04
+  for(let i=0;i<n;i++)wheel(g,-4.184-i*2.14,r,1.269,false,true)
+  t(0,3.14,-6.304,1.314,10.05,day?black:paint)
+  for(let i=0;i<7;i++)t(0,3.14,-2.76-i*1.21,1.331,.068,day?black:'697370')
+  for(const z of [-9,-6.67,-2.42]){
+   t(0,4.408,z,.49,z===-2.42?1.331:.752,black,'y')
+   t(0,z===-2.42?5.079:4.79,z,.56,.124,'4e5653','y')
+  }
+  b(0,2.218,-6.44,3.24,.224,10.69,day?trim:edge)
+  for(let i of [-1,1]){
+   t(i*1.127,1.153,-3.044,.471,1.411,'424c4c')
+   rod([i*1.418,3.48,-10.91],[i*1.418,3.48,-1.724],.058,edge)
+   for(let z=-10.84;z<-1.7;z+=1.252)rod([i*1.418,3.48,z],[i*1.181,3.48,z],.048,edge)
+  }
+  rod([1.448,.778,-4.178-2.14*(n-1)],[1.448,.778,-4.17],.166,edge)
+  rod([1.493,.732,-6.31],[1.493,1.251,-2.72],.142,silver)
+  if(day){
+   b(0,2.967,-7.211,3.067,1.612,11.93,paint)
+   b(0,2.816,-7.211,3.095,.744,11.93,trim)
+   for(let i=0;i<9;i++)t(0,3.14,-1.281+i*.115,1.36-i*i*.015,.14,i<4?paint:edge)
+  }
+  const door=day?-.414:-1.196
+  for(const [k,r,c] of [[0,1.29,edge],[1,1.19,black],[2,1.078,'444b4a'],[3,.912,black],[4,.288,trim]])
+   t(0,3.14,door+k*.059,r,.084,c)
+  for(let i=0;i<16;i++){
+   const a=i*Math.PI/8
+   t(Math.cos(a),3.14+Math.sin(a),door+.184,.048,.069,edge)
+  }
+  lamp(g,0,3.796,door+.309,.283)
+  b(0,1.374,-.811,3.092,.519,.657,day?red:'3e4743')
+  for(let i=-8;i<=8;i++)rod([i*.144,1.22,-.494],[i*.182,.267,-.051],.102,ink)
+  b(0,.287,-.05,3.03,.14,.128,edge)
+  b(0,.983,0,.481,.384,.68,black)
+  for(const i of [-1,1])lamp(g,i*1.208,1.776,-.82,.11)
+ }
+ return g.png()
+}
+
+export function vehicles(local,services){
+ const images={},keys=new Map()
+ function add(r,key,create){
+  if(!keys.has(key)){
+   keys.set(key,'plate'+keys.size)
+   images[keys.get(key)]=create()
+  }
+  r.image=keys.get(key)
+ }
+ for(const r of local){
+  const kind=r.mode==='Streetcar'?([2,16].includes(+r.line)?'pcc':'tram'):r.mode==='Bus'?'bus':'trolley'
+  const name=r.name.split(' · ').pop().replace('Heights','HTS').replace('University Park Express','U PARK EXP').replace('Trinity HTS','TRINITY HTS').replace('Highland Park','HIGHLAND PK').replace('Mount Auburn','MT AUBURN')
+  const sign=r.line+' '+name
+  add(r,sign,()=>transit(kind,sign))
+ }
+ for(const r of services){
+  const company=r.companies[0]
+  if(r.group==='Railroad'){
+   const family=r.plate==='steam'?(/^(Sunbeam|Hustler)$/.test(r.name)?'day':/Mail|mixed|connection/.test(r.name)?'mail':'standard'):r.name
+   add(r,company+family,()=>train(r.name,company))
   }else{
-   b(1.28,roof-.76,z,.08,1.01,w,glass)
-   b(1.33,roof-.51,z,.02,.043,w,steel)
-   bar(1.34,roof-1.17,z-w*.34,roof-.36,z+w*.09,.069,'718583')
+   const model=company==='ter'?r.points.at(-1).toLowerCase():company
+   const sign=r.points.at(-1).replace('Grand Prairie','GR PRAIRIE').replace('Oklahoma City','OKLA CITY').replace('Corpus Christi','CORPUS').replace('Fort Worth',r.name.endsWith('express')?'FT WORTH EXP':'FT WORTH')
+   add(r,model+sign,()=>transit(model,sign))
   }
  }
- if(!coach)for(let j=-1;j<=1;j++)b(0,.63,j*2.38,1.9,.61,2.04,ink)
- if(inter)bar(0,4.14,-2,5.27,-7,.09,ink)
-}
-export function vehicles(){
- const fleet=JSON.parse(read('transport/local/services.json')).fleet
- const draw=vm.runInNewContext(read('src/fleet.ts').slice(read('src/fleet.ts').indexOf('function drawLocalVehicle'))+';drawLocalVehicle',
- {localRoutes:Object.fromEntries(Object.entries(fleet).map(([kind,v])=>[kind,{...v,kind,destination:'Dallas'}])),PI:Math.PI,cos:Math.cos,sin:Math.sin,ink,gold:brass,rust:'97341f',cream:ivory})
- const result={}
- for(const kind of ['tram','bus','trolley','interurban','coach','steam','motor','streamliner']){
-  const g=mesh()
-  if(kind in fleet){
-   const h=fleet[kind].half
-   draw(g,{route:kind})
-   g.block(1,2.1,0,.02,1.35,2*h-.6,glass)
-   if(kind!=='bus')for(const i of kind==='tram'?[0]:[0,1])g.bar(0,kind==='tram'?3.74:3.34,-1,4.44-i*.18,-h+.22-i*.26,.065,ink)
-  }else regional(g,kind)
-  result[kind]=profile(g)
- }
- return result
+ return images
 }

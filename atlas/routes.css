@@ -1,3 +1,9 @@
+/* Match the other Atlas tabs and keep the search field inside the same gutters. */
+main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
+@media(min-width:801px){
+ main:has(#routes, #game-map)>nav[aria-label="Atlas"]{padding-inline:max(4.5%, (100% - 1240px)/2)}
+ main #routes{max-width:1240px;width:91%;padding-inline:0}
+}
 #routes{max-width:1410px;margin:auto;padding:clamp(18px,3vw,44px) clamp(14px,4vw,54px) 64px;color:var(--green)}
 #routes h1{font:normal clamp(32px,4vw,46px)/1.1 Georgia,serif;margin:0 0 18px}
 .routeTools,.lineCard h2{display:flex;align-items:center;gap:12px}
@@ -9,8 +15,8 @@
 #routeReset:hover,.lineBody button:hover{text-decoration:underline}
 #routeCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:20px}
 .lineCard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 5px #3528060a;max-width:550px}
-.linePlate{background:linear-gradient(#e6ede5,#f4efda 84%,#aa9e7d 84%,#aa9e7d 85%,#e8dfc6 85%);height:136px;padding:16px 8% 21px;display:flex;justify-content:center}
-.linePlate img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.linePlate{aspect-ratio:80/37;background:#e6ede5;overflow:hidden}
+.linePlate img{display:block;width:100%;height:100%;object-fit:contain}
 .lineBody{padding:20px 22px 14px}
 .lineKind,.lineBody dt{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:750;color:var(--brick)}
 .lineCard h2{font:normal 25px/1.12 Georgia,serif;margin:9px 0}

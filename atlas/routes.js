@@ -5,7 +5,7 @@ function showRoutes(){
  const {plates,carriers,services}=linesCatalog
  const profiles={tram:'Streetcar',trolley:'Trolley coach',bus:'Bus',interurban:'Electric interurban',coach:'Motor coach',steam:'Steam passenger train',motor:'Motor railcar',streamliner:'Diesel streamliner'}
  const lines=city.routes.map(r=>({
-  name:r.name.split(' · ').slice(1).join(' · ')||r.name,line:r.line,color:r.color,
+  name:r.name.split(' · ').slice(1).join(' · ')||r.name,line:r.line,color:r.color,image:linesCatalog.localImages[r.line],
   points:[r.from,r.to],group:'Local',companies:['drt'],
   plate:{Streetcar:'tram','Trolley coach':'trolley',Bus:'bus'}[r.mode]
  })).concat(services)
@@ -18,7 +18,7 @@ function showRoutes(){
   const vehicle=profiles[r.plate]
   const [start,...rest]=r.points,end=rest.pop()
   const stops=rest.length?rest.map(esc).join(' · '):'Only terminals listed'
-  return '<article class="lineCard"><div class="linePlate"><img loading="lazy" alt="'+esc(vehicle)+' in profile" src="'+plates[r.plate]+'"></div>'+
+  return '<article class="lineCard"><div class="linePlate"><img loading="lazy" alt="'+esc(vehicle)+' approaching on '+(r.plate==='bus'||r.plate==='coach'||r.plate==='trolley'?'the road':'rails')+'" src="'+plates[r.image]+'"></div>'+
    '<div class="lineBody"><div class="lineKind">'+r.group+' · '+vehicle+'</div><h2>'+
    (r.line?'<span style="background:'+esc(r.color)+'">'+esc(r.line)+'</span>':'')+esc(r.name)+'</h2>'+
    '<p>'+esc(companyName(r))+'</p><dl><dt>Terminals</dt><dd>'+esc(start)+' <span aria-hidden="true">—</span> '+esc(end)+'</dd>'+
