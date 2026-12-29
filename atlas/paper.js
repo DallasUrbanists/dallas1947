@@ -46,24 +46,29 @@ function openPaper(r,card,route){
  paperMotion(false)
  if(card)card.style.visibility='hidden'
 }
-function paperRoute(route){
+function paintPaper(){
  const {face}=paper,r=paper.active
  face.firstChild.style.setProperty('--ink',({ter:'#702134',sp:'#78321b'})[r.companies[0]]||'#17493e')
  face.firstChild.innerHTML='<div class="paperTools">'+paperControls()+'<button data-close>Close ×</button></div><section class="print"><header>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'</header><h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1><p>'+r.points.map((s,i)=>paperClaim('point'+i,s)).join(' — ')+'</p>'+passengerGuide(r)+timetable()+noteTools()+'<footer>Dallas 1947 · Reconstructed passenger guide</footer></section>'
 }
 
 function passengerGuide(r){
- if(!['drt-1','ter-denison-line','sp-sunbeam'].includes(pamphletId(r)))return ''
+
  const local=!!r.line,rail=r.group==='Railroad',electric=r.plate==='interurban',op=r.companies[0]
  const c=(k,v,why)=>paperClaim(k,v,'Extrapolated',why||'A practical instruction based on the mode of travel. The carrier’s exact rule is unknown.')
  const section=(h,t)=>'<section><h3>'+h+'</h3>'+t+'</section>'
- const fare=local?'5¢':electric?'$1.65':'$5.00'
- const where=local?r.points[0]:electric?'Dallas Interurban Building':rail?'Dallas Union Terminal':'the motor coach station'
- return '<div class="issue">'+paperClaim('date',paperDays[paper.day]+', 1947','Verified','Calendar date of this edition.')+' • '+paperClaim('mode',r.line?city.routes.find(x=>x.line==r.line).mode:electric?'Electric interurban':rail?'Passenger train':'Motor coach')+'</div><div class="columns">'+
- section('Tickets & fares',c('buy',local?'Have your change ready for the operator.':'Purchase your ticket at the station window before boarding.')+' '+c('retain',local?'Ask for a transfer when paying your fare.':'Retain the ticket for inspection. Ask the agent about return fares and connections.')+'<p>One way · '+paperClaim('fare',fare,'Invented','Illustrative cash fare for this journey.')+'</p>')+
- section('Where to board',paperClaim('where',where)+' · '+c('early',local?'Wait at the curb and signal the operator.':'Allow twenty minutes before departure. Confirm your boarding point with the agent.')+' '+(rail?c('train','Ask for the '+r.name+'.'):c('sign','Look for '+(local?r.line+' '+r.name:r.points.at(-1)).toUpperCase()+' on the destination sign.')))+
+ const b=paper.board,rate=rail?.018:.012
+ const prices=b.offsets.map((t,i)=>op==='tmc'?([0,30,45,75][r.points.length===2?i*3:i] + (paper.back&&i&&i<r.points.length-1?(i===1?15:-15):0)):Math.max(5,5*Math.round(t/60*rate*20)))
+ const money=cents=>'$'+(cents/100).toFixed(2)
+ const price=i=>paperClaim('price-'+Number(paper.back)+'-'+i,money(prices[i]),op==='tmc'?'Estimated':'Extrapolated',op==='tmc'?'Later table 4407 used as a comparison.':'Allow '+(100*rate).toFixed(1)+' cents per running minute, rounded to a nickel. This is a game pricing convention.',op==='tmc'?['D91']:[])
+ const fare=local?paperClaim('cash','5¢','Invented','Working flat cash fare.'):price(prices.length-1)
+ const quote=local?'':'<details><summary>Fares from '+esc(r.points[0])+'</summary>'+r.points.slice(1,-1).map((t,i)=>'<p>'+esc(t)+' · '+price(i+1)+'</p>').join('')+'Return · '+paperClaim('return-'+Number(paper.back),money(Math.round(prices.at(-1)*.36)*5),'Invented','Two singles less ten percent, rounded to a nickel.')+'</details>'
+ const where=local||r.points[0]!=='Dallas'?r.points[0]:op==='swg'?'812 Commerce Street':electric?'Dallas Interurban Building':rail?'Dallas Union Terminal':'the motor coach station'
+ return '<div class="issue">'+paperClaim('date',paperDays[paper.day]+', 1947','Verified','Calendar date of this edition.')+(b.number?' · No. '+paperClaim('trainNo',b.number,'Estimated','Number in the corresponding timetable.',b.refs):'')+' • '+paperClaim('mode',r.line?city.routes.find(x=>x.line==r.line).mode:electric?'Electric interurban':rail?'Passenger train':op==='metro'?'Bus':'Motor coach')+'</div><div class="columns">'+
+ section('Tickets & fares',c('buy',local?'Have your change ready for the operator.':'Purchase your ticket at the station window before boarding.')+' '+c('retain',local?'Ask for a transfer when paying your fare.':'Retain the ticket for inspection. Ask the agent about return fares and connections.')+'<p>One way · '+fare+quote+'</p>')+
+ section('Where to board',paperClaim('where',where,'Estimated','Board at the origin. Confirm the departure gate on arrival.',op==='swg'?['D30']:electric?['D55']:b.refs)+' · '+c('early',local?'Wait at the curb and signal the operator.':'Allow twenty minutes before departure. Confirm your boarding point with the agent.')+' '+(rail?c('train','Ask for the '+r.name+'.'):c('sign','Look for '+(local?r.line+' '+r.name:r.points.at(-1)).toUpperCase()+' on the destination sign.')))+
  (local?section('On the car',c('seat','Keep the aisle clear.')+' '+c('exit','Signal before your stop.')):section('Baggage',c('bag','Carry small bags with you. Present trunks at the baggage counter half an hour early.')+' '+c('check','Inquire about excess charges. Keep your check to claim baggage on arrival.')))+
- (rail?section('Accommodations',paperClaim('reserve','Reserve parlor seats in advance.','Estimated','The June 1946 and July 1947 Southern Pacific schedules bracket this trip.')):'')+'</div>'+
+ (rail?section('Accommodations',(r.name==='Sunbeam'?paperClaim('reserve','Reserve parlor seats in advance.','Estimated','The two editions bracket this trip.',b.refs):c('reserve','Consult the ticket agent for seating and meal arrangements.'))+(/Owl|Texas Zephyr|Gulf Coast/.test(r.name)?paperClaim('sleep',' Ask about sleeping accommodations.','Estimated','Equipment listed for the named train.',b.refs):'')):'')+'</div>'+
  (r.plate==='tram'?'<aside class="context">Historical context · '+paperClaim('context','Dallas enforced racial segregation on streetcars. Movable signs separated Black passengers from white passengers.','Verified','City of Dallas, Thematic Historic Context Statements, vol. II, p. 145.',['city'])+'</aside>':'')
 }
 const serviceDays=['friday','saturday','sunday']
@@ -79,11 +84,6 @@ function boardFor(r,day,back){
   return {names:[model.from,...model.calls.map(s=>s.name),model.to],starts:b.starts,offsets:[0,...b.calls,b.duration],method:'The local operating model uses the day’s dispatch list, route distance and stop dwell. Minute displays truncate seconds.',kind:'Extrapolated',refs:['D35','D78','D250']}
  }
  return corridor(r,day,back)
-}
-function corridor(r,day,back){
- const sun=r.name==='Sunbeam'
- if(!sun&&r.name!=='Denison line')return null
- return {names:r.points,starts:sun?[(back?1005:1020)*60]:Array.from({length:16},(_,i)=>(360+i*60)*60),offsets:(sun?[0,265]:back?[0,26,45,60,79,110,127,140,158,185]:[0,27,45,58,75,106,125,140,159,185]).map(m=>m*60),kind:sun?'Estimated':'Invented',method:sun?'Southern Pacific editions on both sides of March agree.':'An hourly pattern from 6 AM, allowing 185 minutes end to end.',refs:sun?['D265','D266']:['D56','D121']}
 }
 function paperRoute(route){
  const [,,day,direction,trip]=route.split('/')
@@ -225,4 +225,81 @@ function showFact(key){
  '<p>Assessed '+c.assessed+'</p>'
  d.scrollTop=0
  d.firstChild.focus({preventScroll:true})
+}
+// Minutes from the first listed station. Intermediate times are leaving times.
+// Explicit arrays may vary by direction. Only nominated cells inherit printed clocks.
+const corridorPlans={
+ 'Denison line':[360,390,[27,18,13,17,31,19,15,19,26],60,16],
+ 'Waco line':[345,360,[35,47,24,22,18,31,40,38],60,16],
+ 'Fort Worth local':[330,335,[30,16,29],30,34],
+ 'Fort Worth express':[345,345,[60],40,26],
+ 'Jefferson Highway · plant service':[[330,390,810,870,1290],[430,490,930,990,1410],[45]],
+ 'Sherman via Celina':[[330,570,870,1110],[360,630,915,1140],[95,85]],
+ 'Fort Worth':[[220,360,435,675,735,900,1080,1140,1420],[78,300,497,791,798,1027,1046,1305],[55]],
+ 'Greenville via Garland':[[435,630,900,1140,1410],[160,545,676,968,1374],[30,21,60]],
+ 'Memphis via Texarkana':[[435,630,900,1140,1410],[60,435,630,1050,1185],[122,225,280,300]],
+ 'Oklahoma City via Denton':[[240,480,780,1080],[315,600,900,1180],[60,69,95,85,65,40]],
+ 'Tulsa via Sherman':[[345,630,1170],[340,680,1090],[25,18,21,59,24,320]],
+ 'McAlester':[[450,885,1425],[310,670,1080],[25,18,23,59,24,38,64,95]],
+ 'El Paso via Ranger':[[355,900],[445,1020],[55,55,45,87,21,25,98,69,160,73,36,127,145,205]],
+ 'Abilene via Breckenridge':[[420,795],[390,870],[55,55,45,92,48,70]],
+ 'San Antonio via Austin':[[360,600,960,1350],[350,630,910,1290],[53,18,22,17,25,37,36,72,21,65,21,33,50,32,54]],
+ 'Houston via Waco':[[380,810,1330],[360,830,1320],[115,61,45,53,20,42,12,42,36,23,76]],
+ 'Corpus Christi through service':[[360,1100],[440,1160],[165,185,142,52,60,57,54,43,18]],
+ 'Houston express':[[50,280,410,580,710,840,1020,1185,1320],[60,300,430,590,730,850,1030,1200,1330],[375]],
+ 'Golden Gate Limited':[480,540,[1190,1570]],
+ 'Pacific Coast Limited':[1120,1050,[1220,1590]],
+ 'Sherman–Houston connection':[[375,840],[340,810],[64,28,20,30,402]],
+ 'Oklahoma City connection':[[420,990],[415,1000],[60,415]],
+ 'El Paso via Fort Worth':[470,545,[60,280,190,540]],
+ 'St. Louis connection':[500,980,[1170]],
+ 'Texas Sunshine Special':[880,915,[525,245,93,36,70,191,45],0,1,[60,191,70,36,93,245,525]],
+ 'California Sunshine Special':[840,990,[45,230,58,126,465]],
+ 'The Texan':[900,1020,[458,230,95,35,157,40],0,1,[60,157,35,95,230,458]],
+ 'The Southerner':[300,720,[520,245,82,35,190,50,245,190,525]],
+ 'Fast Mail · No. 4':[1215,0,[90,136,83,45,112]],
+ 'New Orleans connection':[655,430,[300,230,75,42,203,45]],
+ 'Texas Special':[1050,600,[295,475,142,83,121,54,94,106],0,1,[106,94,54,121,80,145,455,295]],
+ 'Bluebonnet':[1260,1080,[335,500,140,100,140,62,105,123]],
+ 'Oil Field Special':[1330,1290,[170,370]],
+ 'Katy Limited':[990,1190,[213,160,188,125,92,132,59,96,111]],
+ 'Katy Flyer':[1120,1200,[225,185,200,125,100,145,190,245,95]],
+ Sunbeam:[1020,1005,[265],0,1,[265],'14/13'],
+ Hustler:[490,480,[55,154,12,134],0,1,[130,12,152,56],'16/15'],
+ Owl:[1410,1410,[62,37,60,100,16,46,99],0,1,[110,49,14,106,64,39,63],'18/17'],
+ 'Beaumont mixed train':[1200,1170,[95,100,130,135,166,80,59]],
+ 'Paris line':[525,960,[46,17,38,39,30,50],0,1,null,'67/68'],
+ 'Fort Worth connection':[1290,435,[50],0,1,[45]],
+ 'Sam Houston Zephyr':[960,540,[60,240],0,1,[250,45],'3/4'],
+ 'Twin Star Rocket':[450,1020,[30,277,244,201,164,554,60,245],0,1,[250,45,560,173,200,254,273,30],'507/508'],
+ 'Houston motor train':[721,721,[49,59,66,215],0,1,null,'11/12'],
+ 'Texas Zephyr':[840,900,[50,146,146,157,340,75,112],0,1,[105,80,339,160,150,146,65],'2/1'],
+ 'Gulf Coast Special':[1275,105,[50,181,177,200,413,99,128],0,1,[121,85,395,181,165,163,60],'8/7']
+}
+function corridor(r,day,back){
+ const n=r.name,k=r.companies[0],dir=+back
+ const [out,rev,legs,gap,count=1,incoming,numbers]=corridorPlans[n]
+ const seq=dir?rev:out
+ const mins=Array.isArray(seq)?seq:Array.from({length:count},(_,i)=>seq+(gap||0)*i)
+ const offsets=[0]
+ for(const m of dir?incoming||[...legs].reverse():legs)offsets.push(offsets.at(-1)+60*m)
+ const refs={ter:['D56','D121'],tmc:['D91'],metro:['D90'],celina:['D85'],swg:['D82'],ct:['D92','D82'],sft:['D83'],aa:['D84'],tp:['D96','D97'],katy:n==='Texas Special'?['D248']:['D97'],frisco:['D97'],sp:n.startsWith('Beaumont')?['D97']:['D265','D266'],sf:['D286','D287'],bri:['D238'],fw:['D238']}[k]
+ const direct={'Sam Houston Zephyr':[[0,1,2],[0,1,2]],'Twin Star Rocket':[[6,7,8],[0,1,2]],'Houston motor train':[[0,4],[0,4]],'Texas Zephyr':[[0,1],[6,7]],'Gulf Coast Special':[[0,1],[6]]}[n]?.[dir]||[]
+ const compare={Sunbeam:[0,1],Hustler:[0,4],Owl:[0,7],'Paris line':dir?[]:[0,1,2,6],'Fort Worth connection':dir?[0,1]:[0],'California Sunshine Special':dir?[]:[0,1],'Texas Special':dir?[4,5,8]:[0,3],'Texas Sunshine Special':dir?[0,1]:[6,7],'The Texan':dir?[0,1]:[5,6],'Fast Mail · No. 4':[0,1,2],'Gulf Coast Special':dir?[7]:[]}[n]||[]
+ const grade=(j,i)=>direct.includes(i)?'Verified':compare.includes(i)||n==='Fort Worth'||(n==='Houston express'&&!dir)||(n==='Greenville via Garland')||(n==='Memphis via Texarkana'&&[0,1,4].includes(i))||(n==='Sherman via Celina'&&!dir&&!i&&[0,3].includes(j))?'Estimated':!i?'Invented':'Extrapolated'
+ const byTrip=mins.map((m,j)=>{
+  const row=offsets.slice()
+  if(n==='Fort Worth'&&!dir&&!j)row[1]=3000
+  if(n==='Houston express'&&!dir)row[1]=[340,381,372,385,400,373,362,355,360][j]*60
+  if(n==='Greenville via Garland'&&dir)return [0,...[[58,79,109],[60,81,111],[60,81,111],[70,92,122],[59,80,110]][j].map(v=>v*60)]
+  if(n==='Memphis via Texarkana'){
+   const total=(dir?[1030,1049,1079,1046,1042]:[1027,1062,1043,1043,1028])[j]
+   const g=[122,122,122,122,120][j]
+   const near=dir?[948,939,970,955,920][j]:g
+   return (dir?[0,Math.round(near*.37),Math.round(near*.72),near,total]:[0,g,g+227,g+510,total]).map(t=>t*60)
+  }
+  return row
+ })
+ return {names:r.points,starts:mins.map(m=>60*m),offsets,byTrip,grade,kind:direct.includes(0)||compare.includes(0)?'Estimated':'Extrapolated',refs,number:numbers?.split('/')[dir],
+ method:(n==='Gulf Coast Special'&&dir?'Table 76 gives 9:15 PM, table R 9:10 PM. The detailed table takes precedence. ':'')+'Daily pattern. Printed anchors are retained where identified. Other calls use route-specific travel allowances between listed towns, including station time. Unconfirmed departures use a working passenger service pattern.'}
 }
