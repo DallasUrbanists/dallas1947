@@ -3,7 +3,7 @@ const source=fs.readFileSync('atlas/index.html','utf8')
 const city=JSON.parse(source.split('const city=')[1].split(';\n')[0])
 const linesCatalog=require('../atlas/services.json')
 const stats={boards:0,journeys:0,visits:0,companies:{},groups:{},claims:{}}
-vm.runInNewContext(fs.readFileSync('atlas/paper.js','utf8')+`
+vm.runInNewContext(fs.readFileSync('atlas/paper.js','utf8')+'\n'+fs.readFileSync('atlas/routes.js','utf8')+`
 assert.equal(settleHour([0,470,940],462,210),470)
 assert.equal(settleHour([0,470,940],730,210),730)
 assert.equal(settleHour([0,470,940],940,740),940)
@@ -15,6 +15,14 @@ book=city.routes.map(r=>({...r,plate:r.mode==='Streetcar'?'tram':'bus',points:[r
 assert.equal(new Set(book.map(pamphletId)).size,81)
 assert.equal(book.filter(r=>r.line&&returnLine(r)).length,35)
 assert.equal(returnLine({...book[0],circular:true}),null)
+assert.equal(cardDirection(book[0]),'One way')
+assert.equal(cardDirection({...book[0],circular:true}),'Loop')
+assert.equal(cardDirection(book.find(r=>r.name==='Sunbeam')),'Two ways')
+for(const line of book){
+ const kind=cardDirection(line),html=cardTerminals(kind,line.points[0],line.points.at(-1))
+ assert.equal(html.includes('&harr;'),kind==='Two ways')
+ assert.equal(html.includes('Starts from')&&html.includes('Ends at'),kind==='One way')
+}
 for(const labels of [['Weekday','Weekend'],['Monday-Thursday','Friday','Saturday','Sunday'],['Weekday','Saturday','Sunday'],['Daily']]){
  const r={schedules:labels.map((label,i)=>({label,key:'s'+i,day:i%3}))}
  for(const schedule of r.schedules){

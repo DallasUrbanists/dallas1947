@@ -1,12 +1,23 @@
 // One entry per local destination sign. A shared passenger service has one
 // entry with multiple operating companies, searchable through either one.
 let pendingLine,routeQuery='',routeGroup='',routeCompany=''
+function cardDirection(r){
+ if(r.circular)return 'Loop'
+ const reverse=returnLine(r)
+ return reverse&&(!r.line||reverse.line==r.line)?'Two ways':'One way'
+}
+function cardTerminals(kind,start,end){
+ const a=esc(start),b=esc(end)
+ if(kind==='One way')return '<dt>Starts from</dt><dd>'+a+'</dd><dt>Ends at</dt><dd>'+b+'</dd>'
+ if(kind==='Loop')return '<dt>Starts and ends at</dt><dd>'+a+'</dd>'
+ return '<dt>Terminals</dt><dd>'+a+' <span aria-hidden="true">&harr;</span> '+b+'</dd>'
+}
 function showRoutes(){
  const {plates,carriers,services}=linesCatalog
  const profiles={tram:'Streetcar',trolley:'Trolley coach',bus:'Bus',interurban:'Electric interurban',coach:'Motor coach',steam:'Steam passenger train',motor:'Motor railcar',streamliner:'Diesel streamliner'}
  const lines=city.routes.map(r=>({
   name:r.name.split(' · ').slice(1).join(' · ')||r.name,line:r.line,color:r.color,image:linesCatalog.localImages[r.line],
-  points:[r.from,r.to],group:'Local',companies:['drt'],
+  circular:!!r.circular,points:[r.from,r.to],group:'Local',companies:['drt'],
   plate:{Streetcar:'tram','Trolley coach':'trolley',Bus:'bus'}[r.mode]
  })).map(passengerLine).concat(services)
  book=lines
@@ -16,15 +27,15 @@ function showRoutes(){
  group.value=routeGroup
  function companyName(r){return r.companies.map(id=>carriers[id]).join(' / ')}
  function card(r){
-  const vehicle=profiles[r.plate]
+  const vehicle=profiles[r.plate],kind=cardDirection(r)
   const [start,...rest]=r.points,end=rest.pop()
   const stops=rest.length?rest.map(esc).join(' · '):'Only terminals listed'
   return '<article class="lineCard" data-paper="'+pamphletId(r)+'"><div class="linePlate"><img loading="lazy" alt="'+esc(vehicle)+' approaching on '+(r.plate==='bus'||r.plate==='coach'||r.plate==='trolley'?'the road':'rails')+'" src="'+plates[r.image]+'"></div>'+
-   '<div class="lineBody"><div class="lineKind">'+r.group+' · '+vehicle+'</div><h2>'+
+   '<div class="lineBody"><div class="lineKind">'+r.group+' · '+vehicle+' &middot; '+kind+'</div><h2>'+
    (r.line?'<span style="background:'+esc(r.color)+'">'+esc(r.line)+'</span>':'')+esc(r.name)+'</h2>'+
-   '<p>'+esc(companyName(r))+'</p><dl><dt>Terminals</dt><dd>'+esc(start)+' <span aria-hidden="true">—</span> '+esc(end)+'</dd>'+
+   '<p>'+esc(companyName(r))+'</p><dl>'+cardTerminals(kind,start,end)+
    (r.line?'':'<dt>Principal stops</dt><dd>'+stops+'</dd>')+'</dl>'+
-   (r.line?'<button data-line="'+r.line+'" aria-label="View route '+r.line+' on map">View on map →</button>':'')+'<button data-open aria-label="Open '+esc(r.name)+' timetable">Timetable</button></div></article>'
+   '<button data-open aria-label="Open '+esc(r.name)+' timetable"></button></div></article>'
  }
  function render(){
   const query=normalize(routeQuery.replace(/&/g,' ')),number=query.match(/^(?:route )?(\d+)$/)
@@ -39,8 +50,6 @@ function showRoutes(){
   list.innerHTML=results.length?results.map(card).join(''):'<p>No matching routes. Try another town or clear the filters.</p>'
  }
  list.onclick=e=>{
-  const link=e.target.closest('[data-line]')
-  if(link){pendingLine=link.dataset.line;navigateAtlas('game-map');return}
   const card=e.target.closest('[data-paper]')
   if(card)navigateAtlas('routes/'+card.dataset.paper)
  }
