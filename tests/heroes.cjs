@@ -23,17 +23,32 @@ class FrameImage{
  set src(v){this.onload()}
  animate(keys,options){assert.equal(options.duration,900);fades++}
 }
-const render=require('node:vm').runInNewContext(fs.readFileSync('src/title.ts','utf8')+'\ntitleFrame',{
+const {render,restartTitle}=require('node:vm').runInNewContext(fs.readFileSync('src/title.ts','utf8')+'\n({render:titleFrame,restartTitle})',{
  $:id=>ui[id],Image:FrameImage,matchMedia:()=>({matches:false}),performance:{now:()=>0}
 })
-for(let n=0;n<=114;n++){
- assert.ok(render(n*4000))
- assert.ok(children.length<=2)
- render(n*4000+3999)
- assert.equal(ui.titleName.textContent,frames[n%114].name)
+const expected=frames.map(f=>f.name).sort()
+let previous=[],now=0
+for(let cycle=0;cycle<5;cycle++){
+ if(cycle===3)restartTitle()
+ const names=[]
+ for(let n=0;n<114;n++){
+  assert.ok(render(now))
+  assert.ok(children.length<=2)
+  names.push(ui.titleName.textContent)
+  render(now+3999)
+  assert.equal(ui.titleName.textContent,names[n])
+  now+=4000
+ }
+ assert.deepEqual([...names].sort(),expected)
+ assert.notDeepEqual(names,previous)
+ assert.notEqual(names[0],previous.at(-1))
+ previous=names
 }
-assert.equal(fades,114)
+assert.equal(fades,568)
 ui.titlePause.onclick()
-render(500000)
-assert.equal(ui.titleName.textContent,frames[0].name)
-console.log('Full four-second loop, crossfades, pause and wraparound passed')
+render(now+8000)
+assert.equal(ui.titleName.textContent,previous.at(-1))
+restartTitle()
+assert.ok(render(now+9000))
+assert.notEqual(ui.titleName.textContent,previous.at(-1))
+console.log('Five shuffled cycles, title re-entry, 4 s cadence, crossfades and pause passed')
