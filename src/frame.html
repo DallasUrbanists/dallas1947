@@ -460,7 +460,15 @@ body[data-map-only=true] :is(.mapActions,#scheduleList button[id^=see],button[id
  #hud[data-buttons=true] #training{display:none}
 }
 #sheet.cameraSheet{backdrop-filter:none;background:linear-gradient(90deg,#071c1c30,transparent);justify-items:start;padding-left:2.5vw}
-#sheet.cameraSheet #dialog{width:min(350px,94vw);max-height:94vh;padding:0 18px 18px}
+#sheet.cameraSheet #dialog{width:min(460px,94vw);max-height:94vh;padding:0 18px 18px}
+#sheet.cameraSheet .dialogBar{margin-inline:-18px}
+#sheet.cameraSheet .comfort .soundSwitch{grid-template-columns:34px minmax(0,1fr) 46px}
+#sheet.cameraSheet .cameraSetting select{min-width:0;max-width:100%;min-height:44px}
+#sheet.cameraSheet .cameraSetting output{white-space:nowrap}
+#sheet.cameraSheet .cameraChoices button[aria-pressed=false]{color:#25433d;background:#fff9eb}
+@media(max-width:760px),(pointer:coarse){#sheet.cameraSheet .dialogBar{margin-inline:-16px}}
+@media(max-width:420px){#sheet.cameraSheet .dialogBar{display:grid;grid-template-columns:1fr 1fr}
+#sheet.cameraSheet .dialogBar h2{grid-column:1/-1;grid-row:1;text-align:center}}
 .cameraChoices{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:20px}
 .cameraChoices button{padding:12px 6px;border:1px solid #8c805e;border-radius:3px;font-weight:600;font-size:14px}
 .cameraChoices button[aria-pressed=true]{background:#234e45;color:#fff1d3;border-color:#234e45}

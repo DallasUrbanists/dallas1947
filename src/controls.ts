@@ -11,7 +11,7 @@ function paintLook(){
  const on=capturing||fallbackLook
  $('view').setAttribute('aria-label','Third-person Dallas. Drag or use arrows to turn. Scroll to zoom. K for camera settings.')
  if(!enabled)return
- $('view').setAttribute('aria-label','First-person 3D Dallas. '+(on?'Mouse look active. Press Escape to release cursor.':'Click the scene or use arrow keys to look.')+' Press M for map, Escape or captured Tab for menu.')
+ $('view').setAttribute('aria-label','First-person 3D Dallas. '+(on?'Mouse look active. Double-click or press Escape to release cursor.':'Double-click the scene or use arrow keys to look.')+' Press M for map, Escape or captured Tab for menu.')
  $('lookBtn').setAttribute('aria-pressed',String(on))
  $('lookState').textContent=on?(fallbackLook?'Hover look':'Mouse look on'):'Mouse look off'
  $('lookBtn').title=on?'L · Release cursor':'L · Turn on mouse look'

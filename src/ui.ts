@@ -36,7 +36,7 @@ function comfortPanel(){
  const touch=uiProfile==='touch'
  const choice=(id,label,options,current)=>'<label class="adjust">'+label+'<select id="'+id+'">'+options.map(([key,name])=>'<option value="'+key+'"'+(current===key?' selected':'')+'>'+name+'</option>').join('')+'</select></label>'
  const flag=(id,label,on)=>'<button class="navItem soundSwitch" id="'+id+'" role="switch" aria-checked="'+on+'"><span class="navSymbol">'+uiIcon('controls')+'</span><strong>'+label+'</strong><span class="switchTrack" aria-hidden="true"></span></button>'
- return '<section class="comfort" aria-label="Camera and accessibility">'+
+ return '<div role="group" class="comfort" aria-label="Camera and accessibility">'+
  choice('gain','Look sensitivity',[[50,'50%'],[75,'75%'],[100,'100%'],[125,'125%'],[150,'150%'],[200,'200%']],uiPrefs.gain||100)+
  flag('reticle','Show center dot',uiPrefs.reticle!==false)+flag('invert','Invert vertical look',!!uiPrefs.invert)+flag('reduced','Reduce motion',reduced())+
  '<p class="uiSub">Skip walking bob, boarding transitions and animated menu and map changes.</p>'+
@@ -44,7 +44,7 @@ function comfortPanel(){
  choice('dead','Joystick dead zone',[[6,'6%'],[12,'12%'],[20,'20%'],[30,'30%']],uiPrefs.dead||12)+
  flag('run','Always run on foot',!!uiPrefs.run)+flag('buttons','Directional buttons',!!uiPrefs.buttons)+
  '<p class="uiSub">Tap an arrow for one step or turn. Hold to keep going. Turn off Gyroscope look to use the Look arrows.</p>':'')+
- '<button class="chip" id="resetPrefs">Reset control preferences</button></section>'
+ '<button class="chip" id="resetPrefs">Reset control preferences</button></div>'
 }
 function bindComfort(){
  for(const key of ['gain','dead','size']){

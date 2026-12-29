@@ -540,8 +540,11 @@ cvs.onpointermove=e=>{
 cvs.onpointerup=e=>{
  if(cameraTouchEnd(e))return
  if(drag?.id!==e.pointerId)return
- if(mouseLookAllowed()&&drag&&drag.moved<5&&e.pointerType==='mouse'&&!fallbackLook)flipLook()
  drag=null
+}
+// Pointer lock bypasses drag setup. Handle the gesture independently of drag.
+cvs.ondblclick=e=>{
+ if(e.button===0&&(!e.pointerType||e.pointerType==='mouse'))flipLook()
 }
 cvs.onpointercancel=cvs.onlostpointercapture=e=>{cameraTouchEnd(e);if(drag?.id===e.pointerId)drag=null}
 cvs.onwheel=e=>{

@@ -24,7 +24,7 @@ function graphicsPage(){
   '</div><p class="profileNote">Auto suggests '+gradeTitle(suggested)+'. Using '+gradeTitle(quality)+' · '+cvs.width+' × '+cvs.height+' · '+grade().target+' fps goal.</p>'+
   '<div class="cameraSetting"><label for="drawDistance">Draw distance <output id="drawMetres" for="drawDistance"></output></label>'+
   '<input type="range" min="150" max="'+maxDistrictView+'" step="1" id="drawDistance" aria-describedby="rangeHint">'+
-  '<div class="cameraEnds"><span>150 m</span><span>Full district · 2 km</span></div></div>'+
+  '<div class="cameraEnds"><span>'+playerDistance(150)+'</span><span>Full district · '+playerDistance(maxDistrictView)+'</span></div></div>'+
   '<p class="profileNote" id="rangeHint">Longer views may reduce frame rate. Distant landmarks use simpler models.</p>'+
   '<button class="under" id="rangeAuto">Use quality preset distance</button>'+
    '<h3 class="groupHead" id="landmarkLabel">Landmark detail</h3><div class="profileOptions" role="group" aria-labelledby="landmarkLabel">'+
@@ -51,7 +51,7 @@ function graphicsPage(){
  }
  const slider=$('drawDistance')
  const paintRange=()=>{
-  const d=districtView(),label=d===maxDistrictView?'2 km · Full district':d+' m'
+  const d=districtView(),label=playerDistance(d)+(d===maxDistrictView?' · Full district':'')
   slider.value=String(d);slider.setAttribute('aria-valuetext',label)
   $('drawMetres').textContent=label
   $('rangeAuto').disabled=!Number.isFinite(uiPrefs.drawDistance)

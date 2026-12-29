@@ -343,12 +343,13 @@ function paintCameraPanel(){
  const orbit=isThird&&activeRideOrbit(),slider=$('cameraDistance')
  slider.min=String(orbit?rideDistanceMin():1.5);slider.max=String(orbit?rideDistanceMax():8)
  $('cameraFov').value=String(cameraSettings.fov);slider.value=String(currentDistance())
- $('cameraFovValue').textContent=Math.round(cameraSettings.fov)+'°';$('cameraDistanceValue').textContent=currentDistance().toFixed(1)+' m'
+ $('cameraFovValue').textContent=Math.round(cameraSettings.fov)+'°';$('cameraDistanceValue').textContent=(currentDistance()/.3048).toFixed(1)+' ft'
+ slider.setAttribute('aria-valuetext',$('cameraDistanceValue').textContent)
  $('cameraAssist').value=cameraSettings.assist;$('cameraVehicle').value=cameraSettings.vehicle
  const touch=uiProfile==='touch'
  $('cameraStatus').textContent=touch
   ? (isThird?'Drag to turn. Pinch to zoom.'+(orbit?' Use the on-screen prompts to sit, stand or exit.':''):'Drag to look around. Spread two fingers to zoom in or pinch together to zoom out. The game starts in third person on reload.')
-  : orbit?'Drag to orbit. Scroll or pinch to zoom up to '+rideDistanceMax()+' m. E to sit or stand. X to exit when doors open.':isThird?'Drag to turn. Scroll or pinch to zoom. On foot, WASD follows the view. Mouse look is available in first person only.':'Scroll up to narrow the field of view or down to widen it. Press L for mouse look.'
+  : orbit?'Drag to orbit. Scroll or pinch to zoom up to '+playerDistance(rideDistanceMax())+'. E to sit or stand. X to exit when doors open.':isThird?'Drag to turn. Scroll or pinch to zoom. On foot, WASD follows the view. Mouse look is available in first person only.':'Scroll up to narrow the field of view or down to widen it. Double-click the scene or press L to toggle mouse look.'
 }
 function changeCameraFov(value){
  const next=clamp(value,45,110)
