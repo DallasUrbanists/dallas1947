@@ -1149,21 +1149,21 @@ function header(name){
 }
 assert.match(html,/id="back" hidden>Game menu</)
 assert.doesNotMatch(html,/← Back|class="dialogBrand"/)
-// A roadmap visit preserves the title or menu beneath the native dialog.
-ids.roadmapDialog.showModal=()=>{ids.roadmapDialog.open=true}
-ids.roadmapDialog.close=()=>{ids.roadmapDialog.open=false}
-ids.roadmapFrame.contentWindow={}
-ids.roadmap.onclick()
-assert.equal(state('panel'),'roadmap')
-assert.equal(ids.roadmapFrame.srcdoc,fs.readFileSync('roadmap/index.html','utf8'))
-listeners.message({source:{},data:'dallas1947:close-roadmap'})
-assert(ids.roadmapDialog.open)
-listeners.message({source:ids.roadmapFrame.contentWindow,data:'dallas1947:close-roadmap'})
-assert(!ids.roadmapDialog.open)
+// An Atlas visit preserves the title or menu beneath the native dialog.
+ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
+ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
+ids.atlasFrame.contentWindow={}
+ids.atlas.onclick()
+assert.equal(state('panel'),'atlas')
+assert.equal(ids.atlasFrame.srcdoc,fs.readFileSync('atlas/index.html','utf8'))
+listeners.message({source:{},data:'dallas1947:close-atlas'})
+assert(ids.atlasDialog.open)
+listeners.message({source:ids.atlasFrame.contentWindow,data:'dallas1947:close-atlas'})
+assert(!ids.atlasDialog.open)
 assert.equal(state('panel'),'')
 press('r')
-assert(ids.roadmapDialog.open)
-ids.roadmapDialog.oncancel({preventDefault:noop})
+assert(ids.atlasDialog.open)
+ids.atlasDialog.oncancel({preventDefault:noop})
 assert.equal(state('mode'),'intro')
 ids.about.onclick();header('About the project');assert.match(ids.contents.innerHTML,/Dallas in motion[\s\S]+Richard H. Young/);ids.close.onclick()
 assert.equal(ids.actions.hidden,false)
@@ -1386,8 +1386,8 @@ ids.view.requestPointerLock=undefined;press('l');assert.match(ids.view['aria-lab
 ids.view.onpointermove({pointerType:'mouse',movementX:16,movementY:0})
 press('l');assert.match(ids.view['aria-label'],/Double-click the scene/)
 ids.menuBtn.onclick();header('Game menu')
-ids.roadmapBtn.onclick();assert.equal(state('panel'),'roadmap')
-ids.roadmapDialog.oncancel({preventDefault:noop})
+ids.atlasBtn.onclick();assert.equal(state('panel'),'atlas')
+ids.atlasDialog.oncancel({preventDefault:noop})
 assert.equal(state('panel'),'game-menu')
 header('Game menu');assert.match(ids.contents.innerHTML,/class="navItem" id="menuHome"/)
 ids.menuHome.onclick();ids.cancelHome.onclick();header('Game menu')

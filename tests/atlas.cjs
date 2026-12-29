@@ -1,0 +1,91 @@
+const fs=require('node:fs')
+const vm=require('node:vm')
+const assert=require('node:assert/strict')
+module.exports=async function testAtlas(game){
+ const page=fs.readFileSync('atlas/index.html','utf8')
+ assert.equal(JSON.parse(game.match(/const ATLAS_PAGE=(.*);\n/)[1]),page)
+ assert(!game.includes('const ROADMAP_PAGE='))
+ for(const path of ['atlas/index.html','roadmap/index.html']){
+  if(fs.existsSync('dist/index.html'))assert.equal(fs.readFileSync('dist/'+path,'utf8'),fs.readFileSync(path,'utf8'))
+ }
+ assert.equal((page.match(/<button [^>]*data-tab=/g)||[]).length,2)
+ const script=page.split('<script>')[1].split('</script>')[0]
+ const data=JSON.parse(script.split('const city=')[1].split(';\n')[0])
+ const audit=/\b(roadmap|research|provisional|unverified|verified|trial|evidence|estimated?|assumed|D\d{2,}|GIS|progress|phase 0|source|audit|coverage|placeholder)\b/i
+ const copy=JSON.stringify(data,(k,v)=>k==='image'?undefined:v)
+ assert(!audit.test(copy),copy.match(audit)?.[0])
+ assert(!('photos' in data))
+ assert.match(game,/<button class="outline" id="chooseExperience">[^]*?<\/button><button class="outline" id="atlas"[^>]*>View atlas /)
+ assert.equal((game.match(/id="atlas"/g)||[]).length,1)
+ assert.match(page,/<section id="photos"[^>]*>\s*<h1>Photo catalog<\/h1>\s*<p>This page is under construction<\/p>\s*<\/section>/)
+ assert(!/data-photo=|data:image\/jpeg;base64,|id="picture"/.test(page))
+ assert.equal(data.routes.length,35)
+ assert.equal(data.routes.flatMap(r=>r.calls).length,1275)
+ assert.equal(data.objects.filter(f=>f.type==='building').length,1710)
+ assert.equal(data.objects.filter(f=>f.type==='water').length,2508)
+ for(const r of data.routes){
+  assert.equal(r.paths.length,r.parts.length)
+  assert.equal(r.days.length,3)
+  assert(r.days.every(d=>d.starts.length&&d.calls.length===r.calls.length))
+ }
+ for(const [width,height] of [[1280,750],[390,670]]){
+  const els=new Map(),pending=[],noop=()=>{}
+  function select(k){
+   if(!els.has(k))els.set(k,{dataset:{},clientWidth:width,clientHeight:height,offsetHeight:150,
+    hidden:['#gmLayers','#gmInfo','#gmTip','#gmKey','#photos'].includes(k),innerHTML:'',style:{},setAttribute(a,v){this[a]=v},addEventListener(a,f){this['on'+a]=f},
+    focus:noop,hasAttribute:()=>false,querySelectorAll:()=>[],getBoundingClientRect:()=>({left:0,top:0,width,height}),
+    showModal(){this.open=true},close(){this.open=false}})
+   return els.get(k)
+  }
+  const tabs=['game-map','photos'].map(tab=>({dataset:{tab},setAttribute:noop}))
+  const env={document:{querySelector:select,querySelectorAll:s=>s==='[data-tab]'?tabs:[],addEventListener:noop},
+   location:{hash:''},window:{scrollTo:noop},ResizeObserver:class{observe(){}},
+   requestAnimationFrame:f=>pending.push(f),matchMedia:()=>({matches:true}),console}
+  vm.createContext(env)
+  vm.runInContext(script,env,{filename:'atlas.js'})
+  const canvas=select('#gmCanvas'),root=select('#game-map'),info=select('#gmInfo'),menu=select('#gmLayers')
+  function flush(){
+   while(pending.length)pending.shift()(0)
+   assert(canvas.innerHTML.includes('<path'))
+   assert(!/undefined|NaN|Infinity|Estimated/.test(canvas.innerHTML))
+   assert(!audit.test(info.innerHTML))
+  }
+  function click(dataset){root.onclick({target:{closest:()=>({dataset})}});flush()}
+  function toggle(show,checked){menu.onchange({target:{dataset:{show},checked}});flush()}
+  flush()
+  const labels=select('#gmChoices').innerHTML.replace(/<[^>]+>/g,'|').split('|').filter(Boolean)
+  assert.deepEqual(labels,['Dallas city limits','Shade outside Dallas','Streets','Buildings','Waterways','Parks &amp; grounds','Rail infrastructure','Place names','Transit routes','Transit markers','Transit-focus'])
+  click({gm:'layers'});assert(!menu.hidden)
+  for(const k of ['limits','shade','street','building','water','park','rail','labels','route','markers','focus']){
+   toggle(k,false);toggle(k,true)
+  }
+  assert(!select('#gmKey').hidden)
+  click({gm:'outlook'})
+  function transit(paths,markers){
+   const svg=canvas.innerHTML
+   assert.equal(/<path [^>]*data-feature="\d+" stroke="#[0-9a-f]+" stroke-width="[\d.]+" opacity=/i.test(svg),paths,'route strokes')
+   assert.equal(svg.includes('r="10.5"'),markers,'numbered circles')
+   assert.equal(svg.includes('stroke-width="1.3"'),markers,'leader lines')
+  }
+  transit(true,true)
+  toggle('markers',false);transit(true,false)
+  toggle('route',false);assert(select('#gmKey').hidden);transit(false,false)
+  toggle('markers',true);transit(false,true)
+  toggle('route',true)
+  click({gm:'outlook'});click({gm:'home'});click({gm:'in'})
+  const search=select('#gmSearch')
+  for(const term of ['Adolphus','Route 13','White Rock Lake','Commerce & Market','Kirby']){
+   search.value=term;search.oninput();flush()
+   const id=info.innerHTML.match(/data-go="(\d+)"/)
+   assert(id,term);click({go:id[1]})
+   if(term==='Route 13'){
+    assert.match(info.innerHTML,/Forest at Myrtle/)
+    click({go:info.innerHTML.match(/data-go="(\d+)"/)[1]})
+    assert.match(info.innerHTML,/View route/)
+   }
+  }
+  tabs[1].onclick();assert(root.hidden)
+  tabs[0].onclick();flush();assert(!root.hidden)
+ }
+ console.log('Atlas passed · two tabs, eleven layers, split transit, photo placeholder, search, desktop and phone')
+}

@@ -1,0 +1,374 @@
+{
+  "target": "1947-03-02",
+  "sources": [
+    "D08",
+    "D290",
+    "D301",
+    "D444",
+    "D457",
+    "D66",
+    "D68",
+    "D300"
+  ],
+  "retire": {
+    "estimate-04f60c2632fd68": {
+      "keep": "return-houston",
+      "reason": "The 113 ft offset fragment has no junctions. The period alignment already serves this block."
+    },
+    "estimate-ce93a0fb33aefd": {
+      "keep": "return-houston",
+      "reason": "Remove the repeated approach at McKinney. Preserve the lead north of McKinney for a grade check at Lamar Viaduct.",
+      "lead": [
+        [
+          -2817,
+          -2053
+        ],
+        [
+          -2789,
+          -2129
+        ],
+        [
+          -2794,
+          -2185
+        ],
+        [
+          -2798,
+          -2236
+        ],
+        [
+          -2798,
+          -2300
+        ],
+        [
+          -2800,
+          -2424
+        ],
+        [
+          -2809,
+          -2472
+        ]
+      ]
+    }
+  },
+  "trim": {
+    "estimate-c8ad2b60cf914d": {
+      "keep": "restore-b98018e5871f38",
+      "endAt": [
+        12554,
+        -4917
+      ]
+    },
+    "estimate-c6ccea1a0e31bf": {
+      "keep": "restore-03321637737523",
+      "startAt": [
+        9539,
+        7140
+      ]
+    },
+    "estimate-d168d5da7a4f26": {
+      "keep": "trace-akard-south",
+      "startAt": [
+        1993,
+        2373
+      ]
+    },
+    "estimate-3fec83fec166e4": {
+      "keep": "sd-harwood",
+      "endAt": [
+        4863,
+        1777
+      ]
+    }
+  },
+  "aliases": {
+    "return-houston": "N Houston St North Houston Street"
+  },
+  "tapers": {
+    "return-houston": {
+      "at": 0,
+      "from": "dt-houston-elm-pacific",
+      "feet": 110
+    }
+  },
+  "loop": [
+    [
+      "return-houston",
+      0,
+      -1
+    ],
+    [
+      "return-mckinney",
+      0,
+      1
+    ],
+    [
+      "return-record",
+      -1,
+      0
+    ],
+    [
+      "dt-pacific-houston-record",
+      -1,
+      0
+    ]
+  ],
+  "overpasses": [
+    "estimate-e59d5a30899e53",
+    "estimate-37cfe18284f9cc",
+    "estimate-a02d411ad153bf",
+    "R5-120"
+  ],
+  "substitute": {
+    "estimate-74d401f9b4895b": "estimate-ce1a4b927dbcae",
+    "estimate-72904af1ae8097": "estimate-f28a29b463a63e"
+  },
+  "corrections": {
+    "estimate-e59d5a30899e53": {
+      "reason": "D66 and D301 sheet 8 support a two-way road viaduct. Approach bends and roadway width are estimated. No turns onto tracks or streets underneath.",
+      "first": [
+        -2186,
+        669
+      ],
+      "head": [
+        [
+          -2199.207312,
+          634.980514
+        ]
+      ],
+      "last": [
+        -1967,
+        1550
+      ],
+      "tail": [
+        [
+          -1978,
+          1604
+        ],
+        [
+          -2001,
+          1662
+        ],
+        [
+          -2036,
+          1726
+        ],
+        [
+          -2174,
+          1925
+        ],
+        [
+          -2678,
+          2629
+        ]
+      ]
+    },
+    "estimate-37cfe18284f9cc": {
+      "reason": "D66 and D301 sheet 8 support a two-way road viaduct. Approach bends and roadway width are estimated. No turns onto tracks or streets underneath.",
+      "last": [
+        -3486,
+        3843
+      ],
+      "tail": [
+        [
+          -3755,
+          4244
+        ]
+      ]
+    },
+    "estimate-d48f48a1c9f6fc": {
+      "reason": "The two Blackburn approaches line up across a creek. The crossing is inferred from D301. Verify the bridge profile and rail grade.",
+      "first": [
+        182,
+        -12415
+      ],
+      "head": [
+        [
+          195,
+          -12401
+        ]
+      ],
+      "width": 32
+    },
+    "estimate-ce1a4b927dbcae": {
+      "reason": "D301 sheets 1 and 2 show the highway continuing at Coit. Blend the two offset traces into the retained junction.",
+      "last": [
+        8603,
+        -32018
+      ],
+      "tail": [
+        [
+          8830,
+          -31995
+        ],
+        [
+          9030,
+          -31947
+        ],
+        [
+          9176,
+          -31929
+        ]
+      ]
+    },
+    "estimate-f28a29b463a63e": {
+      "reason": "D301 sheet 2. Continue through Coit along one provisional centerline. Divided roadway details remain open.",
+      "first": [
+        9508,
+        -32012
+      ],
+      "head": [
+        [
+          9176,
+          -31929
+        ],
+        [
+          9310,
+          -31953
+        ]
+      ]
+    },
+    "estimate-a3e8f05db81e97": {
+      "reason": "The two estimates of Corinth overlap laterally. Align their ends at a common provisional centerline.",
+      "last": [
+        3308,
+        4464
+      ],
+      "replaceEnd": 3,
+      "tail": [
+        [
+          3295,
+          4443
+        ]
+      ]
+    },
+    "estimate-d37f7ab5edd6bf": {
+      "reason": "Corinth continuation follows the D301 block grid with a 28 ft provisional roadway to clear the D01 roofs near Ervay. Crossings remain provisional.",
+      "first": [
+        3284,
+        4422
+      ],
+      "replaceStart": 1,
+      "head": [
+        [
+          3295,
+          4443
+        ]
+      ],
+      "last": [
+        4339,
+        3459
+      ],
+      "replaceEnd": 1,
+      "tail": [
+        [
+          4328,
+          3408
+        ],
+        [
+          4648,
+          3048
+        ],
+        [
+          4748,
+          3014
+        ]
+      ],
+      "width": 28
+    },
+    "estimate-540b735c5b2628": {
+      "reason": "Blend the two estimates on the south approach to Corinth. The viaduct continues beyond the study mask.",
+      "last": [
+        346,
+        12933
+      ],
+      "replaceEnd": 3,
+      "tail": [
+        [
+          348,
+          12744
+        ],
+        [
+          392,
+          12928
+        ]
+      ]
+    }
+  },
+  "crossings": [
+    {
+      "id": "via-houston",
+      "name": "Houston Street Viaduct",
+      "ids": [
+        "estimate-e59d5a30899e53",
+        "estimate-37cfe18284f9cc",
+        "estimate-a02d411ad153bf"
+      ],
+      "note": "D66 and D301 sheet 8 support a two-way road viaduct. Approach bends and roadway width are estimated. No turns onto tracks or streets underneath."
+    },
+    {
+      "id": "via-blackburn",
+      "name": "Blackburn",
+      "ids": [
+        "estimate-d48f48a1c9f6fc",
+        "restore-c12d21d8f44795"
+      ],
+      "note": "The two Blackburn approaches line up across a creek. The crossing is inferred from D301. Verify the bridge profile and rail grade."
+    },
+    {
+      "id": "via-northwest",
+      "name": "Northwest Highway at Coit",
+      "ids": [
+        "estimate-ce1a4b927dbcae",
+        "estimate-f28a29b463a63e"
+      ],
+      "note": "D301 sheets 1 and 2 show the highway continuing at Coit. Blend the two offset traces into the retained junction."
+    },
+    {
+      "id": "via-corinth",
+      "name": "Corinth Street Viaduct",
+      "ids": [
+        "estimate-a3e8f05db81e97",
+        "estimate-540b735c5b2628"
+      ],
+      "note": "D68 and the D301 viaduct label support the crossing. The long dashed span is an estimate across territory outside the Dallas mask. It is excluded from in-city mileage and route tests.",
+      "outside": [
+        [
+          2155,
+          5760
+        ],
+        [
+          2065,
+          5905
+        ],
+        [
+          1892,
+          6320
+        ],
+        [
+          1010,
+          8790
+        ],
+        [
+          225,
+          10376
+        ],
+        [
+          143,
+          10466
+        ],
+        [
+          115,
+          10558
+        ],
+        [
+          90,
+          10666
+        ],
+        [
+          64,
+          10924
+        ]
+      ]
+    }
+  ]
+}

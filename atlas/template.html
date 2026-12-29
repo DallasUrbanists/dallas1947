@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas · Dallas 1947</title>
+<style><!--:styles--></style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <div class="wordmark"><svg width="37" height="37" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+   <path d="M7 8Q21 3 35 8V28Q35 33 31 33H11Q7 33 7 28Z M7 20H35M7 10H35M16 10V20M26 10V20M14 33L8 40M28 33L34 40M10 37H32M16 6L13 2H29L26 6"/>
+   <circle cx="21" cy="26.5" r="3.2"/><path d="M10 26H14M28 26H32"/></svg>Dallas <i>1947</i></div>
+  <span class="stamp">Atlas</span>
+  <a class="return" id="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Back to game</a>
+ </div>
+</header>
+<main>
+ <nav aria-label="Atlas">
+  <button aria-pressed="true" data-tab="game-map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M17 6l-3 8-8 4 4-9z"/></svg>Game map</button>
+  <button aria-pressed="false" data-tab="photos"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 17 6-6 6 6 3-3 4 4"/><circle cx="16" cy="9" r="1.5"/></svg>Photo catalog</button>
+ </nav>
+ <section id="game-map" aria-label="Game map of Dallas, March 2, 1947">
+  <svg id="gmCanvas" role="group" tabindex="0" aria-label="Game map. Arrow keys to pan, plus or minus to zoom. Search for individual features."></svg>
+  <svg id="gmVeil" aria-hidden="true" fill="none">
+   <g id="gmTerritory">
+    <path id="gmTint" fill-rule="evenodd"/>
+    <path id="gmUnnamed" fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+    <path id="gmOutline" class="gmLimits" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g id="gmTowns"></g>
+  </svg>
+  <div class="gmTools">
+   <div class="gmFind gmCard">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input id="gmSearch" type="search" aria-label="Search the game map" placeholder="Street, building, stop or route" autocomplete="off">
+   </div>
+   <button class="gmCard" data-gm="layers" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Layers</button>
+  </div>
+  <div id="gmLayers" class="gmCard gmPop" hidden>
+   <button data-gm="close" class="gmClose" aria-label="Close panel">×</button>
+   <h2>Map layers</h2>
+   <div id="gmChoices"></div>
+  </div>
+  <div id="gmInfo" class="gmCard gmPop" hidden aria-live="polite"></div>
+  <div id="gmKey" class="gmCard" hidden></div>
+  <div class="gmZoom gmCard">
+   <button data-gm="home" aria-label="Center Downtown" title="Center Downtown"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg></button>
+   <button data-gm="outlook" title="Show all geography" aria-label="Show all geography"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
+   <button data-gm="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button data-gm="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  </div>
+  <div id="gmBar"><div class="gmCard cityDate">Dallas <i>·</i> March 2, 1947</div><span id="gmScale"></span></div>
+  <div id="gmTip" hidden></div>
+ </section>
+ <section id="photos" hidden aria-label="Photo catalog">
+  <h1>Photo catalog</h1>
+  <p>This page is under construction</p>
+ </section>
+</main>
+<script>/*:code*/</script>
+</body></html>

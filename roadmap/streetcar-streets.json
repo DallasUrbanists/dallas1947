@@ -1,0 +1,15 @@
+[
+  {
+    "id": "record-south-young",
+    "name": "Record",
+    "from": "dt-record-young-wood",
+    "at": 0,
+    "meetingRail": "geo-tram-record",
+    "end": [
+      -1837.246,
+      924.089
+    ],
+    "width": 52,
+    "note": "D301 · 1950 Census sheet 8 shows Record continuing south of Young. Estimated to the Downtown model edge using the Record axis and the approach at V/0/-4. Provisional 52 ft matches the adjoining street. This is a study cutoff. The rail yard crossing, streetcar tracks, paving and sidewalks remain open."
+  }
+]

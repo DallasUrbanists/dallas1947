@@ -222,4 +222,5 @@ module.exports=async function checkMap(page){
  assert(requests.some(([url])=>url==='roadmap/tiles/p8.webp'))
  for(const [,img] of requests)img.onload()
  assert.match(map.paint(ctx,view),/sheet 8/)
+ require('./game-map.cjs')(step,select)
 }

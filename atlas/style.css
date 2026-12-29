@@ -1,0 +1,47 @@
+/* The Atlas shares the game's paper, ink, brass and serif wordmark. */
+main>nav[aria-label="Atlas"]{justify-content:flex-start;gap:26px}
+main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
+#game-map{min-height:0}
+.gmTools .gmFind{width:min(390px,calc(100% - 122px))}
+#gmLayers{top:calc(var(--margin) + 54px);max-height:calc(100% - 2 * var(--margin) - 54px);z-index:5}
+#gmLayers h2{font:24px Georgia,serif;margin:0 0 9px}
+#gmChoices label{display:flex;align-items:center;min-height:38px;gap:12px;cursor:pointer}
+#gmChoices input{width:18px;height:18px;accent-color:var(--green)}
+#gmChoices label:last-child{font-weight:700;margin-top:5px;padding-top:7px}
+.cityDate{font:bold 16px Georgia,serif;gap:8px;padding:9px 12px}
+.gmPop h2{overflow-wrap:anywhere}
+#gmInfo small{color:#486155}
+#gmInfo .terminal{font-weight:700;margin:8px 0}
+#gmKey{max-height:95px;overflow:auto}
+.times{border-block:1px solid var(--line);margin:12px 0 16px;padding:10px 0}
+.times summary{cursor:pointer;font-weight:600}
+.times .gmDates{margin:12px 0;display:flex;justify-content:space-between}
+.times .gmDates button{font-size:12px;text-align:center;padding:6px}
+.times .gmDates button[aria-pressed="true"]{background:var(--green);color:#fff}
+.departures{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:13px;font-variant-numeric:tabular-nums}
+#photos p{font-size:18px;line-height:1.5;margin:0}
+#photos h1{margin:8px 0 14px;font:clamp(36px,5vw,52px) Georgia,serif}
+@media(max-width:840px){
+ .gmTools .gmFind{flex:1;min-width:0}
+ .gmTools{flex-wrap:nowrap}
+ #gmInfo{top:calc(var(--margin) + 54px);max-height:min(36dvh,calc(100% - 130px))}
+ .gmPop{font-size:14px}
+ .cityDate{font-size:14px;padding:8px;gap:5px}
+ #gmBar{flex-direction:column-reverse;align-items:flex-start}
+ #gmKey{bottom:84px;max-height:74px}
+}
+@media(max-width:550px){
+ .stamp{display:block;font-size:10px;padding-left:9px}
+ .top{gap:10px}
+ main>nav[aria-label="Atlas"] button{height:44px}
+ .gmTools .gmFind input{font-size:16px}
+ .gmTools [data-gm="layers"]{padding:0 12px}
+ #gmLayers{width:min(270px,100% - 20px)}
+ #gmChoices label{min-height:42px}
+ #gmInfo{width:calc(100% - 76px)}
+}
+@media(max-width:375px){.wordmark svg{display:none}.cityDate{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){
+ #gmLayers:not([hidden]),#gmInfo:not([hidden]),#photos:not([hidden]){animation:atlas-open .18s ease-out}
+ @keyframes atlas-open{from{opacity:0;transform:translateY(-4px)}}
+}

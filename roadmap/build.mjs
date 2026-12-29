@@ -1,3 +1,4 @@
+import {gameData} from './game-data.mjs'
 import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
@@ -19,6 +20,7 @@ export function inventory(load=safePath){
   if(!inputs.has(path))inputs.set(path,load(path))
   return inputs.get(path).toString('utf8').replace(/\r\n/g,'\n')
  }
+ const game=gameData(read)
  const extent=JSON.parse(read('roadmap/geography.json'))
  if(Object.keys(extent).join()!=='coverage')throw Error('Unreviewed progress map layer')
  const atlas={...extent,...surveySync(read),
@@ -48,7 +50,7 @@ export function inventory(load=safePath){
      (['Lane','Prather'].includes(r.name)&&!survey.includes('g.tile(cx,-44,')))continue
   extraSurfaces[id]=true
  }
- const snapshot={memberships:JSON.parse(read('roadmap/memberships.json')),blockFacts:JSON.parse(read('roadmap/blocks.json')),places:JSON.parse(read('roadmap/places.json')),districts:JSON.parse(read('roadmap/districts.json')),extraSurfaces,blocks:blocks.length,shown:sum('shown'),eligible:sum('total')-sum('excluded'),
+ const snapshot={game,memberships:JSON.parse(read('roadmap/memberships.json')),blockFacts:JSON.parse(read('roadmap/blocks.json')),places:JSON.parse(read('roadmap/places.json')),districts:JSON.parse(read('roadmap/districts.json')),extraSurfaces,blocks:blocks.length,shown:sum('shown'),eligible:sum('total')-sum('excluded'),
   held:sum('held'),excluded:sum('excluded'),streets:roads,physical,systems:[...transport(read),...systems],
   references:JSON.parse(read('roadmap/sources.json'))}
  // The root file remains playable offline. Carry the overview, native
@@ -75,7 +77,7 @@ export function inventory(load=safePath){
   if(id.startsWith('8-')||id==='city'||id==='1-4-4')basemapImages[id]=bytes.toString('base64')
  }
  const hash=createHash('sha256')
- for(const name of ['survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','geography.js','basemap.js','build.mjs'])read('roadmap/'+name)
+ for(const name of ['streetcar.js','corridors.js','streetcar-run.js','streetcar-extensions.json','bus-extensions.json','route-stops.json','route-stops.js','fleet.js','streetcar-streets.json','street-repairs.json','street-joins.json','street-edits.json','street-network.js','infill.json','plan-buildings.json','edge-review.json','network.json','outlying.json','restored.json','restored-holds.json','period-buildings.json','landscape.json','census-atlas.js','census-city.json','pilot.js','census-pilot.json','coverage.js','coverage.json','geo-study.json','structure-study.json','trace-recovery.json','accessories.json','recovery-fit.json','recovery.json','surface.json','changes.json','display.json','phase0.json','road-review.json','game-reference.js','game-data.mjs','game-status.js','game-map.js','game-map.css','game-map.html','survey-sync.mjs','streets.mjs','transport.mjs','city-life.mjs','data.js','geography.js','basemap.js','build.mjs'])read('roadmap/'+name)
  for(const k of [...inputs.keys()].sort())hash.update(k+'\0').update(k.endsWith('.glb')?inputs.get(k):read(k)).update('\0')
  snapshot.revision=hash.digest('hex').slice(0,10)
  return {snapshot,atlas,basemapImages}
@@ -153,19 +155,93 @@ export function validate(data){
  }
  return m
 }
-export function renderRoadmap(data=inventory()){
+export function renderRoadmap(data=inventory(),onModel){
  validate(data)
  const census=JSON.parse(readText('census.json'))
  if(Object.keys(census).length!==16||!Array.from({length:16},(_,i)=>census[i+1]).every(s=>s?.startsWith('/9j/')))throw Error('Invalid D301 pages')
- const parts={styles:readText('style.css'),skyline:readText('skyline.svg'),map:readText('map.svg'),
+ const recovered=['recovery.json','trace-recovery.json'].flatMap(n=>JSON.parse(readText(n)))
+ for(const {replacePoints:r} of recovered)if(r)Object.assign(recovered.find(f=>f.id===r.id),r)
+ const readMap=n=>JSON.parse(readText(n+'.json'))
+ const coverage=readMap('coverage'),structure=readMap('structure-study'),period=readMap('period-buildings')
+ const plans=readMap('plan-buildings'),infill=readMap('infill')
+ Object.assign(plans.updates,infill.updates)
+ Object.assign(plans.registration,infill.fits)
+ plans.additional.push(...infill.plans)
+ for(const [cell,ids] of Object.entries(infill.cells))(plans.cells[cell]??=[]).push(...ids)
+ period.additional.push(...infill.additional)
+ Object.assign(period.registration,infill.registration)
+ for(const r of recovered)Object.assign(r,plans.updates[r.id])
+ const phase={plans,...readMap('network'),extensions:readMap('streetcar-extensions'),bus:readMap('bus-extensions'),stopRegister:readMap('route-stops'),repairs:readMap('restored').concat(readMap('outlying')),places:readMap('landscape').map(row=>row[0]===infill.park[0]?infill.park:row)}
+ if(phase.ids.length!==phase.roads.length||phase.repairs.length!==phase.restored.length||phase.places.length!==phase.landscape.length)throw Error('Rebuild phase_index.py after source changes')
+ for(const [source,digest] of Object.entries(phase.graph.inputs)){
+  if(createHash('sha256').update(readText(source+'.json')).digest('hex')!==digest)
+   throw Error('Rebuild phase_index.py after changing '+source)
+ }
+ const edits=readMap('street-edits')
+ if(JSON.stringify(phase.edits)!==JSON.stringify(edits))throw Error('Rebuild the street graph after editing street-edits.json')
+ const held={...readMap('restored-holds'),...plans.holds},edgeNotes=readMap('edge-review')
+ Object.assign(coverage.holds,held)
+ for(const [key,values] of Object.entries(coverage.links)){
+  coverage.links[key]=values.filter(id=>!held[id])
+  if(!coverage.links[key].length)delete coverage.links[key]
+ }
+ for(const c of coverage.cells){
+  const d=phase.cells[c.id]||{}
+  if(edgeNotes[c.id])c.observation=edgeNotes[c.id]
+  c.plans=plans.cells[c.id]||[]
+  c.streets=c.streets.filter(id=>!held[id]&&!plans.updates[id]).concat(d.streets||[])
+  c.geo.push(...d.geo||[])
+  c.roofs=(c.roofs||[]).concat(d.roofs||[])
+  c.air=c.roofs.length
+  c.ends=d.ends||0
+  if(['gap','indexed','partial','survey'].includes(c.status))
+   c.status=c.air||c.plans.length||c.blocks.length?'survey':c.streets.length||c.geo.length?'partial':c.print<85?'gap':'indexed'
+ }
+ if(coverage.cells.some(c=>['indexed','gap'].includes(c.status)&&!c.observation))throw Error('Missing map gap review')
+ if(phase.audit.aerials!==structure.additional.length+period.additional.length)throw Error('Rebuild footprint coverage')
+ if(plans.additional.length!==phase.audit.planOutlines)throw Error('Stale plan coverage')
+ delete plans.cells
+ delete phase.cells
+ Object.assign(coverage.summary,phase.audit)
+ structure.additional.push(...period.additional)
+ Object.assign(structure.registration,period.registration)
+ Object.assign(structure.aerialHolds,period.held)
+ structure.summary.additional=structure.additional.length
+ const modelScripts=['data.js','geography.js','game-status.js','map-layout.js','street-network.js','streetcar.js','corridors.js','streetcar-run.js','route-stops.js','fleet.js','map-model.js']
+ const parts={game:readText('game-map.html'),styles:readText('style.css')+readText('game-map.css'),skyline:readText('skyline.svg'),map:readText('map.svg'),
   code:'const snapshot = '+json(data.snapshot)+';\nconst atlas = '+json(data.atlas)+';\n'+
+   'const cityDisplay = '+json(JSON.parse(readText('display.json')))+';\n'+
+   'const accessories = '+json(JSON.parse(readText('accessories.json')))+';\n'+
+   'const surveyFit = '+json(JSON.parse(readText('recovery-fit.json')))+';\n'+
+   'const cityScans = '+json(JSON.parse(readText('census-city.json')))+';\n'+
+   'const censusPilot = '+json(JSON.parse(readText('census-pilot.json')))+';\n'+
+   'const phaseMap = '+json(phase)+';\n'+
+   'const coverage = '+json(coverage)+';\n'+
+   'const structureStudy = '+json(structure)+';\n'+
+   'const countyMap = '+json(JSON.parse(readText('county.json')))+';\n'+
+   'const geoStudy = '+json(JSON.parse(readText('geo-study.json')))+';\n'+
+   'const recovery = '+json(recovered)+';\n'+
+   'const surface = '+json(JSON.parse(readText('surface.json')))+';\n'+
+   'const changes = '+json(JSON.parse(readText('changes.json')))+';\n'+
+   'const roadReview = '+json(JSON.parse(readText('road-review.json')))+';\n'+
+   'const phaseZero = '+json(JSON.parse(readText('phase0.json')))+';\n'+
    'const censusSheets = '+json(census)+';\n'+
    'const basemapImages = '+json(data.basemapImages)+';\n'+
-   ['data.js','geography.js','basemap.js','map.js','directory.js','app.js'].map(readText).join('\n')}
+   modelScripts.map(readText).join('\n')}
+ if(onModel){
+  // Build player data before any UI scripts run. The projection in atlas/build.mjs
+  // selects only display fields, never the internal review or the GIS inventory.
+  onModel(vm.runInNewContext(parts.code+`
+    const game=assembleGameMap()
+    Object.assign(game,{cityDisplay,phaseStreetPaths,tapers:phaseMap.edits.tapers,serviceFor})
+  `,{}))
+ }
+ const controls=['basemap.js','map.js','directory.js','game-reference.js','coverage.js','pilot.js','census-atlas.js','game-map.js','app.js']
+ parts.code+='\n'+controls.map(readText).join('\n').replace('/*:surface*/',()=>readText('map-surface.js'))
  return readText('template.html').replace(/<!--:(\w+)-->/g,(_,key)=>parts[key])
 }
-export function buildRoadmap(){
- const html=renderRoadmap()
+export function buildRoadmap(onModel){
+ const html=renderRoadmap(inventory(),onModel)
  fs.writeFileSync(here('index.html'),html)
  return html
 }

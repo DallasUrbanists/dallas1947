@@ -58,42 +58,42 @@ document.addEventListener('pointerlockchange',()=>{
 document.addEventListener('pointerlockerror',()=>{
  if(mouseLookAllowed()&&!suspended&&wantsLook&&!panel&&mode!=='intro'&&!capturing){fallbackLook=true;paintLook()}
 })
-// Keep the roadmap above the game. A visit from the menu returns to
+// Keep the Atlas above the game. A visit from the menu returns to
 // that same menu, preserving its focus and the existing pause.
-const roadmapDialog=$('roadmapDialog') as HTMLDialogElement
-const roadmapFrame=$('roadmapFrame') as HTMLIFrameElement
-let roadmapOpenedAt=0,roadmapFromMenu=false
-function openRoadmap(){
+const atlasDialog=$('atlasDialog') as HTMLDialogElement
+const atlasFrame=$('atlasFrame') as HTMLIFrameElement
+let atlasOpenedAt=0,atlasFromMenu=false
+function openAtlas(){
  if(panel&&panel!=='game-menu')return
- roadmapFromMenu=panel==='game-menu'
- if(!roadmapFromMenu)uiBeforePanel('roadmap')
- roadmapOpenedAt=performance.now()
- panel='roadmap'
+ atlasFromMenu=panel==='game-menu'
+ if(!atlasFromMenu)uiBeforePanel('atlas')
+ atlasOpenedAt=performance.now()
+ panel='atlas'
  keys.clear()
  releaseLook(true)
  audioPause(true)
- if(!roadmapFrame.srcdoc)roadmapFrame.srcdoc=ROADMAP_PAGE
- roadmapDialog.showModal()
- roadmapFrame.focus()
+ if(!atlasFrame.srcdoc)atlasFrame.srcdoc=ATLAS_PAGE
+ atlasDialog.showModal()
+ atlasFrame.focus()
 }
-function closeRoadmap(){
- if(!roadmapDialog.open)return
- const elapsed=performance.now()-roadmapOpenedAt
+function closeAtlas(){
+ if(!atlasDialog.open)return
+ const elapsed=performance.now()-atlasOpenedAt
  if(crossing)crossing.start+=elapsed
  if(noticeEnd)noticeEnd+=elapsed
- roadmapDialog.close()
- if(roadmapFromMenu){panel='game-menu';$('roadmapBtn').focus();return}
+ atlasDialog.close()
+ if(atlasFromMenu){panel='game-menu';$('atlasBtn').focus();return}
  resume()
- if(mode==='intro')$('roadmap').focus()
+ if(mode==='intro')$('atlas').focus()
 }
-$('roadmap').onclick=openRoadmap
-roadmapDialog.oncancel=e=>{e.preventDefault();closeRoadmap()}
+$('atlas').onclick=openAtlas
+atlasDialog.oncancel=e=>{e.preventDefault();closeAtlas()}
 addEventListener('message',(e:MessageEvent)=>{
- if(e.source===roadmapFrame.contentWindow&&e.data==='dallas1947:close-roadmap')closeRoadmap()
+ if(e.source===atlasFrame.contentWindow&&e.data==='dallas1947:close-atlas')closeAtlas()
 })
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
- if(e.key.toLowerCase()==='r'&&!panel){e.preventDefault();openRoadmap();return}
+ if(e.key.toLowerCase()==='r'&&!panel){e.preventDefault();openAtlas();return}
  if(mode==='intro')return
  if(e.key.toLowerCase()==='l'&&!panel){e.preventDefault();flipLook()}
  if(e.key.toLowerCase()==='v'&&!panel)toggleAudio()
@@ -110,5 +110,9 @@ function soundAndLookOnClose(recapture=false){
  audioPause(false)
 }
 uiSetProfile(uiPrefs.profile==='touch'||uiPrefs.profile==='desktop'?uiPrefs.profile:uiDetect()==='touch'?'touch':'desktop')
-if(typeof location!=='undefined'&&location.hash==='#roadmap')openRoadmap()
+// Preserve direct research bookmarks without exposing the editor in the game.
+if(typeof location!=='undefined'){
+ if(location.hash==='#roadmap')location.replace('roadmap/')
+ else if(location.hash==='#atlas')openAtlas()
+}
 boot().catch(e=>{console.error(e);recoverGraphics()})

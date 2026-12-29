@@ -1,0 +1,980 @@
+{
+  "restricted": [
+    "estimate-0eb750d053bc61",
+    "estimate-103587ed3eb1d3",
+    "estimate-6ed689d4eecd08",
+    "estimate-70c41cbb75d69e",
+    "estimate-c582bf84a6e87a",
+    "estimate-dc96b440a955b4",
+    "join-baba8893666b3c",
+    "plan-street-2",
+    "return-south-link",
+    "trace-canton-east"
+  ],
+  "repairs": [
+    {
+      "key": "mockingbird-west",
+      "name": "Denton & W Mockingbird",
+      "source": "D300 · D301/5, 6",
+      "note": "Two offset pieces broke the approach from Denton to the Inwood network. The bend west of Lemmon now meets both sides. The print suggests the connection. Crossing conditions near the tracks need review.",
+      "changes": [
+        {
+          "id": "estimate-3c4ef82475bdbf",
+          "side": "all",
+          "before": [
+            [
+              -12745,
+              -19014
+            ],
+            [
+              -12864,
+              -19140
+            ]
+          ],
+          "after": [
+            [
+              -12698,
+              -19023
+            ],
+            [
+              -12895,
+              -19172
+            ]
+          ]
+        },
+        {
+          "id": "estimate-5299c3e112f99e",
+          "side": "all",
+          "before": [
+            [
+              -10874,
+              -21122
+            ],
+            [
+              -10810,
+              -21170
+            ],
+            [
+              -10776,
+              -21192
+            ],
+            [
+              -10742,
+              -21214
+            ],
+            [
+              -10708,
+              -21238
+            ],
+            [
+              -10704.96,
+              -21239.81
+            ],
+            [
+              -10666,
+              -21263
+            ],
+            [
+              -10630,
+              -21283
+            ],
+            [
+              -10599,
+              -21299
+            ],
+            [
+              -10576,
+              -21310
+            ],
+            [
+              -10548,
+              -21321
+            ],
+            [
+              -10520.73,
+              -21331.34
+            ],
+            [
+              -10519,
+              -21332
+            ],
+            [
+              -10460,
+              -21352
+            ],
+            [
+              -10437,
+              -21358
+            ],
+            [
+              -10411,
+              -21365
+            ],
+            [
+              -10387,
+              -21372
+            ],
+            [
+              -10348,
+              -21379
+            ],
+            [
+              -10322,
+              -21385
+            ],
+            [
+              -10278,
+              -21391
+            ],
+            [
+              -10230,
+              -21397
+            ],
+            [
+              -10185,
+              -21402
+            ],
+            [
+              -10097,
+              -21411
+            ],
+            [
+              -10067.22,
+              -21414.03
+            ]
+          ],
+          "after": [
+            [
+              -10898,
+              -21181
+            ],
+            [
+              -10814,
+              -21252
+            ],
+            [
+              -10714,
+              -21317
+            ],
+            [
+              -10589,
+              -21378
+            ],
+            [
+              -10457,
+              -21425
+            ],
+            [
+              -10343,
+              -21451
+            ],
+            [
+              -10212,
+              -21468
+            ],
+            [
+              -10084.02,
+              -21476.08
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "midway",
+      "name": "Midway Road",
+      "source": "D301/1, 6 · D300",
+      "note": "The two Midway approaches now share the junction at Edith. Farther south, the bend into Shorecrest connects the Bluffview streets. The crossing near the creek is provisional.",
+      "changes": [
+        {
+          "id": "estimate-1f0065654526da",
+          "side": "head",
+          "before": [
+            [
+              -11877,
+              -33649
+            ],
+            [
+              -11879,
+              -33701
+            ],
+            [
+              -11881,
+              -33807
+            ],
+            [
+              -11879,
+              -33961
+            ],
+            [
+              -11878,
+              -34056
+            ]
+          ],
+          "after": [
+            [
+              -11922,
+              -33635
+            ],
+            [
+              -11902,
+              -33796
+            ],
+            [
+              -11887,
+              -33935
+            ],
+            [
+              -11878,
+              -34056
+            ]
+          ]
+        },
+        {
+          "id": "estimate-6093c35f607775",
+          "side": "tail",
+          "before": [
+            [
+              -11569,
+              -29557
+            ]
+          ],
+          "after": [
+            [
+              -11569,
+              -29557
+            ],
+            [
+              -11569,
+              -29673
+            ],
+            [
+              -11561,
+              -29755
+            ],
+            [
+              -11543.72,
+              -29817.46
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sylvan",
+      "name": "Sylvan Avenue",
+      "source": "D290/11 · D301/7 · D300",
+      "note": "The south approach meets Colorado. At Fort Worth Avenue, the 1934 alignment provides a second anchor. The two connections open the adjoining streets together.",
+      "changes": [
+        {
+          "id": "estimate-30e2a94bfcf595",
+          "side": "head",
+          "before": [
+            [
+              -11027.91,
+              6723.34
+            ],
+            [
+              -11022,
+              6698
+            ],
+            [
+              -11018,
+              6672
+            ],
+            [
+              -11019,
+              6630
+            ],
+            [
+              -11025,
+              6505
+            ]
+          ],
+          "after": [
+            [
+              -10977,
+              6881
+            ],
+            [
+              -10996,
+              6760
+            ],
+            [
+              -11010,
+              6630
+            ],
+            [
+              -11025,
+              6505
+            ]
+          ]
+        },
+        {
+          "id": "estimate-b08090b586a423",
+          "side": "head",
+          "before": [
+            [
+              -11127,
+              2896
+            ],
+            [
+              -11148,
+              2856
+            ]
+          ],
+          "after": [
+            [
+              -11059.969,
+              3017.689
+            ],
+            [
+              -11092,
+              2953
+            ],
+            [
+              -11127,
+              2896
+            ],
+            [
+              -11148,
+              2856
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "barry",
+      "name": "Barry Avenue",
+      "source": "D301/9",
+      "note": "Two diagonal approaches align on the city sheet. The short east-west hook is straightened to carry Barry toward Haskell. No extra crossing on Haskell is assumed.",
+      "changes": [
+        {
+          "id": "estimate-90d52583e27e85",
+          "side": "head",
+          "before": [
+            [
+              15821,
+              -2475
+            ],
+            [
+              15866,
+              -2475
+            ],
+            [
+              15902,
+              -2476
+            ],
+            [
+              15922,
+              -2474
+            ],
+            [
+              15939,
+              -2471
+            ],
+            [
+              15954,
+              -2466
+            ],
+            [
+              15969,
+              -2458
+            ],
+            [
+              15983,
+              -2447
+            ],
+            [
+              15999,
+              -2433
+            ],
+            [
+              16028.01,
+              -2403.72
+            ]
+          ],
+          "after": [
+            [
+              15708.27,
+              -2731.78
+            ],
+            [
+              16028.01,
+              -2403.72
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hines",
+      "name": "Harry Hines Boulevard",
+      "source": "D300 · D301/16",
+      "note": "Two short sections now follow the longer approaches through the Inwood junction. The street graph keeps the yard tracks separate.",
+      "changes": [
+        {
+          "id": "estimate-47dd7c25d29ab5",
+          "side": "all",
+          "before": [
+            [
+              -10032,
+              -10998
+            ],
+            [
+              -10282,
+              -11250
+            ],
+            [
+              -10452,
+              -11421
+            ]
+          ],
+          "after": [
+            [
+              -9989,
+              -11033
+            ],
+            [
+              -10280,
+              -11265
+            ],
+            [
+              -10541,
+              -11509
+            ]
+          ]
+        },
+        {
+          "id": "estimate-21ea462beed001",
+          "side": "all",
+          "before": [
+            [
+              -12819,
+              -13700
+            ],
+            [
+              -12853,
+              -13731
+            ],
+            [
+              -12960,
+              -13829
+            ],
+            [
+              -13058,
+              -13926
+            ],
+            [
+              -13120,
+              -13989
+            ]
+          ],
+          "after": [
+            [
+              -12846,
+              -13667
+            ],
+            [
+              -12987,
+              -13817
+            ],
+            [
+              -13152,
+              -14019
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "colorado",
+      "name": "W Colorado Boulevard",
+      "source": "D290/11 · D301/7",
+      "note": "The printed bend and the older east leg support a common alignment through the offset intersection. The precise curve is estimated.",
+      "changes": [
+        {
+          "id": "estimate-1e1eea6f7957eb",
+          "side": "head",
+          "before": [
+            [
+              -12315,
+              6607
+            ],
+            [
+              -12423,
+              6608
+            ],
+            [
+              -12513,
+              6607
+            ],
+            [
+              -12608,
+              6606
+            ]
+          ],
+          "after": [
+            [
+              -12223.487519682769,
+              6552.477847769683
+            ],
+            [
+              -12320,
+              6571
+            ],
+            [
+              -12466,
+              6597
+            ],
+            [
+              -12608,
+              6606
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "carpenter",
+      "name": "Carpenter Avenue",
+      "source": "D301/9 · D300",
+      "note": "The printed diagonal continues to Myrtle. This extension follows the direction of the remaining blocks, with the older parallel street kept separate.",
+      "changes": [
+        {
+          "id": "estimate-73a7f825b4c55f",
+          "side": "head",
+          "before": [
+            [
+              13571,
+              7013
+            ]
+          ],
+          "after": [
+            [
+              13111.103,
+              7464.22
+            ],
+            [
+              13571,
+              7013
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "davis",
+      "name": "W Davis Street",
+      "source": "D300 · D301/11",
+      "note": "The avenue reaches Davis from the south on the vicinity print. The two Davis sections share one junction at Marlborough. The city cut farther east remains open.",
+      "changes": [
+        {
+          "id": "estimate-7c73d7fad695cb",
+          "side": "tail",
+          "before": [
+            [
+              -15875,
+              10548
+            ]
+          ],
+          "after": [
+            [
+              -15875,
+              10548
+            ],
+            [
+              -15873,
+              10219
+            ]
+          ]
+        },
+        {
+          "id": "estimate-fc016379acf54e",
+          "side": "tail",
+          "before": [
+            [
+              -14988,
+              10190
+            ],
+            [
+              -15183,
+              10184
+            ],
+            [
+              -15530,
+              10175
+            ],
+            [
+              -15590,
+              10173
+            ],
+            [
+              -15712,
+              10171
+            ],
+            [
+              -15872,
+              10170
+            ]
+          ],
+          "after": [
+            [
+              -14988,
+              10190
+            ],
+            [
+              -15340,
+              10200
+            ],
+            [
+              -15590,
+              10214
+            ],
+            [
+              -15873,
+              10219
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lemmon",
+      "name": "Lemmon Avenue",
+      "source": "D300 · D301/5",
+      "note": "A detached block between the longer Lemmon runs now connects at Hawthorne. The vicinity sheet helps resolve the city sheet edge.",
+      "changes": [
+        {
+          "id": "estimate-fdb52453721d7e",
+          "side": "all",
+          "before": [
+            [
+              -4570,
+              -15360
+            ],
+            [
+              -4598,
+              -15389
+            ],
+            [
+              -4648,
+              -15438
+            ],
+            [
+              -4671,
+              -15460
+            ],
+            [
+              -4706,
+              -15488
+            ],
+            [
+              -4743,
+              -15518
+            ],
+            [
+              -4756,
+              -15530
+            ],
+            [
+              -4842,
+              -15612
+            ]
+          ],
+          "after": [
+            [
+              -4600,
+              -15330
+            ],
+            [
+              -4864,
+              -15570
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "inwood",
+      "name": "Inwood & Lobello",
+      "source": "D301/1",
+      "note": "The north sheet shows the curved side street reaching Inwood just north of Ursula. The short approach is projected onto the existing road.",
+      "changes": [
+        {
+          "id": "estimate-51c1c30f332919",
+          "side": "head",
+          "before": [
+            [
+              -6135,
+              -41455
+            ]
+          ],
+          "after": [
+            [
+              -6178.998,
+              -41454.694
+            ],
+            [
+              -6135,
+              -41455
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "crestline",
+      "name": "Crestline & Walnut Hill",
+      "source": "D301/1 · D300",
+      "note": "The north sheet shows Crestline meeting Walnut Hill. The estimated centerline now reaches the junction.",
+      "changes": [
+        {
+          "id": "estimate-4c6f76c9ae02af",
+          "side": "tail",
+          "before": [
+            [
+              -10718,
+              -37325
+            ]
+          ],
+          "after": [
+            [
+              -10718,
+              -37325
+            ],
+            [
+              -10717.627,
+              -37368.988
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lakewood",
+      "name": "Lakewood & Lakeshore",
+      "source": "D301/3",
+      "note": "The sheet shows the two streets sharing a junction. The curved eastern leg and the diagonal approach meet at one estimated point.",
+      "changes": [
+        {
+          "id": "estimate-a7e2f513439bbf",
+          "side": "tail",
+          "before": [
+            [
+              17957,
+              -15805
+            ]
+          ],
+          "after": [
+            [
+              17957,
+              -15805
+            ],
+            [
+              18025,
+              -15770
+            ],
+            [
+              18087,
+              -15716
+            ]
+          ]
+        },
+        {
+          "id": "estimate-baf13affce3d4f",
+          "side": "head",
+          "before": [
+            [
+              18378.56,
+              -15575.95
+            ]
+          ],
+          "after": [
+            [
+              18087,
+              -15716
+            ],
+            [
+              18215,
+              -15643
+            ],
+            [
+              18302,
+              -15596
+            ],
+            [
+              18378.56,
+              -15575.95
+            ]
+          ]
+        },
+        {
+          "id": "estimate-1959fbb0f68012",
+          "side": "tail",
+          "before": [
+            [
+              17992,
+              -15583
+            ]
+          ],
+          "after": [
+            [
+              17992,
+              -15583
+            ],
+            [
+              18087,
+              -15716
+            ]
+          ]
+        },
+        {
+          "id": "estimate-9d7caccaa19a98",
+          "side": "head",
+          "before": [
+            [
+              18101,
+              -15736
+            ]
+          ],
+          "after": [
+            [
+              18087,
+              -15716
+            ],
+            [
+              18101,
+              -15736
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mockingbird-east",
+      "name": "E Mockingbird Lane",
+      "source": "D301/3, 4 · D300",
+      "note": "The sheets show a continuous roadway east of Abrams. The gap is between nearly parallel east and west approaches.",
+      "changes": [
+        {
+          "id": "estimate-f1c22e6d22aaa8",
+          "side": "tail",
+          "before": [
+            [
+              14660.75,
+              -21445.29
+            ]
+          ],
+          "after": [
+            [
+              14660.75,
+              -21445.29
+            ],
+            [
+              14898.45,
+              -21448.98
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fitzhugh",
+      "name": "Fitzhugh & Buena Vista",
+      "source": "D301/4, 5 · D300",
+      "note": "A rounding gap just over one foot prevented a turn at Buena Vista. The endpoint now meets the restored alignment. The rail crossing remains separate.",
+      "changes": [
+        {
+          "id": "estimate-52ebeba0fba3f1",
+          "side": "head",
+          "before": [
+            [
+              1539,
+              -14538
+            ],
+            [
+              1421,
+              -14592
+            ]
+          ],
+          "after": [
+            [
+              1540.015,
+              -14537.544
+            ],
+            [
+              1421,
+              -14592
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ewing",
+      "name": "S Ewing Avenue",
+      "source": "D301/11 · D300",
+      "note": "The city sheet shows the north-south street continuing through the grid. Opposing stretches now connect.",
+      "changes": [
+        {
+          "id": "estimate-85de97d744530c",
+          "side": "tail",
+          "before": [
+            [
+              -3967,
+              11612
+            ]
+          ],
+          "after": [
+            [
+              -3967,
+              11612
+            ],
+            [
+              -3959,
+              11828
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lamar",
+      "name": "S Lamar Street",
+      "source": "D301/8 · D300",
+      "note": "The diagonal through the local grid now uses a single alignment in place of an offset fragment.",
+      "changes": [
+        {
+          "id": "estimate-df092686ab28ce",
+          "side": "all",
+          "before": [
+            [
+              10936.04,
+              10858.1
+            ],
+            [
+              11053,
+              10960
+            ],
+            [
+              11083,
+              10986
+            ]
+          ],
+          "after": [
+            [
+              10912.98,
+              10883.95
+            ],
+            [
+              11058,
+              11012
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

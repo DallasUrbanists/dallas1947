@@ -63,6 +63,7 @@ function page(name){
   b.setAttribute('aria-pressed',active)
   $('#'+b.dataset.tab).hidden=!active
  })
+ if(name==='game-map'||name==='photos')gameView(name)
  if(name==='neighborhoods')showNeighborhood()
  if(name==='progress')renderGrid()
  if(name==='timeline')renderTimeline()
@@ -282,7 +283,7 @@ document.addEventListener('click',e=>{
  if(a.locate){book='';modal.close();gridFocus(records.get(a.locate))}
 })
 document.addEventListener('keydown',e=>{
- if(e.key!=='Escape'||modal.open)return
+ if(e.key!=='Escape'||modal.open||e.defaultPrevented)return
  if(selectedTab==='progress'&&(hasFilter()||flat)){e.preventDefault();actions.reset()}
  else if(embedded){e.preventDefault();leave()}
 })
@@ -300,3 +301,5 @@ timelineDistrict.onchange=()=>{
 search.oninput=filter.onchange=milestone.onchange=()=>{pageNo=0;renderGrid()}
 $('#revision').textContent='Build record · '+snapshot.revision
 showNeighborhood()
+
+if(location.hash==='#game-map'||location.hash==='#photos')page(location.hash.slice(1))

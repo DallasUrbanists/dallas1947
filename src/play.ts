@@ -472,7 +472,7 @@ $('back').onclick=()=>{
  }else openGameMenu()
 }
 addEventListener('keydown',(e:KeyboardEvent)=>{
- if(panel==='roadmap')return // Escape belongs to the native dialog.
+ if(panel==='atlas')return // Escape belongs to the native dialog.
  let k=e.key.toLowerCase()
  if(e.defaultPrevented)return
  if(k==='escape'&&trial){endHotel('Benchmark canceled.');return}
@@ -571,8 +571,8 @@ function recordFrame(delta,now){
 let mapOnly=false,slowFor=0,slowWarned=false
 function recoverGraphics(){
  if(mapOnly)return
- // A graphics failure must not discard a roadmap already open at startup.
- const readingRoadmap=panel==='roadmap'
+ // A graphics failure must not discard an Atlas already open at startup.
+ const readingAtlas=panel==='atlas'
  mapOnly=true
  if(trial)endHotel('Context lost.')
  disableMotion();releaseLook();audioPause(true);keys.clear()
@@ -585,7 +585,7 @@ function recoverGraphics(){
  $('enter').onclick=()=>show('places')
  $('chooseExperience').textContent='Retry 3D'
  $('chooseExperience').onclick=()=>location.reload()
- if(readingRoadmap){panel='roadmap';roadmapFromMenu=false;roadmapFrame.focus()}
+ if(readingAtlas){panel='atlas';atlasFromMenu=false;atlasFrame.focus()}
  else $('enter').focus()
 }
 function tick(now){

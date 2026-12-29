@@ -196,5 +196,10 @@ function makeBasemap(){
   const note=coarse?'Some detail unavailable.':loading?'Loading detail…':s>(detail||shown.length?1.5:.41)?'Enlarged beyond scan detail.':'Reference only.'
   return label+' · '+note
  }
- return {paint,extent,ready:cb=>{repaint=cb}}
+ return {paint,extent,pilot:(ctx,view,k)=>{
+  const keep=new Set()
+  const shown=drawPages(ctx,view,k,id=>{keep.add(id);return get(id)})
+  for(const [id,item] of cache)if(cache.size>20&&item.loaded&&!keep.has(id))cache.delete(id)
+  return shown
+ },ready:cb=>{repaint=cb}}
 }

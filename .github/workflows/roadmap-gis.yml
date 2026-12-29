@@ -1,0 +1,31 @@
+name: Phase 0 municipal source check
+on:
+  push:
+    branches: [feature/development-roadmap]
+    paths: ['roadmap/gis/fetch.py', 'roadmap/gis/normalize.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sources:
+    if: github.ref == 'refs/heads/feature/development-roadmap'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: roadmap/gis
+      - name: Check public Dallas data and collect the source snapshot
+        run: python3 -u roadmap/gis/fetch.py gis-input
+      - name: Normalize both source extracts
+        run: |
+          python3 roadmap/gis/normalize.py gis-input events
+          python3 roadmap/gis/normalize.py gis-input streets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dallas-gis-input
+          path: |
+            gis-input/*/source.json
+            *.json.gz
+          retention-days: 7
