@@ -103,7 +103,6 @@ function uiSetProfile(p:UIProfile,remember=false){
  if(document.body)document.body.dataset.input=p
  keys.clear();drag=null
  if(p==='touch'&&(capturing||fallbackLook))releaseLook(false)
- if(p==='desktop'&&mode==='intro')wantsLook=true
  $('exit').textContent=p==='desktop'?'X · Exit':'Exit'
  applyComfort()
 }

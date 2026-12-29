@@ -1,5 +1,5 @@
 // A user gesture begins capture. Do not recapture after an explicit Escape.
-let wantsLook=true, fallbackLook=false, capturing=false, inFlight=0, suspended=false
+let wantsLook=false, fallbackLook=false, capturing=false, inFlight=0, suspended=false
 function mouseLookAllowed(){return uiProfile==='desktop'&&cameraSettings.mode==='first'}
 function paintLook(){
  const enabled=mouseLookAllowed()
@@ -100,9 +100,8 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
 })
 function beginSession(){
  paintLook()
- // Request pointer lock directly inside the initiating click.
- if(uiProfile==='desktop'){wantsLook=true;tryLook()}
- else autoMotion()
+ // Mouse look starts only after a deliberate toggle in first person.
+ if(uiProfile==='touch')autoMotion()
  enableAudio()
 }
 function soundAndLookOnClose(recapture=false){
