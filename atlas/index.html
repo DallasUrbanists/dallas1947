@@ -1560,7 +1560,21 @@ function page(tab){
  if(tab==='game-map')map.resize()
  window.scrollTo(0,0)
 }
-for(const b of $$('[data-tab]'))b.onclick=()=>page(b.dataset.tab)
+const embedded=window.location?.href==='about:srcdoc'
+const readTab=()=>location.hash==='#photos'?'photos':'game-map'
+if(embedded){
+ window.addEventListener('message',e=>{
+  if(e.source===window.parent&&['atlas:view:photos','atlas:view:game-map'].includes(e.data))page(e.data.slice(11))
+ })
+ window.parent.postMessage('atlas:ready','*')
+}else window.addEventListener('hashchange',()=>page(readTab()))
+for(const b of $$('[data-tab]'))b.onclick=()=>{
+ const tab=b.dataset.tab
+ if(embedded)return window.parent.postMessage('atlas:'+tab,'*')
+ if(tab===readTab())return
+ history.pushState(null,'','#'+tab)
+ page(tab)
+}
 function leave(){
  if(window.parent!==window)window.parent.postMessage('dallas1947:close-atlas','*')
  else location.href='../'
@@ -1570,6 +1584,6 @@ document.addEventListener('keydown',e=>{
  if(e.key!=='Escape'||e.defaultPrevented)return
  e.preventDefault();leave()
 })
-page(location.hash==='#photos'?'photos':'game-map')
+page(readTab())
 </script>
 </body></html>

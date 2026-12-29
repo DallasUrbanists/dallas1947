@@ -39,7 +39,7 @@ module.exports=async function testAtlas(game){
   }
   const tabs=['game-map','photos'].map(tab=>({dataset:{tab},setAttribute:noop}))
   const env={document:{querySelector:select,querySelectorAll:s=>s==='[data-tab]'?tabs:[],addEventListener:noop},
-   location:{hash:''},window:{scrollTo:noop},ResizeObserver:class{observe(){}},
+   location:{hash:''},history:{pushState(a,b,h){env.location.hash=h}},window:{scrollTo:noop,addEventListener(k,f){this[k]=f}},ResizeObserver:class{observe(){}},
    requestAnimationFrame:f=>pending.push(f),matchMedia:()=>({matches:true}),console}
   vm.createContext(env)
   vm.runInContext(script,env,{filename:'atlas.js'})
@@ -84,7 +84,9 @@ module.exports=async function testAtlas(game){
     assert.match(info.innerHTML,/View route/)
    }
   }
-  tabs[1].onclick();assert(root.hidden)
+  tabs[1].onclick();assert(root.hidden);assert.equal(env.location.hash,'#photos')
+  env.location.hash='';env.window.hashchange();assert(!root.hidden)
+  env.location.hash='#photos';env.window.hashchange();assert(root.hidden)
   tabs[0].onclick();flush();assert(!root.hidden)
  }
  console.log('Atlas passed · two tabs, eleven layers, split transit, photo placeholder, search, desktop and phone')

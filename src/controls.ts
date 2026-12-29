@@ -63,8 +63,19 @@ document.addEventListener('pointerlockerror',()=>{
 const atlasDialog=$('atlasDialog') as HTMLDialogElement
 const atlasFrame=$('atlasFrame') as HTMLIFrameElement
 let atlasOpenedAt=0,atlasFromMenu=false
+// The top window owns all in-game entries, including tabs in the srcdoc frame.
+function atlasTab(){
+ if(typeof location==='undefined')return ''
+ return location.hash==='#atlas/photos'?'photos':
+  ['#atlas','#atlas/game-map'].includes(location.hash)?'game-map':''
+}
+function syncAtlas(){
+ if(!atlasDialog.open)return
+ atlasFrame.contentWindow?.postMessage?.('atlas:view:'+atlasTab(),'*')
+}
 function openAtlas(){
  if(panel&&panel!=='game-menu')return
+ if(!atlasTab()&&typeof history!=='undefined')history.pushState(null,'','#atlas')
  atlasFromMenu=panel==='game-menu'
  if(!atlasFromMenu)uiBeforePanel('atlas')
  atlasOpenedAt=performance.now()
@@ -75,9 +86,11 @@ function openAtlas(){
  if(!atlasFrame.srcdoc)atlasFrame.srcdoc=ATLAS_PAGE
  atlasDialog.showModal()
  atlasFrame.focus()
+ syncAtlas()
 }
 function closeAtlas(){
  if(!atlasDialog.open)return
+ if(atlasTab())history.pushState(null,'',location.pathname+location.search)
  const elapsed=performance.now()-atlasOpenedAt
  if(crossing)crossing.start+=elapsed
  if(noticeEnd)noticeEnd+=elapsed
@@ -89,7 +102,18 @@ function closeAtlas(){
 $('atlas').onclick=openAtlas
 atlasDialog.oncancel=e=>{e.preventDefault();closeAtlas()}
 addEventListener('message',(e:MessageEvent)=>{
- if(e.source===atlasFrame.contentWindow&&e.data==='dallas1947:close-atlas')closeAtlas()
+ if(e.source!==atlasFrame.contentWindow||!atlasDialog.open)return
+ if(e.data==='dallas1947:close-atlas')return closeAtlas()
+ if(e.data==='atlas:ready')return syncAtlas()
+ if(e.data!=='atlas:photos'&&e.data!=='atlas:game-map')return
+ const tab=e.data.slice(6)
+ if(tab!==atlasTab())history.pushState(null,'','#atlas/'+tab)
+ syncAtlas()
+})
+addEventListener('hashchange',()=>{
+ if(!atlasTab())closeAtlas()
+ else if(atlasDialog.open)syncAtlas()
+ else openAtlas()
 })
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
@@ -113,6 +137,6 @@ uiSetProfile(uiPrefs.profile==='touch'||uiPrefs.profile==='desktop'?uiPrefs.prof
 // Preserve direct research bookmarks without exposing the editor in the game.
 if(typeof location!=='undefined'){
  if(location.hash==='#roadmap')location.replace('roadmap/')
- else if(location.hash==='#atlas')openAtlas()
+ else if(atlasTab())openAtlas()
 }
 boot().catch(e=>{console.error(e);recoverGraphics()})
