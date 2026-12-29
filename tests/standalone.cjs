@@ -469,11 +469,13 @@ const state=expr=>vm.runInContext(expr,env)
     if(seen.length!==4||releases!==2)throw Error(site.name+' buffer retention')
     if(['Capitol', 'Queen', 'Construction', 'Crowdus', 'County', 'Cullum', 'Dorsey', 'College', 'Kahn', 'Garage', 'Life', 'Film', 'Fox', 'Graybar', 'Hart', 'Warehouse', 'Hite', 'ElmGarage', 'Liggett', 'Lorch', 'Melba', 'MetroCollege', 'Donovan', 'Cinema', 'Bank', 'Hall', 'Laundry', 'Padgitt', 'FilmRow', 'Cabin', 'Purvin', 'Rialto', 'Life1947', 'Roos', 'Kress'].includes(site.name)){
      uiPrefs.landmark=landmarkNames[2]
-     for(const [d,tier] of [[119,2],[135,2],[139,1],[225,0],[210,1],[119,2],[140,1],[115,2],[230,0]]){
+     uiPrefs.drawDistance=maxDistrictView
+     for(const [d,tier] of [[119,2],[135,2],[139,1],[225,0],[210,1],[119,2],[140,1],[115,2],[230,0],[1450,0]]){
       const start=seen.length,eye={x:site.bounds[0]-d,z:site.bounds[2]}
       for(let j=0;j<40&&(!j||seen.at(-1)!==counts[tier]);j++)draw(eye)
       if(seen.at(-1)!==counts[tier]||tier===1&&seen[start-1]===counts[2]&&seen.slice(start).includes(counts[0]))throw Error(site.name+' distance '+d)
      }
+     delete uiPrefs.drawDistance
     }
    }
   }finally{uiPrefs.landmark=prev}
@@ -1081,6 +1083,7 @@ console.log('Interurban rear walls, open passage, soffit, east facade and four a
  assert.equal(state('SECTIONS.C8.filter(r=>adolphusPart(r.id)).length'),21)
  assert.equal(state('landmarkBudget()'),state('landmarkNames.indexOf(gradeTitle(gradeName()))'))
  const hotelCheck=state(`(()=>{
+  uiPrefs.drawDistance=320
   const low=finishAdolphus(buildAdolphus(0)),p={x:705,z:8}
   if(rideRoof(689,18)<55||!adolphusPost(fromMetres({x:615.48,z:8.63})))throw Error('roof or post')
   let live=0,draws=0
@@ -1103,10 +1106,15 @@ console.log('Interurban rear walls, open passage, soffit, east facade and four a
   if(adolphusVisible!==0||live!==1)throw Error('cancel pending')
   draw({x:1300,z:0})
   if(adolphusVisible!==-1||live!==0)throw Error('eviction')
+  uiPrefs.drawDistance=2000;uiPrefs.landmark='High'
+  draw(p,true)
+  draw({x:-204,z:-255})
+  if(adolphusVisible!==0||live!==1)throw Error('district view requires distant Low')
+  delete uiPrefs.drawDistance
   delete uiPrefs.landmark
   return draws
  })()`)
- assert.equal(hotelCheck,94)
+ assert.equal(hotelCheck,96) // includes the cross-district jump and near view
  console.log('Adolphus meshes, posts, skyline, budget switching and eviction passed',counts)
 }
 function selectLine(id){
@@ -2406,7 +2414,7 @@ async function testTouchControls(){
  assert.equal(state('uiReadPrefs().motion'),false)
  delete win.DeviceOrientationEvent
  ids['profile-desktop'].onclick();ids['profile-touch'].onclick();off()
- ids.resetPrefs.onclick()
+ ids.openCamera.onclick();ids.resetPrefs.onclick();ids.back.onclick()
  assert.equal(state('motionState'),'waiting')
  assert.equal(aim.hidden,false)
  sensor.x=.05;sensor.y=0;sensor.onreading()
@@ -2416,6 +2424,10 @@ async function testTouchControls(){
  state("start(36000)");off()
  assert.equal(state("uiReadPrefs().motion"),false)
  ids.menuBtn.onclick();ids.menuSettings.onclick()
+ assert.doesNotMatch(ids.contents.innerHTML,/Game controls|Look sensitivity|id="comfort"/)
+ ids.openCamera.onclick()
+ assert.match(ids.contents.innerHTML,/Look sensitivity/)
+ assert.doesNotMatch(ids.contents.innerHTML,/<details/)
  ids.gain.value='50';ids.gain.onchange();ids.invert.onclick()
  assert.equal(state('reduced()'),true) // system setting from the menu tests
  ids.reduced.onclick();assert.equal(state('reduced()'),false)
@@ -2453,7 +2465,7 @@ async function testTouchControls(){
  document.documentElement.requestFullscreen=async()=>{throw Error('blocked')}
  await ids.fullSwitch.onclick();assert.match(ids.fullStatus.textContent,/blocked/)
  assert.equal(state('panel'),'settings')
- ids.resetPrefs.onclick()
+ ids.openCamera.onclick();ids.resetPrefs.onclick();ids.back.onclick()
  assert(state('sensitivity()===1&&!uiPrefs.buttons&&!reduced()'))
  sensor.onerror({error:{name:'NotAllowedError'}})
  // Graphics 01–09 exercise the shipped controls, paused camera and renderer.
@@ -2463,6 +2475,20 @@ async function testTouchControls(){
  ids.openGraphics.onclick()
  ids.landmarkAuto.onclick()
  assert.equal(state('panel'),'graphics')
+ assert.doesNotMatch(ids.contents.innerHTML,/Adolphus benchmark|Four fixed hotel views/)
+ assert.match(ids.contents.innerHTML,/Draw distance/)
+ ids.drawDistance.value='2000';ids.drawDistance.oninput()
+ assert.equal(state('uiReadPrefs().drawDistance'),2000)
+ assert.equal(state('districtView()'),2000)
+ assert(state('Math.hypot(station(0,14)+204,station(1,4)-station(1,-4))+70<districtView()'))
+ assert.deepEqual(Array.from(state('[5,160,320,1550,2001].map(d=>adolphusDetail(2,d,2))')),[2,1,0,0,-1])
+ assert(state('adolphusDetail(0,5,0)===0&&adolphusDetail(1,5,0)===1'))
+ ids['gfx-high'].onclick();assert.equal(state('districtView()'),2000)
+ ids.drawDistance.value='150';ids.drawDistance.oninput()
+ assert.equal(state('adolphusDetail(2,151,2)'),-1)
+ ids.rangeAuto.onclick()
+ assert(state('districtView()===grade().far&&uiReadPrefs().drawDistance===undefined'))
+ console.log('District range, saved override, preset reset and distance detail tiers passed')
  assert.equal(state('detectGrade({hardwareConcurrency:2},8192)'),'low')
  assert(state('Math.abs(Math.hypot(...solar(46800,2).slice(0,3))-1)<1e-8'))
  assert(state('solar(32400,0)[0]>0 && solar(61200,2)[0]<0 && solar(0,2)[1]<0'))

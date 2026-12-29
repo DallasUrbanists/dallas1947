@@ -14,6 +14,13 @@ function detectGrade(nav,maxTexture){
 let suggested='medium',gpuLimit=4096,resizeScene=()=>{},richPath=false
 function gradeName(){return Object.hasOwn(grades,uiPrefs.quality)?uiPrefs.quality:suggested}
 function grade(){return grades[gradeName()]}
+// Horizontal metres from the rendered eye. Two kilometres includes the
+// district diagonal, the terminal approach and the vehicle camera setback.
+const maxDistrictView=2000
+function districtView(){
+ const d=uiPrefs.drawDistance
+ return Number.isFinite(d)?clamp(Math.round(d),150,maxDistrictView):grade().far
+}
 function renderSize(w,h,dpr){
  const g=grade(),ratio=Math.min(dpr||1,g.ratio,g.width/w,Math.sqrt(g.pixels/(w*h)),gpuLimit/Math.max(w,h))
  return [Math.max(1,Math.round(w*ratio)),Math.max(1,Math.round(h*ratio))]

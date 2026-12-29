@@ -19,7 +19,7 @@ void main(){
  float d=v.x*sin(eye.w)+v.z*cos(eye.w);
  float f=d*cos(lens.x)+v.y*sin(lens.x);
  float y=-d*sin(lens.x)+v.y*cos(lens.x);
- gl_Position=vec4((v.x*cos(eye.w)-v.z*sin(eye.w))*lens.y/lens.z,y*lens.y,1.00036*f-.118,f);
+ gl_Position=vec4((v.x*cos(eye.w)-v.z*sin(eye.w))*lens.y/lens.z,y*lens.y,(1.+.118/(lens.w+220.))*f-.118,f);
  // The sky must stay behind distant landmarks beyond the old sky cube.
  if(tint.r>2.)gl_Position.z=.999999*f;
  paint=tint;letter=uv;
@@ -30,6 +30,7 @@ varying vec3 paint;
 varying vec2 letter;
 varying vec3 location;
 varying vec3 delta;
+uniform vec4 lens;
 uniform sampler2D page;
 uniform vec4 sun;
 uniform vec4 reveal;
@@ -93,6 +94,8 @@ void main(){
  }
  vec3 ray=normalize(delta);
  float d=length(delta);
+ float groundRange=length(delta.xz);
+ if(paint.r<=2. && groundRange>lens.w)discard;
  float day=sun.x;
  float warm=sun.y;
  float glow=pow(max(dot(ray,solarDir.xyz),0.),9.);
@@ -192,7 +195,9 @@ void main(){
   if(letter.x>=0. && col.r>.75 && col.g>.6)res+=vec3(.53,.32,.089)*(1.-day);
  }
  float mist=weather.y*(.0014*warm+.003*weather.x);
- float haze=1.-exp(-(.0023+mist)*max(d-6.,0.)-.000018*d*d);
+ // Extend the atmospheric falloff with the view, retaining depth on long streets.
+ float airDistance=d*min(1.,235./lens.w);
+ float haze=1.-exp(-(.0023+mist)*max(airDistance-6.,0.)-.000018*airDistance*airDistance);
  res=mix(res,air,haze*(1.-.69*smoothstep(16.,88.,location.y)));
  // Incandescent bill faces and lamps. Warm spill fades at the canopy ends.
  if(letter.x== -7.25)res=mix(res,col*vec3(1.24,1.13,.94),1.-day);
@@ -208,6 +213,7 @@ void main(){
  }
  if(letter.y< -9.)res=mix(col*vec3(1.35,1.25,1.2),air,haze*.079);
 
+ if(paint.r<=2.)res=mix(res,air,smoothstep(.91*lens.w,lens.w,groundRange));
  float noise=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5;
  gl_FragColor=vec4(res+noise*.019,wallAlpha);
 }`
@@ -376,13 +382,25 @@ function makeBlockCache(r,coarse){
  // Compact the CPU copy for reuse after the camera returns.
  const base=new Map()
  for(const b of coarse)for(const key of ['p','c','uv'])b[key]=Float32Array.from(b[key])
+ // Use surveyed bounds for visibility. Grid units vary from block to block.
+ const bounds=coarse.map(b=>{
+  const p=projectBatch(b).p
+  let x0=Infinity,z0=Infinity,x1=-Infinity,z1=-Infinity
+  for(let i=0;i<p.length;i+=3){
+   x0=Math.min(x0,p[i]);x1=Math.max(x1,p[i])
+   z0=Math.min(z0,p[i+2]);z1=Math.max(z1,p[i+2])
+  }
+  return {x0,x1,z0,z1}
+ })
  const queue=new Map()
- const update=(cam,opacity,benchmark=false)=>{
+ const update=(eye,opacity,benchmark=false)=>{
+  const limit=districtView()
+  const ranges=bounds.map(b=>Math.hypot(Math.max(0,b.x0-eye.x,eye.x-b.x1),Math.max(0,b.z0-eye.z,eye.z-b.z1)))
   const want=[],quality=grade()
   for(let j=0;j<blocks.length;j++){
      if(!coarse[j].p.length)continue // Entire cell owned by separate landmark draws.
-    let b=blocks[j],d=blockDistance(b,cam)
-    if(d>364&&base.has(j)){base.get(j).dispose();base.delete(j)}
+    let d=ranges[j]
+    if(d>limit+32&&base.has(j)){base.get(j).dispose();base.delete(j)}
     if(d>quality.near+(benchmark?0:23)&&full.has(j)){full.get(j).dispose();full.delete(j)}
     if(d>quality.near+11)queue.delete(j)
     if(d<quality.near&&!full.has(j))want.push({j,d})
@@ -403,9 +421,7 @@ function makeBlockCache(r,coarse){
   }
   for(let j=0;j<blocks.length;j++){
      if(!coarse[j].p.length)continue // Entire cell owned by separate landmark draws.
-    const block=blocks[j],d=blockDistance(block,cam)
-    // Keep animated rooftop anchors and supporting geometry in the same view.
-    if(d>quality.far&&!(block.b===0&&(block.a===8||block.a===10)&&d<364))continue
+    if(ranges[j]>limit)continue
     if(!full.has(j)&&!base.has(j))base.set(j,r.create(projectBatch(coarse[j])))
     if(full.has(j))full.get(j)(pos,opacity)
     else base.get(j)(pos,!!rideFrame)
@@ -483,12 +499,12 @@ function graphics(useBabylon){
  return (t,cam,train,persons,cars,benchmark=false)=>{
    const lightingState=lighting(t,cam,train,cars,benchmark)
    let eye=projectedCamera(cam,train),tr=poseM(train)
-   r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,0],lightingState,benchmark?[0,0,0,0]:cameraReveal())
+   r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,districtView()],lightingState,benchmark?[0,0,0,0]:cameraReveal())
    if(!rideFrame&&!benchmark)occupied.release()
    draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0],!!rideFrame);drawFurniture([0,0,0,0],!seatedView());drawRails([0,0,0,0])
    const opacity=benchmark?solidWalls:fades(storeCutaway(cam))
    drawArchitecture(storeDraws,[0,0,0,0],opacity)
-   neighborhoods(cam,opacity,benchmark)
+   neighborhoods(eye,opacity,benchmark)
    drawMagnolia(eye,benchmark)
    drawKirby(eye,benchmark)
    drawCourt(eye,benchmark)
@@ -515,7 +531,7 @@ function graphics(useBabylon){
      draws[3]([p.x,0,p.z,tr.yaw],!pcc&&!seatedView(),pcc?cabinOpacity(s>0?'right':'left'):1)
    }
    for(let p of cars)if(dist(cam,p)<128){if(p.key>4)moving('auto'+p.key,p);else draws[4+p.key](placement([p.x,0,p.z,p.yaw]),!seatedView())}
-   if(blockDistance({x:792,z:44,joined:true},cam)<364){
+   if(Math.hypot(eye.x-792,eye.z-44)<districtView()+140){
     draws[10]([0,0,0,0]);draws[11](placement(mount(t)))
    }
    if(cam.x<106){

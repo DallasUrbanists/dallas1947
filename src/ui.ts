@@ -36,7 +36,7 @@ function comfortPanel(){
  const touch=uiProfile==='touch'
  const choice=(id,label,options,current)=>'<label class="adjust">'+label+'<select id="'+id+'">'+options.map(([key,name])=>'<option value="'+key+'"'+(current===key?' selected':'')+'>'+name+'</option>').join('')+'</select></label>'
  const flag=(id,label,on)=>'<button class="navItem soundSwitch" id="'+id+'" role="switch" aria-checked="'+on+'"><span class="navSymbol">'+uiIcon('controls')+'</span><strong>'+label+'</strong><span class="switchTrack" aria-hidden="true"></span></button>'
- return '<details class="comfort" id="comfort"><summary>Camera & accessibility</summary>'+
+ return '<section class="comfort" aria-label="Camera and accessibility">'+
  choice('gain','Look sensitivity',[[50,'50%'],[75,'75%'],[100,'100%'],[125,'125%'],[150,'150%'],[200,'200%']],uiPrefs.gain||100)+
  flag('reticle','Show center dot',uiPrefs.reticle!==false)+flag('invert','Invert vertical look',!!uiPrefs.invert)+flag('reduced','Reduce motion',reduced())+
  '<p class="uiSub">Skip walking bob, boarding transitions and animated menu and map changes.</p>'+
@@ -44,7 +44,7 @@ function comfortPanel(){
  choice('dead','Joystick dead zone',[[6,'6%'],[12,'12%'],[20,'20%'],[30,'30%']],uiPrefs.dead||12)+
  flag('run','Always run on foot',!!uiPrefs.run)+flag('buttons','Directional buttons',!!uiPrefs.buttons)+
  '<p class="uiSub">Tap an arrow for one step or turn. Hold to keep going. Turn off Gyroscope look to use the Look arrows.</p>':'')+
- '<button class="chip" id="resetPrefs">Reset control preferences</button></details>'
+ '<button class="chip" id="resetPrefs">Reset control preferences</button></section>'
 }
 function bindComfort(){
  for(const key of ['gain','dead','size']){
@@ -57,11 +57,11 @@ function bindComfort(){
   uiSave();applyComfort()
  })
  uiBind('resetPrefs',()=>{
-  uiPrefs={tutorial:uiPrefs.tutorial,landmark:uiPrefs.landmark,quality:uiPrefs.quality,shadows:uiPrefs.shadows,materials:uiPrefs.materials,sky:uiPrefs.sky,wet:uiPrefs.wet};uiSave()
+  uiPrefs={tutorial:uiPrefs.tutorial,landmark:uiPrefs.landmark,quality:uiPrefs.quality,shadows:uiPrefs.shadows,materials:uiPrefs.materials,sky:uiPrefs.sky,wet:uiPrefs.wet,drawDistance:uiPrefs.drawDistance};uiSave()
   disableMotion();autoTried=false
   const detected=uiDetect()
   uiSetProfile(detected==='uncertain'?uiProfile:detected)
-  uiPage('settings');$('profile-auto').focus()
+  cameraPage();$('resetPrefs').focus()
  })
 }
 const fullDoc=document as any
@@ -170,14 +170,11 @@ function uiPage(which){
    [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p>'+
    (uiProfile==='touch'?'<div class="stickSetting"><strong id="stickLabel">Move joystick</strong><div role="group" aria-labelledby="stickLabel" class="profileOptions"><button class="chip" id="move-left">Left</button><button class="chip" id="move-right">Right</button></div></div>':'')+
    '<div class="navList">'+
-   uiItem('openCamera','Player camera','Perspective, field of view and zoom','camera')+
-   uiItem('openGraphics','Graphics','Quality, landmark detail and effects','controls')+
+   uiItem('openCamera','Player camera','Perspective, zoom and accessibility','camera')+
+   uiItem('openGraphics','Graphics','Quality, draw distance and effects','controls')+
    '<button class="navItem soundSwitch" id="fullSwitch" role="switch" aria-label="Fullscreen" aria-describedby="fullStatus"><span class="navSymbol">'+uiIcon('full')+'</span><span><strong>Fullscreen</strong><small id="fullStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>'+
-   '</div>'+
-   '<h3 class="groupHead">Game controls</h3><div class="navList">'+
    (uiProfile==='touch'?'<button class="navItem soundSwitch" id="motionSwitch" role="switch" aria-label="Gyroscope look" aria-describedby="motionStatus"><span class="navSymbol">'+uiIcon('controls')+'</span><span><strong>Gyroscope look</strong><small id="motionStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>':'')+
    '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
-   comfortPanel()+
    uiItem('controlsHelp','How to play','Movement, interaction and shortcuts','help')+
    '<button id="tutorialAgain" class="uiQuiet">'+uiIcon('play')+' Show tutorial again</button></div>'
    for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{if(p==='auto'){delete uiPrefs.profile;uiSave();const detected=uiDetect();if(detected!=='uncertain')uiSetProfile(detected)}else uiSetProfile(p as UIProfile,true);uiPage('settings');$('profile-'+p).focus()})
@@ -192,7 +189,6 @@ function uiPage(which){
     })
     uiBind('motionSwitch',()=>toggleMotion());paintMotion()
    }
-   bindComfort()
    uiBind('fullSwitch',toggleFullscreen);syncFullscreen()
    uiBind('openCamera',()=>show('camera'))
    uiBind('openGraphics',()=>show('graphics'))

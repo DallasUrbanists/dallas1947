@@ -975,7 +975,7 @@ function landmarkBudget(){
  return setting<0?landmarkNames.indexOf(gradeTitle(gradeName())):setting
 }
 function adolphusDetail(budget,d,prev){
- if(d>[178,228,306][budget])return -1
+ if(d>districtView())return -1
  if(budget===2&&d<(prev===2?138:120))return 2
  if(budget>=1&&d<((budget===2?211:87)+(prev>0?13:0)))return 1
  return 0
@@ -987,8 +987,7 @@ function landmarkRenderer(renderer,coarse,build=buildAdolphus,bounds=null){
  const zero=[0,0,0,0]
  return (eye,benchmark=false,opacity=1)=>{
   const d=Math.hypot(Math.max(0,x0-eye.x,eye.x-x1),Math.max(0,z0-eye.z,eye.z-z1))
-  const wanted=adolphusDetail(landmarkBudget(),d,current)
-  const target=!hotel&&d<435?Math.max(0,wanted):wanted
+  const target=adolphusDetail(landmarkBudget(),d,current)
   if(next!==target){next=target;pending=null}
   // Low is resident. Keep High drawing once per frame until Medium is
   // ready, even if a quality change is cancelled halfway through a build.
@@ -996,7 +995,7 @@ function landmarkRenderer(renderer,coarse,build=buildAdolphus,bounds=null){
    detail?.dispose();detail=null;current=0
   }
   if(target<0){
-   if(far&&d>335){far.dispose();far=null}
+   if(far&&d>districtView()+32){far.dispose();far=null}
    if(hotel)adolphusVisible=-1;return
   }
   if(current!==target){
