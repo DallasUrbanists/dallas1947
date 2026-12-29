@@ -526,7 +526,12 @@ body:has(#intro[hidden]) #titleReel,body[data-map-only=true] #titleReel{display:
 #intro #titlePause:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
 @media(max-width:850px),(max-height:550px){#titleCaption{position:fixed;left:20px;top:12px;font-size:13px;text-align:left;max-width:calc(100vw - 145px);line-height:1.2}}
 @media(max-height:550px),(max-width:360px){#titleName{display:none}#titleCaption{padding:0;left:auto;right:134px}}
-@media(min-width:851px) and (max-height:780px){#intro{padding-block:40px}.landingContent{margin-bottom:2vh}}</style></head>
+@media(min-width:851px) and (max-height:780px){#intro{padding-block:40px}.landingContent{margin-bottom:2vh}}@media (max-width:760px) and (orientation:portrait){
+ #titleReel{background:#071d1c}
+ #titleReel img{height:50%;object-position:62% center}
+ #intro{background:linear-gradient(to bottom,transparent 24%,rgba(7,29,28,.18) 32%,rgba(7,29,28,.72) 43%,#071d1c 50%),linear-gradient(110deg,#071d1c55,transparent 60%)}
+}
+</style></head>
 <body data-input="desktop"><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div id="titleReel" aria-hidden="true"></div><div class="wash"></div>
 <section id="intro" aria-label="Dallas 1947 title screen">
  <div class="landingTop"><button id="titleSettings" aria-label="Settings and controls"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="#142925"/><circle cx="15" cy="17" r="2.5" fill="#142925"/></svg>Settings</button></div>
