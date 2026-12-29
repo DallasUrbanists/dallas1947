@@ -1,0 +1,29 @@
+name: Atlas 85 release verification
+on:
+  push:
+    branches: [build/atlas-85-release-check]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Compare live Pages files with the release
+        run: |
+          test -f .nojekyll
+          grep -qi dallas1947.com CNAME
+          for file in atlas/index.html index.html; do
+            for i in {1..8}; do
+              curl -fsSL --max-time 60 "https://dallas1947.com/$file?release=6d037c8d09c13ffaad36f4146db7395b7320b8bc" -o /tmp/live && cmp "$file" /tmp/live && break
+              sleep 15
+            done
+            cmp "$file" /tmp/live
+            sha256sum "$file"
+          done
+      - run: npm test
+      - run: node tests/paper.cjs && node tests/atlas-network.cjs
+      - run: git diff --exit-code --stat -- index.html atlas/index.html
