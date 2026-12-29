@@ -21,3 +21,16 @@
 .columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(218px,100%),1fr));gap:22px;margin:14px 0}
 .print h3{margin:6px 0}
 .context{font:14px/1.5 system-ui;border-left:3px solid var(--trim);padding:6px 12px}
+.timesheet{max-height:54dvh;overflow:auto;position:relative;isolation:isolate;border:1px solid var(--ink);font:14px/1.25 system-ui;font-variant-numeric:tabular-nums}
+.timesheet table{width:100%;border-spacing:0;border-collapse:separate;color:#202924}
+.timesheet th,.timesheet td{padding:9px;border-bottom:1px solid #d4cdbb;text-align:left}
+.timesheet td{white-space:nowrap}
+.timesheet th{position:sticky;left:0;background:#faf5e7;min-width:min(160px,36vw);max-width:225px}
+.timesheet thead th{top:0;left:auto;z-index:2;background:var(--ink);color:white;min-width:auto}
+.timesheet thead th:first-child{left:0;z-index:3}
+.timesheet tr:is(:first-child,:last-child) td{font-weight:bold}
+.lit,.timesheet tr:hover td{background:#edd39855}
+.jumps,.bands{display:flex;gap:4px;overflow:auto;padding-block:6px}
+.bands span{border-top:6px solid var(--ink);min-width:95px;font:600 13px system-ui;padding-top:4px}
+.bands span:nth-child(even){border-color:var(--trim)}
+.paperTools select{min-width:0;max-width:100%}

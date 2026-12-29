@@ -207,11 +207,12 @@ function page(route){
  }
  searchBox.hidden=true
  showBuildings(tab,key)
+ if(paper&&key===paper.id&&tab==='routes')return paperRoute(route)
  if(paper){dismissPaper();if(route==='routes')return}
  if(tab==='routes'){
   if(!key||!book.length)showRoutes()
   const record=book.find(r=>pamphletId(r)===key)
-  if(record){openPaper(record,$('[data-paper="'+key+'"]'));return}
+  if(record){openPaper(record,$('[data-paper="'+key+'"]'),route);return}
  }
  if(tab==='game-map'){
   searchMode('Search the game map','Street, building, stop or route',mapQuery,map.search,map.submit)
