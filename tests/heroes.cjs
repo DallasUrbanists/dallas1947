@@ -14,7 +14,7 @@ for(const [n,f] of frames.entries()){
 }
 console.log('114 unique landmark frames, camera, times and embedded assets verified')
 const children=[],ui={titleData:{textContent:JSON.stringify(embedded.map(({name})=>({name,data:'stub'})))},
- titleName:{},titlePause:{setAttribute(){}},titleCaption:{},titleReel:{
+ titlePrev:{},titleNext:{},titleName:{},titlePause:{setAttribute(){}},titleCaption:{},titleReel:{
  get lastElementChild(){return children.at(-1)},
  append(i){children.push(i)},replaceChildren(i){children.splice(0,children.length,i)}
 }}
@@ -48,6 +48,11 @@ assert.equal(fades,568)
 ui.titlePause.onclick()
 render(now+8000)
 assert.equal(ui.titleName.textContent,previous.at(-1))
+ui.titlePrev.onclick();render(now+8100)
+assert.equal(ui.titleName.textContent,previous.at(-2))
+ui.titleNext.onclick();render(now+8200)
+assert.equal(ui.titleName.textContent,previous.at(-1))
+render(now+14000);assert.equal(ui.titleName.textContent,previous.at(-1))
 restartTitle()
 assert.ok(render(now+9000))
 assert.notEqual(ui.titleName.textContent,previous.at(-1))

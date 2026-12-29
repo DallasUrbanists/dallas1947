@@ -15,7 +15,7 @@ module.exports=async function testAtlas(game){
  const copy=JSON.stringify(data,(k,v)=>k==='image'?undefined:v)
  assert(!audit.test(copy),copy.match(audit)?.[0])
  assert(!('photos' in data))
- assert.match(game,/<button class="outline" id="chooseExperience">[^]*?<\/button><button class="outline" id="atlas"[^>]*>View atlas /)
+ assert.match(game,/<button class="outline" id="chooseExperience">[^]*?<\/button><button class="outline" id="atlas"[^>]*>Atlas [^]*?id="titleSettings"[^>]*>Settings /)
  assert.equal((game.match(/id="atlas"/g)||[]).length,1)
  assert.match(page,/<section id="photos"[^>]*>\s*<h1>Photo catalog<\/h1>\s*<p>This page is under construction<\/p>\s*<\/section>/)
  assert(!/data-photo=|data:image\/jpeg;base64,|id="picture"/.test(page))

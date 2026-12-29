@@ -150,7 +150,7 @@ function applyMotion(dt:number){
  if(lastSample!==null&&performance.now()-lastSample>1800){disableMotion('Motion signal lost. Drag the scene to look.');return}
  const blend=1-Math.exp(-dt*28)
  const yaw=pendingYaw*blend,pitch=pendingPitch*blend
- if(Math.abs(yaw)+Math.abs(pitch)>.002)wakeHud()
+ // Sensor look remains active while the HUD is idle.
  pendingYaw-=yaw;pendingPitch-=pitch
  if(Math.abs(yaw)+Math.abs(pitch)>.00002)look(yaw/.004,-pitch/.003)
 }
