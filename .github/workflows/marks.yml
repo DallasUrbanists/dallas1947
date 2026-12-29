@@ -1,0 +1,21 @@
+name: Inspect carrier references
+on:
+  push:
+    branches: [build/atlas-marks-unt84]
+permissions: {}
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: python
+        run: |
+          import urllib.request as u,re,base64
+          def get(url):
+           return u.urlopen(u.Request(url,headers={'User-Agent':'Dallas1947Atlas/1.0 (https://dallas1947.com)'}),timeout=12).read()
+          import concurrent.futures as cf
+          def inspect(path):
+           try:
+            b=get('https://texashistory.unt.edu/ark:/67531/'+path)
+            print('ITEM',path,len(b),str(b[:40]),re.findall('(?:src|href)="([^"]*(?:jpg|zoom|iiif|_res)[^"]*)"',b.decode(errors="ignore"))[:6] if b.startswith(b'<') else '')
+           except Exception as e: print('ITEM',path,e)
+          with cf.ThreadPoolExecutor(4) as pool:list(pool.map(inspect,['metapth773907/m1/3/'+a for a in ['','med_res/','high_res/','zoom/','info.json','ocr/','small/']]))
