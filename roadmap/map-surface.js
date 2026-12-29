@@ -18,8 +18,8 @@
  }
  function fit(list,inspect=false){
   const lo=k=>Math.min(...list.map(f=>f.box[k])),hi=k=>Math.max(...list.map(f=>f.box[k]))
-  const box=viewport(inspect),pad=inspect?Math.min(144,box[3]*.55):0
-  const s=clampMap(Math.min((box[2]-pad)/(hi(2)-lo(0)||1),(box[3]-pad)/(hi(3)-lo(1)||1)),.001,2)
+  const box=viewport(inspect),pad=inspect?Math.min(144,box[3]*.55,box[2]*.45):0
+  const s=clampMap(Math.min((box[2]-pad)/(hi(2)-lo(0)||1),(box[3]-pad)/(hi(3)-lo(1)||1)),visible.offset==null ? .001:.00001,2)
   return target([(lo(0)+hi(2))/2,(lo(1)+hi(3))/2],s,box)
  }
  function cancelMotion(){
@@ -35,7 +35,7 @@
  }
  function zoom(k,x=W/2,y=H/2,duration=230){
   const [u,v,s]=flight?.kind==='zoom'?flight.to:[cx,cy,scale]
-  const next=clampMap(s*k,.001,5)
+  const next=clampMap(s*k,visible.offset==null ? .001:.00001,5)
   move([u+(x-W/2)*(1/s-1/next),v+(y-H/2)*(1/s-1/next),next],duration,'zoom')
  }
  function animate(now){
@@ -181,7 +181,7 @@
   if((visible.route||showMarkers)&&selected?.type!=='fleet'){
    const gap=clampMap(scale*27,1.7,5.5),width=gap*.73,ends=[],boarding=new Map()
    for(const f of allRoutes){
-    const base=progress?status(f):focus?f.color:'#886143'
+    const base=progress?status(f):focus||f.towns?f.color:'#886143'
     const color=active(f)&&!progress&&!focus?'#a0341f':base
     // Fit the tested streets before applying visual lane offsets.
     if(visible.route&&active(f)&&f.trip?.returning)lines.push(returnTrace(f.trip,color))
@@ -189,14 +189,14 @@
     const paths=tested?tested.map(s=>s.points):f.paths
     const parts=tested?tested.map(s=>f.trip?.segments?s.part:f.parts[s.part]):f.parts
     const runs=paths.map(([a,b],i)=>{
-     const offset=parts[i].lane*gap
+     const offset=visible.offset===false?0:parts[i].lane*gap
      const shift=p=>{
       const [x,y]=screen(p),normal=parts[i].normal
       if(normal)return [x+normal[0]*offset,y+normal[1]*offset]
       return parts[i].h?[x+.24254*offset,y+.97014*offset]:[x+.97014*offset,y-.24254*offset]}
      return [shift(a),shift(b)]
     })
-    for(let i=1;i<runs.length;i++){
+    if(visible.offset!==false)for(let i=1;i<runs.length;i++){
      const prev=runs[i-1],next=runs[i]
      if(parts[i-1].normal||parts[i].normal){
       prev[1]=next[0]=tramMix(prev[1],next[0],.5)
@@ -214,11 +214,19 @@
      if(active(f))highlight.push(line+' stroke="'+color+'" stroke-width="'+(width+1.5)+'"/>')
      hits.push(line+tag(f)+' stroke-width="'+(focus?9:5)+'"/>')
     }
-    if(showMarkers)for(const i of [0,1]){
+    if(showMarkers&&!f.towns&&(visible.offset==null||scale>=.001||active(f)))for(const i of [0,1]){
      const k=i?runs.length-1:0,p=runs[k][i],q=runs[k][1-i]
      if(!near(p))continue
      const h=parts[k].h,axis=h?0:1
      ends.push({f,color,p,h,terminal:f.trip?.from?(i?f.trip.to:f.trip.from):null,base:screen(paths[k][i]),sign:Math.sign(p[axis]-q[axis])||1,tolerance:scale*6})
+    }
+    if(f.towns&&showMarkers&&(active(f)||(!selected&&scale<.001))){
+     for(const {name,p} of f.towns){
+      const [x,y]=screen(p)
+      if(!near([x,y])||!reserve(x,y-6,name.length*7+14,26))continue
+      endpoints.push('<circle'+tag(f)+' cx="'+x+'" cy="'+y+'" r="3.5" fill="'+color+'" stroke="#fff"/>')
+      if(visible.labels)labels.push('<text x="'+x+'" y="'+(y-8)+'" text-anchor="middle" font-weight="700" font-size="12" stroke="#fffdf6" stroke-width="3" fill="#253d34">'+esc(name)+'</text>')
+     }
     }
     if(visible.route&&scale>=(focus ? .24:.55))for(const stop of f.calls){
      if(!near(screen(stop.center)))continue
@@ -312,7 +320,7 @@
    group(hits,'stroke="transparent"')+group(dots)+group(leaders)+group(endpoints)+ids+(selected?.type==='fleet'&&visible.route?'<g id="gmUnits"></g>':'')+(selected?.train&&visible.route?carIcon:'')+'</g>'
   paintVehicles()
   const target=(W<520?58:92)/scale
-  const dist=[5,10,20,25,50,100,200,500,1000,2000,2640,5280,10560,26400,52800].filter(n=>n<=target).at(-1)||5
+  const dist=[5,10,20,25,50,100,200,500,1000,2000,2640,5280,10560,26400,52800,132000,264000,528000,1056000,2640000,5280000].filter(n=>n<=target).at(-1)||5
   $('#gmScale').innerHTML=(dist>=2640?dist/5280+' mi':dist+' ft')+'<b style="width:'+Math.round(dist*scale)+'px"></b>'
  }
  const control=k=>$('[data-gm="'+k+'"]')
