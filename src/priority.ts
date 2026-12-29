@@ -68,6 +68,10 @@ const prioritySites=[
  ['Life1947','A6',/^A6-P16$/,.39],
  ['Roos','D3E',/^D3E-P0[12]$/,.39],
  ['Kress','B7E',/^B7E-(P0[23]|R0[12]|X01)$/,.39],
+ ['Waters','D8',/^D8-P06$/,.39],
+ ['Whitmore','C5',/^C5-P09$/,.39],
+ ['Merchants','D4W',/^D4W-P03$/,.39],
+ ['YWCA','D6W',/^D6W-P07$/,.39],
  ['Capitol','A8',/^A8-P08$/, .39],
  ['Queen','A8',/^A8-P03$/, .39],
  ['Construction','F4E',/^F4E-P03$/, .39],
@@ -117,6 +121,7 @@ const prioritySites=[
  }
  const X=points.map(p=>p.x),Z=points.map(p=>p.z)
  function* raw(level){
+  if(['Waters', 'Whitmore', 'Merchants', 'YWCA'].includes(name))return yield* buildCommerceJackson(name,entries,level)
   if(['Capitol', 'Queen', 'Construction', 'Crowdus', 'County'].includes(name))return yield* buildElmWestLandmark(name,entries,level)
   if(['Cullum', 'Dorsey', 'College', 'Kahn', 'Garage'].includes(name))return yield* buildTradesLandmark(name,entries,level)
   if(['Life', 'Film', 'Fox', 'Graybar', 'Hart'].includes(name))return yield* buildCommerceFiveLandmark(name,entries,level)

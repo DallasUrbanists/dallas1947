@@ -48,7 +48,7 @@ const visits=[
  ['B3E','Sanger Brothers','The department store faces Main',208,78,1.01,.39],
  campbellVisit,
  ['D3E','Greyhound','Walk south through the covered drive',225,8.4,3.02,.245],
- ['D4W','Wholesale Merchants','Commerce at Poydras',369,9.9,-2.03,.33],
+ ['D4W','Wholesale Merchants','912 Commerce at Poydras',337,9,-2.644,.36],
  ['A11W','Olive Street','Walk north between the shop rows',1100,166,0,.19],
  ['D4C','Santa Fe No. 1','Poydras to Kendall · Two survey sheets',461,9.9,2.51,.63],
  bonnetVisit,
@@ -218,7 +218,11 @@ const elmCommerceVisits=[
  ['D3E','Roos-Freedman','800–802 Commerce · Garment factory',186,8.84,2.66,.277],
  ['B7E','S. H. Kress','1404–10 Elm · Variety store',677.9,184.6,3.14,.36],
  ['D3E','Justin McCarthy','805–07 Jackson · Garment factory',213,-96.7,0,.255]]
-const pendingVisits=[...landmarkVisits11,...landmarkVisits12,...landmarkVisits13,...landmarkVisits14,...landmarkVisits15,...landmarkVisits16,...elmCommerceVisits]
+const commerceVisits=[
+ ['D8','Waters Building','2024 Commerce · Two-story shop',1109,9.1,-3.06,.255],
+ ['C5','Whitmore Hotel','1019 Commerce at Martin',437,-9.5,-.61,.46],
+ ['D6W','YWCA administration','Jackson at Prather',934,-97,-.56,.32]]
+const pendingVisits=[...landmarkVisits11,...landmarkVisits12,...landmarkVisits13,...landmarkVisits14,...landmarkVisits15,...landmarkVisits16,...elmCommerceVisits,...commerceVisits]
 function guideDestinations(){
  const featured=[0,10,6,43,3,1,72,65,39,41,13,18,77,64]
  const items=visits.map(([key,name,note,x,z],i)=>({
