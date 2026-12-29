@@ -8,8 +8,8 @@
 .fold .leaf{display:block;width:100%;min-width:0;overflow:auto;overscroll-behavior:contain;background:repeating-linear-gradient(80deg,#51452a03 0 1px,transparent 1px 4px),#fffcf2}
 .paperDialog :is(button,select){color:#123830;background:#fffdf4;border:1px solid #b6b6a9;border-radius:5px;padding:8px;font:600 14px system-ui;cursor:pointer}
 .paperDialog :focus-visible{outline:3px solid #c47e17;outline-offset:2px}
-.print{padding:clamp(15px,3vw,44px);font:17px/1.48 Georgia,serif;--ink:#17493e;--trim:#987532}
-.print header,.print footer{border-block:4px double var(--ink);padding:.55em 0;color:var(--ink);letter-spacing:.075em;font:bold 15px/1.4 Georgia;text-transform:uppercase}
+.print{padding:clamp(15px,3vw,44px);font:17px/1.48 Georgia,serif}
+.print header{border-block:4px double var(--ink);padding:.55em 0;color:var(--ink);letter-spacing:.075em;font:bold 15px/1.4 Georgia;text-transform:uppercase}
 .print h1{font:normal clamp(30px,4vw,58px)/1.08 Georgia;margin:16px 0;color:var(--ink)}
 .print footer{font:12px system-ui;margin-top:2em}
 @media(max-width:650px){.fold{width:100vw;height:100dvh}}
@@ -81,7 +81,7 @@
 .paperDialog #rideWay{font:600 14px system-ui;margin-left:.5em;white-space:nowrap}
 .journeyLine{font-size:1.12em;margin:0 0 14px}
 .dayChoice{position:relative;display:inline-block}
-.dayChoice:after{content:"▾";position:absolute;right:0;top:2px;pointer-events:none}
+.dayChoice:after{content:"â–¾";position:absolute;right:0;top:2px;pointer-events:none}
 .paperDialog #rideDay{appearance:none;padding-right:17px}
 .issue{text-transform:none;letter-spacing:.03em}
 .print .mast small{line-height:1.55}
@@ -95,3 +95,12 @@
 .timesheet .endSpace{display:inline-block;height:1px}
 .timesheet thead [data-hour]{scroll-snap-align:none start}
 .timesheet th{white-space:normal}
+.annotationTools{border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent);padding-top:5px;margin-top:16px}
+.annotationTools label{display:inline-flex;gap:9px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}
+.paperDialog #annotationMode{appearance:auto;accent-color:var(--ink);flex:0 0 16px;width:16px;height:16px;min-width:16px;min-height:16px;padding:0;margin:0;cursor:pointer}
+.annotationTools .legend{font-size:13px;gap:6px 16px}
+.inkLink:focus-visible,.dayChoice:focus-within{outline-offset:3px}
+.print .timesheet thead th{font-weight:700}
+.print .timesheet thead [data-hour]{white-space:nowrap}
+.print .timesheet tbody th{overflow-wrap:anywhere}
+.print .timesheet .note{max-width:100%}

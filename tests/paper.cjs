@@ -4,6 +4,10 @@ const city=JSON.parse(source.split('const city=')[1].split(';\n')[0])
 const linesCatalog=require('../atlas/services.json')
 const stats={boards:0,journeys:0,visits:0,companies:{},groups:{},claims:{}}
 vm.runInNewContext(fs.readFileSync('atlas/paper.js','utf8')+`
+assert.equal(targetHour([6,10,14],5),0)
+assert.equal(targetHour([6,10,14],10),1)
+assert.equal(targetHour([6,10,14],12),2)
+assert.equal(targetHour([6,10,14],22),2)
 book=city.routes.map(r=>({...r,plate:r.mode==='Streetcar'?'tram':'bus',points:[r.from,r.to],companies:['drt'],group:'Local'})).concat(linesCatalog.services)
 assert.equal(new Set(book.map(pamphletId)).size,81)
 for(const r of book)for(let day=0;day<3;day++){
@@ -27,6 +31,16 @@ for(const r of book)for(let day=0;day<3;day++){
   paper={id:pamphletId(r),r,active:a,board,day,back,claims:new Map()}
   paper.face={firstChild:{style:{setProperty(){}},dataset:{}}}
   paper.reverse=returnLine(r)
+  paintPaper()
+  const plain=paper.face.firstChild.innerHTML
+  assert(!/Historical context|segregation|data-fact=|rideTrip|paperTools|<footer|data-jump|Read across|Time table|data-action=/.test(plain))
+  assert(plain.includes('Central Time')&&plain.includes('From '+a.points[0]+' to '+a.points.at(-1)))
+  assert.equal(plain.includes('Change direction'),!!paper.reverse)
+  assert(plain.includes('selected>'+paperDays[day].split(',')[0]+' schedule'))
+  const intervals=new Set(board.starts.slice(1).map((x,i)=>Math.round((x-board.starts[i])/60)))
+  assert.equal(plain.includes('class="bands"'),intervals.size>1)
+  if(intervals.size===1&&board.starts.length>2)assert(plain.includes('every '+[...intervals][0]+' minutes'))
+  assert.equal(plain.split('data-hour=').length-1,new Set(board.starts.map(x=>Math.floor(x/3600))).size)
   paper.notes=true
   paintPaper()
   const html=paper.face.firstChild.innerHTML

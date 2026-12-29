@@ -76,8 +76,7 @@ function passengerGuide(r){
  section('Tickets & fares',c('buy',local?'Have your change ready for the operator.':'Purchase your ticket at the station window before boarding.')+' '+c('retain',local?'Ask for a transfer when paying your fare.':'Retain the ticket for inspection. Ask the agent about return fares and connections.')+'<p>One way · '+fare+quote+'</p>')+
  section('Where to board',paperClaim('where',where,'Estimated','Board at the origin. Confirm the departure gate on arrival.',op==='swg'?['D30']:electric?['D55']:b.refs)+' · '+c('early',local?'Wait at the curb and signal the operator.':'Allow twenty minutes before departure. Confirm your boarding point with the agent.')+' '+(rail?c('train','Ask for the '+r.name+'.'):c('sign','Look for '+(local?r.line+' '+r.name:r.points.at(-1)).toUpperCase()+' on the destination sign.')))+
  (local?section('On the car',c('seat','Keep the aisle clear.')+' '+c('exit','Signal before your stop.')):section('Baggage',c('bag','Carry small bags with you. Present trunks at the baggage counter half an hour early.')+' '+c('check','Inquire about excess charges. Keep your check to claim baggage on arrival.')))+
- (rail?section('Accommodations',(r.name==='Sunbeam'?paperClaim('reserve','Reserve parlor seats in advance.','Estimated','The two editions bracket this trip.',b.refs):c('reserve','Consult the ticket agent for seating and meal arrangements.'))+(/Owl|Texas Zephyr|Gulf Coast/.test(r.name)?paperClaim('sleep',' Ask about sleeping accommodations.','Estimated','Equipment listed for the named train.',b.refs):'')):'')+'</div>'+
- (r.plate==='tram'?'<aside class="context">Historical context · '+paperClaim('context','Dallas enforced racial segregation on streetcars. Movable signs separated Black passengers from white passengers.','Verified','City of Dallas, Thematic Historic Context Statements, vol. II, p. 145.',['city'])+'</aside>':'')
+ (rail?section('Accommodations',(r.name==='Sunbeam'?paperClaim('reserve','Reserve parlor seats in advance.','Estimated','The two editions bracket this trip.',b.refs):c('reserve','Consult the ticket agent for seating and meal arrangements.'))+(/Owl|Texas Zephyr|Gulf Coast/.test(r.name)?paperClaim('sleep',' Ask about sleeping accommodations.','Estimated','Equipment listed for the named train.',b.refs):'')):'')+'</div>'
 }
 const serviceDays=['friday','saturday','sunday']
 const partnerPairs=[[1,6],[2,16],[3,4],[5,15],[10,12],[11,14],[20,22]]
@@ -250,7 +249,9 @@ function hideFact(){
  p.highlight?.removeAttribute('aria-current');p.highlight?.focus({preventScroll:true})
 }
 function showFact(key){
- const p=paper,id=p.id+'/'+key,c=p.claims.get(id)
+ const p=paper
+ if(key==='context'&&p.active.plate==='tram')key='where'
+ const id=p.id+'/'+key,c=p.claims.get(id)
  if(!c)return
  if(!p.drawer){
   p.drawer=document.createElement('aside');p.drawer.className='proof';p.face.append(p.drawer)
@@ -266,6 +267,7 @@ function showFact(key){
  d.innerHTML='<button data-hide>Close notes ×</button><h2>Evidence & rationale</h2><b class="'+c.kind+'">'+c.kind+'</b><h3>'+esc(c.value)+'</h3>'+
  '<p>'+esc(p.active.name)+' · '+esc(p.active.companies.map(k=>linesCatalog.carriers[k]).join(' / '))+' · to '+esc(p.active.points.at(-1))+' · '+esc(c.period)+'</p>'+
  '<h4>What we know</h4>'+(sources.length?sources.map(s=>'<p>'+esc(s)+'</p>').join(''):'No independent record cited for this detail.')+
+ (key==='where'&&p.active.plate==='tram'?'<h4>Historical context</h4><strong class="Verified">Verified</strong><p>Dallas enforced racial segregation on streetcars. Movable signs separated Black passengers from white passengers.</p><p>'+esc(paperSources.city)+'</p>':'')+
  '<h4>Why this value</h4>'+esc(c.why||'The Atlas route inventory supplies this label. Its exact usage on this date has not been established.')+
  (c.related.length?'<h4>Related assumptions</h4>'+c.related.map(k=>esc(p.claims.get(p.id+'/'+k)?.value||k)).join(' · '):'')+
  '<h4>What would verify this?</h4>'+(c.kind==='Verified'?'Directly supported within the scope described above.':'An effective carrier timetable, tariff or operating order covering this date and direction.')+
