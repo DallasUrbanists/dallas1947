@@ -52,7 +52,11 @@ function modelView(canvas,b){
   })
   return {vao,buffers,count:m.p.length/3}
  }
- const focus=upload(main)
+ const levels=['low','medium','high']
+ const tiers=[null,null,upload(main)]
+ let focus=tiers[2]
+ canvas.dataset.detail='high'
+ canvas.dataset.triangles=String(focus.count/3)
  let street=[],block=false,night=false,yaw=b.yaw,pitch=.29,zoom=1,shift=0
  const loc=n=>gl.getUniformLocation(pg,n)
  function draw(){
@@ -99,7 +103,16 @@ function modelView(canvas,b){
  const ro=new ResizeObserver(draw);ro.observe(canvas);draw()
  return {
   change(value){
-   if(value==='block'||value==='solo'){
+   const level=levels.indexOf(value)
+   if(level>=0){
+    if(!tiers[level]){
+     tiers[level]=upload(build(b.key,level))
+     labels()
+    }
+    focus=tiers[level]
+    canvas.dataset.detail=value
+    canvas.dataset.triangles=String(focus.count/3)
+   }else if(value==='block'||value==='solo'){
     block=value==='block'
     if(block&&!street.length){street=surroundings(b,buildings).map(upload);labels()}
     reset()
@@ -110,7 +123,7 @@ function modelView(canvas,b){
   },
   dispose(){
    ro.disconnect()
-   for(const m of [focus,...street]){gl.deleteVertexArray(m.vao);m.buffers.forEach(x=>gl.deleteBuffer(x))}
+   for(const m of [...tiers.filter(Boolean),...street]){gl.deleteVertexArray(m.vao);m.buffers.forEach(x=>gl.deleteBuffer(x))}
    gl.deleteTexture(tex);gl.deleteProgram(pg);gl.getExtension('WEBGL_lose_context')?.loseContext()
   }
  }

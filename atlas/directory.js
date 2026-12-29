@@ -43,38 +43,87 @@ function showBuildings(tab,key){
  '<h1>'+esc(b.name)+' <span>'+esc(b.years||'Year unconfirmed')+'</span></h1><div class="baddress">'+esc(b.address)+'</div><p class="story">'+esc(b.about)+'</p>'+
  '<div class="widgets"><section><div class="tools">'+controls('Lighting',[['day','Day'],['night','Night']])+controls('Setting',[['solo','Isolated'],['block','On block']])+'</div>'+
  '<div class="stage">'+plate(b)+'<canvas tabindex="0" aria-label="3D model of '+esc(b.name)+'. Use arrows to orbit and plus or minus to zoom."></canvas>'+
+ '<div class="detailBar">'+controls('Model detail',[['high','High'],['medium','Medium'],['low','Low']])+'</div>'+
  '<div class="bzoom"><button data-mode="in" aria-label="Zoom in on building">+</button><button data-mode="out" aria-label="Zoom out from building">−</button><button data-mode="reset" aria-label="Reset model view">↺</button></div></div><p class="hint">Drag to orbit · Scroll or pinch to zoom · Shift-drag to move vertically</p></section>'+
  '<section><div class="tools">'+controls('Map',[['game','Game map'],['google','Google Maps']])+'</div><div class="location"></div><p class="hint">Approximate location · '+link(google,'Open Google Maps')+'</p></section></div>'+
- '<h2 class="subhead">Reference gallery</h2><div class="gallery"></div><dialog id="photoZoom"><button aria-label="Close photograph">×</button><img><p></p></dialog>'+
+ '<h2 class="subhead">Reference gallery</h2><div class="gallery"></div><dialog id="photoZoom" aria-label="Reference photographs"><button class="photoClose" aria-label="Close photograph">×</button><img referrerpolicy="no-referrer"><div class="photoNav"><button aria-label="Previous photograph">‹</button><span aria-live="polite"></span><button aria-label="Next photograph">›</button></div><p></p></dialog>'+
  '<h2 class="subhead">Sources &amp; further reading</h2><ul class="sources">'+Object.entries(b.refs).map(([url,label])=>'<li>'+link(url,label)+'</li>').join('')+'</ul>'
  const gallery=$('.gallery'),dialog=$('#photoZoom')
- dialog.querySelector('button').onclick=()=>dialog.close()
+ const big=dialog.querySelector('img'),nav=dialog.querySelector('.photoNav')
+ let current,touchX
+ dialog.querySelector('.photoClose').onclick=()=>dialog.close()
+ function display(photo){
+  const options=[...gallery.querySelectorAll('button img')]
+  if(!options.length){dialog.close();return}
+  current=photo
+  big.src=photo.src;big.alt=photo.alt
+  dialog.querySelector('p').replaceChildren(photo.closest('figure').querySelector('a').cloneNode(true))
+  nav.hidden=options.length<2
+  nav.querySelector('span').textContent=(options.indexOf(photo)+1)+' / '+options.length
+  if(!dialog.open)dialog.showModal()
+ }
+ function step(direction){
+  const options=[...gallery.querySelectorAll('button img')]
+  if(options.length>1)display(options[(options.indexOf(current)+direction+options.length)%options.length])
+ }
+ nav.firstElementChild.onclick=()=>step(-1)
+ nav.lastElementChild.onclick=()=>step(1)
+ dialog.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+ }
+ big.ontouchstart=e=>{touchX=e.touches.length===1?e.touches[0].clientX:null}
+ big.ontouchend=e=>{
+  const dx=e.changedTouches[0].clientX-touchX
+  if(touchX!==null&&Math.abs(dx)>55)step(dx<0?1:-1)
+  touchX=null
+ }
  for(const [url,caption,img] of b.photos){
   const item=document.createElement('figure')
   item.innerHTML='<figcaption>'+link(url,caption)+'</figcaption>'
   if(img){
    const button=document.createElement('button'),photo=new Image()
    photo.alt=caption;photo.loading='lazy';photo.referrerPolicy='no-referrer'
-   photo.onerror=()=>{button.remove();item.classList.add('external')}
+   photo.onerror=()=>{
+    button.remove();item.classList.add('external')
+    if(dialog.open)display(current===photo?gallery.querySelector('button img'):current)
+   }
    photo.src=img
    button.append(photo);item.prepend(button)
-   button.onclick=()=>{
-    const big=dialog.querySelector('img')
-    big.src=photo.src;big.alt=caption
-    dialog.querySelector('p').innerHTML=link(url,caption);dialog.showModal()
-   }
+   button.onclick=()=>display(photo)
   }else item.classList.add('external')
   gallery.append(item)
  }
  if(!b.photos.length)gallery.textContent='No individually identified photograph is available.'
+ let mapScale=1
  function mapMode(mode){
   const target=$('.location')
   if(mode==='google')target.innerHTML='<iframe title="Approximate current location" src="'+google+'&amp;output=embed" loading="lazy"></iframe>'
-  else target.innerHTML=buildingMap(b)
+  else{
+   target.innerHTML=buildingMap(b)+'<div class="bzoom" role="group" aria-label="Map zoom"><button aria-label="Zoom in on game map">+</button><button aria-label="Zoom out from game map">−</button><button aria-label="Reset game map zoom">↺</button></div>'
+   const layer=target.querySelector('svg > g'),[plus,minus,reset]=target.querySelectorAll('button')
+   function zoom(next){
+    mapScale=Math.max(1/3,Math.min(5,next))
+    layer.setAttribute('transform','scale('+mapScale+')')
+    layer.querySelector('g').setAttribute('font-size',Math.min(54,26/mapScale))
+    plus.disabled=mapScale===5;minus.disabled=mapScale===1/3
+   }
+   plus.onclick=()=>zoom(mapScale*1.5)
+   minus.onclick=()=>zoom(mapScale/1.5)
+   reset.onclick=()=>zoom(1)
+   const svg=target.querySelector('svg')
+   svg.onwheel=e=>{e.preventDefault();zoom(mapScale*Math.exp(-e.deltaY*.002))}
+   let start
+   const span=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)
+   svg.ontouchstart=e=>{start=e.touches.length===2?mapScale/Math.max(1,span(e.touches)):0}
+   svg.addEventListener('touchmove',e=>{
+    if(start&&e.touches.length===2){e.preventDefault();zoom(start*span(e.touches))}
+   },{passive:false})
+   zoom(mapScale)
+  }
  }
  mapMode('game')
  function unavailable(){
-  $('.stage canvas').hidden=true;$('.bzoom').hidden=true
+  $('.stage canvas').hidden=true;$('.bzoom').hidden=true;$('.detailBar').hidden=true
   $('.stage + .hint').textContent='Interactive model unavailable. Showing the architectural illustration.'
   for(const el of $$('.widgets section:first-child button'))el.disabled=true
  }
@@ -95,26 +144,25 @@ function showBuildings(tab,key){
 function buildingMap(b){
  // Same north-up feet projection and survey paths as the Atlas map.
  const [lon,lat]=b.pin,x=(lon+96.7998)*93684/.3048,y=(32.7776-lat)*110906/.3048
- const paths=[],labels=[],seen=new Set()
+ const paths=[],labels=new Map()
  for(const item of city.objects){
   if(!['building','street','park','rail'].includes(item.type))continue
   const [l,t,r,d]=item.box
-  if(l>x+800||r<x-800||d<y-660||t>y+660)continue
+  if(l>x+1600||r<x-1600||d<y-1600||t>y+1600)continue
   const street=item.type==='street'
   for(const path of item.paths){
    const points=path.map(([u,v])=>[Math.round(u-x),Math.round(v-y)])
    const line=street||item.type==='rail'
    paths.push('<path d="M'+points.join('L')+(line?'':'Z')+'" fill="'+(line?'none':item.type==='park'?'#b4c79e':'#c5b79b')+'" stroke="'+(street?'#fffcf5':'#a6987d')+'" stroke-width="'+(street?item.width||48:2)+'"/>')
-   if(!street||!item.name||item.name==='Street'||seen.has(item.name))continue
+   if(!street||!item.name||item.name==='Street')continue
    const [u,v]=points[0],[U,V]=points.at(-1),len=Math.hypot(U-u,V-v)
    if(len<120)continue
    const h=Math.max(.15,Math.min(.85,-(u*(U-u)+v*(V-v))/(len*len))),X=u+h*(U-u),Y=v+h*(V-v)
-   if(Math.abs(X)>460||Math.abs(Y)>445)continue
+   const distance=Math.hypot(X,Y)
+   if(distance>2150||distance>=labels.get(item.name)?.distance)continue
    const angle=(Math.atan2(V-v,U-u)*180/Math.PI+270)%180-90
-   labels.push('<text transform="translate('+X+' '+Y+') rotate('+angle+')" dy="9">'+esc(item.name)+'</text>')
-   seen.add(item.name)
+   labels.set(item.name,{distance,text:'<text transform="translate('+X+' '+Y+') rotate('+angle+')" dy=".34em">'+esc(item.name)+'</text>'})
   }
  }
- return '<svg role="img" aria-label="'+esc(b.name)+' on the 1947 game map" viewBox="-525 -525 1050 1050" preserveAspectRatio="xMidYMid slice">'+paths.join('')+'<g fill="#364c44" font-size="26" text-anchor="middle">'+labels.join('')+'</g><path fill="#a33420" stroke="white" stroke-width="6" d="M0 0Q-48-58-48-87A48 48 0 1 1 48-87Q48-58 0 0Z"/><circle cy="-87" r="16" fill="white"/></svg>'
+ return '<svg role="img" aria-label="'+esc(b.name)+' on the 1947 game map" viewBox="-525 -525 1050 1050" preserveAspectRatio="xMidYMid slice"><g>'+paths.join('')+'<g fill="#364c44" font-size="26" text-anchor="middle">'+[...labels.values()].map(v=>v.text).join('')+'</g></g><path fill="#a33420" stroke="white" stroke-width="6" d="M0 0Q-48-58-48-87A48 48 0 1 1 48-87Q48-58 0 0Z"/><circle cy="-87" r="16" fill="white"/></svg>'
 }
-
