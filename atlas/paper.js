@@ -24,7 +24,7 @@ function paperMotion(close,owner=paper){
 }
 function dismissPaper(){
  if(!paper||paper.closing)return
- const p=paper;p.closing=true;paper=null
+ const p=paper;p.observer?.disconnect();p.closing=true;paper=null
  const finish=()=>{p.dialog.close();p.dialog.remove();if(!paper)document.documentElement.style.overflow=p.overflow
  if(p.card&&p.card!==paper?.card){p.card.style.visibility='';if(p.card.isConnected)p.card.querySelector('[data-open]').focus({preventScroll:true})}
  if(paper===p)paper=null}
@@ -111,11 +111,14 @@ function paperRoute(route){
  p.trip=/^\d+$/.test(trip)?trip:undefined
  p.claims.clear()
  const top=p.face.firstChild.scrollTop,old=p.face.querySelector('.timesheet')
+ const anchor=old?.currentHour?.()??new Date().getHours()
+ const same=old?.dataset.service===p.day+'-'+p.back
+ const position=old&&{x:old.scrollLeft,y:old.scrollTop}
  if(route.includes('/fact/'))p.notes=true
  paintPaper()
  p.face.firstChild.scrollTop=top
- const fresh=p.face.querySelector('.timesheet')
- if(old&&fresh){fresh.scrollTop=old.scrollTop;fresh.scrollLeft=old.scrollLeft}
+ 
+
  const notes=p.face.querySelector('#annotationMode')
  notes.onchange=()=>{p.notes=notes.checked;p.focus='annotationMode';p.path=null;paperRoute(route.split('/fact/')[0])}
  if(route.includes('/fact/'))showFact(route.split('/fact/')[1])
@@ -132,20 +135,45 @@ function paperRoute(route){
  if(p.focus){$('#'+p.focus)?.focus({preventScroll:true});p.focus=null}
  const grid=p.face.querySelector('.timesheet')
  if(!grid)return
- if(p.trip&&!route.includes('/fact/')){
-  const mark=grid.querySelector('.chosen')
-  if(mark)grid.scrollLeft=mark.offsetLeft-grid.querySelector('th').offsetWidth
-  mark?.scrollIntoView({block:'nearest',inline:'nearest'})
- }
+ grid.dataset.service=p.day+'-'+p.back
+ alignHours(grid,anchor,same?position:null,p.trip)
  const cols=grid.querySelectorAll('col')
  let prev
  grid.onpointerover=e=>{const cell=e.target.closest('td');if(!cell)return
   prev?.classList.remove('lit');prev=cols[cell.cellIndex];prev.classList.add('lit')}
  grid.onpointerleave=()=>prev?.classList.remove('lit')
- p.face.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
-  grid.scrollLeft=grid.querySelectorAll('tbody tr')[0].cells[+b.dataset.jump+1].offsetLeft-grid.querySelector('th').offsetWidth
-  grid.scrollIntoView({block:'nearest'})
+}
+function targetHour(hours,hour){
+ const i=hours.findIndex(h=>h>=hour)
+ return i<0?hours.length-1:i
+}
+function alignHours(grid,hour,position,trip){
+ const heads=[...grid.querySelectorAll('[data-hour]')]
+ if(!heads.length)return
+ const hours=heads.map(h=>+h.dataset.hour)
+ let stops=[]
+ grid.currentHour=()=>hours[stops.reduce((best,x,i)=>x<=grid.scrollLeft+1?i:best,0)]
+ const observer=new ResizeObserver(()=>{
+  if(!grid.isConnected||!grid.clientWidth)return
+  const desired=stops.length?grid.currentHour():hour
+  const station=grid.querySelector('th').offsetWidth
+  grid.style.setProperty('--station',station+'px')
+  stops=heads.map(h=>h.offsetLeft-station)
+  const tail=grid.querySelector('.endSpace')
+  tail.style.width=(grid.querySelector('table').offsetWidth>grid.clientWidth?
+    Math.max(0,grid.clientWidth-station-heads.at(-1).offsetWidth):0)+'px'
+  if(position){
+   grid.scrollTop=position.y;grid.scrollLeft=position.x;position=null
+  }else{
+   const chosen=trip!=null&&grid.querySelector('.chosen')
+   const index=chosen?targetHour(hours,Math.floor(paper.board.starts[+trip]/3600)):targetHour(hours,desired)
+   grid.scrollLeft=stops[index]
+  }
+  trip=null
  })
+ paper.observer?.disconnect()
+ paper.observer=observer
+ observer.observe(grid)
 }
 function paperControls(){
  const p=paper
@@ -162,13 +190,11 @@ function timetable(){
  if(!b.starts.length)return '<p>No departures this day.</p>'
  const {starts,names,offsets,kind,method,refs}=b
  const tag=day+'-'+Number(back)+'-'
- const hours=[],jumps=[],bands=[]
+ const hours=[],bands=[]
  starts.forEach((s,i)=>{
   const hr=Math.floor(s/3600)
   if(hours.at(-1)?.hr!==hr)hours.push({hr,count:0})
   hours.at(-1).count++
-  const part=hr<11?'Morning':hr<14?'Midday':hr<18?'Afternoon':hr<21?'Evening':'Late night'
-  if(jumps.at(-1)?.part!==part)jumps.push({part,i})
   if(i){
    const gap=Math.round((s-starts[i-1])/60)
    if(bands.at(-1)?.gap!==gap)bands.push({gap,first:starts[i-1],span:0})
@@ -176,15 +202,17 @@ function timetable(){
   }
  })
  const fact=(k,v)=>paperClaim(tag+k,v,kind,method,refs)
- return '<p>First '+fact('first',paperTime(starts[0]))+' · Last '+fact('last',paperTime(starts.at(-1)))+' · '+fact('duration',Math.round(offsets.at(-1)/60)+' min')+'</p>'+
- (starts.length>=5?'<div class="bands">'+bands.map((a,i)=>'<span style="flex:'+a.span+'">'+fact('freq'+i,paperTime(a.first)+' · every '+a.gap+' min')+'</span>').join('')+'</div>':'')+
- '<p>Read across for departures. Read down to follow one trip. +1 means the next day.</p>'+
- (jumps.length>1?'<div class="jumps">'+jumps.map(j=>'<button data-jump="'+j.i+'">'+j.part+'</button>').join('')+'</div>':'')+
- '<div tabindex="0" role="region" aria-label="Timetable by stop" class="timesheet"><table><colgroup><col>'+starts.map(()=>'<col>').join('')+'</colgroup><thead><tr><th>Station</th>'+hours.map(h=>'<th colspan="'+h.count+'">'+fact('hr'+h.hr,paperTime(h.hr*3600))+'</th>').join('')+'</tr></thead><tbody>'+
+ const regular=bands.length===1&&starts.length>=3
+ const summary=starts.length===1?'Departure '+fact('first',paperTime(starts[0])):
+  'First '+fact('first',paperTime(starts[0]))+' · Last '+fact('last',paperTime(starts.at(-1)))
+ return '<p class="serviceSummary">'+summary+(regular?' · '+fact('freq0','every '+bands[0].gap+' minutes'):'')+'</p>'+
+ (starts.length>=3&&!regular?'<div class="bands" tabindex="0">'+bands.map((a,i)=>
+  '<span style="flex-grow:'+a.span+'">'+fact('band'+i,paperTime(a.first))+'<br>'+fact('freq'+i,'every '+a.gap+' min')+'</span>').join('')+'</div>':'')+
+ '<div tabindex="0" role="region" aria-label="Timetable by stop" class="timesheet"><table><colgroup><col>'+starts.map(()=>'<col>').join('')+'</colgroup><thead><tr><th>Station</th>'+hours.map(h=>'<th data-hour="'+h.hr+'" colspan="'+h.count+'">'+fact('hr'+h.hr,paperTime(h.hr*3600))+'</th>').join('')+'</tr></thead><tbody>'+
  names.map((n,i)=>'<tr><th scope="row">'+paperClaim('stop-'+Number(back)+'-'+i,n,'Estimated','Principal calling point in this route order.',refs)+(i===0?' · Lv.':i===names.length-1?' · Ar.':'')+'</th>'+starts.map((t,j)=>{
   const offset=b.byTrip?.[j]?.[i]??offsets[i]
-  return '<td class="'+(String(j)===paper.trip?'chosen':'')+'">'+paperClaim(tag+j+'-'+i,paperTime(t+offset),b.grade?.(j,i)||kind,method+' Trip '+(j+1)+' from '+names[0]+' at '+paperTime(t)+' plus '+offset+' seconds to '+n+'.',refs,[tag+'first',tag+'duration'])+'</td>'
- }).join('')+'</tr>').join('')+'</tbody></table></div>'
+  return '<td class="'+(String(j)===paper.trip?'chosen':'')+'">'+paperClaim(tag+j+'-'+i,paperTime(t+offset),b.grade?.(j,i)||kind,method+' Trip '+(j+1)+' from '+names[0]+' at '+paperTime(t)+' plus '+offset+' seconds to '+n+'.',refs,[tag+'first',tag+'hr'+Math.floor(t/3600)])+'</td>'
+ }).join('')+'</tr>').join('')+'</tbody></table><i class="endSpace" aria-hidden="true"></i></div>'
 }
 const paperSources={
  city:'City of Dallas · Thematic Historic Context Statements II, p. 145 · Dallas streetcars under Jim Crow',
