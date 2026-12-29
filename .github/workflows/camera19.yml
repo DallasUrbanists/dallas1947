@@ -1,0 +1,24 @@
+name: Build Camera 19 standalone
+on:
+  push:
+    branches: [build/camera19-standalone]
+    paths: [.github/workflows/camera19.yml]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.1
+      - run: node build.mjs
+      - run: |
+          tr -d '\r' < index.html | sha256sum | grep '^9693f2d569c63729c8cc3e667d600c49f158682cd4dda79333179aada2c6ea05 '
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Stage verified standalone for Camera 19"
+          git push origin HEAD:refs/heads/build/camera19-standalone

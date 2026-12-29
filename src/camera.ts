@@ -18,7 +18,25 @@ function storeCameraSettings(){
  const {mode,...preferences}=cameraSettings
  try{localStorage.setItem(CAMERA_KEY,JSON.stringify(preferences))}catch{}
 }
-function setCameraMode(next,keepPinch=false){
+// Capture the rendered pose, including an interrupted blend. Both rigs must
+// be in world metres here (a ride's eye camera can be vehicle-local).
+let zoomView=null
+function blendZoomView(dest,dt){
+ const a=zoomView
+ if(!a)return dest
+ a.elapsed+=dt
+ if(a.elapsed>=.36||a.mode!==mode||viewing||crossing||reduced()){
+  zoomView=null
+  return dest
+ }
+ const u=a.elapsed/.36,t=u*u*(3-2*u),b=projectedCamera(dest,train)
+ const q={x:mix(a.x,b.x,t),z:mix(a.z,b.z,t),yaw:angleToward(a.yaw,b.yaw,t)}
+ if(cameraAvatar&&Math.hypot(q.x-cameraAvatar.x,q.z-cameraAvatar.z)<.62)avatarVisible=false
+ return {...dest,...fromMetres(q),cameraMetric:q,yaw:q.yaw,y:mix(a.y,dest.y,t),
+  pitch:mix(a.pitch,dest.pitch,t),zoom:mix(a.zoom,dest.zoom,t)}
+}
+function setCameraMode(next,keepPinch=false,animateZoom=false){
+ zoomView=animateZoom&&sceneCamera&&!reduced()?{...sceneCamera,...projectedCamera(sceneCamera,train),elapsed:0,mode}:null
  const third=next==='third'
  cameraSettings.mode=third?'third':'first'
  storeRoute=null
@@ -51,6 +69,7 @@ function lensForFov(fov){return 1/Math.tan(fov*PI/360)}
 function thirdAvailable(){return mode!=='intro'&&!viewing}
 function resetOrbit(){orbitAngle=0;orbitSide=1;orbitLift=0;orbitChoice=null;boomFraction=0}
 function resetCameraRig(){
+ zoomView=null
  rideView=null;rideFrame=null
  entryView=null;storeRoute=null;syncIndoorCamera()
  cameraBlend=0;displayZoom=lensForFov(cameraSettings.fov);displayDistance=cameraSettings.distance
@@ -393,14 +412,16 @@ function zoomPerspective(delta,pinch=false){
  if(cameraSettings.mode==='third'){
   const d=currentDistance(),min=activeRideOrbit()?rideDistanceMin():1.5
   if(delta<0&&d<=min){
-   setCameraMode('first')
+   setCameraMode('first',pinch,true)
    changeCameraFov(110)
+   cameraBlend=0;displayZoom=lensForFov(110)
   }else changeCameraDistance(pinch?d*(1+delta):d+delta*.006)
  }else{
   const fov=cameraSettings.fov
   if(delta>0&&fov>=110){
-   setCameraMode('third',pinch)
+   setCameraMode('third',pinch,true)
    changeCameraDistance(activeRideOrbit()?rideDistanceMin():1.5)
+   cameraBlend=1;displayDistance=cameraSettings.distance;displayZoom=lensForFov(64)
   }else changeCameraFov(pinch?Math.atan((1+delta)/lensForFov(fov))*360/PI:fov+delta*.04)
  }
 }
