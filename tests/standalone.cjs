@@ -454,6 +454,7 @@ assert(state(`(()=>{
       }
       if(['Waters','Whitmore','Merchants','YWCA'].includes(site.name)){
        if(![p,c,uv].every(a=>a.every(Number.isFinite)))throw Error(site.name+' nonfinite attribute')
+       if(!uv.some((v,j)=>j%2===1&&uv[j-1]===-3&&v===2.25))throw Error(site.name+' missing doorway occupancy margin')
        // Sample the terraces individually so a single flat roof cannot pass.
        const slices={Merchants:[29.261,32.36],YWCA:[4.8,22.555]}
        for(const y of slices[site.name]||[]){
