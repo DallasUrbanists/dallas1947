@@ -1,0 +1,20 @@
+name: Verify live Dallas 1947
+on:
+  push:
+    branches: [build/check-live-29692513]
+permissions: {}
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Compare deployed bytes to tested game and Atlas
+        run: |
+          for attempt in {1..20}; do
+            if curl -fsSL --max-time 60 'https://dallas1947.com/atlas/?release=29692513c03df71633f1e3bdc628dfa031168704' -o atlas.html && echo '49326b77e37c7a2076c9c03917757abb889d7021d8253eed45fb0dc7c01dbf2f  atlas.html' | sha256sum -c - && curl -fsSL --max-time 60 'https://dallas1947.com/?release=29692513c03df71633f1e3bdc628dfa031168704' -o index.html && echo '9f1f995e290faa763f5ffb4824a02a20490ccf3d18e83742cdb5ac912a6502fe  index.html' | sha256sum -c -; then
+              echo LIVE
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1
