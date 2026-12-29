@@ -106,69 +106,6 @@ function windowSet(g,x,w,theme,full){
   g.sign(x,.497,-.033,1.6,.164,'Neiman-Marcus',brass,ebony,'italic 78px Georgia')
  }
 }
-function wilsonFace(g,w,n,low){
- const pale='e4ccaa'
- // Use the same occupancy for every pane and the arch of one window.
- // The second texture coordinate overrides the city lighting grid on glass.
- function lightWindow(start,lit){
-   for(let j=start;j<g.uv.length;j+=2)if(g.uv[j]===-3)g.uv[j+1]=lit?1:0
- }
- function shops(w,n,entrance=false){
-   const start=g.uv.length
-   const b=w/n
-   for(let i=0;i<n;i++){
-     const a=(i-(n-1)/2)*b
-     g.front(a,2.779,-.081,b-.42,4.727,'394958')
-     g.front(a,3.93,-.117,b-.32,.148,ebony)
-     g.front(a,.282,-.11,b-.27,.283,ebony)
-     for(let s of [-1,1])g.pole(a+s*(b/2-.151),.12,-.188,.137,5.2,ebony,6,.105)
-     if(entrance&&i===(n-1)/2){
-       g.front(a,1.734,-.145,b-.4,3.18,ebony)
-       for(let s of [-1,1]){
-         const x=a+s*.508
-         g.front(x,1.747,-.169,.981,3.08,brass)
-         g.front(x,1.857,-.188,.82,2.64,'394958')
-         g.front(x,1.25,-.209,.82,.103,brass)
-         g.block(a+s*.174,1.29,-.241,.054,.55,.072,china)
-       }
-       g.block(a,3.408,-.301,b-.23,.16,.616,brass)
-     }
-   }
-   lightWindow(start,false)
-   for(let y of [5.44,6.13])g.block(0,y,-.115,w+.13,.262,.59,pale)
- }
- function offices(w,n,left=0,right=0){
-   const b=w/n
-   for(let i=0;i<n;i++){
-     const a=(i-(n-1)/2)*b
-     for(let row=0;row<7;row++){
-       const start=g.uv.length
-       const y=7.81+3.66*row,arched=row===4||row===6
-       const top=arched?.963:1.36
-       g.front(a,y+(top-1.49)/2,-.037,b-.48,top+1.49,'916f56')
-       g.front(a,y+(top-1.36)/2,-.079,b-.646,top+1.36,'394958')
-       for(let s of [-1,1])g.front(a+s*(b-.644)*.5,y+(top-1.43)/2,-.114,.135,top+1.43,pale)
-       if(arched){
-         fan(g,a,y+top,-.109,b/2-.191,.754,pale,12,0,PI)
-         fan(g,a,y+top,-.125,b/2-.323,.602,'394958',12,0,PI)
-       }
-       g.front(a,y+(arched?.093:0),-.134,.102,arched?2.926:2.795,pale)
-       g.front(a,y+.271,-.129,b-.675,.091,pale)
-       g.front(a,y-1.492,-.114,b-.299,.144,pale)
-       const p=world(g.origin,a,0)
-       lightWindow(start,mod(Math.sin(p.x*35+p.z*19+row*71)*13579,1)<.38)
-     }
-     g.block(a,32.181,-.44,.362,.687,.784,pale)
-   }
-   for(let y of [13.02,24.345,31.969,32.72]){
-     // Continue the overhang to the next face around each outside corner.
-     const depth=y>32?1.54:.59,run=.115+depth/2
-     g.block((right-left)*run/2,y,-.115,w+(left+right)*run,y>32?.55:.262,depth,pale)
-   }
- }
- shops(w,n,low)
- if(!low)offices(w,n)
-}
 function ervayStart(){
  viewing=false;mode='foot';walking=false;bench=null;crossing=null
  player={x:878.79,z:136,yaw:PI-.112,pitch:.488}

@@ -67,10 +67,41 @@ const prioritySites=[
  ['Rialto','A8',/^A8-P09$/,.39],
  ['Life1947','A6',/^A6-P16$/,.39],
  ['Roos','D3E',/^D3E-P0[12]$/,.39],
- ['Kress','B7E',/^B7E-(P0[23]|R0[12]|X01)$/,.39]
+ ['Kress','B7E',/^B7E-(P0[23]|R0[12]|X01)$/,.39],
+ ['Capitol','A8',/^A8-P08$/, .39],
+ ['Queen','A8',/^A8-P03$/, .39],
+ ['Construction','F4E',/^F4E-P03$/, .39],
+ ['Crowdus','D5C',/^D5C-P0[678]$/, .39],
+ ['County','C1',/^C1-P02$/, .39],
+ ['Cullum','A8',/^A8-P05$/, .39],
+ ['Dorsey','D4C',/^D4Ca-P01$/, .39],
+ ['College','D8',/^D8-P01$/, .39],
+ ['Kahn','B4',/^B4-P01$/, .39],
+ ['Garage','B2',/^B2-P01$/, .39],
+ ['Life','A5',/^A5-P09$/, .39],
+ ['Film','F8',/^F8-P(09|10|11)$/, .39],
+ ['Fox','C4',/^C4-P12$/, .39],
+ ['Graybar','F3E',/^F3E-P01$/, .39],
+ ['Hart','A10',/^A10-P(09|10)$/, .39],
+ ['Warehouse','A11E',/^A11E-(P06|X03)$/, .39],
+ ['Hite','B8E',/^B8E-P02$/, .39],
+ ['ElmGarage','E1',/^E1-P02$/, .39],
+ ['Liggett','B9',/^B9-(P01|I01)$/, .39],
+ ['Lorch','C4',/^C4-P08$/, .39],
+ ['Melba','A10',/^A10-(P0[45]|X01)$/, .39],
+ ['MetroCollege','C10',/^C10-P2[123]$/, .39],
+ ['Donovan','E3E',/^E3E-(P01|X01)$/, .39],
+ ['Cinema','A7',/^A7-P13$/, .39],
+ ['Bank','A9S',/^A9S-P0[4678]$/, .39],
+ ['Hall','F8',/^F8-P13$/, .39],
+ ['Laundry','F6',/^F6-(P0[5678]|X0[12])$/, .39],
+ ['Padgitt','D4C',/^D4Ca-P06$/, .39],
+ ['FilmRow','F8',/^F8-P0[123]$/, .39],
+ ['Cabin','C1',/^C1-(P03|R01)$/, .39]
 ].map(([name,zone,pattern,margin])=>{
  const owns=(r)=>pattern.test(r.id)||(name==='Titche'&&r.f==='titche')
  const entries=SECTIONS[zone].filter(owns)
+ for(const id of new Set(entries.map(r=>r.id)))if(prioritySections.has(id))throw Error('Duplicate landmark section '+id)
  const points=[],edges=[]
  for(const r of entries){
   prioritySections.add(r.id)
@@ -86,6 +117,12 @@ const prioritySites=[
  }
  const X=points.map(p=>p.x),Z=points.map(p=>p.z)
  function* raw(level){
+  if(['Capitol', 'Queen', 'Construction', 'Crowdus', 'County'].includes(name))return yield* buildElmWestLandmark(name,entries,level)
+  if(['Cullum', 'Dorsey', 'College', 'Kahn', 'Garage'].includes(name))return yield* buildTradesLandmark(name,entries,level)
+  if(['Life', 'Film', 'Fox', 'Graybar', 'Hart'].includes(name))return yield* buildCommerceFiveLandmark(name,entries,level)
+  if(['Warehouse', 'Hite', 'ElmGarage', 'Liggett', 'Lorch'].includes(name))return yield* buildElmWorksLandmark(name,entries,level)
+  if(['Melba', 'MetroCollege', 'Donovan', 'Cinema', 'Bank'].includes(name))return yield* buildElmStagesLandmark(name,entries,level)
+  if(['Hall', 'Laundry', 'Padgitt', 'FilmRow', 'Cabin'].includes(name))return yield* buildSouthernShopsLandmark(name,entries,level)
   if(['Purvin', 'Rialto', 'Life1947', 'Roos', 'Kress'].includes(name))return yield* buildElmCommerceLandmark(name,entries,level)
   if(name==='Sanger')return yield* buildSanger(level)
   if(['Wood','Bluitt','Gas','Reserve','Church'].includes(name))return yield* buildWoodLandmark(name,entries,level)
