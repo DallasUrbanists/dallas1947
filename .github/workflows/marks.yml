@@ -1,0 +1,22 @@
+name: Inspect carrier references
+on:
+  push:
+    branches: [build/atlas-marks-news84]
+permissions: {}
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: python
+        run: |
+          import urllib.request as u,re,base64
+          def get(url):
+           return u.urlopen(u.Request(url,headers={'User-Agent':'Dallas1947Atlas/1.0 (https://dallas1947.com)'}),timeout=12).read()
+          import subprocess as sp
+          sp.run(['npm','install','--silent','sharp@0.33.5'],check=True)
+          def mark(k,b,ops='.resize(140,90,{fit:"inside"})'):
+           out=sp.check_output(['node','-e','require("sharp")(require("fs").readFileSync(0))'+ops+'.webp({quality:55}).toBuffer().then(b=>console.log(b.toString("base64")))'],input=b)
+           print('ITEM',k,out.decode().strip())
+          for k,url in {"celina":"https://texashistory.unt.edu/ark:/67531/metapth773907/m1/3/","tmc":"https://texashistory.unt.edu/ark:/67531/metapth1688597/m1/10/"}.items():
+           b=get(url+'high_res/')
+           mark(k,b,'.resize(520).grayscale()')
