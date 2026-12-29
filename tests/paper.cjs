@@ -42,6 +42,11 @@ for(const r of book)for(let day=0;day<3;day++){
   paper.reverse=returnLine(r)
   paintPaper()
   const plain=paper.face.firstChild.innerHTML
+  const heading=a.group==='Railroad'||a.plate==='interurban'?'Station':'Stop'
+  assert(plain.includes('<th scope="col">'+heading+'</th>'))
+  for(const label of ['Departure time','Arrival time'])
+   assert.equal(plain.split('<span class="terminalTime">'+label+'</span>').length,2)
+  assert(!plain.includes('Lv.')&&!plain.includes('Ar.'))
   assert(!/Historical context|segregation|data-fact=|rideTrip|paperTools|<footer|data-jump|Read across|Time table|data-action=/.test(plain))
   assert(plain.includes('Central Time')&&plain.includes('From '+a.points[0]+' to '+a.points.at(-1)))
   assert.equal(plain.includes('Change direction'),!!paper.reverse)

@@ -111,3 +111,5 @@
 .paperDialog #rideDay option{color:var(--ink);background:#fffdf4;font:600 14px system-ui;text-transform:none}
 .paperDialog #rideDay option:checked{background:var(--ink);color:white}
 .print .mast small{white-space:normal}
+
+.timesheet th .terminalTime{display:block;font-weight:400}
