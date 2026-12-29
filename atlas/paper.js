@@ -452,19 +452,19 @@ function corridor(r,day,back){
  method:(n==='Gulf Coast Special'&&dir?'Table 76 gives 9:15 PM, table R 9:10 PM. The detailed table takes precedence. ':'')+'Daily pattern. Printed anchors are retained where identified. Other calls use route-specific travel allowances between listed towns, including station time. Unconfirmed departures use a working passenger service pattern.'}
 }
 const printers={
- drt:['DR&T','#154a3e','#b17d34'],ter:['T E R','#752538','#a77948'],tmc:['TMC','#152f52','#c29732'],
- metro:['METRO','#333e49','#a95632'],celina:['D·C·S','#57352d','#8f7843'],swg:['GREYHOUND','#163e82','#87929f'],
- ct:['TRAILWAYS','#a32726','#192e56'],sft:['SANTA FE','#183968','#b5252b'],aa:['A–B','#243757','#992f24'],
- tp:['T&P','#802329','#211f1e'],katy:['KATY','#99251e','#161616'],frisco:['FRISCO','#832a24','#242d33'],
- sp:['S·P','#8a291c','#de762e'],sf:['Santa Fe','#153868','#b42623'],bri:['B–RI','#242d3d','#a92c21'],fw:['FW&D','#292b33','#982125']
+ drt:['#154a3e','#b17d34'],ter:['#752538','#a77948'],tmc:['#152f52','#c29732'],
+ metro:['#333e49','#a95632'],celina:['#57352d','#8f7843'],swg:['#163e82','#87929f'],
+ ct:['#a32726','#192e56'],sft:['#183968','#b5252b'],aa:['#243757','#992f24'],
+ tp:['#802329','#211f1e'],katy:['#99251e','#161616'],frisco:['#832a24','#242d33'],
+ sp:['#8a291c','#de762e'],sf:['#153868','#b42623'],bri:['#242d3d','#a92c21'],fw:['#292b33','#982125']
 }
 function masthead(r){
  const electric=r.plate==='interurban',op=r.companies[0],b=paper.board
- const [badge,ink,trim]=printers[r.companies[0]],rail=r.group==='Railroad'
+ const [ink,trim]=printers[r.companies[0]],rail=r.group==='Railroad'
  const leaf=paper.face.firstChild
  leaf.style.setProperty('--ink',ink);leaf.style.setProperty('--trim',trim)
  leaf.dataset.print=rail?'rail':r.line?'city':r.plate==='interurban'?'electric':'road'
- return '<header class="mast"><span aria-hidden="true">'+badge+'</span><div>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'<small><span>'+paperClaim('mode',r.line?city.routes.find(x=>x.line==r.line).mode:electric?'Electric interurban':rail?'Passenger train':op==='metro'?'Bus':'Motor coach')+' passenger service</span> &middot; <span>Spring 1947 '+paperControls()+'</span> &middot; Central Time'+(b.number?' · No. '+paperClaim('trainNo',b.number,'Estimated','Number in the corresponding timetable.',b.refs):'')+'</small></div></header>'
+ return '<header class="mast">'+cardMarks(r)+'<div>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'<small><span>'+paperClaim('mode',r.line?city.routes.find(x=>x.line==r.line).mode:electric?'Electric interurban':rail?'Passenger train':op==='metro'?'Bus':'Motor coach')+' passenger service</span> &middot; <span>Spring 1947 '+paperControls()+'</span> &middot; Central Time'+(b.number?' · No. '+paperClaim('trainNo',b.number,'Estimated','Number in the corresponding timetable.',b.refs):'')+'</small></div></header>'
 }
 let paperMap,playableLines=[]
 function timetablePath(p,day=p.day,key=day===p.day?p.schedule?.key:null){
