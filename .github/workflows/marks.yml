@@ -1,0 +1,34 @@
+name: Inspect carrier references
+on:
+  push:
+    branches: [build/atlas-marks-c]
+permissions: {}
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: python
+        run: |
+          import urllib.request as u,re,base64
+          def get(url):
+           return u.urlopen(u.Request(url,headers={'User-Agent':'Dallas1947Atlas/1.0 (https://dallas1947.com)'}),timeout=12).read()
+          import subprocess as sp
+          def emit(k,b,sz="190x125>"):
+           out=sp.check_output(['convert','-','-resize',sz,'-strip','-quality','88','webp:-'],input=b)
+           print('ITEM',k,base64.b64encode(out).decode())
+          for k,url in {"frisco":"https://upload.wikimedia.org/wikipedia/en/thumb/0/0d/St._Louis_and_San_Francisco_Railway_Logo%2C_October_1940.png/250px-St._Louis_and_San_Francisco_Railway_Logo%2C_October_1940.png","sf":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Atchison%2C_Topeka_and_Santa_Fe_Railway_Herald.svg/250px-Atchison%2C_Topeka_and_Santa_Fe_Railway_Herald.svg.png","sp":"https://upload.wikimedia.org/wikipedia/en/thumb/0/0d/Southern_Pacific_Lines_%28logo%29.png/250px-Southern_Pacific_Lines_%28logo%29.png","fw":"https://upload.wikimedia.org/wikipedia/en/thumb/4/47/Fort_Worth_and_Denver_Railway_%28emblem%29.jpg/120px-Fort_Worth_and_Denver_Railway_%28emblem%29.jpg","katy":"https://upload.wikimedia.org/wikipedia/en/c/cd/Missouri_Kansas_Texas_Katy_Herald.png"}.items():
+           try: emit(k,get(url))
+           except Exception as e:print('ITEM',k,e)
+          for k,n in {"drt":"Dallas_Railway_and_Terminal_Company","ter":"Texas_Electric_Railway","tp":"Texas_and_Pacific_Railway","katy":"Missouri–Kansas–Texas_Railroad","frisco":"St._Louis–San_Francisco_Railway","sf":"Atchison,_Topeka_and_Santa_Fe_Railway","sp":"Southern_Pacific_Transportation_Company","fw":"Fort_Worth_and_Denver_Railway","bri":"Burlington-Rock_Island_Railroad","swg":"Greyhound_Lines","ct":"Continental_Trailways","aa":"American_Buslines","sft":"Santa_Fe_Trailways","tmc":"Texas_Motor_Coaches"}.items():
+           try:
+            if k not in ['tp','drt','katy','ter','bri']:continue
+            s=get("https://en.wikipedia.org/wiki/"+u.quote(n)).decode()
+            print("ITEM",k,*[i.split('?')[0] for i in re.findall('<img[^>]+src="([^"]+)"',s) if 'wiki' in i][3:7])
+           except:pass
+          for k,url in {"swg":"https://www.wx4.org/to/foam/maps/2-Zukas/03/Bus/1940-06-24Greyhound_natl-system-Zukas.pdf","sft":"https://wx4.org/to/foam/maps/2-Zukas/03/Bus/1945-07-01SantaFeTrailways_system-Zukas.pdf"}.items():
+           try:
+            d=get(url)
+            print('ITEM',k,sp.check_output(['pdfinfo','-'],input=d).decode().split('Pages:')[1][:85])
+           except Exception as e: print('ITEM',k,e)
+          s=get('https://transitbadges.wordpress.com/def/d/').decode()
+          print('ITEM',re.findall('src="([^"]+)',s[s.index('DALLAS RAILWAY &amp; TERMINAL COMPANY</strong> operated'):][:4500])[:5])
