@@ -1718,10 +1718,18 @@ assert.equal(run('cameraSettings.mode'),'first')
  scroll(-10,2);assert.equal(run('cameraSettings.fov'),45)
  scroll(150,1);assert.equal(run('cameraSettings.fov'),110)
  assert.equal(run('currentDistance()'),distance)
+ reduced=false
+ run('sceneCamera=camera(1)')
  scroll(100);assert(run("cameraSettings.mode==='third'&&currentDistance()===1.5"))
+ assert(run('zoomView!==null'))
+ assert(run('(()=>{const end=camera(.05),mid=blendZoomView(end,.18);return mid.zoom>sceneCamera.zoom&&mid.zoom<end.zoom})()'))
+ run('sceneCamera=blendZoomView(camera(.05),.2)')
+ assert(run('zoomView===null'))
  scroll(100);assert(run('currentDistance()>1.5'))
  scroll(-200);assert(run("cameraSettings.mode==='third'&&currentDistance()===1.5"))
  scroll(-100);assert(run("cameraSettings.mode==='first'&&cameraSettings.fov===110"))
+ assert(run('zoomView!==null'))
+ reduced=true
  run('changeCameraDistance('+distance+')')
  press('k');scroll(-100);assert.equal(run('cameraSettings.fov'),110)
  assert.equal(ids.cameraFov.value,'110')
@@ -2286,9 +2294,9 @@ state("setCameraMode('first');releaseLook()")
 
 // Two independent thumb contacts and a controlled clock for sensor tests.
 async function testTouchControls(){
- const pad=ids.walkPad,aim=ids.aimPad
+ const pad=ids.walkPad,gyro=ids.gyroBtn
  const point=(pointerId,x,y)=>({pointerId,clientX:x,clientY:y,button:0,preventDefault:noop})
- for(const el of [pad,aim]){
+ for(const el of [pad]){
   el.setPointerCapture=id=>el.captured=id
   el.hasPointerCapture=id=>el.captured===id
   el.releasePointerCapture=()=>el.captured=null
@@ -2301,11 +2309,27 @@ async function testTouchControls(){
  assert.equal(state("uiDetect()"),"uncertain")
  env.window.matchMedia=media
  ids.menuBtn.onclick();ids.menuSettings.onclick();ids['profile-touch'].onclick()
+ assert(html.includes('<span>Full</span>')&&!html.includes('id="aimPad"'))
+ ids.labels.onclick();ids.infoBox.onclick()
+ assert.equal(ids.hud['data-labels'],'false');assert.equal(ids.hud['data-info'],'false')
+ ids.hudOpacity.value='1';ids.hudOpacity.oninput()
+ assert.equal(ids.hudPercent.textContent,'10%')
+ ids.idleHide.onclick()
+ assert.equal(JSON.parse(storage.get(state('uiPrefsKey'))).idleHide,true)
+ ids.close.onclick()
+ state('wakeHud()');t+=1999;state('updateHudIdle()');assert(!state('hudIdle'))
+ t++;state('updateHudIdle()');assert(state('hudIdle'))
+ docs.pointermove.forEach(fn=>fn({}));assert(!state('hudIdle'))
+ state("keys.add('w')");t+=2100;state('updateHudIdle()');assert(!state('hudIdle'))
+ state("keys.delete('w')")
+ ids.menuBtn.onclick();ids.menuSettings.onclick()
+ ids.labels.onclick();ids.infoBox.onclick();ids.idleHide.onclick()
+ ids.hudOpacity.value='100';ids.hudOpacity.oninput()
  assert.equal(ids.motionSwitch['aria-checked'],'false')
  assert.equal(state('uiProfile'),'touch')
  function checkSides(side){
   const other=side==='left'?'right':'left'
-  assert.equal(pad['data-side'],side);assert.equal(aim['data-side'],other)
+  assert.equal(pad['data-side'],side);assert.equal(gyro['data-side'],other)
   assert.equal(ids['move-'+side]['aria-pressed'],'true')
   assert.equal(ids['move-'+other]['aria-pressed'],'false')
   assert(ids.view['aria-label'].includes(side+' stick to move'))
@@ -2360,9 +2384,13 @@ async function testTouchControls(){
  assert.equal(state('JSON.stringify(player)'),pinchPose)
  ids.view.onpointerdown(finger(41,100));ids.view.onpointerdown(finger(42,300))
  const spread=x=>ids.view.onpointermove(finger(42,x))
+ reduced=false
+ state('sceneCamera=camera(1)')
  spread(280);assert(state("cameraSettings.mode==='third'&&currentDistance()===1.5"))
+ assert(state('zoomView!==null'))
  spread(220);assert(state('currentDistance()>1.5&&touchPoints.size===2'))
  spread(310);spread(340);assert(state("cameraSettings.mode==='first'&&cameraSettings.fov===110"))
+ reduced=true
  spread(380);assert(state('cameraSettings.fov<110&&walkPad.pointer===1'))
  ids.view.onpointerup(finger(41,100));ids.view.onpointerup(finger(42,380))
  state('changeCameraDistance('+oldDistance+');changeCameraFov('+oldLens+')')
@@ -2372,26 +2400,27 @@ async function testTouchControls(){
  pad.onpointerdown(point(3,0,50));pad.onpointerup(point(3,0,50))
  assert.equal(state('walkPad.pointer'),1)
  assert.equal(state('touchRunSpeed()'),1.88)
- aim.onpointerdown(point(2,82,31))
+ ids.view.onpointerdown(finger(2,200))
  const before=state('[player.x,player.z,player.yaw,player.pitch]')
+ ids.view.onpointermove({...finger(2,170),clientY:90})
  state('move(.02)')
  assert(state('player.yaw')>before[2]&&state('player.pitch')>before[3])
  assert(state('player.z')>before[1])
- aim.onpointercancel(point(2,80,50))
- assert(state('aimPad.x===0&&walkPad.y<0'))
+ ids.view.onpointercancel(finger(2,170))
+ assert(state('touchPoints.size===0&&walkPad.y<0'))
  pad.onpointermove(point(1,100,0))
  assert(Math.abs(state('Math.hypot(walkPad.x,walkPad.y)')-1)<1e-6)
  assert(Math.abs(state('touchRunSpeed()')-4.9)<1e-5)
  pad.onlostpointercapture(point(1,100,0))
  assert(state('walkPad.x===0&&walkPad.y===0'))
  for(const event of ['blur','resize','orientationchange']){
-  pad.onpointerdown(point(1,50,0));aim.onpointerdown(point(2,0,50))
+  pad.onpointerdown(point(1,50,0));ids.view.onpointerdown(finger(2,122))
   listeners[event]({})
-  assert(state('walkPad.pointer===null&&aimPad.pointer===null'))
+  assert(state('walkPad.pointer===null&&touchPoints.size===0'))
  }
- pad.onpointerdown(point(1,50,0));aim.onpointerdown(point(2,0,50))
+ pad.onpointerdown(point(1,50,0));ids.view.onpointerdown(finger(2,122))
  ids.menuBtn.onclick()
- assert(state('!walkPad.y&&!aimPad.x'))
+ assert(state('!walkPad.y&&!touchPoints.size'))
  ids.menuSettings.onclick()
  const win=env.window
  let timer=0,readPose=null,sensor,permission=0,stopped=0
@@ -2401,22 +2430,22 @@ async function testTouchControls(){
  win.addEventListener=(type,fn)=>{assert.equal(type,'deviceorientation');readPose=fn}
  win.removeEventListener=(type,fn)=>{if(readPose===fn)readPose=null}
  win.screen={orientation:{angle:0}}
- const toggle=()=>ids.motionSwitch.onclick()
- const off=()=>{assert.equal(state('motionState'),'off');assert.equal(aim.hidden,false);assert.equal(ids.motionSwitch['aria-checked'],'false')}
+ const toggle=()=>gyro.onclick()
+ const off=()=>{assert.equal(state('motionState'),'off');assert.equal(gyro['aria-pressed'],String(state("motionState!=='off'")));assert.equal(ids.motionSwitch['aria-checked'],'false')}
  win.isSecureContext=false;await toggle();off()
  win.isSecureContext=true;await toggle();off()
  win.DeviceOrientationEvent={requestPermission:async()=>{permission++;return 'denied'}}
  assert.equal(permission,0);await toggle();assert.equal(permission,1);off()
  assert.match(ids.motionStatus.textContent,/denied/)
  win.DeviceOrientationEvent.requestPermission=async()=>'granted'
- await toggle();assert.equal(aim.hidden,false)
+ await toggle();assert.equal(gyro['aria-pressed'],String(state("motionState!=='off'")))
  readPose({alpha:null,beta:0,gamma:0})
  timers.get(timer)();off();assert.equal(readPose,null)
  await toggle()
  const pose=(a,b,g)=>{t+=16;readPose({alpha:a,beta:b,gamma:g})}
- pose(359,0,0);assert.equal(aim.hidden,true)
+ pose(359,0,0);assert.equal(gyro['aria-pressed'],'true')
  ids['move-left'].onclick();checkSides('left')
- assert.equal(aim.hidden,true);assert.equal(state('motionState'),'active')
+ assert.equal(gyro['aria-pressed'],'true');assert.equal(state('motionState'),'active')
  const frozen=state('player.yaw')
  pose(1,0,-10);state('applyMotion(.04)');assert.equal(state('player.yaw'),frozen)
  ids.close.onclick()
@@ -2424,7 +2453,7 @@ async function testTouchControls(){
  assert(state('player.yaw')>frozen&&state('player.yaw')<frozen+.2)
  assert(state('player.pitch')>before[3])
  ids.menuBtn.onclick();ids.menuSettings.onclick();await toggle();off()
- checkSides('left');assert.equal(aim.hidden,false)
+ checkSides('left');assert.equal(gyro['aria-pressed'],String(state("motionState!=='off'")))
  ids['move-right'].onclick();checkSides('right')
  assert.equal(readPose,null)
  // Late permission results cannot reactivate motion after cancellation.
@@ -2435,7 +2464,7 @@ async function testTouchControls(){
  win.Gyroscope=class{constructor(){sensor=this}start(){}stop(){stopped++}}
  await toggle()
  sensor.x=0;sensor.y=0;sensor.onreading()
- assert.equal(aim.hidden,true);ids.close.onclick()
+ assert.equal(gyro['aria-pressed'],'true');ids.close.onclick()
  for(const [angle,x,y] of [[0,1,-1],[90,-1,-1],[180,-1,1],[270,1,1]]){
   win.screen.orientation.angle=angle;listeners.orientationchange({})
   const yaw=state('player.yaw'),pitch=state('player.pitch')
@@ -2444,7 +2473,7 @@ async function testTouchControls(){
   assert(state('player.yaw')>yaw&&state('player.pitch')>pitch,'screen rotation '+angle)
  }
  t+=2100;timers.get(timer)();off();assert.equal(stopped,1)
- aim.onpointerdown(point(8,94,50));assert(state('aimPad.x===1'))
+ assert(!ids.aimPad)
  ids.menuBtn.onclick();ids.menuSettings.onclick();await toggle()
  sensor.onerror({error:{name:'NotAllowedError'}});off()
  await toggle();ids['profile-desktop'].onclick();off()
@@ -2463,9 +2492,9 @@ async function testTouchControls(){
  ids['profile-desktop'].onclick();ids['profile-touch'].onclick();off()
  ids.openCamera.onclick();ids.resetPrefs.onclick();ids.back.onclick()
  assert.equal(state('motionState'),'waiting')
- assert.equal(aim.hidden,false)
+ assert.equal(gyro['aria-pressed'],String(state("motionState!=='off'")))
  sensor.x=.05;sensor.y=0;sensor.onreading()
- assert.equal(aim.hidden,true)
+ assert.equal(gyro['aria-pressed'],'true')
  await toggle();off()
  ids.close.onclick()
  state("start(36000)");off()
@@ -2488,10 +2517,10 @@ async function testTouchControls(){
  ids.close.onclick()
  state("player.yaw=0;player.pitch=0;look(10,10)")
  assert.equal(state('player.yaw'),.02);assert.equal(state('player.pitch'),.015)
- ids.walkPadup.onclick({detail:0});ids.aimPadleft.onclick({detail:0})
- assert(state('walkPad.y===-1&&aimPad.x===-1'))
+ ids.walkPadup.onclick({detail:0});assert(!ids.aimPadleft)
+ assert(state('walkPad.y===-1'))
  state('for(let n=0;n<10;n++)move(.02)')
- assert(state('!walkPad.y&&!aimPad.x&&player.yaw<0'))
+ assert(state('!walkPad.y&&!touchPoints.size'))
  ids.walkPadup.setPointerCapture=noop
  ids.walkPadup.onpointerdown({button:0,pointerId:25,stopPropagation:noop})
  state('move(.02)');assert.equal(state('walkPad.y'),-1)

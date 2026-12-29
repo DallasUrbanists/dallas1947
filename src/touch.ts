@@ -4,8 +4,7 @@ function touchStick(id:string){
  const pad=$(id),knob=$(id+'Knob')
  const stick={x:0,y:0,pointer:null,reset}
  function reset(){
-  const directions=id==='walkPad'?walkKeys:aimKeys
-  directions.clear()
+  walkKeys.clear()
   const ptr=stick.pointer
   stick.pointer=null
   stick.x=stick.y=0
@@ -38,7 +37,7 @@ function touchStick(id:string){
  }
  return stick
 }
-const walkPad=touchStick('walkPad'),aimPad=touchStick('aimPad')
+const walkPad=touchStick('walkPad')
 
 // Native buttons also accept keyboard and assistive-technology click events.
 function bindDirections(pad,stick,title){
@@ -68,10 +67,10 @@ function bindDirections(pad,stick,title){
   if(remaining>0&&(remaining-=dt)<=0)stick.reset()
  }}
 }
-const walkKeys=bindDirections('walkPad',walkPad,'Move'),aimKeys=bindDirections('aimPad',aimPad,'Look')
+const walkKeys=bindDirections('walkPad',walkPad,'Move')
 
 function resetTouch(){
- walkPad.reset();aimPad.reset();clearCameraTouches()
+ walkPad.reset();clearCameraTouches()
  resetSensorFrame()
 }
 function touchRunSpeed(){
@@ -80,13 +79,6 @@ function touchRunSpeed(){
  const strength=Math.hypot(walkPad.x,walkPad.y)
  return mix(1.88,4.9,clamp((strength-.78)/.22,0,1))
 }
-function touchLook(dt:number){
- if(aimPad.x||aimPad.y){
-  const gain=Math.hypot(aimPad.x,aimPad.y)*dt
-  look(aimPad.x*gain*620,aimPad.y*gain*525)
- }
-}
-
 // Auto-start on touch only. Never request gated permission without a gesture.
 let autoTried=false,autoStarted=false
 function autoMotion(){
@@ -100,7 +92,7 @@ function autoMotion(){
  autoTried=true
  void toggleMotion(true)
 }
-$('allowMotion').onclick=()=>toggleMotion(false)
+$('gyroBtn').onclick=$('allowMotion').onclick=()=>toggleMotion(false)
 function motionChoice(on){
  uiPrefs.motion=on;uiSave();$('allowMotion').hidden=true
 }
@@ -113,8 +105,7 @@ function resetSensorFrame(){
 }
 function paintMotion(){
  const active=motionState==='active'
- if(active)aimPad.reset()
- $('aimPad').hidden=active
+ $('gyroBtn').setAttribute('aria-pressed',String(motionState!=='off'))
  const button=$('motionSwitch')
  if(button){
   button.setAttribute('aria-checked',String(motionState!=='off'))
@@ -138,7 +129,7 @@ function checkSignal(){
  sensorTimer=window.setTimeout(()=>{
   if(document.hidden)return
   if(lastSample!==null&&performance.now()-lastSample<1800){checkSignal();return}
-  disableMotion('No motion readings. Use the Look controls.')
+  disableMotion('No motion readings. Drag the scene to look.')
  },2000)
 }
 function sensorDelta(x:number,y:number){
@@ -156,9 +147,10 @@ function sensorFrame(now:number){
 function applyMotion(dt:number){
  if(motionState!=='active')return
  if(panel||document.hidden||viewing||crossing||mode==='intro'){pendingYaw=pendingPitch=0;return}
- if(lastSample!==null&&performance.now()-lastSample>1800){disableMotion('Motion signal lost. Use the Look controls.');return}
+ if(lastSample!==null&&performance.now()-lastSample>1800){disableMotion('Motion signal lost. Drag the scene to look.');return}
  const blend=1-Math.exp(-dt*28)
  const yaw=pendingYaw*blend,pitch=pendingPitch*blend
+ if(Math.abs(yaw)+Math.abs(pitch)>.002)wakeHud()
  pendingYaw-=yaw;pendingPitch-=pitch
  if(Math.abs(yaw)+Math.abs(pitch)>.00002)look(yaw/.004,-pitch/.003)
 }
@@ -179,9 +171,9 @@ async function toggleMotion(automatic=false){
  const fail=(denied=false)=>{
   if(token!==motionToken)return
   if(denied)motionChoice(false)
-  disableMotion(denied?'Motion access denied. Use the Look controls.':'Motion unavailable. Use the Look controls.')
+  disableMotion(denied?'Motion access denied. Drag the scene to look.':'Motion unavailable. Drag the scene to look.')
  }
- if(device.isSecureContext===false){disableMotion('Motion needs a secure connection. Use the Look controls.');return}
+ if(device.isSecureContext===false){disableMotion('Motion needs a secure connection. Drag the scene to look.');return}
  try{
   if(Orientation?.requestPermission){
    const result=await Orientation.requestPermission()

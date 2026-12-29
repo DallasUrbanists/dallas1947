@@ -390,8 +390,8 @@ body[data-input=touch] #hud:not([data-context=view]) .sticks{display:block}
 }
 .stickSetting{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:14px 0;color:#193d36;font:15px system-ui}
 .stickSetting .chip{min-width:66px}
-.stick[data-side=left]{left:calc(var(--side) + env(safe-area-inset-left))}
-.stick[data-side=right]{right:calc(var(--side) + env(safe-area-inset-right))}
+.stick[data-side=left],#gyroBtn[data-side=left]{left:calc(var(--side) + env(safe-area-inset-left))}
+.stick[data-side=right],#gyroBtn[data-side=right]{right:calc(var(--side) + env(safe-area-inset-right))}
 .stick i{grid-area:1/1;width:37%;aspect-ratio:1;border-radius:50%;border:2px solid #fff2d8;
  background:#f4ca7bdb;box-shadow:0 2px 8px #14292566;pointer-events:none}
 .stick span{position:absolute;bottom:7%;font:700 10px/1 system-ui;text-transform:uppercase;letter-spacing:.11em;color:#fff5d8;text-shadow:0 1px 4px #001b18}
@@ -531,6 +531,17 @@ body:has(#intro[hidden]) #titleReel,body[data-map-only=true] #titleReel{display:
  #titleReel img{height:50%;object-position:62% center}
  #intro{background:linear-gradient(to bottom,transparent 24%,rgba(7,29,28,.18) 32%,rgba(7,29,28,.72) 43%,#071d1c 50%),linear-gradient(110deg,#071d1c55,transparent 60%)}
 }
+#gyroBtn{position:absolute;bottom:var(--base);pointer-events:auto;touch-action:manipulation;width:68px;height:68px;border-radius:50%;border:1px solid #fff2cfac;color:#fff2cf;background:#122b29ed;display:grid;justify-items:center;align-content:center;gap:3px;font:600 12px system-ui}
+#gyroBtn svg{width:26px;height:26px;stroke:currentColor;stroke-width:1.5;fill:none}
+#gyroBtn[aria-pressed=true]{background:#ffcc70;color:#132d28}
+#hud .tools{margin-left:auto;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+#hud .tools,#hud .sticks,#hud #allowMotion{opacity:var(--hud-alpha,1)}
+#hud[data-labels=false] .tool span,#hud[data-labels=false] #gyroBtn span,#hud[data-labels=false] .stick>span,#hud[data-labels=false] .arrows::before,#hud[data-info=false] .top>.panel{display:none}
+#hud{transition:opacity .28s ease}
+#hud[data-idle=true]{opacity:0}
+#hud[data-idle=true] *{pointer-events:none!important}
+body[data-reduced=true] #hud{transition:none}
+@media(max-width:760px){#hud .top{flex-wrap:wrap}#hud .tools .tool{font-size:12px;gap:4px;padding:6px}}
 </style></head>
 <body data-input="desktop"><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div id="titleReel" aria-hidden="true"></div><div class="wash"></div>
 <section id="intro" aria-label="Dallas 1947 title screen">
@@ -541,14 +552,14 @@ body:has(#intro[hidden]) #titleReel,body[data-map-only=true] #titleReel{display:
 </section>
 <section id="hud" hidden aria-label="Game controls">
  <div class="top"><div class="panel"><div class="locationLine"><span id="lineNo"></span><div><b id="where"></b><small id="route"></small></div></div><div class="hudMeta"><span id="clock"></span><span id="compass" aria-label="Heading"></span></div><button id="journey" hidden aria-label="Open route map"><label><span id="endOfLine"></span><em id="routeKey">Route</em></label><div class="track"><div id="routeRun"></div><span id="routeDots"></span><span id="bead"></span></div></button></div>
- <div class="tools"><button class="tool" id="cameraBtn" title="Player camera (K)" aria-label="Camera settings"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="12" cy="12.5" r="4"/><path d="M7 5l2-3h6l2 3"/></svg><span id="cameraMode">3P</span></button><button class="tool" id="lookBtn" hidden disabled title="Toggle mouse look (L)" aria-label="Mouse look" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M6 10h12"/></svg><span id="lookState">Mouse look</span></button><button class="tool" id="fullBtn" aria-label="Fullscreen" aria-pressed="false" title="Enter fullscreen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button><button class="tool" id="mapBtn" aria-label="Map and transit" title="Map (M)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>Map</button><button class="tool" id="menuBtn" title="Game menu (Esc or Tab when captured)" aria-label="Game menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button></div></div>
+ <div class="tools"><button class="tool" id="cameraBtn" title="Player camera (K)" aria-label="Camera settings"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="12" cy="12.5" r="4"/><path d="M7 5l2-3h6l2 3"/></svg><span id="cameraMode">3P</span></button><button class="tool" id="lookBtn" hidden disabled title="Toggle mouse look (L)" aria-label="Mouse look" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M6 10h12"/></svg><span id="lookState">Mouse look</span></button><button class="tool" id="fullBtn" aria-label="Fullscreen" aria-pressed="false" title="Enter fullscreen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>Full</span></button><button class="tool" id="mapBtn" aria-label="Map and transit" title="Map (M)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg><span>Map</span></button><button class="tool" id="menuBtn" title="Game menu (Esc or Tab when captured)" aria-label="Game menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button></div></div>
  <span id="storeGuide" hidden></span><div class="cross" aria-hidden="true"></div><div id="notify" role="status" hidden></div>
  <div id="windowTour" hidden><button id="windowPrev" aria-label="Previous window" title="Previous window (left arrow)">←</button><div><div class="micro">Spring collection · 1947</div><b id="windowName"></b></div><button id="windowNext" aria-label="Next window" title="Next window (right arrow)">→</button></div>
  <button id="prompt" hidden><kbd aria-hidden="true">E</kbd><span id="hint" aria-live="polite"></span></button><div id="stats" hidden></div>
  <button hidden id="allowMotion">Enable gyroscope look</button>
  <div class="sticks" role="group" aria-label="Touch controls">
   <div id="walkPad" class="stick" role="group" aria-label="Move. Push to the edge to run."><i id="walkPadKnob"></i><span>Move</span><div class="arrows" id="walkPadArrows" data-title="Move"></div></div>
-  <div id="aimPad" class="stick" role="group" aria-label="Look around"><i id="aimPadKnob"></i><span>Look</span><div class="arrows" id="aimPadArrows" data-title="Look"></div></div>
+  <button id="gyroBtn" aria-pressed="false" aria-label="Gyroscope look"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-35 12 12)"/><ellipse cx="12" cy="12" rx="5" ry="11" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span>Gyro</span></button>
  </div>
 </section>
 <section id="sheet" hidden><article id="dialog" role="dialog" aria-modal="true" aria-label="Visitor information"><div id="dialogBody"><div class="dialogBar"><button id="back" hidden>Game menu</button><h2 id="panelTitle">Game menu</h2><button id="close">Resume game</button></div><nav id="uiTabs" aria-label="Map and transit sections" hidden><button id="navPlaces">Places</button><button id="navTransit">Transit</button><button id="navTerminals">Terminals</button></nav><div id="contents"></div></div></article></section>
