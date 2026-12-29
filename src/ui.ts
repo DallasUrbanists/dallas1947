@@ -4,7 +4,7 @@ type UIProfile='desktop'|'touch'
 const uiPrefsKey='dallas1947.interface.v1'
 function uiReadPrefs(){try{return JSON.parse(localStorage.getItem(uiPrefsKey)||'{}')||{}}catch{return {}}}
 let uiPrefs=uiReadPrefs(),uiProfile:UIProfile='desktop',uiPending:(()=>void)|null=null
-let uiFocus:any=null,uiLesson=0
+let uiFocus:any=null
 function uiSave(){try{localStorage.setItem(uiPrefsKey,JSON.stringify(uiPrefs))}catch{}}
 function uiMedia(q:string){return !!window.matchMedia?.(q).matches}
 function uiDetect():UIProfile|'uncertain'{
@@ -30,7 +30,6 @@ function applyComfort(){
  document.body?.setAttribute('data-reduced',String(reduced()))
  $('walkPad').setAttribute('aria-label',uiPrefs.buttons?'Move':'Move. Push to the edge to run.')
  paintLook()
- uiPaintLesson()
 }
 function comfortPanel(){
  const touch=uiProfile==='touch'
@@ -57,7 +56,7 @@ function bindComfort(){
   uiSave();applyComfort()
  })
  uiBind('resetPrefs',()=>{
-  uiPrefs={tutorial:uiPrefs.tutorial,landmark:uiPrefs.landmark,quality:uiPrefs.quality,shadows:uiPrefs.shadows,materials:uiPrefs.materials,sky:uiPrefs.sky,wet:uiPrefs.wet,drawDistance:uiPrefs.drawDistance};uiSave()
+  uiPrefs={landmark:uiPrefs.landmark,quality:uiPrefs.quality,shadows:uiPrefs.shadows,materials:uiPrefs.materials,sky:uiPrefs.sky,wet:uiPrefs.wet,drawDistance:uiPrefs.drawDistance};uiSave()
   disableMotion();autoTried=false
   const detected=uiDetect()
   uiSetProfile(detected==='uncertain'?uiProfile:detected)
@@ -68,10 +67,13 @@ const fullDoc=document as any
 const fullRoot=fullDoc.documentElement
 const isFull=()=>!!(fullDoc.fullscreenElement||fullDoc.webkitFullscreenElement)
 function syncFullscreen(message=''){
- const btn=$('fullSwitch')
- if(!btn)return
+ const btn=$('fullSwitch'),hud=$('fullBtn')
  const available=!!((fullRoot?.requestFullscreen&&fullDoc.fullscreenEnabled!==false&&fullDoc.exitFullscreen)||
   (fullRoot?.webkitRequestFullscreen&&fullDoc.webkitFullscreenEnabled!==false&&fullDoc.webkitExitFullscreen))
+ hud.disabled=!available
+ hud.title=!available?'Fullscreen unavailable':isFull()?'Exit fullscreen':'Enter fullscreen'
+ hud.setAttribute('aria-pressed',String(isFull()))
+ if(!btn){if(message)notify(message);return}
  btn.disabled=!available
  btn.setAttribute('aria-checked',String(isFull()))
  $('fullStatus').textContent=available?message:'Unavailable in this browser.'
@@ -176,7 +178,7 @@ function uiPage(which){
    (uiProfile==='touch'?'<button class="navItem soundSwitch" id="motionSwitch" role="switch" aria-label="Gyroscope look" aria-describedby="motionStatus"><span class="navSymbol">'+uiIcon('controls')+'</span><span><strong>Gyroscope look</strong><small id="motionStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>':'')+
    '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
    uiItem('controlsHelp','How to play','Movement, interaction and shortcuts','help')+
-   '<button id="tutorialAgain" class="uiQuiet">'+uiIcon('play')+' Show tutorial again</button></div>'
+   '</div>'
    for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{if(p==='auto'){delete uiPrefs.profile;uiSave();const detected=uiDetect();if(detected!=='uncertain')uiSetProfile(detected)}else uiSetProfile(p as UIProfile,true);uiPage('settings');$('profile-'+p).focus()})
    $('profileNote').textContent=uiProfile==='touch'?'Move and Look use opposite sides. Adjust speed and layout below.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
    if(uiProfile==='touch'){
@@ -185,7 +187,7 @@ function uiPage(which){
      if(side===moveSide())return
      resetTouch()
      uiPrefs.moveSide=side;uiSave()
-     layoutSticks();paintLook();uiPaintLesson()
+     layoutSticks();paintLook()
     })
     uiBind('motionSwitch',()=>toggleMotion());paintMotion()
    }
@@ -194,7 +196,6 @@ function uiPage(which){
    uiBind('openGraphics',()=>show('graphics'))
    uiBind('speaker',toggleAudio)
    uiBind('controlsHelp',()=>show('help'))
-   uiBind('tutorialAgain',()=>{uiPrefs.tutorial=false;uiLesson=0;uiSave();resume();uiPaintLesson()})
  }else if(which==='input-choice'){
    out.innerHTML=uiSub('Choose your controls. You can change them anytime in Settings.')+'<div class="navList">'+uiItem('chooseDesktop','Keyboard & mouse','Walk with WASD and look with the mouse','controls')+uiItem('chooseTouch','Touch controls','Move by touch and look by motion or touch','controls')+'</div>'
    uiBind('chooseDesktop',()=>uiFinishChoice('desktop'));uiBind('chooseTouch',()=>uiFinishChoice('touch'))
@@ -266,16 +267,6 @@ function uiTrap(e:KeyboardEvent){
  else if(!e.shiftKey&&(a===last||!nodes.includes(a as HTMLElement))){e.preventDefault();first.focus()}
  return true
 }
-function uiPaintLesson(){
- const el=$('training');if(!el)return
- el.hidden=!!uiPrefs.tutorial||mode==='intro'||uiLesson>=4
- if(el.hidden)return
- const messages=uiProfile==='touch'?[uiPrefs.buttons?'Tap or hold the '+moveSide()+' arrows to move.':'Move with the '+moveSide()+' stick. Push to the edge to run.',motionState==='active'?'Turn your phone to look around.':'Use the '+lookSide()+(uiPrefs.buttons?' arrows to look.':' stick to look.'),'Tap an action when you approach a person, shop or vehicle.','Open Map to discover places and transit.']:['Use W A S D to walk. Hold Shift to run.','Move the mouse or use arrow keys to look.','Press E when an interaction appears.','Press M or open Map to discover the city.']
- if($('lessonText').textContent!==messages[uiLesson])$('lessonText').textContent=messages[uiLesson]
- $('lessonStep').textContent=(uiLesson+1)+' / 4'
-}
-function uiLearn(event:string){if(uiPrefs.tutorial)return;const expected=['move','look','interact','map'][uiLesson];if(event===expected){uiLesson++;if(uiLesson===4){uiPrefs.tutorial=true;uiSave()}uiPaintLesson()}}
-function uiDismissLesson(){uiPrefs.tutorial=true;uiSave();uiPaintLesson()}
 function uiHud(){
  const kind=viewing?'view':mode==='foot'?'walk':mode==='bench'?'bench':'ride'
  $('hud').setAttribute('data-context',kind)

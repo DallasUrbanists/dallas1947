@@ -851,7 +851,7 @@ console.log('Interurban rear walls, open passage, soffit, east facade and four a
    uiPrefs.landmark='Medium'
    draw(near,true)
    if(drawn!==counts[1])throw Error('Kirby medium detail')
-   draw({x:0,z:0})
+   draw({x:-maxDistrictView,z:0})
    if(live!==0)throw Error('Kirby eviction')
   }finally{uiPrefs.landmark=prev}
   return counts
@@ -2488,7 +2488,9 @@ async function testTouchControls(){
  document.exitFullscreen=async()=>{document.fullscreenElement=null}
  state('syncFullscreen()')
  assert.equal(ids.fullSwitch.disabled,false)
- await ids.fullSwitch.onclick();assert.equal(ids.fullSwitch['aria-checked'],'true')
+ assert(!ids.training&&!ids.tutorialAgain)
+ await ids.fullBtn.onclick();assert.equal(ids.fullSwitch['aria-checked'],'true')
+ assert.equal(ids.fullBtn['aria-pressed'],'true')
  await ids.fullSwitch.onclick();assert.equal(ids.fullSwitch['aria-checked'],'false')
  await ids.fullSwitch.onclick();await document.exitFullscreen()
  docs.fullscreenchange.forEach(fn=>fn())
@@ -2517,8 +2519,8 @@ async function testTouchControls(){
  ids['gfx-high'].onclick();assert.equal(state('districtView()'),2000)
  ids.drawDistance.value='150';ids.drawDistance.oninput()
  assert.equal(state('adolphusDetail(2,151,2)'),-1)
- ids.rangeAuto.onclick()
- assert(state('districtView()===grade().far&&uiReadPrefs().drawDistance===undefined'))
+ ids.rangeAuto.onclick();assert.equal(ids.drawMetres.textContent,'0.75 mi')
+ assert(state('districtView()===1207&&uiReadPrefs().drawDistance===undefined'))
  console.log('District range, saved override, preset reset and distance detail tiers passed')
  assert.equal(state('detectGrade({hardwareConcurrency:2},8192)'),'low')
  assert(state('Math.abs(Math.hypot(...solar(46800,2).slice(0,3))-1)<1e-8'))

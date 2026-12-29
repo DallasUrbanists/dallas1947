@@ -148,7 +148,7 @@ function start(time=startingGameTime()){
  player={x:34.7,z:9.01,yaw:2.202,pitch:0}
  mode='foot';resetCameraRig();last=performance.now();$('intro').hidden=true;$('hud').hidden=false
  rememberGameTime();cvs.focus()
- uiPaintLesson();beginSession()
+ beginSession()
 }
 function action(){
  if(viewing)return viewing==='windows'?'Leave the display':'Return to the street'
@@ -187,7 +187,7 @@ function action(){
 }
 function interact(){
  if(panel||mode==='intro')return
- let cmd=action();if(cmd)uiLearn('interact')
+ let cmd=action()
  if(viewing){toggleView(viewing);return}
  if(mode==='local'){
    if(cmd.startsWith('Step off'))stepDown()
@@ -262,8 +262,6 @@ function move(dt){
  const speed=keys.has('shift')?4.9:touchRunSpeed()
  walkKeys.tick(dt);aimKeys.tick(dt)
  walking=false
- if(f||s)uiLearn('move')
- if(turn||tilt)uiLearn('look')
  if(storeRoute){
   if(mode!=='foot'||storeRoute.actor!==player||f||s)storeRoute=null
   else return stepStoreWalk(dt)
@@ -390,7 +388,7 @@ function updateHud(cam){
 }
 function resume(recapture=false){
  uiClearPanel();keys.clear();drag=null;last=performance.now()
- rememberGameTime();syncIndoorCamera();uiRestoreFocus();soundAndLookOnClose(recapture);uiPaintLesson()
+ rememberGameTime();syncIndoorCamera();uiRestoreFocus();soundAndLookOnClose(recapture)
 }
 function jump(t,i=-1){
  if(mode==='local')stepDown()
@@ -417,7 +415,7 @@ function show(which){
  let kicker='<div class="micro">Dallas 1947 &nbsp; / &nbsp; '+dayLabel[activeDay]+'</div>'
  if(which==='camera'){cameraPage()}
  else if(uiNewPages.includes(which)){uiPage(which)}
- else if(which==='lines'){uiLearn('map');if(shuttle)dispatchView(-1,i);else networkPage()}
+ else if(which==='lines'){if(shuttle)dispatchView(-1,i);else networkPage()}
  else if(which==='departures'){regionalPage()}
  else if(which==='titche'){
   out.innerHTML=kicker+'<p>The store opened here in 1929. Look up past the awnings for the arches of the second floor, then count the paired windows just below the roof.</p><p>Walk around the corner onto St. Paul. Sixteen bays carry the store all the way to Elm. The Main and Elm fronts each have nine.</p><p>Small medallions by the doors pair cattle with oil on Main, cotton with wheat on St. Paul, and timber with manufacturing on Elm.</p><p>The 1950s addition is omitted. The glass displays, colors, crests and signs are imagined. The store is an exterior only.</p><small>National Register · 96000586</small>'
@@ -433,7 +431,7 @@ function show(which){
  }else if(which==='time'){
   timePage()
  }else if(which==='places'){
-  uiLearn('map');fieldGuide()
+  fieldGuide()
  }else if(which==='help'){
    out.innerHTML=uiSub(uiProfile==='touch'?'Move on the '+moveSide()+'. '+(uiPrefs.buttons?'Tap or hold the arrows.':'Push the stick to the edge to run.')+' Turn your phone to look when motion is active. Otherwise use the '+lookSide()+' controls or drag the scene. Tap the action prompt to interact.':'Walk with W A S D. Drag or use arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Player camera / switch view','K / Q'],['Third-person zoom','Scroll / pinch'],['Vehicle view','J'],['First-person mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. Line 16 Seventh follows a reconstructed downtown segment. Stops and timing are modeled.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
    $('info').onclick=()=>show('about')
@@ -449,6 +447,7 @@ exitButton.id='exit';exitButton.className='tbtn';exitButton.textContent='Exit'
 exitButton.style.cssText='pointer-events:auto;position:absolute;bottom:21%;left:50%;transform:translateX(-50%)';exitButton.hidden=true
 $('hud').append(exitButton)
 $('cameraBtn').onclick=()=>show('camera')
+$('fullBtn').onclick=toggleFullscreen;syncFullscreen()
 $('lookBtn').onclick=()=>{flipLook();cvs.focus()}
 $('journey').onclick=()=>show(mode==='local'?'lines':'shuttle')
 $('windowPrev').onclick=()=>browseWindows(-1)
@@ -461,7 +460,6 @@ $('about').onclick=()=>show('about')
 $('mapBtn').onclick=()=>show('places')
 $('menuBtn').onclick=()=>show('game-menu')
 $('prompt').onclick=()=>{if(!crossing)interact();if(!panel)cvs.focus()}
-$('lessonDismiss').onclick=uiDismissLesson
 for(const [id,p] of uiMapTabs)$(id).onclick=()=>{if(panel!==p)show(p)}
 $('sheet').onclick=e=>{if(!trial&&e.target===$('sheet'))resume()}
 $('close').onclick=()=>resume()
@@ -520,7 +518,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSession
 let drag=null
 function look(dx,dy){
  if(viewing||mode==='intro'||panel||crossing)return
- if(dx||dy)uiLearn('look')
  manualLookAt=performance.now();turnPlayer(dx*.004*sensitivity(),-dy*.003*sensitivity()*vertical())
 }
 cvs.onpointerdown=e=>{
