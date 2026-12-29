@@ -1,4 +1,22 @@
-# Game map · Prototype 51
+# Game map · Prototype 52
+
+## Forest and the Phase 0 streets
+
+Open **Game map → Layers → 13**. The trial now runs 3.75 miles from Commerce at Record to Forest at Myrtle. D35 (May 1942) names Jefferson and Commerce. D560 reconstructs the earlier Exposition and Second path. The test shares 12 through Parry, turns at Second and follows Forest toward Myrtle. The 289 ft connection uses D444 object 165338 as a proxy, with an assumed 44 ft width. The Downtown turnback and the precise position at Myrtle are estimates.
+
+Each run has 23 intermediate visits and takes 21 min 49 sec including dwell. The existing branch headways give 53 starts on Friday, 59 on Saturday and 43 in the optional Sunday trial. Selecting Sunday still excludes five unconfirmed signs by default. Times, positions and return movements are modeled.
+
+The visible street inventory is now limited to streets used by at least one of the 35 modeled signs. A crossing alone does not count. Keep adjoining segments of a served street within the previous study area. 54 Downtown IDs move to the reference view. The 569 active street and track IDs include 62 adjoining IDs. The service index records why each ID is retained. It does not imply every listed sign runs the entire street. **Phase 1 street references** and the independent GIS comparator preserve the research network.
+
+## Dallas County
+
+Open **Layers → Dallas County** to fit the county and hide the exterior tint. Use **Shade outside Dallas** to restore it. The map uses local feet and the existing world origin. The county extent has no effect on the 1947 city limits.
+
+- 18 rail corridors combine local period traces with surviving rights of way and inferred connections. D622 provides a modern alignment guide. D626–D631 guide omissions and reconstruction. The 1955 Garland cutoff and the closed Corsicana interurban are omitted. D43 supports retaining Central Track on March 2. The county model generalizes yards, sidings, grades and junctions. It implies no passenger operations or connection at crossings.
+- D623 and D624 provide modern streams and water bodies. D625 supplies a continuous Trinity main stem. Two estimated links close Elm Fork gaps. Channel widths vary for legibility. Water geometry receives no historical completion credit.
+- The private county package preserves the geographic build, join audit and timetable exports. Refresh raw sources separately from the reviewed output. County context is independent of gameplay and the scored survey.
+
+## Prototype 51 · Friday and Saturday operation
 
 Open **Game map → Layers** and choose Feb 28, Mar 1 or Mar 2. Switch dates on the fleet, a route or a stop. Select a route and choose a departure for its terminal arrival and intermediate times. The clock simulates all services in the selected scenario. Single-route playback remains accelerated.
 
@@ -24,7 +42,7 @@ See serviceDates and serviceFor in roadmap/route-stops.js for the exact interval
 
 | Sign | Route evidence | Sunday assessment |
 | --- | --- | --- |
-| 13 Forest | D560 describes a 1940 route via Exposition and Second to Myrtle. D35 lists Forest and appears to show 13 near Fair Park. | Unknown. The Harwood trial conflicts with that earlier path. Verify the alignment before relying on its times. |
+| 13 Forest | D560 describes a 1940 route via Exposition and Second to Myrtle. D35 lists Forest and appears to show 13 near Fair Park. | Unknown. Prototype 52 adopts the earlier path. Verify exact turns and Sunday operation. |
 | 18 Parkview | D36 reports conversion in May 1947, supporting earlier rail service. | Unlikely. D35 feeders 46 and 48 direct Sunday riders to Mount Auburn. Five years separate those instructions from the target date. |
 | 19 Abrams | D35 shows other services along Abrams. D80 names Abrams in 1949 and D78 supports 19 in 1953. | Unknown. No separate 19 established in March. |
 | 30 Marsalis | D35 shows the Beckley 22 loop reaching Marsalis and Saner. D80 and D78 are later. | Unknown. Keep 22 without assuming a second bus. |

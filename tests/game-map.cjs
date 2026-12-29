@@ -264,7 +264,7 @@ module.exports=function testGameMap(step,select){
   }
   click({gm:'streetcars'})
   assert.match(panel.innerHTML,/18<\/b>destination signs/)
-  assert.match(panel.innerHTML,/771<\/b>stop visits/)
+  assert.match(panel.innerHTML,/774<\/b>stop visits/)
   assert.doesNotMatch(panel.innerHTML,/ · 1 turns/)
   assert.match(panel.innerHTML,/7 routes/)
   const lines=Array.from(panel.innerHTML.matchAll(/data-tram="(\d+)"/g),m=>m[1])
@@ -491,6 +491,19 @@ module.exports=function testGameMap(step,select){
  assert.match(query('east-junius'),/Junius/)
  assert.match(query('sd-grand'),/Grand/)
  archive(false)
+ const toggle=(show,checked)=>{select('#gmLayers').onchange({target:{dataset:{show},checked}});step('0')}
+ const county=step('countyMap.features')
+ assert.equal(new Set(county.map(f=>f.id)).size,county.length)
+ assert.equal(county.filter(f=>f.kind==='rail').length,18)
+ const river=id=>county.find(f=>f.id===id).points
+ assert.deepEqual(river('trinity')[0],river('trinity-west').at(-1))
+ assert.deepEqual(river('trinity')[0],river('trinity-elm')[0])
+ assert(river('trinity').at(-1)[1]>84000)
+ assert.match(attrs.gmTerritory.class,/shade/)
+ click({gm:'county'})
+ assert.doesNotMatch(attrs.gmTerritory.class,/shade/)
+ toggle('shade',true)
+ assert.doesNotMatch(canvas.innerHTML,/NaN|Infinity|undefined/)
  assert.match(query('geo-white-rock'),/White Rock Lake/)
  click({go:panel.innerHTML.match(/data-go="(\d+)"/)[1]})
  assert.match(panel.innerHTML,/D301|D300/)
@@ -531,7 +544,6 @@ module.exports=function testGameMap(step,select){
  assert.equal(display.unnamed.length,6)
  assert.equal(display.districts[0][0],"Fresh Water Supply District No. 7")
  assert([...display.outline,...display.unnamed].every(r=>r.length>=8&&r[0]===r.at(-2)&&r[1]===r.at(-1)))
- const toggle=(show,checked)=>{select('#gmLayers').onchange({target:{dataset:{show},checked}});step('0')}
  click({gm:'city'})
  for(const name of ['Highland Park','University Park','Fruitdale','Cockrell Hill']){
   assert(select('#gmTowns').innerHTML.includes(name),name+' '+select('#gmTowns').innerHTML)

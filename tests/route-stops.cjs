@@ -95,7 +95,7 @@ module.exports=function checkStops(step){
   advance(car,100,1e6)
   assert.equal(car.station,calls[0].at)
  }
- assert.equal(ids.size,1272)
+ assert.equal(ids.size,1275)
  assert.equal(out.filter(s=>s.reference==='court').length,2)
  assert.equal(out.filter(s=>s.line==='32').length,15)
  assert(out.some(s=>s.line==='2'&&s.name==='Seventh & Bishop'&&s.reference==='42'))
@@ -104,5 +104,5 @@ module.exports=function checkStops(step){
  assert.equal(feeders,24)
  if(process.env.DALLAS_STOP_EXPORT)fs.writeFileSync(process.env.DALLAS_STOP_EXPORT,
    JSON.stringify({revision:step('snapshot.revision'),units:'survey feet',calls:out}))
- console.log('Stop playback passed · 1272 visits across 35 signs')
+ console.log('Stop playback passed · 1275 visits across 35 signs')
 }

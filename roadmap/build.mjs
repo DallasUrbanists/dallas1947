@@ -217,6 +217,7 @@ export function renderRoadmap(data=inventory()){
    'const phaseMap = '+json(phase)+';\n'+
    'const coverage = '+json(coverage)+';\n'+
    'const structureStudy = '+json(structure)+';\n'+
+   'const countyMap = '+json(JSON.parse(readText('county.json')))+';\n'+
    'const geoStudy = '+json(JSON.parse(readText('geo-study.json')))+';\n'+
    'const recovery = '+json(recovered)+';\n'+
    'const surface = '+json(JSON.parse(readText('surface.json')))+';\n'+
