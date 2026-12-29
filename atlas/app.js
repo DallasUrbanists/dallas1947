@@ -1,24 +1,297 @@
+// Display copies only. Passenger estimates must not alter dispatch or simulation.
+function atlasNetwork(city,services){
+ const length=([a,b])=>Math.hypot(b[0]-a[0],b[1]-a[1])
+ const local=city.routes.map(r=>{
+  const mate=city.routes.find(x=>x.line==throughEnds[r.line])
+  if(!mate)return {...r,calls:r.calls.map(c=>({...c}))}
+  // Cut on each side of the common interchange, not at the displaced platform.
+  const joint=+r.line<10?'Commerce & Akard':'Elm & Akard'
+  const index=x=>x.calls.findIndex(c=>c.name===joint)
+  const center=tramMix(r.calls[index(r)].center,mate.calls[index(mate)].center,.5)
+  function tail(x){
+   const k=index(x)
+   let at=0,min=Infinity
+   x.paths.forEach((pair,i)=>{
+    const [a,b]=pair,dx=b[0]-a[0],dy=b[1]-a[1]
+    const u=Math.max(0,Math.min(1,((center[0]-a[0])*dx+(center[1]-a[1])*dy)/(dx*dx+dy*dy||1)))
+    const d=length([center,tramMix(a,b,u)])
+    if(d<min){at=i;min=d}
+   })
+   return {paths:[[center,x.paths[at][1]],...x.paths.slice(at+1)],parts:x.parts.slice(at),calls:x.calls.slice(k+1)}
+  }
+  const a=tail(mate),b=tail(r)
+  const paths=[...a.paths.reverse().map(([x,y])=>[y,x]),...b.paths]
+  const calls=[...a.calls.reverse(),r.calls[index(r)],...b.calls].map(c=>({...c}))
+  const days=r.days.map((_,i)=>{
+   const {starts,offsets}=localBoard(r,i)
+   return {starts,calls:offsets.slice(1,-1),duration:offsets.at(-1)}
+  })
+  return {...r,from:mate.to,paths,parts:a.parts.reverse().concat(b.parts).map(p=>({...p,lane:p.lane+(+r.line<+mate.line?-.4:.4)})),calls,days,feet:paths.reduce((n,p)=>n+length(p),0)}
+ })
+ // City-scale anchors in survey feet. Beyond the county, join principal
+ // towns schematically. Intermediate bends never add passenger stops.
+ const towns={
+  "Dallas":[32.776,96.8],
+  "Richardson":[32.948,96.73],
+  "Plano":[33.02,96.7],
+  "Allen":[33.1,96.67],
+  "McKinney":[33.2,96.615],
+  "Anna":[33.35,96.55],
+  "Van Alstyne":[33.42,96.58],
+  "Howe":[33.51,96.61],
+  "Sherman":[33.635,96.61],
+  "Denison":[33.755,96.54],
+  "Lancaster":[32.59,96.756],
+  "Waxahachie":[32.386,96.848],
+  "Forreston":[32.26,96.87],
+  "Italy":[32.18,96.88],
+  "Milford":[32.12,96.95],
+  "Hillsboro":[32.01,97.13],
+  "West":[31.8,97.09],
+  "Waco":[31.555,97.13],
+  "Grand Prairie":[32.745,97.004],
+  "Arlington":[32.736,97.107],
+  "Fort Worth":[32.755,97.33],
+  "Celina":[33.324,96.785],
+  "Garland":[32.913,96.639],
+  "Wylie":[33.015,96.54],
+  "Greenville":[33.14,96.11],
+  "Texarkana":[33.425,94.04],
+  "Little Rock":[34.745,92.27],
+  "Memphis":[35.15,90.05],
+  "Denton":[33.215,97.13],
+  "Gainesville":[33.625,97.145],
+  "Ardmore":[34.17,97.14],
+  "Pauls Valley":[34.74,97.22],
+  "Norman":[35.22,97.44],
+  "Oklahoma City":[35.47,97.52],
+  "Tulsa":[36.15,95.99],
+  "Durant":[33.995,96.37],
+  "Atoka":[34.39,96.13],
+  "McAlester":[34.93,95.77],
+  "Weatherford":[32.76,97.797],
+  "Mineral Wells":[32.81,98.11],
+  "Ranger":[32.47,98.68],
+  "Eastland":[32.4,98.82],
+  "Cisco":[32.39,98.98],
+  "Abilene":[32.45,99.73],
+  "Sweetwater":[32.47,100.41],
+  "Big Spring":[32.25,101.48],
+  "Midland":[32,102.08],
+  "Odessa":[31.85,102.37],
+  "Pecos":[31.42,103.49],
+  "Van Horn":[31.04,104.83],
+  "El Paso":[31.76,106.49],
+  "Breckenridge":[32.755,98.9],
+  "Albany":[32.72,99.3],
+  "Temple":[31.1,97.34],
+  "Belton":[31.06,97.46],
+  "Georgetown":[30.64,97.68],
+  "Round Rock":[30.51,97.68],
+  "Austin":[30.27,97.74],
+  "San Marcos":[29.88,97.94],
+  "New Braunfels":[29.7,98.12],
+  "San Antonio":[29.425,98.49],
+  "Marlin":[31.3,96.9],
+  "Calvert":[30.98,96.67],
+  "Hearne":[30.88,96.59],
+  "Bryan":[30.674,96.37],
+  "College Station":[30.62,96.34],
+  "Navasota":[30.39,96.09],
+  "Hempstead":[30.1,96.08],
+  "Waller":[30.06,95.93],
+  "Houston":[29.76,95.37],
+  "Floresville":[29.13,98.16],
+  "Kenedy":[28.82,97.85],
+  "Beeville":[28.4,97.75],
+  "Sinton":[28.04,97.51],
+  "Portland":[27.88,97.32],
+  "Corpus Christi":[27.8,97.4],
+  "Albuquerque":[35.08,106.65],
+  "Los Angeles":[34.05,118.24],
+  "St. Louis":[38.63,90.2],
+  "Marshall":[32.54,94.37],
+  "Longview":[32.5,94.74],
+  "Mineola":[32.66,95.49],
+  "New Orleans":[29.95,90.07],
+  "Alexandria":[31.31,92.45],
+  "Shreveport":[32.51,93.75],
+  "Springfield":[37.21,93.29],
+  "Kansas City":[39.1,94.58],
+  "Parsons":[37.34,95.26],
+  "Muskogee":[35.75,95.37],
+  "Smithville":[30.01,97.16],
+  "Galveston":[29.3,94.79],
+  "Ennis":[32.33,96.625],
+  "Corsicana":[32.095,96.47],
+  "Mexia":[31.68,96.48],
+  "Kaufman":[32.59,96.31],
+  "Athens":[32.205,95.855],
+  "Jacksonville":[31.96,95.27],
+  "Nacogdoches":[31.6,94.65],
+  "Woodville":[30.775,94.41],
+  "Kountze":[30.37,94.31],
+  "Beaumont":[30.08,94.1],
+  "Farmersville":[33.16,96.36],
+  "Celeste":[33.29,96.19],
+  "Ladonia":[33.425,95.95],
+  "Paris":[33.66,95.555],
+  "Minneapolis":[44.98,93.27],
+  "St. Paul":[44.95,93.09],
+  "Des Moines":[41.59,93.62],
+  "Wichita":[37.69,97.34],
+  "El Reno":[35.53,97.96],
+  "Teague":[31.63,96.28],
+  "Wichita Falls":[33.91,98.49],
+  "Childress":[34.425,100.2],
+  "Amarillo":[35.21,101.83],
+  "Pueblo":[38.27,104.61],
+  "Colorado Springs":[38.83,104.82],
+  "Denver":[39.74,104.99]
+ }
+ const plans={
+  "Denison line":[["northElectric","Plano","Allen","McKinney","Anna","Van Alstyne","Howe","Sherman","Denison"]],
+  "Waco line":[["southElectric","Waxahachie","Forreston","Italy","Milford","Hillsboro","West","Waco"]],
+  "Fort Worth local":[["west","Arlington","Fort Worth"]],
+  "Fort Worth express":[["west","Arlington","Fort Worth"]],
+  "Jefferson Highway · plant service":[["west"]],
+  "Sherman via Celina":[["celina","Celina","Sherman"]],
+  "Fort Worth":[["west","Arlington","Fort Worth"]],
+  "Greenville via Garland":[["garland","Wylie","Farmersville","Greenville"]],
+  "Memphis via Texarkana":[["greenville","Greenville",[33.14,-95.6],"Texarkana","Little Rock","Memphis"]],
+  "Oklahoma City via Denton":[["denton","Denton","Gainesville","Ardmore","Pauls Valley","Norman","Oklahoma City"]],
+  "Tulsa via Sherman":[["north","Richardson","Plano","McKinney","Sherman","Denison","Durant","Atoka","McAlester","Tulsa"]],
+  "McAlester":[["north","Richardson","Plano","McKinney","Sherman","Denison","Durant","Atoka","McAlester"]],
+  "El Paso via Ranger":[["west","Arlington","Fort Worth","Weatherford","Mineral Wells","Ranger","Eastland","Cisco","Abilene","Sweetwater","Big Spring","Midland","Odessa","Pecos","Van Horn","El Paso"]],
+  "Abilene via Breckenridge":[["west","Arlington","Fort Worth","Weatherford","Mineral Wells","Breckenridge","Albany","Abilene"]],
+  "San Antonio via Austin":[["south","Waxahachie","Forreston","Italy","Milford","Hillsboro","West","Waco","Temple","Belton","Georgetown","Round Rock","Austin","San Marcos","New Braunfels","San Antonio"]],
+  "Houston via Waco":[["south","Waxahachie","Forreston","Italy","Milford","Hillsboro","West","Waco","Marlin","Calvert","Hearne","Bryan","College Station","Navasota","Hempstead","Waller","Houston"]],
+  "Corpus Christi through service":[["south","Waxahachie","Forreston","Italy","Milford","Hillsboro","West","Waco","Temple","Belton","Georgetown","Round Rock","Austin","San Marcos","New Braunfels","San Antonio","Floresville","Kenedy","Beeville","Sinton","Portland","Corpus Christi"]],
+  "Houston express":[["houston","Ennis","Corsicana",[31.72,-96.16],[30.72,-95.55],"Houston"]],
+  "Golden Gate Limited":[["west","Arlington","Fort Worth","Wichita Falls","Childress","Amarillo",[35.17,-103.72],[34.94,-104.68],"Albuquerque",[35.53,-108.74],[35.2,-111.65],[34.9,-117],"Los Angeles"]],
+  "Pacific Coast Limited":[["west","Arlington","Fort Worth","Wichita Falls","Childress","Amarillo",[35.17,-103.72],[34.94,-104.68],"Albuquerque",[35.53,-108.74],[35.2,-111.65],[34.9,-117],"Los Angeles"]],
+  "Sherman–Houston connection":[["north","Richardson","Plano","McKinney","Sherman"],["houston","Ennis","Corsicana",[31.72,-96.16],[30.72,-95.55],"Houston"]],
+  "Oklahoma City connection":[["west","Arlington","Fort Worth","Denton","Gainesville","Ardmore","Pauls Valley","Norman","Oklahoma City"]],
+  "El Paso via Fort Worth":[["west","Arlington","Fort Worth","Weatherford","Ranger","Cisco","Abilene","Sweetwater","Big Spring","Midland","Odessa","Pecos","Van Horn","El Paso"]],
+  "St. Louis connection":[["north","Richardson","Plano","McKinney","Sherman","Denison","Durant","Atoka","McAlester","Muskogee",[37.08,-94.51],"Springfield",[37.95,-91.77],"St. Louis"],[]],
+  "Texas Sunshine Special":[["eastRail","Mineola","Longview","Marshall","Texarkana","Little Rock",[36.26,-90.97],"St. Louis"],["westRail","Arlington","Fort Worth"]],
+  "California Sunshine Special":[["westRail","Arlington","Fort Worth","Weatherford","Ranger","Cisco","Abilene","Sweetwater","Big Spring","Midland","Odessa","Pecos","Van Horn","El Paso"]],
+  "The Texan":[["eastRail","Mineola","Longview","Marshall","Texarkana","Little Rock",[36.26,-90.97],"St. Louis"],["westRail","Arlington","Fort Worth"]],
+  "The Southerner":[["eastRail","Mineola","Longview","Marshall","Texarkana","Little Rock",[36.26,-90.97],"St. Louis"],["westRail","Arlington","Fort Worth","Weatherford","Ranger","Cisco","Abilene","Sweetwater","Big Spring","Midland","Odessa","Pecos","Van Horn","El Paso"]],
+  "Fast Mail · No. 4":[["westRail","Arlington","Fort Worth"],["eastRail","Mineola","Longview","Marshall","Texarkana"]],
+  "New Orleans connection":[["eastRail","Mineola","Longview","Marshall","Shreveport","Alexandria",[30.45,-91.19],"New Orleans"],["westRail","Arlington","Fort Worth"]],
+  "Texas Special":[["katy","Greenville","Denison","Durant","Atoka","McAlester","Muskogee",[37.08,-94.51],"Springfield",[37.95,-91.77],"St. Louis"],["katySouth","Waxahachie","Hillsboro","Waco","Temple","Belton","Georgetown","Austin","San Marcos","New Braunfels","San Antonio"]],
+  "Bluebonnet":[["katy","Greenville","Denison","Durant","Atoka","McAlester","Muskogee",[37.08,-94.51],"Springfield",[37.95,-91.77],"St. Louis"],["katySouth","Waxahachie","Hillsboro","Waco","Temple","Belton","Georgetown","Austin","San Marcos","New Braunfels","San Antonio"]],
+  "Oil Field Special":[["frisco",[33.15,-96.82],"Celina","Sherman","Denison","Durant","Atoka","McAlester","Tulsa"]],
+  "Katy Limited":[["katy","Greenville","Denison","Durant","Atoka","McAlester","Muskogee","Parsons","Kansas City"],["katySouth","Waxahachie","Hillsboro","Waco","Temple","Belton","Georgetown","Austin","San Marcos","New Braunfels","San Antonio"]],
+  "Katy Flyer":[["katy","Greenville","Denison","Durant","Atoka","McAlester","Muskogee","Parsons","Kansas City"],["katySouth","Waxahachie","Hillsboro","Waco","Temple",[31.1,-97.06],"Smithville","Houston","Galveston"]],
+  "Sunbeam":[["sp","Ennis","Corsicana","Mexia","Hearne","Bryan","College Station","Navasota","Hempstead","Houston"]],
+  "Hustler":[["sp","Ennis","Corsicana","Mexia","Hearne","Bryan","College Station","Navasota","Hempstead","Houston"]],
+  "Owl":[["sp","Ennis","Corsicana","Mexia","Hearne","Bryan","College Station","Navasota","Hempstead","Houston"]],
+  "Beaumont mixed train":[["trunk","Kaufman","Athens","Jacksonville","Nacogdoches","Woodville","Kountze","Beaumont"]],
+  "Paris line":[["paris","Wylie","Farmersville","Celeste","Ladonia","Paris"]],
+  "Fort Worth connection":[["santa",[32.35,-97.38],"Fort Worth"]],
+  "Sam Houston Zephyr":[["irving","Fort Worth"],["rock","Waxahachie","Corsicana","Teague",[30.71,-96.11],"Houston"]],
+  "Twin Star Rocket":[["irving","Fort Worth",[33.77,-97.73],"El Reno",[36.4,-97.88],"Wichita",[38.05,-97.35],"Kansas City","Des Moines",[43.15,-93.2],"St. Paul","Minneapolis"],["rock","Waxahachie","Corsicana","Teague",[30.71,-96.11],[36.4,-97.88],"Houston"]],
+  "Houston motor train":[["rock","Waxahachie","Corsicana","Teague",[30.71,-96.11],"Houston"]],
+  "Texas Zephyr":[["irving","Fort Worth",[33.23,-97.59],"Wichita Falls","Childress","Amarillo",[36.06,-102.52],[37.17,-104.5],"Pueblo","Colorado Springs","Denver"]],
+  "Gulf Coast Special":[["irving","Fort Worth",[33.23,-97.59],"Wichita Falls","Childress","Amarillo",[36.06,-102.52],[37.17,-104.5],"Pueblo","Colorado Springs","Denver"]]
+ }
+ const geo=([lat,west])=>[Math.round((96.8-west)*307400),Math.round((32.776-lat)*364000)]
+ const rail=name=>city.objects.find(o=>o.type==='rail'&&o.name.startsWith(name)).paths[0]
+ const nearest=(path,p)=>path.reduce((best,q,i)=>length([q,p])<length([path[best],p])?i:best,0)
+ const from=(path,p)=>path.slice(nearest(path,p))
+ const to=(path,p)=>path.slice(0,nearest(path,p)+1)
+ const kt=rail('Katy · Union'),union=[-2776,100],north=from([...kt].reverse(),union),south=from(kt,union)
+ const junction=[-3029,-1010],tower=to(north,junction)
+ const sf=rail('Santa Fe · Trinity'),belt=to(south,[3345,6770])
+ const paris=[...belt,...from(sf,[3335,7040])]
+ const irving=[...to(north,[-4055,-4980]),...rail('Rock Island · Irving').slice().reverse()]
+ const electric=[550,-565],viaduct=rail('DR&T Co. Viaduct')
+ const coach=[-1360,-445],elm=[-1410,-994],highway=[[-1480,-413],[-2250,-219],[-3340,125],[-5460,430],[-9800,1320]]
+ // US 80, 75, 77 and SH 78 approaches. The road bends, station throats
+ // and interurban downtown ties are estimates. T&P east uses the Belt
+ // Line, not the abandoned Pacific Ave track. FW&D uses Rock Island.
+ // TxDOT SH 78 (Order 020241), US 77 designation log, 1947 highway map;
+ // Union Station track approaches: chicagorailfan.com/stbrdal.html.
+ const roads={
+  northElectric:[electric,[970,-660],...rail('Texas Electric · Denison')],
+  southElectric:[electric,[70,-472],[-1650,-45],...viaduct,...rail('Texas Electric · Waco')],
+  west:[...highway,[-12130,2650],[-13900,5780],[-21180,7740],[-32600,8450],[-44700,9430],[-51500,10930],geo(towns['Grand Prairie'])],
+  north:[elm,[2160,-1880],[3170,-3620],[4040,-9430],[7300,-17600],[9480,-29500],[15300,-43600]],
+  celina:[elm,[600,-1500],[520,-6500],[-1200,-15100],[-800,-32400],[-1350,-72500],[2400,-104000]],
+  garland:[elm,[2280,-1920],[3330,-3000],[9420,-7300],[17200,-11800],[29000,-17200],[36100,-30200],[44900,-43700],geo(towns.Garland)],
+  greenville:[elm,[2280,-1920],[8700,-8200],[12600,-14000],[13900,-23400],[15400,-31200],[38000,-43800],[67200,-52300],[103000,-54700]],
+  denton:[elm,[-2220,-820],[-4390,-5400],[-14100,-12600],[-27400,-27000],[-38200,-47500],[-46000,-69500],[-59800,-101000]],
+  south:[[-2460,-180],[-2070,1360],[-5600,7550],[-7100,11800],[-5350,17100],[-4500,36500],[-6600,57700],[-6800,81500]],
+  houston:[[1450,-1140],[2130,1550],[5800,6700],[10100,12600],[19200,27700],[27700,45800],[37800,75100]],
+  westRail:[...tower,...rail('Texas & Pacific · Fort Worth').slice().reverse()],
+  irving,frisco:[...to(irving,[-46101,-13585]),...rail('Frisco · Irving')],
+  katy:[...tower,...rail('Katy · Dallas')],
+  katySouth:south,rock:south,
+  sp:[...to(south,[5368,7466]),...rail('Southern Pacific · Hutchins')],
+  eastRail:[...to(paris,[6200,2500]),...rail('Railroad south').slice(0,-2).reverse(),...rail('Texas & Pacific · Deep')],
+  trunk:[...to(paris,[7500,0]),...rail('Texas Trunk')],
+  paris,santa:[...belt,...from(sf.slice().reverse(),[3335,7040])]
+ }
+ const bundles=new Map()
+ const remote=services.map(s=>{
+  const train=s.group==='Railroad',electricCar=s.plate==='interurban'
+  const origin=train?union:electricCar?electric:coach
+  const positions=new Map([['Dallas',origin]])
+  function leg([key,...stops]){
+   if(!key)return [origin]
+   const points=[origin,...roads[key]]
+   for(const stop of stops){
+    const p=geo(Array.isArray(stop)?[stop[0],-stop[1]]:towns[stop])
+    points.push(p)
+   }
+   return points
+  }
+  const parts=[],paths=[],plan=plans[s.name]
+  const pts=plan.length===1?leg(plan[0]):leg(plan[0]).reverse().concat(leg(plan[1]))
+  for(let i=1;i<pts.length;i++){
+   const a=pts[i-1],b=pts[i],span=length([a,b])
+   if(span<1)continue
+   const sign=a[0]<b[0]||a[0]===b[0]&&a[1]<b[1]?1:-1
+   const part={lane:0,normal:[sign*(a[1]-b[1])/span,sign*(b[0]-a[0])/span]}
+   const id=sign===1?[a,b].join(':'):[b,a].join(':')
+   if(!bundles.has(id))bundles.set(id,[])
+   bundles.get(id).push(part);paths.push([a,b]);parts.push(part)
+  }
+  for(const name of s.points)if(name!=='Dallas'){
+   const point=geo(towns[name])
+   positions.set(name,pts[nearest(pts,point)])
+  }
+  return {type:'route',service:s,name:s.name,mode:electricCar?'Electric interurban':train?'Passenger train':s.companies[0]==='metro'?'Bus':'Motor coach',
+   color:electricCar?'#98451e':train?'#524b89':'#096c68',address:s.companies.map(k=>linesCatalog.carriers[k]).join(' / '),
+   from:s.points[0],to:s.points.at(-1),paths,parts,calls:[],towns:s.points.map(name=>({name,p:positions.get(name)}))}
+ })
+ for(const bundle of bundles.values())bundle.forEach((p,i)=>p.lane=i-(bundle.length-1)/2)
+ return [...local,...remote]
+}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const normalize=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
 const tramMix=(a,b,t)=>a.map((v,i)=>v+t*(b[i]-v))
 const cityDisplay={outline:city.outline,unnamed:[]}
 const groups={limits:'Dallas city limits',shade:'Shade outside Dallas',street:'Streets',building:'Buildings',
- water:'Waterways',park:'Parks & grounds',rail:'Rail infrastructure',labels:'Place names',route:'Transit routes',markers:'Transit markers',focus:'Transit-focus'}
+ water:'Waterways',park:'Parks & grounds',rail:'Rail infrastructure',labels:'Place names',route:'Transit routes',offset:'Offset transit routes',markers:'Transit markers',focus:'Transit-focus'}
 
 function openMap(){
  const root=$('#game-map'),canvas=$('#gmCanvas'),key=$('#gmKey'),info=$('#gmInfo')
  const input=$('#gmSearch'),tip=$('#gmTip'),menu=$('#gmLayers')
- const visible=Object.fromEntries(Object.keys(groups).map(k=>[k,k!=='focus']))
+ const visible=Object.fromEntries(Object.keys(groups).map(k=>[k,k!=='focus'&&k!=='offset']))
  const items=[],index=new Map(),platforms=new Map()
- const {objects:features,routes:allRoutes,places,locators,tapers}=city
+ const {objects:features,places,locators,tapers}=city
+ const allRoutes=atlasNetwork(city,linesCatalog.services)
  function add(f){
   const pts=f.paths.flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
   f.box=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
   f.center=[(f.box[0]+f.box[2])/2,(f.box[1]+f.box[3])/2]
   f.n=items.length
   if(f.id!=null)index.set(f.id,f)
-  f.terms=normalize([f.name,f.address,f.line?'Route '+f.line:'',f.from,f.to].join(' '))
+  f.terms=normalize([f.name,f.address,f.line?'Route '+f.line:'',f.from,f.to,...(f.service?.points||[])].join(' '))
   items.push(f)
  }
  features.forEach(add)
@@ -68,7 +341,9 @@ function openMap(){
  }
  function describe(f){
   const head='<strong>'+esc(kind(f))+'</strong><h2>'+esc(f.name)+'</h2>'
-  if(f.type==='route')return head+'<p>'+esc(f.from)+' → '+esc(f.to)+'</p>'+
+  if(f.service)return head+'<p>'+esc(f.address)+'</p><p>'+f.service.points.map(esc).join(' → ')+'</p>'+
+   button('data-schedule="'+pamphletId(f.service)+'"','View timetable')
+  if(f.type==='route')return head+button('data-schedule="drt-'+f.line+'"','View timetable')+'<p>'+esc(f.from)+' → '+esc(f.to)+'</p>'+
    '<p>'+(f.feet/5280).toFixed(2)+' mi · '+Math.round(f.days[day].duration/60)+' min</p>'+schedule(f)+
    '<strong>Stops</strong><p class="terminal">'+esc(f.from)+'</p>'+f.calls.map(s=>go(s)).join('')+
    '<p class="terminal">'+esc(f.to)+'</p>'
@@ -96,7 +371,7 @@ function openMap(){
  function pick(f,fly=true){
   if(!f)return
   const layer=f.type==='place'?'labels':f.type==='stop'?'route':f.type
-  if(!visible[layer]&&!(layer==='route'&&visible.markers&&f.type==='route')){visible[layer]=true;sync()}
+  if(!visible[layer]){visible[layer]=true;sync()}
   if(focus&&f.regional){visible.focus=false;sync()}
   fade();selected=f;resetMapSearch();tip.hidden=true
   panel(describe(f))
@@ -137,7 +412,13 @@ function openMap(){
  }
  $('#gmChoices').innerHTML=Object.entries(groups).map(([k,label])=>
   '<label><input type="checkbox" data-show="'+k+'">'+esc(label)+'</label>').join('')
- key.innerHTML=allRoutes.map(r=>button('data-go="'+r.n+'" style="background:'+r.color+'" aria-label="'+esc(r.name)+'" title="'+esc(r.name)+'"',r.line)).join('')
+ const chooser=document.createElement('select')
+ chooser.setAttribute('aria-label','Find a transit route')
+ chooser.style.cssText='width:100%;font:inherit;padding:6px;color:inherit;background:transparent;margin:6px 0'
+ chooser.innerHTML='<option value="">Find a transit route…</option>'+allRoutes.map(r=>'<option value="'+r.n+'">'+esc(r.name)+'</option>').join('')
+ menu.insertBefore(chooser,$('#gmChoices'))
+ chooser.onchange=()=>{if(chooser.value){pick(items[+chooser.value]);chooser.value=''}}
+ key.innerHTML=allRoutes.filter(r=>r.line).map(r=>button('data-go="'+r.n+'" style="background:'+r.color+'" aria-label="'+esc(r.name)+'" title="'+esc(r.name)+'"',r.line)).join('')
  menu.onchange=e=>{
   const k=e.target.dataset.show
   if(!Object.hasOwn(groups,k))return
@@ -151,6 +432,7 @@ function openMap(){
   const b=e.target.closest('button')
   if(!b)return
   const {go,gm,day:d}=b.dataset
+  if(b.dataset.schedule)return navigateAtlas('routes/'+b.dataset.schedule)
   if(go!=null)return pick(items[go])
   if(d!=null){
    day=+d
@@ -174,7 +456,7 @@ function openMap(){
  function journeyView(v){
   day=v.day
   if(!v.line)return pick(features.find(o=>o.name.startsWith(v.station)))
-  const route=allRoutes.find(r=>r.line===v.line)
+  const route=allRoutes.find(r=>r.line&&r.line===v.line)
   pick(route)
   if(v.stop){
    const pt=route.paths[0][0]
@@ -182,7 +464,7 @@ function openMap(){
    panel('<h2>'+esc(route.from)+'</h2><p>'+esc(route.name)+'</p>'+schedule(route))
   }
  }
- return {journeyView,resize,search,submit,selectLine:line=>pick(allRoutes.find(r=>String(r.line)===line))}
+ return {journeyView,resize,search,submit,selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
 }
 
 let mapQuery=''

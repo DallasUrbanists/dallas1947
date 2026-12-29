@@ -39,6 +39,12 @@ function openPaper(r,card,route){
  document.documentElement.style.overflow='hidden'
  dialog.oncancel=e=>{e.preventDefault();navigateAtlas(paper.drawer?paper.path:'routes')}
  dialog.onclick=e=>{
+  if(e.target.closest('[data-atlas-route]')){
+   const r=paper.active
+   pendingLine=r.viaLakewood?'23':r.line?String(r.line):pamphletId(r)
+   navigateAtlas('game-map')
+   return
+  }
   const action=e.target.closest("[data-action]")
   if(action)return actOnTrip(action.dataset.action)
   const fact=e.target.closest('[data-fact]')
@@ -74,7 +80,7 @@ function journeyDescription(r){
  const sign=local?r.line+' '+(r.inbound?r.points[end]:r.name):r.points[end]
  const identify=rail?'Ask the agent for '+paperClaim('train',r.name)+'.':'Look for <code>'+paperClaim('sign',sign.toUpperCase(),'Extrapolated','Destination display for this direction.')+'</code> on the destination sign.'
  const change=!other?'':both?' <button id="rideWay" class="inkLink">Change direction &rlarr;</button>':' To travel in the other direction, see <button id="rideWay" class="inkLink">'+esc(other.line+' '+String.fromCharCode(183)+' '+other.name)+'</button>.'
- return '<p class="journeyLine">'+intro+boarding+identify+change+branchChoice(r)+'</p>'
+ return '<p class="journeyLine">'+intro+boarding+identify+change+branchChoice(r)+' <button type="button" class="inkLink" data-atlas-route>View on map</button></p>'
 }
 
 function branchChoice(r){
