@@ -1,0 +1,25 @@
+name: Verify Atlas 82 standalone
+on:
+  push:
+    branches: [build/atlas-82-cards]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Stage only the verified standalone file
+        run: |
+          git hash-object index.html
+          echo '6b0d39d90ad1f201734c7eb3531341d589ad44d53d2af352f2eb89a3a07f9124  atlas/index.html' | sha256sum -c -
+          node tests/paper.cjs
+          sha256sum index.html
+          git add index.html atlas/index.html
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Build verified Atlas 82 root'
+          git push origin HEAD:build/atlas-82-cards
