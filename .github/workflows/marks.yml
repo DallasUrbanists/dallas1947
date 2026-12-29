@@ -1,0 +1,20 @@
+name: Inspect carrier references
+on:
+  push:
+    branches: [build/atlas-marks-h]
+permissions: {}
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: python
+        run: |
+          import urllib.request as u,re,base64
+          def get(url):
+           return u.urlopen(u.Request(url,headers={'User-Agent':'Dallas1947Atlas/1.0 (https://dallas1947.com)'}),timeout=12).read()
+          import subprocess as sp
+          sp.run(['npm','install','--silent','sharp@0.33.5'],check=True)
+          def mark(k,b,ops='.resize(140,90,{fit:"inside"})'):
+           out=sp.check_output(['node','-e','require("sharp")(require("fs").readFileSync(0))'+ops+'.webp({quality:87}).toBuffer().then(b=>console.log(b.toString("base64")))'],input=b)
+           print('ITEM',k,out.decode().strip())
+          mark("katy",get('https://upload.wikimedia.org/wikipedia/en/e/e6/MKT_Heralds.png'),'.resize(280).extract({left:0,top:0,width:144,height:126})')
