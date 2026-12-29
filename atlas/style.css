@@ -2,7 +2,6 @@
 main>nav[aria-label="Atlas"]{justify-content:flex-start;gap:26px}
 main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
 #game-map{min-height:0}
-.gmTools .gmFind{width:min(390px,calc(100% - 122px))}
 #gmLayers{top:calc(var(--margin) + 54px);max-height:calc(100% - 2 * var(--margin) - 54px);z-index:5}
 #gmLayers h2{font:24px Georgia,serif;margin:0 0 9px}
 #gmChoices label{display:flex;align-items:center;min-height:38px;gap:12px;cursor:pointer}
@@ -22,9 +21,8 @@ main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
 #photos p{font-size:18px;line-height:1.5;margin:0}
 #photos h1{margin:8px 0 14px;font:clamp(36px,5vw,52px) Georgia,serif}
 @media(max-width:840px){
- .gmTools .gmFind{flex:1;min-width:0}
  .gmTools{flex-wrap:nowrap}
- #gmInfo{top:calc(var(--margin) + 54px);max-height:min(36dvh,calc(100% - 130px))}
+ #gmInfo{max-height:min(36dvh,calc(100% - 130px))}
  .gmPop{font-size:14px}
  .cityDate{font-size:14px;padding:8px;gap:5px}
  #gmBar{flex-direction:column-reverse;align-items:flex-start}
@@ -34,7 +32,6 @@ main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
  .stamp{display:block;font-size:10px;padding-left:9px}
  .top{gap:10px}
  main>nav[aria-label="Atlas"] button{height:44px}
- .gmTools .gmFind input{font-size:16px}
  .gmTools [data-gm="layers"]{padding:0 12px}
  #gmLayers{width:min(270px,100% - 20px)}
  #gmChoices label{min-height:42px}
@@ -44,4 +41,27 @@ main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
 @media(prefers-reduced-motion:no-preference){
  #gmLayers:not([hidden]),#gmInfo:not([hidden]),#photos:not([hidden]){animation:atlas-open .18s ease-out}
  @keyframes atlas-open{from{opacity:0;transform:translateY(-4px)}}
+}
+/* Keep the same search field in the tab strip as the catalog scrolls. */
+main>nav[aria-label="Atlas"]{position:sticky;top:0;z-index:10;background:var(--cream)}
+.gmTools{justify-content:flex-end}
+@media(min-width:551px){#gmInfo{top:var(--margin)}}
+#atlasSearch{display:flex;align-items:center;flex:0 1 360px;min-width:0;margin-left:auto;border:1px solid #b2ae95;border-radius:8px;background:var(--card)}
+#atlasSearch:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #21654e33}
+#atlasSearch button{height:40px;width:40px;justify-content:center;color:var(--green)}
+#atlasSearch button svg{display:block;flex:none;width:19px}
+#atlasSearch span{display:none}
+#gmSearch{min-width:0;min-height:40px;width:100%;padding:0 10px 0 0;border:none;background:transparent;outline:none;font-size:16px}
+@media(max-width:800px){
+ main>nav[aria-label="Atlas"]{gap:clamp(8px,2vw,16px)}
+ #atlasSearch{flex:0 1 auto;min-width:40px;max-width:32%;border-color:transparent;background:transparent}
+ #atlasSearch:not(:has(input:focus)) button{min-width:40px;width:100%;gap:5px;padding-inline:5px}
+ #atlasSearch:not(:has(input:focus)) span:not(:empty){display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px}
+ #gmSearch:not(:focus){position:absolute;opacity:0;pointer-events:none;width:1px;min-height:1px;padding:0}
+ #atlasSearch:has(input:focus){position:absolute;inset:0;max-width:none;background:var(--card);border-color:var(--green)}
+ main>nav:has(#gmSearch:focus) button[data-tab]{visibility:hidden}
+}
+@media(max-width:360px){
+ main>nav[aria-label="Atlas"] button[data-tab]{font-size:12px}
+ #atlasSearch:not(:has(input:focus)) button{padding:0;gap:2px}
 }

@@ -16,22 +16,30 @@ function showBuildings(tab,key){
   navigateAtlas('buildings'+(a.dataset.record?'/'+a.dataset.record:''))
  }
  if(!b){
-  root.innerHTML='<div class="bhead"><div><div class="overline">Downtown Dallas &nbsp; / &nbsp; March 1947</div><h1>Buildings</h1></div><label class="bsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search buildings" placeholder="Search by name, street or year"></label></div><div class="resultCount" role="status"></div><div class="bgrid"></div>'
-  const input=$('.bsearch input'),sorted=buildings.slice().sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}))
-  input.value=query
+  root.innerHTML='<div class="bhead"><div><div class="overline">Downtown Dallas &nbsp; / &nbsp; March 1947</div><h1>Buildings</h1></div></div><div class="resultCount" role="status"></div><div class="bgrid"></div>'
+  const input=searchInput,sorted=buildings.slice().sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}))
   function filter(){
    query=input.value
-   const terms=normalize(query).split(' ')
+   const phrase=normalize(query),terms=phrase.split(' ')
    const list=sorted.filter(b=>{
     const text=normalize([b.name,b.alias,b.address,b.years,b.about].join(' '))
     return terms.every(t=>text.includes(t))
    })
+   if(phrase){
+    const nameMatch=b=>normalize(b.name+' '+b.alias).includes(phrase)
+    list.sort((a,b)=>Number(nameMatch(b))-Number(nameMatch(a)))
+   }
    $('.resultCount').textContent=list.length+' of '+buildings.length+' buildings'
    $('.bgrid').innerHTML=list.map(b=>'<a class="bcard" data-record="'+b.key+'" href="'+href(b.key)+'"><div class="bplate">'+plate(b)+'</div><div class="cardtext"><h2>'+esc(b.name)+'</h2><p>'+esc(b.address)+'</p></div></a>').join('')||'<div class="empty">No matching buildings. <button>Clear search</button></div>'
-   if($('.empty button'))$('.empty button').onclick=()=>{input.value='';filter();input.focus()}
+   if($('.empty button'))$('.empty button').onclick=()=>{input.value='';input.oninput();input.focus()}
   }
-  input.oninput=()=>{returnY=0;filter()};filter()
-  if(returnY)requestAnimationFrame(()=>{if(!root.hidden&&root.contains(input))scrollTo(0,returnY)})
+  searchMode('Search buildings','Search by name, street or year',query,()=>{
+   returnY=0
+   filter()
+   window.scrollTo(0,0)
+  })
+  filter()
+  if(returnY)requestAnimationFrame(()=>{if(!root.hidden&&root.contains($('.bgrid')))scrollTo(0,returnY)})
   return
  }
  document.title=b.name+' · Buildings · Dallas 1947'

@@ -79,9 +79,16 @@ function openMap(){
   menu.hidden=true
   control('layers').setAttribute('aria-expanded',false)
  }
+ function resetMapSearch(){
+  mapQuery=''
+  if(!root.hidden){
+   input.value=''
+   $('#atlasSearch span').textContent=''
+  }
+ }
  function clear(){
   if(selected)fade()
-  closeMenu();info.hidden=tip.hidden=true;input.value='';selected=null;queue()
+  closeMenu();info.hidden=tip.hidden=true;resetMapSearch();selected=null;queue()
  }
  function panel(html){
   closeMenu();info.innerHTML=close+html;info.hidden=false;info.scrollTop=0
@@ -91,7 +98,7 @@ function openMap(){
   const layer=f.type==='place'?'labels':f.type==='stop'?'route':f.type
   if(!visible[layer]&&!(layer==='route'&&visible.markers&&f.type==='route')){visible[layer]=true;sync()}
   if(focus&&f.regional){visible.focus=false;sync()}
-  fade();selected=f;input.value='';tip.hidden=true
+  fade();selected=f;resetMapSearch();tip.hidden=true
   panel(describe(f))
   if(f.type==='route')move(fit([f],true),530)
   else if(f.type==='stop')move(target(f.center,Math.max(1.35,scale),viewport(true)),490)
@@ -101,7 +108,8 @@ function openMap(){
   }else queue()
  }
  function search(){
-  const q=normalize(input.value)
+  mapQuery=input.value
+  const q=normalize(mapQuery)
   if(!q)return clear()
   if(selected)fade()
   selected=null;queue()
@@ -118,8 +126,7 @@ function openMap(){
    'Routes '+f.platform.members.map(s=>s.parent.line).join(', '):f.address||kind(f))).join('')+
    (results.length>50?'<p>Enter a longer name to narrow the results.</p>':results.length?'':'<p>Try Main, Adolphus or Route 13.</p>'))
  }
- input.oninput=search
- input.onkeydown=e=>{if(e.key==='Enter')info.querySelector('[data-go]')?.click()}
+ function submit(){info.querySelector('[data-go]')?.click()}
  function sync(){
   visible.network=visible.recovered=visible.street
   visible.parts=visible.building
@@ -164,10 +171,33 @@ function openMap(){
  })
  sync()
  new ResizeObserver(resize).observe(canvas)
- return {resize}
+ return {resize,search,submit}
 }
 
+let mapQuery=''
 const map=openMap()
+const searchBox=$('#atlasSearch'),searchButton=$('#atlasSearch button'),searchInput=$('#gmSearch')
+function searchMode(label,placeholder,value,update,submit){
+ searchBox.hidden=false
+ searchInput.setAttribute('aria-label',label)
+ searchButton.setAttribute('aria-label',label)
+ searchInput.placeholder=placeholder
+ searchInput.value=value
+ const summary=$('#atlasSearch span')
+ summary.textContent=value
+ searchButton.onclick=()=>searchInput.focus()
+ searchInput.onblur=()=>{summary.textContent=searchInput.value}
+ searchInput.oninput=()=>{
+  update()
+  summary.textContent=searchInput.value
+ }
+ searchInput.onkeydown=e=>{
+  if(e.isComposing||!['Enter','Escape'].includes(e.key))return
+  e.preventDefault()
+  if(e.key==='Enter')submit?.()
+  searchInput.blur()
+ }
+}
 function page(route){
  const [tab,key]=route.split('/')
  for(const b of $$('[data-tab]')){
@@ -175,8 +205,12 @@ function page(route){
   b.setAttribute('aria-pressed',active)
   $(b.dataset.tab==='buildings'?'#buildingDirectory':'#'+b.dataset.tab).hidden=!active
  }
+ searchBox.hidden=true
  showBuildings(tab,key)
- if(tab==='game-map')map.resize()
+ if(tab==='game-map'){
+  searchMode('Search the game map','Street, building, stop or route',mapQuery,map.search,map.submit)
+  map.resize()
+ }
  window.scrollTo(0,0)
 }
 const embedded=window.location?.href==='about:srcdoc'

@@ -18,9 +18,13 @@
 </header>
 <main>
  <nav aria-label="Atlas">
-  <button aria-pressed="true" data-tab="game-map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M17 6l-3 8-8 4 4-9z"/></svg>Game map</button>
+  <button aria-pressed="true" data-tab="game-map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M17 6l-3 8-8 4 4-9z"/></svg>Map</button>
   <button aria-pressed="false" data-tab="buildings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V8h5v13m0-18h10v18M12 7h1m2 0h1m-4 4h1m2 0h1m-4 4h1m2 0h1"/></svg>Buildings</button>
-  <button aria-pressed="false" data-tab="photos"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 17 6-6 6 6 3-3 4 4"/><circle cx="16" cy="9" r="1.5"/></svg>Photo catalog</button>
+  <button aria-pressed="false" data-tab="photos"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 17 6-6 6 6 3-3 4 4"/><circle cx="16" cy="9" r="1.5"/></svg>Photos</button>
+  <div id="atlasSearch" role="search">
+   <button type="button" aria-controls="gmSearch" aria-label="Search the game map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span></span></button>
+   <input id="gmSearch" type="search" aria-label="Search the game map" placeholder="Street, building, stop or route" autocomplete="off">
+  </div>
  </nav>
  <section id="game-map" aria-label="Game map of Dallas, March 2, 1947">
   <svg id="gmCanvas" role="group" tabindex="0" aria-label="Game map. Arrow keys to pan, plus or minus to zoom. Search for individual features."></svg>
@@ -33,10 +37,6 @@
    <g id="gmTowns"></g>
   </svg>
   <div class="gmTools">
-   <div class="gmFind gmCard">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-    <input id="gmSearch" type="search" aria-label="Search the game map" placeholder="Street, building, stop or route" autocomplete="off">
-   </div>
    <button class="gmCard" data-gm="layers" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Layers</button>
   </div>
   <div id="gmLayers" class="gmCard gmPop" hidden>

@@ -787,7 +787,6 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
 main>nav[aria-label="Atlas"]{justify-content:flex-start;gap:26px}
 main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
 #game-map{min-height:0}
-.gmTools .gmFind{width:min(390px,calc(100% - 122px))}
 #gmLayers{top:calc(var(--margin) + 54px);max-height:calc(100% - 2 * var(--margin) - 54px);z-index:5}
 #gmLayers h2{font:24px Georgia,serif;margin:0 0 9px}
 #gmChoices label{display:flex;align-items:center;min-height:38px;gap:12px;cursor:pointer}
@@ -807,9 +806,8 @@ main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
 #photos p{font-size:18px;line-height:1.5;margin:0}
 #photos h1{margin:8px 0 14px;font:clamp(36px,5vw,52px) Georgia,serif}
 @media(max-width:840px){
- .gmTools .gmFind{flex:1;min-width:0}
  .gmTools{flex-wrap:nowrap}
- #gmInfo{top:calc(var(--margin) + 54px);max-height:min(36dvh,calc(100% - 130px))}
+ #gmInfo{max-height:min(36dvh,calc(100% - 130px))}
  .gmPop{font-size:14px}
  .cityDate{font-size:14px;padding:8px;gap:5px}
  #gmBar{flex-direction:column-reverse;align-items:flex-start}
@@ -819,7 +817,6 @@ main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
  .stamp{display:block;font-size:10px;padding-left:9px}
  .top{gap:10px}
  main>nav[aria-label="Atlas"] button{height:44px}
- .gmTools .gmFind input{font-size:16px}
  .gmTools [data-gm="layers"]{padding:0 12px}
  #gmLayers{width:min(270px,100% - 20px)}
  #gmChoices label{min-height:42px}
@@ -829,17 +826,38 @@ main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
 @media(prefers-reduced-motion:no-preference){
  #gmLayers:not([hidden]),#gmInfo:not([hidden]),#photos:not([hidden]){animation:atlas-open .18s ease-out}
  @keyframes atlas-open{from{opacity:0;transform:translateY(-4px)}}
-}main:has(#buildingDirectory:not([hidden]))>nav{padding:0 4.5%;border-top:0}
+}
+/* Keep the same search field in the tab strip as the catalog scrolls. */
+main>nav[aria-label="Atlas"]{position:sticky;top:0;z-index:10;background:var(--cream)}
+.gmTools{justify-content:flex-end}
+@media(min-width:551px){#gmInfo{top:var(--margin)}}
+#atlasSearch{display:flex;align-items:center;flex:0 1 360px;min-width:0;margin-left:auto;border:1px solid #b2ae95;border-radius:8px;background:var(--card)}
+#atlasSearch:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #21654e33}
+#atlasSearch button{height:40px;width:40px;justify-content:center;color:var(--green)}
+#atlasSearch button svg{display:block;flex:none;width:19px}
+#atlasSearch span{display:none}
+#gmSearch{min-width:0;min-height:40px;width:100%;padding:0 10px 0 0;border:none;background:transparent;outline:none;font-size:16px}
+@media(max-width:800px){
+ main>nav[aria-label="Atlas"]{gap:clamp(8px,2vw,16px)}
+ #atlasSearch{flex:0 1 auto;min-width:40px;max-width:32%;border-color:transparent;background:transparent}
+ #atlasSearch:not(:has(input:focus)) button{min-width:40px;width:100%;gap:5px;padding-inline:5px}
+ #atlasSearch:not(:has(input:focus)) span:not(:empty){display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px}
+ #gmSearch:not(:focus){position:absolute;opacity:0;pointer-events:none;width:1px;min-height:1px;padding:0}
+ #atlasSearch:has(input:focus){position:absolute;inset:0;max-width:none;background:var(--card);border-color:var(--green)}
+ main>nav:has(#gmSearch:focus) button[data-tab]{visibility:hidden}
+}
+@media(max-width:360px){
+ main>nav[aria-label="Atlas"] button[data-tab]{font-size:12px}
+ #atlasSearch:not(:has(input:focus)) button{padding:0;gap:2px}
+}
+main:has(#buildingDirectory:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 #buildingDirectory{width:min(1240px,91%);margin:34px auto 70px}
-.bhead,.tools,.bsearch,.switches{display:flex;align-items:center}
+.bhead,.tools,.switches{display:flex;align-items:center}
 .bhead{justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .overline,.resultCount,.crumb,.baddress{color:var(--brick);font-weight:600}
 .overline,.resultCount{font-size:12px;text-transform:uppercase;letter-spacing:.13em}
 #buildingDirectory h1{font:clamp(35px,4.5vw,56px)/1.09 Georgia,serif;letter-spacing:-.025em;margin-top:10px}
 #buildingDirectory h1 span{font:normal .55em Georgia,serif;letter-spacing:0;color:var(--muted);white-space:normal}
-.bsearch{background:var(--card);border:1px solid #a69f87;padding:12px 15px;gap:10px;border-radius:7px;width:min(100%,390px)}
-.bsearch svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
-.bsearch input{flex:1;min-width:0;font-size:16px}
 .resultCount{color:var(--muted);margin:24px 0 16px;border-top:1px solid var(--line);padding-top:17px}
 .bgrid,.gallery,.widgets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr));gap:20px}
 .bcard{display:block;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;overflow:hidden}
@@ -908,7 +926,7 @@ main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
  #buildingDirectory{margin-top:23px}
 }
 @media(max-width:600px){
- main>nav[aria-label="Atlas"]{justify-content:space-between;gap:4px}
+ main>nav[aria-label="Atlas"]{justify-content:space-between;gap:clamp(8px,calc(8vw - 18px),18px)}
  main>nav[aria-label="Atlas"] button[data-tab]{font-size:13px;gap:4px}
  main>nav[aria-label="Atlas"] button[data-tab] svg{display:none}
  .bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -938,9 +956,13 @@ main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
 </header>
 <main>
  <nav aria-label="Atlas">
-  <button aria-pressed="true" data-tab="game-map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M17 6l-3 8-8 4 4-9z"/></svg>Game map</button>
+  <button aria-pressed="true" data-tab="game-map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M17 6l-3 8-8 4 4-9z"/></svg>Map</button>
   <button aria-pressed="false" data-tab="buildings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V8h5v13m0-18h10v18M12 7h1m2 0h1m-4 4h1m2 0h1m-4 4h1m2 0h1"/></svg>Buildings</button>
-  <button aria-pressed="false" data-tab="photos"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 17 6-6 6 6 3-3 4 4"/><circle cx="16" cy="9" r="1.5"/></svg>Photo catalog</button>
+  <button aria-pressed="false" data-tab="photos"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 17 6-6 6 6 3-3 4 4"/><circle cx="16" cy="9" r="1.5"/></svg>Photos</button>
+  <div id="atlasSearch" role="search">
+   <button type="button" aria-controls="gmSearch" aria-label="Search the game map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span></span></button>
+   <input id="gmSearch" type="search" aria-label="Search the game map" placeholder="Street, building, stop or route" autocomplete="off">
+  </div>
  </nav>
  <section id="game-map" aria-label="Game map of Dallas, March 2, 1947">
   <svg id="gmCanvas" role="group" tabindex="0" aria-label="Game map. Arrow keys to pan, plus or minus to zoom. Search for individual features."></svg>
@@ -953,10 +975,6 @@ main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
    <g id="gmTowns"></g>
   </svg>
   <div class="gmTools">
-   <div class="gmFind gmCard">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-    <input id="gmSearch" type="search" aria-label="Search the game map" placeholder="Street, building, stop or route" autocomplete="off">
-   </div>
    <button class="gmCard" data-gm="layers" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Layers</button>
   </div>
   <div id="gmLayers" class="gmCard gmPop" hidden>
@@ -29054,22 +29072,30 @@ function showBuildings(tab,key){
   navigateAtlas('buildings'+(a.dataset.record?'/'+a.dataset.record:''))
  }
  if(!b){
-  root.innerHTML='<div class="bhead"><div><div class="overline">Downtown Dallas &nbsp; / &nbsp; March 1947</div><h1>Buildings</h1></div><label class="bsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search buildings" placeholder="Search by name, street or year"></label></div><div class="resultCount" role="status"></div><div class="bgrid"></div>'
-  const input=$('.bsearch input'),sorted=buildings.slice().sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}))
-  input.value=query
+  root.innerHTML='<div class="bhead"><div><div class="overline">Downtown Dallas &nbsp; / &nbsp; March 1947</div><h1>Buildings</h1></div></div><div class="resultCount" role="status"></div><div class="bgrid"></div>'
+  const input=searchInput,sorted=buildings.slice().sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}))
   function filter(){
    query=input.value
-   const terms=normalize(query).split(' ')
+   const phrase=normalize(query),terms=phrase.split(' ')
    const list=sorted.filter(b=>{
     const text=normalize([b.name,b.alias,b.address,b.years,b.about].join(' '))
     return terms.every(t=>text.includes(t))
    })
+   if(phrase){
+    const nameMatch=b=>normalize(b.name+' '+b.alias).includes(phrase)
+    list.sort((a,b)=>Number(nameMatch(b))-Number(nameMatch(a)))
+   }
    $('.resultCount').textContent=list.length+' of '+buildings.length+' buildings'
    $('.bgrid').innerHTML=list.map(b=>'<a class="bcard" data-record="'+b.key+'" href="'+href(b.key)+'"><div class="bplate">'+plate(b)+'</div><div class="cardtext"><h2>'+esc(b.name)+'</h2><p>'+esc(b.address)+'</p></div></a>').join('')||'<div class="empty">No matching buildings. <button>Clear search</button></div>'
-   if($('.empty button'))$('.empty button').onclick=()=>{input.value='';filter();input.focus()}
+   if($('.empty button'))$('.empty button').onclick=()=>{input.value='';input.oninput();input.focus()}
   }
-  input.oninput=()=>{returnY=0;filter()};filter()
-  if(returnY)requestAnimationFrame(()=>{if(!root.hidden&&root.contains(input))scrollTo(0,returnY)})
+  searchMode('Search buildings','Search by name, street or year',query,()=>{
+   returnY=0
+   filter()
+   window.scrollTo(0,0)
+  })
+  filter()
+  if(returnY)requestAnimationFrame(()=>{if(!root.hidden&&root.contains($('.bgrid')))scrollTo(0,returnY)})
   return
  }
  document.title=b.name+' · Buildings · Dallas 1947'
@@ -29784,9 +29810,16 @@ function openMap(){
   menu.hidden=true
   control('layers').setAttribute('aria-expanded',false)
  }
+ function resetMapSearch(){
+  mapQuery=''
+  if(!root.hidden){
+   input.value=''
+   $('#atlasSearch span').textContent=''
+  }
+ }
  function clear(){
   if(selected)fade()
-  closeMenu();info.hidden=tip.hidden=true;input.value='';selected=null;queue()
+  closeMenu();info.hidden=tip.hidden=true;resetMapSearch();selected=null;queue()
  }
  function panel(html){
   closeMenu();info.innerHTML=close+html;info.hidden=false;info.scrollTop=0
@@ -29796,7 +29829,7 @@ function openMap(){
   const layer=f.type==='place'?'labels':f.type==='stop'?'route':f.type
   if(!visible[layer]&&!(layer==='route'&&visible.markers&&f.type==='route')){visible[layer]=true;sync()}
   if(focus&&f.regional){visible.focus=false;sync()}
-  fade();selected=f;input.value='';tip.hidden=true
+  fade();selected=f;resetMapSearch();tip.hidden=true
   panel(describe(f))
   if(f.type==='route')move(fit([f],true),530)
   else if(f.type==='stop')move(target(f.center,Math.max(1.35,scale),viewport(true)),490)
@@ -29806,7 +29839,8 @@ function openMap(){
   }else queue()
  }
  function search(){
-  const q=normalize(input.value)
+  mapQuery=input.value
+  const q=normalize(mapQuery)
   if(!q)return clear()
   if(selected)fade()
   selected=null;queue()
@@ -29823,8 +29857,7 @@ function openMap(){
    'Routes '+f.platform.members.map(s=>s.parent.line).join(', '):f.address||kind(f))).join('')+
    (results.length>50?'<p>Enter a longer name to narrow the results.</p>':results.length?'':'<p>Try Main, Adolphus or Route 13.</p>'))
  }
- input.oninput=search
- input.onkeydown=e=>{if(e.key==='Enter')info.querySelector('[data-go]')?.click()}
+ function submit(){info.querySelector('[data-go]')?.click()}
  function sync(){
   visible.network=visible.recovered=visible.street
   visible.parts=visible.building
@@ -29869,10 +29902,33 @@ function openMap(){
  })
  sync()
  new ResizeObserver(resize).observe(canvas)
- return {resize}
+ return {resize,search,submit}
 }
 
+let mapQuery=''
 const map=openMap()
+const searchBox=$('#atlasSearch'),searchButton=$('#atlasSearch button'),searchInput=$('#gmSearch')
+function searchMode(label,placeholder,value,update,submit){
+ searchBox.hidden=false
+ searchInput.setAttribute('aria-label',label)
+ searchButton.setAttribute('aria-label',label)
+ searchInput.placeholder=placeholder
+ searchInput.value=value
+ const summary=$('#atlasSearch span')
+ summary.textContent=value
+ searchButton.onclick=()=>searchInput.focus()
+ searchInput.onblur=()=>{summary.textContent=searchInput.value}
+ searchInput.oninput=()=>{
+  update()
+  summary.textContent=searchInput.value
+ }
+ searchInput.onkeydown=e=>{
+  if(e.isComposing||!['Enter','Escape'].includes(e.key))return
+  e.preventDefault()
+  if(e.key==='Enter')submit?.()
+  searchInput.blur()
+ }
+}
 function page(route){
  const [tab,key]=route.split('/')
  for(const b of $$('[data-tab]')){
@@ -29880,8 +29936,12 @@ function page(route){
   b.setAttribute('aria-pressed',active)
   $(b.dataset.tab==='buildings'?'#buildingDirectory':'#'+b.dataset.tab).hidden=!active
  }
+ searchBox.hidden=true
  showBuildings(tab,key)
- if(tab==='game-map')map.resize()
+ if(tab==='game-map'){
+  searchMode('Search the game map','Street, building, stop or route',mapQuery,map.search,map.submit)
+  map.resize()
+ }
  window.scrollTo(0,0)
 }
 const embedded=window.location?.href==='about:srcdoc'
