@@ -1,0 +1,23 @@
+name: Verify Atlas 63 standalone
+on:
+  push:
+    branches: [build/atlas-63-release]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Stage only the verified standalone file
+        run: |
+          git hash-object index.html
+          echo '3ce73613e486da00fe4024843950366b04a3fae2b1bcb3a46d1281e70f69fa15  index.html' | sha256sum -c -
+          git add index.html
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Build verified Atlas 63 root'
+          git push origin HEAD:build/atlas-63-release
