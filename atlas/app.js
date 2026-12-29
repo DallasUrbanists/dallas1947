@@ -233,9 +233,12 @@ function page(route){
  }
  window.scrollTo(0,0)
 }
-const embedded=window.location?.href==='about:srcdoc'
+// A file preview can also be an inline frame. Only the game owns its history.
+const embedded=window.frameElement?.id==='atlasFrame'
+const filePreview=!embedded&&window.parent&&window.parent!==window
+let previewTab='routes'
 const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
-const readTab=()=>validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
+const readTab=()=>filePreview?previewTab:validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
  window.addEventListener('message',e=>{
   if(e.source===window.parent&&e.data?.type==='clock'){
@@ -249,11 +252,13 @@ for(const b of $$('[data-tab]'))b.onclick=()=>navigateAtlas(b.dataset.tab)
 function navigateAtlas(tab){
  if(embedded)return window.parent.postMessage('atlas:'+tab,'*')
  if(tab===readTab())return
- history.pushState(null,'','#'+tab)
+ if(filePreview)previewTab=tab
+ else history.pushState(null,'','#'+tab)
  page(tab)
 }
 function leave(){
- if(window.parent!==window)window.parent.postMessage('dallas1947:close-atlas','*')
+ if(filePreview)return navigateAtlas('routes')
+ if(embedded)window.parent.postMessage('dallas1947:close-atlas','*')
  else location.href='../'
 }
 $('#back').onclick=e=>{e.preventDefault();leave()}
@@ -263,3 +268,4 @@ document.addEventListener('keydown',e=>{
  e.preventDefault();leave()
 })
 page(readTab())
+if(filePreview)$('#back').hidden=true

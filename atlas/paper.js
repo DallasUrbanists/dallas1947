@@ -15,7 +15,7 @@ function paperMotion(close,owner=paper){
  const a=card.getBoundingClientRect(),b=face.getBoundingClientRect()
  const from='translate('+(a.left+a.width/2-b.left-b.width/2)+'px,'+(a.top+a.height/2-b.top-b.height/2)+'px) scale('+a.width/b.width+','+a.height/b.height+')'
  const front=card.cloneNode(true)
- front.inert=true;front.style.visibility='visible'
+ front.inert=true
  front.style.cssText='visibility:visible;position:fixed;left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px;pointer-events:none;transform:none'
  dialog.append(front)
  const opts={duration:560,easing:'cubic-bezier(.27,.65,.32,1)',direction:close?'reverse':'normal',fill:'both'}
@@ -26,7 +26,7 @@ function dismissPaper(){
  if(!paper||paper.closing)return
  const p=paper;p.closing=true;paper=null
  const finish=()=>{p.dialog.close();p.dialog.remove();if(!paper)document.documentElement.style.overflow=p.overflow
- if(p.card&&!paper){p.card.style.visibility='';if(p.card.isConnected)p.card.querySelector('[data-open]').focus({preventScroll:true})}
+ if(p.card&&p.card!==paper?.card){p.card.style.visibility='';if(p.card.isConnected)p.card.querySelector('[data-open]').focus({preventScroll:true})}
  if(paper===p)paper=null}
  const wait=paperMotion(true,p);if(wait)wait.then(finish);else finish()
 }
