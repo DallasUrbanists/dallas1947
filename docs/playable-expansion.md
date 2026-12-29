@@ -1,5 +1,7 @@
 # Playable world expansion
 
+[Expansion 03 · Belmont and Myrtle](belmont-myrtle.md) supersedes the original fragment inventory and schedule limitations for signs 1 and 6. The following sections record the earlier baselines.
+
 ## 01 · Atlas 85 baseline
 
 Parent 6d037c8d09c13ffaad36f4146db7395b7320b8bc includes the all-service map, opt-in route offsets, provisional through service and the subsequent carrier marks. M, the HUD and City map in the menu enter the same embedded document. Downtown guide retains quick visits and the dispatch diagrams. B and N remain shortcuts. The internal Roadmap stays separate.

@@ -58,6 +58,10 @@
 @media(max-width:520px){.paperTools select{font-size:13px;padding:6px;max-width:71vw}.fold .leaf{padding:0;margin:0}.print{font-size:16px}}
 .passage{padding:1em 0;border-bottom:1px solid var(--trim);font:15px/1.5 system-ui}
 .passage .jumps{flex-wrap:wrap}
+.print .startCar{display:flex;align-items:center;gap:.55em;flex-wrap:wrap;border-block:1px solid var(--trim);padding:.65em 0;margin:.6em 0;font:600 15px system-ui}
+.startCar label{flex:1 1 150px}
+.print .startCar select,.print .startCar button{font:inherit;padding:.5em .75em;border-radius:4px;color:var(--ink);border:1px solid currentColor;background:transparent}
+.print .startCar button{background:var(--ink);color:white;cursor:pointer}
 .passage button{white-space:normal;text-align:left}
 .timesheet tr td.chosen{background:#f6dfaa}
 .timesheet .note{font:inherit}

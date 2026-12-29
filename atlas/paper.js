@@ -61,10 +61,23 @@ function paintPaper(){
  const {face}=paper,r=paper.active
  face.firstChild.innerHTML='<section class="print"><button data-close>Close ×</button>'+masthead(r)+
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
-  journeyDescription(r)+
+  journeyDescription(r)+boardingSelector(r)+
   timetable()+passengerGuide(r)+noteTools()+'</section>'
 }
 
+// Only the embedded game supplies operating lines. Keep the standalone
+// pamphlet and non-operating cards independent of gameplay controls.
+function boardingSelector(r){
+ const line=playableLines.find(x=>x.through&&x.line===r.line)
+ if(!line)return ''
+ const starts=paper.board.starts
+ const next=starts.findIndex(t=>t>=gameClock)
+ let j=Number(paper.trip)
+ if(!Number.isInteger(j)||starts[j]==null)j=Math.max(next,0)
+ const options=starts.map((s,i)=>'<option value="'+i+'"'+(i===j?' selected':'')+'>'+paperTime(s)+'</option>').join('')
+ return '<div class="startCar"><label for="rideTrip">'+esc(line.stop)+'</label><select id="rideTrip" aria-label="Select a trip">'+options+
+  '</select><button data-action="local">Meet car '+esc(line.line)+'</button></div>'
+}
 function journeyDescription(r){
  const local=!!r.line,rail=r.group==='Railroad',electric=r.plate==='interurban',op=r.companies[0]
  const end=r.points.length-1,b=paper.board
@@ -193,6 +206,11 @@ function paperRoute(route){
  const notes=p.face.querySelector('#annotationMode')
  notes.onchange=()=>{p.notes=notes.checked;p.focus='annotationMode';p.path=null;paperRoute(route.split('/fact/')[0])}
  if(route.includes('/fact/'))showFact(route.split('/fact/')[1])
+ const tripChoice=p.face.querySelector('#rideTrip')
+ if(tripChoice)tripChoice.onchange=()=>{
+  p.focus='rideTrip'
+  navigateAtlas(timetablePath(p)+'/'+tripChoice.value)
+ }
  const dayChoice=p.face.querySelector('#rideDay')
  if(dayChoice)dayChoice.onchange=()=>{
   p.focus='rideDay'
@@ -507,10 +525,10 @@ function journeyActions(){
  return '<section class="passage"><h3>'+esc(b.names[ix])+(outbound?' · departures':' · arrivals')+'</h3><div class="jumps"><select id="rideTrip" aria-label="Select a trip"><option value="">Choose trip</option>'+options+'</select>'+
  (outbound?(next?btn('next','Next after '+paperTime(gameClock)+' · '+paperDays[next.day].split(',')[0]+' '+paperTime(next.t%86400)):'No later departure this weekend.'):'')+
  (r.line?btn('map','View route on map')+btn('stop','Find boarding location'):['Interurban','Greyhound'].includes(station)?btn('stop','Find '+station):'')+
- (embedded&&local?btn('local','Meet next downtown vehicle at '+local.stop):'')+
+ (embedded&&local?btn('local',local.through&&valid?'Meet '+paperTime(when)+' at '+local.stop:'Meet next vehicle at '+local.stop):'')+
  (embedded&&station?btn('terminal','Visit '+station)+(valid&&tripDay>=0&&tripDay<=2?btn('meet','Start 10 minutes before '+paperTime(when)):''):'')+
  '</div>'+(valid?'<p id="chosenTrip" tabindex="-1">Trip '+(j+1)+' · '+esc(b.names[0])+' '+paperTime(b.starts[j])+' → '+esc(b.names.at(-1))+' '+paperTime(b.starts[j]+(b.byTrip?.[j]||b.offsets).at(-1))+'</p>':'')+
- (embedded?(local?'Downtown boarding uses the next playable car at the indicated stop. Its clock differs from the full route.':station?'Station visit only. Boarding this service is unavailable.':'This journey is outside the playable service.'):'Open the game to visit available terminals.')+'</section>'
+ (embedded?(local?.through?'Board at the starting platform or select an intermediate stop on the map.':local?'Downtown boarding uses the next playable car at the indicated stop. Its clock differs from the full route.':station?'Station visit only. Boarding this service is unavailable.':'This journey is outside the playable service.'):'Open the game to visit available terminals.')+'</section>'
 }
 function actOnTrip(action){
  const p=paper,r=p.active,b=p.board
@@ -521,8 +539,8 @@ function actOnTrip(action){
   paperMap={line:r.line||pamphletId(r),day:p.day,station:boardingTerminal(r),stop:action==='stop'}
   navigateAtlas('game-map')
  }else if(embedded){
-  const i=b.names.indexOf('Dallas'),j=Number(p.trip)
-  const t=action==='meet'?b.starts[j]+(b.byTrip?.[j]||b.offsets)[i]-600:gameClock
+  const i=b.names.indexOf('Dallas'),j=Number(p.face.querySelector('#rideTrip')?.value??p.trip)
+  const t=action==='local'&&playableLines.some(x=>x.line===r.line&&x.through)&&b.starts[j]!=null?b.starts[j]-15:action==='meet'?b.starts[j]+(b.byTrip?.[j]||b.offsets)[i]-600:gameClock
   window.parent.postMessage({type:'passenger',day:p.day+Math.floor(t/86400),seconds:(t+86400)%86400,line:r.line,terminal:boardingTerminal(r)},'*')
  }
 }

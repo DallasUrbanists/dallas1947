@@ -1,0 +1,215 @@
+// Index surveyed rail stations independently of the Downtown parcel grid.
+// Stable lot numbers let individual buildings be replaced as surveys arrive.
+function corridorIndex(){
+ const cells=new Map(),span=112
+ const key=(x,z)=>Math.floor(x/span)+','+Math.floor(z/span)
+ function put(p,kind){
+  const k=key(p.x,p.z)
+  if(!cells.has(k))cells.set(k,{x:(Math.floor(p.x/span)+.5)*span,z:(Math.floor(p.z/span)+.5)*span,roads:[],stops:[],lots:[]})
+  cells.get(k)[kind].push(p)
+ }
+ function near(p){
+  const rows=[]
+  for(let x=-1;x<=1;x++)for(let z=-1;z<=1;z++){
+   const row=cells.get(key(p.x+span*x,p.z+span*z))
+   if(row)rows.push(row)
+  }
+  return rows
+ }
+ function gap(p){
+  let best=Infinity
+  for(const row of near(p))for(const q of row.roads){
+   if(!q.main||Math.abs(q.x-p.x)>48||Math.abs(q.z-p.z)>48)continue
+   const v=local(q,p)
+   best=Math.min(best,Math.hypot(v.x,Math.max(0,Math.abs(v.z)-q.len/2)))
+  }
+  return best
+ }
+ const outer=p=>p.z>266||p.z< -347
+ for(const r of pairRoutes){
+  for(let i=1;i<r.points.length;i++){
+   const a=r.points[i-1],b=r.points[i],n=Math.ceil((b.s-a.s)/12)
+   for(let j=0;j<n;j++){
+    const s=mix(a.s,b.s,(j+.5)/n),p=localAlong(r.points,s),len=(b.s-a.s)/n
+    const main=r===pairRoutes[0]&&s<r.length
+    const q=main?world(p,-r.lateral,0):p
+    put({...q,yaw:p.yaw,len,main,outer:outer(p),s,loop:s>r.length},'roads')
+   }
+  }
+  for(const q of r.stops)if(outer(q.platform))put({...q.platform,yaw:q.yaw,line:r.line,terminal:q===r.stops[0]},'stops')
+ }
+ const r=pairRoutes[0]
+ for(let i=0;i*18<r.length;i++){
+  const p=localAlong(r.points,i*18)
+  if(!outer(p)||p.z<320&&p.z> -410)continue
+  for(const side of [-1,1]){
+   const id=i*2+Number(side===1),seed=Math.abs(Math.sin(739*id+.13)*4573)%1
+   const shop=seed>.79||p.z>320&&p.z<880,industrial=p.z< -430&&p.z> -1890
+   const q={...world(p,(shop?21:25)*side-r.lateral,0),yaw:p.yaw-side*PI/2,id,seed,shop,industrial}
+   if(seed<.13||gap(q)<19||near(q).some(c=>c.stops.some(v=>Math.abs(local(v,q).z-22)<10&&local(v,q).x>0)||
+     c.roads.some(v=>v.loop&&Math.hypot(v.x-q.x,v.z-q.z)<18)||c.lots.some(v=>Math.hypot(v.x-q.x,v.z-q.z)<16)))continue
+   put(q,'lots')
+  }
+ }
+ return {cells,gap,near}
+}
+const corridor=corridorIndex()
+function corridorWalk(p){
+ if(p.z<=extent.north&&p.z>=extent.south&&p.x<=extent.east)return false
+ return corridor.gap(metres(p))<11.65
+}
+function corridorBatch(cell,detail){
+ const g=new Batch()
+ for(const p of cell.roads){
+  g.set(p.x,p.z,p.yaw)
+  const l=p.len
+  if(p.main&&p.outer){
+   g.tile(0,0,15.6,l+.46,.002,'7a7974')
+   for(const side of [-1,1]){
+    g.block(side*9.71,.066,0,3.94,.14,l+.65,'bcae97')
+    g.block(side*7.79,.084,0,.22,.17,l+.46,'d6cbb4')
+   }
+   if(l>8&&Math.floor(p.s/12)%3===0){
+    for(const side of [-1,1])g.pole(side*10.6,0,0,.092,6.27,'655344',6)
+    g.cable([-10.6,6.12,0],[10.6,6.12,0],.035,ink)
+    for(const side of [-1,1])g.cable([side*2.1,LOCAL_DATA.wire,0],[side*2.1,6.12,0],.032,ink)
+    g.block(9.93,5.97,0,1.43,.085,.09,ink)
+    g.block(9.24,5.79,0,.5,.24,.46,cream)
+   }
+  }
+  if(p.loop){
+   g.tile(0,0,3.52,l+.3,.001,'716658')
+   if(Math.floor(p.s/16)!==Math.floor((p.s-l)/16)){
+    g.pole(5.6,0,0,.12,6.42,'594232',6)
+    g.cable([5.6,6.17,0],[0,LOCAL_DATA.wire,0],.047,ink)
+   }
+  }
+  const axis=p.main?LOCAL_DATA.fleet.tram.lateral:0
+  for(const side of [-1,1]){
+   const x=axis+side*LOCAL_DATA.railCenters/2
+   g.tile(x,0,.166,l+.082,.022,'343536')
+   g.tile(x,0,.065,l+.075,.028,'ecdebf')
+  }
+  g.cable([axis,LOCAL_DATA.wire,-l/2],[axis,LOCAL_DATA.wire,l/2],.047,ink)
+ }
+ for(const p of cell.stops){
+  g.set(p.x,p.z,p.yaw)
+  g.tile(25,22,47,8.7,.01,'7a7974')
+  for(const side of [-1,1])g.tile(22,22+side*5.58,40,2.26,.029,'bfb399')
+  g.pole(.62,.15,-1.3,.06,2.97,ink,6)
+  g.sign(.62,2.87,-1.28,1.54,.41,p.line==='1'?'1   BELMONT':'6   MYRTLE',cream,'822d22','bold 66px Arial')
+  g.block(.62,2.86,-1.34,1.61,.48,.08,'8d3329')
+  const label=world(p,.62,-1.4)
+  g.set(label.x,label.z,p.yaw+PI)
+  g.sign(0,2.87,0,1.54,.41,p.line==='1'?'1   BELMONT':'6   MYRTLE',cream,'822d22','bold 66px Arial')
+  g.set(p.x,p.z,p.yaw)
+  if(p.terminal){
+   // Roofed waiting bench beside the boarding point, clear of the car.
+   g.block(1.34,3.08,3,2.18,.19,5.77,'455d4d')
+   g.block(1.35,2.87,3,2.1,.22,5.56,'e8d5ac')
+   for(const end of [.55,5.45])for(const side of [.48,2.13])g.pole(side,.15,end,.08,2.73,'40594b',6)
+   g.block(2.14,1.21,3,.1,1.78,4.96,'896544')
+   for(let j=0;j<5;j++)g.block(2.07,.45+.23*j,3,.1,.14,4.92,'a97c50')
+   for(let j=0;j<11;j++){
+    const t=j*.58,d=74+12*sin(j*371),x=d*sin(t),z=d*cos(t)-34
+    const spot=world(p,x,z)
+    if(corridor.gap(spot)<30)continue
+    g.pole(x,0,z,.39,7,'574733',6)
+    g.pole(x,3.2,z,5.2,5.4,j%2?'778346':'556842',8,2.5)
+   }
+  }
+  if(detail){
+   g.block(1.53,.62,3,.61,.14,2.14,'71472e')
+   for(const end of [2.2,3.8])g.block(1.53,.38,end,.48,.49,.08,ink)
+  }
+ }
+ for(const q of cell.lots){
+  streetParcel(g,q,detail)
+  // A second setback row, scattered shade trees and outbuildings.
+  const rear=world(q,0,-37)
+  if(corridor.gap(rear)<22)continue
+  g.set(rear.x,rear.z,q.yaw)
+  if(q.id%4){
+   const h=q.industrial?6:3.7
+   g.block(0,h/2,0,12,h,12,q.industrial?'8c5c46':'bea789')
+   g.block(0,h,0,13,.5,13,'62514a')
+   g.front(0,1.7,6.04,2.2,1.47,'465661')
+   if(q.id%3===1)g.block(3,1.36,13,5,2.72,6,'8b7558')
+  }
+  for(let j=0;j<3;j++){
+   const along=17+j*6+q.seed*8,side=(j-1)*5,h=6+q.id%4
+   g.pole(side,0,along,.26,h,'68533f',5)
+   g.pole(side,h-3,along,3.9,5.3,j?'637342':'798752',7,2.2)
+   g.pole(side+1,h-2,along+1,3.35,3.86,'75834a',6,2)
+  }
+ }
+ return g
+}
+function streamCorridor(renderer){
+ const live=new Map(),ground=new Batch()
+ ground.tile(0,0,5200,5200,-.036,'89905e')
+ const grass=renderer.create(ground)
+ return eye=>{
+  grass([eye.x,0,eye.z,0])
+  const range=Math.min(districtView(),grade().far*1.85)
+  for(const [k,c] of corridor.cells){
+   const d=Math.hypot(eye.x-c.x,eye.z-c.z),previous=live.get(k)
+   if(d>range+155){if(previous){previous.draw.dispose();live.delete(k)}continue}
+   const detail=d<grade().near+(previous?.detail?125:105)
+   if(!previous||previous.detail!==detail){
+    previous?.draw.dispose()
+    live.set(k,{detail,draw:renderer.create(corridorBatch(c,detail))})
+   }
+   live.get(k).draw([0,0,0,0],!!rideFrame)
+  }
+ }
+}
+function corridorSigns(){
+ for(const line of ['1   BELMONT','6   MYRTLE'])letters(line,cream,'822d22','bold 66px Arial')
+}
+function streetParcel(g,q,detail){
+ const {x,z,yaw,seed:u,id}=q
+ g.set(x,z,yaw)
+ const brick=['974f39','9a6c51','b48a65','784b38'][id%4],wall=['e0c7a2','b1bfa9','e6d9b9','bcaa8f','c0b9a4'][id%5]
+ if(q.shop||q.industrial){
+  const h=q.industrial?6+id%4:q.id%3===1?8:4.7,w=14.6
+  g.block(0,h/2,0,w,h,14,brick)
+  g.block(0,h-.25,0,w+.24,.29,14.23,'dbba90')
+  g.block(0,1.9,7.04,12.8,2.85,.09,'394958')
+  if(detail){
+   for(let k=-6;k<=6;k+=2){
+    g.block(k,1.88,7.15,.22,2.9,.22,'e3cfa9')
+    if(h>7)g.front(k,5.64,7.03,1.28,1.92,'465661')
+   }
+   if(!q.industrial){
+    g.block(0,3.32,7.8,13.3,.2,1.7,id%2?'3f7060':'a54332')
+    for(let i=-6;i<=6;i++)g.block(i,3.28,8,.32,.2,1.58,'e4cc99')
+   }else g.block(0,1.63,7.26,5.4,3.26,.18,'775f49')
+  }
+ }else{
+  const h=3.86,r='5e4e41',w=5+u
+  g.block(0,h/2,0,w*2,h,11,wall)
+  g.block(0,.32,0,w*2+.3,.64,11.4,'8c745d')
+  for(const side of [-1,1]){
+   g.quad([[0,6,-5.95],[0,6,5.95],[side*(w+.57),3.77,5.95],[side*(w+.57),3.77,-5.95]],r,side>0?.8:1)
+   g.front(side*3,2.16,5.52,1.59,1.92,'394958')
+   if(detail)g.block(side*3,2.16,5.57,.09,1.92,.14,cream)
+   g.block(side*4.1,1.9,7.02,.2,3.32,.2,cream)
+  }
+  g.quad([[-w,3.82,5.51],[w,3.82,5.51],[0,6,5.51],[0,6,5.51]],wall)
+  g.block(0,.34,6.5,9,.54,2.4,'877966')
+  g.block(0,3.52,6.57,9.6,.22,2.5,r)
+  g.front(0,1.79,5.55,1.19,2.45,'634934')
+  if(detail){
+   g.block(3.5,4.91,-2,1,3.4,.85,'8d4936')
+   g.tile(0,10.6,1.4,6.1,.021,'b2a78a')
+   g.block(0,.17,7.93,2.4,.34,.75,'baae94')
+  }
+ }
+ if(!q.industrial){
+  const x=id%2?-6.8:6.8
+  g.pole(x,0,7,.22,5,'69503a',5)
+  g.pole(x,3.5,7,2.96,3.7,id%3?'647447':'6d7845',7,1.35)
+  if(detail)g.pole(x+.85,4.12,7.8,2.81,2.13,'879052',6,1.28)
+ }
+}

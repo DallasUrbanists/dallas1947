@@ -101,7 +101,7 @@ function readPosition(){
  try{
   const s=JSON.parse(localStorage.getItem(positionKey)),p=s?.p
   if(p&&[p.x,p.z,p.yaw,p.pitch,s.sec,s.facing].every(Number.isFinite)&&
-     p.x>=-148.35&&p.x<=extent.east&&p.z>=extent.south&&p.z<=extent.north&&
+     ((p.x>=-148.35&&p.x<=extent.east&&p.z>=extent.south&&p.z<=extent.north)||corridorWalk(p))&&
      Math.abs(p.pitch)<=PI/2&&s.sec>=0&&s.sec<86400&&[0,1,2,3].includes(s.day)&&
      ['foot','bench','local','ride','seat','coach'].includes(s.mode))return s
  }catch{}
@@ -224,6 +224,7 @@ function interact(){
  }
 }
 function openPoint(p){
+ if((p.x>extent.east||p.z<extent.south||p.z>extent.north)&&corridorWalk(p))return !blockedByTransport(p)
  if(palacePorch(p))return !blockedByTransport(p)
  if(adolphusPost(p)||entranceProjectionBlocks(p))return false
  const rise=courthouseFoot(p)||municipalFoot(p)
@@ -312,7 +313,7 @@ function move(dt){
     if(walking)avatarYaw=angleToward(avatarYaw,heading+Math.atan2(s,f),1-Math.exp(-dt*14))
    }
    if(walking)walkCycle+=dt*speed*4.5
-   if((player.x>=-91||player.x< -147)&&Math.min(player.x-extent.west,extent.east-player.x,player.z-extent.south,extent.north-player.z)<.35&&walking&&performance.now()>noticeEnd)notify('Edge of the district  ·  M opens the map')
+   if(!corridorWalk(player)&&(player.x>=-91||player.x< -147)&&Math.min(player.x-extent.west,extent.east-player.x,player.z-extent.south,extent.north-player.z)<.35&&walking&&performance.now()>noticeEnd)notify('Edge of the district  ·  M opens the map')
  }
 }
 function eyeCamera(){
@@ -383,7 +384,20 @@ function updateHud(cam){
  }
  $('compass').textContent=['N','NE','E','SE','S','SW','W','NW'][mod(Math.round(cam.yaw*4/PI),8)]
  $('exit').hidden=!(mode==='coach'&&trainTime(sec).open)&&!(aboard()&&train.open&&(train.j===boardedAt||cameraSettings.mode==='third'))
- routeStrip();connectionHud();uiHud()
+ routeStrip();connectionHud()
+ if(mode==='foot'&&corridorWalk(player)){
+  const here=metres(player)
+  let stop=pairRoutes[0].stops[0],distance=Infinity
+  for(const r of pairRoutes)for(const q of r.stops){
+   const d=dist(here,q.platform)
+   if(d<distance){distance=d;stop=q}
+  }
+  $('where').textContent=stop.name
+  $('route').textContent=playerDistance(distance)+' to stop'
+  $('lineNo').textContent='1/6'
+  $('storeGuide').textContent='Streetcars · M for the map'
+ }
+ uiHud()
  if(performance.now()>noticeEnd)$('notify').hidden=true
 }
 function resume(recapture=false){

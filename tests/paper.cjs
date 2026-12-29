@@ -73,6 +73,13 @@ for(const r of book)for(let day=0;day<3;day++){
   assert(plain.includes('Central Time')&&plain.includes('To board, '))
   for(const name of [a.points[0],a.points.at(-1)])assert(plain.includes('<strong>'+esc(name)+'</strong>'))
   assert.equal(plain.includes('id="rideWay"'),!!paper.reverse)
+  if(['1','6'].includes(a.line)){
+   playableLines=[{line:a.line,stop:a.points[0],through:true}]
+   const control=boardingSelector(a)
+   assert(control.includes('Meet car '+a.line))
+   assert.equal(control.split('<option ').length-1,board.starts.length)
+   playableLines=[]
+  }
   if(a.line&&paper.reverse&&paper.reverse.line!=r.line)assert(plain.includes('one way from')&&plain.includes(esc((back?r:paper.reverse).name)+'</button>'))
   if(paper.reverse&&(!a.line||paper.reverse.line==r.line))assert(plain.includes('both ways between'))
   assert(plain.includes('selected>'+paperDays[day].split(',')[0]+' schedule'))

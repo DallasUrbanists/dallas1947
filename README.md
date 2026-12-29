@@ -4,7 +4,11 @@ An interactive historical reconstruction of downtown Dallas in 1947, produced by
 
 Play at [Dallas1947.com](https://dallas1947.com/). This repository contains the browser game and the source files required to rebuild the standalone static page. Research notes, archival comparison images, raw source scans, private validation artifacts, and internal source archives are maintained separately.
 
-## Playable world expansion · 02
+## Playable world expansion · 03
+
+In **Choose an experience**, select **1 · Belmont** or **6 · Myrtle**. Board with **E** and use **E** again for a seat. Stay aboard at the end for the paired service when scheduled. **X** steps off while the doors are open. The map and the passenger timetable can also take you to an intermediate stop or a particular terminal departure. See [corridor notes](docs/belmont-myrtle.md) for the operating model and limitations.
+
+### Integrated game map
 
 Open `index.html`, enter Downtown and press **M** for the game map. **R** also opens the Atlas. **Locate me** restores the player view. Search for Commerce at Harwood, choose a Route 10 stop, then use **Meet next** to visit a departure. **E** boards during a stop. **M** shows the vehicle and heading. **X** exits at a stop. The [integration notes](docs/playable-expansion.md) and [coverage table](docs/expansion-coverage.md) distinguish current rides from Atlas geography.
 

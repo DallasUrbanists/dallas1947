@@ -486,6 +486,7 @@ function graphics(useBabylon){
  }
  // Reserve every close-up sign before uploading the fixed texture.
  for(let k=0;k<16;k++)if(k%3===2)shop(new Batch(),0,12.77,8,k,true,'TAILOR')
+ corridorSigns()
  const coarse=blocks.map(b=>districtBlock(b,false))
  const siteLow=streamedSites.map(site=>finishAdolphus(site.build(0)))
  const wilsonLow=finishAdolphus(buildWilson(0)),majesticLow=finishAdolphus(buildMajestic(0)),unionLow=finishAdolphus(buildUnion(0)),mercLow=finishAdolphus(buildMerc(0)),hotelLow=finishAdolphus(buildAdolphus(0)),magnoliaLow=finishAdolphus(buildMagnolia(0)),lifeLow=finishAdolphus(buildLife(0)),gulfLow=finishAdolphus(buildGulf(0)),kirbyLow=finishAdolphus(buildKirby(0)),courtLow=finishAdolphus(buildCourthouse(0)),cityLow=finishAdolphus(buildMunicipal(0))
@@ -508,6 +509,7 @@ function graphics(useBabylon){
    vehicles.get(k)([q.x,0,q.z,q.yaw],!seatedView())
  }
  const wires=new Map(),signals=new Map()
+ const drawCorridor=streamCorridor(r)
  const neighborhoods=makeBlockCache(r,coarse),drawHotel=landmarkRenderer(r,hotelLow),drawMagnolia=landmarkRenderer(r,magnoliaLow,buildMagnolia),drawLife=landmarkRenderer(r,lifeLow,buildLife),drawGulf=landmarkRenderer(r,gulfLow,buildGulf),drawKirby=landmarkRenderer(r,kirbyLow,buildKirby),drawCourt=landmarkRenderer(r,courtLow,buildCourthouse),drawCity=landmarkRenderer(r,cityLow,buildMunicipal)
  function resize(){
    const [w,h]=renderSize(innerWidth,innerHeight,window.devicePixelRatio)
@@ -522,6 +524,7 @@ function graphics(useBabylon){
    draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0],!!rideFrame);drawFurniture([0,0,0,0],!seatedView());drawRails([0,0,0,0])
    const opacity=benchmark?solidWalls:fades(storeCutaway(cam))
    drawArchitecture(storeDraws,[0,0,0,0],opacity)
+   if(!benchmark)drawCorridor(eye)
    neighborhoods(eye,opacity,benchmark)
    drawMagnolia(eye,benchmark)
    drawKirby(eye,benchmark)

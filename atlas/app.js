@@ -285,7 +285,7 @@ function openMap(){
  const items=[],index=new Map(),platforms=new Map()
  const {objects:features,places,locators,tapers}=city
  const allRoutes=atlasNetwork(city,linesCatalog.services)
- let scene=null,pin=null,returnBoard=null
+ let scene=null,pin=null,returnBoard=null,meetDay=null
  function add(f){
   const pts=f.paths.flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
   f.box=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
@@ -325,6 +325,7 @@ function openMap(){
   return ''
  }
  function drawOverlays(highlight){
+  if(scene?.tracks&&visible.limits)for(const track of scene.tracks)highlight.push('<path d="'+path(track.map(screen))+'" stroke="#12635b" stroke-dasharray="8 5" stroke-width="2"/>')
   if(scene&&visible.limits)highlight.push('<path d="'+path(scene.edge.map(screen))+'Z" stroke="#12635b" stroke-dasharray="8 5" stroke-width="2.5"/>')
  }
  function collectLabels(){}
@@ -362,7 +363,7 @@ function openMap(){
   move([...scene.center,W<620?.72:.95],duration)
  }
  function setScene(data,calendar){
-  scene=data;day=calendar;returnBoard=null
+  scene=data;day=calendar;meetDay=null;returnBoard=null
   $('#gmLocate').hidden=$('#gmLegend').hidden=!scene
   $('#gmPin').hidden=!scene||!pin
   const now=$('#gmNow')
@@ -527,14 +528,14 @@ function openMap(){
    clear()
    return
   }
-  if(scene&&b.dataset.meet!=null)return window.parent.postMessage({type:'meet-stop',line:b.dataset.line,i:+b.dataset.meet},'*')
+  if(scene&&b.dataset.meet!=null)return window.parent.postMessage({type:'meet-stop',line:b.dataset.line,i:+b.dataset.meet,day:meetDay},'*')
   if(b.dataset.schedule){
    const id=b.dataset.schedule,prior=returnBoard?.id===id?returnBoard:null
    return navigateAtlas('routes/'+id+'/'+(prior?.schedule||serviceDays[day])+'/'+(prior?.back?'return':'out'))
   }
   if(go!=null)return pick(items[go])
   if(d!=null){
-   day=+d;returnBoard=null
+   day=+d;meetDay=day;returnBoard=null
    const schedules=[...info.querySelectorAll('.times')]
    const open=schedules.map(s=>s.open),top=info.scrollTop
    panel(describe(selected))
@@ -553,7 +554,7 @@ function openMap(){
  sync()
  new ResizeObserver(resize).observe(canvas)
  function journeyView(v){
-  day=v.day
+  day=v.day;meetDay=day
   if(!v.line)return pick(features.find(o=>o.name.startsWith(v.station)))
   const route=allRoutes.find(r=>r.service?pamphletId(r.service)===v.line:r.line===v.line)
   if(!route)return
@@ -563,7 +564,9 @@ function openMap(){
   if(v.stop){
    const pt=route.paths[0][0]
    move(target(pt,1.45,viewport(true)),490)
-   panel('<h2>'+esc(route.from)+'</h2><p>'+esc(route.name)+'</p>'+schedule(route))
+   const start=scene?.stops.find(s=>s.line===route.line&&s.name===route.from)
+   panel('<h2>'+esc(route.from)+'</h2><p>'+esc(route.name)+'</p>'+schedule(route)+
+    (start?button('data-meet="0" data-line="'+esc(route.line)+'"','Meet next '+esc(route.line)+' · '+esc(start.name)):''))
   }
  }
  return {journeyView,resize,search,submit,setScene,selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}

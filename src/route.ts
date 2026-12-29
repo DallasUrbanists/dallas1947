@@ -31,7 +31,8 @@ function routeMarkers(points,localLine){
  $('journey').setAttribute('aria-label',localLine?'Open city lines':'Open route map')
  $('routeDots').innerHTML=points.map((q,i)=>{
   const f=localLine?(q.s-points[0].s)/(points.at(-1).s-points[0].s):i/(points.length-1)
-  return '<i style="left:'+100*f+'%"></i>'
+  const size=points.length>35?'width:2px;height:5px;':''
+  return '<i style="left:'+100*f+'%;'+size+'"></i>'
  }).join('')
 }
 function routeStrip(){

@@ -10,7 +10,7 @@ uniform vec4 carB;
 uniform vec4 carC;
 vec2 plan(vec2 p){return (p+vec2(256.,512.))/vec2(2048.,1024.);}
 float occlusion(vec3 p,vec3 normal,float distanceToEye){
- if(sun.z<1. || solarDir.y<=0.)return 0.;
+ if(sun.z<1. || solarDir.y<=0. || abs(p.z)>512. || p.x>1792.)return 0.;
  vec3 dir=solarDir.xyz;
  float steps=distanceToEye>110.?min(6.,sun.z):sun.z;
  float covered=0.;

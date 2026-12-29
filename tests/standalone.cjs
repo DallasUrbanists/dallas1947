@@ -84,6 +84,12 @@ assert.equal(ids.enterSpinner.hidden,true)
 assert.equal(ids.enterArrow.hidden,false)
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
+function gameCorridorTests(){
+ state('gameReady=true')
+ require('./belmont.cjs')(state)
+ state("mode='intro';resume();gameReady=false")
+}
+if(process.argv.includes('--corridor')){gameCorridorTests();process.exit(0)}
 // Idle movement must not repeatedly invert the survey projection.
 assert(state(`(()=>{
  const saved={mode,player,walking}
@@ -1555,7 +1561,7 @@ assert(ids.mapArt.viewBox.split(' ').map(Number).every(Number.isFinite))
 ids.navTransit.onclick();assert.match(ids.contents.innerHTML,/Seventh/);assert.match(ids.contents.innerHTML,/Sunset/)
 // Compare the hit regions, service membership and strokes at two sizes.
 const routes=state('mapServices()'),corridors=state('transitCorridors(mapServices())')
-assert.equal(corridors.length,18)
+assert.equal(corridors.length,19)
 const layoutAt=(width,height)=>{
  const scale=Math.min(width/1770,height/760)
  return state('transitLayout(transitCorridors(mapServices()),q=>({x:(q.x-635)*'+scale+'+'+width/2+',y:(q.y-32)*'+scale+'+'+height/2+'}),'+scale+')')
@@ -1597,10 +1603,13 @@ function testMapTap(width,height){
  tap(onStreet[2]);ids.mapChoice0.onclick()
  assert.equal(state('chosenLine'),onStreet[2].ids[0])
  assert.equal(ids.mapArt.viewBox,box)
- const single=map.find(r=>r.id===6).strokes.find(s=>s.ids.length===1&&Math.abs(s.a.y-s.b.y)>50)
- hover(single);assert.equal(ids.lineTip.hidden,false);assert.match(ids.lineTip.textContent,/1 · Belmont/)
+ const single=map.find(r=>r.id===6).strokes.find(s=>s.ids.length===2&&s.ids.includes(17)&&Math.abs(s.a.y-s.b.y)>50)
+ hover(single);assert.equal(ids.lineTip.hidden,false);assert.match(ids.lineTip.textContent,/2 lines/)
  ids.cityMap.onpointerleave();assert.equal(ids.lineTip.hidden,true)
  tap(single)
+ assert.match(ids.mapChoices.innerHTML,/Belmont/)
+ assert.match(ids.mapChoices.innerHTML,/Myrtle/)
+ ids['mapChoice'+single.ids.indexOf(6)].onclick()
  assert.equal(state('chosenLine'),6)
  assert.equal(ids.mapChoices.hidden,true)
  assert.equal(ids.mapArt.viewBox,box)
@@ -1611,11 +1620,11 @@ function testMapTap(width,height){
 }
 testMapTap(900,380);testMapTap(340,252)
 let totalStops=0
-for(let i=-1;i<17;i++){
+for(let i=-1;i<18;i++){
  selectLine(i)
  const svg=ids.transitArt.innerHTML
- assert.equal(svg.match(/stroke="#245775"/g).length,17)
- assert.equal(svg.match(/opacity="0.75"/g).length,17)
+ assert.equal(svg.match(/stroke="#245775"/g).length,18)
+ assert.equal(svg.match(/opacity="0.75"/g).length,18)
  assert.equal(svg.match(/stroke="#c52c21"/g).length,1)
  assert(!/NaN|Infinity/.test(svg))
  const count=state(i<0?'stops.length':'localRoutes['+i+'].stops.length')
@@ -1626,8 +1635,8 @@ for(let i=-1;i<17;i++){
   assert.match(ids.tripCard.innerHTML,/Explore on foot|Visit stop/)
  }
 }
-assert.equal(totalStops,200)
-console.log('Verified direct and shared line selection at desktop and phone map sizes, 200 stops and animated cluster bounds')
+assert.equal(totalStops,304)
+console.log('Verified direct and shared line selection at desktop and phone map sizes, 304 stops and animated cluster bounds')
 selectLine(2);ids.marker0.onclick();ids.goCar.onclick();frame(t+=12);assert.equal(ids.sheet.hidden,true)
 press('n');ids.navTerminals.onclick();header('City map');assert.match(ids.contents.innerHTML,/Union Terminal/)
 ids.navPlaces.onclick();assert.equal(state('panel'),'places')
@@ -2767,6 +2776,7 @@ async function testTouchControls(){
  assert.equal(state('mode'),'foot')
 
  state("mode='intro';resume();gameReady=false")
+ gameCorridorTests()
  ids.chooseExperience.onclick();ids.placeRecord.onclick();assert(ids.gameLoading.open)
  state('recoverGraphics()')
  assert(!ids.gameLoading.open)

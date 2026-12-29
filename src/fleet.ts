@@ -2,6 +2,7 @@
 // bodies, rail heads and pole shoes. The operating clock stays in the old reference frame.
 const fleetProfiles=new Map()
 function fleetProfile(index){
+ if(localRoutes[index]?.through)return localRoutes[index].points
  if(fleetProfiles.has(index))return fleetProfiles.get(index)
  let path
  if(index<0){
@@ -98,7 +99,7 @@ function localWires(g,props=g){
  mark({x:13.9,z:2.1},{x:69.9,z:2.1},true,true)
  mark({x:-2.1,z:-13.9},rail(TRIPS.span+119),true,true)
  for(const r of localRoutes){
-  if(r.kind==='bus')continue
+  if(r.through||r.kind==='bus')continue
   const tram=r.kind==='tram'
   for(let j=1;j<r.points.length;j++){
    const a=r.points[j-1],b=r.points[j]
@@ -122,6 +123,7 @@ function localWires(g,props=g){
  }
  const stations=[]
  for(const r of localRoutes)for(const q of r.stops){
+  if(r.through&&(q.z>273||q.z< -338))continue
   const group=stations.find(u=>u.q.name===q.name&&Math.hypot(u.q.sideX-q.sideX,u.q.sideZ-q.sideZ)<6)
   if(group)group.lines.push(r.line)
   else stations.push({q,lines:[r.line],kind:r.kind})

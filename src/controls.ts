@@ -74,7 +74,7 @@ function atlasTab(){
 }
 function syncAtlas(refreshScene=true){
  if(!atlasDialog.open)return
- if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,stop:r.stops[0].name}))},'*')
+ if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,through:r.through,stop:r.stops[0].name}))},'*')
  atlasFrame.contentWindow?.postMessage?.('atlas:view:'+(atlasTab()||'game-map'),'*')
 }
 let atlasReturn='atlasBtn'
@@ -122,6 +122,7 @@ addEventListener('message',(e:MessageEvent)=>{
   const {line,i}=e.data,r=localRoutes.find(r=>r.line===line)
   if(!r||!Number.isInteger(i)||i<0||i>=r.stops.length-1)return
   closeAtlas()
+  if(r.through&&[0,1,2].includes(e.data.day))activeDay=e.data.day
   localStreet(r.index,i,true)
   return
  }

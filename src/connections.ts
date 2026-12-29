@@ -67,9 +67,13 @@ function stepDown(){
 function syncRider(){
  if(mode!=='local'){riding=null;return}
  let next=services.find(v=>v.key===riding?.key)
+ if(!next&&riding?.nextKey){
+  next=services.find(v=>v.key===riding.nextKey)
+  if(next){chosenBoard=0;setLine(next.route,0);notify(next.line+'  ·  '+next.destination)}
+ }
  if(!next||next.stop>=localRoutes[next.route].stops.length){if(riding)stepDown();return}
  riding=next
- if(next.open&&next.final&&next.left<4)stepDown()
+ if(next.open&&next.final&&!next.nextKey&&next.left<4)stepDown()
 }
 function passengerCamera(v){
  const a=riding
@@ -79,7 +83,7 @@ function connectionHud(){
  if(mode==='local'&&riding){
    let a=riding,r=localRoutes[a.route]
    $('where').textContent=r.destination
-   $('route').textContent=a.name+' · '+(a.open?'Doors open ':'in ')+waitText(a.left)
+   $('route').textContent=a.turning?'Turning for '+a.name:a.age< -30?'Layover · Departs in '+waitText(-a.age):a.name+' · '+(a.open?'Doors open ':'in ')+waitText(a.left)
    $('lineNo').textContent=r.line
    $('storeGuide').hidden=true
    $('exit').hidden=!a.open
@@ -156,7 +160,7 @@ function localTripCard(i,j){
   '<div class="mapActions"><button class="chip" id="goSide">Visit stop</button>'+
   (!last&&next?'<button class="primary" id="goCar">Meet '+typeLabel[r.kind].toLowerCase()+' · '+clock(next.time,false)+'</button>':'')+'</div></div>'+
   (links?'<details><summary>Nearby connections</summary><div class="selectors">'+links+'</div></details>':'')+
-  '<details><summary>Route evidence &amp; access</summary><p>'+r.note+' '+r.ids+' · '+r.confidence+'. Stops, intervals, assignment and loads are modeled. Nearby distances are straight-line estimates. Use E to board, sit or leave and X to leave at any open stop. Cars continue beyond this window of downtown.</p><p>Segregation constrained Black passengers’ access and seating in Dallas. The game does not enforce racial restrictions. Vehicle-specific rules, fares and transfer eligibility remain unresolved. A connection here indicates proximity only.</p></details>'
+  '<details><summary>Route evidence &amp; access</summary><p>'+r.note+' '+r.ids+' · '+r.confidence+'. Stops, intervals, assignment and loads are modeled. Nearby distances are straight-line estimates. Use E to board, sit or leave and X to leave at any open stop. '+(r.through?'Stay aboard through the terminal turn for the paired service when a return is scheduled.':'Cars continue beyond this window of downtown.')+'</p><p>Segregation constrained Black passengers’ access and seating in Dallas. The game does not enforce racial restrictions. Vehicle-specific rules, fares and transfer eligibility remain unresolved. A connection here indicates proximity only.</p></details>'
  nearby.slice(0,4).forEach(({other,n},k)=>$('link'+k).onclick=()=>{dispatchView(other.index,n);$('chooseLine').focus()})
  $('goSide').onclick=()=>localStreet(i,j)
  if(!last&&next)$('goCar').onclick=()=>localStreet(i,j,true)

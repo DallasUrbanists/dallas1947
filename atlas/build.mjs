@@ -1,4 +1,5 @@
 import vm from 'node:vm'
+import {compileBelmont} from '../transport/local/belmont.mjs'
 import {vehicles} from './vehicles.mjs'
 import {modelSource} from './models.mjs'
 import {portraits} from './portraits.mjs'
@@ -68,7 +69,7 @@ export function walkingCast(people){
   return faces
  })
 }
-export function buildAtlas(model,files,people){
+export function buildAtlas(model,files,people,receive=()=>{}){
  const source=modelSource(files),records=JSON.parse(read('buildings.json'))
  const survey=JSON.parse(read('../roadmap/survey.json')).buildings
  const photos=JSON.parse(read('../roadmap/photos.json'))
@@ -90,7 +91,9 @@ export function buildAtlas(model,files,people){
  const skyline=portraits(source,records)
  const directory=JSON.stringify(records).replaceAll('<','\\u003c')
 
- const payload=JSON.stringify(playerData(model)).replaceAll('<','\\u003c')
+ const city=playerData(model)
+ receive(compileBelmont(city))
+ const payload=JSON.stringify(city).replaceAll('<','\\u003c')
  const {carriers,services}=JSON.parse(read('services.json'))
  const local=JSON.parse(payload).routes
  const pairs=vm.runInNewContext(shared('fleet.js')+'\n;fleetPairs')
