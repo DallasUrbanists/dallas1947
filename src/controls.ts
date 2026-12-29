@@ -67,6 +67,7 @@ let atlasOpenedAt=0,atlasFromMenu=false
 // The top window owns all in-game entries, including tabs in the srcdoc frame.
 function atlasTab(){
  if(typeof location==='undefined')return ''
+ if(/^#atlas\/buildings(?:\/[a-zA-Z0-9-]+)?$/.test(location.hash))return location.hash.slice(7)
  return location.hash==='#atlas/photos'?'photos':
   ['#atlas','#atlas/game-map'].includes(location.hash)?'game-map':''
 }
@@ -106,7 +107,7 @@ addEventListener('message',(e:MessageEvent)=>{
  if(e.source!==atlasFrame.contentWindow||!atlasDialog.open)return
  if(e.data==='dallas1947:close-atlas')return closeAtlas()
  if(e.data==='atlas:ready')return syncAtlas()
- if(e.data!=='atlas:photos'&&e.data!=='atlas:game-map')return
+ if(typeof e.data!=='string'||!/^atlas:(photos|game-map|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(e.data))return
  const tab=e.data.slice(6)
  if(tab!==atlasTab())history.pushState(null,'','#atlas/'+tab)
  syncAtlas()

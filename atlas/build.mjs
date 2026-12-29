@@ -1,3 +1,5 @@
+import {modelSource} from './models.mjs'
+import {portraits} from './portraits.mjs'
 import fs from 'node:fs'
 const here=name=>new URL(name,import.meta.url)
 const read=name=>fs.readFileSync(here(name),'utf8').replaceAll('\r\n','\n')
@@ -45,10 +47,30 @@ export function playerData(model){
  const pin=({name,center,district})=>({name,center,district})
  return {objects,tapers,routes,places:places.map(pin),locators:locators.map(pin),outline:cityDisplay.outline}
 }
-export function buildAtlas(model){
+export function buildAtlas(model,files){
+ const source=modelSource(files),records=JSON.parse(read('buildings.json'))
+ const survey=JSON.parse(read('../roadmap/survey.json')).buildings
+ const photos=JSON.parse(read('../roadmap/photos.json'))
+ for(const b of records){
+  const set=new Set(b.sites)
+  const pts=survey.filter(f=>set.has(f.id)).flatMap(f=>f.rings.flat())
+  if(!pts.length&&b.key!=='Union')throw Error('No footprint '+b.name)
+  b.pin=pts.length?[0,1].map(i=>{
+   const values=pts.map(p=>p[i])
+   return (Math.min(...values)+Math.max(...values))/2
+  }):[-96.80743,32.77617]
+  for(const p of photos.filter(p=>set.has(p.site))){
+   const src=p.license?'data:image/jpeg;base64,'+read('../roadmap/'+p.id+'.b64').trim():''
+   b.photos.unshift([p.url,[p.title,p.date,p.credit,p.license?'CC '+p.license.toUpperCase():''].filter(Boolean).join(' · '),src])
+   b.refs[p.url]=p.subject+' · '+p.credit
+  }
+ }
+ portraits(source,records)
+ const directory=JSON.stringify(records).replaceAll('<','\\u003c')
+
  const payload=JSON.stringify(playerData(model)).replaceAll('<','\\u003c')
- const code='const city='+payload+';\n'+shared('map-layout.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js'))
- const styles=shared('style.css')+shared('game-map.css')+read('style.css')
+ const code=source+'\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js'))
+ const styles=shared('style.css')+shared('game-map.css')+read('style.css')+read('directory.css')
  const html=read('template.html').replace('<!--:styles-->',()=>styles).replace('/*:code*/',()=>code)
  fs.writeFileSync(here('index.html'),html)
  return html

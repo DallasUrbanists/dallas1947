@@ -8,6 +8,6 @@
     "build": "node build.mjs",
     "roadmap:sync": "node roadmap/sync.mjs",
     "roadmap:check": "node tests/roadmap.cjs",
-    "test": "node build.mjs && node tests/roadmap.cjs && node tests/heroes.cjs && node tests/standalone.cjs"
+    "test": "node build.mjs && node tests/roadmap.cjs && node tests/buildings.cjs && node tests/heroes.cjs && node tests/standalone.cjs"
   }
 }

@@ -21,7 +21,7 @@ if(JSON.parse(people).length!==6)throw Error('Expected the six Dallas characters
 let source='const PEOPLE=/*CAST_BEGIN*/'+people+'/*CAST_END*/;\nconst PARCELS='+read('model/parcels.json')+',SECTIONS='+read('model/sections.json')+',TRIPS='+read('model/trips.json')+',PCC='+JSON.stringify(model)+';\n'+code
 // Embed only the player page. The internal roadmap is a separate URL.
 let atlasHTML
-const roadmapHTML=buildRoadmap(model=>{atlasHTML=buildAtlas(model)})
+const roadmapHTML=buildRoadmap(model=>{atlasHTML=buildAtlas(model,files)})
 const atlasSource='const ATLAS_PAGE='+JSON.stringify(atlasHTML).replaceAll('<','\\u003c')+';\n'
 const heroes=JSON.parse(read('model/heroes.json')).map(({i,name})=>({
  name,data:fs.readFileSync('model/heroes/'+i+'.webp','base64')

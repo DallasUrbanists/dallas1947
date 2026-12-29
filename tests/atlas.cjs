@@ -8,7 +8,7 @@ module.exports=async function testAtlas(game){
  for(const path of ['atlas/index.html','roadmap/index.html']){
   if(fs.existsSync('dist/index.html'))assert.equal(fs.readFileSync('dist/'+path,'utf8'),fs.readFileSync(path,'utf8'))
  }
- assert.equal((page.match(/<button [^>]*data-tab=/g)||[]).length,2)
+ assert.equal((page.match(/<button [^>]*data-tab=/g)||[]).length,3)
  const script=page.split('<script>')[1].split('</script>')[0]
  const data=JSON.parse(script.split('const city=')[1].split(';\n')[0])
  const audit=/\b(roadmap|research|provisional|unverified|verified|trial|evidence|estimated?|assumed|D\d{2,}|GIS|progress|phase 0|source|audit|coverage|placeholder)\b/i
@@ -18,7 +18,15 @@ module.exports=async function testAtlas(game){
  assert.match(game,/<button class="outline" id="chooseExperience">[^]*?<\/button><button class="outline" id="atlas"[^>]*>Atlas [^]*?id="titleSettings"[^>]*>Settings /)
  assert.equal((game.match(/id="atlas"/g)||[]).length,1)
  assert.match(page,/<section id="photos"[^>]*>\s*<h1>Photo catalog<\/h1>\s*<p>This page is under construction<\/p>\s*<\/section>/)
- assert(!/data-photo=|data:image\/jpeg;base64,|id="picture"/.test(page))
+ assert(!/data-photo=|id="picture"/.test(page))
+ const records=JSON.parse(script.split('const buildings=[').at(-1).split(';\n')[0].replace(/^/,'['))
+ assert.equal(records.length,133)
+ assert.equal(new Set(records.map(b=>b.key)).size,133)
+ for(const b of records){
+  assert(b.about&&b.address&&b.plate.startsWith('iVBOR')&&b.photos.length,b.name)
+  assert(b.pin[0]>-96.83&&b.pin[0]<-96.77&&b.pin[1]>32.76&&b.pin[1]<32.80,b.name)
+  for(const url of Object.keys(b.refs))assert(/^https?:$/.test(new URL(url).protocol))
+ }
  assert.equal(data.routes.length,35)
  assert.equal(data.routes.flatMap(r=>r.calls).length,1275)
  assert.equal(data.objects.filter(f=>f.type==='building').length,1710)
@@ -32,12 +40,12 @@ module.exports=async function testAtlas(game){
   const els=new Map(),pending=[],noop=()=>{}
   function select(k){
    if(!els.has(k))els.set(k,{dataset:{},clientWidth:width,clientHeight:height,offsetHeight:150,
-    hidden:['#gmLayers','#gmInfo','#gmTip','#gmKey','#photos'].includes(k),innerHTML:'',style:{},setAttribute(a,v){this[a]=v},addEventListener(a,f){this['on'+a]=f},
-    focus:noop,hasAttribute:()=>false,querySelectorAll:()=>[],getBoundingClientRect:()=>({left:0,top:0,width,height}),
+    hidden:['#buildingDirectory','#gmLayers','#gmInfo','#gmTip','#gmKey','#photos'].includes(k),innerHTML:'',style:{},setAttribute(a,v){this[a]=v},addEventListener(a,f){this['on'+a]=f},
+    replaceChildren:noop,focus:noop,hasAttribute:()=>false,querySelectorAll:()=>[],getBoundingClientRect:()=>({left:0,top:0,width,height}),
     showModal(){this.open=true},close(){this.open=false}})
    return els.get(k)
   }
-  const tabs=['game-map','photos'].map(tab=>({dataset:{tab},setAttribute:noop}))
+  const tabs=['game-map','photos','buildings'].map(tab=>({dataset:{tab},setAttribute:noop}))
   const env={document:{querySelector:select,querySelectorAll:s=>s==='[data-tab]'?tabs:[],addEventListener:noop},
    location:{hash:''},history:{pushState(a,b,h){env.location.hash=h}},window:{scrollTo:noop,addEventListener(k,f){this[k]=f}},ResizeObserver:class{observe(){}},
    requestAnimationFrame:f=>pending.push(f),matchMedia:()=>({matches:true}),console}
@@ -84,10 +92,19 @@ module.exports=async function testAtlas(game){
     assert.match(info.innerHTML,/View route/)
    }
   }
+  tabs[2].onclick()
+  assert.equal(env.location.hash,'#buildings')
+  assert.equal(select('.resultCount').textContent,'133 of 133 buildings')
+  const bInput=select('.bsearch input')
+  bInput.value='busch';bInput.oninput()
+  assert.match(select('.bgrid').innerHTML,/Kirby Building/)
+  bInput.value='2024 Commerce';bInput.oninput()
+  assert.match(select('.bgrid').innerHTML,/Waters Building/)
+  bInput.value='';bInput.oninput()
   tabs[1].onclick();assert(root.hidden);assert.equal(env.location.hash,'#photos')
   env.location.hash='';env.window.hashchange();assert(!root.hidden)
   env.location.hash='#photos';env.window.hashchange();assert(root.hidden)
   tabs[0].onclick();flush();assert(!root.hidden)
  }
- console.log('Atlas passed · two tabs, eleven layers, split transit, photo placeholder, search, desktop and phone')
+ console.log('Atlas passed · three tabs, eleven layers, split transit, photo placeholder, search, desktop and phone')
 }

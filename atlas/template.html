@@ -19,6 +19,7 @@
 <main>
  <nav aria-label="Atlas">
   <button aria-pressed="true" data-tab="game-map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M17 6l-3 8-8 4 4-9z"/></svg>Game map</button>
+  <button aria-pressed="false" data-tab="buildings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V8h5v13m0-18h10v18M12 7h1m2 0h1m-4 4h1m2 0h1m-4 4h1m2 0h1"/></svg>Buildings</button>
   <button aria-pressed="false" data-tab="photos"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 17 6-6 6 6 3-3 4 4"/><circle cx="16" cy="9" r="1.5"/></svg>Photo catalog</button>
  </nav>
  <section id="game-map" aria-label="Game map of Dallas, March 2, 1947">
@@ -53,6 +54,7 @@
   <div id="gmBar"><div class="gmCard cityDate">Dallas <i>·</i> March 2, 1947</div><span id="gmScale"></span></div>
   <div id="gmTip" hidden></div>
  </section>
+ <section id="buildingDirectory" hidden aria-label="Buildings"></section>
  <section id="photos" hidden aria-label="Photo catalog">
   <h1>Photo catalog</h1>
   <p>This page is under construction</p>

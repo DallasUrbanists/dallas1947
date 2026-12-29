@@ -168,25 +168,28 @@ function openMap(){
 }
 
 const map=openMap()
-function page(tab){
+function page(route){
+ const [tab,key]=route.split('/')
  for(const b of $$('[data-tab]')){
   const active=b.dataset.tab===tab
   b.setAttribute('aria-pressed',active)
-  $('#'+b.dataset.tab).hidden=!active
+  $(b.dataset.tab==='buildings'?'#buildingDirectory':'#'+b.dataset.tab).hidden=!active
  }
+ showBuildings(tab,key)
  if(tab==='game-map')map.resize()
  window.scrollTo(0,0)
 }
 const embedded=window.location?.href==='about:srcdoc'
-const readTab=()=>location.hash==='#photos'?'photos':'game-map'
+const validRoute=s=>/^(?:game-map|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
+const readTab=()=>validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
  window.addEventListener('message',e=>{
-  if(e.source===window.parent&&['atlas:view:photos','atlas:view:game-map'].includes(e.data))page(e.data.slice(11))
+  if(e.source===window.parent&&typeof e.data==='string'&&e.data.startsWith('atlas:view:')&&validRoute(e.data.slice(11)))page(e.data.slice(11))
  })
  window.parent.postMessage('atlas:ready','*')
 }else window.addEventListener('hashchange',()=>page(readTab()))
-for(const b of $$('[data-tab]'))b.onclick=()=>{
- const tab=b.dataset.tab
+for(const b of $$('[data-tab]'))b.onclick=()=>navigateAtlas(b.dataset.tab)
+function navigateAtlas(tab){
  if(embedded)return window.parent.postMessage('atlas:'+tab,'*')
  if(tab===readTab())return
  history.pushState(null,'','#'+tab)
@@ -199,6 +202,7 @@ function leave(){
 $('#back').onclick=e=>{e.preventDefault();leave()}
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape'||e.defaultPrevented)return
+ if($('#photoZoom')?.open)return
  e.preventDefault();leave()
 })
 page(readTab())
