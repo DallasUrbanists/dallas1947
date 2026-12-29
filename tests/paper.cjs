@@ -11,8 +11,10 @@ assert.equal(targetHour([6,10,14],5),0)
 assert.equal(targetHour([6,10,14],10),1)
 assert.equal(targetHour([6,10,14],12),2)
 assert.equal(targetHour([6,10,14],22),2)
-book=city.routes.map(r=>({...r,plate:r.mode==='Streetcar'?'tram':'bus',points:[r.from,r.to],companies:['drt'],group:'Local'})).concat(linesCatalog.services)
+book=city.routes.map(r=>({...r,plate:r.mode==='Streetcar'?'tram':'bus',points:[r.from,r.to],companies:['drt'],group:'Local'})).map(passengerLine).concat(linesCatalog.services)
 assert.equal(new Set(book.map(pamphletId)).size,81)
+assert.equal(book.filter(r=>r.line&&returnLine(r)).length,35)
+assert.equal(returnLine({...book[0],circular:true}),null)
 for(const labels of [['Weekday','Weekend'],['Monday-Thursday','Friday','Saturday','Sunday'],['Weekday','Saturday','Sunday'],['Daily']]){
  const r={schedules:labels.map((label,i)=>({label,key:'s'+i,day:i%3}))}
  for(const schedule of r.schedules){
@@ -33,6 +35,15 @@ for(const r of book)for(let day=0;day<3;day++){
   if(!a)continue
   const board=boardFor(a,day,back)
   assert(board)
+  if(a.line){
+   assert.equal(board.names[0],a.points[0])
+   assert.equal(board.names.at(-1),a.points.at(-1))
+   if(back){
+    assert.equal(board.names[0],b.names.at(-1))
+    assert.equal(board.names.at(-1),b.names[0])
+    if(a.inbound||a.viaLakewood)assert.deepEqual(board.names,[...b.names].reverse())
+   }
+  }
   if(back&&!r.line){stats.journeys+=board.starts.length;stats.visits+=board.starts.length*board.names.length}
   board.starts.forEach((s,j)=>{
    assert(Number.isFinite(s)&&s>=0&&(!j||s>board.starts[j-1]),r.name)
@@ -54,8 +65,8 @@ for(const r of book)for(let day=0;day<3;day++){
   assert(plain.includes('Central Time')&&plain.includes('To board, '))
   for(const name of [a.points[0],a.points.at(-1)])assert(plain.includes('<strong>'+esc(name)+'</strong>'))
   assert.equal(plain.includes('id="rideWay"'),!!paper.reverse)
-  if(a.line&&paper.reverse)assert(plain.includes('one way from')&&plain.includes(esc((back?r:paper.reverse).name)+'</button>'))
-  if(!a.line&&paper.reverse)assert(plain.includes('both ways between'))
+  if(a.line&&paper.reverse&&paper.reverse.line!=r.line)assert(plain.includes('one way from')&&plain.includes(esc((back?r:paper.reverse).name)+'</button>'))
+  if(paper.reverse&&(!a.line||paper.reverse.line==r.line))assert(plain.includes('both ways between'))
   assert(plain.includes('selected>'+paperDays[day].split(',')[0]+' schedule'))
   const intervals=new Set(board.starts.slice(1).map((x,i)=>Math.round((x-board.starts[i])/60)))
   assert.equal(plain.includes('class="bands"'),intervals.size>1)

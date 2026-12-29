@@ -8,7 +8,7 @@ function showRoutes(){
   name:r.name.split(' · ').slice(1).join(' · ')||r.name,line:r.line,color:r.color,image:linesCatalog.localImages[r.line],
   points:[r.from,r.to],group:'Local',companies:['drt'],
   plate:{Streetcar:'tram','Trolley coach':'trolley',Bus:'bus'}[r.mode]
- })).concat(services)
+ })).map(passengerLine).concat(services)
  book=lines
  const group=$('#routeGroup'),company=$('#routeCompany'),list=$('#routeCards')
  company.innerHTML='<option value="">All companies</option>'+Object.entries(carriers).map(([id,name])=>'<option value="'+id+'">'+esc(name)+'</option>').join('')

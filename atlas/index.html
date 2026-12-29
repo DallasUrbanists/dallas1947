@@ -29592,19 +29592,24 @@ function journeyDescription(r){
  const mode=local?city.routes.find(x=>x.line==r.line).mode.toLowerCase():electric?'electric interurban':rail?'passenger train':op==='metro'?'bus':'motor coach'
  const type=rail?mode:mode+(electric||mode==='streetcar'?' line':' route')
  const other=paper.back?paper.r:paper.reverse
- const both=!local&&!!other
- const point=i=>'<strong>'+paperClaim('point'+i,r.points[i])+'</strong>'
+ const both=!!other&&(!local||other.line==r.line)
+ const point=i=>'<strong>'+paperClaim('point'+i,r.points[i],'Estimated',local?b.method:'Principal terminal.')+'</strong>'
  const direction=both?'both ways between ':other||rail?'one way from ':'from '
  const intro='This '+type+' runs '+direction+point(0)+(both?' and ':' to ')+point(end)+'. '
   const where=local||r.points[0]!=='Dallas'?r.points[0]:op==='swg'?'812 Commerce Street':electric?'Dallas Interurban Building':rail?'Dallas Union Terminal':'the motor coach station'
  const location=paperClaim('where',local?'wait at the curb and signal the operator':where,'Estimated','Boarding instructions for the selected departure.',op==='swg'?['D30']:electric?['D55']:b.refs)
  const boarding=local?'To board, '+location+'. ': 'To board, arrive '+(where===r.points[0]?'at the '+(rail||electric?'station':'terminal')+' in ':'at ')+location+' twenty minutes early and confirm '+(rail||electric?'the platform':'the gate')+' with the agent. '
- const sign=local?r.line+' '+r.name:r.points[end]
+ const sign=local?r.line+' '+(r.inbound?r.points[end]:r.name):r.points[end]
  const identify=rail?'Ask the agent for '+paperClaim('train',r.name)+'.':'Look for <code>'+paperClaim('sign',sign.toUpperCase(),'Extrapolated','Destination display for this direction.')+'</code> on the destination sign.'
  const change=!other?'':both?' <button id="rideWay" class="inkLink">Change direction &rlarr;</button>':' To travel in the other direction, see <button id="rideWay" class="inkLink">'+esc(other.line+' '+String.fromCharCode(183)+' '+other.name)+'</button>.'
- return '<p class="journeyLine">'+intro+boarding+identify+change+'</p>'
+ return '<p class="journeyLine">'+intro+boarding+identify+change+branchChoice(r)+'</p>'
 }
 
+function branchChoice(r){
+ if(+r.line!==22||paper.back)return ''
+ const alt=book.find(x=>x.line==23)
+ return alt?' Or take <button class="inkLink" id="lakeBranch">'+esc(alt.line+' · '+alt.name)+'</button>.':''
+}
 function passengerGuide(r){
 
  const local=!!r.line,rail=r.group==='Railroad',electric=r.plate==='interurban',op=r.companies[0]
@@ -29622,16 +29627,61 @@ function passengerGuide(r){
 }
 const serviceDays=['friday','saturday','sunday']
 const partnerPairs=[[1,6],[2,16],[3,4],[5,15],[10,12],[11,14],[20,22]]
+// Atlas passenger estimates only. Never add these trips to the simulated fleet.
+const throughEnds={7:8,8:7,19:30,30:19}
+const pendingEnds={21:'Westmount',26:'an unclear Lake pairing',28:'Singleton',31:'Moore',33:'Meadow'}
+const twoWaySigns=[9,13,17,18,24,25,27,29,32,34,35]
+function passengerLine(r){
+ const mate=throughEnds[r.line]
+ if(!mate)return r
+ return {...r,points:[city.routes.find(x=>x.line==mate).to,r.points.at(-1)]}
+}
 function returnLine(r){
  if(!r.line)return !r.name.startsWith('Fast Mail')&&{...r,points:[...r.points].reverse()}
- const n=partnerPairs.find(pair=>pair.includes(+r.line))?.find(id=>id!=r.line)
- return book.find(s=>n&&s.line==n)
+ if(r.circular)return null
+ const id=+r.line
+ if(twoWaySigns.includes(id)||pendingEnds[id])return {...r,inbound:true,points:[...r.points].reverse()}
+ const n=throughEnds[id]||(id===23?22:partnerPairs.find(pair=>pair.includes(id))?.find(x=>x!==id))
+ const mate=book.find(s=>s.line==n)
+ if(id===23&&mate)return {...mate,viaLakewood:true,points:[...r.points].reverse()}
+ return mate
+}
+function localLeg(id,day,inbound){
+ const m=city.routes.find(x=>x.line==id),d=m.days[day]
+ const names=[m.from,...m.calls.map(s=>s.name),m.to]
+ const offsets=[0,...d.calls,d.duration]
+ if(!inbound)return {names,offsets,starts:d.starts}
+ return {names:names.reverse(),offsets:offsets.reverse().map(t=>d.duration-t),starts:d.starts}
+}
+function localBoard(r,day){
+ const id=+r.line,other=throughEnds[id]
+ const leg=localLeg(r.viaLakewood?23:id,day,r.inbound||r.viaLakewood)
+ const refs=['D35','D250']
+ let method='Modeled dispatch times and running times. Minute displays truncate seconds.'
+ if(other){
+  const first=localLeg(other,day,true)
+  const joint=id===7||id===8?'Commerce & Akard':'Elm & Akard'
+  const i=first.names.indexOf(joint),j=leg.names.indexOf(joint)
+  if(i<0||j<0)throw Error('Missing passenger interchange: '+joint)
+  const shift=first.offsets[i]-leg.offsets[j]
+  leg.names=first.names.slice(0,i).concat(leg.names.slice(j))
+  leg.offsets=first.offsets.slice(0,i).concat(leg.offsets.slice(j).map(t=>shift+t))
+  method='Provisional through service via '+joint+'. Reverse the opposite branch to the shared stop, then use outbound running times. Departure slots are reused at the outer terminal.'
+  if(id===7||id===8){
+   refs.push('harwood1919')
+   method+=' Harwood and Oak Lawn were paired in 1919. Different pairings appear in 1949. March 1947 is unresolved.'
+  }else method+=' Abrams and Marsalis are grouped in 1949. Their pairing and March operation are estimates.'
+ }else if(r.viaLakewood){
+  method='Estimated Beckley return via Lakewood. Reverses Lakewood stop order and running intervals using its dispatch slots. The exact branch working is unknown.'
+ }else if(r.inbound){
+  method='Estimated reverse trip using the same daily dispatch slots and reversed running intervals. One-way streets and terminal turns may differ.'
+ }
+ if(pendingEnds[id])method+=' The 1949 notice suggests '+pendingEnds[id]+'. Use a downtown return pending evidence of a 1947 partner.'
+ if([7,8,19,20,22,23,27,30].includes(id)||pendingEnds[id])refs.push('D80')
+ return {...leg,method,kind:'Extrapolated',refs}
 }
 function boardFor(r,day,back){
- if(r.line){
-  const model=city.routes.find(x=>x.line===r.line),b=model.days[day]
-  return {names:[model.from,...model.calls.map(s=>s.name),model.to],starts:b.starts,offsets:[0,...b.calls,b.duration],method:'The local operating model uses the day’s dispatch list, route distance and stop dwell. Minute displays truncate seconds.',kind:'Extrapolated',refs:['D35','D78','D250']}
- }
+ if(r.line)return localBoard(r,day)
  return corridor(r,day,back)
 }
 function paperRoute(route){
@@ -29669,6 +29719,8 @@ function paperRoute(route){
   p.focus='rideDay'
   navigateAtlas(timetablePath(p,p.day,dayChoice.value))
  }
+ const branch=p.face.querySelector('#lakeBranch')
+ if(branch)branch.onclick=()=>navigateAtlas('routes/drt-23/'+p.schedule.key+'/out')
  const way=p.face.querySelector('#rideWay')
  if(way)way.onclick=()=>{
   p.focus='rideWay'
@@ -29788,6 +29840,8 @@ function timetable(){
 }
 const paperSources={
  city:'City of Dallas · Thematic Historic Context Statements II, p. 145 · Dallas streetcars under Jim Crow',
+ harwood1919:'Dallas Express, July 12, 1919, p. 1 · Harwood–Oak Lawn car',
+ D80:'Dallas Express, September 10, 1949, p. 8 · DR&T service changes effective September 12. Later comparison only.',
  D35:'Dallas Transportation Map, May 1942 · boarding directions',
  D78:'DR&T Dallas map, 1953 · downtown boarding key',
  D250:'Dallas Craftsman 35/21, 1946 · DR&T, To Shoppers · two commuter peaks',
@@ -30004,7 +30058,7 @@ function showRoutes(){
   name:r.name.split(' · ').slice(1).join(' · ')||r.name,line:r.line,color:r.color,image:linesCatalog.localImages[r.line],
   points:[r.from,r.to],group:'Local',companies:['drt'],
   plate:{Streetcar:'tram','Trolley coach':'trolley',Bus:'bus'}[r.mode]
- })).concat(services)
+ })).map(passengerLine).concat(services)
  book=lines
  const group=$('#routeGroup'),company=$('#routeCompany'),list=$('#routeCards')
  company.innerHTML='<option value="">All companies</option>'+Object.entries(carriers).map(([id,name])=>'<option value="'+id+'">'+esc(name)+'</option>').join('')
