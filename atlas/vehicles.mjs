@@ -562,7 +562,17 @@ export function train(name,id,place='Dallas'){
    for(let j=0;j<6;j++)b(1.501,1.32+j*.409,mid-len/2+.14,.06,.048,.27,edge)
   }
   const mark=(txt,y,width,height,c=white)=>type(txt,1.548,y,mid,width,height,c,true)
-  if(id==='katy')mark(number||'M-K-T',2.31,3.51,.855)
+  if(round){
+   // Place the legend on the exposed 58% of the cylindrical water tank.
+   // The oil bunker occupies the forward section of the tender.
+   if(day){
+    b(1.451,2.55,mid,.042,.91,len,trim)
+    type(line,1.48,2.55,mid,len*.85,.339,ink,true)
+   }else{
+    type('SOUTHERN',1.23,2.49,mid-len*.208,len*.52,.31,white,true)
+    type('PACIFIC',1.23,2.04,mid-len*.208,len*.46,.31,white,true)
+   }
+  }else if(id==='katy')mark(number||'M-K-T',2.31,3.51,.855)
   else if(id==='fw'){
    for(const [x,w,h,c] of [[1.5,3.03,1.96,red],[1.52,2.84,1.78,white],[1.534,2.71,1.64,ink]])b(x,2.34,mid,.02,h,w,c)
    mark('BURLINGTON',2.63,2.46,.313);mark('ROUTE',2.04,1.55,.342)
