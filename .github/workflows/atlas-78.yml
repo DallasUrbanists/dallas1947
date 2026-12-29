@@ -1,0 +1,24 @@
+name: Verify Atlas 78 standalone
+on:
+  push:
+    branches: [build/atlas-78-release]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Stage only the verified standalone file
+        run: |
+          git hash-object index.html
+          echo '49326b77e37c7a2076c9c03917757abb889d7021d8253eed45fb0dc7c01dbf2f  atlas/index.html' | sha256sum -c -
+          node tests/paper.cjs
+          sha256sum index.html
+          echo '9f1f995e290faa763f5ffb4824a02a20490ccf3d18e83742cdb5ac912a6502fe  index.html' | sha256sum -c -
+          git diff --exit-code -- index.html atlas/index.html
