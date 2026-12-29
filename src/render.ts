@@ -407,14 +407,17 @@ function makeBlockCache(r,coarse){
   }
   return {x0,x1,z0,z1}
  })
- const queue=new Map()
+ const queue=new Map(),chunks=districtChunks(bounds)
  const update=(eye,opacity,benchmark=false)=>{
   const limit=districtView()
-  const ranges=bounds.map(b=>Math.hypot(Math.max(0,b.x0-eye.x,eye.x-b.x1),Math.max(0,b.z0-eye.z,eye.z-b.z1)))
+  const candidates=chunks(eye,limit+32),ranges=new Map()
+  for(const j of new Set([...candidates,...base.keys(),...full.keys(),...queue.keys()])){
+   const b=bounds[j]
+   ranges.set(j,Math.hypot(Math.max(0,b.x0-eye.x,eye.x-b.x1),Math.max(0,b.z0-eye.z,eye.z-b.z1)))
+  }
   const want=[],quality=grade()
-  for(let j=0;j<blocks.length;j++){
-     if(!coarse[j].p.length)continue // Entire cell owned by separate landmark draws.
-    let d=ranges[j]
+  for(const [j,d] of ranges){
+    if(!coarse[j].p.length)continue // Entire cell owned by separate landmark draws.
     if(d>limit+32&&base.has(j)){base.get(j).dispose();base.delete(j)}
     if(d>quality.near+(benchmark?0:23)&&full.has(j)){full.get(j).dispose();full.delete(j)}
     if(d>quality.near+11)queue.delete(j)
@@ -434,9 +437,9 @@ function makeBlockCache(r,coarse){
       }
     }
   }
-  for(let j=0;j<blocks.length;j++){
-     if(!coarse[j].p.length)continue // Entire cell owned by separate landmark draws.
-    if(ranges[j]>limit)continue
+  for(const [j,d] of ranges){
+    if(!coarse[j].p.length)continue // Entire cell owned by separate landmark draws.
+    if(d>limit)continue
     if(!full.has(j)&&!base.has(j))base.set(j,r.create(projectBatch(coarse[j])))
     if(full.has(j))full.get(j)(pos,opacity)
     else base.get(j)(pos,!!rideFrame)

@@ -77,10 +77,12 @@ function syncAtlas(){
  if(typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,stop:r.stops[0].name}))},'*')
  atlasFrame.contentWindow?.postMessage?.('atlas:view:'+atlasTab(),'*')
 }
-function openAtlas(){
+let atlasReturn='atlasBtn'
+function openAtlas(origin='atlasBtn'){
  if(panel&&panel!=='game-menu')return
  if(!atlasTab()&&typeof history!=='undefined')history.pushState(null,'','#atlas')
  atlasFromMenu=panel==='game-menu'
+ atlasReturn=origin==='menuMap'?'menuMap':'atlasBtn'
  if(!atlasFromMenu)uiBeforePanel('atlas')
  atlasOpenedAt=performance.now()
  panel='atlas'
@@ -99,7 +101,7 @@ function closeAtlas(){
  if(crossing)crossing.start+=elapsed
  if(noticeEnd)noticeEnd+=elapsed
  atlasDialog.close()
- if(atlasFromMenu){panel='game-menu';$('atlasBtn').focus();return}
+ if(atlasFromMenu){panel='game-menu';$(atlasReturn).focus();return}
  resume()
  if(mode==='intro')$('atlas').focus()
 }

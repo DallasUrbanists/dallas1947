@@ -293,15 +293,15 @@ function move(dt){
    // Avoid inverse-survey roundoff while idle. Still check vehicle contacts below.
    if(f||s){
      let pos=fromMetres(world({...old,yaw:heading},s*v,f*v))
-     if(openPoint({x:pos.x,z:player.z}))player.x=pos.x
-     if(openPoint({x:player.x,z:pos.z}))player.z=pos.z
+     if(cityStep({x:pos.x,z:player.z}))player.x=pos.x
+     if(cityStep({x:player.x,z:pos.z}))player.z=pos.z
    }
    if(!openPoint(player)){
     for(let veh of [train,...services,...regional.filter(v=>v.kind!=='person'),...traffic]){
      const pose=poseM(veh),q=local(pose,metres(player)),isTrain=veh===train,w=isTrain?1.72:(veh.halfW||veh.width/2||1.12)+.35
      if(Math.abs(q.x)<w&&Math.abs(q.z)<(isTrain?7.68:(veh.halfL||veh.half||2.74)+.37)){
       let dest=fromMetres(world(pose,q.x<0?-w:w,q.z))
-      if(openPoint(dest))Object.assign(player,dest)
+      if(cityStep(dest))Object.assign(player,dest)
      }
     }
     if(!openPoint(player))leave(nearest(player))
@@ -457,7 +457,7 @@ $('chooseExperience').onclick=()=>show('experience')
 $('titleSettings').onclick=()=>show('settings')
 $('gameLoading').oncancel=e=>e.preventDefault()
 $('about').onclick=()=>show('about')
-$('mapBtn').onclick=()=>show('places')
+$('mapBtn').onclick=()=>openAtlas()
 $('menuBtn').onclick=()=>show('game-menu')
 $('prompt').onclick=()=>{if(!crossing)interact();if(!panel)cvs.focus()}
 for(const [id,p] of uiMapTabs)$(id).onclick=()=>{if(panel!==p)show(p)}
@@ -503,7 +503,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
    if(k==='g'&&!crossing)toggleView()
    if(k==='e'&&!crossing)interact()
    if(k==='x')exitButton.onclick()
-   if(k==='m')show(aboard()?'shuttle':mode==='local'?'lines':'places')
+   if(k==='m')openAtlas()
    if(k==='n')show('lines')
    if(k==='b')show('guide')
    if(k==='t')show('time')
