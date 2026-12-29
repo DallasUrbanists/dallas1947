@@ -16,3 +16,8 @@
 .print footer{font:12px system-ui;margin-top:2em}
 @media(max-width:650px){.fold{width:100vw;height:100dvh}}
 @media(prefers-reduced-motion:reduce){.lineCard{transition:none}.lineCard:is(:hover,:focus-within,:active){transform:none}}
+.issue,.print h3{font:bold 14px/1.5 system-ui;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.issue{padding:8px 0;border-block:1px solid var(--trim)}
+.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(218px,100%),1fr));gap:22px;margin:14px 0}
+.print h3{margin:6px 0}
+.context{font:14px/1.5 system-ui;border-left:3px solid var(--trim);padding:6px 12px}

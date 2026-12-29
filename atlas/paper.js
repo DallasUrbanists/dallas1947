@@ -44,6 +44,21 @@ function openPaper(r,card){
 }
 function paintPaper(){
  const {r,face}=paper
- face.firstChild.innerHTML='<div class="paperTools"><button data-close>Close ×</button></div><section class="print"><header>'+esc(r.companies.map(c=>linesCatalog.carriers[c]).join(' / '))+'</header><h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1><p>'+r.points.map((s,i)=>paperClaim('point'+i,s)).join(' — ')+'</p>'+passengerGuide(r)+'<footer>Dallas 1947 · Reconstructed passenger guide</footer></section>'
+ face.firstChild.style.setProperty('--ink',({ter:'#702134',sp:'#78321b'})[r.companies[0]]||'#17493e')
+ face.firstChild.innerHTML='<div class="paperTools"><button data-close>Close ×</button></div><section class="print"><header>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'</header><h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1><p>'+r.points.map((s,i)=>paperClaim('point'+i,s)).join(' — ')+'</p>'+passengerGuide(r)+'<footer>Dallas 1947 · Reconstructed passenger guide</footer></section>'
 }
-function passengerGuide(){return ''}
+
+function passengerGuide(r){
+ if(!['drt-1','ter-denison-line','sp-sunbeam'].includes(pamphletId(r)))return ''
+ const local=!!r.line,rail=r.group==='Railroad',electric=r.plate==='interurban',op=r.companies[0]
+ const c=(k,v,why)=>paperClaim(k,v,'Extrapolated',why||'A practical instruction based on the mode of travel. The carrier’s exact rule is unknown.')
+ const section=(h,t)=>'<section><h3>'+h+'</h3>'+t+'</section>'
+ const fare=local?'5¢':electric?'$1.65':'$5.00'
+ const where=local?r.points[0]:electric?'Dallas Interurban Building':rail?'Dallas Union Terminal':'the motor coach station'
+ return '<div class="issue">'+paperClaim('date',paperDays[paper.day]+', 1947','Verified','Calendar date of this edition.')+' • '+paperClaim('mode',r.line?city.routes.find(x=>x.line==r.line).mode:electric?'Electric interurban':rail?'Passenger train':'Motor coach')+'</div><div class="columns">'+
+ section('Tickets & fares',c('buy',local?'Have your change ready for the operator.':'Purchase your ticket at the station window before boarding.')+' '+c('retain',local?'Ask for a transfer when paying your fare.':'Retain the ticket for inspection. Ask the agent about return fares and connections.')+'<p>One way · '+paperClaim('fare',fare,'Invented','Illustrative cash fare for this journey.')+'</p>')+
+ section('Where to board',paperClaim('where',where)+' · '+c('early',local?'Wait at the curb and signal the operator.':'Allow twenty minutes before departure. Confirm your boarding point with the agent.')+' '+(rail?c('train','Ask for the '+r.name+'.'):c('sign','Look for '+(local?r.line+' '+r.name:r.points.at(-1)).toUpperCase()+' on the destination sign.')))+
+ (local?section('On the car',c('seat','Take any available seat in your section.').replace('Take any available seat in your section.','Keep the aisle clear.')+' '+c('exit','Signal before your stop.')):section('Baggage',c('bag','Carry small bags with you. Present trunks at the baggage counter half an hour early.')+' '+c('check','Inquire about excess charges. Keep your check to claim baggage on arrival.')))+
+ (rail?section('Accommodations',paperClaim('reserve','Reserve parlor seats in advance.','Estimated','The June 1946 and July 1947 Southern Pacific schedules bracket this trip.')):'')+'</div>'+
+ (r.plate==='tram'?'<aside class="context">Historical context · '+paperClaim('context','Dallas enforced racial segregation on streetcars. Movable signs separated Black passengers from white passengers.','Verified','City of Dallas, Thematic Historic Context Statements, vol. II, p. 145.',['city'])+'</aside>':'')
+}
