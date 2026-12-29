@@ -1,0 +1,20 @@
+name: Inspect carrier references
+on:
+  push:
+    branches: [build/atlas-marks-tmccol84]
+permissions: {}
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: python
+        run: |
+          import urllib.request as u,re,base64
+          def get(url):
+           return u.urlopen(u.Request(url,headers={'User-Agent':'Dallas1947Atlas/1.0 (https://dallas1947.com)'}),timeout=12).read()
+          import subprocess as sp
+          sp.run(['npm','install','--silent','sharp@0.33.5'],check=True)
+          def mark(k,b,ops='.resize(140,90,{fit:"inside"})'):
+           out=sp.check_output(['node','-e','require("sharp")(require("fs").readFileSync(0))'+ops+'.webp({quality:87}).toBuffer().then(b=>console.log(b.toString("base64")))'],input=b)
+           print('ITEM',k,out.decode().strip())
+          mark('tmc',get('https://texashistory.unt.edu/ark:/67531/metapth1688597/m1/10/high_res/'),'.resize(2200).extract({left:80,top:1490,width:265,height:605}).grayscale().normalize()')
