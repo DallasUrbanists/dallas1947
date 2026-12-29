@@ -1,0 +1,19 @@
+name: Inspect carrier references
+on:
+  push:
+    branches: [build/atlas-marks-a]
+permissions: {}
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: python
+        run: |
+          import urllib.request as u,re,base64
+          def get(url):
+           return u.urlopen(u.Request(url,headers={'User-Agent':'Dallas1947Atlas/1.0 (https://dallas1947.com)'}),timeout=12).read()
+          for k,n in {"drt":"Dallas_Railway_and_Terminal_Company","ter":"Texas_Electric_Railway","tp":"Texas_and_Pacific_Railway","katy":"Missouri–Kansas–Texas_Railroad","frisco":"St._Louis–San_Francisco_Railway","sf":"Atchison,_Topeka_and_Santa_Fe_Railway","sp":"Southern_Pacific_Transportation_Company","fw":"Fort_Worth_and_Denver_Railway","bri":"Burlington-Rock_Island_Railroad","swg":"Greyhound_Lines","ct":"Continental_Trailways","aa":"American_Buslines","sft":"Santa_Fe_Trailways","tmc":"Texas_Motor_Coaches"}.items():
+           try:
+            s=get("https://en.wikipedia.org/wiki/"+u.quote(n)).decode()
+            print("ITEM",k,*re.findall('<img[^>]+src="([^"]+)"',s)[:4])
+           except Exception as e:print("ITEM",k,e)
