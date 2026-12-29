@@ -955,8 +955,8 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 .routeTools select{font:inherit;max-width:100%;min-width:0;width:auto;border:1px solid #b7b6a5;background:var(--card);color:inherit;border-radius:7px;padding:9px 11px;height:44px}
 #routeCompany{width:min(100%,360px)}
 #routeCount{font-size:14px;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
-#routeReset,.lineBody button{color:var(--brick);font-weight:700;background:none;padding:8px 0;border:0;min-height:40px}
-#routeReset:hover,.lineBody button:hover{text-decoration:underline}
+#routeReset{color:var(--brick);font-weight:700;background:none;padding:8px 0;border:0;min-height:40px}
+#routeReset:hover{text-decoration:underline}
 #routeCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:20px}
 .lineCard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 5px #3528060a;max-width:550px}
 .linePlate{aspect-ratio:80/37;background:#e6ede5;overflow:hidden}
@@ -979,6 +979,9 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
  #routeReset{margin-left:auto}
 }
 @media(max-width:365px){main>nav[aria-label="Atlas"]{gap:6px;padding-inline:5px}}
+
+.lineCard .lineBody button[data-open]{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;background:transparent;cursor:pointer;border-radius:inherit}
+.lineCard .lineBody button[data-open]:focus-visible{outline:3px solid var(--brick);outline-offset:-4px}
 .lineCard{cursor:pointer;transition:transform 180ms,box-shadow 180ms;position:relative}
 .lineCard:is(:hover,:focus-within){transform:translateY(-4px) scale(1.03);box-shadow:0 14px 32px #30260c26;z-index:2}
 .lineCard:active{transform:scale(.99)}
@@ -30051,12 +30054,23 @@ function actOnTrip(action){
 // One entry per local destination sign. A shared passenger service has one
 // entry with multiple operating companies, searchable through either one.
 let pendingLine,routeQuery='',routeGroup='',routeCompany=''
+function cardDirection(r){
+ if(r.circular)return 'Loop'
+ const reverse=returnLine(r)
+ return reverse&&(!r.line||reverse.line==r.line)?'Two ways':'One way'
+}
+function cardTerminals(kind,start,end){
+ const a=esc(start),b=esc(end)
+ if(kind==='One way')return '<dt>Starts from</dt><dd>'+a+'</dd><dt>Ends at</dt><dd>'+b+'</dd>'
+ if(kind==='Loop')return '<dt>Starts and ends at</dt><dd>'+a+'</dd>'
+ return '<dt>Terminals</dt><dd>'+a+' <span aria-hidden="true">&harr;</span> '+b+'</dd>'
+}
 function showRoutes(){
  const {plates,carriers,services}=linesCatalog
  const profiles={tram:'Streetcar',trolley:'Trolley coach',bus:'Bus',interurban:'Electric interurban',coach:'Motor coach',steam:'Steam passenger train',motor:'Motor railcar',streamliner:'Diesel streamliner'}
  const lines=city.routes.map(r=>({
   name:r.name.split(' · ').slice(1).join(' · ')||r.name,line:r.line,color:r.color,image:linesCatalog.localImages[r.line],
-  points:[r.from,r.to],group:'Local',companies:['drt'],
+  circular:!!r.circular,points:[r.from,r.to],group:'Local',companies:['drt'],
   plate:{Streetcar:'tram','Trolley coach':'trolley',Bus:'bus'}[r.mode]
  })).map(passengerLine).concat(services)
  book=lines
@@ -30066,15 +30080,15 @@ function showRoutes(){
  group.value=routeGroup
  function companyName(r){return r.companies.map(id=>carriers[id]).join(' / ')}
  function card(r){
-  const vehicle=profiles[r.plate]
+  const vehicle=profiles[r.plate],kind=cardDirection(r)
   const [start,...rest]=r.points,end=rest.pop()
   const stops=rest.length?rest.map(esc).join(' · '):'Only terminals listed'
   return '<article class="lineCard" data-paper="'+pamphletId(r)+'"><div class="linePlate"><img loading="lazy" alt="'+esc(vehicle)+' approaching on '+(r.plate==='bus'||r.plate==='coach'||r.plate==='trolley'?'the road':'rails')+'" src="'+plates[r.image]+'"></div>'+
-   '<div class="lineBody"><div class="lineKind">'+r.group+' · '+vehicle+'</div><h2>'+
+   '<div class="lineBody"><div class="lineKind">'+r.group+' · '+vehicle+' &middot; '+kind+'</div><h2>'+
    (r.line?'<span style="background:'+esc(r.color)+'">'+esc(r.line)+'</span>':'')+esc(r.name)+'</h2>'+
-   '<p>'+esc(companyName(r))+'</p><dl><dt>Terminals</dt><dd>'+esc(start)+' <span aria-hidden="true">—</span> '+esc(end)+'</dd>'+
+   '<p>'+esc(companyName(r))+'</p><dl>'+cardTerminals(kind,start,end)+
    (r.line?'':'<dt>Principal stops</dt><dd>'+stops+'</dd>')+'</dl>'+
-   (r.line?'<button data-line="'+r.line+'" aria-label="View route '+r.line+' on map">View on map →</button>':'')+'<button data-open aria-label="Open '+esc(r.name)+' timetable">Timetable</button></div></article>'
+   '<button data-open aria-label="Open '+esc(r.name)+' timetable"></button></div></article>'
  }
  function render(){
   const query=normalize(routeQuery.replace(/&/g,' ')),number=query.match(/^(?:route )?(\d+)$/)
@@ -30089,8 +30103,6 @@ function showRoutes(){
   list.innerHTML=results.length?results.map(card).join(''):'<p>No matching routes. Try another town or clear the filters.</p>'
  }
  list.onclick=e=>{
-  const link=e.target.closest('[data-line]')
-  if(link){pendingLine=link.dataset.line;navigateAtlas('game-map');return}
   const card=e.target.closest('[data-paper]')
   if(card)navigateAtlas('routes/'+card.dataset.paper)
  }
