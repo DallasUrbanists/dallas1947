@@ -218,7 +218,14 @@ const elmCommerceVisits=[
  ['D3E','Roos-Freedman','800–802 Commerce · Garment factory',186,8.84,2.66,.277],
  ['B7E','S. H. Kress','1404–10 Elm · Variety store',677.9,184.6,3.14,.36],
  ['D3E','Justin McCarthy','805–07 Jackson · Garment factory',213,-96.7,0,.255]]
-const pendingVisits=[...landmarkVisits11,...landmarkVisits12,...landmarkVisits13,...landmarkVisits14,...landmarkVisits15,...landmarkVisits16,...elmCommerceVisits]
+const pacificVisits=[
+ ['A1','Southern Supply','508–514 Pacific · Implement loft',10,254.7,-2.18,.34],
+ ['D5W','Southland Life','1416–22 Commerce · Browder',793,9.5,-2.45,.59],
+ ['E5W','Bell exchange','1400 Jackson · Akard',695,-80.1,2.36333,.28],
+ ['A8','Telenews','1513–15 Elm · Newsreel theater',753,167.15,.01024,.26],
+ ['D1','Texan Hotel','210–218 Houston · Jackson',-80,-78.5,.4478,.26],
+ ['D5W','Southland annex','1417–21 Jackson · Browder',800,-97,-.77022,.52]]
+const pendingVisits=[...landmarkVisits11,...landmarkVisits12,...landmarkVisits13,...landmarkVisits14,...landmarkVisits15,...landmarkVisits16,...elmCommerceVisits,...pacificVisits]
 function guideDestinations(){
  const featured=[0,10,6,43,3,1,72,65,39,41,13,18,77,64]
  const items=visits.map(([key,name,note,x,z],i)=>({
