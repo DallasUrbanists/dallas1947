@@ -188,13 +188,13 @@ function uiPage(which){
    uiItem('menuGuide','Downtown guide','Visit places and meet a vehicle','map')+
    uiItem('menuTime','Day & time','Explore the historical weekend','clock')+
    uiItem('menuSettings','Settings & controls','Camera, graphics, fullscreen and input','controls')+
-   uiItem('atlasBtn','Atlas','Game map and photo catalog','map')+
+   uiItem('atlasBtn','Atlas','Buildings, routes and photo catalog','map')+
    uiItem('menuProject','About the project','Evidence and reconstruction notes','info')+
    uiItem('menuHome','Return to title screen',playing?'End this exploration':'Choose how to start','home')+'</div>'
    if(mapOnly){$('menuTime').hidden=true;$('menuSettings').hidden=true}
    const openGamePage=page=>playing||mapOnly?show(page):uiLaunch(()=>{exploreDallas();show(page)})
    uiBind('menuMap',()=>openAtlas('menuMap'));uiBind('menuGuide',()=>openGamePage('places'));uiBind('menuTime',()=>show('time'))
-   uiBind('menuSettings',()=>show('settings'));uiBind('atlasBtn',openAtlas);uiBind('menuProject',()=>show('about'));uiBind('menuHome',()=>playing?show('confirm-home'):resume())
+   uiBind('menuSettings',()=>show('settings'));uiBind('atlasBtn',()=>openAtlas('directory'));uiBind('menuProject',()=>show('about'));uiBind('menuHome',()=>playing?show('confirm-home'):resume())
  }else if(which==='experience'){
    out.innerHTML=uiSub('Start anywhere in the reconstructed city.')+'<h3 class="groupHead">Explore places</h3><div class="experienceGrid">'+
    uiItem('placeRecord','Commerce & Record','A street corner and streetcar turn')+uiItem('stpaul','St. Paul','Titche-Goettinger and Main Street')+uiItem('ervay','Ervay','Neiman Marcus and the Mercantile')+uiItem('akard','Akard','The Adolphus and Magnolia')+uiItem('visit','Skillern’s','Step inside the corner drugstore')+uiItem('shopWindows','Neiman Marcus','Browse imagined spring window displays')+'</div><h3 class="groupHead">Ride and discover transit</h3><div class="experienceGrid">'+

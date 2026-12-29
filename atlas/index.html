@@ -783,6 +783,20 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
 #game-map .gmDates button[aria-pressed=true]{background:#113b33;color:#fff}
 #game-map .gmDates button:focus-visible{outline:2px solid #a0442c;outline-offset:1px}
 @media(prefers-reduced-motion:reduce){#game-map .gmDates button{transition:none}}
+#gmLocate[hidden],#gmPin[hidden],#gmLegend[hidden]{display:none}
+#gmLocate{color:#fff;background:#164965}
+#gmLocate:hover{background:#11364b}
+#gmPin{color:#8d301e}
+#gmLegend{padding:8px 0 12px;border-bottom:1px solid #ddd6c5;font-size:13px;line-height:1.8}
+#gmLegend span{color:#075587}
+#gmLegend b{color:#135944}
+#gmLegend i,#gmLegend em{display:inline-block;vertical-align:middle;width:20px;border-top:3px dashed #12635b}
+#gmLegend em{border-top:3px solid #963d27}
+#gmNow.live{display:block;max-width:min(335px,65vw);font:600 13px/1.45 system-ui}
+#gmNow.live small{display:block;color:#165061;font-size:12px}
+#gmInfo button[data-gm="set"]{color:#963d27}
+@media(max-width:840px){#game-map:has(#gmLocate:not([hidden])) #gmInfo{top:60px}}
+@media(max-width:420px){#game-map .gmTools button{font-size:12px;padding-inline:8px}#gmLocate svg{display:none}}
 /* The Atlas shares the game's paper, ink, brass and serif wordmark. */
 main>nav[aria-label="Atlas"]{justify-content:flex-start;gap:26px}
 main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
@@ -1158,11 +1172,14 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
    <g id="gmTowns"></g>
   </svg>
   <div class="gmTools">
+   <button class="gmCard" id="gmLocate" data-gm="locate" hidden aria-label="Center on player" title="Center on player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 21 12 17 3 21Z"/></svg>Locate me</button>
+   <button class="gmCard" id="gmPin" data-gm="pin" hidden>Destination</button>
    <button class="gmCard" data-gm="layers" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Layers</button>
   </div>
   <div id="gmLayers" class="gmCard gmPop" hidden>
    <button data-gm="close" class="gmClose" aria-label="Close panel">×</button>
    <h2>Map layers</h2>
+   <div id="gmLegend" hidden><span>◆</span> Player &amp; heading<br><b>●</b> Vehicle &amp; direction<br><i></i> Walking area<br><em></em> March 1947 Dallas city limits<button data-gm="limits">Show Dallas city limits</button></div>
    <div id="gmChoices"></div>
   </div>
   <div id="gmInfo" class="gmCard gmPop" hidden aria-live="polite"></div>
@@ -1172,7 +1189,7 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
    <button data-gm="outlook" title="Show all geography" aria-label="Show all geography"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
    <button data-gm="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button data-gm="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
   </div>
-  <div id="gmBar"><div class="gmCard cityDate">Dallas <i>·</i> March 2, 1947</div><span id="gmScale"></span></div>
+  <div id="gmBar"><div class="gmCard cityDate" id="gmNow">Dallas <i>·</i> March 2, 1947</div><span id="gmScale"></span></div>
   <div id="gmTip" hidden></div>
  </section>
  <section id="buildingDirectory" hidden aria-label="Buildings"></section>
@@ -29598,7 +29615,8 @@ function openPaper(r,card,route){
  dialog.onclick=e=>{
   if(e.target.closest('[data-atlas-route]')){
    const r=paper.active
-   pendingLine=r.viaLakewood?'23':r.line?String(r.line):pamphletId(r)
+   paperMap={line:r.viaLakewood?'23':r.line?String(r.line):pamphletId(r),day:paper.day,
+    schedule:paper.schedule.key,back:paper.back&&(!r.line||r.inbound||r.viaLakewood),viaLakewood:r.viaLakewood}
    navigateAtlas('game-map')
    return
   }
@@ -30074,7 +30092,7 @@ function actOnTrip(action){
   const n=nextTrip(p)
   if(n)navigateAtlas(timetablePath(p,n.day)+'/'+n.j)
  }else if(action==='map'||action==='stop'){
-  paperMap={line:r.line,day:p.day,station:boardingTerminal(r),stop:action==='stop'}
+  paperMap={line:r.line||pamphletId(r),day:p.day,station:boardingTerminal(r),stop:action==='stop'}
   navigateAtlas('game-map')
  }else if(embedded){
   const i=b.names.indexOf('Dallas'),j=Number(p.trip)
@@ -30499,6 +30517,7 @@ function openMap(){
  const items=[],index=new Map(),platforms=new Map()
  const {objects:features,places,locators,tapers}=city
  const allRoutes=atlasNetwork(city,linesCatalog.services)
+ let scene=null,pin=null,returnBoard=null
  function add(f){
   const pts=f.paths.flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
   f.box=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
@@ -30512,6 +30531,10 @@ function openMap(){
  for(const r of allRoutes){
   r.trip={from:[r.from],to:[r.to]}
   add(r)
+  for(const town of r.towns||[]){
+   const station={type:'station',name:town.name,address:r.name,parent:r,paths:[[town.p]]}
+   add(station);town.n=station.n
+  }
   for(const [i,s] of r.calls.entries()){
    if(!platforms.has(s.group))platforms.set(s.group,{members:[],h:s.h,angle:s.angle})
    s.platform=platforms.get(s.group)
@@ -30528,17 +30551,87 @@ function openMap(){
  const reference=mapTerritory()
  const phaseStreetPaths=f=>f.paths,references=()=>false,status=()=>'',routeDashed=()=>false,stopSuffix=()=>''
  const tipName=f=>f.name
- function initializeView(){[cx,cy,scale]=home()}
+ function initializeView(){[cx,cy,scale]=scene?[...scene.center,W<620?.72:.95]:home()}
  function drawBase(){
   reference.territoryView(cx,cy,scale,W,H,'translate('+(W/2-cx*scale)+' '+(H/2-cy*scale)+') scale('+scale+')',visible.limits,visible.shade,false)
   return ''
  }
- function drawOverlays(){}
+ function drawOverlays(highlight){
+  if(scene&&visible.limits)highlight.push('<path d="'+path(scene.edge.map(screen))+'Z" stroke="#12635b" stroke-dasharray="8 5" stroke-width="2.5"/>')
+ }
  function collectLabels(){}
  function drawTrip(){}
- function paintVehicles(){}
+ function paintVehicles(){
+  if(!scene)return
+  const symbols=[]
+  for(const [i,v] of scene.vehicles.entries()){
+   const [x,y]=screen(v.center)
+   if(!near([x,y],25)||(!v.current&&(!visible.markers||scale<.06)))continue
+   const label=esc(v.name),angle=v.angle,small=scale<.38
+   if(v.current){
+    // Keep the passenger arrow and vehicle bearing legible even at one pixel separation.
+    symbols.push('<g data-unit="'+i+'" transform="translate('+x+' '+y+') rotate('+angle+')" style="cursor:pointer"><title>'+label+'</title>'+
+     '<circle r="23" stroke="white" stroke-width="6" fill="none"/><circle r="23" stroke="#973a21" stroke-width="3" fill="none"/>'+
+     '<path d="M-10 -23 0 -36 10 -23Z" stroke="white" stroke-width="2" fill="#973a21"/></g>')
+    continue
+   }
+   const ink='#12533f'
+   symbols.push('<g data-unit="'+i+'" transform="translate('+x+' '+y+')" style="cursor:pointer"><title>'+label+'</title>'+
+    '<g transform="rotate('+angle+') scale('+(small?.6:1)+')" fill="'+ink+'" stroke="#fffaf0" stroke-width="2">'+
+    '<path d="M-5 -8 0 -16 5 -8"/><circle r="10"/></g>'+
+    (!small&&v.line?'<text y="3.6" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700" font-size="10">'+esc(v.line)+'</text>':'')+'</g>')
+  }
+  if(pin){
+   symbols.push('<g pointer-events="none" transform="translate('+screen(pin.center)+')"><path fill="#ac3f24" stroke="white" stroke-width="2" d="M0 0 Q-12-14-12-21 A12 12 0 1 1 12-21 Q12-14 0 0Z"/><circle cy="-21" r="4" fill="white"/></g>')
+  }
+  const [x,y]=screen(scene.center)
+  symbols.push('<g pointer-events="none" transform="translate('+x+' '+y+') rotate('+scene.angle+')">'+
+   '<circle r="21" fill="#096292" opacity=".16"/><path d="M0 -17 11 12 0 7 -11 12Z" fill="#055685" stroke="#fff" stroke-width="2.5"/></g>')
+  canvas.insertAdjacentHTML('beforeend',symbols.join(''))
+ }
+ function locate(duration=420){
+  clear()
+  move([...scene.center,W<620?.72:.95],duration)
+ }
+ function setScene(data,calendar){
+  scene=data;day=calendar;returnBoard=null
+  $('#gmLocate').hidden=$('#gmLegend').hidden=!scene
+  $('#gmPin').hidden=!scene||!pin
+  const now=$('#gmNow')
+  now.classList.toggle('live',!!scene)
+  if(!scene){
+   now.textContent='Dallas · March 2, 1947'
+   if(selected)clear()
+   queue();return
+  }
+  const car=scene.vehicles.find(v=>v.current)
+  const heading=car?['N','NE','E','SE','S','SW','W','NW'][Math.round(car.angle/45)%8]:''
+  now.innerHTML=esc(scene.date+' · '+scene.clock)+'<small>'+esc(car?car.name+' · '+heading:'On foot')+'</small>'
+  if(!root.hidden){resize();locate(0)}
+  else {clear();scale=0}
+ }
+ function waypoint(f){
+  if(!scene||f.type==='route')return ''
+  const feet=Math.hypot(...f.center.map((v,i)=>v-scene.center[i]))
+  const distance=feet>=5280?(feet/5280).toFixed(1)+' mi':Math.round(feet).toLocaleString('en-US')+' ft'
+  return (f===pin?'<p>◆ Destination · '+distance+'</p>':button('data-gm="set"','◆ Set destination · '+distance))+
+   (pin?button('data-gm="unset"','Clear destination'):'')
+ }
+ function meet(s){
+  if(!scene)return ''
+  const q=scene.stops.find(q=>q.line==s.parent.line&&normalize(q.name)===normalize(s.name)&&Math.hypot(...q.center.map((x,i)=>x-s.center[i]))<175)
+  return q?button('data-meet="'+q.i+'" data-line="'+esc(q.line)+'"','Meet next '+esc(q.line)+' · '+esc(q.name)):''
+ }
  function feature(e){return items[e.target.closest('[data-feature]')?.dataset.feature]}
- function tap({f}){if(f)pick(f,false);else clear()}
+ function tap({f,unit}){
+  if(scene&&unit!=null){
+   const v=scene.vehicles[+unit],route=allRoutes.find(r=>r.line&&r.line==v.line)
+   clear()
+   return panel('<strong>'+(v.current?'Aboard':'In service')+'</strong><h2>'+esc(v.name)+'</h2>'+
+    (route?go(route,'Show route')+button('data-schedule="drt-'+route.line+'"','View timetable'):''))
+  }
+  if(f)pick(f,false);else clear()
+ }
  // Included inside each controller so both maps use one camera and the
 // same layer ordering, typography, route offsets and pointer handling.
  let W,H,cx,cy,scale,selected=null,focus=false,progress=false,frame=0
@@ -30762,10 +30855,10 @@ function openMap(){
      ends.push({f,color,p,h,terminal:f.trip?.from?(i?f.trip.to:f.trip.from):null,base:screen(paths[k][i]),sign:Math.sign(p[axis]-q[axis])||1,tolerance:scale*6})
     }
     if(f.towns&&showMarkers&&(active(f)||(!selected&&scale<.001))){
-     for(const {name,p} of f.towns){
+     for(const {name,p,n} of f.towns){
       const [x,y]=screen(p)
       if(!near([x,y])||!reserve(x,y-6,name.length*7+14,26))continue
-      endpoints.push('<circle'+tag(f)+' cx="'+x+'" cy="'+y+'" r="3.5" fill="'+color+'" stroke="#fff"/>')
+      endpoints.push('<circle'+tag(n==null?f:{n})+' cx="'+x+'" cy="'+y+'" r="3.5" fill="'+color+'" stroke="#fff"/>')
       if(visible.labels)labels.push('<text x="'+x+'" y="'+(y-8)+'" text-anchor="middle" font-weight="700" font-size="12" stroke="#fffdf6" stroke-width="3" fill="#253d34">'+esc(name)+'</text>')
      }
     }
@@ -30918,7 +31011,7 @@ function openMap(){
 
  let day=2
  const days=['Fri · Feb 28','Sat · Mar 1','Sun · Mar 2']
- const kind=f=>f.mode||({street:'Street',building:'Building',water:'Waterway',park:'Park & grounds',rail:'Railway',stop:'Transit stop',place:'Place'})[f.type]
+ const kind=f=>f.mode||({street:'Street',building:'Building',water:'Waterway',park:'Park & grounds',rail:'Railway',stop:'Transit stop',station:'Station',place:'Place'})[f.type]
  const go=(f,title=f.name,detail='')=>button('data-go="'+f.n+'"',esc(title)+(detail?'<small>'+esc(detail)+'</small>':''))
  const time=t=>{const h=Math.floor(t/3600)%24
   return (h%12||12)+':'+String(Math.floor(t/60)%60).padStart(2,'0')+(h<12?' am':' pm')+(t>=86400?' +1 day':'')}
@@ -30929,14 +31022,19 @@ function openMap(){
     '<div class="departures">'+board.starts.map(t=>'<span>'+time(t+offset)+'</span>').join('')+'</div></details>'
  }
  function describe(f){
-  const head='<strong>'+esc(kind(f))+'</strong><h2>'+esc(f.name)+'</h2>'
+  const head='<strong>'+esc(kind(f))+'</strong><h2>'+esc(f.name)+'</h2>'+waypoint(f)
+  if(f.type==='station')return head+go(f.parent)+button('data-schedule="'+pamphletId(f.parent.service)+'"','View timetable')
   if(f.service)return head+'<p>'+esc(f.address)+'</p><p>'+f.service.points.map(esc).join(' → ')+'</p>'+
-   button('data-schedule="'+pamphletId(f.service)+'"','View timetable')
-  if(f.type==='route')return head+button('data-schedule="drt-'+f.line+'"','View timetable')+'<p>'+esc(f.from)+' → '+esc(f.to)+'</p>'+
+   button('data-schedule="'+pamphletId(f.service)+'"','View timetable')+f.towns.map(t=>go(items[t.n])).join('')
+  if(f.type==='route'){
+   const first=scene?.stops.find(s=>s.line===f.line)
+   const boarding=first?button('data-meet="'+first.i+'" data-line="'+esc(first.line)+'"','Meet next '+esc(first.line)+' · '+esc(first.name)):''
+   return head+button('data-schedule="drt-'+f.line+'"','View timetable')+boarding+'<p>'+esc(f.from)+' → '+esc(f.to)+'</p>'+
    '<p>'+(f.feet/5280).toFixed(2)+' mi · '+Math.round(f.days[day].duration/60)+' min</p>'+schedule(f)+
    '<strong>Stops</strong><p class="terminal">'+esc(f.from)+'</p>'+f.calls.map(s=>go(s)).join('')+
    '<p class="terminal">'+esc(f.to)+'</p>'
-  if(f.type==='stop')return head+f.platform.members.map(s=>go(s.parent,'View route '+s.parent.name,'To '+s.parent.to)+schedule(s.parent,s)).join('')
+  }
+  if(f.type==='stop')return head+f.platform.members.map(s=>go(s.parent,'View route '+s.parent.name,'To '+s.parent.to)+meet(s)+schedule(s.parent,s)).join('')
   return head+(f.address?'<p>'+esc(f.address)+'</p>':'')
  }
  function closeMenu(){
@@ -30959,13 +31057,13 @@ function openMap(){
  }
  function pick(f,fly=true){
   if(!f)return
-  const layer=f.type==='place'?'labels':f.type==='stop'?'route':f.type
+  const layer=f.type==='place'?'labels':f.parent?'route':f.type
   if(!visible[layer]){visible[layer]=true;sync()}
   if(focus&&f.regional){visible.focus=false;sync()}
   fade();selected=f;resetMapSearch();tip.hidden=true
   panel(describe(f))
   if(f.type==='route')move(fit([f],true),530)
-  else if(f.type==='stop')move(target(f.center,Math.max(1.35,scale),viewport(true)),490)
+  else if(f.parent)move(target(f.center,Math.max(1.35,scale),viewport(true)),490)
   else if(fly){
    const view=fit([f],true)
    move(target(f.center,Math.min(view[2],f.type==='place' ? .04:1.1),viewport(true)))
@@ -31021,10 +31119,29 @@ function openMap(){
   const b=e.target.closest('button')
   if(!b)return
   const {go,gm,day:d}=b.dataset
-  if(b.dataset.schedule)return navigateAtlas('routes/'+b.dataset.schedule)
+  if(gm==='limits'){
+   const xs=[],ys=[]
+   for(const ring of city.outline)for(let j=0;j<ring.length;j+=2){xs.push(ring[j]);ys.push(ring[j+1])}
+   clear();visible.limits=true;sync()
+   return move(fit([{box:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}]),500)
+  }
+  if(gm==='locate'&&scene)return locate()
+  if(gm==='pin'&&pin)return pick(pin)
+  if(scene&&(gm==='set'||gm==='unset')){
+   pin=gm==='set'?selected:null
+   $('#gmPin').hidden=!pin
+   window.parent.postMessage({type:'destination',point:pin&&{name:pin.name,center:pin.center}},'*')
+   clear()
+   return
+  }
+  if(scene&&b.dataset.meet!=null)return window.parent.postMessage({type:'meet-stop',line:b.dataset.line,i:+b.dataset.meet},'*')
+  if(b.dataset.schedule){
+   const id=b.dataset.schedule,prior=returnBoard?.id===id?returnBoard:null
+   return navigateAtlas('routes/'+id+'/'+(prior?.schedule||serviceDays[day])+'/'+(prior?.back?'return':'out'))
+  }
   if(go!=null)return pick(items[go])
   if(d!=null){
-   day=+d
+   day=+d;returnBoard=null
    const schedules=[...info.querySelectorAll('.times')]
    const open=schedules.map(s=>s.open),top=info.scrollTop
    panel(describe(selected))
@@ -31045,7 +31162,10 @@ function openMap(){
  function journeyView(v){
   day=v.day
   if(!v.line)return pick(features.find(o=>o.name.startsWith(v.station)))
-  const route=allRoutes.find(r=>r.line&&r.line===v.line)
+  const route=allRoutes.find(r=>r.service?pamphletId(r.service)===v.line:r.line===v.line)
+  if(!route)return
+  returnBoard={id:route.service?pamphletId(route.service):'drt-'+route.line,back:v.back,schedule:v.schedule}
+  if(route.service&&v.stop)return pick(items[route.towns.find(t=>t.name==='Dallas')?.n]||route)
   pick(route)
   if(v.stop){
    const pt=route.paths[0][0]
@@ -31053,7 +31173,7 @@ function openMap(){
    panel('<h2>'+esc(route.from)+'</h2><p>'+esc(route.name)+'</p>'+schedule(route))
   }
  }
- return {journeyView,resize,search,submit,selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
+ return {journeyView,resize,search,submit,setScene,selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
 }
 
 let mapQuery=''
@@ -31114,6 +31234,7 @@ if(embedded){
  window.addEventListener('message',e=>{
   if(e.source===window.parent&&e.data?.type==='clock'){
    selectedDay=e.data.day;gameClock=e.data.seconds;playableLines=e.data.lines
+   map.setScene(e.data.scene,e.data.day)
   }
   if(e.source===window.parent&&typeof e.data==='string'&&e.data.startsWith('atlas:view:')&&validRoute(e.data.slice(11)))page(e.data.slice(11))
  })
@@ -31134,6 +31255,9 @@ function leave(){
 }
 $('#back').onclick=e=>{e.preventDefault();leave()}
 document.addEventListener('keydown',e=>{
+ if(embedded&&e.key.toLowerCase()==='m'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!paper&&!$('#game-map').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){
+  e.preventDefault();leave();return
+ }
  if(e.key!=='Escape'||e.defaultPrevented)return
  if(paper||$('#photoZoom')?.open)return
  e.preventDefault();leave()

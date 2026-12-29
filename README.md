@@ -4,11 +4,17 @@ An interactive historical reconstruction of downtown Dallas in 1947, produced by
 
 Play at [Dallas1947.com](https://dallas1947.com/). This repository contains the browser game and the source files required to rebuild the standalone static page. Research notes, archival comparison images, raw source scans, private validation artifacts, and internal source archives are maintained separately.
 
+## Playable world expansion · 02
+
+Open `index.html`, enter Downtown and press **M** for the game map. **R** also opens the Atlas. **Locate me** restores the player view. Search for Commerce at Harwood, choose a Route 10 stop, then use **Meet next** to visit a departure. **E** boards during a stop. **M** shows the vehicle and heading. **X** exits at a stop. The [integration notes](docs/playable-expansion.md) and [coverage table](docs/expansion-coverage.md) distinguish current rides from Atlas geography.
+
+Build with Node 24 or later using `npm run build`. Run `npm test` for a fresh build and regression suite. The standalone Atlas at `atlas/index.html` shares the game map. Simulation controls appear only during play.
+
 ## Reconstructing Dallas · Roadmap 11
 
-Run `node build.mjs` to generate the standalone game and `roadmap/index.html` together. The roadmap also opens from the title screen or game menu, with R during play, or by loading `index.html#roadmap`. Escape closes a detail panel first, then returns to the game. Both documents work offline. Run `node roadmap/build.mjs` for a quick roadmap-only preview while editing. Rebuild both documents before committing.
+Open the separate development Roadmap at `roadmap/index.html`. The legacy `index.html#roadmap` address redirects there when hosted. Run `node roadmap/build.mjs` for a quick Roadmap preview while editing. Rebuild all three documents before committing.
 
-The north-up atlas displays distances in feet and miles and combines self-contained WGS84 survey vectors with a separate historical reference. Select **Surveyed buildings** for the Magnolia Building at Commerce and Akard. Select a section, drag, pinch, wheel, use +/−, arrow keys or Home, or search by name, address or ID. The downloadable game opens at the roadmap when loaded with #roadmap.
+The north-up atlas displays distances in feet and miles and combines self-contained WGS84 survey vectors with a separate historical reference. Select **Surveyed buildings** for the Magnolia Building at Commerce and Akard. Select a section, drag, pinch, wheel, use +/−, arrow keys or Home, or search by name, address or ID. Use the standalone Roadmap file for offline development.
 
 ### Districts, names and progress
 

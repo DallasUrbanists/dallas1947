@@ -28,6 +28,49 @@ function cityStep(p){
  return inside&&openPoint(p)
 }
 
+// A map visit freezes the scene. Derive the fix from the passenger or
+// pedestrian, never from a third-person orbit or a cartographic offset.
+function passengerFix(){
+ if(aboard()||mode==='local'||mode==='coach')return projectedCamera(eyeCamera(),train)
+ return {...metres(player),yaw:cameraSettings.mode==='third'?avatarYaw:player.yaw}
+}
+function atlasBearing(yaw){return mod((yaw-Math.atan2(.24254,.97014))*180/PI,360)}
+let mapDestination=null
+function updateDestination(){
+ const el=$('waypoint')
+ el.hidden=!mapDestination
+ if(!mapDestination)return
+ const [x,y]=atlasFeet(passengerFix()),[a,b]=mapDestination.center
+ const bearing=mod(Math.round(Math.atan2(a-x,y-b)*4/PI),8)
+ const text='◆ '+mapDestination.name+' · '+playerDistance(Math.hypot(a-x,b-y)*.3048)+' '+['N','NE','E','SE','S','SW','W','NW'][bearing]
+ if(el.textContent!==text)el.textContent=text
+}
+function atlasScene(){
+ if(mode==='intro'||mapOnly)return null
+ const fix=passengerFix(),vehicles=[]
+ function add(v,name,line='',current=false,reverse=false){
+  const p=poseM(v)
+  vehicles.push({name,line,current,center:atlasFeet(p),angle:atlasBearing(p.yaw+(reverse?PI:0))})
+ }
+ for(const v of services)add(v,v.line+' · '+v.destination,v.line,mode==='local'&&v.key===riding?.key)
+ add(train,'620 · '+destination(train.dir),'',aboard(),train.dir<0)
+ add(consist(sec)[1],'Union Terminal · Track 1','',mode==='coach',trainTime(sec).u>71)
+ for(const v of regional)if(['train','interurban','coach'].includes(v.kind))add(v,v.line+' · '+v.dest)
+ // Trace the current district access envelope, including the platform spur.
+ // Building, curb and transport collision checks still apply within it.
+ const {west,east,north,south}=extent
+ const outline=[[west,north],[east,north],[east,south],[west,south],[west,-281],[-148.35,-281],[-148.35,-191.5],[-144.62,-191.5],[-144.62,-155.8],[west,-155.8]]
+ const edge=[]
+ for(let i=0;i<outline.length;i++){
+  const [x,z]=outline[i],[a,b]=outline[(i+1)%outline.length]
+  const n=Math.ceil(Math.hypot(x-a,z-b)/20)
+  for(let k=0;k<n;k++)edge.push(atlasFeet(metres({x:mix(x,a,k/n),z:mix(z,b,k/n)})))
+ }
+ return {center:atlasFeet(fix),angle:atlasBearing(fix.yaw),vehicles,edge,
+  date:dayLabel[activeDay],clock:clock(sec,false),
+  stops:localRoutes.flatMap(r=>r.stops.slice(0,-1).map((s,i)=>({line:r.line,name:s.name,i,center:atlasFeet(metres(stopSpot(s)))})))}
+}
+
 // Render-space AABBs can span several chunks. Retain stable draw order and
 // keep recently visible cells in the update set until their meshes are evicted.
 function districtChunks(bounds,size=256){

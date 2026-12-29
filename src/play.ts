@@ -337,6 +337,7 @@ function eyeCamera(){
 }
 function camera(dt=0){return playerCamera(eyeCamera(),dt)}
 function updateHud(cam){
+ updateDestination()
  const i=aboard()?train.i:nearest(player),txt=action()
  $('cameraBtn').setAttribute('aria-label','Camera settings ('+(cameraSettings.mode==='third'?'third':'first')+' person selected)')
  $('cameraMode').textContent=cameraSettings.mode==='third'?'3P':'1P'

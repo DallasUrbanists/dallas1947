@@ -179,6 +179,24 @@ module.exports=async function testAtlas(game){
   env.location.hash='';env.window.hashchange();assert(!root.hidden)
   env.location.hash='#photos';env.window.hashchange();assert(root.hidden)
   tabs[0].onclick();flush();assert(!root.hidden)
+  // Embedded overlays use a fixed vehicle pose, independent of the lane fan.
+  select('#gmNow').classList={toggle:noop}
+  canvas.insertAdjacentHTML=(_,s)=>canvas.innerHTML+=s
+  vm.runInContext("map.setScene({date:'Typical day',clock:'1 PM',center:[0,0],angle:12,edge:[[0,0],[0,30],[30,0]],vehicles:[{name:'Sunset',line:'10',current:true,center:[12,12],angle:45}],stops:[]},0)",env)
+  flush()
+  assert.match(select('#gmNow').innerHTML,/Sunset · NE/)
+  const marker=()=>canvas.innerHTML.match(/data-unit="0" transform="([^"]+)"/)[1]
+  const fix=marker()
+  toggle('offset',true);assert.equal(marker(),fix)
+  toggle('offset',false);assert.equal(marker(),fix)
+  click({gm:'limits'});assert(select('#gmTerritory').class.includes('limits'))
+  click({gm:'locate'});assert.equal(marker(),fix)
+  search.value='Denison line';search.oninput();flush()
+  click({go:info.innerHTML.match(/data-go="(\d+)"/)[1]})
+  assert.match(info.innerHTML,/View timetable/)
+  click({go:info.innerHTML.match(/data-go="(\d+)"/)[1]})
+  assert.match(info.innerHTML,/Set destination/)
+  assert.match(info.innerHTML,/ter-denison-line/)
  }
  console.log('Atlas passed · four tabs, twelve layers, split transit, photo placeholder, search, desktop and phone')
 }

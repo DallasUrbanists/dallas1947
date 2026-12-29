@@ -41,7 +41,8 @@ function openPaper(r,card,route){
  dialog.onclick=e=>{
   if(e.target.closest('[data-atlas-route]')){
    const r=paper.active
-   pendingLine=r.viaLakewood?'23':r.line?String(r.line):pamphletId(r)
+   paperMap={line:r.viaLakewood?'23':r.line?String(r.line):pamphletId(r),day:paper.day,
+    schedule:paper.schedule.key,back:paper.back&&(!r.line||r.inbound||r.viaLakewood),viaLakewood:r.viaLakewood}
    navigateAtlas('game-map')
    return
   }
@@ -517,7 +518,7 @@ function actOnTrip(action){
   const n=nextTrip(p)
   if(n)navigateAtlas(timetablePath(p,n.day)+'/'+n.j)
  }else if(action==='map'||action==='stop'){
-  paperMap={line:r.line,day:p.day,station:boardingTerminal(r),stop:action==='stop'}
+  paperMap={line:r.line||pamphletId(r),day:p.day,station:boardingTerminal(r),stop:action==='stop'}
   navigateAtlas('game-map')
  }else if(embedded){
   const i=b.names.indexOf('Dallas'),j=Number(p.trip)

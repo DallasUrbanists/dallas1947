@@ -72,15 +72,15 @@ function atlasTab(){
  return location.hash==='#atlas/photos'?'photos':
   ['#atlas','#atlas/game-map'].includes(location.hash)?'game-map':''
 }
-function syncAtlas(){
+function syncAtlas(refreshScene=true){
  if(!atlasDialog.open)return
- if(typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,stop:r.stops[0].name}))},'*')
- atlasFrame.contentWindow?.postMessage?.('atlas:view:'+atlasTab(),'*')
+ if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,stop:r.stops[0].name}))},'*')
+ atlasFrame.contentWindow?.postMessage?.('atlas:view:'+(atlasTab()||'game-map'),'*')
 }
 let atlasReturn='atlasBtn'
 function openAtlas(origin='atlasBtn'){
  if(panel&&panel!=='game-menu')return
- if(!atlasTab()&&typeof history!=='undefined')history.pushState(null,'','#atlas')
+ if(!atlasTab()&&typeof history!=='undefined')history.pushState(null,'',origin==='directory'?'#atlas/buildings':'#atlas')
  atlasFromMenu=panel==='game-menu'
  atlasReturn=origin==='menuMap'?'menuMap':'atlasBtn'
  if(!atlasFromMenu)uiBeforePanel('atlas')
@@ -110,6 +110,21 @@ atlasDialog.oncancel=e=>{e.preventDefault();closeAtlas()}
 addEventListener('message',(e:MessageEvent)=>{
  if(e.source!==atlasFrame.contentWindow||!atlasDialog.open)return
  if(e.data==='dallas1947:close-atlas')return closeAtlas()
+ if(e.data?.type==='destination'&&mode!=='intro'){
+  const p=e.data.point
+  if(p===null||typeof p?.name==='string'&&p.name.length<=200&&Array.isArray(p.center)&&p.center.length===2&&p.center.every(Number.isFinite)){
+   mapDestination=p
+   updateDestination()
+  }
+  return
+ }
+ if(e.data?.type==='meet-stop'&&mode!=='intro'){
+  const {line,i}=e.data,r=localRoutes.find(r=>r.line===line)
+  if(!r||!Number.isInteger(i)||i<0||i>=r.stops.length-1)return
+  closeAtlas()
+  localStreet(r.index,i,true)
+  return
+ }
  if(e.data?.type==='passenger'){
   const {terminal,line,day,seconds}=e.data
   if(!Number.isInteger(day)||day<0||day>2||!Number.isFinite(seconds)||seconds<0||seconds>=86400)return
@@ -129,11 +144,11 @@ addEventListener('message',(e:MessageEvent)=>{
  if(typeof e.data!=='string'||!/^atlas:(routes(?:\/[a-z0-9-]+){0,6}|photos|game-map|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(e.data))return
  const tab=e.data.slice(6)
  if(tab!==atlasTab())history.pushState(null,'','#atlas/'+tab)
- syncAtlas()
+ syncAtlas(false)
 })
 addEventListener('hashchange',()=>{
  if(!atlasTab())closeAtlas()
- else if(atlasDialog.open)syncAtlas()
+ else if(atlasDialog.open)syncAtlas(false)
  else openAtlas()
 })
 addEventListener('keydown',(e:KeyboardEvent)=>{
