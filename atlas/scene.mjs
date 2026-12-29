@@ -9,9 +9,9 @@ function chunk(name,body){
 const glyphs='7e1111117e 7f49494936 3e41414122 7f4141221c 7f49494941 7f09090901 3e41495172 7f0808087f 00417f4100 2040413f01 7f08142241 7f40404040 7f020c027f 7f0408107f 3e4141413e 7f09090906 3e4151215e 7f09192946 4649494931 01017f0101 3f4040403f 1f2040201f 7f2018207f 6314081463 0304780403 6151494543 3e5149453e 00427f4000 4261514946 2141454b31 1814127f10 2745454539 3c4a494930 0171090503 3649494936 064949291e 3649552250 0808080808 0000606000'.split(' ')
 const font=Object.fromEntries([...('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&-.')].map((c,i)=>[c,Buffer.from(glyphs[i],'hex')]))
 const rgb=c=>[0,2,4].map(i=>parseInt(c.slice(i,i+2),16))
-export function scene(train,half,wire){
+export function scene(train,half,wire,local=false){
  const W=1600,H=740,buf=new Uint8Array(W*H*3),depth=new Float32Array(W*H)
- const side=train?.583:.497,front=Math.sqrt(1-side*side),pitch=train?.137:.108
+ const side=train?.583:.497,front=Math.sqrt(1-side*side),pitch=train?.092:local?.108:.078
  const dist=train?16:half*2.64,eye=train?2.52:wire?(half>6?1.88:1.93):1.39
  const scale=train?124:Math.min(758/half,wire?104:130)
  const cx=train?W*.762:W*.418
@@ -20,10 +20,10 @@ export function scene(train,half,wire){
   return [cx+scale*(z*side-x*front)*t,H*(train?.5:.46)-scale*(y-pitch*a)*t,t]
  }
  // Warm paper sky with the far track receding into haze.
- const horizon=Math.round(H*.5-scale*pitch*dist)
+ const horizon=Math.round(H*(train?.5:.46)-scale*pitch*dist)
  for(let j=0;j<H;j++){
   const f=Math.min(1,j/Math.max(horizon,260))
-  const color=j<horizon?[207+37*f,224+14*f,222-5*f]:[230,222,196]
+  const color=j<horizon?[207+37*f,224+14*f,222-5*f]:local?[201,194,176]:[169,181,123].map(v=>Math.round(v+Math.max(0,32-(j-horizon)*.177)))
   for(let k=j*W*3;k<(j+1)*W*3;k+=3){buf[k]=color[0];buf[k+1]=color[1];buf[k+2]=color[2]}
  }
  function face(pts,c,k=1){

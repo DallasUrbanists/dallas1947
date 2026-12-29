@@ -18,41 +18,101 @@ const fleets={
  sft:['9f3122','f8da87','c7bba5','SANTA FE TRAILWAYS',5.36,8],
  aa:['1d3f64','fcf5dd','e0e0d3','ALL AMERICAN',5.29,8]
 }
-function way(g,{rail,street,wire,half,train}){
+// The vehicle occupies the near lane. Keep the opposite lane and the
+// sidewalks parallel to it all the way to the perspective horizon.
+function storefronts(g,strip){
+ const {box:b,face,type}=g
+ for(const edge of [-5.7,1.9]){
+  const dir=edge<0?-1:1
+  b(edge+dir*1.32,.008,-44,2.64,.153,107,'d5c9af')
+  b(edge+dir*.065,.017,-44,.13,.161,107,'e6d9bd')
+  strip(edge-dir*.085,.085,-.057,'817f74')
+  for(let z=-60;z<9;z+=1.85)b(edge+dir*1.32,.087,z,2.62,.005,.018,'ac9f8b')
+ }
+ // Stage the far row and the receding portion of the camera-side row.
+ const shops=[
+  ['b69a7e','526e69','BOOKS'],['d2bc96','995f42','DRUGS'],
+  ['b18469','5a6965','SHOES'],['d4c6ad','567268','MARKET'],
+  ['bb987b','995f42','CAFE'],['c7af90','46615f','TAILOR']
+ ]
+ for(let i=-9;i<=1;i++){
+  const z=i*7.2+1.6,[wall,cloth,title]=shops[(i+9)%6]
+  for(const side of i<-2?[-1,1]:[-1]){
+   const X=offset=>side<0?-8.32+offset:4.52-offset
+   const part=(d,y,u,w,h,l,c)=>b(X(d),y,z+u,w,h,l,c)
+   const H=7.5+(i+9)%3*.41
+   part(-.97,H/2,0,1.94,H,7.2,wall)
+   for(const y of [H,4.31,3.45,.36])part(.08,y,0,.24,.15,7.2,'ddcbae')
+   for(const u of [-2.33,0,2.33]){
+    part(.019,5.81,u,.064,1.88,1.29,'867667')
+    part(.061,5.81,u,.043,1.69,1.12,'697372')
+    part(.097,5.81,u,.04,1.69,.058,'d3bf9f')
+    part(.097,6.12,u,.04,.066,1.12,'d3bf9f')
+    part(.1,4.86,u,.21,.12,1.51,'deceb4')
+   }
+   part(.04,1.88,0,.1,2.91,6.53,'42585b')
+   for(const sign of [-1,1]){
+    part(.105,1.84,sign*1.96,.04,2.07,2.41,'748584')
+    part(.15,1.84,sign*1.96,.05,2.11,.07,'e1d0ac')
+    part(.12,1.41,sign*.63,.07,2.65,.11,'c3ad91')
+    part(.15,1.62,sign*.255,.06,1.81,.421,'667975')
+    part(.19,1.33,sign*.09,.04,.27,.035,gold)
+    part(.09,1.88,sign*3.43,.24,3.35,.32,'d3be9e')
+   }
+   part(.125,3.88,0,.14,.73,6.62,cloth)
+   if(side<0)type(title,X(.204),3.88,z,4.46,.435,'faebcf',true)
+   for(let j=0;j<16;j++){
+    const a=z-3.28+j*.41,c=j%2?cloth:'ead9b6'
+    face([[X(.15),3.39,a],[X(1.11),2.96,a],[X(1.11),2.96,a+.41],[X(.15),3.39,a+.41]],c)
+    b(X(1.11),2.87,a+.205,.04,.21,.41,c)
+   }
+  }
+ }
+}
+function way(g,{rail,street,wire,half,train,local}){
  const {box:b,rod,face}=g
- function strip(x,w,y,c,a=-110,d=8){
+ function strip(x,w,y,c,a=-115,d=street?9:13){
   face([[x-w,y,a],[x+w,y,a],[x+w,y,d],[x-w,y,d]],c)
  }
  if(street){
-  strip(0,6,-.072,'a8a69b')
-  for(let x of [-4.6,4.6]){
-   strip(x,1,-.031,'d0c5ad')
-   strip(x*.77,.09,-.048,'827f72')
-   strip(x*.81,.06,-.019,'f0e0c0')
-  }
-  for(let i=-80;i<10;i+=4)strip(2.33,.05,-.06,'eee0bb',i,i+2.4)
+  strip(-1.9,3.8,-.072,'aaa69b')
+  if(local)storefronts(g,strip)
+  else strip(-1.9,3.99,-.09,'c0ab87')
  }else{
-  strip(0,3,-.31,'b2a78e')
-  strip(0,2.24,-.295,'968d7c')
-  for(let z=-92;z<10;z+=.71)b(0,-.205,z,2.6,.135,.235,'665649')
+  strip(0,2.13,-.31,'b2a78e')
+  strip(0,1.72,-.295,'968d7c')
+  for(let z=-92;z<13;z+=.71)b(0,-.205,z,2.6,.135,.235,'665649')
+ }
+ if(!local){
+  // Gravel shoulder, grass verge and low clumps. No urban fixtures.
+  for(const side of [-1,1]){
+   const x=street?-1.9+side*4:side*2.13,y=street?-.1:-.32
+   strip(x+side*.34,.35,y,'abaf76',-98,street?8.3:13)
+   for(let i=1;i<86;i++){
+    const z=8-i*.59,p=x+side*(.15+((i*37)%24)*.1)
+    for(let j=-1;j<=1;j++)face([[p,y,z],[p+.05,y,z+.05],[p+j*.085,y+.08+(i%4)*.033,z+j*.06]],i%3?'83945e':'bfc386')
+   }
+  }
  }
  // Ground contact and cast shadow.
  strip(-.42,train?1.94:1.59,street?-.04:-.119,'716e60',train?-91:-half,train?.38:half+.08)
  strip(0,1.21,street?-.032:-.11,'393832',train?-92:-half+.14,train?.04:half-.14)
- if(rail)for(const x of [-.76,.76]){
+ if(rail)for(const x of local?[-4.56,-3.04,-.76,.76]:[-.76,.76]){
   strip(x,.108,-.025,'48453e')
-  b(x,-.08,-49,.11,.133,118,'4d4841')
+  b(x,-.08,-49,.11,.133,street?118:124,'4d4841')
   strip(x,.062,0,'c3c2ae')
   strip(x+.036,.013,.003,'f8efd5')
  }
  if(wire){
+  const pole=local?-6.1:-3.25
+  const contacts=local?[...wire,...wire.map(x=>x-3.8)]:wire
   for(let z=-71;z<6;z+=13){
-   b(-3.25,2.98,z,.105,6,.105,'555c53')
-   rod([-3.25,5.74,z],[2,5.74,z],.046,ink)
-   rod([-3.25,4.7,z],[-1.34,5.74,z],.045,ink)
-   for(const x of wire)rod([x,5.74,z],[x,5.06,z],.035,ink)
+   b(pole,2.98,z,.105,6,.105,'555c53')
+   rod([pole,5.74,z],[2,5.74,z],.046,ink)
+   rod([pole,4.7,z],[pole+1.9,5.74,z],.045,ink)
+   for(const x of contacts)rod([x,5.74,z],[x,5.06,z],.035,ink)
   }
-  for(const x of wire)rod([x,5.06,-98],[x,5.06,10],.034,'2a362e')
+  for(const x of contacts)rod([x,5.06,-98],[x,5.06,10],.034,'2a362e')
  }
 }
 function wheel(g,z,r,x=1,road=false,driver=false){
@@ -77,8 +137,9 @@ export function transit(model,sign){
  const pcc=model==='pcc',rail=inter||pcc||model==='tram',trolley=model==='trolley'
  const wire=trolley?[-.32,.32]:rail?[0]:null,classic=inter||model==='tram'
  const coach=!rail&&!trolley&&!['bus','metro'].includes(model),ribbed=['swg','aa'].includes(model)
- const g=scene(false,h,wire),{box:b,face,rod,tube:t,type}=g
- way(g,{rail,street:!inter,wire,half:h})
+ const local=['bus','trolley','tram','pcc'].includes(model)
+ const g=scene(false,h,wire,local),{box:b,face,rod,tube:t,type}=g
+ way(g,{rail,street:!inter,local,wire,half:h})
  const top=inter?3.72:rail?3.15:coach?2.99:2.85,base=rail?.84:.58,w=inter?1.4:1.22,win=top-1.48
  const bevel=classic?.28:.39
  function band(y,Y,c,shrink=0){
