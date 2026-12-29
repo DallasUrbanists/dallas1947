@@ -20,6 +20,39 @@ const fleets={
 }
 // The vehicle occupies the near lane. Keep the opposite lane and the
 // sidewalks parallel to it all the way to the perspective horizon.
+// Sidewalk figures. Keep near silhouettes to the left of the hero.
+function pedestrians(g){
+ const {tube,rod,box}=g
+ function walk(x,px,i){
+  const z=g.rear(x,px,1),s=[1,.96,1.07,.89,1.02][i%5],dir=i%2?1:-1
+  const coat=['a6a7a6','babbbb','a5a6a5','c6c6c4'][i%4],dark='888b8c',hat=i%3!==1
+  const P=(a,y,u)=>[x+s*a,.09+s*y,z+dir*s*u]
+  const limb=(a,b,w,c)=>rod(P(...a),P(...b),s*w,c)
+  const disk=(a,y,u,r,h,c)=>tube(...P(a,y,u),r*s,h*s,c,'y',12)
+  disk(0,.007,0,.31,.009,'bdb7aa')
+  for(let j of [-1,1]){
+   const step=j*(.17+i%3*.065)
+   limb([j*.094,.91,0],[j*.1,.48,step*.66+.07],.135,dark)
+   limb([j*.1,.48,step*.66+.07],[j*.1,.08,step],.111,dark)
+   box(...P(j*.1,.056,step+.04),.13*s,.093*s,.25*s,'747978')
+   limb([j*.2,1.35,0],[j*.24,1.08,-step*.48],.115,coat)
+   limb([j*.24,1.08,-step*.48],[j*.24,.85,-step+.066],.092,coat)
+   disk(j*.24,.808,-step+.066,.05,.102,'b7b7b3')
+  }
+  for(let j=0;j<6;j++){
+   const w=.174+(j-2)**2*.005
+   disk(0,.84+j*.094,0,w,.102,coat)
+  }
+  if(!hat)for(let j=0;j<6;j++)disk(0,.52+j*.064,0,.233-j*.009,.072,'a4a6a5')
+  disk(0,1.428,0,.091,.178,dark)
+  disk(0,1.558,.026,.118,.218,'d2d1cd')
+  disk(0,1.642,.006,.127,.105,dark)
+  if(hat){disk(0,1.662,.015,.191,.027,'818586');disk(0,1.713,0,.116,.105,'949796')}
+  if(i%3===2)box(...P(.264,.682,-.204),.107,.255,.361,dark)
+ }
+ ;[[3.08,10],[3.7,63],[2.48,116],[-6.86,167],[-7.26,708],[-6.32,753],[-6.9,790]].forEach(([x,u],i)=>walk(x,u,i))
+}
+
 function storefronts(g,strip){
  const {box:b,face}=g
  for(const edge of [-5.7,1.9]){
@@ -218,13 +251,13 @@ function lamp(g,x,y,z,r){
  g.tube(x,y,z+.045,r*.85,.075,'ddad58')
  g.tube(x,y,z+.083,r*.63,.025,'ffffcf')
 }
-export function transit(model,sign,group='Regional',place='Dallas'){
+export function transit(model,sign,group='Regional',place='Dallas',reverse='DALLAS',skyline=[]){
  const [paint,belt,roof,label,h,count]=fleets[model],inter=['denison','waco'].includes(model)
  const pcc=model==='pcc',rail=inter||pcc||model==='tram',trolley=model==='trolley'
  const wire=trolley?[-.32,.32]:rail?[0]:null,classic=inter||model==='tram'
  const coach=!rail&&!trolley&&!['bus','metro'].includes(model),ribbed=['swg','aa'].includes(model)
  const local=['bus','trolley','tram','pcc'].includes(model)
- const g=scene(false,h,wire,local,place)
+ const g=scene(false,h,wire,local,place,skyline)
  way(g,{rail,street:!inter,local,wire,half:h,twin:!!wire})
  traffic(g,model,local,group==='Regional')
  const top=inter?3.72:rail?3.15:coach?2.99:2.85,base=rail?.84:.58,w=inter?1.4:pcc?1.27:1.22,win=top-1.48
@@ -236,6 +269,7 @@ export function transit(model,sign,group='Regional',place='Dallas'){
   const end=g.rear(lane-w+bevel,target,top)-.14
   vehicle(translated(g,lane,end-h),true)
  }
+ if(local)pedestrians(g)
  vehicle(g,false)
  return g.png()
 
@@ -312,10 +346,9 @@ export function transit(model,sign,group='Regional',place='Dallas'){
    t(i*(fw-.11),mid,h+.045,.092,.097,'7a2215')
   }
   b(0,base,h+.066,2.26,.146,.19,rail?black:edge)
-  if(local){
-   b(0,top-.174,h+.06,.56,.288,.077,ink)
-   type(sign.split(' ')[0],0,top-.174,h+.106,.48,.218,cream)
-  }
+  const blind=2*fw-.015
+  b(0,top-.18,h+.06,blind,.322,.077,ink)
+  type(reverse,0,top-.18,h+.106,blind-.055,.237,cream)
   if(rail)lamp(g,0,mid,h+.05,.172)
   return
  }
@@ -388,7 +421,44 @@ const pairedSegments={
  'Colorado joint line':['Texas Zephyr','Gulf Coast Special']
 }
 const segmentFor=name=>Object.keys(pairedSegments).find(k=>pairedSegments[k].includes(name))
+// A pictured working is a reference for a class, not a dated dispatch.
+// Empty numbers are deliberate where only an equipment family is known.
+const assignments={
+ 'Texas Sunshine Special':['mountain','909'],
+ 'California Sunshine Special':['mountain','900'],
+ 'The Texan':['tpPacific','720'],
+ 'The Southerner':['mountain','907'],
+ 'Fast Mail \u00b7 No. 4':['tpPacific',''],
+ 'New Orleans connection':['tpPacific',''],
+ 'Texas Special':['katy','388'],
+ Bluebonnet:['katy','384'],
+ 'Katy Limited':['katy',''],
+ 'Katy Flyer':['katy','391'],
+ 'Oil Field Special':['frisco',''],
+ Sunbeam:['daylight','652'],
+ Hustler:['daylight','650'],
+ Owl:['owl',''],
+ 'Beaumont mixed train':['consolidation',''],
+ 'Paris line':['santaFe',''],
+ 'Fort Worth connection':['santaFe',''],
+ 'Gulf Coast Special':['denver','501']
+}
+// Driver diameter in inches, boiler radius and axis, smokebox length,
+// chimney height, tender length, dome positions. Last five in model units.
+const engines={
+ mountain:[73,1.245,3.03,2.52,1.12,8.87,[-9.34,-6.48,-4.73]],
+ tpPacific:[73,1.119,2.93,2.11,1.05,7.97,[-8.56,-5.68]],
+ katy:[73,1.146,3.02,2.19,1.02,8.52,[-8.51,-6.02]],
+ frisco:[69,1.083,2.89,2.38,1.23,7.24,[-8.57,-5.44]],
+ daylight:[77,1.18,3.08,1.92,.63,8.17,[]],
+ owl:[73,1.091,2.92,2.11,1.29,7.99,[-8.17,-5.14]],
+ consolidation:[57,1.029,2.55,2.19,1.42,6.94,[-8.03,-6.14,-4.82]],
+ santaFe:[73,1.168,2.97,2.42,1.13,9.11,[-8.07,-5.08]],
+ denver:[74,1.136,2.95,2.21,1.21,7.48,[-8.41,-5.56]]
+}
 export function train(name,id,place='Dallas'){
+ const [family,number]=assignments[name]||[]
+ const spec=engines[family]
  const rocket=name==='Twin Star Rocket',day=['Sunbeam','Hustler'].includes(name)
  const motor=name==='Houston motor train',diesel=rocket||name.includes('Zephyr')
  const [line,base,coach]=railroads[id]
@@ -423,7 +493,10 @@ export function train(name,id,place='Dallas'){
   if(diesel)flutes(z,19.94)
   if(day)b(1.49,2.76,z,.03,1.33,19.94,trim)
   b(1.494,2.175,z,.04,.055,19.9,day?cream:trim)
-  type(legend,1.52,3.716,z,7,.25,diesel?ink:cream,true)
+  const sleeper=!first&&!day&&!diesel&&/Special|Flyer|Owl|Limited|Bluebonnet|Southerner/.test(name)
+  const letter=sleeper?'PULLMAN':id==='sf'?'SANTA FE':id==='katy'?'MISSOURI-KANSAS-TEXAS':legend
+  type(letter,1.52,3.716,z,9,.286,diesel?ink:cream,true)
+  if(!diesel)b(1.5,1.27,z,.05,.035,19.88,day?trim:'a79b6b')
   for(let i=-7;i<=7;i++){
    const pos=z+1.27*i
    if(mail&&i>0){
@@ -435,7 +508,9 @@ export function train(name,id,place='Dallas'){
    b(1.552,3.04,pos,.041,.05,.99,edge)
   }
  }
- const end=motor?-18:diesel?-19.5:-24
+ const wheels=family==='mountain'?4:3
+ const steamLength=spec?(family==='consolidation'?3.15+3*(spec[0]*.0254+.19)+1.14:4.08+(wheels-1)*(spec[0]*.0254+.19)+2.26)+2.24+spec[5]:0
+ const end=motor?-18:diesel?-19.5:-steamLength
  for(let j=0;j<3;j++)car(end-j*20.6,j===0)
  if(motor||diesel){
   const z=end/2-1,len=-end-2
@@ -449,7 +524,19 @@ export function train(name,id,place='Dallas'){
   }
   for(let j=0;j<6;j++)b(1.506,3.37+j*.072,z,.044,.036,len-.1,'657375')
   b(1.502,2.138,z,.05,.35,len,trim)
-  type(legend,1.539,2.142,z,7,.255,cream,true)
+  type(legend,1.539,2.142,z,7,.255,rocket?ink:cream,true)
+  if(diesel){
+   for(const y of [1.81,2.46])b(1.51,y,z,.045,.062,len,trim)
+   if(rocket){
+    for(let i=0;i<4;i++)rod([1.55,1.91+i*.104,-16],[1.55,3.26+i*.104,-12],.071,cream)
+   }else{
+    b(1.55,2.71,-5.98,.036,1.02,1.63,red)
+    b(1.577,2.71,-5.98,.03,.928,1.544,cream)
+    b(1.602,2.71,-5.98,.03,.84,1.455,ink)
+    type('BURLINGTON',1.632,2.84,-5.98,1.32,.159,cream,true)
+    type('ROUTE',1.632,2.54,-5.98,.826,.157,cream,true)
+   }
+  }
   b(1.52,2.74,-3.12,.069,.94,1.31,ink)
   b(1.556,2.74,-3.13,.037,.83,1.2,glass)
   // Curved nose cut back to the windscreen.
@@ -472,58 +559,139 @@ export function train(name,id,place='Dallas'){
   b(0,1.521,motor?-.584:0,1.13,.396,.11,ink)
   type(motor?'HOUSTON':rocket?'ROCKET':'ZEPHYR',0,1.52,motor?-.517:.067,.99,.196,cream)
  }else{
-  // Coal/oil tender, cab and boiler. Heavy T&P Mountain versus Pacific families.
-  body(-19.21,8.71,day?paint:base,ink)
-  b(0,4.24,-18.57,2.01,.39,6.05,black)
-  if(day)b(1.502,2.497,-19.21,.049,1.23,8.71,trim)
-  type(line,1.551,2.508,-19.21,7.92,.47,cream,true)
-  b(0,1.134,-7.44,1.38,.58,13.73,ink)
-  b(0,2.93,-12.65,3.01,3.56,3.53,paint)
-  b(0,4.782,-12.78,3.32,.17,4.08,black)
-  for(const z of [-13.49,-12.24]){
-   b(1.514,3.712,z,.073,1.21,1.07,trim)
-   b(1.557,3.712,z,.066,1.11,.95,glass)
+  const [diam,R,Y,smoke,stack,len,domes]=spec
+  const mixed=family==='consolidation'
+  const round=id==='sp',white='eee9d5',iron='23292b'
+  const r=diam*.0127,n=mixed?4:wheels,spacing=2*r+.19
+  const lead=mixed?-3.15:-4.08,last=lead-spacing*(n-1)
+  const cab=last-(mixed?1.14:2.26),front=cab+1.59,back=cab-1.62
+  const mid=back-.49-len/2,door=day?-.46:-1.21
+  const board=2*r+.28,crown=Y+R
+  // Tender chassis and water tank. Vanderbilt tank has a separate oil bunker.
+  b(0,.937,mid,2.86,.36,len+.22,iron)
+  for(const j of [-1,1])trucks(mid+j*(len/2-1.79))
+  b(0,1.18,back-.25,.44,.24,1.06,ink)
+  if(round){
+   t(0,2.266,mid,1.222,len,paint)
+   b(0,2.54,mid+len*.286,2.88,2.91,len*.406,paint)
+   b(0,3.53,mid-len*.21,1.31,.167,2.8,black)
+   if(day)for(const j of [-1,1])b(j*1.242,2.55,mid,.054,.9,len,trim)
+  }else{
+   b(0,2.298,mid,2.96,2.37,len,paint)
+   b(0,3.546,mid,3.013,.126,len+.065,iron)
+   b(0,3.773,mid+len*.165,2.59,.47,len*.61,iron)
+   for(let j=0;j<6;j++)b(1.501,1.32+j*.409,mid-len/2+.14,.06,.048,.27,edge)
   }
-  for(const z of [-13.18,-2.47,-1.12])wheel(g,z,.531,.836)
-  const heavy=id==='tp',n=heavy?4:3,r=heavy?.956:1.04
-  for(let i=0;i<n;i++)wheel(g,-4.184-i*2.14,r,.836,false,true)
-  t(0,3.14,-6.304,1.314,10.05,day?black:paint)
-  for(let i=0;i<7;i++)t(0,3.14,-2.76-i*1.21,1.331,.068,day?black:'697370')
-  for(const z of [-9,-6.67,-2.42]){
-   t(0,4.408,z,.49,z===-2.42?1.331:.752,black,'y')
-   t(0,z===-2.42?5.079:4.79,z,.56,.124,'4e5653','y')
+  const mark=(txt,y,width,height,c=white)=>type(txt,1.548,y,mid,width,height,c,true)
+  if(id==='katy')mark(number||'M-K-T',2.31,3.51,.855)
+  else if(id==='fw'){
+   for(const [x,w,h,c] of [[1.5,3.03,1.96,red],[1.52,2.84,1.78,white],[1.534,2.71,1.64,ink]])b(x,2.34,mid,.02,h,w,c)
+   mark('BURLINGTON',2.63,2.46,.313);mark('ROUTE',2.04,1.55,.342)
+  }else if(id==='frisco'){
+   const outline=[[-2.35,.46],[-1.83,.48],[-1.48,.91],[0,.74],[1.48,.91],[1.83,.48],[2.35,.46]]
+   const pts=outline.concat([...outline].reverse().map(([z,y])=>[z,-y]))
+   for(let i=0;i<pts.length;i++){
+    const pt=([z,y])=>[1.508,2.32+y,mid+z]
+    rod(pt(pts[i]),pt(pts[(i+1)%pts.length]),.061,white)
+   }
+   mark('FRISCO',2.32,3.97,.624)
+  }else mark(id==='sf'?'SANTA FE':line,round?2.55:2.34,len*.866,id==='sf'?.708:.444,day?ink:white)
+  // Cab, roof, side windows and road identification.
+  const roof=crown+.34
+  b(0,1.092,(back-1)/2,1.35,.47,-back-1,iron)
+  b(0,(roof+1.26)/2,cab,2.97,roof-1.26,3.26,paint)
+  for(let j=0;j<4;j++)b(0,roof+j*.048,cab,3.33-j*j*.15,.062,3.74,iron)
+  for(const z of [cab-.63,cab+.562]){
+   b(1.504,roof-.745,z,.057,1.071,1.073,id==='katy'?white:edge)
+   b(1.546,roof-.745,z,.036,.963,.928,glass)
+   b(1.58,roof-.745,z,.021,.963,.054,ink)
   }
-  b(0,2.218,-6.44,3.24,.224,10.69,day?trim:edge)
+  type(id==='katy'?'M-K-T':number,1.578,board+.32,cab-.26,2.49,.362,white,true)
+  if(!mixed)wheel(g,cab-.368,.51,.836)
+  for(const z of mixed?[-1.36]:[-2.47,-1.12])wheel(g,z,.463,.836)
+  for(let j=0;j<n;j++){
+   const z=lead-j*spacing
+   wheel(g,z,r,.836,false,!day)
+   if(day){
+    t(.905,r,z,r*.91,.086,'535657','x')
+    for(let k=0;k<11;k++){
+     const a=k*2*Math.PI/11
+     t(.963,r+r*.642*Math.cos(a),z+r*.642*Math.sin(a),.123,.034,ink,'x')
+    }
+   }
+   t(1.069,r-.196,z,.159,.18,iron,'x')
+  }
+  // Saddle, pilot braces and cylinder steam pipes.
+  b(0,1.762,-2.08,1.39,1.21,1.68,iron)
+  for(const i of [-1,1]){
+   rod([i*1.184,1.572,-.64],[i*.856,Y-.54,door-.26],.082,'636965')
+   rod([i*.706,Y-.38,lead+1.16],[i*1.186,r+.22,lead+1.16],.216,iron)
+  }
+  // Boiler courses, smokebox, appliances, bell and pipework.
+  const barrel=-1.27-front
+  t(0,Y,front+barrel/2,R,barrel,paint)
+  for(let z=front+.42;z<-1.5;z+=1.22)t(0,Y,z,R+.016,.054,day?iron:'525958')
+  t(0,Y,-1.263-smoke/2,R+.036,smoke,'444949')
+  for(const [j,z] of domes.entries()){
+   const radius=j?.443:.512
+   t(0,crown+.108,z,radius,.655,paint,'y')
+   t(0,crown+.426,z,radius+.052,.127,iron,'y')
+   if(j===1&&id==='katy')type(number,.475,crown+.214,z,.81,.184,white,true)
+  }
+  if(!day){
+   const bell=-3.86
+   for(let j=0;j<5;j++)t(0,crown+.172+j*.053,bell,.197-j*.022,.06,'b39967','y')
+   for(const j of [-1,1])rod([j*.25,crown-.06,bell],[j*.18,crown+.524,bell],.05,iron)
+   rod([-.19,crown+.51,bell],[.19,crown+.51,bell],.068,iron)
+  }
+  t(0,crown+stack*.38,-2.255,day?.36:.311,stack,iron,'y')
+  t(0,crown+stack*.86,-2.255,.397,.121,'393f40','y')
+  t(0,crown+stack*.86+.064,-2.255,.307,.02,'101414','y')
+  b(0,board,(front-1.22)/2,3.15,.137,-front-1.22,day?trim:id==='katy'?white:'777d78')
   for(let i of [-1,1]){
-   t(i*1.127,1.153,-3.044,.471,1.411,'424c4c')
-   rod([i*1.418,3.48,-10.91],[i*1.418,3.48,-1.724],.058,edge)
-   for(let z=-10.84;z<-1.7;z+=1.252)rod([i*1.418,3.48,z],[i*1.181,3.48,z],.048,edge)
+   t(i*1.166,r+.178,lead+.963,.463,1.31,'454a4b')
+   t(i*1.166,r+.178,lead+1.651,.354,.064,iron)
+   const x=i*(R+.171)
+   rod([x,Y+.33,front],[x,Y+.33,-1.4],.048,edge)
+   for(let z=front;z<-1.4;z+=1.04)rod([x,Y+.33,z],[x*.8,Y+.33,z],.039,edge)
+   for(let j=0;j<2;j++)rod([i*1.341,board+.175+j*.099,front],[i*1.341,board+.175+j*.099,-3.21],.072,iron)
+   if(!day)t(i*1.257,board-.394,front+1.96,.21,2.63,iron)
   }
-  rod([1.14,.778,-4.178-2.14*(n-1)],[1.14,.778,-4.17],.166,edge)
-  rod([1.19,.732,-6.31],[1.19,1.251,-2.72],.142,silver)
+  rod([1.14,r-.196,last],[1.14,r-.196,lead],.138,edge)
+  rod([1.19,r-.196,lead-spacing],[1.19,r+.176,lead+.96],.145,silver)
+  rod([1.286,r+.292,lead-spacing],[1.286,r+.428,lead+.23],.066,edge)
   if(day){
-   b(0,2.967,-7.211,3.067,1.612,11.93,paint)
-   b(0,2.816,-7.211,3.095,.744,11.93,trim)
-   for(let i=0;i<9;i++)t(0,3.14,-1.281+i*.115,1.36-i*i*.015,.14,i<4?paint:edge)
+   b(0,crown-.078,(front-1.19)/2,1.206,.734,-front-1.16,iron)
+   b(0,2.967,(cab-1.26)/2,3.067,1.612,-cab-1.26,paint)
+   b(0,2.816,(cab-1.26)/2,3.095,.744,-cab-1.26,trim)
+   for(let i=0;i<9;i++)t(0,Y,-1.281+i*.111,1.35-i*i*.014,.14,i<4?paint:edge)
   }
-  const door=day?-.414:-1.196
-  for(const [k,r,c] of [[0,1.29,edge],[1,1.19,black],[2,1.078,'444b4a'],[3,.912,black],[4,.288,trim]])
-   t(0,3.14,door+k*.059,r,.084,c)
+  const radius=day?.582:R
+  for(const [k,f,c] of [[0,1.02,edge],[1,.955,iron],[2,.843,'484d4e'],[3,.722,black],[4,.194,gold]])
+   t(0,Y,door+k*.059,radius*f,.084,c)
   for(let i=0;i<16;i++){
    const a=i*Math.PI/8
-   t(Math.cos(a),3.14+Math.sin(a),door+.184,.048,.069,edge)
+   t(radius*.79*Math.cos(a),Y+radius*.79*Math.sin(a),door+.184,.038,.069,edge)
   }
-  lamp(g,0,3.796,door+.309,.283)
+  lamp(g,0,Y+radius*.514,door+.309,day?.211:.259)
+  if(number){
+   b(0,Y-.25,door+.312,.781,.267,.093,ink)
+   type(number,0,Y-.25,door+.371,.702,.19,white)
+  }
+  if(day){
+   for(const j of [-1,1])for(let k=0;k<3;k++)rod([0,2.32+k*.094,-.32],[j*1.29,2.61+k*.094,-.74],.049,silver)
+  }
   b(0,1.374,-.811,3.092,.519,.657,day?red:'3e4743')
-  for(let i=-8;i<=8;i++)rod([i*.144,1.22,-.494],[i*.182,.267,-.051],.102,ink)
+  for(let i=-8;i<=8;i++)rod([i*.144,1.22,-.494],[i*.182,.267,-.051],.091,day?'91372a':ink)
   b(0,.287,-.05,3.03,.14,.128,edge)
   b(0,.983,0,.481,.384,.68,black)
   for(const i of [-1,1])lamp(g,i*1.208,1.776,-.82,.11)
+
  }
  return g.png()
 }
 
-export function vehicles(local,services){
+export function vehicles(local,services,pairs,skyline){
  const images={},keys=new Map()
  function add(r,key,create){
   if(!keys.has(key)){
@@ -532,24 +700,31 @@ export function vehicles(local,services){
   }
   r.image=keys.get(key)
  }
+ const signs=new Map(local.map(r=>{
+  const name=r.name.replace(/^\d+\s*[^A-Za-z0-9]*\s*/,'').replace('Heights','HTS').replace('University Park Express','U PARK EXP').replace('Trinity HTS','TRINITY HTS').replace('Highland Park','HIGHLAND PK').replace('Mount Auburn','MT AUBURN')
+  return [+r.line,r.line+' '+name]
+ }))
+ const returns=new Map(pairs.flatMap(([a,b])=>[[a,b],[b,a]]))
  for(const r of local){
   const kind=r.mode==='Streetcar'?([2,16].includes(+r.line)?'pcc':'tram'):r.mode==='Bus'?'bus':'trolley'
-  const name=r.name.split(' Ãƒâ€šÃ‚Â· ').pop().replace('Heights','HTS').replace('University Park Express','U PARK EXP').replace('Trinity HTS','TRINITY HTS').replace('Highland Park','HIGHLAND PK').replace('Mount Auburn','MT AUBURN')
-  const sign=r.line+' '+name
-  add(r,sign,()=>transit(kind,sign))
+  const sign=signs.get(+r.line),other=returns.get(+r.line)
+  const reverse=other?signs.get(other):'NOT IN SERVICE'
+  if(!reverse||!/^\d+ [A-Z]/i.test(sign))throw Error('Invalid blind '+sign)
+  add(r,sign,()=>transit(kind,sign,'Local','Dallas',reverse))
  }
  for(const r of services){
   const company=r.companies[0]
   const place=r.group==='Regional'?'Dallas':r.name==='California Sunshine Special'?'El Paso':
    ['St. Louis','Kansas City','Minneapolis','New Orleans'].includes(r.points[0])?r.points[0]:r.points.at(-1)
   if(r.group==='Railroad'){
-   const family=r.plate==='steam'?(/^(Sunbeam|Hustler)$/.test(r.name)?'day':/Mail|mixed|connection/.test(r.name)?'mail':'standard'):r.name
+   const family=assignments[r.name]?.[0]||r.plate
+   if(r.plate==='steam'&&!assignments[r.name])throw Error('Missing equipment '+r.name)
    const segment=segmentFor(r.name)
-   add(r,[company,place,segment,family].join('|'),()=>train(r.name,company,place))
+   add(r,[company,place,segment,family,r.name].join('|'),()=>train(r.name,company,place))
   }else{
    const model=company==='ter'?r.points.at(-1).toLowerCase():company
    const sign=(r.points.at(-1)==='Dallas'?place:r.points.at(-1)).replace('Grand Prairie','GR PRAIRIE').replace('Oklahoma City','OKLA CITY').replace('Corpus Christi','CORPUS').replace('Fort Worth',r.name.endsWith('express')?'FT WORTH EXP':'FT WORTH')
-   add(r,model+sign+place,()=>transit(model,sign,r.group,place))
+   add(r,model+sign+place,()=>transit(model,sign,r.group,place,r.points[0].toUpperCase(),skyline))
   }
  }
  return images

@@ -48,9 +48,26 @@ export function portraits(source,list){
  const ctx=new Proxy({},{get:()=>()=>{}})
  const kit=vm.runInNewContext(source+';atlasModels()',{document:{createElement:()=>({getContext:()=>ctx})},Float32Array,Math})
  if(list.length!==kit.makers.size||new Set(list.map(b=>b.key)).size!==list.length)throw Error('Atlas model coverage')
+ const heights=new Uint16Array(1600)
  for(const b of list){
   const m=kit.build(b.key,1)
   if(!m.p.length||!m.p.every(Number.isFinite))throw Error(b.key)
+  traceRoofline(m.p,heights)
   b.plate=portrait(m,b.yaw)
+ }
+ return heights
+}
+// Orthographic silhouette of the same world-space triangles used by
+// the building portraits. Only the upper envelope survives the render.
+function traceRoofline(p,heights){
+ const X=i=>Math.round(158+.78*(.5*(p[i]-834)+Math.sqrt(.75)*(p[i+2]-40)))
+ for(let i=0;i<p.length;i+=9){
+  for(let j=0;j<9;j+=3){
+   const a=i+j,b=i+(j+3)%9,u=X(a),v=X(b),y=p[a+1],z=p[b+1]
+   for(let x=Math.max(0,Math.min(u,v));x<=Math.min(heights.length-1,Math.max(u,v));x++){
+    const h=u===v?Math.max(y,z):y+(z-y)*(x-u)/(v-u)
+    heights[x]=Math.max(heights[x],Math.round(.78*h))
+   }
+  }
  }
 }

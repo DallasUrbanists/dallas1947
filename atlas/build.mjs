@@ -1,3 +1,4 @@
+import vm from 'node:vm'
 import {vehicles} from './vehicles.mjs'
 import {modelSource} from './models.mjs'
 import {portraits} from './portraits.mjs'
@@ -18,8 +19,8 @@ export function playerData(model){
   const lines=phaseStreetPaths(f,false)
   if(!lines.length||f.type==='crossing')continue
   const generic=/^(Plan outline|Building [A-Z]\d|Accessory structure |Open shelter |Street near )|\broof\b/i.test(f.name)
-  const name=generic?(f.type==='street'?'Street':f.shelter?'Shelter':'Building'):title(f.name).replace(' · 1945 seating envelope','')
-  const address=f.type==='building'&&f.sub.includes(' · Block ')&&!f.part?title(f.sub.split(' · Block ')[0]):''
+  const name=generic?(f.type==='street'?'Street':f.shelter?'Shelter':'Building'):title(f.name).replace(' Â· 1945 seating envelope','')
+  const address=f.type==='building'&&f.sub.includes(' Â· Block ')&&!f.part?title(f.sub.split(' Â· Block ')[0]):''
   const id=String(objects.length)
   sites.set(f.id,objects.length)
   const {type,width,regional,shape,shelter,county,overview,channel,network}=f
@@ -63,17 +64,18 @@ export function buildAtlas(model,files){
   for(const p of photos.filter(p=>set.has(p.site))){
    if(b.photos.some(([url])=>url===p.url))continue
    const src=p.license?'data:image/jpeg;base64,'+read('../roadmap/'+p.id+'.b64').trim():''
-   b.photos.unshift([p.url,[p.title,p.date,p.credit,p.license?'CC '+p.license.toUpperCase():''].filter(Boolean).join(' · '),src])
-   b.refs[p.url]=p.subject+' · '+p.credit
+   b.photos.unshift([p.url,[p.title,p.date,p.credit,p.license?'CC '+p.license.toUpperCase():''].filter(Boolean).join(' Â· '),src])
+   b.refs[p.url]=p.subject+' Â· '+p.credit
   }
  }
- portraits(source,records)
+ const skyline=portraits(source,records)
  const directory=JSON.stringify(records).replaceAll('<','\\u003c')
 
  const payload=JSON.stringify(playerData(model)).replaceAll('<','\\u003c')
  const {carriers,services}=JSON.parse(read('services.json'))
  const local=JSON.parse(payload).routes
- const plates=vehicles(local,services)
+ const pairs=vm.runInNewContext(shared('fleet.js')+'\n;fleetPairs')
+ const plates=vehicles(local,services,pairs,skyline)
  const localImages=Object.fromEntries(local.map(r=>[r.line,r.image]))
  for(const r of services){
   if(!plates[r.image]||!r.companies.length||r.companies.some(k=>!carriers[k])||r.points.length<2||!r.references.length)throw Error('Incomplete service: '+r.name)

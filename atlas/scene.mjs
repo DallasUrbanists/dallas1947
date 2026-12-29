@@ -11,7 +11,7 @@ const font=Object.fromEntries([...('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&-.')].m
 const rgb=c=>[0,2,4].map(i=>parseInt(c.slice(i,i+2),16))
 // Horizon art is painted behind the perspective geometry. The location
 // describes the countryside, not the location of a particular stretch of track.
-function landscape(buf,W,H,h,place){
+function landscape(buf,W,H,h,place,skyline){
  const dallas=place==='Dallas',dry=['El Paso','Los Angeles','Abilene'].includes(place)
  const [height,field,ridge,grove,count]=({
   Dallas:[8,'acb783','b4bc9c','798c72',15],
@@ -58,14 +58,8 @@ function landscape(buf,W,H,h,place){
   span(x,h+17+6*Math.sin(a*.74),h+26+6*Math.sin(a*.74),blend(field,.1))
  }
  if(dallas){
-  // Low prewar blocks, stepped towers, Magnolia roof and Mercantile mast.
   const c=rgb('8b9d9a')
-  for(let x=8;x<W;x+=19){const y=12+rand()*24;box(x,h-y,21,y,c)}
-  for(const [x,y,w] of [[33,42,23],[76,59,22],[120,89,25],[157,49,33],[214,76,32],[272,52,21],[1360,46,34],[1420,69,28],[1498,56,26]]){
-   box(x,h-y,w,y,c);box(x+4,h-y-8,w-8,9,c)
-   if(x===120)box(x+11,h-y-37,3,30,c)
-   if(x===214){box(x+14,h-y-16,3,9,c);box(x+6,h-y-22,19,7,c)}
-  }
+  for(let x=0;x<W;x++)span(x,h-skyline[x],h,c)
  }
  const pine=['Houston','Beaumont','Texarkana','Minneapolis'].includes(place)
  for(let i=0;i<count;i++){
@@ -84,7 +78,7 @@ function landscape(buf,W,H,h,place){
  return field
 }
 
-export function scene(train,half,wire,local=false,place="Dallas"){
+export function scene(train,half,wire,local=false,place="Dallas",skyline=[]){
  const W=1600,H=740,buf=new Uint8Array(W*H*3),depth=new Float32Array(W*H)
  const side=train?.583:local?.497:wire?.487:.523,front=Math.sqrt(1-side*side),pitch=train?.055:local?.078:.042
  const dist=train?16:half*(local?3.42:wire?2.74:3.04),eye=train?2.72:wire?(half>6?1.88:1.93):local?1.39:1.62
@@ -101,7 +95,7 @@ export function scene(train,half,wire,local=false,place="Dallas"){
   const color=j<horizon?[207+37*f,224+14*f,222-5*f]:local?[201,194,176]:[169,181,123].map(v=>Math.round(v+Math.max(0,32-(j-horizon)*.177)))
   for(let k=j*W*3;k<(j+1)*W*3;k+=3){buf[k]=color[0];buf[k+1]=color[1];buf[k+2]=color[2]}
  }
- const field=local?null:landscape(buf,W,H,horizon,place)
+ const field=local?null:landscape(buf,W,H,horizon,place,skyline)
  // Solve the perspective equation for the trailing edge of the opposing car.
  function rear(x,px,Y=1.6){
   const k=(px*2-cx)/scale
