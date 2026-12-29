@@ -1062,8 +1062,8 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 .paperDialog #rideWay{font:600 14px system-ui;margin-left:.5em;white-space:nowrap}
 .journeyLine{font-size:1.12em;margin:0 0 14px}
 .dayChoice{position:relative;display:inline-block}
-.dayChoice:after{content:"\25be";position:absolute;right:0;top:2px;pointer-events:none}
-.paperDialog #rideDay{appearance:none;padding-right:17px}
+.dayChoice:after{content:"";position:absolute;right:.18em;top:50%;transform:translateY(-30%);border:.36em solid transparent;border-top:.46em solid currentColor;pointer-events:none}
+.paperDialog #rideDay{appearance:none;field-sizing:content;color-scheme:light;text-transform:uppercase;padding:3px 1.35em 3px 0;line-height:1.55}
 .issue{text-transform:none;letter-spacing:.03em}
 .print .mast small{line-height:1.55}
 @media(max-width:520px){.print .mast>span{display:grid;min-width:48px;min-height:42px;padding:4px;font-size:11px}.print .mast{gap:12px;letter-spacing:.025em}.print .mast small{font-size:10px;letter-spacing:.04em}.paperDialog #rideWay{margin-left:0}}
@@ -1085,6 +1085,11 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 .print .timesheet thead [data-hour]{white-space:nowrap}
 .print .timesheet tbody th{overflow-wrap:anywhere}
 .print .timesheet .note{max-width:100%}
+
+.print .mast small>span,.dayChoice{white-space:nowrap}
+.paperDialog #rideDay option{color:var(--ink);background:#fffdf4;font:600 14px system-ui;text-transform:none}
+.paperDialog #rideDay option:checked{background:var(--ink);color:white}
+.print .mast small{white-space:normal}
 </style>
 </head>
 <body>
@@ -29523,7 +29528,7 @@ function paperClaim(key,value,kind='Estimated',why='',sources=[],related=[]){
  const id=paper.id+'/'+key
  const base=paper.board?.refs||[]
  if(!sources.length&&kind==='Estimated')sources=base
- const record={id,service:pamphletId(paper.active||paper.r),value,kind,why,sources,related,period:paperDays[paper.day]+', 1947',assessed:'2026-12-29'}
+ const record={id,service:pamphletId(paper.active||paper.r),value,kind,why,sources,related,period:paper.r.schedules?paper.schedule.label+' schedule':paperDays[paper.day]+', 1947',assessed:'2026-12-29'}
  paper.claims.set(id,record)
  return paper.notes?'<button class="note '+kind+'" data-fact="'+esc(id)+'" aria-label="'+esc(value)+' · '+kind+'">'+esc(value)+'</button>':esc(value)
 }
@@ -29575,7 +29580,7 @@ function paintPaper(){
  face.firstChild.innerHTML='<section class="print"><button data-close>Close ×</button>'+masthead(r)+
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
   '<p class="journeyLine">From '+paperClaim('point0',r.points[0])+' to '+paperClaim('point'+end,r.points[end])+' '+change+'</p>'+
-  passengerGuide(r)+timetable()+noteTools()+'</section>'
+  timetable()+passengerGuide(r)+noteTools()+'</section>'
 }
 
 function passengerGuide(r){
@@ -29590,8 +29595,7 @@ function passengerGuide(r){
  const fare=local?paperClaim('cash','5¢','Invented','Working flat cash fare.'):price(prices.length-1)
  const quote=local?'':'<details><summary>Fares from '+esc(r.points[0])+'</summary>'+r.points.slice(1,-1).map((t,i)=>'<p>'+esc(t)+' · '+price(i+1)+'</p>').join('')+'Return · '+paperClaim('return-'+Number(paper.back),money(Math.round(prices.at(-1)*.36)*5),'Invented','Two singles less ten percent, rounded to a nickel.')+'</details>'
  const where=local||r.points[0]!=='Dallas'?r.points[0]:op==='swg'?'812 Commerce Street':electric?'Dallas Interurban Building':rail?'Dallas Union Terminal':'the motor coach station'
- return '<div class="issue">'+paperControls()+(b.number?' · No. '+paperClaim('trainNo',b.number,'Estimated','Number in the corresponding timetable.',b.refs):'')+' • '+paperClaim('mode',r.line?city.routes.find(x=>x.line==r.line).mode:electric?'Electric interurban':rail?'Passenger train':op==='metro'?'Bus':'Motor coach')+'</div><div class="columns">'+
- section('Tickets & fares',c('buy',local?'Have your change ready for the operator.':'Purchase your ticket at the station window before boarding.')+' '+c('retain',local?'Ask for a transfer when paying your fare.':'Retain the ticket for inspection. Ask the agent about return fares and connections.')+'<p>One way · '+fare+quote+'</p>')+
+ return '<div class="columns">'+ section('Tickets & fares',c('buy',local?'Have your change ready for the operator.':'Purchase your ticket at the station window before boarding.')+' '+c('retain',local?'Ask for a transfer when paying your fare.':'Retain the ticket for inspection. Ask the agent about return fares and connections.')+'<p>One way · '+fare+quote+'</p>')+
  section('Where to board',paperClaim('where',where,'Estimated','Board at the origin. Confirm the departure gate on arrival.',op==='swg'?['D30']:electric?['D55']:b.refs)+' · '+c('early',local?'Wait at the curb and signal the operator.':'Allow twenty minutes before departure. Confirm your boarding point with the agent.')+' '+(rail?c('train','Ask for the '+r.name+'.'):c('sign','Look for '+(local?r.line+' '+r.name:r.points.at(-1)).toUpperCase()+' on the destination sign.')))+
  (local?section('On the car',c('seat','Keep the aisle clear.')+' '+c('exit','Signal before your stop.')):section('Baggage',c('bag','Carry small bags with you. Present trunks at the baggage counter half an hour early.')+' '+c('check','Inquire about excess charges. Keep your check to claim baggage on arrival.')))+
  (rail?section('Accommodations',(r.name==='Sunbeam'?paperClaim('reserve','Reserve parlor seats in advance.','Estimated','The two editions bracket this trip.',b.refs):c('reserve','Consult the ticket agent for seating and meal arrangements.'))+(/Owl|Texas Zephyr|Gulf Coast/.test(r.name)?paperClaim('sleep',' Ask about sleeping accommodations.','Estimated','Equipment listed for the named train.',b.refs):'')):'')+'</div>'
@@ -29620,16 +29624,17 @@ function paperRoute(route){
  }
  hideFact()
  p.path=route.split('/fact/')[0]
- p.day=serviceDays.includes(day)?serviceDays.indexOf(day):selectedDay
+ p.schedule=chooseSchedule(p.r,day)
+ p.day=p.schedule.day??selectedDay
  p.reverse=returnLine(p.r)
  p.back=!!p.reverse&&direction==='return'
  p.active=p.back?p.reverse:p.r
- p.board=boardFor(p.active,p.day,p.back)
+ p.board=p.schedule[p.back?"return":"out"]??boardFor(p.active,p.day,p.back)
  p.trip=/^\d+$/.test(trip)?trip:undefined
  p.claims.clear()
  const top=p.face.firstChild.scrollTop,old=p.face.querySelector('.timesheet')
  const anchor=old?.currentHour?.()??new Date().getHours()
- const same=old?.dataset.service===p.day+'-'+p.back
+ const same=old?.dataset.service===p.schedule.key+'-'+p.back
  const position=old&&{x:old.scrollLeft,y:old.scrollTop}
  if(route.includes('/fact/'))p.notes=true
  paintPaper()
@@ -29640,19 +29645,19 @@ function paperRoute(route){
  notes.onchange=()=>{p.notes=notes.checked;p.focus='annotationMode';p.path=null;paperRoute(route.split('/fact/')[0])}
  if(route.includes('/fact/'))showFact(route.split('/fact/')[1])
  const dayChoice=p.face.querySelector('#rideDay')
- dayChoice.onchange=()=>{
+ if(dayChoice)dayChoice.onchange=()=>{
   p.focus='rideDay'
-  navigateAtlas(timetablePath(p,dayChoice.selectedIndex))
+  navigateAtlas(timetablePath(p,p.day,dayChoice.value))
  }
  const way=p.face.querySelector('#rideWay')
  if(way)way.onclick=()=>{
   p.focus='rideWay'
-  navigateAtlas('routes/'+p.id+'/'+serviceDays[p.day]+'/'+(p.back?'out':'return'))
+  navigateAtlas('routes/'+p.id+'/'+p.schedule.key+'/'+(p.back?'out':'return'))
  }
  if(p.focus){$('#'+p.focus)?.focus({preventScroll:true});p.focus=null}
  const grid=p.face.querySelector('.timesheet')
  if(!grid)return
- grid.dataset.service=p.day+'-'+p.back
+ grid.dataset.service=p.schedule.key+'-'+p.back
  alignHours(grid,anchor,same?position:null,p.trip)
  const cols=grid.querySelectorAll('col')
  let prev
@@ -29692,9 +29697,18 @@ function alignHours(grid,hour,position,trip){
  paper.observer=observer
  observer.observe(grid)
 }
+// Each route may supply ordered schedules with unique URL keys, labels,
+// applicable days and either a base day or explicit outbound/return boards.
+const ordinarySchedules=serviceDays.map((key,day)=>({key,day,label:paperDays[day].split(',')[0]}))
+function schedulesFor(r){return r.schedules?.length?r.schedules:ordinarySchedules}
+function chooseSchedule(r,key){
+ const list=schedulesFor(r)
+ return list.find(o=>o.key===key)||list.find(o=>o.days?.includes(key||serviceDays[selectedDay]))||list.find(o=>o.day===selectedDay)||list[0]
+}
 function paperControls(){
- const p=paper
- const days=paperDays.map((d,i)=>'<option '+(i===p.day?'selected':'')+'>'+d.split(',')[0]+' schedule</option>')
+ const list=schedulesFor(paper.r)
+ if(list.length===1)return esc(list[0].label)+' schedule'
+ const days=list.map(o=>'<option value="'+esc(o.key)+'" '+(o.key===(paper.schedule?.key||serviceDays[paper.day])?'selected':'')+'>'+esc(o.label)+' schedule</option>')
  return '<span class="dayChoice"><select class="inkLink" id="rideDay" aria-label="Service day">'+days.join('')+'</select></span>'
 }
 function paperTime(s){
@@ -29878,15 +29892,16 @@ const printers={
  sp:['S·P','#8a291c','#de762e'],sf:['Santa Fe','#153868','#b42623'],bri:['B–RI','#242d3d','#a92c21'],fw:['FW&D','#292b33','#982125']
 }
 function masthead(r){
+ const electric=r.plate==='interurban',op=r.companies[0],b=paper.board
  const [badge,ink,trim]=printers[r.companies[0]],rail=r.group==='Railroad'
  const leaf=paper.face.firstChild
  leaf.style.setProperty('--ink',ink);leaf.style.setProperty('--trim',trim)
  leaf.dataset.print=rail?'rail':r.line?'city':r.plate==='interurban'?'electric':'road'
- return '<header class="mast"><span aria-hidden="true">'+badge+'</span><div>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'<small>Passenger service &nbsp; • &nbsp; Spring 1947 · Central Time</small></div></header>'
+ return '<header class="mast"><span aria-hidden="true">'+badge+'</span><div>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'<small><span>'+paperClaim('mode',r.line?city.routes.find(x=>x.line==r.line).mode:electric?'Electric interurban':rail?'Passenger train':op==='metro'?'Bus':'Motor coach')+' passenger service</span> &middot; <span>Spring 1947 '+paperControls()+'</span> &middot; Central Time'+(b.number?' · No. '+paperClaim('trainNo',b.number,'Estimated','Number in the corresponding timetable.',b.refs):'')+'</small></div></header>'
 }
 let paperMap,playableLines=[]
-function timetablePath(p,day=p.day){
- return 'routes/'+p.id+'/'+serviceDays[day]+'/'+(p.back?'return':'out')
+function timetablePath(p,day=p.day,key=day===p.day?p.schedule?.key:null){
+ return 'routes/'+p.id+'/'+(key||serviceDays[day])+'/'+(p.back?'return':'out')
 }
 function boardingTerminal(r){
  if(!r.points.includes('Dallas'))return ''
