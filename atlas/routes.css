@@ -43,10 +43,14 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 .lineKind span,.cardStop{white-space:nowrap}
 .linePlate{position:relative;container-type:inline-size}
 .cardMarks{display:flex;align-items:center;gap:4px;pointer-events:none}
-.cardMarks span{background:center/contain no-repeat;width:64px;height:48px;display:block}
+.cardMarks span{background:center/contain no-repeat;width:96px;height:72px;display:block}
 .linePlate .cardMarks{position:absolute;left:3%;bottom:5%;align-items:end;filter:drop-shadow(0 1px 1px #fff9e7)}
-.linePlate .cardMarks span{background-position:left bottom;width:15cqw;height:10cqw}
-.linePlate .cardMarks span[data-carrier=drt]{width:25cqw}
-.linePlate .cardMarks span:not(:only-child){width:10cqw;height:8cqw}
-.mast .cardMarks span[data-carrier=drt]{width:112px}
-@media(max-width:520px){.mast .cardMarks{flex-direction:column}.mast .cardMarks span{width:42px;height:32px}.mast .cardMarks span[data-carrier=drt]{width:74px}}
+.linePlate .cardMarks span{background-position:left bottom;width:22.5cqw;height:15cqw}
+.linePlate .cardMarks span[data-carrier=drt]{width:37.5cqw}
+.linePlate .cardMarks span:not(:only-child){width:15cqw;height:12cqw}
+.mast .cardMarks span[data-carrier=drt]{width:168px}
+@media(max-width:520px){.mast .cardMarks{flex-direction:column}.mast .cardMarks span{width:63px;height:48px}.mast .cardMarks span[data-carrier=drt]{width:111px}}
+.mast .cardMarks{flex-shrink:0}
+.mast .cardMarks+div{min-width:0;overflow-wrap:anywhere}
+.linePlate .cardMarks span[data-carrier=swg]{width:32cqw}
+@media(max-width:520px){.print .mast small>span{white-space:normal}}
