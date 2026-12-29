@@ -257,10 +257,9 @@ function move(dt){
   manualLookAt=performance.now()
   turnPlayer(turn*dt*1.87*sensitivity(),tilt*dt*1.1*sensitivity()*vertical())
  }
- touchLook(dt)
  let f=clamp(axis('w','s')-walkPad.y,-1,1),s=clamp(axis('d','a')+walkPad.x,-1,1)
  const speed=keys.has('shift')?4.9:touchRunSpeed()
- walkKeys.tick(dt);aimKeys.tick(dt)
+ walkKeys.tick(dt)
  walking=false
  if(storeRoute){
   if(mode!=='foot'||storeRoute.actor!==player||f||s)storeRoute=null
@@ -433,7 +432,7 @@ function show(which){
  }else if(which==='places'){
   fieldGuide()
  }else if(which==='help'){
-   out.innerHTML=uiSub(uiProfile==='touch'?'Move on the '+moveSide()+'. '+(uiPrefs.buttons?'Tap or hold the arrows.':'Push the stick to the edge to run.')+' Turn your phone to look when motion is active. Otherwise use the '+lookSide()+' controls or drag the scene. Tap the action prompt to interact.':'Walk with W A S D. Drag or use arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Player camera / switch view','K / Q'],['Third-person zoom','Scroll / pinch'],['Vehicle view','J'],['First-person mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. Line 16 Seventh follows a reconstructed downtown segment. Stops and timing are modeled.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
+   out.innerHTML=uiSub(uiProfile==='touch'?'Move on the '+moveSide()+'. '+(uiPrefs.buttons?'Tap or hold the arrows.':'Push the stick to the edge to run.')+' Drag the scene to look, pinch to zoom or tap Gyro to turn with your phone. Tap the action prompt to interact.':'Walk with W A S D. Drag or use arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Player camera / switch view','K / Q'],['Third-person zoom','Scroll / pinch'],['Vehicle view','J'],['First-person mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. Line 16 Seventh follows a reconstructed downtown segment. Stops and timing are modeled.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
    $('info').onclick=()=>show('about')
  }else{
  out.innerHTML='<p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>Line 16 · Seventh.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on the Ervay–Seventh line on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> The game models 14 stops from Main at St. Paul to Record at Young. The return trip, timings and assignment of car 620 are illustrative.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 09 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
@@ -606,7 +605,7 @@ function tick(now){
     while(dt>0&&!crossing){move(Math.min(.025,dt));dt-=.025}
   }
   if(mode!=='intro'&&!panel&&now>=nextPositionSave){savePosition();nextPositionSave=now+1000}
-  const cam=interpolate(camera(Math.min(delta,.16)),now)
+  const cam=blendZoomView(interpolate(camera(Math.min(delta,.16)),now),Math.min(delta,.16))
   sceneCamera=cam
   draw(sec,cam,train,travelers,traffic)
   if(mode!=='intro'&&!panel){updateHud(cam);soundFrame(cam);recordFrame(delta,now)}

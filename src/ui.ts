@@ -22,7 +22,36 @@ const lookSide=()=>moveSide()==='left'?'right':'left'
 const reduced=()=>uiPrefs.reduced??uiMedia('(prefers-reduced-motion: reduce)')
 const sensitivity=()=>Number(uiPrefs.gain||100)/100
 const vertical=()=>uiPrefs.invert?-1:1
+const hudOptions=[
+ ['labels','Show HUD button labels'],
+ ['infoBox','Show top-left info box'],
+ ['idleHide','Hide HUD after 2 seconds idle']
+]
+const hudOn=key=>key==='idleHide'?!!uiPrefs[key]:uiPrefs[key]!==false
+let lastHudInput=performance.now(),hudIdle=false
+function wakeHud(){
+ lastHudInput=performance.now()
+ if(hudIdle){hudIdle=false;$('hud').setAttribute('data-idle','false')}
+}
+for(const event of ['pointerdown','pointermove','pointerup','pointercancel','keydown','keyup','wheel','focusin'])
+ document.addEventListener(event,wakeHud,true)
+function updateHudIdle(){
+ if(!uiPrefs.idleHide||hudIdle)return
+ if(panel||mode==='intro'||keys.size||drag||touchPoints.size||walkPad.pointer!=null||walkPad.x||walkPad.y){wakeHud();return}
+ if(performance.now()-lastHudInput>=2000){
+  hudIdle=true;$('hud').setAttribute('data-idle','true')
+ }
+}
+function applyHudPrefs(){
+ wakeHud()
+ const hud=$('hud')
+ hud.setAttribute('data-labels',String(hudOn('labels')))
+ hud.setAttribute('data-info',String(hudOn('infoBox')))
+ const alpha=clamp(Number(uiPrefs.hudOpacity)||100,10,100)
+ hud.style.setProperty?.('--hud-alpha',String(alpha/100))
+}
 function applyComfort(){
+ applyHudPrefs()
  const hud=$('hud')
  hud.setAttribute('data-reticle',String(uiPrefs.reticle!==false))
  hud.setAttribute('data-size',uiPrefs.size||'regular')
@@ -42,7 +71,7 @@ function comfortPanel(){
  (touch?choice('size','Control size',[['compact','Small'],['regular','Standard'],['large','Large']],uiPrefs.size||'regular')+
  choice('dead','Joystick dead zone',[[6,'6%'],[12,'12%'],[20,'20%'],[30,'30%']],uiPrefs.dead||12)+
  flag('run','Always run on foot',!!uiPrefs.run)+flag('buttons','Directional buttons',!!uiPrefs.buttons)+
- '<p class="uiSub">Tap an arrow for one step or turn. Hold to keep going. Turn off Gyroscope look to use the Look arrows.</p>':'')+
+ '<p class="uiSub">Tap an arrow to step or hold to walk. Drag the scene to look.</p>':'')+
  '<button class="chip" id="resetPrefs">Reset control preferences</button></div>'
 }
 function bindComfort(){
@@ -90,7 +119,7 @@ for(const name of ['fullscreenerror','webkitfullscreenerror'])document.addEventL
 
 function layoutSticks(){
  $('walkPad').setAttribute('data-side',moveSide())
- $('aimPad').setAttribute('data-side',lookSide())
+ $('gyroBtn').setAttribute('data-side',lookSide())
  for(const side of ['left','right'])$('move-'+side)?.setAttribute('aria-pressed',String(moveSide()===side))
 }
 function uiSetProfile(p:UIProfile,remember=false){
@@ -176,10 +205,13 @@ function uiPage(which){
    '<button class="navItem soundSwitch" id="fullSwitch" role="switch" aria-label="Fullscreen" aria-describedby="fullStatus"><span class="navSymbol">'+uiIcon('full')+'</span><span><strong>Fullscreen</strong><small id="fullStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>'+
    (uiProfile==='touch'?'<button class="navItem soundSwitch" id="motionSwitch" role="switch" aria-label="Gyroscope look" aria-describedby="motionStatus"><span class="navSymbol">'+uiIcon('controls')+'</span><span><strong>Gyroscope look</strong><small id="motionStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>':'')+
    '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
+   '</div><h3 class="groupHead">Heads-up display</h3><div class="navList">'+
+   hudOptions.map(([id,label])=>'<button class="navItem soundSwitch" id="'+id+'" role="switch" aria-checked="'+hudOn(id)+'"><span class="navSymbol">'+uiIcon('controls')+'</span><strong>'+label+'</strong><span class="switchTrack" aria-hidden="true"></span></button>').join('')+
+   '<div class="cameraSetting"><label for="hudOpacity">HUD icon opacity <output id="hudPercent"></output></label><input type="range" min="10" max="100" step="1" id="hudOpacity"></div>'+
    uiItem('controlsHelp','How to play','Movement, interaction and shortcuts','help')+
    '</div>'
    for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{if(p==='auto'){delete uiPrefs.profile;uiSave();const detected=uiDetect();if(detected!=='uncertain')uiSetProfile(detected)}else uiSetProfile(p as UIProfile,true);uiPage('settings');$('profile-'+p).focus()})
-   $('profileNote').textContent=uiProfile==='touch'?'Move and Look use opposite sides. Adjust speed and layout below.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
+   $('profileNote').textContent=uiProfile==='touch'?'Drag the scene to look. Tap Gyro to toggle motion.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
    if(uiProfile==='touch'){
     layoutSticks()
     for(const side of ['left','right'])uiBind('move-'+side,()=>{
@@ -189,6 +221,18 @@ function uiPage(which){
      layoutSticks();paintLook()
     })
     uiBind('motionSwitch',()=>toggleMotion());paintMotion()
+   }
+   for(const [id] of hudOptions)uiBind(id,()=>{
+    uiPrefs[id]=!hudOn(id);$(id).setAttribute('aria-checked',String(uiPrefs[id]))
+    uiSave();applyHudPrefs()
+   })
+   const opacity=$('hudOpacity')
+   opacity.value=String(clamp(Number(uiPrefs.hudOpacity)||100,10,100))
+   $('hudPercent').textContent=opacity.value+'%'
+   opacity.oninput=()=>{
+    uiPrefs.hudOpacity=clamp(Number(opacity.value),10,100)
+    $('hudPercent').textContent=uiPrefs.hudOpacity+'%'
+    uiSave();applyHudPrefs()
    }
    uiBind('fullSwitch',toggleFullscreen);syncFullscreen()
    uiBind('openCamera',()=>show('camera'))
@@ -267,6 +311,7 @@ function uiTrap(e:KeyboardEvent){
  return true
 }
 function uiHud(){
+ updateHudIdle()
  const kind=viewing?'view':mode==='foot'?'walk':mode==='bench'?'bench':'ride'
  $('hud').setAttribute('data-context',kind)
  // Surface the existing safe alighting action exactly once.
