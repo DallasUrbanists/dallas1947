@@ -1,0 +1,18 @@
+name: Inspect carrier references
+on:
+  push:
+    branches: [build/atlas-marks-detail84]
+permissions: {}
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: python
+        run: |
+          import urllib.request as u,re,base64
+          def get(url):
+           return u.urlopen(u.Request(url,headers={'User-Agent':'Dallas1947Atlas/1.0 (https://dallas1947.com)'}),timeout=12).read()
+          import subprocess as sp
+          sp.run(['npm','install','--silent','sharp@0.33.5'],check=True)
+          def x,y,w,h=(316,398,60,23) if k=='celina' else (19,338,62,26)
+           mark(k,b,f'.resize(4160).extract({{left:{x*8},top:{y*8},width:{w*8},height:{h*8}}}).grayscale().normalize()')
