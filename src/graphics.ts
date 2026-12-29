@@ -16,10 +16,10 @@ function gradeName(){return Object.hasOwn(grades,uiPrefs.quality)?uiPrefs.qualit
 function grade(){return grades[gradeName()]}
 // Horizontal metres from the rendered eye. Two kilometres includes the
 // district diagonal, the terminal approach and the vehicle camera setback.
-const maxDistrictView=2000
+const maxDistrictView=2000,defaultDistrictView=Math.round(.75*1609.344)
 function districtView(){
  const d=uiPrefs.drawDistance
- return Number.isFinite(d)?clamp(Math.round(d),150,maxDistrictView):grade().far
+ return Number.isFinite(d)?clamp(Math.round(d),150,maxDistrictView):defaultDistrictView
 }
 function renderSize(w,h,dpr){
  const g=grade(),ratio=Math.min(dpr||1,g.ratio,g.width/w,Math.sqrt(g.pixels/(w*h)),gpuLimit/Math.max(w,h))

@@ -121,7 +121,6 @@ function paintMotion(){
   $('motionStatus').textContent=motionMessage||(active?'Turn your phone to look. Drag the scene to adjust your view.':
    motionState==='off'?'Turn on to allow motion access. You can always drag to look.':'Waiting for motion access…')
  }
- uiPaintLesson()
 }
 function disableMotion(reason=''){
  $('allowMotion').hidden=true

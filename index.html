@@ -30,7 +30,8 @@ kbd{display:inline-block;color:var(--paper);padding:4px 7px;border-radius:4px;ba
 #prompt kbd{color:var(--ink);background:var(--amber);font-size:15px;padding:5px 9px}
 #notify{position:absolute;top:20%;left:50%;transform:translateX(-50%);padding:9px 18px;text-align:center}
 .cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:100%;background:var(--paper);box-shadow:0 0 2px 1px #30271680}
-#lookBtn:disabled{opacity:.55;cursor:default}
+#fullBtn[aria-pressed=true]{color:var(--amber)}
+#fullBtn:disabled,#lookBtn:disabled{opacity:.55;cursor:default}
 #tips{font-size:13px;display:flex;gap:9px;align-items:center;padding:7px 12px;background:#12201dc9;border-radius:3px}#tips kbd{padding:2px 5px}
 #compass{font:bold 13px Georgia;text-shadow:0 1px 4px black;letter-spacing:.16em;background:var(--panel);padding:8px 13px;border-radius:4px}
 #sheet{background:#0a161878;display:grid;place-items:center;backdrop-filter:blur(6px)}
@@ -189,9 +190,9 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
 #journey{position:static;width:100%;max-width:none;padding:8px 0 0;margin:7px 0 0;background:none;border:0;border-top:1px solid #ded6bb44;box-shadow:none;border-radius:0}#journey label{font-size:12px}#journey em{font-size:10px}#journey .track{margin:8px 6px 4px}
 #storeGuide{display:none!important}#prompt{bottom:max(30px,env(safe-area-inset-bottom));max-width:min(86vw,440px);white-space:normal;gap:9px;min-height:46px;border-radius:6px;background:#142925ee;font-size:14px;text-align:left;line-height:1.2;padding:10px 13px}#prompt kbd{font-size:13px;padding:4px 7px}#notify{top:26%;max-width:85vw;z-index:1;font-size:13px}
 #exit{bottom:95px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;min-height:44px;font-size:13px;letter-spacing:.03em;padding:8px 15px;border-radius:6px}
-#training{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:max(16px,env(safe-area-inset-left));max-width:270px;background:#122b29e8;border:1px solid #eedbb864;border-radius:6px;padding:10px 12px 10px 14px;pointer-events:auto;color:#fff2d3;box-shadow:0 3px 13px #11202326}
-#training .lessonTop{display:flex;justify-content:space-between;align-items:center;color:#f1c681;font-size:11px;letter-spacing:.05em;margin-bottom:3px}#lessonDismiss{font-size:17px;min-width:30px;min-height:30px;line-height:1;padding:2px 4px}#lessonText{font-size:13px;line-height:1.35}
-#hud[data-context=view] #training,#hud[data-context=ride] #training{display:none}#hud[data-context=view] #windowTour{bottom:80px;width:min(90vw,360px)}#windowTour:not([hidden])~#prompt{bottom:20px;left:50%;right:auto;transform:translateX(-50%)}
+
+
+#hud[data-context=view] #windowTour{bottom:80px;width:min(90vw,360px)}#windowTour:not([hidden])~#prompt{bottom:20px;left:50%;right:auto;transform:translateX(-50%)}
 
 #sheet{background:rgba(8,24,24,.65);z-index:10;backdrop-filter:blur(7px);padding:16px;align-items:center;justify-items:center;overscroll-behavior:contain}
 #dialog{width:min(520px,95vw);max-height:calc(100dvh - 32px);padding:0 24px 24px;background:linear-gradient(130deg,#fff6df,#f3e2be);border:1px solid #bc9b64;border-radius:8px;box-shadow:0 24px 90px #06171466;overflow-y:auto;overscroll-behavior:contain;user-select:text;scrollbar-color:#a48e65 transparent}
@@ -205,8 +206,8 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
 #uiTabs{display:flex;gap:6px;overflow-x:auto;flex-wrap:wrap;margin:0 0 15px;padding:0 0 9px;border-bottom:1px solid #b89d7477}#uiTabs button{flex:1 0 auto;min-height:44px;background:#fff7e1;border:1px solid #ac95707c;border-radius:4px;color:#254c40;font:600 14px 'Segoe UI',Arial,sans-serif;padding:8px 13px}#uiTabs button[aria-pressed=true]{background:#244d42;color:#fff4d8;border-color:#244d42}
 #sheet[data-view=places] .routeGrid{display:block}#sheet[data-view=places] .stopList,#sheet[data-view=places] .plan,#sheet[data-view=places] #linesMap{display:none}#sheet[data-view=places] #map{max-height:48vh}#sheet[data-view=places] .sights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#sheet[data-view=places] .sights button{min-height:44px;padding:7px 12px;font-size:13px}#sheet .pick,#sheet .chip,#sheet .folio button,#sheet .guideNav button,#sheet .sights button,#sheet .choices button{min-height:44px}#sheet .selectors{max-height:none;overflow:visible}
 #sheet.conversation{padding:12px;justify-items:start;align-items:end}#sheet.conversation #dialog{width:min(420px,95vw);max-height:80dvh;padding:0 18px 18px}#sheet.conversation .dialogBar{margin:0 -18px 12px}
-@media(max-width:760px){#intro{background:linear-gradient(0deg,rgba(7,29,28,.98) 4%,rgba(7,29,28,.92) 24%,rgba(7,29,28,.43) 65%,transparent 92%),linear-gradient(100deg,#0c262558,transparent);justify-content:flex-end;padding:22px 22px max(88px,calc(env(safe-area-inset-bottom) + 70px));align-items:stretch}.landingContent{width:100%;max-width:450px;margin-bottom:0}#intro .landingTop{top:max(12px,env(safe-area-inset-top));right:12px}#intro .landingTop button{font-size:13px}#intro .kicker{font-size:11px}#intro h1{font-size:clamp(80px,24vw,132px);margin:15px 0 17px}#intro .introDesc{font-size:16px}#intro .actions{margin-top:20px;gap:8px;width:100%}#intro .actions button{min-height:53px;font-size:16px}#intro footer{left:22px;right:22px;bottom:max(12px,env(safe-area-inset-bottom));font-size:12px;justify-content:space-between}#intro footer .brand{font-size:11px}.top{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));gap:6px}.top .panel{padding:8px 10px;max-width:calc(100vw - 136px)}.locationLine #where{font-size:17px}.locationLine #route{font-size:11px}.locationLine #lineNo{padding:4px 5px;font-size:15px}.hudMeta{gap:6px;font-size:11px;margin-top:4px}.hudMeta #clock{font-size:11px}.hudMeta #compass{display:none}.tools{gap:4px}.tools .tool{padding:8px 9px;min-width:51px;min-height:44px;flex-direction:column;font-size:10px;gap:2px}.tools .tool svg{width:18px;height:18px}#prompt{left:50%;right:auto;transform:translateX(-50%);bottom:16px;max-width:80vw}#prompt kbd{display:inline-block}#training{max-width:190px;bottom:80px;padding:6px 10px}#training .lessonTop{font-size:10px}#lessonText{font-size:12px}#sheet{padding:0;align-items:end}#sheet #dialog,#sheet.atlas #dialog{width:100%;max-height:100dvh;height:auto;border-radius:10px 10px 0 0;padding:0 15px max(20px,env(safe-area-inset-bottom));border:0;max-width:none;min-height:min(480px,82dvh)}#sheet .dialogBar{margin:0 -15px 14px;padding:7px 10px;min-height:53px}#sheet #dialog h2{font-size:27px}#uiTabs button{font-size:12px;padding:7px 9px;min-height:44px}.experienceGrid{grid-template-columns:1fr}.navItem{min-height:65px;padding:10px 11px}.navItem strong{font-size:15px}#sheet[data-view=places] .sights{grid-template-columns:repeat(2,minmax(0,1fr))}#sheet.conversation #dialog{min-height:0;max-height:65dvh;width:100%;padding:0 15px 15px}#sheet.conversation{padding:0;align-items:end}#sheet.conversation .dialogBar{margin:0 -15px 10px}}
-@media(max-height:550px) and (min-width:560px){#intro{justify-content:center;align-items:flex-start;padding:16px 5vw 36px;background:linear-gradient(90deg,#0b2524ed 0%,#0b2524b0 42%,transparent 75%)}.landingContent{max-width:440px;width:62%;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;margin-bottom:0;align-items:end}.landingContent .kicker{display:flex;grid-column:1/-1;font-size:10px}.landingContent h1{font-size:clamp(57px,19vh,94px)!important;grid-row:2;margin:12px 0 10px!important}.landingContent .introDesc{grid-column:1;grid-row:3;font-size:13px!important}.landingContent #load,.landingContent .actions{grid-column:2;grid-row:2/4;margin:0!important;align-self:end}.landingContent .actions button{min-height:44px!important;font-size:13px!important;padding:7px 10px!important}.landingContent .actions{min-width:180px}#intro footer{bottom:2px;left:5vw}#intro .landingTop{top:8px;right:8px}#intro footer button{min-height:34px}#training{max-width:220px;bottom:12px}#sheet{padding:0;align-items:center}#sheet #dialog,#sheet.atlas #dialog{max-height:100dvh;height:auto;min-height:0;max-width:100vw}#sheet[data-view=places] #map{max-height:45vh}}
+@media(max-width:760px){#intro{background:linear-gradient(0deg,rgba(7,29,28,.98) 4%,rgba(7,29,28,.92) 24%,rgba(7,29,28,.43) 65%,transparent 92%),linear-gradient(100deg,#0c262558,transparent);justify-content:flex-end;padding:22px 22px max(88px,calc(env(safe-area-inset-bottom) + 70px));align-items:stretch}.landingContent{width:100%;max-width:450px;margin-bottom:0}#intro .landingTop{top:max(12px,env(safe-area-inset-top));right:12px}#intro .landingTop button{font-size:13px}#intro .kicker{font-size:11px}#intro h1{font-size:clamp(80px,24vw,132px);margin:15px 0 17px}#intro .introDesc{font-size:16px}#intro .actions{margin-top:20px;gap:8px;width:100%}#intro .actions button{min-height:53px;font-size:16px}#intro footer{left:22px;right:22px;bottom:max(12px,env(safe-area-inset-bottom));font-size:12px;justify-content:space-between}#intro footer .brand{font-size:11px}.top{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));gap:6px}.top .panel{padding:8px 10px;max-width:calc(100vw - 136px)}.locationLine #where{font-size:17px}.locationLine #route{font-size:11px}.locationLine #lineNo{padding:4px 5px;font-size:15px}.hudMeta{gap:6px;font-size:11px;margin-top:4px}.hudMeta #clock{font-size:11px}.hudMeta #compass{display:none}.tools{gap:4px}.tools .tool{padding:8px 9px;min-width:51px;min-height:44px;flex-direction:column;font-size:10px;gap:2px}.tools .tool svg{width:18px;height:18px}#prompt{left:50%;right:auto;transform:translateX(-50%);bottom:16px;max-width:80vw}#prompt kbd{display:inline-block}#sheet{padding:0;align-items:end}#sheet #dialog,#sheet.atlas #dialog{width:100%;max-height:100dvh;height:auto;border-radius:10px 10px 0 0;padding:0 15px max(20px,env(safe-area-inset-bottom));border:0;max-width:none;min-height:min(480px,82dvh)}#sheet .dialogBar{margin:0 -15px 14px;padding:7px 10px;min-height:53px}#sheet #dialog h2{font-size:27px}#uiTabs button{font-size:12px;padding:7px 9px;min-height:44px}.experienceGrid{grid-template-columns:1fr}.navItem{min-height:65px;padding:10px 11px}.navItem strong{font-size:15px}#sheet[data-view=places] .sights{grid-template-columns:repeat(2,minmax(0,1fr))}#sheet.conversation #dialog{min-height:0;max-height:65dvh;width:100%;padding:0 15px 15px}#sheet.conversation{padding:0;align-items:end}#sheet.conversation .dialogBar{margin:0 -15px 10px}}
+@media(max-height:550px) and (min-width:560px){#intro{justify-content:center;align-items:flex-start;padding:16px 5vw 36px;background:linear-gradient(90deg,#0b2524ed 0%,#0b2524b0 42%,transparent 75%)}.landingContent{max-width:440px;width:62%;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;margin-bottom:0;align-items:end}.landingContent .kicker{display:flex;grid-column:1/-1;font-size:10px}.landingContent h1{font-size:clamp(57px,19vh,94px)!important;grid-row:2;margin:12px 0 10px!important}.landingContent .introDesc{grid-column:1;grid-row:3;font-size:13px!important}.landingContent #load,.landingContent .actions{grid-column:2;grid-row:2/4;margin:0!important;align-self:end}.landingContent .actions button{min-height:44px!important;font-size:13px!important;padding:7px 10px!important}.landingContent .actions{min-width:180px}#intro footer{bottom:2px;left:5vw}#intro .landingTop{top:8px;right:8px}#intro footer button{min-height:34px}#sheet{padding:0;align-items:center}#sheet #dialog,#sheet.atlas #dialog{max-height:100dvh;height:auto;min-height:0;max-width:100vw}#sheet[data-view=places] #map{max-height:45vh}}
 @media(max-width:350px){#intro{padding-inline:15px}#intro footer{left:15px;right:15px}.tools .tool{padding:6px;min-width:43px}.top .panel{max-width:calc(100vw - 113px)}.locationLine #where{font-size:15px}.hudMeta #clock{font-size:10px}#uiTabs{gap:4px}#uiTabs button{padding:6px;font-size:11px}.profileOptions button{flex:1 0 100%}}
 /* Player Interface 04 */
 #intro footer{justify-content:flex-start;gap:10px;flex-wrap:nowrap}
@@ -220,8 +221,8 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
 .switchTrack:before{content:'';display:block;height:20px;width:20px;border-radius:50%;background:#fff9e8;box-shadow:0 1px 3px #11202366;transition:transform .16s}
 .soundSwitch[aria-checked=true] .switchTrack{background:#225847}
 .soundSwitch[aria-checked=true] .switchTrack:before{transform:translateX(20px)}
-#tutorialAgain{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 0;font-size:14px}
-#tutorialAgain svg{width:18px;height:18px}
+
+
 .notesTitle{font:700 22px Georgia;color:#21483e}
 #sheet[data-view=time] .selectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.2fr);gap:4px;max-height:none;overflow:visible}
 #sheet[data-view=time] .selectors .chip{min-width:0;white-space:normal;padding:7px 2px;text-wrap:balance}
@@ -405,20 +406,20 @@ body[data-input=touch] #prompt,body[data-input=touch] #exit{
 }
 body[data-input=touch] #exit{bottom:calc(var(--base) + 60px)!important}
 body[data-input=touch] #prompt[hidden]~#exit{bottom:var(--base)!important}
-body[data-input=touch] #training{bottom:calc(var(--base) + var(--pad) + 10px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(82vw,318px)}
-body[data-input=touch] #lessonDismiss{min-width:38px;min-height:32px}
+
+
 body[data-input=touch] #hud[data-context=view] #prompt{max-width:86vw}
 body[data-input=touch] #hud[data-context=view] #windowTour{bottom:calc(var(--base) + 62px)}
 @media(max-width:540px) and (min-height:481px){
  body[data-input=touch] #prompt{bottom:calc(var(--base) + var(--pad) + 8px)!important;max-width:86vw}
- body[data-input=touch] #prompt:not([hidden])~#training{bottom:calc(var(--base) + var(--pad) + 82px)}
+
  body[data-input=touch] #exit{bottom:var(--base)!important}
  body[data-input=touch] #hud[data-context=view] #prompt{bottom:var(--base)!important}
 }
 @media(max-height:480px){
  body[data-input=touch] #hud{--base:max(12px,env(safe-area-inset-bottom))}
- body[data-input=touch] #training{max-width:min(42vw,270px);padding:4px 10px;bottom:calc(var(--base) + 64px)}
- body[data-input=touch] #lessonText{font-size:12px}
+
+
 }
 .comfort{margin:12px 0 18px;padding:8px 0 12px;border-block:1px solid #b89d7466}
 .adjust{font:600 15px/1.35 system-ui;color:#193d36;padding:14px 4px;cursor:pointer}
@@ -442,22 +443,22 @@ body[data-input=touch] #hud[data-context=view] #windowTour{bottom:calc(var(--bas
 .arrows button:nth-child(2){grid-area:2/1}
 .arrows button:nth-child(3){grid-area:2/3}
 .arrows button:last-child{grid-area:3/2}
-#allowMotion{font:600 14px system-ui;min-height:44px;padding:6px 12px;margin-top:6px;width:100%}
+#allowMotion{position:absolute;bottom:calc(var(--base) + var(--pad) + 12px);left:50%;transform:translateX(-50%);max-width:220px;font:600 14px system-ui;min-height:44px;padding:6px 12px;margin-top:6px;width:100%}
 #hud[data-reticle=false] .cross,#hud:has(+ #sheet:not([hidden])) .cross{display:none}
 #hud .tools .tool{min-width:44px;min-height:44px}
 #hud[data-buttons=true] .arrows:before{content:attr(data-title);grid-area:2/2;place-self:center;padding:3px;color:white;background:#112925cf;font:600 11px system-ui;border-radius:3px}
 @media(max-height:480px){#hud #allowMotion{display:none}}
-body[data-input=touch] #hud #lessonDismiss,body[data-input=touch] .chip,body[data-input=touch] .dialogBar button,body[data-input=touch] .mapTools button{min-width:44px;min-height:44px}
+body[data-input=touch] .chip,body[data-input=touch] .dialogBar button,body[data-input=touch] .mapTools button{min-width:44px;min-height:44px}
 body[data-reduced=true] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 body[data-map-only=true] :is(.mapActions,#scheduleList button[id^=see],button[id^=see][aria-label^=Observe],#titleSettings){display:none!important}
 @media(max-width:540px){
  body[data-input=touch] #hud[data-buttons=true] #exit,body[data-input=touch] #hud[data-size=large] #exit{max-width:80vw;bottom:calc(var(--base) + var(--pad) + 8px)!important}
  body[data-input=touch] #hud:is([data-buttons=true],[data-size=large]) #prompt:not([hidden])~#exit{bottom:calc(var(--base) + var(--pad) + 72px)!important}
- body[data-input=touch] #hud:has(#exit:not([hidden])) #training{display:none}
+
 }
 @media(max-height:480px) and (min-width:541px){
- body[data-input=touch] #training{max-width:min(36vw,255px)}
- #hud[data-buttons=true] #training{display:none}
+
+
 }
 #sheet.cameraSheet{backdrop-filter:none;background:linear-gradient(90deg,#071c1c30,transparent);justify-items:start;padding-left:2.5vw}
 #sheet.cameraSheet #dialog{width:min(460px,94vw);max-height:94vh;padding:0 18px 18px}
@@ -525,11 +526,11 @@ body[data-map-only=true] :is(.mapActions,#scheduleList button[id^=see],button[id
 </section>
 <section id="hud" hidden aria-label="Game controls">
  <div class="top"><div class="panel"><div class="locationLine"><span id="lineNo"></span><div><b id="where"></b><small id="route"></small></div></div><div class="hudMeta"><span id="clock"></span><span id="compass" aria-label="Heading"></span></div><button id="journey" hidden aria-label="Open route map"><label><span id="endOfLine"></span><em id="routeKey">Route</em></label><div class="track"><div id="routeRun"></div><span id="routeDots"></span><span id="bead"></span></div></button></div>
- <div class="tools"><button class="tool" id="cameraBtn" title="Player camera (K)" aria-label="Camera settings"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="12" cy="12.5" r="4"/><path d="M7 5l2-3h6l2 3"/></svg><span id="cameraMode">3P</span></button><button class="tool" id="lookBtn" hidden disabled title="Toggle mouse look (L)" aria-label="Mouse look" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M6 10h12"/></svg><span id="lookState">Mouse look</span></button><button class="tool" id="mapBtn" aria-label="Map and transit" title="Map (M)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>Map</button><button class="tool" id="menuBtn" title="Game menu (Esc or Tab when captured)" aria-label="Game menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button></div></div>
+ <div class="tools"><button class="tool" id="cameraBtn" title="Player camera (K)" aria-label="Camera settings"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="12" cy="12.5" r="4"/><path d="M7 5l2-3h6l2 3"/></svg><span id="cameraMode">3P</span></button><button class="tool" id="lookBtn" hidden disabled title="Toggle mouse look (L)" aria-label="Mouse look" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M6 10h12"/></svg><span id="lookState">Mouse look</span></button><button class="tool" id="fullBtn" aria-label="Fullscreen" aria-pressed="false" title="Enter fullscreen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button><button class="tool" id="mapBtn" aria-label="Map and transit" title="Map (M)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>Map</button><button class="tool" id="menuBtn" title="Game menu (Esc or Tab when captured)" aria-label="Game menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button></div></div>
  <span id="storeGuide" hidden></span><div class="cross" aria-hidden="true"></div><div id="notify" role="status" hidden></div>
  <div id="windowTour" hidden><button id="windowPrev" aria-label="Previous window" title="Previous window (left arrow)">←</button><div><div class="micro">Spring collection · 1947</div><b id="windowName"></b></div><button id="windowNext" aria-label="Next window" title="Next window (right arrow)">→</button></div>
  <button id="prompt" hidden><kbd aria-hidden="true">E</kbd><span id="hint" aria-live="polite"></span></button><div id="stats" hidden></div>
- <div id="training" hidden><div class="lessonTop"><span>How to play · <span id="lessonStep"></span></span><button id="lessonDismiss" aria-label="Dismiss tutorial">×</button></div><div id="lessonText" role="status"></div><button hidden id="allowMotion">Enable gyroscope look</button></div>
+ <button hidden id="allowMotion">Enable gyroscope look</button>
  <div class="sticks" role="group" aria-label="Touch controls">
   <div id="walkPad" class="stick" role="group" aria-label="Move. Push to the edge to run."><i id="walkPadKnob"></i><span>Move</span><div class="arrows" id="walkPadArrows" data-title="Move"></div></div>
   <div id="aimPad" class="stick" role="group" aria-label="Look around"><i id="aimPadKnob"></i><span>Look</span><div class="arrows" id="aimPadArrows" data-title="Look"></div></div>
@@ -29962,10 +29963,10 @@ function gradeName(){return Object.hasOwn(grades,uiPrefs.quality)?uiPrefs.qualit
 function grade(){return grades[gradeName()]}
 // Horizontal metres from the rendered eye. Two kilometres includes the
 // district diagonal, the terminal approach and the vehicle camera setback.
-const maxDistrictView=2000
+const maxDistrictView=2000,defaultDistrictView=Math.round(.75*1609.344)
 function districtView(){
  const d=uiPrefs.drawDistance
- return Number.isFinite(d)?clamp(Math.round(d),150,maxDistrictView):grade().far
+ return Number.isFinite(d)?clamp(Math.round(d),150,maxDistrictView):defaultDistrictView
 }
 function renderSize(w,h,dpr){
  const g=grade(),ratio=Math.min(dpr||1,g.ratio,g.width/w,Math.sqrt(g.pixels/(w*h)),gpuLimit/Math.max(w,h))
@@ -30976,7 +30977,7 @@ function soundFrame(cam){if(acoustics&&!muted)acoustics.step(cam)}
 const uiPrefsKey='dallas1947.interface.v1'
 function uiReadPrefs(){try{return JSON.parse(localStorage.getItem(uiPrefsKey)||'{}')||{}}catch{return {}}}
 let uiPrefs=uiReadPrefs(),uiProfile          ='desktop',uiPending                =null
-let uiFocus    =null,uiLesson=0
+let uiFocus    =null
 function uiSave(){try{localStorage.setItem(uiPrefsKey,JSON.stringify(uiPrefs))}catch{}}
 function uiMedia(q       ){return !!window.matchMedia?.(q).matches}
 function uiDetect()                      {
@@ -31002,7 +31003,6 @@ function applyComfort(){
  document.body?.setAttribute('data-reduced',String(reduced()))
  $('walkPad').setAttribute('aria-label',uiPrefs.buttons?'Move':'Move. Push to the edge to run.')
  paintLook()
- uiPaintLesson()
 }
 function comfortPanel(){
  const touch=uiProfile==='touch'
@@ -31029,7 +31029,7 @@ function bindComfort(){
   uiSave();applyComfort()
  })
  uiBind('resetPrefs',()=>{
-  uiPrefs={tutorial:uiPrefs.tutorial,landmark:uiPrefs.landmark,quality:uiPrefs.quality,shadows:uiPrefs.shadows,materials:uiPrefs.materials,sky:uiPrefs.sky,wet:uiPrefs.wet,drawDistance:uiPrefs.drawDistance};uiSave()
+  uiPrefs={landmark:uiPrefs.landmark,quality:uiPrefs.quality,shadows:uiPrefs.shadows,materials:uiPrefs.materials,sky:uiPrefs.sky,wet:uiPrefs.wet,drawDistance:uiPrefs.drawDistance};uiSave()
   disableMotion();autoTried=false
   const detected=uiDetect()
   uiSetProfile(detected==='uncertain'?uiProfile:detected)
@@ -31040,10 +31040,13 @@ const fullDoc=document
 const fullRoot=fullDoc.documentElement
 const isFull=()=>!!(fullDoc.fullscreenElement||fullDoc.webkitFullscreenElement)
 function syncFullscreen(message=''){
- const btn=$('fullSwitch')
- if(!btn)return
+ const btn=$('fullSwitch'),hud=$('fullBtn')
  const available=!!((fullRoot?.requestFullscreen&&fullDoc.fullscreenEnabled!==false&&fullDoc.exitFullscreen)||
   (fullRoot?.webkitRequestFullscreen&&fullDoc.webkitFullscreenEnabled!==false&&fullDoc.webkitExitFullscreen))
+ hud.disabled=!available
+ hud.title=!available?'Fullscreen unavailable':isFull()?'Exit fullscreen':'Enter fullscreen'
+ hud.setAttribute('aria-pressed',String(isFull()))
+ if(!btn){if(message)notify(message);return}
  btn.disabled=!available
  btn.setAttribute('aria-checked',String(isFull()))
  $('fullStatus').textContent=available?message:'Unavailable in this browser.'
@@ -31073,7 +31076,6 @@ function uiSetProfile(p          ,remember=false){
  if(document.body)document.body.dataset.input=p
  keys.clear();drag=null
  if(p==='touch'&&(capturing||fallbackLook))releaseLook(false)
- if(p==='desktop'&&mode==='intro')wantsLook=true
  $('exit').textContent=p==='desktop'?'X · Exit':'Exit'
  applyComfort()
 }
@@ -31148,7 +31150,7 @@ function uiPage(which){
    (uiProfile==='touch'?'<button class="navItem soundSwitch" id="motionSwitch" role="switch" aria-label="Gyroscope look" aria-describedby="motionStatus"><span class="navSymbol">'+uiIcon('controls')+'</span><span><strong>Gyroscope look</strong><small id="motionStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>':'')+
    '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
    uiItem('controlsHelp','How to play','Movement, interaction and shortcuts','help')+
-   '<button id="tutorialAgain" class="uiQuiet">'+uiIcon('play')+' Show tutorial again</button></div>'
+   '</div>'
    for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{if(p==='auto'){delete uiPrefs.profile;uiSave();const detected=uiDetect();if(detected!=='uncertain')uiSetProfile(detected)}else uiSetProfile(p             ,true);uiPage('settings');$('profile-'+p).focus()})
    $('profileNote').textContent=uiProfile==='touch'?'Move and Look use opposite sides. Adjust speed and layout below.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
    if(uiProfile==='touch'){
@@ -31157,7 +31159,7 @@ function uiPage(which){
      if(side===moveSide())return
      resetTouch()
      uiPrefs.moveSide=side;uiSave()
-     layoutSticks();paintLook();uiPaintLesson()
+     layoutSticks();paintLook()
     })
     uiBind('motionSwitch',()=>toggleMotion());paintMotion()
    }
@@ -31166,7 +31168,6 @@ function uiPage(which){
    uiBind('openGraphics',()=>show('graphics'))
    uiBind('speaker',toggleAudio)
    uiBind('controlsHelp',()=>show('help'))
-   uiBind('tutorialAgain',()=>{uiPrefs.tutorial=false;uiLesson=0;uiSave();resume();uiPaintLesson()})
  }else if(which==='input-choice'){
    out.innerHTML=uiSub('Choose your controls. You can change them anytime in Settings.')+'<div class="navList">'+uiItem('chooseDesktop','Keyboard & mouse','Walk with WASD and look with the mouse','controls')+uiItem('chooseTouch','Touch controls','Move by touch and look by motion or touch','controls')+'</div>'
    uiBind('chooseDesktop',()=>uiFinishChoice('desktop'));uiBind('chooseTouch',()=>uiFinishChoice('touch'))
@@ -31238,16 +31239,6 @@ function uiTrap(e              ){
  else if(!e.shiftKey&&(a===last||!nodes.includes(a               ))){e.preventDefault();first.focus()}
  return true
 }
-function uiPaintLesson(){
- const el=$('training');if(!el)return
- el.hidden=!!uiPrefs.tutorial||mode==='intro'||uiLesson>=4
- if(el.hidden)return
- const messages=uiProfile==='touch'?[uiPrefs.buttons?'Tap or hold the '+moveSide()+' arrows to move.':'Move with the '+moveSide()+' stick. Push to the edge to run.',motionState==='active'?'Turn your phone to look around.':'Use the '+lookSide()+(uiPrefs.buttons?' arrows to look.':' stick to look.'),'Tap an action when you approach a person, shop or vehicle.','Open Map to discover places and transit.']:['Use W A S D to walk. Hold Shift to run.','Move the mouse or use arrow keys to look.','Press E when an interaction appears.','Press M or open Map to discover the city.']
- if($('lessonText').textContent!==messages[uiLesson])$('lessonText').textContent=messages[uiLesson]
- $('lessonStep').textContent=(uiLesson+1)+' / 4'
-}
-function uiLearn(event       ){if(uiPrefs.tutorial)return;const expected=['move','look','interact','map'][uiLesson];if(event===expected){uiLesson++;if(uiLesson===4){uiPrefs.tutorial=true;uiSave()}uiPaintLesson()}}
-function uiDismissLesson(){uiPrefs.tutorial=true;uiSave();uiPaintLesson()}
 function uiHud(){
  const kind=viewing?'view':mode==='foot'?'walk':mode==='bench'?'bench':'ride'
  $('hud').setAttribute('data-context',kind)
@@ -31275,11 +31266,11 @@ function storeCameraSettings(){
  const {mode,...preferences}=cameraSettings
  try{localStorage.setItem(CAMERA_KEY,JSON.stringify(preferences))}catch{}
 }
-function setCameraMode(next){
+function setCameraMode(next,keepPinch=false){
  const third=next==='third'
  cameraSettings.mode=third?'third':'first'
  storeRoute=null
- if(third){crossing=null;releaseLook(true)}
+ if(third){crossing=null;releaseLook(true,keepPinch)}
  else{
   entryView=null;paintLook()
   if(window.matchMedia?.('(pointer:fine)').matches!==false)tryLook()
@@ -31643,16 +31634,31 @@ function cameraTouchDown(e){
  cvs.setPointerCapture(e.pointerId);drag=null;pinchGap=touchGap()
  return true
 }
+// Stop at each endpoint first. Only further zoom input changes perspective.
+// Keep the live pinch pair so the same gesture can continue in the new view.
+function zoomPerspective(delta,pinch=false){
+ if(!delta)return
+ if(cameraSettings.mode==='third'){
+  const d=currentDistance(),min=activeRideOrbit()?rideDistanceMin():1.5
+  if(delta<0&&d<=min){
+   setCameraMode('first')
+   changeCameraFov(110)
+  }else changeCameraDistance(pinch?d*(1+delta):d+delta*.006)
+ }else{
+  const fov=cameraSettings.fov
+  if(delta>0&&fov>=110){
+   setCameraMode('third',pinch)
+   changeCameraDistance(activeRideOrbit()?rideDistanceMin():1.5)
+  }else changeCameraFov(pinch?Math.atan((1+delta)/lensForFov(fov))*360/PI:fov+delta*.04)
+ }
+}
 function cameraTouchMove(e){
  if(!touchPoints.has(e.pointerId))return false
  touchPoints.set(e.pointerId,{x:e.clientX,y:e.clientY})
  if(touchPoints.size<2)return false
  let gap=touchGap()
  if(pinchGap>0&&gap>0&&!panel&&thirdAvailable()){
-  const ratio=pinchGap/gap
-  if(cameraSettings.mode==='third')changeCameraDistance(currentDistance()*ratio)
-  // Scale the focal length with finger separation, then convert back to degrees.
-  else changeCameraFov(Math.atan(ratio/lensForFov(cameraSettings.fov))*360/PI)
+  zoomPerspective(pinchGap/gap-1,true)
  }
  pinchGap=gap;return true
 }
@@ -31992,7 +31998,7 @@ function graphicsPage(){
   '<input type="range" min="150" max="'+maxDistrictView+'" step="1" id="drawDistance" aria-describedby="rangeHint">'+
   '<div class="cameraEnds"><span>'+playerDistance(150)+'</span><span>Full district · '+playerDistance(maxDistrictView)+'</span></div></div>'+
   '<p class="profileNote" id="rangeHint">Longer views may reduce frame rate. Distant landmarks use simpler models.</p>'+
-  '<button class="under" id="rangeAuto">Use quality preset distance</button>'+
+  '<button class="under" id="rangeAuto">Reset to 0.75 mi</button>'+
    '<h3 class="groupHead" id="landmarkLabel">Landmark detail</h3><div class="profileOptions" role="group" aria-labelledby="landmarkLabel">'+
    '<button class="chip" id="landmarkAuto">Follow graphics</button>'+
    landmarkNames.map((label,i)=>'<button class="chip" id="landmark'+i+'" aria-pressed="'+(landmarkBudget()===i)+'">'+label+'</button>').join('')+
@@ -32017,7 +32023,7 @@ function graphicsPage(){
  }
  const slider=$('drawDistance')
  const paintRange=()=>{
-  const d=districtView(),label=playerDistance(d)+(d===maxDistrictView?' · Full district':'')
+  const d=districtView(),label=(d>=805?(d/1609.344).toFixed(2)+' mi':playerDistance(d))+(d===maxDistrictView?' · Full district':'')
   slider.value=String(d);slider.setAttribute('aria-valuetext',label)
   $('drawMetres').textContent=label
   $('rangeAuto').disabled=!Number.isFinite(uiPrefs.drawDistance)
@@ -32245,7 +32251,7 @@ function start(time=startingGameTime()){
  player={x:34.7,z:9.01,yaw:2.202,pitch:0}
  mode='foot';resetCameraRig();last=performance.now();$('intro').hidden=true;$('hud').hidden=false
  rememberGameTime();cvs.focus()
- uiPaintLesson();beginSession()
+ beginSession()
 }
 function action(){
  if(viewing)return viewing==='windows'?'Leave the display':'Return to the street'
@@ -32284,7 +32290,7 @@ function action(){
 }
 function interact(){
  if(panel||mode==='intro')return
- let cmd=action();if(cmd)uiLearn('interact')
+ let cmd=action()
  if(viewing){toggleView(viewing);return}
  if(mode==='local'){
    if(cmd.startsWith('Step off'))stepDown()
@@ -32359,8 +32365,6 @@ function move(dt){
  const speed=keys.has('shift')?4.9:touchRunSpeed()
  walkKeys.tick(dt);aimKeys.tick(dt)
  walking=false
- if(f||s)uiLearn('move')
- if(turn||tilt)uiLearn('look')
  if(storeRoute){
   if(mode!=='foot'||storeRoute.actor!==player||f||s)storeRoute=null
   else return stepStoreWalk(dt)
@@ -32487,7 +32491,7 @@ function updateHud(cam){
 }
 function resume(recapture=false){
  uiClearPanel();keys.clear();drag=null;last=performance.now()
- rememberGameTime();syncIndoorCamera();uiRestoreFocus();soundAndLookOnClose(recapture);uiPaintLesson()
+ rememberGameTime();syncIndoorCamera();uiRestoreFocus();soundAndLookOnClose(recapture)
 }
 function jump(t,i=-1){
  if(mode==='local')stepDown()
@@ -32514,7 +32518,7 @@ function show(which){
  let kicker='<div class="micro">Dallas 1947 &nbsp; / &nbsp; '+dayLabel[activeDay]+'</div>'
  if(which==='camera'){cameraPage()}
  else if(uiNewPages.includes(which)){uiPage(which)}
- else if(which==='lines'){uiLearn('map');if(shuttle)dispatchView(-1,i);else networkPage()}
+ else if(which==='lines'){if(shuttle)dispatchView(-1,i);else networkPage()}
  else if(which==='departures'){regionalPage()}
  else if(which==='titche'){
   out.innerHTML=kicker+'<p>The store opened here in 1929. Look up past the awnings for the arches of the second floor, then count the paired windows just below the roof.</p><p>Walk around the corner onto St. Paul. Sixteen bays carry the store all the way to Elm. The Main and Elm fronts each have nine.</p><p>Small medallions by the doors pair cattle with oil on Main, cotton with wheat on St. Paul, and timber with manufacturing on Elm.</p><p>The 1950s addition is omitted. The glass displays, colors, crests and signs are imagined. The store is an exterior only.</p><small>National Register · 96000586</small>'
@@ -32530,7 +32534,7 @@ function show(which){
  }else if(which==='time'){
   timePage()
  }else if(which==='places'){
-  uiLearn('map');fieldGuide()
+  fieldGuide()
  }else if(which==='help'){
    out.innerHTML=uiSub(uiProfile==='touch'?'Move on the '+moveSide()+'. '+(uiPrefs.buttons?'Tap or hold the arrows.':'Push the stick to the edge to run.')+' Turn your phone to look when motion is active. Otherwise use the '+lookSide()+' controls or drag the scene. Tap the action prompt to interact.':'Walk with W A S D. Drag or use arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Player camera / switch view','K / Q'],['Third-person zoom','Scroll / pinch'],['Vehicle view','J'],['First-person mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. Line 16 Seventh follows a reconstructed downtown segment. Stops and timing are modeled.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
    $('info').onclick=()=>show('about')
@@ -32546,6 +32550,7 @@ exitButton.id='exit';exitButton.className='tbtn';exitButton.textContent='Exit'
 exitButton.style.cssText='pointer-events:auto;position:absolute;bottom:21%;left:50%;transform:translateX(-50%)';exitButton.hidden=true
 $('hud').append(exitButton)
 $('cameraBtn').onclick=()=>show('camera')
+$('fullBtn').onclick=toggleFullscreen;syncFullscreen()
 $('lookBtn').onclick=()=>{flipLook();cvs.focus()}
 $('journey').onclick=()=>show(mode==='local'?'lines':'shuttle')
 $('windowPrev').onclick=()=>browseWindows(-1)
@@ -32558,7 +32563,6 @@ $('about').onclick=()=>show('about')
 $('mapBtn').onclick=()=>show('places')
 $('menuBtn').onclick=()=>show('game-menu')
 $('prompt').onclick=()=>{if(!crossing)interact();if(!panel)cvs.focus()}
-$('lessonDismiss').onclick=uiDismissLesson
 for(const [id,p] of uiMapTabs)$(id).onclick=()=>{if(panel!==p)show(p)}
 $('sheet').onclick=e=>{if(!trial&&e.target===$('sheet'))resume()}
 $('close').onclick=()=>resume()
@@ -32617,7 +32621,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSession
 let drag=null
 function look(dx,dy){
  if(viewing||mode==='intro'||panel||crossing)return
- if(dx||dy)uiLearn('look')
  manualLookAt=performance.now();turnPlayer(dx*.004*sensitivity(),-dy*.003*sensitivity()*vertical())
 }
 cvs.onpointerdown=e=>{
@@ -32648,8 +32651,7 @@ cvs.onwheel=e=>{
  if(panel||!thirdAvailable()||e.ctrlKey||e.metaKey||!e.deltaY)return
  e.preventDefault()
  const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?500:1)
- if(cameraSettings.mode==='third')changeCameraDistance(currentDistance()+delta*.006)
- else changeCameraFov(cameraSettings.fov+delta*.04)
+ zoomPerspective(delta)
 }
 document.addEventListener('mousemove',e=>{if(mouseLookAllowed()&&document.pointerLockElement===cvs)look(e.movementX,e.movementY)})
 let diagnostics=false,runSeconds=0,framesMs=[],slow=0,reportAt=0
@@ -32865,7 +32867,6 @@ function paintMotion(){
   $('motionStatus').textContent=motionMessage||(active?'Turn your phone to look. Drag the scene to adjust your view.':
    motionState==='off'?'Turn on to allow motion access. You can always drag to look.':'Waiting for motion access…')
  }
- uiPaintLesson()
 }
 function disableMotion(reason=''){
  $('allowMotion').hidden=true
@@ -32973,7 +32974,7 @@ addEventListener('pagehide',()=>{resetTouch();disableMotion();autoTried=false})
 addEventListener('pageshow',()=>{if(mode!=='intro'&&!panel&&!window.DeviceOrientationEvent?.requestPermission)autoMotion()})
 
 // A user gesture begins capture. Do not recapture after an explicit Escape.
-let wantsLook=true, fallbackLook=false, capturing=false, inFlight=0, suspended=false
+let wantsLook=false, fallbackLook=false, capturing=false, inFlight=0, suspended=false
 function mouseLookAllowed(){return uiProfile==='desktop'&&cameraSettings.mode==='first'}
 function paintLook(){
  const enabled=mouseLookAllowed()
@@ -32990,11 +32991,12 @@ function paintLook(){
  $('lookState').textContent=on?(fallbackLook?'Hover look':'Mouse look on'):'Mouse look off'
  $('lookBtn').title=on?'L · Release cursor':'L · Turn on mouse look'
 }
-function releaseLook(keep=false){
+function releaseLook(keep=false,keepPinch=false){
  inFlight++
  suspended=keep
  if(!keep)wantsLook=false
- fallbackLook=false;capturing=false;clearCameraTouches()
+ fallbackLook=false;capturing=false
+ if(!keepPinch)clearCameraTouches()
  if(document.pointerLockElement===cvs)document.exitPointerLock()
  paintLook()
 }
@@ -33098,9 +33100,8 @@ addEventListener('keydown',(e              )=>{
 })
 function beginSession(){
  paintLook()
- // Request pointer lock directly inside the initiating click.
- if(uiProfile==='desktop'){wantsLook=true;tryLook()}
- else autoMotion()
+ // Mouse look starts only after a deliberate toggle in first person.
+ if(uiProfile==='touch')autoMotion()
  enableAudio()
 }
 function soundAndLookOnClose(recapture=false){
