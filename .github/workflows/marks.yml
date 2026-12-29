@@ -1,0 +1,24 @@
+name: Inspect carrier references
+on:
+  push:
+    branches: [build/atlas-marks-b]
+permissions: {}
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: python
+        run: |
+          import urllib.request as u,re,base64
+          def get(url):
+           return u.urlopen(u.Request(url,headers={'User-Agent':'Dallas1947Atlas/1.0 (https://dallas1947.com)'}),timeout=12).read()
+          for k,n in {"drt":"Dallas_Railway_and_Terminal_Company","ter":"Texas_Electric_Railway","tp":"Texas_and_Pacific_Railway","katy":"Missouri–Kansas–Texas_Railroad","frisco":"St._Louis–San_Francisco_Railway","sf":"Atchison,_Topeka_and_Santa_Fe_Railway","sp":"Southern_Pacific_Transportation_Company","fw":"Fort_Worth_and_Denver_Railway","bri":"Burlington-Rock_Island_Railroad","swg":"Greyhound_Lines","ct":"Continental_Trailways","aa":"American_Buslines","sft":"Santa_Fe_Trailways","tmc":"Texas_Motor_Coaches","sp2":"Southern_Pacific_Railroad","gulf":"Gulf,_Colorado_and_Santa_Fe_Railway"}.items():
+           try:
+            s=get("https://en.wikipedia.org/wiki/"+u.quote(n)).decode()
+            print("ITEM",k,*[i.split('?')[0] for i in re.findall('<img[^>]+src="([^"]+)"',s) if re.search('logo|herald|frisco|katy|pacific|denver|santa.fe|greyhound',i,re.I)][:5])
+           except Exception as e:print("ITEM",k,e)
+          for url in ['https://texashistory.unt.edu/ark:/67531/metapth117136/hits/?q=Dallas+Railway','https://texashistory.unt.edu/ark:/67531/metapth117136/m1/3/ocr/','https://transitbadges.wordpress.com/def/d/']:
+           try:
+            s=get(url).decode()
+            print('ITEM',url,len(s),re.findall('/m1/[0-9]+/',s)[:25],re.findall('https[^" ]+?dallas[^" ]+?jpg',s,re.I)[:5],re.findall('.{0,50}Dallas Rail.{0,75}',s,re.I)[:3])
+           except Exception as e: print('ITEM',url,e)
