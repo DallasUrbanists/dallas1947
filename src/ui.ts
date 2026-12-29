@@ -201,13 +201,10 @@ function uiPage(which){
    (uiProfile==='touch'?'<div class="stickSetting"><strong id="stickLabel">Move joystick</strong><div role="group" aria-labelledby="stickLabel" class="profileOptions"><button class="chip" id="move-left">Left</button><button class="chip" id="move-right">Right</button></div></div>':'')+
    '<div class="navList">'+
    uiItem('openCamera','Player camera','Perspective, zoom and accessibility','camera')+
-   uiItem('openGraphics','Graphics','Quality, draw distance and effects','controls')+
+   uiItem('openGraphics','Graphics','Quality, draw distance and HUD','controls')+
    '<button class="navItem soundSwitch" id="fullSwitch" role="switch" aria-label="Fullscreen" aria-describedby="fullStatus"><span class="navSymbol">'+uiIcon('full')+'</span><span><strong>Fullscreen</strong><small id="fullStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>'+
    (uiProfile==='touch'?'<button class="navItem soundSwitch" id="motionSwitch" role="switch" aria-label="Gyroscope look" aria-describedby="motionStatus"><span class="navSymbol">'+uiIcon('controls')+'</span><span><strong>Gyroscope look</strong><small id="motionStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>':'')+
    '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
-   '</div><h3 class="groupHead">Heads-up display</h3><div class="navList">'+
-   hudOptions.map(([id,label])=>'<button class="navItem soundSwitch" id="'+id+'" role="switch" aria-checked="'+hudOn(id)+'"><span class="navSymbol">'+uiIcon('controls')+'</span><strong>'+label+'</strong><span class="switchTrack" aria-hidden="true"></span></button>').join('')+
-   '<div class="cameraSetting"><label for="hudOpacity">HUD icon opacity <output id="hudPercent"></output></label><input type="range" min="10" max="100" step="1" id="hudOpacity"></div>'+
    uiItem('controlsHelp','How to play','Movement, interaction and shortcuts','help')+
    '</div>'
    for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{if(p==='auto'){delete uiPrefs.profile;uiSave();const detected=uiDetect();if(detected!=='uncertain')uiSetProfile(detected)}else uiSetProfile(p as UIProfile,true);uiPage('settings');$('profile-'+p).focus()})
@@ -221,18 +218,6 @@ function uiPage(which){
      layoutSticks();paintLook()
     })
     uiBind('motionSwitch',()=>toggleMotion());paintMotion()
-   }
-   for(const [id] of hudOptions)uiBind(id,()=>{
-    uiPrefs[id]=!hudOn(id);$(id).setAttribute('aria-checked',String(uiPrefs[id]))
-    uiSave();applyHudPrefs()
-   })
-   const opacity=$('hudOpacity')
-   opacity.value=String(clamp(Number(uiPrefs.hudOpacity)||100,10,100))
-   $('hudPercent').textContent=opacity.value+'%'
-   opacity.oninput=()=>{
-    uiPrefs.hudOpacity=clamp(Number(opacity.value),10,100)
-    $('hudPercent').textContent=uiPrefs.hudOpacity+'%'
-    uiSave();applyHudPrefs()
    }
    uiBind('fullSwitch',toggleFullscreen);syncFullscreen()
    uiBind('openCamera',()=>show('camera'))

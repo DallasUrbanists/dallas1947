@@ -1,0 +1,24 @@
+name: Build Camera 20 standalone
+on:
+  push:
+    branches: [build/camera20-title-hud]
+    paths: [.github/workflows/camera20.yml]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.1
+      - run: node build.mjs
+      - run: |
+          sha256sum index.html | grep '^b065ee01855dc2faa43fd30106df4b26bf744b8cf0f7935dd41a93439519e8d0 '
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Stage verified standalone for Camera 20"
+          git push origin HEAD:refs/heads/build/camera20-title-hud

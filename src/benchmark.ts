@@ -34,6 +34,10 @@ function graphicsPage(){
   '<h3 class="groupHead">Effects</h3><div class="profileOptions" role="group" aria-label="Effects">'+
   buttons.map(([k,l])=>option(k,l,k==='wet'?!!uiPrefs.wet:uiPrefs[k]!==false)).join('')+
   '</div><p class="profileNote">Wet pavement applies only to Typical Dallas. Low uses simpler materials and lighting.</p>'+
+   '<h3 class="groupHead">Heads-up display</h3><div class="navList">'+
+   hudOptions.map(([id,label])=>'<button class="navItem soundSwitch" id="'+id+'" role="switch" aria-checked="'+hudOn(id)+'"><span class="navSymbol">'+uiIcon('controls')+'</span><strong>'+label+'</strong><span class="switchTrack" aria-hidden="true"></span></button>').join('')+
+   '<div class="cameraSetting"><label for="hudOpacity">HUD icon opacity <output id="hudPercent"></output></label><input type="range" min="10" max="100" step="1" id="hudOpacity"></div>'+
+   '</div>'+
   '<button class="primary" id="runHotel">Run benchmark</button>'+
   '<p class="profileNote" role="status">'+trialMessage+'</p>'+
   (r?'<div class="gfxResults"><strong>Last run · '+r.label+'</strong><p>'+r.fps.toFixed(1)+' fps average · '+r.p95.toFixed(1)+' ms p95 · '+r.slow+' frames over 50 ms</p>'+
@@ -41,6 +45,18 @@ function graphicsPage(){
     r.rows.map((row,i)=>'<tr><th>'+hotelViews[i].name+'</th><td>'+row.fps.toFixed(1)+'</td><td>'+row.p95.toFixed(1)+'</td></tr>').join('')+
     '</tbody></table><p>95% of frames took at most the reported p95 time. Lower is better.</p></div>':'')+
   '<p class="profileNote">Graphics 09 · '+engineName+(richPath?' · Enhanced':' · Standard')+'</p>'
+   for(const [id] of hudOptions)uiBind(id,()=>{
+    uiPrefs[id]=!hudOn(id);$(id).setAttribute('aria-checked',String(uiPrefs[id]))
+    uiSave();applyHudPrefs()
+   })
+   const opacity=$('hudOpacity')
+   opacity.value=String(clamp(Number(uiPrefs.hudOpacity)||100,10,100))
+   $('hudPercent').textContent=opacity.value+'%'
+   opacity.oninput=()=>{
+    uiPrefs.hudOpacity=clamp(Number(opacity.value),10,100)
+    $('hudPercent').textContent=uiPrefs.hudOpacity+'%'
+    uiSave();applyHudPrefs()
+   }
  for(const k of ['auto','low','medium','high',...buttons.map(a=>a[0])]){
   uiBind('gfx-'+k,()=>{
    if(k==='auto')delete uiPrefs.quality
