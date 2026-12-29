@@ -48,7 +48,7 @@ const visits=[
  ['B3E','Sanger Brothers','The department store faces Main',208,78,1.01,.39],
  campbellVisit,
  ['D3E','Greyhound','Walk south through the covered drive',225,8.4,3.02,.245],
- ['D4W','Wholesale Merchants','Commerce at Poydras',369,9.9,-2.03,.33],
+ ['D4W','Wholesale Merchants','912 Commerce at Poydras',337,9,-2.644,.36],
  ['A11W','Olive Street','Walk north between the shop rows',1100,166,0,.19],
  ['D4C','Santa Fe No. 1','Poydras to Kendall · Two survey sheets',461,9.9,2.51,.63],
  bonnetVisit,
@@ -218,7 +218,32 @@ const elmCommerceVisits=[
  ['D3E','Roos-Freedman','800–802 Commerce · Garment factory',186,8.84,2.66,.277],
  ['B7E','S. H. Kress','1404–10 Elm · Variety store',677.9,184.6,3.14,.36],
  ['D3E','Justin McCarthy','805–07 Jackson · Garment factory',213,-96.7,0,.255]]
-const pendingVisits=[...landmarkVisits11,...landmarkVisits12,...landmarkVisits13,...landmarkVisits14,...landmarkVisits15,...landmarkVisits16,...elmCommerceVisits]
+const sangerDistrictVisits=[
+ ['A3E','Sanger furniture group','801–809 Elm · Pacific warehouse',190,167.6,.5416,.38],
+ ['A3W','Sanger garage','709–715 Elm · Austin',168,166.6,-.63369,.36],
+ ['F3E','Sanger warehouse','808–814 Wood · Lamar',250.5,-168.2,-2.6053,.26],
+ ['D7','Savoy Hotel','1908–12 Commerce · Former YMCA',1002,8.9,-3.06844,.42],
+ ['E3E','Schoellkopf','806–814 Jackson · Lamar',248.5,-80.2,-2.51,.44],
+ ['D7','Former YMCA school wing','1909–13 Jackson',1001,-96.5,0,.26]]
+const pacificVisits=[
+ ['A1','Southern Supply','508–514 Pacific · Implement loft',10,254.7,-2.18,.34],
+ ['D5W','Southland Life','1416–22 Commerce · Browder',793,9.5,-2.45,.59],
+ ['E5W','Bell exchange','1400 Jackson · Akard',695,-80.1,2.36333,.28],
+ ['A8','Telenews','1513–15 Elm · Newsreel theater',753,167.15,.01024,.26],
+ ['D1','Texan Hotel','210–218 Houston · Jackson',-80,-78.5,.4478,.26],
+ ['D5W','Southland annex','1417–21 Jackson · Browder',800,-97,-.77022,.52]]
+const youngElmVisits=[
+ ['D4W','Texas Drug','900 Commerce · Former drug warehouse',255,9,2.34,.37],
+ ['F7W','Trezevant and Cochran','Young at Park · Insurance offices',1016.5,-272.5,-.813,.26],
+ ['E7','Fox film exchange','Wood at St Paul · Twentieth Century Fox',959.5,-185,.671,.24],
+ ['B9','Volk Brothers','1806 Elm · Department store',947,185,-2.74,.5],
+ ['A6','Strand Theatre','1209 Elm · Former Wade Theatre',588,167,.102,.274],
+ ['D4W','Lamar warehouses','Jackson at Lamar · Texas Drug south end',255,-97,.78,.319]]
+const commerceVisits=[
+ ['D8','Waters Building','2024 Commerce · Two-story shop',1109,9.1,-3.06,.255],
+ ['C5','Whitmore Hotel','1019 Commerce at Martin',437,-9.5,-.61,.46],
+ ['D6W','YWCA administration','Jackson at Prather',934,-97,-.56,.32]]
+const pendingVisits=[...landmarkVisits11,...landmarkVisits12,...landmarkVisits13,...landmarkVisits14,...landmarkVisits15,...landmarkVisits16,...elmCommerceVisits,...sangerDistrictVisits,...pacificVisits,...youngElmVisits,...commerceVisits]
 function guideDestinations(){
  const featured=[0,10,6,43,3,1,72,65,39,41,13,18,77,64]
  const items=visits.map(([key,name,note,x,z],i)=>({

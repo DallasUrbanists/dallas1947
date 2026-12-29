@@ -68,6 +68,25 @@ const prioritySites=[
  ['Life1947','A6',/^A6-P16$/,.39],
  ['Roos','D3E',/^D3E-P0[12]$/,.39],
  ['Kress','B7E',/^B7E-(P0[23]|R0[12]|X01)$/,.39],
+ ['Furniture','A3E',/^A3E-P0[123]$/,.39],
+ ['Motor','A3W',/^A3W-P04$/,.39],
+ ['WoodStore','F3E',/^F3E-P02$/,.39],
+ ['Savoy','D7',/^D7-P0[234]$/,.39],
+ ['Saddlery','E3E',/^E3E-P02$/,.39],
+ ['Supply','A1',/^A1-P03$/,.39],
+ ['SouthlandLife','D5W',/^D5W-P(0[789]|1[014])$/,.39],
+ ['Exchange','E5W',/^E5W-P01$/,.39],
+ ['Telenews','A8',/^A8-P06$/,.39],
+ ['Texan','D1',/^D1-P06$/,.39],
+ ['Drug','D4W',/^D4W-P01$/,.39],
+ ['Trezevant','F7W',/^F7W-P08$/,.39],
+ ['FilmCo','E7',/^E7-P01$/,.39],
+ ['Volk','B9',/^B9-P(09|1[012])$/,.39],
+ ['Wade','A6',/^A6-P15$/,.39],
+ ['Waters','D8',/^D8-P06$/,.39],
+ ['Whitmore','C5',/^C5-P09$/,.39],
+ ['Merchants','D4W',/^D4W-P03$/,.39],
+ ['YWCA','D6W',/^D6W-P07$/,.39],
  ['Capitol','A8',/^A8-P08$/, .39],
  ['Queen','A8',/^A8-P03$/, .39],
  ['Construction','F4E',/^F4E-P03$/, .39],
@@ -117,6 +136,10 @@ const prioritySites=[
  }
  const X=points.map(p=>p.x),Z=points.map(p=>p.z)
  function* raw(level){
+  if(['Furniture', 'Motor', 'WoodStore', 'Savoy', 'Saddlery'].includes(name))return yield* buildSangerDistrict(name,entries,level)
+  if(['Supply', 'SouthlandLife', 'Exchange', 'Telenews', 'Texan'].includes(name))return yield* buildPacificJackson(name,entries,level)
+  if(['Drug', 'Trezevant', 'FilmCo', 'Volk', 'Wade'].includes(name))return yield* buildYoungElm(name,entries,level)
+  if(['Waters', 'Whitmore', 'Merchants', 'YWCA'].includes(name))return yield* buildCommerceJackson(name,entries,level)
   if(['Capitol', 'Queen', 'Construction', 'Crowdus', 'County'].includes(name))return yield* buildElmWestLandmark(name,entries,level)
   if(['Cullum', 'Dorsey', 'College', 'Kahn', 'Garage'].includes(name))return yield* buildTradesLandmark(name,entries,level)
   if(['Life', 'Film', 'Fox', 'Graybar', 'Hart'].includes(name))return yield* buildCommerceFiveLandmark(name,entries,level)
