@@ -300,6 +300,9 @@ assert(state(`(()=>{
     const a=metres({x,z}),target=Math.atan2(691-a.x,-165-a.z)
     if(Math.cos(target-yaw)<.998)throw Error('Wood at Akard must face the surveyed northeast corner')
    }
+   // The former x=254 stop put the Wood and Jackson signs directly in front of the player.
+   if((name==='Sanger warehouse'||name==='Schoellkopf')&&Math.abs(x-254)<2)
+    throw Error(name+' arrival behind Lamar sign')
    if(!openPoint({x,z})||curb({x,z})<7.7)throw Error(name+' arrival off sidewalk')
    for(const distance of [1.5,2,4,CAMERA_DEFAULT.distance,8]){
     const camera=chooseOrbit({...metres({x,z}),y:1.786},yaw,pitch-.13,distance,cameraSolidPoint,fromMetres,'street')
@@ -321,9 +324,9 @@ assert(state(`(()=>{
   for(const row of guideDestinations().slice(91)){
    if(!openPoint(row)||curb(row)<7.68)throw Error('Blocked landmark arrival '+row.name)
   }
-  if(prioritySites.length!==96||prioritySections.size!==255||streamedSites.length!==103)throw Error('Priority coverage')
+  if(prioritySites.length!==101||prioritySections.size!==264||streamedSites.length!==108)throw Error('Priority coverage')
   if([...prioritySections].some(k=>nineParts.has(k)))throw Error('Repeated landmark')
-  if(!['A10-P04','A10-P05','A10-P09','A10-P10','A10-X01','A11E-P06','A11E-X03','A5-P09','A7-P13','A8-P03','A8-P05','A8-P08','A9S-P04','A9S-P06','A9S-P07','A9S-P08','B1-P04','B10-P02','B2-P01','B3E-P03','B4-P01','B8E-P02','B9-I01','B9-P01','C1-P02','C1-P03','C1-R01','C10-P21','C10-P22','C10-P23','C4-P08','C4-P12','D3E-P04','D4Ca-P01','D4Ca-P06','D5C-P06','D5C-P07','D5C-P08','D8-P01','E1-P02','E3E-P01','E3E-X01','F1-P01','F3E-P01','F4E-P03','F6-P05','F6-P06','F6-P07','F6-P08','F6-X01','F6-X02','F8-P01','F8-P02','F8-P03','F8-P09','F8-P10','F8-P11','F8-P13','B7E-P02', 'B7E-P03', 'B7E-R01', 'B7E-R02', 'B7E-X01', 'D3E-P01', 'D3E-P02', 'A6-P16', 'A8-P09', 'D8-P11','B1-P04','B10-P02','B3E-P03','F1-P01','D3E-P04'].every(k=>prioritySections.has(k)))throw Error('Missing section')
+  if(!['A3E-P01','A3E-P02','A3E-P03','A3W-P04','D7-P02','D7-P03','D7-P04','E3E-P02','F3E-P02','A10-P04','A10-P05','A10-P09','A10-P10','A10-X01','A11E-P06','A11E-X03','A5-P09','A7-P13','A8-P03','A8-P05','A8-P08','A9S-P04','A9S-P06','A9S-P07','A9S-P08','B1-P04','B10-P02','B2-P01','B3E-P03','B4-P01','B8E-P02','B9-I01','B9-P01','C1-P02','C1-P03','C1-R01','C10-P21','C10-P22','C10-P23','C4-P08','C4-P12','D3E-P04','D4Ca-P01','D4Ca-P06','D5C-P06','D5C-P07','D5C-P08','D8-P01','E1-P02','E3E-P01','E3E-X01','F1-P01','F3E-P01','F4E-P03','F6-P05','F6-P06','F6-P07','F6-P08','F6-X01','F6-X02','F8-P01','F8-P02','F8-P03','F8-P09','F8-P10','F8-P11','F8-P13','B7E-P02', 'B7E-P03', 'B7E-R01', 'B7E-R02', 'B7E-X01', 'D3E-P01', 'D3E-P02', 'A6-P16', 'A8-P09', 'D8-P11','B1-P04','B10-P02','B3E-P03','F1-P01','D3E-P04'].every(k=>prioritySections.has(k)))throw Error('Missing section')
   try{
    for(const site of prioritySites){
     const low=finishAdolphus(site.build(0)),counts=[]
@@ -441,13 +444,25 @@ assert(state(`(()=>{
       }
      }
      counts.push(n)
-     if((REVIEW56[site.name]&&site.name!=='Skillern')||['Purvin', 'Rialto', 'Life1947', 'Roos', 'Kress'].includes(site.name)){
+     if((REVIEW56[site.name]&&site.name!=='Skillern')||['Purvin', 'Rialto', 'Life1947', 'Roos', 'Kress', 'Furniture', 'Motor', 'WoodStore', 'Savoy', 'Saddlery'].includes(site.name)){
       let lit=0
       for(let v=0;v<uv.length;v+=6)if(uv[v]===-3&&uv[v+1]>=2||uv[v]===-7.25)lit++
       if(!lit)throw Error(site.name+' missing R3 night lighting at tier '+i)
      }
-     if(['Purvin', 'Rialto', 'Life1947', 'Roos', 'Kress'].includes(site.name)){
-      const top={Purvin:8.534,Rialto:15.85,Life1947:13.411,Roos:13.411,Kress:22.555}[site.name]
+     if(['Purvin', 'Rialto', 'Life1947', 'Roos', 'Kress', 'Furniture', 'Motor', 'WoodStore', 'Savoy', 'Saddlery'].includes(site.name)){
+      if(['Furniture','Motor','WoodStore','Savoy','Saddlery'].includes(site.name)){
+       let panes=0,entry=0
+       for(let j=0;j<uv.length;j+=6){
+        if(uv[j]!==-3)continue
+        const state=uv[j+1]
+        if(![.125,.875,2.25].includes(state)||uv[j+3]!==state||uv[j+5]!==state)
+         throw Error(site.name+' unstable pane state '+state+' at '+i)
+        if(state===2.25)entry++
+        panes++
+       }
+       if(!entry||entry===panes)throw Error(site.name+' light distribution '+i)
+      }
+      const top={Purvin:8.534,Rialto:15.85,Life1947:13.411,Roos:13.411,Kress:22.555,Furniture:21.336,Motor:16.34,WoodStore:9.754,Savoy:20.726,Saddlery:31.699}[site.name]
       let a=0
       for(let k=0;k<p.length;k+=9){
        if(site.name==='Life1947'&&p[k+1]>15)throw Error('Later Rio Grande tower in street scene')
@@ -477,7 +492,7 @@ assert(state(`(()=>{
      if(seen.at(-1)!==counts[i])throw Error(site.name+' failed swap '+i)
     }
     if(seen.length!==4||releases!==2)throw Error(site.name+' buffer retention')
-    if(['Capitol', 'Queen', 'Construction', 'Crowdus', 'County', 'Cullum', 'Dorsey', 'College', 'Kahn', 'Garage', 'Life', 'Film', 'Fox', 'Graybar', 'Hart', 'Warehouse', 'Hite', 'ElmGarage', 'Liggett', 'Lorch', 'Melba', 'MetroCollege', 'Donovan', 'Cinema', 'Bank', 'Hall', 'Laundry', 'Padgitt', 'FilmRow', 'Cabin', 'Purvin', 'Rialto', 'Life1947', 'Roos', 'Kress'].includes(site.name)){
+    if(['Capitol', 'Queen', 'Construction', 'Crowdus', 'County', 'Cullum', 'Dorsey', 'College', 'Kahn', 'Garage', 'Life', 'Film', 'Fox', 'Graybar', 'Hart', 'Warehouse', 'Hite', 'ElmGarage', 'Liggett', 'Lorch', 'Melba', 'MetroCollege', 'Donovan', 'Cinema', 'Bank', 'Hall', 'Laundry', 'Padgitt', 'FilmRow', 'Cabin', 'Purvin', 'Rialto', 'Life1947', 'Roos', 'Kress', 'Furniture', 'Motor', 'WoodStore', 'Savoy', 'Saddlery'].includes(site.name)){
      uiPrefs.landmark=landmarkNames[2]
      uiPrefs.drawDistance=maxDistrictView
      for(const [d,tier] of [[119,2],[135,2],[139,1],[225,0],[210,1],[119,2],[140,1],[115,2],[230,0],[1450,0]]){
@@ -601,7 +616,20 @@ assert(state(`(()=>{
     ['F8', 'P02', 4, 1.45],
     ['F8', 'P03', 3, 1.45],
     ['F8', 'P13', 0, 1.45],
-    ['F8', 'P13', 1, 1.45]
+    ['F8', 'P13', 1, 1.45],
+    ['A3E', 'P01', 2, 1.45],
+    ['A3E', 'P01', 3, 1.45],
+    ['A3E', 'P02', 0, 1.45],
+    ['A3E', 'P02', 3, 1.45],
+    ['A3E', 'P03', 0, 1.45],
+    ['A3W', 'P04', 0, 1.45],
+    ['A3W', 'P04', 1, 1.45],
+    ['D7', 'P02', 2, 1.45],
+    ['D7', 'P04', 0, 1.45],
+    ['E3E', 'P02', 0, 1.45],
+    ['E3E', 'P02', 8, 1.45],
+    ['F3E', 'P02', 1, 1.45],
+    ['F3E', 'P02', 2, 1.45]
    ]){
     const r=SECTIONS[zone==='D4Ca'?'D4C':zone].find(r=>r.id===zone+'-'+id),[x,z,u,v]=r.edges[j]
     const A=metres({x,z}),B=metres({x:u,z:v}),dx=B.x-A.x,dz=B.z-A.z,w=Math.hypot(dx,dz)
@@ -626,14 +654,14 @@ assert(state(`(()=>{
     if(openPoint({x:16,z:157.65})||cameraSolidPoint({x:16,z:161},4.6))throw Error('Ramp or overhead clearance')
     return results
     })()`)
-   assert.equal(Object.keys(walks).length,93)
+   assert.equal(Object.keys(walks).length,106)
    for(const [id,test] of Object.entries(walks)){
     assert.equal(test.closed.length,0,id+' approach')
     assert.equal(test.inside,false,id+' interior')
    }
  }
  }finally{state('uiPrefs.landmark='+JSON.stringify(previous))}
- console.log('93 two-way routes, 15066 samples per preset and 42 arrival positions')
+ console.log('106 two-way routes, 17172 samples per preset including 13 Sanger district routes')
 }
 
 
@@ -1340,7 +1368,7 @@ ids.chooseExperience.onclick();ids.stpaul.onclick();frame(t+=15)
 assert.match(ids.storeGuide.textContent,/Titche/)
 press('b');assert.match(ids.placeResults.innerHTML,/Ferris Plaza/);assert.match(ids.placeResults.innerHTML,/Hotel Southland/)
 assert.match(ids.placeResults.innerHTML,/First Presbyterian/);assert.match(ids.placeResults.innerHTML,/Interurban yard/);assert.match(ids.placeResults.innerHTML,/Cokesbury/)
-assert.equal(state('guideDestinations().length'),172)
+assert.equal(state('guideDestinations().length'),178)
 ids.findPlace.value='republic';ids.findPlace.oninput();assert.match(ids.placeResults.innerHTML,/Republic National/)
 ids.result23.onclick();assert.match(ids.placeCard.innerHTML,/Field guide/);ids.visitPlace.onclick();frame(t+=25);assert.equal(ids.sheet.hidden,true)
 press('m');visit(19);frame(t+=25)
@@ -1418,7 +1446,7 @@ const overview=state('placeGroups(placeTree(guideDestinations().map(mapPoint),gu
 const terminalIds=state('guideDestinations().flatMap((p,i)=>p.terminal?[i]:[])')
 assert.equal(terminalIds.length,3)
 const counts=overview.flatMap(n=>n.indices).concat(terminalIds)
-assert.equal(counts.length,172);assert.equal(new Set(counts).size,172)
+assert.equal(counts.length,178);assert.equal(new Set(counts).size,178)
 const cluster=overview.find(g=>g.indices.length>3)
 const button=ids['cluster'+cluster.indices[0]]
 assert.equal(button.hidden,false);assert.equal(Number(button.textContent),cluster.indices.length)
@@ -1551,7 +1579,7 @@ for(const key of names){
  assert.equal(typical.calls.filter(c=>c.day!==3).length,rows.length)
 }
 assert.equal(dated,345)
-for(let i=0;i<172;i++){
+for(let i=0;i<178;i++){
  const marker=ids['marker'+i]
  if(terminalIds.includes(i)){
   assert.equal(marker.hidden,false)
@@ -1641,7 +1669,7 @@ reduced=true;measuredHeight=340;ids.menuHome.onclick()
 assert.equal(transitions.length,3);ids.close.onclick()
 assert.equal(state('dialogHeight'),0)
 console.log('Verified menu height changes, interruption, inline resize and reduced motion with simulated measurements')
-console.log('Verified the searchable map, all 172 destinations, pan/zoom/pinch, 18 lines, day/time presets, switch and direct project notes')
+console.log('Verified the searchable map, all 178 destinations, pan/zoom/pinch, 18 lines, day/time presets, switch and direct project notes')
 console.log('Verified look toggle, release, menus, fallback, fountain visit and audio event wiring')
 console.log('Packaged offline module: launched, drew scene, boarded, seated and exited via controls.',calls,'draw calls across test frames.')
 const menuMedia=env.window.matchMedia

@@ -218,7 +218,14 @@ const elmCommerceVisits=[
  ['D3E','Roos-Freedman','800–802 Commerce · Garment factory',186,8.84,2.66,.277],
  ['B7E','S. H. Kress','1404–10 Elm · Variety store',677.9,184.6,3.14,.36],
  ['D3E','Justin McCarthy','805–07 Jackson · Garment factory',213,-96.7,0,.255]]
-const pendingVisits=[...landmarkVisits11,...landmarkVisits12,...landmarkVisits13,...landmarkVisits14,...landmarkVisits15,...landmarkVisits16,...elmCommerceVisits]
+const sangerDistrictVisits=[
+ ['A3E','Sanger furniture group','801–809 Elm · Pacific warehouse',190,167.6,.5416,.38],
+ ['A3W','Sanger garage','709–715 Elm · Austin',168,166.6,-.63369,.36],
+ ['F3E','Sanger warehouse','808–814 Wood · Lamar',250.5,-168.2,-2.6053,.26],
+ ['D7','Savoy Hotel','1908–12 Commerce · Former YMCA',1002,8.9,-3.06844,.42],
+ ['E3E','Schoellkopf','806–814 Jackson · Lamar',248.5,-80.2,-2.51,.44],
+ ['D7','Former YMCA school wing','1909–13 Jackson',1001,-96.5,0,.26]]
+const pendingVisits=[...landmarkVisits11,...landmarkVisits12,...landmarkVisits13,...landmarkVisits14,...landmarkVisits15,...landmarkVisits16,...elmCommerceVisits,...sangerDistrictVisits]
 function guideDestinations(){
  const featured=[0,10,6,43,3,1,72,65,39,41,13,18,77,64]
  const items=visits.map(([key,name,note,x,z],i)=>({

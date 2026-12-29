@@ -68,6 +68,11 @@ const prioritySites=[
  ['Life1947','A6',/^A6-P16$/,.39],
  ['Roos','D3E',/^D3E-P0[12]$/,.39],
  ['Kress','B7E',/^B7E-(P0[23]|R0[12]|X01)$/,.39],
+ ['Furniture','A3E',/^A3E-P0[123]$/,.39],
+ ['Motor','A3W',/^A3W-P04$/,.39],
+ ['WoodStore','F3E',/^F3E-P02$/,.39],
+ ['Savoy','D7',/^D7-P0[234]$/,.39],
+ ['Saddlery','E3E',/^E3E-P02$/,.39],
  ['Capitol','A8',/^A8-P08$/, .39],
  ['Queen','A8',/^A8-P03$/, .39],
  ['Construction','F4E',/^F4E-P03$/, .39],
@@ -117,6 +122,7 @@ const prioritySites=[
  }
  const X=points.map(p=>p.x),Z=points.map(p=>p.z)
  function* raw(level){
+  if(['Furniture', 'Motor', 'WoodStore', 'Savoy', 'Saddlery'].includes(name))return yield* buildSangerDistrict(name,entries,level)
   if(['Capitol', 'Queen', 'Construction', 'Crowdus', 'County'].includes(name))return yield* buildElmWestLandmark(name,entries,level)
   if(['Cullum', 'Dorsey', 'College', 'Kahn', 'Garage'].includes(name))return yield* buildTradesLandmark(name,entries,level)
   if(['Life', 'Film', 'Fox', 'Graybar', 'Hart'].includes(name))return yield* buildCommerceFiveLandmark(name,entries,level)
