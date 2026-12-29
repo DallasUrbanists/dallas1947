@@ -92,10 +92,9 @@
 .print .bands{padding:5px 0 12px}
 .print .bands>span{min-width:max-content;white-space:nowrap;line-height:1.45;padding:5px 10px 0 2px;flex-basis:0}
 .leaf,.bands,.timesheet{scrollbar-color:var(--ink) color-mix(in srgb,var(--ink) 10%,#fffcf2)}
-.timesheet{scroll-snap-type:x proximity;scroll-padding-inline-start:var(--station);white-space:nowrap}
+.timesheet{scroll-padding-inline-start:var(--station);white-space:nowrap}
 .timesheet table{display:inline-table;vertical-align:top}
 .timesheet .endSpace{display:inline-block;height:1px}
-.timesheet thead [data-hour]{scroll-snap-align:none start}
 .timesheet th{white-space:normal}
 .annotationTools{border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent);padding-top:5px;margin-top:16px}
 .annotationTools label{display:inline-flex;gap:9px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}

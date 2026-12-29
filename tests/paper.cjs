@@ -4,6 +4,9 @@ const city=JSON.parse(source.split('const city=')[1].split(';\n')[0])
 const linesCatalog=require('../atlas/services.json')
 const stats={boards:0,journeys:0,visits:0,companies:{},groups:{},claims:{}}
 vm.runInNewContext(fs.readFileSync('atlas/paper.js','utf8')+`
+assert.equal(settleHour([0,470,940],462,210),470)
+assert.equal(settleHour([0,470,940],730,210),730)
+assert.equal(settleHour([0,470,940],940,740),940)
 assert.equal(targetHour([6,10,14],5),0)
 assert.equal(targetHour([6,10,14],10),1)
 assert.equal(targetHour([6,10,14],12),2)

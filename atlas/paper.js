@@ -161,14 +161,34 @@ function targetHour(hours,hour){
  const i=hours.findIndex(h=>h>=hour)
  return i<0?hours.length-1:i
 }
+// Snap only after horizontal movement. Native snapping on sticky hour
+// headers can restore an older column when a vertical gesture ends.
+function settleHour(stops,x,width){
+ const nearest=stops.reduce((best,n)=>Math.abs(n-x)<Math.abs(best-x)?n:best,stops[0])
+ // Wide hours may span several phone screens. Keep interior trips reachable.
+ return Math.abs(nearest-x)<=Math.min(90,width/3)?nearest:x
+}
 function alignHours(grid,hour,position,trip){
  const heads=[...grid.querySelectorAll('[data-hour]')]
  if(!heads.length)return
  const hours=heads.map(h=>+h.dataset.hour)
- let stops=[]
+ let stops=[],lastX=0,width=0,timer
+ const settle=()=>{
+  clearTimeout(timer)
+  if(!grid.isConnected||!stops.length||grid.scrollLeft===lastX)return
+  const x=grid.scrollLeft
+  lastX=settleHour(stops,x,width-grid.querySelector('th').offsetWidth)
+  if(Math.abs(lastX-x)>1)grid.scrollLeft=lastX
+ }
+ if('onscrollend' in grid)grid.addEventListener('scrollend',settle)
+ else grid.addEventListener('scroll',()=>{
+  clearTimeout(timer)
+  timer=setTimeout(settle,150)
+ })
  grid.currentHour=()=>hours[stops.reduce((best,x,i)=>x<=grid.scrollLeft+1?i:best,0)]
  const observer=new ResizeObserver(()=>{
-  if(!grid.isConnected||!grid.clientWidth)return
+  if(!grid.isConnected||!grid.clientWidth||width===grid.clientWidth)return
+  width=grid.clientWidth
   const desired=stops.length?grid.currentHour():hour
   const station=grid.querySelector('th').offsetWidth
   grid.style.setProperty('--station',station+'px')
@@ -183,6 +203,7 @@ function alignHours(grid,hour,position,trip){
    const index=chosen?targetHour(hours,Math.floor(paper.board.starts[+trip]/3600)):targetHour(hours,desired)
    grid.scrollLeft=stops[index]
   }
+  lastX=grid.scrollLeft
   trip=null
  })
  paper.observer?.disconnect()
