@@ -7,7 +7,7 @@ const visits=[
  ['C12','City Hall','The Municipal Building on Harwood',1046,13.7,.78,.32],
  ['C10','Mercantile National Bank','C opens the rooftop clock view',860,97.7,2.27,.52],
  ['C9','Neiman Marcus','Walk west along the windows on Main',889.7,98.61,PI+1.038,.258],
- ['B8','Wilson Building','Three wings along Ervay',889.84,121.96,-1.337,.519],
+ ['B8','Wilson Building','The eagles at Main and Ervay and the arched Main entrance',890,78.5,-.721,.465],
  ['B8','Kirby Building','A. Harris, the Gothic tower and the 1509 Main arch',684,77.98,.9,.594],
  ['C9','Magnolia Building','G opens a close view of Pegasus',688,-9.12,.896,.56],
  ['C8','Adolphus Hotel','Find the steep roof above Commerce',719.5,-9.11,-.964,.52],
@@ -169,6 +169,56 @@ const batch10Visits=[
  ['A11E','Anderson storefront','2101 Elm · Olive',1090,166.6,.91,.255],
  ['A3W','Avery','Market and Pacific',79.5,244,1.91123,.326],
  ['D4W','Baron Building','915 Jackson',362,-97.5,-1.00813,.255]]
+const landmarkVisits11=[
+ ['A8','Capitol Theatre','1521 Elm · Neon front',774,166.9,0,.265],
+ ['A8','Queen Theatre','1501 Elm · Akard',719,166.4,.15,.243],
+ ['F4E','Construction Building','Wood at Akard',712,-167,-2.217,.356],
+ ['D5C','Continental Supply','Commerce at Lane',827,9.2,3.14,.54],
+ ['C1','County rest room','511 Commerce · Courthouse square',-25.5,-9.7,-.021808,.168],
+ ['A8','Capitol on Pacific','Rear service wall',774,256,2.79,.227]]
+const landmarkVisits12=[
+ ['A8','Cullum and Boren','1509 Elm · Sporting goods',743,166.6,0,.286],
+ ['D4C','Dorsey works','Commerce at Poydras',360,9.8,2.949,.41],
+ ['D8','Draughon’s college','2000 Commerce · Harwood',1074,9.9,3.14,.255],
+ ['B4','E. M. Kahn','Elm at Lamar',272,184.7,2.786,.207],
+ ['B2','Elm garage','600 Elm · Record',26,184.8,3.14,.286],
+ ['D4C','Dorsey on Jackson','Printing works · Service doors',372.5,-96.7,-.167,.39]]
+const landmarkVisits13=[
+ ['A5','Fidelity Life offices','1025 Elm · Griffin',503,167.1,-.198,.47],
+ ['F8','Film Transfer','Young · Transfer hall',1116,-237,-.43,.18],
+ ['C4','Fox Coffey','Commerce at Poydras',333.5,-8.85,-.177,.34],
+ ['F3E','Graybar Electric','Wood at Austin',205,-165.9,3.14,.245],
+ ['A10','Hart Furniture','1933 Elm · Harwood',1037,167.4,0,.34],
+ ['A5','Fidelity on Pacific','Griffin Place · Offices',520,256,-2.226,.42]]
+const landmarkVisits14=[
+ ['A11E','Hart warehouse','Pacific and Pearl',1134,252.1,-2.49,.37],
+ ['B8E','Hite Building','1602–04 Elm',810,185.9,3,.3],
+ ['E1','Jefferson auto storage','Jackson and Record',-26,-80,-3.03,.235],
+ ['B9','Liggett Building','Elm and Ervay',895.5,185.6,3.1,.22],
+ ['C4','Lorch Manufacturing','Commerce and Lamar',272,-9.85,.47,.34],
+ ['B9','Liggett on Ervay','North Ervay shops',872.1,140.3,1.225,.38]]
+const landmarkVisits15=[
+ ['A10','Melba Theatre','1913 Elm',1001,166.3,0,.39],
+ ['C10','Metropolitan College','Commerce at St. Paul',951,-9.25,-.22527,.29],
+ ['E3E','Morten-Davis and Donovan','Jackson at Austin',198,-79.9,3.24,.34],
+ ['A7','Fox Theatre','1411 Elm',681,166.6,.09217,.255],
+ ['A9S','Dallas Athletic Club','Elm and St. Paul',960,166,-.63,.53],
+ ['A9S','Club entrance','St. Paul and Live Oak',976,228,-1.95046,.39]]
+const landmarkVisits16=[
+ ['F8','Odd Fellows','Young and Pearl',1131,-222.2,-.49,.265],
+ ['F6','Oriental Laundry','1720–26 Wood',933.8,-168.2,3.13947,.303],
+ ['D4C','Padgitt Brothers','1018–20 Commerce',421,8.9,3.14,.45],
+ ['F8','Pathé Exchange','400 S. Harwood',1063.8,-225,.88299,.234],
+ ['C1','Pioneer cabin','501 Commerce yard',-62,12.75,.076,.19],
+ ['D4C','Padgitt factory','1019–21 Jackson',435.5,-95.85,-.601605,.44]]
+const elmCommerceVisits=[
+ ['D8','Purvin-Hexter','2038 Commerce · Pearl',1131,8.6,-3.09,.255],
+ ['A8','Rialto','1525–27 Elm · Theater entrance',784.2,166.6,.007,.276],
+ ['A6','Elm at Field','1215–19 Elm · Before the Rio Grande tower',608,166.5,-.5317,.27],
+ ['D3E','Roos-Freedman','800–802 Commerce · Garment factory',186,8.84,2.66,.277],
+ ['B7E','S. H. Kress','1404–10 Elm · Variety store',677.9,184.6,3.14,.36],
+ ['D3E','Justin McCarthy','805–07 Jackson · Garment factory',213,-96.7,0,.255]]
+const pendingVisits=[...landmarkVisits11,...landmarkVisits12,...landmarkVisits13,...landmarkVisits14,...landmarkVisits15,...landmarkVisits16,...elmCommerceVisits]
 function guideDestinations(){
  const featured=[0,10,6,43,3,1,72,65,39,41,13,18,77,64]
  const items=visits.map(([key,name,note,x,z],i)=>({
@@ -199,6 +249,7 @@ function guideDestinations(){
   ['C9','Edwards & Phillips','1608–10 Main · The two-story jewelry storefront',825.1,98.3,3.14,.16],
   ['C9','Great National Life','1604–06 Main · The Sumpter Building',811.6,98.3,3.14,.4],
   ['B10','White-Plaza Hotel','103 North Harwood · Look above the lobby for the bridge',1065.9,116.6,-1.57,.53],
+  ...pendingVisits,
  ]){
   const [key,name,note,x,z]=entry
   items.push({key,name,note,x,z,rank:null,visit:()=>visitSite(-1,entry)})

@@ -51,6 +51,11 @@ const majesticFrontBlocks=(()=>{
 // meshes at head height with clearance for the near plane. Preserve
 // the recessed centre of each entry and the curbside through path.
 function entranceProjectionBlocks(p){
+ if(p.x>820&&p.x<884&&p.z>89&&p.z<178&&wilsonFront(p))return true
+ if(p.x>=11&&p.x<=27&&p.z>=156&&p.z<=165){
+  const pass=recordForecourt(p)
+  if(pass!==null)return !pass
+ }
  if(nineBlocks(p)||woodColumnContact(p))return true
  // Library entrance within the Commerce setback, including the cheek walls.
  if(p.x>1032&&p.x<1040&&p.z>-18&&p.z< -11){
@@ -82,7 +87,24 @@ function entranceProjectionBlocks(p){
  }
  return false
 }
+// Open first story at 600 Elm. Coordinates from the northwest corner along Elm / into the garage.
+const recordForecourt=(()=>{
+ const [B,A]=SECTIONS.B2.find(r=>r.id==='B2-P01').p.slice(2,4).map(([x,z])=>metres({x,z}))
+ const w=Math.hypot(B.x-A.x,B.z-A.z),c=(B.x-A.x)/w,s=(B.z-A.z)/w
+ return (p,y=1.68)=>{
+  if(p.x<11||p.x>27||p.z<156||p.z>165)return null
+  const a=metres(p),dx=a.x-A.x,dz=a.z-A.z,u=dx*c+dz*s,v=dx*s-dz*c
+  if(u<-.51||u>13.44||v<-.51||v>6.14)return null
+  if(y>=3.91||u>13.15||v>5.87)return false
+  for(const post of [.322,6.72,13.187])if(Math.abs(u-post)<.548&&Math.abs(v-.32)<.55)return false
+  return true
+ }
+})()
 function surveyWalk({x,z}){
+ if(x>=11&&x<=27&&z>=156&&z<=165){
+  const pass=recordForecourt({x,z})
+  if(pass!==null)return pass
+ }
  if(z< -184&&x<260&&plazaObstacles.some(([u,v,d])=>(u-x)**2+(v-z)**2<d*d))return false
  if(x>529&&x<576&&z< -187&&z> -211&&freezerSupports.some(([u,v])=>(u-x)**2+(v-z)**2<.42))return false
  if(z< -188&&x>715&&woodSupports.some(([u,v,d])=>(u-x)**2+(v-z)**2<d*d)) return false
@@ -196,11 +218,6 @@ function surveyBounds(r){
 // Project the original elevation detailing onto the actual wall, keeping court returns intact.
 function landmarkFront(g,r,w,j,close){
  const i=r.id
- if(/^B8E-P(08|09|10)$/.test(i)&&w>3.5){
-  let n=Math.max(1,Math.round(w/3))
-  veneer(g,'wilson'+n,w,n*3,r.h/33.26,q=>wilsonFace(q,n*3,n,false))
-  return true
- }
  return false
 }
 function brow(g,w,y,trim,close){
@@ -445,6 +462,7 @@ function* districtSurvey(g,zones,close,only=null){
   for(const r of SECTIONS[zone]){
    // The ambiguous C12-X03 line is not evidence of an awning across City Hall.
    if(only?!only(r):prioritySections.has(r.id))continue
+   if(zone==='B8E'&&wilsonPart(r.id))continue
    if(r.id==='B10-X01'||nineParts.has(r.id))continue
    if(zone==='A10'&&majesticPart(r.id))continue
    if(r.id==='C12-P01'||r.id==='C12-X03'||r.id==='C1-P01'||zone==='C10'&&mercPart(r.id)||zone==='C8'&&adolphusPart(r.id)||zone==='C9'&&(magnoliaPart(r.id)||lifePart(r.id))||zone==='B8W'&&kirbyPart(r.id)||zone==='B7E'&&gulfPart(r.id))continue

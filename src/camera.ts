@@ -58,7 +58,8 @@ function resetCameraRig(){
 }
 function angleToward(a,b,t){return a+(mod(b-a+PI,2*PI)-PI)*t}
 // Architectural collision only. Do not change walking collision or fade buildings.
-function cameraSolidPoint(p){
+function cameraSolidPoint(p,y=1.68){
+ if(p.x>=11&&p.x<=27&&p.z>=156&&p.z<=165&&recordForecourt(p,y)===false)return false
  if(palacePorch(p))return true
  if(adolphusPost(p)||entranceProjectionBlocks(p))return false
  if(p.x< -91)return stationWalk(p)
