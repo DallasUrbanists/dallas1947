@@ -19,8 +19,8 @@ export function playerData(model){
   const lines=phaseStreetPaths(f,false)
   if(!lines.length||f.type==='crossing')continue
   const generic=/^(Plan outline|Building [A-Z]\d|Accessory structure |Open shelter |Street near )|\broof\b/i.test(f.name)
-  const name=generic?(f.type==='street'?'Street':f.shelter?'Shelter':'Building'):title(f.name).replace(' Ã‚Â· 1945 seating envelope','')
-  const address=f.type==='building'&&f.sub.includes(' Ã‚Â· Block ')&&!f.part?title(f.sub.split(' Ã‚Â· Block ')[0]):''
+  const name=generic?(f.type==='street'?'Street':f.shelter?'Shelter':'Building'):title(f.name).replace(' Ãƒâ€šÃ‚Â· 1945 seating envelope','')
+  const address=f.type==='building'&&f.sub.includes(' Ãƒâ€šÃ‚Â· Block ')&&!f.part?title(f.sub.split(' Ãƒâ€šÃ‚Â· Block ')[0]):''
   const id=String(objects.length)
   sites.set(f.id,objects.length)
   const {type,width,regional,shape,shelter,county,overview,channel,network}=f
@@ -83,8 +83,8 @@ export function buildAtlas(model,files,people){
   for(const p of photos.filter(p=>set.has(p.site))){
    if(b.photos.some(([url])=>url===p.url))continue
    const src=p.license?'data:image/jpeg;base64,'+read('../roadmap/'+p.id+'.b64').trim():''
-   b.photos.unshift([p.url,[p.title,p.date,p.credit,p.license?'CC '+p.license.toUpperCase():''].filter(Boolean).join(' Ã‚Â· '),src])
-   b.refs[p.url]=p.subject+' Ã‚Â· '+p.credit
+   b.photos.unshift([p.url,[p.title,p.date,p.credit,p.license?'CC '+p.license.toUpperCase():''].filter(Boolean).join(' Ãƒâ€šÃ‚Â· '),src])
+   b.refs[p.url]=p.subject+' Ãƒâ€šÃ‚Â· '+p.credit
   }
  }
  const skyline=portraits(source,records)
@@ -100,8 +100,8 @@ export function buildAtlas(model,files,people){
   if(!plates[r.image]||!r.companies.length||r.companies.some(k=>!carriers[k])||r.points.length<2||!r.references.length)throw Error('Incomplete service: '+r.name)
  }
  const routes=JSON.stringify({carriers,plates,localImages,services:services.map(({references,...record})=>record)})
- const code=source+'\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+'const linesCatalog='+routes+';\n'+read('routes.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js'))
- const styles=shared('style.css')+shared('game-map.css')+read('style.css')+read('directory.css')+read('routes.css')
+ const code=source+'\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+'const linesCatalog='+routes+';\n'+read('paper.js')+'\n'+read('routes.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js'))
+ const styles=shared('style.css')+shared('game-map.css')+read('style.css')+read('directory.css')+read('routes.css')+read('paper.css')
  const html=read('template.html').replace('<!--:styles-->',()=>styles).replace('/*:code*/',()=>code)
  fs.writeFileSync(here('index.html'),html)
  return html

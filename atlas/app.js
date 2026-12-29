@@ -207,7 +207,12 @@ function page(route){
  }
  searchBox.hidden=true
  showBuildings(tab,key)
- if(tab==='routes')showRoutes()
+ if(paper)dismissPaper()
+ if(tab==='routes'){
+  if(!key||!book.length)showRoutes()
+  const record=book.find(r=>pamphletId(r)===key)
+  if(record){openPaper(record,$('[data-paper="'+key+'"]'));return}
+ }
  if(tab==='game-map'){
   searchMode('Search the game map','Street, building, stop or route',mapQuery,map.search,map.submit)
   map.resize()
@@ -216,7 +221,7 @@ function page(route){
  window.scrollTo(0,0)
 }
 const embedded=window.location?.href==='about:srcdoc'
-const validRoute=s=>/^(?:game-map|routes|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
+const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
 const readTab=()=>validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
  window.addEventListener('message',e=>{
@@ -238,7 +243,7 @@ function leave(){
 $('#back').onclick=e=>{e.preventDefault();leave()}
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape'||e.defaultPrevented)return
- if($('#photoZoom')?.open)return
+ if(paper||$('#photoZoom')?.open)return
  e.preventDefault();leave()
 })
 page(readTab())
