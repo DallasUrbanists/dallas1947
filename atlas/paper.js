@@ -24,7 +24,7 @@ function paperMotion(close,owner=paper){
 }
 function dismissPaper(){
  if(!paper||paper.closing)return
- const p=paper;p.observer?.disconnect();p.closing=true;paper=null
+ const p=paper;p.disposeMap?.();p.observer?.disconnect();p.closing=true;paper=null
  const finish=()=>{p.dialog.close();p.dialog.remove();if(!paper)document.documentElement.style.overflow=p.overflow
  if(p.card&&p.card!==paper?.card){p.card.style.visibility='';if(p.card.isConnected)p.card.querySelector('[data-open]').focus({preventScroll:true})}
  if(paper===p)paper=null}
@@ -61,7 +61,11 @@ function paintPaper(){
  face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>View all routes</button><button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
   journeyDescription(r)+
-  timetable()+passengerGuide(r)+noteTools()+'</section>'
+  timetable()+
+  '<div class="paperMap" role="region" aria-label="Route map"><svg data-slot="gmCanvas" tabindex="0" aria-label="Route and stops. Use arrow keys to pan and plus or minus to zoom."></svg>'+
+  '<div class="paperLegend"></div><div class="mapButtons"><button data-plus aria-label="Zoom in">+</button><button data-minus aria-label="Zoom out">&minus;</button><button data-fit>Fit</button></div>'+
+  '<span data-slot="gmScale"></span><span hidden data-slot="gmTip"></span><span hidden data-slot="gmInfo"></span><span hidden data-slot="gmLayers"></span></div>'+
+  passengerGuide(r)+noteTools()+'</section>'
 }
 
 function journeyDescription(r){
@@ -185,7 +189,9 @@ function paperRoute(route){
  const same=old?.dataset.service===p.schedule.key+'-'+p.back
  const position=old&&{x:old.scrollLeft,y:old.scrollTop}
  if(route.includes('/fact/'))p.notes=true
+ p.disposeMap?.()
  paintPaper()
+ p.disposeMap=mountPaperMap(p)
  p.dialog.scrollTop=top
  
 
@@ -305,9 +311,9 @@ function timetable(){
  })
  const fact=(k,v)=>paperClaim(tag+k,v,kind,method,refs)
  const regular=bands.length===1&&starts.length>=3
- const summary=starts.length===1?'Departure '+fact('first',paperTime(starts[0])):
-  'First '+fact('first',paperTime(starts[0]))+' · Last '+fact('last',paperTime(starts.at(-1)))
- return '<p class="serviceSummary">'+summary+(regular?' · '+fact('freq0','every '+bands[0].gap+' minutes'):'')+'</p>'+
+ const first=fact('first',paperTime(starts[0]))
+ const summary=starts.length===1?'Departure '+first:'Last departure '+fact('last',paperTime(starts.at(-1)))
+ return '<p class="serviceSummary">'+(regular?'<span>'+fact('freq0','Every '+bands[0].gap+' minutes')+'</span>':'')+'<span>'+summary+'</span></p>'+
  (starts.length>=3&&!regular?'<div class="bands" tabindex="0">'+bands.map((a,i)=>
   '<span style="flex-grow:'+a.span+'">'+fact('band'+i,paperTime(a.first))+'<br>'+fact('freq'+i,'every '+a.gap+' min')+'</span>').join('')+'</div>':'')+
  '<div tabindex="0" role="region" aria-label="Timetable by stop" class="timesheet"><table><colgroup><col>'+starts.map(()=>'<col>').join('')+'</colgroup><thead><tr><th scope="col">'+(paper.active.group==='Railroad'||paper.active.plate==='interurban'?'Station':'Stop')+'</th>'+hours.map(h=>'<th data-hour="'+h.hr+'" colspan="'+h.count+'">'+fact('hr'+h.hr,paperTime(h.hr*3600))+'</th>').join('')+'</tr></thead><tbody>'+
@@ -470,7 +476,7 @@ function masthead(r){
  const leaf=paper.face.firstChild
  leaf.style.setProperty('--ink',ink);leaf.style.setProperty('--trim',trim)
  leaf.dataset.print=rail?'rail':r.line?'city':r.plate==='interurban'?'electric':'road'
- return '<header class="mast">'+mastMarks(r)+'<div>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'<small><span>'+paperClaim('mode',r.line?city.routes.find(x=>x.line==r.line).mode:electric?'Electric interurban':rail?'Passenger train':op==='metro'?'Bus':'Motor coach')+' passenger service</span> &middot; <span>Spring 1947 '+paperControls()+'</span> &middot; Central Time'+(b.number?' · No. '+paperClaim('trainNo',b.number,'Estimated','Number in the corresponding timetable.',b.refs):'')+'</small></div></header>'
+ return '<header class="mast">'+mastMarks(r)+'<div>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'<small><span>'+paperClaim('mode',r.line?city.routes.find(x=>x.line==r.line).mode:electric?'Electric interurban':rail?'Passenger train':op==='metro'?'Bus':'Motor coach')+' passenger service</span> &middot; <span>Spring 1947 '+paperControls()+'</span> &middot; <span class="zone">Central Time</span>'+(b.number?' · No. '+paperClaim('trainNo',b.number,'Estimated','Number in the corresponding timetable.',b.refs):'')+'</small></div></header>'
 }
 let paperMap,playableLines=[]
 function timetablePath(p,day=p.day,key=day===p.day?p.schedule?.key:null){

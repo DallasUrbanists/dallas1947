@@ -278,8 +278,59 @@ const cityDisplay={outline:city.outline,unnamed:[]}
 const groups={limits:'Dallas city limits',shade:'Shade outside Dallas',street:'Streets',building:'Buildings',
  water:'Waterways',park:'Parks & grounds',rail:'Rail infrastructure',labels:'Place names',route:'Transit routes',offset:'Offset transit routes',markers:'Transit markers',focus:'Transit-focus'}
 
-function openMap(){
- const root=$('#game-map'),canvas=$('#gmCanvas'),key=$('#gmKey'),info=$('#gmInfo')
+// Each run has a screen-space right-hand offset. Opposite directions
+// separate without depending on the lane order of unrelated services.
+function paperRuns(routes,active,other){
+ const pair=other?.line&&active.line!=other.line
+ return (pair?[active,other]:[active]).map((service,i)=>{
+  const via=service.viaLakewood
+  const route=routes.find(f=>service.line?f.line==(via?23:service.line):f.service?.name===service.name)
+  const paths=via?route.paths.slice().reverse().map(([a,b])=>[b,a]):route.paths
+  const normals=paths.map(([[x,y],[u,v]])=>{
+   const k=pair?4/(Math.hypot(u-x,v-y)||1):0
+   return [(y-v)*k,(u-x)*k]
+  })
+  const nodes=paths.map(([a])=>a).concat([paths.at(-1)[1]])
+  const shifts=nodes.map((_,j)=>tramMix(normals[j-1]||normals[0],normals[j]||normals.at(-1),.5))
+  const stops=route.towns||[{name:service.points[0],p:nodes[0]},
+   ...route.calls.map(c=>({name:c.name,p:c.center})),{name:service.points.at(-1),p:nodes.at(-1)}]
+  const pins=stops.map(({name,p:[x,y]})=>{
+   let best=Infinity,at=0,t=0
+   paths.forEach(([[a,b],[c,d]],j)=>{
+    const dx=c-a,dy=d-b,q=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy||1)))
+    const dist=Math.hypot(x-a-q*dx,y-b-q*dy)
+    if(dist<best){best=dist;at=j;t=q}
+   })
+   return {name,at,t}
+  })
+  return {route,nodes,shifts,pins,color:i?'#175cb5':'#bd241e',name:service.line?service.line+' · '+service.name:service.name}
+ })
+}
+function paperOverlay(runs,screen,path,scale){
+ const lines=[],pins=[]
+ for(const run of runs){
+  const {color,route}=run
+  const points=run.nodes.map((p,j)=>screen(p).map((n,k)=>n+run.shifts[j][k]))
+  lines.push('<path d="'+path(points)+'" fill="none" stroke="'+color+'" stroke-width="3.5"/>')
+  run.pins.forEach(({name,at,t},i)=>{
+   const [x,y]=tramMix(points[at],points[at+1],t)
+   const terminal=!i||i===run.pins.length-1
+   const r=terminal?5:route.towns||scale>.05?3.6:2.3
+   const title=esc(run.name+' · '+name)
+   pins.push('<circle data-stop="'+title+'" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="white" stroke-width="1"><title>'+title+'</title></circle>')
+  })
+ }
+ return '<g stroke-linejoin="round" stroke-linecap="round">'+lines.join('')+pins.join('')+'</g>'
+}
+function mountPaperMap(p){
+ const root=p.face.querySelector('.paperMap')
+ const other=p.back?p.r:p.reverse
+ const select=q=>root.querySelector('[data-slot="'+q.slice(1)+'"]')
+ return openMap({root,active:p.active,other},select)
+}
+function openMap(inset=null,$=s=>document.querySelector(s)){
+
+ const root=inset?.root||$('#game-map'),canvas=$('#gmCanvas'),key=$('#gmKey'),info=$('#gmInfo')
  const input=$('#gmSearch'),tip=$('#gmTip'),menu=$('#gmLayers')
  const visible=Object.fromEntries(Object.keys(groups).map(k=>[k,k!=='focus'&&k!=='offset']))
  const items=[],index=new Map(),platforms=new Map()
@@ -311,21 +362,44 @@ function openMap(){
   f.paths=[[f.center]]
   add(f)
  }
- const reference=mapTerritory()
+ const runs=inset?paperRuns(allRoutes,inset.active,inset.other):null
+ if(inset)Object.assign(visible,{markers:false,route:false,network:true,recovered:true,parts:true})
+ const reference=inset?{placeNames(){}}:mapTerritory()
  const phaseStreetPaths=f=>f.paths,references=()=>false,status=()=>'',routeDashed=()=>false,stopSuffix=()=>''
  const tipName=f=>f.name
- function initializeView(){[cx,cy,scale]=home()}
+ function initializeView(){[cx,cy,scale]=inset?fit(runs.map(r=>r.route)):home()}
  function drawBase(){
+  if(inset)return ''
   reference.territoryView(cx,cy,scale,W,H,'translate('+(W/2-cx*scale)+' '+(H/2-cy*scale)+') scale('+scale+')',visible.limits,visible.shade,false)
   return ''
  }
  function drawOverlays(){}
  function collectLabels(){}
  function drawTrip(){}
- function paintVehicles(){}
- function feature(e){return items[e.target.closest('[data-feature]')?.dataset.feature]}
- function tap({f}){if(f)pick(f,false);else clear()}
+ function paintVehicles(){
+  if(!inset)return
+  canvas.innerHTML=canvas.innerHTML.replaceAll('gmPath','paperPath')+paperOverlay(runs,screen,path,scale)
+ }
+ function feature(e){
+  if(inset)return e.target.dataset.stop?{name:e.target.dataset.stop}:null
+  return items[e.target.closest('[data-feature]')?.dataset.feature]}
+ function tap({f}){
+  if(inset){tip.hidden=!f;if(f)tip.textContent=f.name;return}
+  if(f)pick(f,false);else clear()}
  /*:surface*/
+ if(inset){
+  const legend=root.querySelector('.paperLegend')
+  if(runs.length>1)legend.innerHTML=runs.map(r=>'<span style="--route:'+r.color+'">'+esc(r.name)+'</span>').join('')
+  const reset=()=>move(fit(runs.map(r=>r.route)))
+  root.querySelector('[data-fit]').onclick=reset
+  root.querySelector('[data-plus]').onclick=()=>zoom(1.7)
+  root.querySelector('[data-minus]').onclick=()=>zoom(1/1.7)
+  const observer=new ResizeObserver(()=>{
+   if(canvas.clientWidth&&canvas.clientHeight){scale=0;resize()}
+  })
+  observer.observe(canvas)
+  return ()=>{observer.disconnect();cancelMotion();if(frame)cancelAnimationFrame(frame)}
+ }
 
  let day=2
  const days=['Fri · Feb 28','Sat · Mar 1','Sun · Mar 2']
