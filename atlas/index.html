@@ -1011,18 +1011,18 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 .lineCard{cursor:pointer;transition:transform 180ms,box-shadow 180ms;position:relative}
 .lineCard:is(:hover,:focus-within){transform:translateY(-4px) scale(1.03);box-shadow:0 14px 32px #30260c26;z-index:2}
 .lineCard:active{transform:scale(.99)}
-.paperDialog{padding:0;border:none;background:transparent;overflow:visible;color:#292a26;max-width:none;max-height:none;width:100%;height:100%;margin:0}
-.paperDialog[open]{display:grid;place-items:center}
+.paperDialog{padding:0;border:none;box-sizing:border-box;padding-block:5dvh;background:transparent;overflow:auto;overscroll-behavior:contain;color:#292a26;max-width:none;max-height:none;width:100%;height:100%;margin:0}
+.paperDialog[open]{display:grid;place-items:safe center;grid-template-rows:max-content;align-content:safe center}
 .paperDialog::backdrop{background:#071d1bd1}
-.fold{display:flex;width:min(1120px,94vw);height:90dvh;box-shadow:0 18px 65px #0006;background:#fffcf2}
-.fold .leaf{display:block;width:100%;min-width:0;overflow:auto;overscroll-behavior:contain;background:repeating-linear-gradient(80deg,#51452a03 0 1px,transparent 1px 4px),#fffcf2}
+.fold{display:flex;width:min(1120px,94vw);box-shadow:0 18px 65px #0006;background:#fffcf2}
+.fold .leaf{display:block;width:100%;min-width:0;background:repeating-linear-gradient(80deg,#51452a03 0 1px,transparent 1px 4px),#fffcf2}
 .paperDialog :is(button,select){color:#123830;background:#fffdf4;border:1px solid #b6b6a9;border-radius:5px;padding:8px;font:600 14px system-ui;cursor:pointer}
 .paperDialog :focus-visible{outline:3px solid #c47e17;outline-offset:2px}
 .print{padding:clamp(15px,3vw,44px);font:17px/1.48 Georgia,serif}
 .print header{border-block:4px double var(--ink);padding:.55em 0;color:var(--ink);letter-spacing:.075em;font:bold 15px/1.4 Georgia;text-transform:uppercase}
 .print h1{font:normal clamp(30px,4vw,58px)/1.08 Georgia;margin:16px 0;color:var(--ink)}
 .print footer{font:12px system-ui;margin-top:2em}
-@media(max-width:650px){.fold{width:100vw;height:100dvh}}
+@media(max-width:650px){.paperDialog{padding-block:0}.fold{width:100%}}
 @media(prefers-reduced-motion:reduce){.lineCard{transition:none}.lineCard:is(:hover,:focus-within,:active){transform:none}}
 .issue,.print h3{font:bold 14px/1.5 system-ui;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
 .issue{padding:8px 0;border-block:1px solid var(--trim)}
@@ -1054,7 +1054,7 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 .proof{flex:0 0 33%;padding:20px;box-sizing:border-box;overflow:auto;background:#fdf8ec;border-left:2px solid #cabc9d;overflow-wrap:anywhere}
 .fold:has(.proof){width:min(96vw,1500px)}
 .proof h4{margin:18px 0 4px;color:#18453f}
-@media(max-width:740px){.proof{position:absolute;inset:6% 3%;z-index:9;box-shadow:0 0 0 100vmax #041c1bd9}.fold:has(.proof){width:100%}}
+@media(max-width:740px){.proof{position:fixed;inset:6% 3%;z-index:9;box-shadow:0 0 0 100vmax #041c1bd9}.fold:has(.proof){width:100%}}
 .print .mast{display:flex;align-items:center;gap:18px;font-size:clamp(16px,2vw,23px);border-bottom:2px solid var(--trim);line-height:1.18}
 .mast small{display:block;font:600 11px system-ui;letter-spacing:.14em;margin-top:6px}
 
@@ -1085,9 +1085,13 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 .paperDialog .note{min-height:0}
 .proof h2,.proof h3{color:#1a3930}
 .paperDialog .print{padding-top:6px}
-.paperDialog [data-close]{display:block;margin-left:auto;background:none;border:none;font:500 14px system-ui;color:var(--ink);padding:10px 0 10px 12px}
+.paperNav{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.paperDialog .paperNav button{display:inline-flex;align-items:center;gap:6px;background:none;border:none;font:500 14px system-ui;color:var(--ink);padding:0;min-height:44px}
+.paperNav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+@media(min-width:741px){.fold .proof{position:sticky;top:0;align-self:flex-start;max-height:90dvh}}
+@media(max-width:740px){.paperDialog:has(.proof){overflow:hidden}}
 .paperDialog .inkLink{background:none;color:var(--ink);font:inherit;border:none;border-radius:0;border-bottom:1px dotted currentColor;padding:2px 0;letter-spacing:inherit}
-.paperDialog .inkLink:hover,.paperDialog [data-close]:hover{text-decoration:underline}
+.paperDialog .inkLink:hover,.paperDialog .paperNav button:hover{text-decoration:underline}
 .paperDialog #rideWay{font:600 14px system-ui;margin-left:.5em;white-space:nowrap}
 .journeyLine{font-size:1.12em;margin:0 0 14px}
 .dayChoice{position:relative;display:inline-block}
@@ -29615,7 +29619,7 @@ function openPaper(r,card,route){
 }
 function paintPaper(){
  const {face}=paper,r=paper.active
- face.firstChild.innerHTML='<section class="print"><button data-close>Close ×</button>'+masthead(r)+
+ face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>View all routes</button><button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
   journeyDescription(r)+
   timetable()+passengerGuide(r)+noteTools()+'</section>'
@@ -29637,7 +29641,7 @@ function journeyDescription(r){
  const sign=local?r.line+' '+(r.inbound?r.points[end]:r.name):r.points[end]
  const identify=rail?'Ask the agent for '+paperClaim('train',r.name)+'.':'Look for <code>'+paperClaim('sign',sign.toUpperCase(),'Extrapolated','Destination display for this direction.')+'</code> on the destination sign.'
  const change=!other?'':both?' <button id="rideWay" class="inkLink">Change direction &rlarr;</button>':' To travel in the other direction, see <button id="rideWay" class="inkLink">'+esc(other.line+' '+String.fromCharCode(183)+' '+other.name)+'</button>.'
- return '<p class="journeyLine">'+intro+boarding+identify+change+branchChoice(r)+' <button type="button" class="inkLink" data-atlas-route>View on map</button></p>'
+ return '<p class="journeyLine">'+intro+boarding+identify+change+branchChoice(r)+'</p>'
 }
 
 function branchChoice(r){
@@ -29737,13 +29741,13 @@ function paperRoute(route){
  p.board=p.schedule[p.back?"return":"out"]??boardFor(p.active,p.day,p.back)
  p.trip=/^\d+$/.test(trip)?trip:undefined
  p.claims.clear()
- const top=p.face.firstChild.scrollTop,old=p.face.querySelector('.timesheet')
+ const top=p.dialog.scrollTop,old=p.face.querySelector('.timesheet')
  const anchor=old?.currentHour?.()??new Date().getHours()
  const same=old?.dataset.service===p.schedule.key+'-'+p.back
  const position=old&&{x:old.scrollLeft,y:old.scrollTop}
  if(route.includes('/fact/'))p.notes=true
  paintPaper()
- p.face.firstChild.scrollTop=top
+ p.dialog.scrollTop=top
  
 
  const notes=p.face.querySelector('#annotationMode')
