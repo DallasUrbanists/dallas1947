@@ -65,7 +65,7 @@ function storefronts(g,strip){
 }
 // Vehicles are staged in world space so the tires, wheels and pickup poles
 // remain in the same planes as the foreground model.
-function traffic(g,model,local,regional,sign){
+function traffic(g,model,local,regional){
  const {box:b,tube:t,rod,type}=g
  const [paint,belt,roof,,half,count]=fleets[model]
  const inter=model==='waco'||model==='denison',tram=inter||model==='tram'||model==='pcc'
@@ -110,42 +110,38 @@ function traffic(g,model,local,regional,sign){
    }
   }
  }
- const trailer=model==='waco'
- const x=trailer?0:-3.8,z=trailer?-half-.65:g.rear(-3.8,local?39:regional&&!inter?31:61)
- const len=trailer?12:half*2,w=inter?1.38:1.22
+ if(model!=='waco')return
+ const x=0,z=-half-.65,len=12,w=1.38
  const part=(y,u,width,h,l,c)=>b(x,y,z-u,width,h,l,c)
  part(-.011,len/2,2.38,.02,len,ink)
  part(.535,len/2,1.54,.21,len-.6,ink)
  part(1.24,len/2,w*2,1.13,len,paint)
- part((1.68+height)/2,len/2,2*w,height-1.68,len,trailer?paint:belt)
+ part((1.68+height)/2,len/2,2*w,height-1.68,len,paint)
  part(height+.089,len/2,2*w+.04,.2,len+.07,roof)
  part(height+.23,len/2,2*w-.29,.13,len-.23,roof)
  for(const u of [2,len-2])for(const o of tram?[-.78,.78]:[0]){
   const r=tram?.39:.49
   t(x+(tram?.764:1.137),r,z-u+o,r,.249,ink,'x')
  }
- if(trailer){
+ {
   part(.91,-.37,.32,.21,.85,ink)
   for(let j=0;j<43;j++)b(x+w,2.12,z-.19-j*.269,.03,2.9,.025,'80342b')
   b(x+w,2.17,z-6,.107,2.98,2.42,'893222')
   for(let j=-1;j<=1;j++)b(x+w+.06,2.84,z-6+j*.65,.05,.61,.51,glass)
   return
  }
- for(let j=0;j<count;j++)b(x+w,2.17,z-(j+.5)*len/count,.043,1.01,len/count-.12,glass)
- for(let i of [-1,1]){
-  b(x+i*.592,.64,z+.082,1.184,.128,.14,edge)
-  b(x+i*.51,height-.89,z+.021,.934,.931,.064,glass)
-  t(x+i*.91,1.16,z+.04,.107,.11,'80251a')
- }
- if(tram||model==='trolley'){
-  for(const offset of model==='trolley'?[-.32,.32]:[0]){
-   rod([x+offset,height+.26,z-half],[x+offset,5.5,z-half+4.41],.064,ink)
-  }
- }
- if(local&&model!=='tram'){
-  const route=sign.split(' ')[0]
-  part(height-.196,-.045,.468,.31,.082,ink)
-  type(route,x,height-.196,z+.098,.36,.205,cream)
+}
+
+// Share the mesh builder and depth buffer. Local +z always faces the
+// camera, so the second instance exposes its rear and offside fittings.
+function translated(g,dx,dz){
+ const pt=([x,y,z])=>[x+dx,y,z+dz]
+ return {
+  box:(x,y,z,...a)=>g.box(x+dx,y,z+dz,...a),
+  tube:(x,y,z,...a)=>g.tube(x+dx,y,z+dz,...a),
+  rod:(a,b,...c)=>g.rod(pt(a),pt(b),...c),
+  face:(points,...a)=>g.face(points.map(pt),...a),
+  type:(s,x,y,z,...a)=>g.type(s,x+dx,y,z+dz,...a)
  }
 }
 
@@ -228,11 +224,24 @@ export function transit(model,sign,group='Regional',place='Dallas'){
  const wire=trolley?[-.32,.32]:rail?[0]:null,classic=inter||model==='tram'
  const coach=!rail&&!trolley&&!['bus','metro'].includes(model),ribbed=['swg','aa'].includes(model)
  const local=['bus','trolley','tram','pcc'].includes(model)
- const g=scene(false,h,wire,local,place),{box:b,face,rod,tube:t,type}=g
+ const g=scene(false,h,wire,local,place)
  way(g,{rail,street:!inter,local,wire,half:h,twin:!!wire})
- traffic(g,model,local,group==='Regional',sign)
+ traffic(g,model,local,group==='Regional')
  const top=inter?3.72:rail?3.15:coach?2.99:2.85,base=rail?.84:.58,w=inter?1.4:pcc?1.27:1.22,win=top-1.48
  const bevel=classic?.28:.39
+ if(local||model==='denison'||(!inter&&group==='Regional')){
+  const lane=-3.8
+  // Right rear corner at 70 / 439 of the local card width.
+  const target=local?800*70/439-5:inter?85:50
+  const end=g.rear(lane-w+bevel,target,top)-.14
+  vehicle(translated(g,lane,end-h),true)
+ }
+ vehicle(g,false)
+ return g.png()
+
+ function vehicle(g,rear){
+ const {box:b,face,rod,tube:t,type}=g
+ if(rear)b(0,-.009,0,2*w,.014,2*h,'46443e')
  function band(y,Y,c,shrink=0){
   const a=w-shrink,d=h-shrink,f=a-bevel,u=d-bevel
   b(0,(y+Y)/2,-shrink,a*2,Y-y,2*u,c)
@@ -259,7 +268,7 @@ export function transit(model,sign,group='Regional',place='Dallas'){
   for(let z=-h+1;z<h-.8;z+=.41)b(.74,top+.356,z,.065,.16,.045,belt)
  }else for(let i=-1;i<2;i++)b(0,top+.265,i*1.73,.9,.13,.64,roof)
  if(wire)for(let x of wire){
-  const heel=inter?-1.2:-.44,shoe=heel-4.43
+  const heel=(rear?1:-1)*(inter?1.2:.44),shoe=heel+(rear?4.43:-4.43)
   b(x,top+.47,heel,.21,.29,.49,ink)
   rod([x,top+.56,heel],[x,5.473,shoe],.062,'3e4841')
   t(x,5.454,shoe,.071,.115,ink,'x')
@@ -281,7 +290,7 @@ export function transit(model,sign,group='Regional',place='Dallas'){
     pane(sx+.09,win+.62,z,.52,.72)
    }
    if(i===count-2)pane(sx,win+.7,z,.57,step*.7)
-  }else if(i===count-1||(!coach&&(!i&&classic||i===Math.floor(count/2)-1&&!classic&&!pcc))){
+  }else if((!rear||rail)&&(i===count-1||(!coach&&(!i&&classic||i===Math.floor(count/2)-1&&!classic&&!pcc)))){
    b(sx,(base+top-.28)/2,z,.06,top-base-.14,step-.06,ink)
    for(const j of [-1,1])pane(sx+.044,win+.65,z+j*step*.218,1.08,step*.41)
    b(sx+.054,base+.05,z,.17,.08,step-.06,edge)
@@ -294,6 +303,22 @@ export function transit(model,sign,group='Regional',place='Dallas'){
  }
  const centerDoor=trolley||model==='bus'||model==='metro'
  type(label,w+.06,coach?win-.23:mid,centerDoor?h*.34:-.29,h*(centerDoor?.42:1.18),centerDoor?.141:.191,cream,true)
+ if(rear){
+  const fw=w-bevel
+  for(const i of [-1,1]){
+   b(i*fw/2,win+.62,h+.01,fw-.045,1.012,.04,ink)
+   b(i*fw/2,win+.62,h+.044,fw-.113,.918,.034,glass)
+   face([[i*w,win+.12,h-bevel],[i*fw,win+.12,h],[i*fw,win+1.09,h],[i*w,win+1.09,h-bevel]],'425d69')
+   t(i*(fw-.11),mid,h+.045,.092,.097,'7a2215')
+  }
+  b(0,base,h+.066,2.26,.146,.19,rail?black:edge)
+  if(local){
+   b(0,top-.174,h+.06,.56,.288,.077,ink)
+   type(sign.split(' ')[0],0,top-.174,h+.106,.48,.218,cream)
+  }
+  if(rail)lamp(g,0,mid,h+.05,.172)
+  return
+ }
  if(coach||trolley||pcc){
   for(const i of [-1,1]){
    for(let j=0;j<3;j++)rod([0,win-.37-j*.057,h+.073],[i*.8,win-.16-j*.052,h+.056],.03,silver)
@@ -341,7 +366,7 @@ export function transit(model,sign,group='Regional',place='Dallas'){
   for(let j=-5;j<=5;j++)rod([j*.173,.77,h],[j*.215,.22,h+.31],.042,ink)
   b(0,.22,h+.31,2.24,.07,.1,ink)
  }
- return g.png()
+ }
 }
 
 
@@ -509,7 +534,7 @@ export function vehicles(local,services){
  }
  for(const r of local){
   const kind=r.mode==='Streetcar'?([2,16].includes(+r.line)?'pcc':'tram'):r.mode==='Bus'?'bus':'trolley'
-  const name=r.name.split(' Â· ').pop().replace('Heights','HTS').replace('University Park Express','U PARK EXP').replace('Trinity HTS','TRINITY HTS').replace('Highland Park','HIGHLAND PK').replace('Mount Auburn','MT AUBURN')
+  const name=r.name.split(' Ãƒâ€šÃ‚Â· ').pop().replace('Heights','HTS').replace('University Park Express','U PARK EXP').replace('Trinity HTS','TRINITY HTS').replace('Highland Park','HIGHLAND PK').replace('Mount Auburn','MT AUBURN')
   const sign=r.line+' '+name
   add(r,sign,()=>transit(kind,sign))
  }
