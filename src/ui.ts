@@ -137,6 +137,11 @@ function uiSetProfile(p:UIProfile,remember=false){
 }
 function uiLaunch(action:()=>void){
  if(mode!=='intro'){action();return}
+ if(!gameReady&&!mapOnly){
+   const loading=$('gameLoading')
+   if(!loading.open){pendingGameLaunch=action;loading.showModal()}
+   return
+ }
  const pref=uiPrefs.profile
  const inferred=pref==='touch'||pref==='desktop'?pref:uiDetect()
  if(inferred==='uncertain'){
