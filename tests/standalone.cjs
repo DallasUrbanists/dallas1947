@@ -15,6 +15,7 @@ const gl=new Proxy({
  bufferSubData(_,offset,data){
   if(!offset&&data.length===288&&Math.abs(data[0]-978.6)<6&&data[1]>106)dialUpload=data.slice()
  },
+ getExtension:name=>name==='EXT_frag_depth'?{}:null,
  BLEND:3042,
  enable(cap){if(cap===this.BLEND)blending=true},
  disable(cap){if(cap===this.BLEND)blending=false},
@@ -78,6 +79,15 @@ assert.equal(ids.load.hidden,true,'Boot must hide loading/error status')
 assert.equal(ids.actions.hidden,false,'Boot must reveal playable title actions')
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
+// Idle movement must not repeatedly invert the survey projection.
+assert(state(`(()=>{
+ const saved={mode,player,walking}
+ try{
+   mode='foot';player={...mainAkardStart}
+   for(let j=0;j<60;j++)move(.016)
+   return player.x===mainAkardStart.x&&player.z===mainAkardStart.z
+ }finally{({mode,player,walking}=saved)}
+})()`),'Main & Akard remains stationary without input')
 // A10 office front, auditorium and the canopy above the through sidewalk.
 {
  const checks=state(`(()=>{
@@ -1736,6 +1746,22 @@ frame(t+=100)
 assert(revealDraws>revealBefore,'Foreground-capable draw batches received the reveal')
 assert(opaqueDraws>opaqueBefore,'Opaque buildings, ground, and player still drawn')
 const frag=shaderSources.find(s=>s.includes('coverageThreshold'))
+assert(frag.startsWith('#extension GL_EXT_frag_depth : enable')&&frag.includes('#define CITY_DEPTH gl_FragDepthEXT'))
+assert(frag.includes('CITY_DEPTH=paint.r>2. ? .999999 : (4.25-log2(gl_FragCoord.w))*.0625'))
+assert.equal(state('cityDepth(true,false)').trim(),'#define CITY_DEPTH gl_FragDepth')
+assert.equal(state('cityDepth(false,false)'),'','Legacy WebGL still uses clip depth')
+// Exercise the effective label gap after survey projection and a finer
+// facade layer. Depth must resolve both independently of slider position.
+{
+ const depth=m=>Math.round(Math.fround((4.25-Math.log2(Math.fround(1/m)))/16)*0xffffff)
+ assert(depth(.058)>0&&depth(2220)<depth(3000)&&depth(3000)<0xffffff)
+ for(const [metres,gap] of [[119.2,.0017],[130,.001],[500,.002],[2000,.01]]){
+   for(let step=0;step<100;step++){
+     const eye=metres-step*.05
+     assert(depth(eye)<depth(eye+gap),'Resolve layers at '+eye+' m')
+   }
+ }
+}
 assert(frag&&frag.includes('u<1.')&&frag.includes('location.y>.17')&&frag.includes('discard'),'Reveal shader preserves depth and does not expose geometry behind the player')
 run('cameraSettings.mode="first";resetCameraRig();camera(.2)')
 assert.equal(run('cameraReveal()[3]'),0,'Reveal is disabled in first person')

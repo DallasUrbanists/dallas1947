@@ -293,9 +293,12 @@ function move(dt){
    // Use the last displayed view throughout the physics substeps of a frame.
    // The requested yaw can differ substantially while clearing a corner.
    const heading=cameraSettings.mode==='third'?(indoorRig?.yaw??entryView?.yaw??player.yaw):player.yaw
-   let pos=fromMetres(world({...old,yaw:heading},s*v,f*v))
-   if(openPoint({x:pos.x,z:player.z}))player.x=pos.x
-   if(openPoint({x:player.x,z:pos.z}))player.z=pos.z
+   // Avoid inverse-survey roundoff while idle. Still check vehicle contacts below.
+   if(f||s){
+     let pos=fromMetres(world({...old,yaw:heading},s*v,f*v))
+     if(openPoint({x:pos.x,z:player.z}))player.x=pos.x
+     if(openPoint({x:player.x,z:pos.z}))player.z=pos.z
+   }
    if(!openPoint(player)){
     for(let veh of [train,...services,...regional.filter(v=>v.kind!=='person'),...traffic]){
      const pose=poseM(veh),q=local(pose,metres(player)),isTrain=veh===train,w=isTrain?1.72:(veh.halfW||veh.width/2||1.12)+.35

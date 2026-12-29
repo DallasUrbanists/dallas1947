@@ -24,6 +24,16 @@ void main(){
  if(tint.r>2.)gl_Position.z=.999999*f;
  paint=tint;letter=uv;
 }`
+// Perspective depth loses millimetre offsets by Main & Stone. Keep the
+// original clip planes and interpolation, but store log2(view metres) per
+// fragment. gl_FragCoord.w is interpolated reciprocal view depth. Computing
+// the log at vertices instead would bend depth across long walls and roads.
+// 16 octaves from 2^-4.25 to 2^11.75 cover the .059–2220 m frustum with
+// room for the sky. The mapping stays fixed as draw distance changes.
+function cityDepth(webgl2,extension){
+ if(webgl2)return '#define CITY_DEPTH gl_FragDepth\n'
+ return extension?'#extension GL_EXT_frag_depth : enable\n#define CITY_DEPTH gl_FragDepthEXT\n':''
+}
 const fs=`
 precision highp float;
 varying vec3 paint;
@@ -215,15 +225,19 @@ void main(){
 
  if(paint.r<=2.)res=mix(res,air,smoothstep(.91*lens.w,lens.w,groundRange));
  float noise=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5;
+#ifdef CITY_DEPTH
+ CITY_DEPTH=paint.r>2. ? .999999 : (4.25-log2(gl_FragCoord.w))*.0625;
+#endif
  gl_FragColor=vec4(res+noise*.019,wallAlpha);
 }`
 let cvs=document.getElementById('view') as HTMLCanvasElement
 function direct(field,sheet){
- const gl=cvs.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true})!
+ const gl=cvs.getContext('webgl',{antialias:true,alpha:false,stencil:true,preserveDrawingBuffer:true})!
  if(!gl)throw Error('WebGL is unavailable. Enable hardware acceleration or use a WebGL browser.')
  const normals=!!gl.getExtension('OES_standard_derivatives')
  rendererReady(gl.getParameter(gl.MAX_TEXTURE_SIZE),false)
- const fragment=(normals?'#extension GL_OES_standard_derivatives : enable\n#define CITY_NORMALS\n':'')+fs
+ const depth=cityDepth(false,gl.getExtension('EXT_frag_depth'))
+ const fragment=depth+(normals?'#extension GL_OES_standard_derivatives : enable\n#define CITY_NORMALS\n':'')+fs
  const program=gl.createProgram()
  for(let [t,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fragment]] as any){
   let shader=gl.createShader(t);gl.shaderSource(shader,source);gl.compileShader(shader)
@@ -300,10 +314,11 @@ function direct(field,sheet){
  }
 }
 function babylon(B,field,sheet){
- const engine=new B.Engine(cvs,true,{preserveDrawingBuffer:true,stencil:false})
+ const engine=new B.Engine(cvs,true,{preserveDrawingBuffer:true,stencil:true})
  const scene=new B.Scene(engine)
  rendererReady(engine.getCaps().maxTextureSize,engine.webGLVersion>=2)
- const fragment=(richPath?'#define CITY_NORMALS\n#define CITY_RICH\n':'')+fs
+ const depth=cityDepth(engine.webGLVersion>=2,engine.getCaps().fragmentDepthSupported)
+ const fragment=depth+(richPath?'#define CITY_NORMALS\n#define CITY_RICH\n':'')+fs
  const city=B.RawTexture.CreateRGBATexture(field,2048,1024,scene,false,false,B.Texture.BILINEAR_SAMPLINGMODE)
  const material=B.RawTexture.CreateRGBATexture(sheet,256,256,scene,true,false,B.Texture.TRILINEAR_SAMPLINGMODE)
  material.wrapU=material.wrapV=B.Texture.WRAP_ADDRESSMODE
