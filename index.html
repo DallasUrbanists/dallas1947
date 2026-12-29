@@ -390,8 +390,8 @@ body[data-input=touch] #hud:not([data-context=view]) .sticks{display:block}
 }
 .stickSetting{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:14px 0;color:#193d36;font:15px system-ui}
 .stickSetting .chip{min-width:66px}
-.stick[data-side=left]{left:calc(var(--side) + env(safe-area-inset-left))}
-.stick[data-side=right]{right:calc(var(--side) + env(safe-area-inset-right))}
+.stick[data-side=left],#gyroBtn[data-side=left]{left:calc(var(--side) + env(safe-area-inset-left))}
+.stick[data-side=right],#gyroBtn[data-side=right]{right:calc(var(--side) + env(safe-area-inset-right))}
 .stick i{grid-area:1/1;width:37%;aspect-ratio:1;border-radius:50%;border:2px solid #fff2d8;
  background:#f4ca7bdb;box-shadow:0 2px 8px #14292566;pointer-events:none}
 .stick span{position:absolute;bottom:7%;font:700 10px/1 system-ui;text-transform:uppercase;letter-spacing:.11em;color:#fff5d8;text-shadow:0 1px 4px #001b18}
@@ -526,7 +526,18 @@ body:has(#intro[hidden]) #titleReel,body[data-map-only=true] #titleReel{display:
 #intro #titlePause:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
 @media(max-width:850px),(max-height:550px){#titleCaption{position:fixed;left:20px;top:12px;font-size:13px;text-align:left;max-width:calc(100vw - 145px);line-height:1.2}}
 @media(max-height:550px),(max-width:360px){#titleName{display:none}#titleCaption{padding:0;left:auto;right:134px}}
-@media(min-width:851px) and (max-height:780px){#intro{padding-block:40px}.landingContent{margin-bottom:2vh}}</style></head>
+@media(min-width:851px) and (max-height:780px){#intro{padding-block:40px}.landingContent{margin-bottom:2vh}}#gyroBtn{position:absolute;bottom:var(--base);pointer-events:auto;touch-action:manipulation;width:68px;height:68px;border-radius:50%;border:1px solid #fff2cfac;color:#fff2cf;background:#122b29ed;display:grid;justify-items:center;align-content:center;gap:3px;font:600 12px system-ui}
+#gyroBtn svg{width:26px;height:26px;stroke:currentColor;stroke-width:1.5;fill:none}
+#gyroBtn[aria-pressed=true]{background:#ffcc70;color:#132d28}
+#hud .tools{margin-left:auto;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+#hud .tools,#hud .sticks,#hud #allowMotion{opacity:var(--hud-alpha,1)}
+#hud[data-labels=false] .tool span,#hud[data-labels=false] #gyroBtn span,#hud[data-labels=false] .stick>span,#hud[data-labels=false] .arrows::before,#hud[data-info=false] .top>.panel{display:none}
+#hud{transition:opacity .28s ease}
+#hud[data-idle=true]{opacity:0}
+#hud[data-idle=true] *{pointer-events:none!important}
+body[data-reduced=true] #hud{transition:none}
+@media(max-width:760px){#hud .top{flex-wrap:wrap}#hud .tools .tool{font-size:12px;gap:4px;padding:6px}}
+</style></head>
 <body data-input="desktop"><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div id="titleReel" aria-hidden="true"></div><div class="wash"></div>
 <section id="intro" aria-label="Dallas 1947 title screen">
  <div class="landingTop"><button id="titleSettings" aria-label="Settings and controls"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="#142925"/><circle cx="15" cy="17" r="2.5" fill="#142925"/></svg>Settings</button></div>
@@ -536,14 +547,14 @@ body:has(#intro[hidden]) #titleReel,body[data-map-only=true] #titleReel{display:
 </section>
 <section id="hud" hidden aria-label="Game controls">
  <div class="top"><div class="panel"><div class="locationLine"><span id="lineNo"></span><div><b id="where"></b><small id="route"></small></div></div><div class="hudMeta"><span id="clock"></span><span id="compass" aria-label="Heading"></span></div><button id="journey" hidden aria-label="Open route map"><label><span id="endOfLine"></span><em id="routeKey">Route</em></label><div class="track"><div id="routeRun"></div><span id="routeDots"></span><span id="bead"></span></div></button></div>
- <div class="tools"><button class="tool" id="cameraBtn" title="Player camera (K)" aria-label="Camera settings"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="12" cy="12.5" r="4"/><path d="M7 5l2-3h6l2 3"/></svg><span id="cameraMode">3P</span></button><button class="tool" id="lookBtn" hidden disabled title="Toggle mouse look (L)" aria-label="Mouse look" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M6 10h12"/></svg><span id="lookState">Mouse look</span></button><button class="tool" id="fullBtn" aria-label="Fullscreen" aria-pressed="false" title="Enter fullscreen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button><button class="tool" id="mapBtn" aria-label="Map and transit" title="Map (M)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>Map</button><button class="tool" id="menuBtn" title="Game menu (Esc or Tab when captured)" aria-label="Game menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button></div></div>
+ <div class="tools"><button class="tool" id="cameraBtn" title="Player camera (K)" aria-label="Camera settings"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="12" cy="12.5" r="4"/><path d="M7 5l2-3h6l2 3"/></svg><span id="cameraMode">3P</span></button><button class="tool" id="lookBtn" hidden disabled title="Toggle mouse look (L)" aria-label="Mouse look" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M6 10h12"/></svg><span id="lookState">Mouse look</span></button><button class="tool" id="fullBtn" aria-label="Fullscreen" aria-pressed="false" title="Enter fullscreen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>Full</span></button><button class="tool" id="mapBtn" aria-label="Map and transit" title="Map (M)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg><span>Map</span></button><button class="tool" id="menuBtn" title="Game menu (Esc or Tab when captured)" aria-label="Game menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button></div></div>
  <span id="storeGuide" hidden></span><div class="cross" aria-hidden="true"></div><div id="notify" role="status" hidden></div>
  <div id="windowTour" hidden><button id="windowPrev" aria-label="Previous window" title="Previous window (left arrow)">←</button><div><div class="micro">Spring collection · 1947</div><b id="windowName"></b></div><button id="windowNext" aria-label="Next window" title="Next window (right arrow)">→</button></div>
  <button id="prompt" hidden><kbd aria-hidden="true">E</kbd><span id="hint" aria-live="polite"></span></button><div id="stats" hidden></div>
  <button hidden id="allowMotion">Enable gyroscope look</button>
  <div class="sticks" role="group" aria-label="Touch controls">
   <div id="walkPad" class="stick" role="group" aria-label="Move. Push to the edge to run."><i id="walkPadKnob"></i><span>Move</span><div class="arrows" id="walkPadArrows" data-title="Move"></div></div>
-  <div id="aimPad" class="stick" role="group" aria-label="Look around"><i id="aimPadKnob"></i><span>Look</span><div class="arrows" id="aimPadArrows" data-title="Look"></div></div>
+  <button id="gyroBtn" aria-pressed="false" aria-label="Gyroscope look"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-35 12 12)"/><ellipse cx="12" cy="12" rx="5" ry="11" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span>Gyro</span></button>
  </div>
 </section>
 <section id="sheet" hidden><article id="dialog" role="dialog" aria-modal="true" aria-label="Visitor information"><div id="dialogBody"><div class="dialogBar"><button id="back" hidden>Game menu</button><h2 id="panelTitle">Game menu</h2><button id="close">Resume game</button></div><nav id="uiTabs" aria-label="Map and transit sections" hidden><button id="navPlaces">Places</button><button id="navTransit">Transit</button><button id="navTerminals">Terminals</button></nav><div id="contents"></div></div></article></section>
@@ -31006,7 +31017,36 @@ const lookSide=()=>moveSide()==='left'?'right':'left'
 const reduced=()=>uiPrefs.reduced??uiMedia('(prefers-reduced-motion: reduce)')
 const sensitivity=()=>Number(uiPrefs.gain||100)/100
 const vertical=()=>uiPrefs.invert?-1:1
+const hudOptions=[
+ ['labels','Show HUD button labels'],
+ ['infoBox','Show top-left info box'],
+ ['idleHide','Hide HUD after 2 seconds idle']
+]
+const hudOn=key=>key==='idleHide'?!!uiPrefs[key]:uiPrefs[key]!==false
+let lastHudInput=performance.now(),hudIdle=false
+function wakeHud(){
+ lastHudInput=performance.now()
+ if(hudIdle){hudIdle=false;$('hud').setAttribute('data-idle','false')}
+}
+for(const event of ['pointerdown','pointermove','pointerup','pointercancel','keydown','keyup','wheel','focusin'])
+ document.addEventListener(event,wakeHud,true)
+function updateHudIdle(){
+ if(!uiPrefs.idleHide||hudIdle)return
+ if(panel||mode==='intro'||keys.size||drag||touchPoints.size||walkPad.pointer!=null||walkPad.x||walkPad.y){wakeHud();return}
+ if(performance.now()-lastHudInput>=2000){
+  hudIdle=true;$('hud').setAttribute('data-idle','true')
+ }
+}
+function applyHudPrefs(){
+ wakeHud()
+ const hud=$('hud')
+ hud.setAttribute('data-labels',String(hudOn('labels')))
+ hud.setAttribute('data-info',String(hudOn('infoBox')))
+ const alpha=clamp(Number(uiPrefs.hudOpacity)||100,10,100)
+ hud.style.setProperty?.('--hud-alpha',String(alpha/100))
+}
 function applyComfort(){
+ applyHudPrefs()
  const hud=$('hud')
  hud.setAttribute('data-reticle',String(uiPrefs.reticle!==false))
  hud.setAttribute('data-size',uiPrefs.size||'regular')
@@ -31026,7 +31066,7 @@ function comfortPanel(){
  (touch?choice('size','Control size',[['compact','Small'],['regular','Standard'],['large','Large']],uiPrefs.size||'regular')+
  choice('dead','Joystick dead zone',[[6,'6%'],[12,'12%'],[20,'20%'],[30,'30%']],uiPrefs.dead||12)+
  flag('run','Always run on foot',!!uiPrefs.run)+flag('buttons','Directional buttons',!!uiPrefs.buttons)+
- '<p class="uiSub">Tap an arrow for one step or turn. Hold to keep going. Turn off Gyroscope look to use the Look arrows.</p>':'')+
+ '<p class="uiSub">Tap an arrow to step or hold to walk. Drag the scene to look.</p>':'')+
  '<button class="chip" id="resetPrefs">Reset control preferences</button></div>'
 }
 function bindComfort(){
@@ -31074,7 +31114,7 @@ for(const name of ['fullscreenerror','webkitfullscreenerror'])document.addEventL
 
 function layoutSticks(){
  $('walkPad').setAttribute('data-side',moveSide())
- $('aimPad').setAttribute('data-side',lookSide())
+ $('gyroBtn').setAttribute('data-side',lookSide())
  for(const side of ['left','right'])$('move-'+side)?.setAttribute('aria-pressed',String(moveSide()===side))
 }
 function uiSetProfile(p          ,remember=false){
@@ -31160,10 +31200,13 @@ function uiPage(which){
    '<button class="navItem soundSwitch" id="fullSwitch" role="switch" aria-label="Fullscreen" aria-describedby="fullStatus"><span class="navSymbol">'+uiIcon('full')+'</span><span><strong>Fullscreen</strong><small id="fullStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>'+
    (uiProfile==='touch'?'<button class="navItem soundSwitch" id="motionSwitch" role="switch" aria-label="Gyroscope look" aria-describedby="motionStatus"><span class="navSymbol">'+uiIcon('controls')+'</span><span><strong>Gyroscope look</strong><small id="motionStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>':'')+
    '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
+   '</div><h3 class="groupHead">Heads-up display</h3><div class="navList">'+
+   hudOptions.map(([id,label])=>'<button class="navItem soundSwitch" id="'+id+'" role="switch" aria-checked="'+hudOn(id)+'"><span class="navSymbol">'+uiIcon('controls')+'</span><strong>'+label+'</strong><span class="switchTrack" aria-hidden="true"></span></button>').join('')+
+   '<div class="cameraSetting"><label for="hudOpacity">HUD icon opacity <output id="hudPercent"></output></label><input type="range" min="10" max="100" step="1" id="hudOpacity"></div>'+
    uiItem('controlsHelp','How to play','Movement, interaction and shortcuts','help')+
    '</div>'
    for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{if(p==='auto'){delete uiPrefs.profile;uiSave();const detected=uiDetect();if(detected!=='uncertain')uiSetProfile(detected)}else uiSetProfile(p             ,true);uiPage('settings');$('profile-'+p).focus()})
-   $('profileNote').textContent=uiProfile==='touch'?'Move and Look use opposite sides. Adjust speed and layout below.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
+   $('profileNote').textContent=uiProfile==='touch'?'Drag the scene to look. Tap Gyro to toggle motion.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
    if(uiProfile==='touch'){
     layoutSticks()
     for(const side of ['left','right'])uiBind('move-'+side,()=>{
@@ -31173,6 +31216,18 @@ function uiPage(which){
      layoutSticks();paintLook()
     })
     uiBind('motionSwitch',()=>toggleMotion());paintMotion()
+   }
+   for(const [id] of hudOptions)uiBind(id,()=>{
+    uiPrefs[id]=!hudOn(id);$(id).setAttribute('aria-checked',String(uiPrefs[id]))
+    uiSave();applyHudPrefs()
+   })
+   const opacity=$('hudOpacity')
+   opacity.value=String(clamp(Number(uiPrefs.hudOpacity)||100,10,100))
+   $('hudPercent').textContent=opacity.value+'%'
+   opacity.oninput=()=>{
+    uiPrefs.hudOpacity=clamp(Number(opacity.value),10,100)
+    $('hudPercent').textContent=uiPrefs.hudOpacity+'%'
+    uiSave();applyHudPrefs()
    }
    uiBind('fullSwitch',toggleFullscreen);syncFullscreen()
    uiBind('openCamera',()=>show('camera'))
@@ -31251,6 +31306,7 @@ function uiTrap(e              ){
  return true
 }
 function uiHud(){
+ updateHudIdle()
  const kind=viewing?'view':mode==='foot'?'walk':mode==='bench'?'bench':'ride'
  $('hud').setAttribute('data-context',kind)
  // Surface the existing safe alighting action exactly once.
@@ -31277,7 +31333,25 @@ function storeCameraSettings(){
  const {mode,...preferences}=cameraSettings
  try{localStorage.setItem(CAMERA_KEY,JSON.stringify(preferences))}catch{}
 }
-function setCameraMode(next,keepPinch=false){
+// Capture the rendered pose, including an interrupted blend. Both rigs must
+// be in world metres here (a ride's eye camera can be vehicle-local).
+let zoomView=null
+function blendZoomView(dest,dt){
+ const a=zoomView
+ if(!a)return dest
+ a.elapsed+=dt
+ if(a.elapsed>=.36||a.mode!==mode||viewing||crossing||reduced()){
+  zoomView=null
+  return dest
+ }
+ const u=a.elapsed/.36,t=u*u*(3-2*u),b=projectedCamera(dest,train)
+ const q={x:mix(a.x,b.x,t),z:mix(a.z,b.z,t),yaw:angleToward(a.yaw,b.yaw,t)}
+ if(cameraAvatar&&Math.hypot(q.x-cameraAvatar.x,q.z-cameraAvatar.z)<.62)avatarVisible=false
+ return {...dest,...fromMetres(q),cameraMetric:q,yaw:q.yaw,y:mix(a.y,dest.y,t),
+  pitch:mix(a.pitch,dest.pitch,t),zoom:mix(a.zoom,dest.zoom,t)}
+}
+function setCameraMode(next,keepPinch=false,animateZoom=false){
+ zoomView=animateZoom&&sceneCamera&&!reduced()?{...sceneCamera,...projectedCamera(sceneCamera,train),elapsed:0,mode}:null
  const third=next==='third'
  cameraSettings.mode=third?'third':'first'
  storeRoute=null
@@ -31310,6 +31384,7 @@ function lensForFov(fov){return 1/Math.tan(fov*PI/360)}
 function thirdAvailable(){return mode!=='intro'&&!viewing}
 function resetOrbit(){orbitAngle=0;orbitSide=1;orbitLift=0;orbitChoice=null;boomFraction=0}
 function resetCameraRig(){
+ zoomView=null
  rideView=null;rideFrame=null
  entryView=null;storeRoute=null;syncIndoorCamera()
  cameraBlend=0;displayZoom=lensForFov(cameraSettings.fov);displayDistance=cameraSettings.distance
@@ -31652,14 +31727,16 @@ function zoomPerspective(delta,pinch=false){
  if(cameraSettings.mode==='third'){
   const d=currentDistance(),min=activeRideOrbit()?rideDistanceMin():1.5
   if(delta<0&&d<=min){
-   setCameraMode('first')
+   setCameraMode('first',pinch,true)
    changeCameraFov(110)
+   cameraBlend=0;displayZoom=lensForFov(110)
   }else changeCameraDistance(pinch?d*(1+delta):d+delta*.006)
  }else{
   const fov=cameraSettings.fov
   if(delta>0&&fov>=110){
-   setCameraMode('third',pinch)
+   setCameraMode('third',pinch,true)
    changeCameraDistance(activeRideOrbit()?rideDistanceMin():1.5)
+   cameraBlend=1;displayDistance=cameraSettings.distance;displayZoom=lensForFov(64)
   }else changeCameraFov(pinch?Math.atan((1+delta)/lensForFov(fov))*360/PI:fov+delta*.04)
  }
 }
@@ -32416,10 +32493,9 @@ function move(dt){
   manualLookAt=performance.now()
   turnPlayer(turn*dt*1.87*sensitivity(),tilt*dt*1.1*sensitivity()*vertical())
  }
- touchLook(dt)
  let f=clamp(axis('w','s')-walkPad.y,-1,1),s=clamp(axis('d','a')+walkPad.x,-1,1)
  const speed=keys.has('shift')?4.9:touchRunSpeed()
- walkKeys.tick(dt);aimKeys.tick(dt)
+ walkKeys.tick(dt)
  walking=false
  if(storeRoute){
   if(mode!=='foot'||storeRoute.actor!==player||f||s)storeRoute=null
@@ -32592,7 +32668,7 @@ function show(which){
  }else if(which==='places'){
   fieldGuide()
  }else if(which==='help'){
-   out.innerHTML=uiSub(uiProfile==='touch'?'Move on the '+moveSide()+'. '+(uiPrefs.buttons?'Tap or hold the arrows.':'Push the stick to the edge to run.')+' Turn your phone to look when motion is active. Otherwise use the '+lookSide()+' controls or drag the scene. Tap the action prompt to interact.':'Walk with W A S D. Drag or use arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Player camera / switch view','K / Q'],['Third-person zoom','Scroll / pinch'],['Vehicle view','J'],['First-person mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. Line 16 Seventh follows a reconstructed downtown segment. Stops and timing are modeled.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
+   out.innerHTML=uiSub(uiProfile==='touch'?'Move on the '+moveSide()+'. '+(uiPrefs.buttons?'Tap or hold the arrows.':'Push the stick to the edge to run.')+' Drag the scene to look, pinch to zoom or tap Gyro to turn with your phone. Tap the action prompt to interact.':'Walk with W A S D. Drag or use arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Player camera / switch view','K / Q'],['Third-person zoom','Scroll / pinch'],['Vehicle view','J'],['First-person mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. Line 16 Seventh follows a reconstructed downtown segment. Stops and timing are modeled.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
    $('info').onclick=()=>show('about')
  }else{
  out.innerHTML='<p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>Line 16 · Seventh.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on the Ervay–Seventh line on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> The game models 14 stops from Main at St. Paul to Record at Young. The return trip, timings and assignment of car 620 are illustrative.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 09 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
@@ -32765,7 +32841,7 @@ function tick(now){
     while(dt>0&&!crossing){move(Math.min(.025,dt));dt-=.025}
   }
   if(mode!=='intro'&&!panel&&now>=nextPositionSave){savePosition();nextPositionSave=now+1000}
-  const cam=interpolate(camera(Math.min(delta,.16)),now)
+  const cam=blendZoomView(interpolate(camera(Math.min(delta,.16)),now),Math.min(delta,.16))
   sceneCamera=cam
   draw(sec,cam,train,travelers,traffic)
   if(mode!=='intro'&&!panel){updateHud(cam);soundFrame(cam);recordFrame(delta,now)}
@@ -32809,8 +32885,7 @@ function touchStick(id       ){
  const pad=$(id),knob=$(id+'Knob')
  const stick={x:0,y:0,pointer:null,reset}
  function reset(){
-  const directions=id==='walkPad'?walkKeys:aimKeys
-  directions.clear()
+  walkKeys.clear()
   const ptr=stick.pointer
   stick.pointer=null
   stick.x=stick.y=0
@@ -32843,7 +32918,7 @@ function touchStick(id       ){
  }
  return stick
 }
-const walkPad=touchStick('walkPad'),aimPad=touchStick('aimPad')
+const walkPad=touchStick('walkPad')
 
 // Native buttons also accept keyboard and assistive-technology click events.
 function bindDirections(pad,stick,title){
@@ -32873,10 +32948,10 @@ function bindDirections(pad,stick,title){
   if(remaining>0&&(remaining-=dt)<=0)stick.reset()
  }}
 }
-const walkKeys=bindDirections('walkPad',walkPad,'Move'),aimKeys=bindDirections('aimPad',aimPad,'Look')
+const walkKeys=bindDirections('walkPad',walkPad,'Move')
 
 function resetTouch(){
- walkPad.reset();aimPad.reset();clearCameraTouches()
+ walkPad.reset();clearCameraTouches()
  resetSensorFrame()
 }
 function touchRunSpeed(){
@@ -32885,13 +32960,6 @@ function touchRunSpeed(){
  const strength=Math.hypot(walkPad.x,walkPad.y)
  return mix(1.88,4.9,clamp((strength-.78)/.22,0,1))
 }
-function touchLook(dt       ){
- if(aimPad.x||aimPad.y){
-  const gain=Math.hypot(aimPad.x,aimPad.y)*dt
-  look(aimPad.x*gain*620,aimPad.y*gain*525)
- }
-}
-
 // Auto-start on touch only. Never request gated permission without a gesture.
 let autoTried=false,autoStarted=false
 function autoMotion(){
@@ -32905,7 +32973,7 @@ function autoMotion(){
  autoTried=true
  void toggleMotion(true)
 }
-$('allowMotion').onclick=()=>toggleMotion(false)
+$('gyroBtn').onclick=$('allowMotion').onclick=()=>toggleMotion(false)
 function motionChoice(on){
  uiPrefs.motion=on;uiSave();$('allowMotion').hidden=true
 }
@@ -32918,8 +32986,7 @@ function resetSensorFrame(){
 }
 function paintMotion(){
  const active=motionState==='active'
- if(active)aimPad.reset()
- $('aimPad').hidden=active
+ $('gyroBtn').setAttribute('aria-pressed',String(motionState!=='off'))
  const button=$('motionSwitch')
  if(button){
   button.setAttribute('aria-checked',String(motionState!=='off'))
@@ -32943,7 +33010,7 @@ function checkSignal(){
  sensorTimer=window.setTimeout(()=>{
   if(document.hidden)return
   if(lastSample!==null&&performance.now()-lastSample<1800){checkSignal();return}
-  disableMotion('No motion readings. Use the Look controls.')
+  disableMotion('No motion readings. Drag the scene to look.')
  },2000)
 }
 function sensorDelta(x       ,y       ){
@@ -32961,9 +33028,10 @@ function sensorFrame(now       ){
 function applyMotion(dt       ){
  if(motionState!=='active')return
  if(panel||document.hidden||viewing||crossing||mode==='intro'){pendingYaw=pendingPitch=0;return}
- if(lastSample!==null&&performance.now()-lastSample>1800){disableMotion('Motion signal lost. Use the Look controls.');return}
+ if(lastSample!==null&&performance.now()-lastSample>1800){disableMotion('Motion signal lost. Drag the scene to look.');return}
  const blend=1-Math.exp(-dt*28)
  const yaw=pendingYaw*blend,pitch=pendingPitch*blend
+ if(Math.abs(yaw)+Math.abs(pitch)>.002)wakeHud()
  pendingYaw-=yaw;pendingPitch-=pitch
  if(Math.abs(yaw)+Math.abs(pitch)>.00002)look(yaw/.004,-pitch/.003)
 }
@@ -32984,9 +33052,9 @@ async function toggleMotion(automatic=false){
  const fail=(denied=false)=>{
   if(token!==motionToken)return
   if(denied)motionChoice(false)
-  disableMotion(denied?'Motion access denied. Use the Look controls.':'Motion unavailable. Use the Look controls.')
+  disableMotion(denied?'Motion access denied. Drag the scene to look.':'Motion unavailable. Drag the scene to look.')
  }
- if(device.isSecureContext===false){disableMotion('Motion needs a secure connection. Use the Look controls.');return}
+ if(device.isSecureContext===false){disableMotion('Motion needs a secure connection. Drag the scene to look.');return}
  try{
   if(Orientation?.requestPermission){
    const result=await Orientation.requestPermission()
