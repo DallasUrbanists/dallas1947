@@ -68,12 +68,13 @@ let atlasOpenedAt=0,atlasFromMenu=false
 function atlasTab(){
  if(typeof location==='undefined')return ''
  if(/^#atlas\/buildings(?:\/[a-zA-Z0-9-]+)?$/.test(location.hash))return location.hash.slice(7)
- if(location.hash==='#atlas/routes')return 'routes'
+ if(/^#atlas\/routes(?:\/[a-z0-9-]+){0,6}$/.test(location.hash))return location.hash.slice(7)
  return location.hash==='#atlas/photos'?'photos':
   ['#atlas','#atlas/game-map'].includes(location.hash)?'game-map':''
 }
 function syncAtlas(){
  if(!atlasDialog.open)return
+ if(typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,stop:r.stops[0].name}))},'*')
  atlasFrame.contentWindow?.postMessage?.('atlas:view:'+atlasTab(),'*')
 }
 function openAtlas(){
@@ -107,8 +108,23 @@ atlasDialog.oncancel=e=>{e.preventDefault();closeAtlas()}
 addEventListener('message',(e:MessageEvent)=>{
  if(e.source!==atlasFrame.contentWindow||!atlasDialog.open)return
  if(e.data==='dallas1947:close-atlas')return closeAtlas()
+ if(e.data?.type==='passenger'){
+  const {terminal,line,day,seconds}=e.data
+  if(!Number.isInteger(day)||day<0||day>2||!Number.isFinite(seconds)||seconds<0||seconds>=86400)return
+  const ix=localRoutes.findIndex(r=>String(r.line)===line)
+  if(ix<0&&!Object.hasOwn(terminalViews,terminal))return
+  closeAtlas()
+  uiLaunch(()=>{
+   activeDay=day
+   if(mode==='intro')start(seconds)
+   else jump(seconds)
+   if(ix>=0)localStreet(ix,0,true)
+   else goTerminal(terminal)
+  })
+  return
+ }
  if(e.data==='atlas:ready')return syncAtlas()
- if(typeof e.data!=='string'||!/^atlas:(routes|photos|game-map|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(e.data))return
+ if(typeof e.data!=='string'||!/^atlas:(routes(?:\/[a-z0-9-]+){0,6}|photos|game-map|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(e.data))return
  const tab=e.data.slice(6)
  if(tab!==atlasTab())history.pushState(null,'','#atlas/'+tab)
  syncAtlas()

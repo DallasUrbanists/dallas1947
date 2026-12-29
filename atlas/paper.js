@@ -3,18 +3,20 @@ const pamphletId=r=>r.line?'drt-'+r.line:r.companies[0]+'-'+normalize(r.name).re
 let paper,book=[],selectedDay=2,gameClock=43200
 function paperClaim(key,value,kind='Estimated',why='',sources=[],related=[]){
  const id=paper.id+'/'+key
- const record={id,service:paper.id,value,kind,why,sources,related,period:paperDays[paper.day]+', 1947',assessed:'2026-12-29'}
+ const base=paper.board?.refs||[]
+ if(!sources.length&&kind==='Estimated')sources=base
+ const record={id,service:pamphletId(paper.active||paper.r),value,kind,why,sources,related,period:paperDays[paper.day]+', 1947',assessed:'2026-12-29'}
  paper.claims.set(id,record)
  return paper.notes?'<button class="note '+kind+'" data-fact="'+esc(id)+'" aria-label="'+esc(value)+' · '+kind+'">'+esc(value)+'</button>':esc(value)
 }
-function paperMotion(close){
- const {face,card,dialog}=paper
- if(!card||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
+function paperMotion(close,owner=paper){
+ const {face,card,dialog}=owner
+ if(!card||!card.getBoundingClientRect().width||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
  const a=card.getBoundingClientRect(),b=face.getBoundingClientRect()
  const from='translate('+(a.left+a.width/2-b.left-b.width/2)+'px,'+(a.top+a.height/2-b.top-b.height/2)+'px) scale('+a.width/b.width+','+a.height/b.height+')'
  const front=card.cloneNode(true)
- front.inert=true
- front.style.cssText='position:fixed;left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px;pointer-events:none;transform:none'
+ front.inert=true;front.style.visibility='visible'
+ front.style.cssText='visibility:visible;position:fixed;left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px;pointer-events:none;transform:none'
  dialog.append(front)
  const opts={duration:560,easing:'cubic-bezier(.27,.65,.32,1)',direction:close?'reverse':'normal',fill:'both'}
  front.animate([{transform:'perspective(1600px) rotateY(0)'},{offset:.35,transform:'perspective(1600px) rotateY(90deg)'},{transform:'rotateY(90deg)'}],opts).finished.then(()=>front.remove())
@@ -22,11 +24,11 @@ function paperMotion(close){
 }
 function dismissPaper(){
  if(!paper||paper.closing)return
- const p=paper;p.closing=true
- const finish=()=>{p.dialog.close();p.dialog.remove();document.documentElement.style.overflow=p.overflow
- if(p.card){p.card.style.visibility='';p.card.querySelector('[data-open]').focus({preventScroll:true})}
+ const p=paper;p.closing=true;paper=null
+ const finish=()=>{p.dialog.close();p.dialog.remove();if(!paper)document.documentElement.style.overflow=p.overflow
+ if(p.card&&!paper){p.card.style.visibility='';if(p.card.isConnected)p.card.querySelector('[data-open]').focus({preventScroll:true})}
  if(paper===p)paper=null}
- const wait=paperMotion(true);if(wait)wait.then(finish);else finish()
+ const wait=paperMotion(true,p);if(wait)wait.then(finish);else finish()
 }
 function openPaper(r,card,route){
  const dialog=document.createElement('dialog')
@@ -37,6 +39,8 @@ function openPaper(r,card,route){
  document.documentElement.style.overflow='hidden'
  dialog.oncancel=e=>{e.preventDefault();navigateAtlas(paper.drawer?paper.path:'routes')}
  dialog.onclick=e=>{
+  const action=e.target.closest("[data-action]")
+  if(action)return actOnTrip(action.dataset.action)
   const fact=e.target.closest('[data-fact]')
   if(fact)return navigateAtlas(paper.path+'/fact/'+fact.dataset.fact.split('/')[1])
   if(e.target.closest('[data-hide]'))return navigateAtlas(paper.path)
@@ -48,7 +52,7 @@ function openPaper(r,card,route){
 }
 function paintPaper(){
  const {face}=paper,r=paper.active
- face.firstChild.innerHTML='<div class="paperTools">'+paperControls()+'<button data-close>Close ×</button></div><section class="print">'+masthead(r)+'<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1><p>'+r.points.map((s,i)=>paperClaim('point'+i,s)).join(' — ')+'</p>'+passengerGuide(r)+timetable()+noteTools()+'<footer>Dallas 1947 · Reconstructed passenger guide</footer></section>'
+ face.firstChild.innerHTML='<div class="paperTools">'+paperControls()+'<button data-close>Close ×</button></div><section class="print">'+masthead(r)+'<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1><p>'+r.points.map((s,i)=>paperClaim('point'+i,s)).join(' — ')+'</p>'+passengerGuide(r)+timetable()+journeyActions()+noteTools()+'<footer>Dallas 1947 · Reconstructed passenger guide</footer></section>'
 }
 
 function passengerGuide(r){
@@ -57,7 +61,7 @@ function passengerGuide(r){
  const c=(k,v,why)=>paperClaim(k,v,'Extrapolated',why||'A practical instruction based on the mode of travel. The carrier’s exact rule is unknown.')
  const section=(h,t)=>'<section><h3>'+h+'</h3>'+t+'</section>'
  const b=paper.board,rate=rail?.018:.012
- const prices=b.offsets.map((t,i)=>op==='tmc'?([0,30,45,75][r.points.length===2?i*3:i] + (paper.back&&i&&i<r.points.length-1?(i===1?15:-15):0)):Math.max(5,5*Math.round(t/60*rate*20)))
+ const prices=b.offsets.map((t,i)=>op==='tmc'?[0,30,45,75][r.points.length===2?i*3:i]:Math.max(5,5*Math.round(t/60*rate*20)))
  const money=cents=>'$'+(cents/100).toFixed(2)
  const price=i=>paperClaim('price-'+Number(paper.back)+'-'+i,money(prices[i]),op==='tmc'?'Estimated':'Extrapolated',op==='tmc'?'Later table 4407 used as a comparison.':'Allow '+(100*rate).toFixed(1)+' cents per running minute, rounded to a nickel. This is a game pricing convention.',op==='tmc'?['D91']:[])
  const fare=local?paperClaim('cash','5¢','Invented','Working flat cash fare.'):price(prices.length-1)
@@ -85,7 +89,7 @@ function boardFor(r,day,back){
  return corridor(r,day,back)
 }
 function paperRoute(route){
- const [,,day,direction,trip]=route.split('/')
+ const [,,day,direction,trip]=route.split('/fact/')[0].split('/')
  const p=paper
  if(p.path===route.split('/fact/')[0]){
   const key=route.split('/fact/')[1]
@@ -99,7 +103,7 @@ function paperRoute(route){
  p.back=!!p.reverse&&direction==='return'
  p.active=p.back?p.reverse:p.r
  p.board=boardFor(p.active,p.day,p.back)
- p.trip=trip
+ p.trip=/^\d+$/.test(trip)?trip:undefined
  p.claims.clear()
  const top=p.face.firstChild.scrollTop,old=p.face.querySelector('.timesheet')
  if(route.includes('/fact/'))p.notes=true
@@ -111,12 +115,18 @@ function paperRoute(route){
  notes.onchange=()=>{p.notes=notes.checked;p.focus='annotationMode';p.path=null;paperRoute(route.split('/fact/')[0])}
  if(route.includes('/fact/'))showFact(route.split('/fact/')[1])
  p.face.querySelectorAll('select').forEach(el=>el.onchange=()=>{
+  if(el.id==='rideTrip')return navigateAtlas(timetablePath(p)+(el.value?'/'+el.value:''))
   p.focus=el.id
   navigateAtlas('routes/'+p.id+'/'+$('#rideDay').value+'/'+$('#rideWay').value)
  })
  if(p.focus){$('#'+p.focus)?.focus({preventScroll:true});p.focus=null}
  const grid=p.face.querySelector('.timesheet')
  if(!grid)return
+ if(p.trip&&!route.includes('/fact/')){
+  const mark=grid.querySelector('.chosen')
+  if(mark)grid.scrollLeft=mark.offsetLeft-grid.querySelector('th').offsetWidth
+  p.face.querySelector('#chosenTrip')?.focus()
+ }
  const cols=grid.querySelectorAll('col')
  let prev
  grid.onpointerover=e=>{const cell=e.target.closest('td');if(!cell)return
@@ -163,7 +173,7 @@ function timetable(){
  '<div tabindex="0" role="region" aria-label="Timetable by stop" class="timesheet"><table><colgroup><col>'+starts.map(()=>'<col>').join('')+'</colgroup><thead><tr><th>Station</th>'+hours.map(h=>'<th colspan="'+h.count+'">'+fact('hr'+h.hr,paperTime(h.hr*3600))+'</th>').join('')+'</tr></thead><tbody>'+
  names.map((n,i)=>'<tr><th scope="row">'+paperClaim('stop-'+Number(back)+'-'+i,n,'Estimated','Principal calling point in this route order.',refs)+(i===0?' · Lv.':i===names.length-1?' · Ar.':'')+'</th>'+starts.map((t,j)=>{
   const offset=b.byTrip?.[j]?.[i]??offsets[i]
-  return '<td>'+paperClaim(tag+j+'-'+i,paperTime(t+offset),b.grade?.(j,i)||kind,method+' Trip '+(j+1)+' from '+names[0]+' at '+paperTime(t)+' plus '+offset+' seconds to '+n+'.',refs,[tag+'first',tag+'duration'])+'</td>'
+  return '<td class="'+(String(j)===paper.trip?'chosen':'')+'">'+paperClaim(tag+j+'-'+i,paperTime(t+offset),b.grade?.(j,i)||kind,method+' Trip '+(j+1)+' from '+names[0]+' at '+paperTime(t)+' plus '+offset+' seconds to '+n+'.',refs,[tag+'first',tag+'duration'])+'</td>'
  }).join('')+'</tr>').join('')+'</tbody></table></div>'
 }
 const paperSources={
@@ -235,7 +245,7 @@ const corridorPlans={
  'Jefferson Highway · plant service':[[330,390,810,870,1290],[430,490,930,990,1410],[45]],
  'Sherman via Celina':[[330,570,870,1110],[360,630,915,1140],[95,85]],
  'Fort Worth':[[220,360,435,675,735,900,1080,1140,1420],[78,300,497,791,798,1027,1046,1305],[55]],
- 'Greenville via Garland':[[435,630,900,1140,1410],[160,545,676,968,1374],[30,21,60]],
+ 'Greenville via Garland':[[435,630,900,1140,1410],[160,545,676,979,1374],[30,21,60]],
  'Memphis via Texarkana':[[435,630,900,1140,1410],[60,435,630,1050,1185],[122,225,280,300]],
  'Oklahoma City via Denton':[[240,480,780,1080],[315,600,900,1180],[60,69,95,85,65,40]],
  'Tulsa via Sherman':[[345,630,1170],[340,680,1090],[25,18,21,59,24,320]],
@@ -290,7 +300,7 @@ function corridor(r,day,back){
   const row=offsets.slice()
   if(n==='Fort Worth'&&!dir&&!j)row[1]=3000
   if(n==='Houston express'&&!dir)row[1]=[340,381,372,385,400,373,362,355,360][j]*60
-  if(n==='Greenville via Garland'&&dir)return [0,...[[58,79,109],[60,81,111],[60,81,111],[70,92,122],[59,80,110]][j].map(v=>v*60)]
+  if(n==='Greenville via Garland'&&dir)return [0,60,81,111].map(v=>v*60)
   if(n==='Memphis via Texarkana'){
    const total=(dir?[1030,1049,1079,1046,1042]:[1027,1062,1043,1043,1028])[j]
    const g=[122,122,122,122,120][j]
@@ -315,4 +325,57 @@ function masthead(r){
  leaf.style.setProperty('--ink',ink);leaf.style.setProperty('--trim',trim)
  leaf.dataset.print=rail?'rail':r.line?'city':r.plate==='interurban'?'electric':'road'
  return '<header class="mast"><span aria-hidden="true">'+badge+'</span><div>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'<small>Passenger service &nbsp; • &nbsp; Spring 1947</small></div></header>'
+}
+let paperMap,playableLines=[]
+function timetablePath(p,day=p.day){
+ return 'routes/'+p.id+'/'+serviceDays[day]+'/'+(p.back?'return':'out')
+}
+function boardingTerminal(r){
+ if(!r.points.includes('Dallas'))return ''
+ return r.plate==='interurban'?'Interurban':r.group==='Railroad'?'Union Terminal':r.companies[0]==='swg'?'Greyhound':''
+}
+function nextTrip(p){
+ const i=Math.max(0,p.board.names.indexOf('Dallas'))
+ let best
+ for(let day=0;day<3;day++){
+  const b=boardFor(p.active,day,p.back)
+  if(i===b.names.length-1)continue
+  b.starts.forEach((s,j)=>{
+   const t=(day-p.day)*86400+s+(b.byTrip?.[j]||b.offsets)[i]
+   if(t>=gameClock&&(!best||t<best.t))best={day,j,t}
+  })
+ }
+ return best
+}
+function journeyActions(){
+ const p=paper,r=p.active,b=p.board,station=boardingTerminal(r)
+ const ix=Math.max(0,b.names.indexOf('Dallas')),outbound=ix<b.names.length-1
+ const j=Number(p.trip),valid=Number.isInteger(j)&&j>=0&&j<b.starts.length
+ const local=playableLines.find(x=>String(x.line)===r.line)
+ const options=b.starts.map((s,i)=>'<option value="'+i+'" '+(valid&&j===i?'selected':'')+'>'+paperTime(s+(b.byTrip?.[i]||b.offsets)[ix])+'</option>').join('')
+ const next=outbound?nextTrip(p):null
+ const when=valid?b.starts[j]+(b.byTrip?.[j]||b.offsets)[ix]:0
+ const tripDay=p.day+Math.floor((when-600)/86400)
+ const btn=(action,label)=>'<button data-action="'+action+'">'+esc(label)+'</button>'
+ return '<section class="passage"><h3>'+esc(b.names[ix])+(outbound?' · departures':' · arrivals')+'</h3><div class="jumps"><select id="rideTrip" aria-label="Select a trip"><option value="">Choose trip</option>'+options+'</select>'+
+ (outbound?(next?btn('next','Next after '+paperTime(gameClock)+' · '+serviceDays[next.day]+' '+paperTime(next.t)):'No later departure this weekend.'):'')+
+ (r.line?btn('map','View route on map')+btn('stop','Find boarding location'):['Interurban','Greyhound'].includes(station)?btn('stop','Find '+station):'')+
+ (embedded&&local?btn('local','Meet next downtown vehicle at '+local.stop):'')+
+ (embedded&&station?btn('terminal','Visit '+station)+(valid&&tripDay>=0&&tripDay<=2?btn('meet','Start 10 minutes before '+paperTime(when)):''):'')+
+ '</div>'+(valid?'<p id="chosenTrip" tabindex="-1">Trip '+(j+1)+' · '+esc(b.names[0])+' '+paperTime(b.starts[j])+' → '+esc(b.names.at(-1))+' '+paperTime(b.starts[j]+(b.byTrip?.[j]||b.offsets).at(-1))+'</p>':'')+
+ (embedded?(local?'Downtown boarding uses the next playable car at the indicated stop. Its clock differs from the full route.':station?'Station visit only. Boarding this service is unavailable.':'This journey is outside the playable service.'):'Open the game to visit available terminals.')+'</section>'
+}
+function actOnTrip(action){
+ const p=paper,r=p.active,b=p.board
+ if(action==='next'){
+  const n=nextTrip(p)
+  if(n)navigateAtlas(timetablePath(p,n.day)+'/'+n.j)
+ }else if(action==='map'||action==='stop'){
+  paperMap={line:r.line,day:p.day,station:boardingTerminal(r),stop:action==='stop'}
+  navigateAtlas('game-map')
+ }else if(embedded){
+  const i=b.names.indexOf('Dallas'),j=Number(p.trip)
+  const t=action==='meet'?b.starts[j]+(b.byTrip?.[j]||b.offsets)[i]-600:gameClock
+  window.parent.postMessage({type:'passenger',day:p.day+Math.floor(t/86400),seconds:(t+86400)%86400,line:r.line,terminal:boardingTerminal(r)},'*')
+ }
 }

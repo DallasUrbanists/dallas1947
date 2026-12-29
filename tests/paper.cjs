@@ -25,7 +25,14 @@ for(const r of book)for(let day=0;day<3;day++){
    row.forEach((t,k)=>assert(Number.isFinite(t)&&(!k||t>row[k-1]),r.name+' '+k))
   })
   paper={id:pamphletId(r),r,active:a,board,day,back,claims:new Map()}
-  const html=passengerGuide(a)+timetable()
+  paper.face={firstChild:{style:{setProperty(){}},dataset:{}}}
+  paper.reverse=returnLine(r)
+  paper.notes=true
+  paintPaper()
+  const html=paper.face.firstChild.innerHTML
+  assert(html.includes('data-fact=')&&html.includes('annotationMode')&&html.includes('timesheet'))
+  assert.equal((html.match(/<td /g)||[]).length,board.starts.length*board.names.length)
+  assert(!html.includes('libfile_'))
   assert(!/undefined|NaN|Infinity/.test(html),a.name)
   if(!back||!r.line)for(const c of paper.claims.values()){
    if(day&& !/^[0-2]-/.test(c.id.split('/')[1]) || back&&r.line)continue
@@ -33,5 +40,5 @@ for(const r of book)for(let day=0;day<3;day++){
   }
  }
 }
-`,{stats,city,linesCatalog,assert,esc:String,normalize:s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()})
-console.log(JSON.stringify(stats))
+`,{stats,city,linesCatalog,assert,embedded:false,esc:String,normalize:s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()})
+assert.equal(stats.boards,243);console.log(JSON.stringify(stats))
