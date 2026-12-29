@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const normalize=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'â€™]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+const normalize=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
 const tramMix=(a,b,t)=>a.map((v,i)=>v+t*(b[i]-v))
 const cityDisplay={outline:city.outline,unnamed:[]}
 const groups={limits:'Dallas city limits',shade:'Shade outside Dallas',street:'Streets',building:'Buildings',
@@ -55,21 +55,21 @@ function openMap(){
  /*:surface*/
 
  let day=2
- const days=['Fri Â· Feb 28','Sat Â· Mar 1','Sun Â· Mar 2']
+ const days=['Fri · Feb 28','Sat · Mar 1','Sun · Mar 2']
  const kind=f=>f.mode||({street:'Street',building:'Building',water:'Waterway',park:'Park & grounds',rail:'Railway',stop:'Transit stop',place:'Place'})[f.type]
  const go=(f,title=f.name,detail='')=>button('data-go="'+f.n+'"',esc(title)+(detail?'<small>'+esc(detail)+'</small>':''))
  const time=t=>{const h=Math.floor(t/3600)%24
   return (h%12||12)+':'+String(Math.floor(t/60)%60).padStart(2,'0')+(h<12?' am':' pm')+(t>=86400?' +1 day':'')}
  function schedule(r,s){
   const board=r.days[day],offset=s?board.calls[s.ordinal]:0
-  return '<details class="times"><summary>Departures Â· '+days[day]+'</summary><div class="gmDates">'+
+  return '<details class="times"><summary>Departures · '+days[day]+'</summary><div class="gmDates">'+
     days.map((label,i)=>button('data-day="'+i+'" aria-pressed="'+(i===day)+'"',label)).join('')+'</div>'+
     '<div class="departures">'+board.starts.map(t=>'<span>'+time(t+offset)+'</span>').join('')+'</div></details>'
  }
  function describe(f){
   const head='<strong>'+esc(kind(f))+'</strong><h2>'+esc(f.name)+'</h2>'
-  if(f.type==='route')return head+'<p>'+esc(f.from)+' â†’ '+esc(f.to)+'</p>'+
-   '<p>'+(f.feet/5280).toFixed(2)+' mi Â· '+Math.round(f.days[day].duration/60)+' min</p>'+schedule(f)+
+  if(f.type==='route')return head+'<p>'+esc(f.from)+' → '+esc(f.to)+'</p>'+
+   '<p>'+(f.feet/5280).toFixed(2)+' mi · '+Math.round(f.days[day].duration/60)+' min</p>'+schedule(f)+
    '<strong>Stops</strong><p class="terminal">'+esc(f.from)+'</p>'+f.calls.map(s=>go(s)).join('')+
    '<p class="terminal">'+esc(f.to)+'</p>'
   if(f.type==='stop')return head+f.platform.members.map(s=>go(s.parent,'View route '+s.parent.name,'To '+s.parent.to)+schedule(s.parent,s)).join('')

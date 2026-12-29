@@ -304,7 +304,7 @@ function corridor(r,day,back){
   if(n==='Memphis via Texarkana'){
    const total=(dir?[1030,1049,1079,1046,1042]:[1027,1062,1043,1043,1028])[j]
    const g=[122,122,122,122,120][j]
-   const near=dir?[948,939,970,955,920][j]:g
+   const near=dir?[948,939,970,935,920][j]:g
    return (dir?[0,Math.round(near*.37),Math.round(near*.72),near,total]:[0,g,g+227,g+510,total]).map(t=>t*60)
   }
   return row
@@ -358,7 +358,7 @@ function journeyActions(){
  const tripDay=p.day+Math.floor((when-600)/86400)
  const btn=(action,label)=>'<button data-action="'+action+'">'+esc(label)+'</button>'
  return '<section class="passage"><h3>'+esc(b.names[ix])+(outbound?' · departures':' · arrivals')+'</h3><div class="jumps"><select id="rideTrip" aria-label="Select a trip"><option value="">Choose trip</option>'+options+'</select>'+
- (outbound?(next?btn('next','Next after '+paperTime(gameClock)+' · '+serviceDays[next.day]+' '+paperTime(next.t)):'No later departure this weekend.'):'')+
+ (outbound?(next?btn('next','Next after '+paperTime(gameClock)+' · '+paperDays[next.day].split(',')[0]+' '+paperTime(next.t%86400)):'No later departure this weekend.'):'')+
  (r.line?btn('map','View route on map')+btn('stop','Find boarding location'):['Interurban','Greyhound'].includes(station)?btn('stop','Find '+station):'')+
  (embedded&&local?btn('local','Meet next downtown vehicle at '+local.stop):'')+
  (embedded&&station?btn('terminal','Visit '+station)+(valid&&tripDay>=0&&tripDay<=2?btn('meet','Start 10 minutes before '+paperTime(when)):''):'')+

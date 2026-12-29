@@ -35,7 +35,7 @@ for(const r of book)for(let day=0;day<3;day++){
   assert(!html.includes('libfile_'))
   assert(!/undefined|NaN|Infinity/.test(html),a.name)
   if(!back||!r.line)for(const c of paper.claims.values()){
-   if(day&& !/^[0-2]-/.test(c.id.split('/')[1]) || back&&r.line)continue
+   if(day&& !/^[0-2]-|^date$/.test(c.id.split('/')[1]) || back&&r.line)continue
    for(const bucket of [stats.claims,stats.groups[r.group]??={},stats.companies[r.companies.join('+')]??={}])bucket[c.kind]=(bucket[c.kind]||0)+1
   }
  }
