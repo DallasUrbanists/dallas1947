@@ -592,6 +592,9 @@ function tick(now){
  if(mapOnly)return
  let delta=Math.max(0,(now-last)/1000);last=now
  if(trial&&!document.hidden)hotelFrame(now)
+ else if(mode==='intro'&&!panel&&!document.hidden&&titleFrame(now)){
+  requestAnimationFrame(tick);return
+ }
  else if((!panel||panel==='camera')&&!document.hidden){
   if(mode!=='intro'&&!panel){
     if(!slowWarned&&delta>0&&delta<1){
