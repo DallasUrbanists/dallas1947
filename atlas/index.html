@@ -1092,6 +1092,8 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 .paperDialog #rideDay option{color:var(--ink);background:#fffdf4;font:600 14px system-ui;text-transform:none}
 .paperDialog #rideDay option:checked{background:var(--ink);color:white}
 .print .mast small{white-space:normal}
+
+.timesheet th .terminalTime{display:block;font-weight:400}
 </style>
 </head>
 <body>
@@ -29741,8 +29743,8 @@ function timetable(){
  return '<p class="serviceSummary">'+summary+(regular?' · '+fact('freq0','every '+bands[0].gap+' minutes'):'')+'</p>'+
  (starts.length>=3&&!regular?'<div class="bands" tabindex="0">'+bands.map((a,i)=>
   '<span style="flex-grow:'+a.span+'">'+fact('band'+i,paperTime(a.first))+'<br>'+fact('freq'+i,'every '+a.gap+' min')+'</span>').join('')+'</div>':'')+
- '<div tabindex="0" role="region" aria-label="Timetable by stop" class="timesheet"><table><colgroup><col>'+starts.map(()=>'<col>').join('')+'</colgroup><thead><tr><th>Station</th>'+hours.map(h=>'<th data-hour="'+h.hr+'" colspan="'+h.count+'">'+fact('hr'+h.hr,paperTime(h.hr*3600))+'</th>').join('')+'</tr></thead><tbody>'+
- names.map((n,i)=>'<tr><th scope="row">'+paperClaim('stop-'+Number(back)+'-'+i,n,'Estimated','Principal calling point in this route order.',refs)+(i===0?' · Lv.':i===names.length-1?' · Ar.':'')+'</th>'+starts.map((t,j)=>{
+ '<div tabindex="0" role="region" aria-label="Timetable by stop" class="timesheet"><table><colgroup><col>'+starts.map(()=>'<col>').join('')+'</colgroup><thead><tr><th scope="col">'+(paper.active.group==='Railroad'||paper.active.plate==='interurban'?'Station':'Stop')+'</th>'+hours.map(h=>'<th data-hour="'+h.hr+'" colspan="'+h.count+'">'+fact('hr'+h.hr,paperTime(h.hr*3600))+'</th>').join('')+'</tr></thead><tbody>'+
+ names.map((n,i)=>'<tr><th scope="row">'+paperClaim('stop-'+Number(back)+'-'+i,n,'Estimated','Principal calling point in this route order.',refs)+(i===0||i===names.length-1?'<span class="terminalTime">'+(i===0?'Departure time':'Arrival time')+'</span>':'')+'</th>'+starts.map((t,j)=>{
   const offset=b.byTrip?.[j]?.[i]??offsets[i]
   return '<td class="'+(String(j)===paper.trip?'chosen':'')+'">'+paperClaim(tag+j+'-'+i,paperTime(t+offset),b.grade?.(j,i)||kind,method+' Trip '+(j+1)+' from '+names[0]+' at '+paperTime(t)+' plus '+offset+' seconds to '+n+'.',refs,[tag+'first',tag+'hr'+Math.floor(t/3600)])+'</td>'
  }).join('')+'</tr>').join('')+'</tbody></table><i class="endSpace" aria-hidden="true"></i></div>'
