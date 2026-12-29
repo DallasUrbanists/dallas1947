@@ -1,0 +1,117 @@
+.lineCard{cursor:pointer;transition:transform 180ms,box-shadow 180ms;position:relative}
+.lineCard:is(:hover,:focus-within){transform:translateY(-4px) scale(1.03);box-shadow:0 14px 32px #30260c26;z-index:2}
+.lineCard:active{transform:scale(.99)}
+.paperDialog{padding:0;border:none;background:transparent;overflow:visible;color:#292a26;max-width:none;max-height:none;width:100%;height:100%;margin:0}
+.paperDialog[open]{display:grid;place-items:center}
+.paperDialog::backdrop{background:#071d1bd1}
+.fold{display:flex;width:min(1120px,94vw);height:90dvh;box-shadow:0 18px 65px #0006;background:#fffcf2}
+.fold .leaf{display:block;width:100%;min-width:0;overflow:auto;overscroll-behavior:contain;background:repeating-linear-gradient(80deg,#51452a03 0 1px,transparent 1px 4px),#fffcf2}
+.paperDialog :is(button,select){color:#123830;background:#fffdf4;border:1px solid #b6b6a9;border-radius:5px;padding:8px;font:600 14px system-ui;cursor:pointer}
+.paperDialog :focus-visible{outline:3px solid #c47e17;outline-offset:2px}
+.print{padding:clamp(15px,3vw,44px);font:17px/1.48 Georgia,serif}
+.print header{border-block:4px double var(--ink);padding:.55em 0;color:var(--ink);letter-spacing:.075em;font:bold 15px/1.4 Georgia;text-transform:uppercase}
+.print h1{font:normal clamp(30px,4vw,58px)/1.08 Georgia;margin:16px 0;color:var(--ink)}
+.print footer{font:12px system-ui;margin-top:2em}
+@media(max-width:650px){.fold{width:100vw;height:100dvh}}
+@media(prefers-reduced-motion:reduce){.lineCard{transition:none}.lineCard:is(:hover,:focus-within,:active){transform:none}}
+.issue,.print h3{font:bold 14px/1.5 system-ui;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.issue{padding:8px 0;border-block:1px solid var(--trim)}
+.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(218px,100%),1fr));gap:22px;margin:14px 0}
+.print h3{margin:6px 0}
+.context{font:14px/1.5 system-ui;border-left:3px solid var(--trim);padding:6px 12px}
+.timesheet{max-height:54dvh;overflow:auto;position:relative;isolation:isolate;border:1px solid var(--ink);font:14px/1.25 system-ui;font-variant-numeric:tabular-nums}
+.timesheet table{width:100%;border-spacing:0;border-collapse:separate;color:#202924}
+.timesheet th,.timesheet td{padding:9px;border-bottom:1px solid #d4cdbb;text-align:left}
+.timesheet td{white-space:nowrap}
+.timesheet th{position:sticky;left:0;background:#faf5e7;min-width:min(160px,36vw);max-width:225px}
+.timesheet thead th{top:0;left:auto;z-index:2;background:var(--ink);color:white;min-width:auto}
+.timesheet thead th:first-child{left:0;z-index:3}
+.timesheet tr:is(:first-child,:last-child) td{font-weight:bold}
+.lit,.timesheet tr:hover td{background:#edd39855}
+.jumps,.bands{display:flex;gap:4px;overflow:auto;padding-block:6px}
+.bands span{border-top:6px solid var(--ink);min-width:95px;font:600 13px system-ui;padding-top:4px}
+.bands span:nth-child(even){border-color:var(--trim)}
+.annotationTools,.proof{font:15px/1.5 system-ui}
+.annotationTools{margin-top:22px}
+.legend{display:flex;gap:12px;flex-wrap:wrap}
+.paperDialog .note{display:inline;padding:0;border:0;background:none;text-align:inherit;font:inherit;color:inherit;border-radius:0;text-decoration-line:underline;text-underline-offset:3px}
+.paperDialog .Verified{color:#146039;text-decoration-style:solid}
+.paperDialog .Estimated{color:#144f90;text-decoration-style:dashed}
+.paperDialog .Extrapolated{color:#893d00;text-decoration-style:dotted}
+.paperDialog .Invented{color:#99202b;text-decoration-style:double}
+.timesheet thead:has(.note) th{background:#f6edd9;color:#202924}
+.note:is(:hover,[aria-current]){background:#ffe393;outline:2px solid #be882e}
+.proof{flex:0 0 33%;padding:20px;box-sizing:border-box;overflow:auto;background:#fdf8ec;border-left:2px solid #cabc9d;overflow-wrap:anywhere}
+.fold:has(.proof){width:min(96vw,1500px)}
+.proof h4{margin:18px 0 4px;color:#18453f}
+@media(max-width:740px){.proof{position:absolute;inset:6% 3%;z-index:9;box-shadow:0 0 0 100vmax #041c1bd9}.fold:has(.proof){width:100%}}
+.print .mast{display:flex;align-items:center;gap:18px;font-size:clamp(16px,2vw,23px);border-bottom:2px solid var(--trim);line-height:1.18}
+.mast small{display:block;font:600 11px system-ui;letter-spacing:.14em;margin-top:6px}
+.mast>span{display:inline-grid;place-items:center;border:4px double #fff9e7;background:var(--ink);color:white;min-width:65px;min-height:54px;font:bold 18px Georgia;padding:6px;text-align:center}
+[data-print=road] .mast>span{transform:skew(-9deg);font:800 italic 14px system-ui;border-radius:5px}
+[data-print=rail] .mast>span{outline:2px solid var(--trim)}
+[data-print=rail] .mast{border-top:8px solid var(--ink)}
+[data-print=city] .mast>span{border-radius:50%}
+[data-print=electric] .mast{font-style:italic}
+[data-print=electric] .mast>span{border-radius:50% 50% 0 0}
+[data-print=road] h1{font-style:italic}
+@media(max-width:520px){.mast>span{display:none}.paperTools select{font-size:13px;padding:6px;max-width:71vw}.fold .leaf{padding:0;margin:0}.print{font-size:16px}}
+.passage{padding:1em 0;border-bottom:1px solid var(--trim);font:15px/1.5 system-ui}
+.passage .jumps{flex-wrap:wrap}
+.passage button{white-space:normal;text-align:left}
+.timesheet tr td.chosen{background:#f6dfaa}
+.timesheet .note{font:inherit}
+.timesheet th .note{white-space:normal}
+.fold .leaf{max-width:none;margin:0;padding:0}
+.paperDialog .timesheet th{white-space:normal}
+.paperDialog .timesheet td{min-width:94px}
+.paperDialog .timesheet table{table-layout:auto}
+@media(max-width:740px){.paperDialog .timesheet th{width:118px;min-width:118px}.paperDialog .timesheet thead th:not(:first-child){min-width:auto}}
+
+.print header{background:transparent}
+.paperDialog .print,.columns section{margin:0}
+.lineBody [data-open]{margin-left:12px}
+.lineBody [data-open]:first-of-type{margin-left:0}
+.paperDialog .note{min-height:0}
+.proof h2,.proof h3{color:#1a3930}
+.paperDialog .print{padding-top:6px}
+.paperDialog [data-close]{display:block;margin-left:auto;background:none;border:none;font:500 14px system-ui;color:var(--ink);padding:10px 0 10px 12px}
+.paperDialog .inkLink{background:none;color:var(--ink);font:inherit;border:none;border-radius:0;border-bottom:1px dotted currentColor;padding:2px 0;letter-spacing:inherit}
+.paperDialog .inkLink:hover,.paperDialog [data-close]:hover{text-decoration:underline}
+.paperDialog #rideWay{font:600 14px system-ui;margin-left:.5em;white-space:nowrap}
+.journeyLine{font-size:1.12em;margin:0 0 14px}
+.dayChoice{position:relative;display:inline-block}
+/* Keep the dotted rule close to the type even with a tall native tap target. */
+.dayChoice:before{content:"";position:absolute;inset-inline:0;top:calc(50% + .7em + 2px);border-bottom:1px dotted currentColor;pointer-events:none}
+.dayChoice:after{content:"";position:absolute;right:.18em;top:50%;transform:translateY(-30%);border:.36em solid transparent;border-top:.46em solid currentColor;pointer-events:none}
+.paperDialog #rideDay{border-bottom-color:transparent;appearance:none;field-sizing:content;color-scheme:light;text-transform:uppercase;padding:3px 1.35em 3px 0;line-height:1.55}
+.issue{text-transform:none;letter-spacing:.03em}
+.print .mast small{line-height:1.55}
+@media(max-width:520px){.print .mast>span{display:grid;min-width:48px;min-height:42px;padding:4px;font-size:11px}.print .mast{gap:12px;letter-spacing:.025em}.print .mast small{font-size:10px;letter-spacing:.04em}.paperDialog #rideWay{margin-left:0}}
+.serviceSummary{font:600 15px/1.6 system-ui;color:var(--ink);padding-top:13px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.print .bands{padding:5px 0 12px}
+.print .bands>span{min-width:max-content;white-space:nowrap;line-height:1.45;padding:5px 10px 0 2px;flex-basis:0}
+.leaf,.bands,.timesheet{scrollbar-color:var(--ink) color-mix(in srgb,var(--ink) 10%,#fffcf2)}
+.timesheet{scroll-snap-type:x proximity;scroll-padding-inline-start:var(--station);white-space:nowrap}
+.timesheet table{display:inline-table;vertical-align:top}
+.timesheet .endSpace{display:inline-block;height:1px}
+.timesheet thead [data-hour]{scroll-snap-align:none start}
+.timesheet th{white-space:normal}
+.annotationTools{border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent);padding-top:5px;margin-top:16px}
+.annotationTools label{display:inline-flex;gap:9px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}
+.paperDialog #annotationMode{appearance:auto;accent-color:var(--ink);flex:0 0 16px;width:16px;height:16px;min-width:16px;min-height:16px;padding:0;margin:0;cursor:pointer}
+.annotationTools .legend{font-size:13px;gap:6px 16px}
+.inkLink:focus-visible,.dayChoice:focus-within{outline-offset:3px}
+.print .timesheet thead th{font-weight:700}
+.print .timesheet thead [data-hour]{white-space:nowrap}
+.print .timesheet tbody th{overflow-wrap:anywhere}
+.print .timesheet .note{max-width:100%}
+
+.print .mast small>span,.dayChoice{white-space:nowrap}
+.paperDialog #rideDay option{color:var(--ink);background:#fffdf4;font:600 14px system-ui;text-transform:none}
+.paperDialog #rideDay option:checked{background:var(--ink);color:white}
+.print .mast small{white-space:normal}
+
+.timesheet th .terminalTime{display:block;font-weight:400}
+
+.print .journeyLine{line-height:1.55}.journeyLine code{font:bold .87em monospace;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent);padding:.06em .25em}.paperDialog .journeyLine #rideWay{font:inherit;font-weight:700;margin:0;white-space:normal;padding:0}

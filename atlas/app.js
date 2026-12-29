@@ -171,7 +171,18 @@ function openMap(){
  })
  sync()
  new ResizeObserver(resize).observe(canvas)
- return {resize,search,submit,selectLine:line=>pick(allRoutes.find(r=>String(r.line)===line))}
+ function journeyView(v){
+  day=v.day
+  if(!v.line)return pick(features.find(o=>o.name.startsWith(v.station)))
+  const route=allRoutes.find(r=>r.line===v.line)
+  pick(route)
+  if(v.stop){
+   const pt=route.paths[0][0]
+   move(target(pt,1.45,viewport(true)),490)
+   panel('<h2>'+esc(route.from)+'</h2><p>'+esc(route.name)+'</p>'+schedule(route))
+  }
+ }
+ return {journeyView,resize,search,submit,selectLine:line=>pick(allRoutes.find(r=>String(r.line)===line))}
 }
 
 let mapQuery=''
@@ -207,19 +218,32 @@ function page(route){
  }
  searchBox.hidden=true
  showBuildings(tab,key)
- if(tab==='routes')showRoutes()
+ if(paper&&key===paper.id&&tab==='routes')return paperRoute(route)
+ if(paper){dismissPaper();if(route==='routes')return}
+ if(tab==='routes'){
+  if(!key||!book.length)showRoutes()
+  const record=book.find(r=>pamphletId(r)===key)
+  if(record){openPaper(record,$('[data-paper="'+key+'"]'),route);return}
+ }
  if(tab==='game-map'){
   searchMode('Search the game map','Street, building, stop or route',mapQuery,map.search,map.submit)
   map.resize()
+  if(paperMap){map.journeyView(paperMap);paperMap=null}
   if(pendingLine){map.selectLine(pendingLine);pendingLine=null}
  }
  window.scrollTo(0,0)
 }
-const embedded=window.location?.href==='about:srcdoc'
-const validRoute=s=>/^(?:game-map|routes|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
-const readTab=()=>validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
+// A file preview can also be an inline frame. Only the game owns its history.
+const embedded=window.frameElement?.id==='atlasFrame'
+const filePreview=!embedded&&window.parent&&window.parent!==window
+let previewTab='routes'
+const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
+const readTab=()=>filePreview?previewTab:validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
  window.addEventListener('message',e=>{
+  if(e.source===window.parent&&e.data?.type==='clock'){
+   selectedDay=e.data.day;gameClock=e.data.seconds;playableLines=e.data.lines
+  }
   if(e.source===window.parent&&typeof e.data==='string'&&e.data.startsWith('atlas:view:')&&validRoute(e.data.slice(11)))page(e.data.slice(11))
  })
  window.parent.postMessage('atlas:ready','*')
@@ -228,17 +252,20 @@ for(const b of $$('[data-tab]'))b.onclick=()=>navigateAtlas(b.dataset.tab)
 function navigateAtlas(tab){
  if(embedded)return window.parent.postMessage('atlas:'+tab,'*')
  if(tab===readTab())return
- history.pushState(null,'','#'+tab)
+ if(filePreview)previewTab=tab
+ else history.pushState(null,'','#'+tab)
  page(tab)
 }
 function leave(){
- if(window.parent!==window)window.parent.postMessage('dallas1947:close-atlas','*')
+ if(filePreview)return navigateAtlas('routes')
+ if(embedded)window.parent.postMessage('dallas1947:close-atlas','*')
  else location.href='../'
 }
 $('#back').onclick=e=>{e.preventDefault();leave()}
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape'||e.defaultPrevented)return
- if($('#photoZoom')?.open)return
+ if(paper||$('#photoZoom')?.open)return
  e.preventDefault();leave()
 })
 page(readTab())
+if(filePreview)$('#back').hidden=true
