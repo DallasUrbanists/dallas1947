@@ -85,8 +85,16 @@ for(const r of book)for(let day=0;day<3;day++){
   const html=paper.face.firstChild.innerHTML
   assert(html.includes('data-fact=')&&html.includes('annotationMode')&&html.includes('timesheet'))
   assert.equal((html.match(/<td /g)||[]).length,board.starts.length*board.names.length)
+  const carrier=a.companies[0],evidence=markEvidence('company-'+carrier)
+  assert(!plain.includes('markNote'))
+  assert.equal(html.includes('markNote'),['tmc','metro','bri','ter','swg'].includes(carrier))
+  if(['ter','swg'].includes(carrier)){
+   assert(evidence.includes('AI-generated restoration')&&evidence.includes('Original source'))
+   assert(evidence.includes(markSources[carrier].original)&&evidence.includes(carrierMarks[carrier]))
+  }else if(['tmc','metro','bri'].includes(carrier))assert(evidence.includes('Placeholder monogram'))
+  else assert.equal(evidence,'')
   assert(!html.includes('libfile_'))
-  assert(!/undefined|NaN|Infinity/.test(html.replace(/data:image[/]webp;base64,[A-Za-z0-9+/=]+/g,'')),a.name)
+  assert(!/undefined|NaN|Infinity/.test(html.replace(/data:image[/](?:webp|png);base64,[A-Za-z0-9+/=]+/g,'')),a.name)
   if(!back||!r.line)for(const c of paper.claims.values()){
    if(day&& !/^[0-2]-|^date$/.test(c.id.split('/')[1]) || back&&r.line)continue
    for(const bucket of [stats.claims,stats.groups[r.group]??={},stats.companies[r.companies.join('+')]??={}])bucket[c.kind]=(bucket[c.kind]||0)+1
