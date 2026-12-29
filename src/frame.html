@@ -516,13 +516,23 @@ body[data-map-only=true] :is(.mapActions,#scheduleList button[id^=see],button[id
 .gfxResults td,.gfxResults th{text-align:right;padding:6px 0;border-bottom:1px solid #dbc9a8}
 .gfxResults th:first-child{text-align:left}
 #sheet[data-view=graphics] .profileOptions button{flex:1 0 auto}
-</style></head>
-<body data-input="desktop"><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div class="wash"></div>
+#titleReel,#titleReel img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:cover;object-position:66% 50%}
+body:has(#intro[hidden]) #titleReel,body[data-map-only=true] #titleReel{display:none}
+#titleCaption{margin-left:auto;display:flex;gap:0;align-items:center;color:rgba(255,248,227,.82);text-shadow:0 1px 3px #081b1ddd;font:14px Georgia,serif;text-align:right}
+#intro #titlePause{border:0;background:none;box-shadow:none;color:inherit;width:44px;height:44px;display:grid;place-items:center;flex:none;padding:0}
+#titlePause::before{content:"";width:9px;height:11px;background:currentColor;clip-path:polygon(0 0,30% 0,30% 100%,70% 100%,70% 0,100% 0,100% 100%,0 100%)}
+#titlePause[data-paused=true]::before{clip-path:polygon(0 0,100% 50%,0 100%)}
+#intro #titlePause:hover,#intro #titlePause:focus-visible{color:white}
+#intro #titlePause:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+@media(max-width:850px),(max-height:550px){#titleCaption{position:fixed;left:20px;top:12px;font-size:13px;text-align:left;max-width:calc(100vw - 145px);line-height:1.2}}
+@media(max-height:550px),(max-width:360px){#titleName{display:none}#titleCaption{padding:0;left:auto;right:134px}}
+@media(min-width:851px) and (max-height:780px){#intro{padding-block:40px}.landingContent{margin-bottom:2vh}}</style></head>
+<body data-input="desktop"><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div id="titleReel" aria-hidden="true"></div><div class="wash"></div>
 <section id="intro" aria-label="Dallas 1947 title screen">
  <div class="landingTop"><button id="titleSettings" aria-label="Settings and controls"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="#142925"/><circle cx="15" cy="17" r="2.5" fill="#142925"/></svg>Settings</button></div>
  <div class="landingContent"><div class="kicker">Feb 28 – March 2, 1947</div><h1>Dallas<br><em>1947</em></h1><p class="introDesc">Explore a living reconstruction of downtown Dallas.</p><div id="load" role="status">Preparing the street…</div>
  <div class="actions" id="actions" hidden><button class="primary" id="enter">Explore Dallas <span aria-hidden="true">→</span></button><button class="outline" id="chooseExperience">Choose an experience <span aria-hidden="true">›</span></button><button class="outline" id="atlas" aria-haspopup="dialog" aria-controls="atlasDialog" aria-keyshortcuts="R">View atlas <span aria-hidden="true">›</span></button></div></div>
- <footer><a class="brand" href="https://dallasurbanists.org/" target="_blank" rel="noopener noreferrer">A Dallas Urbanists project</a><span aria-hidden="true">·</span><button id="about">About the project</button></footer>
+ <footer><a class="brand" href="https://dallasurbanists.org/" target="_blank" rel="noopener noreferrer">A Dallas Urbanists project</a><span aria-hidden="true">·</span><button id="about">About the project</button><div id="titleCaption" hidden><span id="titleName"></span><button id="titlePause" aria-label="Pause slideshow"></button></div></footer>
 </section>
 <section id="hud" hidden aria-label="Game controls">
  <div class="top"><div class="panel"><div class="locationLine"><span id="lineNo"></span><div><b id="where"></b><small id="route"></small></div></div><div class="hudMeta"><span id="clock"></span><span id="compass" aria-label="Heading"></span></div><button id="journey" hidden aria-label="Open route map"><label><span id="endOfLine"></span><em id="routeKey">Route</em></label><div class="track"><div id="routeRun"></div><span id="routeDots"></span><span id="bead"></span></div></button></div>
@@ -543,5 +553,6 @@ window.onerror=function(msg){let load=document.getElementById('load');load.hidde
 <dialog id="atlasDialog" aria-label="Dallas 1947 Atlas">
  <iframe id="atlasFrame" title="Dallas 1947 Atlas" autofocus></iframe>
 </dialog>
+<script type="application/json" id="titleData">/*HEROES*/</script>
 <script type="module">/*GAME*/</script>
 </body></html>
