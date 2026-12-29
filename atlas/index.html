@@ -982,6 +982,17 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 
 .lineCard .lineBody button[data-open]{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;background:transparent;cursor:pointer;border-radius:inherit}
 .lineCard .lineBody button[data-open]:focus-visible{outline:3px solid var(--brick);outline-offset:-4px}
+
+.lineKind{text-wrap:pretty}
+.lineKind span,.cardStop{white-space:nowrap}
+.linePlate{position:relative;container-type:inline-size}
+.cardMarks{position:absolute;left:3%;bottom:5.5%;display:flex;gap:1.4cqw;align-items:end;pointer-events:none}
+.cardMarks span{display:grid;place-items:center;background:var(--ink);color:#fff9e7;border:3px double currentColor;box-shadow:0 1px 3px #231c1640;min-width:13cqw;padding:0 1.6cqw;height:8cqw;font:bold 3.2cqw Georgia,serif;white-space:nowrap;text-transform:uppercase}
+.cardMarks.city span{border-radius:50%;height:10cqw;min-width:16cqw;font-size:3.6cqw}
+.cardMarks.electric span{border-radius:50% 50% 0 0;height:9cqw}
+.cardMarks.road span{transform:skew(-9deg);border-radius:1cqw;font:italic 800 2.85cqw system-ui}
+.cardMarks.rail span{outline:1px solid var(--trim)}
+.cardMarks.rail span:not(:only-child){height:6.5cqw;font-size:2.55cqw;min-width:11cqw;padding:0 1cqw}
 .lineCard{cursor:pointer;transition:transform 180ms,box-shadow 180ms;position:relative}
 .lineCard:is(:hover,:focus-within){transform:translateY(-4px) scale(1.03);box-shadow:0 14px 32px #30260c26;z-index:2}
 .lineCard:active{transform:scale(.99)}
@@ -30059,8 +30070,19 @@ function cardDirection(r){
  const reverse=returnLine(r)
  return reverse&&(!r.line||reverse.line==r.line)?'Two ways':'One way'
 }
+function cardStop(name){
+ return '<span class="cardStop">'+esc(name)+'</span>'
+}
+function cardMarks(r){
+ const style=r.line?'city':r.plate==='interurban'?'electric':r.group==='Railroad'?'rail':'road'
+ const marks=r.companies.map(id=>{
+  const [label,ink,trim]=printers[id]
+  return '<span style="--ink:'+ink+';--trim:'+trim+'">'+esc(label)+'</span>'
+ })
+ return '<div class="cardMarks '+style+'" aria-hidden="true">'+marks.join('')+'</div>'
+}
 function cardTerminals(kind,start,end){
- const a=esc(start),b=esc(end)
+ const a=cardStop(start),b=cardStop(end)
  if(kind==='One way')return '<dt>Starts from</dt><dd>'+a+'</dd><dt>Ends at</dt><dd>'+b+'</dd>'
  if(kind==='Loop')return '<dt>Starts and ends at</dt><dd>'+a+'</dd>'
  return '<dt>Terminals</dt><dd>'+a+' <span aria-hidden="true">&harr;</span> '+b+'</dd>'
@@ -30082,9 +30104,9 @@ function showRoutes(){
  function card(r){
   const vehicle=profiles[r.plate],kind=cardDirection(r)
   const [start,...rest]=r.points,end=rest.pop()
-  const stops=rest.length?rest.map(esc).join(' · '):'Only terminals listed'
-  return '<article class="lineCard" data-paper="'+pamphletId(r)+'"><div class="linePlate"><img loading="lazy" alt="'+esc(vehicle)+' approaching on '+(r.plate==='bus'||r.plate==='coach'||r.plate==='trolley'?'the road':'rails')+'" src="'+plates[r.image]+'"></div>'+
-   '<div class="lineBody"><div class="lineKind">'+r.group+' · '+vehicle+' &middot; '+kind+'</div><h2>'+
+  const stops=rest.length?rest.map(cardStop).join(' · '):'Only terminals listed'
+  return '<article class="lineCard" data-paper="'+pamphletId(r)+'"><div class="linePlate"><img loading="lazy" alt="'+esc(vehicle)+' approaching on '+(r.plate==='bus'||r.plate==='coach'||r.plate==='trolley'?'the road':'rails')+'" src="'+plates[r.image]+'">'+cardMarks(r)+'</div>'+
+   '<div class="lineBody"><div class="lineKind">'+r.group+' · '+vehicle+' &middot; <span>'+kind+'</span></div><h2>'+
    (r.line?'<span style="background:'+esc(r.color)+'">'+esc(r.line)+'</span>':'')+esc(r.name)+'</h2>'+
    '<p>'+esc(companyName(r))+'</p><dl>'+cardTerminals(kind,start,end)+
    (r.line?'':'<dt>Principal stops</dt><dd>'+stops+'</dd>')+'</dl>'+
