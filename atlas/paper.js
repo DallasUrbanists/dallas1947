@@ -58,7 +58,7 @@ function openPaper(r,card,route){
 }
 function paintPaper(){
  const {face}=paper,r=paper.active
- face.firstChild.innerHTML='<section class="print"><button data-close>Close ×</button>'+masthead(r)+
+ face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>View all routes</button><button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
   journeyDescription(r)+
   timetable()+passengerGuide(r)+noteTools()+'</section>'
@@ -80,7 +80,7 @@ function journeyDescription(r){
  const sign=local?r.line+' '+(r.inbound?r.points[end]:r.name):r.points[end]
  const identify=rail?'Ask the agent for '+paperClaim('train',r.name)+'.':'Look for <code>'+paperClaim('sign',sign.toUpperCase(),'Extrapolated','Destination display for this direction.')+'</code> on the destination sign.'
  const change=!other?'':both?' <button id="rideWay" class="inkLink">Change direction &rlarr;</button>':' To travel in the other direction, see <button id="rideWay" class="inkLink">'+esc(other.line+' '+String.fromCharCode(183)+' '+other.name)+'</button>.'
- return '<p class="journeyLine">'+intro+boarding+identify+change+branchChoice(r)+' <button type="button" class="inkLink" data-atlas-route>View on map</button></p>'
+ return '<p class="journeyLine">'+intro+boarding+identify+change+branchChoice(r)+'</p>'
 }
 
 function branchChoice(r){
@@ -180,13 +180,13 @@ function paperRoute(route){
  p.board=p.schedule[p.back?"return":"out"]??boardFor(p.active,p.day,p.back)
  p.trip=/^\d+$/.test(trip)?trip:undefined
  p.claims.clear()
- const top=p.face.firstChild.scrollTop,old=p.face.querySelector('.timesheet')
+ const top=p.dialog.scrollTop,old=p.face.querySelector('.timesheet')
  const anchor=old?.currentHour?.()??new Date().getHours()
  const same=old?.dataset.service===p.schedule.key+'-'+p.back
  const position=old&&{x:old.scrollLeft,y:old.scrollTop}
  if(route.includes('/fact/'))p.notes=true
  paintPaper()
- p.face.firstChild.scrollTop=top
+ p.dialog.scrollTop=top
  
 
  const notes=p.face.querySelector('#annotationMode')

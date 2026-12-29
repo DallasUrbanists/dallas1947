@@ -64,6 +64,8 @@ for(const r of book)for(let day=0;day<3;day++){
   paper.reverse=returnLine(r)
   paintPaper()
   const plain=paper.face.firstChild.innerHTML
+  assert.match(plain,/data-close><svg.*<[/]svg>View all routes.*data-atlas-route>View on map<svg.*<[/]div><header/)
+  assert.equal(plain.split('data-atlas-route').length,2)
   const heading=a.group==='Railroad'||a.plate==='interurban'?'Station':'Stop'
   assert(plain.includes('<th scope="col">'+heading+'</th>'))
   for(const label of ['Departure time','Arrival time'])
