@@ -113,3 +113,5 @@
 .print .mast small{white-space:normal}
 
 .timesheet th .terminalTime{display:block;font-weight:400}
+
+.print .journeyLine{line-height:1.55}.journeyLine code{font:bold .87em monospace;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent);padding:.06em .25em}.paperDialog .journeyLine #rideWay{font:inherit;font-weight:700;margin:0;white-space:normal;padding:0}

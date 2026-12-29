@@ -52,12 +52,29 @@ function openPaper(r,card,route){
 }
 function paintPaper(){
  const {face}=paper,r=paper.active
- const end=r.points.length-1
- const change=paper.reverse?'<button id="rideWay" class="inkLink">Change direction ⇄</button>':''
  face.firstChild.innerHTML='<section class="print"><button data-close>Close ×</button>'+masthead(r)+
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
-  '<p class="journeyLine">From '+paperClaim('point0',r.points[0])+' to '+paperClaim('point'+end,r.points[end])+' '+change+'</p>'+
+  journeyDescription(r)+
   timetable()+passengerGuide(r)+noteTools()+'</section>'
+}
+
+function journeyDescription(r){
+ const local=!!r.line,rail=r.group==='Railroad',electric=r.plate==='interurban',op=r.companies[0]
+ const end=r.points.length-1,b=paper.board
+ const mode=local?city.routes.find(x=>x.line==r.line).mode.toLowerCase():electric?'electric interurban':rail?'passenger train':op==='metro'?'bus':'motor coach'
+ const type=rail?mode:mode+(electric||mode==='streetcar'?' line':' route')
+ const other=paper.back?paper.r:paper.reverse
+ const both=!local&&!!other
+ const point=i=>'<strong>'+paperClaim('point'+i,r.points[i])+'</strong>'
+ const direction=both?'both ways between ':other||rail?'one way from ':'from '
+ const intro='This '+type+' runs '+direction+point(0)+(both?' and ':' to ')+point(end)+'. '
+  const where=local||r.points[0]!=='Dallas'?r.points[0]:op==='swg'?'812 Commerce Street':electric?'Dallas Interurban Building':rail?'Dallas Union Terminal':'the motor coach station'
+ const location=paperClaim('where',local?'wait at the curb and signal the operator':where,'Estimated','Boarding instructions for the selected departure.',op==='swg'?['D30']:electric?['D55']:b.refs)
+ const boarding=local?'To board, '+location+'. ': 'To board, arrive '+(where===r.points[0]?'at the '+(rail||electric?'station':'terminal')+' in ':'at ')+location+' twenty minutes early and confirm '+(rail||electric?'the platform':'the gate')+' with the agent. '
+ const sign=local?r.line+' '+r.name:r.points[end]
+ const identify=rail?'Ask the agent for '+paperClaim('train',r.name)+'.':'Look for <code>'+paperClaim('sign',sign.toUpperCase(),'Extrapolated','Destination display for this direction.')+'</code> on the destination sign.'
+ const change=!other?'':both?' <button id="rideWay" class="inkLink">Change direction &rlarr;</button>':' To travel in the other direction, see <button id="rideWay" class="inkLink">'+esc(other.line+' '+String.fromCharCode(183)+' '+other.name)+'</button>.'
+ return '<p class="journeyLine">'+intro+boarding+identify+change+'</p>'
 }
 
 function passengerGuide(r){
@@ -71,9 +88,7 @@ function passengerGuide(r){
  const price=i=>paperClaim('price-'+Number(paper.back)+'-'+i,money(prices[i]),op==='tmc'?'Estimated':'Extrapolated',op==='tmc'?'Later table 4407 used as a comparison.':'Allow '+(100*rate).toFixed(1)+' cents per running minute, rounded to a nickel. This is a game pricing convention.',op==='tmc'?['D91']:[])
  const fare=local?paperClaim('cash','5¢','Invented','Working flat cash fare.'):price(prices.length-1)
  const quote=local?'':'<details><summary>Fares from '+esc(r.points[0])+'</summary>'+r.points.slice(1,-1).map((t,i)=>'<p>'+esc(t)+' · '+price(i+1)+'</p>').join('')+'Return · '+paperClaim('return-'+Number(paper.back),money(Math.round(prices.at(-1)*.36)*5),'Invented','Two singles less ten percent, rounded to a nickel.')+'</details>'
- const where=local||r.points[0]!=='Dallas'?r.points[0]:op==='swg'?'812 Commerce Street':electric?'Dallas Interurban Building':rail?'Dallas Union Terminal':'the motor coach station'
  return '<div class="columns">'+ section('Tickets & fares',c('buy',local?'Have your change ready for the operator.':'Purchase your ticket at the station window before boarding.')+' '+c('retain',local?'Ask for a transfer when paying your fare.':'Retain the ticket for inspection. Ask the agent about return fares and connections.')+'<p>One way · '+fare+quote+'</p>')+
- section('Where to board',paperClaim('where',where,'Estimated','Board at the origin. Confirm the departure gate on arrival.',op==='swg'?['D30']:electric?['D55']:b.refs)+' · '+c('early',local?'Wait at the curb and signal the operator.':'Allow twenty minutes before departure. Confirm your boarding point with the agent.')+' '+(rail?c('train','Ask for the '+r.name+'.'):c('sign','Look for '+(local?r.line+' '+r.name:r.points.at(-1)).toUpperCase()+' on the destination sign.')))+
  (local?section('On the car',c('seat','Keep the aisle clear.')+' '+c('exit','Signal before your stop.')):section('Baggage',c('bag','Carry small bags with you. Present trunks at the baggage counter half an hour early.')+' '+c('check','Inquire about excess charges. Keep your check to claim baggage on arrival.')))+
  (rail?section('Accommodations',(r.name==='Sunbeam'?paperClaim('reserve','Reserve parlor seats in advance.','Estimated','The two editions bracket this trip.',b.refs):c('reserve','Consult the ticket agent for seating and meal arrangements.'))+(/Owl|Texas Zephyr|Gulf Coast/.test(r.name)?paperClaim('sleep',' Ask about sleeping accommodations.','Estimated','Equipment listed for the named train.',b.refs):'')):'')+'</div>'
 }
