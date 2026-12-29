@@ -48,3 +48,14 @@
 .fold:has(.proof){width:min(96vw,1500px)}
 .proof h4{margin:18px 0 4px;color:#18453f}
 @media(max-width:740px){.proof{position:absolute;inset:6% 3%;z-index:9;box-shadow:0 0 0 100vmax #041c1bd9}.fold:has(.proof){width:100%}}
+.print .mast{display:flex;align-items:center;gap:18px;font-size:clamp(16px,2vw,23px);border-bottom:2px solid var(--trim);line-height:1.18}
+.mast small{display:block;font:600 11px system-ui;letter-spacing:.14em;margin-top:6px}
+.mast>span{display:inline-grid;place-items:center;border:4px double #fff9e7;background:var(--ink);color:white;min-width:65px;min-height:54px;font:bold 18px Georgia;padding:6px;text-align:center}
+[data-print=road] .mast>span{transform:skew(-9deg);font:800 italic 14px system-ui;border-radius:5px}
+[data-print=rail] .mast>span{outline:2px solid var(--trim)}
+[data-print=rail] .mast{border-top:8px solid var(--ink)}
+[data-print=city] .mast>span{border-radius:50%}
+[data-print=electric] .mast{font-style:italic}
+[data-print=electric] .mast>span{border-radius:50% 50% 0 0}
+[data-print=road] h1{font-style:italic}
+@media(max-width:520px){.mast>span{display:none}.paperTools select{font-size:13px;padding:6px;max-width:71vw}.fold .leaf{padding:0;margin:0}.print{font-size:16px}}

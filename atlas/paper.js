@@ -48,8 +48,7 @@ function openPaper(r,card,route){
 }
 function paintPaper(){
  const {face}=paper,r=paper.active
- face.firstChild.style.setProperty('--ink',({ter:'#702134',sp:'#78321b'})[r.companies[0]]||'#17493e')
- face.firstChild.innerHTML='<div class="paperTools">'+paperControls()+'<button data-close>Close ×</button></div><section class="print"><header>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'</header><h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1><p>'+r.points.map((s,i)=>paperClaim('point'+i,s)).join(' — ')+'</p>'+passengerGuide(r)+timetable()+noteTools()+'<footer>Dallas 1947 · Reconstructed passenger guide</footer></section>'
+ face.firstChild.innerHTML='<div class="paperTools">'+paperControls()+'<button data-close>Close ×</button></div><section class="print">'+masthead(r)+'<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1><p>'+r.points.map((s,i)=>paperClaim('point'+i,s)).join(' — ')+'</p>'+passengerGuide(r)+timetable()+noteTools()+'<footer>Dallas 1947 · Reconstructed passenger guide</footer></section>'
 }
 
 function passengerGuide(r){
@@ -302,4 +301,18 @@ function corridor(r,day,back){
  })
  return {names:r.points,starts:mins.map(m=>60*m),offsets,byTrip,grade,kind:direct.includes(0)||compare.includes(0)?'Estimated':'Extrapolated',refs,number:numbers?.split('/')[dir],
  method:(n==='Gulf Coast Special'&&dir?'Table 76 gives 9:15 PM, table R 9:10 PM. The detailed table takes precedence. ':'')+'Daily pattern. Printed anchors are retained where identified. Other calls use route-specific travel allowances between listed towns, including station time. Unconfirmed departures use a working passenger service pattern.'}
+}
+const printers={
+ drt:['DR&T','#154a3e','#b17d34'],ter:['T E R','#752538','#a77948'],tmc:['TMC','#152f52','#c29732'],
+ metro:['METRO','#333e49','#a95632'],celina:['D·C·S','#57352d','#8f7843'],swg:['GREYHOUND','#163e82','#87929f'],
+ ct:['TRAILWAYS','#a32726','#192e56'],sft:['SANTA FE','#183968','#b5252b'],aa:['A–B','#243757','#992f24'],
+ tp:['T&P','#802329','#211f1e'],katy:['KATY','#99251e','#161616'],frisco:['FRISCO','#832a24','#242d33'],
+ sp:['S·P','#8a291c','#de762e'],sf:['Santa Fe','#153868','#b42623'],bri:['B–RI','#242d3d','#a92c21'],fw:['FW&D','#292b33','#982125']
+}
+function masthead(r){
+ const [badge,ink,trim]=printers[r.companies[0]],rail=r.group==='Railroad'
+ const leaf=paper.face.firstChild
+ leaf.style.setProperty('--ink',ink);leaf.style.setProperty('--trim',trim)
+ leaf.dataset.print=rail?'rail':r.line?'city':r.plate==='interurban'?'electric':'road'
+ return '<header class="mast"><span aria-hidden="true">'+badge+'</span><div>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'<small>Passenger service &nbsp; • &nbsp; Spring 1947</small></div></header>'
 }
