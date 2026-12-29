@@ -110,13 +110,7 @@ function streetNetwork({graph,edits},index){
 
 // Blend provisional widths into retained survey widths at their common node.
 // The central stroke remains the hit target and retains its progress color.
-function streetTaper(pts,start,end,run){
- const [[x,y],[u,v]]=pts,d=Math.hypot(u-x,v-y)
- if(!d||start<=end)return
- const dx=(u-x)/d,dy=(v-y)/d
- const point=(l,w)=>[x+dx*l-dy*w/2,y+dy*l+dx*w/2]
- return [point(0,start),point(Math.min(run,d),end),point(Math.min(run,d),-end),point(0,-start)]
-}
+
 
 // The original mileage benchmark and single-line stop tests remain reproducible.
 // For current routing, replace the straight west shortcut with three portals.

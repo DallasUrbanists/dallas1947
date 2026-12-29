@@ -481,8 +481,8 @@ body[data-map-only=true] :is(.mapActions,#scheduleList button[id^=see],button[id
  .tools .tool{min-width:44px;padding:6px}
  #lookBtn{display:none}
 }
-#roadmapDialog{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--paper);overflow:hidden}
-#roadmapFrame{display:block;width:100%;height:100%;border:0}
+#atlasDialog{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--paper);overflow:hidden}
+#atlasFrame{display:block;width:100%;height:100%;border:0}
 
 #sheet[data-running=true]{align-items:end;background:transparent;backdrop-filter:none;padding:12px}
 #sheet[data-running=true] #dialog{max-width:550px;width:100%;min-height:0;height:auto;padding:12px 18px;border-radius:10px}
@@ -497,7 +497,7 @@ body[data-map-only=true] :is(.mapActions,#scheduleList button[id^=see],button[id
 </style></head>
 <body data-input="desktop"><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div class="wash"></div>
 <section id="intro" aria-label="Dallas 1947 title screen">
- <div class="landingTop"><button id="roadmap" aria-haspopup="dialog" aria-controls="roadmapDialog" aria-keyshortcuts="R">R&amp;D roadmap</button><button id="titleSettings" aria-label="Settings and controls"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="#142925"/><circle cx="15" cy="17" r="2.5" fill="#142925"/></svg>Settings</button></div>
+ <div class="landingTop"><button id="atlas" aria-haspopup="dialog" aria-controls="atlasDialog" aria-keyshortcuts="R">Atlas</button><button id="titleSettings" aria-label="Settings and controls"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="#142925"/><circle cx="15" cy="17" r="2.5" fill="#142925"/></svg>Settings</button></div>
  <div class="landingContent"><div class="kicker">Feb 28 – March 2, 1947</div><h1>Dallas<br><em>1947</em></h1><p class="introDesc">Explore a living reconstruction of downtown Dallas.</p><div id="load" role="status">Preparing the street…</div>
  <div class="actions" id="actions" hidden><button class="primary" id="enter">Explore Dallas <span aria-hidden="true">→</span></button><button class="outline" id="chooseExperience">Choose an experience <span aria-hidden="true">›</span></button></div></div>
  <footer><a class="brand" href="https://dallasurbanists.org/" target="_blank" rel="noopener noreferrer">A Dallas Urbanists project</a><span aria-hidden="true">·</span><button id="about">About the project</button></footer>
@@ -518,8 +518,8 @@ body[data-map-only=true] :is(.mapActions,#scheduleList button[id^=see],button[id
 <script>
 window.onerror=function(msg){let load=document.getElementById('load');load.hidden=false;load.textContent=String(msg).slice(0,155)}
 </script>
-<dialog id="roadmapDialog" aria-label="Research and development roadmap">
- <iframe id="roadmapFrame" title="Reconstructing Dallas" autofocus></iframe>
+<dialog id="atlasDialog" aria-label="Dallas 1947 Atlas">
+ <iframe id="atlasFrame" title="Dallas 1947 Atlas" autofocus></iframe>
 </dialog>
 <script type="module">/*GAME*/</script>
 </body></html>

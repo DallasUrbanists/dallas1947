@@ -155,7 +155,7 @@ export function validate(data){
  }
  return m
 }
-export function renderRoadmap(data=inventory()){
+export function renderRoadmap(data=inventory(),onModel){
  validate(data)
  const census=JSON.parse(readText('census.json'))
  if(Object.keys(census).length!==16||!Array.from({length:16},(_,i)=>census[i+1]).every(s=>s?.startsWith('/9j/')))throw Error('Invalid D301 pages')
@@ -207,6 +207,7 @@ export function renderRoadmap(data=inventory()){
  Object.assign(structure.registration,period.registration)
  Object.assign(structure.aerialHolds,period.held)
  structure.summary.additional=structure.additional.length
+ const modelScripts=['data.js','geography.js','game-status.js','map-layout.js','street-network.js','streetcar.js','corridors.js','streetcar-run.js','route-stops.js','fleet.js','map-model.js']
  const parts={game:readText('game-map.html'),styles:readText('style.css')+readText('game-map.css'),skyline:readText('skyline.svg'),map:readText('map.svg'),
   code:'const snapshot = '+json(data.snapshot)+';\nconst atlas = '+json(data.atlas)+';\n'+
    'const cityDisplay = '+json(JSON.parse(readText('display.json')))+';\n'+
@@ -226,11 +227,21 @@ export function renderRoadmap(data=inventory()){
    'const phaseZero = '+json(JSON.parse(readText('phase0.json')))+';\n'+
    'const censusSheets = '+json(census)+';\n'+
    'const basemapImages = '+json(data.basemapImages)+';\n'+
-   ['data.js','geography.js','basemap.js','map.js','directory.js','game-status.js','game-reference.js','coverage.js','pilot.js','census-atlas.js','street-network.js','streetcar.js','corridors.js','streetcar-run.js','route-stops.js','fleet.js','game-map.js','app.js'].map(readText).join('\n')}
+   modelScripts.map(readText).join('\n')}
+ if(onModel){
+  // Build player data before any UI scripts run. The projection in atlas/build.mjs
+  // selects only display fields, never the internal review or the GIS inventory.
+  onModel(vm.runInNewContext(parts.code+`
+    const game=assembleGameMap()
+    Object.assign(game,{cityDisplay,phaseStreetPaths,tapers:phaseMap.edits.tapers,serviceFor})
+  `,{}))
+ }
+ const controls=['basemap.js','map.js','directory.js','game-reference.js','coverage.js','pilot.js','census-atlas.js','game-map.js','app.js']
+ parts.code+='\n'+controls.map(readText).join('\n').replace('/*:surface*/',()=>readText('map-surface.js'))
  return readText('template.html').replace(/<!--:(\w+)-->/g,(_,key)=>parts[key])
 }
-export function buildRoadmap(){
- const html=renderRoadmap()
+export function buildRoadmap(onModel){
+ const html=renderRoadmap(inventory(),onModel)
  fs.writeFileSync(here('index.html'),html)
  return html
 }

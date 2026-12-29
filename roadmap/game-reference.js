@@ -2,44 +2,7 @@
 // panning the camera doesn't rebuild 30,000 objects each animation frame.
 function gameReference(source,layer){
  const size=3200,tiles=new Map(),roads=[]
- const path=rings=>rings.map(flat=>'M'+flat.join(' ')+'Z').join('')
- const edge=path(cityDisplay.outline),tracts=path(cityDisplay.unnamed)
- const territory=$('#gmTerritory'),towns=$('#gmTowns'),tint=$('#gmTint')
- let previous=null
- // Keep the inverse fill unbounded, even when the view pans off the atlas.
- // Only rebuild the compound path on a very distant pan.
- function territoryView(x,y,s,w,h,transform,limits,shade,unnamed){
-  const radius=Math.max(w,h)/s
-  if(!previous||Math.max(Math.abs(x-previous.x),Math.abs(y-previous.y))+radius>previous.range){
-   const range=Math.max(200000,4*radius,Math.abs(x)+100000,Math.abs(y)+100000)
-   $('#gmUnnamed').setAttribute('d',tracts)
-   tint.setAttribute('d','M'+(x-range)+' '+(y-range)+'h'+2*range+'v'+2*range+'h-'+2*range+'Z'+edge)
-   $('#gmOutline').setAttribute('d',edge)
-   previous={x,y,range}
-  }
-  territory.setAttribute('transform',transform)
-  territory.setAttribute('class',(limits?'limits ':'')+(shade?'shade ':'')+(unnamed?'unnamed':''))
- }
- function placeNames(places,screen,reserve,enabled,scale){
-  const text=[]
-  for(const f of places){
-   const [x,y]=screen(f.center)
-   if(f.district){
-    if(scale<.012||enabled&&!reserve(x,y,155,36))continue
-    const label=f.name.split(' District ')
-    text.push('<text x="'+x+'" y="'+(y-2)+'">'+esc(label[0])+'<tspan x="'+x+'" dy="16">District '+esc(label[1])+'</tspan></text>')
-    continue
-   }
-   const w=f.name.length*(scale<.009?7:8)+10
-   // Separate the two Park Cities vertically at overview scale.
-   const shift=Math.max(0,12-3100*scale)
-   const cy=y+(f.name==='Highland Park'?shift:f.name==='University Park'?-shift:0)
-   if(enabled&&!reserve(x,cy,w,18))continue
-   text.push('<text x="'+x+'" y="'+(cy+4)+'">'+esc(f.name)+'</text>')
-  }
-  towns.setAttribute('class',(scale<.009?'overview ':'')+(enabled?'on':''))
-  towns.innerHTML=text.join('')
- }
+ const {path,territoryView,placeNames}=mapTerritory()
  const box=[Infinity,Infinity,-Infinity,-Infinity]
  for(const ring of source.outline)for(let i=0;i<ring.length;i+=2){
   box[0]=Math.min(box[0],ring[i]);box[1]=Math.min(box[1],ring[i+1])

@@ -1,4 +1,5 @@
 import {guideIndex} from './model/guide-index.mjs'
+import {buildAtlas} from './atlas/build.mjs'
 import {buildRoadmap} from './roadmap/build.mjs'
 import fs from 'node:fs'
 import {stripTypeScriptTypes} from 'node:module'
@@ -18,13 +19,15 @@ const cache='model/people.cache'
 const people=fs.existsSync(cache)?read(cache).trim():read('dist/index.html').split('/*CAST_BEGIN*/')[1].split('/*CAST_END*/')[0]
 if(JSON.parse(people).length!==6)throw Error('Expected the six Dallas characters')
 let source='const PEOPLE=/*CAST_BEGIN*/'+people+'/*CAST_END*/;\nconst PARCELS='+read('model/parcels.json')+',SECTIONS='+read('model/sections.json')+',TRIPS='+read('model/trips.json')+',PCC='+JSON.stringify(model)+';\n'+code
-// The standalone file must work under file://. Escape the roadmap's own
-// script tags so the HTML parser cannot end the game module prematurely.
-const roadmapHTML=buildRoadmap()
-const roadmapSource='const ROADMAP_PAGE='+JSON.stringify(roadmapHTML).replaceAll('<','\\u003c')+';\n'
-const html=read('src/frame.html').replace('/*GAME*/',()=>roadmapSource+source)
-fs.mkdirSync('dist',{recursive:true})
+// Embed only the player page. The internal roadmap is a separate URL.
+let atlasHTML
+const roadmapHTML=buildRoadmap(model=>{atlasHTML=buildAtlas(model)})
+const atlasSource='const ATLAS_PAGE='+JSON.stringify(atlasHTML).replaceAll('<','\\u003c')+';\n'
+const html=read('src/frame.html').replace('/*GAME*/',()=>atlasSource+source)
+fs.mkdirSync('dist/atlas',{recursive:true})
+fs.writeFileSync('dist/atlas/index.html',atlasHTML)
 fs.mkdirSync('dist/roadmap/tiles',{recursive:true})
+fs.writeFileSync('dist/roadmap/index.html',roadmapHTML)
 const cityTiles=JSON.parse(read('roadmap/registration.json')).tiles
 for(const [id] of [...JSON.parse(read('roadmap/vicinity.json')),...cityTiles]){
  const path='roadmap/tiles/'+id+'.webp'

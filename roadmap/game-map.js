@@ -1,83 +1,3 @@
-// Share only drawing and interaction. Boarding records stay route-specific.
-// Compare distance along the modeled street in feet, independent of zoom.
-// Opposite platforms may have the same name even a short distance apart.
-function gamePlatforms(stops){
- const platforms=[]
- for(const stop of stops){
-  const {h,station,name}=stop
-  let platform=platforms.find(g=>g.name===name&&g.h===h&&
-   g.members.every(s=>s.parent!==stop.parent&&Math.abs(s.station-station)<=12))
-  if(!platform){platform={h,name,members:[]};platforms.push(platform)}
-  platform.members.push(stop)
-  stop.platform=platform
- }
- return platforms
-}
-
-// A bundle has one outward direction and one baseline. Compute the station
-// and lateral direction in the rotated grid before adding the display fan.
-function gameCallouts(ends,W,H,occupied,controls=[]){
- const rows=[],out=[],padding=13,step=24
- const clamp=(v,min,max)=>Math.max(min,Math.min(v,max))
- const along=(p,h)=>h?p[0]-.25*p[1]:p[1]+.25*p[0]
- const across=(p,h)=>h?p[1]+.25*p[0]:p[0]-.25*p[1]
- // Pack neighboring parallel streets ending at the same cross street together
- // when independent fans would collide. Start at the first lane, not route 1.
- for(const end of ends.slice().sort((a,b)=>across(a.p,a.h)-across(b.p,b.h))){
-  const {h,sign,base,p}=end
-  const row=rows.findLast(r=>r.h===h&&r.sign===sign&&
-   Math.abs(along(r.base,h)-along(base,h))<=Math.max(4,end.tolerance)&&
-   Math.abs(across(r.members.at(-1).p,h)-across(p,h))<115)
-  if(row)row.members.push(end)
-  else rows.push({h,sign,base,members:[end]})
- }
- const free=([x,y],boxes)=>!boxes.some(b=>b[0]<x+11.9&&b[2]>x-11.9&&b[1]<y+11.9&&b[3]>y-11.9)
- for(const {h,sign,members} of rows.sort((a,b)=>b.members.length-a.members.length)){
-  const axis=h?1:0,normal=1-axis,limit=h?W:H,span=h?H:W
-  const length=(members.length-1)*step
-  const mid=(members[0].p[axis]+members.at(-1).p[axis])/2
-  let layout,knee
-  // Extend parallel strokes to the same x or y before fanning them out.
-  // The two ends of every fan then have identical order, even on a tilt.
-  for(const side of [sign,-sign]){
-   const edge=Math.max(...members.map(m=>side*m.p[normal]))
-   for(let level=0;level<4&&!layout;level++){
-    const depth=side*(edge+26+level*step)
-    if(depth<padding||depth>limit-padding)break
-    const center=clamp(mid-length/2,padding,span-padding-length)
-    for(let offset=0;offset<=144&&!layout;offset+=6){
-     for(const delta of offset?[offset,-offset]:[0]){
-      const start=center+delta
-      if(start<padding||start+length>span-padding)continue
-      const points=members.map((_,i)=>h?[depth,start+i*step]:[start+i*step,depth])
-      if(points.every(p=>free(p,controls)&&free(p,occupied))){
-       layout=points;knee=side*(edge+2);break
-      }
-     }
-    }
-   }
-   if(layout)break
-  }
-  // A very small viewport can have no unobstructed strip. Keep lane
-  // order even there, instead of collapsing the markers onto their ends.
-  if(!layout){
-   const start=clamp(mid-length/2,padding,span-padding-length)
-   const side=members[0].p[normal]>limit/2?-1:1
-   knee=side*Math.max(...members.map(m=>side*m.p[normal]))
-   const depth=clamp(knee+side*26,padding,limit-padding)
-   layout=members.map((_,i)=>h?[depth,start+i*step]:[start+i*step,depth])
-  }
-  members.forEach((m,i)=>{
-   const [a,b]=layout[i]
-   const v=m.p[axis]+(h?-.25:.25)*(knee-m.p[normal])
-   const elbow=h?[knee,v]:[v,knee]
-   occupied.push([a-12,b-12,a+12,b+12])
-   out.push({...m,a,b,elbow})
-  })
- }
- return out
-}
-
 // Independent north-up SVG. Geometry is expressed in local feet, labels in screen pixels.
 let gameInstance
 function gameView(name){
@@ -85,7 +5,8 @@ function gameView(name){
  gameInstance.show(name)
 }
 function createGameView(){
- const {review,photos,services}=snapshot.game
+ const {features,items,index,allRoutes,routes,benchmark,network,streetTests,coachTests,circuit,pilotIds,locators,places,photos}=assembleGameMap()
+ let auditMode='drive'
  const canvas=$('#gmCanvas'),root=$('#game-map'),info=$('#gmInfo'),menu=$('#gmLayers')
  const key=$('#gmKey'),input=$('#gmSearch'),tip=$('#gmTip')
  const reference=gameReference(phaseZero,$('#gmReference'))
@@ -99,242 +20,12 @@ function createGameView(){
  visible.removed=false
  const removedCount=Object.keys(roadReview.removed).length.toLocaleString('en-US')
  $('#gmReviewCount').textContent=removedCount+' freeway segments and '+Object.keys(surface.later).length+' surface segments set aside.'
- const items=[],index=new Map(),colors=['#ad3924','#006560','#7044a5','#985715','#25438d','#963e72','#327532','#9c312e','#2c658a','#584097','#87511b','#046955','#843a67','#25458c','#6e5913','#8a353f','#546427','#2d6680']
- const ft=1/.3048
- const project=([lon,lat])=>[(lon+96.7998)*93684*ft,(32.7776-lat)*110906*ft]
- // Record at Commerce is the game origin. Rotate the street grid into the survey frame.
- const [ox,oy]=project([-96.8067298,32.7782781])
- const world=({x,y})=>[ox+(.97014*x+.24254*y)*ft,oy+(-.24254*x+.97014*y)*ft]
- function add(f){
-  if(['estimate-be0b0086b40be0','estimate-787f535c532fd1','estimate-5c72ef783534a3'].includes(f.id)){
-   if(f.id==='estimate-be0b0086b40be0'){
-    const fork=fleetGeometry.plaza.find(r=>r.id==='plaza-in').points[0]
-    f.paths=[f.paths[0].slice(f.paths[0].findIndex(p=>tramFeet(p,fork)<.01))]
-   }
-   f.width=40
-   f.sub='Triple Underpass · estimated approach'
-   f.note='D62 · Plaza roads were 40 ft wide. Exact merges estimated from D444. The railway passes overhead.'
-  }
-  if(['bus-elmWest-1','bus-west-1'].includes(f.id)){
-   f.sub='Dealey Plaza · local access'
-   f.note='D62 describes former street alignments used for local access. Local access only. Route 35 uses the middle portal.'
-  }
-  if(f.id in phaseMap.edits.aliases){
-   f.alias=phaseMap.edits.aliases[f.id]+' '+(f.alias||'')
-   f.note+=' This centerline replaces two offset estimates. Use McKinney to reach Record. The northward continuation near the rail yard remains under review.'
-  }
-  if(phaseMap.edits.corrections[f.id]){
-   f.note=phaseMap.edits.corrections[f.id].reason+' '+f.note
-  }
-  // Smooth inferred changes of width between short approach records.
-  // Survey dimensions and the 40 ft plaza approaches are unchanged.
-  if(['trace-ross','restore-6d9663dba1a56f','restore-c6c84442e5361a','restore-ec159d1f568344','restore-39162ceab29026'].includes(f.id)){
-   f.width=44
-   f.note+=' Transit corridor width estimated at 44 ft.'
-  }
-  if(f.id==='estimate-101a106bc8a349'){
-   f.alias=f.name
-   f.name=f.label='Tate'
-   f.note+=' D35 shows Tate east of the jog on the Hampton line. Modern Brandon is retained for search.'
-  }
-  if(f.id==='bus-capitol-9'){f.name=f.label='Henderson'}
-  if(['estimate-161ecf24b9fe51','estimate-e7a14fa20dc5b9'].includes(f.id)){
-   f.alias=f.name
-   f.name=f.label='Oakland'
-   f.note+=' D35 uses Oakland. Modern street name retained for search.'
-  }
-  const points=f.paths.flat(),xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
-  f.box=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
-  f.center=[(f.box[0]+f.box[2])/2,(f.box[1]+f.box[3])/2]
-  f.terms=searchText([f.name,f.sub,f.id,f.alias].join(' '))
-  f.checks=f.checks||[]
-  f.assessment=mapAssessment(f.type,{built:f.built,started:f.started,...review.records[f.id]},review.approvers)
-  f.n=items.length;items.push(f);index.set(f.id,f)
- }
- for(const b of atlas.buildings){
-  // A later replacement outline cannot stand in for its unknown predecessor.
-  if(b.status!=='shown')continue
-  const checks=bySection.get(b.id)?.leaves||[]
-  add({type:'building',id:b.id,name:b.name||b.address||'Building '+b.id,sub:[b.address,'Block '+b.block,b.id].filter(Boolean).join(' · '),
-   paths:b.rings.map(r=>r.map(project)),checks,built:b.pieces>0,started:b.heightFt!=null||checks.some(c=>c.key.endsWith('/presence')&&trusted(c.evidence)),
-   label:b.name,block:b.block,note:'Sanborn D08 · sheet '+b.sheet+' · '+b.confidence+' presence.'+(b.heightFt?' Survey height '+b.heightFt+' ft.':' Height requires further research.')})
- }
- for(const b of accessories){
-  const role=b.shelter?'Open shelter':'Accessory structure'
-  add({type:'building',id:b.id,part:true,block:b.block,shelter:b.shelter,
-   name:b.address||role+' '+b.id,sub:role+' · Block '+b.block+' · '+b.id,
-   paths:b.rings.map(r=>r.map(project)),built:true,
-   note:'Sanborn D08 · sheet '+b.sheet+' · Secondary survey footprint. Inferred for March 1947. Shown as a component of its block, without a separate progress award.'})
- }
- for(const b of phaseMap.plans.additional){
-  const info=phaseMap.plans.registration[b.sheet]
-  add({type:'building',id:b.id,name:b.name,label:b.name.startsWith('Plan outline')?'':b.name,
-   paths:b.rings.map(r=>r.map(project)),alias:(b.sheet<=18?'Hawkins corridor ':'')+'Deep Ellum Sanborn '+b.sheet+' block '+b.block,
-   sub:(b.sheet<=18?'Hawkins corridor':'Deep Ellum')+' · D08 sheet '+b.sheet+' · Sanborn block '+b.block,
-   note:'Estimated outline from a plan corrected through May 1950. A shape can span several tenants. The printed use and March 1947 occupancy need separate confirmation. Check crossings · '+info.checkRmsFt+' ft RMS ('+info.checks+' checks).'+(b.tight?' Check street clearance before modeling.':''),built:false})
- }
- for(const [i,[name,pts,loc]] of phaseMap.plans.extras.entries()){
-  const alley=name.includes('Alley'),tail=name==='Unnamed approach'
-  add({type:'street',recovered:true,id:'plan-street-'+i,name,label:tail?'':name,paths:[pts],width:alley?12:tail?32:16,
-   sub:'Deep Ellum · '+(tail?loc:'D08 sheet '+loc),note:'Estimated centerline. Width is provisional. Paving, access and March 1947 conditions remain open.'})
- }
- for(const b of structureStudy.additional){
-  add({type:'building',id:b.id,name:b.name||b.address||b.id,label:b.name,sub:'Aerial estimate · '+(b.id==='air-D104-cole-01'?'July 1947 and D104':b.source)+' · '+b.id,
-    paths:b.rings.map(r=>r.map(project)),alias:b.address,note:b.note+' Local 1945 flight check error · '+structureStudy.registration[b.registration].checkRmsFt+' ft RMS.',built:false})
- }
- for(const r of coverage.pilots){
-  add({type:'street',pilot:true,id:r.id,name:r.name,label:r.name,width:32,paths:[r.points],
-   sub:(r.id.startsWith('east-')?'East Dallas · ':'')+r.location,alias:[...(r.aliases||[]),...r.sources,r.location].join(' '),note:r.note+' Width shown at 32 ft provisionally.'})
- }
- const replaced=new Set(recovery.flatMap(r=>r.supersedes||[]))
- for(const r of [...atlas.downtown,...atlas.regional]){
-  if(replaced.has(r.id)||coverage.holds[r.id])continue
-  const checks=streetIndex.get(r.id)||[],regional=!r.segments
-  const widths=[...new Set(checks.filter(c=>c.key.startsWith('street/paving/')&&c.value).map(c=>parseFloat(c.value)))]
-  const width=widths.length===1?widths[0]:/Lane|Exchange Place|Prather/.test(r.name)?16:32
-  const built=checks.some(c=>c.key.startsWith('street/existence/')&&c.score[1])
-  add({type:'street',id:r.id,name:r.name||'Unnamed street',label:r.name,regional,width,checks,built,
-   started:!regional&&checks.some(c=>/street\/(paving|walks|row)\//.test(c.key)&&c.value&&c.evidence!=='Unknown'),
-   sub:regional?'1934 observation · sheet '+r.sheet:'Sanborn D08 · '+r.sheets.join(', '),
-   paths:[r.points.map(project)],alias:r.note,note:(r.note||'Recorded in 1934. Survival in 1947 is uncertain.')+' '+width+' ft curb to curb · '+(widths.length===1?'game estimate.':'provisional display width.')})
- }
- // Snap only rounding differences at an existing surveyed street vertex.
- const surveyNodes=atlas.downtown.flatMap(r=>r.points.map(project))
- function joined(p){
-  return surveyNodes.find(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<1)||p
- }
- for(const r of recovery){
-  add({type:'street',recovered:true,id:r.id,name:r.name,label:r.name.startsWith('Unnamed')?'':r.name,
-   sub:'Restored · '+r.location,alias:'Restored '+(r.earlier||'')+' D301 '+(r.aliases||[]).join(' '),width:r.name==='Clover Alley'?12:32,paths:[r.points.map(joined)],
-   note:r.detail+' '+(r.earlier?r.earlier+' and ':'')+'D301 · sheet '+(r.sheet||8)+'. Inferred centerline, '+(r.name==='Clover Alley'?12:32)+' ft provisional width. March 2 conditions, paving and sidewalks are unresolved.'})
- }
- // D300 print readings are local. Modern names remain searchable even
- // when the 1947 name is unclear. Geometry and naming are separate claims.
- const olderNames={'AL LIPSCOMB WAY':'Grand Ave','MARTIN LUTHER KING JR BLVD':'Forest Ave',
-   'S RIVERFRONT BLVD':'Industrial Blvd','N RIVERFRONT BLVD':'Industrial Blvd','BOTHAM JEAN BLVD':'S Lamar St'}
- const laterName=/HEGGINS|MALCOLM X|CESAR CHAVEZ|JACKSON JR|GROVER C|BAILEY WAY|ROBERT B CULLUM|HENDERSON JR/
- const modernTitle=s=>s.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase())
- for(const [i,[gis,context,width,plates,oids,points,gap]] of phaseMap.roads.entries()){
-  const id=phaseMap.ids[i],old=olderNames[gis],label=old||(laterName.test(gis)?'':modernTitle(gis))
-  const sources=plates.map(p=>p===18?'D300':('D301/'+(snapshot.plates.find(s=>s.id===p)?.sheet??p))).join(', ')
-  const repair=phaseMap.reach.repairs.find(j=>j.ids.includes(id))
-  const warning=phaseMap.widths[id]?' Nominal edges may overlap a footprint. Check clearance before building.':''
-  add({type:'street',id,name:label||'Street near '+modernTitle(gis),label,alias:gis,network:true,regional:true,context,width,paths:[points],
-    sub:(context?'Park Cities context':'Estimated corridor')+' · '+sources,
-    note:(repair?'Estimated repair · '+repair.source+'. '+repair.note+' ':'Paired Census lines support this corridor. ')+(gap?'Includes a short inferred section at a junction or between printed runs. ':'')+
-     'March 1947 continuity and exact alignment remain uncertain. '+(old?'Period name estimated from D300. ':'Current name for orientation only. ')+
-     'Provisional width '+width+' ft. Paving, right-of-way and sidewalks unresolved.'+warning+' GIS '+oids.join(', ')+'.'})
- }
- for(const [i,[name,points,note]] of phaseMap.repairs.entries()){
-  add({type:'street',id:phaseMap.restored[i],name,label:name,recovered:true,sub:'Restored · inferred for 1947',
-    paths:[points],width:32,note:note+' Provisional 32 ft. Width, material and sidewalks need review.'})
- }
- for(const [i,[name,kind,points,note]] of phaseMap.places.entries()){
-  if(!kind.startsWith('park'))continue
-  add({id:phaseMap.landscape[i],name,label:name,type:kind.startsWith('park')?'park':'water',
-    shape:kind==='park-point'?'point':kind==='stream'?'line':'polygon',paths:[points],
-    sub:'Inferred for 1947'+(kind==='park-point'?' · location only':''),regional:true,note})
- }
- for(const r of [...geoStudy.features].sort((a,b)=>(b.kind==='park')-(a.kind==='park'))){
-  if(r.kind==='water'||r.kind==='rail'&&!r.id.startsWith('geo-tram-'))continue
-  add({type:r.kind,id:r.id,name:r.name,label:r.name,shape:r.shape,paths:[r.points],alias:(r.aliases||[]).join(' '),
-    sub:r.confidence+' · '+r.sources.join(' · '),note:r.note+(r.grade?' Crossing grade · '+r.grade+'.':''),regional:true})
- }
- // County context has its own provenance and never awards progress checks.
- for(const r of countyMap.features){
-  const rail=r.kind==='rail',old=geoStudy.features.find(o=>o.id===r.id)
-  add({id:r.id,type:r.kind,name:r.name|| (r.shape?'Unnamed water body':'Unnamed waterway'),label:r.name,
-   shape:r.shape||'line',paths:[r.points,...(r.holes||[])],regional:true,county:true,overview:r.overview,channel:r.width,
-   alias:[old?.name,...(old?.aliases||[])].join(' '),
-   sub:rail?'Estimated railway · Dallas County':'Modern water · geographic context',
-   note:rail?r.ref+' · D622. Period alignments and surviving rights of way are joined by estimates. Track count, junctions and operation are unresolved.':
-    (r.id==='geo-white-rock'?'D301 also shows this lake. ':'')+(r.ref||'D623 · D624')+' · Modern hydrography. Display widths are illustrative. The 1947 banks and course may differ.'})
- }
- for(const j of phaseMap.joins){
-  const [a,b]=j.parents.map(k=>index.get(k))
-  add({id:j.id,name:j.name,type:'street',recovered:true,width:j.width,paths:[j.points],label:'',
-   sub:'Estimated join · '+a.name+' / '+b.name,alias:a.id+' '+b.id,
-   note:'Short connection inferred from the alignment of nearby streets. Width shown provisionally at '+j.width+' ft. Access and construction date remain open.'})
- }
- for(const road of phaseMap.approaches){
-  add({id:road.id,type:'street',name:road.name,label:road.name,width:road.width,recovered:true,
-    paths:[road.points],sub:'Streetcar approach · inferred for 1947',alias:'Record south of Young',note:road.note})
- }
- for(const road of [...phaseMap.extensions.roads,...phaseMap.bus.roads]){
-  const rail=road.rail
-  add({id:road.id,type:rail?'rail':'street',name:road.name,label:road.name,width:road.width,recovered:!rail,
-   sub:rail?'Exclusive streetcar track · estimated':road.id.startsWith('bus-')?'Bus corridor · estimated street':'Streetcar corridor · estimated street',
-   paths:[road.points],note:rail?'D35 · D301 · Separate railway crossing between Record and Oak Cliff. The approaches and elevation are provisional. Road vehicles cannot use it.':
-    (road.crossing?road.crossing+' ':'')+'D35 · D300 · D301 · Estimated connection between mapped streets. Provisional width of '+road.width+' ft. The precise alignment, paving and grade remain open.'})
- }
- const routes=services.map((s,i)=>{
-  const id='transit/local/'+s.line
-  const checks=tasks.filter(c=>c.key.startsWith(id+'/')&&(!c.key.includes('1947-')||c.key.endsWith(review.asOf)))
-  const mode={tram:'Streetcar',trolley:'Trolley coach',bus:'Bus'}[s.kind]
-  const r={id,type:'route',mode,tram:s.kind==='tram',line:s.line,name:s.line+' · '+s.name,sub:mode+' · Downtown model',alias:'Route '+s.line+' '+s.name,checks,
-   paths:s.parts.map(p=>[world(p.a),world(p.b)]),parts:s.parts,color:colors[i%colors.length],built:true,started:true,
-   note:s.sources+' · Circles with route numbers mark the limits of modeled service. The full historical line and Sunday timetable remain under study.'}
-  add(r)
-  r.stops=s.stops.map((p,k)=>{
-   const stop={type:'stop',name:p.name,id:id+'/stop/'+k,sub:mode+' · '+r.name,paths:[[world(p)]],parent:r,
-    checks:checks.filter(c=>/stops|shuttle/.test(c.key)),built:true,note:'Modeled boarding point. Exact 1947 stop location unverified.'}
-   // Choose the closest run before adding visual lane offsets.
-   let distance=Infinity
-   for(const {h,a,b} of s.parts){
-    const x=Math.max(Math.min(a.x,b.x),Math.min(p.x,Math.max(a.x,b.x)))
-    const y=Math.max(Math.min(a.y,b.y),Math.min(p.y,Math.max(a.y,b.y)))
-    const d=Math.hypot(x-p.x,y-p.y)
-    if(d<distance){distance=d;stop.h=h;stop.station=(h?p.x:p.y)*ft}
-   }
-   add(stop);return stop
-  })
-  return r
- })
- for(const {id,name,points,width,flow} of fleetGeometry.plaza){
-  add({id,type:'street',name,label:name,alias:'Triple Underpass Dealey Plaza',width,paths:[points],recovered:true,
-   sub:'Triple Underpass · '+(flow==='both'?'two-way':flow+'bound'),
-   note:'D62 · Section 7, page 5. The plaza streets pass under the railway. The reported 40 ft roadway width is carried through the estimated joins to D444. Centerlines and portal positions are approximate.'})
- }
- for(const {id,name,width,points} of [...corridorRoads,...reviewedStreets]){
-  add({id,type:'street',name,label:name,width,paths:[points],recovered:true,
-   sub:'Transit street · provisional',
-   note:'D35 · May 1942 operator map. Alignment estimated from the diagram and surviving streets. Width and March 1947 use remain open.'})
- }
- for(const {id,name,width,points,method,lines} of fleetGeometry.links){
-  const rail=method==='rail'
-  add({id,type:rail?'rail':'street',name,label:name,width,paths:[points],recovered:!rail,shape:rail?'line':undefined,
-   sub:'Transit connection · estimated',note:'Signs '+lines.join(', ')+' · '+(rail?'Exclusive rail.':method==='fit'?'Fitted to modern GIS.':'Estimated join.')+' Exact 1947 alignment remains open.'})
- }
- for(const {id,name,width,points} of fleetGeometry.referenceLinks){
-  add({id,type:'street',name,label:name,width,paths:[points],recovered:true,
-   sub:'Phase 1 reference',note:'Earlier provisional connection, excluded from Phase 0 service.'})
- }
  function reviewChanges(n,feet){
   const previous=review47[n]
   if(!previous)return ''
   return '<details><summary>Route review · '+(feet/5280).toFixed(2)+' mi</summary>'+
    '<p>Prototype 47 · '+previous[0].toFixed(2)+' mi</p><p>'+esc(previous[1])+'</p></details>'
  }
- const features=items.filter(f=>!f.parent&&f.type!=='route')
- const benchmark=streetNetwork(phaseMap,index)
- const network=streetNetwork({...phaseMap,graph:plazaNetwork(phaseMap.graph,index)},index)
- const streetTests=streetcarTests(routes,index,phaseMap.graph,benchmark.test('drive'))
- const circuit=network.trace(phaseMap.edits.loop)
- const pilotIds=phaseMap.edits.loop.map(r=>r[0])
- let auditMode='drive'
- const coachTests=streetcarTests(routes,index,phaseMap.graph,benchmark.test('drive'),true)
- streetcarRuns(routes,index,phaseMap)
- // Keep the source visit list for the original Downtown audit only.
- for(const r of routes){
-  const retired={16:['Main & St. Paul','Main & Ervay'],27:['Elm & Record','Elm & Market','Elm & Lamar']}
-  r.downtown=+r.line===31?[]:r.stops.filter(s=>!retired[r.line]?.includes(s.name))
-  for(const s of r.stops)if(!r.downtown.includes(s))s.retired=true
- }
- gamePlatforms(routes.flatMap(r=>r.downtown))
- routeStops(routes,phaseMap.stopRegister,index,add)
- // Fleet playback is deliberately isolated from the scored street and stop layers.
- const allRoutes=extendSunday(routes,phaseMap.stopRegister,index,add,colors)
- sundayLanes(allRoutes)
  let dateKey='sun',operatingLines=fleetNetwork(allRoutes,dateKey)
  const formatTime=seconds=>serviceTime(seconds,dateKey)
  const timetable=r=>operatingLines[+r.line-1].service
@@ -768,21 +459,11 @@ function createGameView(){
       neighbors.map(r=>button('data-go="'+r.n+'"',esc(r.name)+'<small>'+esc(r.sub)+'</small>')).join('')+'</details>':
      '<p class="gmAuditNote">No in-city connection is mapped for this section.</p>')
  }
- const places=[...cityDisplay.places,...cityDisplay.districts].map(([name,lon,lat],i)=>{
-  const district=i>=cityDisplay.places.length
-  const f={name,id:'municipality/'+searchText(name).replaceAll(' ','-'),type:'municipality',district,sub:district?'Water district · probable extent':'Outside Dallas · March 1947',
-   paths:[[project([lon,lat])]]}
-  add(f);return f
- })
- // Project locators have no implied neighborhood boundary.
- const locators=coverage.districts.filter(d=>d[2]).map(([name,cell,,x,y])=>{
-  const f={type:'district',id:'area/'+cell,name,sub:'District locator · '+cell,paths:[[[x,y]]],locator:cell}
-  add(f);return f
- })
- let W,H,cx,cy,scale,selected=null,focus=false,progress=false,frame=0
- const clampMap=(v,a,b)=>Math.min(b,Math.max(a,v))
- const motionOK=()=>typeof matchMedia==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches
- let flight=null,ghost=null,compare=false
+ let compare=false
+ const tapers=phaseMap.edits.tapers
+ const routeDashed=f=>trialSigns.includes(+f.line)
+ const stopSuffix=stop=>stop.outer?' · Estimated':''
+ const tipName=f=>f.type==='gis'?f.name+' · Modern GIS':f.name
  const comparing=()=>compare&&!progress&&!focus
  function compareButton(){
   const b=control('compare')
@@ -802,106 +483,17 @@ function createGameView(){
   visible.limits=true
   move(fit([reference]),620)
  }
- function home(){return [-410,-1120,W<620 ? .34:Math.min(.57,W/2730)]}
- function viewport(inspect){
-  if(!inspect)return [W/2,H/2,W-96,H-180]
-  const phone=W<=700
-  const left=phone?14:370,right=phone?52:72
-  const top=phone?110+(info.offsetHeight||H*.30):W<=840?112:82
-  const bottom=phone?54:key.hidden?65:Math.max(100,(key.offsetHeight||0)+74)
-  return [(W+left-right)/2,(H+top-bottom)/2,W-left-right,Math.max(72,H-top-bottom)]
- }
- function target([x,y],s,[u,v]){
-  return [x-(u-W/2)/s,y-(v-H/2)/s,s]
- }
- function fit(list,inspect=false){
-  const lo=k=>Math.min(...list.map(f=>f.box[k])),hi=k=>Math.max(...list.map(f=>f.box[k]))
-  const box=viewport(inspect),pad=inspect?Math.min(144,box[3]*.55):0
-  const s=clampMap(Math.min((box[2]-pad)/(hi(2)-lo(0)||1),(box[3]-pad)/(hi(3)-lo(1)||1)),.001,2)
-  return target([(lo(0)+hi(2))/2,(lo(1)+hi(3))/2],s,box)
- }
- function cancelMotion(){
-  flight=null
-  ghost?.remove();ghost=null
- }
- function move(to,duration=440,kind='travel'){
-  cancelMotion()
-  tip.hidden=true
-  if(!duration||!motionOK()){[cx,cy,scale]=to}
-  else flight={from:[cx,cy,scale],to,start:performance.now(),duration,kind}
-  queue()
- }
- function zoom(k,x=W/2,y=H/2,duration=230){
-  const [u,v,s]=flight?.kind==='zoom'?flight.to:[cx,cy,scale]
-  const next=clampMap(s*k,.001,5)
-  move([u+(x-W/2)*(1/s-1/next),v+(y-H/2)*(1/s-1/next),next],duration,'zoom')
- }
- function animate(now){
-  frame=0
-  if(flight){
-   const {from,to,start,duration,kind}=flight
-   const t=clampMap((now-start)/duration,0,1)
-   const ease=kind==='zoom'?1-(1-t)**3:t*t*(3-2*t)
-   scale=from[2]*(to[2]/from[2])**ease
-   // Interpolate reciprocal scale for pointer-anchored zoom. A point under
-   // the pointer remains there throughout the motion, including repeated ticks.
-   const p=from[2]===to[2]?ease:(1/from[2]-1/scale)/(1/from[2]-1/to[2])
-   cx=from[0]+(to[0]-from[0])*p
-   cy=from[1]+(to[1]-from[1])*p
-   if(t>=1){[cx,cy,scale]=to;flight=null}
-   else queue()
-  }
-  draw()
- }
- function queue(){if(!frame)frame=requestAnimationFrame(animate)}
- // The renderer replaces SVG elements, so fade the previous drawing as one
- // compositor layer. The new drawing owns hit testing from the first frame.
- function fade(){
-  if(!motionOK()||!canvas.animate)return
-  ghost?.remove()
-  const copy=document.createElementNS('http://www.w3.org/2000/svg','svg')
-  copy.setAttribute('class','gmGhost')
-  copy.setAttribute('aria-hidden','true')
-  copy.innerHTML=canvas.innerHTML.replaceAll('gmPath','gmOldPath')
-  canvas.after(copy)
-  ghost=copy
-  copy.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-in-out'}).onfinish=()=>{
-   copy.remove()
-   if(ghost===copy)ghost=null
-  }
- }
- function resize(){
-  if(root.hidden)return
-  if(W!==canvas.clientWidth||H!==canvas.clientHeight)cancelMotion()
-  W=canvas.clientWidth;H=canvas.clientHeight
-  if(!scale){
+ const status=f=>mapStates[f.assessment.state][0]
+ const references=()=>visible.archive||['checkRoute','circuit','mileage'].includes(selected?.type)
+ const chip=f=>'<span class="gmStatus"><i style="background:'+status(f)+'"></i>'+mapStates[f.assessment.state][1]+'</span>'
+ function initializeView(){
    if(root.hasAttribute?.('data-review-city')){
     compare=false;visible.corridors=false;visible.route=false
     ;[cx,cy,scale]=fit([reference])
    }else [cx,cy,scale]=home()
    compareButton()
-  }
-  queue()
  }
- const screen=([x,y])=>[(x-cx)*scale+W/2,(y-cy)*scale+H/2]
- const near=([x,y],m=0)=>x>=-m&&x<=W+m&&y>=-m&&y<=H+m
- const point=p=>p.map(v=>v.toFixed(1)).join(',')
- const path=pts=>'M'+pts.map(point).join('L')
- const status=f=>mapStates[f.assessment.state][0]
- const references=()=>visible.archive||['checkRoute','circuit','mileage'].includes(selected?.type)
- const batches=new Map()
- for(const f of features.filter(f=>f.network))for(const archive of [false,true]){
-  const {width,context}=f,key=[width,context,status(f),archive].join('/')
-  if(!batches.has(key))batches.set(key,{width,context,archive,status:status(f),d:''})
-  for(const p of phaseStreetPaths(f,archive))batches.get(key).d+=path(p)
- }
- const returnTrace=(trip,color)=>'<path data-return="true" d="'+path(trip.returning.track.map(screen))+'" stroke="'+color+'" stroke-width="2.4" stroke-dasharray="6 5" opacity=".72"/>'
- const tag=f=>' data-feature="'+f.n+'"'
- const active=f=>f===selected||f===selected?.parent
- const button=(data,label)=>'<button '+data+'>'+label+'</button>'
- const chip=f=>'<span class="gmStatus"><i style="background:'+status(f)+'"></i>'+mapStates[f.assessment.state][1]+'</span>'
- function draw(){
-  if(root.hidden||!W)return
+ function drawBase(){
   const printing=visible.print&&!progress&&!focus
   paper.setAttribute('class',printing?'on':'')
   if(printing&&paper.getContext){
@@ -925,84 +517,9 @@ function createGameView(){
    estimates.setAttribute('transform','translate('+(W/2-cx*scale)+' '+(H/2-cy*scale)+') scale('+scale+')')
    estimates.setAttribute('opacity','1')
   }else estimates.setAttribute('opacity','0')
-  const ids=grid.draw(cx,cy,scale,W,H) 
-  const grounds=[],rails=[],leaders=[],boxes=[],labels=[],fills=[],cases=[],roads=[],water=[],dots=[],lines=[],endpoints=[],hits=[],candidates=[],highlight=[]
-  function reserve(x,y,w,h){
-   const box=[x-w/2,y-h/2,x+w/2,y+h/2]
-   if(box[0]<2||box[2]>W-2||box[1]<2||box[3]>H-2||boxes.some(b=>b[2]>box[0]&&b[0]<box[2]&&b[3]>box[1]&&b[1]<box[3]))return false
-   boxes.push(box);return true
-  }
-  // Batch narrow corridors at city scale. At street scale use individually
-  // selectable SVG paths with names, shoulders and per-feature review states.
-  const overview=scale<.044
-  if(overview&&visible.street&&visible.network&&!focus){
-   const transform='translate('+(W/2-cx*scale)+' '+(H/2-cy*scale)+') scale('+scale+')'
-   for(const batch of batches.values()){
-    if(batch.archive!==references()||!batch.d)continue
-    const w=Math.max(.95,batch.width*scale),ink=progress?batch.status:'#fffdf6'
-    const p='<path vector-effect="non-scaling-stroke" transform="'+transform+'" opacity="'+(batch.context ? .58:1)+'" d="'+batch.d+'"'
-    cases.push(p+' stroke-width="'+(w+(scale<.011 ? .72:1.05))+'"/>')
-    roads.push(p+' stroke="'+ink+'" stroke-width="'+w+'"/>')
-   }
-  }
-  for(const f of features){
-   if(f.id==='R11-051')continue
-   if(f.network&&(!visible.network||overview&&!active(f)))continue
-   if(f.part&&!visible.parts||f.recovered&&!visible.recovered||!visible[f.type]||f.type==='building'&&scale<.056||focus&&f.regional)continue
-   const [x,y,x2,y2]=f.box
-   if(x>cx+W/2/scale||x2<cx-W/2/scale||y>cy+H/2/scale||y2<cy-H/2/scale)continue
-   if(f.county&&!active(f)&&Math.max(x2-x,y2-y)*scale<2)continue
-   const paths=scale<.018&&f.overview&&!active(f)?[f.overview]:phaseStreetPaths(f,references())
-   if(!paths.length)continue
-   const shapes=paths.map(r=>r.map(screen)),building=f.type==='building',wet=f.type==='water'
-   if(f.shape){
-    const pts=shapes[0],p=f.county&&f.shape==='line'?pts[Math.floor(pts.length/2)]:screen(f.center),d=shapes.map(path).join(''),polygon=f.shape==='polygon',rail=f.type==='rail',wet=f.type==='water'
-    const color=progress&&!f.county?status(f):rail?(f.id.startsWith('geo-tram-')?'#8b684b':'#625549'):wet?'#6399a7':f.type==='crossing'?'#724d38':'#659068'
-    if(f.shape==='point'){
-     if(scale<.021&&!active(f))continue
-     rails.push('<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(active(f)?7:4)+'" fill="'+color+'" stroke="#fffdf5" stroke-width="1.5"'+tag(f)+'/>' )
-    }else if(polygon){
-     grounds.push('<path d="'+d+'Z" fill-rule="evenodd" fill="'+color+'" fill-opacity="'+(wet ? .76:.40)+'" stroke="'+color+'" stroke-width="'+(f.county ? .6:1.4)+'"'+tag(f)+'/>')
-    }else{
-     const weight=rail?(overview?1.8:2.5):f.channel?Math.max(3,Math.min(90,f.channel*scale)):Math.max(.8,Math.min(3,scale*32))
-     const stroke='<path d="'+d+'" stroke="'+color+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+weight+'"'+tag(f)+'/>'
-     ;(rail?rails:water).push(stroke)
-     if(rail)rails.push('<path d="'+d+'" stroke="#f6efe1" stroke-width="1" stroke-dasharray="4 6" pointer-events="none"/>')
-     if(!f.county||!overview||rail||f.channel)hits.push('<path d="'+d+'" stroke-width="9"'+tag(f)+'/>')
-    }
-    if(active(f))highlight.push('<path d="'+d+(polygon?'Z':'')+'" stroke="#102f29" stroke-width="3" stroke-dasharray="4 3"/>')
-    if(visible.labels&&f.label&&(scale>.028||f.channel||f.county&&polygon&&(x2-x)*scale>90))candidates.push({f,p:[p[0],p[1]-(f.shape==='point'?15:0)],size:1000})
-    continue
-   }
-   const d=shapes.map(pts=>path(pts)+(building?'Z':'')).join('')
-   const line='<path d="'+d+'"'+(f.context?' opacity=".58"':'')
-   const color=progress?status(f):wet?'#6097a1':building?(f.label?'#b5b3a0':'#c9c4b2'):'#fffdf6'
-   if(building){
-    fills.push(line+tag(f)+' fill-rule="evenodd" '+(f.shelter?'fill-opacity=".52" stroke-dasharray="3 2" ':'')+'fill="'+color+'" stroke="#f6f1e4" stroke-width=".85"/>')
-    if(visible.labels&&!focus&&f.label&&scale>.28)candidates.push({f,p:screen(f.center),size:(x2-x)*(y2-y)})
-   }else{
-    const weight=wet?(f.kind==='river'?5:2):Math.max(.95,scale*f.width)
-    const taper=phaseMap.edits.tapers[f.id]
-    if(taper&&scale>.055){
-     const from=index.get(taper.from)
-     const pts=streetTaper(shapes[0],scale*from.width,weight,scale*taper.feet)
-     if(pts){
-      const outline='<path d="'+path(pts)+'Z"'
-      cases.push(outline+' stroke-width="1.8"/>')
-      roads.push(outline+tag(f)+' fill="'+color+'"/>')
-     }
-    }
-    if(!wet)cases.push(line+' stroke-width="'+(weight+(scale>.1?1.8:.8))+'"/>')
-    ;(wet?water:roads).push(line+tag(f)+' stroke="'+color+'" stroke-width="'+weight+'"'+(f.kind==='former'?' stroke-dasharray="5 5"':'')+'/>')
-    if(weight<9)hits.push(line+tag(f)+' stroke-width="9"/>')
-    if(visible.labels&&f.label&&(!focus||scale>.35)){
-     const pts=shapes[0],first=pts[0],last=pts.at(-1)
-     const len=Math.hypot(first[0]-last[0],first[1]-last[1])
-     if(len>f.label.length*7+22)candidates.push({f,pts: first[0]>last[0]?pts.slice().reverse():pts,len,wet})
-    }
-   }
-   if(active(f))highlight.push(line+' fill="none" stroke="#122f2c" stroke-width="3" stroke-dasharray="7 3"/>')
-  }
+  return grid.draw(cx,cy,scale,W,H)
+ }
+ function drawOverlays(highlight){
   if(selected?.type==='mileage'&&visible.street&&visible.network){
    const {area,job}=selected
    const line=(p,ink,size)=>'<path d="'+path(p.map(screen))+'" stroke="'+ink+'" stroke-width="'+size+'"/>'
@@ -1028,7 +545,6 @@ function createGameView(){
    if(selected.previous)for(const p of Object.values(phaseMap.prior))highlight.push(run(p,'#fff6e4',6,'6 5'),run(p,'#ae3725',3.5,'6 5'))
   }
   if(selected?.type==='gis'&&comparing())highlight.push('<path d="'+selected.paths.map(r=>path(r.map(screen))).join('')+'" stroke="#0b5a80" stroke-width="5"/>')
-  reference.placeNames(places,screen,reserve,visible.labels,scale)
   if(visible.route&&selected?.type==='fleet'){
    const f=selected
    if(visible.street&&visible.recovered)for(const link of fleetGeometry.links){
@@ -1042,149 +558,30 @@ function createGameView(){
     const d=path(l.trip.track.map(screen))
     highlight.push('<path d="'+d+'" stroke="'+fleetColor(l)+'" opacity="'+(f.line ? .88:.48)+'" stroke-width="'+(f.line?4:2)+'" '+(l.trial?'stroke-dasharray="7 4"':'')+'/>')
    }
-  }else if(visible.route){
-   const gap=clampMap(scale*27,1.7,5.5),width=gap*.73,ends=[],boarding=new Map()
-   for(const f of allRoutes){
-    const base=progress?status(f):focus?f.color:'#886143'
-    const color=active(f)&&!progress&&!focus?'#a0341f':base
-    // Fit the tested streets before applying visual lane offsets.
-    if(active(f)&&f.trip?.returning)lines.push(returnTrace(f.trip,color))
-    const tested=f.trip?.segments||f.test?.segments
-    const paths=tested?tested.map(s=>s.points):f.paths
-    const parts=tested?tested.map(s=>f.trip?.segments?s.part:f.parts[s.part]):f.parts
-    const runs=paths.map(([a,b],i)=>{
-     const offset=parts[i].lane*gap
-     const shift=p=>{
-      const [x,y]=screen(p),normal=parts[i].normal
-      if(normal)return [x+normal[0]*offset,y+normal[1]*offset]
-      return parts[i].h?[x+.24254*offset,y+.97014*offset]:[x+.97014*offset,y-.24254*offset]}
-     return [shift(a),shift(b)]
-    })
-    for(let i=1;i<runs.length;i++){
-     const prev=runs[i-1],next=runs[i]
-     if(parts[i-1].normal||parts[i].normal){
-      prev[1]=next[0]=tramMix(prev[1],next[0],.5)
-     }else if(parts[i-1].h!==parts[i].h){
-      const a=prev[1],b=next[0],dx=b[0]-a[0],dy=b[1]-a[1],u=parts[i].h?[.24254,.97014]:[.97014,-.24254]
-      const t=dx*u[0]+dy*u[1]
-      prev[1]=next[0]=[a[0]+u[0]*t,a[1]+u[1]*t]
-     }
-    }
-    const d=path(runs.flat()),line='<path '+(trialSigns.includes(+f.line)?'stroke-dasharray="7 4" ':'')+'d="'+d+'"'
-    const dim=selected&&(selected.type==='route'||selected.parent)&&!active(f)
-    if(progress)lines.push(line+' stroke="#fffaf0" stroke-width="'+(width+1.55)+'"/>')
-    lines.push(line+tag(f)+' stroke="'+color+'" stroke-width="'+width+'" opacity="'+(dim ? .26:focus||progress||active(f)?1:.52)+'"/>')
-    if(active(f))highlight.push(line+' stroke="'+color+'" stroke-width="'+(width+1.5)+'"/>')
-    hits.push(line+tag(f)+' stroke-width="'+(focus?9:5)+'"/>')
-    for(const i of [0,1]){
-     const k=i?runs.length-1:0,p=runs[k][i],q=runs[k][1-i]
-     if(!near(p))continue
-     const h=parts[k].h,axis=h?0:1
-     ends.push({f,color,p,h,terminal:f.trip?.from?(i?f.trip.to:f.trip.from):null,base:screen(paths[k][i]),sign:Math.sign(p[axis]-q[axis])||1,tolerance:scale*6})
-    }
-    if(scale>=(focus ? .24:.55))for(const stop of f.calls){
-     if(!near(screen(stop.center)))continue
-     // Place the boarding symbol on its own display lane. Keep the source point untouched.
-     const [sx,sy]=screen(stop.center)
-     let x=sx,y=sy,best=Infinity
-     for(const [[ax,ay],[bx,by]] of runs){
-      const dx=bx-ax,dy=by-ay
-      const t=clampMap(((sx-ax)*dx+(sy-ay)*dy)/(dx*dx+dy*dy||1),0,1)
-      const px=ax+t*dx,py=ay+t*dy,distance=Math.hypot(px-sx,py-sy)
-      if(distance<best){x=px;y=py;best=distance}
-     }
-     if(!boarding.has(stop.platform))boarding.set(stop.platform,[])
-     boarding.get(stop.platform).push({stop,color,x,y,dim})
-    }
-   }
-   for(const [platform,points] of boarding){
-    const hit=points.find(p=>selected===p.stop)||points.find(p=>!p.dim)
-    if(!hit)continue
-    const {stop,color}=hit
-    const r=selected===stop?7:4.3
-    const label=esc(stop.name+(stop.outer?' · Estimated':'')+' · '+points.map(p=>p.stop.parent.name).join(' / '))
-    let shape
-    if(points.length===1){
-     const {x,y}=hit
-     if(!near([x,y],r))continue
-     boxes.push([x-r-2,y-r-2,x+r+2,y+r+2])
-     shape='<circle cx="'+x+'" cy="'+y+'" r="'+r+'"'
-    }else{
-     // A single round-ended bar across the outermost serving lanes.
-     // Resolve a common station, preserving the direction of the street.
-     const theta=Math.atan2(1,4)
-     const angle=platform.angle??(platform.h?Math.PI/2-theta:-theta)
-     const u=Math.cos(angle),v=Math.sin(angle)
-     const offsets=points.map(p=>p.x*u+p.y*v)
-     const lo=Math.min(...offsets),hi=Math.max(...offsets)
-     const across=points.reduce((s,p)=>s+p.y*u-p.x*v,0)/points.length
-     const x=(lo+hi)*u/2-across*v,y=(lo+hi)*v/2+across*u
-     const dx=Math.abs(u)*(hi-lo)/2+r+2,dy=Math.abs(v)*(hi-lo)/2+r+2
-     if(!near([x,y],Math.max(dx,dy)))continue
-     boxes.push([x-dx,y-dy,x+dx,y+dy])
-     const w=hi-lo+2*r
-     shape='<rect transform="translate('+x+' '+y+') rotate('+angle*180/Math.PI+')" x="'+(-w/2)+'" y="'+(-r)+'" width="'+w+'" height="'+2*r+'" rx="'+r+'"'
-    }
-    const stroke=progress?status(stop):points.length>1&&focus&&!active(stop.parent)?'#183e38':color
-    dots.push(shape+tag(stop)+' data-lines="'+points.map(p=>p.stop.parent.line).join(' ')+'" stroke="'+stroke+'" stroke-width="2.6" fill="#fffdf5"><title>'+label+'</title>'+(points.length>1?'</rect>':'</circle>'))
-   }
-   const obstacles=[]
-   const origin=canvas.getBoundingClientRect()
-   for(const el of $$('#game-map .gmTools > *,#gmBar,#gmKey,.gmZoom')){
-    if(el.hidden)continue
-    const b=el.getBoundingClientRect()
-    obstacles.push([b.left-origin.left,b.top-origin.top,b.right-origin.left,b.bottom-origin.top])
-   }
-   for(const {f,color,p:[x,y],a,b,elbow,terminal} of gameCallouts(ends,W,H,boxes,obstacles)){
-    leaders.push('<path'+tag(f)+' d="M'+x+','+y+'L'+point(elbow)+'L'+a+','+b+'" stroke="'+color+'" stroke-width="1.3"/>')
-    endpoints.push('<g'+tag(f)+'><circle cx="'+a+'" cy="'+b+'" r="10.5" fill="'+color+'" stroke="#fff" stroke-width="1.5"/><text x="'+a+'" y="'+(b+3.7)+'" text-anchor="middle" font-size="11" fill="white" stroke="#1a332d" stroke-width="1.6">'+f.line+'</text><title>'+esc(terminal?terminal.join(' · '):'Model limit · '+f.name)+'</title></g>')
-   }
   }
+ }
+ function collectLabels(candidates){
   if(comparing()&&visible.labels&&scale>.08)reference.labels(screen,candidates)
-  if(visible.labels&&!visible.coverage&&!focus&&scale<.043){
-   for(const f of locators){
-    const [x,y]=screen(f.center)
-    if(!reserve(x,y,f.name.length*7.6+10,24))continue
-    labels.push('<text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="13" font-weight="700" stroke="#f9f6e9" stroke-width="4" fill="#284841">'+esc(f.name)+'</text>')
-   }
-  }
-  const labeled=new Map()
-  for(const {f,p,pts,len,wet} of candidates.sort((a,b)=>(a.f.type==='gis')-(b.f.type==='gis')||(b.len||0)-(a.len||0)||(b.size||0)-(a.size||0))){
-   const label=f.label,mid=p||pts[0].map((v,i)=>(v+pts.at(-1)[i])/2)
-   const [x,y]=mid
-   if(!near(mid)||labeled.get(label)?.some(q=>Math.hypot(q[0]-x,q[1]-y)<(p?460:220)))continue
-   const w=label.length*(p?6.5:7.2)+14
-   if(p){
-    if(!reserve(x,y,w,24))continue
-    labels.push('<text x="'+x+'" y="'+(y+4)+'" font-size="12" fill="#2c433b" stroke="#fff9e9" stroke-width="3" text-anchor="middle">'+esc(label)+'</text>')
-   }else{
-    const a=pts[0],b=pts.at(-1)
-    if(!reserve(x,y,w*Math.abs(b[0]-a[0])/len+16,w*Math.abs(b[1]-a[1])/len+16))continue
-    const id='gmPath'+f.n
-    labels.push('<path id="'+id+'" d="'+path(pts)+'" fill="none"/><text dy="4" text-anchor="middle" font-size="13" fill="'+(f.type==='gis'?'#254a60':wet?'#164967':'#514735')+'" stroke="#fffdf6" stroke-width="3.5"><textPath href="#'+id+'" startOffset="50%">'+esc(label)+'</textPath></text>')
-   }
-   if(!labeled.has(label))labeled.set(label,[])
-   labeled.get(label).push(mid)
-  }
-  const group=(arr,style='')=>'<g '+style+'>'+arr.join('')+'</g>'
+ }
+ function drawTrip(highlight){
   if(selected?.type==='streetcar'&&selected.run&&visible.route){
    const pts=selected.run.map(screen),d=path(pts)
    highlight.push('<path d="'+d+'" stroke="#fff9e9" stroke-width="9"/><path data-trace="streetcar" d="'+d+'" stroke="#00675d" stroke-width="5"/>')
    for(const [x,y] of [pts[0],pts.at(-1)])highlight.push('<circle cx="'+x+'" cy="'+y+'" r="5" fill="#fff9e9" stroke="#00675d" stroke-width="3"/>')
    if(!flight&&motionOK())highlight.push('<circle r="5" fill="#a23420" stroke="#fff9e9" stroke-width="2"><animateMotion dur="1.8s" fill="freeze" path="'+d+'"/></circle>')
   }
-  canvas.innerHTML='<g stroke-linejoin="round" stroke-linecap="round" fill="none">'+
-   group([...grounds,...water,group(cases,'stroke="'+(scale<.055?'#998f7d':'#c0b9a4')+'"'),...roads,...rails,...fills],'opacity="'+(focus ? .42:1)+'"')+
-   group(lines)+group(highlight,'pointer-events="none"')+group(labels,'pointer-events="none"')+
-   group(hits,'stroke="transparent"')+group(dots)+group(leaders)+group(endpoints)+ids+(selected?.type==='fleet'&&visible.route?'<g id="gmUnits"></g>':'')+(selected?.train&&visible.route?carIcon:'')+'</g>'
+ }
+ function paintVehicles(){
   if(selected?.type==='fleet'&&visible.route)paintFleet(selected)
   if(selected?.train&&visible.route)paintCar(selected.train)
-  const target=(W<520?58:92)/scale
-  const dist=[5,10,20,25,50,100,200,500,1000,2000,2640,5280,10560,26400,52800].filter(n=>n<=target).at(-1)||5
-  $('#gmScale').innerHTML=(dist>=2640?dist/5280+' mi':dist+' ft')+'<b style="width:'+Math.round(dist*scale)+'px"></b>'
  }
- const control=k=>$('[data-gm="'+k+'"]')
- const close=button('data-gm="close" class="gmClose" aria-label="Close panel"','×')
+ function tap(down){
+  if(down?.unit&&selected?.type==='fleet'){
+   const b=selected.day.fleet[down.unit-1],p=fleetAt(b,selected.time)
+   if(p)openFleet(p.line.n,selected.full,b.id)
+  }else if(down){if(selected?.type!=='fleet'){if(down.f)pick(down.f,false);else clear()}}
+ }
+ /*:surface*/
  // Keep the moving vehicle separate from the expensive map redraw.
  const carIcon='<g id="gmVehicle" pointer-events="none"><rect x="-23" y="-5" width="46" height="10" rx="4.5" fill="#123a33" stroke="#fff9ea" stroke-width="2"/><rect x="-16" y="-3" width="32" height="6" rx="2" fill="#dcab53"/><path d="M-8-3v6M0-3v6M8-3v6" stroke="#123a33"/><circle cx="19" r="2" fill="#fff9ea"/></g>'
  function paintCar(car){
@@ -1510,8 +907,6 @@ function createGameView(){
   if(k==='route'&&!visible.route)focus=false
   update()
  }
- const pointers=new Map()
- const local=e=>{const b=canvas.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
  function feature(e){
   const f=items[e.target.closest('[data-feature]')?.dataset.feature]
   if(visible.coverage&&!progress&&!focus&&!comparing()&&(!f||scale<.025)){
@@ -1522,55 +917,6 @@ function createGameView(){
   const [u,v]=local(e)
   return reference.nearest([cx+(u-W/2)/scale,cy+(v-H/2)/scale],(e.pointerType==='touch'?10:5)/scale)
  }
- let down=null
- canvas.onpointerdown=e=>{
-  if(e.button!==0)return
-  cancelMotion()
-  tip.hidden=true
-  const p=local(e)
-  pointers.set(e.pointerId,p);down=pointers.size===1?{p,f:feature(e),unit:e.target.closest?.('[data-unit]')?.dataset.unit}:null
-  canvas.setPointerCapture(e.pointerId)
- }
- function gesture(){
-  const [[x,y],[a,b]=[x,y]]=pointers.values()
-  return [(x+a)/2,(y+b)/2,Math.hypot(x-a,y-b)]
- }
- canvas.onpointermove=e=>{
-  const p=local(e)
-  if(!pointers.has(e.pointerId)){
-   const f=feature(e);tip.hidden=!f||e.pointerType==='touch'
-   if(!tip.hidden){tip.textContent=f.platform?.members.length>1?f.name+' · Routes '+f.platform.members.map(s=>s.parent.line).join(', '):f.type==='gis'?f.name+' · Modern GIS':f.name;tip.style.left=Math.max(5,Math.min(W-214,p[0]+13))+'px';tip.style.top=Math.max(3,p[1]-42)+'px'}
-   return
-  }
-  const [x,y,d]=gesture()
-  pointers.set(e.pointerId,p)
-  const [a,b,t]=gesture()
-  if(down&&Math.hypot(down.p[0]-p[0],down.p[1]-p[1])>4)down=null
-  if(down)return
-  cx-=(a-x)/scale;cy-=(b-y)/scale
-  if(t&&d)zoom(t/d,a,b,0);else queue()
- }
- canvas.onpointerleave=()=>tip.hidden=true
- canvas.onpointerup=e=>{
-  if(!pointers.delete(e.pointerId))return
-  if(down?.unit&&selected?.type==='fleet'){
-   const b=selected.day.fleet[down.unit-1],p=fleetAt(b,selected.time)
-   if(p)openFleet(p.line.n,selected.full,b.id)
-  }else if(down){if(selected?.type!=='fleet'){if(down.f)pick(down.f,false);else clear()}}
-  down=null
- }
- canvas.onlostpointercapture=canvas.onpointercancel=e=>{pointers.delete(e.pointerId);down=null}
- canvas.addEventListener('wheel',e=>{e.preventDefault();tip.hidden=true;zoom(Math.exp(-clampMap(e.deltaY*(e.deltaMode?16:1),-170,170)*.003),...local(e),170)},{passive:false})
- canvas.onkeydown=e=>{
-  if(['+','=','-'].includes(e.key))zoom(e.key==='-' ? .75:1.333)
-  else if(e.key.startsWith('Arrow')){
-   const [x,y,s]=flight?.kind==='pan'?flight.to:[cx,cy,scale]
-   move([x+((e.key==='ArrowRight')-(e.key==='ArrowLeft'))*96/s,
-    y+((e.key==='ArrowDown')-(e.key==='ArrowUp'))*96/s,s],190,'pan')
-  }else return
-  e.preventDefault()
- }
- root.onkeydown=e=>{if(e.key==='Escape'&&(!info.hidden||!menu.hidden)){e.preventDefault();clear();canvas.focus()}}
  const grid=coverageView({panel,button,screen,move,fit,reference,visible,index,control,canvas,info,canShow:()=>!progress&&!focus,close:clear})
  new ResizeObserver(resize).observe(canvas)
  return {show(name){if(name==='photos')gallery();else resize()}}
