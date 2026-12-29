@@ -218,7 +218,14 @@ const elmCommerceVisits=[
  ['D3E','Roos-Freedman','800–802 Commerce · Garment factory',186,8.84,2.66,.277],
  ['B7E','S. H. Kress','1404–10 Elm · Variety store',677.9,184.6,3.14,.36],
  ['D3E','Justin McCarthy','805–07 Jackson · Garment factory',213,-96.7,0,.255]]
-const pendingVisits=[...landmarkVisits11,...landmarkVisits12,...landmarkVisits13,...landmarkVisits14,...landmarkVisits15,...landmarkVisits16,...elmCommerceVisits]
+const youngElmVisits=[
+ ['D4W','Texas Drug','900 Commerce · Former drug warehouse',255,9,2.34,.37],
+ ['F7W','Trezevant and Cochran','Young at Park · Insurance offices',1016.5,-272.5,-.813,.26],
+ ['E7','Fox film exchange','Wood at St Paul · Twentieth Century Fox',959.5,-185,.671,.24],
+ ['B9','Volk Brothers','1806 Elm · Department store',947,185,-2.74,.5],
+ ['A6','Strand Theatre','1209 Elm · Former Wade Theatre',588,167,.102,.274],
+ ['D4W','Lamar warehouses','Jackson at Lamar · Texas Drug south end',255,-97,.78,.319]]
+const pendingVisits=[...landmarkVisits11,...landmarkVisits12,...landmarkVisits13,...landmarkVisits14,...landmarkVisits15,...landmarkVisits16,...elmCommerceVisits,...youngElmVisits]
 function guideDestinations(){
  const featured=[0,10,6,43,3,1,72,65,39,41,13,18,77,64]
  const items=visits.map(([key,name,note,x,z],i)=>({
