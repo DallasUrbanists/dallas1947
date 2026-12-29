@@ -1,13 +1,40 @@
 // Decode one frame ahead. Keep the outgoing image opaque throughout the dissolve.
-const titleReel={index:0,due:0,paused:false,frames:[],next:null,ready:false,failed:0}
+const titleReel={index:0,due:0,paused:false,frames:[],next:null,ready:false,failed:0,last:null}
+function shuffleTitleFrames(){
+ const r=titleReel,a=r.frames
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  const tmp=a[i];a[i]=a[j];a[j]=tmp
+ }
+ // Keep the boundary between two shuffled decks free of back-to-back repeats.
+ if(a.length>1&&a[0]===r.last){
+  const j=1+Math.floor(Math.random()*(a.length-1))
+  a[0]=a[j];a[j]=r.last
+ }
+ r.index=0
+}
+function restartTitle(){
+ const r=titleReel
+ if(!r.next)return
+ shuffleTitleFrames()
+ r.failed=0
+ r.due=0
+ r.paused=false
+ $('titlePause').setAttribute('data-paused','false')
+ $('titlePause').setAttribute('aria-label','Pause slideshow')
+ $('titleReel').replaceChildren()
+ $('titleCaption').hidden=true
+ prepareTitleImage()
+}
 function prepareTitleImage(){
  const r=titleReel
  const image=new Image()
  r.next=image
  r.ready=false
  image.alt=''
- image.onload=()=>{r.ready=true}
+ image.onload=()=>{if(r.next===image)r.ready=true}
  image.onerror=()=>{
+  if(r.next!==image)return
   r.index=(r.index+1)%r.frames.length
   if(++r.failed<r.frames.length)prepareTitleImage()
  }
@@ -18,6 +45,7 @@ function titleFrame(now){
  const r=titleReel, reel=$('titleReel')
  if(!r.next){
   r.frames=JSON.parse($('titleData').textContent)
+  shuffleTitleFrames()
   $('titlePause').onclick=()=>{
    r.paused=!r.paused
    r.due=performance.now()+4000
@@ -36,7 +64,8 @@ function titleFrame(now){
   $('titleName').textContent=r.frames[r.index].name
   $('titleCaption').hidden=false
   r.due=now+4000
-  r.index=(r.index+1)%r.frames.length
+  r.last=r.frames[r.index]
+  if(++r.index===r.frames.length)shuffleTitleFrames()
   r.failed=0
   prepareTitleImage()
  }
