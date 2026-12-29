@@ -52,7 +52,12 @@ function openPaper(r,card,route){
 }
 function paintPaper(){
  const {face}=paper,r=paper.active
- face.firstChild.innerHTML='<div class="paperTools">'+paperControls()+'<button data-close>Close ×</button></div><section class="print">'+masthead(r)+'<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1><p>'+r.points.map((s,i)=>paperClaim('point'+i,s)).join(' — ')+'</p>'+passengerGuide(r)+timetable()+journeyActions()+noteTools()+'<footer>Dallas 1947 · Reconstructed passenger guide</footer></section>'
+ const end=r.points.length-1
+ const change=paper.reverse?'<button id="rideWay" class="inkLink">Change direction ⇄</button>':''
+ face.firstChild.innerHTML='<section class="print"><button data-close>Close ×</button>'+masthead(r)+
+  '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
+  '<p class="journeyLine">From '+paperClaim('point0',r.points[0])+' to '+paperClaim('point'+end,r.points[end])+' '+change+'</p>'+
+  passengerGuide(r)+timetable()+noteTools()+'</section>'
 }
 
 function passengerGuide(r){
@@ -67,7 +72,7 @@ function passengerGuide(r){
  const fare=local?paperClaim('cash','5¢','Invented','Working flat cash fare.'):price(prices.length-1)
  const quote=local?'':'<details><summary>Fares from '+esc(r.points[0])+'</summary>'+r.points.slice(1,-1).map((t,i)=>'<p>'+esc(t)+' · '+price(i+1)+'</p>').join('')+'Return · '+paperClaim('return-'+Number(paper.back),money(Math.round(prices.at(-1)*.36)*5),'Invented','Two singles less ten percent, rounded to a nickel.')+'</details>'
  const where=local||r.points[0]!=='Dallas'?r.points[0]:op==='swg'?'812 Commerce Street':electric?'Dallas Interurban Building':rail?'Dallas Union Terminal':'the motor coach station'
- return '<div class="issue">'+paperClaim('date',paperDays[paper.day]+', 1947','Verified','Calendar date of this edition.')+(b.number?' · No. '+paperClaim('trainNo',b.number,'Estimated','Number in the corresponding timetable.',b.refs):'')+' • '+paperClaim('mode',r.line?city.routes.find(x=>x.line==r.line).mode:electric?'Electric interurban':rail?'Passenger train':op==='metro'?'Bus':'Motor coach')+'</div><div class="columns">'+
+ return '<div class="issue">'+paperControls()+(b.number?' · No. '+paperClaim('trainNo',b.number,'Estimated','Number in the corresponding timetable.',b.refs):'')+' • '+paperClaim('mode',r.line?city.routes.find(x=>x.line==r.line).mode:electric?'Electric interurban':rail?'Passenger train':op==='metro'?'Bus':'Motor coach')+'</div><div class="columns">'+
  section('Tickets & fares',c('buy',local?'Have your change ready for the operator.':'Purchase your ticket at the station window before boarding.')+' '+c('retain',local?'Ask for a transfer when paying your fare.':'Retain the ticket for inspection. Ask the agent about return fares and connections.')+'<p>One way · '+fare+quote+'</p>')+
  section('Where to board',paperClaim('where',where,'Estimated','Board at the origin. Confirm the departure gate on arrival.',op==='swg'?['D30']:electric?['D55']:b.refs)+' · '+c('early',local?'Wait at the curb and signal the operator.':'Allow twenty minutes before departure. Confirm your boarding point with the agent.')+' '+(rail?c('train','Ask for the '+r.name+'.'):c('sign','Look for '+(local?r.line+' '+r.name:r.points.at(-1)).toUpperCase()+' on the destination sign.')))+
  (local?section('On the car',c('seat','Keep the aisle clear.')+' '+c('exit','Signal before your stop.')):section('Baggage',c('bag','Carry small bags with you. Present trunks at the baggage counter half an hour early.')+' '+c('check','Inquire about excess charges. Keep your check to claim baggage on arrival.')))+
@@ -114,18 +119,23 @@ function paperRoute(route){
  const notes=p.face.querySelector('#annotationMode')
  notes.onchange=()=>{p.notes=notes.checked;p.focus='annotationMode';p.path=null;paperRoute(route.split('/fact/')[0])}
  if(route.includes('/fact/'))showFact(route.split('/fact/')[1])
- p.face.querySelectorAll('select').forEach(el=>el.onchange=()=>{
-  if(el.id==='rideTrip')return navigateAtlas(timetablePath(p)+(el.value?'/'+el.value:''))
-  p.focus=el.id
-  navigateAtlas('routes/'+p.id+'/'+$('#rideDay').value+'/'+$('#rideWay').value)
- })
+ const dayChoice=p.face.querySelector('#rideDay')
+ dayChoice.onchange=()=>{
+  p.focus='rideDay'
+  navigateAtlas(timetablePath(p,dayChoice.selectedIndex))
+ }
+ const way=p.face.querySelector('#rideWay')
+ if(way)way.onclick=()=>{
+  p.focus='rideWay'
+  navigateAtlas('routes/'+p.id+'/'+serviceDays[p.day]+'/'+(p.back?'out':'return'))
+ }
  if(p.focus){$('#'+p.focus)?.focus({preventScroll:true});p.focus=null}
  const grid=p.face.querySelector('.timesheet')
  if(!grid)return
  if(p.trip&&!route.includes('/fact/')){
   const mark=grid.querySelector('.chosen')
   if(mark)grid.scrollLeft=mark.offsetLeft-grid.querySelector('th').offsetWidth
-  p.face.querySelector('#chosenTrip')?.focus()
+  mark?.scrollIntoView({block:'nearest',inline:'nearest'})
  }
  const cols=grid.querySelectorAll('col')
  let prev
@@ -139,8 +149,8 @@ function paperRoute(route){
 }
 function paperControls(){
  const p=paper
- const opts=(a,i)=>a.map(([v,t],k)=>'<option value="'+v+'" '+(k===i?'selected':'')+'>'+esc(t)+'</option>').join('')
- return '<select id="rideDay" aria-label="Service day">'+opts(paperDays.map((v,i)=>[serviceDays[i],v]),p.day)+'</select><select id="rideWay" aria-label="Destination">'+opts([['out','To '+p.r.points.at(-1)],...(p.reverse?[['return','To '+p.reverse.points.at(-1)]]:[])],+p.back)+'</select>'
+ const days=paperDays.map((d,i)=>'<option '+(i===p.day?'selected':'')+'>'+d.split(',')[0]+' schedule</option>')
+ return '<span class="dayChoice"><select class="inkLink" id="rideDay" aria-label="Service day">'+days.join('')+'</select></span>'
 }
 function paperTime(s){
  const h=Math.floor(s/3600)%24
@@ -166,7 +176,7 @@ function timetable(){
   }
  })
  const fact=(k,v)=>paperClaim(tag+k,v,kind,method,refs)
- return '<h3>Time table • Central time</h3><p>First '+fact('first',paperTime(starts[0]))+' · Last '+fact('last',paperTime(starts.at(-1)))+' · '+fact('duration',Math.round(offsets.at(-1)/60)+' min')+'</p>'+
+ return '<p>First '+fact('first',paperTime(starts[0]))+' · Last '+fact('last',paperTime(starts.at(-1)))+' · '+fact('duration',Math.round(offsets.at(-1)/60)+' min')+'</p>'+
  (starts.length>=5?'<div class="bands">'+bands.map((a,i)=>'<span style="flex:'+a.span+'">'+fact('freq'+i,paperTime(a.first)+' · every '+a.gap+' min')+'</span>').join('')+'</div>':'')+
  '<p>Read across for departures. Read down to follow one trip. +1 means the next day.</p>'+
  (jumps.length>1?'<div class="jumps">'+jumps.map(j=>'<button data-jump="'+j.i+'">'+j.part+'</button>').join('')+'</div>':'')+
@@ -324,7 +334,7 @@ function masthead(r){
  const leaf=paper.face.firstChild
  leaf.style.setProperty('--ink',ink);leaf.style.setProperty('--trim',trim)
  leaf.dataset.print=rail?'rail':r.line?'city':r.plate==='interurban'?'electric':'road'
- return '<header class="mast"><span aria-hidden="true">'+badge+'</span><div>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'<small>Passenger service &nbsp; • &nbsp; Spring 1947</small></div></header>'
+ return '<header class="mast"><span aria-hidden="true">'+badge+'</span><div>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'<small>Passenger service &nbsp; • &nbsp; Spring 1947 · Central Time</small></div></header>'
 }
 let paperMap,playableLines=[]
 function timetablePath(p,day=p.day){

@@ -71,12 +71,17 @@ const localStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>sto
 const env=Object.assign(vm.createContext(vm.constants.DONT_CONTEXTIFY),{localStorage,atob,console,document,ResizeObserver,Date:class extends Date{constructor(...args){super(...(args.length?args:['2026-12-26T19:43:00Z']))}},window:{devicePixelRatio:1,AudioContext},performance:{now:()=>t},navigator:{onLine:false},location:{hash:''},addEventListener:(k,v)=>register(handlers,k,v),innerWidth:1280,innerHeight:720,requestAnimationFrame:f=>frame=f})
 let t=performance.now()
 // ES modules execute in strict mode in actual browsers, even without a directive.
-// Track the real initial loading state so an async boot rejection cannot masquerade as success.
-ids.actions.hidden=true;ids.load.hidden=false
+// Track the initial button state so a boot rejection cannot masquerade as success.
+assert.match(html,/<button class="primary" id="enter" disabled>/)
+assert.match(html,/<div class="actions"><button/)
+ids.enter.disabled=true
 // The browser executes the standalone script as a strict ES module.
 vm.runInContext('"use strict";\n'+code,env)
 assert.equal(ids.load.hidden,true,'Boot must hide loading/error status')
-assert.equal(ids.actions.hidden,false,'Boot must reveal playable title actions')
+assert.equal(ids.enter.disabled,false,'Boot must enable Explore Dallas')
+assert.equal(ids.enterLabel.textContent,'Explore Dallas')
+assert.equal(ids.enterSpinner.hidden,true)
+assert.equal(ids.enterArrow.hidden,false)
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
 // Idle movement must not repeatedly invert the survey projection.
@@ -1263,7 +1268,6 @@ assert(ids.atlasDialog.open)
 ids.atlasDialog.oncancel({preventDefault:noop})
 assert.equal(state('mode'),'intro')
 ids.about.onclick();header('About the project');assert.match(ids.contents.innerHTML,/Dallas in motion[\s\S]+Richard H. Young/);ids.close.onclick()
-assert.equal(ids.actions.hidden,false)
 const timeKey=state('gameTimeKey')
 assert(!storage.has(timeKey))
 assert.equal(state('startingGameTime()'),13*3600+43*60)
@@ -2722,7 +2726,29 @@ async function testTouchControls(){
  ids.back.onclick();assert.equal(state('panel'),'settings')
  console.log('Graphics 09: presets, solar alignment, roof field, time isolation, lights, benchmark and cancellation passed')
  }
+ // Exercise a launch requested before graphics are ready.
+ state("mode='intro';resume();gameReady=false;uiPrefs.profile='desktop'")
+ ids.gameLoading.showModal=()=>{ids.gameLoading.open=true}
+ ids.gameLoading.close=()=>{ids.gameLoading.open=false}
+ ids.titleSettings.onclick();assert.equal(state('panel'),'settings');ids.close.onclick()
+ ids.atlas.onclick();assert(ids.atlasDialog.open);ids.atlasDialog.oncancel({preventDefault:noop})
+ ids.chooseExperience.onclick();ids.dates.onclick()
+ assert.equal(state('panel'),'time')
+ assert(!ids.gameLoading.open)
+ ids['day'+((state('activeDay')+1)%4)].onclick()
+ ids.go.onclick();assert(ids.gameLoading.open)
+ press('escape');assert.equal(state('panel'),'time')
+ assert.equal(state('mode'),'intro')
+ await state('boot()')
+ assert(!ids.gameLoading.open)
+ assert.equal(state('mode'),'foot')
+
+ state("mode='intro';resume();gameReady=false")
+ ids.chooseExperience.onclick();ids.placeRecord.onclick();assert(ids.gameLoading.open)
  state('recoverGraphics()')
+ assert(!ids.gameLoading.open)
+ assert.equal(state('pendingGameLaunch'),null)
+ assert.equal(ids.enter.disabled,false)
  assert.equal(ids.enter.textContent,'Browse city map')
  ids.enter.onclick();assert.equal(state('panel'),'places')
  ids.browsePlaces.onclick();assert.match(ids.placeResults.innerHTML,/button/)

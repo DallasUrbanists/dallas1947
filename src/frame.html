@@ -178,7 +178,16 @@ body{overscroll-behavior:none}button{touch-action:manipulation}button:focus-visi
 #intro .actions{position:static;inset:auto;width:min(100%,380px);display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:30px;max-width:none}
 #intro .actions button{font:600 17px/1.2 'Segoe UI',Arial,sans-serif;letter-spacing:0;text-transform:none;min-height:57px;text-align:left;padding:13px 17px;display:flex;justify-content:space-between;align-items:center;border-radius:4px}
 #intro .actions .outline{background:#0b2825bb;border-color:#ddcaa87d}#intro .actions .primary{box-shadow:0 3px 0 #a45b27}
+#intro .actions .primary:disabled{background:#554e3e;border-color:#7b6b4c;color:#eee0c2;box-shadow:none;cursor:default}
+.loadingSpinner{display:inline-block;flex:none;width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:loadingSpin .8s linear infinite}
+@keyframes loadingSpin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.loadingSpinner{animation:none}}
+body[data-reduced=true] .loadingSpinner{animation:none}
+#gameLoading{background:#102b29;color:#fff2cf;border:1px solid #ddcaa87d;border-radius:4px;padding:20px 24px;font:600 17px/1.2 'Segoe UI',Arial,sans-serif}
+#gameLoading::backdrop{background:#061311dc}
+#gameLoading p{display:flex;align-items:center;gap:12px;margin:0}
 #intro .actions button span{font-size:22px;font-weight:400}#intro footer{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:max(22px,6vw);right:max(22px,6vw);align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#intro .actions #enterLabel,#intro .actions #enterSpinner{font:inherit}
 #intro footer .brand{font-size:12px;letter-spacing:.05em;color:#d5d4be}#intro footer button{font-size:13px;padding:8px 0;min-height:44px;text-align:left;color:#ffedca;border-bottom:none}#intro footer button:hover{text-decoration:underline}
 .top{top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));gap:12px;flex-wrap:nowrap;align-items:flex-start}
 .top .panel{display:flex;flex-direction:column;gap:0;align-items:stretch;min-width:0;max-width:min(380px,67vw);padding:11px 14px;border-color:#eedbb864;border-radius:6px;background:#122b29ed}
@@ -554,8 +563,8 @@ body[data-reduced=true] #hud{transition:none}
 </style></head>
 <body data-input="desktop"><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div id="titleReel" aria-hidden="true"></div><div class="wash"></div>
 <section id="intro" aria-label="Dallas 1947 title screen">
- <div class="landingContent"><div class="kicker">Feb 28 – March 2, 1947</div><h1>Dallas<br><em>1947</em></h1><p class="introDesc">Explore a living reconstruction of downtown Dallas.</p><div id="load" role="status">Preparing the street…</div>
- <div class="actions" id="actions" hidden><button class="primary" id="enter">Explore Dallas <span aria-hidden="true">→</span></button><button class="outline" id="chooseExperience">Choose an experience <span aria-hidden="true">›</span></button><button class="outline" id="atlas" aria-haspopup="dialog" aria-controls="atlasDialog" aria-keyshortcuts="R">Atlas <span aria-hidden="true">›</span></button><button class="outline" id="titleSettings" aria-label="Settings and controls">Settings <span aria-hidden="true">›</span></button></div></div>
+ <div class="landingContent"><div class="kicker">Feb 28 – March 2, 1947</div><h1>Dallas<br><em>1947</em></h1><p class="introDesc">Explore a living reconstruction of downtown Dallas.</p><div id="load" role="status" hidden></div>
+ <div class="actions"><button class="primary" id="enter" disabled><span id="enterLabel">Preparing streets...</span><span id="enterSpinner" class="loadingSpinner" aria-hidden="true"></span><span id="enterArrow" aria-hidden="true" hidden>→</span></button><button class="outline" id="chooseExperience">Choose an experience <span aria-hidden="true">›</span></button><button class="outline" id="atlas" aria-haspopup="dialog" aria-controls="atlasDialog" aria-keyshortcuts="R">Atlas <span aria-hidden="true">›</span></button><button class="outline" id="titleSettings" aria-label="Settings and controls">Settings <span aria-hidden="true">›</span></button></div></div>
  <footer><a class="brand" href="https://dallasurbanists.org/" target="_blank" rel="noopener noreferrer">A Dallas Urbanists project</a><span aria-hidden="true">·</span><button id="about">About the project</button><div id="titleCaption" hidden><span id="titleName"></span><button class="slideStep" id="titlePrev" aria-label="Previous photo">&#8249;</button><button id="titlePause" aria-label="Pause slideshow"></button><button class="slideStep" id="titleNext" aria-label="Next photo">&#8250;</button></div></footer>
 </section>
 <section id="hud" hidden aria-label="Game controls">
@@ -576,6 +585,9 @@ window.onerror=function(msg){let load=document.getElementById('load');load.hidde
 </script>
 <dialog id="atlasDialog" aria-label="Dallas 1947 Atlas">
  <iframe id="atlasFrame" title="Dallas 1947 Atlas" autofocus></iframe>
+</dialog>
+<dialog id="gameLoading" aria-labelledby="gameLoadingLabel">
+ <p><i class="loadingSpinner" aria-hidden="true"></i><span id="gameLoadingLabel">Loading please wait</span></p>
 </dialog>
 <script type="application/json" id="titleData">/*HEROES*/</script>
 <script type="module">/*GAME*/</script>

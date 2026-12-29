@@ -6,10 +6,8 @@
 .paperDialog::backdrop{background:#071d1bd1}
 .fold{display:flex;width:min(1120px,94vw);height:90dvh;box-shadow:0 18px 65px #0006;background:#fffcf2}
 .fold .leaf{display:block;width:100%;min-width:0;overflow:auto;overscroll-behavior:contain;background:repeating-linear-gradient(80deg,#51452a03 0 1px,transparent 1px 4px),#fffcf2}
-.paperTools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:9px 2%;background:#103932;color:white;position:sticky;top:0;z-index:5}
 .paperDialog :is(button,select){color:#123830;background:#fffdf4;border:1px solid #b6b6a9;border-radius:5px;padding:8px;font:600 14px system-ui;cursor:pointer}
 .paperDialog :focus-visible{outline:3px solid #c47e17;outline-offset:2px}
-.paperTools [data-close]{margin-left:auto;order:5}
 .print{padding:clamp(15px,3vw,44px);font:17px/1.48 Georgia,serif;--ink:#17493e;--trim:#987532}
 .print header,.print footer{border-block:4px double var(--ink);padding:.55em 0;color:var(--ink);letter-spacing:.075em;font:bold 15px/1.4 Georgia;text-transform:uppercase}
 .print h1{font:normal clamp(30px,4vw,58px)/1.08 Georgia;margin:16px 0;color:var(--ink)}
@@ -33,7 +31,6 @@
 .jumps,.bands{display:flex;gap:4px;overflow:auto;padding-block:6px}
 .bands span{border-top:6px solid var(--ink);min-width:95px;font:600 13px system-ui;padding-top:4px}
 .bands span:nth-child(even){border-color:var(--trim)}
-.paperTools select{min-width:0;max-width:100%}
 .annotationTools,.proof{font:15px/1.5 system-ui}
 .annotationTools{margin-top:22px}
 .legend{display:flex;gap:12px;flex-wrap:wrap}
@@ -77,3 +74,15 @@
 .lineBody [data-open]:first-of-type{margin-left:0}
 .paperDialog .note{min-height:0}
 .proof h2,.proof h3{color:#1a3930}
+.paperDialog .print{padding-top:6px}
+.paperDialog [data-close]{display:block;margin-left:auto;background:none;border:none;font:500 14px system-ui;color:var(--ink);padding:10px 0 10px 12px}
+.paperDialog .inkLink{background:none;color:var(--ink);font:inherit;border:none;border-radius:0;border-bottom:1px dotted currentColor;padding:2px 0;letter-spacing:inherit}
+.paperDialog .inkLink:hover,.paperDialog [data-close]:hover{text-decoration:underline}
+.paperDialog #rideWay{font:600 14px system-ui;margin-left:.5em;white-space:nowrap}
+.journeyLine{font-size:1.12em;margin:0 0 14px}
+.dayChoice{position:relative;display:inline-block}
+.dayChoice:after{content:"▾";position:absolute;right:0;top:2px;pointer-events:none}
+.paperDialog #rideDay{appearance:none;padding-right:17px}
+.issue{text-transform:none;letter-spacing:.03em}
+.print .mast small{line-height:1.55}
+@media(max-width:520px){.print .mast>span{display:grid;min-width:48px;min-height:42px;padding:4px;font-size:11px}.print .mast{gap:12px;letter-spacing:.025em}.print .mast small{font-size:10px;letter-spacing:.04em}.paperDialog #rideWay{margin-left:0}}

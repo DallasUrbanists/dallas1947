@@ -455,6 +455,7 @@ exitButton.onclick=()=>{if(mode==='local'&&riding.open){stepDown();return}if(mod
 $('enter').onclick=()=>uiLaunch(exploreDallas)
 $('chooseExperience').onclick=()=>show('experience')
 $('titleSettings').onclick=()=>show('settings')
+$('gameLoading').oncancel=e=>e.preventDefault()
 $('about').onclick=()=>show('about')
 $('mapBtn').onclick=()=>show('places')
 $('menuBtn').onclick=()=>show('game-menu')
@@ -469,7 +470,7 @@ $('back').onclick=()=>{
  }else openGameMenu()
 }
 addEventListener('keydown',(e:KeyboardEvent)=>{
- if(panel==='atlas')return // Escape belongs to the native dialog.
+ if(panel==='atlas'||$('gameLoading').open)return // Escape belongs to the native dialog.
  let k=e.key.toLowerCase()
  if(e.defaultPrevented)return
  if(k==='escape'&&trial){endHotel('Benchmark canceled.');return}
@@ -564,18 +565,21 @@ function recordFrame(delta,now){
  }
 }
 let mapOnly=false,slowFor=0,slowWarned=false
+let gameReady=false,pendingGameLaunch:(()=>void)|null=null
 function recoverGraphics(){
  if(mapOnly)return
  // A graphics failure must not discard an Atlas already open at startup.
  const readingAtlas=panel==='atlas'
  mapOnly=true
+ pendingGameLaunch=null
+ if($('gameLoading').open)$('gameLoading').close()
  if(trial)endHotel('Context lost.')
  disableMotion();releaseLook();audioPause(true);keys.clear()
  uiClearPanel();mode='intro';viewing=false;engineName='Map only'
  document.body?.setAttribute('data-map-only','true')
  $('intro').hidden=false;$('hud').hidden=true;$('load').hidden=false
  $('load').textContent='3D graphics are unavailable. Explore the map, field guide and timetables here, or reload to retry WebGL.'
- $('actions').hidden=false
+ $('enter').disabled=false
  $('enter').textContent='Browse city map'
  $('enter').onclick=()=>show('places')
  $('chooseExperience').textContent='Retry 3D'
@@ -639,6 +643,16 @@ async function boot(){
    prepare(false)
  }
  cvs.addEventListener?.('webglcontextlost',recoverGraphics)
- $('load').hidden=true;$('actions').hidden=false
+ gameReady=true
+ $('load').hidden=true
+ $('enterLabel').textContent='Explore Dallas'
+ $('enterSpinner').hidden=true;$('enterArrow').hidden=false
+ $('enter').disabled=false
  requestAnimationFrame(tick)
+ if(pendingGameLaunch){
+   const launch=pendingGameLaunch
+   pendingGameLaunch=null
+   $('gameLoading').close()
+   uiLaunch(launch)
+ }
 }
