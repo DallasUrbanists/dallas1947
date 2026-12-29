@@ -81,7 +81,7 @@
 .paperDialog #rideWay{font:600 14px system-ui;margin-left:.5em;white-space:nowrap}
 .journeyLine{font-size:1.12em;margin:0 0 14px}
 .dayChoice{position:relative;display:inline-block}
-.dayChoice:after{content:"â–¾";position:absolute;right:0;top:2px;pointer-events:none}
+.dayChoice:after{content:"\25be";position:absolute;right:0;top:2px;pointer-events:none}
 .paperDialog #rideDay{appearance:none;padding-right:17px}
 .issue{text-transform:none;letter-spacing:.03em}
 .print .mast small{line-height:1.55}
