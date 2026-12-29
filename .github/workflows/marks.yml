@@ -1,0 +1,20 @@
+name: Inspect carrier references
+on:
+  push:
+    branches: [build/atlas-marks-f]
+permissions: {}
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: python
+        run: |
+          import urllib.request as u,re,base64
+          def get(url):
+           return u.urlopen(u.Request(url,headers={'User-Agent':'Dallas1947Atlas/1.0 (https://dallas1947.com)'}),timeout=12).read()
+          import subprocess as sp
+          sp.run(['npm','install','--silent','sharp@0.33.5'],check=True)
+          def mark(k,b,ops='.resize(140,90,{fit:"inside"})'):
+           out=sp.check_output(['node','-e','require("sharp")(require("fs").readFileSync(0))'+ops+'.webp({quality:87}).toBuffer().then(b=>console.log(b.toString("base64")))'],input=b)
+           print('ITEM',k,out.decode().strip())
+          mark("drt",get('https://flashbackdallas.com/wp-content/uploads/2022/02/valentiines-day_dallas-railway_dallas-mag_feb-1949.jpg'),'.resize(1000).extract({left:550,top:678,width:426,height:101}).grayscale().linear(1.25,-40).resize(1000)')
