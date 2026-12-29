@@ -4,7 +4,7 @@ const normalize=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u0
 const tramMix=(a,b,t)=>a.map((v,i)=>v+t*(b[i]-v))
 const cityDisplay={outline:city.outline,unnamed:[]}
 const groups={limits:'Dallas city limits',shade:'Shade outside Dallas',street:'Streets',building:'Buildings',
- water:'Waterways',park:'Parks & grounds',rail:'Rail infrastructure',labels:'Place names',route:'Transit',focus:'Transit-focus'}
+ water:'Waterways',park:'Parks & grounds',rail:'Rail infrastructure',labels:'Place names',route:'Transit routes',markers:'Transit markers',focus:'Transit-focus'}
 
 function openMap(){
  const root=$('#game-map'),canvas=$('#gmCanvas'),key=$('#gmKey'),info=$('#gmInfo')
@@ -73,8 +73,7 @@ function openMap(){
    '<strong>Stops</strong><p class="terminal">'+esc(f.from)+'</p>'+f.calls.map(s=>go(s)).join('')+
    '<p class="terminal">'+esc(f.to)+'</p>'
   if(f.type==='stop')return head+f.platform.members.map(s=>go(s.parent,'View route '+s.parent.name,'To '+s.parent.to)+schedule(s.parent,s)).join('')
-  const photos=city.photos.map((p,i)=>p.site===f.n?button('data-photo="'+i+'"',esc(p.title)+' ↗'):'').join('')
-  return head+(f.address?'<p>'+esc(f.address)+'</p>':'')+photos
+  return head+(f.address?'<p>'+esc(f.address)+'</p>':'')
  }
  function closeMenu(){
   menu.hidden=true
@@ -90,7 +89,7 @@ function openMap(){
  function pick(f,fly=true){
   if(!f)return
   const layer=f.type==='place'?'labels':f.type==='stop'?'route':f.type
-  if(!visible[layer]){visible[layer]=true;sync()}
+  if(!visible[layer]&&!(layer==='route'&&visible.markers&&f.type==='route')){visible[layer]=true;sync()}
   if(focus&&f.regional){visible.focus=false;sync()}
   fade();selected=f;input.value='';tip.hidden=true
   panel(describe(f))
@@ -144,9 +143,8 @@ function openMap(){
  root.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b)return
-  const {go,gm,photo,day:d}=b.dataset
+  const {go,gm,day:d}=b.dataset
   if(go!=null)return pick(items[go])
-  if(photo!=null)return showPhoto(+photo)
   if(d!=null){
    day=+d
    const schedules=[...info.querySelectorAll('.times')]
@@ -166,10 +164,9 @@ function openMap(){
  })
  sync()
  new ResizeObserver(resize).observe(canvas)
- return {resize,pickSite:n=>pick(items[n])}
+ return {resize}
 }
 
-const picture=$('#picture')
 const map=openMap()
 function page(tab){
  for(const b of $$('[data-tab]')){
@@ -181,28 +178,13 @@ function page(tab){
  window.scrollTo(0,0)
 }
 for(const b of $$('[data-tab]'))b.onclick=()=>page(b.dataset.tab)
-const photoImage=p=>'<img alt="'+esc(p.subject+' · '+p.title)+'" src="data:image/jpeg;base64,'+p.image+'">'
-function showPhoto(i){
- const p=city.photos[i]
- $('article').innerHTML=photoImage(p)+'<h2 id="caption">'+esc(p.title)+'</h2><p>'+esc(p.subject)+' · '+esc(p.date)+'</p>'+
-  '<small><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.credit)+'</a> · <a href="https://creativecommons.org/licenses/'+p.license+'/3.0/" target="_blank" rel="noopener">CC '+p.license.toUpperCase()+' 3.0</a></small>'+
-  '<button class="locate">Show on Game map →</button>'
- $('.locate').onclick=()=>{picture.close();page('game-map');map.pickSite(p.site)}
- picture.showModal()
-}
-$('#gmGallery').innerHTML=city.photos.map((p,i)=>'<button class="gmPhoto" data-photo="'+i+'">'+photoImage(p)+
- '<span><b>'+esc(p.title)+'</b><small>'+esc(p.subject+' · '+p.date)+'</small></span></button>').join('')
-$('#gmGallery').onclick=e=>{
- const b=e.target.closest('[data-photo]')
- if(b)showPhoto(+b.dataset.photo)
-}
 function leave(){
  if(window.parent!==window)window.parent.postMessage('dallas1947:close-atlas','*')
  else location.href='../'
 }
 $('#back').onclick=e=>{e.preventDefault();leave()}
 document.addEventListener('keydown',e=>{
- if(e.key!=='Escape'||e.defaultPrevented||picture.open)return
+ if(e.key!=='Escape'||e.defaultPrevented)return
  e.preventDefault();leave()
 })
 page(location.hash==='#photos'?'photos':'game-map')

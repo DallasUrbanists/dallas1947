@@ -481,6 +481,19 @@ body[data-map-only=true] :is(.mapActions,#scheduleList button[id^=see],button[id
  .tools .tool{min-width:44px;padding:6px}
  #lookBtn{display:none}
 }
+@media(max-height:680px) and (min-height:551px){
+ #intro .landingContent{margin-bottom:0}
+ #intro h1{font-size:clamp(72px,15vh,96px);margin:12px 0}
+ #intro .actions{margin-top:16px;gap:7px}
+ #intro .actions button{min-height:46px;padding:8px 14px}
+}
+@media(max-height:550px) and (max-width:559px){
+ #intro{justify-content:flex-start;padding-top:58px;padding-bottom:18px}
+ #intro h1{font-size:54px;margin:9px 0}
+ #intro .actions{margin-top:12px}
+ #intro .actions button{min-height:44px;padding:8px 12px}
+ #intro footer{position:static;margin-top:14px}
+}
 #atlasDialog{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--paper);overflow:hidden}
 #atlasFrame{display:block;width:100%;height:100%;border:0}
 
@@ -497,9 +510,9 @@ body[data-map-only=true] :is(.mapActions,#scheduleList button[id^=see],button[id
 </style></head>
 <body data-input="desktop"><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div class="wash"></div>
 <section id="intro" aria-label="Dallas 1947 title screen">
- <div class="landingTop"><button id="atlas" aria-haspopup="dialog" aria-controls="atlasDialog" aria-keyshortcuts="R">Atlas</button><button id="titleSettings" aria-label="Settings and controls"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="#142925"/><circle cx="15" cy="17" r="2.5" fill="#142925"/></svg>Settings</button></div>
+ <div class="landingTop"><button id="titleSettings" aria-label="Settings and controls"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="#142925"/><circle cx="15" cy="17" r="2.5" fill="#142925"/></svg>Settings</button></div>
  <div class="landingContent"><div class="kicker">Feb 28 – March 2, 1947</div><h1>Dallas<br><em>1947</em></h1><p class="introDesc">Explore a living reconstruction of downtown Dallas.</p><div id="load" role="status">Preparing the street…</div>
- <div class="actions" id="actions" hidden><button class="primary" id="enter">Explore Dallas <span aria-hidden="true">→</span></button><button class="outline" id="chooseExperience">Choose an experience <span aria-hidden="true">›</span></button></div></div>
+ <div class="actions" id="actions" hidden><button class="primary" id="enter">Explore Dallas <span aria-hidden="true">→</span></button><button class="outline" id="chooseExperience">Choose an experience <span aria-hidden="true">›</span></button><button class="outline" id="atlas" aria-haspopup="dialog" aria-controls="atlasDialog" aria-keyshortcuts="R">View atlas <span aria-hidden="true">›</span></button></div></div>
  <footer><a class="brand" href="https://dallasurbanists.org/" target="_blank" rel="noopener noreferrer">A Dallas Urbanists project</a><span aria-hidden="true">·</span><button id="about">About the project</button></footer>
 </section>
 <section id="hud" hidden aria-label="Game controls">

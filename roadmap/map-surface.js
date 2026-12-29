@@ -177,13 +177,14 @@
   }
   reference.placeNames(places,screen,reserve,visible.labels,scale)
   drawOverlays(highlight)
-  if(visible.route&&selected?.type!=='fleet'){
+  const showMarkers=visible.markers??visible.route
+  if((visible.route||showMarkers)&&selected?.type!=='fleet'){
    const gap=clampMap(scale*27,1.7,5.5),width=gap*.73,ends=[],boarding=new Map()
    for(const f of allRoutes){
     const base=progress?status(f):focus?f.color:'#886143'
     const color=active(f)&&!progress&&!focus?'#a0341f':base
     // Fit the tested streets before applying visual lane offsets.
-    if(active(f)&&f.trip?.returning)lines.push(returnTrace(f.trip,color))
+    if(visible.route&&active(f)&&f.trip?.returning)lines.push(returnTrace(f.trip,color))
     const tested=f.trip?.segments||f.test?.segments
     const paths=tested?tested.map(s=>s.points):f.paths
     const parts=tested?tested.map(s=>f.trip?.segments?s.part:f.parts[s.part]):f.parts
@@ -205,19 +206,21 @@
       prev[1]=next[0]=[a[0]+u[0]*t,a[1]+u[1]*t]
      }
     }
-    const d=path(runs.flat()),line='<path '+(routeDashed(f)?'stroke-dasharray="7 4" ':'')+'d="'+d+'"'
     const dim=selected&&(selected.type==='route'||selected.parent)&&!active(f)
-    if(progress)lines.push(line+' stroke="#fffaf0" stroke-width="'+(width+1.55)+'"/>')
-    lines.push(line+tag(f)+' stroke="'+color+'" stroke-width="'+width+'" opacity="'+(dim ? .26:focus||progress||active(f)?1:.52)+'"/>')
-    if(active(f))highlight.push(line+' stroke="'+color+'" stroke-width="'+(width+1.5)+'"/>')
-    hits.push(line+tag(f)+' stroke-width="'+(focus?9:5)+'"/>')
-    for(const i of [0,1]){
+    if(visible.route){
+     const d=path(runs.flat()),line='<path '+(routeDashed(f)?'stroke-dasharray="7 4" ':'')+'d="'+d+'"'
+     if(progress)lines.push(line+' stroke="#fffaf0" stroke-width="'+(width+1.55)+'"/>')
+     lines.push(line+tag(f)+' stroke="'+color+'" stroke-width="'+width+'" opacity="'+(dim ? .26:focus||progress||active(f)?1:.52)+'"/>')
+     if(active(f))highlight.push(line+' stroke="'+color+'" stroke-width="'+(width+1.5)+'"/>')
+     hits.push(line+tag(f)+' stroke-width="'+(focus?9:5)+'"/>')
+    }
+    if(showMarkers)for(const i of [0,1]){
      const k=i?runs.length-1:0,p=runs[k][i],q=runs[k][1-i]
      if(!near(p))continue
      const h=parts[k].h,axis=h?0:1
      ends.push({f,color,p,h,terminal:f.trip?.from?(i?f.trip.to:f.trip.from):null,base:screen(paths[k][i]),sign:Math.sign(p[axis]-q[axis])||1,tolerance:scale*6})
     }
-    if(scale>=(focus ? .24:.55))for(const stop of f.calls){
+    if(visible.route&&scale>=(focus ? .24:.55))for(const stop of f.calls){
      if(!near(screen(stop.center)))continue
      // Place the boarding symbol on its own display lane. Keep the source point untouched.
      const [sx,sy]=screen(stop.center)

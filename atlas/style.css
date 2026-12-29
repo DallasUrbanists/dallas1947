@@ -19,14 +19,8 @@ main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
 .times .gmDates button{font-size:12px;text-align:center;padding:6px}
 .times .gmDates button[aria-pressed="true"]{background:var(--green);color:#fff}
 .departures{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:13px;font-variant-numeric:tabular-nums}
-#photos h1{margin:8px 0 26px;font:clamp(36px,5vw,52px) Georgia,serif}
-#picture{padding:0;width:min(630px,94vw);max-height:92dvh}
-#picture form{position:absolute;right:14px;top:14px}
-#picture form button{font-size:25px;background:var(--card);width:40px;height:40px;border-radius:50%}
-#picture article{padding:20px}
-#picture img{display:block;width:100%;height:min(50dvh,570px);object-fit:contain;background:#eee8dc}
-#picture h2{margin:16px 0 8px}
-#picture .locate{display:block;margin-top:16px;padding:10px 16px;border-radius:6px;background:var(--green);color:white}
+#photos p{font-size:18px;line-height:1.5;margin:0}
+#photos h1{margin:8px 0 14px;font:clamp(36px,5vw,52px) Georgia,serif}
 @media(max-width:840px){
  .gmTools .gmFind{flex:1;min-width:0}
  .gmTools{flex-wrap:nowrap}
@@ -48,6 +42,6 @@ main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
 }
 @media(max-width:375px){.wordmark svg{display:none}.cityDate{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){
- #gmLayers:not([hidden]),#gmInfo:not([hidden]),#picture[open],#photos:not([hidden]){animation:atlas-open .18s ease-out}
+ #gmLayers:not([hidden]),#gmInfo:not([hidden]),#photos:not([hidden]){animation:atlas-open .18s ease-out}
  @keyframes atlas-open{from{opacity:0;transform:translateY(-4px)}}
 }

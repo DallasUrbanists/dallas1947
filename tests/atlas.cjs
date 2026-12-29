@@ -14,6 +14,11 @@ module.exports=async function testAtlas(game){
  const audit=/\b(roadmap|research|provisional|unverified|verified|trial|evidence|estimated?|assumed|D\d{2,}|GIS|progress|phase 0|source|audit|coverage|placeholder)\b/i
  const copy=JSON.stringify(data,(k,v)=>k==='image'?undefined:v)
  assert(!audit.test(copy),copy.match(audit)?.[0])
+ assert(!('photos' in data))
+ assert.match(game,/<button class="outline" id="chooseExperience">[^]*?<\/button><button class="outline" id="atlas"[^>]*>View atlas /)
+ assert.equal((game.match(/id="atlas"/g)||[]).length,1)
+ assert.match(page,/<section id="photos"[^>]*>\s*<h1>Photo catalog<\/h1>\s*<p>This page is under construction<\/p>\s*<\/section>/)
+ assert(!/data-photo=|data:image\/jpeg;base64,|id="picture"/.test(page))
  assert.equal(data.routes.length,35)
  assert.equal(data.routes.flatMap(r=>r.calls).length,1275)
  assert.equal(data.objects.filter(f=>f.type==='building').length,1710)
@@ -49,13 +54,23 @@ module.exports=async function testAtlas(game){
   function toggle(show,checked){menu.onchange({target:{dataset:{show},checked}});flush()}
   flush()
   const labels=select('#gmChoices').innerHTML.replace(/<[^>]+>/g,'|').split('|').filter(Boolean)
-  assert.deepEqual(labels,['Dallas city limits','Shade outside Dallas','Streets','Buildings','Waterways','Parks &amp; grounds','Rail infrastructure','Place names','Transit','Transit-focus'])
+  assert.deepEqual(labels,['Dallas city limits','Shade outside Dallas','Streets','Buildings','Waterways','Parks &amp; grounds','Rail infrastructure','Place names','Transit routes','Transit markers','Transit-focus'])
   click({gm:'layers'});assert(!menu.hidden)
-  for(const k of ['limits','shade','street','building','water','park','rail','labels','route','focus']){
+  for(const k of ['limits','shade','street','building','water','park','rail','labels','route','markers','focus']){
    toggle(k,false);toggle(k,true)
   }
   assert(!select('#gmKey').hidden)
-  toggle('route',false);assert(select('#gmKey').hidden)
+  click({gm:'outlook'})
+  function transit(paths,markers){
+   const svg=canvas.innerHTML
+   assert.equal(/<path [^>]*data-feature="\d+" stroke="#[0-9a-f]+" stroke-width="[\d.]+" opacity=/i.test(svg),paths,'route strokes')
+   assert.equal(svg.includes('r="10.5"'),markers,'numbered circles')
+   assert.equal(svg.includes('stroke-width="1.3"'),markers,'leader lines')
+  }
+  transit(true,true)
+  toggle('markers',false);transit(true,false)
+  toggle('route',false);assert(select('#gmKey').hidden);transit(false,false)
+  toggle('markers',true);transit(false,true)
   toggle('route',true)
   click({gm:'outlook'});click({gm:'home'});click({gm:'in'})
   const search=select('#gmSearch')
@@ -70,11 +85,7 @@ module.exports=async function testAtlas(game){
    }
   }
   tabs[1].onclick();assert(root.hidden)
-  select('#gmGallery').onclick({target:{closest:()=>({dataset:{photo:'0'}})}})
-  assert(select('#picture').open)
-  select('.locate').onclick();flush()
-  assert(!root.hidden&&!select('#picture').open)
-  assert.match(info.innerHTML,/Kirby/)
+  tabs[0].onclick();flush();assert(!root.hidden)
  }
- console.log('Atlas passed · two tabs, ten layers, transit, photos, search, desktop and phone')
+ console.log('Atlas passed · two tabs, eleven layers, split transit, photo placeholder, search, desktop and phone')
 }
