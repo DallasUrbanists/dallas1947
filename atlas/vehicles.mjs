@@ -21,38 +21,17 @@ const fleets={
 // The vehicle occupies the near lane. Keep the opposite lane and the
 // sidewalks parallel to it all the way to the perspective horizon.
 // Sidewalk figures. Keep near silhouettes to the left of the hero.
-function pedestrians(g){
- const {tube,rod,box}=g
- function walk(x,px,i){
-  const z=g.rear(x,px,1),s=[1,.96,1.07,.89,1.02][i%5],dir=i%2?1:-1
-  const coat=['a6a7a6','babbbb','a5a6a5','c6c6c4'][i%4],dark='888b8c',hat=i%3!==1
-  const P=(a,y,u)=>[x+s*a,.09+s*y,z+dir*s*u]
-  const limb=(a,b,w,c)=>rod(P(...a),P(...b),s*w,c)
-  const disk=(a,y,u,r,h,c)=>tube(...P(a,y,u),r*s,h*s,c,'y',12)
-  disk(0,.007,0,.31,.009,'bdb7aa')
-  for(let j of [-1,1]){
-   const step=j*(.17+i%3*.065)
-   limb([j*.094,.91,0],[j*.1,.48,step*.66+.07],.135,dark)
-   limb([j*.1,.48,step*.66+.07],[j*.1,.08,step],.111,dark)
-   box(...P(j*.1,.056,step+.04),.13*s,.093*s,.25*s,'747978')
-   limb([j*.2,1.35,0],[j*.24,1.08,-step*.48],.115,coat)
-   limb([j*.24,1.08,-step*.48],[j*.24,.85,-step+.066],.092,coat)
-   disk(j*.24,.808,-step+.066,.05,.102,'b7b7b3')
+// Reuse the game's skinning and clothing code at build time only.
+function pedestrians(g,walkers){
+ const spots=[[3.08,10],[3.7,63],[2.48,116],[-6.86,167],[-7.26,708],[-6.32,753],[-6.9,790]]
+ spots.forEach(([x,u],i)=>{
+  const z=g.rear(x,u,1)
+  g.tube(x,.095,z,.31,.01,'bdb7aa','y',12)
+  for(const [points,grey] of walkers[i]){
+   g.face(points.map(([a,b,c])=>[x+a,.09+b,z+c]),grey)
   }
-  for(let j=0;j<6;j++){
-   const w=.174+(j-2)**2*.005
-   disk(0,.84+j*.094,0,w,.102,coat)
-  }
-  if(!hat)for(let j=0;j<6;j++)disk(0,.52+j*.064,0,.233-j*.009,.072,'a4a6a5')
-  disk(0,1.428,0,.091,.178,dark)
-  disk(0,1.558,.026,.118,.218,'d2d1cd')
-  disk(0,1.642,.006,.127,.105,dark)
-  if(hat){disk(0,1.662,.015,.191,.027,'818586');disk(0,1.713,0,.116,.105,'949796')}
-  if(i%3===2)box(...P(.264,.682,-.204),.107,.255,.361,dark)
- }
- ;[[3.08,10],[3.7,63],[2.48,116],[-6.86,167],[-7.26,708],[-6.32,753],[-6.9,790]].forEach(([x,u],i)=>walk(x,u,i))
+ })
 }
-
 function storefronts(g,strip){
  const {box:b,face}=g
  for(const edge of [-5.7,1.9]){
@@ -251,7 +230,7 @@ function lamp(g,x,y,z,r){
  g.tube(x,y,z+.045,r*.85,.075,'ddad58')
  g.tube(x,y,z+.083,r*.63,.025,'ffffcf')
 }
-export function transit(model,sign,group='Regional',place='Dallas',reverse='DALLAS',skyline=[]){
+export function transit(model,sign,group='Regional',place='Dallas',reverse='DALLAS',skyline=[],walkers){
  const [paint,belt,roof,label,h,count]=fleets[model],inter=['denison','waco'].includes(model)
  const pcc=model==='pcc',rail=inter||pcc||model==='tram',trolley=model==='trolley'
  const wire=trolley?[-.32,.32]:rail?[0]:null,classic=inter||model==='tram'
@@ -269,7 +248,7 @@ export function transit(model,sign,group='Regional',place='Dallas',reverse='DALL
   const end=g.rear(lane-w+bevel,target,top)-.14
   vehicle(translated(g,lane,end-h),true)
  }
- if(local)pedestrians(g)
+ if(local)pedestrians(g,walkers)
  vehicle(g,false)
  return g.png()
 
@@ -691,7 +670,7 @@ export function train(name,id,place='Dallas'){
  return g.png()
 }
 
-export function vehicles(local,services,pairs,skyline){
+export function vehicles(local,services,pairs,skyline,walkers){
  const images={},keys=new Map()
  function add(r,key,create){
   if(!keys.has(key)){
@@ -710,7 +689,7 @@ export function vehicles(local,services,pairs,skyline){
   const sign=signs.get(+r.line),other=returns.get(+r.line)
   const reverse=other?signs.get(other):'NOT IN SERVICE'
   if(!reverse||!/^\d+ [A-Z]/i.test(sign))throw Error('Invalid blind '+sign)
-  add(r,sign,()=>transit(kind,sign,'Local','Dallas',reverse))
+  add(r,sign,()=>transit(kind,sign,'Local','Dallas',reverse,skyline,walkers))
  }
  for(const r of services){
   const company=r.companies[0]

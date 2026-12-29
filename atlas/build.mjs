@@ -19,8 +19,8 @@ export function playerData(model){
   const lines=phaseStreetPaths(f,false)
   if(!lines.length||f.type==='crossing')continue
   const generic=/^(Plan outline|Building [A-Z]\d|Accessory structure |Open shelter |Street near )|\broof\b/i.test(f.name)
-  const name=generic?(f.type==='street'?'Street':f.shelter?'Shelter':'Building'):title(f.name).replace(' Â· 1945 seating envelope','')
-  const address=f.type==='building'&&f.sub.includes(' Â· Block ')&&!f.part?title(f.sub.split(' Â· Block ')[0]):''
+  const name=generic?(f.type==='street'?'Street':f.shelter?'Shelter':'Building'):title(f.name).replace(' Ã‚Â· 1945 seating envelope','')
+  const address=f.type==='building'&&f.sub.includes(' Ã‚Â· Block ')&&!f.part?title(f.sub.split(' Ã‚Â· Block ')[0]):''
   const id=String(objects.length)
   sites.set(f.id,objects.length)
   const {type,width,regional,shape,shelter,county,overview,channel,network}=f
@@ -49,7 +49,26 @@ export function playerData(model){
  const pin=({name,center,district})=>({name,center,district})
  return {objects,tapers,routes,places:places.map(pin),locators:locators.map(pin),outline:cityDisplay.outline}
 }
-export function buildAtlas(model,files){
+import {stripTypeScriptTypes} from 'node:module'
+export function walkingCast(people){
+ const source=read('../src/cast.ts').split('const riders=')[0]
+ const actor=vm.runInNewContext(stripTypeScriptTypes(source)+'\nactor',{
+  PEOPLE:JSON.parse(people),atob,mod:(n,d)=>n%d,mix:(a,b,t)=>a+(b-a)*t,
+  rgb:hex=>[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255)
+ })
+ return [0,1,2,3,1,0,3].map((id,i)=>{
+  const {p,c}=actor(id,i%5).pose('walk',.17*i+.08)
+  const dir=i%2?1:-1,faces=[]
+  for(let k=0;k<p.length;k+=9){
+   const points=[k,k+3,k+6].map(j=>[dir*p[j],p[j+1],dir*p[j+2]])
+   const light=(c[k]+c[k+1]+c[k+2])/3
+   const tone=Math.min(218,Math.round(126+light*103))
+   faces.push([points,tone.toString(16).repeat(3)])
+  }
+  return faces
+ })
+}
+export function buildAtlas(model,files,people){
  const source=modelSource(files),records=JSON.parse(read('buildings.json'))
  const survey=JSON.parse(read('../roadmap/survey.json')).buildings
  const photos=JSON.parse(read('../roadmap/photos.json'))
@@ -64,8 +83,8 @@ export function buildAtlas(model,files){
   for(const p of photos.filter(p=>set.has(p.site))){
    if(b.photos.some(([url])=>url===p.url))continue
    const src=p.license?'data:image/jpeg;base64,'+read('../roadmap/'+p.id+'.b64').trim():''
-   b.photos.unshift([p.url,[p.title,p.date,p.credit,p.license?'CC '+p.license.toUpperCase():''].filter(Boolean).join(' Â· '),src])
-   b.refs[p.url]=p.subject+' Â· '+p.credit
+   b.photos.unshift([p.url,[p.title,p.date,p.credit,p.license?'CC '+p.license.toUpperCase():''].filter(Boolean).join(' Ã‚Â· '),src])
+   b.refs[p.url]=p.subject+' Ã‚Â· '+p.credit
   }
  }
  const skyline=portraits(source,records)
@@ -75,7 +94,7 @@ export function buildAtlas(model,files){
  const {carriers,services}=JSON.parse(read('services.json'))
  const local=JSON.parse(payload).routes
  const pairs=vm.runInNewContext(shared('fleet.js')+'\n;fleetPairs')
- const plates=vehicles(local,services,pairs,skyline)
+ const plates=vehicles(local,services,pairs,skyline,walkingCast(people))
  const localImages=Object.fromEntries(local.map(r=>[r.line,r.image]))
  for(const r of services){
   if(!plates[r.image]||!r.companies.length||r.companies.some(k=>!carriers[k])||r.points.length<2||!r.references.length)throw Error('Incomplete service: '+r.name)
