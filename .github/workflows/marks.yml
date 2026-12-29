@@ -1,0 +1,27 @@
+name: Inspect carrier references
+on:
+  push:
+    branches: [build/atlas-marks-aa83]
+permissions: {}
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: python
+        run: |
+          import urllib.request as u,re,base64
+          def get(url):
+           return u.urlopen(u.Request(url,headers={'User-Agent':'Dallas1947Atlas/1.0 (https://dallas1947.com)'}),timeout=12).read()
+          import subprocess as sp
+          sp.run(['npm','install','--silent','sharp@0.33.5'],check=True)
+          def mark(k,b,ops='.resize(140,90,{fit:"inside"})'):
+           out=sp.check_output(['node','-e','require("sharp")(require("fs").readFileSync(0))'+ops+'.webp({quality:87}).toBuffer().then(b=>console.log(b.toString("base64")))'],input=b)
+           print('ITEM',k,out.decode().strip())
+          sp.run(['pip','install','-q','pymupdf'],check=True)
+          import fitz
+          for url in ['https://newspapers.swco.ttu.edu/bitstreams/cb3a36c9-1c2c-4d73-bf8d-4f9c76cab4e9/download','https://newspapers.swco.ttu.edu/server/api/core/bitstreams/cb3a36c9-1c2c-4d73-bf8d-4f9c76cab4e9/content']:
+           try:
+            page=fitz.open(stream=get(url),filetype='pdf')[2]
+            mark('aa',page.get_pixmap(matrix=fitz.Matrix(1,1),clip=fitz.Rect(0,page.rect.height*.6,page.rect.width*.55,page.rect.height)).tobytes(),'.resize(460).grayscale()')
+            break
+           except Exception as e: print('ITEM',str(e))
