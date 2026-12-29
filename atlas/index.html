@@ -1062,8 +1062,10 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 .paperDialog #rideWay{font:600 14px system-ui;margin-left:.5em;white-space:nowrap}
 .journeyLine{font-size:1.12em;margin:0 0 14px}
 .dayChoice{position:relative;display:inline-block}
+/* Keep the dotted rule close to the type even with a tall native tap target. */
+.dayChoice:before{content:"";position:absolute;inset-inline:0;top:calc(50% + .7em + 2px);border-bottom:1px dotted currentColor;pointer-events:none}
 .dayChoice:after{content:"";position:absolute;right:.18em;top:50%;transform:translateY(-30%);border:.36em solid transparent;border-top:.46em solid currentColor;pointer-events:none}
-.paperDialog #rideDay{appearance:none;field-sizing:content;color-scheme:light;text-transform:uppercase;padding:3px 1.35em 3px 0;line-height:1.55}
+.paperDialog #rideDay{border-bottom-color:transparent;appearance:none;field-sizing:content;color-scheme:light;text-transform:uppercase;padding:3px 1.35em 3px 0;line-height:1.55}
 .issue{text-transform:none;letter-spacing:.03em}
 .print .mast small{line-height:1.55}
 @media(max-width:520px){.print .mast>span{display:grid;min-width:48px;min-height:42px;padding:4px;font-size:11px}.print .mast{gap:12px;letter-spacing:.025em}.print .mast small{font-size:10px;letter-spacing:.04em}.paperDialog #rideWay{margin-left:0}}
