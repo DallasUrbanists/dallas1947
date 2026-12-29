@@ -60,6 +60,7 @@ export function buildAtlas(model,files){
    return (Math.min(...values)+Math.max(...values))/2
   }):[-96.80743,32.77617]
   for(const p of photos.filter(p=>set.has(p.site))){
+   if(b.photos.some(([url])=>url===p.url))continue
    const src=p.license?'data:image/jpeg;base64,'+read('../roadmap/'+p.id+'.b64').trim():''
    b.photos.unshift([p.url,[p.title,p.date,p.credit,p.license?'CC '+p.license.toUpperCase():''].filter(Boolean).join(' · '),src])
    b.refs[p.url]=p.subject+' · '+p.credit

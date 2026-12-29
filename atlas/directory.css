@@ -23,7 +23,9 @@ main:has(#buildingDirectory:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 .baddress{margin:9px 0 16px;font-size:18px}
 .story{font:19px/1.55 Georgia,serif;max-width:78ch}
 .widgets{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
-.tools{gap:6px;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap}
+.widgets>section{position:relative;min-width:0}
+.tools{position:absolute;z-index:2;inset:14px 14px auto;justify-content:space-between;gap:6px;pointer-events:none}
+.tools .switches{pointer-events:auto;background:var(--card);box-shadow:0 2px 10px #0002}
 .switches{border-radius:6px;padding:3px;background:#e8e3d3}
 .switches button{font-size:14px;padding:9px 14px;font-weight:600;border-radius:4px}
 .switches button[aria-pressed=true]{color:white;background:var(--green)}
@@ -56,12 +58,13 @@ main:has(#buildingDirectory:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 .detailBar .switches{background:var(--card)}
 .detailBar button{padding:0 10px;height:36px;font-size:13px}
 @media(max-width:390px){
+ .tools{inset:8px 6px auto}
  .detailBar{left:6px;bottom:8px}
  .detailBar button{padding-inline:6px}
  .stage .bzoom{right:6px;bottom:8px}
  .stage .bzoom button{width:36px}
 }
-@media(max-width:320px){.stage .bzoom{bottom:auto;top:8px}}
+
 .bzoom button:disabled{opacity:.4}
 .bzoom button:enabled:hover,#photoZoom button:hover{background:var(--green);color:white}
 .location svg{touch-action:pan-y}
@@ -85,4 +88,8 @@ main:has(#buildingDirectory:not([hidden]))>nav{padding:0 4.5%;border-top:0}
  .cardtext p{font-size:12px}
  .switches button{padding:10px 8px;font-size:13px}
  .story{font-size:17px}
+}
+@media(max-width:340px){
+ .tools button,.detailBar button{padding-inline:5px;font-size:12px}
+ .stage .bzoom button{width:32px}
 }

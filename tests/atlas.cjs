@@ -23,7 +23,20 @@ module.exports=async function testAtlas(game){
  assert.equal(records.length,133)
  assert.equal(new Set(records.map(b=>b.key)).size,133)
  for(const b of records){
-  assert(b.about&&b.address&&b.plate.startsWith('iVBOR')&&b.photos.length,b.name)
+  assert(b.about&&b.address&&b.plate.startsWith('iVBOR')&&Object.keys(b.refs).length,b.name)
+  assert(Array.isArray(b.photos))
+  for(const [url,caption,src] of b.photos){
+   assert(b.refs[url]&&caption,b.name+' '+url)
+   assert(!/squirehaskinsphotography\/4388|collection\/agr\/id\/2$/.test(url))
+   if(url.includes('mavmatrix.uta.edu/')&&src)assert.notEqual(src,url+'preview.jpg',b.name)
+   if(src)assert(/^(https?:|data:image)/.test(src),b.name)
+  }
+  if(b.key==='Courthouse'){
+   assert.match(b.about,/1919.*2007/)
+   assert(b.photos.filter(p=>p[2]).length>=2)
+   assert(!Object.values(b.refs).some(x=>x.includes('501 Elm')))
+  }
+  if(b.key==='Merc')assert.match(b.about,/1958/)
   assert(b.pin[0]>-96.83&&b.pin[0]<-96.77&&b.pin[1]>32.76&&b.pin[1]<32.80,b.name)
   for(const url of Object.keys(b.refs))assert(/^https?:$/.test(new URL(url).protocol))
  }
