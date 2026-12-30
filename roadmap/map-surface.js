@@ -92,7 +92,7 @@
   for(const p of phaseStreetPaths(f,archive))batches.get(key).d+=path(p)
  }
  const returnTrace=(trip,color)=>'<path data-return="true" d="'+path(trip.returning.track.map(screen))+'" stroke="'+color+'" stroke-width="2.4" stroke-dasharray="6 5" opacity=".72"/>'
- const tag=f=>' data-feature="'+f.n+'"'
+ const tag=f=>' data-feature="'+f.n+'"'+(f.type==='water'?' data-water=""':'')
  const active=f=>f===selected||f===selected?.parent
  const button=(data,label)=>'<button '+data+'>'+label+'</button>'
  function draw(){
@@ -179,7 +179,8 @@
   drawOverlays(highlight)
   const showMarkers=visible.markers??visible.route
   if((visible.route||showMarkers)&&selected?.type!=='fleet'){
-   const gap=clampMap(scale*27,1.7,5.5),width=gap*.73,ends=[],boarding=new Map()
+   const style=typeof atlasLineStyle==='function'?atlasLineStyle(scale):null
+   const gap=style?2*style.offset:clampMap(scale*27,1.7,5.5),width=style?style.thickness:gap*.73,ends=[],boarding=new Map()
    for(const f of allRoutes){
     const base=progress?status(f):focus||f.towns?f.color:'#886143'
     const color=active(f)&&!progress&&!focus?'#a0341f':base
@@ -206,12 +207,17 @@
       prev[1]=next[0]=[a[0]+u[0]*t,a[1]+u[1]*t]
      }
     }
+    let displayRuns=runs
+    if(visible.route&&style&&(style.radius||style.smooth)&&runs.length){
+     const pts=transitPoints([runs[0][0],...runs.map(r=>r[1])],style)
+     displayRuns=pts.slice(1).map((p,i)=>[pts[i],p])
+    }
     const dim=selected&&(selected.type==='route'||selected.parent)&&!active(f)
     if(visible.route){
-     const d=path(runs.flat()),line='<path '+(routeDashed(f)?'stroke-dasharray="7 4" ':'')+'d="'+d+'"'
+     const d=path(displayRuns.flat()),line='<path '+(routeDashed(f)?'stroke-dasharray="7 4" ':'')+'d="'+d+'"'
      if(progress)lines.push(line+' stroke="#fffaf0" stroke-width="'+(width+1.55)+'"/>')
      lines.push(line+tag(f)+' stroke="'+color+'" stroke-width="'+width+'" opacity="'+(dim ? .26:focus||progress||active(f)?1:.52)+'"/>')
-     if(active(f))highlight.push(line+' stroke="'+color+'" stroke-width="'+(width+1.5)+'"/>')
+     if(active(f))highlight.push(line+' stroke="'+color+'" stroke-width="'+(style?width:width+1.5)+'"/>')
      hits.push(line+tag(f)+' stroke-width="'+(focus?9:5)+'"/>')
     }
     if(showMarkers&&!f.towns&&(visible.offset==null||scale>=.001||active(f)))for(const i of [0,1]){
@@ -233,7 +239,7 @@
      // Place the boarding symbol on its own display lane. Keep the source point untouched.
      const [sx,sy]=screen(stop.center)
      let x=sx,y=sy,best=Infinity
-     for(const [[ax,ay],[bx,by]] of runs){
+     for(const [[ax,ay],[bx,by]] of displayRuns){
       const dx=bx-ax,dy=by-ay
       const t=clampMap(((sx-ax)*dx+(sy-ay)*dy)/(dx*dx+dy*dy||1),0,1)
       const px=ax+t*dx,py=ay+t*dy,distance=Math.hypot(px-sx,py-sy)

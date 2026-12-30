@@ -123,7 +123,7 @@
 .print .mast{padding-block:10px}
 .serviceSummary{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 12px}
 .serviceSummary span+span{margin-left:auto}
-.paperMap{position:relative;background:#eae7d9;margin:18px 0;height:clamp(325px,53dvh,550px);overflow:hidden;border:1px solid var(--ink);font:600 13px/1.35 system-ui}
+.paperMap{position:relative;background:#f8f4f0;margin:18px 0;height:clamp(325px,53dvh,550px);overflow:hidden;border:1px solid var(--ink);font:600 13px/1.35 system-ui}
 .paperMap svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab;paint-order:stroke fill}
 .paperMap svg:active{cursor:grabbing}
 .paperMap [data-stop]{cursor:help}
@@ -139,8 +139,9 @@
 .paperMap [data-slot=gmTip]{left:10px;top:70px;max-width:195px;pointer-events:none}
 
 .paperMap{isolation:isolate}
-.todayMap{position:absolute;inset:0;z-index:-1;visibility:hidden;pointer-events:none}
-.today .todayMap{visibility:visible}
+/* Outrank the late-loaded .maplibregl-map position rule so the canvas fills the route widget. */
+#game-map > .todayMap,.paperMap > .todayMap{position:absolute;inset:0;z-index:-1;visibility:hidden;pointer-events:none}
+#game-map.landscape > .todayMap,.paperMap.landscape .todayMap,.paperMap.today .todayMap{visibility:visible}
 .mapYears,.mapNotice,.mapCredit{position:absolute;right:9px;top:10px;background:#fffdf4f5;box-shadow:0 1px 5px #0003;border-radius:5px;padding:3px}
 .mapYears{display:flex}
 .paperDialog .mapYears button{padding:6px 8px;color:#143d33;font:bold 13px system-ui;min-height:32px;border:0;border-radius:4px;background:none;transition:background .2s,color .2s}
@@ -148,5 +149,34 @@
 .paperLegend{max-width:calc(100% - 140px);font-size:13px}
 .mapNotice{top:70px;max-width:70%;font:13px system-ui}
 .mapNotice:empty,.mapCredit{display:none}
-.today .mapCredit{display:block;top:auto;bottom:0;right:0;font:10px system-ui}
-.today .mapButtons,.today [data-slot=gmScale]{bottom:24px}
+.landscape .mapCredit,.today .mapCredit{display:block;top:auto;bottom:0;right:0;font:10px system-ui}
+.landscape .mapButtons,.landscape [data-slot=gmScale],.today .mapButtons,.today [data-slot=gmScale]{bottom:24px}
+
+#game-map .mapCredit{z-index:2}
+#game-map.landscape #gmBar,#game-map.landscape .gmZoom{bottom:max(26px,var(--margin))}
+:is(#game-map,.paperMap) [data-water]{stroke:#a0c8f0}
+:is(#game-map,.paperMap) [data-water][fill-rule]{fill:#9ebdff;fill-opacity:1}
+.landscape [data-water]{opacity:0}
+
+/* Liberty background. Both map canvases use the full widget viewport. */
+#game-map{background-color:#f8f4f0}
+.paperMap{--split:50%}
+.paperMap > .compareMap{position:absolute;inset:0;z-index:-1;visibility:hidden;pointer-events:none;background:#f8f4f0}
+.paperMap.split > .compareMap{visibility:visible;clip-path:inset(0 0 0 var(--split))}
+.split .historicDrawing{clip-path:inset(0 calc(100% - var(--split)) 0 0) view-box}
+.mapDivider{display:none;position:absolute;left:var(--split);transform:translateX(-50%);top:0;bottom:0;width:36px;cursor:ew-resize;touch-action:none;user-select:none;z-index:1}
+.split .mapDivider{display:grid;place-items:center}
+.mapDivider:before{content:"";position:absolute;inset:0 auto;width:2px;background:#fffdf4;box-shadow:0 0 3px #143d33}
+.mapDivider span{position:relative;background:#143d33;color:white;border:1px solid #fffdf4;border-radius:8px;width:12px;height:30px;display:grid;place-items:center;box-shadow:0 1px 5px #0005;font:17px system-ui}
+.mapDivider:focus-visible span{outline:3px solid #b3782a}
+.paperMap :is(.mapYears,.mapButtons,.mapCredit,.mapNotice){z-index:2}
+.paperMap .paperLegend{max-width:calc(100% - 184px)}
+@media(max-width:440px){.paperDialog .mapYears button{padding-inline:5px}.paperMap .paperLegend{font-size:11px;max-width:calc(100% - 162px)}}
+
+.mapDivider span:after{content:"";width:4px;height:13px;border-inline:1px solid #fffdf4}
+.mapDivider:before{width:1px}
+.mapTuning:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:-8px 0 16px;padding:10px;background:#143d330a;font:600 12px system-ui;color:var(--ink)}
+.mapTuning label{display:flex;align-items:center;gap:6px}
+.paperDialog .mapTuning input{width:9ch;height:auto;font:13px monospace;padding:2px;border:0;background:transparent;color:inherit;user-select:text}
+.paperDialog .mapTuning input[type=range]{width:clamp(80px,16vw,160px);accent-color:var(--ink);cursor:ew-resize}
+.mapTuning output{min-width:5ch}

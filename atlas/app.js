@@ -1,3 +1,100 @@
+// Invert only samples consistent with roadmap/streetcar-run.js roundStreetcarPath.
+// Coordinates are in survey feet rounded to .001 ft in the Atlas payload.
+function recoverTurns(paths){
+ const pts=paths.map(p=>p[0]).concat([paths.at(-1)[1]])
+ const turns=[]
+ const heading=i=>Math.atan2(pts[i+1][1]-pts[i][1],pts[i+1][0]-pts[i][0])
+ const angle=x=>Math.atan2(Math.sin(x),Math.cos(x))
+ const len=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+ for(let i=1;i<pts.length-2;i++){
+  if(len(pts[i],pts[i+1])>2.53)continue
+  const h=heading(i-1),a=pts[i]
+  for(let n=Math.min(40,pts.length-i-2);n>=1;n--){
+   const b=pts[i+n],turn=angle(heading(i+n)-h),theta=Math.abs(turn)
+   if(theta<.0048||theta>2.401||Math.abs(Math.ceil(theta/.06)-n)>1)continue
+   const radius=len(a,b)/(2*Math.sin(theta/2))
+   if(radius>42.3||radius<.1)continue
+   const cut=radius*Math.tan(theta/2)
+   const vertex=[a[0]+cut*Math.cos(h),a[1]+cut*Math.sin(h)]
+   if(len(vertex,[b[0]-cut*Math.cos(h+turn),b[1]-cut*Math.sin(h+turn)])>.015)continue
+   if(n===1&&Math.min(...[28,34,42].map(r=>Math.abs(r-radius)))>.35)continue
+   let fit=true
+   for(let k=1;k<n;k++){
+    const t=h+turn*k/n,r=radius*Math.sign(turn)
+    if(len(pts[i+k],[a[0]+r*(Math.sin(t)-Math.sin(h)),a[1]-r*(Math.cos(t)-Math.cos(h))])>.015){fit=false;break}
+   }
+   if(!fit)continue
+   turns.push({i,n,vertex,h,turn,cut})
+   i+=n
+   break
+  }
+ }
+ return turns
+}
+function cornerCandidates(route){
+ const turns=recoverTurns(route.paths)
+ const byIndex=new Map(turns.map(t=>[t.i,t]))
+ const pts=[]
+ for(let i=0;i<route.paths.length;i++){
+  const arc=byIndex.get(i)
+  pts.push({vertex:arc?.vertex||route.paths[i][0],arc})
+  if(arc)i+=arc.n
+ }
+ pts.push({vertex:route.paths.at(-1)[1]})
+ const heading=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])
+ return pts.slice(1,-1).map(({vertex,arc},i)=>({vertex,arc,enter:heading(pts[i].vertex,vertex),exit:heading(vertex,pts[i+2].vertex)}))
+}
+function sameCorner(a,b){
+ const opposite=(x,y)=>Math.cos(x-y)<-.998
+ return Math.hypot(a.vertex[0]-b.vertex[0],a.vertex[1]-b.vertex[1])<1&&opposite(a.enter,b.exit)&&opposite(a.exit,b.enter)
+}
+// Work on display copies after through services have been assembled. Opposite
+// headings on BOTH sides protect one-way couplets and turns onto other streets.
+// Slight bends can be sampled at different stations along the same street.
+// Require the vertex and both approaches to lie on the reverse alignment.
+// Keep each original tangent intersection when there is no exact mate.
+function sharedApproaches(c,paths){
+ const onStreet=([x,y],angle)=>paths.some(([[a,b],[u,v]])=>{
+  const dx=u-a,dy=v-b,len=Math.hypot(dx,dy)
+  if(!len||dx*Math.cos(angle)+dy*Math.sin(angle)>-.998*len)return false
+  const t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(len*len)))
+  return Math.hypot(x-a-t*dx,y-b-t*dy)<2
+ })
+ const at=(angle,d)=>[c.vertex[0]+d*Math.cos(angle),c.vertex[1]+d*Math.sin(angle)]
+ return Math.abs(c.arc.turn)<.3&&onStreet(at(c.enter,-20),c.enter)&&
+  onStreet(at(c.exit,20),c.exit)&&(onStreet(c.vertex,c.enter)||onStreet(c.vertex,c.exit))
+}
+function alignAtlasPair(a,b){
+ const left=cornerCandidates(a),right=cornerCandidates(b)
+ const originalA=a.paths,originalB=b.paths
+ function align(route,candidates,opposite,otherPaths){
+  const matches=new Map()
+  for(const c of candidates){
+   if(!c.arc)continue
+   const mate=opposite.find(k=>sameCorner(c,k))
+   if(mate)matches.set(c.arc.i,{...c.arc,vertex:mate.arc?tramMix(c.vertex,mate.vertex,.5):mate.vertex})
+   else if(sharedApproaches(c,otherPaths))matches.set(c.arc.i,c.arc)
+  }
+  if(!matches.size)return
+  const points=[],parts=[]
+  for(let i=0;i<route.paths.length;i++){
+   const arc=matches.get(i)
+   points.push(arc?.vertex||route.paths[i][0])
+   if(arc)i+=arc.n
+   parts.push(route.parts[i])
+  }
+  points.push(route.paths.at(-1)[1])
+  route.paths=parts.map((_,i)=>[points[i],points[i+1]])
+  route.parts=parts.map((part,i)=>{
+   const [[x,y],[u,v]]=route.paths[i],len=Math.hypot(u-x,v-y)
+   if(!len||!part.normal)return part
+   const sign=part.normal[0]*(y-v)+part.normal[1]*(u-x)<0?-1:1
+   return {...part,normal:[sign*(y-v)/len,sign*(u-x)/len]}
+  })
+ }
+ align(a,left,right,originalB)
+ align(b,right,left,originalA)
+}
 // Display copies only. Passenger estimates must not alter dispatch or simulation.
 function atlasNetwork(city,services){
  const length=([a,b])=>Math.hypot(b[0]-a[0],b[1]-a[1])
@@ -28,6 +125,30 @@ function atlasNetwork(city,services){
   })
   return {...r,from:mate.to,paths,parts:a.parts.reverse().concat(b.parts).map(p=>({...p,lane:p.lane+(+r.line<+mate.line?-.4:.4)})),calls,days,feet:paths.reduce((n,p)=>n+length(p),0)}
  })
+ // Belmont and Myrtle share the same streets. Myrtle's vehicle trace
+ // already contains turning arcs. Use Belmont's unrounded centerline for
+ // both display directions so rounding happens exactly once, in pixels.
+ const belmont=local.find(r=>+r.line===1),myrtle=local.find(r=>+r.line===6)
+ if(belmont&&myrtle){
+  const paths=belmont.paths.slice().reverse().map(([a,b])=>[b,a])
+  const total=list=>list.reduce((sum,p)=>sum+length(p),0)
+  const ratio=total(myrtle.paths)/total(paths)
+  let station=0,j=0,end=length(myrtle.paths[0])
+  // Retain Myrtle's own lane at the corresponding distance along the trip.
+  myrtle.parts=paths.map(segment=>{
+   const span=length(segment)*ratio
+   while(station+span/2>end&&j+1<myrtle.paths.length)end+=length(myrtle.paths[++j])
+   station+=span
+   const [[x,y],[u,v]]=segment,len=length(segment)||1
+   return {...myrtle.parts[j],normal:[(y-v)/len,(u-x)/len]}
+  })
+  myrtle.paths=paths
+ }
+ for(const [x,y] of [...partnerPairs,...Object.entries(throughEnds).filter(([x,y])=>+x<y)]){
+  if(x===1&&y===6)continue // already uses one common centerline above
+  const a=local.find(r=>+r.line===+x),b=local.find(r=>+r.line===y)
+  if(a&&b)alignAtlasPair(a,b)
+ }
  // City-scale anchors in survey feet. Beyond the county, join principal
  // towns schematically. Intermediate bends never add passenger stops.
  const towns={
@@ -287,7 +408,7 @@ function paperRuns(routes,active,other){
   const route=routes.find(f=>service.line?f.line==(via?23:service.line):f.service?.name===service.name)
   const paths=via?route.paths.slice().reverse().map(([a,b])=>[b,a]):route.paths
   const normals=paths.map(([[x,y],[u,v]])=>{
-   const k=pair?4/(Math.hypot(u-x,v-y)||1):0
+   const k=4/(Math.hypot(u-x,v-y)||1)
    return [(y-v)*k,(u-x)*k]
   })
   const nodes=paths.map(([a])=>a).concat([paths.at(-1)[1]])
@@ -309,14 +430,95 @@ function paperRuns(routes,active,other){
   return {route,nodes,shifts,pins,color:i?'#175cb5':'#bd241e',name:service.line?service.line+' · '+service.name:service.name}
  })
 }
-function paperOverlay(runs,screen,path,scale){
+// Use the same fractional zoom as the modern camera in all three views.
+const atlasZoom=scale=>Math.min(20,Math.log2(360*307400*scale/512))
+const lineStops=[
+ {zoom:0,smooth:1,thickness:4,offset:2,radius:0},
+ {zoom:12,smooth:1,thickness:4,offset:2,radius:0},
+ {zoom:16,smooth:.1,thickness:4,offset:2,radius:5},
+ {zoom:20,smooth:.1,thickness:4,offset:4,radius:40}
+]
+function lineSettings(z){
+ const i=lineStops.findIndex(stop=>stop.zoom>=z)
+ if(i<=0)return {...lineStops[i===0?0:3]}
+ const a=lineStops[i-1],b=lineStops[i],t=(z-a.zoom)/(b.zoom-a.zoom)
+ const result={zoom:z}
+ for(const key of ['smooth','thickness','offset','radius'])result[key]=a[key]*(1-t)+b[key]*t
+ return result
+}
+const transitStyle={}
+const atlasLineStyle=scale=>({...lineSettings(atlasZoom(scale)),...transitStyle})
+// Average along screen distance, not vertex count. Dense return-path samples
+// and sparse outbound corners must respond to the same pixel settings.
+function transitPoints(raw,{smooth,radius},indices=[]){
+ if((!smooth&&!radius)||raw.length<3)return raw
+ const distance=[0],area=[[0,0]]
+ for(let i=1;i<raw.length;i++){
+  const a=raw[i-1],b=raw[i],len=Math.hypot(b[0]-a[0],b[1]-a[1])
+  distance.push(distance[i-1]+len)
+  area.push(a.map((x,k)=>area[i-1][k]+len*(x+b[k])/2))
+ }
+ const total=distance.at(-1)
+ function integral(d){
+  let lo=0,hi=distance.length-1
+  while(hi-lo>1){
+   const mid=(lo+hi)>>1
+   if(distance[mid]<=d)lo=mid
+   else hi=mid
+  }
+  const delta=d-distance[lo],t=delta/(distance[hi]-distance[lo]||1)
+  return raw[lo].map((x,k)=>area[lo][k]+delta*(x+(raw[hi][k]-x)*t/2))
+ }
+ const out=[]
+ function sample(d,point){
+  const average=span=>{
+   const half=Math.min(span,d,total-d)
+   if(half<.001)return point
+   const start=integral(d-half),end=integral(d+half)
+   return start.map((x,k)=>(end[k]-x)/(2*half))
+  }
+  const rounded=radius?average(radius):point
+  out.push(smooth?tramMix(rounded,average(radius+24),smooth):rounded)
+ }
+ for(let i=0;i<raw.length;i++){
+  indices[i]=out.length
+  sample(distance[i],raw[i])
+  if(i+1===raw.length)break
+  // Add samples only within reach of a bend, even on long intercity legs.
+  const len=distance[i+1]-distance[i],span=radius+(smooth?24:0)
+  const extent=Math.min(span,len/2),steps=Math.ceil(extent/Math.max(2,span/4))
+  for(let j=1;j<=steps;j++){
+   const d=extent*j/steps
+   sample(distance[i]+d,tramMix(raw[i],raw[i+1],d/len))
+  }
+  for(let j=steps;j>0;j--){
+   const d=extent*j/steps
+   if(d>=len/2)continue
+   sample(distance[i+1]-d,tramMix(raw[i+1],raw[i],d/len))
+  }
+ }
+ return out
+}
+function paperOverlay(runs,screen,path,scale,{radius=0,smooth=0,thickness=3.5,offset=runs.length>1?4:0}={}){
  const lines=[],pins=[],stations=[]
  for(const run of runs){
-  const points=run.nodes.map((p,j)=>screen(p).map((n,k)=>n+run.shifts[j][k]))
-  lines.push('<path d="'+path(points)+'" fill="none" stroke="'+run.color+'" stroke-width="3.5"/>')
+  const raw=run.nodes.map((p,j)=>screen(p).map((n,k)=>n+run.shifts[j][k]*offset/4))
+  const indices=[],points=transitPoints(raw,{radius,smooth},indices)
+  lines.push('<path d="'+path(points)+'" fill="none" stroke="'+run.color+'" stroke-width="'+thickness+'" />')
   for(const pin of run.pins){
    const {at,t}=pin
-   const xy=tramMix(points[at],points[at+1],t)
+   let xy=tramMix(raw[at],raw[at+1],t)
+   if(radius||smooth){
+    const [x,y]=xy
+    let best=Infinity
+    const start=indices[at]??at,end=indices[at+1]??at+1
+    for(let j=Math.max(1,start-6);j<Math.min(points.length,end+7);j++){
+     const [a,b]=points[j-1],dx=points[j][0]-a,dy=points[j][1]-b
+     const f=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy||1)))
+     const d=Math.hypot(x-a-f*dx,y-b-f*dy)
+     if(d<best){best=d;xy=[a+f*dx,b+f*dy]}
+    }
+   }
    const mate=stations.find(s=>!s.other&&s.run!==run&&
     (s.pin.group!=null&&s.pin.group===pin.group||normalize(s.pin.name)===normalize(pin.name)&&
      Math.hypot(pin.loc[0]-s.pin.loc[0],pin.loc[1]-s.pin.loc[1])<225))
@@ -364,6 +566,20 @@ function loadMapLibre(){
  }))).catch(e=>{libertyReady=null;throw e})
  return libertyReady
 }
+// Only geographic context crosses the year boundary. Never opt new
+// Liberty layers into the historical map implicitly.
+function landscapeGroup(id){
+ if(['water','waterway_river','waterway_other','waterway_tunnel'].includes(id))return 'water'
+ if(['park','park_outline','landcover_wood','landcover_grass','landcover_wetland'].includes(id))return 'park'
+ return null
+}
+let libertyStyle
+async function landscapeStyle(){
+ if(!libertyStyle)libertyStyle=fetch('https://tiles.openfreemap.org/styles/liberty')
+  .then(response=>{if(!response.ok)throw Error('Map style unavailable');return response.json()})
+  .catch(error=>{libertyStyle=null;throw error})
+ return structuredClone(await libertyStyle)
+}
 function mountPaperMap(p){
  const root=p.face.querySelector('.paperMap')
  const other=p.back?p.r:p.reverse
@@ -404,6 +620,9 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   f.paths=[[f.center]]
   add(f)
  }
+ let debugBar
+ const tuning=lineSettings(0),controls=[]
+ let lastZoom
  const runs=inset?paperRuns(allRoutes,inset.active,inset.other):null
  if(inset)Object.assign(visible,{markers:false,route:false,network:true,recovered:true,parts:true})
  const reference=inset?{placeNames(){}}:mapTerritory()
@@ -418,24 +637,141 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  function drawOverlays(){}
  function collectLabels(){}
  function drawTrip(){}
- let modern=null,todayOn=false
- function paintVehicles(){
-  if(todayOn){
-   // Invert the survey projection locally and the schematic town grid farther out.
-   const geo=([x,y])=>tramMix([32.7776-y*.3048/110906,x*.3048/93684-96.7998],
-    [32.776-y/364000,x/307400-96.8],runs[0].route.towns?clampMap((Math.hypot(x,y)-32000)/35000,0,1):0)
-   const center=geo([cx,cy])
-   const z=Math.log2(360*307400*scale/512)
-   modern.jumpTo({center:center.reverse(),zoom:Math.min(20,z)})
-   const project=p=>{
-    const pt=modern.project(geo(p).reverse())
-    return [pt.x,pt.y]
+ let modern=null,todayOn=false,ready=false,styleReady=false,attempted=false,loading=false,disposed=false,mode=''
+ const host=root.querySelector?.('.todayMap')
+ const message=inset?root.querySelector('.mapNotice'):null
+ const years=inset?root.querySelectorAll('[data-era]'):[]
+ let layers=[],split=false,comparison=null,fullStyle=null
+ const right=inset?root.querySelector('.compareMap'):null
+ function prepareComparison(){
+  if(!split||comparison||!fullStyle||disposed)return
+  try{
+   comparison=new window.maplibregl.Map({
+    container:right,style:fullStyle,center:modern.getCenter(),zoom:modern.getZoom(),
+    interactive:false,attributionControl:false,trackResize:false,fadeDuration:0
+   })
+   comparison.on('idle',()=>{if(split)message.textContent=''})
+   comparison.on('error',()=>{if(split)message.textContent='Some modern map details are unavailable.'})
+  }catch{
+   displayYear(false)
+   message.textContent='Split view unavailable. Try switching years.'
+  }
+ }
+
+ function syncLandscape(){
+  const next=[todayOn,visible.water,visible.park].join('/')
+  if(!modern||mode===next)return
+  mode=next
+  for(const {id,group,original} of layers){
+   const show=todayOn||(group&&visible[group])
+   const value=show?original:'none'
+   if(modern.getLayoutProperty(id,'visibility')!==value)modern.setLayoutProperty(id,'visibility',value)
+  }
+ }
+ function displayYear(today,compare=false){
+  split=compare
+  root.classList.toggle('split',split)
+  todayOn=today
+  root.classList.toggle('today',today)
+  years.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(split?1:today?2:0))))
+  if(message)message.textContent=(split&&!comparison)||(today&&!ready)?'Loading modern map...':''
+  if(styleReady)syncLandscape()
+  if((today||split)&&!modern&&!loading)attempted=false
+  prepareComparison()
+  queue()
+ }
+ async function startLandscape(){
+  if(!host||attempted||loading||modern||disposed)return
+  attempted=true
+  loading=true
+  try{
+   const [,style]=await Promise.all([loadMapLibre(),landscapeStyle()])
+   if(disposed)return
+   if(inset){
+    for(const layer of style.layers){
+     const place=layer.id==='label_other'
+     if(!place&&!layer.id.startsWith('highway-name-'))continue
+     Object.assign(layer.layout,{'text-size':13,'text-font':[place?'Noto Sans Bold':'Noto Sans Regular'],
+      'text-transform':'none','text-letter-spacing':0})
+     Object.assign(layer.paint??={}, {'text-color':place?'#284841':'#514735','text-halo-color':place?'#f9f6e9':'#fffdf6',
+      'text-halo-width':place?2:1.75,'text-halo-blur':0})
+    }
+    fullStyle=structuredClone(style)
    }
-   canvas.innerHTML=paperOverlay(runs,project,path,scale)
-   return
+   layers=style.layers.map(layer=>{
+    const group=landscapeGroup(layer.id)
+    const original=layer.layout?.visibility||'visible'
+    if(!todayOn&&(!group||!visible[group]))layer.layout={...layer.layout,visibility:'none'}
+    return {id:layer.id,group,original}
+   })
+   mode=[todayOn,visible.water,visible.park].join('/')
+   modern=new window.maplibregl.Map({
+    container:host,style,center:[-96.7998,32.7776],zoom:11,
+    interactive:false,attributionControl:false,trackResize:false,fadeDuration:0
+   })
+   prepareComparison()
+   modern.on('style.load',()=>{styleReady=true;syncLandscape();queue()})
+   modern.on('error',()=>{
+    if(disposed)return
+    root.classList.remove('landscape')
+    if(message&&todayOn)message.textContent='Some modern map details are unavailable.'
+   })
+   modern.on('idle',()=>{
+    if(disposed||!modern.isStyleLoaded())return
+    ready=true
+    host.dataset.ready='true'
+    root.classList.add('landscape')
+    if(message)message.textContent=''
+   })
+   queue()
+  }catch{
+   if(disposed)return
+   if(todayOn||split){
+    displayYear(false)
+    message.textContent='Modern map unavailable. Check your connection and retry.'
+   }
+  }finally{loading=false}
+ }
+ function paintVehicles(){
+  const z=atlasZoom(scale)
+  if(inset&&z!==lastZoom){
+   lastZoom=z
+   Object.assign(tuning,atlasLineStyle(scale))
+   // An unpaired route stays centered on its street.
+   if(runs.length===1)tuning.offset=0
+  }
+  if(debugBar&&!debugBar.hidden){
+   const zoom=debugBar.querySelector('input')
+   const value=z.toFixed(5)
+   for(const {input,output,key,unit} of controls){
+    const number=Number(tuning[key].toFixed(4))
+    input.value=number
+    output.textContent=number+unit
+   }
+   if(zoom.value!==value)zoom.value=value
+  }
+  if(!modern)startLandscape()
+  if(modern){
+   if(modern.getCanvas().clientWidth!==host.clientWidth||modern.getCanvas().clientHeight!==host.clientHeight)modern.resize()
+   if(styleReady)syncLandscape()
+   const geo=([x,y])=>tramMix([32.7776-y*.3048/110906,x*.3048/93684-96.7998],
+    [32.776-y/364000,x/307400-96.8],runs?.[0].route.towns?clampMap((Math.hypot(x,y)-32000)/35000,0,1):0)
+   const camera={center:geo([cx,cy]).reverse(),zoom:z}
+   modern.jumpTo(camera)
+   if(split&&comparison)comparison.jumpTo(camera)
+   if(todayOn||split){
+    const project=p=>{
+     const pt=modern.project(geo(p).reverse())
+     return [pt.x,pt.y]
+    }
+    const left=split?'<g class="historicDrawing">'+canvas.innerHTML.replaceAll('gmPath','paperPath')+'</g>':''
+    canvas.innerHTML=left+paperOverlay(runs,project,path,scale,tuning)
+    return
+   }
   }
   if(!inset)return
-  canvas.innerHTML=canvas.innerHTML.replaceAll('gmPath','paperPath')+paperOverlay(runs,screen,path,scale)
+  const base=canvas.innerHTML.replaceAll('gmPath','paperPath')
+  canvas.innerHTML='<g class="historicDrawing">'+base+'</g>'+paperOverlay(runs,screen,path,scale,tuning)
  }
  function feature(e){
   if(inset){
@@ -448,41 +784,67 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(f)pick(f,false);else clear()}
  /*:surface*/
  if(inset){
-  const host=root.querySelector('.todayMap'),message=root.querySelector('.mapNotice')
-  const years=root.querySelectorAll('[data-era]')
-  years[1].textContent=new Date().getFullYear()
-  let pending=0
-  async function choose(today){
-   const request=++pending
-   message.textContent=''
-   if(today&&!modern){
-    message.textContent='Loading modern map…'
-    try{
-     await loadMapLibre()
-     if(request!==pending)return
-     const style='https://tiles.openfreemap.org/styles/liberty'
-     modern=new window.maplibregl.Map({
-      container:host,style,center:[-96.7998,32.7776],zoom:11,
-      interactive:false,attributionControl:false,trackResize:false,fadeDuration:0
-     })
-     modern.on('error',()=>{if(todayOn)message.textContent='Some modern map details are unavailable.'})
-     modern.on('idle',()=>{
-      if(!modern||!modern.isStyleLoaded())return
-      host.dataset.ready='true'
-      message.textContent=''
-     })
-    }catch{
-     if(request===pending)message.textContent='Modern map unavailable. Check your connection and retry.'
-     return
-    }
+
+  debugBar=document.createElement('div')
+  debugBar.className='mapTuning'
+  debugBar.hidden=true
+  debugBar.innerHTML='<label>Zoom <input readonly size="9"></label>'
+  debugBar.querySelector('input').onclick=e=>e.target.select()
+  for(const [key,name,min,max,step,unit] of [
+   ['radius','Corner radius',0,40,.5,' px'],['offset','Line offset',0,20,.5,' px'],
+   ['thickness','Line thickness',.5,12,.5,' px'],['smooth','Smooth factor',0,1,.05,'']
+  ]){
+   const label=document.createElement('label')
+   label.innerHTML=name+' <input type="range" aria-label="'+name+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+tuning[key]+'"><output>'+tuning[key]+unit+'</output>'
+   const input=label.querySelector('input')
+   controls.push({input,output:label.querySelector('output'),key,unit})
+   input.oninput=e=>{
+    tuning[key]=e.target.valueAsNumber
+    label.querySelector('output').textContent=tuning[key]+unit
+    queue()
    }
-   todayOn=today
-   root.classList.toggle('today',today)
-   years.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===+today)))
-   if(today)modern.resize()
+   debugBar.append(label)
+  }
+  root.after(debugBar)
+  canvas.addEventListener('pointerdown',()=>canvas.focus({preventScroll:true}))
+  const toggleDebug=e=>{
+   if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.key.toLowerCase()!=='z')return
+   e.preventDefault()
+   e.stopPropagation()
+   if(debugBar.contains(e.target))canvas.focus({preventScroll:true})
+   debugBar.hidden=!debugBar.hidden
    queue()
   }
-  years.forEach((b,i)=>b.onclick=()=>choose(!!i))
+  root.addEventListener('keydown',toggleDebug)
+  debugBar.addEventListener('keydown',toggleDebug)
+  years[2].textContent=new Date().getFullYear()
+  years.forEach((b,i)=>b.onclick=()=>displayYear(i===2,i===1))
+  const divider=root.querySelector('.mapDivider')
+  let percent=50
+  function setSplit(value){
+   percent=Math.max(0,Math.min(100,value))
+   root.style.setProperty('--split',percent+'%')
+   divider.setAttribute('aria-valuenow',String(Math.round(percent)))
+  }
+  divider.onpointerdown=e=>{
+   if(e.button!==0)return
+   divider.setPointerCapture(e.pointerId)
+   divider.focus({preventScroll:true})
+   e.preventDefault()
+  }
+  divider.onpointermove=e=>{
+   if(!divider.hasPointerCapture(e.pointerId))return
+   const box=canvas.getBoundingClientRect()
+   if(box.width)setSplit(100*(e.clientX-box.left)/box.width)
+  }
+  divider.onkeydown=e=>{
+   const step=e.shiftKey?10:2
+   const value={ArrowLeft:percent-step,ArrowDown:percent-step,ArrowRight:percent+step,ArrowUp:percent+step,Home:0,End:100}[e.key]
+   if(value==null)return
+   e.preventDefault()
+   e.stopPropagation()
+   setSplit(value)
+  }
   const legend=root.querySelector('.paperLegend')
   if(runs.length>1)legend.innerHTML=runs.map(r=>'<span style="--route:'+r.color+'">'+esc(r.name)+'</span>').join('')
   const reset=()=>move(fit(runs.map(r=>r.route)))
@@ -490,10 +852,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   root.querySelector('[data-plus]').onclick=()=>zoom(1.7)
   root.querySelector('[data-minus]').onclick=()=>zoom(1/1.7)
   const observer=new ResizeObserver(()=>{
-   if(canvas.clientWidth&&canvas.clientHeight){modern?.resize();scale=0;resize()}
+   if(canvas.clientWidth&&canvas.clientHeight){modern?.resize();comparison?.resize();scale=0;resize()}
   })
   observer.observe(canvas)
-  return ()=>{pending++;modern?.remove();observer.disconnect();cancelMotion();if(frame)cancelAnimationFrame(frame)}
+  return ()=>{disposed=true;debugBar.remove();comparison?.remove();modern?.remove();observer.disconnect();cancelMotion();if(frame)cancelAnimationFrame(frame)}
  }
 
  let day=2
