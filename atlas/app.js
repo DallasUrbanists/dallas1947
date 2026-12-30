@@ -1257,6 +1257,7 @@ function page(route){
  atlasAudit.dismiss()
  streetPages.before(route)
  bridgePages.dispose()
+ facilityPages.before(route)
  terrainPages.dispose()
  const [tab,key]=(playNavigation?'game-map':route).split('/')
  for(const b of $$('[data-tab]')){

@@ -140,7 +140,7 @@ const railPages=(()=>{
   const evLink=e=>{
    if(e.kind==='Customer'){
     const b=buildings.find(b=>b.name===e.name)
-    if(b)return go('buildings/'+b.key,e.name+' ↗')
+    if(b)return `<button data-rr="buildings/${b.key}" class="serviceLink"><img loading="lazy" alt="" src="data:image/png;base64,${b.plate}"><span>${esc(e.name)} ↗</span></button>`
    }
    if(!e.link)return esc(e.name)
    return go((e.link.startsWith('BR-')?'bridges/':'railroads/')+e.link,e.name+' ↗')
@@ -164,7 +164,7 @@ const railPages=(()=>{
      ${r.id==='RR-003'||r.id==='RR-004'?`<div class="rdLines">${go('stations/ST-001','Union Terminal station ↗')}${go('yards/YD-001','Equipment yard ↗')}${go('buildings/Union','Terminal building ↗')}</div>`:''}
      ${events.length?`<h3>Along the ${p?'track':'line'}</h3><small>Distances from ${esc((p||r).from)}${!p&&r.parts.some(t=>t.kind==='P'||t.kind==='C'&&r.type!=='Connector')?'. Separate tracks start at zero.':''}</small><ol class="rrEvents">${events.map(e=>`<li><small>${p?'':e.part.suffix+' · '}${fmt(e.at)}</small><span>${evLink(e)}<small>${e.kind}</small></span></li>`).join('')}</ol>`:''}
      <h3>${ids.length} passenger ${ids.length===1?'service':'services'}</h3>
-     <div class="rdLines">${ids.map(id=>go('routes/'+id,byService(id).name+' ↗')).join('')}</div>
+     <div class="rdLines">${ids.map(id=>`<button class="serviceLink" data-rr="routes/${id}">${serviceThumb(id)}<span>${esc(byService(id).name)} ↗</span></button>`).join('')}</div>
      <div class="auditOnly rrAudit"><h3>Audit scope</h3>
       <p>${list.map(t=>t.id).join(' · ')}</p>
       <p>${esc(p?.range||r.source+' ['+r.first+'–'+r.last+']')} · ${revision}</p>

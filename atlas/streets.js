@@ -243,7 +243,7 @@ const streetPages=(()=>{
      ${!s?bridgeRegister.filter(b=>b.streets.some(a=>a.id===r.id)).map(b=>`<button class="brCross" data-go="bridges/${b.id}">${esc(b.name)} · west of Houston ↗</button>`).join(''):''}
      ${blockInspector.connections(r,s)}
      <h3>${lines.length} ${lines.length===1?'route':'routes'} ${s?'at these intersections':'with stops'}</h3>
-     <div class="rdLines">${lines.map(l=>`<button data-go="routes/${pamphletId(l)}" title="${esc(l.mode)}">${esc(l.name)}</button>`).join('')||'No named stops listed.'}</div>
+     <div class="rdLines">${lines.map(l=>`<button data-go="routes/${pamphletId(l)}" class="serviceLink" title="${esc(l.mode)}">${serviceThumb(pamphletId(l))}<span>${esc(l.name)}</span></button>`).join('')||'No named stops listed.'}</div>
      <h3>${places.length} ${places.length===1?'building':'buildings'}</h3>
      ${places.map(b=>`<button class="rdPlace" data-go="buildings/${b.key}"><img alt="" loading="lazy" width="72" height="54" src="data:image/png;base64,${b.plate}"><span>${esc(b.name)} ↗<small>${esc(b.address)}</small></span></button>`).join('')||'No matching address in the directory.'}
      ${s?blockInspector.render(r,s,view):''}

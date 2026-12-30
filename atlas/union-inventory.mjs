@@ -52,12 +52,16 @@ export function compileUnion(read,rail,inventory,buildings,project){
  }
  // Clip the reference-car motion at the simulated 67-second limit.
  // Points are stored once per arm, in the actual direction of travel.
- const movements={}
+ const movements={},paths={},equipment={}
  function trace(a,i){
   if(movements[i])return
   const span=equipmentDistance(equipmentSeconds)
   const path=a.back?[...a.points].reverse():a.points
   const distance=p=>Math.abs(p.s-path[0].s)
+  // Allow room beyond the reference car for its engine and trailing coach.
+  const last=path.findIndex(p=>distance(p)>=span+52)
+  check(last>0,'short replay path '+i)
+  paths[i]=path.slice(0,last+1).map(p=>[p.x,p.z,distance(p)])
   const j=path.findIndex(p=>distance(p)>=span)
   check(j>0,'empty movement length '+i)
   const b=path[j-1],c=path[j],u=(span-distance(b))/(distance(c)-distance(b))
@@ -76,6 +80,8 @@ export function compileUnion(read,rail,inventory,buildings,project){
    check(a,'missing equipment path '+name)
    const start=arrive?45:-terminalDwell(r)-equipmentSeconds
    const arm=connection(a,track)
+   const {number,label,hull,trim,spec,paint}=r
+   equipment[id]={name,family,number,label,hull,trim,spec,paint}
    trace(a,arm)
    call.move={kind:arrive?'Clear':'Position',arm,start,end:start+equipmentSeconds}
   }
@@ -91,5 +97,5 @@ export function compileUnion(read,rail,inventory,buildings,project){
   tracks:[1,2].map(number=>({number,kind:'Through freight',geometry:null}))}
  const data={facilities,movements,freight,tracks,platforms,calls,connections,midwayZ,limits:station,geometry:g}
  const revision=createHash('sha256').update(inventory.revision+JSON.stringify(data)).digest('hex').slice(0,12)
- return {...data,revision}
+ return {...data,revision,paths,equipment}
 }

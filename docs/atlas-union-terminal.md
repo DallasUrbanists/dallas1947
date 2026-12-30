@@ -15,6 +15,14 @@ For example, open [Track 8](../atlas/index.html#stations/ST-001/T008) and select
 
 After `npm run build`, use `npm run facilities -- ST-001-T008` for the station scope or `npm run facilities -- YD-001/T008` for the movement scope. `npm run railroads -- RR-003-L007` resolves the bridge approach separately. An unqualified “Union Terminal” is ambiguous. Yard track selections always reference the station ID.
 
+## Following a movement
+
+Station calls, yard moves, railroad passenger services and routes at street stops use the vehicle illustration from the corresponding timetable. Select the picture or name to open the timetable. A station or yard row also preserves the service day and direction.
+
+On [Union Terminal yard](../atlas/index.html#yards/YD-001), choose a track or select **Preview** beside a move. The selector follows the filtered board. The marker in the plan and the camera in the 3D view follow the same coach during the 67-second move. **Position** brings equipment to the platform. **Clear** takes it away. The plan compresses the approaches and shows a single symbol for each train. The 3D view uses the game's train paths and equipment meshes. The gold stripe marks the selected path.
+
+Playback runs at 8× and starts paused with reduced motion. Drag the time slider to pause at a particular second. Rotate and zoom the model, or switch off **Cutaway** to see the shelters and midway above the train. Without WebGL 2 the plan and replay controls still work. **Trace move** opens the same path on the map.
+
 ## Limits and evidence
 
 The historical distinction between passenger access, switching and through freight is documented. No exact March property lines or dedicated storage track positions were established. The IDs specify responsibility for the game model. They carry no claim of legal ownership.

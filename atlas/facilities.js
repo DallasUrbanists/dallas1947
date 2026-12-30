@@ -65,15 +65,15 @@ const facilityPages=(()=>{
    const move=list[0]?.move
    const target=uri(f,p)
    const click=small||ops&&!move?'':`data-facility="${target}"`
-   svg+=`<g ${click}><path d="${d}" stroke="${line}" stroke-width="${p===t?4:2}" fill="none"/>`
+   svg+=`<g ${click}><path data-rail="${n}" d="${d}" stroke="${line}" stroke-width="${p===t?4:2}" fill="none"/>`
    if(ops&&move){
     const right=(connections[move.arm].side==='North')===(move.kind==='Position')
     const x=connections[move.arm].side==='North'?88:332
-    svg+=`<path d="M-6 -5L6 0L-6 5Z" fill="${line}" transform="translate(${x} ${y}) scale(${right?1:-1} 1)"/>`
+    svg+=`<path data-arrow="${n}" data-y="${y}" d="M-6 -5L6 0L-6 5Z" fill="${line}" transform="translate(${x} ${y}) scale(${right?1:-1} 1)"/>`
    }
    svg+=`<circle cx="26" cy="${a}" r="10" fill="${line}"/>${label(26,a+4,n,'white',12)}<path d="${d}" stroke="transparent" stroke-width="14" fill="none"/></g>`
   }
-  return `<svg class="utPlan" viewBox="0 0 420 300" role="img" aria-label="Union Terminal track plan, north to the left${t?', track '+t.number+' selected':''}">${base}${svg}</svg>`
+  return `<svg class="utPlan" viewBox="0 0 420 300" role="img" aria-label="Union Terminal track plan, north to the left${t?', track '+t.number+' selected':''}">${base}${svg}${ops&&!small?yardMarker:''}</svg>`
  }
  const queries={stations:'',yards:''}
  function directory(root,f){
@@ -103,17 +103,18 @@ const facilityPages=(()=>{
   const options=tracks.filter(p=>!ops||records(f,p).length)
   const link=arm=>{
    const a=connections[arm]
-   return go('railroads/'+a.link,a.side+(a.side==='North'?' lead '+a.track:' approach')+' ↗')
+   return go('railroads/'+a.link,a.side+(a.side==='North'?' lead '+Number(a.link.split('/L')[1]):' approach')+' ↗')
   }
   const select=(p,title)=>`<button aria-pressed="${p===t}" data-facility="${uri(f,p)}">${title}</button>`
   const summary=ops?'Empty equipment moves between the approaches and the passenger tracks.':t?.number===1?'Take the short terminal ride here.':t?.number===10?'No passenger boarding on this track.':t?'Use the midway stairs to reach Platform '+t.platform+'.':'Enter from Houston Street. At the midway stairs, choose Change platforms to transfer between trains.'
   root.innerHTML=`<button class="rdBack" data-facility="${f.tab}">← All ${f.tab}</button>
    <div class="rdHeading"><div><div class="overline">${f.id} · ${f.subtitle}</div><h1>${f.name}</h1></div>
    <div class="rdLines">${evidenceLink(evidence(f,t))}<button data-ut-map>View on map</button></div></div>
-   <div class="utGrid"><section class="rdRead utLayout">
+   <div class="utGrid ${ops?'utYard':''}"><section class="rdRead utLayout">
     <h2>${t?'Track '+t.number+(t.platform?' · Platform '+t.platform:''):ops?'Equipment movements':'Platforms & tracks'}</h2>
     <div class="utPick" role="group" aria-label="Select track">${select(undefined,'All')}${options.map(p=>select(p,p.number)).join('')}</div>
     ${plan(f,t)}
+    ${ops?yardControls+'</section><div data-model-slot></div><section class="rdRead utLayout utMeta">':''}
     <p>${summary}</p>
     <div class="rdLines">${go(uri(other,t&&records(other,t).length?t:null),ops?'Station & platforms ↗':'Equipment yard ↗')}${go('buildings/Union','Terminal building ↗')}</div>
     <h3>Approaches</h3><div class="rdLines">${!t?go('railroads/RR-003','North leads ↗')+go('railroads/RR-004','South approach ↗'):[...new Map(list.flatMap(c=>ops?[c.move.arm]:[c.incoming,c.outgoing]).filter(i=>i!=null).map(i=>[connections[i].link,link(i)])).values()].join('')||'No scheduled connection'}</div>
@@ -128,7 +129,11 @@ const facilityPages=(()=>{
    </section></div>`
   root.querySelector('[data-ut-map]').onclick=()=>{facilityPages.pending=feature(f,t);navigateAtlas('game-map')}
   if(!list.length)return
-  const [day,filter]=root.querySelectorAll('select')
+  const [day,filter]=root.querySelectorAll('.utFilters select')
+  if(ops){
+   replay??=yardReplay()
+   replay.attach(root)
+  }
   day.value=String(selectedDay)
   const kind=c=>ops?c.move.kind:c.incoming===null?'Starts here':c.outgoing===null?'Ends here':'Through'
   function board(){
@@ -141,14 +146,17 @@ const facilityPages=(()=>{
     const a=ops?connections[c.move.arm]:null
     const route=ops?(a.side+' · '+(c.move.kind==='Position'?'into station':'out of station')):c.from+' → '+c.to
     return `<article><div class="utTop"><strong>${ops?clock(s)+' – '+clock(s+c.move.end-c.move.start):time(s)}</strong><span>${kind(c)}</span></div>
-     <div class="utName">${go('routes/'+c.id+'/'+serviceDays[d]+'/'+(c.back?'return':'out'),c.name+' ↗')}</div>${esc(route)}
+     <div class="utName"><button data-facility="routes/${c.id}/${serviceDays[d]}/${c.back?'return':'out'}">${serviceThumb(c.id)}<span>${esc(c.name)} ↗<small>${esc(route)}</small></span></button></div>
      <div class="rdLines">${go(uri(station,tracks[c.track-1]),'Track '+c.track+' · Platform '+tracks[c.track-1].platform)}
-     ${ops?link(c.move.arm)+`<button data-trace="${c.move.arm}">Trace move</button>`:embedded&&c.outgoing!==null?`<button data-meet="${calls.indexOf(c)}">Meet train</button>`:''}</div></article>`
+     ${ops?link(c.move.arm)+`<button data-preview="${calls.indexOf(c)}">Preview</button><button data-trace="${c.move.arm}">Trace move</button>`:embedded&&c.outgoing!==null?`<button data-meet="${calls.indexOf(c)}">Meet train</button>`:''}</div></article>`
    }).join('')||'<p>No matching movements.</p>'
+   if(ops)replay.update(rows,clock)
   }
   day.onchange=()=>{selectedDay=+day.value;board()}
   filter.onchange=board
   root.querySelector('.utRows').onclick=e=>{
+   const preview=e.target.closest('[data-preview]')
+   if(preview)return replay.preview(preview.dataset.preview)
    const trace=e.target.closest('[data-trace]')
    if(trace){
     const arm=trace.dataset.trace
@@ -179,5 +187,12 @@ const facilityPages=(()=>{
   root.dataset.active='yes'
   if(!keep)window.scrollTo(0,0)
  }
- return {show,feature,forPaper,pending:null}
+ let replay
+ function before(route){
+  if(replay&&route!==uri(yard)&&!tracks.some(t=>route===uri(yard,t)&&records(yard,t).length)){
+   replay.dispose()
+   replay=null
+  }
+ }
+ return {before,show,feature,forPaper,pending:null}
 })()
