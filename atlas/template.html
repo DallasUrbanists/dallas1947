@@ -21,18 +21,32 @@
  <nav aria-label="Atlas">
   <button data-play="nearby" hidden>Nearby</button><button data-play="routes" hidden>Routes</button><button data-play="places" hidden>Places</button>
   <button aria-pressed="true" data-tab="game-map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M17 6l-3 8-8 4 4-9z"/></svg>Map</button>
-  <button aria-pressed="false" data-tab="buildings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V8h5v13m0-18h10v18M12 7h1m2 0h1m-4 4h1m2 0h1m-4 4h1m2 0h1"/></svg>Buildings</button>
-  <button aria-pressed="false" data-tab="streets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 21M16 3l5 18M12 4v2m0 4v3m0 4v4"/></svg>Streets</button>
-  <button aria-pressed="false" data-tab="bridges"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h20M4 10V6m4 4V6m4 4V6m4 4V6m4 4V6M2 6h20M3 19v-9m18 9v-9M3 18a9 6 0 0 1 18 0"/></svg>Bridges</button>
-  <button aria-pressed="false" data-tab="terrain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16 8 6l4 6 3-5 7 9M2 20q4-2 10 0t10 0M6 12h5"/></svg>Terrain</button>
-  <button aria-pressed="false" data-tab="routes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 12h16M12 3v9M8 19l-3 3m11-3 3 3M8 15v1m8-1v1"/></svg>Routes</button>
-  <button aria-pressed="false" data-tab="photos"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 17 6-6 6 6 3-3 4 4"/><circle cx="16" cy="9" r="1.5"/></svg>Photos</button>
+  <button id="atStreets">Streets</button>
+  <button id="atBrowse" aria-expanded="false" aria-controls="atGroups">Browse</button>
+  <div id="atGroups">
+   <div class="atGroup" role="group" aria-label="Places"><span>Places</span>
+    <button aria-pressed="false" data-tab="buildings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V8h5v13m0-18h10v18M12 7h1m2 0h1m-4 4h1m2 0h1m-4 4h1m2 0h1"/></svg>Buildings</button>
+    <button aria-pressed="false" data-tab="terrain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16 8 6l4 6 3-5 7 9M2 20q4-2 10 0t10 0M6 12h5"/></svg>Terrain</button>
+   </div>
+   <div class="atGroup" role="group" aria-label="Infrastructure"><span>Infrastructure</span>
+    <button aria-pressed="false" data-tab="streets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 21M16 3l5 18M12 4v2m0 4v3m0 4v4"/></svg>Streets</button>
+    <button aria-pressed="false" data-tab="railroads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 2-5 20M15 2l5 20M7 5h10M6 9h12M4 14h16M2 20h20"/></svg>Railroads</button>
+    <button aria-pressed="false" data-tab="bridges"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h20M4 10V6m4 4V6m4 4V6m4 4V6m4 4V6M2 6h20M3 19v-9m18 9v-9M3 18a9 6 0 0 1 18 0"/></svg>Bridges</button>
+   </div>
+   <div class="atGroup" role="group" aria-label="Transportation"><span>Transportation</span>
+    <button aria-pressed="false" data-tab="stations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9 12 3 22 9ZM5 10v10m14-10v10M2 21h20M9 20v-7h6v7"/></svg>Stations</button>
+    <button aria-pressed="false" data-tab="yards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V3m0 14L15 5V2M3 21 21 3M9 21 21 9m-6 12 6-6"/></svg>Yards</button>
+    <button aria-pressed="false" data-tab="routes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 12h16M12 3v9M8 19l-3 3m11-3 3 3M8 15v1m8-1v1"/></svg>Routes</button>
+   </div>
+   <button aria-pressed="false" data-tab="photos"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 17 6-6 6 6 3-3 4 4"/><circle cx="16" cy="9" r="1.5"/></svg>Photos</button>
+  </div>
   <div id="atlasSearch" role="search">
    <button type="button" aria-controls="gmSearch" aria-label="Search the game map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span></span></button>
    <input id="gmSearch" type="search" aria-label="Search the game map" placeholder="Street, building, stop or route" autocomplete="off">
   </div>
   <div id="auditTools"></div>
  </nav>
+ <dialog id="atProgress" aria-labelledby="atTitle"></dialog>
  <section id="game-map" aria-label="Game map of Dallas, March 2, 1947">
   <div class="todayMap" aria-hidden="true"></div><span class="mapCredit"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &middot; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span>
   <svg id="gmCanvas" role="group" tabindex="0" aria-label="Game map. Arrow keys to pan, plus or minus to zoom. Search for individual features."></svg>
@@ -68,7 +82,10 @@
  <section id="buildingDirectory" hidden aria-label="Buildings"></section>
  <section id="streets" hidden aria-label="Streets"></section>
  <section id="terrain" hidden aria-label="Terrain"></section>
+ <section id="railroads" hidden aria-label="Railroads"></section>
  <section id="bridges" hidden aria-label="Bridges"></section>
+ <section id="stations" class="ut" hidden aria-label="Stations"></section>
+ <section id="yards" class="ut" hidden aria-label="Yards"></section>
  <section id="routes" hidden aria-label="Routes">
   <h1>Routes</h1>
   <div class="routeTools">

@@ -1,6 +1,6 @@
 // Keep the directory independent of the game map's camera and network tiles.
 const streetPages=(()=>{
- const colors=['#a03f2d','#176951','#275f83']
+ const colors=['#a03f2d','#176951','#275f83','#845323']
  const text=s=>normalize(s).replace(/\bst\b/g,'street')
  const short=s=>s.split('-').at(-1)
  const endpoint=(r,s)=>r.intersections[s.from]+' – '+r.intersections[s.to]
@@ -150,7 +150,7 @@ const streetPages=(()=>{
    <div class="biKinds">${[['streets','Streets'],['junctions','Intersections'],['access','Alleys & service roads']].map(([k,v])=>`<button data-kind="${k}" aria-pressed="${kind===k}">${v}</button>`).join('')}</div>
    <div class="rdTools" ${kind==='streets'?'':'hidden'}>${filters.slice(0,3).map(select).join('')}<button id="rdMore" aria-expanded="${expanded}" aria-controls="rdExtra">More filters</button><button id="rdReset">Clear filters</button></div>
    <div class="rdTools" id="rdExtra" ${kind==='streets'&&expanded?'':'hidden'}>${filters.slice(3).map(select).join('')}</div>
-   <div id="rdCards"></div><div id="rdCatalogNotes" ${kind==='streets'?'':'hidden'}>${evidenceLink({title:'Street directory',kind:'Catalog extent',basis:'The directory covers only the mapped portions of Main, Commerce and Elm. Widths describe the game model.',open:'Historical curb positions and paving materials remain open questions.'},'About these records')}</div>`
+   <div id="rdCards"></div><div id="rdCatalogNotes" ${kind==='streets'?'':'hidden'}>${evidenceLink({title:'Street directory',kind:'Catalog extent',basis:'The directory covers only the mapped portions of Main, Commerce, Elm and Jackson. Widths describe the game model.',open:'Historical curb positions and paving materials remain open questions.'},'About these records')}</div>`
   function select([id,title,options]){
    if(!atlasAudit.on){
     if(reviewOnly.has(id))return ''
@@ -243,7 +243,7 @@ const streetPages=(()=>{
      ${!s?bridgeRegister.filter(b=>b.streets.some(a=>a.id===r.id)).map(b=>`<button class="brCross" data-go="bridges/${b.id}">${esc(b.name)} · west of Houston ↗</button>`).join(''):''}
      ${blockInspector.connections(r,s)}
      <h3>${lines.length} ${lines.length===1?'route':'routes'} ${s?'at these intersections':'with stops'}</h3>
-     <div class="rdLines">${lines.map(l=>`<button data-go="routes/${pamphletId(l)}" title="${esc(l.mode)}">${esc(l.name)}</button>`).join('')||'No named stops listed.'}</div>
+     <div class="rdLines">${lines.map(l=>`<button data-go="routes/${pamphletId(l)}" class="serviceLink" title="${esc(l.mode)}">${serviceThumb(pamphletId(l))}<span>${esc(l.name)}</span></button>`).join('')||'No named stops listed.'}</div>
      <h3>${places.length} ${places.length===1?'building':'buildings'}</h3>
      ${places.map(b=>`<button class="rdPlace" data-go="buildings/${b.key}"><img alt="" loading="lazy" width="72" height="54" src="data:image/png;base64,${b.plate}"><span>${esc(b.name)} ↗<small>${esc(b.address)}</small></span></button>`).join('')||'No matching address in the directory.'}
      ${s?blockInspector.render(r,s,view):''}

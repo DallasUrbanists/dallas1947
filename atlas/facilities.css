@@ -1,0 +1,75 @@
+.ut{width:min(1180px,91%);margin:30px auto 75px;color:var(--ink)}
+.ut h1,.ut h2{font:normal 30px/1.1 Georgia,serif;letter-spacing:-.025em;margin:6px 0}
+.ut h1{font-size:clamp(34px,4vw,52px)}
+.ut h3{margin:20px 0 8px;font-size:17px}
+.ut p{margin:12px 0;line-height:1.5}
+.ut .rdCard{display:grid;grid-template-columns:minmax(0,420px) 1fr;max-width:880px;margin:22px 0;align-items:center}
+.ut .rdCard[hidden]{display:none}
+.ut .rdStats{margin:18px 0}
+.utGrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,1fr);gap:20px;margin-top:22px;align-items:start}
+.utPlan{display:block;width:100%;background:#eeecde;font:600 12px system-ui}
+.utLayout .utPlan{border-radius:8px;padding-block:10px}
+.utPlan [data-facility]{cursor:pointer}
+.utPlan [data-facility]:hover path:first-child{stroke:#bb422c;stroke-width:5}
+.utPick,.utFilters,.utTop{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:space-between;margin:15px 0}
+.utPick button,.utFilters select{border:1px solid #b2ae95;border-radius:6px;flex:auto;min-height:40px;background:var(--card);color:var(--green);font:600 15px system-ui;padding:3px 6px}
+.utPick button{text-align:center}
+.utPick button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.utRows article{border-top:1px solid var(--line);padding:15px 0;line-height:1.45}
+.utRows .rdLines,.utLinks{margin-top:9px}
+.utTop{margin:0 0 5px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.utTop strong{color:var(--brick)}
+.utName button{color:var(--green);font:normal 22px Georgia,serif;text-align:left;margin:2px 0}
+
+.utName button,.serviceLink{display:flex;align-items:center;gap:12px;text-align:left;width:100%}
+.utName button small{display:block;margin-top:4px;font:14px/1.35 system-ui;color:var(--muted)}
+.utName img,.serviceLink img{display:block;flex:none;width:min(28%,108px);height:auto;aspect-ratio:1.85;object-fit:cover;border-radius:5px;background:#eeecde}
+.rdLines:has(.serviceLink){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));align-items:stretch}
+.rdLines button.serviceLink{padding:5px 8px 5px 5px;gap:8px}
+.serviceLink img{width:70px}
+.rrEvents .serviceLink img{aspect-ratio:4/3;object-fit:contain}
+.utYard{grid-template-columns:repeat(2,minmax(0,1fr))}
+.utYard .utBoard,.utMeta{grid-column:1/-1}
+.utMeta{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding-block:14px}
+.utMeta p,.utMeta h3{margin:0}
+.utMeta>p,.utMeta .rrAudit{width:100%}
+.utModel [data-cut][aria-pressed=true]{background:var(--green);color:white}
+.utYard .utRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.utYard .utRows article:has([aria-pressed=true]){box-shadow:inset 4px 0 var(--green);background:#eeefe2;padding-inline:12px}
+.utYard [data-preview][aria-pressed=true]{background:var(--green);color:white}
+.utYard .utLayout{scroll-margin-top:90px}
+.utMarker.motor .utConsist,.utMarker:not(.motor) .utMotor{display:none}
+.utPlan .utLive{stroke:#a33d26;stroke-width:4}
+.utReplay{margin-top:14px}
+.utReplay select,.utReplay button{min-height:39px;padding:5px 8px;border:1px solid #b2ae95;border-radius:6px;font:600 14px system-ui}
+.utReplay select{width:100%;background:var(--card);color:var(--green)}
+.utReplay button{width:68px;background:var(--green);color:white}
+.utReplay>div{display:flex;align-items:center;gap:10px;margin-top:10px}
+.utReplay input{min-width:0;flex:1;accent-color:var(--green)}
+.utReplay output{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.utModel canvas{width:100%;aspect-ratio:1.16;border-radius:8px;touch-action:none;cursor:grab;background:#e8e6d9}
+.utModel canvas:active{cursor:grabbing}
+.utModel .rdLines{margin-top:10px}
+.utModel small{color:var(--muted)}
+.ut button:hover,.utLinks button:hover{text-decoration:underline}
+@media(min-width:1000px) and (min-height:930px){html:not(.auditing) .utGrid:not(.utYard) .utLayout{position:sticky;top:85px}}
+@media(max-width:1440px){main>nav[aria-label="Atlas"]{gap:12px}}
+@media(max-width:1230px){main>nav[aria-label="Atlas"] button[data-tab] svg{display:none}}
+@media(max-width:1020px){main>nav[aria-label="Atlas"]{gap:7px}main>nav[aria-label="Atlas"] button[data-tab]{font-size:13px}}
+@media(max-width:880px){
+ .utModel canvas{aspect-ratio:1.5}
+ .utGrid,.utYard .utRows,.ut .rdCard{grid-template-columns:1fr}
+ .ut .rdCard{max-width:450px}
+ body:not(.playMap) main>nav[aria-label="Atlas"]{flex-wrap:wrap;gap:0 2px}
+ main>nav[aria-label="Atlas"] button[data-tab]{flex:1 0 18%;height:34px;justify-content:center;font-size:clamp(11px,2.9vw,14px);padding-inline:0}
+ body:not(.playMap) #atlasSearch:not(:has(input:focus)){order:2;flex:1 0 50%;max-width:none;border-color:#b2ae95}
+ #auditTools{order:3}
+ #auditTools .auditSwitch{flex-direction:row;padding-inline:6px}
+}
+@media(max-width:600px){
+ .ut .rdRead,.ut .rdBody{padding:14px}
+ .utYard .utLayout{scroll-margin-top:140px}
+ .utPick{display:grid;grid-template-columns:repeat(6,1fr)}
+ .utFilters select{max-width:100%;font-size:14px}
+ .ut .rdHeading{flex-wrap:wrap}
+}

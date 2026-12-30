@@ -39,14 +39,15 @@ function mapEvidence(f){
   open:'No independent placement confidence is assigned to this feature.'}
 }
 function streetEvidence(r,s){
+ if(s?.unresolved)return {title:r.name,context:s.id,kind:'Unknown',basis:'This block remains in the inventory. Its surveyed path or model assignment needs review.'}
  const title=s?r.name+' · '+r.intersections[s.from]+' – '+r.intersections[s.to]:r.name
  return {title,context:s?s.id:r.id,kind:s?s.existence:'Street record',scope:s?'Street existence':'',
   basis:s?'Sanborn D08 · Sheet '+s.plates.join(', ')+'. Street existence is '+s.existence.toLowerCase()+'.':
    'The street overview covers the mapped extent. Alignment and widths are inferred.',
   why:s?'Alignment · '+s.pieces[0].alignment+'. Widths · '+s.pieces[0].dimensions+'. '+
    (s.sharedWith?.length?'Shared model runs are divided in proportion to survey length. ':'')+
-   'The width estimates use the later D288 street study, page 26.':'Street dimensions describe the game. The directory covers mapped portions of Main, Commerce and Elm.',
-  open:'The exact 1947 curb lines, legal right-of-way and paving materials remain open.'}
+   'The width estimates use the later D288 street study, page 26.':'Street dimensions describe the game. The directory covers mapped portions of Main, Commerce, Elm and Jackson.',
+  open:(['RD-004-S006','RD-004-S007'].includes(s?.id)?'Review Kendall with both adjacent blocks. The model and survey divide the Poydras–Field span at different points. ':'')+'The exact 1947 curb lines, legal right-of-way and paving materials remain open.'}
 }
 
 function createAtlasAudit(){
@@ -95,6 +96,7 @@ function createAtlasAudit(){
  function set(value,save=true){
   if(on===value)return
   if(!value&&drawer.open)close()
+  if(!value&&$('#atProgress').open)$('#atProgress').close()
   const anchor=$$('#streets .rdRead :is(h2,h3,summary,.biCaption,tr:not(.auditOnly)),#buildingDirectory h1').find(el=>{
    const b=el.getBoundingClientRect()
    return b.height&&b.top>=55&&b.top<innerHeight
@@ -122,7 +124,7 @@ function createAtlasAudit(){
   if(e.target.matches('[data-audit-switch]'))set(e.target.checked)
  })
  window.addEventListener('storage',e=>{if(e.key===key)set(e.newValue==='on',false)})
- $('#auditTools').innerHTML=auditSwitch(on)
+ $('#auditTools').innerHTML=auditSwitch(on)+'<button id="atReport" class="auditOnly" aria-haspopup="dialog">Coverage</button>'
  sync()
  return {get on(){return on},get open(){return !!drawer.open},show,dismiss,set}
 }

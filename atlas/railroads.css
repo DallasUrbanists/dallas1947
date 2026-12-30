@@ -1,0 +1,55 @@
+#railroads{scroll-margin-top:240px;width:min(1240px,91%);margin:30px auto 72px;color:var(--ink)}
+#railroads h1,#railroads h2{font:normal 31px/1.12 Georgia,serif;letter-spacing:-.025em;margin:6px 0}
+#railroads h1{font-size:clamp(36px,4.4vw,54px)}
+#railroads h3{font-size:17px;margin:22px 0 8px}
+#railroads p{line-height:1.5;margin:10px 0}
+#rrCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:20px 0}
+#rrCards .rdCard{display:flex;flex-direction:column}
+#rrCards .rdBody{flex:auto;display:flex;flex-direction:column}
+#rrCards .rdStats{margin-top:auto}
+#rrCards p{margin:3px 0 19px}
+#rrCards .rdStats b,.rrDetails .rdStats b{font-size:clamp(20px,2.1vw,26px)}
+#rrCards strong{margin-top:15px}
+#rrType{background:var(--card);color:var(--ink);font:16px system-ui;border:1px solid #aeae9d;border-radius:7px;padding:8px 15px;min-height:42px}
+#rrCount,#railroads small{color:var(--muted);font-size:14px}
+#railroads button:hover,.rrPaper button:hover{color:var(--brick);text-decoration:underline}
+.rrMap svg{display:block}
+.rrGrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:18px;align-items:start}
+.rrGrid .rrMap [data-rr]{cursor:pointer}
+.rrGrid .rrMap [data-rr]:hover{stroke:#164c462b}
+.rrGrid>.rdSheet{margin:0}
+.rrGrid aside{grid-area:1/2/3/3}
+.rrGrid .rdStrip{line-height:1.45}
+.rrParts{display:grid;margin:14px -22px -22px}
+.rrParts button{padding:13px 22px;line-height:1.5;border-top:1px solid var(--line);text-align:left;text-wrap:pretty;font-size:16px}
+.rrParts small,.rrEvents small{display:block}
+.rrParts b{margin-right:8px;font-size:14px}
+.rrParts [aria-pressed=true]{background:#e5ecdd;box-shadow:inset 5px 0 var(--green)}
+.rrEvents{padding:0;list-style:none;margin:0}
+.rrEvents li{display:grid;grid-template-columns:minmax(98px,27%) 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line);text-wrap:pretty}
+.rrEvents button,.rrPaper button{color:var(--green);text-align:left;font-weight:600}
+.rrPaper{font:14px/1.4 system-ui;color:var(--green);margin:10px 0}
+.rrPaper summary{cursor:pointer;font-weight:600}
+.rrPaper button{display:block;padding:7px 0}
+.rrAudit{padding:0 15px 16px;background:#f4eedb;border:1px solid var(--line);margin-top:20px;border-radius:8px;overflow-wrap:anywhere}
+#railroads .claimBadge{color:var(--tone)}
+@media(max-width:1350px){main>nav[aria-label="Atlas"]{gap:14px}}
+@media(max-width:1040px){main>nav[aria-label="Atlas"] button[data-tab] svg{display:none}}
+@media(max-width:980px){#rrCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:830px){main>nav[aria-label="Atlas"]{gap:6px}}
+@media(max-width:740px){
+ .rrGrid{display:flex;flex-direction:column}
+ .rrGrid>*{width:100%;box-sizing:border-box}
+ main>nav[aria-label="Atlas"] button[data-tab]{font-size:12px}
+}
+@media(max-width:660px){#rrCards{grid-template-columns:1fr}}
+@media(max-width:575px){
+ main>nav[aria-label="Atlas"]{flex-wrap:wrap}
+ main>nav[aria-label="Atlas"] button[data-tab]{flex:1 0 21%;justify-content:center;height:34px;font-size:13px}
+ #atlasSearch:not(:has(input:focus)){order:2;flex:1 0 50%;max-width:none;border-color:#b2ae95}
+ #auditTools{order:3}
+ #auditTools .auditSwitch{flex-direction:row;padding-inline:6px}
+ #railroads .rdRead{padding:16px}
+ .rrParts{margin:14px -16px -16px}
+ .rrParts button{padding:11px 16px}
+}

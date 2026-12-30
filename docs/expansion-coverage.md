@@ -2,7 +2,7 @@
 
 Generated with `node tests/expansion.cjs --write` after a build. 81 cards, 16 carriers, 483 direction and calendar boards, 14798 listed trips including repeated return listings.
 
-building 1710, street 567, park 26, rail 25, water 2508. 17 places, 15 locators, 7 municipal rings.
+building 1710, street 582, park 26, rail 25, water 2508. 17 places, 15 locators, 7 municipal rings.
 
 1662 local intermediate calls and remote timetable points, 749 distinct labels, 934 local platform groups. Local endpoints are separate. Names are not unique station IDs.
 

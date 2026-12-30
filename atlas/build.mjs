@@ -1,3 +1,6 @@
+import {coverage} from './coverage.mjs'
+import {compileUnion} from './union-inventory.mjs'
+import {compileRailInventory} from './rail-inventory.mjs'
 import {compileCrossing} from '../model/crossing.mjs'
 import {landscape} from '../model/landscape.mjs'
 import {railAccess,compileRail} from '../transport/railroad.mjs'
@@ -19,7 +22,7 @@ const title=s=>(s||'').replace(/\s*\[\?\]|\?/g,'').trim()
 const point=([x,y])=>[+x.toFixed(3),+y.toFixed(3)]
 const paths=rings=>rings.map(p=>p.map(point))
 
-// Positive list only. No development records, unserved streets, source
+// Positive list only. No development records, uncataloged unserved streets, source
 // descriptions, assessment colors or modern GIS aliases enter the Atlas.
 export function playerData(model,records=[]){
  const {features,allRoutes,places,locators,cityDisplay,phaseStreetPaths,serviceFor}=model
@@ -35,6 +38,15 @@ export function playerData(model,records=[]){
   const {type,width,regional,shape,shelter,county,overview,channel,network}=f
   objects.push({type,id,name,address:address!==name?address:undefined,label:generic?'':f.label?name:'',
    width,regional,shape,shelter,county,overview,channel,network,paths:paths(lines)})
+ }
+ // The base map clips streets to transit corridors. Append explicitly
+ // registered non-transit blocks without renumbering existing map objects.
+ const registered=new Set(JSON.parse(read('street-register.json')).streets.flatMap(r=>r.segments.map(s=>s.survey)))
+ for(const f of features){
+  if(f.type!=='street'||sites.has(f.id)||!registered.has(f.id)||!f.paths[0]?.length)continue
+  const id=String(objects.length),name=title(f.name)
+  sites.set(f.id,objects.length)
+  objects.push({type:'street',id,name,label:name,width:f.width,paths:paths(f.paths)})
  }
  for(const [id,t] of Object.entries(model.tapers)){
   if(sites.has(id)&&sites.has(t.from))tapers[sites.get(id)]={from:String(sites.get(t.from)),feet:t.feet}
@@ -135,11 +147,16 @@ export function buildAtlas(model,files,people,receive=()=>{}){
  const crossings=terrain.bridges.map(b=>({...b,tracks:b.tracks.map(t=>({...t,
   points:rail.arms[t.arms[0]].points.filter(p=>p.z>=b.south-6&&p.z<=b.north+6&&Math.abs(p.x-b.cx)<42).map(({x,z})=>({x,z}))
  }))}))
+ const inventory=compileRailInventory(city,api,rail,crossings[0],atlasFeet)
+ const union=compileUnion(read,rail,inventory,records,atlasFeet)
+ const leads=inventory.lines.find(r=>r.id==='RR-003').parts
+ for(const t of crossings[0].tracks)t.margin=leads.find(p=>p.track===t.track).margin
  const valley=JSON.parse(read('../model/elevations.json')).valley
  const reach=vm.runInNewContext(read('../src/valley.ts')+';valleyModel')(valley)
  const visits=Object.fromEntries(Object.entries({deck:[0,11.45],bank:[-43,40],below:[43,0],west:[-239,22],east:[570,22]}).map(([k,p])=>[k,atlasFeet(reach.point(...p))]))
- const code=source+'\n'+read('../src/valley.ts')+'\nconst trinity=valleyModel('+JSON.stringify({...valley,center:atlasFeet(reach.origin),visits})+');\n'+'\nconst bridgeRegister='+JSON.stringify(crossings)+';\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+'const linesCatalog='+routes+';\n'+read('paper.js')+'\n'+read('routes.js')+'\n'+read('audit.js')+'\n'+read('block-inspector.js')+'\n'+read('streets.js')+'\n'+read('bridge-view.js')+'\n'+read('terrain.js')+'\n'+read('bridges.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js')).replace('/*:play-guide*/',()=>read('../src/service-list.ts')+'\n'+read('play-map.js'))
- const styles=shared('style.css')+shared('game-map.css')+read('style.css')+read('directory.css')+read('routes.css')+read('paper.css')+read('streets.css')+read('block-inspector.css')+read('audit.css')+read('bridges.css')+read('terrain.css')+read('play-map.css')
+ const progress=coverage({city,inventory,union,crossings,valley,records,services})
+ const code=source+'\n'+read('../src/valley.ts')+'\nconst trinity=valleyModel('+JSON.stringify({...valley,center:atlasFeet(reach.origin),visits})+');\n'+'\nconst bridgeRegister='+JSON.stringify(crossings)+';\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+'const linesCatalog='+routes+';\n'+read('paper.js')+'\n'+read('routes.js')+'\n'+read('thumbnails.js')+'\n'+read('audit.js')+'\n'+read('block-inspector.js')+'\n'+read('streets.js')+'\n'+read('bridge-view.js')+'\n'+read('terrain.js')+'\n'+read('bridges.js')+'\nconst railRegister='+JSON.stringify(inventory).replaceAll('<','\\u003c')+';\n'+read('railroads.js')+'\nconst unionRegister='+JSON.stringify(union).replaceAll('<','\\u003c')+';\n'+read('terminal-view.js')+'\n'+read('facilities.js')+'\nconst atlasCoverage='+JSON.stringify(progress).replaceAll('<','\\u003c')+';\n'+read('progress.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js')).replace('/*:play-guide*/',()=>read('../src/service-list.ts')+'\n'+read('play-map.js'))
+ const styles=shared('style.css')+shared('game-map.css')+read('style.css')+read('directory.css')+read('routes.css')+read('paper.css')+read('streets.css')+read('block-inspector.css')+read('audit.css')+read('bridges.css')+read('terrain.css')+read('railroads.css')+read('facilities.css')+read('progress.css')+read('play-map.css')
  const html=read('template.html').replace('<!--:styles-->',()=>styles).replace('/*:code*/',()=>code)
  fs.writeFileSync(here('index.html'),html)
  return html

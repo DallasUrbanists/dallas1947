@@ -57,8 +57,8 @@ function coachTraffic(t,day,group=scheduledRoutes){
  for(const r of group){
   const {k,legs,stops}=r,n=legs.length
   // Bring the California section in ahead of the simultaneous Zephyr.
-  const dwell=r.name==='California Sunshine Special'&&!r.back?95:45
-  const ramp=r.mainline?dwell+67:77
+  const dwell=terminalDwell(r)
+  const ramp=r.mainline?dwell+equipmentSeconds:77
   for(let shift=-2;shift<=0;shift++){
    const d=r.days[localDay(day,shift)]
    for(let j=0;j<d.starts.length;j++){
@@ -81,7 +81,7 @@ function coachTraffic(t,day,group=scheduledRoutes){
     if(a){
      const {scale,start}=coachTiming(a,row,i,n,i+1===k?stopTime:60),dt=(age-start)/scale
      if(open||lead||dt>=0&&dt<=a.duration){
-      const elapsed=clamp(dt,0,a.duration),extra=r.mainline?(lead<16?.2*lead*lead:6.4*(lead-8)):lead<8?.425*lead*lead:6.8*(lead-4)
+      const elapsed=clamp(dt,0,a.duration),extra=r.mainline?equipmentDistance(lead):lead<8?.425*lead*lead:6.8*(lead-4)
       const s=coachStation(a,elapsed)+(a.back?extra:-extra)
       const p=localAlong(a.travel||a.points,s),door=fromMetres(world(p,r.width/2,r.door))
       const edge=!lead&&a.crossings.find(c=>c.exit&&c.time>=elapsed)

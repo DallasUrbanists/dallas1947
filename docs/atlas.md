@@ -6,6 +6,8 @@ See [Phase 04.5 · Audit mode](atlas-audit.md) for the shared evidence drawer, h
 
 See [Phase 05 · Bridges](atlas-bridges.md) for the Triple Underpass, inspection views, shared grades and clearance tests.
 
+See [Phase 09 · Coverage](atlas-coverage.md) for grouped navigation, the Jackson Street review and inventory counts.
+
 ## Building and testing
 
 Run npm test from the root. The build emits index.html, atlas/index.html and roadmap/index.html with matching files under dist. Only the Atlas is embedded in the game. Serve the three together to use direct URLs.

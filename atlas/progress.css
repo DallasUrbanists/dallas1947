@@ -1,0 +1,91 @@
+/* The compact header leaves Map and Streets one tap away. */
+#atBrowse,#atStreets,.playMap #atGroups{display:none}
+#atGroups,.atGroup,body:not(.playMap) #auditTools{display:flex;align-items:center;gap:14px}
+.atGroup{position:relative;padding:16px 14px 0 0;border-right:1px solid var(--line)}
+.atGroup span{position:absolute;top:6px;left:0;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:700}
+main>nav[aria-label="Atlas"] #atGroups button[data-tab]{font-size:14px;height:43px;gap:5px}
+main>nav[aria-label="Atlas"] #atGroups button[data-tab] svg{display:none}
+body:not(.playMap) main>nav[aria-label="Atlas"]{gap:14px}
+body:not(.playMap) #auditTools{gap:8px}
+#atReport{height:36px;font-size:13px;color:var(--green);padding:0 8px;border:1px solid var(--line);border-radius:7px}
+@media(min-width:1100px) and (max-width:1250px){
+ #atGroups,.atGroup,body:not(.playMap) main>nav[aria-label="Atlas"]{gap:9px}
+ .atGroup{padding-right:9px}
+}
+@media(max-width:1099px){
+ body:not(.playMap) #atBrowse,body:not(.playMap) #atStreets{display:flex;font-size:14px;gap:5px;height:46px}
+ #atBrowse:after{content:'▾';color:var(--green)}
+ #atGroups{display:none}
+ #atBrowse[aria-expanded=true]+#atGroups{display:grid;position:absolute;z-index:4;left:2%;top:100%;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px #182f2626;padding:14px 18px;gap:10px;border-radius:0 0 12px 12px;max-height:70dvh;overflow:auto;max-width:96%}
+ .atGroup{padding:18px 0 0;border:0;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:0 16px}
+ .atGroup span{top:0}
+ body:not(.playMap) main>nav[aria-label="Atlas"] button[data-tab]{flex:none;height:46px;font-size:14px}
+ #atGroups button{width:fit-content}
+ body:not(.playMap) #atlasSearch:not(:has(input:focus)){order:0;flex:1 1 130px;max-width:340px;min-width:40px}
+}
+@media(max-width:700px){
+ body:not(.playMap) main>nav[aria-label="Atlas"]{flex-wrap:wrap;gap:0 10px;justify-content:flex-start;padding:0 3% 5px}
+ body:not(.playMap) #atlasSearch:not(:has(input:focus)){order:4;flex:1 1 100%;max-width:none}
+ body:not(.playMap) main>nav #atlasSearch:not([hidden]){
+  order:4;position:relative;inset:auto;flex:1 1 100%;max-width:100%;background:var(--card);border:1px solid #b2ae95
+ }
+ body:not(.playMap) #atlasSearch #gmSearch{position:static;opacity:1;pointer-events:auto;width:100%;padding-right:8px;min-height:40px}
+ body:not(.playMap) main>nav #atlasSearch button{width:40px}
+ body:not(.playMap) #atlasSearch button span{display:none}
+ body:not(.playMap) main>nav:has(#gmSearch:focus) button[data-tab]{visibility:visible}
+ body:not(.playMap) #auditTools{margin-left:auto}
+ body:not(.playMap) #atReport{height:32px;font-size:12px}
+}
+@media(max-width:485px){
+ body:not(.playMap) main>nav[aria-label="Atlas"]{justify-content:space-between;gap:0 6px}
+ body:not(.playMap) #auditTools{margin:0}
+ body:not(.playMap) #atBrowse,body:not(.playMap) #atStreets,body:not(.playMap) main>nav[aria-label="Atlas"] button[data-tab="game-map"]{font-size:13px}
+ body:not(.playMap) #atReport{padding-inline:4px}
+ body:not(.playMap) #auditTools{gap:4px}
+ body:not(.playMap) #atGroups{width:96%}
+}
+@media(max-width:370px){
+ body:not(.playMap) main>nav[aria-label="Atlas"]{gap:0 3px}
+ body:not(.playMap) #atBrowse{max-width:85px;gap:2px}
+ body:not(.playMap) #auditTools .auditSwitch{padding:0;gap:3px}
+}
+#atProgress{color:var(--ink);background:var(--cream);padding:0;border:1px solid var(--line);border-radius:15px;width:min(920px,96vw);max-width:96vw;max-height:90dvh;overscroll-behavior:contain}
+#atProgress::backdrop{background:#0a29286e}
+body:has(#atProgress[open]){overflow:hidden}
+.atTop,.atFilters{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.atTop{position:sticky;top:0;z-index:1;background:var(--card);border-bottom:1px solid var(--line);padding:14px 4%}
+.atTop h2,#atProgress h3{font:normal 30px Georgia,serif;letter-spacing:-.025em;margin:0}
+.atBody{padding:20px 4% 32px;font-size:15px;line-height:1.5}
+.atTop button,.atFilters select,.atScope button{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:7px 10px;color:var(--green);font-weight:600}
+#atProgress button:hover{text-decoration:underline}
+.atScope{padding:16px 20px;background:#e5ebdb;border-radius:10px}
+#atProgress h3,#atProgress h3 button{font:normal 23px Georgia,serif;color:var(--green);margin:0 0 5px}
+#atProgress .atQueue summary{font-weight:600;color:var(--green);margin-top:12px}
+.atQueue button,.atNotes button{color:var(--green);text-decoration:underline}
+.atScope progress{display:block;accent-color:var(--green);width:100%;height:14px}
+.atScope button{margin:3px 3px 0 0}
+#atProgress p{margin:6px 0 14px}
+.atFilters{margin:20px 0}
+.atFilters label{display:flex;align-items:center;gap:8px}
+.atFilters input{width:18px;height:18px;min-height:0;min-width:0;padding:0;margin:0;accent-color:var(--green)}
+.atRows section{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:16px}
+.atRows section p,.atNotes{color:var(--muted);font-size:14px}
+.atLegend,.atNumbers{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-variant-numeric:tabular-nums}
+.atLegend{margin-left:30%;color:var(--muted);font-size:12px}
+.atRows summary{color:var(--ink);font-weight:400;display:flex;align-items:center;cursor:pointer;border-top:1px solid var(--line);padding:10px 0}
+.atRows summary b{width:30%;font-weight:600}
+.atRows summary b:before{content:'▸ ';color:var(--green)}
+.atRows details[open] b:before{content:'▾ '}
+.atNumbers{width:70%;font-weight:400}
+.atNumbers small{display:none}
+.atFlag{color:var(--brick);font-weight:bold}
+.atNotes{padding-bottom:10px}
+@media(max-width:760px){
+ .atLegend{display:none}
+ .atRows summary,.atNumbers small{display:block}
+ .atRows summary b{width:auto}
+ .atNumbers{width:100%;grid-template-columns:repeat(4,1fr);row-gap:6px;margin-top:6px}
+ .atNumbers small{font-size:11px;color:var(--muted)}
+ .atRows section{padding:12px}
+ .atTop h2{font-size:24px}
+}

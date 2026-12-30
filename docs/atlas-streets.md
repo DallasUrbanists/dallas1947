@@ -1,6 +1,6 @@
 # Streets · downtown pilot
 
-Open [Streets](../atlas/index.html#streets) or choose Streets from the Atlas in the game. The [Main Street, Market to Austin](../atlas/index.html#streets/RD-001/S003) link opens the same segment as `#atlas/streets/RD-001/S003` in the game. The shared register powers both views. The directory currently covers mapped portions of Main, Commerce and Elm only. Their bounds describe catalog coverage. None has a named section assigned. A street can extend across districts without splitting its card. Reserve sections for documented subdivisions such as East and West.
+Open [Streets](../atlas/index.html#streets) or choose Streets from the Atlas in the game. The [Main Street, Market to Austin](../atlas/index.html#streets/RD-001/S003) link opens the same segment as `#atlas/streets/RD-001/S003` in the game. The shared register powers both views. The directory currently covers mapped portions of Main, Commerce, Elm and Jackson. Their bounds describe catalog coverage. None has a named section assigned. A street can extend across districts without splitting its card. Reserve sections for documented subdivisions such as East and West.
 
 ## Using the directory
 
@@ -13,7 +13,7 @@ See [Phase 04 block inspection](atlas-placement.md) for synchronized plan, secti
 
 ## Interpreting data
 
-The [Phase 01 crosswalk](street-crosswalk.md) assigns survey ranges and permanent identifiers. The directory reads the public fields projected by [street-inventory.mjs](../atlas/street-inventory.mjs). It points to existing map objects. The separate review register, raw graph keys and unconfirmed extensions remain outside the game. Downtown reference paths run west to east.
+The [street crosswalk](street-crosswalk.md) assigns survey ranges and permanent identifiers. The directory reads the public fields projected by [street-inventory.mjs](../atlas/street-inventory.mjs). It points to existing map objects. The separate review register, raw graph keys and unconfirmed extensions remain outside the game. Downtown reference paths run west to east.
 
 The survey map indicates alignment. Line thickness is symbolic. Sanborn D08 sheet numbers locate the survey observations. Widths, curb use and lane counts describe game-grid pieces. A shared piece can cover several surveyed blocks. For Commerce between the two Akard legs and Elm from Poydras to Griffin, inspect both associated model pieces. Legal widths and historical paving materials remain unknown.
 

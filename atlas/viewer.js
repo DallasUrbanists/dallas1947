@@ -28,7 +28,7 @@ function modelView(canvas,b,scene=null){
  gl.linkProgram(pg)
  if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pg))
  gl.useProgram(pg);gl.enable(gl.DEPTH_TEST)
- const kit=atlasModels(),{build,atlas,surroundings}=kit
+ const kit=scene?.kit||atlasModels(),{build,atlas,surroundings}=kit
  const main=scene?scene.mesh(kit):build(b.key,2)
  const tex=gl.createTexture()
  gl.bindTexture(gl.TEXTURE_2D,tex)
@@ -126,7 +126,7 @@ function modelView(canvas,b,scene=null){
  function reset(){if(scene)return aim(scene.target);yaw=b.yaw;pitch=block?.55:.29;zoom=1;shift=0}
  const ro=new ResizeObserver(draw);ro.observe(canvas);draw()
  return {
-  aim,
+  aim,draw,
   pan({x,y,z}){stop();Object.assign(scene.center,{x,y,z});draw()},
   change(value){
    stop()

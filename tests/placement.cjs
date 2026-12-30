@@ -49,6 +49,27 @@ module.exports=state=>{
   walk(166,z-9.7,98,z-9.7)
   walk(98,z-9.7,98,z+9.7)
  }
+ // Phase 09. Walk Jackson continuously in both directions, including
+ // the cross streets. Test the actual through motor paths in metre space.
+ walk(-88,-88+9.7,13*88,-88+9.7)
+ walk(13*88,-88-9.7,-88,-88-9.7)
+ let jackson=0
+ for(const sign of [-1,1]){
+  const route=motorWays.find(r=>r.name==='H-1/'+sign)
+  const covered=new Set()
+  for(let s=0;s<route.length;s+=.5){
+   const p=motorPoint(route,s)
+   if(p.x< -88||p.x>=13*88)continue
+   const i=Math.floor(p.x/88),g=STREET.segments['H/'+i+'/-1']
+   assert(g.active,'Inactive Jackson piece '+i)
+   const m=metres(p)
+   const clearance=(sign===1?g.cr:g.cl)-Math.abs(m.z-STREET.z[-1])-1
+   assert(clearance>0,'Jackson vehicle outside pavement '+i)
+   covered.add(i)
+   jackson++
+  }
+  assert(covered.size===14,'Incomplete Jackson traversal '+sign)
+ }
  walk(18.4,10,18.4,14)
  assert(inStore(player),'Skillern entrance')
  walk(18.4,14,18.4,10)
@@ -109,7 +130,7 @@ module.exports=state=>{
   }
  }
  assert(tracks===360,'Both directions required')
- return JSON.stringify({samples,turns,tracks,readings})
+ return JSON.stringify({samples,turns,tracks,jackson,readings})
 })()`))
  const file='atlas/placement-samples.json'
  if(process.argv.includes('--write-samples'))require('node:fs').writeFileSync(file,JSON.stringify(result.readings,null,2)+'\n')

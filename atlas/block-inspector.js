@@ -230,7 +230,7 @@ const blockInspector=(()=>{
     ${o.corners.map(t=>{const b=buildings.find(b=>b.key===t.key)
      return b?`<button data-go="buildings/${b.key}">${title(t.side)} · ${esc(b.name)} ↗</button>`:''}).join('')}`}
     </section><section class="rdRead bi"><h2>Linked blocks</h2>
-    ${(o.links||o.blocks||[]).map(link).join('')||'Outside the three pilot streets.'}
+    ${(o.links||o.blocks||[]).map(link).join('')||'Outside the registered street ranges.'}
     ${o.area?'':`<h3>Junction details</h3><dl>${[['Corner radii',o.radii.map(ft).join(' / ')],['Curb returns',o.returns],['Crossing paths',o.crossings==='Both sidewalk ends tested'?'Both sidewalk ends':o.crossings],['Control devices',o.control],['Track junctions',o.trackJunction]].map(([k,v])=>`<dt class="${v?'':'auditOnly'}">${k}</dt><dd class="${v?'':'auditOnly'}">${esc(v||'Unknown')}</dd>`).join('')}</dl>`}
    </section></div>`
   window.scrollTo(0,0)
