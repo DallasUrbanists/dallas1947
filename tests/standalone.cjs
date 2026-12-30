@@ -100,8 +100,11 @@ function gameCorridorTests(){
  require('./expansion-railroads.cjs')(state)
  require('./expansion-environment.cjs')(state)
  require('./integration.cjs')(state)
+ require('./review.cjs')(state)
  state("mode='intro';resume();gameReady=false")
 }
+if(process.argv.includes('--clearance')){state('gameReady=true');require('./clearance.cjs')(state);process.exit(0)}
+if(process.argv.includes('--review')){state('gameReady=true');require('./review.cjs')(state);process.exit(0)}
 if(process.argv.includes('--census')){
  const stats=state(`(()=>{
   gameReady=true

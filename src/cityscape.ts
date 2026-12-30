@@ -194,19 +194,23 @@ function neighborhoodBatch(cell,tier){
  }
  for(const q of cell.ways){
   const half=q.width/2,l=q.len
-  if(corridor.gap(q)<4.5)continue
-  const crossing=environment.wet(q),lane=half<3.5
+  // Survey alignments, water and curb openings are shared by every
+  // level of detail. Remember decisions when a moving train changes tier.
+  if(q.onCorridor??=corridor.gap(q)<4.5)continue
+  const crossing=q.crossing??=environment.wet(q),lane=half<3.5
   g.set(q.x,q.z,q.yaw)
   g.tile(0,0,2*half,l+.39,.006,lane?'a68d6a':rural?'a99879':'827e75')
   for(const s of [-1,1]){
    const side=s*(half+1.27)
    if(crossing){
     g.block(0,.026,0,2*half+3.1,.1,l+.24,'aaa18e')
+    if(!propClear(q,side,0,.2,l/2+.12))continue
     g.block(side,.53,0,.24,.91,l+.2,'b5a88b')
     g.block(side,1.02,0,.36,.15,l+.23,'d7c7aa')
    }else if(!lane&&!rural){
     // Leave intersecting pavements flush.
-    const blocked=[-l*.34,0,l*.34].some(z=>{
+    const openings=q.openings??=[]
+    const blocked=openings[(s+1)/2]??=[-l*.34,0,l*.34].some(z=>{
      const p=world(q,side,z)
      return corridor.gap(p)<8||environment.around(p,c=>c.ways.some(a=>a.id!==q.id&&terrainGap(p,a)<a.width/2),26)
     })
@@ -218,6 +222,7 @@ function neighborhoodBatch(cell,tier){
   }
   if(tier&&q.len>12&&q.id%3!==1&&!crossing&&!lane&&!air){
    const sx=half+1.8
+   if(!propClear(q,sx-.69,0,1.12,.32))continue
    g.pole(sx,0,0,.096,6.49,'75533c',6,.075)
    g.block(sx,6.11,0,1.94,.127,.12,'73513c')
    if(detailed){
@@ -248,7 +253,7 @@ function vegetation(c){
   if(urbanCore(p,7))continue
   const park=environment.cover(p,false)
   if(park?.name==='Love Field'||!park&&i>=(c.channels.length?21:c.ways.length?11:6))continue
-  if(environment.wet(p)||environment.rail(p,4)||environment.close(p,'ways',2.6)||corridor.gap(p)<14||corridor.turning(p,6)||environment.solid(p))continue
+  if(obstructed(p,4.6)||environment.wet(p)||environment.rail(p,4)||environment.close(p,'ways',2.6)||corridor.gap(p)<14||corridor.turning(p,6)||environment.solid(p))continue
   if(environment.around(p,a=>a.shells.some(b=>Math.abs(p.x-b.x)<b.w+2&&Math.abs(p.z-b.z)<b.d+2),4))continue
   trees.push(p)
  }
@@ -275,7 +280,7 @@ function streamNeighborhoods(renderer){
     // Keep an all-around cushion for turning and rapid transit. Only
     // defer distant, unseen cells. The unusually large Atlas roofs are
     // excluded from this shortcut because they extend across cells.
-    if(!old&&d>225&&!cell.shells.length&&renderer.outside?.(x,z))continue
+    if(d>225&&!cell.shells.length&&renderer.outside?.(x,z))continue
     const tier=d<grade().near+(old?.tier===2?117:94)?2:d<grade().far+(old?.tier?89:65)?1:0
     if(!old||old.tier!==tier){
      old?.draw.dispose()

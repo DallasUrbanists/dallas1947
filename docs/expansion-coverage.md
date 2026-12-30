@@ -1,10 +1,10 @@
-# Playable coverage · Expansion 01–10
+# Playable coverage · Expansion 01–11
 
 Generated with `node tests/expansion.cjs --write` after a build. 81 cards, 16 carriers, 483 direction and calendar boards, 14798 listed trips including repeated return listings.
 
 building 1710, street 567, park 26, rail 25, water 2508. 17 places, 15 locators, 7 municipal rings.
 
-1651 local intermediate calls and remote timetable points, 744 distinct labels, 934 local platform groups. Local endpoints are separate. Names are not unique station IDs.
+1656 local intermediate calls and remote timetable points, 749 distinct labels, 934 local platform groups. Local endpoints are separate. Names are not unique station IDs.
 
 Streetcar 18, Bus 15, Trolley coach 2, interurban 2, coach 21, bus 1, steam 18, streamliner 3, motor 1. Fleet column uses local mode or regional illustration family. 22 streetcar directions, 26 motor bus directions, 4 trolley coach directions and 0 Downtown fragments, four Texas Electric directions, 43 scheduled railroad directions, plus the separate PCC 620 and Track 1 demonstrations. Terminal scenes do not establish a ride.
 
@@ -27,20 +27,20 @@ fw = Fort Worth & Denver City Railway
 
 Calls show inside/total. Crossings are sampled at ≤100 ft on display paths and can miss narrow slivers. Trips show outbound/return by calendar in pamphlet order (normally Fri, Sat, Sun). Speed is the fastest outbound whole-trip average in mph using map length. Neither map length nor average speed certifies operability.
 
-Expansion 10 checks the physical paths against the outlying building mask at 6 m intervals on the centerline and 1.6 m either side. This includes turning loops. See the integration record for scope and remaining checks.
+Expansion 11 retains the outlying building mask test and adds rigid vehicle checks against recorded trackside scenery every 2 m, including turning loops. See the QA report for exclusions and results.
 
 Data checks cover map continuity, finite coordinates, calendar ordering and local terminal identity. Physical checks remain open for complete alignment, turns, bridges, clearance, stop access, boarding, camera, layover and schedule reconciliation. A fragment does not count as full-route validation.
 
 Service | Carrier | Fleet | Return | Calls | Crossings | Trips | mph | Gameplay | Data | Physical
 ---|---|---|---|---|---|---|---|---|---|---
 1 · Belmont | drt | Streetcar | 6 | 58/58 | 0 | 92/92 · 92/92 · 74/74 | 10.0 | Through ride (60 calls) | Pass | Corridor tests · civil review open
-2 · Ervay | drt | Streetcar | 16 | 40/40 | 0 | 80/80 · 76/76 · 58/58 | 10.5 | Through ride (42 calls) | Pass | Corridor tests · civil review open
+2 · Ervay | drt | Streetcar | 16 | 40/40 | 0 | 80/80 · 76/76 · 58/58 | 10.6 | Through ride (42 calls) | Pass | Corridor tests · civil review open
 3 · Junius Heights | drt | Streetcar | 4 | 52/55 | 3 | 92/92 · 92/92 · 74/74 | 10.2 | Through ride (57 calls, city limit applies) | Pass | Corridor tests · civil review open
 4 · Highland Park | drt | Streetcar | 3 | 52/54 | 3 | 92/92 · 92/92 · 74/74 | 10.2 | Through ride (56 calls, city limit applies) | Pass | Corridor tests · civil review open
-5 · State | drt | Streetcar | 15 | 31/32 | 2 | 80/80 · 76/76 · 58/58 | 11.0 | Through ride (34 calls, city limit applies) | Pass | Corridor tests · civil review open
-6 · Myrtle | drt | Streetcar | 1 | 54/54 | 0 | 92/92 · 92/92 · 74/74 | 10.2 | Through ride (56 calls) | Pass | Corridor tests · civil review open
-7 · Harwood | drt | Streetcar | 8 | 37/37 | 0 | 80/80 · 76/76 · 58/58 | 10.0 | Through ride (39 calls) | Pass | Corridor tests · civil review open
-8 · Oak Lawn | drt | Streetcar | 7 | 37/37 | 0 | 80/80 · 76/76 · 58/58 | 10.0 | Through ride (39 calls) | Pass | Corridor tests · civil review open
+5 · State | drt | Streetcar | 15 | 31/32 | 2 | 80/80 · 76/76 · 58/58 | 11.1 | Through ride (34 calls, city limit applies) | Pass | Corridor tests · civil review open
+6 · Myrtle | drt | Streetcar | 1 | 54/54 | 0 | 92/92 · 92/92 · 74/74 | 10.3 | Through ride (56 calls) | Pass | Corridor tests · civil review open
+7 · Harwood | drt | Streetcar | 8 | 37/37 | 0 | 80/80 · 76/76 · 58/58 | 10.1 | Through ride (39 calls) | Pass | Corridor tests · civil review open
+8 · Oak Lawn | drt | Streetcar | 7 | 37/37 | 0 | 80/80 · 76/76 · 58/58 | 10.1 | Through ride (39 calls) | Pass | Corridor tests · civil review open
 9 · Crosstown | drt | Streetcar | 9 | 13/13 | 0 | 80/80 · 76/76 · 58/58 | 10.8 | Through ride (15 calls) | Pass | Corridor tests · civil review open
 10 · Sunset | drt | Streetcar | 12 | 56/56 | 0 | 80/80 · 76/76 · 58/58 | 10.4 | Through ride (58 calls) | Pass | Corridor tests · civil review open
 11 · Hampton | drt | Streetcar | 14 | 61/61 | 0 | 92/92 · 92/92 · 74/74 | 10.1 | Through ride (63 calls) | Pass | Corridor tests · civil review open
@@ -68,8 +68,8 @@ Service | Carrier | Fleet | Return | Calls | Crossings | Trips | mph | Gameplay 
 33 · Kessler | drt | Bus | 33 | 21/21 | 0 | 53/53 · 59/59 · 43/43 | 11.5 | Through ride (23 calls) | Pass | Corridor tests · civil review open
 34 · Vickery | drt | Trolley coach | 34 | 32/32 | 0 | 80/80 · 76/76 · 58/58 | 10.6 | Through ride (34 calls) | Pass | Corridor tests · civil review open
 35 · Western Heights | drt | Bus | 35 | 9/11 | 5 | 53/53 · 59/59 · 43/43 | 13.2 | Through ride (13 calls, city limit applies) | Pass | Corridor tests · civil review open
-Denison line | ter | interurban | Reverse | 1/10 | 1 | 16/16 · 16/16 · 16/16 | 23.4 | Dallas to limit · inbound ride | Pass | Boundary tests · approach inferred
-Waco line | ter | interurban | Reverse | 1/9 | 3 | 16/16 · 16/16 · 16/16 | 22.1 | Dallas to limit · inbound ride | Pass | Boundary tests · approach inferred
+Denison line | ter | interurban | Reverse | 3/12 | 1 | 16/16 · 16/16 · 16/16 | 23.4 | Dallas to limit · inbound ride | Pass | Intermediate calls and boundary · positions estimated
+Waco line | ter | interurban | Reverse | 4/12 | 3 | 16/16 · 16/16 · 16/16 | 22.1 | Dallas to limit · inbound ride | Pass | Intermediate calls and boundary · positions estimated
 Fort Worth local | tmc | coach | Reverse | 1/4 | 3 | 34/34 · 34/34 · 34/34 | 25.1 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
 Fort Worth express | tmc | coach | Reverse | 1/2 | 3 | 26/26 · 26/26 · 26/26 | 31.3 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
 Jefferson Highway · plant service | metro | bus | Reverse | 1/2 | 3 | 5/5 · 5/5 · 5/5 | 16.3 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated

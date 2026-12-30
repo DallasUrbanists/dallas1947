@@ -197,6 +197,10 @@ module.exports=async function testAtlas(game){
   click({go:info.innerHTML.match(/data-go="(\d+)"/)[1]})
   assert.match(info.innerHTML,/Set destination/)
   assert.match(info.innerHTML,/ter-denison-line/)
+  search.value='Oak Cliff Junction';search.oninput();flush()
+  click({go:info.innerHTML.match(/data-go="(\d+)"/)[1]})
+  assert.match(info.innerHTML,/Meet next car to Waco/)
+  assert.match(info.innerHTML,/Meet next car to Dallas/)
  }
  console.log('Atlas passed · four tabs, twelve layers, split transit, photo placeholder, search, desktop and phone')
 }

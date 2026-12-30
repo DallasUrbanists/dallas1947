@@ -25,10 +25,12 @@ function railCrossings(points,rings,inside){
  }
  return result
 }
-function electricStation(m,t){
+function electricStation(profile,time){
+ const m=profile.legs.find(a=>time<=a.from+a.duration)||profile.legs.at(-1)
+ const t=clamp(time-m.from,0,m.duration)
  const i=clamp(localSearch(m.clock,t)-1,0,m.clock.length-2)
  const dt=t-m.clock[i],acc=(m.speed[i+1]-m.speed[i])/(m.clock[i+1]-m.clock[i])
- return m.s0+i*m.ds+dt*(m.speed[i]+.5*dt*acc)
+ return profile.s0+m.s0+i*m.ds+dt*(m.speed[i]+.5*dt*acc)
 }
 const electricLines=DENISON.map((data,i)=>{
  // Append the southern pair after the older route keys. Stored coach
@@ -37,7 +39,7 @@ const electricLines=DENISON.map((data,i)=>{
  const index=localRoutes.length+i+(south?COACHES.routes.length+RAIL.routes.length:0)
  const r={...data,index,line:'TE',kind:'tram',south,terminal,inbound:data.back,destination:data.back?'Dallas':terminal,
   electricRail:true,through:true,half:7.18,truck:4.35,width:2.42,door:5.74,floor:.92,capacity:56}
- const base=r.back?r.stops.at(-2).s:0
+ const base=r.stops[r.first].s
  r.motion.s0=base
  for(const p of r.points)p.ref=p.s+=base
  r.crossings=railCrossings(r.points,DALLAS_RINGS,cityLimit)
@@ -54,6 +56,16 @@ const electricLines=DENISON.map((data,i)=>{
  const side=fromMetres(world(p,2.64,r.door))
  Object.assign(q,{yaw:p.yaw,sideX:side.x,sideZ:side.z})
  r.platform=q
+ for(const call of r.stops.filter(a=>a.localCall)){
+  const at=localAlong(r.points,call.s),platform=world(at,3.18,r.door)
+  const side=fromMetres(platform)
+  Object.assign(call,{platform,yaw:at.yaw,sideX:side.x,sideZ:side.z,inside:cityLimit(atlasFeet(platform)).inside})
+  if(!call.inside)throw Error('Check interurban platform '+call.name)
+ }
+ for(const edge of r.crossings.filter(c=>c.exit)){
+  const p=localAlong(r.points,edge.s)
+  edge.returns=r.stops.filter(a=>a.localCall&&a.inside).sort((a,b)=>Math.hypot(a.platform.x-p.x,a.platform.z-p.z)-Math.hypot(b.platform.x-p.x,b.platform.z-p.z))
+ }
  return r
 })
 const denisonRoutes=electricLines.slice(0,2),wacoRoutes=electricLines.slice(2)
@@ -106,8 +118,8 @@ function electricTraffic(t,d){
    const previous=r.back?links.back.get(start):null,next=r.back?null:links.out.get(start)
    if(age<(previous!=null?0:-60)||age>=(next!=null?next-start:offsets[n]+60))continue
    const key=previous!=null?'ter-'+(r.index-1)+'@'+previous:'ter-'+r.index+'@'+start
-   const j=r.back?n-1:0,elapsed=age-offsets[j]-(r.back?30:0)
-   if(r.back?age<offsets[j]:age>=offsets[1]){
+   const j=r.first,elapsed=age-offsets[j]-(r.back?30:0)
+   if(r.back?age<offsets[j]:age>=offsets[r.last]){
     // Outside the physical corridor use timetable interpolation, not
     // geometry, physics ticks, meshes or an immediate reversal at the line.
     const i=clamp(localSearch(offsets,age)-1,0,n-1),a=r.stops[i],b=r.stops[i+1]
@@ -118,15 +130,33 @@ function electricTraffic(t,d){
    }
    const s=electricStation(r.motion,clamp(elapsed,0,r.motion.duration))
    const p=localAlong(r.points,s),door=fromMetres(world(p,r.width/2,r.door))
-   const stop=age<0?0:j+1,q=r.stops[stop],open=r.back?age>=offsets[n]:age<0
+   const stop=clamp(localSearch(offsets,age),j,r.last),q=r.stops[stop]
+   const final=r.back&&stop===n,open=q.localCall?age>=offsets[stop]-20:final?age>=offsets[n]:age<0
+   const platform=q.localCall?q:r.platform
    const exit=r.crossings.find(c=>c.exit&&c.seconds>=elapsed)
-   visible.push({...fromMetres(p),yaw:p.yaw,s,age,elapsed,stop,open,final:r.back,key,electricRail:true,serviceDay,trip,
-    exitIn:exit?exit.seconds-elapsed:Infinity,route:r.index,line:r.line,destination:r.destination,name:q.name,
-    left:offsets[stop]-age+(open&&r.back?60:0),kind:'tram',load:19,capacity:r.capacity,half:r.half,width:r.width,
-    door:r.door,floor:r.floor,truck:r.truck,doorX:door.x,doorZ:door.z,sideX:r.platform.sideX,sideZ:r.platform.sideZ})
+   visible.push({...fromMetres(p),yaw:p.yaw,s,age,elapsed,stop,open,final,platform,key,electricRail:true,serviceDay,trip,
+    exitIn:exit?exit.seconds-elapsed:Infinity,returnName:exit?.returns[0]?.name,route:r.index,line:r.line,destination:r.destination,name:q.name,
+    left:offsets[stop]-age+(open&&final?60:q.localCall&&!open?-20:0),kind:'tram',load:19,capacity:r.capacity,half:r.half,width:r.width,
+    door:r.door,floor:r.floor,truck:r.truck,doorX:door.x,doorZ:door.z,sideX:platform.sideX,sideZ:platform.sideZ})
   }
  }
  return visible
+}
+function meetElectricStop(r,q){
+ const candidates=[]
+ for(const shift of [-1,0,1]){
+  const day=localDay(activeDay,shift),plan=r.days[day]
+  for(const t of plan.starts){
+   const when=t+plan.offsets[r.stops.indexOf(q)]-15+shift*86400
+   if(when>=sec)candidates.push(when)
+  }
+ }
+ if(!candidates.length)return
+ const at=Math.min(...candidates)
+ activeDay=localDay(activeDay,Math.floor(at/86400));sec=mod(at,86400)
+ mode='foot';refresh();setLine(r.index,r.stops.indexOf(q))
+ placePassenger(q);resetCameraRig();resume()
+ notify(q.name+'  ·  Texas Electric to '+r.destination)
 }
 function electricLanding(r){
  // Fixed platform strip between the surveyed wings, away from the road.
@@ -160,7 +190,7 @@ function meetElectric(which='platform',seconds=null,lines=denisonRoutes){
  const r=lines[Number(inbound)],day=r.days[activeDay]
  const start=day.starts.find(t=>t>=sec+25)??day.starts[0]
  const edge=(r.back?r.crossings.at(-1):r.crossings[0]).seconds
- sec=seconds??(which==='platform'?start-25:which==='inbound'?start+day.offsets.at(-2)+30+edge+4:start+edge-48)
+ sec=seconds??(which==='platform'?start-25:which==='inbound'?start+day.offsets[r.first]+30+edge+4:start+edge-48)
  if(sec>=86400){sec-=86400;activeDay=localDay(activeDay,1)}
  mode='foot';refresh()
  if(!leaveElectric(r))return
@@ -224,7 +254,7 @@ function advanceBlink(now){
  }else if(b.phase==='black'){
   // The return platform may be far behind the current train.
   streetFlow(sec)
-  b.stop=b.route.electricRail?leaveElectric(b.route)&&'Interurban Terminal':streetcarLanding(b.edge)
+  b.stop=streetcarLanding(b.edge)||(b.route.electricRail&&leaveElectric(b.route)&&'Interurban Terminal')
   if(b.stop){b.phase='load';b.at=now;b.frames=0}
  }else if(b.phase==='load'){
   if(++b.frames>=3&&age>=200){b.phase='open';b.at=now}

@@ -24,13 +24,30 @@ function placePassenger(q){
   if(openPoint(p)&&cityLimit(atlasFeet(metres(p))).inside){Object.assign(player,p);break}
  }
 }
+// Index in legacy player coordinates, retaining route order for ties.
+let connectionBins
 function nearestConnection(p,limit=5.1){
- let best=null,d=limit
- for(let r of localRoutes)for(let j=0;j<r.stops.length-1;j++){
-  let q=r.stops[j],l=Math.abs(p.x-q.sideX)+Math.abs(p.z-q.sideZ)
-  if(q.inside!==false&&l<d){d=l;best=[r.index,j]}
+ if(!connectionBins){
+  connectionBins=new Map()
+  let order=0
+  for(const r of localRoutes)for(let j=0;j<r.stops.length-1;j++){
+   const q=r.stops[j],key=spotKey(q.sideX,q.sideZ)
+   if(q.inside===false)continue
+   if(!connectionBins.has(key))connectionBins.set(key,[])
+   connectionBins.get(key).push({q,i:r.index,j,order:order++})
+  }
  }
- return best
+ let best=null,d=limit
+ for(let i=Math.floor((p.x-limit)/18);i<=Math.floor((p.x+limit)/18);i++)
+ for(let j=Math.floor((p.z-limit)/18);j<=Math.floor((p.z+limit)/18);j++){
+  const bucket=connectionBins.get(i*10000+j)
+  if(!bucket)continue
+  for(const item of bucket){
+   const l=Math.abs(p.x-item.q.sideX)+Math.abs(p.z-item.q.sideZ)
+   if(l<d||l===d&&best&&item.order<best.order){d=l;best=item}
+  }
+ }
+ return best?[best.i,best.j]:null
 }
 function openCar(){
  let near=null,d=1e5
@@ -67,7 +84,7 @@ function stepDown(){
  const v=riding
  if(!v)return
  const r=operatingLine(v.route),j=Math.min(v.stop,r.stops.length-1),q=v.platform||r.stops[j]
- if(v.electricRail){if(leaveElectric(r))notify('Interurban Terminal  ·  Dallas');return}
+ if(v.electricRail&&!q.localCall){if(leaveElectric(r))notify('Interurban Terminal  ·  Dallas');return}
  if(q.inside===false){streetcarLanding({returns:r.stops.filter(s=>s.inside)});return}
  placePassenger(q);notify(q.name+'  ·  N for connections')
 }

@@ -143,6 +143,15 @@ addEventListener('message',(e:MessageEvent)=>{
   uiLaunch(()=>meetCoach(r,day,trip))
   return
  }
+ if(e.data?.type==='electric-stop'){
+  const {id,name,back}=e.data
+  const r=electricLines.find(r=>r.id===id&&r.back===back)
+  const q=r?.stops.find(q=>q.localCall&&q.inside&&q.name===name)
+  if(!q)return
+  closeAtlas()
+  uiLaunch(()=>meetElectricStop(r,q))
+  return
+ }
  if(e.data?.type==='electric'){
   const {day,trip,back}=e.data
   if(![0,1,2].includes(day)||!Number.isInteger(trip)||typeof back!=='boolean')return

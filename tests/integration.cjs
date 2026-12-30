@@ -48,7 +48,7 @@ module.exports=state=>{
   for(const r of [...cityLines,...electricLines,...scheduledRoutes])check(operatingLine(r.index)===r,'service ID',r.index)
   for(const r of wacoRoutes){
    check(r.crossings.map(q=>+q.exit).join('')===(r.back?'010':'101'),'Waco crossings')
-   check(r.stops.length===9&&Math.max(...r.motion.speed)<=20.001,'Waco envelope')
+   check(r.stops.length===12&&r.motion.legs.every(a=>Math.max(...a.speed)<=20.001),'Waco envelope')
    const tr=traffic;traffic=[]
    for(let s=0;s<=1300;s+=.5){
     const p=localAlong(r.points,r.back?r.points.at(-1).s-s:s)
@@ -67,7 +67,7 @@ module.exports=state=>{
    }
    for(let day=0;day<4;day++){
     const {starts,offsets}=r.days[day]
-    check(starts.length===16&&offsets.length===9&&denisonCalls(day,electricLines).length===64,'electric schedule')
+    check(starts.length===16&&offsets.length===12&&denisonCalls(day,electricLines).length===64,'electric schedule')
     for(const start of starts){
      const at=start+(r.back?offsets.at(-1)+4:-25)
      activeDay=localDay(day,Math.floor(at/86400))
@@ -95,7 +95,7 @@ module.exports=state=>{
    changeClock(.04);refresh(true);check(blink&&mode==='local','late blink')
    const now=blink.at,time=sec
    for(const t of [251,269,285,316,472,880])advanceBlink(now+t)
-   check(!blink&&mode==='foot'&&!riding&&sec===time&&openPoint(player)&&dist(player,stopSpot(out.platform))<5,'Waco landing')
+   check(!blink&&mode==='foot'&&!riding&&sec===time&&openPoint(player)&&dist(player,stopSpot(out.stops.find(s=>s.name==='Lisbon')))<5,'Waco landing')
    landings++
    changeClock(out.crossings[1].seconds-out.crossings[0].seconds+1);refresh(true)
    check(services.some(a=>a.key===key&&cityLimit(atlasFeet(poseM(a))).inside)&&!blink,'passenger-free reentry')
@@ -103,7 +103,7 @@ module.exports=state=>{
    check(distantElectric.some(q=>q.key===key),'Waco off-map continuation')
    meetElectric('inbound',null,wacoRoutes)
    check(riding.route===back.index&&cityLimit(atlasFeet(poseM(riding))).inside,'Waco inbound')
-   changeClock(riding.left+1);refresh(true)
+   changeClock(back.days[d].offsets.at(-1)-riding.age+1);refresh(true)
    check(riding.open&&riding.final&&!blink,'Waco arrival')
    stepDown();check(mode==='foot'&&openPoint(player),'inbound exit')
    for(const [t,dep] of southernTurns[d].out){

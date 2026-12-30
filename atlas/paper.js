@@ -63,7 +63,7 @@ function paintPaper(){
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
   journeyDescription(r)+boardingSelector(r)+
   timetable()+
-  '<div class="paperMap" role="region" aria-label="Route map"><div class="todayMap" aria-hidden="true"></div><div class="mapYears" role="group" aria-label="Base map"><button data-era aria-pressed="true">1947</button><button data-era aria-pressed="false"></button></div><span role="status" class="mapNotice"></span><span class="mapCredit"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &middot; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span><svg data-slot="gmCanvas"  tabindex="0" aria-label="Route and stops. Use arrow keys to pan and plus or minus to zoom."></svg>'+
+  '<div class="paperMap" role="region" aria-label="Route map"><div class="todayMap" aria-hidden="true"></div><div class="compareMap" aria-hidden="true"></div><div class="mapYears" role="group" aria-label="Base map"><button data-era aria-pressed="true">1947</button><button data-era aria-pressed="false">Split</button><button data-era aria-pressed="false"></button></div><div class="mapDivider" tabindex="0" role="slider" aria-label="1947 map on left, modern map on right" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true"></span></div><span role="status" class="mapNotice"></span><span class="mapCredit"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &middot; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span><svg data-slot="gmCanvas"  tabindex="0" aria-label="Route and stops. Use arrow keys to pan and plus or minus to zoom."></svg>'+
   '<div class="paperLegend"></div><div class="mapButtons"><button data-plus aria-label="Zoom in">+</button><button data-minus aria-label="Zoom out">&minus;</button><button data-fit>Fit</button></div>'+
   '<span data-slot="gmScale"></span><span hidden data-slot="gmTip"></span><span hidden data-slot="gmInfo"></span><span hidden data-slot="gmLayers"></span></div>'+
   passengerGuide(r)+noteTools()+'</section>'
@@ -426,8 +426,8 @@ function showFact(key){
 // Minutes from the first listed station. Intermediate times are leaving times.
 // Explicit arrays may vary by direction. Only nominated cells inherit printed clocks.
 const corridorPlans={
- 'Denison line':[360,390,[27,18,13,17,31,19,15,19,26],60,16],
- 'Waco line':[345,360,[35,47,24,22,18,31,40,38],60,16],
+ 'Denison line':[360,390,[13,4,10,18,13,17,31,19,15,19,26],60,16],
+ 'Waco line':[345,360,[8,5,4,18,47,24,22,18,31,40,38],60,16],
  'Fort Worth local':[330,335,[30,16,29],30,34],
  'Fort Worth express':[345,345,[60],40,26],
  'Jefferson Highway · plant service':[[330,390,810,870,1290],[430,490,930,990,1410],[45]],

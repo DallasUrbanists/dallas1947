@@ -349,7 +349,11 @@ function updateHud(cam){
  $('cameraBtn').setAttribute('aria-label','Camera settings ('+(cameraSettings.mode==='third'?'third':'first')+' person selected)')
  $('cameraMode').textContent=cameraSettings.mode==='third'?'3P':'1P'
  $('clock').textContent=dayLabel[activeDay]+' · '+clock(sec,false)
- if($('hint').textContent!==txt)$('hint').textContent=txt
+ if($('hint').textContent!==txt){
+   $('hint').textContent=txt
+   // The browser can cache the previous accessible name while the map is open.
+   $('prompt').setAttribute('aria-label',txt)
+ }
  $('prompt').hidden=!txt||!!crossing
  const d=playerDistance(dist(metres(player),metres(platforms[i])))
  $('where').textContent=aboard()?'Seventh  ·  To '+destination(train.dir):mode==='bench'?'Seated on bench':locationName(player)

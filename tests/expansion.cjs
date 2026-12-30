@@ -86,16 +86,16 @@ const rows=book.map((card,i)=>{
  }
  const road=!card.line&&['bus','coach'].includes(card.plate)
  const status=card.group==='Railroad'?(mate?'Union Terminal · both ways':'Union Terminal · eastbound'):road?'Dallas to limit · inbound ride':card.plate==='interurban'?'Dallas to limit · inbound ride':full.has(card.line)?'Through ride ('+full.get(card.line)+' calls'+(changes?', city limit applies':'')+')':fragment?'Fragment ('+fragment.stops.split('|').length+' calls)':card.line?'Map only':'No through ride'
- return [card.name,card.companies.join('+'),card.plate,mate?.line|| (mate?'Reverse':'—'),inside+'/'+calls.length,changes,days.join(' · '),fastest.toFixed(1),status,'Pass',card.group==='Railroad'?'Rail tests · yard inferred':road?'Coach tests · curb estimated':card.plate==='interurban'?'Boundary tests · approach inferred':status.startsWith('Through')?'Corridor tests · civil review open':'Open'].join(' | ')
+ return [card.name,card.companies.join('+'),card.plate,mate?.line|| (mate?'Reverse':'—'),inside+'/'+calls.length,changes,days.join(' · '),fastest.toFixed(1),status,'Pass',card.group==='Railroad'?'Rail tests · yard inferred':road?'Coach tests · curb estimated':card.plate==='interurban'?'Intermediate calls and boundary · positions estimated':status.startsWith('Through')?'Corridor tests · civil review open':'Open'].join(' | ')
 })
-const output=['# Playable coverage · Expansion 01–10','',
+const output=['# Playable coverage · Expansion 01–11','',
  'Generated with `node tests/expansion.cjs --write` after a build. '+book.length+' cards, '+Object.keys(linesCatalog.carriers).length+' carriers, '+boards+' direction and calendar boards, '+trips+' listed trips including repeated return listings.',
  '',counts(city.objects.map(x=>x.type))+'. '+city.places.length+' places, '+city.locators.length+' locators, '+city.outline.length+' municipal rings.',
  '',stops+' local intermediate calls and remote timetable points, '+names.size+' distinct labels, '+groups.size+' local platform groups. Local endpoints are separate. Names are not unique station IDs.',
  '',counts(book.map(c=>c.plate))+'. Fleet column uses local mode or regional illustration family. '+through.filter(r=>!r.kind).length+' streetcar directions, '+through.filter(r=>r.kind==="bus").length+' motor bus directions, '+through.filter(r=>r.kind==="trolley").length+' trolley coach directions and '+fragments.length+' Downtown fragments, four Texas Electric directions, 43 scheduled railroad directions, plus the separate PCC 620 and Track 1 demonstrations. Terminal scenes do not establish a ride.',
  '',Object.entries(linesCatalog.carriers).map(([k,v])=>k+' = '+v).join('  \n'),
  '','Calls show inside/total. Crossings are sampled at ≤100 ft on display paths and can miss narrow slivers. Trips show outbound/return by calendar in pamphlet order (normally Fri, Sat, Sun). Speed is the fastest outbound whole-trip average in mph using map length. Neither map length nor average speed certifies operability.',
- '','Expansion 10 checks the physical paths against the outlying building mask at 6 m intervals on the centerline and 1.6 m either side. This includes turning loops. See the integration record for scope and remaining checks.',
+ '','Expansion 11 retains the outlying building mask test and adds rigid vehicle checks against recorded trackside scenery every 2 m, including turning loops. See the QA report for exclusions and results.',
  '','Data checks cover map continuity, finite coordinates, calendar ordering and local terminal identity. Physical checks remain open for complete alignment, turns, bridges, clearance, stop access, boarding, camera, layover and schedule reconciliation. A fragment does not count as full-route validation.','',
  'Service | Carrier | Fleet | Return | Calls | Crossings | Trips | mph | Gameplay | Data | Physical',
  '---|---|---|---|---|---|---|---|---|---|---',...rows,''].join('\n')

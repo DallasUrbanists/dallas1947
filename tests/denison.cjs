@@ -23,7 +23,7 @@ module.exports=state=>{
    check(r.crossings.length===1&&r.crossings[0].exit!==r.back,'municipal crossing')
    const c=r.crossings[0],m=r.motion
    check(Math.abs(electricStation(m,c.seconds)-c.s)<.001,'crossing time')
-   check(Math.max(...m.speed)<=20.001,'line speed')
+   check(m.legs.every(a=>Math.max(...a.speed)<=20.001),'line speed')
    const prior=traffic
    traffic=[]
    for(let s=0;s<855;s+=.5){
@@ -50,7 +50,7 @@ module.exports=state=>{
    }
    for(let day=0;day<4;day++){
     const {starts,offsets}=r.days[day]
-    check(starts.length===16&&offsets.length===10,'Atlas plan')
+    check(starts.length===16&&offsets.length===12,'Atlas plan')
     check(denisonCalls(day).length===32,'duplicate terminal calls')
     for(const t of starts){
      const when=t+(r.back?offsets.at(-1)+4:-25)
@@ -101,7 +101,7 @@ module.exports=state=>{
    check(distantElectric.some(v=>v.key===key),'off-map continuation')
    meetElectric('inbound')
    check(riding.destination==='Dallas'&&cityLimit(atlasFeet(poseM(riding))).inside,'inbound')
-   changeClock(riding.left+1);refresh()
+   changeClock(back.days[day].offsets.at(-1)-riding.age+1);refresh()
    check(riding.open&&riding.final&&!blink,'inbound doors')
    stepDown();check(mode==='foot'&&openPoint(player),'inbound platform')
   }

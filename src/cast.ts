@@ -134,6 +134,7 @@ function population(){
    if(mode==='foot'&&a.y>.1)submit(shade,[a.x,.159,a.z,a.yaw,1])
   }
   for(const p of persons){
+   if(Math.abs(p.x-cam.x)>83||Math.abs(p.z-cam.z)>83)continue
    // Keep the narrow strip between the display camera and glass clear.
    if(viewing==='windows' && dist(p,cam)<4)continue
    let id=p.id, ground=curb(p)<7.7?.013:.155+ferrisRise(p)

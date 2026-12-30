@@ -56,7 +56,8 @@ function curbFurniture(g){
        let p=world(origin,side*(3+4.7*(c-4.23)/(c-3)),d)
        if(platforms.some(q=>Math.hypot(p.x-q.x,p.z-q.z)<12)||localRoutes.some(r=>r.stops.some(q=>Math.hypot(p.x-q.sideX,p.z-q.sideZ)<16)))continue
        const key=bays.length+1
-       bays.push({...p,yaw:origin.yaw+(left?PI:0),use,key,offset:Math.floor(1170*hash01(key))})
+       const bay={...p,yaw:origin.yaw+(left?PI:0),use,key,offset:Math.floor(1170*hash01(key))}
+       bays.push({...bay,pose:poseM(bay)})
      }
    }
  }
@@ -85,7 +86,7 @@ function streetFlow(t,focus=null){
   let wave=mod(t+b.offset,1170),d=weekendDemand(t,activeDay,b.x,b.z)
   const loading=b.use==='loading',duration=loading?320:879
   if(wave>=duration||hash01(b.key+Math.floor((t+b.offset)/1170)*777)>(loading?d.freight:d.car)*.72+.18)continue
-  let turn=Math.max(0,1-Math.min(wave,duration-wave)/6),m=poseM(b),p=world(m,-1.9*turn,turn*(wave<50?-5:5))
+  let turn=Math.max(0,1-Math.min(wave,duration-wave)/6),m=b.pose,p=world(m,-1.9*turn,turn*(wave<50?-5:5))
   m={...p,yaw:m.yaw+Math.sin(turn*PI)*.39*(wave<50?1:-1)}
   if(occupy({...m,w:1.018,l:loading?2.73:2.34})){
     traffic.push({...fromMetres(m),yaw:m.yaw,key:loading?6:b.use==='taxi'?5:b.key%5,parked:true,bayKey:b.key,parkedAge:wave,parkedDuration:duration})
@@ -98,5 +99,5 @@ function streetFlow(t,focus=null){
  }
  if(typeof streetMotors==='function')streetMotors(t,activeDay,offer)
  else for(let p of automobiles(t))offer(p)
- plazaWalk(t)
+ plazaWalk(t,focus)
 }

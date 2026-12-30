@@ -168,9 +168,9 @@ function terrainIndex(){
  }
  // Protect existing station entrances and road clearances. Only remove
  // provisional lots where another street, outline or open space intersects.
- for(const c of corridor.cells.values())c.lots=c.lots.filter(p=>!reserved(p,10))
+ for(const c of corridor.cells.values())c.lots=c.lots.filter(p=>!reserved(p,10)&&!obstructed(p,7.7,8.92))
  function free(p,d){
-  if(urbanCore(p,d)||reserved(p,d)||rail(p,d)||corridor.gap(p)<d+12)return false
+  if(urbanCore(p,d)||obstructed(p,7.7,8.92)||reserved(p,d)||rail(p,d)||corridor.gap(p)<d+12)return false
   return !corridor.near(p).some(c=>c.lots.some(q=>dist(p,q)<d+11)||c.stops.some(q=>dist(p,q)<d+6))
  }
  function plots(c){

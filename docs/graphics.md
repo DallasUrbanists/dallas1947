@@ -1,5 +1,7 @@
 # Graphics 01–09 · Adolphus review
 
+[Expansion 11 measurements](expansion-11.md#performance) include two Hotel benchmark runs per preset, passenger travel and a separate CPU comparison with Expansion 10. The far corridor and neighborhood streamers retain a 225 m all-around margin and defer unseen detail changes. Atlas roof cells remain exempt. No preset or player override changed.
+
 Open **Settings & controls → Graphics** from the title or game menu. Auto chooses Low for a coarse primary pointer, at most four reported CPU threads or GB of memory, or a reported maximum texture dimension below 8192. Otherwise it starts at Medium. Missing texture information defaults to 4096. Manual selections override this heuristic. Settings share the existing local preferences. No GPU identifier, timing result or telemetry is sent.
 
 | Quality | Frame goal | Maximum width | Pixel budget | Detailed façades | District | Roof samples |

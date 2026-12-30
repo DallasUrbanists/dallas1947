@@ -2,18 +2,23 @@
 // Stable lot numbers let individual buildings be replaced as surveys arrive.
 function corridorIndex(){
  const cells=new Map(),span=112
- const key=(x,z)=>Math.floor(x/span)+','+Math.floor(z/span)
+ const key=(x,z)=>Math.floor(x/span)*10000+Math.floor(z/span)
+ // Cell membership is immutable after the last lot has been placed.
+ let neighbors=null
  function put(p,kind){
   const k=key(p.x,p.z)
   if(!cells.has(k))cells.set(k,{x:(Math.floor(p.x/span)+.5)*span,z:(Math.floor(p.z/span)+.5)*span,roads:[],stops:[],lots:[],electric:[],railway:[]})
   cells.get(k)[kind].push(p)
  }
  function near(p){
+  const k=key(p.x,p.z),cached=neighbors?.get(k)
+  if(cached)return cached
   const rows=[]
   for(let x=-1;x<=1;x++)for(let z=-1;z<=1;z++){
-   const row=cells.get(key(p.x+span*x,p.z+span*z))
+   const row=cells.get(k+x*10000+z)
    if(row)rows.push(row)
   }
+  neighbors?.set(k,rows)
   return rows
  }
  // Terminal loops are not walkable extensions of the street grid,
@@ -67,6 +72,7 @@ function corridorIndex(){
   }
  }
  for(const r of electricLines){
+  for(const q of r.stops)if(q.localCall)put({...q.platform,yaw:q.yaw,electricStop:true,name:q.name,destination:r.destination},'stops')
   const p=r.back?r.points.at(-1):r.points[0]
   put({...world(p,0,r.back?4:-4),yaw:p.yaw,len:8},'electric')
  }
@@ -120,6 +126,7 @@ function corridorIndex(){
   const q={...world(p,side*(28+seed*16),0),yaw:p.yaw-side*PI/2,id,seed,industrial:true,shop:false}
   if(!nearTrack(q,24)&&gap(q)>30&&!near(q).some(row=>row.lots.some(t=>Math.hypot(t.x-q.x,t.z-q.z)<23)))put(q,'lots')
  }
+ neighbors=new Map()
  return {cells,gap,near,nearTrack,turning}
 }
 const corridor=corridorIndex()
@@ -145,10 +152,11 @@ function corridorBatch(cell,detail){
   if(p.outer){
    g.tile(0,0,4.4,l+.36,.002,'817566')
    if(detail)for(let i=-l/2;i<l/2;i+=.77)g.tile(0,i,2.62,.23,.009,'55483b')
-   if(Math.floor((p.s+l/2)/35)>Math.floor((p.s-l/2)/35)){
+   if(Math.floor((p.s+l/2)/35)>Math.floor((p.s-l/2)/35)&&propClear(p,3.7,0,.14)){
     g.pole(3.7,0,0,.112,6.36,'694e37',7)
     g.cable([3.7,6.26,0],[0,LOCAL_DATA.wire,0],.052,ink)
-    g.cable([3.7,5.19,0],[1.04,5.93,0],.041,ink)
+    // Keep the brace above the tallest modeled engine at shared crossings.
+    g.cable([3.7,5.62,0],[1.04,5.93,0],.041,ink)
    }
   }
   for(const side of [-1,1]){
@@ -170,10 +178,11 @@ function corridorBatch(cell,detail){
     g.block(side*7.79,.084,0,.22,.17,l+.46,'d6cbb4')
    }
    if(p.viaduct)for(const side of [-1,1]){
+    if(!propClear(p,side*11.43,0,.28,l/2+.15))continue
     g.block(side*11.43,.58,0,.36,.92,l+.3,'ab9d85')
     g.block(side*11.43,1.07,0,.53,.14,l+.3,'e1cfaa')
    }
-   if(p.pole&&[-1,1].every(side=>corridor.gap(world(p,side*10.6,0))>7.6)){
+   if(p.pole&&[-1,1].every(side=>corridor.gap(world(p,side*10.6,0))>7.6&&propClear(p,side*10.6,0,.15))){
     for(const side of [-1,1])g.pole(side*10.6,0,0,.092,6.27,'655344',6)
     if(p.kind!=='bus')g.cable([-10.6,6.12,0],[10.6,6.12,0],.035,ink)
     if(p.kind==='tram')for(const side of [-1,1])g.cable([side*2.1,LOCAL_DATA.wire,0],[side*2.1,6.12,0],.032,ink)
@@ -187,7 +196,7 @@ function corridorBatch(cell,detail){
   }
   if(p.loop){
    g.tile(0,0,p.kind==='tram'?3.52:7.8,l+.3,.001,p.kind==='tram'?'716658':'7a7974')
-   if(p.kind!=='bus'&&Math.floor(p.s/16)!==Math.floor((p.s-l)/16)){
+   if(p.kind!=='bus'&&Math.floor(p.s/16)!==Math.floor((p.s-l)/16)&&propClear(p,5.6,0,.17)){
     g.pole(5.6,0,0,.12,6.42,'594232',6)
     g.cable([5.6,6.17,0],[0,LOCAL_DATA.wire,0],.047,ink)
    }
@@ -210,17 +219,36 @@ function corridorBatch(cell,detail){
  }
  for(const p of cell.stops){
   g.set(p.x,p.z,p.yaw)
+  if(p.electricStop){
+   g.tile(.44,-3,3.32,16,.086,'bda984')
+   g.block(-1.11,.068,-3,.22,.14,16,'e2d7bd')
+   g.pole(1.45,.08,-2,.07,3.16,'594232',7)
+   g.sign(1.45,2.92,-2.1,2.42,.54,streetcarLegend(p),cream,stopPaint(p),'bold 66px Arial')
+   g.block(1.45,2.92,-2,2.5,.61,.12,stopPaint(p))
+   const back=world(p,1.45,-1.9)
+   g.set(back.x,back.z,p.yaw+PI)
+   g.sign(0,2.92,0,2.42,.54,streetcarLegend(p),cream,stopPaint(p),'bold 66px Arial')
+   g.set(p.x,p.z,p.yaw)
+   g.block(1.26,.55,-5,.56,.14,2.8,'865837')
+   for(const z of [-6,-4])g.block(1.26,.28,z,.35,.51,.13,ink)
+   continue
+  }
   g.tile(25,22,47,8.7,.01,'7a7974')
   for(const side of [-1,1])if([2,8,14,20,26,32,38,42].every(x=>corridor.gap(world(p,x,22+side*5.58))>7.6))g.tile(22,22+side*5.58,40,2.26,.029,'bfb399')
-  g.pole(.62,.15,-1.3,.06,2.97,ink,6)
-  const paint=stopPaint(p)
-  g.sign(.62,2.87,-1.40,1.54,.41,streetcarLegend(p),cream,paint,'bold 66px Arial')
-  g.block(.62,2.86,-1.34,1.61,.48,.08,paint)
-  const label=world(p,.62,-1.28)
-  g.set(label.x,label.z,p.yaw+PI)
-  g.sign(0,2.87,0,1.54,.41,streetcarLegend(p),cream,paint,'bold 66px Arial')
-  g.set(p.x,p.z,p.yaw)
-  if(p.terminal){
+  // Keep the original boarding point. Move only the sign along
+  // the verge where a crossing or turning vehicle fouls the panel.
+  const signZ=[-1.34,-3,-5,6,8].find(z=>propClear(p,.62,z,.85,.18))
+  if(signZ!=null){
+   g.pole(.62,.15,signZ,.06,2.97,ink,6)
+   const paint=stopPaint(p)
+   g.sign(.62,2.87,signZ-.06,1.54,.41,streetcarLegend(p),cream,paint,'bold 66px Arial')
+   g.block(.62,2.86,signZ,1.61,.48,.08,paint)
+   const label=world(p,.62,signZ+.06)
+   g.set(label.x,label.z,p.yaw+PI)
+   g.sign(0,2.87,0,1.54,.41,streetcarLegend(p),cream,paint,'bold 66px Arial')
+   g.set(p.x,p.z,p.yaw)
+  }
+  if(p.terminal&&propClear(p,1.34,3,1.1,2.9)){
    // Roofed waiting bench beside the boarding point, clear of the car.
    g.block(1.34,3.08,3,2.18,.19,5.77,'455d4d')
    g.block(1.35,2.87,3,2.1,.22,5.56,'e8d5ac')
@@ -230,12 +258,12 @@ function corridorBatch(cell,detail){
    for(let j=0;j<11;j++){
     const t=j*.58,d=74+12*sin(j*371),x=d*sin(t),z=d*cos(t)-34
     const spot=world(p,x,z)
-    if(corridor.gap(spot)<30||environment.reserved(spot,4)||environment.solid(spot))continue
+    if(obstructed(spot,5.3)||corridor.gap(spot)<30||environment.reserved(spot,4)||environment.solid(spot))continue
     g.pole(x,0,z,.39,7,'574733',6)
     g.pole(x,3.2,z,5.2,5.4,j%2?'778346':'556842',8,2.5)
    }
   }
-  if(detail){
+  if(detail&&propClear(p,1.53,3,.36,1.12)){
    g.block(1.53,.62,3,.61,.14,2.14,'71472e')
    for(const end of [2.2,3.8])g.block(1.53,.38,end,.48,.49,.08,ink)
   }
@@ -257,11 +285,11 @@ function streamCorridor(renderer){
   }
   for(let x=Math.floor((eye.x-rad)/112);x<=Math.floor((eye.x+rad)/112);x++)
   for(let z=Math.floor((eye.z-rad)/112);z<=Math.floor((eye.z+rad)/112);z++){
-   const k=x+','+z,c=corridor.cells.get(k)
+   const k=x*10000+z,c=corridor.cells.get(k)
    // A motor bus passing through a surveyed block needs no overlay mesh.
    if(!c||!c.lots.length&&!c.stops.length&&!c.electric.length&&!c.railway.length&&c.roads.every(p=>!p.outer&&p.kind==='bus'))continue
    const d=Math.hypot(eye.x-c.x,eye.z-c.z),previous=live.get(k)
-   if(d>rad)continue
+   if(d>rad||d>225&&renderer.outside?.(c.x,c.z))continue
    const detail=d<grade().near+(previous?.detail?125:105)
    if(!previous||previous.detail!==detail){
     previous?.draw.dispose()
@@ -273,6 +301,7 @@ function streamCorridor(renderer){
 }
 function stopPaint(p){return p.kind==='bus'?'354d61':p.kind==='trolley'?'265d51':'822d22'}
 function streetcarLegend(p){
+ if(p.electricStop)return p.name.toUpperCase()
  return p.lines.length>1?p.lines.join(' · '):p.lines[0]+'   '+p.destination.toUpperCase()
 }
 function corridorSigns(){
@@ -320,6 +349,7 @@ function streetParcel(g,q,detail){
  }
  if(!q.industrial){
   const x=id%2?-6.8:6.8
+  if(!propClear(q,x,7,3.7,3.7))return
   g.pole(x,0,7,.22,5,'69503a',5)
   g.pole(x,3.5,7,2.96,3.7,id%3?'647447':'6d7845',7,1.35)
   if(detail)g.pole(x+.85,4.12,7.8,2.81,2.13,'879052',6,1.28)
