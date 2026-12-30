@@ -1,0 +1,28 @@
+name: Verify Atlas 88 standalone
+on:
+  push:
+    branches: [build/atlas-88-split]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node build.mjs
+      - name: Check all standalone outputs
+        run: |
+          echo '507391d3ca98bc1961a3deb3fb5ba91ed6e8a53112dac89bf1f4f3f9f1377a1c  index.html' | sha256sum -c -
+          echo 'ba6097105eea02ca19d75219c0eee0dda8a3b7204fdd6644ed1784b268ba813b  atlas/index.html' | sha256sum -c -
+          echo 'c782a748de982dad4aa445337d9971ba5d6ccfb742954b465de3207b6fc69c22  roadmap/index.html' | sha256sum -c -
+      - run: node tests/atlas-network.cjs && node tests/paper.cjs && node tests/atlas.cjs
+      - run: node tests/standalone.cjs
+      - name: Save verified outputs for integration
+        run: |
+          git add index.html atlas/index.html roadmap/index.html
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Build and test Atlas comparison release'
+          git push origin HEAD:build/atlas-88-split
