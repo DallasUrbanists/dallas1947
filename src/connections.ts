@@ -216,7 +216,7 @@ function streetcarPicker(i,j){
   '<div class="carDirection"><div><small>'+(road?typeLabel[r.kind]+' · ':'')+'BOUND FOR</small><h3>'+dest+'</h3></div><button class="chip" id="swapCars">⇄ '+mate.line+' · '+mate.destination+'</button></div>'+
   '<div class="carFields"><label>Board at<select id="carCall">'+options+'</select></label><label>Departure<select id="carTime">'+times+'</select></label></div>'+
   '<div id="carRun"></div><button id="meetStreetcar" class="primary">Meet '+r.line+' · '+r.destination+'</button>'+
-  '<button class="chip" id="streetcarMap">View route in Atlas</button></div>'
+  '<button class="chip" id="streetcarMap">View timetable</button></div>'
  for(const a of lines)$('carLine'+a.line).onclick=()=>streetcarPicker(a.index,a.first)
  $('swapCars').onclick=()=>streetcarPicker(mate.index,mate.first)
  $('carCall').onchange=()=>streetcarPicker(i,Number($('carCall').value))
@@ -243,9 +243,7 @@ function streetcarPicker(i,j){
   const trip=Number($('carTime').value)||0
   const schedule=['friday','saturday','sunday'][Math.min(2,day)]
   const route=(r.viaLakewood?'23':r.line)+'/'+schedule+'/'+(r.inbound?'return':'out')+'/'+trip
-  resume()
-  if(typeof history!=='undefined')history.pushState(null,'','#atlas/routes/drt-'+route)
-  openAtlas()
+  openAtlas('streetcarMap','routes/drt-'+route)
  }
 }
 function networkPage(){

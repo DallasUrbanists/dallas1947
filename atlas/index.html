@@ -783,6 +783,19 @@ main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;marg
 #game-map .gmDates button[aria-pressed=true]{background:#113b33;color:#fff}
 #game-map .gmDates button:focus-visible{outline:2px solid #a0442c;outline-offset:1px}
 @media(prefers-reduced-motion:reduce){#game-map .gmDates button{transition:none}}
+.playMap>header .wordmark,.playMap>header .stamp,.playMap main>nav [data-tab],.playMap #back svg{display:none}
+.playMap>header .top{gap:12px;height:54px}
+.playMap #playTitle{font:bold 22px Georgia,serif}
+.playMap #playBack,.playMap #back{font:600 14px system-ui;min-height:44px;display:flex;align-items:center;color:#ffe2a8}
+.playMap main>nav{justify-content:flex-start;gap:16px;position:relative}
+.playMap main>nav button[data-play]{min-height:44px;font-size:14px}
+@media(max-width:540px){
+ .playMap main>nav{gap:clamp(6px,3vw,12px)}
+ .playMap main>nav button[data-play]{font-size:clamp(11px,3.4vw,14px)}
+ .playMap main>nav:has(#gmSearch:focus) button[data-play]{visibility:hidden}
+ .playMap #atlasSearch:not(:focus-within){max-width:40px}
+ .playMap #atlasSearch:not(:focus-within) span{display:none!important}
+}
 #gmLocate[hidden],#gmPin[hidden],#gmLegend[hidden]{display:none}
 #gmLocate{color:#fff;background:#164965}
 #gmLocate:hover{background:#11364b}
@@ -1217,11 +1230,13 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
    <path d="M7 8Q21 3 35 8V28Q35 33 31 33H11Q7 33 7 28Z M7 20H35M7 10H35M16 10V20M26 10V20M14 33L8 40M28 33L34 40M10 37H32M16 6L13 2H29L26 6"/>
    <circle cx="21" cy="26.5" r="3.2"/><path d="M10 26H14M28 26H32"/></svg>Dallas <i>1947</i></div>
   <span class="stamp">Atlas</span>
+  <button id="playBack" hidden>‹ Back</button><strong id="playTitle" hidden>Map</strong>
   <a class="return" id="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Back to game</a>
  </div>
 </header>
 <main>
  <nav aria-label="Atlas">
+  <button data-play="neighborhoods" hidden>Neighborhoods</button><button data-play="places" hidden>Downtown</button><button data-play="transit" hidden>Transit</button>
   <button aria-pressed="true" data-tab="game-map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M17 6l-3 8-8 4 4-9z"/></svg>Map</button>
   <button aria-pressed="false" data-tab="buildings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V8h5v13m0-18h10v18M12 7h1m2 0h1m-4 4h1m2 0h1m-4 4h1m2 0h1"/></svg>Buildings</button>
   <button aria-pressed="false" data-tab="routes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 12h16M12 3v9M8 19l-3 3m11-3 3 3M8 15v1m8-1v1"/></svg>Routes</button>
@@ -29714,7 +29729,7 @@ function openPaper(r,card,route){
 }
 function paintPaper(){
  const {face}=paper,r=paper.active
- face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>View all routes</button><button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
+ face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>'+(typeof playNavigation!=='undefined'&&playNavigation?'Back':'View all routes')+'</button><button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
   journeyDescription(r)+boardingSelector(r)+
   timetable()+
@@ -31937,6 +31952,20 @@ function page(route){
 }
 // A file preview can also be an inline frame. Only the game owns its history.
 const embedded=window.frameElement?.id==='atlasFrame'
+let playNavigation=false
+function setNavigation({game,playing,parentPanel}){
+ playNavigation=!!game
+ document.body.classList.toggle('playMap',playNavigation)
+ $('#playTitle').hidden=!game
+ $('#playBack').hidden=!game||!parentPanel
+ $('#playBack').onclick=leave
+ $('#back').lastChild.textContent=game?(playing?'Resume':'Title screen'):'Back to game'
+ $('main>nav').setAttribute('aria-label',game?'Game navigation':'Atlas')
+ for(const b of $$('[data-play]')){
+  b.hidden=!game||!playing
+  b.onclick=()=>window.parent.postMessage('play:'+b.dataset.play,'*')
+ }
+}
 const filePreview=!embedded&&window.parent&&window.parent!==window
 let previewTab='routes'
 const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
@@ -31944,6 +31973,7 @@ const readTab=()=>filePreview?previewTab:validRoute(location.hash.slice(1))?loca
 if(embedded){
  window.addEventListener('message',e=>{
   if(e.source===window.parent&&e.data?.type==='clock'){
+   setNavigation(e.data)
    selectedDay=e.data.day;gameClock=e.data.seconds;playableLines=e.data.lines
    map.setScene(e.data.scene,e.data.day)
   }
@@ -31964,7 +31994,7 @@ function leave(){
  if(embedded)window.parent.postMessage('dallas1947:close-atlas','*')
  else location.href='../'
 }
-$('#back').onclick=e=>{e.preventDefault();leave()}
+$('#back').onclick=e=>{e.preventDefault();if(playNavigation)window.parent.postMessage('play:resume','*');else leave()}
 document.addEventListener('keydown',e=>{
  if(embedded&&e.key.toLowerCase()==='m'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!paper&&!$('#game-map').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){
   e.preventDefault();leave();return

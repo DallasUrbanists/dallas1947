@@ -84,15 +84,15 @@ function visitNeighborhood(name,spot){
  satDown=false;keys.clear();player={...spot};resetCameraRig();resume()
  notify(name+'  ·  M for the map')
 }
-function neighborhoodPage(){
- $('contents').innerHTML=uiSub('Choose a starting point for a walk. The date and time stay the same.')+
-  '<div class="experienceGrid">'+neighborhoodStops.map(([name,caption],i)=>uiItem('walkCity'+i,name,caption)).join('')+'</div>'
- neighborhoodStops.forEach((s,i)=>uiBind('walkCity'+i,()=>uiLaunch(()=>{
-  if(mode==='intro')start()
-  visitNeighborhood(s[0],placeStart(s))
- })))
-}
 function neighborhoodHud(p){
+ const {place,subtitle}=districtAt(p)
+ $('where').textContent=place
+ $('route').textContent=subtitle
+ $('lineNo').textContent='◆'
+ $('storeGuide').hidden=true
+ if(performance.now()>noticeEnd)$('notify').hidden=true
+}
+function districtAt(p){
  const park=environment.cover(p,false)
  let near=Infinity,name='Dallas'
  for(const [title,x,z] of TERRAIN.districts){
@@ -102,9 +102,5 @@ function neighborhoodHud(p){
  for(const a of environment.grounds)if(a.wet&&Math.abs(p.x-a.x)<a.w+85&&Math.abs(p.z-a.z)<a.d+85){
   if(a.ring.some(([x,z])=>Math.hypot(p.x-x,p.z-z)<93))name=a.name
  }
- $('where').textContent=park?.name||name
- $('route').textContent=park&&park.name!==name?name:'Dallas · Texas'
- $('lineNo').textContent='◆'
- $('storeGuide').hidden=true
- if(performance.now()>noticeEnd)$('notify').hidden=true
+ return {place:park?.name||name,subtitle:park&&park.name!==name?name:'Dallas · Texas'}
 }

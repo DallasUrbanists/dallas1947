@@ -154,6 +154,12 @@ function uiFinishChoice(p:UIProfile){
  if(action)action();else resume()
 }
 const uiIcon=(name:string)=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+({
+ compass:'<circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7z"/>',
+ bolt:'<path d="M14 2 4 14h7l-1 8 10-13h-7z"/>',
+ station:'<path d="M2 9 12 3l10 6H2zm2 10h16M2 22h20M6 9v10m6-10v10m6-10v10"/>',
+ bus:'<rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 7h16M4 13h16M8 16h.5m7 0h.5M7 19v2m10-2v2"/>',
+ shop:'<path d="M3 11 5 4h14l2 7a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 14v7h14v-7M9 21v-5h6v5"/>',
+ ticket:'<path d="M2 6h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4zM15 7v2m0 2v2m0 2v2"/>',
  camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',
  full:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
  home:'<path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/>',
@@ -172,9 +178,9 @@ const uiItem=(id,title,desc,icon='pin')=>'<button class="navItem" id="'+id+'"><s
 const uiSub=(sub:string)=>'<p class="uiSub">'+sub+'</p>'
 const screenNames={
  graphics:'Graphics',camera:'Player camera',
- 'game-menu':'Game menu',neighborhoods:'Explore Dallas',platforms:'Change platforms',railroads:'Passenger railroads',coaches:'Regional & intercity coaches',streetcars:'Streetcars',buses:'Buses & trolley coaches',experience:'Choose an experience',settings:'Settings & controls',
+ 'game-menu':'Game menu',transit:'Transit',journeys:'Suggested journeys',interurbans:'Electric interurbans',neighborhoods:'Explore on foot',platforms:'Change platforms',railroads:'Passenger railroads',coaches:'Regional & intercity coaches',streetcars:'Streetcars',buses:'Buses & trolley coaches',experience:'Start exploring',settings:'Settings',
  'input-choice':'Choose controls','confirm-home':'Return to title?',help:'How to play',
- places:'City map',lines:'City map',departures:'City map',time:'Day & time',about:'About the project',
+ places:'Downtown places',lines:'Local departures',departures:'Stations & terminals',time:'Day & time',about:'About Dallas 1947',
  titche:'Titche-Goettinger',main:'Main at Ervay',landmarks:'Commerce at Akard',
  history:'The corner drugstore',menu:'At the fountain',goods:'Bowls in the window',talk:'Ruth'
 }
@@ -182,46 +188,22 @@ function uiBind(id,fn){const e=$(id);if(e)e.onclick=fn}
 function uiPage(which){
  const out=$('contents'),playing=mode!=='intro'
  if(which==='graphics'){graphicsPage()}
- else if(which==='game-menu'){
-   out.innerHTML='<div class="navList">'+
-   uiItem('menuMap','City map','Atlas, routes and timetables','map')+
-   (mapOnly?'':uiItem('outsideMenu','Dallas neighborhoods','Parks, streets and places across the city','map'))+
-   uiItem('menuGuide','Downtown guide','Visit places and meet a vehicle','map')+
-   uiItem('menuTime','Day & time','Explore the historical weekend','clock')+
-   uiItem('menuSettings','Settings & controls','Camera, graphics, fullscreen and input','controls')+
-   uiItem('atlasBtn','Atlas','Buildings, routes and photo catalog','map')+
-   uiItem('menuProject','About the project','Evidence and reconstruction notes','info')+
-   uiItem('menuHome','Return to title screen',playing?'End this exploration':'Choose how to start','home')+'</div>'
-   if(mapOnly){$('menuTime').hidden=true;$('menuSettings').hidden=true}
-   const openGamePage=page=>playing||mapOnly?show(page):uiLaunch(()=>{exploreDallas();show(page)})
-   uiBind('outsideMenu',()=>show('neighborhoods'))
-   uiBind('menuMap',()=>openAtlas('menuMap'));uiBind('menuGuide',()=>openGamePage('places'));uiBind('menuTime',()=>show('time'))
-   uiBind('menuSettings',()=>show('settings'));uiBind('atlasBtn',()=>openAtlas('directory'));uiBind('menuProject',()=>show('about'));uiBind('menuHome',()=>playing?show('confirm-home'):resume())
- }else if(which==='neighborhoods'){
-  neighborhoodPage()
+ else if(which==='neighborhoods'){
+  walkingPage()
+ }else if(['game-menu','experience','transit','interurbans','journeys'].includes(which)){
+  navigationPage(which)
  }else if(which==='platforms'){
   platformBoard()
  }else if(which==='railroads'){
-  coachPicker(riding?.mainline?operatingLine(riding.route):railRoutes[0],0)
+  const trainTrip=mode==='local'&&riding?.mainline
+  coachPicker(trainTrip?operatingLine(riding.route):railRoutes[0],trainTrip?riding.trip:null)
  }else if(which==='coaches'){
-  coachPicker(riding?.coach?operatingLine(riding.route):undefined,riding?.coach?riding.trip:null)
+  const busTrip=mode==='local'&&riding?.coach&&!riding.mainline
+  coachPicker(busTrip?operatingLine(riding.route):undefined,busTrip?riding.trip:null)
  }else if(which==='streetcars'||which==='buses'){
   const group=which==='buses'?roadLines:streetcars
   const r=playing&&group.includes(localRoutes[chosenLine])?localRoutes[chosenLine]:group[0]
   streetcarPicker(r.index,playing&&r.index===chosenLine?chosenStop:r.first)
- }else if(which==='experience'){
-   out.innerHTML=uiSub('Start anywhere in the reconstructed city.')+'<h3 class="groupHead">Explore places</h3><div class="experienceGrid">'+
-   uiItem('outsideCity','Dallas neighborhoods','Walk beside the lake, through Fair Park or along neighborhood streets','map')+uiItem('placeRecord','Commerce & Record','A street corner and streetcar turn')+uiItem('stpaul','St. Paul','Titche-Goettinger and Main Street')+uiItem('ervay','Ervay','Neiman Marcus and the Mercantile')+uiItem('akard','Akard','The Adolphus and Magnolia')+uiItem('visit','Skillern’s','Step inside the corner drugstore')+uiItem('shopWindows','Neiman Marcus','Browse imagined spring window displays')+'</div><h3 class="groupHead">Ride and discover transit</h3><div class="experienceGrid">'+
-   uiItem('allStreetcars','All streetcars','Choose a line, direction, stop and departure','tram')+uiItem('allBuses','Buses &amp; trolley coaches','Choose a route, direction, stop and departure','tram')+uiItem('allCoaches','Regional &amp; intercity coaches','Choose a carrier, direction and Dallas call','clock')+uiItem('allRailroads','Passenger railroads','Choose a train and platform at Union Terminal','clock')+uiItem('quick','Ride Line 16 · Seventh','Main &amp; St. Paul to Record &amp; Young via Commerce','tram')+uiItem('rideBelmont','1 · Belmont','Myrtle at Lawrence to Matilda at Mockingbird','tram')+uiItem('rideMyrtle','6 · Myrtle','Matilda at Mockingbird to Myrtle at Lawrence','tram')+uiItem('rideDenison','Texas Electric · Denison','Board at Interurban Terminal','tram')+uiItem('rideWaco','Texas Electric · Waco','Board at Interurban Terminal','tram')+uiItem('wacoExit','South to Lancaster','Ride toward Waco to the city limit','tram')+uiItem('wacoEntry','From Waco','Ride into Dallas to Interurban Terminal','tram')+uiItem('rideNorth','Leaving Dallas','Ride north to the city limit · last 48 seconds','tram')+uiItem('rideSouth','Return to Dallas','Ride south from the city limit to Interurban Terminal','tram')+uiItem('tour','City lines','Local streetcars, trolley coaches and buses','tram')+uiItem('terminalStart','Union Terminal','Explore the passenger rail demonstration','tram')+uiItem('terminalBoard','Terminal boards','Regional rail, buses and interurban services','clock')+'</div><h3 class="groupHead">Choose the time</h3>'+uiItem('dates','Day & time','February 28, March 1, March 2 or Typical day','clock')
-   const go=(id,fn)=>uiBind(id,()=>uiLaunch(()=>{start();fn?.()}))
-   uiBind('outsideCity',()=>show('neighborhoods'))
-   uiBind('allRailroads',()=>show('railroads'));uiBind('allCoaches',()=>show('coaches'));uiBind('allStreetcars',()=>show('streetcars'));uiBind('allBuses',()=>show('buses'))
-   go('rideWaco',()=>meetElectric('platform',null,wacoRoutes))
-   go('wacoExit',()=>meetElectric('outbound',null,wacoRoutes))
-   go('wacoEntry',()=>meetElectric('inbound',null,wacoRoutes))
-   go('rideDenison',()=>meetElectric());go('rideNorth',()=>meetElectric('north'));go('rideSouth',()=>meetElectric('inbound'))
-   for(const r of pairRoutes)go('ride'+r.destination,()=>localStreet(r.index,0,true))
-   go('placeRecord',null);go('stpaul',()=>visitSite(0));go('ervay',ervayStart);go('akard',akardStart);go('visit',shopStart);go('shopWindows',()=>visitNeiman(true));uiBind('quick',()=>uiLaunch(rideSeventh));go('tour',()=>show('lines'));go('terminalStart',meetTrain);go('terminalBoard',()=>show('departures'));uiBind('dates',()=>show('time'))
  }else if(which==='settings'){
    out.innerHTML='<h3 class="groupHead">Input method</h3><p class="uiSub">Choose how you move and look. You can change this at any time.</p><div class="profileOptions">'+
    [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p>'+
@@ -255,11 +237,12 @@ function uiPage(which){
    out.innerHTML=uiSub('Choose your controls. You can change them anytime in Settings.')+'<div class="navList">'+uiItem('chooseDesktop','Keyboard & mouse','Walk with WASD and look with the mouse','controls')+uiItem('chooseTouch','Touch controls','Move by touch and look by motion or touch','controls')+'</div>'
    uiBind('chooseDesktop',()=>uiFinishChoice('desktop'));uiBind('chooseTouch',()=>uiFinishChoice('touch'))
  }else if(which==='confirm-home'){
-   out.innerHTML=uiSub('This ends the current exploration. Your control preferences will be kept.')+'<button class="primary" id="confirmHome">Return to title</button><button class="uiQuiet" id="cancelHome">Keep exploring</button>'
-   uiBind('confirmHome',()=>{saveSession();disableMotion();autoTried=false;viewing=false;mode='intro';restartTitle();sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',openGameMenu)
+   const saved=readPosition()
+   out.innerHTML=uiSub(saved&&saved.day===activeDay&&saved.sec===sec?'You can continue this exploration from the title screen.':'Your current position could not be saved on this device.')+'<button class="primary" id="confirmHome">Return to title</button><button class="uiQuiet" id="cancelHome">Cancel</button>'
+   uiBind('confirmHome',()=>{saveSession();disableMotion();autoTried=false;viewing=false;riding=null;mode='intro';restartTitle();updateTitleAction();sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',uiBack)
  }
 }
-const uiNewPages=['neighborhoods','platforms','railroads','coaches','buses','streetcars','graphics','game-menu','experience','settings','input-choice','confirm-home']
+const uiNewPages=['neighborhoods','platforms','railroads','coaches','buses','streetcars','graphics','game-menu','experience','transit','interurbans','journeys','settings','input-choice','confirm-home']
 const uiMapTabs=[['navPlaces','places'],['navTransit','lines'],['navTerminals','departures']]
 const uiMapPages=uiMapTabs.map(([,page])=>page)
 // Observe the natural inner size so tabs, inline actions and disclosure rows
@@ -285,6 +268,7 @@ if(typeof ResizeObserver!=='undefined'){
  observer.observe(document.getElementById('dialogBody'))
 }
 function uiBeforePanel(which:string){
+ uiRemember(which)
  resetTouch()
  if(!panel){saveSession();resetDialogMotion();uiFocus=document.activeElement}
  disposeMap()
@@ -295,15 +279,16 @@ function uiAfterPanel(which){
  $('sheet').setAttribute('data-view',which)
  const name=screenNames[which]||'Visitor information'
  $('panelTitle').textContent=name
- $('close').textContent=mode==='intro'?'Title screen':'Resume game'
+ $('close').textContent=mode==='intro'?'Title screen':'Resume'
  $('dialog').setAttribute('aria-label',name)
- $('back').textContent=which==='graphics'||which==='camera'?'Settings':'Game menu'
- $('back').hidden=which==='game-menu';$('uiTabs').hidden=!uiMapPages.includes(which)
+ $('back').textContent='‹  Back'
+ $('back').hidden=!uiTrail.length;$('uiTabs').hidden=!uiMapPages.includes(which)
  for(const [id,p] of uiMapTabs)$(id).setAttribute('aria-pressed',String(which===p))
  $('dialog').scrollTop=0;$('close').focus({preventScroll:true});measureDialog()
 }
 function openGameMenu(){show('game-menu')}
 function uiClearPanel(){
+ uiTrail.length=0
  resetTouch()
  disposeMap();resetDialogMotion();panel='';uiPending=null;$('sheet').hidden=true;$('intro').inert=false;$('hud').inert=false;cvs.inert=false
 }

@@ -141,7 +141,7 @@ function coachPicker(r=coachRoutes[0],trip=null){
   '<div class="carFields"><label>Service<select id="coachLine">'+options+'</select></label><label>Dallas '+(arrival?'arrival':'departure')+'<select id="coachTime">'+times+'</select></label></div>'+
   '<div class="carDirection"><div><small>From '+r.names[0]+'</small><h3>To '+r.destination+'</h3></div>'+(mate?'<button class="chip" id="swapCoach">⇄ To '+mate.destination+'</button>':'')+'</div>'+
   '<div id="coachSummary"></div><button class="primary" id="meetCoach">'+(arrival?'Meet arrival':r.mainline?'Meet on platform':'Meet at the curb')+'</button>'+
-  '<div class="coachActions"><button class="chip" id="rideCoach">'+(r.incoming?'Ride into Dallas':'Ride to city limit')+'</button>'+(r.mainline&&r.incoming&&r.outgoing?'<button class="chip" id="railExit">Ride to city limit</button>':'')+'<button class="chip" id="coachPaper">Atlas timetable</button></div></div>'
+  '<div class="coachActions"><button class="chip" id="rideCoach">'+(r.incoming?'Ride into Dallas':'Ride to city limit')+'</button>'+(r.mainline&&r.incoming&&r.outgoing?'<button class="chip" id="railExit">Ride to city limit</button>':'')+'<button class="chip" id="coachPaper">View timetable</button></div></div>'
  const j=()=>Number($('coachTime').value||0)
  const describe=()=>{
   const a=r.outgoing||r.incoming,i=r.outgoing?r.k:r.k-1
@@ -162,8 +162,6 @@ function coachPicker(r=coachRoutes[0],trip=null){
  if(r.mainline&&r.incoming&&r.outgoing)$('railExit').onclick=()=>uiLaunch(()=>meetCoach(r,day,j(),'exit'))
  $('coachPaper').onclick=()=>{
   const path=[r.id,['friday','saturday','sunday'][Math.min(day,2)],r.back?'return':'out',j()].join('/')
-  resume()
-  history.pushState(null,'','#atlas/routes/'+path)
-  openAtlas()
+  openAtlas('coachPaper','routes/'+path)
  }
 }

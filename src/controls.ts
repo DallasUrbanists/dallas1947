@@ -63,7 +63,7 @@ document.addEventListener('pointerlockerror',()=>{
 // that same menu, preserving its focus and the existing pause.
 const atlasDialog=$('atlasDialog') as HTMLDialogElement
 const atlasFrame=$('atlasFrame') as HTMLIFrameElement
-let atlasOpenedAt=0,atlasFromMenu=false
+let atlasOpenedAt=0,atlasFromMenu=false,atlasParent='',gamePage='',mapOrigin=''
 // The top window owns all in-game entries, including tabs in the srcdoc frame.
 function atlasTab(){
  if(typeof location==='undefined')return ''
@@ -74,15 +74,20 @@ function atlasTab(){
 }
 function syncAtlas(refreshScene=true){
  if(!atlasDialog.open)return
- if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,through:r.through,inbound:!!r.inbound,stop:r.stops[r.first??0].name,offset:r.stops[r.first??0].departure}))},'*')
- atlasFrame.contentWindow?.postMessage?.('atlas:view:'+(atlasTab()||'game-map'),'*')
+ if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',game:!!gamePage,parentPanel:!!atlasParent,playing:mode!=='intro',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,through:r.through,inbound:!!r.inbound,stop:r.stops[r.first??0].name,offset:r.stops[r.first??0].departure}))},'*')
+ atlasFrame.contentWindow?.postMessage?.('atlas:view:'+(gamePage||atlasTab()||'game-map'),'*')
 }
-let atlasReturn='atlasBtn'
-function openAtlas(origin='atlasBtn'){
- if(panel&&panel!=='game-menu')return
- if(!atlasTab()&&typeof history!=='undefined')history.pushState(null,'',origin==='directory'?'#atlas/buildings':'#atlas')
- atlasFromMenu=panel==='game-menu'
- atlasReturn=origin==='menuMap'?'menuMap':'atlasBtn'
+let atlasReturn=''
+function openAtlas(origin='',route=''){
+ if(panel&&panel!=='game-menu'&&!route)return
+ atlasParent=panel
+ atlasReturn=origin||document.activeElement?.id||''
+ gamePage=route||(mode!=='intro'&&!atlasTab()?'game-map':'')
+ mapOrigin=gamePage
+ atlasDialog.setAttribute('aria-label',gamePage?'Map and transit':'Dallas 1947 Atlas')
+ atlasFrame.title=gamePage?'Map and transit':'Dallas 1947 Atlas'
+ if(!gamePage&&!atlasTab()&&typeof history!=='undefined')history.pushState(null,'','#atlas')
+ atlasFromMenu=!!panel
  if(!atlasFromMenu)uiBeforePanel('atlas')
  atlasOpenedAt=performance.now()
  panel='atlas'
@@ -101,14 +106,24 @@ function closeAtlas(){
  if(crossing)crossing.start+=elapsed
  if(noticeEnd)noticeEnd+=elapsed
  atlasDialog.close()
- if(atlasFromMenu){panel='game-menu';$(atlasReturn).focus();return}
+ gamePage=''
+ if(atlasFromMenu){panel=atlasParent;$(atlasReturn)?.focus?.({preventScroll:true});return}
  resume()
- if(mode==='intro')$('atlas').focus()
+ if(mode==='intro'&&atlasReturn==='atlas')$('atlas').focus()
 }
-$('atlas').onclick=openAtlas
+$('atlas').onclick=()=>openAtlas('atlas')
 atlasDialog.oncancel=e=>{e.preventDefault();closeAtlas()}
 addEventListener('message',(e:MessageEvent)=>{
  if(e.source!==atlasFrame.contentWindow||!atlasDialog.open)return
+ if(gamePage&&e.data==='play:resume'){atlasFromMenu=false;closeAtlas();return}
+ if(gamePage&&mode!=='intro'&&['play:places','play:neighborhoods','play:transit'].includes(e.data)){
+  const mapParent=atlasParent,focus=atlasReturn
+  closeAtlas()
+  uiTrail.push({page:'atlas',focus,mapParent,scroll:0})
+  uiReturning=true
+  try{show(e.data.slice(5))}finally{uiReturning=false}
+  return
+ }
  if(e.data==='dallas1947:close-atlas')return closeAtlas()
  if(e.data?.type==='walk-here'&&mode==='foot'&&!viewing&&!blink){
   const data=e.data.point
@@ -185,6 +200,11 @@ addEventListener('message',(e:MessageEvent)=>{
  if(e.data==='atlas:ready')return syncAtlas()
  if(typeof e.data!=='string'||!/^atlas:(routes(?:\/[a-z0-9-]+){0,6}|photos|game-map|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(e.data))return
  const tab=e.data.slice(6)
+ if(gamePage){
+  if(tab==='routes'&&mapOrigin!=='game-map')return closeAtlas()
+  gamePage=tab.startsWith('routes/')?tab:'game-map'
+  syncAtlas(false);return
+ }
  if(tab!==atlasTab())history.pushState(null,'','#atlas/'+tab)
  syncAtlas(false)
 })
@@ -195,7 +215,7 @@ addEventListener('hashchange',()=>{
 })
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
- if(e.key.toLowerCase()==='r'&&!panel){e.preventDefault();openAtlas();return}
+ if(e.key.toLowerCase()==='r'&&!panel&&mode==='intro'){e.preventDefault();openAtlas();return}
  if(mode==='intro')return
  if(e.key.toLowerCase()==='l'&&!panel){e.preventDefault();flipLook()}
  if(e.key.toLowerCase()==='v'&&!panel)toggleAudio()

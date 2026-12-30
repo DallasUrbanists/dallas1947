@@ -13,11 +13,13 @@
    <path d="M7 8Q21 3 35 8V28Q35 33 31 33H11Q7 33 7 28Z M7 20H35M7 10H35M16 10V20M26 10V20M14 33L8 40M28 33L34 40M10 37H32M16 6L13 2H29L26 6"/>
    <circle cx="21" cy="26.5" r="3.2"/><path d="M10 26H14M28 26H32"/></svg>Dallas <i>1947</i></div>
   <span class="stamp">Atlas</span>
+  <button id="playBack" hidden>‹ Back</button><strong id="playTitle" hidden>Map</strong>
   <a class="return" id="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Back to game</a>
  </div>
 </header>
 <main>
  <nav aria-label="Atlas">
+  <button data-play="neighborhoods" hidden>Neighborhoods</button><button data-play="places" hidden>Downtown</button><button data-play="transit" hidden>Transit</button>
   <button aria-pressed="true" data-tab="game-map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M17 6l-3 8-8 4 4-9z"/></svg>Map</button>
   <button aria-pressed="false" data-tab="buildings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V8h5v13m0-18h10v18M12 7h1m2 0h1m-4 4h1m2 0h1m-4 4h1m2 0h1"/></svg>Buildings</button>
   <button aria-pressed="false" data-tab="routes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 12h16M12 3v9M8 19l-3 3m11-3 3 3M8 15v1m8-1v1"/></svg>Routes</button>

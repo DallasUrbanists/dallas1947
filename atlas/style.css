@@ -1,3 +1,16 @@
+.playMap>header .wordmark,.playMap>header .stamp,.playMap main>nav [data-tab],.playMap #back svg{display:none}
+.playMap>header .top{gap:12px;height:54px}
+.playMap #playTitle{font:bold 22px Georgia,serif}
+.playMap #playBack,.playMap #back{font:600 14px system-ui;min-height:44px;display:flex;align-items:center;color:#ffe2a8}
+.playMap main>nav{justify-content:flex-start;gap:16px;position:relative}
+.playMap main>nav button[data-play]{min-height:44px;font-size:14px}
+@media(max-width:540px){
+ .playMap main>nav{gap:clamp(6px,3vw,12px)}
+ .playMap main>nav button[data-play]{font-size:clamp(11px,3.4vw,14px)}
+ .playMap main>nav:has(#gmSearch:focus) button[data-play]{visibility:hidden}
+ .playMap #atlasSearch:not(:focus-within){max-width:40px}
+ .playMap #atlasSearch:not(:focus-within) span{display:none!important}
+}
 #gmLocate[hidden],#gmPin[hidden],#gmLegend[hidden]{display:none}
 #gmLocate{color:#fff;background:#164965}
 #gmLocate:hover{background:#11364b}

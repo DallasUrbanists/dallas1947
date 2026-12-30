@@ -97,7 +97,7 @@ function savePosition(){
  const context=mode==='bench'?{index:benches.indexOf(bench)}:
   mode==='local'?{key:riding?.key,chosenBoard,satDown,aisle}:
   mode==='coach'?{coachSeat,coachZ}:aboard()?{boardedAt,rideZ,seatSide,seatZ}:{}
- try{localStorage.setItem(positionKey,JSON.stringify({p,mode,sec,day:activeDay,facing:avatarYaw,...context}))}catch{}
+ try{localStorage.setItem(positionKey,JSON.stringify({p,mode,place:uiHere(),sec,day:activeDay,facing:avatarYaw,...context}))}catch{}
 }
 function readPosition(){
  try{
@@ -105,7 +105,13 @@ function readPosition(){
   if(p&&[p.x,p.z,p.yaw,p.pitch,s.sec,s.facing].every(Number.isFinite)&&
      (island(p)>=0||(p.x>=-148.35&&p.x<=extent.east&&p.z>=extent.south&&p.z<=extent.north)||neighborhoodWalk(p)&&cityLimit(atlasFeet(metres(p))).inside)&&
      Math.abs(p.pitch)<=PI/2&&s.sec>=0&&s.sec<86400&&[0,1,2,3].includes(s.day)&&
-     ['foot','bench','local','ride','seat','coach'].includes(s.mode))return s
+     ['foot','bench','local','ride','seat','coach'].includes(s.mode)){
+   if(s.mode==='local'&&(s.key==null||!Number.isInteger(s.chosenBoard)||s.chosenBoard<0||typeof s.satDown!=='boolean'||!Number.isFinite(s.aisle)))return null
+   if(s.mode==='bench'&&(!Number.isInteger(s.index)||!benches[s.index]||dist(s.p,benches[s.index])>2.54))return null
+   if(s.mode==='coach'&&(!Number.isFinite(s.coachZ)||Math.abs(s.coachZ)>8.7||![-1,0,1].includes(s.coachSeat)))return null
+   if(['ride','seat'].includes(s.mode)&&(!Number.isInteger(s.boardedAt)||!Number.isFinite(s.rideZ)||Math.abs(s.rideZ)>5.74||!Number.isFinite(s.seatZ)||Math.abs(s.seatZ)>7.2||![-1,1].includes(s.seatSide)))return null
+   return s
+  }
  }catch{}
  return null
 }
@@ -143,7 +149,7 @@ function exploreDallas(){
  avatarYaw=restored?saved.facing:1.5*PI
 }
 function start(time=startingGameTime()){
- seventhTour=false
+ seventhTour=false;riding=null
  uiClearPanel();uiFocus=null;
  viewing=false;crossing=null;bench=null;served=false;walking=false;$('notify').hidden=true;noticeEnd=0
  sec=time;refresh();keys.clear()
@@ -431,10 +437,9 @@ function jump(t,i=-1){
  resume();notify(dayLabel[activeDay]+'  ·  '+clock(sec,false))
 }
 function show(which){
- if(which==='lines'&&riding?.coach)which=riding.mainline?'railroads':'coaches'
- if(which==='lines'&&riding?.electricRail){
-  if(typeof history!=='undefined')history.pushState(null,'','#atlas/routes/'+electricPaper(riding))
-  openAtlas();return
+ if(which==='lines'&&mode==='local'&&riding?.coach)which=riding.mainline?'railroads':'coaches'
+ if(which==='lines'&&mode==='local'&&riding?.electricRail){
+  openAtlas('journey','routes/'+electricPaper(riding));return
  }
  const shuttle=which==='shuttle',search=which==='guide'
  if(shuttle)which='lines'
@@ -449,7 +454,11 @@ function show(which){
  let kicker='<div class="micro">Dallas 1947 &nbsp; / &nbsp; '+dayLabel[activeDay]+'</div>'
  if(which==='camera'){cameraPage()}
  else if(uiNewPages.includes(which)){uiPage(which)}
- else if(which==='lines'){if(shuttle)dispatchView(-1,i);else networkPage()}
+ else if(which==='lines'){if(shuttle)dispatchView(-1,i);else {
+  // Redirects to a direction picker must not leave a phantom parent.
+  const previous=uiReturning;uiReturning=true
+  try{networkPage()}finally{uiReturning=previous}
+ }}
  else if(which==='departures'){regionalPage()}
  else if(which==='titche'){
   out.innerHTML=kicker+'<p>The store opened here in 1929. Look up past the awnings for the arches of the second floor, then count the paired windows just below the roof.</p><p>Walk around the corner onto St. Paul. Sixteen bays carry the store all the way to Elm. The Main and Elm fronts each have nine.</p><p>Small medallions by the doors pair cattle with oil on Main, cotton with wheat on St. Paul, and timber with manufacturing on Elm.</p><p>The 1950s addition is omitted. The glass displays, colors, crests and signs are imagined. The store is an exterior only.</p><small>National Register · 96000586</small>'
@@ -497,15 +506,10 @@ $('about').onclick=()=>show('about')
 $('mapBtn').onclick=()=>openAtlas()
 $('menuBtn').onclick=()=>show('game-menu')
 $('prompt').onclick=()=>{if(!crossing)interact();if(!panel)cvs.focus()}
-for(const [id,p] of uiMapTabs)$(id).onclick=()=>{if(panel!==p)show(p)}
+for(const [id,p] of uiMapTabs)$(id).onclick=()=>{if(panel!==p){uiReturning=true;try{show(p)}finally{uiReturning=false}}}
 $('sheet').onclick=e=>{if(!trial&&e.target===$('sheet'))resume()}
 $('close').onclick=()=>resume()
-$('back').onclick=()=>{
- if(panel==='graphics'||panel==='camera'){
-  const target=panel==='camera'?'openCamera':'openGraphics'
-  show('settings');$(target).focus()
- }else openGameMenu()
-}
+$('back').onclick=uiBack
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(blink){e.preventDefault();return}
  if(panel==='atlas'||$('gameLoading').open)return // Escape belongs to the native dialog.
@@ -514,8 +518,10 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  if(k==='escape'&&trial){endHotel('Benchmark canceled.');return}
  if(k==='escape'){if(panel&&dismissMapChoices())return
  if(panel==='places'&&!$('placeResults').hidden){$('placeResults').hidden=true;$('browsePlaces').setAttribute('aria-expanded','false');$('findPlace').focus();return}
- if(panel)resume();else if(mode!=='intro'){if(capturing||fallbackLook)releaseLook();else show('game-menu')}return}
+ if(panel)uiBack();else if(mode!=='intro'){if(capturing||fallbackLook)releaseLook();else show('game-menu')}return}
  if(panel&&uiTrap(e))return
+ if(panel&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!document.activeElement?.matches?.('input,select,textarea,[contenteditable]')&&
+    ({time:'t',help:'h',transit:'n',lines:'n',streetcars:'n',buses:'n',railroads:'n',coaches:'n'}[panel]===k)){resume();return}
  if(k==='tab'&&!panel&&mode!=='intro'&&(capturing||fallbackLook)){e.preventDefault();show('game-menu');return}
  if(panel==='places'&&k==='b'&&document.activeElement!==$('findPlace')){resume();return}
  if(panel==='camera'&&k==='k'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){resume();return}
@@ -689,7 +695,7 @@ async function boot(){
  cvs.addEventListener?.('webglcontextlost',recoverGraphics)
  gameReady=true
  $('load').hidden=true
- $('enterLabel').textContent='Explore Dallas'
+ updateTitleAction()
  $('enterSpinner').hidden=true;$('enterArrow').hidden=false
  $('enter').disabled=false
  requestAnimationFrame(tick)

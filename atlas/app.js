@@ -1191,6 +1191,20 @@ function page(route){
 }
 // A file preview can also be an inline frame. Only the game owns its history.
 const embedded=window.frameElement?.id==='atlasFrame'
+let playNavigation=false
+function setNavigation({game,playing,parentPanel}){
+ playNavigation=!!game
+ document.body.classList.toggle('playMap',playNavigation)
+ $('#playTitle').hidden=!game
+ $('#playBack').hidden=!game||!parentPanel
+ $('#playBack').onclick=leave
+ $('#back').lastChild.textContent=game?(playing?'Resume':'Title screen'):'Back to game'
+ $('main>nav').setAttribute('aria-label',game?'Game navigation':'Atlas')
+ for(const b of $$('[data-play]')){
+  b.hidden=!game||!playing
+  b.onclick=()=>window.parent.postMessage('play:'+b.dataset.play,'*')
+ }
+}
 const filePreview=!embedded&&window.parent&&window.parent!==window
 let previewTab='routes'
 const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
@@ -1198,6 +1212,7 @@ const readTab=()=>filePreview?previewTab:validRoute(location.hash.slice(1))?loca
 if(embedded){
  window.addEventListener('message',e=>{
   if(e.source===window.parent&&e.data?.type==='clock'){
+   setNavigation(e.data)
    selectedDay=e.data.day;gameClock=e.data.seconds;playableLines=e.data.lines
    map.setScene(e.data.scene,e.data.day)
   }
@@ -1218,7 +1233,7 @@ function leave(){
  if(embedded)window.parent.postMessage('dallas1947:close-atlas','*')
  else location.href='../'
 }
-$('#back').onclick=e=>{e.preventDefault();leave()}
+$('#back').onclick=e=>{e.preventDefault();if(playNavigation)window.parent.postMessage('play:resume','*');else leave()}
 document.addEventListener('keydown',e=>{
  if(embedded&&e.key.toLowerCase()==='m'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!paper&&!$('#game-map').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){
   e.preventDefault();leave();return
