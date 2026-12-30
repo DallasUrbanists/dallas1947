@@ -1,4 +1,4 @@
-// Paused journey summary. Connections are scheduled calls near a platform,
+// Live journey summary. Connections are scheduled calls near a platform,
 // never a guarantee that a particular transfer can be made.
 function tripNow(){
  const v=riding,p=gamePlans().find(p=>p.key===v.route),r=operatingLine(v.route)
@@ -50,7 +50,7 @@ function passengerPage(){
   '<li><time>'+transitClock(transitAt(p,day,trip,i+1+k))+'</time>'+transitEsc(s)+'</li>').join(''):''
  $('contents').innerHTML='<div class="serviceBook"><div class="serviceHeading">'+serviceBadge(p)+'<div><h3>'+transitEsc(p.label)+'</h3><small>'+
   transitEsc(p.type+' · To '+(p.kind==='local'?p.names.at(-1):p.to))+'</small></div></div>'+
-  '<div class="serviceWay"><div><small>'+(v.open?'At stop':edge?'Leaving Dallas':'Next stop')+'</small><strong>'+transitEsc(name)+'</strong><small>'+transitEsc(status)+'</small></div></div>'+
+  '<div class="serviceWay"><div><small>'+(v.open?'At stop':edge?'Leaving Dallas':'Next stop')+'</small><strong>'+transitEsc(name)+'</strong><small id="rideStatus">'+transitEsc(status)+'</small></div></div>'+
   '<div class="serviceActions">'+(canStepOff()?'<button id="rideLeave" class="primary">Step off here</button>':'')+
   '<button class="chip" id="rideSeat">'+(satDown?'Stand up':'Sit by the window')+'</button>'+
   '<button class="chip" id="rideMap">Route map</button>'+
@@ -60,8 +60,8 @@ function passengerPage(){
   (links.length?'<h4 class="groupHead">Nearby connections · Next hour</h4>'+links.map(({q,stop,distance,when},k)=>
    '<button class="serviceRow" id="transfer'+k+'">'+serviceBadge(q)+'<span><b>'+transitEsc(q.label)+'</b><small>'+
    transitEsc(q.station||q.names[stop])+' · '+(distance<35?'At stop':Math.round(distance)+' ft')+'</small></span><time>'+transitClock(when)+'</time></button>').join(''):'')+'</div>'
- if(canStepOff())$('rideLeave').onclick=()=>{if(v===riding&&canStepOff()){resume();stepDown()}}
- $('rideSeat').onclick=()=>{if(v===riding){resume();changeSeat()}}
+ if(canStepOff())$('rideLeave').onclick=()=>{if(v.key===riding?.key&&v.stop===riding.stop&&canStepOff()){resume();stepDown()}}
+ $('rideSeat').onclick=()=>{if(v.key===riding?.key){resume();changeSeat()}}
  $('rideMap').onclick=()=>openAtlas('rideMap','game-map',{view:'journey',key:p.key,day,trip,stop:i})
  $('rideSchedule').onclick=()=>{selectTransit(p,i,day,trip);show('timetable')}
  links.forEach(({q,stop,d,j},k)=>$('transfer'+k).onclick=()=>{selectTransit(q,stop,d,j);show('timetable')})

@@ -103,6 +103,7 @@ const terminalNotes={
  Greyhound:'Meet coaches on Commerce Street.',
  Interurban:'Texas Electric serves Denison and Waco.'
 }
+let updateTerminalClock=()=>{}
 function terminalSchedule(key){
  const {calls,next,wraps}=regionalBoard(key,sec,activeDay)
  const title=['Friday · February 28','Saturday · March 1','Sunday · March 2',dayLabel[3]+' · Repeats daily']
@@ -128,12 +129,31 @@ function terminalSchedule(key){
  const button=$('nextConnection')
  button.disabled=next<0
  function scrollNext(smooth=false){
-  const row=next<0?null:$('call'+next)
-  const top=row?Math.max(0,row.offsetTop-$('date'+calls[next].day).offsetHeight):list.scrollHeight
+  const row=marked<0?null:$('call'+marked)
+  const top=row?Math.max(0,row.offsetTop-$('date'+calls[marked].day).offsetHeight):list.scrollHeight
   if(smooth&&!reduced()&&list.scrollTo)list.scrollTo({top,behavior:'smooth'})
   else list.scrollTop=top
  }
- button.onclick=()=>scrollNext(true)
+ // Change only the highlight while a passenger is reading expanded details.
+ let marked=next,calendar=activeDay
+ updateTerminalClock=()=>{
+  hudText('terminalClock',uiWhen(activeDay,sec))
+  if(activeDay!==calendar){terminalSchedule(key);return}
+  const board=regionalBoard(key,sec,activeDay)
+  if(marked===board.next)return
+  if(marked>=0){
+   const old=$('call'+marked)
+   old.removeAttribute?.('aria-current')
+   old.querySelector?.('strong')?.remove()
+  }
+  marked=board.next;button.disabled=marked<0
+  if(marked>=0){
+   const row=$('call'+marked)
+   row.setAttribute('aria-current','true')
+   row.querySelector?.('.callTime')?.insertAdjacentHTML('beforeend','<strong>'+(board.wraps?'Next day':'Next')+'</strong>')
+  }else if(!list.querySelector?.('.endSchedule'))list.insertAdjacentHTML?.('beforeend','<p class="endSchedule">No later connections this weekend.</p>')
+ }
+ button.onclick=()=>{updateTerminalClock();scrollNext(true)}
  scrollNext()
 }
 function regionalPage(){
@@ -142,7 +162,7 @@ function regionalPage(){
  $('contents').innerHTML='<div class="terminalPicker" role="group" aria-label="Choose a terminal">'+
    keys.map((key,i)=>'<button class="chip" id="dep'+i+'">'+key+'</button>').join('')+'</div>'+
    '<div class="terminalLayout"><div class="terminalPanel">'+mapMarkup()+'<div id="terminalInfo" aria-live="polite"></div></div>'+
-   '<div class="timetable"><div class="scheduleBar"><div><h3 id="scheduleTitle"></h3><small>'+dayLabel[activeDay]+' · '+clock(sec,false)+'</small></div>'+
+   '<div class="timetable"><div class="scheduleBar"><div><h3 id="scheduleTitle"></h3><small id="terminalClock">'+dayLabel[activeDay]+' · '+clock(sec,false)+'</small></div>'+
    '<button id="nextConnection" class="chip">Next connection</button></div>'+
    '<div id="connectionList" role="region" tabindex="0"></div>'+
    '<small class="scheduleNote">Dallas time · Observe takes you to the station.</small></div></div>'

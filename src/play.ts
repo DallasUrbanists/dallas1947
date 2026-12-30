@@ -163,6 +163,7 @@ function exploreDallas(){
  avatarYaw=restored?saved.facing:1.5*PI
 }
 function start(time=startingGameTime()){
+ resetSimulation()
  seventhTour=false;riding=null
  uiClearPanel();uiFocus=null;
  viewing=false;crossing=null;bench=null;served=false;walking=false;$('notify').hidden=true;noticeEnd=0
@@ -289,6 +290,7 @@ function move(dt){
   turnPlayer(turn*dt*1.87*sensitivity(),tilt*dt*1.1*sensitivity()*vertical())
  }
  let f=clamp(axis('w','s')-walkPad.y,-1,1),s=clamp(axis('d','a')+walkPad.x,-1,1)
+ if(simulation.paused)return
  const speed=keys.has('shift')?4.9:touchRunSpeed()
  walkKeys.tick(dt)
  walking=false
@@ -400,9 +402,9 @@ function show(which){
  const shuttle=which==='shuttle',search=which==='guide'
  if(shuttle)which='lines'
  if(search)which='places'
- uiBeforePanel(which);keys.clear();crossing=null;panel=which
+ uiBeforePanel(which);keys.clear();walking=false;crossing=null;panel=which
  releaseLook(true)
- audioPause(true)
+ audioPause(false)
  $('sheet').className=which==='camera'?(mode==='intro'?'cameraSheet':'cameraSheet liveCamera'):which==='talk'?'conversation':uiMapPages.includes(which)?'atlas':''
  $('sheet').hidden=false
  const out=$('contents')
@@ -449,6 +451,9 @@ function show(which){
 }
 
 const exitButton=$('exit')
+for(const [id,cmd] of [['hudPause','pause'],['simPause','pause'],['simSlower','slower'],['simRate','normal'],['simFaster','faster']]){
+ $(id).onclick=()=>timeCommand(cmd)
+}
 $('when').onclick=()=>show('time')
 $('waypoint').onclick=()=>openAtlas('waypoint','game-map',{view:'pin'})
 $('sight').onclick=()=>{
@@ -494,7 +499,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  if(blink){e.preventDefault();return}
  if(panel==='atlas'||$('gameLoading').open)return // Escape belongs to the native dialog.
  let k=e.key.toLowerCase()
- if(e.defaultPrevented)return
+ if(e.defaultPrevented||timeShortcut(e,k))return
  if(k==='escape'&&trial){endHotel('Benchmark canceled.');return}
  if(k==='escape'){if(panel&&dismissMapChoices())return
  if(panel==='places'&&!$('placeResults').hidden){$('placeResults').hidden=true;$('browsePlaces').setAttribute('aria-expanded','false');$('findPlace').focus();return}
@@ -541,7 +546,7 @@ addEventListener('keyup',(e:KeyboardEvent)=>keys.delete(e.key.toLowerCase()))
 addEventListener('blur',()=>{keys.clear();clearCameraTouches()})
 function saveSession(){rememberGameTime();savePosition()}
 addEventListener('pagehide',saveSession)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSession();clearCameraTouches();keys.clear();last=performance.now();audioPause(document.hidden||!!panel)})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSession();clearCameraTouches();keys.clear();last=performance.now();audioPause(document.hidden)})
 let drag=null
 function look(dx,dy){
  if(viewing||mode==='intro'||panel||crossing)return
@@ -620,6 +625,8 @@ function tick(now){
  const repaint=pausedRedraw&&!document.hidden
  if(repaint)pausedRedraw=false
  if(blink&&!document.hidden){
+  if(panel==='atlas'){atlasFromMenu=false;closeAtlas()}
+  if(panel)resume()
   advanceBlink(now)
   sceneCamera=camera(.016)
   draw(sec,sceneCamera,train,travelers,traffic)
@@ -628,28 +635,29 @@ function tick(now){
  else if(mode==='intro'&&!panel&&!document.hidden&&titleFrame(now)){
   requestAnimationFrame(tick);return
  }
- else if((!panel||panel==='camera')&&!document.hidden){
-  if(mode!=='intro'&&!panel){
+ else if(!document.hidden&&(mode!=='intro'||!panel||panel==='camera')){
+  if(mode!=='intro'){
     if(!slowWarned&&delta>0&&delta<1){
      slowFor=Math.max(0,slowFor+(delta>0.1?delta:-delta*2))
      if(slowFor>6){slowWarned=true;notify('3D is running slowly. Open Map to explore without moving.')}
     }
-    changeClock(delta)
-    rememberGameTime()
-    refresh(true)
-    if(seventhTour)updateSeventhTour()
+    advanceSimulation(delta)
     let dt=Math.min(delta,.16)
-    if(blink)dt=0
-    applyMotion(dt)
+    if(blink||panel)dt=0
+    if(!panel)applyMotion(dt)
     while(dt>0&&!crossing){move(Math.min(.025,dt));dt-=.025}
   }
-  if(mode!=='intro'&&!panel&&now>=nextPositionSave){savePosition();nextPositionSave=now+1000}
+  if(mode!=='intro'&&now>=nextPositionSave){savePosition();nextPositionSave=now+1000}
   const cam=blendZoomView(interpolate(camera(Math.min(delta,.16)),now),Math.min(delta,.16))
   sceneCamera=cam
-  draw(sec,cam,train,travelers,traffic)
-  if(mode!=='intro'&&!panel){updateHud(cam);soundFrame(cam);recordFrame(delta,now)}
- }else if(repaint&&sceneCamera&&mode!=='intro'){
-  draw(sec,sceneCamera,train,travelers,traffic)
+  if(panel!=='atlas'||repaint)draw(sec,cam,train,travelers,traffic)
+  if(mode!=='intro'){
+   if(panel!=='atlas')updateHud(cam)
+   if(panel)refreshLivePanel(now)
+   else livePage=''
+   if(!simulation.paused)soundFrame(cam)
+   if(!panel)recordFrame(delta,now)
+  }
  }
  requestAnimationFrame(tick)
 }

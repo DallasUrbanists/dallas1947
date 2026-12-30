@@ -109,6 +109,7 @@ assert.equal(ids.enterSpinner.hidden,true)
 assert.equal(ids.enterArrow.hidden,false)
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
+if(process.argv.includes('--live')){require('./simulation.cjs')(state,ids,listeners,ms=>frame(t+=ms));process.exit(0)}
 if(process.argv.includes('--elevation')){require('./elevation.cjs')(state);process.exit(0)}
 if(process.argv.includes('--union')){require('./union.cjs')(state);process.exit(0)}
 if(process.argv.includes('--terrain')){require('./trinity.cjs')(state);process.exit(0)}
@@ -1383,7 +1384,7 @@ function visit(i,special=false){
 }
 assert.match(html,/href="https:\/\/dallasurbanists\.org\/"[^>]*>A Dallas Urbanists project<\/a><span aria-hidden="true">·<\/span><button id="about">About Dallas 1947/)
 assert.doesNotMatch(html,/id="navRoute"|id="captureLook"|id="menuGuide"|next boarding window/)
-assert.match(html,/id="close">Resume/)
+assert.match(html,/id="close">Close/)
 function header(name){
  assert.equal(ids.panelTitle.textContent,name)
  assert.equal(ids.dialog['aria-label'],name)
@@ -1395,7 +1396,7 @@ assert.doesNotMatch(html,/← Back|class="dialogBrand"/)
 // An Atlas visit preserves the title or menu beneath the native dialog.
 ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
 ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
-ids.atlasFrame.contentWindow={}
+ids.atlasFrame.contentWindow={postMessage:noop}
 ids.atlas.onclick()
 assert.equal(state('panel'),'atlas')
 assert.equal(ids.atlasFrame.srcdoc,fs.readFileSync('atlas/index.html','utf8'))
@@ -1482,7 +1483,7 @@ assert.equal(ids.picker.valueAsNumber,16*3600000)
 ids.day0.onclick();loadButton('Load day');ids.go.onclick()
 assert.equal(state('mode'),'foot');assert.equal(state('sec'),16*3600);assert.equal(state('activeDay'),0)
 state('sec+=32.5');press('t');loadButton('Choose a date/time',true)
-assert.equal(ids.close.textContent,'Resume')
+assert.equal(ids.close.textContent,'Close')
 ids.day3.onclick();loadButton('Load day');ids.go.onclick()
 assert.equal(state('sec'),16*3600+32.5);assert.equal(state('activeDay'),3)
 console.log('Verified title preview, discard, saved minute, active day, presets, invalid input and all three load actions')
@@ -1575,7 +1576,9 @@ assert.equal(document.pointerLockElement,ids.view)
 assert(tones>=10&&changes>10)
 press('p');frame(t+=1030);assert.match(ids.stats.textContent,/fps/);press('p');assert(ids.stats.hidden)
 press('v');assert(masterGain.value===0);press('v');assert(masterGain.value>0)
-press('m');assert.equal(document.pointerLockElement,null);assert(masterGain.value===0)
+press('m');assert.equal(document.pointerLockElement,null);assert(masterGain.value>0)
+state("timeCommand('pause')");assert.equal(masterGain.value,0)
+state("timeCommand('pause')");assert(masterGain.value>0)
 ids.atlasDialog.oncancel({preventDefault:noop});assert.equal(document.pointerLockElement,null);assert(masterGain.value>0)
 press('l');assert.equal(document.pointerLockElement,ids.view)
 press('l');assert.equal(document.pointerLockElement,null)
@@ -1837,12 +1840,14 @@ console.log('Verified direct and shared line selection at desktop and phone map 
 selectLine(2);ids.marker0.onclick();ids.goCar.onclick();frame(t+=12);assert.equal(ids.sheet.hidden,true)
 press('n');header('Nearby departures')
 {
+ state("timeCommand('pause')")
  const beforeResize=state("JSON.stringify([sec,player,activeDay,panel])")
  listeners.resize({})
  assert(state('pausedRedraw'))
  frame(t+=16)
  assert(!state('pausedRedraw'))
  assert.equal(state("JSON.stringify([sec,player,activeDay,panel])"),beforeResize)
+ state("timeCommand('pause')")
 }
 ids.nearMap.onclick();assert.equal(state('mapRequest.view'),'nearby');mapMessage('play:departures');header('Stations & terminals');assert.match(ids.contents.innerHTML,/Union Terminal/)
 ids.navPlaces.onclick();assert.equal(state('panel'),'places')

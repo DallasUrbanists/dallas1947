@@ -126,6 +126,7 @@ function changeClock(dt){
 }
 // The illustrative shuttle shares a picker with the local route fragments.
 // It retains its own schedule, directions and boarding semantics.
+let updateLineClock=()=>{}
 function dispatchView(i=chosenLine,j=chosenStop,viewport=null){
  const shuttle=i===-1,r=shuttle?null:localRoutes[i]
  if(r&&!r.path){
@@ -147,6 +148,25 @@ function dispatchView(i=chosenLine,j=chosenStop,viewport=null){
   $('chooseStop').value=String(k)
   if(!preserve)focus(k)
   if(shuttle)shuttleCard(k);else{setLine(i,k);localTripCard(i,k)}
+  updateLineClock=()=>{
+   if(shuttle){
+    hudText('shuttleDue',countdown(k)+' · '+playerDistance(dist(metres(camera()),metres(platforms[k])))+' away')
+    for(const d of [1,-1]){
+     const label=$('take'+d)?.querySelector?.('small')
+     if(label){
+      const wait=waitUntilOpen(k,d)
+      label.textContent=wait?'Load '+clock(mod(sec+wait,86400),false):'Board now'
+     }
+    }
+   }else if(k<r.stops.length-1&&r.stops[k].inside!==false){
+    const next=localNext(sec,activeDay,i,k)
+    hudText('localDue',typeLabel[r.kind]+' · '+(next?next.wait?'Due in '+waitText(next.wait):'Boarding':'No service'))
+    if($('goCar')){
+     $('goCar').hidden=!next
+     if(next)hudText('goCar','Meet '+typeLabel[r.kind].toLowerCase()+' · '+clock(next.time,false))
+    }
+   }
+  }
  }
  pick(j,!!viewport)
  $('chooseStop').onchange=()=>pick(Number($('chooseStop').value))
@@ -180,7 +200,7 @@ function localTripCard(i,j){
  nearby.sort((a,b)=>a.d-b.d)
  const links=nearby.slice(0,4).map(({d,other},k)=>'<button class="chip" id="link'+k+'">'+other.line+' '+other.destination+' · '+playerDistance(d)+'</button>').join('')
  const last=j===r.stops.length-1
- $('tripCard').innerHTML='<div class="placeSummary"><div><h3>'+q.name+'</h3><p>'+typeLabel[r.kind]+' · '+(last?'Alight only':next?next.wait?'Due in '+waitText(next.wait):'Boarding':'No service')+'</p></div>'+
+ $('tripCard').innerHTML='<div class="placeSummary"><div><h3>'+q.name+'</h3><p id="localDue">'+typeLabel[r.kind]+' · '+(last?'Alight only':next?next.wait?'Due in '+waitText(next.wait):'Boarding':'No service')+'</p></div>'+
   '<div class="mapActions"><button class="chip" id="goSide">Visit stop</button>'+
   (!last&&next?'<button class="primary" id="goCar">Meet '+typeLabel[r.kind].toLowerCase()+' · '+clock(next.time,false)+'</button>':'')+'</div></div>'+
   (links?'<details><summary>Nearby connections</summary><div class="selectors">'+links+'</div></details>':'')+

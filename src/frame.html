@@ -878,6 +878,29 @@ body[data-reduced=true] #atlasDialog[aria-label="Map and transit"] #atlasFrame{a
  #sheet[data-travel=true]{align-items:center;justify-items:start;padding:0}
  #sheet[data-travel=true] #dialog:has(.serviceBook){width:min(490px,82vw);max-height:100dvh;border-radius:0 10px 10px 0}
 }
+
+
+#hud[data-info=false][data-time-status=true] .top>.panel{display:flex;opacity:1;padding-block:0}
+#hud[data-info=false][data-time-status=true] .panel :is(.locationLine,#waypoint,#journey,#compass){display:none}
+#hud[data-time-status=true] .top>.panel{opacity:1}
+#sheet #simBar[hidden],#sheet[data-running=true] #simBar{display:none!important}
+/* Time controls stay independent of the calendar draft and the panel stack. */
+#hud .timePair{display:flex;align-items:center;gap:3px}
+#hud .timePair #when{min-width:0;flex:1;min-height:44px;gap:3px;flex-wrap:wrap;align-content:center}
+#hud .timePair #clock{line-height:1.3;font-variant-numeric:tabular-nums;white-space:normal;font-size:12px}
+#hud #hudPause{pointer-events:auto;flex:0 0 44px;width:44px;height:44px;margin:0;padding:0;background:transparent;color:#ffda95;display:grid;place-items:center;border:0;cursor:pointer}
+#hudPause span{display:grid;place-items:center;width:31px;height:31px;border:1px solid #ffda9570;border-radius:50%;font:bold 15px system-ui}
+#hud #hudPause:hover span,#hud #hudPause[data-paused=true] span{background:#ffda95;color:#123b35}
+#sheet #simBar:not([hidden]){display:flex;align-items:center;gap:2px;margin:0 0 8px;padding:3px 0;border-bottom:1px solid #cfb988}
+#sheet #simBar button{display:grid;place-items:center;min-width:44px;min-height:44px;margin:0;border:0;border-radius:5px;background:transparent;font:700 20px/1 system-ui;color:#16483d;padding:0;cursor:pointer}
+#sheet #simBar #simRate{font-size:14px;color:#863b24;font-variant-numeric:tabular-nums}
+#sheet #simBar #simPause{font-size:13px;background:#16483d;color:#fff5dc;padding:0 9px;min-width:58px}
+#sheet #simBar #simPause[data-paused=true]{background:#ffce7e;color:#183d34}
+#sheet #simBar button:hover{background:#f0e2c1}
+#sheet #simBar button:disabled{color:#746c5a;cursor:default}
+#simClock{flex:1;text-align:center;color:#173e37;font:600 14px/1.3 system-ui;font-variant-numeric:tabular-nums}
+#simAlert{background:#f5d897;color:#502912;padding:7px;font-weight:600;border-radius:5px}
+@media(max-width:375px){#simClock{font-size:12px}#sheet #simBar #simPause{padding:0 5px;min-width:52px}}
 </style></head>
 <body data-input="desktop"><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div id="titleReel" aria-hidden="true"></div><div class="wash"></div>
 <div id="eyelids" hidden aria-hidden="true"></div>
@@ -888,7 +911,7 @@ body[data-reduced=true] #atlasDialog[aria-label="Map and transit"] #atlasFrame{a
  <footer><a class="brand" href="https://dallasurbanists.org/" target="_blank" rel="noopener noreferrer">A Dallas Urbanists project</a><span aria-hidden="true">·</span><button id="about">About Dallas 1947</button><div id="titleCaption" hidden><span id="titleName"></span><button class="slideStep" id="titlePrev" aria-label="Previous photo">&#8249;</button><button id="titlePause" aria-label="Pause slideshow"></button><button class="slideStep" id="titleNext" aria-label="Next photo">&#8250;</button></div></footer>
 </section>
 <section id="hud" hidden aria-label="Game controls">
- <div class="top"><div class="panel"><div class="locationLine"><span id="lineNo"></span><div><b id="where"></b><small id="route"></small></div></div><button class="hudMeta" id="when" aria-description="Change day and time" title="Day &amp; time" aria-keyshortcuts="T"><span id="clock"></span><span id="compass" title="Heading"></span></button><button id="waypoint" title="Show destination on map" aria-keyshortcuts="M" hidden></button><button id="journey" hidden aria-keyshortcuts="N"><span class="progressLabel"><span id="endOfLine"></span><em id="routeKey">Journey ›</em></span><span class="track" aria-hidden="true"><span id="routeRun"></span><span id="routeDots"></span><span id="bead"></span></span></button></div>
+ <div class="top"><div class="panel"><div class="locationLine"><span id="lineNo"></span><div><b id="where"></b><small id="route"></small></div></div><div class="timePair"><button class="hudMeta" id="when" aria-description="Change day and time" title="Day &amp; time" aria-keyshortcuts="T"><span id="clock"></span><span id="compass" title="Heading"></span></button><button id="hudPause" title="Pause simulation (Z)" aria-label="Pause simulation" aria-keyshortcuts="Z"><span id="simIcon" aria-hidden="true">Ⅱ</span></button></div><button id="waypoint" title="Show destination on map" aria-keyshortcuts="M" hidden></button><button id="journey" hidden aria-keyshortcuts="N"><span class="progressLabel"><span id="endOfLine"></span><em id="routeKey">Journey ›</em></span><span class="track" aria-hidden="true"><span id="routeRun"></span><span id="routeDots"></span><span id="bead"></span></span></button></div>
  <div class="tools" role="group" aria-label="Game shortcuts"><button class="tool" id="cameraBtn" title="Player camera (K)" aria-label="Camera settings"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="12" cy="12.5" r="4"/><path d="M7 5l2-3h6l2 3"/></svg><span>Camera</span></button><button class="tool" id="lookBtn" hidden disabled title="Toggle mouse look (L)" aria-label="Mouse look" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M6 10h12"/></svg></button><button class="tool" id="fullBtn" aria-label="Fullscreen" aria-pressed="false" title="Enter fullscreen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button><button class="tool" id="mapBtn" aria-label="Map and transit" title="Map (M)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg><span>Map</span></button><button class="tool" id="menuBtn" title="Game menu (Esc or Tab when captured)" aria-label="Game menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button></div>
  <div id="notify" role="status" hidden></div></div>
  <div class="cross" aria-hidden="true"></div>
@@ -904,7 +927,7 @@ body[data-reduced=true] #atlasDialog[aria-label="Map and transit"] #atlasFrame{a
   <button id="gyroBtn" aria-pressed="false" aria-label="Gyroscope look"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-35 12 12)"/><ellipse cx="12" cy="12" rx="5" ry="11" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span>Gyro</span></button>
  </div>
 </section>
-<section id="sheet" hidden><article id="dialog" role="dialog" aria-modal="true" aria-label="Visitor information"><div id="dialogBody"><div class="dialogBar"><button id="back" hidden>‹  Back</button><h2 id="panelTitle">Game menu</h2><button id="close">Resume</button></div><nav id="uiTabs" aria-label="Map and transit sections" hidden><button id="navPlaces">Places</button><button id="navTransit">Transit</button><button id="navTerminals">Terminals</button></nav><div id="contents"></div></div></article></section>
+<section id="sheet" hidden><article id="dialog" role="dialog" aria-modal="true" aria-label="Visitor information"><div id="dialogBody"><div class="dialogBar"><button id="back" hidden>‹  Back</button><h2 id="panelTitle">Game menu</h2><button id="close">Close</button></div><div id="simBar" role="group" aria-label="Simulation" hidden><button id="simPause" aria-keyshortcuts="Z">Pause</button><span id="simClock"></span><button id="simSlower" aria-label="Slower" title="Slower ([)">−</button><button id="simRate" title="Normal speed">1×</button><button id="simFaster" aria-label="Faster" title="Faster (])">+</button></div><div id="simAlert" role="status" hidden></div><nav id="uiTabs" aria-label="Map and transit sections" hidden><button id="navPlaces">Places</button><button id="navTransit">Transit</button><button id="navTerminals">Terminals</button></nav><div id="contents"></div></div></article></section>
 <script>
 window.onerror=function(msg){let load=document.getElementById('load');load.hidden=false;load.textContent=String(msg).slice(0,155)}
 </script>

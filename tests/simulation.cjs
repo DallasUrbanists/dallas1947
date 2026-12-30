@@ -1,0 +1,107 @@
+const assert=require('node:assert/strict')
+module.exports=(state,ids,listeners,step)=>{
+ const key=key=>{listeners.keydown({key,preventDefault(){}});listeners.keyup({key})}
+ const run=(ms,rate)=>{
+  const before=state('sec')
+  step(ms)
+  const diff=state('sec')-before
+  assert(Math.abs(diff-ms*rate/1000)<1e-7,'clock delta '+diff+' at '+rate+'× over '+ms+' ms')
+ }
+ state("gameReady=true;activeDay=3;start(36000);player={...mainAkardStart}")
+ ids.menuBtn.onclick()
+ for(const rate of [.25,.5,1,2,4,8,16]){
+  if(rate===.25){key('[');ids.simSlower.onclick()}
+  else ids.simFaster.onclick()
+  assert.equal(state('simulation.rate'),rate)
+  run(250,rate)
+ }
+ assert(ids.simFaster.disabled)
+ ids.menuSettings.onclick()
+ run(100,16)
+ key('z')
+ assert.equal(ids.simPause.textContent,'Play')
+ run(500,0)
+ state("show('camera')")
+ run(250,0)
+ ids.close.onclick()
+ run(500,0)
+ assert.equal(state('simulation.rate'),16)
+ ids.hudPause.onclick()
+ run(100,16)
+ listeners.keydown({key:'w',preventDefault(){}})
+ run(50,1)
+ listeners.keyup({key:'w'})
+ state("show('time')")
+ const draft=ids.picker.valueAsNumber
+ run(1000,1)
+ assert.equal(ids.picker.valueAsNumber,draft)
+ ids.close.onclick()
+ state("activeDay=0;sec=86399.75;show('help')")
+ step(500)
+ assert.equal(state('activeDay'),1)
+ assert.equal(state('sec'),.25)
+ state("resume();activeDay=3;sec=36000;localStreet(pairRoutes[0].index,0,true);joinCar(openCar());crossing=null;show('passenger')")
+ const vehicle=state('riding.key')
+ run(100,1)
+ const stale=ids.rideLeave.onclick
+ run(100,1)
+ ids.rideSeat.onclick()
+ assert(state("satDown&&!panel"))
+ state("show('passenger');simulation.rate=16")
+ const depart=state('riding.left')+1
+ for(let left=depart;left>0;left-=16)run(Math.min(16,left)*1000/16,16)
+ assert.equal(state('riding.key'),vehicle)
+ assert(!state('riding.open'))
+ assert.doesNotMatch(ids.contents.innerHTML,/Step off here/)
+ stale()
+ assert.equal(state('mode'),'local')
+ const posts=[]
+ ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
+ ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
+ ids.atlasFrame.contentWindow={postMessage:v=>posts.push(v)}
+ ids.rideMap.onclick()
+ const send=command=>listeners.message({source:ids.atlasFrame.contentWindow,data:{type:'game-time',command}})
+ const fix=state("JSON.stringify(passengerFix())")
+ run(500,16)
+ assert.notEqual(state("JSON.stringify(passengerFix())"),fix)
+ assert.equal(posts.at(-1).type,'game-live')
+ assert.equal(posts.at(-1).scene.stops,undefined)
+ assert(posts.at(-1).scene.vehicles.some(v=>v.current))
+ send('pause')
+ run(500,0)
+ ids.atlasDialog.oncancel({preventDefault(){}})
+ run(500,0)
+ ids.close.onclick()
+ run(500,0)
+ key('z')
+ run(100,16)
+ // Use actual outbound interurbans on all four calendars. At 16× the
+ // controller must give the passenger real time to read the warning.
+ for(const day of [0,1,2,3]){
+  state("start(43200);activeDay="+day+";meetElectric('north');simulation.rate=16;show('settings')")
+  assert(Math.abs(state('riding.exitIn')-48)<.01)
+  step(500)
+  assert.equal(state('simulation.rate'),1)
+  assert(state('riding.exitIn>42&&riding.exitIn<=43'))
+  assert.equal(ids.simAlert.hidden,false)
+  ids.simPause.onclick()
+  run(500,0)
+  ids.simPause.onclick()
+  ids.close.onclick()
+  ids.mapBtn.onclick()
+  step(44000)
+  assert(state("blink&&mode==='local'"))
+  step(100)
+  assert(!ids.atlasDialog.open)
+  for(const dt of [160,20,70,90,120,400])step(dt)
+  assert(state("!blink&&mode==='foot'&&openPoint(player)"))
+ }
+ console.log('Denison passed · 16× approach, warning while in Settings, paused countdown, crossing with map open and safe landing on all four days')
+ state("start(36000);show('departures')")
+ run(1000,1)
+ assert.equal(ids.terminalClock.textContent,state("uiWhen(activeDay,sec)"))
+ state("resume();activeDay=3;show('shuttle')")
+ run(500,1)
+ assert(ids.shuttleDue.textContent.includes('away'))
+ console.log('Live clock passed · seven rates, settings, manual pause, walking, draft time, midnight, moving streetcar, stale door, live map, boundary speed guard')
+}

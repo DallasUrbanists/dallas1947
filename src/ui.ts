@@ -39,7 +39,7 @@ for(const event of ['pointerdown','pointermove','pointerup','pointercancel','key
  document.addEventListener(event,wakeHud,true)
 function updateHudIdle(){
  if(!uiPrefs.idleHide||hudIdle)return
- if(panel||mode==='intro'||keys.size||drag||touchPoints.size||walkPad.pointer!=null||walkPad.x||walkPad.y){wakeHud();return}
+ if(simulation.paused||simulation.rate!==1||panel||mode==='intro'||keys.size||drag||touchPoints.size||walkPad.pointer!=null||walkPad.x||walkPad.y){wakeHud();return}
  if(performance.now()-lastHudInput>=2000){
   hudIdle=true;$('hud').setAttribute('data-idle','true')
  }
@@ -229,7 +229,9 @@ function uiAfterPanel(which){
  $('sheet').setAttribute('data-travel',String(travel))
  const name=which==='neighborhoods'&&mode!=='intro'?'Places':screenNames[which]||'Visitor information'
  $('panelTitle').textContent=name
- $('close').textContent=mode==='intro'?'Title screen':'Resume'
+ $('close').textContent=mode==='intro'?'Title screen':'Close'
+ $('simBar').hidden=mode==='intro'||mapOnly
+ paintSimulation()
  $('dialog').setAttribute('aria-label',name)
  $('back').textContent='‹  Back'
  $('back').hidden=!uiTrail.length;$('uiTabs').hidden=!uiMapPages.includes(which)

@@ -51,7 +51,7 @@ function updateDestination(){
  const text='◆ '+mapDestination.name+' · '+playerDistance(distance*.3048)+(distance<30?' · Here':' '+dir)
  if(el.textContent!==text)el.textContent=text
 }
-function atlasScene(){
+function atlasScene(live=false){
  if(mode==='intro'||mapOnly)return null
  const fix=passengerFix(),vehicles=[]
  function add(v,name,line='',current=false,reverse=false){
@@ -64,6 +64,7 @@ function atlasScene(){
  add(train,'620 · '+destination(train.dir),'',aboard(),train.dir<0)
  add(consist(sec)[1],'Union Terminal · Track 1','',mode==='coach',trainTime(sec).u>71)
  for(const v of regional)if(['train','interurban','coach'].includes(v.kind))add(v,v.line+' · '+v.dest)
+ if(live)return {center:atlasFeet(fix),angle:atlasBearing(fix.yaw),vehicles,date:dayLabel[activeDay],clock:clock(sec),canVisit:mode==='foot'&&!blink&&!viewing}
  // The walking boundary now coincides with all seven Atlas rings.
  const levels=relief.all.filter(c=>c.thickness).map(c=>({
   id:c.id,label:c.label||c.id,

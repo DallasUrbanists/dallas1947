@@ -119,7 +119,7 @@ function timetablePage(focus=''){
   (stops.filter(Boolean).length>1?field('serviceStop',arrival?'Arrival stop':'Board at',stops,stop):'<div class="serviceStation">'+transitEsc(p.station||p.names[stop])+'</div>')+
   '<div class="serviceFields">'+field('serviceDay','Service day',dayLabel,day)+
   (times.length?field('serviceTrip',arrival?'Arrival':'Departure',times.map(transitClock),trip):'')+'</div>'+
-  (times.length?'<div class="serviceSummary">'+(earlier?'<b>Earlier than game time · </b>':'')+transitEsc(transitSummary(p,stop,day,trip))+'</div>'+
+  (times.length?'<div class="serviceSummary">'+'<b id="tripEarlier"'+(earlier?'':' hidden')+'>Earlier than game time · </b>'+transitEsc(transitSummary(p,stop,day,trip))+'</div>'+
   '<div class="serviceActions"><button class="primary" id="serviceMeet">'+(arrival?'Meet arrival':p.kind==='rail'?'Meet at platform':'Meet at stop')+' · '+transitClock(when)+'</button>'+
   (mode!=='intro'?'<button class="chip" id="servicePin">Set destination</button>':'')+
   '<button class="chip" id="serviceMap">View on map</button>'+

@@ -738,6 +738,23 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   clear()
   move([...scene.center,W<620?.72:.95],duration)
  }
+ function pulse(msg){
+  if(!scene||!guide.active||!msg.scene)return
+  Object.assign(scene,msg.scene)
+  selectedDay=day=msg.day===3?2:msg.day
+  gameClock=msg.seconds
+  guide.refreshClock(msg.day)
+  const label=msg.paused?'Play':'Pause',time=$('#playClock')
+  time.textContent=(msg.paused?'▶ ':'Ⅱ ')+(msg.warning||scene.clock+' · '+msg.rate+'×')
+  time.setAttribute('aria-label',label+' simulation · '+scene.date+' · '+scene.clock+' · '+msg.rate+'×')
+  time.title=label+' simulation (Z)'
+  $('#mapSlower').disabled=msg.rate===.25
+  $('#mapFaster').disabled=msg.rate===16
+  const car=scene.vehicles.find(v=>v.current)
+  $('#gmNow').classList.toggle('hasVehicle',!!car)
+  if(car)$('#gmNow').innerHTML='<small>'+esc(car.name+' · '+['N','NE','E','SE','S','SW','W','NW'][Math.round(car.angle/45)%8])+'</small>'
+  queue()
+ }
  function setScene(data,calendar,travel){
   guide.configure(travel)
   if(travel?.request?.view==='restore')return
@@ -1237,7 +1254,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(guide.active&&e.key==='Escape'&&guide.nested){e.preventDefault();guide.back();return}
   basicKey(e)
  }
- return {journeyView,resize,guide,search,submit,setScene,showRail:f=>pick(f),showBridge:id=>pick(items.find(t=>t.bridge?.id===id)),get canVisit(){return scene?.canVisit},selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
+ return {journeyView,resize,guide,search,submit,setScene,pulse,showRail:f=>pick(f),showBridge:id=>pick(items.find(t=>t.bridge?.id===id)),get canVisit(){return scene?.canVisit},selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
 }
 
 let mapQuery=''
@@ -1316,11 +1333,11 @@ function setNavigation({game,playing,parentPanel,travel}){
  playNavigation=!!game
  document.body.classList.toggle('playMap',playNavigation)
  $('#playTitle').hidden=!game
- $('#playClock').hidden=!game||!playing
+ $('#playTime').hidden=$('#playClock').hidden=!game||!playing
  document.body.classList.toggle('mapReduced',!!travel?.reduced)
  $('#playBack').hidden=!game||!parentPanel
  $('#playBack').onclick=leave
- $('#back').lastChild.textContent=game?(playing?'Resume':'Title screen'):'Back to game'
+ $('#back').lastChild.textContent=game?(playing?'Close':'Title screen'):'Back to game'
  $('main>nav').setAttribute('aria-label',game?'Game navigation':'Atlas')
  for(const b of $$('[data-play]')){
   b.hidden=!game||!playing
@@ -1332,7 +1349,17 @@ let previewTab='routes'
 const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|stations(?:\/ST-\d+(?:\/T\d+)?)?|yards(?:\/YD-\d+(?:\/T\d+)?)?|railroads(?:\/RR-[0-9]+(?:\/[MSPCXYLT][0-9]+)?)?|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
 const readTab=()=>filePreview?previewTab:validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
+ const control=command=>window.parent.postMessage({type:'game-time',command},'*')
+ $('#playClock').onclick=()=>control('pause')
+ $('#mapSlower').onclick=()=>control('slower')
+ $('#mapFaster').onclick=()=>control('faster')
+ document.addEventListener('keydown',e=>{
+  if(!playNavigation||$('#playClock').hidden||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('input,select,textarea,[contenteditable]'))return
+  const key=({z:'pause','[':'slower',']':'faster'})[e.key.toLowerCase()]
+  if(key){e.preventDefault();if(!e.repeat)control(key)}
+ })
  window.addEventListener('message',e=>{
+  if(e.source===window.parent&&e.data?.type==='game-live'&&playNavigation){map.pulse(e.data);return}
   if(e.source===window.parent&&e.data?.type==='clock'){
    setNavigation(e.data)
    selectedDay=e.data.day;gameClock=e.data.seconds;playableLines=e.data.lines

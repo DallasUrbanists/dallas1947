@@ -59,10 +59,10 @@ document.addEventListener('pointerlockerror',()=>{
  if(mouseLookAllowed()&&!suspended&&wantsLook&&!panel&&mode!=='intro'&&!capturing){fallbackLook=true;paintLook()}
 })
 // Keep the Atlas above the game. A visit from the menu returns to
-// that same menu, preserving its focus and the existing pause.
+// that same menu, preserving its focus and the clock state.
 const atlasDialog=$('atlasDialog') as HTMLDialogElement
 const atlasFrame=$('atlasFrame') as HTMLIFrameElement
-let atlasOpenedAt=0,atlasFromMenu=false,atlasParent='',gamePage='',mapOrigin=''
+let atlasFromMenu=false,atlasParent='',gamePage='',mapOrigin=''
 // The top window owns all in-game entries, including tabs in the srcdoc frame.
 function atlasTab(){
  if(typeof location!=='undefined'&&/^#atlas\/(?:stations(?:\/ST-\d+(?:\/T\d+)?)?|yards(?:\/YD-\d+(?:\/T\d+)?)?)$/.test(location.hash))return location.hash.slice(7)
@@ -95,11 +95,12 @@ function openAtlas(origin='',route='',request=null){
  if(!gamePage&&!atlasTab()&&typeof history!=='undefined')history.pushState(null,'','#atlas')
  atlasFromMenu=!!panel
  if(!atlasFromMenu)uiBeforePanel('atlas')
- atlasOpenedAt=performance.now()
+ walking=false
  panel='atlas'
  keys.clear()
  releaseLook(true)
- audioPause(true)
+ audioPause(false)
+ nextMapPulse=0
  if(!atlasFrame.srcdoc)atlasFrame.srcdoc=ATLAS_PAGE
  atlasDialog.setAttribute('aria-busy',String(!!gamePage))
  atlasDialog.showModal()
@@ -109,9 +110,6 @@ function openAtlas(origin='',route='',request=null){
 function closeAtlas(){
  if(!atlasDialog.open)return
  if(atlasTab())history.pushState(null,'',location.pathname+location.search)
- const elapsed=performance.now()-atlasOpenedAt
- if(crossing)crossing.start+=elapsed
- if(noticeEnd)noticeEnd+=elapsed
  const returning=!!gamePage
  atlasDialog.close()
  gamePage=''
@@ -124,7 +122,10 @@ $('atlas').onclick=()=>openAtlas('atlas')
 atlasDialog.oncancel=e=>{e.preventDefault();closeAtlas()}
 addEventListener('message',(e:MessageEvent)=>{
  if(e.source!==atlasFrame.contentWindow||!atlasDialog.open)return
- if(gamePage&&e.data==='game-map:shown'){atlasDialog.setAttribute('aria-busy','false');return}
+ if(gamePage&&e.data?.type==='game-time'&&['pause','slower','faster','normal'].includes(e.data.command)){
+  timeCommand(e.data.command);return
+ }
+ if(gamePage&&e.data==='game-map:shown'){sendMapPulse(performance.now(),true);atlasDialog.setAttribute('aria-busy','false');return}
  if(gamePage&&e.data?.type==='game-trip')return gameTrip(e.data)
  if(gamePage&&e.data==='play:resume'){atlasFromMenu=false;closeAtlas();return}
  if(gamePage&&mode!=='intro'&&['play:places','play:neighborhoods','play:transit','play:departures'].includes(e.data)){

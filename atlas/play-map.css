@@ -1,4 +1,15 @@
-/* Only the embedded, paused game uses this chrome. */
+/* Only the embedded game uses this chrome. */
+.playMap #playTime:not([hidden]){display:flex;align-items:center}
+.playMap #playTime button{display:block;min-width:44px;height:44px;padding:0 4px;background:none;border:0;color:#ffdf9f;font:600 19px/1.15 system-ui;cursor:pointer}
+.playMap #playTime #playClock{font-size:13px;font-variant-numeric:tabular-nums;min-width:130px}
+.playMap #playTime button:hover{background:#285447}
+.playMap #playTime button:disabled{opacity:.6}
+@media(max-width:450px){
+ .playMap:has(#playTime:not([hidden])) header .top{width:calc(100% - 8px);gap:2px}
+ .playMap:has(#playTime:not([hidden])) #playTitle{display:none}
+ .playMap #playTime #playClock{min-width:88px;font-size:12px}
+ .playMap #playTime{flex:1;justify-content:center}
+}
 .playMap #playClock{color:#ffdf9f;font-weight:600;font-variant-numeric:tabular-nums;font-size:13px}
 .playMap .top{width:calc(100% - 40px)}
 .playMap #playTitle{font-size:25px}
@@ -82,7 +93,7 @@
 }
 @media(max-width:370px){
  .playMap main>nav button[data-play]{font-size:13px;padding:0 8px}
- .playMap:has(#playBack:not([hidden])) #playClock{display:none}
+ .playMap:has(#playTime:not([hidden])) #playTitle{display:none}
  .playMap #gmInfo .tripFields{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-height:500px) and (min-width:551px){

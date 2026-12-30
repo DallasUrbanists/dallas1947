@@ -41,6 +41,18 @@ module.exports=function checkMap(state,ids,listeners){
  map.guide.openTab('routes')
  assert.equal(info.innerHTML.match(/data-go=/g).length,81)
  assert.match(info.innerHTML,/Belmont/)
+ const directory=info.innerHTML
+ state('sendMapPulse(0,true)')
+ assert.match(select('#playClock').textContent,/1×/)
+ select('#mapFaster').onclick();send(last)
+ assert.equal(state('simulation.rate'),2)
+ select('#playClock').onclick();send(last)
+ assert(state('simulation.paused'))
+ assert.match(select('#playClock').textContent,/▶/)
+ assert.equal(info.innerHTML,directory)
+ select('#mapSlower').onclick();send(last)
+ select('#playClock').onclick();send(last)
+ assert(state('!simulation.paused&&simulation.rate===1'))
  const results=select('results'),query=select('query')
  query.dataset={serviceSearch:''}
  info.querySelector=s=>s==='[data-service-results]'?results:s==='[data-service-search]'?query:null

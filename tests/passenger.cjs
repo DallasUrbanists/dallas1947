@@ -17,7 +17,12 @@ module.exports=(state,ids)=>{
   ids.journey.onclick()
   assert.equal(state('panel'),'passenger')
   assert.match(ids.contents.innerHTML,/Step off here/)
-  const at=state('sec')
+  const beforeTick=state('sec')
+  const at=state('advanceSimulation(.1);sec')
+  assert(Math.abs(at-beforeTick-.1)<1e-7)
+  assert.equal(state('riding.route'),p.key)
+  assert(state('canStepOff()'))
+  state("timeCommand('pause');advanceSimulation(3)")
   if(ids.contents.innerHTML.includes('id="transfer0"')){
    ids.transfer0.onclick();assert.equal(state('panel'),'timetable')
    ids.back.onclick();assert.equal(state('panel'),'passenger');links++
@@ -25,10 +30,13 @@ module.exports=(state,ids)=>{
   ids.rideSchedule.onclick()
   assert.equal(state('transitChoice.p.key'),p.key)
   ids.back.onclick()
+  state("timeCommand('pause')")
   ids.rideSeat.onclick();assert(state("mode==='local'&&satDown&&!panel"))
-  ids.journey.onclick();ids.rideLeave.onclick()
+  ids.journey.onclick()
+  state('advanceSimulation(.1)')
+  ids.rideLeave.onclick()
   assert(state("mode==='foot'&&!panel&&!riding"))
-  assert.equal(state('sec'),at)
+  assert(Math.abs(state('sec')-at-.1)<1e-7)
   calls++
  }
  if(skipped.length)console.log('No matching open door on first sample',skipped)
@@ -37,5 +45,5 @@ module.exports=(state,ids)=>{
  ids.journey.onclick()
  assert(!ids.contents.innerHTML.includes('id="rideLeave"'))
  assert.equal(state('panel'),'passenger')
- console.log('Player Experience 06 · Journey, timetable, seat, exit and paused clock at',calls,'open-door departures. Connection returns',links,'· moving exit suppressed.')
+ console.log('Player Experience 06 · Journey, timetable, live seat, exit and explicit pause at',calls,'open-door departures. Connection returns',links,'· moving exit suppressed.')
 }

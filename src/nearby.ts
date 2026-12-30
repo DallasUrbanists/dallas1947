@@ -1,4 +1,4 @@
-// Quick decisions stay beside the paused street. A timetable is a preview
+// Quick decisions stay beside the live street. A timetable is a preview
 // until the player chooses travel. Destination changes never move the player.
 function destinationMatches(point){
  return mapDestination?.name===point.name&&point.center.every((x,i)=>x===mapDestination.center[i])

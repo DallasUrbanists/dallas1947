@@ -69,7 +69,7 @@ function navigationPage(which){
   row('menuMap','Map','map',()=>openAtlas('menuMap'))
   page('menuPlaces','Places','pin','neighborhoods')
   page('menuTransit','Transit','tram','transit')
-  page('menuTime','Day &amp; time','clock','time',uiWhen(activeDay,sec))
+  page('menuTime','Day &amp; time','clock','time',dayLabel[activeDay])
   page('menuSettings','Settings','controls','settings')
   page('menuHelp','How to play','help','help')
   page('menuHome','Return to title','home','confirm-home')

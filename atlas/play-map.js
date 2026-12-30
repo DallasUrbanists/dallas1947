@@ -1,5 +1,5 @@
 // Included inside openMap. Use its feature index and camera, with gameplay
-// timetables supplied by the paused simulation. Never open an Atlas paper here.
+// timetables supplied by the live simulation. Never open an Atlas paper here.
 const guide=(()=>{
  let data=null,entry=null,originDay=0,tab='',filter='',ticket=null
  let focusedStop=false
@@ -57,7 +57,7 @@ const guide=(()=>{
   const detail=[p.station?(p.outgoing?'To '+p.to:'From '+p.names[0]):'',sub,time].filter(Boolean).join(' · ')
   return button('data-plan="'+p.key+'" data-stop="'+i+'"',row(text,detail,p.badge,r.color))
  }
- function nearby(){
+ function nearby(live=false){
   const found=[]
   for(const p of plans.values()){
    let best=null
@@ -71,9 +71,15 @@ const guide=(()=>{
   found.sort((a,b)=>a.d-b.d)
   const near=found.filter(x=>x.d<=5280)
   const list=(near.length?near:found.slice(0,5)).slice(0,20)
-  render('<strong>From your position</strong><h2>'+(near.length?'Nearby services':'Closest services')+'</h2>'+
-   action('departures','Stations &amp; terminals ›','tripText')+
-   list.map(({p,i,d})=>link(p,i,away(d)+' · '+(p.station||p.names[i]))).join(''))
+  const heading='<strong>From your position</strong><h2>'+(near.length?'Nearby services':'Closest services')+'</h2>'+
+   action('departures','Stations &amp; terminals ›','tripText')
+  const content=list.map(({p,i,d})=>link(p,i,away(d)+' · '+(p.station||p.names[i]))).join('')
+  if(!live)return render(heading+'<div id="gmNearbyRows">'+content+'</div>')
+  const area=info.querySelector('#gmNearbyRows')
+  if(!area||area.contains?.(document.activeElement))return
+  const top=info.scrollTop
+  area.innerHTML=content
+  info.scrollTop=top
  }
  function serviceResults(){
   const family=Object.hasOwn(transitKinds,filter)
@@ -164,7 +170,7 @@ const guide=(()=>{
    '<p class="tripDirection">'+summary+'</p><div class="tripOptions">'+direction+action('fit','Fit route','tripText')+'</div>'+(branch?action('branch','23 · Lakewood ›','tripText'):'')+
    (board.length>1?field('stop',arrival?'Arrival stop':'Board at',board,stop):'<p class="tripStation">'+esc(p.station||p.names[stop])+'</p>')+
    '<div class="tripFields">'+field('day','Service day',dayRows,d)+(times.length?field('trip',arrival?'Arrival':'Departure',times,j):'')+'</div>'+
-   (times.length?((d===originDay&&when<gameClock?'<p>Earlier than game time</p>':'')+
+   (times.length?(('<p id="gmEarlier"'+(d===originDay&&when<gameClock?'':' hidden')+'>Earlier than game time</p>')+
     action('meet',(arrival?'Meet arrival':'Meet at '+(p.kind==='rail'?'platform':'stop'))+' · '+esc(paperTime(when)),'tripPrimary')+
     '<div class="tripOptions">'+action('center','Show stop','tripText')+(scene?action('pinStop','Set destination','tripText'):'')+'</div>'+
     (p.rows?action('ride',p.incoming?'Ride into Dallas':'Ride to city limit','tripText'):'')+
@@ -287,7 +293,20 @@ const guide=(()=>{
   const p=plans.get(req?.key)||match(id,way==='return')
   if(p)showTrip(p,req?.stop,req?.day??dates.findIndex((_,i)=>serviceDays[i]===day),req?.trip??(j==null?null:+j))
  }
- return {configure,serviceKey,enter,openTab,handle,inspect,remember,reset,back,match,pickPlan,available,refit,
+ let lastNearbyMinute=-1
+ function refreshClock(day){
+  originDay=day
+  const minute=Math.floor(gameClock/60)
+  if(tab==='nearby'&&!ticket&&!info.hidden&&lastNearbyMinute!==minute){
+   lastNearbyMinute=minute
+   nearby(true)
+  }
+  if(ticket&&$('#gmEarlier')){
+   const {p,d,j,stop}=ticket
+   $('#gmEarlier').hidden=!(d===day&&at(p,d,j,stop)<gameClock)
+  }
+ }
+ return {refreshClock,configure,serviceKey,enter,openTab,handle,inspect,remember,reset,back,match,pickPlan,available,refit,
   get point(){return data&&ticket&&!info.hidden?ticket.p.points[ticket.stop]:null},
   get active(){return !!data},get nested(){return stack.length>0}}
 })()

@@ -119,7 +119,7 @@ function updateHud(cam){
  const cmd=action()
  const perspective=cameraSettings.mode==='third'?'third':'first'
  $('cameraBtn').setAttribute('aria-label','Camera settings ('+perspective+' person selected)')
- hudText('clock',uiWhen(activeDay,sec))
+ paintSimulation()
  hudText('compass',['N','NE','E','SE','S','SW','W','NW'][mod(Math.round(cam.yaw*4/PI),8)])
  $('windowTour').hidden=viewing!=='windows'
  if(!aboard()&&mode!=='local')$('journey').hidden=true

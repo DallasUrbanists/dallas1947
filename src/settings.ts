@@ -60,6 +60,7 @@ function controlsPage(){
    settingSwitch('buttons','Directional buttons',uiPrefs.buttons,'Use arrows instead of the joystick.')+
    '<div id="stickZone"'+(uiPrefs.buttons?' hidden':'')+'>'+settingChoice('dead','Joystick dead zone',percents([6,12,20,30]),uiPrefs.dead||12)+'</div>'+
    settingSwitch('run','Always run on foot',uiPrefs.run):'')+
+  settingSwitch('walkRealTime','Normal speed when walking',uiPrefs.walkRealTime!==false,'End fast-forward when you start moving on foot.')+
   '<div class="navList travelList">'+uiNav('controlsHelp','How to play','help')+'</div>'+
   '<button id="resetPrefs" class="under">Reset controls</button></div>'
  for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{
@@ -84,8 +85,9 @@ function controlsPage(){
   settingFlag('run',()=>!!uiPrefs.run)
   uiBind('motionSwitch',()=>toggleMotion());paintMotion()
  }
+ settingFlag('walkRealTime',()=>uiPrefs.walkRealTime!==false)
  uiBind('controlsHelp',()=>show('help'))
- uiBind('resetPrefs',()=>resetSection(['profile','moveSide','gain','invert','size','dead','run','buttons','motion'],()=>{
+ uiBind('resetPrefs',()=>resetSection(['profile','moveSide','gain','invert','size','dead','run','buttons','motion','walkRealTime'],()=>{
   disableMotion();autoTried=false
   const detected=uiDetect()
   uiSetProfile(detected==='uncertain'?uiProfile:detected)
@@ -123,8 +125,8 @@ function helpContent(){
   ['Run',uiPrefs.run?'Automatic':uiPrefs.buttons?'Turn on Always run on foot':'Push to the edge'],
   ['Look','Drag or use Gyro'],['Zoom','Pinch'],['Interact','Tap the prompt']
  ]:desktop([['Move / run','W A S D / Shift'],['Look','Drag / Arrow keys'],['Zoom','Scroll'],['Interact / exit vehicle','E / X'],['Mouse look in first person','L / Esc']])
- const travel=touch?[['Map and transit','Map'],['Change view','Camera'],['Day & time','Clock or Menu'],['Leave a vehicle','Step off at a stop']]:
-  desktop([['Map / nearby or current journey','M / N'],['Downtown places','B'],['Day & time','T'],['Camera / switch view','K / Q'],['Vehicle camera','J']])
+ const travel=touch?[['Map and transit','Map'],['Change view','Camera'],['Pause / play','Ⅱ / ▶'],['Simulation speed','Clock · − / +'],['Day & time','Clock or Menu'],['Leave a vehicle','Step off at a stop']]:
+  desktop([['Map / nearby or current journey','M / N'],['Downtown places','B'],['Pause / play','Z'],['Slower / faster','[ / ]'],['Day & time','T'],['Camera / switch view','K / Q'],['Vehicle camera','J']])
  return '<div class="preferences">'+section('Getting around',move)+section('Travel and views',travel)+
   '<p>Board at an open door. Select Journey to see upcoming stops and connections.</p>'+
   (touch?'':section('More shortcuts',desktop([['Game menu','Esc'],['Menu with mouse locked','Tab'],['How to play','H'],['Sound / frame statistics','V / P'],['Pegasus / clock','G / C'],['Window displays','← / →']])))+
