@@ -161,7 +161,7 @@ const railPages=(()=>{
      ${r.owner?`<p><b>Railroad</b> · ${esc(r.owner)}</p>`:''}
      ${r.history.length?`<p><b>Also known as</b> · ${esc(r.history.join(' · '))}</p>`:''}
      ${related.length?`<h3>${r.parent?'Parent line':'Branches'}</h3><div class="rdLines">${related.map(o=>link(o.id,o.name)).join('')}</div>`:''}
-     ${r.id==='RR-003'||r.id==='RR-004'?`<div class="rdLines">${go('buildings/Union','Dallas Union Terminal ↗')}</div>`:''}
+     ${r.id==='RR-003'||r.id==='RR-004'?`<div class="rdLines">${go('stations/ST-001','Union Terminal station ↗')}${go('yards/YD-001','Equipment yard ↗')}${go('buildings/Union','Terminal building ↗')}</div>`:''}
      ${events.length?`<h3>Along the ${p?'track':'line'}</h3><small>Distances from ${esc((p||r).from)}${!p&&r.parts.some(t=>t.kind==='P'||t.kind==='C'&&r.type!=='Connector')?'. Separate tracks start at zero.':''}</small><ol class="rrEvents">${events.map(e=>`<li><small>${p?'':e.part.suffix+' · '}${fmt(e.at)}</small><span>${evLink(e)}<small>${e.kind}</small></span></li>`).join('')}</ol>`:''}
      <h3>${ids.length} passenger ${ids.length===1?'service':'services'}</h3>
      <div class="rdLines">${ids.map(id=>go('routes/'+id,byService(id).name+' ↗')).join('')}</div>

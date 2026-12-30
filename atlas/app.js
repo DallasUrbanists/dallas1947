@@ -627,6 +627,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   items.push(f)
  }
  features.forEach(add)
+ if(!inset&&typeof facilityPages!=='undefined')for(const f of unionRegister.facilities){
+  add(facilityPages.feature(f))
+  items.at(-1).terms+=' '+normalize([f.id,...f.aliases].join(' '))
+ }
  if(!inset&&typeof bridgeRegister!=='undefined')for(const b of bridgeRegister){
   add({name:b.name,type:'place',address:b.area,bridge:b,paths:[[b.center]]})
   items.at(-1).terms+=' '+normalize([b.id,...b.aliases].join(' '))
@@ -666,7 +670,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   return ''
  }
  function drawOverlays(out){
-  if(selected?.railScope&&visible.rail){
+  if((selected?.railScope||selected?.facility)&&visible.rail){
    const d=selected.paths.map(p=>path(p.map(screen))).join('')
    out.push(`<path d="${d}" fill="none" stroke="#fff9df" stroke-width="8"/><path data-rail-highlight d="${d}" fill="none" stroke="#ab3e25" stroke-width="4" stroke-linejoin="round"/>`)
   }
@@ -1038,6 +1042,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     '<div class="departures">'+board.starts.map(t=>'<span>'+time(t+offset)+'</span>').join('')+'</div></details>'
  }
  function describe(f){
+  if(f.facility)return '<strong>'+esc(f.facility.id)+'</strong><h2>'+esc(f.name)+'</h2>'+button('data-facility="'+f.target+'"','Open '+(f.facility.tab==='yards'?'yard':'station'))
   if(f.railScope)return '<strong>Railroad</strong><h2>'+esc(f.name)+'</h2>'+button('data-rail="'+f.railScope+'"','Inspect track')+waypoint(f)
   if(f.bridge)return '<strong>'+(f.bridge.valley?'Road bridge':'Railroad bridge')+'</strong><h2>'+esc(f.name)+'</h2>'+button('data-bridge="'+f.bridge.id+'"','Inspect crossing')+waypoint(f)
   const head='<strong>'+esc(kind(f))+'</strong><h2>'+esc(f.name)+'</h2>'+evidenceLink(mapEvidence(f))+waypoint(f)
@@ -1149,6 +1154,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  root.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b)return
+  if(b.dataset.facility)return navigateAtlas(b.dataset.facility)
   if(b.dataset.rail)return navigateAtlas('railroads/'+b.dataset.rail)
   if(b.dataset.bridge)return navigateAtlas('bridges/'+b.dataset.bridge)
   if(guide.active&&guide.handle(b))return
@@ -1260,6 +1266,8 @@ function page(route){
  }
  searchBox.hidden=true
  showBuildings(tab,key)
+ for(const key of ['stations','yards'])if(key!==tab)$('#'+key).dataset.active='no'
+ if(tab==='stations'||tab==='yards'){if(paper)dismissPaper();return facilityPages.show(route)}
  if(tab==='railroads'){if(paper)dismissPaper();return railPages.show(route)}
  if(tab==='terrain'){if(paper)dismissPaper();return terrainPages.show(key)}
  if(tab==='bridges'){if(paper)dismissPaper();return bridgePages.show(key)}
@@ -1275,6 +1283,7 @@ function page(route){
   searchMode('Search the game map','Street, building, stop or route',mapQuery,map.search,map.submit)
   map.resize()
   if(playNavigation){paperMap=null;pendingLine=null;map.guide.enter(route);return}
+  if(facilityPages.pending){map.showRail(facilityPages.pending);facilityPages.pending=null}
   if(railPages.pending){map.showRail(railPages.pending);railPages.pending=null}
   if(bridgePages.pending){map.showBridge(bridgePages.pending);bridgePages.pending=null}
   if(paperMap){map.journeyView(paperMap);paperMap=null}
@@ -1302,7 +1311,7 @@ function setNavigation({game,playing,parentPanel,travel}){
 }
 const filePreview=!embedded&&window.parent&&window.parent!==window
 let previewTab='routes'
-const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|railroads(?:\/RR-[0-9]+(?:\/[MSPCXYLT][0-9]+)?)?|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
+const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|stations(?:\/ST-\d+(?:\/T\d+)?)?|yards(?:\/YD-\d+(?:\/T\d+)?)?|railroads(?:\/RR-[0-9]+(?:\/[MSPCXYLT][0-9]+)?)?|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
 const readTab=()=>filePreview?previewTab:validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
  window.addEventListener('message',e=>{
@@ -1343,6 +1352,7 @@ document.addEventListener('keydown',e=>{
  }
  if(e.key!=='Escape'||e.defaultPrevented)return
  if(paper||$('#photoZoom')?.open)return
+ for(const tab of ['stations','yards'])if(readTab().startsWith(tab+'/')){e.preventDefault();return navigateAtlas(readTab().split('/').slice(0,-1).join('/'))}
  if(!$('#railroads').hidden&&readTab().startsWith('railroads/')){e.preventDefault();return navigateAtlas('railroads')}
  if(!$('#terrain').hidden&&readTab().startsWith('terrain/')){e.preventDefault();return navigateAtlas('terrain')}
  if(!$('#bridges').hidden&&readTab().startsWith('bridges/')){e.preventDefault();return navigateAtlas('bridges')}

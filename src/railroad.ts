@@ -20,8 +20,7 @@ const railRoutes=RAIL.routes.map((data,i)=>{
 // station. Keep the public distance and time origins at the platform.
 for(const r of railRoutes)for(const a of [r.incoming,r.outgoing]){
  if(!a||a.travel)continue
- const other=railRoutes.find(q=>q.track===r.track&&(a.back?q.outgoing:q.incoming))
- const opposite=a.back?other?.outgoing:other?.incoming
+ const opposite=equipmentArm(railRoutes,r.track,a.back)
  if(!opposite)continue
  const extension=opposite.points.flatMap(p=>{
   const delta=a.back?p.s:p.s-opposite.end

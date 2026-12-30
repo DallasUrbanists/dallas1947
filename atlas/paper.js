@@ -39,6 +39,8 @@ function openPaper(r,card,route){
  document.documentElement.style.overflow='hidden'
  dialog.oncancel=e=>{e.preventDefault();navigateAtlas('routes')}
  dialog.onclick=e=>{
+  const facility=e.target.closest('[data-facility]')
+  if(facility)return navigateAtlas(facility.dataset.facility)
   const railway=e.target.closest('[data-rail-line]')
   if(railway)return navigateAtlas('railroads/'+railway.dataset.railLine)
   if(e.target.closest('[data-atlas-route]')){
@@ -62,7 +64,7 @@ function paintPaper(){
  const {face}=paper,r=paper.active
  face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>'+(typeof playNavigation!=='undefined'&&playNavigation?'Back':'View all routes')+'</button>'+auditSwitch(paper.notes)+'<button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
-  journeyDescription(r)+(typeof railPages==='undefined'||typeof playNavigation!=='undefined'&&playNavigation?'':railPages.forPaper(paper.id))+boardingSelector(r)+
+  journeyDescription(r)+(typeof railPages==='undefined'||typeof playNavigation!=='undefined'&&playNavigation?'':railPages.forPaper(paper.id)+facilityPages.forPaper(paper.id))+boardingSelector(r)+
   timetable()+
   '<div class="paperMap" role="region" aria-label="Route map"><div class="todayMap" aria-hidden="true"></div><div class="compareMap" aria-hidden="true"></div><div class="mapYears" role="group" aria-label="Base map"><button data-era aria-pressed="true">1947</button><button data-era aria-pressed="false">Split</button><button data-era aria-pressed="false"></button></div><div class="mapDivider" tabindex="0" role="slider" aria-label="1947 map on left, modern map on right" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true"></span></div><span role="status" class="mapNotice"></span><span class="mapCredit"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &middot; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span><svg data-slot="gmCanvas"  tabindex="0" aria-label="Route and stops. Use arrow keys to pan and plus or minus to zoom."></svg>'+
   '<div class="paperLegend"></div><div class="mapButtons"><button data-plus aria-label="Zoom in">+</button><button data-minus aria-label="Zoom out">&minus;</button><button data-fit>Fit</button></div>'+

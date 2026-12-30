@@ -1,5 +1,5 @@
 // Union Terminal test track. Nothing in this simulation is a passenger timetable.
-const berth={x:-144.84,z:-234.8}
+const berth={x:-145.4,z:-234.8}
 const coachRiders=[[-1,2.4,2,3],[1,5.6,1,4],[-1,7.2,0,2],[1,-.8,3,0],[-1,-5.6,1,1]]
 function freeRailSeat(side,z){
  let rows=Array.from({length:10},(_,k)=>(k-4.5)*1.6)
@@ -41,22 +41,34 @@ function consist(t){
 // first rail stays on the operating train alignment. The former 7.9 m
 // offset placed alternate track centers 45 cm from a shelter column.
 function terminalRail(i){return -Math.floor(i/2)*12.4-(i%2)*4.3}
+// Local metres. Island 1 is east of the first track. The last track
+// has no boarding face. The Atlas reads this same layout at build time.
+const terminalPlan={north:-34,south:-344,center:-237,length:92,count:10,islands:5}
+function terminalIsland(i){return -146.95-i*12.4}
+function terminalFace(i,side){return 2*i+(side<0?1:0)}
+function equipmentArm(routes,track,arriving){
+ const other=routes.find(q=>q.track===track&&(arriving?q.outgoing:q.incoming))
+ return arriving?other?.outgoing:other?.incoming
+}
+function terminalDwell(r){return r.name==='California Sunshine Special'&&!r.back?95:45}
+const equipmentSeconds=67
+function equipmentDistance(t){return t<16?.2*t*t:6.4*(t-8)}
 function terminal(){
  let g=new Batch(),bal='b9a48a',iron='3a4846'
  g.tile(-182,-202,122,358,.018,'706553')
  // The ten track/five canopy arrangement is schematic. Track 1 retains the short demonstration.
- for(let i=0;i<10;i++){
+ for(let i=0;i<terminalPlan.count;i++){
   const dx=terminalRail(i)
-  for(let z=-344;z< -34;z+=2){
+  for(let z=terminalPlan.south;z<terminalPlan.north;z+=2){
    let a=trackX(z)+dx,b=trackX(z+2)+dx
    g.set((a+b)/2,z+1,Math.atan2(b-a,2))
    g.tile(0,0,2.52,.32,.043,'514032')
    for(let s of [-.718,.718])g.tile(s,0,.117,2.22,.068,'bbb2a4')
   }
  }
- for(let i=0;i<5;i++){
-   g.set(-146.95-i*12.4,-237)
-   g.block(0,.104,0,4.54,.265,92,bal)
+ for(let i=0;i<terminalPlan.islands;i++){
+   g.set(terminalIsland(i),terminalPlan.center)
+   g.block(0,.104,0,4.54,.265,terminalPlan.length,bal)
    for(let s of [-1,1]){
     g.tile(s*2.09,0,.28,92,.243,cream)
     // Leave a central slot at the stair head under the midway.
@@ -72,7 +84,7 @@ function terminal(){
     for(let s of [-1,1])g.rod([0,4.19,z],[s*2.9,5.91,z],.092,teal,5)
     g.block(0,5.08,z+2,.38,.137,1.34,'fff5cb')
     if(j%3===0)for(let s of [-1,1]){
-     g.sign(.95*s,4.28,z-.16,1.02,.68,'TRACK '+(2*i+(s>0?1:2)),cream,ink)
+     g.sign(.95*s,4.28,z-.16,1.02,.68,terminalFace(i,s)?'TRACK '+terminalFace(i,s):'EXIT',cream,ink)
     }
    }
  }
