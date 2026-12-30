@@ -1,0 +1,19 @@
+name: Verify published Atlas
+on:
+  push:
+    branches: [build/atlas-87-live]
+permissions: {}
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compare published game and Atlas
+        run: |
+          for n in {1..14}; do
+            if curl -fsSL --compressed https://dallas1947.com/atlas/?v=45e11d2e45ec88456bd6ed5c52b85500367b6663 -o atlas && echo "cf98baed3f0821443169e13ca91760ba58b8c6ec8150769be1361ec34c92ac49  atlas" | sha256sum -c -; then
+              curl -fsSL --compressed https://dallas1947.com/?v=45e11d2e45ec88456bd6ed5c52b85500367b6663 -o game
+              echo "5c0c901621756118fd44d0fbb908aac4b8337ccf86e5664ba3cbec546b809b48  game" | sha256sum -c - && exit 0
+            fi
+            sleep 15
+          done
+          exit 1
