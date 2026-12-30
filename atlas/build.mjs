@@ -1,5 +1,6 @@
 import {denisonSpine,compileDenison} from '../transport/denison.mjs'
 import vm from 'node:vm'
+import {compileRoad} from '../transport/local/road.mjs'
 import {compileCars,registerHarwood} from '../transport/local/streetcars.mjs'
 import {compileBelmont} from '../transport/local/belmont.mjs'
 import {vehicles} from './vehicles.mjs'
@@ -102,7 +103,7 @@ export function buildAtlas(model,files,people,receive=()=>{}){
  const api=vm.runInNewContext(read('paper.js')+'\n'+read('app.js').split('const map=openMap()')[0]+
   '\n;({corridor,pamphletId,routes:atlasNetwork(city,linesCatalog.services)})',{city,linesCatalog:catalog})
  api.route=api.routes.find(r=>r.name==='Denison line')
- receive([...compileBelmont(city),...compileCars(city,api.routes)],compileDenison(spine,api))
+ receive([...compileBelmont(city),...compileCars(city,api.routes),...compileRoad(city,api.routes)],compileDenison(spine,api))
  const payload=JSON.stringify(city).replaceAll('<','\\u003c')
  const {carriers,services}=JSON.parse(read('services.json'))
  const local=JSON.parse(payload).routes

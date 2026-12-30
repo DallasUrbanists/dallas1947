@@ -35,7 +35,7 @@ function spine(route){
   {x:1091,z:170},{x:1091,z:255},...reduce(raw.slice(pacific)).slice(1)]
 }
 export {survey,reduce,rail,leg}
-function rail(path,lateral=fleet.lateral,loop=true){
+function rail(path,lateral=fleet.lateral,loop=true,road=false){
  const points=[]
  function add(p,yaw,radius=0){
   const q=shift({...p,yaw},lateral,0),a=points.at(-1)
@@ -46,8 +46,8 @@ function rail(path,lateral=fleet.lateral,loop=true){
  for(let i=1;i<path.length-1;i++){
   const [a,b,c]=path.slice(i-1,i+2),h=angle(a,b),delta=angle(b,c)-h,turn=atan2(sin(delta),cos(delta))
   if(Math.abs(turn)<.001)continue
-  const r=Math.sign(turn)*Math.min(19,.49*Math.min(d(a,b),d(b,c))/Math.tan(Math.abs(turn)/2))
-  if(Math.abs(r)<17)throw Error('Review bend '+JSON.stringify([a,b,c,r]))
+  const r=Math.sign(turn)*Math.min(road&&turn>0?(b.x===337.5||b.x===501?12:13.5):19,.49*Math.min(d(a,b),d(b,c))/Math.tan(Math.abs(turn)/2))
+  if(Math.abs(r)<(road?12:17))throw Error('Review bend '+JSON.stringify([a,b,c,r]))
   const p=shift({...b,yaw:h},0,-r*Math.tan(turn/2))
   const n=Math.ceil(Math.abs(turn)/.045)
   for(let j=0;j<=n;j++){
@@ -60,7 +60,7 @@ function rail(path,lateral=fleet.lateral,loop=true){
  if(!loop)return {points,end}
  // Tangent balloon beyond each platform. Two reverse curves join parallel
  // tracks smoothly. Neither platform changes sides during a direction change.
- const R=19,alpha=Math.acos((1+fleet.lateral/R)/2)
+ const R=19,alpha=Math.acos((1+lateral/R)/2)
  for(const turn of [alpha,-PI-2*alpha,alpha]){
   const a=points.at(-1),r=Math.sign(turn)*R,n=Math.ceil(Math.abs(turn)/.045)
   for(let i=1;i<=n;i++){

@@ -89,8 +89,10 @@ function gameCorridorTests(){
  require('./belmont.cjs')(state)
  require('./denison.cjs')(state)
  require('./expansion-streetcars.cjs')(state)
+ require('./expansion-streetcars.cjs')(state,true)
  state("mode='intro';resume();gameReady=false")
 }
+if(process.argv.includes('--buses')){state('gameReady=true');require('./expansion-streetcars.cjs')(state,true);process.exit(0)}
 if(process.argv.includes('--cars')){state('gameReady=true');require('./expansion-streetcars.cjs')(state);process.exit(0)}
 if(process.argv.includes('--denison')){state('gameReady=true');require('./denison.cjs')(state);process.exit(0)}
 if(process.argv.includes('--corridor')){gameCorridorTests();process.exit(0)}
@@ -1639,8 +1641,8 @@ for(let i=-1;i<18;i++){
   assert.match(ids.tripCard.innerHTML,/Explore on foot|Visit stop|Beyond Dallas city limits/)
  }
 }
-assert.equal(totalStops,650)
-console.log('Verified direct and shared line selection at desktop and phone map sizes, 650 stops and animated cluster bounds')
+assert.equal(totalStops,878)
+console.log('Verified direct and shared line selection at desktop and phone map sizes, 878 stops and animated cluster bounds')
 selectLine(2);ids.marker0.onclick();ids.goCar.onclick();frame(t+=12);assert.equal(ids.sheet.hidden,true)
 press('n');ids.navTerminals.onclick();header('City map');assert.match(ids.contents.innerHTML,/Union Terminal/)
 ids.navPlaces.onclick();assert.equal(state('panel'),'places')
@@ -2368,7 +2370,7 @@ const routes=run(`(()=>{
  try{
   for(const line of ['31','24','3','16','coach']){
    const r=localRoutes.find(a=>a.line==line),rail=line==='coach',pcc=line==='16'
-   const time=rail?43200:pcc?originTime+service[CORNER-1].at:line==='3'?r.stops.find(q=>q.name==='Lamar & Main').arrival:r.stops[line==='31'?2:0].arrival
+   const time=rail?43200:pcc?originTime+service[CORNER-1].at:r.stops.find(q=>q.name===({'3':'Lamar & Main','31':'Main & Lamar','24':'Elm & Field'})[line]).arrival
    mode=rail?'coach':pcc?'seat':'local'
    coachSeat=1;satDown=true
    const angle=PI/2,radius=rail?56:23,dt=.05
@@ -2790,7 +2792,9 @@ async function testTouchControls(){
  assert.equal(ids.enter.textContent,'Browse city map')
  ids.enter.onclick();assert.equal(state('panel'),'places')
  ids.browsePlaces.onclick();assert.match(ids.placeResults.innerHTML,/button/)
+ state("setLine(roadLines.find(r=>r.viaLakewood).index,0)")
  ids.navTransit.onclick();assert.equal(state('panel'),'lines')
+ assert.equal(state('chosenLine'),0)
  ids.navTerminals.onclick();assert.equal(state('panel'),'departures')
  ids.back.onclick();assert(ids.menuTime.hidden&&ids.menuSettings.hidden)
  ids.menuProject.onclick();assert.match(ids.contents.innerHTML,/Dallas in motion/)

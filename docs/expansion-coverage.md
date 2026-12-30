@@ -1,4 +1,4 @@
-# Playable coverage · Expansion 01–05
+# Playable coverage · Expansion 01–06
 
 Generated with `node tests/expansion.cjs --write` after a build. 81 cards, 16 carriers, 483 direction and calendar boards, 14798 listed trips including repeated return listings.
 
@@ -6,7 +6,7 @@ building 1710, street 567, park 26, rail 25, water 2508. 17 places, 15 locators,
 
 1651 local intermediate calls and remote timetable points, 744 distinct labels, 934 local platform groups. Local endpoints are separate. Names are not unique station IDs.
 
-Streetcar 18, Bus 15, Trolley coach 2, interurban 2, coach 21, bus 1, steam 18, streamliner 3, motor 1. Fleet column uses local mode or regional illustration family. 22 streetcar directions and 8 Downtown fragments, plus the separate PCC 620 and Track 1 demonstrations. Terminal scenes do not establish a ride.
+Streetcar 18, Bus 15, Trolley coach 2, interurban 2, coach 21, bus 1, steam 18, streamliner 3, motor 1. Fleet column uses local mode or regional illustration family. 22 streetcar directions, 26 motor bus directions, 4 trolley coach directions and 0 Downtown fragments, plus the separate PCC 620 and Track 1 demonstrations. Terminal scenes do not establish a ride.
 
 drt = Dallas Railway & Terminal Company (DR&T)  
 ter = Texas Electric Railway  
@@ -49,23 +49,23 @@ Service | Carrier | Fleet | Return | Calls | Crossings | Trips | mph | Gameplay 
 16 · Seventh | drt | Streetcar | 2 | 54/54 | 0 | 80/80 · 76/76 · 58/58 | 9.5 | Through ride (56 calls) | Pass | Corridor tests · civil review open
 17 · Mount Auburn | drt | Streetcar | 17 | 40/40 | 0 | 80/80 · 76/76 · 58/58 | 9.0 | Through ride (42 calls) | Pass | Corridor tests · civil review open
 18 · Parkview | drt | Streetcar | 18 | 37/37 | 0 | 24/24 · 15/15 · 58/58 | 8.9 | Through ride (39 calls) | Pass | Corridor tests · civil review open
-19 · Abrams | drt | Bus | 30 | 56/56 | 0 | 53/53 · 59/59 · 43/43 | 11.8 | Map only | Pass | Open
-20 · Skillman | drt | Bus | 22 | 60/60 | 0 | 80/80 · 76/76 · 58/58 | 11.5 | Fragment (13 calls) | Pass | Open
-21 · Akard | drt | Bus | 21 | 11/11 | 0 | 53/53 · 59/59 · 43/43 | 10.8 | Map only | Pass | Open
-22 · Beckley | drt | Bus | 20 | 58/58 | 0 | 80/80 · 76/76 · 58/58 | 11.6 | Fragment (10 calls) | Pass | Open
-23 · Lakewood | drt | Bus | 22 | 60/60 | 0 | 80/80 · 76/76 · 58/58 | 11.7 | Fragment (13 calls) | Pass | Open
-24 · Capitol | drt | Trolley coach | 24 | 28/28 | 0 | 80/80 · 76/76 · 58/58 | 11.0 | Fragment (8 calls) | Pass | Open
-25 · Greenway | drt | Bus | 25 | 25/33 | 2 | 53/53 · 59/59 · 43/43 | 12.1 | Map only | Pass | Open
-26 · Lake | drt | Bus | 26 | 18/18 | 0 | 53/53 · 59/59 · 43/43 | 12.1 | Map only | Pass | Open
-27 · Swiss | drt | Bus | 27 | 18/18 | 0 | 53/53 · 59/59 · 43/43 | 10.9 | Fragment (9 calls) | Pass | Open
-28 · Lemmon | drt | Bus | 28 | 27/27 | 0 | 80/80 · 76/76 · 58/58 | 12.5 | Map only | Pass | Open
-29 · Love Field | drt | Bus | 29 | 21/21 | 0 | 53/53 · 59/59 · 43/43 | 12.6 | Map only | Pass | Open
-30 · Marsalis | drt | Bus | 19 | 56/56 | 0 | 53/53 · 59/59 · 43/43 | 11.8 | Map only | Pass | Open
-31 · Hickory | drt | Bus | 31 | 23/23 | 0 | 53/53 · 59/59 · 43/43 | 10.5 | Fragment (10 calls) | Pass | Open
-32 · University Park Express | drt | Bus | 32 | 8/15 | 1 | 24/24 · 15/15 · 43/43 | 14.1 | Map only | Pass | Open
-33 · Kessler | drt | Bus | 33 | 21/21 | 0 | 53/53 · 59/59 · 43/43 | 12.2 | Map only | Pass | Open
-34 · Vickery | drt | Trolley coach | 34 | 32/32 | 0 | 80/80 · 76/76 · 58/58 | 11.0 | Fragment (8 calls) | Pass | Open
-35 · Western Heights | drt | Bus | 35 | 9/11 | 5 | 53/53 · 59/59 · 43/43 | 13.7 | Fragment (7 calls) | Pass | Open
+19 · Abrams | drt | Bus | 30 | 56/56 | 0 | 53/53 · 59/59 · 43/43 | 11.3 | Through ride (58 calls) | Pass | Corridor tests · civil review open
+20 · Skillman | drt | Bus | 22 | 60/60 | 0 | 80/80 · 76/76 · 58/58 | 11.0 | Through ride (62 calls) | Pass | Corridor tests · civil review open
+21 · Akard | drt | Bus | 21 | 11/11 | 0 | 53/53 · 59/59 · 43/43 | 10.1 | Through ride (13 calls) | Pass | Corridor tests · civil review open
+22 · Beckley | drt | Bus | 20 | 58/58 | 0 | 80/80 · 76/76 · 58/58 | 11.1 | Through ride (60 calls) | Pass | Corridor tests · civil review open
+23 · Lakewood | drt | Bus | 22 | 60/60 | 0 | 80/80 · 76/76 · 58/58 | 11.2 | Through ride (62 calls) | Pass | Corridor tests · civil review open
+24 · Capitol | drt | Trolley coach | 24 | 28/28 | 0 | 80/80 · 76/76 · 58/58 | 10.7 | Through ride (30 calls) | Pass | Corridor tests · civil review open
+25 · Greenway | drt | Bus | 25 | 25/33 | 2 | 53/53 · 59/59 · 43/43 | 11.6 | Through ride (35 calls, city limit applies) | Pass | Corridor tests · civil review open
+26 · Lake | drt | Bus | 26 | 18/18 | 0 | 53/53 · 59/59 · 43/43 | 11.0 | Through ride (20 calls) | Pass | Corridor tests · civil review open
+27 · Swiss | drt | Bus | 27 | 18/18 | 0 | 53/53 · 59/59 · 43/43 | 9.7 | Through ride (20 calls) | Pass | Corridor tests · civil review open
+28 · Lemmon | drt | Bus | 28 | 27/27 | 0 | 80/80 · 76/76 · 58/58 | 11.9 | Through ride (29 calls) | Pass | Corridor tests · civil review open
+29 · Love Field | drt | Bus | 29 | 21/21 | 0 | 53/53 · 59/59 · 43/43 | 12.2 | Through ride (23 calls) | Pass | Corridor tests · civil review open
+30 · Marsalis | drt | Bus | 19 | 56/56 | 0 | 53/53 · 59/59 · 43/43 | 11.3 | Through ride (58 calls) | Pass | Corridor tests · civil review open
+31 · Hickory | drt | Bus | 31 | 23/23 | 0 | 53/53 · 59/59 · 43/43 | 9.6 | Through ride (25 calls) | Pass | Corridor tests · civil review open
+32 · University Park Express | drt | Bus | 32 | 8/15 | 1 | 24/24 · 15/15 · 43/43 | 13.8 | Through ride (17 calls, city limit applies) | Pass | Corridor tests · civil review open
+33 · Kessler | drt | Bus | 33 | 21/21 | 0 | 53/53 · 59/59 · 43/43 | 11.5 | Through ride (23 calls) | Pass | Corridor tests · civil review open
+34 · Vickery | drt | Trolley coach | 34 | 32/32 | 0 | 80/80 · 76/76 · 58/58 | 10.6 | Through ride (34 calls) | Pass | Corridor tests · civil review open
+35 · Western Heights | drt | Bus | 35 | 9/11 | 5 | 53/53 · 59/59 · 43/43 | 13.2 | Through ride (13 calls, city limit applies) | Pass | Corridor tests · civil review open
 Denison line | ter | interurban | Reverse | 1/10 | 1 | 16/16 · 16/16 · 16/16 | 23.4 | Dallas to limit · inbound ride | Pass | Boundary tests · approach inferred
 Waco line | ter | interurban | Reverse | 1/9 | 3 | 16/16 · 16/16 · 16/16 | 22.1 | No through ride | Pass | Open
 Fort Worth local | tmc | coach | Reverse | 1/4 | 3 | 34/34 · 34/34 · 34/34 | 25.0 | No through ride | Pass | Open

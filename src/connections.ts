@@ -103,7 +103,7 @@ function connectionHud(){
    $('bead').style.left=$('routeRun').style.width
  }else if(mode==='foot'&&!viewing){
    const a=nearestConnection(player,9)
-   if(a&&nearPlatform()<0){
+   if(a&&nearPlatform()<0&&!atTitche(player)&&dist(player,{x:visits[0][3],z:visits[0][4]})>4){
     let r=localRoutes[a[0]],v=localNext(sec,activeDay,...a)
     $('storeGuide').hidden=false
     $('storeGuide').textContent=r.line+'  '+r.destination+' · '+(!v?'No service':v.wait?'Due '+waitText(v.wait):'At stop')+' · N'
@@ -122,16 +122,17 @@ function changeClock(dt){
 // It retains its own schedule, directions and boarding semantics.
 function dispatchView(i=chosenLine,j=chosenStop,viewport=null){
  const shuttle=i===-1,r=shuttle?null:localRoutes[i]
- if(r&&!r.path){streetcarPicker(i,j);return}
+ if(r&&!r.path){setLine(i,j);show(r.kind==='tram'?'streetcars':'buses');return}
  if(!shuttle)setLine(i,j)
  const lines=mapServices()
  const points=shuttle?platforms.map((p,k)=>({...rail(p.s),name:stops[k]})):r.stops
  const current=shuttle?[train]:services.filter(v=>v.route===i)
- $('contents').innerHTML='<button id="allStreetcars" class="chip">All streetcars</button><div class="tripFields"><label>Line<select id="chooseLine">'+
+ $('contents').innerHTML='<button id="allStreetcars" class="chip">All streetcars</button> <button id="allBuses" class="chip">Buses &amp; trolley coaches</button><div class="tripFields"><label>Line<select id="chooseLine">'+
    lines.map(l=>'<option value="'+l.id+'"'+(l.id===i?' selected':'')+'>'+l.line+' · '+l.name+'</option>').join('')+'</select></label>'+
    '<label>Stop<select id="chooseStop">'+points.map((p,k)=>'<option value="'+k+'"'+(k===j?' selected':'')+'>'+(k+1)+' · '+p.name+'</option>').join('')+'</select></label></div>'+
    mapMarkup()+'<div class="transitKey"><span>Selected line</span><span>Other lines</span>Choose a line on the map or above.</div><div id="tripCard" aria-live="polite"></div><div class="mapCaption"><span><i></i>You</span><span>'+dayLabel[activeDay]+' · '+clock(sec,false)+' · Modeled service</span></div>'
  $('allStreetcars').onclick=()=>show('streetcars')
+ $('allBuses').onclick=()=>show('buses')
  const focus=mountCityMap(points,k=>pick(k),{lines,routeId:i,selected:j,cars:current,viewport,onLine:selectService})
  function pick(k,preserve=false){
   $('chooseStop').value=String(k)
@@ -175,7 +176,7 @@ function localTripCard(i,j){
   (!last&&next?'<button class="primary" id="goCar">Meet '+typeLabel[r.kind].toLowerCase()+' · '+clock(next.time,false)+'</button>':'')+'</div></div>'+
   (links?'<details><summary>Nearby connections</summary><div class="selectors">'+links+'</div></details>':'')+
   '<details><summary>Route evidence &amp; access</summary><p>'+r.note+' '+r.ids+' · '+r.confidence+'. Stops, intervals, assignment and loads are modeled. Nearby distances are straight-line estimates. Use E to board, sit or leave and X to leave at any open stop. '+(r.through?'Stay aboard through the terminal turn for the paired service when a return is scheduled.':'Cars continue beyond this window of downtown.')+'</p><p>Segregation constrained Black passengers’ access and seating in Dallas. The game does not enforce racial restrictions. Vehicle-specific rules, fares and transfer eligibility remain unresolved. A connection here indicates proximity only.</p></details>'
- nearby.slice(0,4).forEach(({other,n},k)=>$('link'+k).onclick=()=>{dispatchView(other.index,n);$('chooseLine').focus()})
+ nearby.slice(0,4).forEach(({other,n},k)=>$('link'+k).onclick=()=>{dispatchView(other.index,n);$(other.path?'chooseLine':'carCall').focus()})
  $('goSide').onclick=()=>localStreet(i,j)
  if(!last&&next)$('goCar').onclick=()=>localStreet(i,j,true)
 }
@@ -189,10 +190,11 @@ function streetcarPicker(i,j){
  const options=r.stops.map((s,k)=>k===r.stops.length-1?'':'<option value="'+k+'" '+(k===j?'selected ':'')+(s.inside?'':'disabled')+'>'+s.name+(s.inside?'':' · Outside Dallas')+'</option>').join('')
  const next=Math.max(0,starts.findIndex(s=>s+q.departure>sec+2))
  const times=starts.map((s,k)=>'<option value="'+k+'" '+(k===next?'selected':'')+'>'+clock(mod(s+q.departure,86400),false)+(s+q.departure>=86400?' · next day':'')+'</option>').join('')
- const lines=streetcars.filter(a=>!a.inbound).sort((a,b)=>+a.line-+b.line)
- $('contents').innerHTML='<div class="carTicket"><div class="carHead"><span>Dallas Railway &amp; Terminal</span><span>'+dayLabel[day]+'</span></div>'+
-  '<div class="carLines" role="group" aria-label="Streetcar routes">'+lines.map(a=>'<button id="carLine'+a.line+'" aria-pressed="'+(r.line===a.line)+'"><b>'+a.line+'</b>'+a.destination+'</button>').join('')+'</div>'+
-  '<div class="carDirection"><div><small>BOUND FOR</small><h3>'+dest+'</h3></div><button class="chip" id="swapCars">⇄ '+mate.line+' · '+mate.destination+'</button></div>'+
+ const road=r.kind!=='tram'
+ const lines=(road?roadLines:streetcars).filter(a=>!a.inbound).sort((a,b)=>+a.line-+b.line)
+ $('contents').innerHTML='<div class="carTicket'+(road?' roadTicket':'')+'"><div class="carHead"><span>Dallas Railway &amp; Terminal</span><span>'+dayLabel[day]+'</span></div>'+
+  '<div class="carLines" role="group" aria-label="'+(road?'Buses and trolley coaches':'Streetcar routes')+'">'+lines.map(a=>'<button data-kind="'+a.kind+'" id="carLine'+a.line+'" aria-pressed="'+((r.viaLakewood?'23':r.line)===a.line)+'"><b>'+a.line+'</b>'+a.destination+'</button>').join('')+'</div>'+
+  '<div class="carDirection"><div><small>'+(road?typeLabel[r.kind]+' · ':'')+'BOUND FOR</small><h3>'+dest+'</h3></div><button class="chip" id="swapCars">⇄ '+mate.line+' · '+mate.destination+'</button></div>'+
   '<div class="carFields"><label>Board at<select id="carCall">'+options+'</select></label><label>Departure<select id="carTime">'+times+'</select></label></div>'+
   '<div id="carRun"></div><button id="meetStreetcar" class="primary">Meet '+r.line+' · '+r.destination+'</button>'+
   '<button class="chip" id="streetcarMap">View route in Atlas</button></div>'
@@ -219,14 +221,20 @@ function streetcarPicker(i,j){
   })
  }
  $('streetcarMap').onclick=()=>{
+  const trip=Number($('carTime').value)||0
+  const schedule=['friday','saturday','sunday'][Math.min(2,day)]
+  const route=(r.viaLakewood?'23':r.line)+'/'+schedule+'/'+(r.inbound?'return':'out')+'/'+trip
   resume()
-  if(typeof history!=='undefined')history.pushState(null,'','#atlas/routes/drt-'+r.line)
+  if(typeof history!=='undefined')history.pushState(null,'','#atlas/routes/drt-'+route)
   openAtlas()
  }
 }
 function networkPage(){
+ // Recovery mode must keep the map tabs available after a graphics failure.
+ if(mapOnly){setLine(0,0);dispatchView();return}
  if(aboard()){dispatchView(-1,train.waiting?train.i:train.next);return}
  const q=mode==='local'&&riding?[riding.route,riding.stop]:nearestConnection(player,16)
  if(q)setLine(...q)
+ else if(!localRoutes[chosenLine]?.path)setLine(0,0)
  dispatchView()
 }

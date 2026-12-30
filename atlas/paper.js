@@ -63,7 +63,7 @@ function paintPaper(){
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
   journeyDescription(r)+boardingSelector(r)+
   timetable()+
-  '<div class="paperMap" role="region" aria-label="Route map"><div class="todayMap" aria-hidden="true"></div><div class="mapYears" role="group" aria-label="Base map"><button data-era aria-pressed="true">1947</button><button data-era aria-pressed="false"></button></div><span role="status" class="mapNotice"></span><span class="mapCredit">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> | Leaflet</span><svg data-slot="gmCanvas"  tabindex="0" aria-label="Route and stops. Use arrow keys to pan and plus or minus to zoom."></svg>'+
+  '<div class="paperMap" role="region" aria-label="Route map"><div class="todayMap" aria-hidden="true"></div><div class="mapYears" role="group" aria-label="Base map"><button data-era aria-pressed="true">1947</button><button data-era aria-pressed="false"></button></div><span role="status" class="mapNotice"></span><span class="mapCredit"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &middot; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span><svg data-slot="gmCanvas"  tabindex="0" aria-label="Route and stops. Use arrow keys to pan and plus or minus to zoom."></svg>'+
   '<div class="paperLegend"></div><div class="mapButtons"><button data-plus aria-label="Zoom in">+</button><button data-minus aria-label="Zoom out">&minus;</button><button data-fit>Fit</button></div>'+
   '<span data-slot="gmScale"></span><span hidden data-slot="gmTip"></span><span hidden data-slot="gmInfo"></span><span hidden data-slot="gmLayers"></span></div>'+
   passengerGuide(r)+noteTools()+'</section>'
@@ -73,7 +73,7 @@ function paintPaper(){
 // pamphlet and non-operating cards independent of gameplay controls.
 function boardingSelector(r){
  const electric=r.name==='Denison line'&&embedded&&playableLines.length
- const line=electric?{stop:paper.back?'Arrive at Interurban Terminal':'Interurban Terminal · to city limit'}:playableLines.find(x=>x.through&&x.line===r.line&&!!x.inbound===!!r.inbound)
+ const line=electric?{stop:paper.back?'Arrive at Interurban Terminal':'Interurban Terminal · to city limit'}:playableLines.find(x=>x.through&&x.line===r.line&&!!x.inbound===!!(r.inbound||r.viaLakewood))
  if(!line)return ''
  const starts=electric&&paper.back?paper.board.starts.map(s=>s+paper.board.offsets.at(-1)):paper.board.starts
  const next=starts.findIndex(t=>t+(line.offset||0)>=gameClock)
@@ -81,7 +81,7 @@ function boardingSelector(r){
  if(!Number.isInteger(j)||starts[j]==null)j=Math.max(next,0)
  const options=starts.map((s,i)=>'<option value="'+i+'"'+(i===j?' selected':'')+'>'+paperTime(s+(line.offset||0))+'</option>').join('')
  return '<div class="startCar"><label for="rideTrip">'+esc(line.stop)+'</label><select id="rideTrip" aria-label="Select a trip">'+options+
-  '</select>'+(electric?'<button data-action="electric">'+(paper.back?'Meet arrival':'Meet car')+'</button>':'<button data-action="local">Meet car '+esc(line.line)+'</button>')+'</div>'
+  '</select>'+(electric?'<button data-action="electric">'+(paper.back?'Meet arrival':'Meet car')+'</button>':'<button data-action="local">Meet '+(+line.line>=19?'bus ':'car ')+esc(line.line)+'</button>')+'</div>'
 }
 function journeyDescription(r){
  const local=!!r.line,rail=r.group==='Railroad',electric=r.plate==='interurban',op=r.companies[0]
@@ -124,7 +124,7 @@ function passengerGuide(r){
 }
 const serviceDays=['friday','saturday','sunday']
 const partnerPairs=[[1,6],[2,16],[3,4],[5,15],[10,12],[11,14],[20,22]]
-// Atlas passenger estimates only. Never add these trips to the simulated fleet.
+// Provisional pairings shared by the pamphlets and operating compiler.
 const throughEnds={7:8,8:7,19:30,30:19}
 const pendingEnds={21:'Westmount',26:'an unclear Lake pairing',28:'Singleton',31:'Moore',33:'Meadow'}
 const twoWaySigns=[9,13,17,18,24,25,27,29,32,34,35]
@@ -175,7 +175,11 @@ function localBoard(r,day){
  }
  if(pendingEnds[id])method+=' The 1949 notice suggests '+pendingEnds[id]+'. Use a downtown return pending evidence of a 1947 partner.'
  if([7,8,19,20,22,23,27,30].includes(id)||pendingEnds[id])refs.push('D80')
- const adjusted=city.carBoards?.[id+(r.inbound?'R':'')]
+ const adjusted=city.carBoards?.[id+(r.inbound||r.viaLakewood?'R':'')]
+ if(id===34&&r.inbound&&city.vickeryReturns){
+  leg.starts=city.vickeryReturns[day]
+  method+=' Departures from Lamar are staggered against Capitol on the shared wires.'
+ }
  if(adjusted){
   leg.offsets=adjusted
   method+=' Includes modeled dwell, acceleration, braking and curve allowances.'
@@ -556,8 +560,8 @@ function actOnTrip(action){
    window.parent.postMessage({type:'electric',day:p.day,back:p.back,trip:j},'*')
    return
   }
-  const car=playableLines.find(x=>x.line===r.line&&x.through&&!!x.inbound===!!r.inbound)
+  const car=playableLines.find(x=>x.line===r.line&&x.through&&!!x.inbound===!!(r.inbound||r.viaLakewood))
   const t=action==='local'&&car&&b.starts[j]!=null?b.starts[j]+(car.offset||0)-10:action==='meet'?b.starts[j]+(b.byTrip?.[j]||b.offsets)[i]-600:gameClock
-  window.parent.postMessage({type:'passenger',inbound:!!r.inbound,day:Math.min(2,p.day+Math.floor(t/86400)),seconds:(t+86400)%86400,line:r.line,terminal:boardingTerminal(r)},'*')
+  window.parent.postMessage({type:'passenger',inbound:!!(r.inbound||r.viaLakewood),day:Math.min(2,p.day+Math.floor(t/86400)),seconds:(t+86400)%86400,line:r.line,terminal:boardingTerminal(r)},'*')
  }
 }

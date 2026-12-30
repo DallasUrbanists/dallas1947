@@ -567,13 +567,17 @@ body[data-reduced=true] #hud{transition:none}
 #eyelids{position:fixed;inset:0;z-index:9999;touch-action:none;--shut:0;background:rgba(0,0,0,var(--shut))}
 #eyelids:before,#eyelids:after{content:"";position:absolute;inset:-10% -8% 45%;background:#000;transform-origin:top;transform:scaleY(var(--shut));border-radius:0 0 50% 50% / 0 0 10% 10%}
 #eyelids:after{inset:45% -8% -10%;transform-origin:bottom;border-radius:50% 50% 0 0 / 10% 10% 0 0}
-#sheet[data-view=streetcars] #dialog{width:min(680px,96vw)}
+#sheet[data-view=buses] #dialog,#sheet[data-view=streetcars] #dialog{width:min(680px,96vw)}
 .carTicket{color:#203e34;max-width:650px;margin:auto}
 .carHead,.carDirection{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .carHead,.carTicket small{font:700 11px/1.35 system-ui;text-transform:uppercase;letter-spacing:.09em}
 .carHead{border-bottom:3px double #976d3c;padding-bottom:9px}
 .carLines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:12px 0}
-.carLines button{display:flex;align-items:center;gap:6px;padding:6px 4px;border-radius:3px;border:1px solid #c6b694;background:#fffcf24f;color:#24483d;text-align:left;font:600 13px/1.12 system-ui}
+.carLines button[data-kind=trolley] b{color:#25604c}
+.roadTicket .carLines button[aria-pressed=true],.roadTicket .carLines button:hover{background:#254659;border-color:#254659;color:#fff9dc}
+.roadTicket .carLines button[data-kind=trolley][aria-pressed=true],.roadTicket .carLines button[data-kind=trolley]:hover{background:#205342;border-color:#205342}
+.roadTicket .carLines button:is([aria-pressed=true],:hover) b{color:#ffdda0}
+.carLines button{display:flex;overflow-wrap:anywhere;align-items:center;gap:6px;padding:6px 4px;border-radius:3px;border:1px solid #c6b694;background:#fffcf24f;color:#24483d;text-align:left;font:600 13px/1.12 system-ui}
 .carLines b{font:bold 16px Georgia;color:#8b3528;width:24px;flex:none;text-align:center}
 .carLines button[aria-pressed=true],.carLines button:hover{background:#78382a;color:#fff5db;border-color:#78382a}
 .carLines button[aria-pressed=true] b,.carLines button:hover b{color:#ffdda0}

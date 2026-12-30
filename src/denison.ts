@@ -156,7 +156,7 @@ function meetElectric(which='platform',seconds=null){
 }
 // Rescan both tracks independently. Several Dallas lines briefly leave
 // and re-enter the municipal outline, including the Park Cities approaches.
-for(const r of streetcars){
+for(const r of cityLines){
  for(const q of r.stops){
   q.inside=cityLimit(atlasFeet(q.platform)).inside&&cityLimit(atlasFeet(localAlong(r.points,q.s))).inside
  }
@@ -226,6 +226,6 @@ function electricNotice(){
  el.hidden=!!blink||mode!=='local'||!(riding?.exitIn<=43)
  if(!el.hidden){
   $('exitSeconds').textContent=Math.ceil(riding.exitIn)+' sec'
-  $('exitLocation').textContent='At the city limit you’ll return to '+(riding.returnName||'Interurban Terminal')+'. Your car continues to '+riding.destination+'.'
+  $('exitLocation').textContent='At the city limit you’ll return to '+(riding.returnName||'Interurban Terminal')+'. Your vehicle continues to '+riding.destination+'.'
  }
 }

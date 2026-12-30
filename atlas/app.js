@@ -350,20 +350,19 @@ function paperOverlay(runs,screen,path,scale){
  }
  return '<g stroke-linejoin="round" stroke-linecap="round">'+lines.join('')+pins.join('')+'</g>'
 }
-let leafletReady
-function loadLeaflet(){
- if(!leafletReady)leafletReady=Promise.all(['css','js'].map((ext,i)=>new Promise((resolve,reject)=>{
+let libertyReady
+function loadMapLibre(){
+ if(!libertyReady)libertyReady=Promise.all(['css','js'].map((ext,i)=>new Promise((resolve,reject)=>{
   const tag=document.createElement(i?'script':'link')
-  const url='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.'+ext
+  const url='https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.'+ext
   tag.crossOrigin='anonymous'
-  tag.integrity='sha256-'+(i?'20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=':'p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=')
   tag.onload=resolve
-  tag.onerror=()=>{tag.remove();reject(Error('Leaflet unavailable'))}
+  tag.onerror=()=>{tag.remove();reject(Error('MapLibre unavailable'))}
   if(i)tag.src=url
   else{tag.rel='stylesheet';tag.href=url}
   document.head.append(tag)
- }))).catch(e=>{leafletReady=null;throw e})
- return leafletReady
+ }))).catch(e=>{libertyReady=null;throw e})
+ return libertyReady
 }
 function mountPaperMap(p){
  const root=p.face.querySelector('.paperMap')
@@ -485,8 +484,8 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  }
  function meet(s){
   if(!scene)return ''
-  const calls=scene.stops.filter(q=>q.line==s.parent.line&&normalize(q.name)===normalize(s.name)&&Math.hypot(...q.center.map((x,i)=>x-s.center[i]))<175)
-  return calls.map(q=>button('data-meet="'+q.i+'" data-line="'+esc(q.line)+'" data-inbound="'+Number(!!q.inbound)+'"','Meet next '+esc(q.line)+' · '+esc(calls.length>1?q.inbound?s.parent.from:s.parent.to:q.name))).join('')
+  const calls=scene.stops.filter(q=>(q.viaLakewood?23:q.line)==s.parent.line&&normalize(q.name)===normalize(s.name)&&Math.hypot(...q.center.map((x,i)=>x-s.center[i]))<175)
+  return calls.map(q=>button('data-meet="'+q.i+'" data-line="'+esc(q.line)+'" data-inbound="'+Number(!!q.inbound)+'"','Meet next '+esc(q.line)+' · '+esc(calls.length>1?q.destination||(q.inbound?s.parent.from:s.parent.to):q.name))).join('')
  }
  let modern=null,todayOn=false
  function paintVehicles(){
@@ -495,10 +494,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    const geo=([x,y])=>tramMix([32.7776-y*.3048/110906,x*.3048/93684-96.7998],
     [32.776-y/364000,x/307400-96.8],runs[0].route.towns?clampMap((Math.hypot(x,y)-32000)/35000,0,1):0)
    const center=geo([cx,cy])
-   const z=Math.log2(360*307400*scale/256)
-   modern.setView(center,Math.min(20,z),{animate:false})
+   const z=Math.log2(360*307400*scale/512)
+   modern.jumpTo({center:center.reverse(),zoom:Math.min(20,z)})
    const project=p=>{
-    const pt=modern.latLngToContainerPoint(geo(p))
+    const pt=modern.project(geo(p).reverse())
     return [pt.x,pt.y]
    }
    canvas.innerHTML=paperOverlay(runs,project,path,scale)
@@ -516,10 +515,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  function tap({f,unit}){
   if(inset){tip.hidden=!f;if(f)tip.textContent=f.name;return}
   if(scene&&unit!=null){
-   const v=scene.vehicles[+unit],route=allRoutes.find(r=>r.service?pamphletId(r.service)===v.line:r.line&&r.line==v.line)
+   const v=scene.vehicles[+unit],route=allRoutes.find(r=>r.service?pamphletId(r.service)===v.line:r.line&&r.line==(v.viaLakewood?23:v.line))
    clear()
    return panel('<strong>'+(v.current?'Aboard':'In service')+'</strong><h2>'+esc(v.name)+'</h2>'+
-    (route?go(route,'Show route')+button('data-schedule="'+(route.service?pamphletId(route.service):'drt-'+route.line)+'"','View timetable'):''))
+    (route?go(route,'Show route')+button('data-schedule="'+(route.service?pamphletId(route.service):'drt-'+route.line)+'" data-reverse="'+Number(!!v.inbound)+'"','View timetable'):''))
   }
   if(f)pick(f,false);else clear()
  }
@@ -535,14 +534,19 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    if(today&&!modern){
     message.textContent='Loading modern map…'
     try{
-     await loadLeaflet()
+     await loadMapLibre()
      if(request!==pending)return
-     modern=window.L.map(host,{zoomControl:false,zoomSnap:0,zoomAnimation:false,attributionControl:false,
-      dragging:false,scrollWheelZoom:false,keyboard:false,touchZoom:false,doubleClickZoom:false,boxZoom:false})
-     const tiles=window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,keepBuffer:1,referrerPolicy:"strict-origin-when-cross-origin"})
-     tiles.on('tileerror',()=>{if(todayOn)message.textContent='Some map tiles are unavailable.'})
-     tiles.on('tileload',()=>{message.textContent=''})
-     tiles.addTo(modern)
+     const style='https://tiles.openfreemap.org/styles/liberty'
+     modern=new window.maplibregl.Map({
+      container:host,style,center:[-96.7998,32.7776],zoom:11,
+      interactive:false,attributionControl:false,trackResize:false,fadeDuration:0
+     })
+     modern.on('error',()=>{if(todayOn)message.textContent='Some modern map details are unavailable.'})
+     modern.on('idle',()=>{
+      if(!modern||!modern.isStyleLoaded())return
+      host.dataset.ready='true'
+      message.textContent=''
+     })
     }catch{
      if(request===pending)message.textContent='Modern map unavailable. Check your connection and retry.'
      return
@@ -551,7 +555,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    todayOn=today
    root.classList.toggle('today',today)
    years.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===+today)))
-   if(today)modern.invalidateSize({pan:false})
+   if(today)modern.resize()
    queue()
   }
   years.forEach((b,i)=>b.onclick=()=>choose(!!i))
@@ -562,7 +566,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   root.querySelector('[data-plus]').onclick=()=>zoom(1.7)
   root.querySelector('[data-minus]').onclick=()=>zoom(1/1.7)
   const observer=new ResizeObserver(()=>{
-   if(canvas.clientWidth&&canvas.clientHeight){scale=0;resize()}
+   if(canvas.clientWidth&&canvas.clientHeight){modern?.resize();scale=0;resize()}
   })
   observer.observe(canvas)
   return ()=>{pending++;modern?.remove();observer.disconnect();cancelMotion();if(frame)cancelAnimationFrame(frame)}
@@ -696,7 +700,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(scene&&b.dataset.meet!=null)return window.parent.postMessage({type:'meet-stop',line:b.dataset.line,inbound:b.dataset.inbound==='1',i:+b.dataset.meet,day:meetDay},'*')
   if(b.dataset.schedule){
    const id=b.dataset.schedule,prior=returnBoard?.id===id?returnBoard:null
-   return navigateAtlas('routes/'+id+'/'+(prior?.schedule||serviceDays[day])+'/'+(prior?.back?'return':'out'))
+   return navigateAtlas('routes/'+id+'/'+(prior?.schedule||serviceDays[day])+'/'+((b.dataset.reverse==null?prior?.back:b.dataset.reverse==='1')?'return':'out'))
   }
   if(go!=null)return pick(items[go])
   if(d!=null){

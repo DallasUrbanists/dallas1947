@@ -390,14 +390,16 @@ function updateHud(cam){
  if(mode==='foot'&&corridorWalk(player)){
   const here=metres(player)
   let stop=pairRoutes[0].stops[0],distance=Infinity
-  for(const r of streetcars)for(const q of r.stops){
+  for(const r of cityLines)for(const q of r.stops){
+   if(!q.inside)continue
    const d=dist(here,q.platform)
    if(d<distance){distance=d;stop=q}
   }
   $('where').textContent=stop.name
   $('route').textContent=playerDistance(distance)+' to stop'
-  $('lineNo').textContent=streetcars.find(r=>r.stops.includes(stop)).line
-  $('storeGuide').textContent='Streetcars · M for the map'
+  const line=cityLines.find(r=>r.stops.includes(stop))
+  $('lineNo').textContent=line.line
+  $('storeGuide').textContent=typeLabel[line.kind]+' · M for the map'
  }
  uiHud()
  if(performance.now()>noticeEnd)$('notify').hidden=true
@@ -458,6 +460,8 @@ function show(which){
  }else{
  out.innerHTML='<p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>Line 16 · Seventh.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on the Ervay–Seventh line on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> The game models 14 stops from Main at St. Paul to Record at Young. The return trip, timings and assignment of car 620 are illustrative.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 09 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
  }
+ // A connection can open the citywide direction picker instead of the schematic.
+ if(panel!==which)return
  uiAfterPanel(which)
  if(search){$('findPlace').focus();$('browsePlaces').onclick()}
 }
