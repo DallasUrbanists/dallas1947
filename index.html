@@ -36233,11 +36233,10 @@ function walkingPage(){
   ['ervay','Main &amp; Ervay','Neiman Marcus and the Mercantile',ervayStart],
   ['akard','Commerce &amp; Akard','The Adolphus and Magnolia',akardStart]
  ]
- const stops=neighborhoodStops.map(([name,caption],i)=>['walkCity'+i,name,caption,()=>visitNeighborhood(name,placeStart(neighborhoodStops[i]))])
+ const stops=neighborhoodStops.map(([name,caption],i)=>['walkCity'+i,name==='Downtown'?'Main &amp; Akard':name,name==='Downtown'?'':caption,()=>visitNeighborhood(name,placeStart(neighborhoodStops[i]))])
  const cards=list=>'<div class="experienceGrid">'+list.map(([id,label,detail])=>uiNav(id,label,'pin',detail)).join('')+'</div>'
- $('contents').innerHTML=cards([stops.at(-1),...stops.slice(0,3)])+
-  '<h3 class="groupHead">Downtown corners</h3>'+cards(sites)+
-  '<h3 class="groupHead">More places</h3>'+cards(stops.slice(3,-1))
+ $('contents').innerHTML='<h3 class="groupHead">Downtown</h3>'+cards([stops.at(-1),...sites])+
+  '<h3 class="groupHead">More places</h3>'+cards(stops.slice(0,-1))
  for(const [id,,,visit] of [...sites,...stops])uiBind(id,()=>uiLaunch(()=>{
    if(mode==='intro')start()
    visit()
