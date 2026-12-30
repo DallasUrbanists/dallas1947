@@ -2,6 +2,10 @@
 const fs=require('node:fs')
 const read=path=>fs.readFileSync(path,'utf8')
 const html=read('atlas/index.html')
+const assert=require('node:assert/strict')
+assert(html.includes("tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png'"))
+assert(html.includes('https://www.openstreetmap.org/copyright'))
+assert(!html.includes('basemaps.cartocdn.com'))
 const code=read('atlas/paper.js')+'\n'+read('roadmap/map-layout.js')+'\n'+read('atlas/app.js').split('const map=openMap()')[0]
  .replace('/*:surface*/',()=>read('roadmap/map-surface.js')).replace('return {journeyView,resize','return {paperRuns,paperOverlay,draw,visible,allRoutes,pick,canvas,menu,chooser,info,clear,journeyView,resize')+'\nopenMap()'
 const setup=(city,linesCatalog,width,code)=>{

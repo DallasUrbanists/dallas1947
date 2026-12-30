@@ -463,7 +463,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
      if(request!==pending)return
      modern=window.L.map(host,{zoomControl:false,zoomSnap:0,zoomAnimation:false,attributionControl:false,
       dragging:false,scrollWheelZoom:false,keyboard:false,touchZoom:false,doubleClickZoom:false,boxZoom:false})
-     const tiles=window.L.tileLayer('https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:20})
+     const tiles=window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,keepBuffer:1,referrerPolicy:"strict-origin-when-cross-origin"})
      tiles.on('tileerror',()=>{if(todayOn)message.textContent='Some map tiles are unavailable.'})
      tiles.on('tileload',()=>{message.textContent=''})
      tiles.addTo(modern)
