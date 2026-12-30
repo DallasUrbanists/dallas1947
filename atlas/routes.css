@@ -64,3 +64,4 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 .proof .markCompare+p a{color:#174d40;text-decoration:underline}
 @media(max-width:740px){.paperDialog[open]{grid-template-columns:minmax(0,1fr)}.paperDialog .fold{min-width:0}.paperDialog .proof{max-width:94vw}}
 .proof [data-hide]+h2{margin-top:14px}
+.linePlate .cardMarks span[data-carrier=bri]{width:18cqw;height:18cqw}

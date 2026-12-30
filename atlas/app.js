@@ -313,7 +313,7 @@ function atlasNetwork(city,services){
   "Paris line":[["paris","Wylie","Farmersville","Celeste","Ladonia","Paris"]],
   "Fort Worth connection":[["santa",[32.35,-97.38],"Fort Worth"]],
   "Sam Houston Zephyr":[["irving","Fort Worth"],["rock","Waxahachie","Corsicana","Teague",[30.71,-96.11],"Houston"]],
-  "Twin Star Rocket":[["irving","Fort Worth",[33.77,-97.73],"El Reno",[36.4,-97.88],"Wichita",[38.05,-97.35],"Kansas City","Des Moines",[43.15,-93.2],"St. Paul","Minneapolis"],["rock","Waxahachie","Corsicana","Teague",[30.71,-96.11],[36.4,-97.88],"Houston"]],
+  "Twin Star Rocket":[["irving","Fort Worth",[33.77,-97.73],"El Reno",[36.4,-97.88],"Wichita",[38.05,-97.35],"Kansas City","Des Moines",[43.15,-93.2],"St. Paul","Minneapolis"],["rock","Waxahachie","Corsicana","Teague",[30.71,-96.11],"Houston"]],
   "Houston motor train":[["rock","Waxahachie","Corsicana","Teague",[30.71,-96.11],"Houston"]],
   "Texas Zephyr":[["irving","Fort Worth",[33.23,-97.59],"Wichita Falls","Childress","Amarillo",[36.06,-102.52],[37.17,-104.5],"Pueblo","Colorado Springs","Denver"]],
   "Gulf Coast Special":[["irving","Fort Worth",[33.23,-97.59],"Wichita Falls","Childress","Amarillo",[36.06,-102.52],[37.17,-104.5],"Pueblo","Colorado Springs","Denver"]]
