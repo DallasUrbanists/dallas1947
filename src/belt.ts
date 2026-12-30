@@ -5,7 +5,7 @@ function corridorIndex(){
  const key=(x,z)=>Math.floor(x/span)+','+Math.floor(z/span)
  function put(p,kind){
   const k=key(p.x,p.z)
-  if(!cells.has(k))cells.set(k,{x:(Math.floor(p.x/span)+.5)*span,z:(Math.floor(p.z/span)+.5)*span,roads:[],stops:[],lots:[],electric:[]})
+  if(!cells.has(k))cells.set(k,{x:(Math.floor(p.x/span)+.5)*span,z:(Math.floor(p.z/span)+.5)*span,roads:[],stops:[],lots:[],electric:[],railway:[]})
   cells.get(k)[kind].push(p)
  }
  function near(p){
@@ -61,6 +61,21 @@ function corridorIndex(){
   const p=r.back?r.points.at(-1):r.points[0]
   put({...world(p,0,r.back?4:-4),yaw:p.yaw,len:8},'electric')
  }
+ // Share tangent sections across trains using the same running line.
+ // The surveyed yard already includes the tracks under the canopies.
+ const trackSegments=new Set()
+ for(const a of RAIL.arms)for(let i=1;i<a.points.length;i++){
+  const l=a.points[i-1],r=a.points[i],n=Math.ceil((r.s-l.s)/8),len=(r.s-l.s)/n
+  for(let j=0;j<n;j++){
+   const p=localAlong(a.points,l.s+(j+.5)*len)
+   if(p.x< -138&&p.x> -240&&p.z> -344&&p.z< -34)continue
+   const key=[p.x,p.z,len].map(v=>Math.round(v*10)).join(',')
+   if(trackSegments.has(key))continue
+   trackSegments.add(key)
+   put({...p,len},'railway')
+  }
+ }
+ const nearTrack=(p,d)=>near(p).some(c=>c.railway.some(t=>Math.hypot(t.x-p.x,t.z-p.z)<d))
  for(const [routeIndex,r] of [...cityLines,...coachRoads].entries()){
  // Beckley uses a separate Marsalis approach on its final leg.
  if(!r.coach&&routeIndex%2&&(r.inbound||r.line!=='22'))continue
@@ -72,7 +87,7 @@ function corridorIndex(){
    const id=routeIndex*(r.coach?5000:3000)+i*2+Number(side===1),seed=Math.abs(Math.sin(739*id+.13)*4573)%1
    const shop=seed>.79||p.z>320&&p.z<880,industrial=p.z< -430&&p.z> -1890
    const q={...world(p,(shop?21:25)*side-r.lateral,0),yaw:p.yaw-side*PI/2,id,seed,shop,industrial}
-   if(seed<.13||gap(q)<19||near(q).some(c=>c.electric.some(t=>Math.hypot(t.x-q.x,t.z-q.z)<19)||c.stops.some(v=>Math.abs(local(v,q).z-22)<10&&local(v,q).x>0)||
+   if(seed<.13||nearTrack(q,23)||gap(q)<19||near(q).some(c=>c.electric.some(t=>Math.hypot(t.x-q.x,t.z-q.z)<19)||c.stops.some(v=>Math.abs(local(v,q).z-22)<10&&local(v,q).x>0)||
      c.roads.some(v=>v.loop&&Math.hypot(v.x-q.x,v.z-q.z)<18)||c.lots.some(v=>Math.hypot(v.x-q.x,v.z-q.z)<16)))continue
    put(q,'lots')
   }
@@ -84,10 +99,19 @@ function corridorIndex(){
   const p=localAlong(north.points,i*24),seed=hash01(i),side=i%2?1:-1
   if(seed<.22||p.z<500)continue
   const q={...world(p,side*(28+seed*21),0),yaw:p.yaw-side*PI/2,id:i+10000,seed,shop:false,industrial:p.z<1250}
-  if(gap(q)>34&&!near(q).some(c=>c.electric.some(t=>Math.hypot(t.x-q.x,t.z-q.z)<23)||
+  if(gap(q)>34&&!nearTrack(q,23)&&!near(q).some(c=>c.electric.some(t=>Math.hypot(t.x-q.x,t.z-q.z)<23)||
     c.lots.some(t=>Math.hypot(t.x-q.x,t.z-q.z)<20)))put(q,'lots')
  }
- return {cells,gap,near}
+ // Leave irregular gaps along freight sidings and the Trinity bottom.
+ for(const c of cells.values()){
+  if(!c.railway.length||Math.hypot(c.x,c.z)<740||c.x< -430&&c.x> -2600)continue
+  const id=900000+Math.floor(c.x/span)*400+Math.floor(c.z/span),seed=hash01(id)
+  if(seed<.27)continue
+  const p=c.railway[0],side=seed>.67?1:-1
+  const q={...world(p,side*(28+seed*16),0),yaw:p.yaw-side*PI/2,id,seed,industrial:true,shop:false}
+  if(!nearTrack(q,24)&&gap(q)>30&&!near(q).some(row=>row.lots.some(t=>Math.hypot(t.x-q.x,t.z-q.z)<23)))put(q,'lots')
+ }
+ return {cells,gap,near,nearTrack}
 }
 const corridor=corridorIndex()
 function corridorWalk(p){
@@ -96,6 +120,16 @@ function corridorWalk(p){
 }
 function corridorBatch(cell,detail){
  const g=new Batch()
+ for(const p of cell.railway){
+  g.set(p.x,p.z,p.yaw)
+  const l=p.len
+  g.tile(0,0,4.19,l+.24,.032,'827565')
+  if(detail)for(let i=-l/2;i<l/2;i+=.73)g.tile(0,i,2.61,.22,.046,'564336')
+  for(const s of [-.718,.718]){
+   g.tile(s,0,.144,l+.1,.06,'393434')
+   g.tile(s,0,.069,l+.11,.074,'cec7b5')
+  }
+ }
  for(const p of cell.electric){
   g.set(p.x,p.z,p.yaw)
   const l=p.len
@@ -201,7 +235,7 @@ function corridorBatch(cell,detail){
   streetParcel(g,q,detail)
   // A second setback row, scattered shade trees and outbuildings.
   const rear=world(q,0,-37)
-  if(corridor.gap(rear)<22||corridor.near(rear).some(c=>c.electric.some(t=>Math.hypot(t.x-rear.x,t.z-rear.z)<34)))continue
+  if(corridor.nearTrack(rear,34)||corridor.gap(rear)<22||corridor.near(rear).some(c=>c.electric.some(t=>Math.hypot(t.x-rear.x,t.z-rear.z)<34)))continue
   g.set(rear.x,rear.z,q.yaw)
   if(q.id%4){
    const h=q.industrial?6:3.7
@@ -235,7 +269,7 @@ function streamCorridor(renderer){
   for(let z=Math.floor((eye.z-rad)/112);z<=Math.floor((eye.z+rad)/112);z++){
    const k=x+','+z,c=corridor.cells.get(k)
    // A motor bus passing through a surveyed block needs no overlay mesh.
-   if(!c||!c.lots.length&&!c.stops.length&&!c.electric.length&&c.roads.every(p=>!p.outer&&p.kind==='bus'))continue
+   if(!c||!c.lots.length&&!c.stops.length&&!c.electric.length&&!c.railway.length&&c.roads.every(p=>!p.outer&&p.kind==='bus'))continue
    const d=Math.hypot(eye.x-c.x,eye.z-c.z),previous=live.get(k)
    if(d>rad)continue
    const detail=d<grade().near+(previous?.detail?125:105)

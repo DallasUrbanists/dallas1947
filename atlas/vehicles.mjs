@@ -383,6 +383,7 @@ export function transit(model,sign,group='Regional',place='Dallas',reverse='DALL
 
 
 // A short perspective consist. Road, power family and car finish are independent.
+export {railroads,assignments,engines}
 const railroads={
  tp:['TEXAS & PACIFIC','283c36','455043'],katy:['M-K-T','283832','3f513b'],
  frisco:['FRISCO','303539','43483d'],sp:['SOUTHERN PACIFIC','2c3333','434b3d'],

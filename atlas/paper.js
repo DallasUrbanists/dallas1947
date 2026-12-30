@@ -72,13 +72,13 @@ function paintPaper(){
 // Only the embedded game supplies operating lines. Keep the standalone
 // pamphlet and non-operating cards independent of gameplay controls.
 function boardingSelector(r){
- if(!r.line&&['coach','bus'].includes(r.plate)&&embedded&&playableLines.length){
+ if(!r.line&&(['coach','bus'].includes(r.plate)||r.group==='Railroad')&&embedded&&playableLines.length){
   const b=paper.board,k=b.names.indexOf('Dallas'),arrive=k===b.names.length-1
   const times=b.starts.map((t,j)=>t+b.byTrip[j][k])
   const selected=paper.trip!=null?Number(paper.trip):Math.max(0,times.findIndex(t=>t>=gameClock))
   return '<div class="startCar"><label for="rideTrip">Dallas '+(arrive?'arrival':'departure')+'</label><select id="rideTrip" aria-label="Select a trip">'+
    times.map((t,j)=>'<option value="'+j+'" '+(selected===j?'selected':'')+'>'+paperTime(t)+'</option>').join('')+
-   '</select><button data-action="coach">'+(arrive?'Meet arrival':'Meet coach')+'</button></div>'
+   '</select><button data-action="coach">'+(arrive?'Meet arrival':r.group==='Railroad'?'Meet train':'Meet coach')+'</button></div>'
  }
  const electric=r.name==='Denison line'&&embedded&&playableLines.length
  const line=electric?{stop:paper.back?'Arrive at Interurban Terminal':'Interurban Terminal · to city limit'}:playableLines.find(x=>x.through&&x.line===r.line&&!!x.inbound===!!(r.inbound||r.viaLakewood))
@@ -455,7 +455,7 @@ const corridorPlans={
  'The Texan':[900,1020,[458,230,95,35,157,40],0,1,[60,157,35,95,230,458]],
  'The Southerner':[300,720,[520,245,82,35,190,50,245,190,525]],
  'Fast Mail · No. 4':[1215,0,[90,136,83,45,112]],
- 'New Orleans connection':[655,430,[300,230,75,42,203,45]],
+ 'New Orleans connection':[655,442,[300,230,75,42,203,45]],
  'Texas Special':[1050,600,[295,475,142,83,121,54,94,106],0,1,[106,94,54,121,80,145,455,295]],
  'Bluebonnet':[1260,1080,[335,500,140,100,140,62,105,123]],
  'Oil Field Special':[1330,1290,[170,370]],
@@ -464,9 +464,9 @@ const corridorPlans={
  Sunbeam:[1020,1005,[265],0,1,[265],'14/13'],
  Hustler:[490,480,[55,154,12,134],0,1,[130,12,152,56],'16/15'],
  Owl:[1410,1410,[62,37,60,100,16,46,99],0,1,[110,49,14,106,64,39,63],'18/17'],
- 'Beaumont mixed train':[1200,1170,[95,100,130,135,166,80,59]],
+ 'Beaumont mixed train':[1200,1160,[95,100,130,135,166,80,59]],
  'Paris line':[525,960,[46,17,38,39,30,50],0,1,null,'67/68'],
- 'Fort Worth connection':[1290,435,[50],0,1,[45]],
+ 'Fort Worth connection':[1290,375,[105],0,1,[105]],
  'Sam Houston Zephyr':[960,540,[60,240],0,1,[250,45],'3/4'],
  'Twin Star Rocket':[450,1020,[30,277,244,201,164,554,60,245],0,1,[250,45,560,173,200,254,273,30],'507/508'],
  'Houston motor train':[721,721,[49,59,66,215],0,1,null,'11/12'],
@@ -482,7 +482,7 @@ function corridor(r,day,back){
  for(const m of dir?incoming||[...legs].reverse():legs)offsets.push(offsets.at(-1)+60*m)
  const refs={ter:['D56','D121'],tmc:['D91'],metro:['D90'],celina:['D85'],swg:['D82'],ct:['D92','D82'],sft:['D83'],aa:['D84'],tp:['D96','D97'],katy:n==='Texas Special'?['D248']:['D97'],frisco:['D97'],sp:n.startsWith('Beaumont')?['D97']:['D265','D266'],sf:['D286','D287'],bri:['D238'],fw:['D238']}[k]
  const direct={'Sam Houston Zephyr':[[0,1,2],[0,1,2]],'Twin Star Rocket':[[6,7,8],[0,1,2]],'Houston motor train':[[0,4],[0,4]],'Texas Zephyr':[[0,1],[6,7]],'Gulf Coast Special':[[0,1],[6]]}[n]?.[dir]||[]
- const compare={Sunbeam:[0,1],Hustler:[0,4],Owl:[0,7],'Paris line':dir?[]:[0,1,2,6],'Fort Worth connection':dir?[0,1]:[0],'California Sunshine Special':dir?[]:[0,1],'Texas Special':dir?[4,5,8]:[0,3],'Texas Sunshine Special':dir?[0,1]:[6,7],'The Texan':dir?[0,1]:[5,6],'Fast Mail · No. 4':[0,1,2],'Gulf Coast Special':dir?[7]:[]}[n]||[]
+ const compare={Sunbeam:[0,1],Hustler:[0,4],Owl:[0,7],'Paris line':dir?[]:[0,1,2,6],'Fort Worth connection':dir?[1]:[0],'California Sunshine Special':dir?[]:[0,1],'Texas Special':dir?[4,5,8]:[0,3],'Texas Sunshine Special':dir?[0,1]:[6,7],'The Texan':dir?[0,1]:[5,6],'Fast Mail · No. 4':[0,1,2],'Gulf Coast Special':dir?[7]:[]}[n]||[]
  const grade=(j,i)=>direct.includes(i)?'Verified':compare.includes(i)||n==='Fort Worth'||(n==='Houston express'&&!dir)||(n==='Greenville via Garland')||(n==='Memphis via Texarkana'&&[0,1,4].includes(i))||(n==='Sherman via Celina'&&!dir&&!i&&[0,3].includes(j))?'Estimated':!i?'Invented':'Extrapolated'
  const byTrip=mins.map((m,j)=>{
   const row=offsets.slice()

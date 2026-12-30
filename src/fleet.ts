@@ -32,7 +32,8 @@ function fleetStation(p,t){
  return mix(p[lo].s,p[hi].s,(t-p[lo].ref)/(p[hi].ref-p[lo].ref))
 }
 function articulatedM(v){
- const p=v.coach?COACHES.arms[v.arm].points:fleetProfile(v.kind?v.route:-1),s=fleetStation(p,v.s),h=v.kind?operatingLine(v.route).truck:4.44
+ const arm=v.coach&&(v.mainline?RAIL:COACHES).arms[v.arm]
+ const p=arm?(arm.travel||arm.points):fleetProfile(v.kind?v.route:-1),s=fleetStation(p,v.s),h=v.truck??(v.kind?operatingLine(v.route).truck:4.44)
  let d=h,a,b
  for(let k=0;k<5;k++){
   a=localAlong(p,s-d);b=localAlong(p,s+d)
@@ -164,7 +165,7 @@ function localWireContact(v,offset){
 function drawLocalPoles(g,vehicles,train){
  g.set()
  function connect(v){
-  if(v.kind==='bus')return
+  if(v.kind==='bus'||v.mainline)return
   const ref=!v.kind,tram=ref||v.kind==='tram',gap=LOCAL_DATA.headGap*.5,pose=articulatedM(v)
   for(const side of tram?[0]:[-gap,gap]){
    const a=world(pose,side,ref?-1.85:tram?-1.05:-.93),b=localWireContact(v,side)

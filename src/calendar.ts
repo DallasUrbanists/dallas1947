@@ -99,7 +99,7 @@ function goTerminal(key,call=null){
 }
 let selectedTerminal='Union Terminal'
 const terminalNotes={
- 'Union Terminal':'Track 1 has a separate rideable demonstration. Other tracks show representative equipment.',
+ 'Union Terminal':'Choose Passenger railroads to travel. Track 1 has a separate ride. Listings below are timetable comparisons.',
  Greyhound:'Choose Regional & intercity coaches to travel. The listings below are timetable comparisons.',
  Interurban:'Board northbound Texas Electric cars at Interurban Terminal.'
 }
@@ -159,10 +159,11 @@ function regionalPage(){
   $('terminalInfo').innerHTML='<div class="mapActions"><button class="primary" id="here">Visit now</button>'+
    '<button class="chip" id="terminalVisit">'+(key==='Union Terminal'?'Meet train':key==='Greyhound'?'Covered drive':'Train sheds')+'</button>' +
    (key==='Greyhound'?'<button class="chip" id="coachBoard">Regional &amp; intercity coaches</button>':'')+
-   (key==='Union Terminal'?'<button class="chip" id="unionFront">Houston Street</button>':'')+'</div>'+
+   (key==='Union Terminal'?'<button class="chip" id="railBoard">Passenger railroads</button><button class="chip" id="unionFront">Houston Street</button>':'')+'</div>'+
    '<p>'+terminalNotes[key]+'</p>'+guideNotes(place.key)
   $('here').onclick=()=>goTerminal(key)
   $('terminalVisit').onclick=place.visit
+  if(key==='Union Terminal')$('railBoard').onclick=()=>show('railroads')
   if(key==='Greyhound')$('coachBoard').onclick=()=>show('coaches')
   if(key==='Union Terminal')$('unionFront').onclick=()=>visitSite(-1,['','Dallas Union Terminal','Houston Street entrance from Ferris Plaza',-72.4,-221.8,-Math.PI/2,.313])
   $('scheduleTitle').textContent=key

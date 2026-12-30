@@ -66,6 +66,7 @@ function streetFlow(t){
  occupancy.clear();traffic=[];lastFleet=traffic
  for(let a of [train,...services,...regional])if(a.kind!=='person'){
    if(a.kind==='tram'&&dist(a,player)>150&&dist(a,riding||player)>150&&(a.x< -170||a.x>1210||a.z>340||a.z< -400))continue
+   for(const unit of powerUnits(a))occupy({...poseM(unit),w:1.55,l:unit.half},true)
    const b=poseM(a)
    occupy({...b,w:a.width/2||a.halfW||1.26,l:a.half||a.halfL||7.25},true)
    if(a.open){

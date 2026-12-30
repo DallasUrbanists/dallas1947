@@ -574,7 +574,10 @@ body[data-reduced=true] #hud{transition:none}
 .coachActions button{flex:1 1 140px}
 #coachSummary{border-left:4px solid var(--carrier);padding:9px 12px;background:#fff9e9;color:#273e3b;font:15px/1.4 Georgia;margin:4px 0 14px}
 #coachSummary p{font:13px/1.45 system-ui;margin:8px 0 2px}
-#sheet[data-view=coaches] #dialog,#sheet[data-view=buses] #dialog,#sheet[data-view=streetcars] #dialog{width:min(680px,96vw)}
+.railGates{display:grid;gap:7px;margin-top:14px}
+.railGates .chip{display:flex;gap:15px;white-space:normal;text-align:left;align-items:center}
+.railGates strong{white-space:nowrap}
+#sheet[data-view=railroads] #dialog,#sheet[data-view=platforms] #dialog,#sheet[data-view=coaches] #dialog,#sheet[data-view=buses] #dialog,#sheet[data-view=streetcars] #dialog{width:min(680px,96vw)}
 .carTicket{color:#203e34;max-width:650px;margin:auto}
 .carHead,.carDirection{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .carHead,.carTicket small{font:700 11px/1.35 system-ui;text-transform:uppercase;letter-spacing:.09em}

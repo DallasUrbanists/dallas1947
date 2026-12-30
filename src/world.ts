@@ -6,12 +6,12 @@ const pen=atlas.getContext('2d'),signs=new Map()
 function letters(txt,fg,bg,font){
  let key=[txt,fg,bg,font].join('|')
  if(!signs.has(key)){
-   const k=signs.size,x=k%8*256,y=Math.floor(k/8)*72
-   if(y>=4032)throw Error('Sign atlas full')
-   pen.fillStyle='#'+bg;pen.fillRect(x,y,256,72);pen.fillStyle='#'+fg
-   pen.font=font.replace(/(\d+)px/,(_,px)=>Math.round(px*.813)+'px');pen.textAlign='center';pen.textBaseline='middle'
-   pen.fillText(txt,x+128,y+38,248)
-   signs.set(key,[[x+2,y+70],[x+254,y+70],[x+254,y+2],[x+2,y+2]].map(q=>[q[0]/2048,q[1]/4096]))
+   const k=signs.size,x=k%8*256,y=Math.floor(k/8)*64
+   if(y>=4096)throw Error('Sign atlas full')
+   pen.fillStyle='#'+bg;pen.fillRect(x,y,256,64);pen.fillStyle='#'+fg
+   pen.font=font.replace(/(\d+)px/,(_,px)=>Math.round(px*.74)+'px');pen.textAlign='center';pen.textBaseline='middle'
+   pen.fillText(txt,x+128,y+34,248)
+   signs.set(key,[[x+2,y+62],[x+254,y+62],[x+254,y+2],[x+2,y+2]].map(q=>[q[0]/2048,q[1]/4096]))
  }
  return signs.get(key)
 }
@@ -209,6 +209,9 @@ function town(furniture,wallsBySide,overhead=null){
  for(let i=-4;i<=15;i++)for(let j=-6;j<=5;j++){
   if(i>=-3&&i<=13&&j>=-4&&j<=3)continue
   let x=88*i+44,z=88*j+44,h=15+rand()*43
+  // Preserve the seed sequence, but clear placeholder skyline blocks
+  // from the new rights-of-way. Surveyed parcels are separate.
+  if(corridor.nearTrack(metres({x,z}),60))continue
   g.block(x,h/2,z,65,h,64,'af9785');g.block(x,h+1,z,44,5,47,'c6a67e')
   for(let u of [-1,1])g.block(x+u*16,h*.54,z,22,h*1.14,61,'b08065')
  }

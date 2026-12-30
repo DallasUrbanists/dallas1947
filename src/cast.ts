@@ -145,6 +145,13 @@ function population(){
   for(const vehicle of services){
    if(vehicle.empty||dist(cam,vehicle)>45)continue
    const p=poseM(vehicle),seed=vehicle.route+(vehicle.coach?vehicle.trip:Math.floor(Number(vehicle.key.split('@')[1])/5))
+   if(vehicle.mainline){
+    for(const [side,z,id,v] of coachRiders){
+     const q=world(p,side*.939,z)
+     show('coach',id,mod(v+seed,6),'sit',t+z,q.x,1.691,q.z,p.yaw,false,[q.x,1.691,q.z,p.yaw,1])
+    }
+    continue
+   }
    const count=Math.min(localSeats.length,Math.max(1,Math.round(vehicle.load/vehicle.capacity*12)))
    for(let j=0;j<count;j++){
     const [s,i]=localSeats[j],x=s*.72,z=-1.9+i*.888

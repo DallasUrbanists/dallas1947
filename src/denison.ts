@@ -52,7 +52,7 @@ const denisonRoutes=DENISON.map((data,i)=>{
  r.platform=q
  return r
 })
-function operatingLine(i){return localRoutes[i]||denisonRoutes[i-localRoutes.length]||coachRoutes[i-localRoutes.length-2]}
+function operatingLine(i){return localRoutes[i]||denisonRoutes[i-localRoutes.length]||scheduledRoutes[i-localRoutes.length-2]}
 
 // Substitute only the legacy illustrative Denison rows. Keep original
 // event records and their provenance in the immutable weekend dataset.
@@ -192,7 +192,7 @@ let blink=null
 function checkCityExit(v,next){
  if(!v||blink)return
  const r=operatingLine(v.route)
- const edge=v.coach?(v.edge&&(!next||next.edge!==v.edge)?{returns:[r.platform]}:null):r.crossings?.find(c=>c.exit&&v.elapsed<=c.seconds&&(!next||next.route!==v.route||next.elapsed>c.seconds))
+ const edge=v.coach?(v.edge&&(!next||next.edge!==v.edge)?{returns:[v.platform||r.platform]}:null):r.crossings?.find(c=>c.exit&&v.elapsed<=c.seconds&&(!next||next.route!==v.route||next.elapsed>c.seconds))
  if(edge){
   blink={phase:'close',at:performance.now(),route:r,edge}
   keys.clear();resetTouch();releaseLook(true);crossing=null

@@ -53,7 +53,7 @@ function atlasScene(){
   const route=v.kind&&v.route!=null?operatingLine(v.route):null
   vehicles.push({name,line,badge:route?.coach?route.line:undefined,current,inbound:!!route?.inbound,viaLakewood:!!route?.viaLakewood,center:atlasFeet(p),angle:atlasBearing(p.yaw+(reverse?PI:0))})
  }
- for(const v of services)if(!v.empty)add(v,v.line+' · '+v.destination,v.electricRail||v.coach?operatingLine(v.route).id:v.line,mode==='local'&&v.key===riding?.key)
+ for(const v of services)if(!v.empty&&(!v.mainline||(riding?.route===v.route&&mode==='local'?riding.key===v.key:!v.rearCar)))add(v,v.line+' · '+v.destination,v.electricRail||v.coach?operatingLine(v.route).id:v.line,mode==='local'&&v.key===riding?.key)
  vehicles.push(...distantElectric,...distantCoaches)
  add(train,'620 · '+destination(train.dir),'',aboard(),train.dir<0)
  add(consist(sec)[1],'Union Terminal · Track 1','',mode==='coach',trainTime(sec).u>71)

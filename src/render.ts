@@ -468,6 +468,12 @@ function graphics(useBabylon){
    const b=new Batch();drawLocalVehicle(b,{route:r.index,open})
    body.set(r.index*2+Number(open),b)
  }
+ for(const line of railRoutes){
+  if(line.back)continue
+  for(const open of [true,false])body.set('coach'+line.name+Number(open),railcar(false,line,open))
+  if(line.family!=='motor')body.set('engine'+line.name,locomotive(line))
+  if(line.spec)body.set('tender'+line.name,locomotive(line,true))
+ }
  if(MILESTONE>=4)for(let kind of ['train','coach','interurban','lorry','handcart']){
    const b=new Batch();drawRegional(b,kind)
    body.set(kind,b)
@@ -566,7 +572,11 @@ function graphics(useBabylon){
     }
    }
    const nearby=services.filter(v=>dist(v,cam)<188)
-   for(let v of nearby)moving(v.route*2+Number(v.open),v)
+   for(let v of nearby){
+    if(!v.mainline){moving(v.route*2+Number(v.open),v);continue}
+    moving('coach'+operatingLine(v.route).name+Number(v.open),v)
+    for(const unit of powerUnits(v))moving(unit.part,unit)
+   }
    for(let a of regional)if(a.kind!=='person'&&dist(a,cam)<155){
      if(a.kind==='taxi')draws[7](placement([a.x,0,a.z,a.yaw]),!seatedView())
      else moving(a.kind,a)

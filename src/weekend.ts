@@ -106,10 +106,7 @@ function regionalActors(sec,dayIndex){
   const seed={key:base,id:0,v:0,line,anim:sec,kind:k,origin:arrival.dest,dest:departure.dest}
   if(sec>=j.start&&sec<=j.end){
     const entry=1-ease((sec-j.start)/(j.arr-j.start)),exit=ease((sec-j.dep)/(j.end-j.dep))
-    if(rail){
-      const z=-235-93*entry+147*exit,a=trackX(z-7),b=trackX(z+7)
-      out.push({...seed,x:(a+b)/2-12.4*(lane+1),z,yaw:Math.atan2(b-a,14),halfW:1.54,halfL:9.78})
-    }else if(!bus){
+    if(!rail&&!bus){
       out.push({...seed,x:827.98+4.38*(entry+exit),z:lane?-154:-144.35,yaw:Math.PI/2,halfW:1.26,halfL:7.18})
     }
   }

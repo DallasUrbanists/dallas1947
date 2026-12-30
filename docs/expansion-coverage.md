@@ -1,4 +1,4 @@
-# Playable coverage · Expansion 01–07
+# Playable coverage · Expansion 01–08
 
 Generated with `node tests/expansion.cjs --write` after a build. 81 cards, 16 carriers, 483 direction and calendar boards, 14798 listed trips including repeated return listings.
 
@@ -6,7 +6,7 @@ building 1710, street 567, park 26, rail 25, water 2508. 17 places, 15 locators,
 
 1651 local intermediate calls and remote timetable points, 744 distinct labels, 934 local platform groups. Local endpoints are separate. Names are not unique station IDs.
 
-Streetcar 18, Bus 15, Trolley coach 2, interurban 2, coach 21, bus 1, steam 18, streamliner 3, motor 1. Fleet column uses local mode or regional illustration family. 22 streetcar directions, 26 motor bus directions, 4 trolley coach directions and 0 Downtown fragments, plus the separate PCC 620 and Track 1 demonstrations. Terminal scenes do not establish a ride.
+Streetcar 18, Bus 15, Trolley coach 2, interurban 2, coach 21, bus 1, steam 18, streamliner 3, motor 1. Fleet column uses local mode or regional illustration family. 22 streetcar directions, 26 motor bus directions, 4 trolley coach directions and 0 Downtown fragments, 43 scheduled railroad directions, plus the separate PCC 620 and Track 1 demonstrations. Terminal scenes do not establish a ride.
 
 drt = Dallas Railway & Terminal Company (DR&T)  
 ter = Texas Electric Railway  
@@ -90,25 +90,25 @@ Sherman–Houston connection | sft | coach | Reverse | 1/6 | 6 | 2/2 · 2/2 · 2
 Oklahoma City connection | sft | coach | Reverse | 1/3 | 3 | 2/2 · 2/2 · 2/2 | 28.3 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
 El Paso via Fort Worth | aa | coach | Reverse | 1/5 | 3 | 1/1 · 1/1 · 1/1 | 33.7 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
 St. Louis connection | aa | coach | Reverse | 1/2 | 3 | 1/1 · 1/1 · 1/1 | 31.0 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
-Texas Sunshine Special | tp | steam | Reverse | 1/8 | 12 | 1/1 · 1/1 · 1/1 | 33.8 | No through ride | Pass | Open
-California Sunshine Special | tp | steam | Reverse | 1/6 | 7 | 1/1 · 1/1 · 1/1 | 39.0 | No through ride | Pass | Open
-The Texan | tp | steam | Reverse | 1/7 | 12 | 1/1 · 1/1 · 1/1 | 40.1 | No through ride | Pass | Open
-The Southerner | tp | steam | Reverse | 1/10 | 12 | 1/1 · 1/1 · 1/1 | 36.0 | No through ride | Pass | Open
-Fast Mail · No. 4 | tp | steam | — | 1/6 | 12 | 1 · 1 · 1 | 31.3 | No through ride | Pass | Open
-New Orleans connection | tp | steam | Reverse | 1/7 | 12 | 1/1 · 1/1 · 1/1 | 33.2 | No through ride | Pass | Open
-Texas Special | katy+frisco | steam | Reverse | 1/9 | 6 | 1/1 · 1/1 · 1/1 | 39.6 | No through ride | Pass | Open
-Bluebonnet | katy+frisco | steam | Reverse | 1/9 | 6 | 1/1 · 1/1 · 1/1 | 36.0 | No through ride | Pass | Open
-Oil Field Special | frisco | steam | Reverse | 1/3 | 1 | 1/1 · 1/1 · 1/1 | 28.6 | No through ride | Pass | Open
-Katy Limited | katy | steam | Reverse | 1/10 | 6 | 1/1 · 1/1 · 1/1 | 38.8 | No through ride | Pass | Open
-Katy Flyer | katy | steam | Reverse | 1/10 | 6 | 1/1 · 1/1 · 1/1 | 34.3 | No through ride | Pass | Open
-Sunbeam | sp | steam | Reverse | 1/2 | 3 | 1/1 · 1/1 · 1/1 | 56.3 | No through ride | Pass | Open
-Hustler | sp | steam | Reverse | 1/5 | 3 | 1/1 · 1/1 · 1/1 | 42.0 | No through ride | Pass | Open
-Owl | sp | steam | Reverse | 1/8 | 3 | 1/1 · 1/1 · 1/1 | 35.5 | No through ride | Pass | Open
-Beaumont mixed train | sp | steam | Reverse | 1/8 | 3 | 1/1 · 1/1 · 1/1 | 20.8 | No through ride | Pass | Open
-Paris line | sf | steam | Reverse | 1/7 | 7 | 1/1 · 1/1 · 1/1 | 26.9 | No through ride | Pass | Open
-Fort Worth connection | sf | steam | Reverse | 1/2 | 5 | 1/1 · 1/1 · 1/1 | 92.8 | No through ride | Pass | Open
-Sam Houston Zephyr | bri | streamliner | Reverse | 1/3 | 6 | 1/1 · 1/1 · 1/1 | 53.7 | No through ride | Pass | Open
-Twin Star Rocket | bri | streamliner | Reverse | 1/9 | 18 | 1/1 · 1/1 · 1/1 | 69.4 | No through ride | Pass | Open
-Houston motor train | bri | motor | Reverse | 1/5 | 5 | 1/1 · 1/1 · 1/1 | 36.5 | No through ride | Pass | Open
-Texas Zephyr | fw | streamliner | Reverse | 1/8 | 1 | 1/1 · 1/1 · 1/1 | 43.5 | No through ride | Pass | Open
-Gulf Coast Special | fw | steam | Reverse | 1/8 | 1 | 1/1 · 1/1 · 1/1 | 35.7 | No through ride | Pass | Open
+Texas Sunshine Special | tp | steam | Reverse | 1/8 | 10 | 1/1 · 1/1 · 1/1 | 33.8 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+California Sunshine Special | tp | steam | Reverse | 1/6 | 3 | 1/1 · 1/1 · 1/1 | 39.0 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+The Texan | tp | steam | Reverse | 1/7 | 10 | 1/1 · 1/1 · 1/1 | 40.1 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+The Southerner | tp | steam | Reverse | 1/10 | 10 | 1/1 · 1/1 · 1/1 | 36.0 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Fast Mail · No. 4 | tp | steam | — | 1/6 | 10 | 1 · 1 · 1 | 31.2 | Union Terminal · eastbound | Pass | Rail tests · yard inferred
+New Orleans connection | tp | steam | Reverse | 1/7 | 10 | 1/1 · 1/1 · 1/1 | 33.2 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Texas Special | katy+frisco | steam | Reverse | 1/9 | 4 | 1/1 · 1/1 · 1/1 | 39.5 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Bluebonnet | katy+frisco | steam | Reverse | 1/9 | 4 | 1/1 · 1/1 · 1/1 | 36.0 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Oil Field Special | frisco | steam | Reverse | 1/3 | 1 | 1/1 · 1/1 · 1/1 | 28.6 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Katy Limited | katy | steam | Reverse | 1/10 | 4 | 1/1 · 1/1 · 1/1 | 38.7 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Katy Flyer | katy | steam | Reverse | 1/10 | 4 | 1/1 · 1/1 · 1/1 | 34.3 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Sunbeam | sp | steam | Reverse | 1/2 | 1 | 1/1 · 1/1 · 1/1 | 56.2 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Hustler | sp | steam | Reverse | 1/5 | 1 | 1/1 · 1/1 · 1/1 | 42.0 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Owl | sp | steam | Reverse | 1/8 | 1 | 1/1 · 1/1 · 1/1 | 35.5 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Beaumont mixed train | sp | steam | Reverse | 1/8 | 3 | 1/1 · 1/1 · 1/1 | 20.8 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Paris line | sf | steam | Reverse | 1/7 | 7 | 1/1 · 1/1 · 1/1 | 26.8 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Fort Worth connection | sf | steam | Reverse | 1/2 | 5 | 1/1 · 1/1 · 1/1 | 44.0 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Sam Houston Zephyr | bri | streamliner | Reverse | 1/3 | 4 | 1/1 · 1/1 · 1/1 | 53.7 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Twin Star Rocket | bri | streamliner | Reverse | 1/9 | 4 | 1/1 · 1/1 · 1/1 | 42.1 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Houston motor train | bri | motor | Reverse | 1/5 | 3 | 1/1 · 1/1 · 1/1 | 36.4 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Texas Zephyr | fw | streamliner | Reverse | 1/8 | 1 | 1/1 · 1/1 · 1/1 | 43.5 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Gulf Coast Special | fw | steam | Reverse | 1/8 | 1 | 1/1 · 1/1 · 1/1 | 35.7 | Union Terminal · both ways | Pass | Rail tests · yard inferred

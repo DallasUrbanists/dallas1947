@@ -52,7 +52,7 @@ function changeCameraDistance(distance){
  if(orbit){
   orbit.radius=clamp(distance,rideDistanceMin(),rideDistanceMax())
   if(orbit===rideView.follow){
-   const key=rideView.key==='coach'?'trainDistance':'rideDistance'
+   const key=rideView.key==='coach'||riding?.mainline?'trainDistance':'rideDistance'
    cameraSettings[key]=orbit.radius;storeCameraSettings()
   }else orbit.pitch=ridePitch(orbit.pitch,orbit.radius)
   paintCameraPanel();return

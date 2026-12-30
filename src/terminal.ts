@@ -44,7 +44,7 @@ function terminalRail(i){return -Math.floor(i/2)*12.4-(i%2)*4.3}
 function terminal(){
  let g=new Batch(),bal='b9a48a',iron='3a4846'
  g.tile(-182,-202,122,358,.018,'706553')
- // The ten track/five canopy arrangement is schematic. Only the first is operable.
+ // The ten track/five canopy arrangement is schematic. Track 1 retains the short demonstration.
  for(let i=0;i<10;i++){
   const dx=terminalRail(i)
   for(let z=-344;z< -34;z+=2){
@@ -72,7 +72,7 @@ function terminal(){
     for(let s of [-1,1])g.rod([0,4.19,z],[s*2.9,5.91,z],.092,teal,5)
     g.block(0,5.08,z+2,.38,.137,1.34,'fff5cb')
     if(j%3===0)for(let s of [-1,1]){
-     g.sign(.95*s,4.28,z-.16,1.02,.68,'TRACK '+(2*i+1),cream,ink)
+     g.sign(.95*s,4.28,z-.16,1.02,.68,'TRACK '+(2*i+(s>0?1:2)),cream,ink)
     }
    }
  }
@@ -82,8 +82,8 @@ function terminal(){
  return g
 }
 const bronzeRail='b89251'
-function railcar(engine){
- const g=new Batch(),hull='214041',trim='dcb266',roof='464b4b',leather='823f30'
+function railcar(engine,r=null,open=false){
+ const g=new Batch(),hull=r?.hull||'214041',trim=r?.trim||'dcb266',roof='464b4b',leather='823f30'
  g.block(0,1.05,0,3.02,.37,19.91,hull)
  g.block(0,.72,0,.3,.21,20.71,ink)
  for(let z of [-7.28,7.28]){
@@ -99,6 +99,18 @@ function railcar(engine){
    g.pole(0,3.56,10.04,.226,.35,'fff9cd')
    for(let z of [-5,2,5])g.pole(0,4.4,z,.73,.29,ink)
  }else{
+   if(r&&!open){
+    g.block(1.462,2.27,8.8,.134,2.34,1.4,hull)
+    g.block(1.464,2.74,8.8,.149,.97,1.04,'394958')
+    g.block(1.56,2.15,8.33,.049,.42,.048,trim)
+   }
+   if(r?.family==='motor'){
+    g.block(0,2.55,9.67,2.74,2.57,.47,hull)
+    g.block(0,3.05,9.998,2.68,.82,.049,ink)
+    g.block(0,3.05,10.03,.121,.82,.081,trim)
+    g.pole(0,3.64,10.04,.19,.32,'fff4c5')
+    g.pole(0,4.37,6,.42,.42,ink)
+   }
    g.tile(0,0,3,19.89,1.242,'5a4134')
    for(let j=0;j<3;j++)g.block(1.657-.084*j,.495+.242*j,8.8,.214,.142,1.36,'715647')
    for(let z of [8.09,9.51])g.pole(1.608,.88,z,.038,2.04,trim,6)
@@ -127,20 +139,20 @@ function railcar(engine){
    g.block(0,3.654,-1.477,19.94,.59,.14,hull)
    g.block(!engine&&s>0?-.96:0,2.061,-1.556,!engine&&s>0?18:19.91,.089,.06,trim)
    g.block(0,3.402,-1.556,19.91,.073,.06,trim)
-   g.sign(0,3.718,-1.56,8,.39,'T E X A S     &     P A C I F I C',trim,hull,'bold 70px Georgia')
+   g.sign(0,3.718,-1.56,8,.39,r?.label||'T E X A S     &     P A C I F I C',trim,hull,'bold 70px Georgia')
    for(let j=-6;j<=6;j++){
      g.block(j*1.6,2.78,-1.45,.25,1.46,.169,hull)
      if(engine)g.front(j*1.6,2.76,-1.59,1.23,.71,ink)
    }
-   g.sign(0,1.56,-1.56,1.69,.376,engine?'  4 1  ':'  P U L L M A N  ',cream,hull)
+   g.sign(0,1.56,-1.56,r?4.8:1.69,.376,r?r.name.toUpperCase():engine?'  4 1  ':'  P U L L M A N  ',cream,hull)
  }
  return g
 }
 function terminalDistrict(p){
- return p.x< -91&&p.x>=-148.35&&p.z>=-281&&metres(p).z<=-155.8
+ return p.x< -91&&p.x>=-199&&p.z>=-281&&metres(p).z<=-155.8
 }
 function stationWalk(p){
- if(p.x< -148.35||p.z< -281)return false
+ if(p.x< -148.35||p.z< -281)return island(p)>=0
  const q=metres(p),u=Math.abs(q.z-unionZ)
  if(q.z> -155.8||q.x< -144.62&&q.z> -191.5)return false
  const edge=unionFront+(u>22.04?-1.22:u>15.45?.1:0)

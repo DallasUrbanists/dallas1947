@@ -102,7 +102,7 @@ function readPosition(){
  try{
   const s=JSON.parse(localStorage.getItem(positionKey)),p=s?.p
   if(p&&[p.x,p.z,p.yaw,p.pitch,s.sec,s.facing].every(Number.isFinite)&&
-     ((p.x>=-148.35&&p.x<=extent.east&&p.z>=extent.south&&p.z<=extent.north)||corridorWalk(p)&&cityLimit(atlasFeet(metres(p))).inside)&&
+     (island(p)>=0||(p.x>=-148.35&&p.x<=extent.east&&p.z>=extent.south&&p.z<=extent.north)||corridorWalk(p)&&cityLimit(atlasFeet(metres(p))).inside)&&
      Math.abs(p.pitch)<=PI/2&&s.sec>=0&&s.sec<86400&&[0,1,2,3].includes(s.day)&&
      ['foot','bench','local','ride','seat','coach'].includes(s.mode))return s
  }catch{}
@@ -157,6 +157,9 @@ function action(){
  if(mode==='coach')return cameraSettings.mode==='first'&&trainTime(sec).open?'Step off · Union Terminal':coachSeat?'Stand up':'Take a window seat'
  if(mode==='foot'){
    if(terminalDistrict(player)){
+    const car=openCar()
+    if(car?.mainline)return 'Board '+car.line+' · '+car.destination
+    if(island(player)>=0&&Math.abs(player.z-midwayZ)<5)return 'Change platforms'
     if(dist(player,berth)<5.6)return trainTime(sec).open?'Board passenger train':'Meet the train'
     return ''
    }
@@ -195,6 +198,7 @@ function interact(){
    else {satDown=!satDown;player.yaw=satDown?-1.19:0;player.pitch=-.035}
    return
  }
+ if(cmd==='Change platforms'){show('platforms');return}
  if(cmd==='See local departures'){show('lines');return}
  if(cmd.startsWith('Board ')&&cmd.includes(' · ')){joinCar(openCar());return}
  if(cmd==='About Titche-Goettinger'){show('titche');return}
@@ -368,6 +372,13 @@ function updateHud(cam){
    let tt=trainTime(sec)
    $('where').textContent=mode==='coach'?'Union Terminal · Coach':'Union Terminal'
    $('route').textContent=(mode==='coach'?'':playerDistance(dist(metres(player),metres(berth)))+' to train  ·  ')+(tt.open?'Departs in ':'Returns in ')+waitText(tt.remaining)
+   if(mode==='foot'&&island(player)>=0){
+    const car=services.find(v=>v.mainline&&v.open&&island(stopSpot(v))===island(player)&&dist(player,stopSpot(v))<5)
+    if(car){
+     $('where').textContent=car.platform.name
+     $('route').textContent=operatingLine(car.route).name+' · '+(car.final?'Arrived':'Departs in '+waitText(car.left))
+    }else if(dist(player,berth)>=5.6)$('route').textContent='Midway stairs · '+playerDistance(Math.abs(player.z-midwayZ))
+   }
  }
  if(inside){
   $('where').textContent='Skillern’s'
@@ -387,7 +398,7 @@ function updateHud(cam){
  $('compass').textContent=['N','NE','E','SE','S','SW','W','NW'][mod(Math.round(cam.yaw*4/PI),8)]
  $('exit').hidden=!(mode==='coach'&&trainTime(sec).open)&&!(aboard()&&train.open&&(train.j===boardedAt||cameraSettings.mode==='third'))
  routeStrip();connectionHud()
- if(mode==='foot'&&corridorWalk(player)){
+ if(mode==='foot'&&!station&&corridorWalk(player)){
   const here=metres(player)
   let stop=pairRoutes[0].stops[0],distance=Infinity
   for(const r of cityLines)for(const q of r.stops){
@@ -420,7 +431,7 @@ function jump(t,i=-1){
  resume();notify(dayLabel[activeDay]+'  ·  '+clock(sec,false))
 }
 function show(which){
- if(which==='lines'&&riding?.coach)which='coaches'
+ if(which==='lines'&&riding?.coach)which=riding.mainline?'railroads':'coaches'
  if(which==='lines'&&riding?.electricRail){
   if(typeof history!=='undefined')history.pushState(null,'','#atlas/routes/'+operatingLine(riding.route).id)
   openAtlas();return

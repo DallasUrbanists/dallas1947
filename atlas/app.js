@@ -1,5 +1,5 @@
 // Display copies only. Passenger estimates must not alter dispatch or simulation.
-function atlasNetwork(city,services){
+function atlasNetwork(city,services,collect){
  const length=([a,b])=>Math.hypot(b[0]-a[0],b[1]-a[1])
  const local=city.routes.map(r=>{
   const mate=city.routes.find(x=>x.line==throughEnds[r.line])
@@ -192,7 +192,7 @@ function atlasNetwork(city,services){
   "Paris line":[["paris","Wylie","Farmersville","Celeste","Ladonia","Paris"]],
   "Fort Worth connection":[["santa",[32.35,-97.38],"Fort Worth"]],
   "Sam Houston Zephyr":[["irving","Fort Worth"],["rock","Waxahachie","Corsicana","Teague",[30.71,-96.11],"Houston"]],
-  "Twin Star Rocket":[["irving","Fort Worth",[33.77,-97.73],"El Reno",[36.4,-97.88],"Wichita",[38.05,-97.35],"Kansas City","Des Moines",[43.15,-93.2],"St. Paul","Minneapolis"],["rock","Waxahachie","Corsicana","Teague",[30.71,-96.11],[36.4,-97.88],"Houston"]],
+  "Twin Star Rocket":[["irving","Fort Worth",[33.77,-97.73],"El Reno",[36.4,-97.88],"Wichita",[38.05,-97.35],"Kansas City","Des Moines",[43.15,-93.2],"St. Paul","Minneapolis"],["rock","Waxahachie","Corsicana","Teague",[30.71,-96.11],"Houston"]],
   "Houston motor train":[["rock","Waxahachie","Corsicana","Teague",[30.71,-96.11],"Houston"]],
   "Texas Zephyr":[["irving","Fort Worth",[33.23,-97.59],"Wichita Falls","Childress","Amarillo",[36.06,-102.52],[37.17,-104.5],"Pueblo","Colorado Springs","Denver"]],
   "Gulf Coast Special":[["irving","Fort Worth",[33.23,-97.59],"Wichita Falls","Childress","Amarillo",[36.06,-102.52],[37.17,-104.5],"Pueblo","Colorado Springs","Denver"]]
@@ -234,6 +234,8 @@ function atlasNetwork(city,services){
   trunk:[...to(paris,[7500,0]),...rail('Texas Trunk')],
   paris,santa:[...belt,...from(sf.slice().reverse(),[3335,7040])]
  }
+ if(collect)collect(roads)
+ Object.assign(roads,city.railAccess)
  const bundles=new Map()
  const remote=services.map(s=>{
   const train=s.group==='Railroad',electricCar=s.plate==='interurban'
@@ -242,7 +244,7 @@ function atlasNetwork(city,services){
   const bay={'Fort Worth local':1,'Greenville via Garland':1,'Memphis via Texarkana':2,
    'San Antonio via Austin':1,'Houston via Waco':2,'Corpus Christi through service':2,'Tulsa via Sherman':0,
    'El Paso via Ranger':1,'Oklahoma City via Denton':2,'Golden Gate Limited':1,'Pacific Coast Limited':1}[s.name]||0
-  const origin=gate?.[bay]??(s.name==='Denison line'?city.denison[0]:train?union:electricCar?electric:coach)
+  const origin=gate?.[bay]??(s.name==='Denison line'?city.denison[0]:train?(city.railAccess?.union||union):electricCar?electric:coach)
   const positions=new Map([['Dallas',origin]])
   function leg([key,...stops]){
    if(!key)return [origin]

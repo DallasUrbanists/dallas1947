@@ -128,7 +128,7 @@ addEventListener('message',(e:MessageEvent)=>{
  }
  if(e.data?.type==='coach'){
   const {id,day,back,trip}=e.data
-  const r=coachRoutes.find(r=>r.id===id&&r.back===back)
+  const r=scheduledRoutes.find(r=>r.id===id&&r.back===back)
   if(!r||![0,1,2].includes(day)||!Number.isInteger(trip)||r.days[day].starts[trip]==null)return
   closeAtlas()
   uiLaunch(()=>meetCoach(r,day,trip))

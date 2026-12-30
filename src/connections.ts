@@ -37,6 +37,7 @@ function openCar(){
  for(let v of services){
   if(!v.open||v.final||v.left<.45)continue
   let at=dist(player,stopSpot(v)),door=dist(player,{x:v.doorX,z:v.doorZ})
+  if(v.mainline&&(at>3.25||local(v,player).x<1.8||island(player)!==island(stopSpot(v))))continue
   if(at>4.55&&(door>2.4||local(v,player).x<=0))continue
   if(operatingLine(v.route).stops[v.stop].inside===false)continue
   const rank=at-(v.route===chosenLine&&v.stop===chosenStop?5:0)
@@ -65,7 +66,7 @@ function joinCar(v){
 function stepDown(){
  const v=riding
  if(!v)return
- const r=operatingLine(v.route),j=Math.min(v.stop,r.stops.length-1),q=r.stops[j]
+ const r=operatingLine(v.route),j=Math.min(v.stop,r.stops.length-1),q=v.platform||r.stops[j]
  if(v.electricRail){if(leaveElectric(r))notify('Interurban Terminal  ·  Dallas');return}
  if(q.inside===false){streetcarLanding({returns:r.stops.filter(s=>s.inside)});return}
  placePassenger(q);notify(q.name+'  ·  N for connections')
@@ -85,6 +86,7 @@ function syncRider(){
 }
 function passengerCamera(v){
  const a=riding
+ if(a.mainline)return {...v,...world(a,satDown?-.939:0,satDown?-2.4:aisle),y:satDown?2.46:2.87,yaw:a.yaw+player.yaw,zoom:1.31}
  return {...v,...world(a,satDown?-.72:0,satDown?-1.9:aisle),y:a.floor+(satDown?1.15:1.6),yaw:a.yaw+player.yaw,zoom:1.25}
 }
 function connectionHud(){

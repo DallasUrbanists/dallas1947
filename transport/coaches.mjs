@@ -32,8 +32,8 @@ const gap=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 const round=n=>+n.toFixed(5)
 // Store only changes of acceleration. Keep two-metre samples around bends.
 // Cruise and long acceleration stretches need only their endpoints.
-function envelope(points,end,back){
- const motion=leg(points,0,end,0,{a:.93,v:19,limit:s=>{
+export function envelope(points,end,back,limits=null){
+ const motion=leg(points,0,end,0,limits||{a:.93,v:19,limit:s=>{
   const d=back?end-s:s
   return d<1200?8.5:d<3500?12.4:d<7500?15.6:19
  }})

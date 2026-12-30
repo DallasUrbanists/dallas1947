@@ -172,7 +172,7 @@ const uiItem=(id,title,desc,icon='pin')=>'<button class="navItem" id="'+id+'"><s
 const uiSub=(sub:string)=>'<p class="uiSub">'+sub+'</p>'
 const screenNames={
  graphics:'Graphics',camera:'Player camera',
- 'game-menu':'Game menu',coaches:'Regional & intercity coaches',streetcars:'Streetcars',buses:'Buses & trolley coaches',experience:'Choose an experience',settings:'Settings & controls',
+ 'game-menu':'Game menu',platforms:'Change platforms',railroads:'Passenger railroads',coaches:'Regional & intercity coaches',streetcars:'Streetcars',buses:'Buses & trolley coaches',experience:'Choose an experience',settings:'Settings & controls',
  'input-choice':'Choose controls','confirm-home':'Return to title?',help:'How to play',
  places:'City map',lines:'City map',departures:'City map',time:'Day & time',about:'About the project',
  titche:'Titche-Goettinger',main:'Main at Ervay',landmarks:'Commerce at Akard',
@@ -195,6 +195,10 @@ function uiPage(which){
    const openGamePage=page=>playing||mapOnly?show(page):uiLaunch(()=>{exploreDallas();show(page)})
    uiBind('menuMap',()=>openAtlas('menuMap'));uiBind('menuGuide',()=>openGamePage('places'));uiBind('menuTime',()=>show('time'))
    uiBind('menuSettings',()=>show('settings'));uiBind('atlasBtn',()=>openAtlas('directory'));uiBind('menuProject',()=>show('about'));uiBind('menuHome',()=>playing?show('confirm-home'):resume())
+ }else if(which==='platforms'){
+  platformBoard()
+ }else if(which==='railroads'){
+  coachPicker(riding?.mainline?operatingLine(riding.route):railRoutes[0],0)
  }else if(which==='coaches'){
   coachPicker(riding?.coach?operatingLine(riding.route):undefined,riding?.coach?riding.trip:null)
  }else if(which==='streetcars'||which==='buses'){
@@ -204,9 +208,9 @@ function uiPage(which){
  }else if(which==='experience'){
    out.innerHTML=uiSub('Start anywhere in the reconstructed city.')+'<h3 class="groupHead">Explore places</h3><div class="experienceGrid">'+
    uiItem('placeRecord','Commerce & Record','A street corner and streetcar turn')+uiItem('stpaul','St. Paul','Titche-Goettinger and Main Street')+uiItem('ervay','Ervay','Neiman Marcus and the Mercantile')+uiItem('akard','Akard','The Adolphus and Magnolia')+uiItem('visit','Skillern’s','Step inside the corner drugstore')+uiItem('shopWindows','Neiman Marcus','Browse imagined spring window displays')+'</div><h3 class="groupHead">Ride and discover transit</h3><div class="experienceGrid">'+
-   uiItem('allStreetcars','All streetcars','Choose a line, direction, stop and departure','tram')+uiItem('allBuses','Buses &amp; trolley coaches','Choose a route, direction, stop and departure','tram')+uiItem('allCoaches','Regional &amp; intercity coaches','Choose a carrier, direction and Dallas call','clock')+uiItem('quick','Ride Line 16 · Seventh','Main &amp; St. Paul to Record &amp; Young via Commerce','tram')+uiItem('rideBelmont','1 · Belmont','Myrtle at Lawrence to Matilda at Mockingbird','tram')+uiItem('rideMyrtle','6 · Myrtle','Matilda at Mockingbird to Myrtle at Lawrence','tram')+uiItem('rideDenison','Texas Electric · Denison','Board at Interurban Terminal','tram')+uiItem('rideNorth','Leaving Dallas','Ride north to the city limit · last 48 seconds','tram')+uiItem('rideSouth','Return to Dallas','Ride south from the city limit to Interurban Terminal','tram')+uiItem('tour','City lines','Local streetcars, trolley coaches and buses','tram')+uiItem('terminalStart','Union Terminal','Explore the passenger rail demonstration','tram')+uiItem('terminalBoard','Terminal boards','Regional rail, buses and interurban services','clock')+'</div><h3 class="groupHead">Choose the time</h3>'+uiItem('dates','Day & time','February 28, March 1, March 2 or Typical day','clock')
+   uiItem('allStreetcars','All streetcars','Choose a line, direction, stop and departure','tram')+uiItem('allBuses','Buses &amp; trolley coaches','Choose a route, direction, stop and departure','tram')+uiItem('allCoaches','Regional &amp; intercity coaches','Choose a carrier, direction and Dallas call','clock')+uiItem('allRailroads','Passenger railroads','Choose a train and platform at Union Terminal','clock')+uiItem('quick','Ride Line 16 · Seventh','Main &amp; St. Paul to Record &amp; Young via Commerce','tram')+uiItem('rideBelmont','1 · Belmont','Myrtle at Lawrence to Matilda at Mockingbird','tram')+uiItem('rideMyrtle','6 · Myrtle','Matilda at Mockingbird to Myrtle at Lawrence','tram')+uiItem('rideDenison','Texas Electric · Denison','Board at Interurban Terminal','tram')+uiItem('rideNorth','Leaving Dallas','Ride north to the city limit · last 48 seconds','tram')+uiItem('rideSouth','Return to Dallas','Ride south from the city limit to Interurban Terminal','tram')+uiItem('tour','City lines','Local streetcars, trolley coaches and buses','tram')+uiItem('terminalStart','Union Terminal','Explore the passenger rail demonstration','tram')+uiItem('terminalBoard','Terminal boards','Regional rail, buses and interurban services','clock')+'</div><h3 class="groupHead">Choose the time</h3>'+uiItem('dates','Day & time','February 28, March 1, March 2 or Typical day','clock')
    const go=(id,fn)=>uiBind(id,()=>uiLaunch(()=>{start();fn?.()}))
-   uiBind('allCoaches',()=>show('coaches'));uiBind('allStreetcars',()=>show('streetcars'));uiBind('allBuses',()=>show('buses'))
+   uiBind('allRailroads',()=>show('railroads'));uiBind('allCoaches',()=>show('coaches'));uiBind('allStreetcars',()=>show('streetcars'));uiBind('allBuses',()=>show('buses'))
    go('rideDenison',()=>meetElectric());go('rideNorth',()=>meetElectric('north'));go('rideSouth',()=>meetElectric('inbound'))
    for(const r of pairRoutes)go('ride'+r.destination,()=>localStreet(r.index,0,true))
    go('placeRecord',null);go('stpaul',()=>visitSite(0));go('ervay',ervayStart);go('akard',akardStart);go('visit',shopStart);go('shopWindows',()=>visitNeiman(true));uiBind('quick',()=>uiLaunch(rideSeventh));go('tour',()=>show('lines'));go('terminalStart',meetTrain);go('terminalBoard',()=>show('departures'));uiBind('dates',()=>show('time'))
@@ -247,7 +251,7 @@ function uiPage(which){
    uiBind('confirmHome',()=>{saveSession();disableMotion();autoTried=false;viewing=false;mode='intro';restartTitle();sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',openGameMenu)
  }
 }
-const uiNewPages=['coaches','buses','streetcars','graphics','game-menu','experience','settings','input-choice','confirm-home']
+const uiNewPages=['platforms','railroads','coaches','buses','streetcars','graphics','game-menu','experience','settings','input-choice','confirm-home']
 const uiMapTabs=[['navPlaces','places'],['navTransit','lines'],['navTerminals','departures']]
 const uiMapPages=uiMapTabs.map(([,page])=>page)
 // Observe the natural inner size so tabs, inline actions and disclosure rows
