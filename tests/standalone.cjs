@@ -3,6 +3,28 @@
 const fs=require('fs'),assert=require('node:assert/strict'),vm=require('vm')
 const profile=process.argv.indexOf('--profile'),begin=performance.now()
 const html=fs.readFileSync(profile>0&&process.argv[profile+1]||'dist/index.html','utf8')
+// The dark HUD and cream Help sheet both use kbd. Require the Help
+// keycaps to specify both colors so the HUD foreground cannot leak in.
+function checkTextContrast(selector,background){
+ const rule=html.split(selector+'{')[1]?.split('}')[0]
+ assert(rule,selector)
+ function luminance(css){
+  const hex=css?.replace(/var\((--[\w-]+)\)/g,(_,key)=>html.split(key+':')[1]?.split(';')[0])
+  assert.match(hex||'',/^#[a-f\d]{6}$/i,selector)
+  return hex.slice(1).match(/../g).reduce((sum,v,i)=>{
+   const x=parseInt(v,16)/255
+   return sum+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4)
+  },.05)
+ }
+ const colors=Object.fromEntries(rule.split(';').map(x=>x.split(':')))
+ const ratio=luminance(colors.color)/luminance(background||colors.background)
+ assert(Math.max(ratio,1/ratio)>=4.5,selector+' text contrast')
+}
+checkTextContrast('#dialog .keyRow kbd')
+checkTextContrast('#hudActions kbd')
+checkTextContrast('#hudActions #exit kbd')
+checkTextContrast('#sheet[data-view=time] #go:disabled')
+checkTextContrast('#dialog input::placeholder','#fffaf0')
 const code=html.split('<script type="module">')[1].split('</script>')[0]
 const handlers={},docs={},noop=()=>{}
 const register=(obj,k,v)=>(obj[k]??=[]).push(v)
