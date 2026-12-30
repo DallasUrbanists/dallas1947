@@ -80,6 +80,10 @@ function timePage(){
 }
 const terminalViews={'Union Terminal':[-145.7,-224,-2.04,-.035],'Greyhound':[227.3,-19,2.99,.036],'Interurban':[820.5,-151,.9,.03]}
 function goTerminal(key,call=null){
+ if(call?.dest==='Denison'&&key==='Interurban'){
+  activeDay=call.day
+  meetElectric('platform',call.sec+(call.action==='Depart'?-25:4));return
+ }
  if(call){
    const off=call.action==='Depart'?Math.max(-24,-call.sec):4
    activeDay=call.day
@@ -97,7 +101,7 @@ let selectedTerminal='Union Terminal'
 const terminalNotes={
  'Union Terminal':'Track 1 has a separate rideable demonstration. Other tracks show representative equipment.',
  Greyhound:'Coach calls are staged for comparison. The operator, bay and terminal use remain uncertain.',
- Interurban:'Texas Electric movements at Jackson and Browder are illustrative.'
+ Interurban:'Board northbound Texas Electric cars at Interurban Terminal.'
 }
 function terminalSchedule(key){
  const {calls,next,wraps}=regionalBoard(key,sec,activeDay)

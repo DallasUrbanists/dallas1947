@@ -1,4 +1,4 @@
-# Playable coverage · Expansion 01–03
+# Playable coverage · Expansion 01–04
 
 Generated with `node tests/expansion.cjs --write` after a build. 81 cards, 16 carriers, 483 direction and calendar boards, 14798 listed trips including repeated return listings.
 
@@ -66,7 +66,7 @@ Service | Carrier | Fleet | Return | Calls | Crossings | Trips | mph | Gameplay 
 33 · Kessler | drt | Bus | 33 | 21/21 | 0 | 53/53 · 59/59 · 43/43 | 12.2 | Map only | Pass | Open
 34 · Vickery | drt | Trolley coach | 34 | 32/32 | 0 | 80/80 · 76/76 · 58/58 | 11.0 | Fragment (8 calls) | Pass | Open
 35 · Western Heights | drt | Bus | 35 | 9/11 | 5 | 53/53 · 59/59 · 43/43 | 13.7 | Fragment (7 calls) | Pass | Open
-Denison line | ter | interurban | Reverse | 1/10 | 1 | 16/16 · 16/16 · 16/16 | 23.3 | No through ride | Pass | Open
+Denison line | ter | interurban | Reverse | 1/10 | 1 | 16/16 · 16/16 · 16/16 | 23.4 | Dallas to limit · inbound ride | Pass | Boundary tests · approach inferred
 Waco line | ter | interurban | Reverse | 1/9 | 3 | 16/16 · 16/16 · 16/16 | 22.1 | No through ride | Pass | Open
 Fort Worth local | tmc | coach | Reverse | 1/4 | 3 | 34/34 · 34/34 · 34/34 | 25.0 | No through ride | Pass | Open
 Fort Worth express | tmc | coach | Reverse | 1/2 | 3 | 26/26 · 26/26 · 26/26 | 31.2 | No through ride | Pass | Open

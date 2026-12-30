@@ -52,7 +52,8 @@ function atlasScene(){
   const p=poseM(v)
   vehicles.push({name,line,current,center:atlasFeet(p),angle:atlasBearing(p.yaw+(reverse?PI:0))})
  }
- for(const v of services)add(v,v.line+' · '+v.destination,v.line,mode==='local'&&v.key===riding?.key)
+ for(const v of services)add(v,v.line+' · '+v.destination,v.electricRail?operatingLine(v.route).id:v.line,mode==='local'&&v.key===riding?.key)
+ vehicles.push(...distantElectric)
  add(train,'620 · '+destination(train.dir),'',aboard(),train.dir<0)
  add(consist(sec)[1],'Union Terminal · Track 1','',mode==='coach',trainTime(sec).u>71)
  for(const v of regional)if(['train','interurban','coach'].includes(v.kind))add(v,v.line+' · '+v.dest)

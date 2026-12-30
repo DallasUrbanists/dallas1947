@@ -87,8 +87,10 @@ const state=expr=>vm.runInContext(expr,env)
 function gameCorridorTests(){
  state('gameReady=true')
  require('./belmont.cjs')(state)
+ require('./denison.cjs')(state)
  state("mode='intro';resume();gameReady=false")
 }
+if(process.argv.includes('--denison')){state('gameReady=true');require('./denison.cjs')(state);process.exit(0)}
 if(process.argv.includes('--corridor')){gameCorridorTests();process.exit(0)}
 // Idle movement must not repeatedly invert the survey projection.
 assert(state(`(()=>{
@@ -1646,7 +1648,7 @@ let dated=0
 for(const key of names){
  const board=(sec,day)=>state('regionalBoard('+JSON.stringify(key)+','+sec+','+day+')')
  const rows=board(0,0).calls
- const expected=days.slice(0,3).flat().filter(c=>c.terminal===key).sort((a,b)=>(a.day-b.day)*86400+a.sec-b.sec)
+ const expected=days.slice(0,3).flat().filter(c=>c.terminal===key&&!(key==='Interurban'&&c.dest==='Denison')).concat(key==='Interurban'?state('[0,1,2].flatMap(denisonCalls)'):[]).sort((a,b)=>(a.day-b.day)*86400+a.sec-b.sec)
  assert.deepEqual(Array.from(rows),Array.from(expected))
  assert(rows.every((c,i)=>!i||c.day*86400+c.sec>=rows[i-1].day*86400+rows[i-1].sec))
  dated+=rows.length
@@ -1661,7 +1663,7 @@ for(const key of names){
  assert(typical.wraps);assert.equal(typical.next,0);assert.equal(typical.calls[0].day,3)
  assert.equal(typical.calls.filter(c=>c.day!==3).length,rows.length)
 }
-assert.equal(dated,345)
+assert.equal(dated,363)
 for(let i=0;i<193;i++){
  const marker=ids['marker'+i]
  if(terminalIds.includes(i)){
@@ -1720,7 +1722,7 @@ assert(ids.nextConnection.disabled);assert.match(ids.connectionList.innerHTML,/N
 ids.see0.onclick();assert.equal(state('activeDay'),0)
 assert.equal(state('sec'),weekend.calls[0].sec+4)
 assert.equal(ids.sheet.hidden,true)
-console.log('Verified terminal pins and map fitting, 345 dated calls, repeating-day isolation, midnight, date seeking, scroll and route previews')
+console.log('Verified terminal pins and map fitting, 363 dated calls, repeating-day isolation, midnight, date seeking, scroll and route previews')
 for(const [i,seconds] of [13*3600+43*60,28800,43200,61200,68400].entries()){
  press('t');assert.match(ids.contents.innerHTML,/Typical day/);assert.doesNotMatch(ids.contents.innerHTML,/Meet the|boarding window|Typical Dallas/);ids.day1.onclick()
  ids['preset'+i].onclick();assert.equal(ids.sheet.hidden,false);assert.equal(ids.picker.valueAsNumber,seconds*1000);ids.go.onclick();assert.equal(state('sec'),seconds);assert.equal(state('activeDay'),1);assert.equal(ids.sheet.hidden,true)

@@ -215,7 +215,7 @@ function atlasNetwork(city,services){
  // TxDOT SH 78 (Order 020241), US 77 designation log, 1947 highway map;
  // Union Station track approaches: chicagorailfan.com/stbrdal.html.
  const roads={
-  northElectric:[electric,[970,-660],...rail('Texas Electric · Denison')],
+  northElectric:city.denison,
   southElectric:[electric,[70,-472],[-1650,-45],...viaduct,...rail('Texas Electric · Waco')],
   west:[...highway,[-12130,2650],[-13900,5780],[-21180,7740],[-32600,8450],[-44700,9430],[-51500,10930],geo(towns['Grand Prairie'])],
   north:[elm,[2160,-1880],[3170,-3620],[4040,-9430],[7300,-17600],[9480,-29500],[15300,-43600]],
@@ -237,7 +237,7 @@ function atlasNetwork(city,services){
  const bundles=new Map()
  const remote=services.map(s=>{
   const train=s.group==='Railroad',electricCar=s.plate==='interurban'
-  const origin=train?union:electricCar?electric:coach
+  const origin=s.name==='Denison line'?city.denison[0]:train?union:electricCar?electric:coach
   const positions=new Map([['Dallas',origin]])
   function leg([key,...stops]){
    if(!key)return [origin]
@@ -394,10 +394,10 @@ function openMap(){
  function feature(e){return items[e.target.closest('[data-feature]')?.dataset.feature]}
  function tap({f,unit}){
   if(scene&&unit!=null){
-   const v=scene.vehicles[+unit],route=allRoutes.find(r=>r.line&&r.line==v.line)
+   const v=scene.vehicles[+unit],route=allRoutes.find(r=>r.service?pamphletId(r.service)===v.line:r.line&&r.line==v.line)
    clear()
    return panel('<strong>'+(v.current?'Aboard':'In service')+'</strong><h2>'+esc(v.name)+'</h2>'+
-    (route?go(route,'Show route')+button('data-schedule="drt-'+route.line+'"','View timetable'):''))
+    (route?go(route,'Show route')+button('data-schedule="'+(route.service?pamphletId(route.service):'drt-'+route.line)+'"','View timetable'):''))
   }
   if(f)pick(f,false);else clear()
  }

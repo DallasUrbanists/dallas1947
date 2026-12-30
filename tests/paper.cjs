@@ -64,6 +64,17 @@ for(const r of book)for(let day=0;day<3;day++){
   paper.reverse=returnLine(r)
   paintPaper()
   const plain=paper.face.firstChild.innerHTML
+  if(a.name==='Denison line'){
+   assert(!plain.includes('data-action="electric"'))
+   embedded=true
+   playableLines=[{line:'1',through:true}]
+   paintPaper()
+   const controls=paper.face.firstChild.innerHTML
+   assert(controls.includes('data-action="electric"'))
+   assert(controls.includes(back?'Meet arrival':'Meet car'))
+   assert.equal(controls.split('id="rideTrip"')[1].split('</select>')[0].split('<option ').length-1,16)
+   embedded=false;playableLines=[]
+  }
   const heading=a.group==='Railroad'||a.plate==='interurban'?'Station':'Stop'
   assert(plain.includes('<th scope="col">'+heading+'</th>'))
   for(const label of ['Departure time','Arrival time'])

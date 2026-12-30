@@ -464,7 +464,7 @@ function graphics(useBabylon){
  for(let k of [1,10,12,16])projectBatch(models[k])
  projectBatch(furniture)
  const body=new Map()
- for(const r of localRoutes)for(let open of [true,false]){
+ for(const r of [...localRoutes,...denisonRoutes])for(let open of [true,false]){
    const b=new Batch();drawLocalVehicle(b,{route:r.index,open})
    body.set(r.index*2+Number(open),b)
  }

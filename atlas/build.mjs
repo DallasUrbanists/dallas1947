@@ -1,3 +1,4 @@
+import {denisonSpine,compileDenison} from '../transport/denison.mjs'
 import vm from 'node:vm'
 import {compileBelmont} from '../transport/local/belmont.mjs'
 import {vehicles} from './vehicles.mjs'
@@ -92,7 +93,13 @@ export function buildAtlas(model,files,people,receive=()=>{}){
  const directory=JSON.stringify(records).replaceAll('<','\\u003c')
 
  const city=playerData(model)
- receive(compileBelmont(city))
+ const spine=denisonSpine(city)
+ const atlasFeet=vm.runInNewContext(shared('registration.js')+';atlasFeet')
+ city.denison=spine.map(p=>point(atlasFeet(p)))
+ const catalog=JSON.parse(read('services.json'))
+ const api=vm.runInNewContext(read('paper.js')+'\n'+read('app.js').split('const map=openMap()')[0]+
+  '\n;({corridor,pamphletId,route:atlasNetwork(city,linesCatalog.services).find(r=>r.name==="Denison line")})',{city,linesCatalog:catalog})
+ receive(compileBelmont(city),compileDenison(spine,api))
  const payload=JSON.stringify(city).replaceAll('<','\\u003c')
  const {carriers,services}=JSON.parse(read('services.json'))
  const local=JSON.parse(payload).routes

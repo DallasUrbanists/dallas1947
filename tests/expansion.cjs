@@ -84,10 +84,10 @@ const rows=book.map((card,i)=>{
   }
   days.push(starts.join('/'))
  }
- const status=full.has(card.line)?'Through ride ('+full.get(card.line)+' calls)':fragment?'Fragment ('+fragment.stops.split('|').length+' calls)':card.line?'Map only':'No through ride'
- return [card.name,card.companies.join('+'),card.plate,mate?.line|| (mate?'Reverse':'—'),inside+'/'+calls.length,changes,days.join(' · '),fastest.toFixed(1),status,'Pass',status.startsWith('Through')?'Corridor tests · review pending':'Open'].join(' | ')
+ const status=card.name==='Denison line'?'Dallas to limit · inbound ride':full.has(card.line)?'Through ride ('+full.get(card.line)+' calls)':fragment?'Fragment ('+fragment.stops.split('|').length+' calls)':card.line?'Map only':'No through ride'
+ return [card.name,card.companies.join('+'),card.plate,mate?.line|| (mate?'Reverse':'—'),inside+'/'+calls.length,changes,days.join(' · '),fastest.toFixed(1),status,'Pass',card.name==='Denison line'?'Boundary tests · approach inferred':status.startsWith('Through')?'Corridor tests · review pending':'Open'].join(' | ')
 })
-const output=['# Playable coverage · Expansion 01–03','',
+const output=['# Playable coverage · Expansion 01–04','',
  'Generated with `node tests/expansion.cjs --write` after a build. '+book.length+' cards, '+Object.keys(linesCatalog.carriers).length+' carriers, '+boards+' direction and calendar boards, '+trips+' listed trips including repeated return listings.',
  '',counts(city.objects.map(x=>x.type))+'. '+city.places.length+' places, '+city.locators.length+' locators, '+city.outline.length+' municipal rings.',
  '',stops+' local intermediate calls and remote timetable points, '+names.size+' distinct labels, '+groups.size+' local platform groups. Local endpoints are separate. Names are not unique station IDs.',

@@ -54,7 +54,7 @@ function notify(msg){
  $('notify').textContent=msg;$('notify').hidden=false;noticeEnd=performance.now()+3200
 }
 function refresh(){
- train=transit(sec);services=localTraffic(sec,activeDay)
+ train=transit(sec);services=localTraffic(sec,activeDay).concat(electricTraffic(sec,activeDay))
  regional=MILESTONE>=4?regionalActors(sec,activeDay):[]
  syncRider()
  streetFlow(sec)
@@ -87,6 +87,7 @@ const mainAkardStart={x:690.72,z:96.806,yaw:1.7166,pitch:.2006}
 const positionKey='dallas1947.position.v1'
 let nextPositionSave=0
 function savePosition(){
+ if(blink)return
  if(mode==='intro'||trial||mapOnly)return
  const p={x:player.x,z:player.z,yaw:indoorRig?.yaw??player.yaw,
    pitch:indoorRig?indoorRig.pitch+.13:player.pitch}
@@ -116,7 +117,7 @@ function restorePosition(s){
   bench=benches[s.index]
  }else if(s.mode==='local'){
   const v=services.find(a=>a.key===s.key)
-  if(!v||!Number.isInteger(s.chosenBoard)||s.chosenBoard<0||s.chosenBoard>=localRoutes[v.route].stops.length||
+  if(!v||!Number.isInteger(s.chosenBoard)||s.chosenBoard<0||s.chosenBoard>=operatingLine(v.route).stops.length||
      typeof s.satDown!=='boolean'||!Number.isFinite(s.aisle)||s.aisle< -v.half+1.55||s.aisle>v.door-.62)return false
   riding=v;chosenBoard=s.chosenBoard;satDown=s.satDown;aisle=s.aisle
  }else if(s.mode==='coach'){
@@ -338,6 +339,7 @@ function eyeCamera(){
 }
 function camera(dt=0){return playerCamera(eyeCamera(),dt)}
 function updateHud(cam){
+ electricNotice()
  updateDestination()
  const i=aboard()?train.i:nearest(player),txt=action()
  $('cameraBtn').setAttribute('aria-label','Camera settings ('+(cameraSettings.mode==='third'?'third':'first')+' person selected)')
@@ -416,6 +418,10 @@ function jump(t,i=-1){
  resume();notify(dayLabel[activeDay]+'  ·  '+clock(sec,false))
 }
 function show(which){
+ if(which==='lines'&&riding?.electricRail){
+  if(typeof history!=='undefined')history.pushState(null,'','#atlas/routes/'+operatingLine(riding.route).id)
+  openAtlas();return
+ }
  const shuttle=which==='shuttle',search=which==='guide'
  if(shuttle)which='lines'
  if(search)which='places'
@@ -485,6 +491,7 @@ $('back').onclick=()=>{
  }else openGameMenu()
 }
 addEventListener('keydown',(e:KeyboardEvent)=>{
+ if(blink){e.preventDefault();return}
  if(panel==='atlas'||$('gameLoading').open)return // Escape belongs to the native dialog.
  let k=e.key.toLowerCase()
  if(e.defaultPrevented)return
@@ -605,7 +612,12 @@ function recoverGraphics(){
 function tick(now){
  if(mapOnly)return
  let delta=Math.max(0,(now-last)/1000);last=now
- if(trial&&!document.hidden)hotelFrame(now)
+ if(blink&&!document.hidden){
+  advanceBlink(now)
+  sceneCamera=camera(.016)
+  draw(sec,sceneCamera,train,travelers,traffic)
+  updateHud(sceneCamera)
+ }else if(trial&&!document.hidden)hotelFrame(now)
  else if(mode==='intro'&&!panel&&!document.hidden&&titleFrame(now)){
   requestAnimationFrame(tick);return
  }
@@ -620,6 +632,7 @@ function tick(now){
     refresh()
     if(seventhTour)updateSeventhTour()
     let dt=Math.min(delta,.16)
+    if(blink)dt=0
     applyMotion(dt)
     while(dt>0&&!crossing){move(Math.min(.025,dt));dt-=.025}
   }

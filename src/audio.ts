@@ -61,7 +61,7 @@ function makeAudio(Ctx){
    rail(passenger?39+speed*4:62+speed*23);wheel(passenger?61+speed*7:39+speed*6.5)
    const nearby=services.reduce((a,b)=>!a||dist(b,cam)<dist(a,cam)?b:a,null)
    if(nearby){
-     const d=dist(cam,nearby),r=localRoutes[nearby.route]
+     const d=dist(cam,nearby),r=operatingLine(nearby.route)
      const q=localPose(r,Math.min(r.duration,nearby.age+.05)),dv=(q.s-nearby.s)*20
      traction.place(mode==='local'?0:bearing(nearby),Math.min(.79,7/(d+1))*(inside?.14:1)*(.18+dv*.09))
      whine((nearby.kind==='bus'?47:91)+dv*(nearby.kind==='bus'?5:17))

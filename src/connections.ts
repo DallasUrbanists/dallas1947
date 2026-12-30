@@ -48,7 +48,7 @@ function rideChoice(){
 let chosenBoard=0
 function joinCar(v){
  if(!v)return
- const before=camera(),r=localRoutes[v.route]
+ const before=camera(),r=operatingLine(v.route)
  riding=v;chosenBoard=v.stop;mode='local';satDown=false;aisle=v.door-.91
  player.yaw=0;player.pitch=-.03
  beginRideCamera();walking=false
@@ -61,7 +61,8 @@ function joinCar(v){
 function stepDown(){
  const v=riding
  if(!v)return
- const r=localRoutes[v.route],j=Math.min(v.stop,r.stops.length-1),q=r.stops[j]
+ const r=operatingLine(v.route),j=Math.min(v.stop,r.stops.length-1),q=r.stops[j]
+ if(v.electricRail){if(leaveElectric(r))notify('Interurban Terminal  ·  Dallas');return}
  placePassenger(q);notify(q.name+'  ·  N for connections')
 }
 function syncRider(){
@@ -71,7 +72,9 @@ function syncRider(){
   next=services.find(v=>v.key===riding.nextKey)
   if(next){chosenBoard=0;setLine(next.route,0);notify(next.line+'  ·  '+next.destination)}
  }
- if(!next||next.stop>=localRoutes[next.route].stops.length){if(riding)stepDown();return}
+ checkCityExit(riding,next)
+ if(blink)return
+ if(!next||next.stop>=operatingLine(next.route).stops.length){if(riding)stepDown();return}
  riding=next
  if(next.open&&next.final&&!next.nextKey&&next.left<4)stepDown()
 }
@@ -81,7 +84,7 @@ function passengerCamera(v){
 }
 function connectionHud(){
  if(mode==='local'&&riding){
-   let a=riding,r=localRoutes[a.route]
+   let a=riding,r=operatingLine(a.route)
    $('where').textContent=r.destination
    $('route').textContent=a.turning?'Turning for '+a.name:a.age< -30?'Layover · Departs in '+waitText(-a.age):a.name+' · '+(a.open?'Doors open ':'in ')+waitText(a.left)
    $('lineNo').textContent=r.line

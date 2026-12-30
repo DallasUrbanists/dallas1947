@@ -16,13 +16,13 @@ function project(a,b,p){
  const t=Math.max(0,Math.min(1,((p.x-a.x)*(b.x-a.x)+(p.z-a.z)*(b.z-a.z))/(d(a,b)**2||1)))
  return {t,gap:hypot(a.x+t*(b.x-a.x)-p.x,a.z+t*(b.z-a.z)-p.z)}
 }
-function reduce(pts){
- let max=3,j=0
+function reduce(pts,tolerance=3){
+ let max=tolerance,j=0
  for(let i=1;i<pts.length-1;i++){
   const {gap}=project(pts[0],pts.at(-1),pts[i])
   if(gap>max){max=gap;j=i}
  }
- return j?[...reduce(pts.slice(0,j+1)).slice(0,-1),...reduce(pts.slice(j))]:[pts[0],pts.at(-1)]
+ return j?[...reduce(pts.slice(0,j+1),tolerance).slice(0,-1),...reduce(pts.slice(j),tolerance)]:[pts[0],pts.at(-1)]
 }
 function spine(route){
  const raw=[route.paths[0][0],...route.paths.map(s=>s[1])].map(survey)
@@ -34,10 +34,11 @@ function spine(route){
  return [...reduce(raw.slice(0,young+1)).slice(0,-1),{x:257.5,z:-341},{x:257.5,z:170},
   {x:1091,z:170},{x:1091,z:255},...reduce(raw.slice(pacific)).slice(1)]
 }
-function rail(path){
+export {survey,reduce,rail,leg}
+function rail(path,lateral=fleet.lateral,loop=true){
  const points=[]
  function add(p,yaw,radius=0){
-  const q=shift({...p,yaw},fleet.lateral,0),a=points.at(-1)
+  const q=shift({...p,yaw},lateral,0),a=points.at(-1)
   const s=a?a.s+d(a,q):0
   if(!a||s>a.s+.0001)points.push({...q,yaw,s,radius})
  }
@@ -51,11 +52,12 @@ function rail(path){
   const n=Math.ceil(Math.abs(turn)/.045)
   for(let j=0;j<=n;j++){
    const yaw=h+turn*j/n
-   add({x:p.x+r*(cos(h)-cos(yaw)),z:p.z+r*(sin(yaw)-sin(h))},yaw,Math.abs(r-fleet.lateral))
+   add({x:p.x+r*(cos(h)-cos(yaw)),z:p.z+r*(sin(yaw)-sin(h))},yaw,Math.abs(r-lateral))
   }
  }
  add(path.at(-1),angle(...path.slice(-2)))
  const end=points.at(-1).s
+ if(!loop)return {points,end}
  // Tangent balloon beyond each platform. Two reverse curves join parallel
  // tracks smoothly. Neither platform changes sides during a direction change.
  const R=19,alpha=Math.acos((1+fleet.lateral/R)/2)
@@ -83,7 +85,7 @@ function stoppingPoint(points,end,call){
 }
 // Forward and backward speed envelopes. Stretch slack uniformly. A slow leg
 // can never be rescued by exceeding the existing streetcar limits.
-function leg(points,s0,s1,seconds){
+function leg(points,s0,s1,seconds,limits=fleet){
  const n=Math.ceil((s1-s0)/2),ds=(s1-s0)/n,v=[0],t=[0]
  if(n<4)throw Error('Short stop interval '+[s0,s1])
  let j=1
@@ -92,10 +94,10 @@ function leg(points,s0,s1,seconds){
   while(points[j].s<s)j++
   const a=points[j-1],b=points[j]
   const radius=(b.s-s<4&&b.radius)||(s-a.s<4&&a.radius)
-  v[i]=Math.min(Math.sqrt(v[i-1]**2+2*fleet.a*ds),radius?Math.sqrt(.96*radius):fleet.v)
+  v[i]=Math.min(Math.sqrt(v[i-1]**2+2*limits.a*ds),radius?Math.sqrt(.96*radius):limits.limit?.(s)??limits.v)
  }
  v[n]=0
- for(let i=n-1;i>0;i--)v[i]=Math.min(v[i],Math.sqrt(v[i+1]**2+2*fleet.a*ds))
+ for(let i=n-1;i>0;i--)v[i]=Math.min(v[i],Math.sqrt(v[i+1]**2+2*limits.a*ds))
  for(let i=1;i<=n;i++)t[i]=t[i-1]+2*ds/(v[i-1]+v[i])
  const duration=Math.max(seconds,Math.ceil(t[n])),scale=duration/t[n]
  return {s0,ds,duration,clock:t.map(x=>round(x*scale)),speed:v.map(x=>round(x/scale))}

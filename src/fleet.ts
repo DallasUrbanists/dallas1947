@@ -2,7 +2,7 @@
 // bodies, rail heads and pole shoes. The operating clock stays in the old reference frame.
 const fleetProfiles=new Map()
 function fleetProfile(index){
- if(localRoutes[index]?.through)return localRoutes[index].points
+ if(operatingLine(index)?.through)return operatingLine(index).points
  if(fleetProfiles.has(index))return fleetProfiles.get(index)
  let path
  if(index<0){
@@ -32,7 +32,7 @@ function fleetStation(p,t){
  return mix(p[lo].s,p[hi].s,(t-p[lo].ref)/(p[hi].ref-p[lo].ref))
 }
 function articulatedM(v){
- const p=fleetProfile(v.kind?v.route:-1),s=fleetStation(p,v.s),h=v.kind?localRoutes[v.route].truck:4.44
+ const p=fleetProfile(v.kind?v.route:-1),s=fleetStation(p,v.s),h=v.kind?operatingLine(v.route).truck:4.44
  let d=h,a,b
  for(let k=0;k<5;k++){
   a=localAlong(p,s-d);b=localAlong(p,s+d)
@@ -173,9 +173,9 @@ function drawLocalPoles(g,vehicles,train){
 // Dynamic models are authored in metres, +Z forward, +X towards the passenger's door.
 // One mesh per route and door state. The lookup number is a route key, never a fleet serial.
 function drawLocalVehicle(g,v){
- const r=localRoutes[v.route],rail=r.kind==='tram',electric=r.kind==='trolley',
+ const r=operatingLine(v.route),rail=r.kind==='tram',electric=r.kind==='trolley',
   side=1.21,h=r.half,door=r.door,truck=r.truck,roof=rail?3.29:3.07
- const paint=rail?'9d3425':electric?'265d51':'354d61',stripe=rail?'e9b557':electric?'ecbd62':'bb5237',
+ const paint=r.electricRail?'762539':rail?'9d3425':electric?'265d51':'354d61',stripe=r.electricRail?'d2a362':rail?'e9b557':electric?'ecbd62':'bb5237',
   ivory='eedcb4',rubber='202528',metal='a69b85',oak='83573a',trim='503d30',inside='d8bc8b'
  g.set()
  g.block(0,.53,0,1.81,.27,2*h-.87,'282929')
@@ -238,7 +238,7 @@ function drawLocalVehicle(g,v){
   g.set(0,0,s===1?PI:0)
   g.sign(0,roof-.258,-h-.008,1.691,.365,r.line+'  '+r.destination.toUpperCase(),cream,'151e20','bold 75px Arial')
   g.set(0,0,-PI/2*s)
-  g.sign(0,1.19,-1.203,3.151,.239,'DALLAS  RAILWAY  &  TERMINAL',ivory,paint,'bold 65px Georgia')
+  g.sign(0,1.19,-1.203,3.151,.239,r.electricRail?'TEXAS  ELECTRIC  RAILWAY':'DALLAS  RAILWAY  &  TERMINAL',ivory,paint,'bold 65px Georgia')
   g.sign(s*1.91,roof-.238,-1.211,1.846,.285,r.line+'  '+r.destination.toUpperCase(),cream,'151e20','bold 75px Arial')
   g.set()
  }

@@ -5,7 +5,7 @@ function corridorIndex(){
  const key=(x,z)=>Math.floor(x/span)+','+Math.floor(z/span)
  function put(p,kind){
   const k=key(p.x,p.z)
-  if(!cells.has(k))cells.set(k,{x:(Math.floor(p.x/span)+.5)*span,z:(Math.floor(p.z/span)+.5)*span,roads:[],stops:[],lots:[]})
+  if(!cells.has(k))cells.set(k,{x:(Math.floor(p.x/span)+.5)*span,z:(Math.floor(p.z/span)+.5)*span,roads:[],stops:[],lots:[],electric:[]})
   cells.get(k)[kind].push(p)
  }
  function near(p){
@@ -38,6 +38,18 @@ function corridorIndex(){
   }
   for(const q of r.stops)if(outer(q.platform))put({...q.platform,yaw:q.yaw,line:r.line,terminal:q===r.stops[0]},'stops')
  }
+ // Separate right-of-way. Never extend the pedestrian mask onto the tracks.
+ for(const r of denisonRoutes)for(let i=1;i<r.points.length;i++){
+  const a=r.points[i-1],b=r.points[i],n=Math.ceil((b.s-a.s)/12),len=(b.s-a.s)/n
+  for(let j=0;j<n;j++){
+   const s=a.s+len*(j+.5),p=localAlong(r.points,s)
+   put({...p,s,len,back:r.back,outer:p.z>270},'electric')
+  }
+ }
+ for(const r of denisonRoutes){
+  const p=r.back?r.points.at(-1):r.points[0]
+  put({...world(p,0,r.back?4:-4),yaw:p.yaw,len:8},'electric')
+ }
  const r=pairRoutes[0]
  for(let i=0;i*18<r.length;i++){
   const p=localAlong(r.points,i*18)
@@ -46,10 +58,19 @@ function corridorIndex(){
    const id=i*2+Number(side===1),seed=Math.abs(Math.sin(739*id+.13)*4573)%1
    const shop=seed>.79||p.z>320&&p.z<880,industrial=p.z< -430&&p.z> -1890
    const q={...world(p,(shop?21:25)*side-r.lateral,0),yaw:p.yaw-side*PI/2,id,seed,shop,industrial}
-   if(seed<.13||gap(q)<19||near(q).some(c=>c.stops.some(v=>Math.abs(local(v,q).z-22)<10&&local(v,q).x>0)||
+   if(seed<.13||gap(q)<19||near(q).some(c=>c.electric.some(t=>Math.hypot(t.x-q.x,t.z-q.z)<19)||c.stops.some(v=>Math.abs(local(v,q).z-22)<10&&local(v,q).x>0)||
      c.roads.some(v=>v.loop&&Math.hypot(v.x-q.x,v.z-q.z)<18)||c.lots.some(v=>Math.hypot(v.x-q.x,v.z-q.z)<16)))continue
    put(q,'lots')
   }
+ }
+ // Provisional low-density verge with breaks for open ground.
+ const north=denisonRoutes[0]
+ for(let i=60;i*24<north.end;i++){
+  const p=localAlong(north.points,i*24),seed=hash01(i),side=i%2?1:-1
+  if(seed<.22||p.z<500)continue
+  const q={...world(p,side*(28+seed*21),0),yaw:p.yaw-side*PI/2,id:i+10000,seed,shop:false,industrial:p.z<1250}
+  if(gap(q)>34&&!near(q).some(c=>c.electric.some(t=>Math.hypot(t.x-q.x,t.z-q.z)<23)||
+    c.lots.some(t=>Math.hypot(t.x-q.x,t.z-q.z)<20)))put(q,'lots')
  }
  return {cells,gap,near}
 }
@@ -60,6 +81,25 @@ function corridorWalk(p){
 }
 function corridorBatch(cell,detail){
  const g=new Batch()
+ for(const p of cell.electric){
+  g.set(p.x,p.z,p.yaw)
+  const l=p.len
+  if(p.outer){
+   g.tile(0,0,4.4,l+.36,.002,'817566')
+   if(detail)for(let i=-l/2;i<l/2;i+=.77)g.tile(0,i,2.62,.23,.009,'55483b')
+   if(Math.floor((p.s+l/2)/35)>Math.floor((p.s-l/2)/35)){
+    g.pole(3.7,0,0,.112,6.36,'694e37',7)
+    g.cable([3.7,6.26,0],[0,LOCAL_DATA.wire,0],.052,ink)
+    g.cable([3.7,5.19,0],[1.04,5.93,0],.041,ink)
+   }
+  }
+  for(const side of [-1,1]){
+   const x=LOCAL_DATA.railCenters/2*side
+   g.tile(x,0,.156,l+.086,.023,'352e2b')
+   g.tile(x,0,.066,l+.08,.031,'d6cdbb')
+  }
+  g.cable([0,LOCAL_DATA.wire,-l/2],[0,LOCAL_DATA.wire,l/2],.049,ink)
+ }
  for(const p of cell.roads){
   g.set(p.x,p.z,p.yaw)
   const l=p.len
@@ -127,7 +167,7 @@ function corridorBatch(cell,detail){
   streetParcel(g,q,detail)
   // A second setback row, scattered shade trees and outbuildings.
   const rear=world(q,0,-37)
-  if(corridor.gap(rear)<22)continue
+  if(corridor.gap(rear)<22||corridor.near(rear).some(c=>c.electric.some(t=>Math.hypot(t.x-rear.x,t.z-rear.z)<34)))continue
   g.set(rear.x,rear.z,q.yaw)
   if(q.id%4){
    const h=q.industrial?6:3.7

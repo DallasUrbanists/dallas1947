@@ -68,15 +68,16 @@ function paintPaper(){
 // Only the embedded game supplies operating lines. Keep the standalone
 // pamphlet and non-operating cards independent of gameplay controls.
 function boardingSelector(r){
- const line=playableLines.find(x=>x.through&&x.line===r.line)
+ const electric=r.name==='Denison line'&&embedded&&playableLines.length
+ const line=electric?{stop:paper.back?'Arrive at Interurban Terminal':'Interurban Terminal · to city limit'}:playableLines.find(x=>x.through&&x.line===r.line)
  if(!line)return ''
- const starts=paper.board.starts
+ const starts=electric&&paper.back?paper.board.starts.map(s=>s+paper.board.offsets.at(-1)):paper.board.starts
  const next=starts.findIndex(t=>t>=gameClock)
  let j=Number(paper.trip)
  if(!Number.isInteger(j)||starts[j]==null)j=Math.max(next,0)
  const options=starts.map((s,i)=>'<option value="'+i+'"'+(i===j?' selected':'')+'>'+paperTime(s)+'</option>').join('')
  return '<div class="startCar"><label for="rideTrip">'+esc(line.stop)+'</label><select id="rideTrip" aria-label="Select a trip">'+options+
-  '</select><button data-action="local">Meet car '+esc(line.line)+'</button></div>'
+  '</select>'+(electric?'<button data-action="electric">'+(paper.back?'Meet arrival':'Meet car')+'</button>':'<button data-action="local">Meet car '+esc(line.line)+'</button>')+'</div>'
 }
 function journeyDescription(r){
  const local=!!r.line,rail=r.group==='Railroad',electric=r.plate==='interurban',op=r.companies[0]
@@ -540,6 +541,10 @@ function actOnTrip(action){
   navigateAtlas('game-map')
  }else if(embedded){
   const i=b.names.indexOf('Dallas'),j=Number(p.face.querySelector('#rideTrip')?.value??p.trip)
+  if(action==='electric'&&r.name==='Denison line'&&b.starts[j]!=null){
+   window.parent.postMessage({type:'electric',day:p.day,back:p.back,trip:j},'*')
+   return
+  }
   const t=action==='local'&&playableLines.some(x=>x.line===r.line&&x.through)&&b.starts[j]!=null?b.starts[j]-15:action==='meet'?b.starts[j]+(b.byTrip?.[j]||b.offsets)[i]-600:gameClock
   window.parent.postMessage({type:'passenger',day:p.day+Math.floor(t/86400),seconds:(t+86400)%86400,line:r.line,terminal:boardingTerminal(r)},'*')
  }
