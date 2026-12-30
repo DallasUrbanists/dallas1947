@@ -214,7 +214,7 @@ function interact(){
    return
  }
  if(cmd==='Change platforms'){show('platforms');return}
- if(cmd==='See local departures'){openAtlas('prompt','game-map',{view:'nearby'});return}
+ if(cmd==='See local departures'){show('nearby');return}
  if(cmd.startsWith('Board ')&&cmd.includes(' · ')){joinCar(openCar());return}
  if(cmd==='About Titche-Goettinger'){show('titche');return}
  if(cmd==='Browse the windows'){windowNo=windowIndex(player);toggleView('windows');return}
@@ -378,7 +378,9 @@ function show(which){
   which='timetable'
  }
  if(which==='lines'&&mode==='local'&&riding?.electricRail){
-  openAtlas('journey','routes/'+electricPaper(riding));return
+  const {p,v,day,trip}=tripNow()
+  selectTransit(p,v.stop,day,trip)
+  which='timetable'
  }
  const shuttle=which==='shuttle',search=which==='guide'
  if(shuttle)which='lines'
@@ -484,7 +486,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  if(panel)uiBack();else if(mode!=='intro'){if(capturing||fallbackLook)releaseLook();else show('game-menu')}return}
  if(panel&&(uiTrap(e)||listKeys(e)))return
  if(panel&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!document.activeElement?.matches?.('input,select,textarea,[contenteditable]')&&
-    ({time:'t',help:'h',transit:'n',passenger:'n',timetable:'n',interurbans:'n',lines:'n',streetcars:'n',buses:'n',railroads:'n',coaches:'n'}[panel]===k)){resume();return}
+    ({time:'t',help:'h',transit:'n',nearby:'n',passenger:'n',timetable:'n',interurbans:'n',lines:'n',streetcars:'n',buses:'n',railroads:'n',coaches:'n'}[panel]===k)){resume();return}
  if(k==='tab'&&!panel&&mode!=='intro'&&(capturing||fallbackLook)){e.preventDefault();show('game-menu');return}
  if(panel==='places'&&k==='b'&&document.activeElement!==$('findPlace')){resume();return}
  if(panel==='camera'&&k==='k'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){resume();return}
@@ -513,7 +515,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
    if(k==='m')openAtlas()
    if(k==='n'){
     if(aboard()||mode==='local')currentJourney()
-    else openAtlas('','game-map',{view:'nearby'})
+    else show('nearby')
    }
    if(k==='b')show('guide')
    if(k==='t')show('time')
@@ -600,6 +602,8 @@ function recoverGraphics(){
 function tick(now){
  if(mapOnly)return
  let delta=Math.max(0,(now-last)/1000);last=now
+ const repaint=pausedRedraw&&!document.hidden
+ if(repaint)pausedRedraw=false
  if(blink&&!document.hidden){
   advanceBlink(now)
   sceneCamera=camera(.016)
@@ -629,6 +633,8 @@ function tick(now){
   sceneCamera=cam
   draw(sec,cam,train,travelers,traffic)
   if(mode!=='intro'&&!panel){updateHud(cam);soundFrame(cam);recordFrame(delta,now)}
+ }else if(repaint&&sceneCamera&&mode!=='intro'){
+  draw(sec,sceneCamera,train,travelers,traffic)
  }
  requestAnimationFrame(tick)
 }

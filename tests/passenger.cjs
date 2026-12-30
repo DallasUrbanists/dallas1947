@@ -8,6 +8,12 @@ module.exports=(state,ids)=>{
   const before=state("activeDay=3;sec=36000;gameTrip({key:"+p.key+",stop:"+p.first+",day:3,trip:0,ride:false});openCar()?.route")
   if(before!==p.key){skipped.push([p.id,p.key,before]);continue}
   state('joinCar(openCar());crossing=null;updateHud(camera())')
+  if(p.kind==='electric'){
+   state("show('lines')")
+   assert.equal(state('panel'),'timetable')
+   assert.equal(state('transitChoice.p.key'),p.key)
+   state("resume()")
+  }
   ids.journey.onclick()
   assert.equal(state('panel'),'passenger')
   assert.match(ids.contents.innerHTML,/Step off here/)

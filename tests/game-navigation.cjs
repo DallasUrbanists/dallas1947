@@ -96,6 +96,27 @@ module.exports=function checkMap(state,ids,listeners){
  }
  send('play:resume')
  assert.equal(snapshot(),before)
+ for(const at of [0,36000,86390]){
+  const nearby=state('nearbyTransfers(null,atlasFeet(passengerFix()),'+at+',5280,8)')
+  assert(nearby.length<=8)
+  assert(nearby.every(({distance,wait},i)=>distance<=5280&&wait>=0&&wait<3600&&(!i||distance>=nearby[i-1].distance)))
+ }
+ state("show('nearby')")
+ assert.match(ids.contents.innerHTML,/Within a mile/)
+ ids.nearTrip0.onclick()
+ assert.equal(state('panel'),'timetable')
+ ids.servicePin.onclick()
+ assert.equal(snapshot(),before)
+ const pinned=state('mapDestination.name')
+ assert(pinned)
+ ids.waypoint.onclick()
+ assert(info.innerHTML.includes('Clear destination'))
+ assert.equal(select('#gmPin').hidden,false)
+ click({gm:'unset'});send(last)
+ assert.equal(state('mapDestination'),null)
+ send('play:resume')
+ assert.equal(snapshot(),before)
+ console.log('Player Experience 11 · In-world departures, stop selection, HUD pin, map synchronization and clearing passed')
  for(const id of ['drt-1','drt-6','drt-23','ter-denison-line',plans.find(p=>p.kind==='coach').id,plans.find(p=>p.kind==='rail').id]){
   const p=plans.find(x=>x.id===id&&!x.reverse)
   ids.mapBtn.onclick()

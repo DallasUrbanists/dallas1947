@@ -713,6 +713,8 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   guide.configure(travel)
   if(travel?.request?.view==='restore')return
   scene=data;day=calendar;meetDay=null;returnBoard=null
+  const dest=scene?.destination
+  pin=dest?{...dest,type:'place',box:[...dest.center,...dest.center],paths:[[dest.center]]}:null
   $('#gmLocate').hidden=$('#gmLegend').hidden=!scene
   $('#gmPin').hidden=!scene||!pin
   const now=$('#gmNow')
@@ -1255,7 +1257,10 @@ if(embedded){
    selectedDay=e.data.day;gameClock=e.data.seconds;playableLines=e.data.lines
    map.setScene(e.data.scene,e.data.day,e.data.travel)
   }
-  if(e.source===window.parent&&typeof e.data==='string'&&e.data.startsWith('atlas:view:')&&validRoute(e.data.slice(11)))page(e.data.slice(11))
+  if(e.source===window.parent&&typeof e.data==='string'&&e.data.startsWith('atlas:view:')&&validRoute(e.data.slice(11))){
+   page(e.data.slice(11))
+   if(playNavigation)requestAnimationFrame(()=>window.parent.postMessage('game-map:shown','*'))
+  }
  })
  window.parent.postMessage('atlas:ready','*')
 }else window.addEventListener('hashchange',()=>page(readTab()))

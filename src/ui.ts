@@ -150,7 +150,7 @@ const uiItem=(id,title,desc,icon='pin')=>'<button class="navItem" id="'+id+'"><s
 const uiSub=(sub:string)=>'<p class="uiSub">'+sub+'</p>'
 const screenNames={
  graphics:'Graphics',camera:'Camera',controls:'Controls','hud-settings':'Heads-up display',
- 'game-menu':'Game menu',transit:'Transit',journeys:'Suggested journeys',passenger:'Current journey',timetable:'Timetable',interurbans:'Transit',neighborhoods:'Explore on foot',platforms:'Change platforms',railroads:'Transit',coaches:'Transit',streetcars:'Transit',buses:'Transit',experience:'Start exploring',settings:'Settings',
+ 'game-menu':'Game menu',transit:'Transit',journeys:'Suggested journeys',nearby:'Nearby departures',passenger:'Current journey',timetable:'Timetable',interurbans:'Transit',neighborhoods:'Explore on foot',platforms:'Change platforms',railroads:'Transit',coaches:'Transit',streetcars:'Transit',buses:'Transit',experience:'Start exploring',settings:'Settings',
  'input-choice':'Choose controls','confirm-home':'Return to title?',help:'How to play',
  location:'Place',places:'Downtown places',lines:'Local departures',departures:'Stations & terminals',time:'Day & time',about:'About Dallas 1947',
  titche:'Titche-Goettinger',main:'Main at Ervay',landmarks:'Commerce at Akard',
@@ -169,6 +169,8 @@ function uiPage(which){
   platformBoard()
  }else if(which==='transit'||Object.hasOwn(transitKinds,which)){
   transitPage(which==='transit'?'':which)
+ }else if(which==='nearby'){
+  nearbyPage()
  }else if(which==='passenger'){
   passengerPage()
  }else if(which==='timetable'){
@@ -188,7 +190,7 @@ function uiPage(which){
    uiBind('confirmHome',()=>{saveSession();disableMotion();autoTried=false;viewing=false;riding=null;mode='intro';restartTitle();updateTitleAction();sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',uiBack)
  }
 }
-const uiNewPages=['location','passenger','timetable','controls','hud-settings','neighborhoods','platforms','railroads','coaches','buses','streetcars','graphics','game-menu','experience','transit','interurbans','journeys','settings','input-choice','confirm-home']
+const uiNewPages=['nearby','location','passenger','timetable','controls','hud-settings','neighborhoods','platforms','railroads','coaches','buses','streetcars','graphics','game-menu','experience','transit','interurbans','journeys','settings','input-choice','confirm-home']
 const uiMapTabs=[['navPlaces','places'],['navTransit','lines'],['navTerminals','departures']]
 const uiMapPages=uiMapTabs.map(([,page])=>page)
 // Observe the natural inner size so tabs, inline actions and disclosure rows
@@ -223,7 +225,9 @@ function uiBeforePanel(which:string){
 function uiAfterPanel(which){
  $('intro').inert=true;$('hud').inert=true;cvs.inert=true
  $('sheet').setAttribute('data-view',which)
- const name=screenNames[which]||'Visitor information'
+ const travel=mode!=='intro'&&['nearby','passenger','transit','streetcars','interurbans','railroads','coaches','buses','location','timetable','neighborhoods'].includes(which)
+ $('sheet').setAttribute('data-travel',String(travel))
+ const name=which==='neighborhoods'&&mode!=='intro'?'Places':screenNames[which]||'Visitor information'
  $('panelTitle').textContent=name
  $('close').textContent=mode==='intro'?'Title screen':'Resume'
  $('dialog').setAttribute('aria-label',name)

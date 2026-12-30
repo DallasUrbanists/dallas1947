@@ -117,9 +117,12 @@ function hotelFrame(now){
   endHotel('Benchmark complete. Results are kept for this session.')
  }
 }
+// Resizing the backing buffer clears it even while a journey panel pauses play.
+let pausedRedraw=false
 addEventListener('resize',()=>{
  if(trial)endHotel('Window size changed. Run again for consistent results.')
  resizeScene()
+ pausedRedraw=!!panel&&mode!=='intro'
  if(panel==='graphics'&&!trial){
   const focused=document.activeElement?.id
   graphicsPage()

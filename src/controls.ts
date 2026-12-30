@@ -96,6 +96,7 @@ function openAtlas(origin='',route='',request=null){
  releaseLook(true)
  audioPause(true)
  if(!atlasFrame.srcdoc)atlasFrame.srcdoc=ATLAS_PAGE
+ atlasDialog.setAttribute('aria-busy',String(!!gamePage))
  atlasDialog.showModal()
  atlasFrame.focus()
  syncAtlas()
@@ -106,9 +107,11 @@ function closeAtlas(){
  const elapsed=performance.now()-atlasOpenedAt
  if(crossing)crossing.start+=elapsed
  if(noticeEnd)noticeEnd+=elapsed
+ const returning=!!gamePage
  atlasDialog.close()
  gamePage=''
- if(atlasFromMenu){panel=atlasParent;$(atlasReturn)?.focus?.({preventScroll:true});return}
+ if(returning&&!reduced())$('mapReturn')?.animate?.([{opacity:.3},{opacity:0}],{duration:180,easing:'ease-out'})
+ if(atlasFromMenu){panel=atlasParent;updatePinAction();$(atlasReturn)?.focus?.({preventScroll:true});return}
  resume()
  if(mode==='intro'&&atlasReturn==='atlas')$('atlas').focus()
 }
@@ -116,6 +119,7 @@ $('atlas').onclick=()=>openAtlas('atlas')
 atlasDialog.oncancel=e=>{e.preventDefault();closeAtlas()}
 addEventListener('message',(e:MessageEvent)=>{
  if(e.source!==atlasFrame.contentWindow||!atlasDialog.open)return
+ if(gamePage&&e.data==='game-map:shown'){atlasDialog.setAttribute('aria-busy','false');return}
  if(gamePage&&e.data?.type==='game-trip')return gameTrip(e.data)
  if(gamePage&&e.data==='play:resume'){atlasFromMenu=false;closeAtlas();return}
  if(gamePage&&mode!=='intro'&&['play:places','play:neighborhoods','play:transit','play:departures'].includes(e.data)){

@@ -1,5 +1,7 @@
 # Playable world expansion
 
+[Player Experience 11 · Independent review and final refinement](player-experience-11.md)
+
 [Player Experience 10 · Comprehensive regression testing, performance and final editorial review](player-experience-10.md)
 
 [Player Experience 09 · Mobile refinement, keyboard navigation and accessibility](player-experience-09.md)

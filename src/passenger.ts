@@ -6,17 +6,17 @@ function tripNow(){
  const trip=v.trip??p.starts[day].findIndex(t=>localKey(r,t)===v.key)
  return {v,r,p,day,trip}
 }
-function nearbyTransfers(p,point,seconds){
+function nearbyTransfers(p,point,seconds,radius=500,count=6){
  if(!point)return []
  const day=localDay(activeDay,Math.floor(seconds/86400)),at=mod(seconds,86400)
  const choices=[]
  for(const q of gamePlans()){
-  if(q.id===p.id||q.rows&&!q.outgoing)continue
-  let stop=-1,distance=500
+  if(q.id===p?.id||q.rows&&!q.outgoing)continue
+  let stop=-1,distance=radius
   q.points.forEach((pair,i)=>{
    if(!pair||q.kind==='electric'&&q.reverse&&i===q.first)return
    const d=Math.hypot(pair[0]-point[0],pair[1]-point[1])
-   if(d<distance){stop=i;distance=d}
+   if(d<distance||stop<0&&d===distance){stop=i;distance=d}
   })
   if(stop<0)continue
   let best=null
@@ -30,7 +30,11 @@ function nearbyTransfers(p,point,seconds){
   }
   if(best&&best.wait<3600)choices.push(best)
  }
- return choices.sort((a,b)=>a.wait-b.wait||a.distance-b.distance).slice(0,6)
+ // On foot match the map's nearest-first order. Aboard, compare
+ // departure times within the much smaller transfer area.
+ const byDistance=(a,b)=>a.distance-b.distance||a.wait-b.wait
+ const byTime=(a,b)=>a.wait-b.wait||a.distance-b.distance
+ return choices.sort(p?byTime:byDistance).slice(0,count)
 }
 function passengerPage(){
  if(mode!=='local'||!riding){resume();return}

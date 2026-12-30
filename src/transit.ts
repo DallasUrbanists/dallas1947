@@ -33,7 +33,7 @@ function transitPage(group=''){
   '<div class="serviceCount"><span role="status" id="serviceCount"></span><button id="clearService">Clear filters</button></div>'+
   '<div id="serviceList"></div></div>'
  if(playing){
-  $('tour').onclick=current?currentJourney:()=>openAtlas('tour','game-map',{view:'nearby'})
+  $('tour').onclick=current?currentJourney:()=>uiTrail.at(-1)?.page==='nearby'?uiBack():show('nearby')
   $('routeMap').onclick=()=>openAtlas('routeMap','game-map',{view:'routes',filter:state.group,query:state.query})
   $('terminalBoard').onclick=()=>show('departures')
  }
@@ -121,6 +121,7 @@ function timetablePage(focus=''){
   (times.length?field('serviceTrip',arrival?'Arrival':'Departure',times.map(transitClock),trip):'')+'</div>'+
   (times.length?'<div class="serviceSummary">'+(earlier?'<b>Earlier than game time · </b>':'')+transitEsc(transitSummary(p,stop,day,trip))+'</div>'+
   '<div class="serviceActions"><button class="primary" id="serviceMeet">'+(arrival?'Meet arrival':p.kind==='rail'?'Meet at platform':'Meet at stop')+' · '+transitClock(when)+'</button>'+
+  (mode!=='intro'?'<button class="chip" id="servicePin">Set destination</button>':'')+
   '<button class="chip" id="serviceMap">View on map</button>'+
   (p.rows?'<button class="chip" id="serviceRide">'+(p.incoming?'Ride into Dallas':'Ride to city limit')+'</button>':'')+
   (p.kind==='rail'&&p.incoming&&p.outgoing?'<button class="chip" id="serviceExit">Ride to city limit</button>':'')+'</div>'+
@@ -140,6 +141,7 @@ function timetablePage(focus=''){
  if(times.length){
   $('serviceTrip').onchange=()=>reset(p,stop,day,+$('serviceTrip').value,'serviceTrip')
   const request={key:p.key,day,stop,trip}
+  if(mode!=='intro')bindDestination('servicePin',{name:p.station||p.names[stop],center:p.points[stop]})
   $('serviceMeet').onclick=()=>gameTrip({...request,ride:false})
   $('serviceMap').onclick=()=>openAtlas('serviceMap','game-map',request)
   if(p.rows)$('serviceRide').onclick=()=>gameTrip({...request,ride:true})

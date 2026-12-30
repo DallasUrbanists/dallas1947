@@ -60,7 +60,7 @@ function atlasScene(){
  add(consist(sec)[1],'Union Terminal · Track 1','',mode==='coach',trainTime(sec).u>71)
  for(const v of regional)if(['train','interurban','coach'].includes(v.kind))add(v,v.line+' · '+v.dest)
  // The walking boundary now coincides with all seven Atlas rings.
- return {center:atlasFeet(fix),angle:atlasBearing(fix.yaw),vehicles,citywide:true,
+ return {center:atlasFeet(fix),angle:atlasBearing(fix.yaw),vehicles,citywide:true,destination:mapDestination,
   canVisit:mode==='foot'&&!blink&&!viewing,ways:environment.mapWays,
   date:dayLabel[activeDay],clock:clock(sec,false),
   stops:localRoutes.flatMap(r=>r.stops.slice(0,-1).flatMap((s,i)=>s.inside===false?[]:[{line:r.line,inbound:!!r.inbound,viaLakewood:r.viaLakewood,destination:r.destination,name:s.name,i,center:atlasFeet(metres(stopSpot(s)))}]))}
