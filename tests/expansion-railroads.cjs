@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
 module.exports=state=>{
  const cards=require('../atlas/services.json').services.filter(r=>r.group==='Railroad')
- const {corridor,returnLine}=vm.runInNewContext(fs.readFileSync('atlas/paper.js','utf8')+';({corridor,returnLine})')
+ const {corridor,returnLine,briBoard}=vm.runInNewContext(fs.readFileSync('atlas/paper.js','utf8')+';({corridor,returnLine,briBoard})')
  const lines=state('railRoutes')
  assert.equal(cards.length,22)
  assert.equal(lines.length,43)
@@ -10,6 +10,14 @@ module.exports=state=>{
   assert.deepEqual(Array.from(directions,x=>x.back),returnLine(card)?[false,true]:[false])
   for(const r of directions)for(const [day,d] of r.days.entries()){
    const b=corridor(r.back?returnLine(card):card,day,r.back)
+   if(card.companies[0]==='bri'){
+    const rows=briBoard(card.trains[+r.back]).operatingRows
+    for(const row of rows){
+     const i=r.names.indexOf(row.name)
+     if(i>=0)assert.equal((d.starts[0]+d.byTrip[0][i])%86400,row.time)
+     if(row.name==='Dallas'&&row.arrival!=null)assert.equal(r.dallasDwell,row.time-row.arrival)
+    }
+   }
    assert.deepEqual(Array.from(r.names),Array.from(b.names))
    assert.equal(JSON.stringify(d),JSON.stringify({starts:b.starts,byTrip:b.byTrip}))
   }
@@ -56,9 +64,13 @@ module.exports=state=>{
    for(let day=0;day<4;day++){
     const d=r.days[day],row=d.byTrip[0],time=d.starts[0]+row[k]
     if(time>=86400)overnight++
+    if(r.dallasDwell){
+     const present=t=>coachTraffic(mod(t,86400),day,[r]).some(v=>v.open)
+     check(!present(time-r.dallasDwell-1)&&present(time-r.dallasDwell)&&present(time-1)&&!present(time),'Union dwell',r.name,day)
+    }
     for(const [i,l] of legs.entries())if(l.arm!=null){
      const a=RAIL.arms[l.arm]
-     check(coachTiming(a,row,i,legs.length).scale>=1,'allowance',r.name,i)
+     check(coachTiming(a,row,i,legs.length,i+1===k?r.dallasDwell:60).scale>=1,'allowance',r.name,i)
     }
     meetCoach(r,day,0)
     const cars=services.filter(c=>c.route===r.index)

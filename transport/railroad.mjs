@@ -140,7 +140,9 @@ export function compileRail(api){
     }
     return {remote:raw,end}
    })
-   routes.push({name:card.name,op:card.companies[0],id,back,k,days,legs,names:towns.map(t=>t.name),
+   const dallas=card.companies[0]==='bri'&&api.briBoard(card.trains[+back]).operatingRows.find(row=>row.name==='Dallas')
+   const dallasDwell=dallas?.arrival!=null?dallas.time-dallas.arrival:undefined
+   routes.push({dallasDwell,name:card.name,op:card.companies[0],id,back,k,days,legs,names:towns.map(t=>t.name),
     company:route.address,track,...equipment(card)})
   }
  }

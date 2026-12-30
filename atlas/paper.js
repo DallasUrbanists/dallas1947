@@ -74,7 +74,7 @@ function paintPaper(){
 function boardingSelector(r){
  if(!r.line&&(['coach','bus'].includes(r.plate)||r.group==='Railroad')&&embedded&&playableLines.length){
   const b=paper.board,k=b.names.indexOf('Dallas'),arrive=k===b.names.length-1
-  const times=b.starts.map((t,j)=>t+b.byTrip[j][k])
+  const times=b.starts.map((t,j)=>t+(b.byTrip?.[j]||b.offsets)[k])
   const selected=paper.trip!=null?Number(paper.trip):Math.max(0,times.findIndex(t=>t>=gameClock))
   return '<div class="startCar"><label for="rideTrip">Dallas '+(arrive?'arrival':'departure')+'</label><select id="rideTrip" aria-label="Select a trip">'+
    times.map((t,j)=>'<option value="'+j+'" '+(selected===j?'selected':'')+'>'+paperTime(t)+'</option>').join('')+
@@ -102,10 +102,10 @@ function journeyDescription(r){
  const direction=both?'both ways between ':other||rail?'one way from ':'from '
  const intro='This '+type+' runs '+direction+point(0)+(both?' and ':' to ')+point(end)+'. '
   const where=local||r.points[0]!=='Dallas'?r.points[0]:op==='swg'?'812 Commerce Street':electric?'Dallas Interurban Building':rail?'Dallas Union Terminal':'the motor coach station'
- const location=paperClaim('where',local?'wait at the curb and signal the operator':where,'Estimated','Boarding instructions for the selected departure.',op==='swg'?['D30']:electric?['D55']:b.refs)
- const boarding=local?'To board, '+location+'. ': 'To board, arrive '+(where===r.points[0]?'at the '+(rail||electric?'station':'terminal')+' in ':'at ')+location+' twenty minutes early and confirm '+(rail||electric?'the platform':'the gate')+' with the agent. '
+ const location=op==='bri'?'':paperClaim('where',local?'wait at the curb and signal the operator':where,'Estimated','Boarding instructions for the selected departure.',op==='swg'?['D30']:electric?['D55']:b.refs)
+ const boarding=op==='bri'?'To board, confirm stops and times with the station agent. ':local?'To board, '+location+'. ': 'To board, arrive '+(where===r.points[0]?'at the '+(rail||electric?'station':'terminal')+' in ':'at ')+location+' twenty minutes early and confirm '+(rail||electric?'the platform':'the gate')+' with the agent. '
  const sign=local?r.line+' '+(r.inbound?r.points[end]:r.name):r.points[end]
- const identify=rail?'Ask the agent for '+paperClaim('train',r.name)+'.':'Look for <code>'+paperClaim('sign',sign.toUpperCase(),'Extrapolated','Destination display for this direction.')+'</code> on the destination sign.'
+ const identify=op==='bri'?'':rail?'Ask the agent for '+paperClaim('train',r.name)+'.':'Look for <code>'+paperClaim('sign',sign.toUpperCase(),'Extrapolated','Destination display for this direction.')+'</code> on the destination sign.'
  const change=!other?'':both?' <button id="rideWay" class="inkLink">Change direction &rlarr;</button>':' To travel in the other direction, see <button id="rideWay" class="inkLink">'+esc(other.line+' '+String.fromCharCode(183)+' '+other.name)+'</button>.'
  return '<p class="journeyLine">'+intro+boarding+identify+change+branchChoice(r)+'</p>'
 }
@@ -121,6 +121,7 @@ function passengerGuide(r){
  const c=(k,v,why)=>paperClaim(k,v,'Extrapolated',why||'A practical instruction based on the mode of travel. The carrier’s exact rule is unknown.')
  const section=(h,t)=>'<section><h3>'+h+'</h3>'+t+'</section>'
  const b=paper.board,rate=rail?.018:.012
+ if(b.operatingRows)return '' // No inferred fares for operating points.
  const prices=b.offsets.map((t,i)=>op==='tmc'?[0,30,45,75][r.points.length===2?i*3:i]:Math.max(5,5*Math.round(t/60*rate*20)))
  const money=cents=>'$'+(cents/100).toFixed(2)
  const price=i=>paperClaim('price-'+Number(paper.back)+'-'+i,money(prices[i]),op==='tmc'?'Estimated':'Extrapolated',op==='tmc'?'Later table 4407 used as a comparison.':'Allow '+(100*rate).toFixed(1)+' cents per running minute, rounded to a nickel. This is a game pricing convention.',op==='tmc'?['D91']:[])
@@ -194,8 +195,57 @@ function localBoard(r,day){
  }
  return {...leg,method,kind:'Extrapolated',refs}
 }
+// Central time. Public terminal pairs from D238 as transcribed in weekend.json.
+// The other rows retain only s/f and Teague A/L from employee No. 11, PDF 2.
+const briRuns={
+ 3:'Fort Worth 1600|Dallas 1645/1700|Waxahachie s1739|Corsicana s1810|Teague 1840/1841|Houston 2100',
+ 4:'Houston 0900|Teague 1117/1118|Corsicana s1151|Waxahachie s1219|Dallas 1305/1310|Fort Worth 1355',
+ 507:'Fort Worth 0800|Dallas 0850/0900|Waxahachie s0939|Corsicana s1010|Teague 1040/1041|Houston 1305',
+ 508:'Houston 1700|Teague 1916/1917|Corsicana s1948|Waxahachie s2016|Dallas 2100/2110|Fort Worth 2155',
+ 11:'Dallas 1201|Waxahachie s1256|Bardwell f1312|Onion Creek f1319|Emhouse f1325|Corsicana s1338|Navarro f1348|Streetman s1401|Kirvin f1410|Teague 1421/1430|Freestone f1438|Donie f1445|Newby s1458|Concord f1511|Flynn f1524|Normangee s1538|North Zulch s1548|Iola s1607|Singleton s1621|Shiro s1631|Richards s1643|Dacus f1651|Dobbin f1659|Tomball s1735|Houston 1830',
+ 12:'Houston 1201|Tomball s1248|Dobbin f1313|Dacus f1321|Richards s1330|Shiro s1339|Singleton s1346|Iola s1359|North Zulch s1412|Normangee s1422|Flynn f1432|Concord f1442|Newby s1458|Donie f1508|Freestone f1515|Teague 1523/1533|Kirvin f1546|Streetman s1558|Navarro f1609|Corsicana s1625|Emhouse f1636|Onion Creek f1643|Waxahachie s1707|Dallas 1830'
+}
+function briBoard(number){
+ const seconds=t=>3600*Number(t.slice(0,2))+60*Number(t.slice(2))
+ const rows=briRuns[number].split('|').map(entry=>{
+  const [,name,sign,time]=entry.match(/^(.+) ([sf]?)([0-9/]+)$/)
+  const clocks=time.split('/').map(seconds)
+  const label=sign==='s'?'Regular · employee':sign==='f'?'Flag · employee':name==='Teague'?'Division · employee':name==='Dallas'?'Union Terminal':name==='Houston'?'Union Station':number.length===3?'Union Station':'T&P station'
+  return {name,label,arrival:clocks.length===2?clocks[0]:null,time:clocks.at(-1)}
+ })
+ const start=rows[0].time
+ return {number,operatingRows:rows,names:rows.map(row=>row.name),starts:[start],offsets:rows.map(row=>row.time-start),
+  kind:'Verified',refs:['BRI79','BRI11'],method:'Daily Texas service. Public terminal clocks follow the project transcription of table 79. Employee rows show operating times only. Actual operation and boarding on this date remain unconfirmed.'}
+}
+function briSummary(number){
+ const motor=number==='11'||number==='12',rocket=number.length===3
+ return '<p class="context">'+(rocket?'Texas portion only. ':'')+'Daily · Paired times show arrival then departure. Only the terminal times come from the public schedule. Employee times do not establish boarding. '+
+  (motor?'Flag stops are conditional. George and Cullinan have no printed time.':'')+'</p>'
+}
+const briArchive='https://wx4.org/to/foam/maps/2Charles/002/BRI/'
+const bri11=briArchive+'1946-09-08JointTexasDivCRIP-FWDC-BRI_11-Charles.pdf'
+const bri12=briArchive+'1947-03-16JointTexasDivCRIP-FWDC-BRI_12-Charles.pdf'
+function briLink(url,label){
+ return '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+'</a>'
+}
+function briEvidence(number){
+ const note={
+  3:'Fort Worth T&amp;P to Houston. Dallas arrival 4:45 PM, departure 5:00 PM. No. 12 retains this train’s southbound operating times.',
+  4:'Houston to Fort Worth T&amp;P. Dallas arrival 1:05 PM, departure 1:10 PM. The employee column gives only 1:05. No. 12 moves Teague arrival two minutes earlier.',
+  507:'Fort Worth Union Station to Houston. Dallas arrival 8:50 AM, departure 9:00 AM. No. 12 moves that departure to 9:10 and Houston arrival to 1:15 PM.',
+  508:'Houston to Fort Worth Union Station. Dallas arrival 9:00 PM, departure 9:10 PM. Both employee editions show only 9:00 at Dallas.',
+  11:'Dallas to Houston. Bardwell is a flag at 1:12 PM. No. 12 changes Flynn from flag to regular and Houston arrival from 6:30 to 6:50 PM.',
+  12:'Houston to Dallas. Bardwell at 4:52 PM has no stop symbol. No. 12 adds a flag there, changes Flynn to regular and moves Dallas arrival from 6:30 to 6:50 PM.'
+ }[number]
+ const extra=number.length===3?' The Minneapolis route is retained. Northern clocks lack support here.':number==='11'||number==='12'?
+  ' “Houston motor train” is an Atlas description. No. 11 says “Passenger”, D238 records motor service and No. 12 says “Motor Passenger”. '+briLink(bri11+'#page=4','Special instruction 22, printed p. 7')+' marks George and Cullinan as untimed flags for both trains.':''
+ return '<h4>Train '+number+' · '+(Number(number)%2?'southbound':'northbound')+'</h4><p>'+note+extra+'</p>'+
+  '<p>Dallas Union Terminal and Houston Union Station anchor the Texas service. The employee tables mark regular (s) and flag (f) stops and Teague arrival and departure (A/L). Plain times alone establish no stop. No passenger time appears at Galveston Freight Yard.</p>'+
+  '<p>'+briLink(bri11+'#page=2','No. 11 · September 8, 1946 · PDF 2, printed pp. 2–3')+'<br>'+briLink(bri12+'#page=2','No. 12 · March 16, 1947 · PDF 2')+' took effect 14 days after March 2. It supplies comparison only. Both scans come from the John Charles collection at Wx4.</p>'
+}
 function boardFor(r,day,back){
  if(r.line)return localBoard(r,day)
+ if(r.companies[0]==='bri')return briBoard(r.trains[+back])
  return corridor(r,day,back)
 }
 function paperRoute(route){
@@ -350,16 +400,20 @@ function timetable(){
  const regular=bands.length===1&&starts.length>=3
  const first=fact('first',paperTime(starts[0]))
  const summary=starts.length===1?'Departure '+first:'Last departure '+fact('last',paperTime(starts.at(-1)))
- return '<p class="serviceSummary">'+(regular?'<span>'+fact('freq0','Every '+bands[0].gap+' minutes')+'</span>':'')+'<span>'+summary+'</span></p>'+
+ return (b.operatingRows?briSummary(b.number):"")+'<p class="serviceSummary">'+(regular?'<span>'+fact('freq0','Every '+bands[0].gap+' minutes')+'</span>':'')+'<span>'+summary+'</span></p>'+
  (starts.length>=3&&!regular?'<div class="bands" tabindex="0">'+bands.map((a,i)=>
   '<span style="flex-grow:'+a.span+'">'+fact('band'+i,paperTime(a.first))+'<br>'+fact('freq'+i,'every '+a.gap+' min')+'</span>').join('')+'</div>':'')+
- '<div tabindex="0" role="region" aria-label="Timetable by stop" class="timesheet"><table><colgroup><col>'+starts.map(()=>'<col>').join('')+'</colgroup><thead><tr><th scope="col">'+(paper.active.group==='Railroad'||paper.active.plate==='interurban'?'Station':'Stop')+'</th>'+hours.map(h=>'<th data-hour="'+h.hr+'" colspan="'+h.count+'">'+fact('hr'+h.hr,paperTime(h.hr*3600))+'</th>').join('')+'</tr></thead><tbody>'+
- names.map((n,i)=>'<tr><th scope="row">'+paperClaim('stop-'+Number(back)+'-'+i,n,'Estimated','Principal calling point in this route order.',refs)+(i===0||i===names.length-1?'<span class="terminalTime">'+(i===0?'Departure time':'Arrival time')+'</span>':'')+'</th>'+starts.map((t,j)=>{
+ '<div tabindex="0" role="region" aria-label="Timetable by stop" class="timesheet"><table><colgroup><col>'+starts.map(()=>'<col>').join('')+'</colgroup><thead><tr><th scope="col">'+(paper.active.group==='Railroad'||paper.active.plate==='interurban'?'Station':'Stop')+'</th>'+hours.map(h=>'<th data-hour="'+h.hr+'" colspan="'+h.count+'">'+(b.operatingRows?'No. '+b.number:fact('hr'+h.hr,paperTime(h.hr*3600)))+'</th>').join('')+'</tr></thead><tbody>'+
+ names.map((n,i)=>'<tr><th scope="row">'+paperClaim('stop-'+Number(back)+'-'+i,n,b.operatingRows?'Verified':'Estimated',b.operatingRows?method:'Principal calling point in this route order.',refs)+(b.operatingRows?.[i].label?'<span class="terminalTime">'+b.operatingRows[i].label+'</span>':'')+(i===0||i===names.length-1?'<span class="terminalTime">'+(i===0?'Departure time':'Arrival time')+'</span>':'')+'</th>'+starts.map((t,j)=>{
+  const row=b.operatingRows?.[i]
+  const arrival=row?.arrival!=null?paperClaim(tag+j+'-arr-'+i,paperTime(row.arrival),'Verified',n+' arrival. '+method,refs)+'<br>':''
   const offset=b.byTrip?.[j]?.[i]??offsets[i]
-  return '<td class="'+(String(j)===paper.trip?'chosen':'')+'">'+paperClaim(tag+j+'-'+i,paperTime(t+offset),b.grade?.(j,i)||kind,method+' Trip '+(j+1)+' from '+names[0]+' at '+paperTime(t)+' plus '+offset+' seconds to '+n+'.',refs,[tag+'first',tag+'hr'+Math.floor(t/3600)])+'</td>'
+  return '<td class="'+(String(j)===paper.trip?'chosen':'')+'">'+arrival+paperClaim(tag+j+'-'+i,paperTime(t+offset),b.grade?.(j,i)||kind,row?n+' · '+row.label+(row.arrival!=null?' departure':'')+'. '+method:method+' Trip '+(j+1)+' from '+names[0]+' at '+paperTime(t)+' plus '+offset+' seconds to '+n+'.',refs,row?[]:[tag+'first',tag+'hr'+Math.floor(t/3600)])+'</td>'
  }).join('')+'</tr>').join('')+'</tbody></table><i class="endSpace" aria-hidden="true"></i></div>'
 }
 const paperSources={
+ BRI79:'Burlington Route · February–April 1947, corrected February 23 · table 79, p. 31. Public terminal times from the Dallas 1947 weekend transcription.',
+ BRI11:'Joint Texas Division and Burlington–Rock Island employee timetable No. 11 · September 8, 1946 · subdivisions 1 and 2.',
  city:'City of Dallas · Thematic Historic Context Statements II, p. 145 · Dallas streetcars under Jim Crow',
  harwood1919:'Dallas Express, July 12, 1919, p. 1 · Harwood–Oak Lawn car',
  D80:'Dallas Express, September 10, 1949, p. 8 · DR&T service changes effective September 12. Later comparison only.',
@@ -414,7 +468,7 @@ function showFact(key){
  d.setAttribute('role',narrow?'dialog':'complementary');d.setAttribute('aria-label','Evidence and rationale')
  d.innerHTML='<button data-hide>Close notes ×</button><h2>Evidence & rationale</h2><b class="'+c.kind+'">'+c.kind+'</b><h3>'+esc(c.value)+'</h3>'+
  '<p>'+esc(p.active.name)+' · '+esc(p.active.companies.map(k=>linesCatalog.carriers[k]).join(' / '))+' · to '+esc(p.active.points.at(-1))+' · '+esc(c.period)+'</p>'+
- markEvidence(key)+'<h4>What we know</h4>'+(sources.length?sources.map(s=>'<p>'+esc(s)+'</p>').join(''):'No independent record cited for this detail.')+
+ markEvidence(key)+(p.board.operatingRows?briEvidence(p.board.number):'')+'<h4>What we know</h4>'+(sources.length?sources.map(s=>'<p>'+esc(s)+'</p>').join(''):'No independent record cited for this detail.')+
  (key==='where'&&p.active.plate==='tram'?'<h4>Historical context</h4><strong class="Verified">Verified</strong><p>Dallas enforced racial segregation on streetcars. Movable signs separated Black passengers from white passengers.</p><p>'+esc(paperSources.city)+'</p>':'')+
  '<h4>Why this value</h4>'+esc(c.why||'The Atlas route inventory supplies this label. Its exact usage on this date has not been established.')+
  (c.related.length?'<h4>Related assumptions</h4>'+c.related.map(k=>esc(p.claims.get(p.id+'/'+k)?.value||k)).join(' · '):'')+
@@ -467,21 +521,33 @@ const corridorPlans={
  'Beaumont mixed train':[1200,1160,[95,100,130,135,166,80,59]],
  'Paris line':[525,960,[46,17,38,39,30,50],0,1,null,'67/68'],
  'Fort Worth connection':[1290,375,[105],0,1,[105]],
- 'Sam Houston Zephyr':[960,540,[60,240],0,1,[250,45],'3/4'],
- 'Twin Star Rocket':[450,1020,[30,277,244,201,164,554,60,245],0,1,[250,45,560,173,200,254,273,30],'507/508'],
- 'Houston motor train':[721,721,[49,59,66,215],0,1,null,'11/12'],
  'Texas Zephyr':[840,900,[50,146,146,157,340,75,112],0,1,[105,80,339,160,150,146,65],'2/1'],
  'Gulf Coast Special':[1275,105,[50,181,177,200,413,99,128],0,1,[121,85,395,181,165,163,60],'8/7']
 }
+// Project the employee sheet onto the existing physical route. Only the
+// modeled continuation north of Fort Worth falls outside its Texas rows.
+function briCorridor(r,back){
+ const board=briBoard(r.trains[+back]),names=r.points
+ const times=names.map(name=>board.operatingRows.find(row=>row.name===name)?.time)
+ if(r.name==='Twin Star Rocket'){
+  const i=names.indexOf('Fort Worth')
+  if(back)[560,173,200,254,273,30].forEach((m,j)=>times[i+j+1]=times[i+j]+60*m)
+  else [554,164,201,244,277,30].forEach((m,j)=>times[i-j-1]=times[i-j]-60*m)
+ }
+ if(!times.every(Number.isFinite))throw Error('Missing BRI stop for '+r.name)
+ const start=times[0],offsets=times.map(t=>t-start)
+ return {names,starts:[(start+86400)%86400],offsets,byTrip:[offsets]}
+}
 function corridor(r,day,back){
+ if(r.companies[0]==='bri')return briCorridor(r,back)
  const n=r.name,k=r.companies[0],dir=+back
  const [out,rev,legs,gap,count=1,incoming,numbers]=corridorPlans[n]
  const seq=dir?rev:out
  const mins=Array.isArray(seq)?seq:Array.from({length:count},(_,i)=>seq+(gap||0)*i)
  const offsets=[0]
  for(const m of dir?incoming||[...legs].reverse():legs)offsets.push(offsets.at(-1)+60*m)
- const refs={ter:['D56','D121'],tmc:['D91'],metro:['D90'],celina:['D85'],swg:['D82'],ct:['D92','D82'],sft:['D83'],aa:['D84'],tp:['D96','D97'],katy:n==='Texas Special'?['D248']:['D97'],frisco:['D97'],sp:n.startsWith('Beaumont')?['D97']:['D265','D266'],sf:['D286','D287'],bri:['D238'],fw:['D238']}[k]
- const direct={'Sam Houston Zephyr':[[0,1,2],[0,1,2]],'Twin Star Rocket':[[6,7,8],[0,1,2]],'Houston motor train':[[0,4],[0,4]],'Texas Zephyr':[[0,1],[6,7]],'Gulf Coast Special':[[0,1],[6]]}[n]?.[dir]||[]
+ const refs={ter:['D56','D121'],tmc:['D91'],metro:['D90'],celina:['D85'],swg:['D82'],ct:['D92','D82'],sft:['D83'],aa:['D84'],tp:['D96','D97'],katy:n==='Texas Special'?['D248']:['D97'],frisco:['D97'],sp:n.startsWith('Beaumont')?['D97']:['D265','D266'],sf:['D286','D287'],fw:['D238']}[k]
+ const direct={'Texas Zephyr':[[0,1],[6,7]],'Gulf Coast Special':[[0,1],[6]]}[n]?.[dir]||[]
  const compare={Sunbeam:[0,1],Hustler:[0,4],Owl:[0,7],'Paris line':dir?[]:[0,1,2,6],'Fort Worth connection':dir?[1]:[0],'California Sunshine Special':dir?[]:[0,1],'Texas Special':dir?[4,5,8]:[0,3],'Texas Sunshine Special':dir?[0,1]:[6,7],'The Texan':dir?[0,1]:[5,6],'Fast Mail · No. 4':[0,1,2],'Gulf Coast Special':dir?[7]:[]}[n]||[]
  const grade=(j,i)=>direct.includes(i)?'Verified':compare.includes(i)||n==='Fort Worth'||(n==='Houston express'&&!dir)||(n==='Greenville via Garland')||(n==='Memphis via Texarkana'&&[0,1,4].includes(i))||(n==='Sherman via Celina'&&!dir&&!i&&[0,3].includes(j))?'Estimated':!i?'Invented':'Extrapolated'
  const byTrip=mins.map((m,j)=>{
@@ -513,7 +579,7 @@ function masthead(r){
  const leaf=paper.face.firstChild
  leaf.style.setProperty('--ink',ink);leaf.style.setProperty('--trim',trim)
  leaf.dataset.print=rail?'rail':r.line?'city':r.plate==='interurban'?'electric':'road'
- return '<header class="mast">'+mastMarks(r)+'<div>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'<small><span>'+paperClaim('mode',r.line?city.routes.find(x=>x.line==r.line).mode:electric?'Electric interurban':rail?'Passenger train':op==='metro'?'Bus':'Motor coach')+' passenger service</span> &middot; <span>Spring 1947 '+paperControls()+'</span> &middot; <span class="zone">Central Time</span>'+(b.number?' · No. '+paperClaim('trainNo',b.number,'Estimated','Number in the corresponding timetable.',b.refs):'')+'</small></div></header>'
+ return '<header class="mast">'+mastMarks(r)+'<div>'+r.companies.map(c=>c==='bri'?paperClaim('company-bri',linesCatalog.carriers.bri,'Verified','The cover identifies the railroad. Choosing its joint artwork for these three routes is an Atlas editorial decision.',['BRI11']):paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'<small><span>'+paperClaim('mode',r.line?city.routes.find(x=>x.line==r.line).mode:electric?'Electric interurban':op==='bri'?'Rail':rail?'Passenger train':op==='metro'?'Bus':'Motor coach')+' passenger service</span> &middot; <span>Spring 1947 '+paperControls()+'</span> &middot; <span class="zone">Central Time</span>'+(b.number?' · No. '+paperClaim('trainNo',b.number,op==='bri'?'Verified':'Estimated','Number in the corresponding timetable.',b.refs):'')+'</small></div></header>'
 }
 let paperMap,playableLines=[]
 function timetablePath(p,day=p.day,key=day===p.day?p.schedule?.key:null){

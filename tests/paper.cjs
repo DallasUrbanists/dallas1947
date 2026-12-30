@@ -86,10 +86,14 @@ for(const r of book)for(let day=0;day<3;day++){
   assert(plain.includes('Central Time')&&plain.includes('To board, '))
   for(const name of [a.points[0],a.points.at(-1)])assert(plain.includes('<strong>'+esc(name)+'</strong>'))
   assert.equal(plain.includes('id="rideWay"'),!!paper.reverse)
-  if(!a.line&&['coach','bus'].includes(a.plate)){
+  if(!a.line&&(['coach','bus'].includes(a.plate)||a.group==='Railroad')){
    embedded=true;playableLines=[{line:'1'}]
    const picker=boardingSelector(a)
    assert(picker.includes('data-action="coach"'))
+   if(a.group==='Railroad'){
+    assert(picker.includes(board.names.at(-1)==='Dallas'?'Meet arrival':'Meet train'))
+    assert(!/NaN|undefined/.test(picker))
+   }
    assert.equal(picker.split('<option ').length-1,board.starts.length)
    embedded=false;playableLines=[]
   }
@@ -121,7 +125,23 @@ for(const r of book)for(let day=0;day<3;day++){
   if(['ter','swg'].includes(carrier)){
    assert(evidence.includes('AI-generated restoration')&&evidence.includes('Original source'))
    assert(evidence.includes(markSources[carrier].original)&&evidence.includes(carrierMarks[carrier]))
-  }else if(['tmc','metro','bri'].includes(carrier))assert(evidence.includes('Placeholder monogram'))
+  }else if(carrier==='bri'){
+   assert(evidence.includes('Safety First')&&evidence.includes(carrierMarks.bri))
+   assert(carrierMarks.bri.startsWith('data:image/png')&&!monograms.bri)
+   assert(evidence.includes('Charles.pdf#page=1')&&evidence.includes('#page=8'))
+   assert(briEvidence(board.number).includes('Charles.pdf#page=2'))
+   const [first,last,dallas,count]={
+    3:[960,1260,1020,6],4:[540,835,790,6],507:[480,785,540,6],508:[1020,1315,1270,6],
+    11:[721,1110,721,25],12:[721,1110,1110,24]
+   }[board.number]
+   assert.equal(board.starts[0],first*60)
+   assert.equal(board.offsets.at(-1),(last-first)*60)
+   assert.equal(board.operatingRows.find(x=>x.name==='Dallas').time,dallas*60)
+   assert.equal(board.operatingRows.length,count)
+   assert.equal(board.names.includes('Bardwell'),board.number==='11')
+   assert(!board.names.includes('Galveston')&&!board.names.includes('Belt Jct'))
+   assert(plain.includes('Division · employee')&&plain.includes('Regular · employee'))
+  }else if(['tmc','metro'].includes(carrier))assert(evidence.includes('Placeholder monogram'))
   else assert.equal(evidence,'')
   assert(!html.includes('libfile_'))
   assert(!/undefined|NaN|Infinity/.test(html.replace(/data:image[/](?:webp|png);base64,[A-Za-z0-9+/=]+/g,'')),a.name)

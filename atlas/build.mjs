@@ -107,7 +107,7 @@ export function buildAtlas(model,files,people,receive=()=>{}){
  city.coachAccess=coachAccess(p=>point(atlasFeet(p)))
  const catalog=JSON.parse(read('services.json'))
  const api=vm.runInNewContext(read('paper.js')+'\n'+read('app.js').split('const map=openMap()')[0]+
-  '\n;atlasNetwork(city,[],collect);({corridor,returnLine,pamphletId,routes:atlasNetwork(city,linesCatalog.services,null,false)})',{city,linesCatalog:catalog,collect:roads=>{city.railAccess=railAccess(roads,p=>point(atlasFeet(p)))}})
+  '\n;atlasNetwork(city,[],collect);({corridor,briBoard,returnLine,pamphletId,routes:atlasNetwork(city,linesCatalog.services,null,false)})',{city,linesCatalog:catalog,collect:roads=>{city.railAccess=railAccess(roads,p=>point(atlasFeet(p)))}})
  const electric=(name,path)=>compileDenison(path,{...api,route:api.routes.find(r=>r.name===name)})
  const interurban=[...electric('Denison line',spine),...electric('Waco line',south)]
  receive([...compileBelmont(city),...compileCars(city,api.routes),...compileRoad(city,api.routes)],interurban,compileCoaches(api),compileRail(api),landscape(model,city))

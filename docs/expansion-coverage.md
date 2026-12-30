@@ -4,7 +4,7 @@ Generated with `node tests/expansion.cjs --write` after a build. 81 cards, 16 ca
 
 building 1710, street 567, park 26, rail 25, water 2508. 17 places, 15 locators, 7 municipal rings.
 
-1656 local intermediate calls and remote timetable points, 749 distinct labels, 934 local platform groups. Local endpoints are separate. Names are not unique station IDs.
+1662 local intermediate calls and remote timetable points, 749 distinct labels, 934 local platform groups. Local endpoints are separate. Names are not unique station IDs.
 
 Streetcar 18, Bus 15, Trolley coach 2, interurban 2, coach 21, bus 1, steam 18, streamliner 3, motor 1. Fleet column uses local mode or regional illustration family. 22 streetcar directions, 26 motor bus directions, 4 trolley coach directions and 0 Downtown fragments, four Texas Electric directions, 43 scheduled railroad directions, plus the separate PCC 620 and Track 1 demonstrations. Terminal scenes do not establish a ride.
 
@@ -109,8 +109,8 @@ Owl | sp | steam | Reverse | 1/8 | 1 | 1/1 · 1/1 · 1/1 | 35.5 | Union Terminal
 Beaumont mixed train | sp | steam | Reverse | 1/8 | 3 | 1/1 · 1/1 · 1/1 | 20.8 | Union Terminal · both ways | Pass | Rail tests · yard inferred
 Paris line | sf | steam | Reverse | 1/7 | 7 | 1/1 · 1/1 · 1/1 | 26.8 | Union Terminal · both ways | Pass | Rail tests · yard inferred
 Fort Worth connection | sf | steam | Reverse | 1/2 | 5 | 1/1 · 1/1 · 1/1 | 44.0 | Union Terminal · both ways | Pass | Rail tests · yard inferred
-Sam Houston Zephyr | bri | streamliner | Reverse | 1/3 | 4 | 1/1 · 1/1 · 1/1 | 53.7 | Union Terminal · both ways | Pass | Rail tests · yard inferred
-Twin Star Rocket | bri | streamliner | Reverse | 1/9 | 4 | 1/1 · 1/1 · 1/1 | 42.1 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Sam Houston Zephyr | bri | streamliner | Reverse | 1/6 | 4 | 1/1 · 1/1 · 1/1 | 53.7 | Union Terminal · both ways | Pass | Rail tests · yard inferred
+Twin Star Rocket | bri | streamliner | Reverse | 1/12 | 4 | 1/1 · 1/1 · 1/1 | 42.1 | Union Terminal · both ways | Pass | Rail tests · yard inferred
 Houston motor train | bri | motor | Reverse | 1/5 | 3 | 1/1 · 1/1 · 1/1 | 36.4 | Union Terminal · both ways | Pass | Rail tests · yard inferred
 Texas Zephyr | fw | streamliner | Reverse | 1/8 | 1 | 1/1 · 1/1 · 1/1 | 43.5 | Union Terminal · both ways | Pass | Rail tests · yard inferred
 Gulf Coast Special | fw | steam | Reverse | 1/8 | 1 | 1/1 · 1/1 · 1/1 | 35.7 | Union Terminal · both ways | Pass | Rail tests · yard inferred

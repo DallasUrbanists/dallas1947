@@ -24,10 +24,10 @@ assert.equal(String(chunks({x:0,z:0},300)),'0')
 assert.equal(String(chunks({x:1003,z:560},50)),'1')
 assert.equal(String(chunks({x:13000,z:300},150)),'')
 const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
-const {book,returnLine,boardFor,schedulesFor,routes,pamphletId}=vm.runInNewContext(
+const {book,returnLine,boardFor,schedulesFor,routes,pamphletId,briCorridor}=vm.runInNewContext(
  read('atlas/paper.js')+'\n'+read('atlas/app.js').split('const map=openMap()')[0]+
  '\nbook=city.routes.map(r=>({...r,plate:r.mode,points:[r.from,r.to],companies:["drt"],group:"Local"})).map(passengerLine).concat(linesCatalog.services);'+
- '({book,returnLine,boardFor,schedulesFor,routes:atlasNetwork(city,linesCatalog.services),pamphletId})',{city,linesCatalog})
+ '({book,returnLine,boardFor,schedulesFor,briCorridor,routes:atlasNetwork(city,linesCatalog.services),pamphletId})',{city,linesCatalog})
 assert.equal(book.length,81)
 assert.equal(new Set(book.map(pamphletId)).size,81)
 const names=new Set(),groups=new Set(),counts=a=>Object.entries(Object.groupBy(a,x=>x)).map(([k,v])=>k+' '+v.length).join(', ')
@@ -78,7 +78,12 @@ const rows=book.map((card,i)=>{
     const row=b.byTrip?.[j]||b.offsets
     assert.equal(row.length,b.names.length)
     assert(row.every((t,k)=>Number.isFinite(t)&&(!k||t>row[k-1])))
-    if(!back)fastest=Math.max(fastest,3600*miles/(row.at(-1)-row[0]))
+    if(!back){
+     // Match full map mileage to full journey time, even when the new
+     // employee paper describes only the Texas portion of the Rocket.
+     const span=b.operatingRows?briCorridor(card,false).offsets:row
+     fastest=Math.max(fastest,3600*miles/(span.at(-1)-span[0]))
+    }
     trips++
    })
   }

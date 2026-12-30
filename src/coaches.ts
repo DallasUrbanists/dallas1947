@@ -45,10 +45,10 @@ for(const a of COACHES.arms){
  if(coachRoads.some(r=>Math.hypot(r.mid.x-mid.x,r.mid.z-mid.z)<650))continue
  coachRoads.push({points:a.points,length:a.end,mid,kind:'bus',lateral:3.15,stops:[],coach:true})
 }
-function coachTiming(a,row,i,n){
- const travel=row[i+1]-row[i]-(i+1===n?0:60)
+function coachTiming(a,row,i,n,dwell=60){
+ const travel=row[i+1]-row[i]-(i+1===n?0:dwell)
  const scale=travel/(a.duration+a.distance/(a.remoteSpeed||22))
- return {scale,start:a.back?row[i+1]-(i+1===n?0:60)-a.duration*scale:row[i]}
+ return {scale,start:a.back?row[i+1]-(i+1===n?0:dwell)-a.duration*scale:row[i]}
 }
 let distantCoaches=[]
 function coachTraffic(t,day,group=scheduledRoutes){
@@ -72,13 +72,14 @@ function coachTraffic(t,day,group=scheduledRoutes){
     // for more than 24 hours but only one copy can be at Dallas.
     const localKey=(r.mainline?'rail-':'coach-')+r.index+'@'+j
     const key=cycle?localKey+'#'+cycle:localKey
-    const open=age>=row[k]-(k===n?0:k?60:dwell)&&age<row[k]+(k===n?45:0)
+    const stopTime=r.dallasDwell??60
+    const open=age>=row[k]-(k===n?0:k?stopTime:dwell)&&age<row[k]+(k===n?45:0)
     let i=clamp(localSearch(row,age)-1,0,n-1)
     if(open&&r.outgoing)i=k
     const leg=legs[i],a=(r.mainline?RAIL:COACHES).arms[leg.arm]
     let path=leg.remote,f=clamp((age-row[i])/(row[i+1]-row[i]-(i+1===n?0:60)),0,1)
     if(a){
-     const {scale,start}=coachTiming(a,row,i,n),dt=(age-start)/scale
+     const {scale,start}=coachTiming(a,row,i,n,i+1===k?stopTime:60),dt=(age-start)/scale
      if(open||lead||dt>=0&&dt<=a.duration){
       const elapsed=clamp(dt,0,a.duration),extra=r.mainline?(lead<16?.2*lead*lead:6.4*(lead-8)):lead<8?.425*lead*lead:6.8*(lead-4)
       const s=coachStation(a,elapsed)+(a.back?extra:-extra)
@@ -87,7 +88,7 @@ function coachTraffic(t,day,group=scheduledRoutes){
       const stop=open?k:i+1,q=stops[stop]
       out.push({...fromMetres(p),yaw:p.yaw,arm:leg.arm,s,age,speed:open||lead?0:(coachStation(a,elapsed+.05)-coachStation(a,elapsed))*20/scale,elapsed,open,stop,final:k===n,
        key:localKey,trip:j,empty:lead>0,coach:true,mainline:r.mainline,route:r.index,kind:r.kind,line:r.line,destination:r.destination,
-       name:q.name,left:row[stop]-age+(open&&k===n?45:stop===n||open?0:-60),
+       name:q.name,left:row[stop]-age+(open&&k===n?45:stop===n||open?0:stop===k?-stopTime:-60),
        exitIn:edge?(edge.time-dt)*scale:Infinity,edge,returnName:r.platform.name,
        half:r.half,width:r.width,door:r.door,floor:r.floor,truck:r.truck,load:lead?0:Math.floor(r.capacity*.61),
        capacity:r.capacity,doorX:door.x,doorZ:door.z,sideX:r.platform.sideX,sideZ:r.platform.sideZ,
@@ -113,7 +114,7 @@ function coachMoment(r,day,j,ride){
  if(!ride)return d.starts[j]+row[r.k]+(r.outgoing?-24:3)
  const incoming=r.incoming&&ride!=='exit'
  const a=incoming?r.incoming:r.outgoing,i=incoming?r.k-1:r.k
- const {start,scale}=coachTiming(a,row,i,r.legs.length)
+ const {start,scale}=coachTiming(a,row,i,r.legs.length,incoming?r.dallasDwell:60)
  const cut=incoming?a.crossings.at(-1):a.crossings[0]
  return d.starts[j]+start+cut.time*scale+(incoming?4:-48)
 }
@@ -145,7 +146,7 @@ function coachPicker(r=coachRoutes[0],trip=null){
  const j=()=>Number($('coachTime').value||0)
  const describe=()=>{
   const a=r.outgoing||r.incoming,i=r.outgoing?r.k:r.k-1
-  const timing=coachTiming(a,d.byTrip[j()],i,r.legs.length)
+  const timing=coachTiming(a,d.byTrip[j()],i,r.legs.length,r.outgoing?60:r.dallasDwell)
   const mins=Math.ceil((r.outgoing?a.crossings[0].time:a.duration-a.crossings.at(-1).time)*timing.scale/60)
   $('coachSummary').innerHTML='<strong>'+r.platform.name+' · '+clock(mod(time(j()),86400),false)+'</strong><br>'+
    (arrival?'Ride from the city limit to the terminal in about '+mins+' min.':'About '+mins+' min to the city limit. You’ll return here when the '+(r.mainline?'train':'coach')+' leaves Dallas.')+

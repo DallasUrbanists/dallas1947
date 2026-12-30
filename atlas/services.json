@@ -59,9 +59,9 @@
     {"companies":["sp"],"group":"Railroad","plate":"steam","name":"Beaumont mixed train","points":["Dallas","Kaufman","Athens","Jacksonville","Nacogdoches","Woodville","Kountze","Beaumont"],"references":["D97","SP-19441231"]},
     {"companies":["sf"],"group":"Railroad","plate":"steam","name":"Paris line","points":["Dallas","Garland","Wylie","Farmersville","Celeste","Ladonia","Paris"],"references":["D286","D287"]},
     {"companies":["sf"],"group":"Railroad","plate":"steam","name":"Fort Worth connection","points":["Dallas","Fort Worth"],"references":["D286","D287"]},
-    {"companies":["bri"],"group":"Railroad","plate":"streamliner","name":"Sam Houston Zephyr","points":["Fort Worth","Dallas","Houston"],"references":["D238"]},
-    {"companies":["bri"],"group":"Railroad","plate":"streamliner","name":"Twin Star Rocket","points":["Minneapolis","St. Paul","Des Moines","Kansas City","Wichita","El Reno","Fort Worth","Dallas","Houston"],"references":["D238"]},
-    {"companies":["bri"],"group":"Railroad","plate":"motor","name":"Houston motor train","points":["Dallas","Waxahachie","Corsicana","Teague","Houston"],"references":["D238"]},
+    {"companies":["bri"],"group":"Railroad","plate":"streamliner","name":"Sam Houston Zephyr","points":["Fort Worth","Dallas","Waxahachie","Corsicana","Teague","Houston"],"trains":["3","4"],"references":["BRI11","D238"]},
+    {"companies":["bri"],"group":"Railroad","plate":"streamliner","name":"Twin Star Rocket","points":["Minneapolis","St. Paul","Des Moines","Kansas City","Wichita","El Reno","Fort Worth","Dallas","Waxahachie","Corsicana","Teague","Houston"],"trains":["507","508"],"references":["BRI11","D238"]},
+    {"companies":["bri"],"group":"Railroad","plate":"motor","name":"Houston motor train","points":["Dallas","Waxahachie","Corsicana","Teague","Houston"],"trains":["11","12"],"references":["BRI11","D238"]},
     {"companies":["fw"],"group":"Railroad","plate":"streamliner","name":"Texas Zephyr","points":["Dallas","Fort Worth","Wichita Falls","Childress","Amarillo","Pueblo","Colorado Springs","Denver"],"references":["D238"]},
     {"companies":["fw"],"group":"Railroad","plate":"steam","name":"Gulf Coast Special","points":["Dallas","Fort Worth","Wichita Falls","Childress","Amarillo","Pueblo","Colorado Springs","Denver"],"references":["D238"]}
   ]
