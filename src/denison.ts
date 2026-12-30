@@ -154,12 +154,47 @@ function meetElectric(which='platform',seconds=null){
  const car=services.find(v=>v.route===r.index&&v.age>=0&&v.age<day.offsets.at(-1))
  if(car){joinCar(car);crossing=null;resetCameraRig()}
 }
+// Rescan both tracks independently. Several Dallas lines briefly leave
+// and re-enter the municipal outline, including the Park Cities approaches.
+for(const r of streetcars){
+ for(const q of r.stops){
+  q.inside=cityLimit(atlasFeet(q.platform)).inside&&cityLimit(atlasFeet(localAlong(r.points,q.s))).inside
+ }
+ r.first=r.stops.findIndex(q=>q.inside)
+ r.crossings=railCrossings(r.points,DALLAS_RINGS,cityLimit)
+ for(const edge of r.crossings){
+  let lo=-30,hi=r.duration
+  for(let i=0;i<36;i++){
+   const t=(lo+hi)/2
+   if(throughPose(r,t).s<edge.s)lo=t
+   else hi=t
+  }
+  edge.seconds=hi
+  const p=localAlong(r.points,edge.s)
+  const gap=q=>Math.hypot(q.platform.x-p.x,q.platform.z-p.z)
+  edge.returns=r.stops.filter(q=>q.inside).sort((a,b)=>gap(a)-gap(b))
+ }
+}
+function streetcarLanding(edge){
+ for(const q of edge.returns){
+  for(const offset of [0,-1,1,-2,2]){
+   const p=fromMetres(world({...q.platform,yaw:q.yaw},0,offset))
+   if(!cityLimit(atlasFeet(metres(p))).inside||!openPoint(p))continue
+   player={...p,yaw:q.yaw-1.94,pitch:.015}
+   mode='foot';riding=null;crossing=null;bench=null;viewing=false
+   walking=false;satDown=false;aisle=0;chosenBoard=0
+   keys.clear();resetCameraRig()
+   return q.name
+  }
+ }
+}
 let blink=null
 function checkCityExit(v,next){
- if(!v?.electricRail||blink)return
+ if(!v||blink)return
  const r=operatingLine(v.route)
- if(r.crossings.some(c=>c.exit&&v.elapsed<=c.seconds&&(!next||next.elapsed>c.seconds))){
-  blink={phase:'close',at:performance.now(),route:r}
+ const edge=r.crossings?.find(c=>c.exit&&v.elapsed<=c.seconds&&(!next||next.route!==v.route||next.elapsed>c.seconds))
+ if(edge){
+  blink={phase:'close',at:performance.now(),route:r,edge}
   keys.clear();resetTouch();releaseLook(true);crossing=null
   $('eyelids').hidden=false
  }
@@ -172,14 +207,15 @@ function advanceBlink(now){
   amount=clamp(age/250,0,1)
   if(amount===1){b.phase='black';b.at=now}
  }else if(b.phase==='black'){
-  if(leaveElectric(b.route)){b.phase='load';b.at=now;b.frames=0}
+  b.stop=b.route.electricRail?leaveElectric(b.route)&&'Interurban Terminal':streetcarLanding(b.edge)
+  if(b.stop){b.phase='load';b.at=now;b.frames=0}
  }else if(b.phase==='load'){
   if(++b.frames>=3&&age>=200){b.phase='open';b.at=now}
  }else{
   amount=clamp(1-age/390,0,1)
   if(!amount){
    blink=null;lid.hidden=true;keys.clear();suspended=false
-   notify('Returned to Dallas  ·  Interurban Terminal')
+   notify('Returned to Dallas  ·  '+b.stop)
    if(wantsLook)tryLook()
   }
  }
@@ -188,5 +224,8 @@ function advanceBlink(now){
 function electricNotice(){
  const el=$('leavingDallas')
  el.hidden=!!blink||mode!=='local'||!(riding?.exitIn<=43)
- if(!el.hidden)$('exitSeconds').textContent=Math.ceil(riding.exitIn)+' sec'
+ if(!el.hidden){
+  $('exitSeconds').textContent=Math.ceil(riding.exitIn)+' sec'
+  $('exitLocation').textContent='At the city limit you’ll return to '+(riding.returnName||'Interurban Terminal')+'. Your car continues to '+riding.destination+'.'
+ }
 }

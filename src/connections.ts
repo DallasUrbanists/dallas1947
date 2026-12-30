@@ -8,10 +8,11 @@ function setLine(i,j){
 function stopSpot(q){return {x:q.sideX,z:q.sideZ}}
 function localStreet(i,j,meet=false){
  const r=localRoutes[i],q=r.stops[j],next=localNext(sec,activeDay,i,j)
+ if(q.inside===false)return
  if(mode==='intro')start()
  if(meet&&next){activeDay=next.day;sec=next.time}
- setLine(i,j);placePassenger(q)
- refresh();resume()
+ setLine(i,j);mode='foot';refresh();placePassenger(q)
+ resetCameraRig();resume()
  notify(r.line+'  ·  '+r.destination+'  /  '+q.name)
 }
 function placePassenger(q){
@@ -20,14 +21,14 @@ function placePassenger(q){
  player={...base,yaw:q.yaw-1.94,pitch:.015}
  for(let j of [0,-.65,.65,-1.3,1.3,-2.1,2.1]){
   const p=world(base,0,j)
-  if(openPoint(p)){Object.assign(player,p);break}
+  if(openPoint(p)&&cityLimit(atlasFeet(metres(p))).inside){Object.assign(player,p);break}
  }
 }
 function nearestConnection(p,limit=5.1){
  let best=null,d=limit
  for(let r of localRoutes)for(let j=0;j<r.stops.length-1;j++){
   let q=r.stops[j],l=Math.abs(p.x-q.sideX)+Math.abs(p.z-q.sideZ)
-  if(l<d){d=l;best=[r.index,j]}
+  if(q.inside!==false&&l<d){d=l;best=[r.index,j]}
  }
  return best
 }
@@ -36,7 +37,10 @@ function openCar(){
  for(let v of services){
   if(!v.open||v.final||v.left<.45)continue
   let at=dist(player,stopSpot(v)),door=dist(player,{x:v.doorX,z:v.doorZ})
-  if((at<=4.55||door<=2.4&&local(v,player).x>0)&&at<d){d=at;near=v}
+  if(at>4.55&&(door>2.4||local(v,player).x<=0))continue
+  if(operatingLine(v.route).stops[v.stop].inside===false)continue
+  const rank=at-(v.route===chosenLine&&v.stop===chosenStop?5:0)
+  if(rank<d){d=rank;near=v}
  }
  return near
 }
@@ -63,6 +67,7 @@ function stepDown(){
  if(!v)return
  const r=operatingLine(v.route),j=Math.min(v.stop,r.stops.length-1),q=r.stops[j]
  if(v.electricRail){if(leaveElectric(r))notify('Interurban Terminal  ·  Dallas');return}
+ if(q.inside===false){streetcarLanding({returns:r.stops.filter(s=>s.inside)});return}
  placePassenger(q);notify(q.name+'  ·  N for connections')
 }
 function syncRider(){
@@ -98,7 +103,7 @@ function connectionHud(){
    $('bead').style.left=$('routeRun').style.width
  }else if(mode==='foot'&&!viewing){
    const a=nearestConnection(player,9)
-   if(a){
+   if(a&&nearPlatform()<0){
     let r=localRoutes[a[0]],v=localNext(sec,activeDay,...a)
     $('storeGuide').hidden=false
     $('storeGuide').textContent=r.line+'  '+r.destination+' · '+(!v?'No service':v.wait?'Due '+waitText(v.wait):'At stop')+' · N'
@@ -117,14 +122,16 @@ function changeClock(dt){
 // It retains its own schedule, directions and boarding semantics.
 function dispatchView(i=chosenLine,j=chosenStop,viewport=null){
  const shuttle=i===-1,r=shuttle?null:localRoutes[i]
+ if(r&&!r.path){streetcarPicker(i,j);return}
  if(!shuttle)setLine(i,j)
  const lines=mapServices()
  const points=shuttle?platforms.map((p,k)=>({...rail(p.s),name:stops[k]})):r.stops
  const current=shuttle?[train]:services.filter(v=>v.route===i)
- $('contents').innerHTML='<div class="tripFields"><label>Line<select id="chooseLine">'+
+ $('contents').innerHTML='<button id="allStreetcars" class="chip">All streetcars</button><div class="tripFields"><label>Line<select id="chooseLine">'+
    lines.map(l=>'<option value="'+l.id+'"'+(l.id===i?' selected':'')+'>'+l.line+' · '+l.name+'</option>').join('')+'</select></label>'+
    '<label>Stop<select id="chooseStop">'+points.map((p,k)=>'<option value="'+k+'"'+(k===j?' selected':'')+'>'+(k+1)+' · '+p.name+'</option>').join('')+'</select></label></div>'+
    mapMarkup()+'<div class="transitKey"><span>Selected line</span><span>Other lines</span>Choose a line on the map or above.</div><div id="tripCard" aria-live="polite"></div><div class="mapCaption"><span><i></i>You</span><span>'+dayLabel[activeDay]+' · '+clock(sec,false)+' · Modeled service</span></div>'
+ $('allStreetcars').onclick=()=>show('streetcars')
  const focus=mountCityMap(points,k=>pick(k),{lines,routeId:i,selected:j,cars:current,viewport,onLine:selectService})
  function pick(k,preserve=false){
   $('chooseStop').value=String(k)
@@ -151,10 +158,14 @@ function dispatchView(i=chosenLine,j=chosenStop,viewport=null){
 }
 function localTripCard(i,j){
  const r=localRoutes[i],q=r.stops[j],next=localNext(sec,activeDay,i,j)
+ if(q.inside===false){
+  $('tripCard').innerHTML='<h3>'+q.name+'</h3><p>Beyond Dallas city limits</p>'
+  return
+ }
  const nearby=[]
  for(const other of localRoutes)if(other!==r)other.stops.slice(0,-1).forEach((v,n)=>{
   const d=dist(metres(stopSpot(v)),metres(stopSpot(q)))
-  if(d<110)nearby.push({d,other,n})
+  if(v.inside!==false&&d<110)nearby.push({d,other,n})
  })
  nearby.sort((a,b)=>a.d-b.d)
  const links=nearby.slice(0,4).map(({d,other},k)=>'<button class="chip" id="link'+k+'">'+other.line+' '+other.destination+' · '+playerDistance(d)+'</button>').join('')
@@ -167,6 +178,51 @@ function localTripCard(i,j){
  nearby.slice(0,4).forEach(({other,n},k)=>$('link'+k).onclick=()=>{dispatchView(other.index,n);$('chooseLine').focus()})
  $('goSide').onclick=()=>localStreet(i,j)
  if(!last&&next)$('goCar').onclick=()=>localStreet(i,j,true)
+}
+// A single ticket picker for every direction. The Downtown schematic
+// retains its original 19 traces, while the Atlas owns citywide navigation.
+function streetcarPicker(i,j){
+ const r=localRoutes[i],mate=localRoutes[r.partner]
+ if(!r.stops[j]?.inside||j===r.stops.length-1)j=r.first
+ const q=r.stops[j],day=activeDay,starts=localStarts(day,r)
+ const dest=r.stops.at(-1).name
+ const options=r.stops.map((s,k)=>k===r.stops.length-1?'':'<option value="'+k+'" '+(k===j?'selected ':'')+(s.inside?'':'disabled')+'>'+s.name+(s.inside?'':' · Outside Dallas')+'</option>').join('')
+ const next=Math.max(0,starts.findIndex(s=>s+q.departure>sec+2))
+ const times=starts.map((s,k)=>'<option value="'+k+'" '+(k===next?'selected':'')+'>'+clock(mod(s+q.departure,86400),false)+(s+q.departure>=86400?' · next day':'')+'</option>').join('')
+ const lines=streetcars.filter(a=>!a.inbound).sort((a,b)=>+a.line-+b.line)
+ $('contents').innerHTML='<div class="carTicket"><div class="carHead"><span>Dallas Railway &amp; Terminal</span><span>'+dayLabel[day]+'</span></div>'+
+  '<div class="carLines" role="group" aria-label="Streetcar routes">'+lines.map(a=>'<button id="carLine'+a.line+'" aria-pressed="'+(r.line===a.line)+'"><b>'+a.line+'</b>'+a.destination+'</button>').join('')+'</div>'+
+  '<div class="carDirection"><div><small>BOUND FOR</small><h3>'+dest+'</h3></div><button class="chip" id="swapCars">⇄ '+mate.line+' · '+mate.destination+'</button></div>'+
+  '<div class="carFields"><label>Board at<select id="carCall">'+options+'</select></label><label>Departure<select id="carTime">'+times+'</select></label></div>'+
+  '<div id="carRun"></div><button id="meetStreetcar" class="primary">Meet '+r.line+' · '+r.destination+'</button>'+
+  '<button class="chip" id="streetcarMap">View route in Atlas</button></div>'
+ for(const a of lines)$('carLine'+a.line).onclick=()=>streetcarPicker(a.index,a.first)
+ $('swapCars').onclick=()=>streetcarPicker(mate.index,mate.first)
+ $('carCall').onchange=()=>streetcarPicker(i,Number($('carCall').value))
+ const edge=r.crossings.find(c=>c.exit&&c.s>q.s)
+ function describe(){
+  const start=starts[Number($('carTime').value) || 0],end=r.stops.at(-1)
+  const minutes=Math.ceil(((edge?.seconds??end.arrival)-q.departure)/60)
+  const back=r.links[Math.min(2,day)].get(start)
+  $('carRun').textContent=edge?minutes+' min to Dallas city limits · Return to '+edge.returns[0].name:
+   minutes+' min to '+end.name+(back!=null?' · Continues as '+mate.line+' '+mate.destination+' at '+clock(back,false):'')
+ }
+ $('carTime').onchange=describe;describe()
+ $('meetStreetcar').onclick=()=>{
+  const trip=starts[Number($('carTime').value)||0]
+  uiLaunch(()=>{
+   if(mode==='intro')start()
+   const t=trip+q.departure-10
+   activeDay=localDay(day,Math.floor(t/86400))
+   sec=mod(t,86400)
+   localStreet(i,j,true)
+  })
+ }
+ $('streetcarMap').onclick=()=>{
+  resume()
+  if(typeof history!=='undefined')history.pushState(null,'','#atlas/routes/drt-'+r.line)
+  openAtlas()
+ }
 }
 function networkPage(){
  if(aboard()){dispatchView(-1,train.waiting?train.i:train.next);return}

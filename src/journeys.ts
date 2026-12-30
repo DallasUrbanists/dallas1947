@@ -61,7 +61,7 @@ function makeJourneyMap(){
   b.stops.push(stop);map.stops.push(stop)
  }
  for(const r of localRoutes)for(const [j,q] of r.stops.entries())
-  if(!r.through||q.z>=-338&&q.z<=273)add(q,r.door,r.width,q.dwell,r.line,r,j,j===r.stops.length-1,q.arrival)
+  if(!r.through||q.x>=-91&&q.x<=1152&&q.z>=-338&&q.z<=273)add(q,r.door,r.width,q.dwell,r.line,r,j,j===r.stops.length-1,q.arrival)
  for(const ev of service){
   const p=transit(originTime+ev.at+.01)
   add(p,5.7,2.58,ev.dwell,'620',null,ev.j,false,ev.at)

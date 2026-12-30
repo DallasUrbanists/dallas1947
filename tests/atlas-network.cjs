@@ -2,8 +2,12 @@
 const fs=require('node:fs')
 const read=path=>fs.readFileSync(path,'utf8')
 const html=read('atlas/index.html')
+const assert=require('node:assert/strict')
+assert(html.includes("tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png'"))
+assert(html.includes('https://www.openstreetmap.org/copyright'))
+assert(!html.includes('basemaps.cartocdn.com'))
 const code=read('atlas/paper.js')+'\n'+read('roadmap/map-layout.js')+'\n'+read('atlas/app.js').split('const map=openMap()')[0]
- .replace('/*:surface*/',()=>read('roadmap/map-surface.js')).replace('return {journeyView,resize','return {draw,visible,allRoutes,pick,canvas,menu,chooser,info,clear,journeyView,resize')+'\nopenMap()'
+ .replace('/*:surface*/',()=>read('roadmap/map-surface.js')).replace('return {journeyView,resize','return {paperRuns,paperOverlay,draw,visible,allRoutes,pick,canvas,menu,chooser,info,clear,journeyView,resize')+'\nopenMap()'
 const setup=(city,linesCatalog,width,code)=>{
 const nodes={}
 const el=()=>({getBoundingClientRect:()=>({left:0,right:0,top:0,bottom:0}),dataset:{},style:{},setAttribute(){},addEventListener(){},insertBefore(){},clientWidth:width,clientHeight:780,offsetHeight:180})
@@ -43,5 +47,20 @@ const verify=(m,width)=>{
 for(const width of [390,1366]){
  const city=JSON.parse(html.split('const city=')[1].split(';\n')[0])
  const lines=require('../atlas/services.json')
- console.log(verify(setup(city,lines,width,code),width))
+ const m=setup(city,lines,width,code)
+ const services=city.routes.map(r=>({...r,points:[r.from,r.to]})).concat(lines.services)
+ for(const service of services){
+  const other=service.line==1?services.find(s=>s.line==6):null
+  const runs=m.paperRuns(m.allRoutes,service,other)
+  if(other){
+   const keys=runs[0].pins.filter(p=>p.key).map(p=>p.name)
+   const expected=['Myrtle at Lawrence','Forest & Latimer','Lamar & South Boulevard','Elm & Poydras','St. Paul & Pacific','Live Oak & Harwood','Cantegral & Bryan','Bryan & Washington','Matilda & Lindell','Matilda at Mockingbird']
+   if(keys.join()!==expected.join())throw Error(keys.join())
+   const render=k=>m.paperOverlay(runs,p=>p.map(x=>x*k),pts=>'M'+pts.join('L'),k)
+   if(render(.005).includes('Forest &amp; Latimer')||render(.03).includes('Myrtle &amp; Southland')||!render(.1).includes('stroke="black"'))throw Error('zoom levels')
+  }
+  const svg=m.paperOverlay(runs,p=>p,pts=>'M'+pts.join('L'),1)
+  if(!svg.includes('data-stop')||/NaN|undefined/.test(svg)||svg.includes('#175cb5')!==!!other)throw Error(service.name)
+ }
+ console.log(verify(m,width))
 }

@@ -3,7 +3,7 @@
 // clipping and use a fixed order independent of direction, pan and selection.
 // The model already supplies axis-aligned local street runs in an 88-unit grid.
 function mapServices(){
- const lines=localRoutes.map(r=>({id:r.index,line:r.line,name:r.destination,path:r.path}))
+ const lines=localRoutes.filter(r=>r.path).map(r=>({id:r.index,line:r.line,name:r.destination,path:r.path}))
  // Recover the shuttle's straight runs between sampled bends, clipping the
  // approach and departure beyond its two termini.
  const runs=[]

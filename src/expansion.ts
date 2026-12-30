@@ -67,10 +67,10 @@ function atlasScene(){
   const n=Math.ceil(Math.hypot(x-a,z-b)/20)
   for(let k=0;k<n;k++)edge.push(atlasFeet(metres({x:mix(x,a,k/n),z:mix(z,b,k/n)})))
  }
- const tracks=pairRoutes.map(r=>r.points.filter(p=>p.s<=r.length).map(p=>atlasFeet(world(p,9.55,0))))
+ const tracks=streetcars.map(r=>r.points.filter(p=>p.s<=r.length).map(p=>atlasFeet(world(p,9.55,0))))
  return {center:atlasFeet(fix),angle:atlasBearing(fix.yaw),vehicles,edge,tracks,
   date:dayLabel[activeDay],clock:clock(sec,false),
-  stops:localRoutes.flatMap(r=>r.stops.slice(0,-1).map((s,i)=>({line:r.line,name:s.name,i,center:atlasFeet(metres(stopSpot(s)))})))}
+  stops:localRoutes.flatMap(r=>r.stops.slice(0,-1).flatMap((s,i)=>s.inside===false?[]:[{line:r.line,inbound:!!r.inbound,name:s.name,i,center:atlasFeet(metres(stopSpot(s)))}]))}
 }
 
 // Render-space AABBs can span several chunks. Retain stable draw order and

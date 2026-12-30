@@ -4,7 +4,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const read=p=>fs.readFileSync(p,'utf8')
 const city=JSON.parse(read('atlas/index.html').split('const city=')[1].split(/;\r?\n/)[0])
 const through=JSON.parse(read('index.html').split('const THROUGH=')[1].split(';\n')[0])
-const full=new Map(through.map(r=>[r.line,r.stops.length]))
+const full=new Map(through.filter(r=>!r.inbound).map(r=>[r.line,r.stops.length]))
 const fragments=require('../transport/local/services.json').branches.filter(r=>!full.has(r.line))
 const DALLAS_RINGS=require('../roadmap/display.json').outline
 assert.deepEqual(city.outline,DALLAS_RINGS)
@@ -84,14 +84,14 @@ const rows=book.map((card,i)=>{
   }
   days.push(starts.join('/'))
  }
- const status=card.name==='Denison line'?'Dallas to limit · inbound ride':full.has(card.line)?'Through ride ('+full.get(card.line)+' calls)':fragment?'Fragment ('+fragment.stops.split('|').length+' calls)':card.line?'Map only':'No through ride'
- return [card.name,card.companies.join('+'),card.plate,mate?.line|| (mate?'Reverse':'—'),inside+'/'+calls.length,changes,days.join(' · '),fastest.toFixed(1),status,'Pass',card.name==='Denison line'?'Boundary tests · approach inferred':status.startsWith('Through')?'Corridor tests · review pending':'Open'].join(' | ')
+ const status=card.name==='Denison line'?'Dallas to limit · inbound ride':full.has(card.line)?'Through ride ('+full.get(card.line)+' calls'+(changes?', city limit applies':'')+')':fragment?'Fragment ('+fragment.stops.split('|').length+' calls)':card.line?'Map only':'No through ride'
+ return [card.name,card.companies.join('+'),card.plate,mate?.line|| (mate?'Reverse':'—'),inside+'/'+calls.length,changes,days.join(' · '),fastest.toFixed(1),status,'Pass',card.name==='Denison line'?'Boundary tests · approach inferred':status.startsWith('Through')?'Corridor tests · civil review open':'Open'].join(' | ')
 })
-const output=['# Playable coverage · Expansion 01–04','',
+const output=['# Playable coverage · Expansion 01–05','',
  'Generated with `node tests/expansion.cjs --write` after a build. '+book.length+' cards, '+Object.keys(linesCatalog.carriers).length+' carriers, '+boards+' direction and calendar boards, '+trips+' listed trips including repeated return listings.',
  '',counts(city.objects.map(x=>x.type))+'. '+city.places.length+' places, '+city.locators.length+' locators, '+city.outline.length+' municipal rings.',
  '',stops+' local intermediate calls and remote timetable points, '+names.size+' distinct labels, '+groups.size+' local platform groups. Local endpoints are separate. Names are not unique station IDs.',
- '',counts(book.map(c=>c.plate))+'. Fleet column uses local mode or regional illustration family. '+full.size+' full corridor directions and '+fragments.length+' Downtown fragments, plus the separate PCC 620 and Track 1 demonstrations. Terminal scenes do not establish a ride.',
+ '',counts(book.map(c=>c.plate))+'. Fleet column uses local mode or regional illustration family. '+through.length+' streetcar directions and '+fragments.length+' Downtown fragments, plus the separate PCC 620 and Track 1 demonstrations. Terminal scenes do not establish a ride.',
  '',Object.entries(linesCatalog.carriers).map(([k,v])=>k+' = '+v).join('  \n'),
  '','Calls show inside/total. Crossings are sampled at ≤100 ft on display paths and can miss narrow slivers. Trips show outbound/return by calendar in pamphlet order (normally Fri, Sat, Sun). Speed is the fastest outbound whole-trip average in mph using map length. Neither map length nor average speed certifies operability.',
  '','Data checks cover map continuity, finite coordinates, calendar ordering and local terminal identity. Physical checks remain open for complete alignment, turns, bridges, clearance, stop access, boarding, camera, layover and schedule reconciliation. A fragment does not count as full-route validation.','',

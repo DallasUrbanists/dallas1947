@@ -24,7 +24,7 @@ function paperMotion(close,owner=paper){
 }
 function dismissPaper(){
  if(!paper||paper.closing)return
- const p=paper;p.observer?.disconnect();p.closing=true;paper=null
+ const p=paper;p.disposeMap?.();p.observer?.disconnect();p.closing=true;paper=null
  const finish=()=>{p.dialog.close();p.dialog.remove();if(!paper)document.documentElement.style.overflow=p.overflow
  if(p.card&&p.card!==paper?.card){p.card.style.visibility='';if(p.card.isConnected)p.card.querySelector('[data-open]').focus({preventScroll:true})}
  if(paper===p)paper=null}
@@ -59,23 +59,27 @@ function openPaper(r,card,route){
 }
 function paintPaper(){
  const {face}=paper,r=paper.active
- face.firstChild.innerHTML='<section class="print"><button data-close>Close ×</button>'+masthead(r)+
+ face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>View all routes</button><button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
   journeyDescription(r)+boardingSelector(r)+
-  timetable()+passengerGuide(r)+noteTools()+'</section>'
+  timetable()+
+  '<div class="paperMap" role="region" aria-label="Route map"><div class="todayMap" aria-hidden="true"></div><div class="mapYears" role="group" aria-label="Base map"><button data-era aria-pressed="true">1947</button><button data-era aria-pressed="false"></button></div><span role="status" class="mapNotice"></span><span class="mapCredit">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> | Leaflet</span><svg data-slot="gmCanvas"  tabindex="0" aria-label="Route and stops. Use arrow keys to pan and plus or minus to zoom."></svg>'+
+  '<div class="paperLegend"></div><div class="mapButtons"><button data-plus aria-label="Zoom in">+</button><button data-minus aria-label="Zoom out">&minus;</button><button data-fit>Fit</button></div>'+
+  '<span data-slot="gmScale"></span><span hidden data-slot="gmTip"></span><span hidden data-slot="gmInfo"></span><span hidden data-slot="gmLayers"></span></div>'+
+  passengerGuide(r)+noteTools()+'</section>'
 }
 
 // Only the embedded game supplies operating lines. Keep the standalone
 // pamphlet and non-operating cards independent of gameplay controls.
 function boardingSelector(r){
  const electric=r.name==='Denison line'&&embedded&&playableLines.length
- const line=electric?{stop:paper.back?'Arrive at Interurban Terminal':'Interurban Terminal · to city limit'}:playableLines.find(x=>x.through&&x.line===r.line)
+ const line=electric?{stop:paper.back?'Arrive at Interurban Terminal':'Interurban Terminal · to city limit'}:playableLines.find(x=>x.through&&x.line===r.line&&!!x.inbound===!!r.inbound)
  if(!line)return ''
  const starts=electric&&paper.back?paper.board.starts.map(s=>s+paper.board.offsets.at(-1)):paper.board.starts
- const next=starts.findIndex(t=>t>=gameClock)
+ const next=starts.findIndex(t=>t+(line.offset||0)>=gameClock)
  let j=Number(paper.trip)
  if(!Number.isInteger(j)||starts[j]==null)j=Math.max(next,0)
- const options=starts.map((s,i)=>'<option value="'+i+'"'+(i===j?' selected':'')+'>'+paperTime(s)+'</option>').join('')
+ const options=starts.map((s,i)=>'<option value="'+i+'"'+(i===j?' selected':'')+'>'+paperTime(s+(line.offset||0))+'</option>').join('')
  return '<div class="startCar"><label for="rideTrip">'+esc(line.stop)+'</label><select id="rideTrip" aria-label="Select a trip">'+options+
   '</select>'+(electric?'<button data-action="electric">'+(paper.back?'Meet arrival':'Meet car')+'</button>':'<button data-action="local">Meet car '+esc(line.line)+'</button>')+'</div>'
 }
@@ -95,7 +99,7 @@ function journeyDescription(r){
  const sign=local?r.line+' '+(r.inbound?r.points[end]:r.name):r.points[end]
  const identify=rail?'Ask the agent for '+paperClaim('train',r.name)+'.':'Look for <code>'+paperClaim('sign',sign.toUpperCase(),'Extrapolated','Destination display for this direction.')+'</code> on the destination sign.'
  const change=!other?'':both?' <button id="rideWay" class="inkLink">Change direction &rlarr;</button>':' To travel in the other direction, see <button id="rideWay" class="inkLink">'+esc(other.line+' '+String.fromCharCode(183)+' '+other.name)+'</button>.'
- return '<p class="journeyLine">'+intro+boarding+identify+change+branchChoice(r)+' <button type="button" class="inkLink" data-atlas-route>View on map</button></p>'
+ return '<p class="journeyLine">'+intro+boarding+identify+change+branchChoice(r)+'</p>'
 }
 
 function branchChoice(r){
@@ -171,6 +175,11 @@ function localBoard(r,day){
  }
  if(pendingEnds[id])method+=' The 1949 notice suggests '+pendingEnds[id]+'. Use a downtown return pending evidence of a 1947 partner.'
  if([7,8,19,20,22,23,27,30].includes(id)||pendingEnds[id])refs.push('D80')
+ const adjusted=city.carBoards?.[id+(r.inbound?'R':'')]
+ if(adjusted){
+  leg.offsets=adjusted
+  method+=' Includes modeled dwell, acceleration, braking and curve allowances.'
+ }
  return {...leg,method,kind:'Extrapolated',refs}
 }
 function boardFor(r,day,back){
@@ -195,13 +204,15 @@ function paperRoute(route){
  p.board=p.schedule[p.back?"return":"out"]??boardFor(p.active,p.day,p.back)
  p.trip=/^\d+$/.test(trip)?trip:undefined
  p.claims.clear()
- const top=p.face.firstChild.scrollTop,old=p.face.querySelector('.timesheet')
+ const top=p.dialog.scrollTop,old=p.face.querySelector('.timesheet')
  const anchor=old?.currentHour?.()??new Date().getHours()
  const same=old?.dataset.service===p.schedule.key+'-'+p.back
  const position=old&&{x:old.scrollLeft,y:old.scrollTop}
  if(route.includes('/fact/'))p.notes=true
+ p.disposeMap?.()
  paintPaper()
- p.face.firstChild.scrollTop=top
+ p.disposeMap=mountPaperMap(p)
+ p.dialog.scrollTop=top
  
 
  const notes=p.face.querySelector('#annotationMode')
@@ -325,9 +336,9 @@ function timetable(){
  })
  const fact=(k,v)=>paperClaim(tag+k,v,kind,method,refs)
  const regular=bands.length===1&&starts.length>=3
- const summary=starts.length===1?'Departure '+fact('first',paperTime(starts[0])):
-  'First '+fact('first',paperTime(starts[0]))+' · Last '+fact('last',paperTime(starts.at(-1)))
- return '<p class="serviceSummary">'+summary+(regular?' · '+fact('freq0','every '+bands[0].gap+' minutes'):'')+'</p>'+
+ const first=fact('first',paperTime(starts[0]))
+ const summary=starts.length===1?'Departure '+first:'Last departure '+fact('last',paperTime(starts.at(-1)))
+ return '<p class="serviceSummary">'+(regular?'<span>'+fact('freq0','Every '+bands[0].gap+' minutes')+'</span>':'')+'<span>'+summary+'</span></p>'+
  (starts.length>=3&&!regular?'<div class="bands" tabindex="0">'+bands.map((a,i)=>
   '<span style="flex-grow:'+a.span+'">'+fact('band'+i,paperTime(a.first))+'<br>'+fact('freq'+i,'every '+a.gap+' min')+'</span>').join('')+'</div>':'')+
  '<div tabindex="0" role="region" aria-label="Timetable by stop" class="timesheet"><table><colgroup><col>'+starts.map(()=>'<col>').join('')+'</colgroup><thead><tr><th scope="col">'+(paper.active.group==='Railroad'||paper.active.plate==='interurban'?'Station':'Stop')+'</th>'+hours.map(h=>'<th data-hour="'+h.hr+'" colspan="'+h.count+'">'+fact('hr'+h.hr,paperTime(h.hr*3600))+'</th>').join('')+'</tr></thead><tbody>'+
@@ -490,7 +501,7 @@ function masthead(r){
  const leaf=paper.face.firstChild
  leaf.style.setProperty('--ink',ink);leaf.style.setProperty('--trim',trim)
  leaf.dataset.print=rail?'rail':r.line?'city':r.plate==='interurban'?'electric':'road'
- return '<header class="mast">'+mastMarks(r)+'<div>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'<small><span>'+paperClaim('mode',r.line?city.routes.find(x=>x.line==r.line).mode:electric?'Electric interurban':rail?'Passenger train':op==='metro'?'Bus':'Motor coach')+' passenger service</span> &middot; <span>Spring 1947 '+paperControls()+'</span> &middot; Central Time'+(b.number?' · No. '+paperClaim('trainNo',b.number,'Estimated','Number in the corresponding timetable.',b.refs):'')+'</small></div></header>'
+ return '<header class="mast">'+mastMarks(r)+'<div>'+r.companies.map(c=>paperClaim('company-'+c,linesCatalog.carriers[c])).join(' / ')+'<small><span>'+paperClaim('mode',r.line?city.routes.find(x=>x.line==r.line).mode:electric?'Electric interurban':rail?'Passenger train':op==='metro'?'Bus':'Motor coach')+' passenger service</span> &middot; <span>Spring 1947 '+paperControls()+'</span> &middot; <span class="zone">Central Time</span>'+(b.number?' · No. '+paperClaim('trainNo',b.number,'Estimated','Number in the corresponding timetable.',b.refs):'')+'</small></div></header>'
 }
 let paperMap,playableLines=[]
 function timetablePath(p,day=p.day,key=day===p.day?p.schedule?.key:null){
@@ -545,7 +556,8 @@ function actOnTrip(action){
    window.parent.postMessage({type:'electric',day:p.day,back:p.back,trip:j},'*')
    return
   }
-  const t=action==='local'&&playableLines.some(x=>x.line===r.line&&x.through)&&b.starts[j]!=null?b.starts[j]-15:action==='meet'?b.starts[j]+(b.byTrip?.[j]||b.offsets)[i]-600:gameClock
-  window.parent.postMessage({type:'passenger',day:p.day+Math.floor(t/86400),seconds:(t+86400)%86400,line:r.line,terminal:boardingTerminal(r)},'*')
+  const car=playableLines.find(x=>x.line===r.line&&x.through&&!!x.inbound===!!r.inbound)
+  const t=action==='local'&&car&&b.starts[j]!=null?b.starts[j]+(car.offset||0)-10:action==='meet'?b.starts[j]+(b.byTrip?.[j]||b.offsets)[i]-600:gameClock
+  window.parent.postMessage({type:'passenger',inbound:!!r.inbound,day:Math.min(2,p.day+Math.floor(t/86400)),seconds:(t+86400)%86400,line:r.line,terminal:boardingTerminal(r)},'*')
  }
 }

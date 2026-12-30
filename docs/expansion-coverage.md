@@ -1,4 +1,4 @@
-# Playable coverage · Expansion 01–04
+# Playable coverage · Expansion 01–05
 
 Generated with `node tests/expansion.cjs --write` after a build. 81 cards, 16 carriers, 483 direction and calendar boards, 14798 listed trips including repeated return listings.
 
@@ -6,7 +6,7 @@ building 1710, street 567, park 26, rail 25, water 2508. 17 places, 15 locators,
 
 1651 local intermediate calls and remote timetable points, 744 distinct labels, 934 local platform groups. Local endpoints are separate. Names are not unique station IDs.
 
-Streetcar 18, Bus 15, Trolley coach 2, interurban 2, coach 21, bus 1, steam 18, streamliner 3, motor 1. Fleet column uses local mode or regional illustration family. 2 full corridor directions and 16 Downtown fragments, plus the separate PCC 620 and Track 1 demonstrations. Terminal scenes do not establish a ride.
+Streetcar 18, Bus 15, Trolley coach 2, interurban 2, coach 21, bus 1, steam 18, streamliner 3, motor 1. Fleet column uses local mode or regional illustration family. 22 streetcar directions and 8 Downtown fragments, plus the separate PCC 620 and Track 1 demonstrations. Terminal scenes do not establish a ride.
 
 drt = Dallas Railway & Terminal Company (DR&T)  
 ter = Texas Electric Railway  
@@ -31,24 +31,24 @@ Data checks cover map continuity, finite coordinates, calendar ordering and loca
 
 Service | Carrier | Fleet | Return | Calls | Crossings | Trips | mph | Gameplay | Data | Physical
 ---|---|---|---|---|---|---|---|---|---|---
-1 · Belmont | drt | Streetcar | 6 | 58/58 | 0 | 92/92 · 92/92 · 74/74 | 10.0 | Through ride (60 calls) | Pass | Corridor tests · review pending
-2 · Ervay | drt | Streetcar | 16 | 40/40 | 0 | 80/80 · 76/76 · 58/58 | 10.9 | Map only | Pass | Open
-3 · Junius Heights | drt | Streetcar | 4 | 52/55 | 3 | 92/92 · 92/92 · 74/74 | 10.5 | Fragment (9 calls) | Pass | Open
-4 · Highland Park | drt | Streetcar | 3 | 52/54 | 3 | 92/92 · 92/92 · 74/74 | 10.5 | Fragment (9 calls) | Pass | Open
-5 · State | drt | Streetcar | 15 | 31/32 | 2 | 80/80 · 76/76 · 58/58 | 11.4 | Map only | Pass | Open
-6 · Myrtle | drt | Streetcar | 1 | 54/54 | 0 | 92/92 · 92/92 · 74/74 | 10.2 | Through ride (56 calls) | Pass | Corridor tests · review pending
-7 · Harwood | drt | Streetcar | 8 | 37/37 | 0 | 80/80 · 76/76 · 58/58 | 10.4 | Map only | Pass | Open
-8 · Oak Lawn | drt | Streetcar | 7 | 37/37 | 0 | 80/80 · 76/76 · 58/58 | 10.4 | Map only | Pass | Open
-9 · Crosstown | drt | Streetcar | 9 | 13/13 | 0 | 80/80 · 76/76 · 58/58 | 11.0 | Map only | Pass | Open
-10 · Sunset | drt | Streetcar | 12 | 56/56 | 0 | 80/80 · 76/76 · 58/58 | 10.6 | Fragment (11 calls) | Pass | Open
-11 · Hampton | drt | Streetcar | 14 | 61/61 | 0 | 92/92 · 92/92 · 74/74 | 10.5 | Fragment (11 calls) | Pass | Open
-12 · Second | drt | Streetcar | 10 | 59/59 | 0 | 80/80 · 76/76 · 58/58 | 10.5 | Fragment (13 calls) | Pass | Open
-13 · Forest | drt | Streetcar | 13 | 23/23 | 0 | 53/53 · 59/59 · 43/43 | 10.3 | Map only | Pass | Open
-14 · Forney | drt | Streetcar | 11 | 64/64 | 0 | 92/92 · 92/92 · 74/74 | 10.3 | Fragment (13 calls) | Pass | Open
-15 · Trinity Heights | drt | Streetcar | 5 | 31/31 | 2 | 80/80 · 76/76 · 58/58 | 11.4 | Map only | Pass | Open
-16 · Seventh | drt | Streetcar | 2 | 54/54 | 0 | 80/80 · 76/76 · 58/58 | 10.1 | Map only | Pass | Open
-17 · Mount Auburn | drt | Streetcar | 17 | 40/40 | 0 | 80/80 · 76/76 · 58/58 | 9.6 | Fragment (15 calls) | Pass | Open
-18 · Parkview | drt | Streetcar | 18 | 37/37 | 0 | 24/24 · 15/15 · 58/58 | 9.5 | Fragment (15 calls) | Pass | Open
+1 · Belmont | drt | Streetcar | 6 | 58/58 | 0 | 92/92 · 92/92 · 74/74 | 10.0 | Through ride (60 calls) | Pass | Corridor tests · civil review open
+2 · Ervay | drt | Streetcar | 16 | 40/40 | 0 | 80/80 · 76/76 · 58/58 | 10.5 | Through ride (42 calls) | Pass | Corridor tests · civil review open
+3 · Junius Heights | drt | Streetcar | 4 | 52/55 | 3 | 92/92 · 92/92 · 74/74 | 10.2 | Through ride (57 calls, city limit applies) | Pass | Corridor tests · civil review open
+4 · Highland Park | drt | Streetcar | 3 | 52/54 | 3 | 92/92 · 92/92 · 74/74 | 10.2 | Through ride (56 calls, city limit applies) | Pass | Corridor tests · civil review open
+5 · State | drt | Streetcar | 15 | 31/32 | 2 | 80/80 · 76/76 · 58/58 | 11.0 | Through ride (34 calls, city limit applies) | Pass | Corridor tests · civil review open
+6 · Myrtle | drt | Streetcar | 1 | 54/54 | 0 | 92/92 · 92/92 · 74/74 | 10.2 | Through ride (56 calls) | Pass | Corridor tests · civil review open
+7 · Harwood | drt | Streetcar | 8 | 37/37 | 0 | 80/80 · 76/76 · 58/58 | 10.0 | Through ride (39 calls) | Pass | Corridor tests · civil review open
+8 · Oak Lawn | drt | Streetcar | 7 | 37/37 | 0 | 80/80 · 76/76 · 58/58 | 10.0 | Through ride (39 calls) | Pass | Corridor tests · civil review open
+9 · Crosstown | drt | Streetcar | 9 | 13/13 | 0 | 80/80 · 76/76 · 58/58 | 10.8 | Through ride (15 calls) | Pass | Corridor tests · civil review open
+10 · Sunset | drt | Streetcar | 12 | 56/56 | 0 | 80/80 · 76/76 · 58/58 | 10.4 | Through ride (58 calls) | Pass | Corridor tests · civil review open
+11 · Hampton | drt | Streetcar | 14 | 61/61 | 0 | 92/92 · 92/92 · 74/74 | 10.1 | Through ride (63 calls) | Pass | Corridor tests · civil review open
+12 · Second | drt | Streetcar | 10 | 59/59 | 0 | 80/80 · 76/76 · 58/58 | 10.2 | Through ride (61 calls) | Pass | Corridor tests · civil review open
+13 · Forest | drt | Streetcar | 13 | 23/23 | 0 | 53/53 · 59/59 · 43/43 | 10.1 | Through ride (25 calls) | Pass | Corridor tests · civil review open
+14 · Forney | drt | Streetcar | 11 | 64/64 | 0 | 92/92 · 92/92 · 74/74 | 10.0 | Through ride (66 calls) | Pass | Corridor tests · civil review open
+15 · Trinity Heights | drt | Streetcar | 5 | 31/31 | 2 | 80/80 · 76/76 · 58/58 | 11.2 | Through ride (33 calls, city limit applies) | Pass | Corridor tests · civil review open
+16 · Seventh | drt | Streetcar | 2 | 54/54 | 0 | 80/80 · 76/76 · 58/58 | 9.5 | Through ride (56 calls) | Pass | Corridor tests · civil review open
+17 · Mount Auburn | drt | Streetcar | 17 | 40/40 | 0 | 80/80 · 76/76 · 58/58 | 9.0 | Through ride (42 calls) | Pass | Corridor tests · civil review open
+18 · Parkview | drt | Streetcar | 18 | 37/37 | 0 | 24/24 · 15/15 · 58/58 | 8.9 | Through ride (39 calls) | Pass | Corridor tests · civil review open
 19 · Abrams | drt | Bus | 30 | 56/56 | 0 | 53/53 · 59/59 · 43/43 | 11.8 | Map only | Pass | Open
 20 · Skillman | drt | Bus | 22 | 60/60 | 0 | 80/80 · 76/76 · 58/58 | 11.5 | Fragment (13 calls) | Pass | Open
 21 · Akard | drt | Bus | 21 | 11/11 | 0 | 53/53 · 59/59 · 43/43 | 10.8 | Map only | Pass | Open

@@ -88,8 +88,10 @@ function gameCorridorTests(){
  state('gameReady=true')
  require('./belmont.cjs')(state)
  require('./denison.cjs')(state)
+ require('./expansion-streetcars.cjs')(state)
  state("mode='intro';resume();gameReady=false")
 }
+if(process.argv.includes('--cars')){state('gameReady=true');require('./expansion-streetcars.cjs')(state);process.exit(0)}
 if(process.argv.includes('--denison')){state('gameReady=true');require('./denison.cjs')(state);process.exit(0)}
 if(process.argv.includes('--corridor')){gameCorridorTests();process.exit(0)}
 // Idle movement must not repeatedly invert the survey projection.
@@ -1330,7 +1332,7 @@ state("mode='intro';player.x=0")
 listeners.pagehide({})
 ids.enter.onclick()
 assert.equal(state('JSON.stringify(player)'),savedWalker)
-for(const invalid of ['{','{"p":null}',state('JSON.stringify({...readPosition(),p:{...player,x:2000}})')]){
+for(const invalid of ['{','{"p":null}',state('JSON.stringify({...readPosition(),p:{...player,x:25000}})')]){
  storage.set(state('positionKey'),invalid)
  state("mode='intro'");ids.enter.onclick()
  assert.equal(state('player.x'),690.72)
@@ -1634,11 +1636,11 @@ for(let i=-1;i<18;i++){
  totalStops+=count
  for(let k=0;k<count;k++){
   ids.chooseStop.value=String(k);ids.chooseStop.onchange()
-  assert.match(ids.tripCard.innerHTML,/Explore on foot|Visit stop/)
+  assert.match(ids.tripCard.innerHTML,/Explore on foot|Visit stop|Beyond Dallas city limits/)
  }
 }
-assert.equal(totalStops,304)
-console.log('Verified direct and shared line selection at desktop and phone map sizes, 304 stops and animated cluster bounds')
+assert.equal(totalStops,650)
+console.log('Verified direct and shared line selection at desktop and phone map sizes, 650 stops and animated cluster bounds')
 selectLine(2);ids.marker0.onclick();ids.goCar.onclick();frame(t+=12);assert.equal(ids.sheet.hidden,true)
 press('n');ids.navTerminals.onclick();header('City map');assert.match(ids.contents.innerHTML,/Union Terminal/)
 ids.navPlaces.onclick();assert.equal(state('panel'),'places')
@@ -1888,7 +1890,8 @@ assert(run('!!occlusionCase'),'Expected a real lamp whose pedestrian collision u
 assert.equal(run('openPoint(occlusionCase.l)'),false,'Pedestrian collision is retained')
 assert.equal(run('cameraSolidPoint(occlusionCase.l)'),true,'Camera ignores the soft lamp collider')
 assert.equal(run('cameraSolidPoint({x:18,z:18})'),false,'Store building remains an architectural barrier')
-assert.equal(run('cameraSolidPoint({x:extent.east+1,z:0})'),false,'World extent remains an architectural barrier')
+assert.equal(run('cameraSolidPoint({x:extent.east+1,z:0})'),true,'Camera follows the streetcar corridor beyond Downtown')
+assert.equal(run('cameraSolidPoint({x:extent.east+1,z:38})'),false,'Unmodeled land remains an architectural barrier')
 run('player={...fromMetres(occlusionCase.a),yaw:0,pitch:.13};mode="foot";viewing=false;crossing=null;resetCameraRig()')
 for(let i=0;i<12;i++)run('camera(.16)')
 assert(run('avatarVisible'),'Third-person avatar stays visible through the post')
@@ -2330,7 +2333,7 @@ exited('PCC')
 for(const kind of ['tram','trolley','bus']){
  const entryPose=run(`(()=>{
   sec=originTime+1;refresh()
-  const car=services.filter(v=>v.kind==='${kind}'&&v.open&&!v.final).sort((a,b)=>b.left-a.left)[0]
+  const car=services.filter(v=>v.kind==='${kind}'&&!v.electricRail&&v.open&&!v.final).sort((a,b)=>b.left-a.left)[0]
   placePassenger(localRoutes[car.route].stops[car.stop])
   resetCameraRig();camera(.1)
   const pose={...entryView}
@@ -2365,7 +2368,7 @@ const routes=run(`(()=>{
  try{
   for(const line of ['31','24','3','16','coach']){
    const r=localRoutes.find(a=>a.line==line),rail=line==='coach',pcc=line==='16'
-   const time=rail?43200:pcc?originTime+service[CORNER-1].at:r.stops[line==='31'?2:0].arrival
+   const time=rail?43200:pcc?originTime+service[CORNER-1].at:line==='3'?r.stops.find(q=>q.name==='Lamar & Main').arrival:r.stops[line==='31'?2:0].arrival
    mode=rail?'coach':pcc?'seat':'local'
    coachSeat=1;satDown=true
    const angle=PI/2,radius=rail?56:23,dt=.05

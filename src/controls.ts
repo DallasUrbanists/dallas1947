@@ -74,7 +74,7 @@ function atlasTab(){
 }
 function syncAtlas(refreshScene=true){
  if(!atlasDialog.open)return
- if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,through:r.through,stop:r.stops[0].name}))},'*')
+ if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,through:r.through,inbound:!!r.inbound,stop:r.stops[r.first??0].name,offset:r.stops[r.first??0].departure}))},'*')
  atlasFrame.contentWindow?.postMessage?.('atlas:view:'+(atlasTab()||'game-map'),'*')
 }
 let atlasReturn='atlasBtn'
@@ -119,8 +119,8 @@ addEventListener('message',(e:MessageEvent)=>{
   return
  }
  if(e.data?.type==='meet-stop'&&mode!=='intro'){
-  const {line,i}=e.data,r=localRoutes.find(r=>r.line===line)
-  if(!r||!Number.isInteger(i)||i<0||i>=r.stops.length-1)return
+  const {line,i}=e.data,r=localRoutes.find(r=>r.line===line&&!!r.inbound===!!e.data.inbound)
+  if(!r||!Number.isInteger(i)||i<0||i>=r.stops.length-1||r.stops[i].inside===false)return
   closeAtlas()
   if(r.through&&[0,1,2].includes(e.data.day))activeDay=e.data.day
   localStreet(r.index,i,true)
@@ -143,14 +143,14 @@ addEventListener('message',(e:MessageEvent)=>{
  if(e.data?.type==='passenger'){
   const {terminal,line,day,seconds}=e.data
   if(!Number.isInteger(day)||day<0||day>2||!Number.isFinite(seconds)||seconds<0||seconds>=86400)return
-  const ix=localRoutes.findIndex(r=>String(r.line)===line)
+  const ix=localRoutes.findIndex(r=>String(r.line)===line&&!!r.inbound===!!e.data.inbound)
   if(ix<0&&!Object.hasOwn(terminalViews,terminal))return
   closeAtlas()
   uiLaunch(()=>{
    activeDay=day
    if(mode==='intro')start(seconds)
    else jump(seconds)
-   if(ix>=0)localStreet(ix,0,true)
+   if(ix>=0)localStreet(ix,localRoutes[ix].first??0,true)
    else goTerminal(terminal)
   })
   return

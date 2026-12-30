@@ -25,18 +25,28 @@ function corridorIndex(){
   }
   return best
  }
- const outer=p=>p.z>266||p.z< -347
- for(const r of pairRoutes){
+ const outer=p=>p.z>266||p.z< -336||p.x>1390||p.x< -96
+ const laid=new Set()
+ for(const r of streetcars){
   for(let i=1;i<r.points.length;i++){
    const a=r.points[i-1],b=r.points[i],n=Math.ceil((b.s-a.s)/12)
    for(let j=0;j<n;j++){
     const s=mix(a.s,b.s,(j+.5)/n),p=localAlong(r.points,s),len=(b.s-a.s)/n
-    const main=r===pairRoutes[0]&&s<r.length
+    const main=s<r.length
     const q=main?world(p,-r.lateral,0):p
-    put({...q,yaw:p.yaw,len,main,outer:outer(p),s,loop:s>r.length},'roads')
+    const id=[p.x,p.z,len,p.yaw*10].map(x=>Math.round(x*20)).join('/')
+    if(laid.has(id))continue
+    laid.add(id)
+    const viaduct=q.x<0&&q.z< -570&&q.z> -1910&&Math.abs(q.x-q.z+620)<220
+    const pole=main&&len>8&&Math.floor(s/12)%3===0&&!near(q).some(c=>c.roads.some(t=>t.pole&&Math.hypot(t.x-q.x,t.z-q.z)<23))
+    put({...q,yaw:p.yaw,len,main,outer:outer(p),s,loop:!main&&outer(p),pole,viaduct},'roads')
    }
   }
-  for(const q of r.stops)if(outer(q.platform))put({...q.platform,yaw:q.yaw,line:r.line,terminal:q===r.stops[0]},'stops')
+  for(const q of r.stops)if(outer(q.platform)){
+   const prior=near(q.platform).flatMap(c=>c.stops).find(t=>Math.hypot(t.x-q.platform.x,t.z-q.platform.z)<4)
+   if(prior){if(!prior.lines.includes(r.line))prior.lines.push(r.line)}
+   else put({...q.platform,yaw:q.yaw,lines:[r.line],destination:r.destination,terminal:q===r.stops[0]},'stops')
+  }
  }
  // Separate right-of-way. Never extend the pedestrian mask onto the tracks.
  for(const r of denisonRoutes)for(let i=1;i<r.points.length;i++){
@@ -50,18 +60,21 @@ function corridorIndex(){
   const p=r.back?r.points.at(-1):r.points[0]
   put({...world(p,0,r.back?4:-4),yaw:p.yaw,len:8},'electric')
  }
- const r=pairRoutes[0]
+ for(const [routeIndex,r] of streetcars.entries()){
+ if(routeIndex%2)continue
  for(let i=0;i*18<r.length;i++){
   const p=localAlong(r.points,i*18)
-  if(!outer(p)||p.z<320&&p.z> -410)continue
+  if(!outer(p)||p.x<1460&&p.z<320&&p.z> -410)continue
+  if(p.z< -565&&p.z> -1950&&p.x<10)continue
   for(const side of [-1,1]){
-   const id=i*2+Number(side===1),seed=Math.abs(Math.sin(739*id+.13)*4573)%1
+   const id=routeIndex*3000+i*2+Number(side===1),seed=Math.abs(Math.sin(739*id+.13)*4573)%1
    const shop=seed>.79||p.z>320&&p.z<880,industrial=p.z< -430&&p.z> -1890
    const q={...world(p,(shop?21:25)*side-r.lateral,0),yaw:p.yaw-side*PI/2,id,seed,shop,industrial}
    if(seed<.13||gap(q)<19||near(q).some(c=>c.electric.some(t=>Math.hypot(t.x-q.x,t.z-q.z)<19)||c.stops.some(v=>Math.abs(local(v,q).z-22)<10&&local(v,q).x>0)||
      c.roads.some(v=>v.loop&&Math.hypot(v.x-q.x,v.z-q.z)<18)||c.lots.some(v=>Math.hypot(v.x-q.x,v.z-q.z)<16)))continue
    put(q,'lots')
   }
+ }
  }
  // Provisional low-density verge with breaks for open ground.
  const north=denisonRoutes[0]
@@ -76,7 +89,7 @@ function corridorIndex(){
 }
 const corridor=corridorIndex()
 function corridorWalk(p){
- if(p.z<=extent.north&&p.z>=extent.south&&p.x<=extent.east)return false
+ if(p.z<=extent.north&&p.z>=extent.south&&p.x<=extent.east&&p.x>=extent.west)return false
  return corridor.gap(metres(p))<11.65
 }
 function corridorBatch(cell,detail){
@@ -106,10 +119,16 @@ function corridorBatch(cell,detail){
   if(p.main&&p.outer){
    g.tile(0,0,15.6,l+.46,.002,'7a7974')
    for(const side of [-1,1]){
+    // Break raised curbs where the intersecting carway crosses the verge.
+    if([-l/2,0,l/2].some(z=>corridor.gap(world(p,side*9.71,z))<7.6))continue
     g.block(side*9.71,.066,0,3.94,.14,l+.65,'bcae97')
     g.block(side*7.79,.084,0,.22,.17,l+.46,'d6cbb4')
    }
-   if(l>8&&Math.floor(p.s/12)%3===0){
+   if(p.viaduct)for(const side of [-1,1]){
+    g.block(side*11.43,.58,0,.36,.92,l+.3,'ab9d85')
+    g.block(side*11.43,1.07,0,.53,.14,l+.3,'e1cfaa')
+   }
+   if(p.pole&&[-1,1].every(side=>corridor.gap(world(p,side*10.6,0))>7.6)){
     for(const side of [-1,1])g.pole(side*10.6,0,0,.092,6.27,'655344',6)
     g.cable([-10.6,6.12,0],[10.6,6.12,0],.035,ink)
     for(const side of [-1,1])g.cable([side*2.1,LOCAL_DATA.wire,0],[side*2.1,6.12,0],.032,ink)
@@ -135,13 +154,13 @@ function corridorBatch(cell,detail){
  for(const p of cell.stops){
   g.set(p.x,p.z,p.yaw)
   g.tile(25,22,47,8.7,.01,'7a7974')
-  for(const side of [-1,1])g.tile(22,22+side*5.58,40,2.26,.029,'bfb399')
+  for(const side of [-1,1])if([2,8,14,20,26,32,38,42].every(x=>corridor.gap(world(p,x,22+side*5.58))>7.6))g.tile(22,22+side*5.58,40,2.26,.029,'bfb399')
   g.pole(.62,.15,-1.3,.06,2.97,ink,6)
-  g.sign(.62,2.87,-1.28,1.54,.41,p.line==='1'?'1   BELMONT':'6   MYRTLE',cream,'822d22','bold 66px Arial')
+  g.sign(.62,2.87,-1.40,1.54,.41,streetcarLegend(p),cream,'822d22','bold 66px Arial')
   g.block(.62,2.86,-1.34,1.61,.48,.08,'8d3329')
-  const label=world(p,.62,-1.4)
+  const label=world(p,.62,-1.28)
   g.set(label.x,label.z,p.yaw+PI)
-  g.sign(0,2.87,0,1.54,.41,p.line==='1'?'1   BELMONT':'6   MYRTLE',cream,'822d22','bold 66px Arial')
+  g.sign(0,2.87,0,1.54,.41,streetcarLegend(p),cream,'822d22','bold 66px Arial')
   g.set(p.x,p.z,p.yaw)
   if(p.terminal){
    // Roofed waiting bench beside the boarding point, clear of the car.
@@ -192,9 +211,17 @@ function streamCorridor(renderer){
  return eye=>{
   grass([eye.x,0,eye.z,0])
   const range=Math.min(districtView(),grade().far*1.85)
-  for(const [k,c] of corridor.cells){
+  const rad=range+155
+  for(const [k,mesh] of live){
+   const c=corridor.cells.get(k)
+   if(Math.hypot(eye.x-c.x,eye.z-c.z)>rad){mesh.draw.dispose();live.delete(k)}
+  }
+  for(let x=Math.floor((eye.x-rad)/112);x<=Math.floor((eye.x+rad)/112);x++)
+  for(let z=Math.floor((eye.z-rad)/112);z<=Math.floor((eye.z+rad)/112);z++){
+   const k=x+','+z,c=corridor.cells.get(k)
+   if(!c)continue
    const d=Math.hypot(eye.x-c.x,eye.z-c.z),previous=live.get(k)
-   if(d>range+155){if(previous){previous.draw.dispose();live.delete(k)}continue}
+   if(d>rad)continue
    const detail=d<grade().near+(previous?.detail?125:105)
    if(!previous||previous.detail!==detail){
     previous?.draw.dispose()
@@ -204,8 +231,12 @@ function streamCorridor(renderer){
   }
  }
 }
+function streetcarLegend(p){
+ return p.lines.length>1?p.lines.join(' · '):p.lines[0]+'   '+p.destination.toUpperCase()
+}
 function corridorSigns(){
- for(const line of ['1   BELMONT','6   MYRTLE'])letters(line,cream,'822d22','bold 66px Arial')
+ const labels=new Set([...corridor.cells.values()].flatMap(c=>c.stops.map(streetcarLegend)))
+ for(const line of labels)letters(line,cream,'822d22','bold 66px Arial')
 }
 function streetParcel(g,q,detail){
  const {x,z,yaw,seed:u,id}=q

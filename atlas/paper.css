@@ -1,18 +1,18 @@
 .lineCard{cursor:pointer;transition:transform 180ms,box-shadow 180ms;position:relative}
 .lineCard:is(:hover,:focus-within){transform:translateY(-4px) scale(1.03);box-shadow:0 14px 32px #30260c26;z-index:2}
 .lineCard:active{transform:scale(.99)}
-.paperDialog{padding:0;border:none;background:transparent;overflow:visible;color:#292a26;max-width:none;max-height:none;width:100%;height:100%;margin:0}
-.paperDialog[open]{display:grid;place-items:center}
+.paperDialog{padding:0;border:none;box-sizing:border-box;padding-block:5dvh;background:transparent;overflow:auto;overscroll-behavior:contain;color:#292a26;max-width:none;max-height:none;width:100%;height:100%;margin:0}
+.paperDialog[open]{display:grid;place-items:safe center;grid-template-rows:max-content;align-content:safe center}
 .paperDialog::backdrop{background:#071d1bd1}
-.fold{display:flex;width:min(1120px,94vw);height:90dvh;box-shadow:0 18px 65px #0006;background:#fffcf2}
-.fold .leaf{display:block;width:100%;min-width:0;overflow:auto;overscroll-behavior:contain;background:repeating-linear-gradient(80deg,#51452a03 0 1px,transparent 1px 4px),#fffcf2}
+.fold{display:flex;width:min(1120px,94vw);box-shadow:0 18px 65px #0006;background:#fffcf2}
+.fold .leaf{display:block;width:100%;min-width:0;background:repeating-linear-gradient(80deg,#51452a03 0 1px,transparent 1px 4px),#fffcf2}
 .paperDialog :is(button,select){color:#123830;background:#fffdf4;border:1px solid #b6b6a9;border-radius:5px;padding:8px;font:600 14px system-ui;cursor:pointer}
 .paperDialog :focus-visible{outline:3px solid #c47e17;outline-offset:2px}
 .print{padding:clamp(15px,3vw,44px);font:17px/1.48 Georgia,serif}
 .print header{border-block:4px double var(--ink);padding:.55em 0;color:var(--ink);letter-spacing:.075em;font:bold 15px/1.4 Georgia;text-transform:uppercase}
 .print h1{font:normal clamp(30px,4vw,58px)/1.08 Georgia;margin:16px 0;color:var(--ink)}
 .print footer{font:12px system-ui;margin-top:2em}
-@media(max-width:650px){.fold{width:100vw;height:100dvh}}
+@media(max-width:650px){.paperDialog{padding-block:0}.fold{width:100%}}
 @media(prefers-reduced-motion:reduce){.lineCard{transition:none}.lineCard:is(:hover,:focus-within,:active){transform:none}}
 .issue,.print h3{font:bold 14px/1.5 system-ui;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
 .issue{padding:8px 0;border-block:1px solid var(--trim)}
@@ -44,8 +44,8 @@
 .proof{flex:0 0 33%;padding:20px;box-sizing:border-box;overflow:auto;background:#fdf8ec;border-left:2px solid #cabc9d;overflow-wrap:anywhere}
 .fold:has(.proof){width:min(96vw,1500px)}
 .proof h4{margin:18px 0 4px;color:#18453f}
-@media(max-width:740px){.proof{position:absolute;inset:6% 3%;z-index:9;box-shadow:0 0 0 100vmax #041c1bd9}.fold:has(.proof){width:100%}}
-.print .mast{display:flex;align-items:center;gap:18px;font-size:clamp(16px,2vw,23px);border-bottom:2px solid var(--trim);line-height:1.18}
+@media(max-width:740px){.proof{position:fixed;inset:6% 3%;z-index:9;box-shadow:0 0 0 100vmax #041c1bd9}.fold:has(.proof){width:100%}}
+.print .mast{display:flex;align-items:center;gap:18px;font-size:clamp(16px,2vw,23px);border-bottom:2px solid var(--trim);line-height:1.08}
 .mast small{display:block;font:600 11px system-ui;letter-spacing:.14em;margin-top:6px}
 
 
@@ -79,18 +79,22 @@
 .paperDialog .note{min-height:0}
 .proof h2,.proof h3{color:#1a3930}
 .paperDialog .print{padding-top:6px}
-.paperDialog [data-close]{display:block;margin-left:auto;background:none;border:none;font:500 14px system-ui;color:var(--ink);padding:10px 0 10px 12px}
+.paperNav{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.paperDialog .paperNav button{display:inline-flex;align-items:center;gap:6px;background:none;border:none;font:500 14px system-ui;color:var(--ink);padding:0;min-height:44px}
+.paperNav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+@media(min-width:741px){.fold .proof{position:sticky;top:0;align-self:flex-start;max-height:90dvh}}
+@media(max-width:740px){.paperDialog:has(.proof){overflow:hidden}}
 .paperDialog .inkLink{background:none;color:var(--ink);font:inherit;border:none;border-radius:0;border-bottom:1px dotted currentColor;padding:2px 0;letter-spacing:inherit}
-.paperDialog .inkLink:hover,.paperDialog [data-close]:hover{text-decoration:underline}
+.paperDialog .inkLink:hover,.paperDialog .paperNav button:hover{text-decoration:underline}
 .paperDialog #rideWay{font:600 14px system-ui;margin-left:.5em;white-space:nowrap}
 .journeyLine{font-size:1.12em;margin:0 0 14px}
 .dayChoice{position:relative;display:inline-block}
 /* Keep the dotted rule close to the type even with a tall native tap target. */
 .dayChoice:before{content:"";position:absolute;inset-inline:0;top:calc(50% + .7em + 2px);border-bottom:1px dotted currentColor;pointer-events:none}
 .dayChoice:after{content:"";position:absolute;right:.18em;top:50%;transform:translateY(-30%);border:.36em solid transparent;border-top:.46em solid currentColor;pointer-events:none}
-.paperDialog #rideDay{border-bottom-color:transparent;appearance:none;field-sizing:content;color-scheme:light;text-transform:uppercase;padding:3px 1.35em 3px 0;line-height:1.55}
+.paperDialog #rideDay{border-bottom-color:transparent;appearance:none;field-sizing:content;color-scheme:light;text-transform:uppercase;padding:0 1.35em 0 0;min-height:0;line-height:1.2}
 .issue{text-transform:none;letter-spacing:.03em}
-.print .mast small{line-height:1.55}
+.print .mast small{line-height:1.3;margin-top:4px}
 @media(max-width:520px){.print .mast{gap:12px;letter-spacing:.025em}.print .mast small{font-size:10px;letter-spacing:.04em}.paperDialog #rideWay{margin-left:0}}
 .serviceSummary{font:600 15px/1.6 system-ui;color:var(--ink);padding-top:13px;margin-bottom:8px;font-variant-numeric:tabular-nums}
 .print .bands{padding:5px 0 12px}
@@ -118,3 +122,35 @@
 .timesheet th .terminalTime{display:block;font-weight:400}
 
 .print .journeyLine{line-height:1.55}.journeyLine code{font:bold .87em monospace;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent);padding:.06em .25em}.paperDialog .journeyLine #rideWay{font:inherit;font-weight:700;margin:0;white-space:normal;padding:0}
+
+.print .mast small .zone{white-space:nowrap}
+.print .mast{padding-block:10px}
+.serviceSummary{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 12px}
+.serviceSummary span+span{margin-left:auto}
+.paperMap{position:relative;background:#eae7d9;margin:18px 0;height:clamp(325px,53dvh,550px);overflow:hidden;border:1px solid var(--ink);font:600 13px/1.35 system-ui}
+.paperMap svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab;paint-order:stroke fill}
+.paperMap svg:active{cursor:grabbing}
+.paperMap [data-stop]{cursor:help}
+.paperMap .mapButtons,.paperLegend,.paperMap [data-slot=gmScale],.paperMap [data-slot=gmTip]{position:absolute;background:#fffdf4ed;border-radius:5px;padding:6px 9px;box-shadow:0 1px 4px #0003}
+.mapButtons{bottom:10px;right:10px;display:grid;padding:0!important}
+.paperDialog .mapButtons button{display:grid;place-items:center;width:42px;height:42px;padding:0}
+.paperLegend{left:10px;top:10px;max-width:90%;pointer-events:none}
+.paperLegend:empty{display:none}
+.paperLegend span{display:block}
+.paperLegend span:before{content:"";display:inline-block;width:24px;height:4px;background:var(--route);margin:0 7px 3px 0}
+.paperMap [data-slot=gmScale]{bottom:10px;left:10px;text-align:center}
+.paperMap [data-slot=gmScale] b{display:block;border:1px solid;border-top:none;height:4px}
+.paperMap [data-slot=gmTip]{left:10px;top:70px;max-width:195px;pointer-events:none}
+
+.paperMap{isolation:isolate}
+.todayMap{position:absolute;inset:0;z-index:-1;visibility:hidden;pointer-events:none}
+.today .todayMap{visibility:visible}
+.mapYears,.mapNotice,.mapCredit{position:absolute;right:9px;top:10px;background:#fffdf4f5;box-shadow:0 1px 5px #0003;border-radius:5px;padding:3px}
+.mapYears{display:flex}
+.paperDialog .mapYears button{padding:6px 8px;color:#143d33;font:bold 13px system-ui;min-height:32px;border:0;border-radius:4px;background:none;transition:background .2s,color .2s}
+.paperDialog .mapYears button[aria-pressed=true]{background:#143d33;color:white}
+.paperLegend{max-width:calc(100% - 140px);font-size:13px}
+.mapNotice{top:70px;max-width:70%;font:13px system-ui}
+.mapNotice:empty,.mapCredit{display:none}
+.today .mapCredit{display:block;top:auto;bottom:0;right:0;font:10px system-ui}
+.today .mapButtons,.today [data-slot=gmScale]{bottom:24px}

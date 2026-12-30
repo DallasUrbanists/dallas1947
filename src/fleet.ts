@@ -123,7 +123,7 @@ function localWires(g,props=g){
  }
  const stations=[]
  for(const r of localRoutes)for(const q of r.stops){
-  if(r.through&&(q.z>273||q.z< -338))continue
+  if(r.through&&(q.x< -91||q.x>1152||q.z>273||q.z< -338))continue
   const group=stations.find(u=>u.q.name===q.name&&Math.hypot(u.q.sideX-q.sideX,u.q.sideZ-q.sideZ)<6)
   if(group)group.lines.push(r.line)
   else stations.push({q,lines:[r.line],kind:r.kind})

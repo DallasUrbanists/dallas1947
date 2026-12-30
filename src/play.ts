@@ -102,7 +102,7 @@ function readPosition(){
  try{
   const s=JSON.parse(localStorage.getItem(positionKey)),p=s?.p
   if(p&&[p.x,p.z,p.yaw,p.pitch,s.sec,s.facing].every(Number.isFinite)&&
-     ((p.x>=-148.35&&p.x<=extent.east&&p.z>=extent.south&&p.z<=extent.north)||corridorWalk(p))&&
+     ((p.x>=-148.35&&p.x<=extent.east&&p.z>=extent.south&&p.z<=extent.north)||corridorWalk(p)&&cityLimit(atlasFeet(metres(p))).inside)&&
      Math.abs(p.pitch)<=PI/2&&s.sec>=0&&s.sec<86400&&[0,1,2,3].includes(s.day)&&
      ['foot','bench','local','ride','seat','coach'].includes(s.mode))return s
  }catch{}
@@ -156,7 +156,7 @@ function action(){
  if(mode==='local')return rideChoice()
  if(mode==='coach')return cameraSettings.mode==='first'&&trainTime(sec).open?'Step off · Union Terminal':coachSeat?'Stand up':'Take a window seat'
  if(mode==='foot'){
-   if(player.x< -91){
+   if(terminalDistrict(player)){
     if(dist(player,berth)<5.6)return trainTime(sec).open?'Board passenger train':'Meet the train'
     return ''
    }
@@ -225,7 +225,7 @@ function interact(){
  }
 }
 function openPoint(p){
- if((p.x>extent.east||p.z<extent.south||p.z>extent.north)&&corridorWalk(p))return !blockedByTransport(p)
+ if(!terminalDistrict(p)&&(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)&&corridorWalk(p))return !blockedByTransport(p)
  if(palacePorch(p))return !blockedByTransport(p)
  if(adolphusPost(p)||entranceProjectionBlocks(p))return false
  const rise=courthouseFoot(p)||municipalFoot(p)
@@ -351,7 +351,7 @@ function updateHud(cam){
  $('where').textContent=aboard()?'Seventh  ·  To '+destination(train.dir):mode==='bench'?'Seated on bench':locationName(player)
  $('route').textContent=aboard()?(train.waiting?stops[i]+'  ·  Departs in '+waitText(train.left):'Next  ·  '+stops[train.next]+' in '+waitText(train.eta)):d+' to stop  ·  '+countdown(i)
  const inside=inStore(player)&&mode==='foot'&&!viewing
- const station=mode==='coach'||player.x< -91
+ const station=mode==='coach'||terminalDistrict(player)
  $('lineNo').textContent=viewing?'★':station?'UT':'16'
  $('windowTour').hidden=viewing!=='windows'
  if(viewing==='windows'){
@@ -390,13 +390,13 @@ function updateHud(cam){
  if(mode==='foot'&&corridorWalk(player)){
   const here=metres(player)
   let stop=pairRoutes[0].stops[0],distance=Infinity
-  for(const r of pairRoutes)for(const q of r.stops){
+  for(const r of streetcars)for(const q of r.stops){
    const d=dist(here,q.platform)
    if(d<distance){distance=d;stop=q}
   }
   $('where').textContent=stop.name
   $('route').textContent=playerDistance(distance)+' to stop'
-  $('lineNo').textContent='1/6'
+  $('lineNo').textContent=streetcars.find(r=>r.stops.includes(stop)).line
   $('storeGuide').textContent='Streetcars · M for the map'
  }
  uiHud()

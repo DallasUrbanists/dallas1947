@@ -136,6 +136,9 @@ function railcar(engine){
  }
  return g
 }
+function terminalDistrict(p){
+ return p.x< -91&&p.x>=-148.35&&p.z>=-281&&metres(p).z<=-155.8
+}
 function stationWalk(p){
  if(p.x< -148.35||p.z< -281)return false
  const q=metres(p),u=Math.abs(q.z-unionZ)

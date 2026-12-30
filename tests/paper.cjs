@@ -75,6 +75,8 @@ for(const r of book)for(let day=0;day<3;day++){
    assert.equal(controls.split('id="rideTrip"')[1].split('</select>')[0].split('<option ').length-1,16)
    embedded=false;playableLines=[]
   }
+  assert.match(plain,/data-close><svg.*<[/]svg>View all routes.*data-atlas-route>View on map<svg.*<[/]div><header/)
+  assert.equal(plain.split('data-atlas-route').length,2)
   const heading=a.group==='Railroad'||a.plate==='interurban'?'Station':'Stop'
   assert(plain.includes('<th scope="col">'+heading+'</th>'))
   for(const label of ['Departure time','Arrival time'])
@@ -94,9 +96,12 @@ for(const r of book)for(let day=0;day<3;day++){
   if(a.line&&paper.reverse&&paper.reverse.line!=r.line)assert(plain.includes('one way from')&&plain.includes(esc((back?r:paper.reverse).name)+'</button>'))
   if(paper.reverse&&(!a.line||paper.reverse.line==r.line))assert(plain.includes('both ways between'))
   assert(plain.includes('selected>'+paperDays[day].split(',')[0]+' schedule'))
+  assert(plain.includes('class="paperMap"')&&plain.includes('class="zone">Central Time'))
+  assert.equal(plain.includes('Last departure '),board.starts.length>1)
+  assert(!plain.includes('>First '))
   const intervals=new Set(board.starts.slice(1).map((x,i)=>Math.round((x-board.starts[i])/60)))
   assert.equal(plain.includes('class="bands"'),intervals.size>1)
-  if(intervals.size===1&&board.starts.length>2)assert(plain.includes('every '+[...intervals][0]+' minutes'))
+  if(intervals.size===1&&board.starts.length>2)assert(plain.includes('Every '+[...intervals][0]+' minutes'))
   assert.equal(plain.split('data-hour=').length-1,new Set(board.starts.map(x=>Math.floor(x/3600))).size)
   paper.notes=true
   paintPaper()

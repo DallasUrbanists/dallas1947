@@ -567,10 +567,28 @@ body[data-reduced=true] #hud{transition:none}
 #eyelids{position:fixed;inset:0;z-index:9999;touch-action:none;--shut:0;background:rgba(0,0,0,var(--shut))}
 #eyelids:before,#eyelids:after{content:"";position:absolute;inset:-10% -8% 45%;background:#000;transform-origin:top;transform:scaleY(var(--shut));border-radius:0 0 50% 50% / 0 0 10% 10%}
 #eyelids:after{inset:45% -8% -10%;transform-origin:bottom;border-radius:50% 50% 0 0 / 10% 10% 0 0}
+#sheet[data-view=streetcars] #dialog{width:min(680px,96vw)}
+.carTicket{color:#203e34;max-width:650px;margin:auto}
+.carHead,.carDirection{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.carHead,.carTicket small{font:700 11px/1.35 system-ui;text-transform:uppercase;letter-spacing:.09em}
+.carHead{border-bottom:3px double #976d3c;padding-bottom:9px}
+.carLines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:12px 0}
+.carLines button{display:flex;align-items:center;gap:6px;padding:6px 4px;border-radius:3px;border:1px solid #c6b694;background:#fffcf24f;color:#24483d;text-align:left;font:600 13px/1.12 system-ui}
+.carLines b{font:bold 16px Georgia;color:#8b3528;width:24px;flex:none;text-align:center}
+.carLines button[aria-pressed=true],.carLines button:hover{background:#78382a;color:#fff5db;border-color:#78382a}
+.carLines button[aria-pressed=true] b,.carLines button:hover b{color:#ffdda0}
+.carDirection{border-top:1px solid #b6a182;padding:10px 0}
+.carDirection h3{font:700 21px/1.14 Georgia;margin:3px 0}
+.carFields{display:grid;grid-template-columns:3fr 2fr;gap:8px}
+.carFields label{min-width:0;font:600 13px system-ui}
+.carFields select{display:block;width:100%;padding:9px 4px;font:14px system-ui;color:#1b372f;background:#fff7e1;border:1px solid #bca781;border-radius:4px;margin-top:4px}
+#carRun{margin:12px 0 0;font:italic 15px/1.35 Georgia}
+#streetcarMap{margin-top:8px;width:100%}
+@media(max-width:540px){.carLines{grid-template-columns:repeat(2,minmax(0,1fr))}.carLines button{min-height:39px}.carFields{grid-template-columns:1fr}}
 </style></head>
 <body data-input="desktop"><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div id="titleReel" aria-hidden="true"></div><div class="wash"></div>
 <div id="eyelids" hidden aria-hidden="true"></div>
-<aside id="leavingDallas" hidden role="status"><span id="exitSeconds" aria-hidden="true"></span><strong>Leaving Dallas</strong>At the city limit you’ll return to Interurban Terminal. Your car continues to Denison.</aside>
+<aside id="leavingDallas" hidden role="status"><span id="exitSeconds" aria-hidden="true"></span><strong>Leaving Dallas</strong><span id="exitLocation"></span></aside>
 <section id="intro" aria-label="Dallas 1947 title screen">
  <div class="landingContent"><div class="kicker">Feb 28 – March 2, 1947</div><h1>Dallas<br><em>1947</em></h1><p class="introDesc">Explore a living reconstruction of downtown Dallas.</p><div id="load" role="status" hidden></div>
  <div class="actions"><button class="primary" id="enter" disabled><span id="enterLabel">Preparing streets...</span><span id="enterSpinner" class="loadingSpinner" aria-hidden="true"></span><span id="enterArrow" aria-hidden="true" hidden>→</span></button><button class="outline" id="chooseExperience">Choose an experience <span aria-hidden="true">›</span></button><button class="outline" id="atlas" aria-haspopup="dialog" aria-controls="atlasDialog" aria-keyshortcuts="R">Atlas <span aria-hidden="true">›</span></button><button class="outline" id="titleSettings" aria-label="Settings and controls">Settings <span aria-hidden="true">›</span></button></div></div>
