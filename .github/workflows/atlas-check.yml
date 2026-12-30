@@ -1,0 +1,18 @@
+name: Verify Dallas 1947 release
+on:
+  push:
+    branches: [build/atlas-88-live]
+permissions: {}
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify production game, Atlas and roadmap against approved SHA-256 hashes
+        run: |
+          for n in {1..20}; do
+            if curl -fsSL --compressed https://dallas1947.com/atlas/?v=8010476e0c8e163dbcd238c8e9af76a5281ae41a -o atlas && echo "ba6097105eea02ca19d75219c0eee0dda8a3b7204fdd6644ed1784b268ba813b  atlas" | sha256sum -c - &&
+               curl -fsSL --compressed https://dallas1947.com/?v=8010476e0c8e163dbcd238c8e9af76a5281ae41a -o game && echo "507391d3ca98bc1961a3deb3fb5ba91ed6e8a53112dac89bf1f4f3f9f1377a1c  game" | sha256sum -c - &&
+               curl -fsSL --compressed https://dallas1947.com/roadmap/?v=8010476e0c8e163dbcd238c8e9af76a5281ae41a -o roadmap && echo "c782a748de982dad4aa445337d9971ba5d6ccfb742954b465de3207b6fc69c22  roadmap" | sha256sum -c -; then exit 0; fi
+            sleep 12
+          done
+          exit 1
