@@ -1,12 +1,13 @@
 // Test the packaged module against a minimal DOM and a recording WebGL interface.
 // This checks event wiring and draw submission. It cannot check browser support.
 const fs=require('fs'),assert=require('node:assert/strict'),vm=require('vm')
-const html=fs.readFileSync('dist/index.html','utf8')
+const profile=process.argv.indexOf('--profile'),begin=performance.now()
+const html=fs.readFileSync(profile>0&&process.argv[profile+1]||'dist/index.html','utf8')
 const code=html.split('<script type="module">')[1].split('</script>')[0]
 const handlers={},docs={},noop=()=>{}
 const register=(obj,k,v)=>(obj[k]??=[]).push(v)
 const listeners=new Proxy({},{get:(obj,k)=>e=>handlers[k]?.forEach(f=>f(e))})
-let frame,calls=0,live=0,peak=0,released=0,uploads=0,bytes=0,peakBytes=0,bound
+let vertices=0,frame,calls=0,live=0,peak=0,released=0,uploads=0,bytes=0,peakBytes=0,bound
 const buffers=new Map(),arrays=new WeakMap()
 let position,atOrigin=false,submitted=null,alpha=1,blending=false,partialDraws=0
 let vehicleFades=0,revealUniform=0,revealDraws=0,opaqueDraws=0,shaderSources=[]
@@ -37,7 +38,7 @@ const gl=new Proxy({
  getUniformLocation:(_,name)=>name,
  shaderSource:(_,source)=>shaderSources.push(source),
  uniform4fv:(u,v)=>{assert(v.length===4&&v.every(Number.isFinite));if(u==='reveal')revealUniform=v[3];if(u==='place')atOrigin=v.every(x=>!x)},
- drawArrays:(mode,start,n)=>{assert(n>0);if(alpha<1){assert(blending);if(atOrigin)partialDraws++;else vehicleFades++}if(submitted&&atOrigin&&!revealUniform)submitted.push(position);calls++;if(revealUniform)revealDraws++;else opaqueDraws++}
+ drawArrays:(mode,start,n)=>{assert(n>0);vertices+=n;if(alpha<1){assert(blending);if(atOrigin)partialDraws++;else vehicleFades++}if(submitted&&atOrigin&&!revealUniform)submitted.push(position);calls++;if(revealUniform)revealDraws++;else opaqueDraws++}
 },{get:(obj,p)=>p in obj?obj[p]:noop})
 const el=()=>({style:{},set innerHTML(value){this._html=value;for(const r of value.matchAll(/ id="(.*?)"/g))ids[r[1]]??=el()},get innerHTML(){return this._html},setAttribute(k,v){this[k]=v},append:child=>{ids[child.id]=child},focus:noop,getContext:s=>s==='2d'?{fillRect:noop,fillText:noop}:gl})
 const ids=Object.fromEntries([...html.matchAll(/ id="(.*?)"/g)].map(r=>[r[1],el()]))
@@ -84,6 +85,11 @@ assert.equal(ids.enterSpinner.hidden,true)
 assert.equal(ids.enterArrow.hidden,false)
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
+if(profile>0){
+ const counters=()=>({calls,vertices,live,uploads,released,bytes,peakBytes,heap:process.memoryUsage().heapUsed})
+ require('./profile.cjs')(state,counters,performance.now()-begin)
+ process.exit(0)
+}
 function gameCorridorTests(){
  state('gameReady=true')
  require('./belmont.cjs')(state)
@@ -93,6 +99,7 @@ function gameCorridorTests(){
  require('./expansion-coaches.cjs')(state)
  require('./expansion-railroads.cjs')(state)
  require('./expansion-environment.cjs')(state)
+ require('./integration.cjs')(state)
  state("mode='intro';resume();gameReady=false")
 }
 if(process.argv.includes('--census')){
@@ -118,6 +125,7 @@ if(process.argv.includes('--census')){
  assert(stats.types.every(n=>n>0))
  process.exit(0)
 }
+if(process.argv.includes('--integration')){state('gameReady=true');require('./integration.cjs')(state);process.exit(0)}
 if(process.argv.includes('--environment')){state('gameReady=true');require('./expansion-environment.cjs')(state);process.exit(0)}
 if(process.argv.includes('--railroads')){state('gameReady=true');require('./expansion-railroads.cjs')(state);process.exit(0)}
 if(process.argv.includes('--coaches')){state('gameReady=true');require('./expansion-coaches.cjs')(state);process.exit(0)}
@@ -1681,7 +1689,7 @@ let dated=0
 for(const key of names){
  const board=(sec,day)=>state('regionalBoard('+JSON.stringify(key)+','+sec+','+day+')')
  const rows=board(0,0).calls
- const expected=days.slice(0,3).flat().filter(c=>c.terminal===key&&!(key==='Interurban'&&c.dest==='Denison')).concat(key==='Interurban'?state('[0,1,2].flatMap(denisonCalls)'):[]).sort((a,b)=>(a.day-b.day)*86400+a.sec-b.sec)
+ const expected=days.slice(0,3).flat().filter(c=>c.terminal===key&&!(key==='Interurban'&&['Denison','Waco'].includes(c.dest))).concat(key==='Interurban'?state('[0,1,2].flatMap(d=>denisonCalls(d,electricLines))'):[]).sort((a,b)=>(a.day-b.day)*86400+a.sec-b.sec)
  assert.deepEqual(Array.from(rows),Array.from(expected))
  assert(rows.every((c,i)=>!i||c.day*86400+c.sec>=rows[i-1].day*86400+rows[i-1].sec))
  dated+=rows.length
@@ -1696,7 +1704,7 @@ for(const key of names){
  assert(typical.wraps);assert.equal(typical.next,0);assert.equal(typical.calls[0].day,3)
  assert.equal(typical.calls.filter(c=>c.day!==3).length,rows.length)
 }
-assert.equal(dated,363)
+assert.equal(dated,381)
 for(let i=0;i<193;i++){
  const marker=ids['marker'+i]
  if(terminalIds.includes(i)){
@@ -1755,7 +1763,7 @@ assert(ids.nextConnection.disabled);assert.match(ids.connectionList.innerHTML,/N
 ids.see0.onclick();assert.equal(state('activeDay'),0)
 assert.equal(state('sec'),weekend.calls[0].sec+4)
 assert.equal(ids.sheet.hidden,true)
-console.log('Verified terminal pins and map fitting, 363 dated calls, repeating-day isolation, midnight, date seeking, scroll and route previews')
+console.log('Verified terminal pins and map fitting, 381 dated calls, repeating-day isolation, midnight, date seeking, scroll and route previews')
 for(const [i,seconds] of [13*3600+43*60,28800,43200,61200,68400].entries()){
  press('t');assert.match(ids.contents.innerHTML,/Typical day/);assert.doesNotMatch(ids.contents.innerHTML,/Meet the|boarding window|Typical Dallas/);ids.day1.onclick()
  ids['preset'+i].onclick();assert.equal(ids.sheet.hidden,false);assert.equal(ids.picker.valueAsNumber,seconds*1000);ids.go.onclick();assert.equal(state('sec'),seconds);assert.equal(state('activeDay'),1);assert.equal(ids.sheet.hidden,true)

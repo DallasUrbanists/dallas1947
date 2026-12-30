@@ -62,10 +62,16 @@ function curbFurniture(g){
  }
  g.set()
 }
-function streetFlow(t){
+// A frame outside Downtown still advances *all* scheduled services. Only
+// local collision bodies and Downtown-only extras depend on proximity.
+// Explicit seeks and placement queries use the complete reference pass.
+function streetFlow(t,focus=null){
+ const outside=focus&&(focus.x< -540||focus.x>1480||focus.z< -670||focus.z>610)
  occupancy.clear();traffic=[];lastFleet=traffic
  for(let a of [train,...services,...regional])if(a.kind!=='person'){
-   if(a.kind==='tram'&&dist(a,player)>150&&dist(a,riding||player)>150&&(a.x< -170||a.x>1210||a.z>340||a.z< -400))continue
+   if(focus&&(Math.abs(a.x-focus.x)>275||Math.abs(a.z-focus.z)>275)&&
+      (outside||a.x< -270||a.x>1290||a.z>407||a.z< -470))continue
+   if(!focus&&a.kind==='tram'&&dist(a,player)>150&&dist(a,riding||player)>150&&(a.x< -170||a.x>1210||a.z>340||a.z< -400))continue
    for(const unit of powerUnits(a))occupy({...poseM(unit),w:1.55,l:unit.half},true)
    const b=poseM(a)
    occupy({...b,w:a.width/2||a.halfW||1.26,l:a.half||a.halfL||7.25},true)
@@ -74,6 +80,7 @@ function streetFlow(t){
     occupy({...p,yaw:b.yaw,w:2.48,l:1.64,boarding:true},true)
    }
  }
+ if(outside){travelers=[];return}
  for(let b of bays){
   let wave=mod(t+b.offset,1170),d=weekendDemand(t,activeDay,b.x,b.z)
   const loading=b.use==='loading',duration=loading?320:879

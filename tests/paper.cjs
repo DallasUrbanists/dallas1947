@@ -64,7 +64,7 @@ for(const r of book)for(let day=0;day<3;day++){
   paper.reverse=returnLine(r)
   paintPaper()
   const plain=paper.face.firstChild.innerHTML
-  if(a.name==='Denison line'){
+  if(a.plate==='interurban'){
    assert(!plain.includes('data-action="electric"'))
    embedded=true
    playableLines=[{line:'1',through:true}]

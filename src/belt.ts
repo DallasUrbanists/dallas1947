@@ -16,6 +16,15 @@ function corridorIndex(){
   }
   return rows
  }
+ // Terminal loops are not walkable extensions of the street grid,
+ // but need the same building and tree exclusions as the main tracks.
+ function turning(p,d){
+  return near(p).some(c=>c.roads.some(q=>{
+   if(!q.loop||Math.abs(q.x-p.x)>d+6||Math.abs(q.z-p.z)>d+6)return false
+   const a=local(q,p)
+   return Math.abs(a.x)<d&&Math.abs(a.z)<d+q.len/2
+  }))
+ }
  function gap(p){
   let best=Infinity
   for(const row of near(p))for(const q of row.roads){
@@ -50,14 +59,14 @@ function corridorIndex(){
   }
  }
  // Separate right-of-way. Never extend the pedestrian mask onto the tracks.
- for(const r of denisonRoutes)for(let i=1;i<r.points.length;i++){
+ for(const r of electricLines)for(let i=1;i<r.points.length;i++){
   const a=r.points[i-1],b=r.points[i],n=Math.ceil((b.s-a.s)/12),len=(b.s-a.s)/n
   for(let j=0;j<n;j++){
    const s=a.s+len*(j+.5),p=localAlong(r.points,s)
-   put({...p,s,len,back:r.back,outer:p.z>270},'electric')
+   put({...p,s,len,back:r.back,outer:outer(p)},'electric')
   }
  }
- for(const r of denisonRoutes){
+ for(const r of electricLines){
   const p=r.back?r.points.at(-1):r.points[0]
   put({...world(p,0,r.back?4:-4),yaw:p.yaw,len:8},'electric')
  }
@@ -111,7 +120,7 @@ function corridorIndex(){
   const q={...world(p,side*(28+seed*16),0),yaw:p.yaw-side*PI/2,id,seed,industrial:true,shop:false}
   if(!nearTrack(q,24)&&gap(q)>30&&!near(q).some(row=>row.lots.some(t=>Math.hypot(t.x-q.x,t.z-q.z)<23)))put(q,'lots')
  }
- return {cells,gap,near,nearTrack}
+ return {cells,gap,near,nearTrack,turning}
 }
 const corridor=corridorIndex()
 function corridorWalk(p){

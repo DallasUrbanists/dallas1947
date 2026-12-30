@@ -1,7 +1,7 @@
 import {landscape} from '../model/landscape.mjs'
 import {railAccess,compileRail} from '../transport/railroad.mjs'
 import {coachAccess,compileCoaches} from '../transport/coaches.mjs'
-import {denisonSpine,compileDenison} from '../transport/denison.mjs'
+import {denisonSpine,wacoSpine,compileDenison} from '../transport/denison.mjs'
 import vm from 'node:vm'
 import {compileRoad} from '../transport/local/road.mjs'
 import {compileCars,registerHarwood} from '../transport/local/streetcars.mjs'
@@ -98,16 +98,18 @@ export function buildAtlas(model,files,people,receive=()=>{}){
  const directory=JSON.stringify(records).replaceAll('<','\\u003c')
 
  const city=playerData(model)
- const spine=denisonSpine(city)
+ const spine=denisonSpine(city),south=wacoSpine(city)
  const atlasFeet=vm.runInNewContext(shared('registration.js')+';atlasFeet')
  registerHarwood(city,p=>point(atlasFeet(p)))
  city.denison=spine.map(p=>point(atlasFeet(p)))
+ city.waco=south.map(p=>point(atlasFeet(p)))
  city.coachAccess=coachAccess(p=>point(atlasFeet(p)))
  const catalog=JSON.parse(read('services.json'))
  const api=vm.runInNewContext(read('paper.js')+'\n'+read('app.js').split('const map=openMap()')[0]+
   '\n;atlasNetwork(city,[],collect);({corridor,returnLine,pamphletId,routes:atlasNetwork(city,linesCatalog.services)})',{city,linesCatalog:catalog,collect:roads=>{city.railAccess=railAccess(roads,p=>point(atlasFeet(p)))}})
- api.route=api.routes.find(r=>r.name==='Denison line')
- receive([...compileBelmont(city),...compileCars(city,api.routes),...compileRoad(city,api.routes)],compileDenison(spine,api),compileCoaches(api),compileRail(api),landscape(model,city))
+ const electric=(name,path)=>compileDenison(path,{...api,route:api.routes.find(r=>r.name===name)})
+ const interurban=[...electric('Denison line',spine),...electric('Waco line',south)]
+ receive([...compileBelmont(city),...compileCars(city,api.routes),...compileRoad(city,api.routes)],interurban,compileCoaches(api),compileRail(api),landscape(model,city))
  const payload=JSON.stringify(city).replaceAll('<','\\u003c')
  const {carriers,services}=JSON.parse(read('services.json'))
  const local=JSON.parse(payload).routes

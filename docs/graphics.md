@@ -22,6 +22,10 @@ Distances use the existing block-distance calculation in the reference grid. Lan
 - **08** · Procedural moving clouds, sun disc and distance haze. Wet pavement is an illustrative toggle confined to Typical Dallas. The benchmark stays dry. No actual weather record is asserted.
 - **09** · Resolution and district culling, early ray termination, lower distant shading cost and a regression harness. Device qualification is pending.
 
+## Citywide rendering
+
+[Expansion 10](expansion-10.md) keeps preset and distance settings unchanged. The shader uses placed geometry, so both renderers test the transformed mesh bounds before submission. Keep deforming geometry and the sky on their independent paths. Reserve destination and body lettering before uploading the sign sheet. Recheck the model cache and culling math with `node tests/standalone.cjs --integration` after building. For a CPU and draw workload comparison use `node tests/standalone.cjs --profile [path-to-game.html]`. Omit the path to use dist/index.html. The recording renderer cannot measure frame presentation or hardware memory.
+
 ## Repeatable comparison
 
 Use an unchanged viewport and display refresh rate. Run each preset at least twice on the same device and renderer. Keep the window visible. Resizing, hiding the page or canceling discards an incomplete run. Results are session-only. Compare the reported render dimensions and effects as well as FPS.

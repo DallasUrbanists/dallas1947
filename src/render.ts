@@ -284,10 +284,11 @@ function direct(field,sheet){
    gl.bufferData(gl.ARRAY_BUFFER,paint,gl.STATIC_DRAW)
    for(const a of [pos,tint,uv])gl.enableVertexAttribArray(a)
    const n=b.p.length/3
+   const animated=b.dynamic?b:null
    const draw=(p,eligible)=>{
     gl.uniform4fv(pu,p);gl.uniform4fv(ru,eligible?reveal:noReveal)
     gl.bindBuffer(gl.ARRAY_BUFFER,positions)
-    if(b.dirty){gl.bufferSubData(gl.ARRAY_BUFFER,0,b.p);b.dirty=false}
+    if(animated?.dirty){gl.bufferSubData(gl.ARRAY_BUFFER,0,animated.p);animated.dirty=false}
     gl.vertexAttribPointer(pos,3,gl.FLOAT,false,0,0)
     gl.bindBuffer(gl.ARRAY_BUFFER,surface)
     gl.vertexAttribPointer(tint,3,gl.FLOAT,false,0,0)
@@ -338,10 +339,13 @@ function babylon(B,field,sheet){
    let record={n:0,pool:[]};list.push(record)
    let base=new B.Mesh('District',scene);base.setEnabled(false)
    base.setVerticesData('position',b.p,!!b.dynamic,3);base.setVerticesData('tint',b.c,false,3);base.setVerticesData('uv',b.uv,false,2)
-   base.setIndices(Array.from({length:b.p.length/3},(_,i)=>i))
+   const animated=b.dynamic?b:null
+   const indices=b.p.length/3>65535?new Uint32Array(b.p.length/3):new Uint16Array(b.p.length/3)
+   for(let i=0;i<indices.length;i++)indices[i]=i
+   base.setIndices(indices)
    const submit=(p,eligible=fadeable,alpha=1)=>{
     let i=record.n++
-    if(b.dirty){base.updateVerticesData('position',b.p,false,false);b.dirty=false}
+    if(animated?.dirty){base.updateVerticesData('position',animated.p,false,false);animated.dirty=false}
     if(!record.pool[i]){
      let mesh=i?base.clone('Instance'):base
      let mat=new B.ShaderMaterial('Ink',scene,{vertexSource:vs,fragmentSource:fragment},opts)
@@ -465,22 +469,12 @@ function graphics(useBabylon){
  const models=[sky,town(furniture,storeWalls,overhead),buildTram(),doorPanel(),...[0,1,2,3,4].map(sedan),sodaGlass(),akard(),pegasus(),terminal(),railcar(true),railcar(false),coachDoor(),merc.b]
  for(let k of [1,10,12,16])projectBatch(models[k])
  projectBatch(furniture)
- const body=new Map()
- for(const r of [...localRoutes,...denisonRoutes,...coachRoutes])for(let open of [true,false]){
-   const b=new Batch();drawLocalVehicle(b,{route:r.index,open})
-   body.set(r.index*2+Number(open),b)
- }
- for(const line of railRoutes){
-  if(line.back)continue
-  for(const open of [true,false])body.set('coach'+line.name+Number(open),railcar(false,line,open))
-  if(line.family!=='motor')body.set('engine'+line.name,locomotive(line))
-  if(line.spec)body.set('tender'+line.name,locomotive(line,true))
- }
+ const body=fleetMeshes()
  if(MILESTONE>=4)for(let kind of ['train','coach','interurban','lorry','handcart']){
    const b=new Batch();drawRegional(b,kind)
-   body.set(kind,b)
+   body.define(kind,()=>b)
  }
- for(let key of [5,6,7])body.set('auto'+key,roadModel(key))
+ for(let key of [5,6,7])body.define('auto'+key,()=>roadModel(key))
  const drawCast=population(),castBatches=new Map()
  function submit(b,place,fadeable=false){
    // Actor buffers can be reused for different roles; reveal is per submission.
@@ -500,7 +494,7 @@ function graphics(useBabylon){
  const wilsonLow=finishAdolphus(buildWilson(0)),majesticLow=finishAdolphus(buildMajestic(0)),unionLow=finishAdolphus(buildUnion(0)),mercLow=finishAdolphus(buildMerc(0)),hotelLow=finishAdolphus(buildAdolphus(0)),magnoliaLow=finishAdolphus(buildMagnolia(0)),lifeLow=finishAdolphus(buildLife(0)),gulfLow=finishAdolphus(buildGulf(0)),kirbyLow=finishAdolphus(buildKirby(0)),courtLow=finishAdolphus(buildCourthouse(0)),cityLow=finishAdolphus(buildMunicipal(0))
  rideRoof=rideRoofMap([...coarse,...siteLow,wilsonLow,majesticLow,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow,models[1],models[10],models[12],...Object.values(storeWalls)])
  const field=urbanField([...coarse,...siteLow,wilsonLow,majesticLow,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow]),sheet=materialSheet()
- const r=useBabylon?babylon((window as any).BABYLON,field,sheet):direct(field,sheet)
+ const r=visibleRenderer(useBabylon?babylon((window as any).BABYLON,field,sheet):direct(field,sheet))
  const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
  const drawFurniture=r.create(furniture,true),drawRails=r.create(projectBatch(overhead))
  const fades=storeWallFades()
@@ -508,7 +502,10 @@ function graphics(useBabylon){
  const drawSites=streamedSites.map((site,i)=>landmarkRenderer(r,siteLow[i],site.build,site.bounds))
  const drawWilson=landmarkRenderer(r,wilsonLow,buildWilson),drawMajestic=landmarkRenderer(r,majesticLow,buildMajestic),drawUnion=landmarkRenderer(r,unionLow,buildUnion),drawMerc=landmarkRenderer(r,mercLow,buildMerc)
  const vehicles=new Map(),occupied=riderDraws(r)
+ let frameNo=0
+ const used=new Map()
  function moving(k,v){
+   used.set(k,frameNo)
    const q=poseM(v)
    if(rideFrame&&v===riding){
     occupied.draw(body.get(k),[q.x,0,q.z,q.yaw]);return
@@ -525,6 +522,11 @@ function graphics(useBabylon){
  }
  resizeScene=resize;resize()
  return (t,cam,train,persons,cars,benchmark=false)=>{
+   frameNo++
+   if(frameNo%60===0)for(const [key,seen] of used)if(frameNo-seen>180){
+    vehicles.get(key)?.dispose()
+    vehicles.delete(key);used.delete(key);body.drop(key)
+   }
    const lightingState=lighting(t,cam,train,cars,benchmark)
    let eye=projectedCamera(cam,train),tr=poseM(train)
    r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,districtView()],lightingState,benchmark?[0,0,0,0]:cameraReveal())

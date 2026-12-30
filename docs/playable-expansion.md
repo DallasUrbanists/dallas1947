@@ -1,5 +1,7 @@
 # Playable world expansion
 
+[Expansion 10 · Integration and optimization](expansion-10.md) brings the Texas Electric Waco line into the playable network, keeps terminal loops clear and reduces rendering and simulation work. See the [81-card coverage table](expansion-coverage.md) and the measured comparison with 09.
+
 [Expansion 09 · Citywide environment](expansion-09.md) opens the municipal area to walking, streams neighborhood scenery and adds Atlas walking destinations. See the [cumulative service inventory](expansion-coverage.md).
 
 [Expansion 08 · Passenger railroads](expansion-08.md) adds Union Terminal operations and updates the Santa Fe allowance flagged in the initial audit. It includes the [regional coaches](expansion-07.md) and all earlier prototypes.

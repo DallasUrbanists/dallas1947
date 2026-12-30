@@ -53,11 +53,12 @@ function clock(t,seconds=true){
 function notify(msg){
  $('notify').textContent=msg;$('notify').hidden=false;noticeEnd=performance.now()+3200
 }
-function refresh(){
+function refresh(activeFrame=false){
  train=transit(sec);services=localTraffic(sec,activeDay).concat(electricTraffic(sec,activeDay),coachTraffic(sec,activeDay))
  regional=MILESTONE>=4?regionalActors(sec,activeDay):[]
  syncRider()
- streetFlow(sec)
+ const focus=activeFrame&&!viewing&&!blink&&(mode==='foot'||mode==='local')?(riding||player):null
+ streetFlow(sec,focus)
 }
 function nearPlatform(){
  return platforms.findIndex(s=>dist(player,s)<5.12)
@@ -399,16 +400,11 @@ function updateHud(cam){
  routeStrip();connectionHud()
  if(mode==='foot'&&!station&&beyondSurvey(player)){
   const here=metres(player)
-  let stop=pairRoutes[0].stops[0],distance=Infinity
-  for(const r of cityLines)for(const q of r.stops){
-   if(!q.inside)continue
-   const d=dist(here,q.platform)
-   if(d<distance){distance=d;stop=q}
-  }
-  if(distance>55){neighborhoodHud(here);uiHud();return}
+  const nearby=environment.platformAt(here)
+  if(!nearby){neighborhoodHud(here);uiHud();return}
+  const {stop,line}=nearby
   $('where').textContent=stop.name
-  $('route').textContent=playerDistance(distance)+' to stop'
-  const line=cityLines.find(r=>r.stops.includes(stop))
+  $('route').textContent=playerDistance(dist(here,stop.platform))+' to stop'
   $('lineNo').textContent=line.line
   $('storeGuide').textContent=typeLabel[line.kind]+' · M for the map'
  }
@@ -433,7 +429,7 @@ function jump(t,i=-1){
 function show(which){
  if(which==='lines'&&riding?.coach)which=riding.mainline?'railroads':'coaches'
  if(which==='lines'&&riding?.electricRail){
-  if(typeof history!=='undefined')history.pushState(null,'','#atlas/routes/'+operatingLine(riding.route).id)
+  if(typeof history!=='undefined')history.pushState(null,'','#atlas/routes/'+electricPaper(riding))
   openAtlas();return
  }
  const shuttle=which==='shuttle',search=which==='guide'
@@ -645,7 +641,7 @@ function tick(now){
     }
     changeClock(delta)
     rememberGameTime()
-    refresh()
+    refresh(true)
     if(seventhTour)updateSeventhTour()
     let dt=Math.min(delta,.16)
     if(blink)dt=0

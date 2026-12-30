@@ -25,6 +25,8 @@ const neighborhoodStops=[
 ]
 function walkingArrival(target,yaw=null){
  if(!cityLimit(atlasFeet(target)).inside)return null
+ // A cross-city map jump can land outside the current collision window.
+ streetFlow(sec)
  function safe(p,angle){
   if(!cityLimit(atlasFeet(p)).inside||environment.wet(p)||environment.rail(p,1.6)||environment.solid(p))return
   const q=fromMetres(p)

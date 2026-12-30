@@ -146,14 +146,15 @@ addEventListener('message',(e:MessageEvent)=>{
  if(e.data?.type==='electric'){
   const {day,trip,back}=e.data
   if(![0,1,2].includes(day)||!Number.isInteger(trip)||typeof back!=='boolean')return
-  const {starts,offsets}=denisonRoutes[+back].days[day]
+  const lines=e.data.south===true?wacoRoutes:denisonRoutes
+  const {starts,offsets}=lines[+back].days[day]
   if(starts[trip]==null)return
   const at=starts[trip]+(back?offsets.at(-1)+4:-25)
   closeAtlas()
   uiLaunch(()=>{
    if(mode==='intro')start()
    activeDay=localDay(day,Math.floor(at/86400))
-   meetElectric('platform',mod(at,86400))
+   meetElectric(back?'arrival':'platform',mod(at,86400),lines)
   })
   return
  }

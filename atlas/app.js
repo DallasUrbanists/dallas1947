@@ -207,7 +207,7 @@ function atlasNetwork(city,services,collect){
  const sf=rail('Santa Fe · Trinity'),belt=to(south,[3345,6770])
  const paris=[...belt,...from(sf,[3335,7040])]
  const irving=[...to(north,[-4055,-4980]),...rail('Rock Island · Irving').slice().reverse()]
- const electric=[550,-565],viaduct=rail('DR&T Co. Viaduct')
+ const electric=city.waco[0],viaduct=rail('DR&T Co. Viaduct')
  const coach=[-1360,-445],elm=[-1410,-994],highway=[[-1480,-413],[-2250,-219],[-3340,125],[-5460,430],[-9800,1320]]
  // US 80, 75, 77 and SH 78 approaches. The road bends, station throats
  // and interurban downtown ties are estimates. T&P east uses the Belt
@@ -216,7 +216,7 @@ function atlasNetwork(city,services,collect){
  // Union Station track approaches: chicagorailfan.com/stbrdal.html.
  const roads={
   northElectric:city.denison,
-  southElectric:[electric,[70,-472],[-1650,-45],...viaduct,...rail('Texas Electric · Waco')],
+  southElectric:city.waco,
   west:[...highway,[-12130,2650],[-13900,5780],[-21180,7740],[-32600,8450],[-44700,9430],[-51500,10930],geo(towns['Grand Prairie'])],
   north:[elm,[2160,-1880],[3170,-3620],[4040,-9430],[7300,-17600],[9480,-29500],[15300,-43600]],
   celina:[elm,[600,-1500],[520,-6500],[-1200,-15100],[-800,-32400],[-1350,-72500],[2400,-104000]],

@@ -80,9 +80,9 @@ function timePage(){
 }
 const terminalViews={'Union Terminal':[-145.7,-224,-2.04,-.035],'Greyhound':[227.3,-19,2.99,.036],'Interurban':[820.5,-151,.9,.03]}
 function goTerminal(key,call=null){
- if(call?.dest==='Denison'&&key==='Interurban'){
+ if(['Denison','Waco'].includes(call?.dest)&&key==='Interurban'){
   activeDay=call.day
-  meetElectric('platform',call.sec+(call.action==='Depart'?-25:4));return
+  meetElectric(call.action==='Depart'?'platform':'arrival',call.sec+(call.action==='Depart'?-25:4),call.dest==='Waco'?wacoRoutes:denisonRoutes);return
  }
  if(call){
    const off=call.action==='Depart'?Math.max(-24,-call.sec):4

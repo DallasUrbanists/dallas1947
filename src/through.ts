@@ -57,8 +57,12 @@ for(const [i,r] of cityLines.entries()){
 }
 function throughPose(r,age){
  const last=r.stops.length-1
- let stop=0
- while(stop<=last&&age>=r.stops[stop].departure)stop++
+ let stop=0,end=last+1
+ while(stop<end){
+  const mid=(stop+end)>>1
+  if(age>=r.stops[mid].departure)stop=mid+1
+  else end=mid
+ }
  const turning=stop>last
  const q=r.stops[Math.min(stop,last)],open=!turning&&age>=q.arrival
  let s=q.s

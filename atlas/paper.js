@@ -80,7 +80,7 @@ function boardingSelector(r){
    times.map((t,j)=>'<option value="'+j+'" '+(selected===j?'selected':'')+'>'+paperTime(t)+'</option>').join('')+
    '</select><button data-action="coach">'+(arrive?'Meet arrival':r.group==='Railroad'?'Meet train':'Meet coach')+'</button></div>'
  }
- const electric=r.name==='Denison line'&&embedded&&playableLines.length
+ const electric=r.plate==='interurban'&&embedded&&playableLines.length
  const line=electric?{stop:paper.back?'Arrive at Interurban Terminal':'Interurban Terminal · to city limit'}:playableLines.find(x=>x.through&&x.line===r.line&&!!x.inbound===!!(r.inbound||r.viaLakewood))
  if(!line)return ''
  const starts=electric&&paper.back?paper.board.starts.map(s=>s+paper.board.offsets.at(-1)):paper.board.starts
@@ -568,8 +568,8 @@ function actOnTrip(action){
    window.parent.postMessage({type:'coach',id:p.id,day:p.day,back:p.back,trip:j},'*')
    return
   }
-  if(action==='electric'&&r.name==='Denison line'&&b.starts[j]!=null){
-   window.parent.postMessage({type:'electric',day:p.day,back:p.back,trip:j},'*')
+  if(action==='electric'&&r.plate==='interurban'&&b.starts[j]!=null){
+   window.parent.postMessage({type:'electric',south:r.name==='Waco line',day:p.day,back:p.back,trip:j},'*')
    return
   }
   const car=playableLines.find(x=>x.line===r.line&&x.through&&!!x.inbound===!!(r.inbound||r.viaLakewood))

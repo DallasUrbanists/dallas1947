@@ -25,7 +25,7 @@ function terrainIndex(){
   let c=cells.get(k)
   if(!c){
    c={k,x:span*(Math.floor(x/span)+.5),z:span*(Math.floor(z/span)+.5),
-    ways:[],channels:[],rails:[],areas:[],shells:[],sites:[],plots:null}
+    ways:[],channels:[],rails:[],areas:[],shells:[],sites:[],platforms:[],plots:null}
    cells.set(k,c)
   }
   return c
@@ -80,6 +80,21 @@ function terrainIndex(){
  // Reserve the same rectangles for hangar collision and the rendered walls.
  for(const z of [8246,8300,8354]){
   area('Love Field',[[ -2080,z-21],[-2048,z-21],[-2048,z+21],[-2080,z+21]],false,4)
+ }
+ let order=0
+ for(const line of cityLines)for(const stop of line.stops)if(stop.inside){
+  const {x,z}=stop.platform
+  cell(x,z).platforms.push({stop,line,order:order++})
+ }
+ function platformAt(p){
+  let nearest=null,best=55*55
+  around(p,c=>{
+   for(const a of c.platforms){
+    const q=a.stop.platform,d=(p.x-q.x)**2+(p.z-q.z)**2
+    if(d<best||d===best&&(!nearest||a.order<nearest.order)){nearest=a;best=d}
+   }
+  },55)
+  return nearest
  }
  const mapWays=[]
  function path(points,width,kind,id,name=''){
@@ -144,7 +159,7 @@ function terrainIndex(){
   })))
  }
  function reserved(p,d){
-  return cover(p,false)||cover(p,true)||around(p,c=>c.areas.some(a=>a.ring.some(([x,z],i)=>{
+  return corridor.turning(p,d+4)||cover(p,false)||cover(p,true)||around(p,c=>c.areas.some(a=>a.ring.some(([x,z],i)=>{
    const [X,Z]=a.ring[(i+1)%a.ring.length],dx=X-x,dz=Z-z
    const t=clamp(((p.x-x)*dx+(p.z-z)*dz)/(dx*dx+dz*dz||1),0,1)
    return Math.hypot(x+dx*t-p.x,z+dz*t-p.z)<d
@@ -192,7 +207,7 @@ function terrainIndex(){
   if(around(p,c=>vegetation(c).some(q=>Math.abs(q.x-p.x)<.57&&Math.abs(q.z-p.z)<.57),1))return false
   return true
  }
- return {cells,cell,blocks,grounds,around,land,cover,solid,plots,free,wet,rail,close,reserved,mapWays}
+ return {cells,cell,blocks,grounds,platformAt,around,land,cover,solid,plots,free,wet,rail,close,reserved,mapWays}
 }
 const environment=terrainIndex()
 function beyondSurvey(p){

@@ -30,10 +30,14 @@ function electricStation(m,t){
  const dt=t-m.clock[i],acc=(m.speed[i+1]-m.speed[i])/(m.clock[i+1]-m.clock[i])
  return m.s0+i*m.ds+dt*(m.speed[i]+.5*dt*acc)
 }
-const denisonRoutes=DENISON.map((data,i)=>{
- const r={...data,index:localRoutes.length+i,line:'TE',kind:'tram',destination:i?'Dallas':'Denison',
+const electricLines=DENISON.map((data,i)=>{
+ // Append the southern pair after the older route keys. Stored coach
+ // and railroad passenger sessions must continue to select the same car.
+ const south=i>=2,terminal=south?'Waco':'Denison'
+ const index=localRoutes.length+i+(south?COACHES.routes.length+RAIL.routes.length:0)
+ const r={...data,index,line:'TE',kind:'tram',south,terminal,inbound:data.back,destination:data.back?'Dallas':terminal,
   electricRail:true,through:true,half:7.18,truck:4.35,width:2.42,door:5.74,floor:.92,capacity:56}
- const base=i?r.stops.at(-2).s:0
+ const base=r.back?r.stops.at(-2).s:0
  r.motion.s0=base
  for(const p of r.points)p.ref=p.s+=base
  r.crossings=railCrossings(r.points,DALLAS_RINGS,cityLimit)
@@ -46,33 +50,36 @@ const denisonRoutes=DENISON.map((data,i)=>{
   }
   c.seconds=hi
  }
- const q=r.stops[i?r.stops.length-1:0],p=localAlong(r.points,q.s)
+ const q=r.stops[r.back?r.stops.length-1:0],p=localAlong(r.points,q.s)
  const side=fromMetres(world(p,2.64,r.door))
  Object.assign(q,{yaw:p.yaw,sideX:side.x,sideZ:side.z})
  r.platform=q
  return r
 })
-function operatingLine(i){return localRoutes[i]||denisonRoutes[i-localRoutes.length]||scheduledRoutes[i-localRoutes.length-2]}
+const denisonRoutes=electricLines.slice(0,2),wacoRoutes=electricLines.slice(2)
+function operatingLine(i){
+ const n=i-localRoutes.length-2
+ return localRoutes[i]||denisonRoutes[i-localRoutes.length]||scheduledRoutes[n]||wacoRoutes[n-scheduledRoutes.length]
+}
 
-// Substitute only the legacy illustrative Denison rows. Keep original
+// Replace the illustrative Texas Electric rows. Keep original
 // event records and their provenance in the immutable weekend dataset.
-function denisonCalls(d){
+function denisonCalls(d,lines=denisonRoutes){
  const calls=[]
- for(const r of denisonRoutes)for(const shift of [-1,0]){
+ for(const r of lines)for(const shift of [-1,0]){
   const {starts,offsets}=r.days[localDay(d,shift)]
   for(const t of starts){
    const sec=t+shift*86400+(r.back?offsets.at(-1):0)
    if(sec<0||sec>=86400)continue
-   calls.push({day:d,sec,kind:'interurban',dest:'Denison',line:'Texas Electric',terminal:'Interurban',
-    action:r.back?'Arrive':'Depart',source:'Texas Electric',detail:'Dallas · Richardson · Plano · McKinney · Sherman · Denison',confidence:'Daily'})
+   calls.push({day:d,sec,kind:'interurban',dest:r.terminal,line:'Texas Electric',terminal:'Interurban',
+    action:r.back?'Arrive':'Depart',source:'Texas Electric',detail:r.south?'Dallas · Lancaster · Waxahachie · Hillsboro · Waco':'Dallas · Richardson · Plano · McKinney · Sherman · Denison',confidence:'Daily'})
   }
  }
  return calls
 }
-// Assign a car to the next unclaimed opposing departure at Denison.
-// The estimated schedule allows a 25 minute layover on matched runs.
-const electricTurns=denisonRoutes[0].days.map(({starts,offsets},day)=>{
- const out=new Map(),back=new Map(),departures=denisonRoutes[1].days[day].starts
+// Match an opposing trip only on the same line, allowing 5–60 minutes.
+const turnPlan=lines=>lines[0].days.map(({starts,offsets},day)=>{
+ const out=new Map(),back=new Map(),departures=lines[1].days[day].starts
  for(const t of starts){
   const arrival=t+offsets.at(-1)
   const dep=departures.find(s=>s>=arrival+300&&s<=arrival+3600&&!back.has(s))
@@ -80,25 +87,32 @@ const electricTurns=denisonRoutes[0].days.map(({starts,offsets},day)=>{
  }
  return {out,back}
 })
+const electricTurns=turnPlan(denisonRoutes),southernTurns=turnPlan(wacoRoutes)
 let distantElectric=[]
+function electricPaper(car){
+ const r=operatingLine(car.route)
+ const day=['friday','saturday','sunday'][Math.min(car.serviceDay,2)]
+ return [r.id,day,r.back?'return':'out',car.trip].join('/')
+}
 function electricTraffic(t,d){
  const visible=[]
  distantElectric=[]
- for(const r of denisonRoutes)for(const shift of [-1,0]){
+ for(const r of electricLines)for(const shift of [-1,0]){
   const serviceDay=localDay(d,shift),{starts,offsets}=r.days[serviceDay],n=offsets.length-1
-  const links=electricTurns[serviceDay]
-  for(const start of starts){
+  const links=(r.south?southernTurns:electricTurns)[serviceDay]
+  for(let trip=0;trip<starts.length;trip++){
+   const start=starts[trip]
    const age=t-shift*86400-start
    const previous=r.back?links.back.get(start):null,next=r.back?null:links.out.get(start)
    if(age<(previous!=null?0:-60)||age>=(next!=null?next-start:offsets[n]+60))continue
-   const key=previous!=null?'ter-'+denisonRoutes[0].index+'@'+previous:'ter-'+r.index+'@'+start
+   const key=previous!=null?'ter-'+(r.index-1)+'@'+previous:'ter-'+r.index+'@'+start
    const j=r.back?n-1:0,elapsed=age-offsets[j]-(r.back?30:0)
    if(r.back?age<offsets[j]:age>=offsets[1]){
     // Outside the physical corridor use timetable interpolation, not
     // geometry, physics ticks, meshes or an immediate reversal at the line.
     const i=clamp(localSearch(offsets,age)-1,0,n-1),a=r.stops[i],b=r.stops[i+1]
     const f=clamp((age-offsets[i]-30)/(offsets[i+1]-offsets[i]-30),0,1)
-    distantElectric.push({key,line:r.id,name:'Texas Electric · '+r.destination,current:false,
+    distantElectric.push({key,line:r.id,name:'Texas Electric · '+r.destination,inbound:r.back,current:false,
      center:atlasFeet({x:mix(a.x,b.x,f),z:mix(a.z,b.z,f)}),angle:atlasBearing(Math.atan2(b.x-a.x,b.z-a.z))})
     continue
    }
@@ -106,7 +120,7 @@ function electricTraffic(t,d){
    const p=localAlong(r.points,s),door=fromMetres(world(p,r.width/2,r.door))
    const stop=age<0?0:j+1,q=r.stops[stop],open=r.back?age>=offsets[n]:age<0
    const exit=r.crossings.find(c=>c.exit&&c.seconds>=elapsed)
-   visible.push({...fromMetres(p),yaw:p.yaw,s,age,elapsed,stop,open,final:r.back,key,electricRail:true,
+   visible.push({...fromMetres(p),yaw:p.yaw,s,age,elapsed,stop,open,final:r.back,key,electricRail:true,serviceDay,trip,
     exitIn:exit?exit.seconds-elapsed:Infinity,route:r.index,line:r.line,destination:r.destination,name:q.name,
     left:offsets[stop]-age+(open&&r.back?60:0),kind:'tram',load:19,capacity:r.capacity,half:r.half,width:r.width,
     door:r.door,floor:r.floor,truck:r.truck,doorX:door.x,doorZ:door.z,sideX:r.platform.sideX,sideZ:r.platform.sideZ})
@@ -141,16 +155,17 @@ function leaveElectric(r){
  resetCameraRig()
  return true
 }
-function meetElectric(which='platform',seconds=null){
- const r=denisonRoutes[Number(which==='inbound')],day=r.days[activeDay]
+function meetElectric(which='platform',seconds=null,lines=denisonRoutes){
+ const arrival=which==='arrival',inbound=arrival||which==='inbound'
+ const r=lines[Number(inbound)],day=r.days[activeDay]
  const start=day.starts.find(t=>t>=sec+25)??day.starts[0]
- const edge=r.crossings[0].seconds
+ const edge=(r.back?r.crossings.at(-1):r.crossings[0]).seconds
  sec=seconds??(which==='platform'?start-25:which==='inbound'?start+day.offsets.at(-2)+30+edge+4:start+edge-48)
  if(sec>=86400){sec-=86400;activeDay=localDay(activeDay,1)}
  mode='foot';refresh()
- if(!leaveElectric(denisonRoutes[0]))return
+ if(!leaveElectric(r))return
  resume()
- if(which==='platform'){notify('Interurban Terminal  ·  Texas Electric to Denison');return}
+ if(which==='platform'||arrival){notify('Interurban Terminal  ·  Texas Electric '+(arrival?'from ':'to ')+r.terminal);return}
  const car=services.find(v=>v.route===r.index&&v.age>=0&&v.age<day.offsets.at(-1))
  if(car){joinCar(car);crossing=null;resetCameraRig()}
 }
@@ -207,6 +222,8 @@ function advanceBlink(now){
   amount=clamp(age/250,0,1)
   if(amount===1){b.phase='black';b.at=now}
  }else if(b.phase==='black'){
+  // The return platform may be far behind the current train.
+  streetFlow(sec)
   b.stop=b.route.electricRail?leaveElectric(b.route)&&'Interurban Terminal':streetcarLanding(b.edge)
   if(b.stop){b.phase='load';b.at=now;b.frames=0}
  }else if(b.phase==='load'){

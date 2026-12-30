@@ -248,7 +248,7 @@ function vegetation(c){
   if(urbanCore(p,7))continue
   const park=environment.cover(p,false)
   if(park?.name==='Love Field'||!park&&i>=(c.channels.length?21:c.ways.length?11:6))continue
-  if(environment.wet(p)||environment.rail(p,4)||environment.close(p,'ways',2.6)||corridor.gap(p)<14||environment.solid(p))continue
+  if(environment.wet(p)||environment.rail(p,4)||environment.close(p,'ways',2.6)||corridor.gap(p)<14||corridor.turning(p,6)||environment.solid(p))continue
   if(environment.around(p,a=>a.shells.some(b=>Math.abs(p.x-b.x)<b.w+2&&Math.abs(p.z-b.z)<b.d+2),4))continue
   trees.push(p)
  }
@@ -272,6 +272,10 @@ function streamNeighborhoods(renderer){
     const x=(i+.5)*span,z=(j+.5)*span,d=Math.hypot(eye.x-x,eye.z-z)
     if(d>rad)continue
     const cell=environment.cell(x,z),old=live.get(cell.k)
+    // Keep an all-around cushion for turning and rapid transit. Only
+    // defer distant, unseen cells. The unusually large Atlas roofs are
+    // excluded from this shortcut because they extend across cells.
+    if(!old&&d>225&&!cell.shells.length&&renderer.outside?.(x,z))continue
     const tier=d<grade().near+(old?.tier===2?117:94)?2:d<grade().far+(old?.tier?89:65)?1:0
     if(!old||old.tier!==tier){
      old?.draw.dispose()

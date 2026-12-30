@@ -1,4 +1,4 @@
-# Playable coverage · Expansion 01–09
+# Playable coverage · Expansion 01–10
 
 Generated with `node tests/expansion.cjs --write` after a build. 81 cards, 16 carriers, 483 direction and calendar boards, 14798 listed trips including repeated return listings.
 
@@ -6,7 +6,7 @@ building 1710, street 567, park 26, rail 25, water 2508. 17 places, 15 locators,
 
 1651 local intermediate calls and remote timetable points, 744 distinct labels, 934 local platform groups. Local endpoints are separate. Names are not unique station IDs.
 
-Streetcar 18, Bus 15, Trolley coach 2, interurban 2, coach 21, bus 1, steam 18, streamliner 3, motor 1. Fleet column uses local mode or regional illustration family. 22 streetcar directions, 26 motor bus directions, 4 trolley coach directions and 0 Downtown fragments, 43 scheduled railroad directions, plus the separate PCC 620 and Track 1 demonstrations. Terminal scenes do not establish a ride.
+Streetcar 18, Bus 15, Trolley coach 2, interurban 2, coach 21, bus 1, steam 18, streamliner 3, motor 1. Fleet column uses local mode or regional illustration family. 22 streetcar directions, 26 motor bus directions, 4 trolley coach directions and 0 Downtown fragments, four Texas Electric directions, 43 scheduled railroad directions, plus the separate PCC 620 and Track 1 demonstrations. Terminal scenes do not establish a ride.
 
 drt = Dallas Railway & Terminal Company (DR&T)  
 ter = Texas Electric Railway  
@@ -26,6 +26,8 @@ bri = Burlington–Rock Island Railroad
 fw = Fort Worth & Denver City Railway
 
 Calls show inside/total. Crossings are sampled at ≤100 ft on display paths and can miss narrow slivers. Trips show outbound/return by calendar in pamphlet order (normally Fri, Sat, Sun). Speed is the fastest outbound whole-trip average in mph using map length. Neither map length nor average speed certifies operability.
+
+Expansion 10 checks the physical paths against the outlying building mask at 6 m intervals on the centerline and 1.6 m either side. This includes turning loops. See the integration record for scope and remaining checks.
 
 Data checks cover map continuity, finite coordinates, calendar ordering and local terminal identity. Physical checks remain open for complete alignment, turns, bridges, clearance, stop access, boarding, camera, layover and schedule reconciliation. A fragment does not count as full-route validation.
 
@@ -67,7 +69,7 @@ Service | Carrier | Fleet | Return | Calls | Crossings | Trips | mph | Gameplay 
 34 · Vickery | drt | Trolley coach | 34 | 32/32 | 0 | 80/80 · 76/76 · 58/58 | 10.6 | Through ride (34 calls) | Pass | Corridor tests · civil review open
 35 · Western Heights | drt | Bus | 35 | 9/11 | 5 | 53/53 · 59/59 · 43/43 | 13.2 | Through ride (13 calls, city limit applies) | Pass | Corridor tests · civil review open
 Denison line | ter | interurban | Reverse | 1/10 | 1 | 16/16 · 16/16 · 16/16 | 23.4 | Dallas to limit · inbound ride | Pass | Boundary tests · approach inferred
-Waco line | ter | interurban | Reverse | 1/9 | 3 | 16/16 · 16/16 · 16/16 | 22.1 | No through ride | Pass | Open
+Waco line | ter | interurban | Reverse | 1/9 | 3 | 16/16 · 16/16 · 16/16 | 22.1 | Dallas to limit · inbound ride | Pass | Boundary tests · approach inferred
 Fort Worth local | tmc | coach | Reverse | 1/4 | 3 | 34/34 · 34/34 · 34/34 | 25.1 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
 Fort Worth express | tmc | coach | Reverse | 1/2 | 3 | 26/26 · 26/26 · 26/26 | 31.3 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
 Jefferson Highway · plant service | metro | bus | Reverse | 1/2 | 3 | 5/5 · 5/5 · 5/5 | 16.3 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
