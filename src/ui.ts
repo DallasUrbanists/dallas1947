@@ -26,6 +26,7 @@ const hudOptions=[
  ['labels','Button labels'],
  ['infoBox','Location and clock'],
  ['reticle','Center dot'],
+ ['travelNotices','Travel notices'],
  ['idleHide','Hide after 2 seconds of inactivity']
 ]
 const hudOn=key=>key==='idleHide'?!!uiPrefs[key]:uiPrefs[key]!==false

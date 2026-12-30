@@ -45,7 +45,7 @@ function passengerPage(){
  const next=trip>=0&&!edge&&!v.turning?p.names.slice(i+1,i+4).map((s,k)=>
   '<li><time>'+transitClock(transitAt(p,day,trip,i+1+k))+'</time>'+transitEsc(s)+'</li>').join(''):''
  $('contents').innerHTML='<div class="serviceBook"><div class="serviceHeading">'+serviceBadge(p)+'<div><h3>'+transitEsc(p.label)+'</h3><small>'+
-  transitEsc(p.type+' · To '+p.to)+'</small></div></div>'+
+  transitEsc(p.type+' · To '+(p.kind==='local'?p.names.at(-1):p.to))+'</small></div></div>'+
   '<div class="serviceWay"><div><small>'+(v.open?'At stop':edge?'Leaving Dallas':'Next stop')+'</small><strong>'+transitEsc(name)+'</strong><small>'+transitEsc(status)+'</small></div></div>'+
   '<div class="serviceActions">'+(canStepOff()?'<button id="rideLeave" class="primary">Step off here</button>':'')+
   '<button class="chip" id="rideSeat">'+(satDown?'Stand up':'Sit by the window')+'</button>'+

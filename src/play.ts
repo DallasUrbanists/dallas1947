@@ -26,7 +26,7 @@ function exitRide(){
  let cam=eyeCamera()
  leave(train.i)
  crossDoor(cam,eyeCamera(),-1)
- notify('You’re on '+stops[train.i])
+ travelNotice(stops[train.i])
 }
 let sec=originTime+3,mode='intro',panel='',last=0,noticeEnd=0,boardedAt=-1,seatSide=1,seatZ=0
 let player={x:34.7,z:9.01,yaw:2.202,pitch:0},rideZ=4.19,bench=null,walkCycle=0,walking=false
@@ -39,7 +39,7 @@ function toggleView(which='horse'){
  viewing=viewing===which?false:which
  if(!viewing){
   if(!openPoint(player))leave(nearest(player))
-  notify('Back on foot  ·  '+locationName(player))
+  travelNotice(locationName(player))
  }else{$('notify').hidden=true;noticeEnd=0}
 }
 function browseWindows(step){
@@ -50,10 +50,17 @@ function clock(t,seconds=true){
  let h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=Math.floor(t)%60,fmt=i=>String(i).padStart(2,'0')
  return (h%12||12)+':'+fmt(m)+(seconds?':'+fmt(s):'')+(h<12?' AM':' PM')
 }
-function notify(msg){
- wakeHud()
- $('notify').textContent=msg;$('notify').hidden=false;noticeEnd=performance.now()+3200
+let noticeKind=''
+function notify(msg,kind='status'){
+ const now=performance.now(),el=$('notify')
+ if(kind==='travel'&&!hudOn('travelNotices'))return
+ if(!el.hidden&&now<noticeEnd&&el.textContent===msg)return
+ noticeKind=kind;wakeHud()
+ el.textContent=msg;el.hidden=false
+ // Give longer historical notes time to be read.
+ noticeEnd=now+clamp(msg.length*60,2600,8500)
 }
+function travelNotice(msg){notify(msg,'travel')}
 function refresh(activeFrame=false){
  train=transit(sec);services=localTraffic(sec,activeDay).concat(electricTraffic(sec,activeDay),coachTraffic(sec,activeDay))
  regional=MILESTONE>=4?regionalActors(sec,activeDay):[]
@@ -76,7 +83,7 @@ function board(){
  player.yaw=train.dir<0?PI:0;player.pitch=-.039
  beginRideCamera();walking=false
  crossDoor(before,eyeCamera(),1)
- notify('Walk the aisle to choose a seat')
+ travelNotice('Aboard 16 · '+destination(train.dir))
 }
 function leave(i){
  seventhTour=false
@@ -447,11 +454,14 @@ $('about').onclick=()=>show('about')
 $('mapBtn').onclick=()=>openAtlas()
 $('menuBtn').onclick=()=>show('game-menu')
 // A departure can replace Board with a different action while a finger is down.
-let pressedCommand=''
-$('prompt').onpointerdown=()=>{pressedCommand=shownCommand}
+let pressedCommand='',pressedCar=''
+$('prompt').onpointerdown=()=>{
+ pressedCommand=shownCommand
+ pressedCar=shownCommand.startsWith('Board ')?openCar()?.key||'':''
+}
 $('prompt').onclick=e=>{
- if(!blink&&!crossing&&shownCommand&&shownCommand===action()&&(!e?.detail||!pressedCommand||pressedCommand===shownCommand))interact()
- pressedCommand=''
+ if(!blink&&!crossing&&shownCommand&&shownCommand===action()&&(!e?.detail||!pressedCommand||pressedCommand===shownCommand&&(!pressedCar||pressedCar===openCar()?.key)))interact()
+ pressedCommand='';pressedCar=''
  if(!panel)cvs.focus()
 }
 for(const [id,p] of uiMapTabs)$(id).onclick=()=>{if(panel!==p){uiReturning=true;try{show(p)}finally{uiReturning=false}}}

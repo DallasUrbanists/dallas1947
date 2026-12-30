@@ -13,7 +13,7 @@ function localStreet(i,j,meet=false){
  if(meet&&next){activeDay=next.day;sec=next.time}
  setLine(i,j);mode='foot';refresh();placePassenger(q)
  resetCameraRig();resume()
- notify(r.line+'  ·  '+r.destination+'  /  '+q.name)
+ travelNotice(r.line+'  ·  '+r.destination+'  /  '+q.name)
 }
 function placePassenger(q){
  riding=null;mode='foot';viewing=false;crossing=null;bench=null;walking=false;keys.clear()
@@ -78,7 +78,7 @@ function joinCar(v){
    let q=world(v,v.width*.5,v.door),into=camera()
    crossing={from:before,points:[before,{...world(v,v.width*.5+1.35,v.door),y:1.65},{...q,y:1.98},{...world(v,.43,v.door),y:into.y},into],into,start:performance.now()}
  }
- notify('Aboard '+v.line+' · '+(v.mainline||v.coach?r.name:r.destination))
+ travelNotice('Aboard '+v.line+' · '+(v.mainline||v.coach?r.name:r.destination))
 }
 function stepDown(){
  const v=riding
@@ -86,7 +86,7 @@ function stepDown(){
  const r=operatingLine(v.route),j=Math.min(v.stop,r.stops.length-1),q=v.platform||r.stops[j]
  if(v.electricRail&&!q.localCall){if(leaveElectric(r))notify('Interurban Terminal  ·  Dallas');return}
  if(q.inside===false){streetcarLanding({returns:r.stops.filter(s=>s.inside)});return}
- placePassenger(q);notify(q.name)
+ placePassenger(q);travelNotice(q.name)
 }
 function syncRider(){
  if(mode!=='local'){riding=null;return}
@@ -111,7 +111,7 @@ function connectionHud(){
  hudLocation(r.destination,a.turning?'Turning for '+a.name:a.age< -30?'Layover · Departs in '+waitText(-a.age):a.name+' · '+(a.open?'Doors open ':'in ')+waitText(a.left),r.line)
  $('journey').hidden=false
  routeMarkers(r.stops,true)
- hudText('endOfLine',(a.open?'At ':'Next ')+(a.stop+1)+' of '+r.stops.length)
+ hudText('endOfLine',(a.open?'Stop ':'Next ')+(a.stop+1)+' of '+r.stops.length)
  $('routeRun').style.width=clamp(100*((a.progress??a.s)-r.stops[0].s)/(r.stops.at(-1).s-r.stops[0].s),0,100)+'%'
  $('bead').style.left=$('routeRun').style.width
 }

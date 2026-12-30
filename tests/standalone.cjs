@@ -141,6 +141,21 @@ if(process.argv.includes('--denison')){state('gameReady=true');require('./deniso
 function testHudActions(){
  state("gameReady=true;start(36100);uiSetProfile('touch');setCameraMode('third')")
  const drawHud=()=>state("updateHud(camera())")
+ state("show('hud-settings')")
+ ids.travelNotices.onclick()
+ state("resume();$('notify').hidden=true;travelNotice('Routine message')")
+ assert(ids.notify.hidden)
+ state("notify('Dallas city limits')")
+ assert(!ids.notify.hidden)
+ const deadline=state('noticeEnd')
+ t+=30
+ state("notify('Dallas city limits')")
+ assert.equal(state('noticeEnd'),deadline)
+ state("show('hud-settings')")
+ ids.travelNotices.onclick()
+ state("resume();travelNotice('Arrival')")
+ assert.equal(ids.notify.textContent,'Arrival')
+ console.log('Player Experience 07 · optional travel notices, required feedback and duplicate suppression passed')
  for(const i of [0,1]){
   state("sec=36100;localStreet(pairRoutes["+i+"].index,0,true)")
   drawHud()

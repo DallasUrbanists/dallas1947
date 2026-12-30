@@ -1,5 +1,7 @@
 # Playable world expansion
 
+[Player Experience 07 · HUD simplification, notifications and contextual controls](player-experience-07.md)
+
 [Player Experience 06 · Boarding, onboard journey information, connections and alighting](player-experience-06.md)
 
 [Player Experience 05 · Unified transit directory, service selection and game-native timetables](player-experience-05.md)

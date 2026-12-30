@@ -91,7 +91,7 @@ let shownCommand='',shownExit=false
 function hudActions(cmd){
  const ready=!crossing&&!blink
  const primary=$('prompt'),step=cmd.startsWith('Step off')
- const label=cmd==='Take a window seat'?'Sit by the window':cmd
+ const label=cmd==='Take a window seat'?'Sit by the window':cmd==='See local departures'?'Nearby departures':cmd
  if(shownCommand!==cmd){
   shownCommand=cmd
   if(cmd)wakeHud()
@@ -132,6 +132,8 @@ function updateHud(cam){
  else if(mode==='bench')hudLocation(locationName(player),'Seated on bench')
  else footHud(cmd)
  hudActions(cmd)
- if(performance.now()>noticeEnd)$('notify').hidden=true
+ const note=$('notify')
+ if(!note.hidden&&(performance.now()>noticeEnd||noticeKind==='travel'&&(
+    !hudOn('travelNotices')||hudOn('infoBox')&&note.textContent===$('where').textContent)))note.hidden=true
  uiHud()
 }

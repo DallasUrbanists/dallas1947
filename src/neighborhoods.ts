@@ -82,7 +82,7 @@ function visitNeighborhood(name,spot){
  if(mode==='intro')start()
  mode='foot';riding=null;bench=null;crossing=null;viewing=false;walking=false;storeRoute=null
  satDown=false;keys.clear();player={...spot};resetCameraRig();resume()
- notify(name)
+ travelNotice(name)
 }
 function districtAt(p){
  const park=environment.cover(p,false)
