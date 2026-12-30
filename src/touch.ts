@@ -86,15 +86,15 @@ function autoMotion(){
  const device=window as any
  if(device.isSecureContext===false||(!device.Gyroscope&&!device.DeviceOrientationEvent))return
  if(device.DeviceOrientationEvent?.requestPermission&&uiPrefs.motion!==true){
-  $('allowMotion').hidden=false
+  paintMotion()
   return
  }
  autoTried=true
  void toggleMotion(true)
 }
-$('gyroBtn').onclick=$('allowMotion').onclick=()=>toggleMotion(false)
+$('gyroBtn').onclick=()=>toggleMotion(false)
 function motionChoice(on){
- uiPrefs.motion=on;uiSave();$('allowMotion').hidden=true
+ uiPrefs.motion=on;uiSave()
 }
 let motionState:'off'|'asking'|'waiting'|'active'='off',motionMessage=''
 let motionToken=0,stopSensor=()=>{},sensorTimer=0
@@ -105,6 +105,8 @@ function resetSensorFrame(){
 }
 function paintMotion(){
  const active=motionState==='active'
+ const gated=motionState==='off'&&(window as any).DeviceOrientationEvent?.requestPermission&&uiPrefs.motion!==true
+ $('gyroBtn').setAttribute('aria-description',gated?'Requires motion permission.':'')
  $('gyroBtn').setAttribute('aria-pressed',String(motionState!=='off'))
  const button=$('motionSwitch')
  if(button){
@@ -114,7 +116,6 @@ function paintMotion(){
  }
 }
 function disableMotion(reason=''){
- $('allowMotion').hidden=true
  motionToken++
  if(sensorTimer)window.clearTimeout(sensorTimer)
  sensorTimer=0
@@ -162,7 +163,6 @@ function motionPose(a:number,b:number,g:number){
 }
 async function toggleMotion(automatic=false){
  autoTried=true
- $('allowMotion').hidden=true
  if(motionState!=='off'){motionChoice(false);disableMotion();return}
  const device=window as any,Orientation=device.DeviceOrientationEvent
  autoStarted=automatic===true

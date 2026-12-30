@@ -27,8 +27,7 @@ let displayedStops=null
 function routeMarkers(points,localLine){
  if(displayedStops===points)return
  displayedStops=points
- $('routeKey').textContent=localLine?'Lines · N':'Route · M'
- $('journey').setAttribute('aria-label',localLine?'Open city lines':'Open route map')
+ $('journey').title=localLine?'Current journey':'Seventh streetcar stops'
  $('routeDots').innerHTML=points.map((q,i)=>{
   const f=localLine?(q.s-points[0].s)/(points.at(-1).s-points[0].s):i/(points.length-1)
   const size=points.length>35?'width:2px;height:5px;':''
@@ -44,14 +43,12 @@ function routeStrip(){
  $('endOfLine').textContent=(train.waiting?'Stop '+(i+1):'Next '+(train.next+1))+' of '+stops.length
  $('routeRun').style.width=((i+d*p)/LAST*100)+'%'
  $('bead').style.left=$('routeRun').style.width
- const title=train.waiting?stops[i]:'Next · '+stops[train.next]
- el.title=title+'   /   M for all stops'
 }
 function visitNeiman(tour=false){
  ervayStart()
  player={x:863.74,z:79.264,yaw:PI+.466,pitch:.16}
  if(tour){windowNo=0;toggleView('windows')}
- else notify('Neiman Marcus  ·  Press E to browse the displays')
+ else notify('Neiman Marcus · Spring window displays')
 }
 const stopNotes=[
  'Titche-Goettinger is on the north side of Main. Follow its arched storefronts up St. Paul to Elm.',

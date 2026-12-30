@@ -166,7 +166,7 @@ let coachZ=0,coachSeat=0
 function meetTrain(){
  viewing=false;atTerminal()
  jump(sec+mod(2-trainTime(sec).u,120))
- notify('Platform 1  ·  Press E to board')
+ notify('Union Terminal · Platform 1')
 }
 function atTerminal(){
  mode='foot';bench=null;walking=false;crossing=null
@@ -180,7 +180,7 @@ function rideTrain(){
  if(mode!=='coach'){
    mode='coach';coachZ=-4;coachSeat=0;player.yaw=.43;player.pitch=-.121
    beginRideCamera();walking=false
-   notify('Union Terminal  ·  X to exit when the train returns')
+   notify('Step off when the train returns to Union Terminal')
  }else if(coachSeat){coachSeat=0;player.yaw=0}
  else{
    coachSeat=sin(player.yaw)<0?-1:1

@@ -68,7 +68,7 @@ function syncFullscreen(message=''){
  const btn=$('fullSwitch'),hud=$('fullBtn')
  const available=!!((fullRoot?.requestFullscreen&&fullDoc.fullscreenEnabled!==false&&fullDoc.exitFullscreen)||
   (fullRoot?.webkitRequestFullscreen&&fullDoc.webkitFullscreenEnabled!==false&&fullDoc.webkitExitFullscreen))
- hud.disabled=!available
+ hud.disabled=hud.hidden=!available
  hud.title=!available?'Fullscreen unavailable':isFull()?'Exit fullscreen':'Enter fullscreen'
  hud.setAttribute('aria-pressed',String(isFull()))
  if(!btn){if(message)notify(message);return}
@@ -101,7 +101,6 @@ function uiSetProfile(p:UIProfile,remember=false){
  if(document.body)document.body.dataset.input=p
  keys.clear();drag=null
  if(p==='touch'&&(capturing||fallbackLook))releaseLook(false)
- $('exit').textContent=p==='desktop'?'X · Exit':'Exit'
  applyComfort()
 }
 function uiLaunch(action:()=>void){
@@ -260,6 +259,4 @@ function uiHud(){
  updateHudIdle()
  const kind=viewing?'view':mode==='foot'?'walk':mode==='bench'?'bench':'ride'
  $('hud').setAttribute('data-context',kind)
- // Surface the existing safe alighting action exactly once.
- if(!$('exit').hidden&&!$('prompt').hidden&&$('hint').textContent.startsWith('Step off'))$('exit').hidden=true
 }

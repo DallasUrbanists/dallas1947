@@ -13,7 +13,6 @@ function paintLook(){
  if(!enabled)return
  $('view').setAttribute('aria-label','First-person 3D Dallas. '+(on?'Mouse look active. Double-click or press Escape to release cursor.':'Double-click the scene or use arrow keys to look.')+' Press M for map, Escape or captured Tab for menu.')
  $('lookBtn').setAttribute('aria-pressed',String(on))
- $('lookState').textContent=on?(fallbackLook?'Hover look':'Mouse look on'):'Mouse look off'
  $('lookBtn').title=on?'L · Release cursor':'L · Turn on mouse look'
 }
 function releaseLook(keep=false,keepPinch=false){

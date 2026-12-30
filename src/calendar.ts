@@ -95,7 +95,7 @@ function goTerminal(key,call=null){
  if(!openPoint(player)){
    for(let x1 of [x-1,x+1,x-2,x+2])if(openPoint({x:x1,z})){player.x=x1;break}
  }
- resume();notify(key+'  ·  '+(call?call.line:'N for services'))
+ resume();notify(call?key+' · '+call.line:key)
 }
 let selectedTerminal='Union Terminal'
 const terminalNotes={

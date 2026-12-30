@@ -82,15 +82,7 @@ function visitNeighborhood(name,spot){
  if(mode==='intro')start()
  mode='foot';riding=null;bench=null;crossing=null;viewing=false;walking=false;storeRoute=null
  satDown=false;keys.clear();player={...spot};resetCameraRig();resume()
- notify(name+'  ·  M for the map')
-}
-function neighborhoodHud(p){
- const {place,subtitle}=districtAt(p)
- $('where').textContent=place
- $('route').textContent=subtitle
- $('lineNo').textContent='◆'
- $('storeGuide').hidden=true
- if(performance.now()>noticeEnd)$('notify').hidden=true
+ notify(name)
 }
 function districtAt(p){
  const park=environment.cover(p,false)

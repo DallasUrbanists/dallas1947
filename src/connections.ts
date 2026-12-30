@@ -78,7 +78,7 @@ function joinCar(v){
    let q=world(v,v.width*.5,v.door),into=camera()
    crossing={from:before,points:[before,{...world(v,v.width*.5+1.35,v.door),y:1.65},{...q,y:1.98},{...world(v,.43,v.door),y:into.y},into],into,start:performance.now()}
  }
- notify(r.line+'  ·  '+r.destination+'   /   W S to walk, E to sit')
+ notify('Walk the aisle to choose a seat')
 }
 function stepDown(){
  const v=riding
@@ -86,7 +86,7 @@ function stepDown(){
  const r=operatingLine(v.route),j=Math.min(v.stop,r.stops.length-1),q=v.platform||r.stops[j]
  if(v.electricRail&&!q.localCall){if(leaveElectric(r))notify('Interurban Terminal  ·  Dallas');return}
  if(q.inside===false){streetcarLanding({returns:r.stops.filter(s=>s.inside)});return}
- placePassenger(q);notify(q.name+'  ·  N for connections')
+ placePassenger(q);notify(q.name)
 }
 function syncRider(){
  if(mode!=='local'){riding=null;return}
@@ -107,27 +107,13 @@ function passengerCamera(v){
  return {...v,...world(a,satDown?-.72:0,satDown?-1.9:aisle),y:a.floor+(satDown?1.15:1.6),yaw:a.yaw+player.yaw,zoom:1.25}
 }
 function connectionHud(){
- if(mode==='local'&&riding){
-   let a=riding,r=operatingLine(a.route)
-   $('where').textContent=r.destination
-   $('route').textContent=a.turning?'Turning for '+a.name:a.age< -30?'Layover · Departs in '+waitText(-a.age):a.name+' · '+(a.open?'Doors open ':'in ')+waitText(a.left)
-   $('lineNo').textContent=r.line
-   $('storeGuide').hidden=true
-   $('exit').hidden=!a.open
-   $('journey').hidden=false
-   routeMarkers(r.stops,true)
-   $('journey').title=a.name+' · N for connections'
-   $('endOfLine').textContent=(a.open?'At ':'Next ')+(a.stop+1)+' of '+r.stops.length
-   $('routeRun').style.width=clamp(100*((a.progress??a.s)-r.stops[0].s)/(r.stops.at(-1).s-r.stops[0].s),0,100)+'%'
-   $('bead').style.left=$('routeRun').style.width
- }else if(mode==='foot'&&!viewing){
-   const a=nearestConnection(player,9)
-   if(a&&nearPlatform()<0&&!atTitche(player)&&dist(player,{x:visits[0][3],z:visits[0][4]})>4){
-    let r=localRoutes[a[0]],v=localNext(sec,activeDay,...a)
-    $('storeGuide').hidden=false
-    $('storeGuide').textContent=r.line+'  '+r.destination+' · '+(!v?'No service':v.wait?'Due '+waitText(v.wait):'At stop')+' · N'
-   }
- }
+ const a=riding,r=operatingLine(a.route)
+ hudLocation(r.destination,a.turning?'Turning for '+a.name:a.age< -30?'Layover · Departs in '+waitText(-a.age):a.name+' · '+(a.open?'Doors open ':'in ')+waitText(a.left),r.line)
+ $('journey').hidden=false
+ routeMarkers(r.stops,true)
+ hudText('endOfLine',(a.open?'At ':'Next ')+(a.stop+1)+' of '+r.stops.length)
+ $('routeRun').style.width=clamp(100*((a.progress??a.s)-r.stops[0].s)/(r.stops.at(-1).s-r.stops[0].s),0,100)+'%'
+ $('bead').style.left=$('routeRun').style.width
 }
 function changeClock(dt){
  let t=sec+dt

@@ -21,13 +21,13 @@ h1 em{font:italic .96em/.9 Georgia,serif;color:var(--amber);letter-spacing:-.048
 .seal{display:flex;align-items:center;gap:13px;position:absolute;right:4vw;top:5vh;padding:10px 15px;background:var(--paper);color:var(--ink);border-radius:3px;box-shadow:0 2px 9px #0f141745;border:3px double #352715}
 .badge{font:bold 32px/1 Georgia;letter-spacing:-2px;padding-right:12px;border-right:1px solid #282d24}.dest{letter-spacing:.12em;font-size:15px}.seal .micro{font-size:9px}
 #hud{pointer-events:none}.top,.bottom{position:absolute;left:22px;right:22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.top{top:20px}.bottom{bottom:20px;align-items:flex-end}
-.panel,.tbtn,.tool,#prompt,#notify{background:var(--panel);box-shadow:0 3px 13px #11202326;border:1px solid #ffeaba54;border-radius:4px}
+.panel,.tbtn,.tool,#notify{background:var(--panel);box-shadow:0 3px 13px #11202326;border:1px solid #ffeaba54;border-radius:4px}
 .panel{padding:10px 16px;display:flex;align-items:center;gap:14px}.panel .badge{color:var(--amber);border-color:#fff2c855}
 .panel b{font: bold 19px Georgia}.panel small{display:block;margin-top:3px;color:#ecd7af;font-size:13px}
 .tools{display:flex;align-items:stretch;gap:7px;pointer-events:auto}.tbtn,.tool{padding:10px 13px;display:flex;gap:9px;align-items:center}.tool svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.65;fill:none}#clock{font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.048em}
 kbd{display:inline-block;color:var(--paper);padding:4px 7px;border-radius:4px;background:#ffffff18;border:1px solid #fff2cc55;letter-spacing:0;font-size:12px}
-#prompt{pointer-events:auto;position:absolute;bottom:10.8%;left:50%;transform:translateX(-50%);padding:11px 16px 11px 12px;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;white-space:nowrap}
-#prompt kbd{color:var(--ink);background:var(--amber);font-size:15px;padding:5px 9px}
+
+
 #notify{position:absolute;top:20%;left:50%;transform:translateX(-50%);padding:9px 18px;text-align:center}
 .cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:100%;background:var(--paper);box-shadow:0 0 2px 1px #30271680}
 #fullBtn[aria-pressed=true]{color:var(--amber)}
@@ -56,13 +56,11 @@ input{display:block;width:100%;border:1px solid #8a7e64;background:#fff7df;paddi
  #tips,#compass,.tool kbd{display:none}.panel{padding:8px;gap:8px}.panel b{font-size:15px}.panel small{font-size:11px}.top{top:10px;left:8px;right:8px;flex-wrap:wrap;gap:4px}.badge{font-size:22px;padding-right:7px}
  .tool,.tbtn{padding:7px}.tools{gap:3px}#clock{font-size:11px}.tool svg{width:16px}#notify{max-width:86%;width:max-content;font-size:13px;top:28%}
 
- #prompt{bottom:22px;left:auto;right:10px;transform:none;font-size:13px;max-width:52vw;white-space:normal;padding:9px}#prompt kbd{display:none}
+
 }
 @media(max-height:540px){.actions{left:auto;right:5vw;bottom:14%}h1{font-size:21vh}#intro p{font-size:18px}}
-#lookBtn[aria-pressed=true]{color:var(--amber);border-color:#ffc15bb0}#lookState{font-size:13px;font-weight:600}
+#lookBtn[aria-pressed=true]{color:var(--amber);border-color:#ffc15bb0}
 
-#storeGuide{position:absolute;top:101px;left:22px;color:#fff1d3;background:#132828cf;pointer-events:auto;font-size:13px;border-left:3px solid var(--amber);padding:7px 12px;box-shadow:0 1px 10px #18291e33}
-#storeGuide:hover{color:var(--amber)}
 body:has(#sheet.conversation:not([hidden])) #hud{visibility:hidden}
 #sheet.conversation{backdrop-filter:none;background:linear-gradient(90deg,#08181950,transparent);justify-items:start;padding-left:4vw}
 #sheet.conversation article{width:min(385px,52vw);margin-top:3vh}
@@ -72,11 +70,11 @@ body:has(#sheet.conversation:not([hidden])) #hud{visibility:hidden}
 #contents .nameplate{display:flex;gap:12px;align-items:center;border-bottom:3px double #987642;padding-bottom:9px}
 
 #contents .nameplate i{font:italic bold 31px Georgia;background:#1f534a;color:var(--paper);padding:3px 13px;border-radius:50%}
-@media(max-width:950px){#lookState,#lookBtn kbd{display:none}#storeGuide{left:10px;top:96px}}
-@media(max-width:480px){#storeGuide{display:none}.tool{gap:4px}.panel{max-width:96vw}.top{row-gap:6px}.tools{margin-left:auto}#prompt{max-width:48vw}}
-@media(max-width:600px){#storeGuide{top:107px;font-size:11px}.actions{right:4vw;gap:8px}.actions button{padding:10px;min-height:39px;font-size:10px}
+
+@media(max-width:480px){.tool{gap:4px}.panel{max-width:96vw}.top{row-gap:6px}.tools{margin-left:auto}}
+@media(max-width:600px){.actions{right:4vw;gap:8px}.actions button{padding:10px;min-height:39px;font-size:10px}
 #sheet.conversation{align-items:end;padding:0 0 10px 5vw}#sheet.conversation article{width:90vw;max-height:58vh;padding:16px}.quote{font-size:17px!important}}
-@media(max-height:540px){.actions{flex-direction:column;align-items:stretch;bottom:15%}#storeGuide{display:none}}
+@media(max-height:540px){.actions{flex-direction:column;align-items:stretch;bottom:15%}}
 #sheet.atlas article{width:min(992px,97vw);padding:22px 26px 19px;background:linear-gradient(112deg,#fff4da,#f3e1bd);max-height:96vh}
 #sheet.atlas .micro{margin:0 0 5px}
 .lineTitle{display:flex;align-items:center;gap:13px;font-size:32px;margin-bottom:14px}
@@ -104,14 +102,14 @@ body:has(#skyBtn[hidden]) #hud .cross{display:none}
 .choices button:hover{background:#163f3b;color:white}
 .fine{font-size:11px;border-top:1px solid #ab875866;padding-top:6px}
 #journey{position:absolute;left:22px;top:99px;background:#173632eb;color:var(--paper);padding:10px 15px;pointer-events:auto;border-left:3px solid var(--amber);text-align:left;border-radius:2px;width:258px}
-#journey label{display:flex;gap:6px;justify-content:space-between;align-items:center;font-weight:600;font-size:13px;cursor:pointer}
+
 #journey em{font-style:normal;font-size:10px;letter-spacing:.06em;color:#f4ca7b;text-transform:uppercase}
 .track{height:3px;position:relative;margin:12px 6px 7px;background:#ded6bb77}
 #routeRun{background:var(--amber);height:3px}
 .track i,#bead{position:absolute;width:8px;height:8px;top:50%;transform:translate(-50%,-50%);background:#fff5d7;border-radius:50%}
 #bead{background:var(--amber);width:14px;height:14px;border:2px solid #983d2c;box-shadow:0 0 0 1px #fff5d7}
 #intro .dest{font-size:15px}
-@media(min-width:761px) and (max-width:1110px){.top{gap:6px}.tool{gap:5px;padding:9px 8px}#lookState,.tool kbd{display:none}.panel b{font-size:17px}}
+@media(min-width:761px) and (max-width:1110px){.top{gap:6px}.tool{gap:5px;padding:9px 8px}.tool kbd{display:none}.panel b{font-size:17px}}
 @media(max-width:600px){#skyBtn{padding:5px}#notify{top:35%}}
 @media(max-width:760px){
 #journey{top:92px;left:9px;width:190px;padding:7px 10px}#sheet.atlas article{padding:14px}.lineTitle{font-size:24px;margin-bottom:10px}
@@ -120,8 +118,8 @@ body:has(#skyBtn[hidden]) #hud .cross{display:none}
 }
 @media(max-width:580px){
 .routeGrid{display:block}#map{max-height:34vh}.stopList{display:grid;grid-template-columns:1fr 1fr;margin-top:7px}.pick small{display:none}.choices{flex-wrap:wrap}.pick{font-size:11px}
-#journey{top:115px;max-width:145px}#journey em{display:none}#journey label{font-size:12px}}
-@media(max-height:480px){#journey{display:none}}
+#journey{top:115px;max-width:145px}#journey em{display:none}}
+
 #stats{position:absolute;right:20px;bottom:63px;max-width:72vw;background:#092928e8;border:1px solid #eed4a54d;padding:6px 9px;font:12px/1.4 Consolas,monospace;color:#ffedbf}
 #journey{box-shadow:0 1px 8px #1425233d}
 @media(max-width:760px){#stats{bottom:auto;top:33%;font-size:10px}}
@@ -131,10 +129,10 @@ body:has(#skyBtn[hidden]) #hud .cross{display:none}
 #windowTour button:hover{background:var(--paper);color:#612633}
 #windowTour:not([hidden])~.bottom{display:none}
 #windowTour .micro{white-space:nowrap}
-#windowTour:not([hidden])~#prompt{bottom:16px;left:auto;right:18px;transform:none}
+
 @media(min-width:761px){#windowTour{bottom:14px;width:322px;justify-content:space-between;gap:8px}}
 @media(min-width:761px) and (max-width:860px){#windowTour{left:43%}}
-@media(max-width:760px){#windowTour:not([hidden])~#prompt{right:50%;bottom:9px;transform:translateX(50%);white-space:nowrap;max-width:90vw}}
+
 @media(min-width:761px){#sheet.atlas article{width:min(1060px,97vw)}.pick{padding:3px 6px}.sights{margin-top:13px;gap:7px}.sights button{padding:9px 12px}.actions{gap:10px;max-width:454px}#intro .actions button{min-height:45px;padding:11px 15px}}
 @media(max-height:770px) and (min-width:761px){.actions{margin-top:3vh}.pick{padding:2px 6px}.pick i{height:21px;min-width:21px}.lineTitle{margin-bottom:9px}.plan{padding-top:8px}.atlas .plan{margin-top:7px}}
 @media(max-width:760px){#windowTour{width:min(92%,330px);bottom:53px;justify-content:space-between;gap:6px}#windowTour b{font-size:18px}.actions{right:5vw;display:grid;grid-template-columns:1fr 1fr}.actions button{min-height:37px;padding:8px}}
@@ -193,15 +191,10 @@ body[data-reduced=true] .loadingSpinner{animation:none}
 .top .panel{display:flex;flex-direction:column;gap:0;align-items:stretch;min-width:0;max-width:min(380px,67vw);padding:11px 14px;border-color:#eedbb864;border-radius:6px;background:#122b29ed}
 .locationLine{display:flex;gap:9px;align-items:center}.locationLine>div:last-child{min-width:0}.locationLine #lineNo{font:bold 18px Georgia;padding:5px 7px;color:#ffc65f;border:1px solid #fbc77080;border-radius:4px;flex:none}.locationLine #where{display:block;font:bold clamp(18px,1.65vw,24px)/1.13 Georgia,serif;overflow-wrap:anywhere}
 .locationLine #route{font-size:12px;line-height:1.3;color:#e9dcbc;margin-top:4px}.hudMeta{display:flex;gap:11px;align-items:center;font-size:12px;color:#e6d9bc;margin-top:6px}.hudMeta #clock{font-size:12px;letter-spacing:0}.hudMeta #compass{background:none;padding:0;font-size:11px;border-radius:0;color:#dfc58c;margin-left:auto}
-#hud[data-context=walk] #lineNo,#hud[data-context=bench] #lineNo,#hud[data-context=view] #lineNo,#hud[data-context=walk] #route{display:none}
+
 #hud[data-context=view] .cross,#hud[data-context=bench] .cross{display:none}.cross{width:5px;height:5px;opacity:.8}
 .tools{gap:7px;flex:none}.tools .tool{min-height:44px;padding:10px 14px;font-size:14px;font-weight:600;gap:7px;border-radius:6px;border-color:#eedbb864;background:#122b29ed}.tools kbd{display:none}
-#journey{position:static;width:100%;max-width:none;padding:8px 0 0;margin:7px 0 0;background:none;border:0;border-top:1px solid #ded6bb44;box-shadow:none;border-radius:0}#journey label{font-size:12px}#journey em{font-size:10px}#journey .track{margin:8px 6px 4px}
-#storeGuide{display:none!important}#prompt{bottom:max(30px,env(safe-area-inset-bottom));max-width:min(86vw,440px);white-space:normal;gap:9px;min-height:46px;border-radius:6px;background:#142925ee;font-size:14px;text-align:left;line-height:1.2;padding:10px 13px}#prompt kbd{font-size:13px;padding:4px 7px}#notify{top:26%;max-width:85vw;z-index:1;font-size:13px}
-#exit{bottom:95px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;min-height:44px;font-size:13px;letter-spacing:.03em;padding:8px 15px;border-radius:6px}
-
-
-#hud[data-context=view] #windowTour{bottom:80px;width:min(90vw,360px)}#windowTour:not([hidden])~#prompt{bottom:20px;left:50%;right:auto;transform:translateX(-50%)}
+#journey{position:static;width:100%;max-width:none;padding:8px 0 0;margin:7px 0 0;background:none;border:0;border-top:1px solid #ded6bb44;box-shadow:none;border-radius:0}#journey em{font-size:10px}#journey .track{margin:8px 6px 4px}
 
 #sheet{background:rgba(8,24,24,.65);z-index:10;backdrop-filter:blur(7px);padding:16px;align-items:center;justify-items:center;overscroll-behavior:contain}
 #dialog{width:min(520px,95vw);max-height:calc(100dvh - 32px);padding:0 24px 24px;background:linear-gradient(130deg,#fff6df,#f3e2be);border:1px solid #bc9b64;border-radius:8px;box-shadow:0 24px 90px #06171466;overflow-y:auto;overscroll-behavior:contain;user-select:text;scrollbar-color:#a48e65 transparent}
@@ -215,7 +208,7 @@ body[data-reduced=true] .loadingSpinner{animation:none}
 #uiTabs{display:flex;gap:6px;overflow-x:auto;flex-wrap:wrap;margin:0 0 15px;padding:0 0 9px;border-bottom:1px solid #b89d7477}#uiTabs button{flex:1 0 auto;min-height:44px;background:#fff7e1;border:1px solid #ac95707c;border-radius:4px;color:#254c40;font:600 14px 'Segoe UI',Arial,sans-serif;padding:8px 13px}#uiTabs button[aria-pressed=true]{background:#244d42;color:#fff4d8;border-color:#244d42}
 #sheet[data-view=places] .routeGrid{display:block}#sheet[data-view=places] .stopList,#sheet[data-view=places] .plan,#sheet[data-view=places] #linesMap{display:none}#sheet[data-view=places] #map{max-height:48vh}#sheet[data-view=places] .sights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#sheet[data-view=places] .sights button{min-height:44px;padding:7px 12px;font-size:13px}#sheet .pick,#sheet .chip,#sheet .folio button,#sheet .guideNav button,#sheet .sights button,#sheet .choices button{min-height:44px}#sheet .selectors{max-height:none;overflow:visible}
 #sheet.conversation{padding:12px;justify-items:start;align-items:end}#sheet.conversation #dialog{width:min(420px,95vw);max-height:80dvh;padding:0 18px 18px}#sheet.conversation .dialogBar{margin:0 -18px 12px}
-@media(max-width:760px){#intro{background:linear-gradient(0deg,rgba(7,29,28,.98) 4%,rgba(7,29,28,.92) 24%,rgba(7,29,28,.43) 65%,transparent 92%),linear-gradient(100deg,#0c262558,transparent);justify-content:flex-end;padding:22px 22px max(88px,calc(env(safe-area-inset-bottom) + 70px));align-items:stretch}.landingContent{width:100%;max-width:450px;margin-bottom:0}#intro .landingTop{top:max(12px,env(safe-area-inset-top));right:12px}#intro .landingTop button{font-size:13px}#intro .kicker{font-size:11px}#intro h1{font-size:clamp(80px,24vw,132px);margin:15px 0 17px}#intro .introDesc{font-size:16px}#intro .actions{margin-top:20px;gap:8px;width:100%}#intro .actions button{min-height:53px;font-size:16px}#intro footer{left:22px;right:22px;bottom:max(12px,env(safe-area-inset-bottom));font-size:12px;justify-content:space-between}#intro footer .brand{font-size:11px}.top{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));gap:6px}.top .panel{padding:8px 10px;max-width:calc(100vw - 136px)}.locationLine #where{font-size:17px}.locationLine #route{font-size:11px}.locationLine #lineNo{padding:4px 5px;font-size:15px}.hudMeta{gap:6px;font-size:11px;margin-top:4px}.hudMeta #clock{font-size:11px}.hudMeta #compass{display:none}.tools{gap:4px}.tools .tool{padding:8px 9px;min-width:51px;min-height:44px;flex-direction:column;font-size:10px;gap:2px}.tools .tool svg{width:18px;height:18px}#prompt{left:50%;right:auto;transform:translateX(-50%);bottom:16px;max-width:80vw}#prompt kbd{display:inline-block}#sheet{padding:0;align-items:end}#sheet #dialog,#sheet.atlas #dialog{width:100%;max-height:100dvh;height:auto;border-radius:10px 10px 0 0;padding:0 15px max(20px,env(safe-area-inset-bottom));border:0;max-width:none;min-height:min(480px,82dvh)}#sheet .dialogBar{margin:0 -15px 14px;padding:7px 10px;min-height:53px}#sheet #dialog h2{font-size:27px}#uiTabs button{font-size:12px;padding:7px 9px;min-height:44px}.experienceGrid{grid-template-columns:1fr}.navItem{min-height:65px;padding:10px 11px}.navItem strong{font-size:15px}#sheet[data-view=places] .sights{grid-template-columns:repeat(2,minmax(0,1fr))}#sheet.conversation #dialog{min-height:0;max-height:65dvh;width:100%;padding:0 15px 15px}#sheet.conversation{padding:0;align-items:end}#sheet.conversation .dialogBar{margin:0 -15px 10px}}
+@media(max-width:760px){#intro{background:linear-gradient(0deg,rgba(7,29,28,.98) 4%,rgba(7,29,28,.92) 24%,rgba(7,29,28,.43) 65%,transparent 92%),linear-gradient(100deg,#0c262558,transparent);justify-content:flex-end;padding:22px 22px max(88px,calc(env(safe-area-inset-bottom) + 70px));align-items:stretch}.landingContent{width:100%;max-width:450px;margin-bottom:0}#intro .landingTop{top:max(12px,env(safe-area-inset-top));right:12px}#intro .landingTop button{font-size:13px}#intro .kicker{font-size:11px}#intro h1{font-size:clamp(80px,24vw,132px);margin:15px 0 17px}#intro .introDesc{font-size:16px}#intro .actions{margin-top:20px;gap:8px;width:100%}#intro .actions button{min-height:53px;font-size:16px}#intro footer{left:22px;right:22px;bottom:max(12px,env(safe-area-inset-bottom));font-size:12px;justify-content:space-between}#intro footer .brand{font-size:11px}.top{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));gap:6px}.top .panel{padding:8px 10px;max-width:calc(100vw - 136px)}.locationLine #where{font-size:17px}.locationLine #route{font-size:11px}.locationLine #lineNo{padding:4px 5px;font-size:15px}.hudMeta{gap:6px;font-size:11px;margin-top:4px}.hudMeta #clock{font-size:11px}.hudMeta #compass{display:none}.tools{gap:4px}.tools .tool{padding:8px 9px;min-width:51px;min-height:44px;flex-direction:column;font-size:10px;gap:2px}.tools .tool svg{width:18px;height:18px}#sheet{padding:0;align-items:end}#sheet #dialog,#sheet.atlas #dialog{width:100%;max-height:100dvh;height:auto;border-radius:10px 10px 0 0;padding:0 15px max(20px,env(safe-area-inset-bottom));border:0;max-width:none;min-height:min(480px,82dvh)}#sheet .dialogBar{margin:0 -15px 14px;padding:7px 10px;min-height:53px}#sheet #dialog h2{font-size:27px}#uiTabs button{font-size:12px;padding:7px 9px;min-height:44px}.experienceGrid{grid-template-columns:1fr}.navItem{min-height:65px;padding:10px 11px}.navItem strong{font-size:15px}#sheet[data-view=places] .sights{grid-template-columns:repeat(2,minmax(0,1fr))}#sheet.conversation #dialog{min-height:0;max-height:65dvh;width:100%;padding:0 15px 15px}#sheet.conversation{padding:0;align-items:end}#sheet.conversation .dialogBar{margin:0 -15px 10px}}
 @media(max-height:550px) and (min-width:560px){#intro{justify-content:center;align-items:flex-start;padding:16px 5vw 36px;background:linear-gradient(90deg,#0b2524ed 0%,#0b2524b0 42%,transparent 75%)}.landingContent{max-width:440px;width:62%;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;margin-bottom:0;align-items:end}.landingContent .kicker{display:flex;grid-column:1/-1;font-size:10px}.landingContent h1{font-size:clamp(57px,19vh,94px)!important;grid-row:2;margin:12px 0 10px!important}.landingContent .introDesc{grid-column:1;grid-row:3;font-size:13px!important}.landingContent #load,.landingContent .actions{grid-column:2;grid-row:2/4;margin:0!important;align-self:end}.landingContent .actions button{min-height:44px!important;font-size:13px!important;padding:7px 10px!important}.landingContent .actions{min-width:180px}#intro footer{bottom:2px;left:5vw}#intro .landingTop{top:8px;right:8px}#intro footer button{min-height:34px}#sheet{padding:0;align-items:center}#sheet #dialog,#sheet.atlas #dialog{max-height:100dvh;height:auto;min-height:0;max-width:100vw}#sheet[data-view=places] #map{max-height:45vh}}
 @media(max-width:350px){#intro{padding-inline:15px}#intro footer{left:15px;right:15px}.tools .tool{padding:6px;min-width:43px}.top .panel{max-width:calc(100vw - 113px)}.locationLine #where{font-size:15px}.hudMeta #clock{font-size:10px}#uiTabs{gap:4px}#uiTabs button{padding:6px;font-size:11px}.profileOptions button{flex:1 0 100%}}
 /* Player Interface 04 */
@@ -405,24 +398,7 @@ body[data-input=touch] #hud:not([data-context=view]) .sticks{display:block}
 .stick[data-held]{border-color:#ffd492;background-color:#13373366}
 .stick[data-held] span{visibility:hidden}
 .stick[data-held] i{background:#ffca71}
-body[data-input=touch] #prompt kbd{display:none}
-body[data-input=touch] #prompt,body[data-input=touch] #exit{
- left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:var(--base)!important;
- max-width:calc(100vw - 2 * (var(--pad) + var(--side) + 6px) - env(safe-area-inset-right) - env(safe-area-inset-left));
- min-height:44px;white-space:normal;justify-content:center;text-align:center;overflow-wrap:anywhere;padding:8px
-}
-body[data-input=touch] #exit{bottom:calc(var(--base) + 60px)!important}
-body[data-input=touch] #prompt[hidden]~#exit{bottom:var(--base)!important}
 
-
-body[data-input=touch] #hud[data-context=view] #prompt{max-width:86vw}
-body[data-input=touch] #hud[data-context=view] #windowTour{bottom:calc(var(--base) + 62px)}
-@media(max-width:540px) and (min-height:481px){
- body[data-input=touch] #prompt{bottom:calc(var(--base) + var(--pad) + 8px)!important;max-width:86vw}
-
- body[data-input=touch] #exit{bottom:var(--base)!important}
- body[data-input=touch] #hud[data-context=view] #prompt{bottom:var(--base)!important}
-}
 @media(max-height:480px){
  body[data-input=touch] #hud{--base:max(12px,env(safe-area-inset-bottom))}
 
@@ -438,29 +414,21 @@ body[data-input=touch] #hud[data-context=view] #windowTour{bottom:calc(var(--bas
 .arrows,#hud[data-buttons=true] .stick>i,#hud[data-buttons=true] .stick>span{display:none}
 #hud[data-buttons=true] .stick{background:none;border:none;box-shadow:none;pointer-events:none}
 #hud[data-buttons=true] .arrows{display:grid;width:100%;height:100%;grid-template:repeat(3,1fr)/repeat(3,1fr)}
-.arrows button,#allowMotion{color:#fff5da;background:#102c29ed;border:1px solid #f9d89a;border-radius:12px;pointer-events:auto;font-size:21px;touch-action:none}
+.arrows button{color:#fff5da;background:#102c29ed;border:1px solid #f9d89a;border-radius:12px;pointer-events:auto;font-size:21px;touch-action:none}
 .arrows button:active{background:#99572b}
 .arrows button:first-child{grid-column:2}
 .arrows button:nth-child(2){grid-area:2/1}
 .arrows button:nth-child(3){grid-area:2/3}
 .arrows button:last-child{grid-area:3/2}
-#allowMotion{position:absolute;bottom:calc(var(--base) + var(--pad) + 12px);left:50%;transform:translateX(-50%);max-width:220px;font:600 14px system-ui;min-height:44px;padding:6px 12px;margin-top:6px;width:100%}
+
 #hud[data-reticle=false] .cross,#hud:has(+ #sheet:not([hidden])) .cross{display:none}
 #hud .tools .tool{min-width:44px;min-height:44px}
 #hud[data-buttons=true] .arrows:before{content:attr(data-title);grid-area:2/2;place-self:center;padding:3px;color:white;background:#112925cf;font:600 11px system-ui;border-radius:3px}
-@media(max-height:480px){#hud #allowMotion{display:none}}
+
 body[data-input=touch] .chip,body[data-input=touch] .dialogBar button,body[data-input=touch] .mapTools button{min-width:44px;min-height:44px}
 body[data-reduced=true] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 body[data-map-only=true] :is(.mapActions,#scheduleList button[id^=see],button[id^=see][aria-label^=Observe],#titleSettings){display:none!important}
-@media(max-width:540px){
- body[data-input=touch] #hud[data-buttons=true] #exit,body[data-input=touch] #hud[data-size=large] #exit{max-width:80vw;bottom:calc(var(--base) + var(--pad) + 8px)!important}
- body[data-input=touch] #hud:is([data-buttons=true],[data-size=large]) #prompt:not([hidden])~#exit{bottom:calc(var(--base) + var(--pad) + 72px)!important}
 
-}
-@media(max-height:480px) and (min-width:541px){
-
-
-}
 #sheet.cameraSheet .cameraSetting select{min-width:0;max-width:100%;min-height:44px}
 #sheet.cameraSheet .cameraSetting output{white-space:nowrap}
 #sheet.cameraSheet .cameraChoices button[aria-pressed=false]{color:#25433d;background:#fff9eb}
@@ -538,14 +506,14 @@ body:has(#intro[hidden]) #titleReel,body[data-map-only=true] #titleReel{display:
 #gyroBtn svg{width:26px;height:26px;stroke:currentColor;stroke-width:1.5;fill:none}
 #gyroBtn[aria-pressed=true]{background:#ffcc70;color:#132d28}
 #hud .tools{margin-left:auto;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
-#hud .top>.panel,#hud .tools,#hud .sticks,#hud #allowMotion{opacity:var(--hud-alpha,1)}
+#hud .top>.panel,#hud .tools,#hud .sticks{opacity:var(--hud-alpha,1)}
 #hud[data-labels=false] .tool span,#hud[data-labels=false] #gyroBtn span,#hud[data-labels=false] .stick>span,#hud[data-labels=false] .arrows::before,#hud[data-info=false] .top>.panel{display:none}
 #hud{transition:opacity .28s ease}
 #hud[data-idle=true]{opacity:0}
 #hud[data-idle=true] *{pointer-events:none!important}
 body[data-reduced=true] #hud{transition:none}
 @media(max-width:760px){#hud .top{flex-wrap:wrap}#hud .tools .tool{font-size:12px;gap:4px;padding:6px}}
-#waypoint{color:#ffe1a5;max-width:min(58vw,320px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 12px/1.6 system-ui}
+
 #leavingDallas{position:fixed;z-index:16;top:19%;left:50%;transform:translateX(-50%);width:min(82vw,335px);box-sizing:border-box;background:#182723ef;color:#fff4d9;border-top:2px solid #e1b36d;box-shadow:0 5px 20px #0003;padding:12px 16px;font:14px/1.42 system-ui;pointer-events:none}
 #leavingDallas strong{display:block;font:600 19px Georgia;margin-bottom:4px}
 #exitSeconds{float:right;color:#ffd490;font-variant-numeric:tabular-nums}
@@ -714,6 +682,88 @@ body[data-reduced=true] #intro .actions button{transition:none}
 @media(prefers-reduced-motion:reduce){
  #sheet:is([data-view=settings],[data-view=camera]),#sheet:is([data-view=settings],[data-view=camera]) #dialog{transition:none}
 }
+/* Player Experience 03 · gameplay controls */
+#hud .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+#hud .top .panel{grid-area:1/1;justify-self:start;max-width:min(100%,390px);padding:10px 13px 6px;min-width:0}
+#hud .tools{grid-area:1/2;gap:0;align-items:stretch;flex-wrap:nowrap;border-radius:8px;background:#102c29ed;border:1px solid #eedbb864;box-shadow:0 3px 13px #11202326}
+#hud .tools .tool{justify-content:center;border:0;box-shadow:none;background:none;border-radius:7px;padding:9px 13px}
+#hud .tool[aria-pressed=true]{color:#ffcb75;background:#f6ce8221}
+#hud .tools .tool:hover,#hud .tools .tool:focus-visible{background:#fff1d318}
+#hud button:focus-visible{outline:2px solid #ffd38a;outline-offset:1px}
+#hud .tool:is(#fullBtn,#lookBtn){padding-inline:9px}
+#hud .tools .tool svg{flex:none}
+#lineNo:empty,#route:empty{display:none}
+#hud #lineNo{max-width:36%;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#hud #route{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#when,#waypoint,#journey{pointer-events:auto;cursor:pointer;text-align:left}
+#when{padding:4px 0;min-height:28px;margin:1px 0 0;justify-content:space-between;line-height:1.25}
+#hud #compass{display:block;font-size:12px;font-weight:700;color:#ffcf7c}
+#waypoint{width:100%;min-height:32px;padding:5px 0;border-top:1px solid #ded6bb44;color:#ffda95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 12px/1.4 system-ui}
+#hud #journey{margin:0;min-height:44px;padding:5px 0 2px;display:block}
+#journey .progressLabel{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}
+#journey .track{display:block;margin:8px 7px 5px}
+#routeRun{display:block}
+#hud #when:hover,#hud #journey:hover,#hud #waypoint:hover{color:#ffc15b}
+#notify{grid-column:1/-1;justify-self:center;position:static;transform:none;max-width:min(100%,480px);font-size:14px;padding:8px 14px;border-radius:6px;line-height:1.35}
+body:has(#leavingDallas:not([hidden])) #notify{display:none}
+#hudActions{position:absolute;display:flex;gap:7px;align-items:stretch;width:max-content;max-width:min(94vw,570px);left:50%;transform:translateX(-50%);bottom:max(24px,env(safe-area-inset-bottom))}
+#hudActions button{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:46px;padding:10px 14px;border:1px solid #ffdda280;border-radius:7px;box-shadow:0 3px 13px #11202330;background:#102c29f5;color:#fff1d3;font-size:15px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+#hudActions button:hover{background:#204740}
+#hudActions kbd{font-size:13px;letter-spacing:0;border:0;border-radius:4px;min-width:24px;padding:4px 6px;color:#142e29;background:#ffd28a}
+#hudActions #exit,#hudActions #sight{flex:none}
+#hudActions #exit{background:#ffcf7f;color:#102c29}
+#hudActions #exit:hover{background:#ffe2ac}
+#hudActions #exit kbd{color:#fff1d3;background:#153933}
+#hud[data-context=view] #windowTour{left:50%;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 56px);width:min(90vw,350px)}
+body[data-input=touch] #hudActions kbd{display:none}
+body[data-input=touch] #hudActions{bottom:var(--base)}
+body[data-input=touch] #hud:not([data-context=view]) #hudActions{max-width:calc(100vw - 2 * (var(--pad) + var(--side) + 10px) - env(safe-area-inset-right) - env(safe-area-inset-left))}
+body[data-input=touch] #hud #windowTour{bottom:calc(var(--base) + 56px)}
+@media(max-width:960px){
+ #hud .tools .tool{padding:8px 10px;font-size:13px}
+ #hud .top{gap:7px}
+}
+@media(max-width:760px){
+ #hud .tools .tool{padding:5px 7px;gap:3px;font-size:11px;min-height:46px}
+ #hud .top .panel{padding:8px 10px 4px}
+ #hud #fullBtn{display:none}
+ #hud #when{gap:5px}
+ #hud #journey em{display:inline}
+ #hud[data-context=ride] #where{font-size:16px}
+ #hudActions{bottom:max(14px,env(safe-area-inset-bottom));gap:5px}
+ #hudActions button{font-size:14px;padding:8px 11px}
+ #notify{font-size:13px}
+}
+@media(max-width:600px){
+ body[data-input=touch] #hud:not([data-context=view]) #hudActions{bottom:calc(var(--base) + var(--pad) + 10px);max-width:94vw}
+ #hud #stats{top:auto;right:10px;bottom:48%;font-size:10px}
+}
+@media(max-width:389px){
+ #hud .tools span{display:none}
+ #hud .top .panel{padding:7px 8px 3px}
+ #hud #where{font-size:15px}
+ #hud #clock{font-size:10px}
+ #hud #journey em{font-size:9px}
+ #hudActions button{font-size:13px;padding:7px}
+}
+@media(max-height:480px) and (min-width:601px){
+ #hud .top{top:max(7px,env(safe-area-inset-top))}
+ #hud .top .panel{max-width:min(46vw,360px);padding-block:6px 2px}
+ #hud #where{font-size:16px}
+ #hud #route{margin-top:2px}
+ #hud #when{margin-top:0;min-height:24px}
+ #hud #journey{min-height:38px}
+ #hudActions{bottom:max(12px,env(safe-area-inset-bottom))}
+ #hudActions button{font-size:13px;padding:7px 9px}
+ #hud #notify{position:absolute;top:56px;right:0;margin-top:0;max-width:calc(45vw - 26px);font-size:12px;justify-self:end}
+ #hud #stats{top:44%;bottom:auto}
+}
+@media(min-width:601px){
+ #leavingDallas{left:auto;right:max(16px,env(safe-area-inset-right));top:calc(max(16px,env(safe-area-inset-top)) + 58px);transform:none;max-width:42vw}
+}
+@media(max-width:600px){
+ #leavingDallas{top:42%;font-size:13px;padding:10px 12px}
+}
 </style></head>
 <body data-input="desktop"><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div id="titleReel" aria-hidden="true"></div><div class="wash"></div>
 <div id="eyelids" hidden aria-hidden="true"></div>
@@ -724,12 +774,17 @@ body[data-reduced=true] #intro .actions button{transition:none}
  <footer><a class="brand" href="https://dallasurbanists.org/" target="_blank" rel="noopener noreferrer">A Dallas Urbanists project</a><span aria-hidden="true">·</span><button id="about">About Dallas 1947</button><div id="titleCaption" hidden><span id="titleName"></span><button class="slideStep" id="titlePrev" aria-label="Previous photo">&#8249;</button><button id="titlePause" aria-label="Pause slideshow"></button><button class="slideStep" id="titleNext" aria-label="Next photo">&#8250;</button></div></footer>
 </section>
 <section id="hud" hidden aria-label="Game controls">
- <div class="top"><div class="panel"><div class="locationLine"><span id="lineNo"></span><div><b id="where"></b><small id="route"></small></div></div><div class="hudMeta"><span id="clock"></span><span id="compass" aria-label="Heading"></span></div><div id="waypoint" hidden></div><button id="journey" hidden aria-label="Open route map"><label><span id="endOfLine"></span><em id="routeKey">Route</em></label><div class="track"><div id="routeRun"></div><span id="routeDots"></span><span id="bead"></span></div></button></div>
- <div class="tools"><button class="tool" id="cameraBtn" title="Player camera (K)" aria-label="Camera settings"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="12" cy="12.5" r="4"/><path d="M7 5l2-3h6l2 3"/></svg><span id="cameraMode">3P</span></button><button class="tool" id="lookBtn" hidden disabled title="Toggle mouse look (L)" aria-label="Mouse look" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M6 10h12"/></svg><span id="lookState">Mouse look</span></button><button class="tool" id="fullBtn" aria-label="Fullscreen" aria-pressed="false" title="Enter fullscreen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>Full</span></button><button class="tool" id="mapBtn" aria-label="Map and transit" title="Map (M)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg><span>Map</span></button><button class="tool" id="menuBtn" title="Game menu (Esc or Tab when captured)" aria-label="Game menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button></div></div>
- <span id="storeGuide" hidden></span><div class="cross" aria-hidden="true"></div><div id="notify" role="status" hidden></div>
+ <div class="top"><div class="panel"><div class="locationLine"><span id="lineNo"></span><div><b id="where"></b><small id="route"></small></div></div><button class="hudMeta" id="when" aria-description="Change day and time" title="Day &amp; time" aria-keyshortcuts="T"><span id="clock"></span><span id="compass" title="Heading"></span></button><button id="waypoint" title="Show destination on map" aria-keyshortcuts="M" hidden></button><button id="journey" hidden aria-keyshortcuts="N"><span class="progressLabel"><span id="endOfLine"></span><em id="routeKey">Journey ›</em></span><span class="track" aria-hidden="true"><span id="routeRun"></span><span id="routeDots"></span><span id="bead"></span></span></button></div>
+ <div class="tools" role="group" aria-label="Game shortcuts"><button class="tool" id="cameraBtn" title="Player camera (K)" aria-label="Camera settings"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="12" cy="12.5" r="4"/><path d="M7 5l2-3h6l2 3"/></svg><span>Camera</span></button><button class="tool" id="lookBtn" hidden disabled title="Toggle mouse look (L)" aria-label="Mouse look" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M6 10h12"/></svg></button><button class="tool" id="fullBtn" aria-label="Fullscreen" aria-pressed="false" title="Enter fullscreen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button><button class="tool" id="mapBtn" aria-label="Map and transit" title="Map (M)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg><span>Map</span></button><button class="tool" id="menuBtn" title="Game menu (Esc or Tab when captured)" aria-label="Game menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button></div>
+ <div id="notify" role="status" hidden></div></div>
+ <div class="cross" aria-hidden="true"></div>
  <div id="windowTour" hidden><button id="windowPrev" aria-label="Previous window" title="Previous window (left arrow)">←</button><div><div class="micro">Spring collection · 1947</div><b id="windowName"></b></div><button id="windowNext" aria-label="Next window" title="Next window (right arrow)">→</button></div>
- <button id="prompt" hidden><kbd aria-hidden="true">E</kbd><span id="hint" aria-live="polite"></span></button><div id="stats" hidden></div>
- <button hidden id="allowMotion">Enable gyroscope look</button>
+ <div id="hudActions" role="group" aria-label="Available actions">
+  <button id="prompt" hidden aria-keyshortcuts="E"><kbd aria-hidden="true">E</kbd><span id="hint" aria-live="polite"></span></button>
+  <button id="sight" hidden><kbd id="sightKey" aria-hidden="true"></kbd><span id="sightLabel"></span></button>
+  <button id="exit" hidden aria-keyshortcuts="X"><kbd aria-hidden="true">X</kbd>Step off</button>
+ </div>
+ <div id="stats" hidden></div>
  <div class="sticks" role="group" aria-label="Touch controls">
   <div id="walkPad" class="stick" role="group" aria-label="Move. Push to the edge to run."><i id="walkPadKnob"></i><span>Move</span><div class="arrows" id="walkPadArrows" data-title="Move"></div></div>
   <button id="gyroBtn" aria-pressed="false" aria-label="Gyroscope look"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-35 12 12)"/><ellipse cx="12" cy="12" rx="5" ry="11" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span>Gyro</span></button>

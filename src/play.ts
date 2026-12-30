@@ -51,6 +51,7 @@ function clock(t,seconds=true){
  return (h%12||12)+':'+fmt(m)+(seconds?':'+fmt(s):'')+(h<12?' AM':' PM')
 }
 function notify(msg){
+ wakeHud()
  $('notify').textContent=msg;$('notify').hidden=false;noticeEnd=performance.now()+3200
 }
 function refresh(activeFrame=false){
@@ -75,7 +76,7 @@ function board(){
  player.yaw=train.dir<0?PI:0;player.pitch=-.039
  beginRideCamera();walking=false
  crossDoor(before,eyeCamera(),1)
- notify('On board  ·  Walk the aisle or take a seat')
+ notify('Walk the aisle to choose a seat')
 }
 function leave(i){
  seventhTour=false
@@ -348,79 +349,6 @@ function eyeCamera(){
  return v
 }
 function camera(dt=0){return playerCamera(eyeCamera(),dt)}
-function updateHud(cam){
- electricNotice()
- updateDestination()
- const i=aboard()?train.i:nearest(player),txt=action()
- $('cameraBtn').setAttribute('aria-label','Camera settings ('+(cameraSettings.mode==='third'?'third':'first')+' person selected)')
- $('cameraMode').textContent=cameraSettings.mode==='third'?'3P':'1P'
- $('clock').textContent=dayLabel[activeDay]+' · '+clock(sec,false)
- if($('hint').textContent!==txt){
-   $('hint').textContent=txt
-   // The browser can cache the previous accessible name while the map is open.
-   $('prompt').setAttribute('aria-label',txt)
- }
- $('prompt').hidden=!txt||!!crossing
- const d=playerDistance(dist(metres(player),metres(platforms[i])))
- $('where').textContent=aboard()?'Seventh  ·  To '+destination(train.dir):mode==='bench'?'Seated on bench':locationName(player)
- $('route').textContent=aboard()?(train.waiting?stops[i]+'  ·  Departs in '+waitText(train.left):'Next  ·  '+stops[train.next]+' in '+waitText(train.eta)):d+' to stop  ·  '+countdown(i)
- const inside=inStore(player)&&mode==='foot'&&!viewing
- const station=mode==='coach'||terminalDistrict(player)
- $('lineNo').textContent=viewing?'★':station?'UT':'16'
- $('windowTour').hidden=viewing!=='windows'
- if(viewing==='windows'){
-   $('where').textContent='Neiman-Marcus'
-   $('route').textContent='1618 Main  ·  Window '+(windowNo+1)+' of 3'
-   $('windowName').textContent=salonNames[windowNo]
- }else if(viewing==='bank'){
-   $('where').textContent='Mercantile National Bank'
-   $('route').textContent='1943 clock  '+clock(sec)+'  ·  T to change time  ·  C to return'
- }else if(viewing){
-   $('where').textContent='Flying Red Horse'
-   $('route').textContent='Magnolia Building  ·  G to return'
- }else if(station){
-   let tt=trainTime(sec)
-   $('where').textContent=mode==='coach'?'Union Terminal · Coach':'Union Terminal'
-   $('route').textContent=(mode==='coach'?'':playerDistance(dist(metres(player),metres(berth)))+' to train  ·  ')+(tt.open?'Departs in ':'Returns in ')+waitText(tt.remaining)
-   if(mode==='foot'&&island(player)>=0){
-    const car=services.find(v=>v.mainline&&v.open&&island(stopSpot(v))===island(player)&&dist(player,stopSpot(v))<5)
-    if(car){
-     $('where').textContent=car.platform.name
-     $('route').textContent=operatingLine(car.route).name+' · '+(car.final?'Arrived':'Departs in '+waitText(car.left))
-    }else if(dist(player,berth)>=5.6)$('route').textContent='Midway stairs · '+playerDistance(Math.abs(player.z-midwayZ))
-   }
- }
- if(inside){
-  $('where').textContent='Skillern’s'
-  $('route').textContent=dist(player,counter)<2.82?'At the soda fountain':'Meet Ruth at the counter'
- }
- $('storeGuide').hidden=viewing||station||aboard()||mode==='bench'||inside||dist(player,threshold)<3
- $('storeGuide').textContent=(dist(player,threshold)<54?'Skillern’s · '+playerDistance(dist(metres(player),metres(threshold))):'Stop '+(i+1)+' · '+stops[i])+'  · Map [M]'
- if(player.x>950&&player.x<1035&&player.z>57&&player.z<190){
-   $('storeGuide').textContent='Titche-Goettinger  ·  Field guide [B]'
- }else if(player.x>791&&player.x<=950&&player.z>=-12&&player.z<164){
-   $('storeGuide').textContent=(player.z>102?'Walk south to Main':player.x<880?'Neiman Marcus  ·  1618 Main':'Mercantile  ·  C for clock')+'  ·  M'
- }else if(player.x>667&&player.z>39&&player.z<111){
-   $('storeGuide').textContent=(player.x>716?'West to Akard':player.x<692?'East to Akard':'South to Commerce')+'  ·  Adolphus & Magnolia  ·  M'
- }else if(player.x>662&&player.x<810&&player.z>=-77&&player.z<=39){
-   $('storeGuide').textContent='Adolphus & Magnolia  ·  G for Pegasus'
- }
- $('compass').textContent=['N','NE','E','SE','S','SW','W','NW'][mod(Math.round(cam.yaw*4/PI),8)]
- $('exit').hidden=!(mode==='coach'&&trainTime(sec).open)&&!(aboard()&&train.open&&(train.j===boardedAt||cameraSettings.mode==='third'))
- routeStrip();connectionHud()
- if(mode==='foot'&&!station&&beyondSurvey(player)){
-  const here=metres(player)
-  const nearby=environment.platformAt(here)
-  if(!nearby){neighborhoodHud(here);uiHud();return}
-  const {stop,line}=nearby
-  $('where').textContent=stop.name
-  $('route').textContent=playerDistance(dist(here,stop.platform))+' to stop'
-  $('lineNo').textContent=line.line
-  $('storeGuide').textContent=typeLabel[line.kind]+' · M for the map'
- }
- uiHud()
- if(performance.now()>noticeEnd)$('notify').hidden=true
-}
 function resume(recapture=false){
  uiClearPanel();keys.clear();drag=null;last=performance.now()
  rememberGameTime();syncIndoorCamera();uiRestoreFocus();soundAndLookOnClose(recapture)
@@ -487,17 +415,26 @@ function show(which){
  if(search){$('findPlace').focus();$('browsePlaces').onclick()}
 }
 
-const exitButton=document.createElement('button')
-exitButton.id='exit';exitButton.className='tbtn';exitButton.textContent='Exit'
-exitButton.style.cssText='pointer-events:auto;position:absolute;bottom:21%;left:50%;transform:translateX(-50%)';exitButton.hidden=true
-$('hud').append(exitButton)
+const exitButton=$('exit')
+$('when').onclick=()=>show('time')
+$('waypoint').onclick=()=>openAtlas('waypoint')
+$('sight').onclick=()=>{
+ const which=hudSight()
+ if(!panel&&which&&!$('sight').hidden){toggleView(which);cvs.focus()}
+}
 $('cameraBtn').onclick=()=>show('camera')
 $('fullBtn').onclick=toggleFullscreen;syncFullscreen()
 $('lookBtn').onclick=()=>{flipLook();cvs.focus()}
 $('journey').onclick=()=>show(mode==='local'?'lines':'shuttle')
 $('windowPrev').onclick=()=>browseWindows(-1)
 $('windowNext').onclick=()=>browseWindows(1)
-exitButton.onclick=()=>{if(mode==='local'&&riding.open){stepDown();return}if(mode==='coach'&&trainTime(sec).open)atTerminal();else if(aboard()&&train.open)exitRide()}
+exitButton.onclick=()=>{
+ if(panel||blink||crossing||!canStepOff())return
+ if(mode==='local')stepDown()
+ else if(mode==='coach')atTerminal()
+ else exitRide()
+ cvs.focus()
+}
 $('enter').onclick=()=>uiLaunch(exploreDallas)
 $('chooseExperience').onclick=()=>show('experience')
 $('titleSettings').onclick=()=>show('settings')
@@ -505,7 +442,14 @@ $('gameLoading').oncancel=e=>e.preventDefault()
 $('about').onclick=()=>show('about')
 $('mapBtn').onclick=()=>openAtlas()
 $('menuBtn').onclick=()=>show('game-menu')
-$('prompt').onclick=()=>{if(!crossing)interact();if(!panel)cvs.focus()}
+// A departure can replace Board with a different action while a finger is down.
+let pressedCommand=''
+$('prompt').onpointerdown=()=>{pressedCommand=shownCommand}
+$('prompt').onclick=e=>{
+ if(!blink&&!crossing&&shownCommand&&shownCommand===action()&&(!e?.detail||!pressedCommand||pressedCommand===shownCommand))interact()
+ pressedCommand=''
+ if(!panel)cvs.focus()
+}
 for(const [id,p] of uiMapTabs)$(id).onclick=()=>{if(panel!==p){uiReturning=true;try{show(p)}finally{uiReturning=false}}}
 $('sheet').onclick=e=>{if(!trial&&e.target===$('sheet'))resume()}
 $('close').onclick=()=>resume()
