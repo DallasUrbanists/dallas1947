@@ -29655,7 +29655,7 @@ function paintPaper(){
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
   journeyDescription(r)+
   timetable()+
-  '<div class="paperMap" role="region" aria-label="Route map"><div class="todayMap" aria-hidden="true"></div><div class="mapYears" role="group" aria-label="Base map"><button data-era aria-pressed="true">1947</button><button data-era aria-pressed="false"></button></div><span role="status" class="mapNotice"></span><span class="mapCredit">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> | Leaflet</span><svg data-slot="gmCanvas"  tabindex="0" aria-label="Route and stops. Use arrow keys to pan and plus or minus to zoom."></svg>'+
+  '<div class="paperMap" role="region" aria-label="Route map"><div class="todayMap" aria-hidden="true"></div><div class="mapYears" role="group" aria-label="Base map"><button data-era aria-pressed="true">1947</button><button data-era aria-pressed="false"></button></div><span role="status" class="mapNotice"></span><span class="mapCredit">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> | Leaflet</span><svg data-slot="gmCanvas"  tabindex="0" aria-label="Route and stops. Use arrow keys to pan and plus or minus to zoom."></svg>'+
   '<div class="paperLegend"></div><div class="mapButtons"><button data-plus aria-label="Zoom in">+</button><button data-minus aria-label="Zoom out">&minus;</button><button data-fit>Fit</button></div>'+
   '<span data-slot="gmScale"></span><span hidden data-slot="gmTip"></span><span hidden data-slot="gmInfo"></span><span hidden data-slot="gmLayers"></span></div>'+
   passengerGuide(r)+noteTools()+'</section>'
@@ -31094,7 +31094,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
      if(request!==pending)return
      modern=window.L.map(host,{zoomControl:false,zoomSnap:0,zoomAnimation:false,attributionControl:false,
       dragging:false,scrollWheelZoom:false,keyboard:false,touchZoom:false,doubleClickZoom:false,boxZoom:false})
-     const tiles=window.L.tileLayer('https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:20})
+     const tiles=window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,keepBuffer:1,referrerPolicy:"strict-origin-when-cross-origin"})
      tiles.on('tileerror',()=>{if(todayOn)message.textContent='Some map tiles are unavailable.'})
      tiles.on('tileload',()=>{message.textContent=''})
      tiles.addTo(modern)
