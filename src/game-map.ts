@@ -63,12 +63,3 @@ function gameTrip(data){
   notify(q.name+' · Texas Electric to '+r.destination)
  })
 }
-function mapJourney(){
- if(mode!=='local'||!riding)return show(aboard()?'shuttle':'lines')
- const r=operatingLine(riding.route)
- const p=gamePlans().find(line=>line.key===r.index)
- if(!p)return show('lines')
- const day=riding.serviceDay??localDay(activeDay,Math.floor((sec-riding.age)/86400))
- const trip=riding.trip??p.starts[day].findIndex(t=>localKey(r,t)===riding.key)
- openAtlas('journey','game-map',{view:'journey',key:p.key,day,trip,stop:riding.stop})
-}

@@ -1,5 +1,7 @@
 # Playable world expansion
 
+[Player Experience 06 · Boarding, onboard journey information, connections and alighting](player-experience-06.md)
+
 [Player Experience 05 · Unified transit directory, service selection and game-native timetables](player-experience-05.md)
 
 [Player Experience 04 · In-game map and transit navigation](player-experience-04.md) connects nearby services, places, route selection, scheduled trips and boarding stops in the game map. Future reviews reuse the same local HTML and browser tab.

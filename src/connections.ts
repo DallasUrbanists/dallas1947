@@ -78,7 +78,7 @@ function joinCar(v){
    let q=world(v,v.width*.5,v.door),into=camera()
    crossing={from:before,points:[before,{...world(v,v.width*.5+1.35,v.door),y:1.65},{...q,y:1.98},{...world(v,.43,v.door),y:into.y},into],into,start:performance.now()}
  }
- notify('Walk the aisle to choose a seat')
+ notify('Aboard '+v.line+' · '+(v.mainline||v.coach?r.name:r.destination))
 }
 function stepDown(){
  const v=riding

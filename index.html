@@ -736,6 +736,11 @@ body[data-input=touch] #hud #windowTour{bottom:calc(var(--base) + 56px)}
 @media(max-width:600px){
  #leavingDallas{top:42%;font-size:13px;padding:10px 12px}
 }
+.nextCalls{list-style:none;padding:0;margin:14px 0}
+.nextCalls li{display:grid;grid-template-columns:104px auto;gap:8px;border-bottom:1px solid var(--px-rule);padding:9px 0;font:14px/1.35 system-ui}
+.serviceBook time{font:600 14px/1.3 system-ui;font-variant-numeric:tabular-nums}
+#sheet[data-view=passenger] .serviceWay strong{display:block;font:600 20px Georgia;margin:4px 0}
+#sheet[data-view=passenger] .serviceWay small:first-child{text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.08em}
 /* Player Experience 05 · service directory and timetable */
 #sheet #dialog:has(.serviceBook){width:min(610px,96vw);padding:0 20px 18px;min-height:0}
 #sheet #dialog:has(.serviceBook) .dialogBar{margin:0 -20px 14px;padding:10px 20px;border-bottom:3px double #b79c69}
@@ -5851,7 +5856,7 @@ function joinCar(v){
    let q=world(v,v.width*.5,v.door),into=camera()
    crossing={from:before,points:[before,{...world(v,v.width*.5+1.35,v.door),y:1.65},{...q,y:1.98},{...world(v,.43,v.door),y:into.y},into],into,start:performance.now()}
  }
- notify('Walk the aisle to choose a seat')
+ notify('Aboard '+v.line+' · '+(v.mainline||v.coach?r.name:r.destination))
 }
 function stepDown(){
  const v=riding
@@ -34987,7 +34992,7 @@ const uiItem=(id,title,desc,icon='pin')=>'<button class="navItem" id="'+id+'"><s
 const uiSub=(sub       )=>'<p class="uiSub">'+sub+'</p>'
 const screenNames={
  graphics:'Graphics',camera:'Camera',controls:'Controls','hud-settings':'Heads-up display',
- 'game-menu':'Game menu',transit:'Transit',journeys:'Suggested journeys',timetable:'Timetable',interurbans:'Transit',neighborhoods:'Explore on foot',platforms:'Change platforms',railroads:'Transit',coaches:'Transit',streetcars:'Transit',buses:'Transit',experience:'Start exploring',settings:'Settings',
+ 'game-menu':'Game menu',transit:'Transit',journeys:'Suggested journeys',passenger:'Current journey',timetable:'Timetable',interurbans:'Transit',neighborhoods:'Explore on foot',platforms:'Change platforms',railroads:'Transit',coaches:'Transit',streetcars:'Transit',buses:'Transit',experience:'Start exploring',settings:'Settings',
  'input-choice':'Choose controls','confirm-home':'Return to title?',help:'How to play',
  places:'Downtown places',lines:'Local departures',departures:'Stations & terminals',time:'Day & time',about:'About Dallas 1947',
  titche:'Titche-Goettinger',main:'Main at Ervay',landmarks:'Commerce at Akard',
@@ -35005,6 +35010,8 @@ function uiPage(which){
   platformBoard()
  }else if(which==='transit'||Object.hasOwn(transitKinds,which)){
   transitPage(which==='transit'?'':which)
+ }else if(which==='passenger'){
+  passengerPage()
  }else if(which==='timetable'){
   timetablePage()
  }else if(which==='settings'){
@@ -35022,7 +35029,7 @@ function uiPage(which){
    uiBind('confirmHome',()=>{saveSession();disableMotion();autoTried=false;viewing=false;riding=null;mode='intro';restartTitle();updateTitleAction();sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',uiBack)
  }
 }
-const uiNewPages=['timetable','controls','hud-settings','neighborhoods','platforms','railroads','coaches','buses','streetcars','graphics','game-menu','experience','transit','interurbans','journeys','settings','input-choice','confirm-home']
+const uiNewPages=['passenger','timetable','controls','hud-settings','neighborhoods','platforms','railroads','coaches','buses','streetcars','graphics','game-menu','experience','transit','interurbans','journeys','settings','input-choice','confirm-home']
 const uiMapTabs=[['navPlaces','places'],['navTransit','lines'],['navTerminals','departures']]
 const uiMapPages=uiMapTabs.map(([,page])=>page)
 // Observe the natural inner size so tabs, inline actions and disclosure rows
@@ -36383,15 +36390,6 @@ function gameTrip(data){
   notify(q.name+' · Texas Electric to '+r.destination)
  })
 }
-function mapJourney(){
- if(mode!=='local'||!riding)return show(aboard()?'shuttle':'lines')
- const r=operatingLine(riding.route)
- const p=gamePlans().find(line=>line.key===r.index)
- if(!p)return show('lines')
- const day=riding.serviceDay??localDay(activeDay,Math.floor((sec-riding.age)/86400))
- const trip=riding.trip??p.starts[day].findIndex(t=>localKey(r,t)===riding.key)
- openAtlas('journey','game-map',{view:'journey',key:p.key,day,trip,stop:riding.stop})
-}
 
 // Shared by the play menu and the embedded map. Keep this module valid JavaScript.
 const transitKinds={streetcars:'Streetcars',buses:'Buses & trolley coaches',interurbans:'Electric interurbans',coaches:'Regional & intercity coaches',railroads:'Passenger railroads'}
@@ -36457,7 +36455,7 @@ function transitPage(group=''){
   '<div class="serviceCount"><span role="status" id="serviceCount"></span><button id="clearService">Clear filters</button></div>'+
   '<div id="serviceList"></div></div>'
  if(playing){
-  $('tour').onclick=current?mapJourney:()=>openAtlas('tour','game-map',{view:'nearby'})
+  $('tour').onclick=current?currentJourney:()=>openAtlas('tour','game-map',{view:'nearby'})
   $('routeMap').onclick=()=>openAtlas('routeMap','game-map',{view:'routes',filter:state.group,query:state.query})
   $('terminalBoard').onclick=()=>show('departures')
  }
@@ -36575,6 +36573,79 @@ function timetablePage(focus=''){
   $('dialog').scrollTop=scroll
   $(focus)?.focus({preventScroll:true})
  }
+}
+
+// Paused journey summary. Connections are scheduled calls near a platform,
+// never a guarantee that a particular transfer can be made.
+function tripNow(){
+ const v=riding,p=gamePlans().find(p=>p.key===v.route),r=operatingLine(v.route)
+ const day=v.serviceDay??localDay(activeDay,Math.floor((sec-v.age)/86400))
+ const trip=v.trip??p.starts[day].findIndex(t=>localKey(r,t)===v.key)
+ return {v,r,p,day,trip}
+}
+function nearbyTransfers(p,point,seconds){
+ if(!point)return []
+ const day=localDay(activeDay,Math.floor(seconds/86400)),at=mod(seconds,86400)
+ const choices=[]
+ for(const q of gamePlans()){
+  if(q.id===p.id||q.rows&&!q.outgoing)continue
+  let stop=-1,distance=500
+  q.points.forEach((pair,i)=>{
+   if(!pair||q.kind==='electric'&&q.reverse&&i===q.first)return
+   const d=Math.hypot(pair[0]-point[0],pair[1]-point[1])
+   if(d<distance){stop=i;distance=d}
+  })
+  if(stop<0)continue
+  let best=null
+  for(const shift of [-1,0,1]){
+   const d=localDay(day,shift)
+   if(shift&&day!==3&&d===day)continue
+   const j=q.starts[d].findIndex((_,j)=>transitAt(q,d,j,stop)+shift*86400>=at)
+   if(j<0)continue
+   const wait=transitAt(q,d,j,stop)+shift*86400-at
+   if(!best||wait<best.wait)best={q,stop,d,j,wait,distance,when:at+wait}
+  }
+  if(best&&best.wait<3600)choices.push(best)
+ }
+ return choices.sort((a,b)=>a.wait-b.wait||a.distance-b.distance).slice(0,6)
+}
+function passengerPage(){
+ if(mode!=='local'||!riding){resume();return}
+ const {v,r,p,day,trip}=tripNow()
+ const i=v.stop,edge=!v.open&&Number.isFinite(v.exitIn)&&v.exitIn<=v.left
+ const name=edge?'Dallas city limit':v.name
+ const status=edge?'Return to '+v.returnName:v.turning?'Turning at the end of the line':
+  v.open?'Doors open · '+waitText(Math.max(0,v.left)):'In '+waitText(Math.max(0,v.left))
+ const q=r.stops[i],platform=p.points[i]||(!p.rows&&q?.inside&&q.platform?atlasFeet(q.platform):null)
+ const links=edge||v.turning?[]:nearbyTransfers(p,platform,sec+(v.open?0:Math.max(v.left,0)))
+ const mate=v.nextKey&&transitMate(p)
+ const next=trip>=0&&!edge&&!v.turning?p.names.slice(i+1,i+4).map((s,k)=>
+  '<li><time>'+transitClock(transitAt(p,day,trip,i+1+k))+'</time>'+transitEsc(s)+'</li>').join(''):''
+ $('contents').innerHTML='<div class="serviceBook"><div class="serviceHeading">'+serviceBadge(p)+'<div><h3>'+transitEsc(p.label)+'</h3><small>'+
+  transitEsc(p.type+' · To '+p.to)+'</small></div></div>'+
+  '<div class="serviceWay"><div><small>'+(v.open?'At stop':edge?'Leaving Dallas':'Next stop')+'</small><strong>'+transitEsc(name)+'</strong><small>'+transitEsc(status)+'</small></div></div>'+
+  '<div class="serviceActions">'+(canStepOff()?'<button id="rideLeave" class="primary">Step off here</button>':'')+
+  '<button class="chip" id="rideSeat">'+(satDown?'Stand up':'Sit by the window')+'</button>'+
+  '<button class="chip" id="rideMap">Route map</button>'+
+  '<button class="chip" id="rideSchedule">Timetable</button></div>'+
+  (next?'<ol class="nextCalls">'+next+'</ol>':'')+
+  (mate?'<p class="serviceSummary">Continues as '+transitEsc(mate.code+' '+mate.to)+'</p>':'')+
+  (links.length?'<h4 class="groupHead">Nearby connections · Next hour</h4>'+links.map(({q,stop,distance,when},k)=>
+   '<button class="serviceRow" id="transfer'+k+'">'+serviceBadge(q)+'<span><b>'+transitEsc(q.label)+'</b><small>'+
+   transitEsc(q.station||q.names[stop])+' · '+(distance<35?'At stop':Math.round(distance)+' ft')+'</small></span><time>'+transitClock(when)+'</time></button>').join(''):'')+'</div>'
+ if(canStepOff())$('rideLeave').onclick=()=>{if(v===riding&&canStepOff()){resume();stepDown()}}
+ $('rideSeat').onclick=()=>{if(v===riding){resume();changeSeat()}}
+ $('rideMap').onclick=()=>openAtlas('rideMap','game-map',{view:'journey',key:p.key,day,trip,stop:i})
+ $('rideSchedule').onclick=()=>{selectTransit(p,i,day,trip);show('timetable')}
+ links.forEach(({q,stop,d,j},k)=>$('transfer'+k).onclick=()=>{selectTransit(q,stop,d,j);show('timetable')})
+}
+function changeSeat(){
+ satDown=!satDown
+ player.yaw=satDown?-1.19:0;player.pitch=-.035
+}
+function currentJourney(){
+ if(mode==='local'&&riding)return show('passenger')
+ return show(aboard()?'shuttle':'lines')
 }
 
 // Gameplay HUD. Only offer the actions that the player can take at this instant.
@@ -36920,7 +36991,7 @@ function interact(){
  if(viewing){toggleView(viewing);return}
  if(mode==='local'){
    if(cmd.startsWith('Step off'))stepDown()
-   else {satDown=!satDown;player.yaw=satDown?-1.19:0;player.pitch=-.035}
+   else changeSeat()
    return
  }
  if(cmd==='Change platforms'){show('platforms');return}
@@ -37146,7 +37217,7 @@ $('sight').onclick=()=>{
 $('cameraBtn').onclick=()=>show('camera')
 $('fullBtn').onclick=toggleFullscreen;syncFullscreen()
 $('lookBtn').onclick=()=>{flipLook();cvs.focus()}
-$('journey').onclick=mapJourney
+$('journey').onclick=currentJourney
 $('windowPrev').onclick=()=>browseWindows(-1)
 $('windowNext').onclick=()=>browseWindows(1)
 exitButton.onclick=()=>{
@@ -37186,7 +37257,7 @@ addEventListener('keydown',(e              )=>{
  if(panel)uiBack();else if(mode!=='intro'){if(capturing||fallbackLook)releaseLook();else show('game-menu')}return}
  if(panel&&uiTrap(e))return
  if(panel&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!document.activeElement?.matches?.('input,select,textarea,[contenteditable]')&&
-    ({time:'t',help:'h',transit:'n',timetable:'n',interurbans:'n',lines:'n',streetcars:'n',buses:'n',railroads:'n',coaches:'n'}[panel]===k)){resume();return}
+    ({time:'t',help:'h',transit:'n',passenger:'n',timetable:'n',interurbans:'n',lines:'n',streetcars:'n',buses:'n',railroads:'n',coaches:'n'}[panel]===k)){resume();return}
  if(k==='tab'&&!panel&&mode!=='intro'&&(capturing||fallbackLook)){e.preventDefault();show('game-menu');return}
  if(panel==='places'&&k==='b'&&document.activeElement!==$('findPlace')){resume();return}
  if(panel==='camera'&&k==='k'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){resume();return}
@@ -37214,7 +37285,7 @@ addEventListener('keydown',(e              )=>{
    if(k==='x')exitButton.onclick()
    if(k==='m')openAtlas()
    if(k==='n'){
-    if(aboard()||mode==='local')mapJourney()
+    if(aboard()||mode==='local')currentJourney()
     else openAtlas('','game-map',{view:'nearby'})
    }
    if(k==='b')show('guide')

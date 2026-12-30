@@ -203,7 +203,7 @@ function interact(){
  if(viewing){toggleView(viewing);return}
  if(mode==='local'){
    if(cmd.startsWith('Step off'))stepDown()
-   else {satDown=!satDown;player.yaw=satDown?-1.19:0;player.pitch=-.035}
+   else changeSeat()
    return
  }
  if(cmd==='Change platforms'){show('platforms');return}
@@ -429,7 +429,7 @@ $('sight').onclick=()=>{
 $('cameraBtn').onclick=()=>show('camera')
 $('fullBtn').onclick=toggleFullscreen;syncFullscreen()
 $('lookBtn').onclick=()=>{flipLook();cvs.focus()}
-$('journey').onclick=mapJourney
+$('journey').onclick=currentJourney
 $('windowPrev').onclick=()=>browseWindows(-1)
 $('windowNext').onclick=()=>browseWindows(1)
 exitButton.onclick=()=>{
@@ -469,7 +469,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  if(panel)uiBack();else if(mode!=='intro'){if(capturing||fallbackLook)releaseLook();else show('game-menu')}return}
  if(panel&&uiTrap(e))return
  if(panel&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!document.activeElement?.matches?.('input,select,textarea,[contenteditable]')&&
-    ({time:'t',help:'h',transit:'n',timetable:'n',interurbans:'n',lines:'n',streetcars:'n',buses:'n',railroads:'n',coaches:'n'}[panel]===k)){resume();return}
+    ({time:'t',help:'h',transit:'n',passenger:'n',timetable:'n',interurbans:'n',lines:'n',streetcars:'n',buses:'n',railroads:'n',coaches:'n'}[panel]===k)){resume();return}
  if(k==='tab'&&!panel&&mode!=='intro'&&(capturing||fallbackLook)){e.preventDefault();show('game-menu');return}
  if(panel==='places'&&k==='b'&&document.activeElement!==$('findPlace')){resume();return}
  if(panel==='camera'&&k==='k'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){resume();return}
@@ -497,7 +497,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
    if(k==='x')exitButton.onclick()
    if(k==='m')openAtlas()
    if(k==='n'){
-    if(aboard()||mode==='local')mapJourney()
+    if(aboard()||mode==='local')currentJourney()
     else openAtlas('','game-map',{view:'nearby'})
    }
    if(k==='b')show('guide')

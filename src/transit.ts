@@ -33,7 +33,7 @@ function transitPage(group=''){
   '<div class="serviceCount"><span role="status" id="serviceCount"></span><button id="clearService">Clear filters</button></div>'+
   '<div id="serviceList"></div></div>'
  if(playing){
-  $('tour').onclick=current?mapJourney:()=>openAtlas('tour','game-map',{view:'nearby'})
+  $('tour').onclick=current?currentJourney:()=>openAtlas('tour','game-map',{view:'nearby'})
   $('routeMap').onclick=()=>openAtlas('routeMap','game-map',{view:'routes',filter:state.group,query:state.query})
   $('terminalBoard').onclick=()=>show('departures')
  }

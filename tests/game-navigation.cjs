@@ -109,6 +109,8 @@ module.exports=function checkMap(state,ids,listeners){
    assert.equal(state('openCar()?.route'),p.key)
    state('joinCar(openCar());crossing=null')
    ids.journey.onclick()
+   assert.equal(state('panel'),'passenger')
+   ids.rideMap.onclick()
    assert.match(info.innerHTML,/Timetable/)
    assert.equal(select('#routes').hidden,true)
    send('play:resume')
