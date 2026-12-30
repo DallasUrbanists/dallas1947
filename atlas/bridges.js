@@ -77,17 +77,18 @@ const bridgePages=(()=>{
    const a=e.target.closest('[data-link]')
    if(a)navigateAtlas(a.dataset.link)
   }
+  if(b?.valley)return terrainPages.show(b.id,true)
   if(!key){
    root.innerHTML='<div class="rdHeading"><h1>Bridges</h1><span id="brCount" role="status"></span></div><div id="brCards"></div>'
    let matches
    function filter(){
     const q=normalize(searchInput.value)
     matches=bridgeRegister.filter(o=>{
-     const words=normalize([o.name,o.id,o.area,o.type,...o.aliases,o.rail.name,o.rail.id,...o.streets.flatMap(s=>[s.name,s.id,s.name+' Street'])].join(' '))
+     const words=normalize([o.name,o.id,o.area,o.type,...o.aliases,o.rail?.name,o.rail?.id,...(o.streets||[]).flatMap(s=>[s.name,s.id,s.name+' Street'])].join(' '))
      return q.split(' ').every(w=>words.includes(w))
     })
     $('#brCount').textContent=matches.length+' of '+bridgeRegister.length+' '+(bridgeRegister.length===1?'bridge':'bridges')
-    $('#brCards').innerHTML=matches.map(o=>`<article class="rdCard"><div>${plan(o)}</div><div class="rdBody"><div class="overline">${esc(o.area)}<span class="auditOnly"> · ${o.id}</span></div><h2><button data-link="bridges/${o.id}">${esc(o.name)}</button></h2><p>${esc(o.rail.name)}</p><p>${o.streets.map(s=>s.name).join(' · ')}</p><strong>Inspect crossing →</strong></div></article>`).join('')||'No matching bridges.'
+    $('#brCards').innerHTML=matches.map(o=>o.valley?terrainPages.card(o):`<article class="rdCard"><div>${plan(o)}</div><div class="rdBody"><div class="overline">${esc(o.area)}<span class="auditOnly"> · ${o.id}</span></div><h2><button data-link="bridges/${o.id}">${esc(o.name)}</button></h2><p>${esc(o.rail.name)}</p><p>${o.streets.map(s=>s.name).join(' · ')}</p><strong>Inspect crossing →</strong></div></article>`).join('')||'No matching bridges.'
    }
    searchMode('Search bridges','Bridge, street, railroad or ID','',filter,()=>{if(matches.length)navigateAtlas('bridges/'+matches[0].id)})
    filter()

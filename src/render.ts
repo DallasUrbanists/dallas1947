@@ -500,6 +500,8 @@ function graphics(useBabylon){
  const field=urbanField([...coarse,...siteLow,wilsonLow,majesticLow,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow]),sheet=materialSheet()
  const r=visibleRenderer(useBabylon?babylon((window as any).BABYLON,field,sheet):direct(field,sheet))
  const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
+ const valley=relief.valley
+ let drawReach
  const drawRelief=structures?r.create(structures):null
  const drawFurniture=r.create(furniture,true),drawRails=r.create(projectBatch(overhead))
  const fades=storeWallFades()
@@ -539,7 +541,12 @@ function graphics(useBabylon){
    draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0],!!rideFrame);drawFurniture([0,0,0,0],!seatedView());drawRails([0,0,0,0])
    const opacity=benchmark?solidWalls:fades(storeCutaway(cam))
    drawArchitecture(storeDraws,[0,0,0,0],opacity)
-   if(!benchmark){drawNeighborhoods(eye);drawCorridor(eye);drawRelief?.([0,0,0,0])}
+   if(!benchmark){drawNeighborhoods(eye);drawCorridor(eye);drawRelief?.([0,0,0,0])
+    if(valley?.near(eye,districtView()+220)){
+     drawReach??=r.create(drawValley(new Batch(),valley))
+     drawReach([0,0,0,0])
+    }
+   }
    neighborhoods(eye,opacity,benchmark)
    drawMagnolia(eye,benchmark)
    drawKirby(eye,benchmark)

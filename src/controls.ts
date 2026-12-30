@@ -66,6 +66,7 @@ let atlasOpenedAt=0,atlasFromMenu=false,atlasParent='',gamePage='',mapOrigin=''
 // The top window owns all in-game entries, including tabs in the srcdoc frame.
 function atlasTab(){
  if(typeof location==='undefined')return ''
+ if(/^#atlas\/terrain(?:\/TR-[0-9]+)?$/.test(location.hash))return location.hash.slice(7)
  if(/^#atlas\/bridges(?:\/BR-[0-9]+)?$/.test(location.hash))return location.hash.slice(7)
  if(/^#atlas\/streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?$/.test(location.hash))return location.hash.slice(7)
  if(/^#atlas\/buildings(?:\/[a-zA-Z0-9-]+)?$/.test(location.hash))return location.hash.slice(7)
@@ -210,7 +211,7 @@ addEventListener('message',(e:MessageEvent)=>{
   return
  }
  if(e.data==='atlas:ready')return syncAtlas()
- if(typeof e.data!=='string'||!/^atlas:(routes(?:\/[a-z0-9-]+){0,6}|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|game-map|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(e.data))return
+ if(typeof e.data!=='string'||!/^atlas:(routes(?:\/[a-z0-9-]+){0,6}|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|game-map|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(e.data))return
  const tab=e.data.slice(6)
  if(gamePage&&tab.startsWith('bridges/')){
   gamePage=''

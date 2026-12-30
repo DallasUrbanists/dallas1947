@@ -183,6 +183,15 @@ function neighborhoodBatch(cell,tier){
   }
  }
  for(const q of cell.channels){
+  const v=relief.valley
+  if(v?.near(q,q.width+q.len)){
+   g.set()
+   for(const [w,d,y,c] of [[q.width+8,q.len+4,-.012,'a79a62'],[q.width,q.len+10,-.005,'577b75']]){
+    const ring=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,z])=>world(q,x*w/2,z*d/2))
+    outsideValley(g,v,ring,y,c)
+   }
+   continue
+  }
   g.set(q.x,q.z,q.yaw)
   const w=q.width
   g.tile(0,0,w+8,q.len+4,-.012,'a79a62')

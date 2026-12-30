@@ -10,7 +10,12 @@ function groundTile(g,x,z,w,d,y,color,model=relief){
    return [[l,b,a,t],[c,b,r,t],[a,b,c,u],[a,v,c,t]]
   })
  }
- for(const [l,b,r,t] of regions)if(l<r&&b<t)g.tile((l+r)/2,(b+t)/2,r-l,t-b,y,color)
+ for(const [l,b,r,t] of regions)if(l<r&&b<t){
+  const v=model.valley
+  if(v?.near({x:(l+r)/2,z:(b+t)/2},Math.max(r-l,t-b)/2))
+   outsideValley(g,v,[{x:l,z:b},{x:r,z:b},{x:r,z:t},{x:l,z:t}],y,color)
+  else g.tile((l+r)/2,(b+t)/2,r-l,t-b,y,color)
+ }
 }
 function reliefMesh(model){
  const g=new Batch()

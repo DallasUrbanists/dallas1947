@@ -127,6 +127,7 @@ function modelView(canvas,b,scene=null){
  const ro=new ResizeObserver(draw);ro.observe(canvas);draw()
  return {
   aim,
+  pan({x,y,z}){stop();Object.assign(scene.center,{x,y,z});draw()},
   change(value){
    stop()
    const level=levels.indexOf(value)

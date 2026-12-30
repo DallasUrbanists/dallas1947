@@ -21,7 +21,8 @@ export function coachAccess(project){
    west:[...tie(west,0),[-85.5,0],[-274,0]],
    north:[...elm,[1398,170]],garland:[...elm,[1428,170]],greenville:[...elm,[1428,170]],
    celina:[...elm,[948,170],[948,340]],denton:[[0,z],[0,340]],
-   south:[[-85.5,0],[-85.5,-559]],
+   // Follow the local bus alignment across the Houston Street Viaduct.
+   south:[[-85.5,0],[-85.5,-559],[-1258,-1624]],
    houston:id==='sft'?[[707,z],[707,-264],[1091,-264],[1091,-430]]:[[1091,z],[1091,-430]]
   }
   paths[id]=Object.fromEntries(Object.entries(arms).map(([k,a])=>[k,a.map(point)]))

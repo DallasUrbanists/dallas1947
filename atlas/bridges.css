@@ -50,7 +50,8 @@
 @media(max-width:525px){
  #bridges .rdRead{padding:12px}
  .brTracks{grid-template-columns:repeat(8,1fr);gap:4px}
- .brTracks span{display:none}\n .brTools button{font-size:13px;padding:5px 7px;min-width:32px}
+ .brTracks span{display:none}
+ .brTools button{font-size:13px;padding:5px 7px;min-width:32px}
  .brFigure text{font-size:21px}
  main>nav[aria-label="Atlas"] button[data-tab]{font-size:clamp(11px,2.96vw,14px)}
 }

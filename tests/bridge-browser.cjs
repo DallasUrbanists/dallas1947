@@ -73,6 +73,36 @@ async function run(){
   await p.click('#bridges [data-link="streets/RD-002"]')
   await p.click('#streets [data-go="bridges/BR-001"]')
   await p.waitForSelector('#brSelect')
+  await p.click('[data-tab="terrain"]')
+  assert.equal(await p.locator('#trCards article').count(),3)
+  await p.fill('#gmSearch','east levee')
+  assert.equal(await p.locator('#trCards article').count(),1)
+  await p.fill('#gmSearch','')
+  await p.click('[data-link="terrain/TR-001"]')
+  await p.waitForSelector('#terrain canvas[data-triangles]')
+  await p.click('#auditTools input')
+  assert.doesNotMatch(await p.innerText('#terrain'),/inferred|unknown|estimate/i)
+  await p.screenshot({path:'reports/TR-001.png'})
+  for(const width of [320,360,390,480,500,525,640,768,840,970,1000,1200]){
+   await p.setViewportSize({width,height:820})
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'terrain overflow '+width)
+   if(width===390)await p.screenshot({path:'reports/TR-phone.png',fullPage:true})
+  }
+  await p.click('#auditTools input')
+  await p.click('#terrain .claimBadge')
+  assert.match(await p.innerText('#atlasEvidence'),/HAER/)
+  await p.keyboard.press('Escape')
+  for(const k of ['west','east','reach','river']){
+   await p.click('#terrain [data-range="'+k+'"]')
+   assert.match(await p.innerText('#trReadings'),/Water depth|Below deck/)
+  }
+  await p.locator('#trPosition').press('ArrowRight')
+  assert.match(await p.innerText('.trCaption'),/1.6 ft east/)
+  await p.click('#terrain [data-link="bridges/BR-002"]')
+  await p.waitForSelector('#bridges .brModel canvas[data-triangles]')
+  await p.click('#bridges #trMap')
+  await p.click('#gmInfo [data-bridge="BR-002"]')
+  await p.waitForSelector('#bridges .trLayout')
   await p.close()
   const fallback=await browser.newPage()
   await fallback.addInitScript(()=>{
@@ -95,6 +125,11 @@ async function run(){
   function inspection(){
    start(43200)
    const spots=[[-149,84.5,'ground',-Math.PI/2],[-318,84.5,'ground',Math.PI/2],[-240,108.1,'ground',-Math.PI/2],[-235,87,'terminal-leads',-.28],[-228,88.7,'ground',-Math.PI/2,-.24]]
+   const v=relief.valley
+   for(const [s,d,surface] of [[0,11.45,v.deck],[43,0,'ground'],[-43,40,'ground'],[570,22,'ground']]){
+    const p=v.point(s,d),{yaw,pitch}=v.arrival(p,surface)
+    spots.push([p.x,p.z,surface,yaw,pitch])
+   }
    const next=document.createElement('button')
    next.id='cameraPoint'
    let i=0
@@ -111,28 +146,36 @@ async function run(){
   await game.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:html.replace(boot,()=>boot+'\n;('+inspection.toString()+')()')}))
   await game.goto(pathToFileURL('index.html').href,{waitUntil:'domcontentloaded'})
   await game.waitForSelector('#cameraPoint',{state:'attached'})
-  for(const [i,name] of ['west','east','walk','deck','drainage'].entries()){
+  for(const [i,name] of ['west','east','walk','deck','drainage','tr-deck','tr-below','tr-bank','tr-levee'].entries()){
    if(i)await game.locator('#cameraPoint').evaluate(b=>b.click())
    await game.waitForFunction(()=>document.querySelector('canvas'))
    await game.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
-   await game.screenshot({path:'reports/BR-001-'+name+'.png'})
+   await game.screenshot({path:'reports/'+(name.startsWith('tr-')?'BR-002-'+name.slice(3):'BR-001-'+name)+'.png'})
   }
   await game.keyboard.press('r')
   const frame=game.frameLocator('#atlasFrame')
   await frame.locator('[data-tab="bridges"]').click()
-  await frame.locator('#brCards h2 button').click()
+  await frame.locator('[data-link="bridges/BR-001"]').click()
   await frame.locator('#brSelect').selectOption('T3')
   assert.equal(await frame.locator('.brModel canvas').getAttribute('data-selection'),'T3')
   await frame.locator('.brVisit').click()
   await game.waitForFunction(()=>!document.querySelector('#atlasDialog').open)
   await game.keyboard.press('r')
   await frame.locator('[data-tab="bridges"]').click()
-  await frame.locator('#brCards h2 button').click()
+  await frame.locator('[data-link="bridges/BR-001"]').click()
   await frame.locator('#brSelect').selectOption('RD-003')
   await frame.locator('.brVisit').click()
   await game.waitForFunction(()=>!document.querySelector('#atlasDialog').open)
   assert.deepEqual(errors,[])
-  console.log('Five inspection views and embedded bridge visits passed')
+  for(const place of ['bank','below','deck','west','east']){
+   await game.keyboard.press('r')
+   await frame.locator('[data-tab="terrain"]').click()
+   await frame.locator('#terrain [data-link="terrain/TR-001"]').click()
+   await frame.locator('#terrain [data-visit="'+place+'"]').click()
+   await game.waitForFunction(()=>!document.querySelector('#atlasDialog').open)
+  }
+  assert.deepEqual(errors,[])
+  console.log('Nine inspection views, terrain profiles and embedded visits passed')
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

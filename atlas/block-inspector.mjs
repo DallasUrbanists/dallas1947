@@ -9,7 +9,7 @@ const feet=m=>round(m/.3048)
 const length=pts=>pts.slice(1).reduce((sum,[x,y],i)=>sum+Math.hypot(x-pts[i][0],y-pts[i][1]),0)
 function adapters(grid){
  const code=[read('roadmap/registration.js'),read('src/metric.ts').split('function poseM')[0],
-  read('src/landscape.ts').split('function inGround')[0],read('src/elevation.ts'),
+  read('src/landscape.ts').split('function inGround')[0],read('src/valley.ts'),read('src/elevation.ts'),
   read('src/district.ts').split('const namesByRow')[0],
   read('src/motors.ts').split('const motorClock')[0],
   '({metres,relief,surveyFeet,atlasFeet,lampSites,motorJunctions})'].join('\n')
