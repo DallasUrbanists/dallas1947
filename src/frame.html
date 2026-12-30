@@ -567,7 +567,14 @@ body[data-reduced=true] #hud{transition:none}
 #eyelids{position:fixed;inset:0;z-index:9999;touch-action:none;--shut:0;background:rgba(0,0,0,var(--shut))}
 #eyelids:before,#eyelids:after{content:"";position:absolute;inset:-10% -8% 45%;background:#000;transform-origin:top;transform:scaleY(var(--shut));border-radius:0 0 50% 50% / 0 0 10% 10%}
 #eyelids:after{inset:45% -8% -10%;transform-origin:bottom;border-radius:50% 50% 0 0 / 10% 10% 0 0}
-#sheet[data-view=buses] #dialog,#sheet[data-view=streetcars] #dialog{width:min(680px,96vw)}
+.coachTicket .carHead,.coachTicket .carDirection h3{color:var(--carrier)}
+.coachTicket .carFields{margin:18px 0}
+.coachTicket .primary{background:var(--carrier);width:100%}
+.coachActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.coachActions button{flex:1 1 140px}
+#coachSummary{border-left:4px solid var(--carrier);padding:9px 12px;background:#fff9e9;color:#273e3b;font:15px/1.4 Georgia;margin:4px 0 14px}
+#coachSummary p{font:13px/1.45 system-ui;margin:8px 0 2px}
+#sheet[data-view=coaches] #dialog,#sheet[data-view=buses] #dialog,#sheet[data-view=streetcars] #dialog{width:min(680px,96vw)}
 .carTicket{color:#203e34;max-width:650px;margin:auto}
 .carHead,.carDirection{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .carHead,.carTicket small{font:700 11px/1.35 system-ui;text-transform:uppercase;letter-spacing:.09em}

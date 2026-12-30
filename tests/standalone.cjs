@@ -90,8 +90,10 @@ function gameCorridorTests(){
  require('./denison.cjs')(state)
  require('./expansion-streetcars.cjs')(state)
  require('./expansion-streetcars.cjs')(state,true)
+ require('./expansion-coaches.cjs')(state)
  state("mode='intro';resume();gameReady=false")
 }
+if(process.argv.includes('--coaches')){state('gameReady=true');require('./expansion-coaches.cjs')(state);process.exit(0)}
 if(process.argv.includes('--buses')){state('gameReady=true');require('./expansion-streetcars.cjs')(state,true);process.exit(0)}
 if(process.argv.includes('--cars')){state('gameReady=true');require('./expansion-streetcars.cjs')(state);process.exit(0)}
 if(process.argv.includes('--denison')){state('gameReady=true');require('./denison.cjs')(state);process.exit(0)}

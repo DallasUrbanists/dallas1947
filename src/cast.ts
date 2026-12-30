@@ -143,8 +143,8 @@ function population(){
   // Culling uses reference coordinates, placement follows the rigid truck chord in metres.
   const localSeats=[[1,2],[-1,4],[-1,-2],[1,0],[-1,1],[1,4],[1,-2],[-1,3],[1,1],[-1,-1]]
   for(const vehicle of services){
-   if(dist(cam,vehicle)>45)continue
-   const p=poseM(vehicle),seed=vehicle.route+Number(vehicle.key.split('@')[1])/5
+   if(vehicle.empty||dist(cam,vehicle)>45)continue
+   const p=poseM(vehicle),seed=vehicle.route+(vehicle.coach?vehicle.trip:Math.floor(Number(vehicle.key.split('@')[1])/5))
    const count=Math.min(localSeats.length,Math.max(1,Math.round(vehicle.load/vehicle.capacity*12)))
    for(let j=0;j<count;j++){
     const [s,i]=localSeats[j],x=s*.72,z=-1.9+i*.888

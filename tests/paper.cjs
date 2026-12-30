@@ -86,6 +86,13 @@ for(const r of book)for(let day=0;day<3;day++){
   assert(plain.includes('Central Time')&&plain.includes('To board, '))
   for(const name of [a.points[0],a.points.at(-1)])assert(plain.includes('<strong>'+esc(name)+'</strong>'))
   assert.equal(plain.includes('id="rideWay"'),!!paper.reverse)
+  if(!a.line&&['coach','bus'].includes(a.plate)){
+   embedded=true;playableLines=[{line:'1'}]
+   const picker=boardingSelector(a)
+   assert(picker.includes('data-action="coach"'))
+   assert.equal(picker.split('<option ').length-1,board.starts.length)
+   embedded=false;playableLines=[]
+  }
   if(a.line){
    playableLines=[{line:a.line,stop:a.points[0],through:true,inbound:!!(a.inbound||a.viaLakewood)}]
    const control=boardingSelector(a)

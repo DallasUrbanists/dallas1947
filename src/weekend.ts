@@ -109,9 +109,7 @@ function regionalActors(sec,dayIndex){
     if(rail){
       const z=-235-93*entry+147*exit,a=trackX(z-7),b=trackX(z+7)
       out.push({...seed,x:(a+b)/2-12.4*(lane+1),z,yaw:Math.atan2(b-a,14),halfW:1.54,halfL:9.78})
-    }else if(bus){
-      out.push({...seed,x:lane?230.6:223.15,z:-45-24*entry+26*exit,yaw:0,halfW:1.23,halfL:4.75})
-    }else{
+    }else if(!bus){
       out.push({...seed,x:827.98+4.38*(entry+exit),z:lane?-154:-144.35,yaw:Math.PI/2,halfW:1.26,halfL:7.18})
     }
   }

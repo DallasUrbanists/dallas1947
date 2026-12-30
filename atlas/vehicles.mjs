@@ -3,7 +3,7 @@ const ink='192828',rubber='20252a',glass='264555',edge='a1afb0',silver='cad2ce',
 const red='a93024',green='294539',black='283338'
 // Each coach family has its own belt, window band, roof, lettering and proportions.
 // Less photographed regional fleets use period analogues. See private equipment ledger.
-const fleets={
+export const fleets={
  tram:['a93420','ffe2ac','857461','DALLAS RAILWAY',6.15,11],
  pcc:['bc302a','fff8e4','c1cbc8','DALLAS',7.15,12],
  trolley:['ab3323','ffe7ba','b9b6a2','DALLAS RAILWAY',5.52,8],

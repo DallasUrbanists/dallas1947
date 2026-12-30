@@ -51,10 +51,10 @@ function atlasScene(){
  function add(v,name,line='',current=false,reverse=false){
   const p=poseM(v)
   const route=v.kind&&v.route!=null?operatingLine(v.route):null
-  vehicles.push({name,line,current,inbound:!!route?.inbound,viaLakewood:!!route?.viaLakewood,center:atlasFeet(p),angle:atlasBearing(p.yaw+(reverse?PI:0))})
+  vehicles.push({name,line,badge:route?.coach?route.line:undefined,current,inbound:!!route?.inbound,viaLakewood:!!route?.viaLakewood,center:atlasFeet(p),angle:atlasBearing(p.yaw+(reverse?PI:0))})
  }
- for(const v of services)add(v,v.line+' · '+v.destination,v.electricRail?operatingLine(v.route).id:v.line,mode==='local'&&v.key===riding?.key)
- vehicles.push(...distantElectric)
+ for(const v of services)if(!v.empty)add(v,v.line+' · '+v.destination,v.electricRail||v.coach?operatingLine(v.route).id:v.line,mode==='local'&&v.key===riding?.key)
+ vehicles.push(...distantElectric,...distantCoaches)
  add(train,'620 · '+destination(train.dir),'',aboard(),train.dir<0)
  add(consist(sec)[1],'Union Terminal · Track 1','',mode==='coach',trainTime(sec).u>71)
  for(const v of regional)if(['train','interurban','coach'].includes(v.kind))add(v,v.line+' · '+v.dest)
@@ -68,7 +68,7 @@ function atlasScene(){
   const n=Math.ceil(Math.hypot(x-a,z-b)/20)
   for(let k=0;k<n;k++)edge.push(atlasFeet(metres({x:mix(x,a,k/n),z:mix(z,b,k/n)})))
  }
- const tracks=cityLines.map(r=>r.points.filter(p=>p.s<=r.length).map(p=>atlasFeet(world(p,11.65-r.lateral,0))))
+ const tracks=[...cityLines,...coachRoads].map(r=>r.points.filter(p=>p.s<=r.length).map(p=>atlasFeet(world(p,11.65-r.lateral,0))))
  return {center:atlasFeet(fix),angle:atlasBearing(fix.yaw),vehicles,edge,tracks,
   date:dayLabel[activeDay],clock:clock(sec,false),
   stops:localRoutes.flatMap(r=>r.stops.slice(0,-1).flatMap((s,i)=>s.inside===false?[]:[{line:r.line,inbound:!!r.inbound,viaLakewood:r.viaLakewood,destination:r.destination,name:s.name,i,center:atlasFeet(metres(stopSpot(s)))}]))}

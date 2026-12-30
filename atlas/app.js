@@ -237,11 +237,17 @@ function atlasNetwork(city,services){
  const bundles=new Map()
  const remote=services.map(s=>{
   const train=s.group==='Railroad',electricCar=s.plate==='interurban'
-  const origin=s.name==='Denison line'?city.denison[0]:train?union:electricCar?electric:coach
+  const op=s.companies[0],gate=city.coachAccess?.stands[op]
+  // Assign parallel curb positions for simultaneous timetable calls.
+  const bay={'Fort Worth local':1,'Greenville via Garland':1,'Memphis via Texarkana':2,
+   'San Antonio via Austin':1,'Houston via Waco':2,'Corpus Christi through service':2,'Tulsa via Sherman':0,
+   'El Paso via Ranger':1,'Oklahoma City via Denton':2,'Golden Gate Limited':1,'Pacific Coast Limited':1}[s.name]||0
+  const origin=gate?.[bay]??(s.name==='Denison line'?city.denison[0]:train?union:electricCar?electric:coach)
   const positions=new Map([['Dallas',origin]])
   function leg([key,...stops]){
    if(!key)return [origin]
-   const points=[origin,...roads[key]]
+   const tie=gate&&city.coachAccess.paths[op][key]
+   const points=tie?[origin,...tie,...roads[key].slice(city.coachAccess.skip[key])]:[origin,...roads[key]]
    for(const stop of stops){
     const p=geo(Array.isArray(stop)?[stop[0],-stop[1]]:towns[stop])
     points.push(p)
@@ -444,7 +450,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    symbols.push('<g data-unit="'+i+'" transform="translate('+x+' '+y+')" style="cursor:pointer"><title>'+label+'</title>'+
     '<g transform="rotate('+angle+') scale('+(small?.6:1)+')" fill="'+ink+'" stroke="#fffaf0" stroke-width="2">'+
     '<path d="M-5 -8 0 -16 5 -8"/><circle r="10"/></g>'+
-    (!small&&v.line?'<text y="3.6" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700" font-size="10">'+esc(v.line)+'</text>':'')+'</g>')
+    (!small&&v.line?'<text y="3.6" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700" font-size="10">'+esc(v.badge||v.line)+'</text>':'')+'</g>')
   }
   if(pin){
    symbols.push('<g pointer-events="none" transform="translate('+screen(pin.center)+')"><path fill="#ac3f24" stroke="white" stroke-width="2" d="M0 0 Q-12-14-12-21 A12 12 0 1 1 12-21 Q12-14 0 0Z"/><circle cy="-21" r="4" fill="white"/></g>')

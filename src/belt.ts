@@ -27,7 +27,7 @@ function corridorIndex(){
  }
  const outer=p=>p.z>266||p.z< -336||p.x>1390||p.x< -96
  const laid=new Set()
- for(const r of cityLines){
+ for(const r of [...cityLines,...coachRoads]){
   for(let i=1;i<r.points.length;i++){
    const a=r.points[i-1],b=r.points[i],n=Math.ceil((b.s-a.s)/12)
    for(let j=0;j<n;j++){
@@ -61,15 +61,15 @@ function corridorIndex(){
   const p=r.back?r.points.at(-1):r.points[0]
   put({...world(p,0,r.back?4:-4),yaw:p.yaw,len:8},'electric')
  }
- for(const [routeIndex,r] of cityLines.entries()){
+ for(const [routeIndex,r] of [...cityLines,...coachRoads].entries()){
  // Beckley uses a separate Marsalis approach on its final leg.
- if(routeIndex%2&&(r.inbound||r.line!=='22'))continue
+ if(!r.coach&&routeIndex%2&&(r.inbound||r.line!=='22'))continue
  for(let i=0;i*18<r.length;i++){
   const p=localAlong(r.points,i*18)
   if(!outer(p)||p.x<1460&&p.z<320&&p.z> -410)continue
   if(p.z< -565&&p.z> -1950&&p.x<10)continue
   for(const side of [-1,1]){
-   const id=routeIndex*3000+i*2+Number(side===1),seed=Math.abs(Math.sin(739*id+.13)*4573)%1
+   const id=routeIndex*(r.coach?5000:3000)+i*2+Number(side===1),seed=Math.abs(Math.sin(739*id+.13)*4573)%1
    const shop=seed>.79||p.z>320&&p.z<880,industrial=p.z< -430&&p.z> -1890
    const q={...world(p,(shop?21:25)*side-r.lateral,0),yaw:p.yaw-side*PI/2,id,seed,shop,industrial}
    if(seed<.13||gap(q)<19||near(q).some(c=>c.electric.some(t=>Math.hypot(t.x-q.x,t.z-q.z)<19)||c.stops.some(v=>Math.abs(local(v,q).z-22)<10&&local(v,q).x>0)||

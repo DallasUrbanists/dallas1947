@@ -72,6 +72,14 @@ function paintPaper(){
 // Only the embedded game supplies operating lines. Keep the standalone
 // pamphlet and non-operating cards independent of gameplay controls.
 function boardingSelector(r){
+ if(!r.line&&['coach','bus'].includes(r.plate)&&embedded&&playableLines.length){
+  const b=paper.board,k=b.names.indexOf('Dallas'),arrive=k===b.names.length-1
+  const times=b.starts.map((t,j)=>t+b.byTrip[j][k])
+  const selected=paper.trip!=null?Number(paper.trip):Math.max(0,times.findIndex(t=>t>=gameClock))
+  return '<div class="startCar"><label for="rideTrip">Dallas '+(arrive?'arrival':'departure')+'</label><select id="rideTrip" aria-label="Select a trip">'+
+   times.map((t,j)=>'<option value="'+j+'" '+(selected===j?'selected':'')+'>'+paperTime(t)+'</option>').join('')+
+   '</select><button data-action="coach">'+(arrive?'Meet arrival':'Meet coach')+'</button></div>'
+ }
  const electric=r.name==='Denison line'&&embedded&&playableLines.length
  const line=electric?{stop:paper.back?'Arrive at Interurban Terminal':'Interurban Terminal · to city limit'}:playableLines.find(x=>x.through&&x.line===r.line&&!!x.inbound===!!(r.inbound||r.viaLakewood))
  if(!line)return ''
@@ -556,6 +564,10 @@ function actOnTrip(action){
   navigateAtlas('game-map')
  }else if(embedded){
   const i=b.names.indexOf('Dallas'),j=Number(p.face.querySelector('#rideTrip')?.value??p.trip)
+  if(action==='coach'&&b.starts[j]!=null){
+   window.parent.postMessage({type:'coach',id:p.id,day:p.day,back:p.back,trip:j},'*')
+   return
+  }
   if(action==='electric'&&r.name==='Denison line'&&b.starts[j]!=null){
    window.parent.postMessage({type:'electric',day:p.day,back:p.back,trip:j},'*')
    return

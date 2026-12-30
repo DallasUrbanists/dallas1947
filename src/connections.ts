@@ -99,7 +99,7 @@ function connectionHud(){
    routeMarkers(r.stops,true)
    $('journey').title=a.name+' · N for connections'
    $('endOfLine').textContent=(a.open?'At ':'Next ')+(a.stop+1)+' of '+r.stops.length
-   $('routeRun').style.width=clamp(100*(a.s-r.stops[0].s)/(r.stops.at(-1).s-r.stops[0].s),0,100)+'%'
+   $('routeRun').style.width=clamp(100*((a.progress??a.s)-r.stops[0].s)/(r.stops.at(-1).s-r.stops[0].s),0,100)+'%'
    $('bead').style.left=$('routeRun').style.width
  }else if(mode==='foot'&&!viewing){
    const a=nearestConnection(player,9)

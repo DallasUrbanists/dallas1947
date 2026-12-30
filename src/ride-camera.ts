@@ -261,7 +261,8 @@ function partitionCabin(batch,v){
   let dest=parts.base
   // The suspended luggage racks run the length of the railway coach.
   // Hide them as a unit with the roof in an elevated aisle view.
-  const rack=v.key==='coach'&&bottom>3.48&&top<3.6&&side>.9&&end>8
+  const rack=v.car.coach?bottom>2.59&&top<2.76&&side>.57&&end>2.3:
+   v.key==='coach'&&bottom>3.48&&top<3.6&&side>.9&&end>8
   if(rack||bottom>=v.ceiling-.08)dest=parts.roof
   else if(top>v.floor+.04){
    if(Math.abs(z)>v.half-.53&&end>v.half-.53)dest=z>0?parts.front:parts.rear

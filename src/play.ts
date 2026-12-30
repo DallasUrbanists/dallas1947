@@ -54,7 +54,7 @@ function notify(msg){
  $('notify').textContent=msg;$('notify').hidden=false;noticeEnd=performance.now()+3200
 }
 function refresh(){
- train=transit(sec);services=localTraffic(sec,activeDay).concat(electricTraffic(sec,activeDay))
+ train=transit(sec);services=localTraffic(sec,activeDay).concat(electricTraffic(sec,activeDay),coachTraffic(sec,activeDay))
  regional=MILESTONE>=4?regionalActors(sec,activeDay):[]
  syncRider()
  streetFlow(sec)
@@ -420,6 +420,7 @@ function jump(t,i=-1){
  resume();notify(dayLabel[activeDay]+'  ·  '+clock(sec,false))
 }
 function show(which){
+ if(which==='lines'&&riding?.coach)which='coaches'
  if(which==='lines'&&riding?.electricRail){
   if(typeof history!=='undefined')history.pushState(null,'','#atlas/routes/'+operatingLine(riding.route).id)
   openAtlas();return

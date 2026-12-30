@@ -1,4 +1,4 @@
-# Playable coverage · Expansion 01–06
+# Playable coverage · Expansion 01–07
 
 Generated with `node tests/expansion.cjs --write` after a build. 81 cards, 16 carriers, 483 direction and calendar boards, 14798 listed trips including repeated return listings.
 
@@ -68,28 +68,28 @@ Service | Carrier | Fleet | Return | Calls | Crossings | Trips | mph | Gameplay 
 35 · Western Heights | drt | Bus | 35 | 9/11 | 5 | 53/53 · 59/59 · 43/43 | 13.2 | Through ride (13 calls, city limit applies) | Pass | Corridor tests · civil review open
 Denison line | ter | interurban | Reverse | 1/10 | 1 | 16/16 · 16/16 · 16/16 | 23.4 | Dallas to limit · inbound ride | Pass | Boundary tests · approach inferred
 Waco line | ter | interurban | Reverse | 1/9 | 3 | 16/16 · 16/16 · 16/16 | 22.1 | No through ride | Pass | Open
-Fort Worth local | tmc | coach | Reverse | 1/4 | 3 | 34/34 · 34/34 · 34/34 | 25.0 | No through ride | Pass | Open
-Fort Worth express | tmc | coach | Reverse | 1/2 | 3 | 26/26 · 26/26 · 26/26 | 31.2 | No through ride | Pass | Open
-Jefferson Highway · plant service | metro | bus | Reverse | 1/2 | 3 | 5/5 · 5/5 · 5/5 | 16.2 | No through ride | Pass | Open
-Sherman via Celina | celina | coach | Reverse | 1/3 | 5 | 4/4 · 4/4 · 4/4 | 20.6 | No through ride | Pass | Open
-Fort Worth | swg | coach | Reverse | 1/2 | 3 | 9/8 · 9/8 · 9/8 | 37.5 | No through ride | Pass | Open
-Greenville via Garland | swg | coach | Reverse | 1/4 | 1 | 5/5 · 5/5 · 5/5 | 28.2 | No through ride | Pass | Open
-Memphis via Texarkana | swg | coach | Reverse | 1/5 | 1 | 5/5 · 5/5 · 5/5 | 25.8 | No through ride | Pass | Open
-Oklahoma City via Denton | swg | coach | Reverse | 1/7 | 3 | 4/4 · 4/4 · 4/4 | 28.3 | No through ride | Pass | Open
-Tulsa via Sherman | swg | coach | Reverse | 1/7 | 3 | 3/3 · 3/3 · 3/3 | 31.9 | No through ride | Pass | Open
-McAlester | swg | coach | Reverse | 1/9 | 3 | 3/3 · 3/3 · 3/3 | 28.3 | No through ride | Pass | Open
-El Paso via Ranger | swg | coach | Reverse | 1/15 | 3 | 2/2 · 2/2 · 2/2 | 30.2 | No through ride | Pass | Open
-Abilene via Breckenridge | swg | coach | Reverse | 1/7 | 3 | 2/2 · 2/2 · 2/2 | 29.2 | No through ride | Pass | Open
-San Antonio via Austin | swg | coach | Reverse | 1/16 | 1 | 4/4 · 4/4 · 4/4 | 28.6 | No through ride | Pass | Open
-Houston via Waco | swg | coach | Reverse | 1/12 | 1 | 3/3 · 3/3 · 3/3 | 29.8 | No through ride | Pass | Open
-Corpus Christi through service | swg | coach | Reverse | 1/10 | 1 | 2/2 · 2/2 · 2/2 | 31.1 | No through ride | Pass | Open
-Houston express | ct | coach | Reverse | 1/2 | 3 | 9/9 · 9/9 · 9/9 | 40.2 | No through ride | Pass | Open
-Golden Gate Limited | ct | coach | Reverse | 1/3 | 3 | 1/1 · 1/1 · 1/1 | 29.0 | No through ride | Pass | Open
-Pacific Coast Limited | ct | coach | Reverse | 1/3 | 3 | 1/1 · 1/1 · 1/1 | 28.5 | No through ride | Pass | Open
-Sherman–Houston connection | sft | coach | Reverse | 1/6 | 6 | 2/2 · 2/2 · 2/2 | 31.9 | No through ride | Pass | Open
-Oklahoma City connection | sft | coach | Reverse | 1/3 | 3 | 2/2 · 2/2 · 2/2 | 28.3 | No through ride | Pass | Open
-El Paso via Fort Worth | aa | coach | Reverse | 1/5 | 3 | 1/1 · 1/1 · 1/1 | 33.7 | No through ride | Pass | Open
-St. Louis connection | aa | coach | Reverse | 1/2 | 3 | 1/1 · 1/1 · 1/1 | 31.0 | No through ride | Pass | Open
+Fort Worth local | tmc | coach | Reverse | 1/4 | 3 | 34/34 · 34/34 · 34/34 | 25.1 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Fort Worth express | tmc | coach | Reverse | 1/2 | 3 | 26/26 · 26/26 · 26/26 | 31.3 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Jefferson Highway · plant service | metro | bus | Reverse | 1/2 | 3 | 5/5 · 5/5 · 5/5 | 16.3 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Sherman via Celina | celina | coach | Reverse | 1/3 | 5 | 4/4 · 4/4 · 4/4 | 20.7 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Fort Worth | swg | coach | Reverse | 1/2 | 3 | 9/8 · 9/8 · 9/8 | 37.5 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Greenville via Garland | swg | coach | Reverse | 1/4 | 1 | 5/5 · 5/5 · 5/5 | 28.2 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Memphis via Texarkana | swg | coach | Reverse | 1/5 | 1 | 5/5 · 5/5 · 5/5 | 25.8 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Oklahoma City via Denton | swg | coach | Reverse | 1/7 | 3 | 4/4 · 4/4 · 4/4 | 28.3 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Tulsa via Sherman | swg | coach | Reverse | 1/7 | 3 | 3/3 · 3/3 · 3/3 | 31.9 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+McAlester | swg | coach | Reverse | 1/9 | 3 | 3/3 · 3/3 · 3/3 | 28.3 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+El Paso via Ranger | swg | coach | Reverse | 1/15 | 3 | 2/2 · 2/2 · 2/2 | 30.2 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Abilene via Breckenridge | swg | coach | Reverse | 1/7 | 3 | 2/2 · 2/2 · 2/2 | 29.2 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+San Antonio via Austin | swg | coach | Reverse | 1/16 | 1 | 4/4 · 4/4 · 4/4 | 28.6 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Houston via Waco | swg | coach | Reverse | 1/12 | 1 | 3/3 · 3/3 · 3/3 | 29.8 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Corpus Christi through service | swg | coach | Reverse | 1/10 | 1 | 2/2 · 2/2 · 2/2 | 31.1 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Houston express | ct | coach | Reverse | 1/2 | 3 | 9/9 · 9/9 · 9/9 | 40.2 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Golden Gate Limited | ct | coach | Reverse | 1/3 | 3 | 1/1 · 1/1 · 1/1 | 29.0 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Pacific Coast Limited | ct | coach | Reverse | 1/3 | 3 | 1/1 · 1/1 · 1/1 | 28.5 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Sherman–Houston connection | sft | coach | Reverse | 1/6 | 6 | 2/2 · 2/2 · 2/2 | 31.9 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+Oklahoma City connection | sft | coach | Reverse | 1/3 | 3 | 2/2 · 2/2 · 2/2 | 28.3 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+El Paso via Fort Worth | aa | coach | Reverse | 1/5 | 3 | 1/1 · 1/1 · 1/1 | 33.7 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
+St. Louis connection | aa | coach | Reverse | 1/2 | 3 | 1/1 · 1/1 · 1/1 | 31.0 | Dallas to limit · inbound ride | Pass | Coach tests · curb estimated
 Texas Sunshine Special | tp | steam | Reverse | 1/8 | 12 | 1/1 · 1/1 · 1/1 | 33.8 | No through ride | Pass | Open
 California Sunshine Special | tp | steam | Reverse | 1/6 | 7 | 1/1 · 1/1 · 1/1 | 39.0 | No through ride | Pass | Open
 The Texan | tp | steam | Reverse | 1/7 | 12 | 1/1 · 1/1 · 1/1 | 40.1 | No through ride | Pass | Open
