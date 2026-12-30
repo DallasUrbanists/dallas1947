@@ -1,0 +1,63 @@
+#bridges{width:min(1180px,91%);margin:28px auto 72px;color:var(--ink)}
+#bridges h1,#bridges h2{font:normal 32px/1.12 Georgia,serif;letter-spacing:-.025em;margin:6px 0}
+#bridges h1{font-size:clamp(36px,4.5vw,54px)}
+#bridges h3{font-size:17px;margin:22px 0 8px}
+#bridges h3 small,#brCount{color:var(--muted);font:14px system-ui;margin-left:6px}
+#brCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,345px),1fr));gap:20px}
+#brCards .rdCard{--accent:#17634d}
+#brCards strong{display:block;margin-top:18px;color:var(--green)}
+#bridges .rdBack,.brCross{color:var(--green);font-weight:600;margin-top:12px;min-height:36px}
+.brLayout{display:grid;grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);gap:18px;align-items:start}
+.brFigure{display:block;width:100%;background:#f5f2e6;border-radius:7px}
+.brFigure text{fill:#133c34;stroke:#f7f4e8;stroke-width:6px;stroke-linejoin:round;paint-order:stroke;font:600 19px 'Segoe UI',sans-serif}
+.brPick{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#brSelect,.brVisit,#bridges button.claimBadge{background:#fffcf4;color:#155445;border:1px solid #acae96;padding:8px 11px;border-radius:7px;font:600 15px system-ui}
+#bridges button.claimBadge{font-size:13px;color:var(--tone)}
+#bridges .brVisit,#bridges button[aria-pressed=true]{background:#17634d;color:white}
+#bridges .brVisit{margin-top:10px}
+#bridges dl{display:grid;grid-template-columns:auto 1fr;gap:9px 6px;font-size:15px;border-top:1px solid var(--line);padding-top:13px;margin:10px 0}
+#bridges dd{margin:0;text-align:right;font-weight:600}
+#bridges dt{color:var(--muted)}
+#bridges .rdLines button{margin-top:0}
+#bridges button:hover,#streets .brCross:hover{text-decoration:underline}
+
+.brTracks{display:grid;align-items:center;grid-template-columns:auto repeat(8,1fr);gap:5px;margin-top:14px}
+.brTracks span{font-size:14px;margin-right:4px}
+#bridges .brTracks button{text-align:center;display:grid;place-items:center;padding:0;min-height:36px;border-radius:6px;background:var(--card);color:var(--ink);border:1px solid #acae96;font-weight:600}
+#bridges .brTracks button[aria-pressed=true]{background:#a33721;border-color:#a33721}
+.brFigure [data-passage] text{cursor:pointer}
+.brFigure [data-passage]:hover text{fill:#17634d;text-decoration:underline}
+.brColumn{display:grid;gap:18px;min-width:0}
+#bridges .brSections h3:first-child{margin-top:0}
+#bridges .brHint{margin:11px 0 0;color:var(--muted);font-size:14px}
+.brFigure [data-passage] path{pointer-events:stroke;cursor:pointer}
+.brFigure [data-passage]:hover path{stroke:#16846645}
+.brFigure [data-passage^="T"]:hover path{stroke:#ca512573}
+.brModel{--focus:#17634d}
+.brModel[data-level=rail]{--focus:#b04523}
+.brModel output{display:flex;gap:8px;align-items:center;color:var(--focus);font-weight:600}
+.brModel output:before{content:'';width:16px;height:5px;background:currentColor;border-radius:3px}
+.brModel canvas{display:block;width:100%;height:auto;aspect-ratio:1.6;touch-action:none;cursor:grab;border-radius:7px;background:radial-gradient(ellipse at 50% 75%,#d3ccb8,transparent 62%),linear-gradient(#e1e8df,#f3efdf)}
+.brModel canvas:active{cursor:grabbing}
+.brTools{display:flex;gap:6px;margin-top:12px;align-items:center}
+.brTools button{font:600 14px system-ui;color:#155445;background:var(--card);border:1px solid #acae96;border-radius:7px;min-width:36px;min-height:38px;padding:6px 10px}
+.brTools [data-cut]{margin-right:auto}
+.brTools button:disabled{opacity:.5;cursor:default}
+.brTools [data-view=in],.brTools [data-view=out]{font-size:19px;line-height:1}
+@media(max-width:1000px){#bridges .brPick h2{font-size:25px}.brLayout .rdRead{padding:14px}}
+@media(max-width:800px){.brLayout{grid-template-columns:1fr}.brColumn{display:contents}.brPlanPanel{order:-2}.brModel{order:-1}#bridges .brPick h2{font-size:25px}}
+@media(max-width:820px){main>nav[aria-label="Atlas"] button[data-tab] svg{display:none}}
+@media(max-width:525px){
+ #bridges .rdRead{padding:12px}
+ .brTracks{grid-template-columns:repeat(8,1fr);gap:4px}
+ .brTracks span{display:none}\n .brTools button{font-size:13px;padding:5px 7px;min-width:32px}
+ .brFigure text{font-size:21px}
+ main>nav[aria-label="Atlas"] button[data-tab]{font-size:clamp(11px,2.96vw,14px)}
+}
+@media(max-width:374px){
+ main>nav[aria-label="Atlas"]{flex-wrap:wrap}
+ main>nav[aria-label="Atlas"] button[data-tab]{flex:auto;justify-content:center;height:34px}
+ #atlasSearch:not(:has(input:focus)){order:2;flex:1 0 50%;max-width:none;border-color:#b2ae95}
+ #auditTools{order:3}
+ #auditTools .auditSwitch{flex-direction:row;padding-inline:6px}
+}

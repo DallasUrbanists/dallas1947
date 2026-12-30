@@ -216,5 +216,5 @@ function beyondSurvey(p){
 function neighborhoodWalk(p){
  if(!beyondSurvey(p)||terminalDistrict(p))return false
  const q=metres(p)
- return environment.land(q)
+ return relief.landing(q)||environment.land(q)
 }

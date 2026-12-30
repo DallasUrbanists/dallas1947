@@ -1,0 +1,49 @@
+.biKinds{display:flex;gap:5px 20px;flex-wrap:wrap;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.biKinds button{padding:6px 0 10px;border-bottom:3px solid transparent;color:var(--muted);font-weight:600}
+.biKinds button[aria-pressed=true]{color:var(--green);border-color:var(--brick)}
+.bi{min-width:0;overflow-wrap:anywhere}
+.bi nav,.biCaption,.biKey{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.bi nav{padding:5px 0 0;border:0;background:transparent;position:static}
+.bi button{font-size:14px;color:var(--green);font-weight:600;min-height:36px;text-align:left}
+.biRecord button{display:block}
+.biRecord p{margin:8px 0}
+.bi small{display:block;line-height:1.45}
+.biCaption{font-size:15px;margin-top:12px}
+.biCaption span,.biKey{font-size:13px;color:var(--muted)}
+#streets .biCaption h3{margin:0}
+#biAt{font-weight:600;color:var(--brick);font-variant-numeric:tabular-nums}
+#biRange{margin:4px 0;width:100%;height:32px;accent-color:var(--green);cursor:pointer}
+#biDraw{border:1px solid var(--line);border-radius:8px;background:#f8f6eb;padding:0 12px 10px}
+#biDraw svg{width:100%;display:block;font:15px "Segoe UI",sans-serif}
+#biDraw .biCaption{border-top:1px solid var(--line);padding:12px 0 7px}
+#biDraw .biCaption:first-child{border:0;padding-top:0}
+[data-chart]{cursor:crosshair}
+.biKey{justify-content:center;gap:6px 14px}
+.biKey span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;background:#87998e}
+.biKey span:has(+span):first-child:before{background:#164b43}
+.biKey span[data-rail]:before{height:3px;border-block:1px solid #164b43;background:none}
+.biKey span[data-stop]:before{background:#295f84;border-radius:50%}
+.biKey span[data-door]:before{background:#ac442d}
+.biPoint{margin-top:8px;color:var(--green);font-weight:600}
+.biClear{display:flex;justify-content:space-between;font-size:14px;color:var(--green);padding-inline:4%}
+.biClear span{font-weight:600}
+#biDraw [data-chart="plan"] text{paint-order:stroke;stroke:#e4cfaa;stroke-width:3px}
+.bi details{border-top:1px solid var(--line)}
+.bi summary{padding:13px 2px;font-weight:600;cursor:pointer;color:var(--green)}
+.bi summary:hover{color:var(--brick)}
+.bi table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.bi th,.bi td{text-align:right;padding:9px 3px;vertical-align:top;border-top:1px solid var(--line)}
+.bi th:first-child{text-align:left;width:42%}
+.bi thead th{background:#eeeada;font-weight:600}
+#streets .bi th small{font-size:12px;font-weight:400;margin-top:2px}
+.biFace article{border-top:1px solid var(--line);padding:10px 0}
+.biFace button{margin-right:12px}
+@media(max-width:620px){
+ .biKinds{gap:0 13px;font-size:14px}
+ #biDraw{padding-inline:5px}
+ #biDraw svg{font-size:18px}
+ .biCaption,.bi table{font-size:13px}
+ .bi th:first-child{width:33%}
+ .bi td,.bi th{padding:7px 2px}
+ .biKey{font-size:12px;gap:4px 8px}
+}

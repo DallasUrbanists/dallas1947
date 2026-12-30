@@ -25,6 +25,11 @@ const cityLimit=municipalBoundary(DALLAS_RINGS)
 function cityStep(p){
  const {inside,near}=cityLimit(atlasFeet(metres(p)))
  if(near&&performance.now()>noticeEnd)notify('Dallas city limits  ·  M opens the map')
+ if(inside&&relief.active){
+  const next=relief.step(metres(player),metres(p),surfaceOf(player))
+  if(!next)return false
+  p.surface=next.id
+ }
  return inside&&openPoint(p)
 }
 
@@ -59,7 +64,12 @@ function atlasScene(){
  add(consist(sec)[1],'Union Terminal · Track 1','',mode==='coach',trainTime(sec).u>71)
  for(const v of regional)if(['train','interurban','coach'].includes(v.kind))add(v,v.line+' · '+v.dest)
  // The walking boundary now coincides with all seven Atlas rings.
- return {center:atlasFeet(fix),angle:atlasBearing(fix.yaw),vehicles,citywide:true,
+ const levels=relief.all.filter(c=>c.thickness).map(c=>({
+  id:c.id,label:c.label||c.id,
+  ring:[c.lo,{x:c.hi.x,z:c.lo.z},c.hi,{x:c.lo.x,z:c.hi.z}].map(atlasFeet)
+ }))
+ const surface=surfaceOf(vehicleCameraInfo()?.car||player)
+ return {center:atlasFeet(fix),surface,levels,angle:atlasBearing(fix.yaw),vehicles,citywide:true,
   canVisit:mode==='foot'&&!blink&&!viewing,ways:environment.mapWays,
   date:dayLabel[activeDay],clock:clock(sec,false),
   stops:localRoutes.flatMap(r=>r.stops.slice(0,-1).flatMap((s,i)=>s.inside===false?[]:[{line:r.line,inbound:!!r.inbound,viaLakewood:r.viaLakewood,destination:r.destination,name:s.name,i,center:atlasFeet(metres(stopSpot(s)))}]))}

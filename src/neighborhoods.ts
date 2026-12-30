@@ -23,10 +23,17 @@ const neighborhoodStops=[
  ['Honey Springs','Fields at the edge of town'],
  ['Downtown','Main Street at Akard']
 ]
-function walkingArrival(target,yaw=null){
+function walkingArrival(target,yaw=null,surface=undefined){
  if(!cityLimit(atlasFeet(target)).inside)return null
  // A cross-city map jump can land outside the current collision window.
  streetFlow(sec)
+ if(relief.active){
+  const id=surface??(surfaceOf(player)!=='ground'&&relief.at(target,player.surface)!==null?player.surface:'ground')
+  if(id!=='ground'||relief.bridgeAt(target)){
+   const spot={...fromMetres(target),surface:id,yaw:yaw??1.26,pitch:-.055}
+   return relief.support(target,id)&&openPoint(spot)?spot:null
+  }
+ }
  function safe(p,angle){
   if(!cityLimit(atlasFeet(p)).inside||environment.wet(p)||environment.rail(p,1.6)||environment.solid(p))return
   const q=fromMetres(p)

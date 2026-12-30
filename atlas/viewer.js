@@ -1,5 +1,5 @@
 // A single context per open record. Geometry stays in the game's metric frame.
-function modelView(canvas,b){
+function modelView(canvas,b,scene=null){
  const gl=canvas.getContext('webgl2',{antialias:true,alpha:true})
  if(!gl)throw Error('WebGL 2 unavailable')
  const pg=gl.createProgram()
@@ -12,9 +12,10 @@ function modelView(canvas,b){
  shader(gl.VERTEX_SHADER,[
  'layout(location=0) in vec3 xyz;layout(location=1) in vec3 rgb;layout(location=2) in vec2 tex;',
  'uniform vec3 eye,u,v,f;out vec2 st;out vec3 col,pos;',
- 'void main(){vec3 q=xyz-eye;float w=dot(q,f);gl_Position=vec4(dot(q,u),dot(q,v),w*1.00006-.14,w);col=rgb;pos=xyz;st=tex;}'])
+ scene?scene.vertex:'void main(){vec3 q=xyz-eye;float w=dot(q,f);gl_Position=vec4(dot(q,u),dot(q,v),w*1.00006-.14,w);col=rgb;pos=xyz;st=tex;}'])
  shader(gl.FRAGMENT_SHADER,[
  'precision highp float;in vec2 st;uniform sampler2D letters;uniform float night;in vec3 col,pos;out vec4 pixel;',
+ scene?.uniforms||'',
  'void main(){vec3 n=normalize(cross(dFdx(pos),dFdy(pos)));float sun=max(dot(n,normalize(vec3(-.52,.75,-.4))),0.);',
  'vec3 base=st.x>=0.?texture(letters,st).rgb:col;',
  'vec3 day=base*(.81+.13*n.y+.32*sun);',
@@ -23,12 +24,12 @@ function modelView(canvas,b){
  'if(abs(st.x+3.)<.1)dark=mix(dark,vec3(1.,.75,.37),lit*.84);',
  'if(st.x>=0.||abs(st.x+5.)<.1)dark=base*1.3;',
  'dark+=vec3(.34,.18,.065)*exp(-max(pos.y,0.)*.22)*base;',
- 'pixel=vec4(mix(day,dark,night),1.);}'])
+ scene?.fragment||'pixel=vec4(mix(day,dark,night),1.);}'])
  gl.linkProgram(pg)
  if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pg))
  gl.useProgram(pg);gl.enable(gl.DEPTH_TEST)
- const {build,atlas,surroundings}=atlasModels()
- const main=build(b.key,2)
+ const kit=atlasModels(),{build,atlas,surroundings}=kit
+ const main=scene?scene.mesh(kit):build(b.key,2)
  const tex=gl.createTexture()
  gl.bindTexture(gl.TEXTURE_2D,tex)
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
@@ -66,6 +67,7 @@ function modelView(canvas,b){
   gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
   const s=Math.sin(yaw),c=Math.cos(yaw),t=Math.sin(pitch),r=Math.cos(pitch)
   const F=[s*r,-t,c*r],f=2.55,D=zoom*1.52*Math.max(1,h/w)*(block?Math.max(90,size):size)
+  if(scene)return scene.draw({gl,loc,vao:focus.vao,w,h,yaw,pitch,zoom,shift})
   gl.uniform3fv(loc('eye'),center.map((x,i)=>x-F[i]*D+(i===1?shift:0)))
   gl.uniform3fv(loc('u'),[c*f*h/w,0,-s*f*h/w])
   gl.uniform3fv(loc('v'),[s*t*f,r*f,c*t*f])
@@ -75,10 +77,31 @@ function modelView(canvas,b){
   }
  }
  const limit=(x,a,b)=>Math.max(a,Math.min(b,x))
- const move=(x,y,pan)=>{if(pan)shift+=y*size*zoom/400;else{yaw-=x*.009;pitch=limit(pitch+y*.007,-.08,1.53)}}
+ const move=(x,y,pan)=>{if(pan)shift+=y*(scene?65:size)*zoom/400;else{yaw-=x*.009;pitch=limit(pitch+y*.007,scene ? .015 : -.08,1.53)}}
  const scale=f=>zoom=limit(zoom*f,.08,3)
+ let frame=0
+ function stop(){cancelAnimationFrame(frame);frame=0}
+ function aim(target){
+  stop()
+  const start=performance.now(),from={yaw,pitch,zoom,shift,...scene.center}
+  const angle=target.yaw-yaw,turn=Math.atan2(Math.sin(angle),Math.cos(angle))
+  const instant=!scene.ready||matchMedia('(prefers-reduced-motion: reduce)').matches
+  scene.ready=true
+  function tick(){
+   const t=instant?1:Math.min(1,(performance.now()-start)/460)
+   const u=t*t*(3-2*t),between=(a,b)=>a+(b-a)*u
+   yaw=from.yaw+turn*u
+   pitch=between(from.pitch,target.pitch)
+   zoom=between(from.zoom,1)
+   shift=from.shift*(1-u)
+   for(const k of ['x','y','z'])scene.center[k]=between(from[k],target[k])
+   draw()
+   frame=t<1?requestAnimationFrame(tick):0
+  }
+  tick()
+ }
  const pointers=new Map(),span=()=>{const [a,b]=[...pointers.values()];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
- canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e)}
+ canvas.onpointerdown=e=>{stop();canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e)}
  canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>pointers.delete(e.pointerId)
  canvas.onpointermove=e=>{
   const p=pointers.get(e.pointerId)
@@ -89,20 +112,23 @@ function modelView(canvas,b){
   else move(e.clientX-p.clientX,e.clientY-p.clientY,e.shiftKey)
   draw()
  }
- canvas.onwheel=e=>{e.preventDefault();scale(Math.exp(e.deltaY*.001));draw()}
+ canvas.onwheel=e=>{stop();e.preventDefault();scale(Math.exp(e.deltaY*.001));draw()}
  canvas.onkeydown=e=>{
   const k=e.key
   if(!['+','=','-','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(k))return
   e.preventDefault()
+  stop()
   if(k==='Home')reset()
   else if(k.startsWith('Arrow'))move(14*((k==='ArrowRight')-(k==='ArrowLeft')),14*((k==='ArrowDown')-(k==='ArrowUp')),e.shiftKey)
   else scale(k==='-'?1.18:.85)
   draw()
  }
- function reset(){yaw=b.yaw;pitch=block?.55:.29;zoom=1;shift=0}
+ function reset(){if(scene)return aim(scene.target);yaw=b.yaw;pitch=block?.55:.29;zoom=1;shift=0}
  const ro=new ResizeObserver(draw);ro.observe(canvas);draw()
  return {
+  aim,
   change(value){
+   stop()
    const level=levels.indexOf(value)
    if(level>=0){
     if(!tiers[level]){
@@ -122,7 +148,7 @@ function modelView(canvas,b){
    draw()
   },
   dispose(){
-   ro.disconnect()
+   stop();ro.disconnect()
    for(const m of [...tiers.filter(Boolean),...street]){gl.deleteVertexArray(m.vao);m.buffers.forEach(x=>gl.deleteBuffer(x))}
    gl.deleteTexture(tex);gl.deleteProgram(pg);gl.getExtension('WEBGL_lose_context')?.loseContext()
   }

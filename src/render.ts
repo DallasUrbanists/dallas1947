@@ -468,6 +468,10 @@ function graphics(useBabylon){
  const furniture=new Batch(),overhead=new Batch()
  const models=[sky,town(furniture,storeWalls,overhead),buildTram(),doorPanel(),...[0,1,2,3,4].map(sedan),sodaGlass(),akard(),pegasus(),terminal(),railcar(true),railcar(false),coachDoor(),merc.b]
  for(let k of [1,10,12,16])projectBatch(models[k])
+ const sw=metres({x:-500,z:-680}),ne=metres({x:1480,z:620})
+ models[1].set()
+ groundTile(models[1],(sw.x+ne.x)/2,(sw.z+ne.z)/2,ne.x-sw.x,ne.z-sw.z,-.002,'7a7974')
+ const structures=relief.active?reliefMesh(relief):null
  projectBatch(furniture)
  const body=fleetMeshes()
  if(MILESTONE>=4)for(let kind of ['train','coach','interurban','lorry','handcart']){
@@ -496,6 +500,7 @@ function graphics(useBabylon){
  const field=urbanField([...coarse,...siteLow,wilsonLow,majesticLow,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow]),sheet=materialSheet()
  const r=visibleRenderer(useBabylon?babylon((window as any).BABYLON,field,sheet):direct(field,sheet))
  const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
+ const drawRelief=structures?r.create(structures):null
  const drawFurniture=r.create(furniture,true),drawRails=r.create(projectBatch(overhead))
  const fades=storeWallFades()
  const storeDraws=Object.entries(storeWalls).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
@@ -506,12 +511,12 @@ function graphics(useBabylon){
  const used=new Map()
  function moving(k,v){
    used.set(k,frameNo)
-   const q=poseM(v)
+   const q=poseM(v),place=relief.active?vehiclePlacement(v,q,body.get(k)):[q.x,0,q.z,q.yaw]
    if(rideFrame&&v===riding){
-    occupied.draw(body.get(k),[q.x,0,q.z,q.yaw]);return
+    occupied.draw(body.get(k),place);return
    }
    if(!vehicles.has(k))vehicles.set(k,r.create(body.get(k),true))
-   vehicles.get(k)([q.x,0,q.z,q.yaw],!seatedView())
+   vehicles.get(k)(place,!seatedView())
  }
  const wires=new Map(),signals=new Map()
  const drawCorridor=streamCorridor(r),drawNeighborhoods=streamNeighborhoods(r)
@@ -534,7 +539,7 @@ function graphics(useBabylon){
    draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0],!!rideFrame);drawFurniture([0,0,0,0],!seatedView());drawRails([0,0,0,0])
    const opacity=benchmark?solidWalls:fades(storeCutaway(cam))
    drawArchitecture(storeDraws,[0,0,0,0],opacity)
-   if(!benchmark){drawNeighborhoods(eye);drawCorridor(eye)}
+   if(!benchmark){drawNeighborhoods(eye);drawCorridor(eye);drawRelief?.([0,0,0,0])}
    neighborhoods(eye,opacity,benchmark)
    drawMagnolia(eye,benchmark)
    drawKirby(eye,benchmark)
@@ -554,14 +559,14 @@ function graphics(useBabylon){
    }
    drawHotel(eye)
    const pcc=rideFrame?.v.key==='pcc'
-   const tramPlace=[tr.x,0,tr.z,tr.yaw]
+   const tramPlace=vehiclePlacement(train,tr,models[2])
    if(pcc)occupied.draw(models[2],tramPlace)
    else draws[2](tramPlace,!seatedView())
    for(let s of [-1,1])for(let e of [-1,1])for(let j of [-1,1]){
      let p=world(tr,s*1.204,5.697*e+j*(.286+(s===1?train.door:0)*.538))
-     draws[3]([p.x,0,p.z,tr.yaw],!pcc&&!seatedView(),pcc?cabinOpacity(s>0?'right':'left'):1)
+     draws[3]([p.x,tramPlace[1],p.z,tr.yaw],!pcc&&!seatedView(),pcc?cabinOpacity(s>0?'right':'left'):1)
    }
-   for(let p of cars)if(dist(cam,p)<128){if(p.key>4)moving('auto'+p.key,p);else draws[4+p.key](placement([p.x,0,p.z,p.yaw]),!seatedView())}
+   for(let p of cars)if(dist(cam,p)<128){if(p.key>4)moving('auto'+p.key,p);else draws[4+p.key](vehiclePlacement(p,poseM(p),models[4+p.key]),!seatedView())}
    if(Math.hypot(eye.x-792,eye.z-44)<districtView()+140){
     draws[10]([0,0,0,0]);draws[11](placement(mount(t)))
    }
@@ -569,10 +574,10 @@ function graphics(useBabylon){
     draws[12]([0,0,0,0],!!rideFrame)
     for(const [i,p] of consist(t).entries()){
       const coach=i===1&&rideFrame?.v.key==='coach'
-      const coachPlace=[p.x,0,p.z,p.yaw]
+      const coachPlace=vehiclePlacement(p,p,models[i?14:13])
       if(coach)occupied.draw(models[14],coachPlace)
       else draws[i?14:13](coachPlace,!seatedView())
-      if(i){let q=doorPose(p,t);draws[15]([q.x,0,q.z,q.yaw],!coach&&!seatedView(),coach?cabinOpacity("right"):1)}
+      if(i){let q=doorPose(p,t);draws[15]([q.x,coachPlace[1],q.z,q.yaw],!coach&&!seatedView(),coach?cabinOpacity("right"):1)}
     }
    }
    const nearby=services.filter(v=>dist(v,cam)<188)
@@ -582,7 +587,7 @@ function graphics(useBabylon){
     for(const unit of powerUnits(v))moving(unit.part,unit)
    }
    for(let a of regional)if(a.kind!=='person'&&dist(a,cam)<155){
-     if(a.kind==='taxi')draws[7](placement([a.x,0,a.z,a.yaw]),!seatedView())
+     if(a.kind==='taxi')draws[7](vehiclePlacement(a,poseM(a),models[7]),!seatedView())
      else moving(a.kind,a)
    }
    if(typeof drawSignalPhase==='function'){

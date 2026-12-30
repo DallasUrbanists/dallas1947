@@ -617,6 +617,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   items.push(f)
  }
  features.forEach(add)
+ if(!inset&&typeof bridgeRegister!=='undefined')for(const b of bridgeRegister){
+  add({name:b.name,type:'place',address:b.area,bridge:b,paths:[[b.center]]})
+  items.at(-1).terms+=' '+normalize([b.id,...b.aliases].join(' '))
+ }
  for(const r of allRoutes){
   r.trip={from:[r.from],to:[r.to]}
   add(r)
@@ -668,6 +672,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  function paintGameVehicles(){
   if(!scene)return
   const symbols=[]
+  if(scale>=.12)for(const level of scene.levels||[]){
+   const points=level.ring.map(p=>screen(p).join(',')).join(' ')
+   symbols.push('<polygon points="'+points+'" fill="#a48149" fill-opacity=".32" stroke="#76542b" stroke-width="1.3" style="cursor:pointer"><title>'+esc(level.label)+'</title></polygon>')
+  }
   for(const [i,v] of scene.vehicles.entries()){
    const [x,y]=screen(v.center)
    if(!near([x,y],25)||(!v.current&&(!visible.markers||scale<.06)))continue
@@ -721,13 +729,27 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   }
   return inside
  }
+ function decksAt([x,y]){
+  return (scene.levels||[]).filter(({ring})=>{
+   const [a,b,,d]=ring
+   return [b,d].every(p=>{
+    const u=p[0]-a[0],v=p[1]-a[1],t=((x-a[0])*u+(y-a[1])*v)/(u*u+v*v)
+    return t>=0&&t<=1
+   })
+  })
+ }
+ function walkChoices(center){
+  const levels=decksAt(center)
+  if(!levels.length)return button('data-gm="visit"','Walk here')
+  return [{id:'ground',label:'Ground'},...levels].map(o=>button('data-gm="visit" data-surface="'+esc(o.id)+'"','Walk here · '+esc(o.label))).join('')
+ }
  function waypoint(f){
   if(!scene||f.type==='route')return ''
   const feet=Math.hypot(...f.center.map((v,i)=>v-scene.center[i]))
   const distance=feet>=5280?(feet/5280).toFixed(1)+' mi':Math.round(feet).toLocaleString('en-US')+' ft'
   return (f===pin?'<p>◆ Destination · '+distance+'</p>':button('data-gm="set"','◆ Set destination · '+distance))+
    (pin?button('data-gm="unset"','Clear destination'):'')+
-   (scene.canVisit&&inDallas(f.center)?button('data-gm="visit"','Walk here'):'')
+   (scene.canVisit&&inDallas(f.center)?walkChoices(f.center):'')
  }
  function meet(s){
   if(!scene)return ''
@@ -876,13 +898,22 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    return name?{name}:null
   }
   return items[e.target.closest('[data-feature]')?.dataset.feature]}
- function tap({f,unit}){
+ function tap({f,unit,p}){
   if(inset){tip.hidden=!f;if(f)tip.textContent=f.name;return}
   if(scene&&unit!=null){
    const v=scene.vehicles[+unit],route=allRoutes.find(r=>r.service?pamphletId(r.service)===v.line:r.line&&r.line==(v.viaLakewood?23:v.line))
    clear()
    return panel('<strong>'+(v.current?'Aboard':'In service')+'</strong><h2>'+esc(v.name)+'</h2>'+
     (route?go(route,'Show route')+button('data-schedule="'+(route.service?pamphletId(route.service):'drt-'+route.line)+'" data-reverse="'+Number(!!v.inbound)+'"','View timetable'):''))
+  }
+  if(!f&&scene?.levels?.length&&scale>=.12){
+   const center=[cx+(p[0]-W/2)/scale,cy+(p[1]-H/2)/scale]
+   const [deck]=decksAt(center)
+   if(deck){
+    clear()
+    selected={center,name:deck.label,type:'deck'}
+    return panel('<h2>'+esc(deck.label)+'</h2>'+waypoint(selected))
+   }
   }
   if(f)pick(f,false);else clear()
  }
@@ -975,7 +1006,8 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     '<div class="departures">'+board.starts.map(t=>'<span>'+time(t+offset)+'</span>').join('')+'</div></details>'
  }
  function describe(f){
-  const head='<strong>'+esc(kind(f))+'</strong><h2>'+esc(f.name)+'</h2>'+waypoint(f)
+  if(f.bridge)return '<strong>Railroad bridge</strong><h2>'+esc(f.name)+'</h2>'+button('data-bridge="'+f.bridge.id+'"','Inspect crossing')+waypoint(f)
+  const head='<strong>'+esc(kind(f))+'</strong><h2>'+esc(f.name)+'</h2>'+evidenceLink(mapEvidence(f))+waypoint(f)
   if(f.type==='station'){
    const id=pamphletId(f.parent.service)
    const electric=scene&&f.parent.service.plate==='interurban'&&city.electricStops?.[f.name]
@@ -1024,7 +1056,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   else if(f.parent)move(target(f.center,Math.max(1.35,scale),viewport(true)),490)
   else if(fly){
    const view=fit([f],true)
-   move(target(f.center,Math.min(view[2],f.type==='place' ? .04:1.1),viewport(true)))
+   move(target(f.center,f.bridge? .65:Math.min(view[2],f.type==='place' ? .04:1.1),viewport(true)))
   }else queue()
  }
  function search(){
@@ -1076,6 +1108,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  root.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b)return
+  if(b.dataset.bridge)return navigateAtlas('bridges/'+b.dataset.bridge)
   const {go,gm,day:d}=b.dataset
   if(gm==='limits'){
    const xs=[],ys=[]
@@ -1086,7 +1119,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(gm==='locate'&&scene)return locate()
   if(gm==='pin'&&pin)return pick(pin)
   if(scene?.canVisit&&gm==='visit'&&selected&&inDallas(selected.center)){
-   window.parent.postMessage({type:'walk-here',point:{center:selected.center,name:selected.name}},'*')
+   window.parent.postMessage({type:'walk-here',point:{surface:b.dataset.surface,center:selected.center,name:selected.name}},'*')
    return
   }
   if(scene&&(gm==='set'||gm==='unset')){
@@ -1138,7 +1171,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     (start?button('data-meet="0" data-line="'+esc(route.line)+'"','Meet next '+esc(route.line)+' · '+esc(start.name)):''))
   }
  }
- return {journeyView,resize,search,submit,setScene,selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
+ return {journeyView,resize,search,submit,setScene,showBridge:id=>pick(items.find(t=>t.bridge?.id===id)),get canVisit(){return scene?.canVisit},selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
 }
 
 let mapQuery=''
@@ -1166,6 +1199,9 @@ function searchMode(label,placeholder,value,update,submit){
  }
 }
 function page(route){
+ atlasAudit.dismiss()
+ streetPages.before(route)
+ bridgePages.dispose()
  const [tab,key]=route.split('/')
  for(const b of $$('[data-tab]')){
   const active=b.dataset.tab===tab
@@ -1174,6 +1210,8 @@ function page(route){
  }
  searchBox.hidden=true
  showBuildings(tab,key)
+ if(tab==='bridges'){if(paper)dismissPaper();return bridgePages.show(key)}
+ if(tab==='streets'){if(paper)dismissPaper();return streetPages.show(route)}
  if(paper&&key===paper.id&&tab==='routes')return paperRoute(route)
  if(paper){dismissPaper();if(route==='routes')return}
  if(tab==='routes'){
@@ -1184,6 +1222,7 @@ function page(route){
  if(tab==='game-map'){
   searchMode('Search the game map','Street, building, stop or route',mapQuery,map.search,map.submit)
   map.resize()
+  if(bridgePages.pending){map.showBridge(bridgePages.pending);bridgePages.pending=null}
   if(paperMap){map.journeyView(paperMap);paperMap=null}
   if(pendingLine){map.selectLine(pendingLine);pendingLine=null}
  }
@@ -1193,7 +1232,7 @@ function page(route){
 const embedded=window.frameElement?.id==='atlasFrame'
 const filePreview=!embedded&&window.parent&&window.parent!==window
 let previewTab='routes'
-const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
+const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
 const readTab=()=>filePreview?previewTab:validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
  window.addEventListener('message',e=>{
@@ -1207,6 +1246,7 @@ if(embedded){
 }else window.addEventListener('hashchange',()=>page(readTab()))
 for(const b of $$('[data-tab]'))b.onclick=()=>navigateAtlas(b.dataset.tab)
 function navigateAtlas(tab){
+ if(tab==='routes'&&paper&&streetPages.returnLink)tab=streetPages.returnLink
  if(embedded)return window.parent.postMessage('atlas:'+tab,'*')
  if(tab===readTab())return
  if(filePreview)previewTab=tab
@@ -1220,12 +1260,16 @@ function leave(){
 }
 $('#back').onclick=e=>{e.preventDefault();leave()}
 document.addEventListener('keydown',e=>{
+ if(atlasAudit.open)return
  if(embedded&&e.key.toLowerCase()==='m'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!paper&&!$('#game-map').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){
   e.preventDefault();leave();return
  }
  if(e.key!=='Escape'||e.defaultPrevented)return
  if(paper||$('#photoZoom')?.open)return
+ if(!$('#bridges').hidden&&readTab().startsWith('bridges/')){e.preventDefault();return navigateAtlas('bridges')}
+ if(!$('#streets').hidden&&streetPages.detail){e.preventDefault();return navigateAtlas('streets')}
  e.preventDefault();leave()
 })
+const atlasAudit=createAtlasAudit()
 page(readTab())
 if(filePreview)$('#back').hidden=true

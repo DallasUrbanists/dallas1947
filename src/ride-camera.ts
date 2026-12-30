@@ -220,6 +220,16 @@ function vehicleCamera(base,v,dt){
  const radius=mix(a.radius,b.radius,t),pitch=mix(a.pitch,b.pitch,t)
  const back=radius*cos(pitch)
  const eye={x:anchor.x-back*sin(yaw),z:anchor.z-back*cos(yaw),y:anchor.y-radius*sin(pitch)}
+ const rise=surfaceRise(v.car,pose)
+ if(relief.active){
+  const reach=Math.ceil(radius/.10)
+  for(let i=1;i<=reach;i++){
+   const f=i/reach,y=rise+mix(anchor.y,eye.y,f)
+   if(relief.free(world(pose,mix(anchor.x,eye.x,f),mix(anchor.z,eye.z,f)),y-.12,.24))continue
+   for(const k of ['x','y','z'])eye[k]=mix(anchor[k],eye[k],(i-1)/reach)
+   break
+  }
+ }
  const metric={...world(pose,eye.x,eye.z),yaw:pose.yaw+yaw}
  const cut=state.cut
  // Fade only the intervening faces. Keep the opposite wall and the floor.
@@ -240,12 +250,12 @@ function vehicleCamera(base,v,dt){
  if(steering)steering.fade=clamp(steering.fade+(obscured?1:-1)*dt/.28,0,1)
  rideFrame={v,cut,focus:world(pose,anchor.x,anchor.z),t,
   obscured,fade:steering?.fade??0,radius,
-  axis:[span*sin(pose.yaw),.59*(1-t),span*cos(pose.yaw),anchor.y]}
- cameraAvatar={...world(pose,passenger.x,passenger.z),y:v.seated?v.seatFloor:v.floor,
+  axis:[span*sin(pose.yaw),.59*(1-t),span*cos(pose.yaw),rise+anchor.y]}
+ cameraAvatar={...world(pose,passenger.x,passenger.z),y:rise+(v.seated?v.seatFloor:v.floor),
   yaw:pose.yaw+(v.seated?0:player.yaw),clip:v.seated?'sit':walking?'walk':'idle',reference:base}
  avatarVisible=true
  cameraBlend=1;boomFraction=1;activeCameraRig=outside?(cinematic?'cinematic':'vehicle exterior'):'vehicle interior'
- return {...base,...world(v.car,eye.x,eye.z),y:eye.y,yaw:v.car.yaw+yaw,pitch,zoom:state.zoom,cameraMetric:metric}
+ return {...base,...world(v.car,eye.x,eye.z),y:rise+eye.y,yaw:v.car.yaw+yaw,pitch,zoom:state.zoom,cameraMetric:metric}
 }
 
 // Split only the occupied model, in its unrotated local coordinates. Body

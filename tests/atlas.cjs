@@ -8,7 +8,7 @@ module.exports=async function testAtlas(game){
  for(const path of ['atlas/index.html','roadmap/index.html']){
   if(fs.existsSync('dist/index.html'))assert.equal(fs.readFileSync('dist/'+path,'utf8'),fs.readFileSync(path,'utf8'))
  }
- assert.equal((page.match(/<button [^>]*data-tab=/g)||[]).length,4)
+ assert.deepEqual([...page.matchAll(/<button [^>]*data-tab="([^"]+)"/g)].map(m=>m[1]),['game-map','buildings','streets','bridges','routes','photos'])
  const script=page.split('<script>')[1].split('</script>')[0]
  const data=JSON.parse(script.split('const city=')[1].split(';\n')[0])
  const audit=/\b(roadmap|research|provisional|unverified|verified|trial|evidence|estimated?|assumed|D\d{2,}|GIS|progress|phase 0|source|audit|coverage|placeholder)\b/i
@@ -24,6 +24,8 @@ module.exports=async function testAtlas(game){
  assert.equal(new Set(records.map(b=>b.key)).size,133)
  for(const b of records){
   assert(b.about&&b.address&&b.plate.startsWith('iVBOR')&&Object.keys(b.refs).length,b.name)
+  assert(b.story&&Array.isArray(b.footprints),b.name)
+  assert.doesNotMatch(b.story,/\b(inferred|survey|probable|unconfirmed|uncertain|unknown|estimated|Sanborn)\b/i,b.name)
   assert(Array.isArray(b.photos))
   for(const [url,caption,src] of b.photos){
    assert(b.refs[url]&&caption,b.name+' '+url)
@@ -58,7 +60,7 @@ module.exports=async function testAtlas(game){
     showModal(){this.open=true},close(){this.open=false}})
    return els.get(k)
   }
-  const tabs=['game-map','photos','buildings','routes'].map(tab=>({dataset:{tab},setAttribute:noop}))
+  const tabs=['game-map','photos','buildings','routes','streets','bridges'].map(tab=>({dataset:{tab},setAttribute:noop}))
   const env={document:{createElement:tag=>select('new-'+tag),querySelector:select,querySelectorAll:s=>s==='[data-tab]'?tabs:[],addEventListener:noop},
    location:{hash:''},history:{pushState(a,b,h){env.location.hash=h}},window:{scrollTo:noop,addEventListener(k,f){this[k]=f}},ResizeObserver:class{observe(){}},
    requestAnimationFrame:f=>pending.push(f),matchMedia:()=>({matches:true}),console}
@@ -69,7 +71,7 @@ module.exports=async function testAtlas(game){
    while(pending.length)pending.shift()(0)
    assert(canvas.innerHTML.includes('<path'))
    assert(!/undefined|NaN|Infinity|Estimated/.test(canvas.innerHTML))
-   assert(!audit.test(info.innerHTML))
+   assert(!audit.test(info.innerHTML.replace(/<button type="button" class="auditOnly claimBadge [^"]+" data-proof="[^"]*"[^>]*>[^<]*<\/button>/g,'')))
   }
   function click(dataset){root.onclick({target:{closest:()=>({dataset})}});flush()}
   function toggle(show,checked){menu.onchange({target:{dataset:{show},checked}});flush()}
@@ -175,6 +177,27 @@ module.exports=async function testAtlas(game){
   assert.equal(search.value,'route 13')
   tabs[2].onclick()
   bInput.value='';bInput.oninput()
+  tabs[4].onclick()
+  assert.equal(select('#rdCount').textContent,'3 of 3 streets')
+  for(const [term,target] of [['708 Main','RD-001/S003'],['RD-002-S011','RD-002/S011'],['Elm Street','RD-003']]){
+   search.value=term;search.oninput()
+   assert.equal(select('#rdCount').textContent,'1 of 3 streets',term)
+   assert(select('#rdCards').innerHTML.includes('data-go="streets/'+target+'"'))
+  }
+  select('#rdRows').querySelector=()=>null
+  for(const [id,count] of [['001',15],['002',18],['003',17]]){
+   env.location.hash='#streets/RD-'+id+'/S003'
+   env.window.hashchange()
+   assert.equal((select('#streets').innerHTML.match(/aria-pressed="(?:true|false)"/g)||[]).length,count)
+   assert.match(select('#streets').innerHTML,/Market – Austin/)
+   const streetHTML=select('#streets').innerHTML
+   assert.match(streetHTML,/data-proof="[^"]*Sanborn D08/)
+   assert.doesNotMatch(streetHTML.replace(/data-proof="[^"]*"/g,''),/Sanborn D08|Historical record|Confidence refers to/)
+   assert(streetHTML.indexOf('class="rdLines"')<streetHTML.indexOf('Section along block'))
+   assert.match(select('#rdPlot').innerHTML,/data-block=/)
+  }
+  tabs[4].onclick()
+  assert.equal(search.value,'Elm Street')
   tabs[1].onclick();assert(select('#atlasSearch').hidden);assert(root.hidden);assert.equal(env.location.hash,'#photos')
   env.location.hash='';env.window.hashchange();assert(!root.hidden)
   env.location.hash='#photos';env.window.hashchange();assert(root.hidden)
@@ -202,5 +225,5 @@ module.exports=async function testAtlas(game){
   assert.match(info.innerHTML,/Meet next car to Waco/)
   assert.match(info.innerHTML,/Meet next car to Dallas/)
  }
- console.log('Atlas passed · four tabs, twelve layers, split transit, photo placeholder, search, desktop and phone')
+ console.log('Atlas passed · six tabs, twelve layers, split transit, photo placeholder, search, desktop and phone')
 }

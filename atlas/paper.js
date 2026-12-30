@@ -7,7 +7,7 @@ function paperClaim(key,value,kind='Estimated',why='',sources=[],related=[]){
  if(!sources.length&&kind==='Estimated')sources=base
  const record={id,service:pamphletId(paper.active||paper.r),value,kind,why,sources,related,period:paper.r.schedules?paper.schedule.label+' schedule':paperDays[paper.day]+', 1947',assessed:'2026-12-29'}
  paper.claims.set(id,record)
- return paper.notes?'<button class="note '+kind+'" data-fact="'+esc(id)+'" aria-label="'+esc(value)+' · '+kind+'">'+esc(value)+'</button>':esc(value)
+ return paper.notes?'<button class="note '+kind+'" title="'+kind+' · View evidence" data-fact="'+esc(id)+'" aria-label="'+esc(value)+' · '+kind+'">'+esc(value)+'</button>':esc(value)
 }
 function paperMotion(close,owner=paper){
  const {face,card,dialog}=owner
@@ -35,9 +35,9 @@ function openPaper(r,card,route){
  dialog.className='paperDialog';dialog.setAttribute('aria-labelledby','paperTitle')
  dialog.innerHTML='<div class="fold"><main class="leaf"></main></div>'
  document.body.append(dialog)
- paper={id:pamphletId(r),r,card,dialog,face:dialog.firstChild,day:selectedDay,claims:new Map(),overflow:document.documentElement.style.overflow}
+ paper={notes:atlasAudit.on,id:pamphletId(r),r,card,dialog,face:dialog.firstChild,day:selectedDay,claims:new Map(),overflow:document.documentElement.style.overflow}
  document.documentElement.style.overflow='hidden'
- dialog.oncancel=e=>{e.preventDefault();navigateAtlas(paper.drawer?paper.path:'routes')}
+ dialog.oncancel=e=>{e.preventDefault();navigateAtlas('routes')}
  dialog.onclick=e=>{
   if(e.target.closest('[data-atlas-route]')){
    const r=paper.active
@@ -49,24 +49,23 @@ function openPaper(r,card,route){
   const action=e.target.closest("[data-action]")
   if(action)return actOnTrip(action.dataset.action)
   const fact=e.target.closest('[data-fact]')
-  if(fact)return navigateAtlas(paper.path+'/fact/'+fact.dataset.fact.split('/')[1])
-  if(e.target.closest('[data-hide]'))return navigateAtlas(paper.path)
+  if(fact&&atlasAudit.on)return navigateAtlas(paper.path+'/fact/'+fact.dataset.fact.split('/')[1])
   if(e.target===dialog||e.target.closest('[data-close]'))navigateAtlas('routes')}
- paperRoute(route)
  dialog.showModal()
+ paperRoute(route)
  paperMotion(false)
  if(card)card.style.visibility='hidden'
 }
 function paintPaper(){
  const {face}=paper,r=paper.active
- face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>View all routes</button><button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
+ face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>View all routes</button>'+auditSwitch(paper.notes)+'<button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
   journeyDescription(r)+boardingSelector(r)+
   timetable()+
   '<div class="paperMap" role="region" aria-label="Route map"><div class="todayMap" aria-hidden="true"></div><div class="compareMap" aria-hidden="true"></div><div class="mapYears" role="group" aria-label="Base map"><button data-era aria-pressed="true">1947</button><button data-era aria-pressed="false">Split</button><button data-era aria-pressed="false"></button></div><div class="mapDivider" tabindex="0" role="slider" aria-label="1947 map on left, modern map on right" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true"></span></div><span role="status" class="mapNotice"></span><span class="mapCredit"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &middot; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span><svg data-slot="gmCanvas"  tabindex="0" aria-label="Route and stops. Use arrow keys to pan and plus or minus to zoom."></svg>'+
   '<div class="paperLegend"></div><div class="mapButtons"><button data-plus aria-label="Zoom in">+</button><button data-minus aria-label="Zoom out">&minus;</button><button data-fit>Fit</button></div>'+
   '<span data-slot="gmScale"></span><span hidden data-slot="gmTip"></span><span hidden data-slot="gmInfo"></span><span hidden data-slot="gmLayers"></span></div>'+
-  passengerGuide(r)+noteTools()+'</section>'
+  passengerGuide(r)+'</section>'
 }
 
 // Only the embedded game supplies operating lines. Keep the standalone
@@ -198,15 +197,14 @@ function boardFor(r,day,back){
  if(r.line)return localBoard(r,day)
  return corridor(r,day,back)
 }
-function paperRoute(route){
+function paperRoute(route,keepMap=false){
  const [,,day,direction,trip]=route.split('/fact/')[0].split('/')
  const p=paper
  if(p.path===route.split('/fact/')[0]){
   const key=route.split('/fact/')[1]
   if(key)return showFact(key)
-  return hideFact()
+  return
  }
- hideFact()
  p.path=route.split('/fact/')[0]
  p.schedule=chooseSchedule(p.r,day)
  p.day=p.schedule.day??selectedDay
@@ -220,15 +218,12 @@ function paperRoute(route){
  const anchor=old?.currentHour?.()??new Date().getHours()
  const same=old?.dataset.service===p.schedule.key+'-'+p.back
  const position=old&&{x:old.scrollLeft,y:old.scrollTop}
- if(route.includes('/fact/'))p.notes=true
- p.disposeMap?.()
+ const mapNode=keepMap&&p.face.querySelector('.paperMap')
+ if(!mapNode)p.disposeMap?.()
  paintPaper()
- p.disposeMap=mountPaperMap(p)
+ if(mapNode)p.face.querySelector('.paperMap').replaceWith(mapNode)
+ else p.disposeMap=mountPaperMap(p)
  p.dialog.scrollTop=top
- 
-
- const notes=p.face.querySelector('#annotationMode')
- notes.onchange=()=>{p.notes=notes.checked;p.focus='annotationMode';p.path=null;paperRoute(route.split('/fact/')[0])}
  if(route.includes('/fact/'))showFact(route.split('/fact/')[1])
  const tripChoice=p.face.querySelector('#rideTrip')
  if(tripChoice)tripChoice.onchange=()=>{
@@ -386,42 +381,23 @@ const paperSources={
  D30:'Dallas City Directory 1944–45 · p. 425 Greyhound',
  D55:'City of Dallas · Interurban Building landmark nomination, terminal history'
 }
-function noteTools(){
- return '<div class="annotationTools"><label><input type="checkbox" id="annotationMode" '+(paper.notes?'checked':'')+'> Show inline annotations</label>'+
- (paper.notes?'<div class="legend">'+['Verified','Estimated','Extrapolated','Invented'].map((k,i)=>'<span class="'+k+'">'+k+' · '+['direct record','service clues','comparison','game choice'][i]+'</span>').join('')+'</div>':'')+'</div>'
-}
-function hideFact(){
- const p=paper
- if(!p.drawer)return
- p.drawer.remove();p.drawer=null;p.face.firstChild.inert=false
- p.highlight?.removeAttribute('aria-current');p.highlight?.focus({preventScroll:true})
-}
 function showFact(key){
  const p=paper
+ if(!atlasAudit.on)return
  if(key==='context'&&p.active.plate==='tram')key='where'
  const id=p.id+'/'+key,c=p.claims.get(id)
  if(!c)return
- if(!p.drawer){
-  p.drawer=document.createElement('aside');p.drawer.className='proof';p.face.append(p.drawer)
- }
- p.highlight?.removeAttribute('aria-current')
- p.highlight=p.face.querySelector('[data-fact="'+id+'"]')
- p.highlight?.setAttribute('aria-current','true')
  const sources=c.sources.map(k=>paperSources[k]).filter(Boolean)
- const narrow=window.matchMedia('(max-width:740px)').matches
- p.face.firstChild.inert=narrow
- const d=p.drawer
- d.setAttribute('role',narrow?'dialog':'complementary');d.setAttribute('aria-label','Evidence and rationale')
- d.innerHTML='<button data-hide>Close notes ×</button><h2>Evidence & rationale</h2><b class="'+c.kind+'">'+c.kind+'</b><h3>'+esc(c.value)+'</h3>'+
- '<p>'+esc(p.active.name)+' · '+esc(p.active.companies.map(k=>linesCatalog.carriers[k]).join(' / '))+' · to '+esc(p.active.points.at(-1))+' · '+esc(c.period)+'</p>'+
- markEvidence(key)+'<h4>What we know</h4>'+(sources.length?sources.map(s=>'<p>'+esc(s)+'</p>').join(''):'No independent record cited for this detail.')+
- (key==='where'&&p.active.plate==='tram'?'<h4>Historical context</h4><strong class="Verified">Verified</strong><p>Dallas enforced racial segregation on streetcars. Movable signs separated Black passengers from white passengers.</p><p>'+esc(paperSources.city)+'</p>':'')+
- '<h4>Why this value</h4>'+esc(c.why||'The Atlas route inventory supplies this label. Its exact usage on this date has not been established.')+
- (c.related.length?'<h4>Related assumptions</h4>'+c.related.map(k=>esc(p.claims.get(p.id+'/'+k)?.value||k)).join(' · '):'')+
- '<h4>What would verify this?</h4>'+(c.kind==='Verified'?'Directly supported within the scope described above.':'An effective carrier timetable, tariff or operating order covering this date and direction.')+
- '<p>Assessed '+c.assessed+'</p>'
- d.scrollTop=0
- d.firstChild.focus({preventScroll:true})
+ const highlight=p.face.querySelector('[data-fact="'+id+'"]')
+ atlasAudit.show({
+  title:c.value,kind:c.kind,art:markEvidence(key),assessed:c.assessed,
+  context:p.active.name+' · '+p.active.companies.map(k=>linesCatalog.carriers[k]).join(' / ')+' · to '+p.active.points.at(-1)+' · '+c.period,
+  basis:sources.join('\n')||'No independent record cited for this detail.',
+  history:key==='where'&&p.active.plate==='tram'?'Dallas enforced racial segregation on streetcars. Movable signs separated Black passengers from white passengers. '+paperSources.city:'',
+  why:c.why||'The Atlas route inventory supplies this label. Its exact usage on this date has not been established.',
+  related:c.related.map(k=>p.claims.get(p.id+'/'+k)?.value||k).join(' · '),
+  open:c.kind==='Verified'?'Directly supported within the scope described above.':'An effective carrier timetable, tariff or operating order covering this date and direction would help verify this claim.'
+ },highlight,()=>navigateAtlas(p.path))
 }
 // Minutes from the first listed station. Intermediate times are leaving times.
 // Explicit arrays may vary by direction. Only nominated cells inherit printed clocks.

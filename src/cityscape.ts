@@ -177,8 +177,8 @@ function neighborhoodBatch(cell,tier){
  const rural=rad>6950&&cell.ways.length<6
  if(!urbanCore(cell)){
   const palette=rural?['989351','a69760','93905e','858d50','ad9b62']:['919760','879058','909761','8e965d','8b9359']
-  g.tile(x,z,112.1,112.1,-.029,palette[hash01(tag)*5|0])
-  if(rural&&!air&&tag%3===1&&!cell.channels.length&&!cell.areas.length){
+  groundTile(g,x,z,112.1,112.1,-.029,palette[hash01(tag)*5|0])
+  if(rural&&!air&&tag%3===1&&!relief.cuts.some(a=>x+57>a.lo.x&&x-57<a.hi.x&&z+57>a.lo.z&&z-57<a.hi.z)&&!cell.channels.length&&!cell.areas.length){
    for(let j=-46;j<=46;j+=6)g.tile(x+j,z,2.3,99,-.024,'a38b53')
   }
  }
@@ -193,6 +193,7 @@ function neighborhoodBatch(cell,tier){
   }
  }
  for(const q of cell.ways){
+  if(relief.bridgeAt(q))continue
   const half=q.width/2,l=q.len
   // Survey alignments, water and curb openings are shared by every
   // level of detail. Remember decisions when a moving train changes tier.
@@ -233,13 +234,14 @@ function neighborhoodBatch(cell,tier){
   }
  }
  for(const q of cell.rails){
+  if(relief.bridgeAt(q))continue
   g.set(q.x,q.z,q.yaw)
   g.tile(0,0,3.38,q.len+.53,.037,'7d705b')
   if(detailed)for(let k=-q.len/2;k<q.len/2;k+=.87)g.tile(0,k,2.43,.23,.046,'524437')
   for(const d of [-.718,.718])g.tile(d,0,.103,q.len+.37,.069,'c4bfb3')
  }
  for(const a of cell.shells)if(terrainKey(a.x,a.z)===cell.k)footprintMesh(g,a,tier>0)
- for(const q of environment.plots(cell))districtHouse(g,q,tier)
+ for(const q of environment.plots(cell))if(!relief.bridgeAt(q))districtHouse(g,q,tier)
  // Independent of mesh detail and visit order. Use the same seeded
  // locations for clearings, shade trees, field margins and creek banks.
  for(const p of vegetation(cell))gardenTree(g,p.x,p.z,p.id,detailed)
@@ -250,7 +252,7 @@ function vegetation(c){
  const trees=c.trees=[],key=Math.abs(c.k)*61
  for(let i=0;i<28;i++){
   const id=key+i+1,p={x:c.x+104*hash01(id)-52,z:c.z+104*hash01(id+31)-52,id}
-  if(urbanCore(p,7))continue
+  if(urbanCore(p,7)||relief.authored(p))continue
   const park=environment.cover(p,false)
   if(park?.name==='Love Field'||!park&&i>=(c.channels.length?21:c.ways.length?11:6))continue
   if(obstructed(p,4.6)||environment.wet(p)||environment.rail(p,4)||environment.close(p,'ways',2.6)||corridor.gap(p)<14||corridor.turning(p,6)||environment.solid(p))continue

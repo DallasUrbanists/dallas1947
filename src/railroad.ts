@@ -55,7 +55,11 @@ function powerUnits(v){
  if(!v.mainline||v.rearCar)return []
  const r=operatingLine(v.route)
  if(r.family==='motor')return []
- const unit=(part,z,truck,half)=>({...v,s:v.s+z,truck,half,part:part+r.name})
+ const unit=(part,z,truck,half)=>{
+  const vehicle={...v,s:v.s+z,truck,half,part:part+r.name}
+  if(relief.active)assignVehicleLevels([vehicle])
+  return vehicle
+ }
  if(!r.spec)return [unit('engine',20.8,7.28,10)]
  const length=r.spec[5]
  return [unit('tender',10.55+length/2,length*.32,length/2),unit('engine',19+length,5.42,8.1)]

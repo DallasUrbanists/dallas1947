@@ -1,0 +1,148 @@
+{
+  "frame": "survey-metres",
+  "datum": "Dallas-local-zero",
+  "historicalZero": null,
+  "surfaces": [
+    {
+      "id": "plaza-road",
+      "axis": "x",
+      "origin": {
+        "x": -405,
+        "z": 84.5
+      },
+      "width": 55,
+      "shoulder": 22,
+      "color": "879458",
+      "linear": true,
+      "flare": 59,
+      "profile": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          -0.22
+        ],
+        [
+          130,
+          -7.06
+        ],
+        [
+          145,
+          -7.25
+        ],
+        [
+          170,
+          -7.3152
+        ],
+        [
+          195,
+          -7.25
+        ],
+        [
+          205,
+          -7.14
+        ],
+        [
+          300,
+          -0.3
+        ],
+        [
+          309,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "terminal-leads",
+      "axis": "z",
+      "origin": {
+        "x": -235,
+        "z": 35
+      },
+      "width": 71,
+      "thickness": 1.35,
+      "profile": [
+        [
+          0,
+          0
+        ],
+        [
+          99,
+          0
+        ]
+      ],
+      "links": {
+        "start": "ground",
+        "end": "ground"
+      },
+      "label": "Union Terminal tracks",
+      "color": "8d8071",
+      "mainline": true
+    }
+  ],
+  "bridges": [
+    {
+      "id": "BR-001",
+      "name": "Triple Underpass",
+      "type": "Railroad bridge",
+      "area": "Dealey Plaza",
+      "aliases": [
+        "Triple Overpass",
+        "Elm Main Commerce Subway",
+        "Union Terminal overpass",
+        "Gateway to Dallas"
+      ],
+      "lower": "plaza-road",
+      "upper": "terminal-leads",
+      "pier": 1.3,
+      "abutment": 26.7,
+      "walkPortal": {"divider": 0.55, "setback": 0.22, "soffit": -3.65},
+      "lampDepth": 0.14,
+      "wing": {"length": 25.6, "slope": 0.21},
+      "parapet": 1.24,
+      "roof": 3.9,
+      "overhead": 5.5,
+      "streets": [
+        {
+          "id": "RD-003",
+          "name": "Elm",
+          "offset": 15,
+          "flow": "Westbound",
+          "walk": 1
+        },
+        {
+          "id": "RD-001",
+          "name": "Main",
+          "offset": 0,
+          "flow": "Two-way",
+          "walk": 0
+        },
+        {
+          "id": "RD-002",
+          "name": "Commerce",
+          "offset": -15,
+          "flow": "Eastbound",
+          "walk": -1
+        }
+      ],
+      "walkFt": 10,
+      "roadFt": 40,
+      "rail": {
+        "id": "UT-N",
+        "name": "Union Terminal · north leads",
+        "slope": -0.28,
+        "spacing": 4.8,
+        "count": 8
+      },
+      "sources": {
+        "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/93001607_text#page=5": "D62 · Dealey Plaza Historic District, section 7, p. 5",
+        "https://digitalcollections.smu.edu/digital/collection/agr/id/2": "D01 · 1945 Dallas map, sheet 11a",
+        "https://flashbackdallas.com/2022/12/23/triple-underpass-ca-1936/": "Bureau of Public Roads · west view, c. 1936, and east view during construction",
+        "https://texashistory.unt.edu/ark:/67531/metadc2580619/": "Victor Oppenheim · later view, 1950s–60s"
+      }
+    }
+  ],
+  "entrances": []
+}

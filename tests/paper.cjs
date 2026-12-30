@@ -3,7 +3,7 @@ const source=fs.readFileSync('atlas/index.html','utf8')
 const city=JSON.parse(source.split('const city=')[1].split(';\n')[0])
 const linesCatalog=require('../atlas/services.json')
 const stats={boards:0,journeys:0,visits:0,companies:{},groups:{},claims:{}}
-vm.runInNewContext(fs.readFileSync('atlas/paper.js','utf8')+'\n'+fs.readFileSync('atlas/routes.js','utf8')+`
+vm.runInNewContext(fs.readFileSync('atlas/audit.js','utf8')+'\n'+fs.readFileSync('atlas/paper.js','utf8')+'\n'+fs.readFileSync('atlas/routes.js','utf8')+`
 assert.equal(settleHour([0,470,940],462,210),470)
 assert.equal(settleHour([0,470,940],730,210),730)
 assert.equal(settleHour([0,470,940],940,740),940)
@@ -113,7 +113,7 @@ for(const r of book)for(let day=0;day<3;day++){
   paper.notes=true
   paintPaper()
   const html=paper.face.firstChild.innerHTML
-  assert(html.includes('data-fact=')&&html.includes('annotationMode')&&html.includes('timesheet'))
+  assert(html.includes('data-fact=')&&html.includes('data-audit-switch')&&!html.includes('annotationMode')&&html.includes('timesheet'))
   assert.equal((html.match(/<td /g)||[]).length,board.starts.length*board.names.length)
   const carrier=a.companies[0],evidence=markEvidence('company-'+carrier)
   assert(!plain.includes('markNote'))

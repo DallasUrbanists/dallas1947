@@ -13,16 +13,17 @@ function showBuildings(tab,key){
   if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return
   e.preventDefault()
   if(!b)returnY=scrollY
+  if(!a.dataset.record&&streetPages.returnLink)return navigateAtlas(streetPages.returnLink)
   navigateAtlas('buildings'+(a.dataset.record?'/'+a.dataset.record:''))
  }
  if(!b){
-  root.innerHTML='<div class="bhead"><div><div class="overline">Downtown Dallas &nbsp; / &nbsp; March 1947</div><h1>Buildings</h1></div></div><div class="resultCount" role="status"></div><div class="bgrid"></div>'
+  root.innerHTML='<div class="bhead"><div><h1>Buildings</h1></div></div><div class="resultCount" role="status"></div><div class="bgrid"></div>'
   const input=searchInput,sorted=buildings.slice().sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}))
   function filter(){
    query=input.value
    const phrase=normalize(query),terms=phrase.split(' ')
    const list=sorted.filter(b=>{
-    const text=normalize([b.name,b.alias,b.address,b.years,b.about].join(' '))
+    const text=normalize([b.name,b.alias,b.address,b.years,b.story].join(' '))
     return terms.every(t=>text.includes(t))
    })
    if(phrase){
@@ -47,15 +48,14 @@ function showBuildings(tab,key){
  const link=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>'
  const gps=b.pin.slice().reverse().map(v=>v.toFixed(6)).join(',')
  const google='https://www.google.com/maps?q='+gps+'&z=18'
- root.innerHTML='<a class="crumb" data-record="" href="'+href('')+'">← All buildings</a>'+
- '<h1>'+esc(b.name)+' <span>'+esc(b.years||'Year unconfirmed')+'</span></h1><div class="baddress">'+esc(b.address)+'</div><p class="story">'+esc(b.about)+'</p>'+
+ root.innerHTML='<a class="crumb" data-record="" href="'+(streetPages.returnLink?(embedded?'#atlas/':'#')+streetPages.returnLink:href(''))+'">← '+(streetPages.returnLink?'Back to street':'All buildings')+'</a>'+
+ '<h1>'+esc(b.name)+' <span>'+esc((b.years||'').replace(/^c\. /,''))+'</span></h1><div class="baddress">'+esc(b.address)+'</div>'+evidenceLink(buildingEvidence(b))+'<p class="story">'+esc(b.story)+'</p>'+
  '<div class="widgets"><section><div class="tools">'+controls('Lighting',[['day','Day'],['night','Night']])+controls('Setting',[['solo','Isolated'],['block','On block']])+'</div>'+
  '<div class="stage">'+plate(b)+'<canvas tabindex="0" aria-label="3D model of '+esc(b.name)+'. Use arrows to orbit and plus or minus to zoom."></canvas>'+
  '<div class="detailBar">'+controls('Model detail',[['high','High'],['medium','Medium'],['low','Low']])+'</div>'+
  '<div class="bzoom"><button data-mode="in" aria-label="Zoom in on building">+</button><button data-mode="out" aria-label="Zoom out from building">−</button><button data-mode="reset" aria-label="Reset model view">↺</button></div></div><p class="hint">Drag to orbit · Scroll or pinch to zoom · Shift-drag to move vertically</p></section>'+
- '<section><div class="tools">'+controls('Map',[['game','Game map'],['google','Google Maps']])+'</div><div class="location"></div><p class="hint">Approximate location · '+link(google,'Open Google Maps')+'</p></section></div>'+
- '<h2 class="subhead">Reference gallery</h2><div class="gallery"></div><dialog id="photoZoom" aria-label="Reference photographs"><button class="photoClose" aria-label="Close photograph">×</button><img referrerpolicy="no-referrer"><div class="photoNav"><button aria-label="Previous photograph">‹</button><span aria-live="polite"></span><button aria-label="Next photograph">›</button></div><p></p></dialog>'+
- '<h2 class="subhead">Sources &amp; further reading</h2><ul class="sources">'+Object.entries(b.refs).map(([url,label])=>'<li>'+link(url,label)+'</li>').join('')+'</ul>'
+ '<section><div class="tools">'+controls('Map',[['game','Game map'],['google','Google Maps']])+'</div><div class="location"></div><p class="hint">'+link(google,'Open Google Maps')+'</p></section></div>'+
+ '<h2 class="subhead">Reference gallery</h2><div class="gallery"></div><dialog id="photoZoom" aria-label="Reference photographs"><button class="photoClose" aria-label="Close photograph">×</button><img referrerpolicy="no-referrer"><div class="photoNav"><button aria-label="Previous photograph">‹</button><span aria-live="polite"></span><button aria-label="Next photograph">›</button></div><p></p></dialog>'
  const gallery=$('.gallery'),dialog=$('#photoZoom')
  const big=dialog.querySelector('img'),nav=dialog.querySelector('.photoNav')
  let current,touchX
@@ -87,7 +87,10 @@ function showBuildings(tab,key){
  }
  for(const [url,caption,img] of b.photos){
   const item=document.createElement('figure')
-  item.innerHTML='<figcaption>'+link(url,caption)+'</figcaption>'
+  item.innerHTML='<figcaption>'+link(url,caption)+'<br>'+evidenceLink({
+   title:'Photograph · '+b.name,context:b.address,kind:'Photo record',basis:caption,links:{[url]:b.refs[url]||caption},
+   why:'The photograph is linked to this building in the reference gallery. Its date may differ from the Atlas date.'
+  },'Photo evidence')+'</figcaption>'
   if(img){
    const button=document.createElement('button'),photo=new Image()
    photo.alt=caption;photo.loading='lazy';photo.referrerPolicy='no-referrer'
@@ -101,11 +104,11 @@ function showBuildings(tab,key){
   }else item.classList.add('external')
   gallery.append(item)
  }
- if(!b.photos.length)gallery.textContent='No individually identified photograph is available.'
+ if(!b.photos.length)gallery.previousElementSibling.hidden=gallery.hidden=true
  let mapScale=1
  function mapMode(mode){
   const target=$('.location')
-  if(mode==='google')target.innerHTML='<iframe title="Approximate current location" src="'+google+'&amp;output=embed" loading="lazy"></iframe>'
+  if(mode==='google')target.innerHTML='<iframe title="Current location" src="'+google+'&amp;output=embed" loading="lazy"></iframe>'
   else{
    target.innerHTML=buildingMap(b)+'<div class="bzoom" role="group" aria-label="Map zoom"><button aria-label="Zoom in on game map">+</button><button aria-label="Zoom out from game map">−</button><button aria-label="Reset game map zoom">↺</button></div>'
    const layer=target.querySelector('svg > g'),[plus,minus,reset]=target.querySelectorAll('button')

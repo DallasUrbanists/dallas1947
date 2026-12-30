@@ -18,4 +18,4 @@ function surroundings(site,records){
  projectBatch(g)
  return [g,...records.filter(b=>b!==site&&zones.includes(b.block)).map(b=>build(b.key,0))]
 }
-return {build,atlas,surroundings,makers,PARCELS,SECTIONS,metres}
+return {build,atlas,Batch,drawBridge,surroundings,makers,PARCELS,SECTIONS,metres}
