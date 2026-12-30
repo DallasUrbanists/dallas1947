@@ -250,6 +250,20 @@ const guide=(()=>{
   const {p,d,stop}=ticket
   showTrip(p,k==='stop'?+v:stop,k==='day'?+v:d,k==='trip'?+v:k==='stop'?j:null,k)
  }
+ function serviceKey(e){
+  if(!data||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||!info.querySelector('[data-service-results]'))return false
+  const input=info.querySelector('[data-service-search]')
+  if(e.target===input&&e.key==='Escape'&&input.value){
+   e.preventDefault();input.value='';info.oninput({target:input});return true
+  }
+  const rows=[...info.querySelectorAll('[data-service-results] button')]
+  const i=rows.indexOf(e.target)
+  if(!rows.length||!(e.target===input?['ArrowDown','Enter'].includes(e.key):i>=0&&['ArrowDown','ArrowUp','Home','End'].includes(e.key)))return false
+  e.preventDefault()
+  const j=e.key==='Home'?0:e.key==='End'?rows.length-1:i+(e.key==='ArrowUp'?-1:1)
+  ;(j<0?input:rows[Math.min(j,rows.length-1)]).focus()
+  return true
+ }
  function configure(travel){
   data=travel;entry=data?.request
   if(entry?.view==='restore'){nav();return}
@@ -273,7 +287,7 @@ const guide=(()=>{
   const p=plans.get(req?.key)||match(id,way==='return')
   if(p)showTrip(p,req?.stop,req?.day??dates.findIndex((_,i)=>serviceDays[i]===day),req?.trip??(j==null?null:+j))
  }
- return {configure,enter,openTab,handle,inspect,remember,reset,back,match,pickPlan,available,refit,
+ return {configure,serviceKey,enter,openTab,handle,inspect,remember,reset,back,match,pickPlan,available,refit,
   get point(){return data&&ticket&&!info.hidden?ticket.p.points[ticket.stop]:null},
   get active(){return !!data},get nested(){return stack.length>0}}
 })()

@@ -818,6 +818,32 @@ body[data-reduced=true] #hud #notify{animation:none}
  #serviceTimes>*{grid-template-columns:101px 1fr;padding-inline:6px;font-size:14px}
  #serviceList{max-height:clamp(145px,42dvh,390px)}
 }
+/* Keep focus clear of the sticky bar. Use a single scroll area on phones. */
+#sheet #dialog :is(input,select,button,summary){scroll-margin-block:8px}
+#sheet #dialog{scroll-padding-top:84px}
+#sheet #dialog :is(#serviceList,#serviceTimes) button{scroll-margin-block:1px}
+#sheet #dialog .serviceBook button:disabled{cursor:default}
+@media(max-width:540px),(max-height:520px){
+ #sheet #dialog:has(.serviceBook){padding-bottom:max(16px,env(safe-area-inset-bottom));max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 10px)}
+ #sheet #dialog:has(.serviceBook) .dialogBar{display:flex;align-items:center;gap:4px;justify-content:space-between;padding:5px 10px;margin-bottom:10px}
+ #sheet #dialog:has(.serviceBook) #panelTitle{text-align:center;font-size:clamp(16px,4.6vw,20px);line-height:1.05;overflow-wrap:anywhere}
+ #sheet #dialog:has(.serviceBook) .dialogBar #close{min-width:0;flex:none;padding-inline:10px}
+ #sheet #dialog:has(.serviceBook) .dialogBar #back{padding-inline:3px}
+ #sheet #dialog:has(.serviceBook) #serviceList{max-height:none;overflow:visible}
+ #sheet #dialog:has(.serviceBook) #serviceTimes{max-height:none;overflow:visible}
+ #sheet #dialog:has(.serviceBook) .serviceWay{margin:8px 0;padding:7px 0}
+ #sheet #dialog :is(input[type=search],select){font-size:16px}
+ #hud #when,#hud #waypoint{min-height:36px}
+}
+@media(max-width:370px){
+ #sheet #dialog:has(.serviceBook) .serviceFields{gap:6px}
+ #sheet #dialog:has(.serviceBook) .serviceFields select{font-size:14px}
+ #sheet #dialog:has(.serviceBook) .serviceWay strong{font-size:14px}
+}
+@media(forced-colors:active){
+ #sheet button[aria-pressed=true],#sheet [role=switch][aria-checked=true]{outline:2px solid Highlight;outline-offset:-3px}
+ #hud .tool svg{stroke:ButtonText}
+}
 </style></head>
 <body data-input="desktop"><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div id="titleReel" aria-hidden="true"></div><div class="wash"></div>
 <div id="eyelids" hidden aria-hidden="true"></div>

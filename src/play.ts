@@ -476,7 +476,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  if(k==='escape'){if(panel&&dismissMapChoices())return
  if(panel==='places'&&!$('placeResults').hidden){$('placeResults').hidden=true;$('browsePlaces').setAttribute('aria-expanded','false');$('findPlace').focus();return}
  if(panel)uiBack();else if(mode!=='intro'){if(capturing||fallbackLook)releaseLook();else show('game-menu')}return}
- if(panel&&uiTrap(e))return
+ if(panel&&(uiTrap(e)||listKeys(e)))return
  if(panel&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!document.activeElement?.matches?.('input,select,textarea,[contenteditable]')&&
     ({time:'t',help:'h',transit:'n',passenger:'n',timetable:'n',interurbans:'n',lines:'n',streetcars:'n',buses:'n',railroads:'n',coaches:'n'}[panel]===k)){resume();return}
  if(k==='tab'&&!panel&&mode!=='intro'&&(capturing||fallbackLook)){e.preventDefault();show('game-menu');return}

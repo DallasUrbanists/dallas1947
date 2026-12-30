@@ -27,7 +27,7 @@ function transitPage(group=''){
   '<button class="chip" id="tour">'+(current?'Current journey':'Nearby departures')+'</button>'+
   '<button class="chip" id="terminalBoard">Stations &amp; terminals</button>'+
   '<button class="chip" id="routeMap">Route map</button></div>':'')+
-  '<div class="serviceFields"><label>Find a service<input id="serviceSearch" type="search" placeholder="Line, place or company" autocomplete="off"></label>'+
+  '<div class="serviceFields"><label>Find a service<input id="serviceSearch" type="search" aria-controls="serviceList" enterkeyhint="search" placeholder="Line, place or company" autocomplete="off"></label>'+
   '<label>Service type<select id="serviceGroup"><option value="">All services</option>'+
   Object.entries(transitKinds).map(([k,name])=>'<option value="'+k+'">'+transitEsc(name)+'</option>').join('')+'</select></label></div>'+
   '<div class="serviceCount"><span role="status" id="serviceCount"></span><button id="clearService">Clear filters</button></div>'+
@@ -57,6 +57,7 @@ function transitPage(group=''){
  const update=()=>{state.query=input.value;state.group=select.value;state.scroll=0;return paint()}
  input.oninput=select.onchange=update
  input.onkeydown=e=>{
+  if(e.isComposing)return
   if(e.key==='Escape'&&input.value){e.preventDefault();input.value='';update()}
   if(e.key==='Enter'){
    e.preventDefault()
@@ -150,5 +151,6 @@ function timetablePage(focus=''){
  if(focus){
   $('dialog').scrollTop=scroll
   $(focus)?.focus({preventScroll:true})
+  $(focus)?.scrollIntoView?.({block:'nearest'})
  }
 }

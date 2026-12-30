@@ -1,5 +1,7 @@
 # Playable world expansion
 
+[Player Experience 09 · Mobile refinement, keyboard navigation and accessibility](player-experience-09.md)
+
 [Player Experience 08 · Location-based actions, historical information and conversations](player-experience-08.md)
 
 [Player Experience 07 · HUD simplification, notifications and contextual controls](player-experience-07.md)

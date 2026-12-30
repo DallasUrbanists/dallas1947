@@ -1170,6 +1170,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  }
  const basicKey=root.onkeydown
  root.onkeydown=e=>{
+  if(guide.active&&guide.serviceKey(e))return
   if(guide.active&&e.key==='Escape'&&guide.nested){e.preventDefault();guide.back();return}
   basicKey(e)
  }

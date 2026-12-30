@@ -71,6 +71,8 @@
  .playMap #gmInfo .tripFields select{font-size:13px}
  .playMap #gmInfo .tripRow span{font-size:14px}
  .playMap #gmInfo .tripRow b{min-width:28px}
+ .playMap #gmInfo .tripRow{min-height:44px}
+ .playMap #gmInfo .tripFields{grid-template-columns:minmax(0,1fr)}
  .playMap #gmInfo label{margin:2px 0 4px;gap:2px}
  .playMap #gmInfo .tripDirection{font-size:13px;margin-bottom:4px}
  .playMap #gmInfo .tripOptions button{padding-block:6px}

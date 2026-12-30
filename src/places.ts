@@ -33,8 +33,9 @@ function bindPlaceSearch(){
  }
  search.oninput=render
  search.onkeydown=e=>{
+  if(e.isComposing)return
   if(e.key==='Escape'&&search.value){e.preventDefault();search.value='';render();return}
-  if(search.value.trim()&&['ArrowDown','Enter'].includes(e.key)){
+  if(search.value.trim()&&e.key==='Enter'){
    e.preventDefault();$('cityChoice0')?.focus()
   }
  }

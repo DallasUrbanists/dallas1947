@@ -1295,6 +1295,8 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
  .playMap #gmInfo .tripFields select{font-size:13px}
  .playMap #gmInfo .tripRow span{font-size:14px}
  .playMap #gmInfo .tripRow b{min-width:28px}
+ .playMap #gmInfo .tripRow{min-height:44px}
+ .playMap #gmInfo .tripFields{grid-template-columns:minmax(0,1fr)}
  .playMap #gmInfo label{margin:2px 0 4px;gap:2px}
  .playMap #gmInfo .tripDirection{font-size:13px;margin-bottom:4px}
  .playMap #gmInfo .tripOptions button{padding-block:6px}
@@ -32234,6 +32236,20 @@ const guide=(()=>{
   const {p,d,stop}=ticket
   showTrip(p,k==='stop'?+v:stop,k==='day'?+v:d,k==='trip'?+v:k==='stop'?j:null,k)
  }
+ function serviceKey(e){
+  if(!data||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||!info.querySelector('[data-service-results]'))return false
+  const input=info.querySelector('[data-service-search]')
+  if(e.target===input&&e.key==='Escape'&&input.value){
+   e.preventDefault();input.value='';info.oninput({target:input});return true
+  }
+  const rows=[...info.querySelectorAll('[data-service-results] button')]
+  const i=rows.indexOf(e.target)
+  if(!rows.length||!(e.target===input?['ArrowDown','Enter'].includes(e.key):i>=0&&['ArrowDown','ArrowUp','Home','End'].includes(e.key)))return false
+  e.preventDefault()
+  const j=e.key==='Home'?0:e.key==='End'?rows.length-1:i+(e.key==='ArrowUp'?-1:1)
+  ;(j<0?input:rows[Math.min(j,rows.length-1)]).focus()
+  return true
+ }
  function configure(travel){
   data=travel;entry=data?.request
   if(entry?.view==='restore'){nav();return}
@@ -32257,7 +32273,7 @@ const guide=(()=>{
   const p=plans.get(req?.key)||match(id,way==='return')
   if(p)showTrip(p,req?.stop,req?.day??dates.findIndex((_,i)=>serviceDays[i]===day),req?.trip??(j==null?null:+j))
  }
- return {configure,enter,openTab,handle,inspect,remember,reset,back,match,pickPlan,available,refit,
+ return {configure,serviceKey,enter,openTab,handle,inspect,remember,reset,back,match,pickPlan,available,refit,
   get point(){return data&&ticket&&!info.hidden?ticket.p.points[ticket.stop]:null},
   get active(){return !!data},get nested(){return stack.length>0}}
 })()
@@ -32403,6 +32419,7 @@ const guide=(()=>{
  }
  const basicKey=root.onkeydown
  root.onkeydown=e=>{
+  if(guide.active&&guide.serviceKey(e))return
   if(guide.active&&e.key==='Escape'&&guide.nested){e.preventDefault();guide.back();return}
   basicKey(e)
  }
