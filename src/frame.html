@@ -751,6 +751,15 @@ body[data-input=touch] #hud #windowTour{bottom:calc(var(--base) + 56px)}
 @keyframes noticeIn{from{opacity:0;translate:0 -4px}}
 body[data-reduced=true] #hud #notify{animation:none}
 @media(max-height:500px) and (min-width:551px){#hud #notify{max-width:42vw;font-size:12px}}
+.placeIntro h3{font:700 26px/1.16 Georgia;margin:8px 0}
+.placeIntro .navItem{margin-top:12px}
+.placeHistory{font:17px/1.55 Georgia;color:#243e34}
+.placeHistory details{margin:16px 0 12px;border-block:1px solid var(--px-rule)}
+.placeHistory summary{padding:13px 2px;cursor:pointer;font:600 15px system-ui;color:var(--px-green)}
+#sheet.conversation .reply{min-height:44px;padding:11px 12px;margin:5px 0;text-align:left;font:500 15px/1.3 system-ui;border-radius:6px}
+#ruthLine{outline:none;scroll-margin-top:100px}
+#cityResults .navItem{width:100%}
+#sheet[data-view=neighborhoods] #dialog:has(.serviceBook){width:min(740px,96vw)}
 /* Player Experience 05 · service directory and timetable */
 #sheet #dialog:has(.serviceBook){width:min(610px,96vw);padding:0 20px 18px;min-height:0}
 #sheet #dialog:has(.serviceBook) .dialogBar{margin:0 -20px 14px;padding:10px 20px;border-bottom:3px double #b79c69}

@@ -80,18 +80,16 @@ function handleStore(cmd){
 }
 function shopPage(which){
  let out=$('contents')
- const close='<button class="primary" id="done">Keep exploring</button>'
  let body=''
- if(which==='history')body='<p>Look for the lamp at the northeast corner of Commerce and Record. In Richard H. Young’s May 1946 photo, Skillern’s is just behind it. Across Commerce were Yonack Liquor and the Plaza Hotel.</p><p>The corner location is documented. The shop plan, soda fountain, clerk and Sunday hours are imagined. The shelves take a cue from a newspaper ad that featured Pyrex bowls.</p><p>Segregation shaped where Black Dallasites could sit, shop and eat. This scene does not establish who was served at this counter.</p><div class="micro">D22 · D23 &nbsp; / &nbsp; May 10, 1946</div>'
- if(which==='menu')body='<p>From the counter card</p>'+[['Chocolate malt','Cold'],['Cherry phosphate','Fizzy'],['Vanilla soda','Ice cream'],['Coffee','Hot']].map(([a,b])=>'<div class="row"><strong>'+a+'</strong><i>'+b+'</i></div>').join('')+'<p>Ask Ruth about a cherry phosphate at the center of the counter.</p><p class="tag">Illustrative menu</p>'
- if(which==='goods')body='<p>The advertisement reproduced alongside Young’s photograph promotes Pyrex bowls. A drugstore could sell a great deal more than prescriptions.</p><p>These colors and this display are an interpretation. The ad alone cannot tell us what this branch stocked on March 2.</p><div class="micro">D23 · Skillern’s newspaper advertisement</div>'
+ if(which==='history')body=locationArticle('history')
+ if(which==='menu')body=''+[['Chocolate malt','Cold'],['Cherry phosphate','Fizzy'],['Vanilla soda','Ice cream'],['Coffee','Hot']].map(([a,b])=>'<div class="row"><strong>'+a+'</strong><i>'+b+'</i></div>').join('')+'<p>Ask Ruth about a cherry phosphate at the center of the counter.</p><p class="tag">Illustrative menu</p>'
+ if(which==='goods')body=locationArticle('goods')
  if(body){
-  out.innerHTML='<div class="micro">Skillern’s &nbsp; / &nbsp; Commerce Street</div>'+body+close
-  $('done').onclick=resume
+  out.innerHTML=body
   return
  }
  if(draw&&(which==='talk'||which==='soda'))draw(sec,camera(),train,travelers,traffic)
- const intro='<div class="nameplate"><i>R</i><div><small>Fountain clerk · Fictional character</small></div></div>'
+ const intro='<div class="nameplate"><i>R</i><div><small>Soda fountain · Fictional clerk</small></div></div>'
  let arrival=arrivalIn(CORNER,sec)+.69
  const directions='Step out the way you came, turn left and follow the awnings. You’ll see the stop beside the bench. '
  let message={
@@ -102,10 +100,10 @@ function shopPage(which){
   shop:'Those colored bowls on display are for the kitchen. Folks come in for one thing and go home with three.'
  }[which]
  let opts=[['route','Where do I catch the streetcar?'],['town','Which way does the car turn?'],['shop','What’s in the window?'],['soda','A cherry phosphate, please.']].filter(v=>v[0]!==which&&!(served&&v[0]==='soda'))
- out.innerHTML=intro+'<p class="quote">“'+message+'”</p>'+opts.map(([id,m])=>'<button class="reply" id="say-'+id+'">'+m+'</button>').join('')+'<button class="primary" id="done">Thanks, Ruth</button>'
+ out.innerHTML=intro+'<p class="quote" id="ruthLine" tabindex="-1" aria-live="polite">“'+message+'”</p>'+opts.map(([id,m])=>'<button class="reply" id="say-'+id+'">'+m+'</button>').join('')+'<button class="primary" id="done">Thanks, Ruth</button>'
  for(let [id] of opts)$('say-'+id).onclick=()=>{
   if(id==='soda'){served=true;pourSoda()}
-  shopPage(id);$('done').focus()
+  shopPage(id);$('ruthLine').focus()
  }
  $('done').onclick=resume
 }

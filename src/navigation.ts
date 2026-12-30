@@ -67,6 +67,7 @@ function navigationPage(which){
  if(which==='game-menu'){
   intro='<div class="pausePlace"><span>'+uiIcon('pin')+'</span><b id="pauseLocation"></b></div>'
   row('menuMap','Map','map',()=>openAtlas('menuMap'))
+  page('menuPlaces','Places','pin','neighborhoods')
   page('menuTransit','Transit','tram','transit')
   page('menuTime','Day &amp; time','clock','time',uiWhen(activeDay,sec))
   page('menuSettings','Settings','controls','settings')
@@ -101,8 +102,9 @@ function walkingPage(){
  ]
  const stops=neighborhoodStops.map(([name,caption],i)=>['walkCity'+i,name==='Downtown'?'Main &amp; Akard':name,name==='Downtown'?'':caption,()=>visitNeighborhood(name,placeStart(neighborhoodStops[i]))])
  const cards=list=>'<div class="experienceGrid">'+list.map(([id,label,detail])=>uiNav(id,label,'pin',detail)).join('')+'</div>'
- $('contents').innerHTML='<h3 class="groupHead">Downtown</h3>'+cards([stops.at(-1),...sites])+
-  '<h3 class="groupHead">More places</h3>'+cards(stops.slice(0,-1))
+ $('contents').innerHTML='<div class="serviceBook"><label>Find a place<input type="search" id="searchCity" placeholder="Neighborhood, street or landmark" autocomplete="off"></label><div id="cityResults" class="navList travelList" hidden></div></div><div id="walkChoices"><h3 class="groupHead">Downtown</h3>'+cards([stops.at(-1),...sites])+
+  '<h3 class="groupHead">More places</h3>'+cards(stops.slice(0,-1))+'</div>'
+ bindPlaceSearch()
  for(const [id,,,visit] of [...sites,...stops])uiBind(id,()=>uiLaunch(()=>{
    if(mode==='intro')start()
    visit()

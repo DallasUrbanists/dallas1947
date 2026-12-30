@@ -263,6 +263,10 @@ const guide=(()=>{
   const req=entry
   entry=null
   if(req?.view==='restore')return
+  if(req?.view==='place'&&req.point){
+   const {name,center}=req.point
+   return pick({name,center,box:[...center,...center],paths:[[center]],type:'place',area:true})
+  }
   if(req?.view==='pin'&&pin)return pick(pin)
   if(['nearby','routes'].includes(req?.view))return openTab(req.view,req)
   const [,id,day,way,j]=path.split('/')

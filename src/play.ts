@@ -390,7 +390,6 @@ function show(which){
  $('sheet').hidden=false
  const out=$('contents')
  let i=aboard()?(train.waiting?train.i:train.next):nearest(player)
- let kicker='<div class="micro">Dallas 1947 &nbsp; / &nbsp; '+dayLabel[activeDay]+'</div>'
  if(which==='camera'){cameraPage()}
  else if(uiNewPages.includes(which)){uiPage(which)}
  else if(which==='lines'){if(shuttle)dispatchView(-1,i);else {
@@ -400,15 +399,15 @@ function show(which){
  }}
  else if(which==='departures'){regionalPage()}
  else if(which==='titche'){
-  out.innerHTML=kicker+'<p>The store opened here in 1929. Look up past the awnings for the arches of the second floor, then count the paired windows just below the roof.</p><p>Walk around the corner onto St. Paul. Sixteen bays carry the store all the way to Elm. The Main and Elm fronts each have nine.</p><p>Small medallions by the doors pair cattle with oil on Main, cotton with wheat on St. Paul, and timber with manufacturing on Elm.</p><p>The 1950s addition is omitted. The glass displays, colors, crests and signs are imagined. The store is an exterior only.</p><small>National Register · 96000586</small>'
+  out.innerHTML=locationArticle('titche')
  }else if(['talk','menu','goods','history'].includes(which)){
    shopPage(which)
  }else if(which==='main'){
-  out.innerHTML=kicker+'<p><b>Neiman-Marcus</b> moved to this corner in 1914. New space opened in 1927 and 1928. From the Main Street sidewalk, look for four floors of cream terra cotta. The two extra stories came in the 1950s.</p><p><b>Across Ervay</b>, the Mercantile National Bank rose in 1943. Its pink granite entrances face Main and Commerce. All four wooden dials follow Dallas game time. The shorter mast shown here predates the 1958 weather spire. That later beacon used green for fair weather and red for foul, with rising or falling white rings for warming or cooling.</p><p>The two exteriors are interpretations. The merchandise and signs are original designs for this scene. Sunday opening hours are unknown.</p><button id="seeWindows" class="primary">Browse three window displays</button><button class="under" id="seeClock">View the bank clock</button>'
+  out.innerHTML=locationArticle('main')+'<button id="seeWindows" class="primary">Browse three window displays</button><button class="under" id="seeClock">View the bank clock</button>'
   $('seeWindows').onclick=()=>{resume();windowNo=0;toggleView('windows')}
   $('seeClock').onclick=()=>{resume();toggleView('bank')}
  }else if(which==='landmarks'){
-  out.innerHTML=kicker+'<p><b>The Adolphus</b> opened in 1912. Look up from Akard at the granite base, patterned brick, dormers and steep slate roof. Count the five tall arches on Commerce. Beyond the copper canopy, ten iron posts hold up the terrace. On Main, look for the Century sign at the arcade. The sign follows a photo from around 1946. Its color and the exact storefronts that weekend are uncertain. The office tower came in 1951.</p><p><b>Magnolia Building</b> opened in 1922. Look for the Ionic columns below the Commerce arch and the open bridge on floors 17 and 18. The 1934 Pegasus had two 40-by-30-foot enameled horses set 14 feet apart. The rotation speed and lighting hours are illustrative.</p><p>These exterior studies follow the Dallas landmark nominations. The court, roof steps and equipment wing follow the corrected fire insurance map. The sculpture, neon paths and finishes are interpretations.</p><button id="seeHorse" class="primary">View the flying red horse</button>'
+  out.innerHTML=locationArticle('landmarks')+'<button id="seeHorse" class="primary">View the flying red horse</button>'
   $('seeHorse').onclick=()=>{resume();toggleView()}
  }else if(which==='time'){
   timePage()

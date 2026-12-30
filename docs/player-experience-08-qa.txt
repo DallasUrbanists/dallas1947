@@ -1,0 +1,12 @@
+Dallas 1947 · Player Experience 08 · Node 24.22.1
+SHA-256 396e2ebe08441004575943ef1503979fe565d410cc25706679674aa1d37cd9c6
+Automated checks only. Browser observations are in player-experience-08.md.
+
+Packaged game checks
+node tests/standalone.cjs --places
+Player Experience 08 · 211 place coordinates, combined search, history, pin, windows, Ruth, soda and landmark sheets passed.
+node tests/standalone.cjs --map-nav
+Player Experience 04 · 81 map routes, 143 directions, 572 nonempty day boards, 13944 scheduled trips, pinning, history, guarded launch and ride restoration passed
+node tests/standalone.cjs --hud
+Player Experience 07 · optional travel notices, required feedback and duplicate suppression passed
+Touch HUD passed for Belmont and Myrtle, changed actions, door controls and 18 neighborhood starts

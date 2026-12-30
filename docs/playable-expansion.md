@@ -1,5 +1,7 @@
 # Playable world expansion
 
+[Player Experience 08 · Location-based actions, historical information and conversations](player-experience-08.md)
+
 [Player Experience 07 · HUD simplification, notifications and contextual controls](player-experience-07.md)
 
 [Player Experience 06 · Boarding, onboard journey information, connections and alighting](player-experience-06.md)
