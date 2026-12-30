@@ -137,3 +137,16 @@
 .paperMap [data-slot=gmScale]{bottom:10px;left:10px;text-align:center}
 .paperMap [data-slot=gmScale] b{display:block;border:1px solid;border-top:none;height:4px}
 .paperMap [data-slot=gmTip]{left:10px;top:70px;max-width:195px;pointer-events:none}
+
+.paperMap{isolation:isolate}
+.todayMap{position:absolute;inset:0;z-index:-1;visibility:hidden;pointer-events:none}
+.today .todayMap{visibility:visible}
+.mapYears,.mapNotice,.mapCredit{position:absolute;right:9px;top:10px;background:#fffdf4f5;box-shadow:0 1px 5px #0003;border-radius:5px;padding:3px}
+.mapYears{display:flex}
+.paperDialog .mapYears button{padding:6px 8px;color:#143d33;font:bold 13px system-ui;min-height:32px;border:0;border-radius:4px;background:none;transition:background .2s,color .2s}
+.paperDialog .mapYears button[aria-pressed=true]{background:#143d33;color:white}
+.paperLegend{max-width:calc(100% - 140px);font-size:13px}
+.mapNotice{top:70px;max-width:70%;font:13px system-ui}
+.mapNotice:empty,.mapCredit{display:none}
+.today .mapCredit{display:block;top:auto;bottom:0;right:0;font:10px system-ui}
+.today .mapButtons,.today [data-slot=gmScale]{bottom:24px}

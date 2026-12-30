@@ -293,34 +293,77 @@ function paperRuns(routes,active,other){
   const nodes=paths.map(([a])=>a).concat([paths.at(-1)[1]])
   const shifts=nodes.map((_,j)=>tramMix(normals[j-1]||normals[0],normals[j]||normals.at(-1),.5))
   const stops=route.towns||[{name:service.points[0],p:nodes[0]},
-   ...route.calls.map(c=>({name:c.name,p:c.center})),{name:service.points.at(-1),p:nodes.at(-1)}]
-  const pins=stops.map(({name,p:[x,y]})=>{
+   ...route.calls.map(c=>({name:c.name,p:c.center,group:c.group})),{name:service.points.at(-1),p:nodes.at(-1)}]
+  const street=name=>normalize(name.split(/ & | at /i)[0])
+  const pins=stops.map(({name,group,p:[x,y]},i)=>{
+   const terminal=!i||i===stops.length-1
+   const key=terminal||street(name)!==street(stops[i-1].name)
    let best=Infinity,at=0,t=0
    paths.forEach(([[a,b],[c,d]],j)=>{
     const dx=c-a,dy=d-b,q=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy||1)))
     const dist=Math.hypot(x-a-q*dx,y-b-q*dy)
     if(dist<best){best=dist;at=j;t=q}
    })
-   return {name,at,t}
+   return {name,at,t,group,loc:[x,y],terminal,key}
   })
   return {route,nodes,shifts,pins,color:i?'#175cb5':'#bd241e',name:service.line?service.line+' · '+service.name:service.name}
  })
 }
 function paperOverlay(runs,screen,path,scale){
- const lines=[],pins=[]
+ const lines=[],pins=[],stations=[]
  for(const run of runs){
-  const {color,route}=run
   const points=run.nodes.map((p,j)=>screen(p).map((n,k)=>n+run.shifts[j][k]))
-  lines.push('<path d="'+path(points)+'" fill="none" stroke="'+color+'" stroke-width="3.5"/>')
-  run.pins.forEach(({name,at,t},i)=>{
-   const [x,y]=tramMix(points[at],points[at+1],t)
-   const terminal=!i||i===run.pins.length-1
-   const r=terminal?5:route.towns||scale>.05?3.6:2.3
-   const title=esc(run.name+' · '+name)
-   pins.push('<circle data-stop="'+title+'" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="white" stroke-width="1"><title>'+title+'</title></circle>')
-  })
+  lines.push('<path d="'+path(points)+'" fill="none" stroke="'+run.color+'" stroke-width="3.5"/>')
+  for(const pin of run.pins){
+   const {at,t}=pin
+   const xy=tramMix(points[at],points[at+1],t)
+   const mate=stations.find(s=>!s.other&&s.run!==run&&
+    (s.pin.group!=null&&s.pin.group===pin.group||normalize(s.pin.name)===normalize(pin.name)&&
+     Math.hypot(pin.loc[0]-s.pin.loc[0],pin.loc[1]-s.pin.loc[1])<225))
+   const item={pin,run,xy,points}
+   if(mate)mate.other=item
+   else stations.push(item)
+  }
+ }
+ // Keep only street changes until the typical block has room for full markers.
+ const level=scale>=.065?2:scale>=.022?1:0
+ for(const {pin,run,xy:[x,y],other} of stations){
+  const terminal=pin.terminal||other?.pin.terminal
+  if(!terminal&&(run.route.towns?scale<.00012:!level||level===1&&!pin.key&&!other?.pin.key))continue
+  const title=esc(run.name+' · '+pin.name+(other?' / '+other.run.name+' · '+other.pin.name:''))
+  const attr=' data-stop="'+title+'"><title>'+title+'</title>'
+  if(!other){
+   pins.push('<circle cx="'+x+'" cy="'+y+'" r="'+(terminal?6:4.4)+'" fill="'+run.color+'" stroke="white" stroke-width="2.5"'+attr+'</circle>')
+   continue
+  }
+  // Cross the opposite stroke at the same station even for staggered platforms.
+  let [u,v]=other.xy,best=Math.hypot(u-x,v-y)
+  for(let i=1;i<other.points.length;i++){
+   const [a,b]=other.points[i-1],[c,d]=other.points[i],dx=c-a,dy=d-b
+   const t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy||1)))
+   const dist=Math.hypot(x-a-t*dx,y-b-t*dy)
+   if(dist<best){best=dist;u=a+t*dx;v=b+t*dy}
+  }
+  const line='M'+x+','+y+'L'+u+','+v
+  const width=terminal?12:9
+  pins.push('<g'+attr+'<path d="'+line+'" stroke="black" stroke-width="'+width+'"/><path d="'+line+'" stroke="white" stroke-width="'+(width-3)+'"/></g>')
  }
  return '<g stroke-linejoin="round" stroke-linecap="round">'+lines.join('')+pins.join('')+'</g>'
+}
+let leafletReady
+function loadLeaflet(){
+ if(!leafletReady)leafletReady=Promise.all(['css','js'].map((ext,i)=>new Promise((resolve,reject)=>{
+  const tag=document.createElement(i?'script':'link')
+  const url='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.'+ext
+  tag.crossOrigin='anonymous'
+  tag.integrity='sha256-'+(i?'20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=':'p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=')
+  tag.onload=resolve
+  tag.onerror=()=>{tag.remove();reject(Error('Leaflet unavailable'))}
+  if(i)tag.src=url
+  else{tag.rel='stylesheet';tag.href=url}
+  document.head.append(tag)
+ }))).catch(e=>{leafletReady=null;throw e})
+ return leafletReady
 }
 function mountPaperMap(p){
  const root=p.face.querySelector('.paperMap')
@@ -376,18 +419,66 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  function drawOverlays(){}
  function collectLabels(){}
  function drawTrip(){}
+ let modern=null,todayOn=false
  function paintVehicles(){
+  if(todayOn){
+   // Invert the survey projection locally and the schematic town grid farther out.
+   const geo=([x,y])=>tramMix([32.7776-y*.3048/110906,x*.3048/93684-96.7998],
+    [32.776-y/364000,x/307400-96.8],runs[0].route.towns?clampMap((Math.hypot(x,y)-32000)/35000,0,1):0)
+   const center=geo([cx,cy])
+   const z=Math.log2(360*307400*scale/256)
+   modern.setView(center,Math.min(20,z),{animate:false})
+   const project=p=>{
+    const pt=modern.latLngToContainerPoint(geo(p))
+    return [pt.x,pt.y]
+   }
+   canvas.innerHTML=paperOverlay(runs,project,path,scale)
+   return
+  }
   if(!inset)return
   canvas.innerHTML=canvas.innerHTML.replaceAll('gmPath','paperPath')+paperOverlay(runs,screen,path,scale)
  }
  function feature(e){
-  if(inset)return e.target.dataset.stop?{name:e.target.dataset.stop}:null
+  if(inset){
+   const name=e.target.closest('[data-stop]')?.dataset.stop
+   return name?{name}:null
+  }
   return items[e.target.closest('[data-feature]')?.dataset.feature]}
  function tap({f}){
   if(inset){tip.hidden=!f;if(f)tip.textContent=f.name;return}
   if(f)pick(f,false);else clear()}
  /*:surface*/
  if(inset){
+  const host=root.querySelector('.todayMap'),message=root.querySelector('.mapNotice')
+  const years=root.querySelectorAll('[data-era]')
+  years[1].textContent=new Date().getFullYear()
+  let pending=0
+  async function choose(today){
+   const request=++pending
+   message.textContent=''
+   if(today&&!modern){
+    message.textContent='Loading modern map…'
+    try{
+     await loadLeaflet()
+     if(request!==pending)return
+     modern=window.L.map(host,{zoomControl:false,zoomSnap:0,zoomAnimation:false,attributionControl:false,
+      dragging:false,scrollWheelZoom:false,keyboard:false,touchZoom:false,doubleClickZoom:false,boxZoom:false})
+     const tiles=window.L.tileLayer('https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:20})
+     tiles.on('tileerror',()=>{if(todayOn)message.textContent='Some map tiles are unavailable.'})
+     tiles.on('tileload',()=>{message.textContent=''})
+     tiles.addTo(modern)
+    }catch{
+     if(request===pending)message.textContent='Modern map unavailable. Check your connection and retry.'
+     return
+    }
+   }
+   todayOn=today
+   root.classList.toggle('today',today)
+   years.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===+today)))
+   if(today)modern.invalidateSize({pan:false})
+   queue()
+  }
+  years.forEach((b,i)=>b.onclick=()=>choose(!!i))
   const legend=root.querySelector('.paperLegend')
   if(runs.length>1)legend.innerHTML=runs.map(r=>'<span style="--route:'+r.color+'">'+esc(r.name)+'</span>').join('')
   const reset=()=>move(fit(runs.map(r=>r.route)))
@@ -398,7 +489,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    if(canvas.clientWidth&&canvas.clientHeight){scale=0;resize()}
   })
   observer.observe(canvas)
-  return ()=>{observer.disconnect();cancelMotion();if(frame)cancelAnimationFrame(frame)}
+  return ()=>{pending++;modern?.remove();observer.disconnect();cancelMotion();if(frame)cancelAnimationFrame(frame)}
  }
 
  let day=2

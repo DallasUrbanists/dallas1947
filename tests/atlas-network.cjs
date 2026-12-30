@@ -48,6 +48,13 @@ for(const width of [390,1366]){
  for(const service of services){
   const other=service.line==1?services.find(s=>s.line==6):null
   const runs=m.paperRuns(m.allRoutes,service,other)
+  if(other){
+   const keys=runs[0].pins.filter(p=>p.key).map(p=>p.name)
+   const expected=['Myrtle at Lawrence','Forest & Latimer','Lamar & South Boulevard','Elm & Poydras','St. Paul & Pacific','Live Oak & Harwood','Cantegral & Bryan','Bryan & Washington','Matilda & Lindell','Matilda at Mockingbird']
+   if(keys.join()!==expected.join())throw Error(keys.join())
+   const render=k=>m.paperOverlay(runs,p=>p.map(x=>x*k),pts=>'M'+pts.join('L'),k)
+   if(render(.005).includes('Forest &amp; Latimer')||render(.03).includes('Myrtle &amp; Southland')||!render(.1).includes('stroke="black"'))throw Error('zoom levels')
+  }
   const svg=m.paperOverlay(runs,p=>p,pts=>'M'+pts.join('L'),1)
   if(!svg.includes('data-stop')||/NaN|undefined/.test(svg)||svg.includes('#175cb5')!==!!other)throw Error(service.name)
  }
