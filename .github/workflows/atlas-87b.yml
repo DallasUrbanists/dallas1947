@@ -1,0 +1,26 @@
+name: Verify Atlas 87b standalone
+on:
+  push:
+    branches: [build/atlas-87-stops]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Stage only the verified standalone file
+        run: |
+          git hash-object index.html
+          echo 'c46fdfb255c13bc0605bd774ee84d57e0f2a557c857888392c6a921e4f5f1ed0  atlas/index.html' | sha256sum -c -
+          node tests/paper.cjs
+          node tests/atlas-network.cjs
+          sha256sum index.html
+          git add index.html atlas/index.html
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Build verified Atlas 87b root'
+          git push origin HEAD:build/atlas-87-stops
