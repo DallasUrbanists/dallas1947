@@ -8,11 +8,12 @@ function setLine(i,j){
 function stopSpot(q){return {x:q.sideX,z:q.sideZ}}
 function localStreet(i,j,meet=false){
  const r=localRoutes[i],q=r.stops[j],next=localNext(sec,activeDay,i,j)
+ if(q.inside===false)return
  if(mode==='intro')start()
  if(meet&&next){activeDay=next.day;sec=next.time}
- setLine(i,j);placePassenger(q)
- refresh();resume()
- notify(r.line+'  ·  '+r.destination+'  /  '+q.name)
+ setLine(i,j);mode='foot';refresh();placePassenger(q)
+ resetCameraRig();resume()
+ travelNotice(r.line+'  ·  '+r.destination+'  /  '+q.name)
 }
 function placePassenger(q){
  riding=null;mode='foot';viewing=false;crossing=null;bench=null;walking=false;keys.clear()
@@ -20,23 +21,44 @@ function placePassenger(q){
  player={...base,yaw:q.yaw-1.94,pitch:.015}
  for(let j of [0,-.65,.65,-1.3,1.3,-2.1,2.1]){
   const p=world(base,0,j)
-  if(openPoint(p)){Object.assign(player,p);break}
+  if(openPoint(p)&&cityLimit(atlasFeet(metres(p))).inside){Object.assign(player,p);break}
  }
 }
+// Index in legacy player coordinates, retaining route order for ties.
+let connectionBins
 function nearestConnection(p,limit=5.1){
- let best=null,d=limit
- for(let r of localRoutes)for(let j=0;j<r.stops.length-1;j++){
-  let q=r.stops[j],l=Math.abs(p.x-q.sideX)+Math.abs(p.z-q.sideZ)
-  if(l<d){d=l;best=[r.index,j]}
+ if(!connectionBins){
+  connectionBins=new Map()
+  let order=0
+  for(const r of localRoutes)for(let j=0;j<r.stops.length-1;j++){
+   const q=r.stops[j],key=spotKey(q.sideX,q.sideZ)
+   if(q.inside===false)continue
+   if(!connectionBins.has(key))connectionBins.set(key,[])
+   connectionBins.get(key).push({q,i:r.index,j,order:order++})
+  }
  }
- return best
+ let best=null,d=limit
+ for(let i=Math.floor((p.x-limit)/18);i<=Math.floor((p.x+limit)/18);i++)
+ for(let j=Math.floor((p.z-limit)/18);j<=Math.floor((p.z+limit)/18);j++){
+  const bucket=connectionBins.get(i*10000+j)
+  if(!bucket)continue
+  for(const item of bucket){
+   const l=Math.abs(p.x-item.q.sideX)+Math.abs(p.z-item.q.sideZ)
+   if(l<d||l===d&&best&&item.order<best.order){d=l;best=item}
+  }
+ }
+ return best?[best.i,best.j]:null
 }
 function openCar(){
  let near=null,d=1e5
  for(let v of services){
   if(!v.open||v.final||v.left<.45)continue
   let at=dist(player,stopSpot(v)),door=dist(player,{x:v.doorX,z:v.doorZ})
-  if((at<=4.55||door<=2.4&&local(v,player).x>0)&&at<d){d=at;near=v}
+  if(v.mainline&&(at>3.25||local(v,player).x<1.8||island(player)!==island(stopSpot(v))))continue
+  if(at>4.55&&(door>2.4||local(v,player).x<=0))continue
+  if(operatingLine(v.route).stops[v.stop].inside===false)continue
+  const rank=at-(v.route===chosenLine&&v.stop===chosenStop?5:0)
+  if(rank<d){d=rank;near=v}
  }
  return near
 }
@@ -48,7 +70,7 @@ function rideChoice(){
 let chosenBoard=0
 function joinCar(v){
  if(!v)return
- const before=camera(),r=localRoutes[v.route]
+ const before=camera(),r=operatingLine(v.route)
  riding=v;chosenBoard=v.stop;mode='local';satDown=false;aisle=v.door-.91
  player.yaw=0;player.pitch=-.03
  beginRideCamera();walking=false
@@ -56,47 +78,42 @@ function joinCar(v){
    let q=world(v,v.width*.5,v.door),into=camera()
    crossing={from:before,points:[before,{...world(v,v.width*.5+1.35,v.door),y:1.65},{...q,y:1.98},{...world(v,.43,v.door),y:into.y},into],into,start:performance.now()}
  }
- notify(r.line+'  ·  '+r.destination+'   /   W S to walk, E to sit')
+ travelNotice('Aboard '+v.line+' · '+(v.mainline||v.coach?r.name:r.destination))
 }
 function stepDown(){
  const v=riding
  if(!v)return
- const r=localRoutes[v.route],j=Math.min(v.stop,r.stops.length-1),q=r.stops[j]
- placePassenger(q);notify(q.name+'  ·  N for connections')
+ const r=operatingLine(v.route),j=Math.min(v.stop,r.stops.length-1),q=v.platform||r.stops[j]
+ if(v.electricRail&&!q.localCall){if(leaveElectric(r))notify('Interurban Terminal  ·  Dallas');return}
+ if(q.inside===false){streetcarLanding({returns:r.stops.filter(s=>s.inside)});return}
+ placePassenger(q);travelNotice(q.name)
 }
 function syncRider(){
  if(mode!=='local'){riding=null;return}
  let next=services.find(v=>v.key===riding?.key)
- if(!next||next.stop>=localRoutes[next.route].stops.length){if(riding)stepDown();return}
+ if(!next&&riding?.nextKey){
+  next=services.find(v=>v.key===riding.nextKey)
+  if(next){chosenBoard=0;setLine(next.route,0);notify(next.line+'  ·  '+next.destination)}
+ }
+ checkCityExit(riding,next)
+ if(blink)return
+ if(!next||next.stop>=operatingLine(next.route).stops.length){if(riding)stepDown();return}
  riding=next
- if(next.open&&next.final&&next.left<4)stepDown()
+ if(next.open&&next.final&&!next.nextKey&&next.left<4)stepDown()
 }
 function passengerCamera(v){
  const a=riding
+ if(a.mainline)return {...v,...world(a,satDown?-.939:0,satDown?-2.4:aisle),y:satDown?2.46:2.87,yaw:a.yaw+player.yaw,zoom:1.31}
  return {...v,...world(a,satDown?-.72:0,satDown?-1.9:aisle),y:a.floor+(satDown?1.15:1.6),yaw:a.yaw+player.yaw,zoom:1.25}
 }
 function connectionHud(){
- if(mode==='local'&&riding){
-   let a=riding,r=localRoutes[a.route]
-   $('where').textContent=r.destination
-   $('route').textContent=a.name+' · '+(a.open?'Doors open ':'in ')+waitText(a.left)
-   $('lineNo').textContent=r.line
-   $('storeGuide').hidden=true
-   $('exit').hidden=!a.open
-   $('journey').hidden=false
-   routeMarkers(r.stops,true)
-   $('journey').title=a.name+' · N for connections'
-   $('endOfLine').textContent=(a.open?'At ':'Next ')+(a.stop+1)+' of '+r.stops.length
-   $('routeRun').style.width=clamp(100*(a.s-r.stops[0].s)/(r.stops.at(-1).s-r.stops[0].s),0,100)+'%'
-   $('bead').style.left=$('routeRun').style.width
- }else if(mode==='foot'&&!viewing){
-   const a=nearestConnection(player,9)
-   if(a){
-    let r=localRoutes[a[0]],v=localNext(sec,activeDay,...a)
-    $('storeGuide').hidden=false
-    $('storeGuide').textContent=r.line+'  '+r.destination+' · '+(!v?'No service':v.wait?'Due '+waitText(v.wait):'At stop')+' · N'
-   }
- }
+ const a=riding,r=operatingLine(a.route)
+ hudLocation(r.destination,a.turning?'Turning for '+a.name:a.age< -30?'Layover · Departs in '+waitText(-a.age):a.name+' · '+(a.open?'Doors open ':'in ')+waitText(a.left),r.line)
+ $('journey').hidden=false
+ routeMarkers(r.stops,true)
+ hudText('endOfLine',(a.open?'Stop ':'Next ')+(a.stop+1)+' of '+r.stops.length)
+ $('routeRun').style.width=clamp(100*((a.progress??a.s)-r.stops[0].s)/(r.stops.at(-1).s-r.stops[0].s),0,100)+'%'
+ $('bead').style.left=$('routeRun').style.width
 }
 function changeClock(dt){
  let t=sec+dt
@@ -110,14 +127,20 @@ function changeClock(dt){
 // It retains its own schedule, directions and boarding semantics.
 function dispatchView(i=chosenLine,j=chosenStop,viewport=null){
  const shuttle=i===-1,r=shuttle?null:localRoutes[i]
+ if(r&&!r.path){
+  const p=gamePlans().find(p=>p.key===i)
+  selectTransit(p,j,activeDay);show('timetable');return
+ }
  if(!shuttle)setLine(i,j)
  const lines=mapServices()
  const points=shuttle?platforms.map((p,k)=>({...rail(p.s),name:stops[k]})):r.stops
  const current=shuttle?[train]:services.filter(v=>v.route===i)
- $('contents').innerHTML='<div class="tripFields"><label>Line<select id="chooseLine">'+
+ $('contents').innerHTML='<button id="allStreetcars" class="chip">All streetcars</button> <button id="allBuses" class="chip">Buses &amp; trolley coaches</button><div class="tripFields"><label>Line<select id="chooseLine">'+
    lines.map(l=>'<option value="'+l.id+'"'+(l.id===i?' selected':'')+'>'+l.line+' · '+l.name+'</option>').join('')+'</select></label>'+
    '<label>Stop<select id="chooseStop">'+points.map((p,k)=>'<option value="'+k+'"'+(k===j?' selected':'')+'>'+(k+1)+' · '+p.name+'</option>').join('')+'</select></label></div>'+
-   mapMarkup()+'<div class="transitKey"><span>Selected line</span><span>Other lines</span>Choose a line on the map or above.</div><div id="tripCard" aria-live="polite"></div><div class="mapCaption"><span><i></i>You</span><span>'+dayLabel[activeDay]+' · '+clock(sec,false)+' · Modeled service</span></div>'
+   mapMarkup()+'<div class="transitKey"><span>Selected line</span><span>Other lines</span>Choose a line on the map or above.</div><div id="tripCard" aria-live="polite"></div><div class="mapCaption"><span><i></i>You</span><span>'+dayLabel[activeDay]+' · '+clock(sec,false)+'</span></div>'
+ $('allStreetcars').onclick=()=>show('streetcars')
+ $('allBuses').onclick=()=>show('buses')
  const focus=mountCityMap(points,k=>pick(k),{lines,routeId:i,selected:j,cars:current,viewport,onLine:selectService})
  function pick(k,preserve=false){
   $('chooseStop').value=String(k)
@@ -139,15 +162,19 @@ function dispatchView(i=chosenLine,j=chosenStop,viewport=null){
    })
   }else if(id===-1)near=nearest(p)
   else localRoutes[id].stops.slice(0,-1).forEach((v,n)=>{if(dist(p,v)<dist(p,localRoutes[id].stops[near]))near=n})
-  dispatchView(id,near,view);$(view?'cityMap':'chooseLine').focus({preventScroll:true})
+  dispatchView(id,near,view);$(panel==='timetable'?'close':view?'cityMap':'chooseLine').focus({preventScroll:true})
  }
 }
 function localTripCard(i,j){
  const r=localRoutes[i],q=r.stops[j],next=localNext(sec,activeDay,i,j)
+ if(q.inside===false){
+  $('tripCard').innerHTML='<h3>'+q.name+'</h3><p>Beyond Dallas city limits</p>'
+  return
+ }
  const nearby=[]
  for(const other of localRoutes)if(other!==r)other.stops.slice(0,-1).forEach((v,n)=>{
   const d=dist(metres(stopSpot(v)),metres(stopSpot(q)))
-  if(d<110)nearby.push({d,other,n})
+  if(v.inside!==false&&d<110)nearby.push({d,other,n})
  })
  nearby.sort((a,b)=>a.d-b.d)
  const links=nearby.slice(0,4).map(({d,other},k)=>'<button class="chip" id="link'+k+'">'+other.line+' '+other.destination+' · '+playerDistance(d)+'</button>').join('')
@@ -156,14 +183,18 @@ function localTripCard(i,j){
   '<div class="mapActions"><button class="chip" id="goSide">Visit stop</button>'+
   (!last&&next?'<button class="primary" id="goCar">Meet '+typeLabel[r.kind].toLowerCase()+' · '+clock(next.time,false)+'</button>':'')+'</div></div>'+
   (links?'<details><summary>Nearby connections</summary><div class="selectors">'+links+'</div></details>':'')+
-  '<details><summary>Route evidence &amp; access</summary><p>'+r.note+' '+r.ids+' · '+r.confidence+'. Stops, intervals, assignment and loads are modeled. Nearby distances are straight-line estimates. Use E to board, sit or leave and X to leave at any open stop. Cars continue beyond this window of downtown.</p><p>Segregation constrained Black passengers’ access and seating in Dallas. The game does not enforce racial restrictions. Vehicle-specific rules, fares and transfer eligibility remain unresolved. A connection here indicates proximity only.</p></details>'
- nearby.slice(0,4).forEach(({other,n},k)=>$('link'+k).onclick=()=>{dispatchView(other.index,n);$('chooseLine').focus()})
+  '<details><summary>Transfers and access</summary><p>Nearby stops are listed by straight-line distance. A transfer may take longer on foot.</p><p>Segregation constrained Black passengers’ access and seating in Dallas. The game does not enforce racial restrictions. Vehicle-specific rules, fares and transfer eligibility remain unresolved. A connection here indicates proximity only.</p></details>'
+ nearby.slice(0,4).forEach(({other,n},k)=>$('link'+k).onclick=()=>{dispatchView(other.index,n);$(other.path?'chooseLine':'close').focus()})
  $('goSide').onclick=()=>localStreet(i,j)
  if(!last&&next)$('goCar').onclick=()=>localStreet(i,j,true)
 }
+// Keep the original Downtown schematic for the detailed local stop view.
 function networkPage(){
+ // Recovery mode must keep the map tabs available after a graphics failure.
+ if(mapOnly){setLine(0,0);dispatchView();return}
  if(aboard()){dispatchView(-1,train.waiting?train.i:train.next);return}
  const q=mode==='local'&&riding?[riding.route,riding.stop]:nearestConnection(player,16)
  if(q)setLine(...q)
+ else if(!localRoutes[chosenLine]?.path)setLine(0,0)
  dispatchView()
 }

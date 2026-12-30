@@ -1,12 +1,13 @@
 // Test the packaged module against a minimal DOM and a recording WebGL interface.
 // This checks event wiring and draw submission. It cannot check browser support.
 const fs=require('fs'),assert=require('node:assert/strict'),vm=require('vm')
-const html=fs.readFileSync('dist/index.html','utf8')
+const profile=process.argv.indexOf('--profile'),begin=performance.now()
+const html=fs.readFileSync(profile>0&&process.argv[profile+1]||'dist/index.html','utf8')
 const code=html.split('<script type="module">')[1].split('</script>')[0]
 const handlers={},docs={},noop=()=>{}
 const register=(obj,k,v)=>(obj[k]??=[]).push(v)
 const listeners=new Proxy({},{get:(obj,k)=>e=>handlers[k]?.forEach(f=>f(e))})
-let frame,calls=0,live=0,peak=0,released=0,uploads=0,bytes=0,peakBytes=0,bound
+let vertices=0,frame,calls=0,live=0,peak=0,released=0,uploads=0,bytes=0,peakBytes=0,bound
 const buffers=new Map(),arrays=new WeakMap()
 let position,atOrigin=false,submitted=null,alpha=1,blending=false,partialDraws=0
 let vehicleFades=0,revealUniform=0,revealDraws=0,opaqueDraws=0,shaderSources=[]
@@ -37,10 +38,12 @@ const gl=new Proxy({
  getUniformLocation:(_,name)=>name,
  shaderSource:(_,source)=>shaderSources.push(source),
  uniform4fv:(u,v)=>{assert(v.length===4&&v.every(Number.isFinite));if(u==='reveal')revealUniform=v[3];if(u==='place')atOrigin=v.every(x=>!x)},
- drawArrays:(mode,start,n)=>{assert(n>0);if(alpha<1){assert(blending);if(atOrigin)partialDraws++;else vehicleFades++}if(submitted&&atOrigin&&!revealUniform)submitted.push(position);calls++;if(revealUniform)revealDraws++;else opaqueDraws++}
+ drawArrays:(mode,start,n)=>{assert(n>0);vertices+=n;if(alpha<1){assert(blending);if(atOrigin)partialDraws++;else vehicleFades++}if(submitted&&atOrigin&&!revealUniform)submitted.push(position);calls++;if(revealUniform)revealDraws++;else opaqueDraws++}
 },{get:(obj,p)=>p in obj?obj[p]:noop})
 const el=()=>({style:{},set innerHTML(value){this._html=value;for(const r of value.matchAll(/ id="(.*?)"/g))ids[r[1]]??=el()},get innerHTML(){return this._html},setAttribute(k,v){this[k]=v},append:child=>{ids[child.id]=child},focus:noop,getContext:s=>s==='2d'?{fillRect:noop,fillText:noop}:gl})
 const ids=Object.fromEntries([...html.matchAll(/ id="(.*?)"/g)].map(r=>[r[1],el()]))
+// The mock retains dynamically generated IDs even when their panel is absent.
+ids.mapChoices.hidden=true
 // Populated panels create their own controls through the mock innerHTML setter.
 let document={documentElement:el(),pointerLockElement:null,getElementById:k=>ids[k],createElement:el,querySelectorAll:()=>[],addEventListener:(k,v)=>register(docs,k,v)}
 function changeLock(e){document.pointerLockElement=e;docs.pointerlockchange.forEach(f=>f())}
@@ -84,6 +87,117 @@ assert.equal(ids.enterSpinner.hidden,true)
 assert.equal(ids.enterArrow.hidden,false)
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
+if(profile>0){
+ const counters=()=>({calls,vertices,live,uploads,released,bytes,peakBytes,heap:process.memoryUsage().heapUsed})
+ require('./profile.cjs')(state,counters,performance.now()-begin)
+ process.exit(0)
+}
+function gameCorridorTests(){
+ state('gameReady=true')
+ require('./belmont.cjs')(state)
+ require('./denison.cjs')(state)
+ require('./expansion-streetcars.cjs')(state)
+ require('./expansion-streetcars.cjs')(state,true)
+ require('./expansion-coaches.cjs')(state)
+ require('./expansion-railroads.cjs')(state)
+ require('./expansion-environment.cjs')(state)
+ require('./integration.cjs')(state)
+ require('./review.cjs')(state)
+ state("mode='intro';resume();gameReady=false")
+}
+if(process.argv.includes('--clearance')){state('gameReady=true');require('./clearance.cjs')(state);process.exit(0)}
+if(process.argv.includes('--review')){state('gameReady=true');require('./review.cjs')(state);process.exit(0)}
+if(process.argv.includes('--census')){
+ const stats=state(`(()=>{
+  gameReady=true
+  start(36000)
+  const types=[0,0,0]
+  let lots=0,sites=0,blocks=0,disabled=0
+  for(const c of environment.cells.values()){
+   if(!c.sites.length)continue
+   sites+=c.sites.length
+   for(const q of environment.plots(c))if(cityLimit(atlasFeet(q)).inside){
+    types[q.industrial?2:q.shop?1:0]++
+    if(!environment.solid(q)||environment.wet(q)||environment.rail(q,4)||environment.close(q,'ways',4))disabled++
+   }
+  }
+  for(const c of corridor.cells.values())for(const q of c.lots)if(cityLimit(atlasFeet(q)).inside)lots++
+  for(const q of environment.blocks)if(cityLimit(atlasFeet(q)).inside)blocks++
+  return {sites,types,blocks,lots,disabled}
+ })()`)
+ console.log('Dallas procedural parcel census',stats)
+ assert.equal(stats.disabled,0)
+ assert(stats.types.every(n=>n>0))
+ process.exit(0)
+}
+if(process.argv.includes('--integration')){state('gameReady=true');require('./integration.cjs')(state);process.exit(0)}
+if(process.argv.includes('--environment')){state('gameReady=true');require('./expansion-environment.cjs')(state);process.exit(0)}
+if(process.argv.includes('--railroads')){state('gameReady=true');require('./expansion-railroads.cjs')(state);process.exit(0)}
+if(process.argv.includes('--coaches')){state('gameReady=true');require('./expansion-coaches.cjs')(state);process.exit(0)}
+if(process.argv.includes('--buses')){state('gameReady=true');require('./expansion-streetcars.cjs')(state,true);process.exit(0)}
+if(process.argv.includes('--cars')){state('gameReady=true');require('./expansion-streetcars.cjs')(state);process.exit(0)}
+if(process.argv.includes('--denison')){state('gameReady=true');require('./denison.cjs')(state);process.exit(0)}
+// Focused HUD regressions run against the packaged game and simulated DOM.
+function testHudActions(){
+ state("gameReady=true;start(36100);uiSetProfile('touch');setCameraMode('third')")
+ const drawHud=()=>state("updateHud(camera())")
+ state("show('hud-settings')")
+ ids.travelNotices.onclick()
+ state("resume();$('notify').hidden=true;travelNotice('Routine message')")
+ assert(ids.notify.hidden)
+ state("notify('Dallas city limits')")
+ assert(!ids.notify.hidden)
+ const deadline=state('noticeEnd')
+ t+=30
+ state("notify('Dallas city limits')")
+ assert.equal(state('noticeEnd'),deadline)
+ state("show('hud-settings')")
+ ids.travelNotices.onclick()
+ state("resume();travelNotice('Arrival')")
+ assert.equal(ids.notify.textContent,'Arrival')
+ console.log('Player Experience 07 · optional travel notices, required feedback and duplicate suppression passed')
+ for(const i of [0,1]){
+  state("sec=36100;localStreet(pairRoutes["+i+"].index,0,true)")
+  drawHud()
+  assert.match(ids.hint.textContent,/^Board /)
+  assert.equal(ids.lineNo.textContent,state('openCar().line'))
+  ids.prompt.onpointerdown()
+  state('sec+=openCar().left+4;refresh()')
+  drawHud()
+  ids.prompt.onclick({detail:1})
+  assert(state("!panel&&mode==='foot'"),'A departing car cannot turn a tap into a different action')
+  state("sec=36100;localStreet(pairRoutes["+i+"].index,0,true)")
+  drawHud()
+  ids.prompt.onpointerdown()
+  ids.prompt.onclick({detail:1})
+  drawHud()
+  assert.equal(ids.hud['data-context'],'ride')
+  assert.equal(ids.exit.hidden,false)
+  ids.prompt.onclick()
+  drawHud()
+  assert.equal(ids.hint.textContent,'Stand up')
+  ids.exit.onclick()
+  drawHud()
+  assert.equal(ids.hud['data-context'],'walk')
+  assert(ids.journey.hidden&&ids.exit.hidden)
+ }
+ for(const stop of state('neighborhoodStops')){
+  state('visitNeighborhood('+JSON.stringify(stop[0])+',placeStart('+JSON.stringify(stop)+'))')
+  drawHud()
+  assert(ids.where.textContent)
+  assert(!ids.route.textContent.includes('to stop  ·  '),'No distant shuttle countdown')
+ }
+ console.log('Touch HUD passed for Belmont and Myrtle, changed actions, door controls and '+state('neighborhoodStops.length')+' neighborhood starts')
+}
+if(process.argv.includes('--flows')){require('./player-flows.cjs')(state,ids);process.exit(0)}
+if(process.argv.includes('--ui-profile')){require('./ui-profile.cjs')(state);process.exit(0)}
+if(process.argv.includes('--keys')){require('./list-keys.cjs')(state);process.exit(0)}
+if(process.argv.includes('--places')){require('./places.cjs')(state,ids);process.exit(0)}
+if(process.argv.includes('--passenger')){require('./passenger.cjs')(state,ids);process.exit(0)}
+if(process.argv.includes('--directory')){require('./transit-directory.cjs')(state,ids);process.exit(0)}
+if(process.argv.includes('--map-nav')){require('./game-navigation.cjs')(state,ids,listeners);process.exit(0)}
+if(process.argv.includes('--hud')){testHudActions();process.exit(0)}
+if(process.argv.includes('--corridor')){gameCorridorTests();process.exit(0)}
 // Idle movement must not repeatedly invert the survey projection.
 assert(state(`(()=>{
  const saved={mode,player,walking}
@@ -1240,16 +1354,16 @@ function visit(i,special=false){
  ids['marker'+i].onclick()
  ids[special?'specialVisit':'visitPlace'].onclick()
 }
-assert.match(html,/href="https:\/\/dallasurbanists\.org\/"[^>]*>A Dallas Urbanists project<\/a><span aria-hidden="true">·<\/span><button id="about">About the project/)
+assert.match(html,/href="https:\/\/dallasurbanists\.org\/"[^>]*>A Dallas Urbanists project<\/a><span aria-hidden="true">·<\/span><button id="about">About Dallas 1947/)
 assert.doesNotMatch(html,/id="navRoute"|id="captureLook"|id="menuGuide"|next boarding window/)
-assert.match(html,/id="close">Resume game/)
+assert.match(html,/id="close">Resume/)
 function header(name){
  assert.equal(ids.panelTitle.textContent,name)
  assert.equal(ids.dialog['aria-label'],name)
- assert.equal(ids.back.hidden,name==='Game menu')
+ assert.equal(ids.back.hidden,state('!uiTrail.length'))
  assert.doesNotMatch(ids.contents.innerHTML,/<h2[ >]/)
 }
-assert.match(html,/id="back" hidden>Game menu</)
+assert.match(html,/id="back" hidden>‹  Back</)
 assert.doesNotMatch(html,/← Back|class="dialogBrand"/)
 // An Atlas visit preserves the title or menu beneath the native dialog.
 ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
@@ -1267,7 +1381,7 @@ press('r')
 assert(ids.atlasDialog.open)
 ids.atlasDialog.oncancel({preventDefault:noop})
 assert.equal(state('mode'),'intro')
-ids.about.onclick();header('About the project');assert.match(ids.contents.innerHTML,/Dallas in motion[\s\S]+Richard H. Young/);ids.close.onclick()
+ids.about.onclick();header('About Dallas 1947');assert.match(ids.contents.innerHTML,/Dallas in motion[\s\S]+Richard H. Young/);ids.close.onclick()
 const timeKey=state('gameTimeKey')
 assert(!storage.has(timeKey))
 assert.equal(state('startingGameTime()'),13*3600+43*60)
@@ -1307,9 +1421,9 @@ ids.day3.onclick();loadButton('Load time')
 ids.preset0.onclick();loadButton('Choose a date/time',true)
 ids.picker.valueAsNumber=NaN;ids.picker.oninput();ids.day1.onclick();loadButton('Choose a date/time',true)
 ids.preset2.onclick();loadButton('Load day and time')
-ids.back.onclick();header('Game menu');ids.menuTime.onclick();loadButton('Choose a date/time',true)
+ids.back.onclick();header('Start exploring');ids.dates.onclick();loadButton('Choose a date/time',true)
 assert.equal(state('activeDay'),3);assert(!storage.has(timeKey))
-ids.back.onclick();ids.menuHome.onclick()
+ids.back.onclick();ids.close.onclick()
 assert.equal(ids.sheet.hidden,true);assert.equal(state('mode'),'intro')
 assert.equal(tones,0);assert(!storage.has(timeKey))
 ids.enter.onclick();assert.equal(state('sec'),13*3600+43*60)
@@ -1322,14 +1436,14 @@ state("mode='intro';player.x=0")
 listeners.pagehide({})
 ids.enter.onclick()
 assert.equal(state('JSON.stringify(player)'),savedWalker)
-for(const invalid of ['{','{"p":null}',state('JSON.stringify({...readPosition(),p:{...player,x:2000}})')]){
+for(const invalid of ['{','{"p":null}',state('JSON.stringify({...readPosition(),p:{...player,x:25000}})')]){
  storage.set(state('positionKey'),invalid)
- state("mode='intro'");ids.enter.onclick()
+ state("mode='intro';updateTitleAction()");assert.equal(ids.enterLabel.textContent,'Explore Dallas');assert(ids.saveSummary.hidden);ids.enter.onclick()
  assert.equal(state('player.x'),690.72)
 }
 console.log('Verified fresh Main & Akard position, pagehide, title protection, restore and invalid saves')
-ids.mapBtn.onclick();header('City map')
-ids.back.onclick();header('Game menu')
+ids.mapBtn.onclick();assert(ids.atlasDialog.open);ids.atlasDialog.oncancel({preventDefault:noop})
+ids.menuBtn.onclick();header('Game menu')
 ids.menuTime.onclick();header('Day & time')
 assert.match(ids.contents.innerHTML,/value="13:43"/)
 ids.picker.valueAsNumber=16*3600000;ids.go.onclick()
@@ -1341,19 +1455,33 @@ assert.equal(ids.picker.valueAsNumber,16*3600000)
 ids.day0.onclick();loadButton('Load day');ids.go.onclick()
 assert.equal(state('mode'),'foot');assert.equal(state('sec'),16*3600);assert.equal(state('activeDay'),0)
 state('sec+=32.5');press('t');loadButton('Choose a date/time',true)
-assert.equal(ids.close.textContent,'Resume game')
+assert.equal(ids.close.textContent,'Resume')
 ids.day3.onclick();loadButton('Load day');ids.go.onclick()
 assert.equal(state('sec'),16*3600+32.5);assert.equal(state('activeDay'),3)
 console.log('Verified title preview, discard, saved minute, active day, presets, invalid input and all three load actions')
-press('h');header('How to play');ids.back.onclick();header('Game menu')
-ids.menuSettings.onclick();header('Settings & controls');ids.controlsHelp.onclick();header('How to play')
+press('h');header('How to play');press('h');assert.equal(state('panel'),'');ids.menuBtn.onclick();header('Game menu')
+ids.menuSettings.onclick();header('Settings');ids.openControls.onclick();header('Controls');ids.controlsHelp.onclick();header('How to play');press('Escape');header('Controls');ids.back.onclick();header('Settings')
 ids.back.onclick();header('Game menu')
 ids.menuHome.onclick();ids.confirmHome.onclick()
 assert.equal(state('mode'),'intro')
 frame(t)
 ids.chooseExperience.onclick()
-header('Choose an experience')
-assert.match(ids.contents.innerHTML,/Ride Line 16 · Seventh/);assert.doesNotMatch(ids.contents.innerHTML,/620|shuttle/)
+header('Start exploring')
+assert.equal(ids.enterLabel.textContent,'Continue')
+assert(ids.saveSummary.textContent&&!ids.saveSummary.hidden)
+assert.equal(ids.contents.innerHTML.match(/class="navItem"/g).length,4)
+ids.transitStart.onclick();header('Transit')
+ids.serviceGroup.value='streetcars';ids.serviceGroup.onchange()
+ids['service'+state('pairRoutes[0].index')].onclick();header('Timetable')
+ids.serviceMap.onclick();assert.equal(state('gamePage'),'game-map')
+const mapMessage=data=>listeners.message({source:ids.atlasFrame.contentWindow,data})
+mapMessage('dallas1947:close-atlas');header('Timetable')
+ids.back.onclick();header('Transit');assert.equal(ids.serviceGroup.value,'streetcars')
+ids.serviceGroup.value='interurbans';ids.serviceGroup.onchange()
+ids['service'+state('denisonRoutes[0].index')].onclick();header('Timetable')
+ids.back.onclick();header('Transit');ids.back.onclick();header('Start exploring')
+ids.suggestions.onclick();header('Suggested journeys')
+assert.match(ids.contents.innerHTML,/16 Seventh/);assert.doesNotMatch(ids.contents.innerHTML,/620|shuttle/)
 ids.quick.onclick()
 assert(state('aboard()&&train.i===0&&train.dir===1&&seventhTour'))
 assert.match(state('stops[0]'),/St. Paul/)
@@ -1383,7 +1511,7 @@ if(process.argv.includes('--soak')){
  for(let hr of [8,14,22,9,18,6]){
    press('t');ids.picker.valueAsNumber=hr*3600000;ids.go.onclick();frame(t+=20)
    assert.equal(ids.journey.hidden,true)
-   press('m');shuttleStop(3);ids.take1.onclick();frame(t+=15)
+   ids.journey.onclick();shuttleStop(3);ids.take1.onclick();frame(t+=15)
    assert.match(ids.where.textContent,/Seventh/)
  }
  console.log('Day, evening and reverse clock seeks passed.')
@@ -1393,7 +1521,21 @@ assert.equal(ids.hud.hidden,false)
 assert.match(ids.where.textContent,/Seventh/)
 assert(calls>10)
 function press(key){listeners.keydown({key,preventDefault:noop});listeners.keyup({key})}
-assert.equal(ids.cameraMode.textContent,'3P')
+assert.match(ids.cameraBtn['aria-label'],/third person/)
+assert.equal(ids.hint.textContent,'Sit by the window')
+assert.equal(ids.exit.hidden,false)
+assert.equal(ids.lineNo.textContent,'16')
+assert.equal(ids.hud['data-context'],'ride')
+assert.equal(ids.sight.hidden,true)
+assert.equal(state("hudArrival({wait:120,arrival:45000})"),'Due in 2m 00s')
+assert.equal(state("hudArrival({wait:21600,arrival:23400})"),'Due 6:30 AM')
+assert.equal(state("hudArrival({wait:21600,arrival:109800})"),'Tomorrow 6:30 AM')
+assert.match(html,/id="exit" hidden aria-keyshortcuts="X".*Step off/)
+assert.equal(ids.exit.textContent,undefined,'Profile switch preserves the static Step off label and keycap')
+const hudTime=state('sec')
+ids.when.onclick();assert.equal(state('panel'),'time')
+ids.close.onclick();assert.equal(state('sec'),hudTime)
+assert(state('aboard()'))
 assert.equal(document.pointerLockElement,null)
 assert(ids.lookBtn.hidden&&ids.lookBtn.disabled)
 press('l');ids.lookBtn.onclick();assert.equal(document.pointerLockElement,null)
@@ -1407,7 +1549,7 @@ assert(tones>=10&&changes>10)
 press('p');frame(t+=1030);assert.match(ids.stats.textContent,/fps/);press('p');assert(ids.stats.hidden)
 press('v');assert(masterGain.value===0);press('v');assert(masterGain.value>0)
 press('m');assert.equal(document.pointerLockElement,null);assert(masterGain.value===0)
-ids.close.onclick();assert.equal(document.pointerLockElement,null);assert(masterGain.value>0)
+ids.atlasDialog.oncancel({preventDefault:noop});assert.equal(document.pointerLockElement,null);assert(masterGain.value>0)
 press('l');assert.equal(document.pointerLockElement,ids.view)
 press('l');assert.equal(document.pointerLockElement,null)
 const doubleLook=()=>ids.view.ondblclick({button:0,pointerType:'mouse'})
@@ -1426,60 +1568,76 @@ frame(t+=27200)
 assert.match(ids.route.textContent,/Ervay/)
 frame(t+=16100)
 assert.match(ids.hint.textContent,/Step off/)
+assert.equal(ids.exit.hidden,true,'First-person step off replaces the secondary button')
 press('e')
 frame(t+=1800)
 assert.match(ids.where.textContent,/Main/)
-press('m');shuttleStop(11);ids['take-1'].onclick();frame(t+=14)
+ids.journey.onclick();shuttleStop(11);ids['take-1'].onclick();frame(t+=14)
 assert.match(ids.where.textContent,/St. Paul/)
 assert.match(ids.route.textContent,/Jackson/)
-press('m');shuttleStop(13);ids.land.onclick();frame(t+=18)
-assert.match(ids.storeGuide.textContent,/Young/)
-press('m');visit(84);frame(t+=16)
+ids.journey.onclick();shuttleStop(13);ids.land.onclick();frame(t+=18)
+assert.match(ids.where.textContent,/Young/)
+assert.equal(ids.exit.hidden,true)
+assert.equal(ids.journey.hidden,true)
+assert.equal(ids.hud['data-context'],'walk')
+press('b');visit(84);frame(t+=16)
 assert.match(ids.where.textContent,/Commerce/)
 
-ids.chooseExperience.onclick();ids.stpaul.onclick();frame(t+=15)
-assert.match(ids.storeGuide.textContent,/Titche/)
+ids.chooseExperience.onclick();ids.outsideCity.onclick();ids.stpaul.onclick();frame(t+=15)
+assert.match(ids.route.textContent,/Titche/)
 press('b');assert.match(ids.placeResults.innerHTML,/Ferris Plaza/);assert.match(ids.placeResults.innerHTML,/Hotel Southland/)
 assert.match(ids.placeResults.innerHTML,/First Presbyterian/);assert.match(ids.placeResults.innerHTML,/Interurban yard/);assert.match(ids.placeResults.innerHTML,/Cokesbury/)
 assert.equal(state('guideDestinations().length'),193)
 ids.findPlace.value='republic';ids.findPlace.oninput();assert.match(ids.placeResults.innerHTML,/Republic National/)
 ids.result23.onclick();assert.match(ids.placeCard.innerHTML,/Field guide/);ids.visitPlace.onclick();frame(t+=25);assert.equal(ids.sheet.hidden,true)
-press('m');visit(19);frame(t+=25)
-press('m');visit(0);frame(t+=25);assert.match(ids.storeGuide.textContent,/Titche/)
-ids.chooseExperience.onclick();ids.ervay.onclick();frame(t+=15)
+press('b');visit(19);frame(t+=25)
+press('b');visit(0);frame(t+=25);assert.match(ids.route.textContent,/Titche/)
+ids.chooseExperience.onclick();ids.outsideCity.onclick();ids.ervay.onclick();frame(t+=15)
 assert.match(ids.where.textContent,/Ervay/)
 press('c');frame(t+=25);assert.match(ids.where.textContent,/Mercantile/)
 press('e');frame(t+=25);assert.match(ids.where.textContent,/Ervay/)
-press('m');visit(3,true);frame(t+=25);assert.match(ids.windowName.textContent,/Spring/)
+press('b');visit(3,true);frame(t+=25);assert.match(ids.windowName.textContent,/Spring/)
 press('ArrowRight');frame(t+=22);assert.match(ids.windowName.textContent,/Travel/)
 ids.windowNext.onclick();frame(t+=25);assert.match(ids.windowName.textContent,/Millinery/)
 press('e');frame(t+=25)
-press('m');visit(2,true);frame(t+=25);assert.match(ids.where.textContent,/Mercantile/)
+press('b');visit(2,true);frame(t+=25);assert.match(ids.where.textContent,/Mercantile/)
 press('c');frame(t+=20);assert.match(ids.hint.textContent,/clock/)
 // Verify the in-game draw path sends the current simulation time to all hands.
 assert(dialUpload)
 assert.deepEqual(Array.from(dialUpload),Array.from(state('(()=>{let m=mercMovement();m.seek(sec);return m.b.p})()')))
 console.log('Mercantile close view matches live simulation seconds')
-ids.chooseExperience.onclick();ids.akard.onclick();frame(t+=20)
-press('g');frame(t+=16);assert.match(ids.where.textContent,/Flying/)
+ids.chooseExperience.onclick();ids.outsideCity.onclick();ids.akard.onclick();frame(t+=20)
+assert.equal(ids.sight.hidden,false)
+assert.equal(ids.sightLabel.textContent,'View Pegasus')
+ids.sight.onclick();frame(t+=16);assert.match(ids.where.textContent,/Flying/)
+assert.equal(ids.sight.hidden,true)
+assert.equal(ids.hint.textContent,'Return to the street')
+assert.equal(ids.hud['data-context'],'view')
+assert.equal(ids.lineNo.textContent,'')
+assert.doesNotMatch(ids.route.textContent,/G to return/)
 press('t');ids.picker.valueAsNumber=19*3600000;ids.go.onclick();frame(t+=24)
 assert.match(ids.where.textContent,/Flying/)
 press('e');frame(t+=20);assert.match(ids.where.textContent,/Akard/)
-press('m');ids.marker85.onclick();assert.equal(state('panel'),'departures')
+press('b');ids.marker85.onclick();assert.equal(state('panel'),'departures')
 assert.match(ids.terminalInfo.innerHTML,/Houston Street/)
 ids.unionFront.onclick();frame(t+=25)
 assert(state("mode==='foot'&&openPoint(player)&&Math.abs(player.yaw+Math.PI/2)<.01&&Math.abs(player.x+72.4)<.01"))
-press('m');ids.marker85.onclick()
+press('b');ids.marker85.onclick()
 assert.equal(ids.scheduleTitle.textContent,'Union Terminal');ids.terminalVisit.onclick();frame(t+=16);assert.match(ids.hint.textContent,/Board passenger/)
-press('e');frame(t+=32000);assert.match(ids.where.textContent,/Coach/)
+ids.prompt.onclick();frame(t+=32000);assert.match(ids.where.textContent,/Coach/)
+assert.equal(ids.exit.hidden,true)
+ids.exit.onclick();assert.equal(state('mode'),'coach','No alighting between stops')
 press('e');frame(t+=16);assert.match(ids.hint.textContent,/Stand up/)
 frame(t+=88000);press('x');frame(t+=16);assert.match(ids.hint.textContent,/Board passenger/)
 const prior=tones
-ids.chooseExperience.onclick();ids.visit.onclick();frame(t+=25)
+ids.chooseExperience.onclick();ids.suggestions.onclick();ids.visit.onclick();frame(t+=25)
 listeners.keydown({key:'w',preventDefault:noop})
 for(let j=0;j<40;j++)frame(t+=150)
 listeners.keyup({key:'w'});frame(t+=22)
 assert.equal(ids.hint.textContent,'Talk to Ruth')
+assert.equal(ids.lineNo.textContent,'')
+assert.equal(ids.route.textContent,'Soda fountain')
+console.log('Player Experience 03: contextual stops, seat and exit, paused clock, Pegasus, store and platform actions passed')
 for(const key of ['route','shop','town','soda'])ids['say-'+key]=el()
 press('e');assert.equal(document.pointerLockElement,null)
 assert(masterGain.value>0&&masterGain.value<.57)
@@ -1491,27 +1649,46 @@ ids.view.requestPointerLock=undefined;press('l');assert.match(ids.view['aria-lab
 ids.view.onpointermove({pointerType:'mouse',movementX:16,movementY:0})
 press('l');assert.match(ids.view['aria-label'],/Double-click the scene/)
 ids.menuBtn.onclick();header('Game menu')
-ids.atlasBtn.onclick();assert.equal(state('panel'),'atlas')
+assert.doesNotMatch(ids.contents.innerHTML,/Atlas|menuGuide/)
+const menuSecond=state('sec')
+ids.menuTransit.onclick();header('Transit')
+ids.serviceGroup.value='coaches';ids.serviceGroup.onchange()
+ids['service'+state('coachRoutes[0].index')].onclick();header('Timetable')
+ids.serviceMap.onclick();assert.equal(state('gamePage'),'game-map')
+mapMessage('atlas:game-map');mapMessage('play:neighborhoods');header('Places')
+ids.back.onclick();assert.equal(state('gamePage'),'game-map');assert(ids.atlasDialog.open)
+mapMessage('dallas1947:close-atlas');header('Timetable')
+ids.back.onclick();header('Transit');ids.back.onclick();header('Game menu')
+assert.equal(state('sec'),menuSecond);assert.equal(state('uiTrail.length'),0)
+console.log('Verified launch choices, game-only map, nested timetable and Back paths, time preservation and Continue')
+ids.menuMap.onclick();assert.equal(state('gamePage'),'game-map');assert.equal(state('panel'),'atlas')
 ids.atlasDialog.oncancel({preventDefault:noop})
 assert.equal(state('panel'),'game-menu')
 header('Game menu');assert.match(ids.contents.innerHTML,/class="navItem" id="menuHome"/)
 ids.menuHome.onclick();ids.cancelHome.onclick();header('Game menu')
 assert.doesNotMatch(ids.contents.innerHTML,/fullSwitch|openCamera/)
-ids.menuSettings.onclick();assert.match(ids.contents.innerHTML,/Input method/);assert.match(ids.contents.innerHTML,/role="switch"/)
+ids.menuSettings.onclick();assert.match(ids.contents.innerHTML,/openControls/);assert.match(ids.contents.innerHTML,/role="switch"/)
 assert.match(ids.contents.innerHTML,/fullSwitch/)
 assert.doesNotMatch(ids.contents.innerHTML,/landmarkLabel/)
-ids.openCamera.onclick();header('Player camera')
-ids.back.onclick();header('Settings & controls')
+ids.openControls.onclick();header('Controls')
+assert.match(ids.contents.innerHTML,/Input method/)
+assert.doesNotMatch(ids.contents.innerHTML,/move-left|motionSwitch|hudOpacity/)
+ids.back.onclick();ids.openCamera.onclick();header('Camera')
+assert.doesNotMatch(ids.contents.innerHTML,/Look sensitivity|cameraDone|resetPrefs/)
+ids.back.onclick();header('Settings')
 ids.openGraphics.onclick();header('Graphics')
 assert.match(ids.contents.innerHTML,/Landmark detail/)
+assert.doesNotMatch(ids.contents.innerHTML,/hudOpacity|Graphics 09/)
+assert.match(ids.contents.innerHTML,/id="gfx-shadows" role="switch"/)
 ids.landmark2.onclick();assert.equal(state("landmarkBudget()"),2);assert.equal(ids.landmark2['aria-pressed'],'true')
 assert.equal(JSON.parse(storage.get(state('uiPrefsKey'))).landmark,'High')
 ids.landmark1.onclick();assert.equal(state('landmarkBudget()'),1)
-ids.back.onclick();header('Settings & controls')
+ids.back.onclick();header('Settings')
 ids.speaker.onclick();assert.equal(ids.speaker['aria-checked'],'false');assert.equal(state('panel'),'settings')
-ids.speaker.onclick();assert.equal(ids.speaker['aria-checked'],'true')
+assert(state('uiReadPrefs().muted'));ids.speaker.onclick();assert.equal(ids.speaker['aria-checked'],'true');assert(!state('uiReadPrefs().muted'))
 ids.back.onclick();header('Game menu')
-ids.menuMap.onclick();assert.match(ids.contents.innerHTML,/Find a place/)
+ids.menuMap.onclick();assert(ids.atlasDialog.open);ids.atlasDialog.oncancel({preventDefault:noop})
+ids.menuMap.onclick();listeners.message({source:ids.atlasFrame.contentWindow,data:'play:places'});assert.match(ids.contents.innerHTML,/Find a place/)
 const original=ids.mapArt.viewBox
 // Every visible destination is represented once, either by a pin or a group.
 const coords=state('guideDestinations().map(mapPoint)')
@@ -1554,7 +1731,7 @@ assert(ids.mapArt.viewBox.split(' ').map(Number).every(Number.isFinite))
 ids.navTransit.onclick();assert.match(ids.contents.innerHTML,/Seventh/);assert.match(ids.contents.innerHTML,/Sunset/)
 // Compare the hit regions, service membership and strokes at two sizes.
 const routes=state('mapServices()'),corridors=state('transitCorridors(mapServices())')
-assert.equal(corridors.length,18)
+assert.equal(corridors.length,19)
 const layoutAt=(width,height)=>{
  const scale=Math.min(width/1770,height/760)
  return state('transitLayout(transitCorridors(mapServices()),q=>({x:(q.x-635)*'+scale+'+'+width/2+',y:(q.y-32)*'+scale+'+'+height/2+'}),'+scale+')')
@@ -1596,10 +1773,13 @@ function testMapTap(width,height){
  tap(onStreet[2]);ids.mapChoice0.onclick()
  assert.equal(state('chosenLine'),onStreet[2].ids[0])
  assert.equal(ids.mapArt.viewBox,box)
- const single=map.find(r=>r.id===6).strokes.find(s=>s.ids.length===1&&Math.abs(s.a.y-s.b.y)>50)
- hover(single);assert.equal(ids.lineTip.hidden,false);assert.match(ids.lineTip.textContent,/1 · Belmont/)
+ const single=map.find(r=>r.id===6).strokes.find(s=>s.ids.length===2&&s.ids.includes(17)&&Math.abs(s.a.y-s.b.y)>50)
+ hover(single);assert.equal(ids.lineTip.hidden,false);assert.match(ids.lineTip.textContent,/2 lines/)
  ids.cityMap.onpointerleave();assert.equal(ids.lineTip.hidden,true)
  tap(single)
+ assert.match(ids.mapChoices.innerHTML,/Belmont/)
+ assert.match(ids.mapChoices.innerHTML,/Myrtle/)
+ ids['mapChoice'+single.ids.indexOf(6)].onclick()
  assert.equal(state('chosenLine'),6)
  assert.equal(ids.mapChoices.hidden,true)
  assert.equal(ids.mapArt.viewBox,box)
@@ -1610,11 +1790,11 @@ function testMapTap(width,height){
 }
 testMapTap(900,380);testMapTap(340,252)
 let totalStops=0
-for(let i=-1;i<17;i++){
+for(let i=-1;i<18;i++){
  selectLine(i)
  const svg=ids.transitArt.innerHTML
- assert.equal(svg.match(/stroke="#245775"/g).length,17)
- assert.equal(svg.match(/opacity="0.75"/g).length,17)
+ assert.equal(svg.match(/stroke="#245775"/g).length,18)
+ assert.equal(svg.match(/opacity="0.75"/g).length,18)
  assert.equal(svg.match(/stroke="#c52c21"/g).length,1)
  assert(!/NaN|Infinity/.test(svg))
  const count=state(i<0?'stops.length':'localRoutes['+i+'].stops.length')
@@ -1622,13 +1802,22 @@ for(let i=-1;i<17;i++){
  totalStops+=count
  for(let k=0;k<count;k++){
   ids.chooseStop.value=String(k);ids.chooseStop.onchange()
-  assert.match(ids.tripCard.innerHTML,/Explore on foot|Visit stop/)
+  assert.match(ids.tripCard.innerHTML,/Explore on foot|Visit stop|Beyond Dallas city limits/)
  }
 }
-assert.equal(totalStops,200)
-console.log('Verified direct and shared line selection at desktop and phone map sizes, 200 stops and animated cluster bounds')
+assert.equal(totalStops,878)
+console.log('Verified direct and shared line selection at desktop and phone map sizes, 878 stops and animated cluster bounds')
 selectLine(2);ids.marker0.onclick();ids.goCar.onclick();frame(t+=12);assert.equal(ids.sheet.hidden,true)
-press('n');ids.navTerminals.onclick();header('City map');assert.match(ids.contents.innerHTML,/Union Terminal/)
+press('n');header('Nearby departures')
+{
+ const beforeResize=state("JSON.stringify([sec,player,activeDay,panel])")
+ listeners.resize({})
+ assert(state('pausedRedraw'))
+ frame(t+=16)
+ assert(!state('pausedRedraw'))
+ assert.equal(state("JSON.stringify([sec,player,activeDay,panel])"),beforeResize)
+}
+ids.nearMap.onclick();assert.equal(state('mapRequest.view'),'nearby');mapMessage('play:departures');header('Stations & terminals');assert.match(ids.contents.innerHTML,/Union Terminal/)
 ids.navPlaces.onclick();assert.equal(state('panel'),'places')
 const names=['Union Terminal','Greyhound','Interurban']
 const days=state('WEEKEND.calls')
@@ -1636,7 +1825,7 @@ let dated=0
 for(const key of names){
  const board=(sec,day)=>state('regionalBoard('+JSON.stringify(key)+','+sec+','+day+')')
  const rows=board(0,0).calls
- const expected=days.slice(0,3).flat().filter(c=>c.terminal===key).sort((a,b)=>(a.day-b.day)*86400+a.sec-b.sec)
+ const expected=days.slice(0,3).flat().filter(c=>c.terminal===key&&!(key==='Interurban'&&['Denison','Waco'].includes(c.dest))).concat(key==='Interurban'?state('[0,1,2].flatMap(d=>denisonCalls(d,electricLines))'):[]).sort((a,b)=>(a.day-b.day)*86400+a.sec-b.sec)
  assert.deepEqual(Array.from(rows),Array.from(expected))
  assert(rows.every((c,i)=>!i||c.day*86400+c.sec>=rows[i-1].day*86400+rows[i-1].sec))
  dated+=rows.length
@@ -1651,7 +1840,7 @@ for(const key of names){
  assert(typical.wraps);assert.equal(typical.next,0);assert.equal(typical.calls[0].day,3)
  assert.equal(typical.calls.filter(c=>c.day!==3).length,rows.length)
 }
-assert.equal(dated,345)
+assert.equal(dated,381)
 for(let i=0;i<193;i++){
  const marker=ids['marker'+i]
  if(terminalIds.includes(i)){
@@ -1705,12 +1894,12 @@ assert.equal(state('sec'),86399);assert.equal(state('activeDay'),0)
 const sunday=weekend.calls.findIndex(c=>c.day===2&&c.action==='Depart')
 ids['see'+sunday].onclick();assert.equal(state('activeDay'),2)
 assert.equal(state('sec'),weekend.calls[sunday].sec-24)
-state('sec=86399');press('n');ids.navTerminals.onclick()
+state('sec=86399');press('n');ids.nearMap.onclick();mapMessage('play:departures')
 assert(ids.nextConnection.disabled);assert.match(ids.connectionList.innerHTML,/No later connections/)
 ids.see0.onclick();assert.equal(state('activeDay'),0)
 assert.equal(state('sec'),weekend.calls[0].sec+4)
 assert.equal(ids.sheet.hidden,true)
-console.log('Verified terminal pins and map fitting, 345 dated calls, repeating-day isolation, midnight, date seeking, scroll and route previews')
+console.log('Verified terminal pins and map fitting, 381 dated calls, repeating-day isolation, midnight, date seeking, scroll and route previews')
 for(const [i,seconds] of [13*3600+43*60,28800,43200,61200,68400].entries()){
  press('t');assert.match(ids.contents.innerHTML,/Typical day/);assert.doesNotMatch(ids.contents.innerHTML,/Meet the|boarding window|Typical Dallas/);ids.day1.onclick()
  ids['preset'+i].onclick();assert.equal(ids.sheet.hidden,false);assert.equal(ids.picker.valueAsNumber,seconds*1000);ids.go.onclick();assert.equal(state('sec'),seconds);assert.equal(state('activeDay'),1);assert.equal(ids.sheet.hidden,true)
@@ -1760,6 +1949,30 @@ for(const [setup,expected] of [
 ]){
  state(setup)
  assert.equal(state('mode'),expected)
+ const checkpoint=()=>state('JSON.stringify([sec,activeDay,mode,player,riding?.key,satDown,seatZ,coachSeat,cameraSettings.mode])')
+ const beforeAtlas=checkpoint()
+ let message
+ ids.atlasFrame.contentWindow.postMessage=m=>{if(m.type==='clock')message=m}
+ press('m')
+ assert(ids.atlasDialog.open)
+ const {scene}=message
+ assert.equal(scene.vehicles.filter(v=>v.current).length,Number(expected!=='foot'))
+ assert(scene.center.every(Number.isFinite)&&scene.vehicles.every(v=>Number.isFinite(v.angle)&&v.center.every(Number.isFinite)))
+ assert.equal(message.seconds,state('sec'))
+ const dest=point=>listeners.message({source:ids.atlasFrame.contentWindow,data:{type:'destination',point}})
+ dest({name:'Test',center:[NaN,0]})
+ assert.equal(state('mapDestination'),null)
+ dest({name:'Main',center:scene.center})
+ assert.match(ids.waypoint.textContent,/Main · 0 ft/)
+ ids.atlasDialog.oncancel({preventDefault:noop})
+ ids.waypoint.onclick()
+ assert(ids.atlasDialog.open)
+ assert.equal(state('gamePage'),'game-map')
+ assert.equal(checkpoint(),beforeAtlas)
+ dest(null)
+ assert(ids.waypoint.hidden)
+ ids.atlasDialog.oncancel({preventDefault:noop})
+ assert.equal(checkpoint(),beforeAtlas)
  listeners.pagehide({})
  const saved=storage.get(state('positionKey'))
  state("mode='intro';riding=null;coachSeat=0;satDown=false;player.x=0;sec=0;activeDay=0")
@@ -1779,7 +1992,7 @@ ids.cameraThird.onclick();assert.equal(run('cameraSettings.mode'),'third')
 ids.cameraDistance.value='6';ids.cameraDistance.oninput()
 assert.equal(run('cameraSettings.distance'),6)
 assert.equal(JSON.parse(storage.get('dallas1947.playerCamera.v1')).distance,6)
-ids.cameraDone.onclick();assert.equal(run('panel'),'')
+ids.close.onclick();assert.equal(run('panel'),'')
 // Returning focus to a toolbar button must leave the arrow controls usable.
 document.activeElement=ids.cameraBtn
 ids.cameraBtn.matches=selector=>selector.includes('button')
@@ -1835,16 +2048,16 @@ assert.equal(run('cameraSettings.mode'),'first')
  press('k');scroll(-100);assert.equal(run('cameraSettings.fov'),110)
  assert.equal(ids.cameraFov.value,'110')
 }
-ids.cameraFov.value='100';ids.cameraFov.oninput();ids.cameraDone.onclick()
+ids.cameraFov.value='100';ids.cameraFov.oninput();ids.close.onclick()
 for(let i=0;i<6;i++)frame(t+=100)
 assert(Math.abs(run('camera().zoom-lensForFov(100)'))<.002)
 assert.equal(run('readCameraSettings().fov'),100)
 assert.equal(run('readCameraSettings().mode'),'third')
 assert.equal(run(`(()=>{const old=localStorage.getItem(CAMERA_KEY);localStorage.setItem(CAMERA_KEY,JSON.stringify({mode:'first'}));const pref=readCameraSettings();localStorage.setItem(CAMERA_KEY,old);return pref.mode})()`),'third')
-press('q');ids.chooseExperience.onclick();ids.quick.onclick();frame(t+=25)
+press('q');ids.chooseExperience.onclick();ids.suggestions.onclick();ids.quick.onclick();frame(t+=25)
 assert.equal(run('thirdAvailable()'),true);assert.equal(run('activeCameraRig'),'vehicle interior');assert(run('avatarVisible'));assert.equal(run('cameraSettings.mode'),'third')
 press('k');ids.cameraReset.onclick();assert.equal(run('cameraSettings.fov'),64);assert.equal(run('cameraSettings.distance'),6.9);assert.equal(run('cameraSettings.mode'),'third')
-ids.cameraDone.onclick()
+ids.close.onclick()
 console.log('Camera mode, FOV, boom zoom, avatar draw, camera collision, transport third-person and persistence passed.')
 
 // Regression: find an actual modeled street lamp that used to stop the third-person boom.
@@ -1857,7 +2070,9 @@ assert(run('!!occlusionCase'),'Expected a real lamp whose pedestrian collision u
 assert.equal(run('openPoint(occlusionCase.l)'),false,'Pedestrian collision is retained')
 assert.equal(run('cameraSolidPoint(occlusionCase.l)'),true,'Camera ignores the soft lamp collider')
 assert.equal(run('cameraSolidPoint({x:18,z:18})'),false,'Store building remains an architectural barrier')
-assert.equal(run('cameraSolidPoint({x:extent.east+1,z:0})'),false,'World extent remains an architectural barrier')
+assert.equal(run('cameraSolidPoint({x:extent.east+1,z:0})'),true,'Camera follows the streetcar corridor beyond Downtown')
+assert.equal(run('cameraSolidPoint({x:extent.east+1,z:38})'),true,'Open land beyond the former Downtown edge admits the camera')
+assert.equal(run('cameraSolidPoint(fromMetres(environment.blocks.find(q=>q.shell===4)))'),false,'The new hangar remains an architectural barrier')
 run('player={...fromMetres(occlusionCase.a),yaw:0,pitch:.13};mode="foot";viewing=false;crossing=null;resetCameraRig()')
 for(let i=0;i<12;i++)run('camera(.16)')
 assert(run('avatarVisible'),'Third-person avatar stays visible through the post')
@@ -2252,11 +2467,11 @@ function rideChecks(label){
   })()`))
   assert(run('currentDistance()===56&&Math.hypot(...rideFrame.axis.slice(0,3))>30'))
  }else if(label!=='PCC'){
-  assert.equal(ids.routeKey.textContent,'Lines · N')
+  assert.equal(ids.journey.title,'Current journey')
   assert.equal(ids.routeDots.innerHTML.split('<i ').length-1,run('localRoutes[riding.route].stops.length'))
  }
  ids.cameraDistance.value='38';ids.cameraDistance.oninput()
- ids.cameraDone.onclick()
+ ids.close.onclick()
  const followYaw=run('rideView.follow.yaw')
  ids.view.onpointerdown({pointerType:'mouse',pointerId:31,button:0,clientX:500,clientY:300})
  ids.view.onpointermove({pointerType:'mouse',pointerId:31,clientX:340,clientY:347})
@@ -2289,7 +2504,7 @@ checkThird('Union Terminal platform','terminal')
 press('e')
 rideChecks('Union Terminal')
 exited('Union Terminal')
-ids.chooseExperience.onclick();ids.quick.onclick()
+ids.chooseExperience.onclick();ids.suggestions.onclick();ids.quick.onclick()
 rideChecks('PCC')
 press('j');checkThird('PCC cutaway override','vehicle interior')
 press('j');checkThird('PCC exterior override','vehicle exterior')
@@ -2299,7 +2514,7 @@ exited('PCC')
 for(const kind of ['tram','trolley','bus']){
  const entryPose=run(`(()=>{
   sec=originTime+1;refresh()
-  const car=services.filter(v=>v.kind==='${kind}'&&v.open&&!v.final).sort((a,b)=>b.left-a.left)[0]
+  const car=services.filter(v=>v.kind==='${kind}'&&!v.electricRail&&v.open&&!v.final).sort((a,b)=>b.left-a.left)[0]
   placePassenger(localRoutes[car.route].stops[car.stop])
   resetCameraRig();camera(.1)
   const pose={...entryView}
@@ -2310,6 +2525,9 @@ for(const kind of ['tram','trolley','bus']){
  assert.equal(run('rideView.aisleView.radius'),entryPose.radius)
  assert.equal(run('rideView.aisleView.pitch'),entryPose.pitch)
  rideChecks(kind)
+ const fix=run('atlasScene()')
+ assert.equal(fix.vehicles.find(v=>v.current).line,run('riding.line'))
+ assert.deepEqual(fix.vehicles.find(v=>v.current).center,run('atlasFeet(poseM(riding))'))
  const stopped=carPose()
  run('sec+=riding.left+5;refresh();camera(.05)')
  assert(run('!riding.open&&satDown&&rideFrame.t===1'))
@@ -2331,7 +2549,7 @@ const routes=run(`(()=>{
  try{
   for(const line of ['31','24','3','16','coach']){
    const r=localRoutes.find(a=>a.line==line),rail=line==='coach',pcc=line==='16'
-   const time=rail?43200:pcc?originTime+service[CORNER-1].at:r.stops[line==='31'?2:0].arrival
+   const time=rail?43200:pcc?originTime+service[CORNER-1].at:r.stops.find(q=>q.name===({'3':'Lamar & Main','31':'Main & Lamar','24':'Elm & Field'})[line]).arrival
    mode=rail?'coach':pcc?'seat':'local'
    coachSeat=1;satDown=true
    const angle=PI/2,radius=rail?56:23,dt=.05
@@ -2409,11 +2627,11 @@ async function testTouchControls(){
  env.window.matchMedia=()=>({matches:true})
  assert.equal(state("uiDetect()"),"uncertain")
  env.window.matchMedia=media
- ids.menuBtn.onclick();ids.menuSettings.onclick();ids['profile-touch'].onclick()
- assert(html.includes('<span>Full</span>')&&!html.includes('id="aimPad"'))
- assert(!ids.contents.innerHTML.includes('Heads-up display'))
- ids.openGraphics.onclick()
+ ids.menuBtn.onclick();ids.menuSettings.onclick();ids.openControls.onclick();ids['profile-touch'].onclick();ids.back.onclick()
+ assert(html.includes('id="fullBtn" aria-label="Fullscreen"')&&!html.includes('id="aimPad"'))
  assert(ids.contents.innerHTML.includes('Heads-up display'))
+ ids.openHud.onclick();header('Heads-up display')
+ assert(ids.contents.innerHTML.includes('HUD opacity'))
  ids.labels.onclick();ids.infoBox.onclick()
  assert.equal(ids.hud['data-labels'],'false');assert.equal(ids.hud['data-info'],'false')
  ids.hudOpacity.value='1';ids.hudOpacity.oninput()
@@ -2427,11 +2645,12 @@ async function testTouchControls(){
  state("keys.add('w')");t+=2100;state('updateHudIdle()');assert(!state('hudIdle'))
  state("keys.delete('w')")
  ids.menuBtn.onclick();ids.menuSettings.onclick()
- assert(!ids.contents.innerHTML.includes('Heads-up display'))
- ids.openGraphics.onclick()
  assert(ids.contents.innerHTML.includes('Heads-up display'))
+ ids.openHud.onclick();header('Heads-up display')
+ assert(ids.contents.innerHTML.includes('HUD opacity'))
  ids.labels.onclick();ids.infoBox.onclick();ids.idleHide.onclick()
- ids.hudOpacity.value='100';ids.hudOpacity.oninput();ids.back.onclick()
+ ids.hudOpacity.value='100';ids.hudOpacity.oninput();ids.back.onclick();ids.openControls.onclick()
+ ids.controlsHelp.onclick();assert.match(ids.contents.innerHTML,/Pinch/);assert.doesNotMatch(ids.contents.innerHTML,/W A S D/);ids.back.onclick()
  assert.equal(ids.motionSwitch['aria-checked'],'false')
  assert.equal(state('uiProfile'),'touch')
  function checkSides(side){
@@ -2528,7 +2747,7 @@ async function testTouchControls(){
  pad.onpointerdown(point(1,50,0));ids.view.onpointerdown(finger(2,122))
  ids.menuBtn.onclick()
  assert(state('!walkPad.y&&!touchPoints.size'))
- ids.menuSettings.onclick()
+ ids.menuSettings.onclick();ids.openControls.onclick()
  const win=env.window
  let timer=0,readPose=null,sensor,permission=0,stopped=0
  const timers=new Map()
@@ -2562,7 +2781,7 @@ async function testTouchControls(){
  state('uiPrefs.idleHide=false;wakeHud()')
  assert(state('player.yaw')>frozen&&state('player.yaw')<frozen+.2)
  assert(state('player.pitch')>before[3])
- ids.menuBtn.onclick();ids.menuSettings.onclick();await toggle();off()
+ ids.menuBtn.onclick();ids.menuSettings.onclick();ids.openControls.onclick();await toggle();off()
  checkSides('left');assert.equal(gyro['aria-pressed'],String(state("motionState!=='off'")))
  ids['move-right'].onclick();checkSides('right')
  assert.equal(readPose,null)
@@ -2584,7 +2803,7 @@ async function testTouchControls(){
  }
  t+=2100;timers.get(timer)();off();assert.equal(stopped,1)
  assert(!ids.aimPad)
- ids.menuBtn.onclick();ids.menuSettings.onclick();await toggle()
+ ids.menuBtn.onclick();ids.menuSettings.onclick();ids.openControls.onclick();await toggle()
  sensor.onerror({error:{name:'NotAllowedError'}});off()
  await toggle();ids['profile-desktop'].onclick();off()
  assert.equal(state('uiProfile'),'desktop');assert.equal(timers.size,0)
@@ -2594,13 +2813,15 @@ async function testTouchControls(){
  win.DeviceOrientationEvent={requestPermission:async()=>{permission++;return 'denied'}}
  const count=permission
  ids['profile-touch'].onclick()
- assert.equal(permission,count);assert.equal(ids.allowMotion.hidden,false)
- await ids.allowMotion.onclick();off()
+ assert.equal(permission,count);assert.equal(gyro['aria-description'],'Requires motion permission.')
+ assert.equal(gyro['aria-pressed'],'false')
+ assert(!ids.allowMotion)
+ await gyro.onclick();off()
  assert.equal(permission,count+1)
  assert.equal(state('uiReadPrefs().motion'),false)
  delete win.DeviceOrientationEvent
  ids['profile-desktop'].onclick();ids['profile-touch'].onclick();off()
- ids.openCamera.onclick();ids.resetPrefs.onclick();ids.back.onclick()
+ ids.resetPrefs.onclick();ids.back.onclick()
  assert.equal(state('motionState'),'waiting')
  assert.equal(gyro['aria-pressed'],String(state("motionState!=='off'")))
  sensor.x=.05;sensor.y=0;sensor.onreading()
@@ -2611,17 +2832,17 @@ async function testTouchControls(){
  assert.equal(state("uiReadPrefs().motion"),false)
  ids.menuBtn.onclick();ids.menuSettings.onclick()
  assert.doesNotMatch(ids.contents.innerHTML,/Game controls|Look sensitivity|id="comfort"/)
- ids.openCamera.onclick()
+ ids.openControls.onclick()
  assert.match(ids.contents.innerHTML,/Look sensitivity/)
  assert.doesNotMatch(ids.contents.innerHTML,/<details/)
  ids.gain.value='50';ids.gain.onchange();ids.invert.onclick()
  assert.equal(state('reduced()'),true) // system setting from the menu tests
- ids.reduced.onclick();assert.equal(state('reduced()'),false)
+ ids.back.onclick();ids.reduced.onclick();assert.equal(state('reduced()'),false)
  reduced=false
- ids.reduced.onclick();ids.reticle.onclick()
+ ids.reduced.onclick();ids.openHud.onclick();ids.reticle.onclick();ids.back.onclick();ids.openControls.onclick()
  ids.size.value='large';ids.size.onchange()
  ids.dead.value='30';ids.dead.onchange()
- ids.run.onclick();ids.buttons.onclick()
+ ids.run.onclick();ids.buttons.onclick();assert(ids.stickZone.hidden);ids.buttons.onclick();assert(!ids.stickZone.hidden);ids.buttons.onclick()
  assert(state('reduced()&&uiReadPrefs().size==="large"&&uiReadPrefs().dead===30&&touchRunSpeed()===4.9'))
  assert.equal(ids.hud['data-reticle'],'false')
  ids.close.onclick()
@@ -2653,8 +2874,12 @@ async function testTouchControls(){
  document.documentElement.requestFullscreen=async()=>{throw Error('blocked')}
  await ids.fullSwitch.onclick();assert.match(ids.fullStatus.textContent,/blocked/)
  assert.equal(state('panel'),'settings')
- ids.openCamera.onclick();ids.resetPrefs.onclick();ids.back.onclick()
- assert(state('sensitivity()===1&&!uiPrefs.buttons&&!reduced()'))
+ ids.openControls.onclick();ids.resetPrefs.onclick();ids.back.onclick()
+ assert(state('sensitivity()===1&&!uiPrefs.buttons&&reduced()&&uiPrefs.reticle===false'))
+ ids.openHud.onclick();ids.resetHud.onclick();assert.equal(ids.hud['data-reticle'],'true')
+ assert(state('reduced()&&uiReadPrefs().reticle===undefined'))
+ ids.back.onclick();ids.reduced.onclick();assert(!state('reduced()'))
+ console.log('Player Experience 02: live profiles, HUD, scoped resets, sound, reduced motion and input-specific help passed')
  sensor.onerror({error:{name:'NotAllowedError'}})
  // Graphics 01–09 exercise the shipped controls, paused camera and renderer.
  {
@@ -2663,6 +2888,8 @@ async function testTouchControls(){
  ids.openGraphics.onclick()
  ids.landmarkAuto.onclick()
  assert.equal(state('panel'),'graphics')
+ ids['gfx-low'].onclick();ids.resetGraphics.onclick()
+ assert(state('uiPrefs.quality===undefined&&uiReadPrefs().reduced===false'))
  assert.doesNotMatch(ids.contents.innerHTML,/Adolphus benchmark|Four fixed hotel views/)
  assert.match(ids.contents.innerHTML,/Draw distance/)
  ids.drawDistance.value='2000';ids.drawDistance.oninput()
@@ -2744,7 +2971,8 @@ async function testTouchControls(){
  assert.equal(state('mode'),'foot')
 
  state("mode='intro';resume();gameReady=false")
- ids.chooseExperience.onclick();ids.placeRecord.onclick();assert(ids.gameLoading.open)
+ gameCorridorTests()
+ ids.chooseExperience.onclick();ids.outsideCity.onclick();ids.placeRecord.onclick();assert(ids.gameLoading.open)
  state('recoverGraphics()')
  assert(!ids.gameLoading.open)
  assert.equal(state('pendingGameLaunch'),null)
@@ -2752,10 +2980,11 @@ async function testTouchControls(){
  assert.equal(ids.enter.textContent,'Browse city map')
  ids.enter.onclick();assert.equal(state('panel'),'places')
  ids.browsePlaces.onclick();assert.match(ids.placeResults.innerHTML,/button/)
+ state("setLine(roadLines.find(r=>r.viaLakewood).index,0)")
  ids.navTransit.onclick();assert.equal(state('panel'),'lines')
+ assert.equal(state('chosenLine'),0)
  ids.navTerminals.onclick();assert.equal(state('panel'),'departures')
- ids.back.onclick();assert(ids.menuTime.hidden&&ids.menuSettings.hidden)
- ids.menuProject.onclick();assert.match(ids.contents.innerHTML,/Dallas in motion/)
+ assert(ids.back.hidden);ids.close.onclick();ids.about.onclick();assert.match(ids.contents.innerHTML,/Dallas in motion/)
  assert.equal(state('mode'),'intro')
  console.log('Verified touch startup, saved opt-out, gated consent, directional buttons, accessibility, fullscreen and map-only recovery')
  console.log('Verified simultaneous analog movement and aim, sprint, release, input switching, rotation, permission and sensor fallbacks')

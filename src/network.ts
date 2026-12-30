@@ -67,6 +67,7 @@ function localLine(b,index){
 }
 const localRoutes=LOCAL_DATA.branches.map(localLine)
 function localPose(r,t){
+ if(r.through)return throughPose(r,t)
  let stop=0
  while(stop<r.stops.length&&t>=r.stops[stop].departure)stop++
  const q=r.stops[stop],open=!!q&&t>=q.arrival,leg=r.legs[stop]
@@ -90,13 +91,13 @@ function localDay(d,step){
  if(d===3)return 3
  return clamp(d+step,0,2)
 }
-function localStarts(day,r){return LOCAL_DATA.days[day][r.index]||[]}
+function localStarts(day,r){return r.through?r.days[day===3?2:day]:LOCAL_DATA.days[day][r.index]||[]}
 function localSearch(a,s){
  let lo=0,hi=a.length
  while(lo<hi){const mid=(lo+hi)>>1;if(a[mid]<=s)lo=mid+1;else hi=mid}
  return lo
 }
-function localKey(r,start){return r.index+'@'+mod(start,86400)}
+function localKey(r,start){return (r.through?'pair-':'')+r.index+'@'+mod(start,86400)}
 function localFlow(t,day){
  const h=mod(t,86400)/3600
  let i=0
@@ -106,6 +107,7 @@ function localFlow(t,day){
 function localTraffic(sec,dayIndex=3){
  const out=[],t=mod(sec,86400)
  for(const r of localRoutes){
+  if(r.through){throughTraffic(out,r,t,dayIndex);continue}
   for(let shift=t<r.duration?-1:0;shift<=0;shift++){
    const starts=localStarts(localDay(dayIndex,shift),r),at=t-shift*86400
    for(let i=localSearch(starts,at)-1;i>=0&&starts[i]>at-r.duration;i--){

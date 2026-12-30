@@ -173,6 +173,8 @@ void main(){
  vec3 res=col*light;
  if(paint.r<2.&&letter.y>=-9.)res=surfaceLight(col,n,ray,d,air,windowPane,room);
  vec2 cell=abs(mod(vec2(${shadeAxis(0)},${shadeAxis(1)})+44.,88.)-44.);
+ // Curb shadows belong to the surveyed Downtown grid alone.
+ if(location.x< -96.||location.x>1390.||location.z< -339.||location.z>270.)cell=vec2(0.);
  if(location.y<.177){
   float tile=fract((location.x+location.z*.81)*.085);
   res*=1.-.10*smoothstep(10.3,12.,min(cell.x,cell.y));
@@ -282,10 +284,11 @@ function direct(field,sheet){
    gl.bufferData(gl.ARRAY_BUFFER,paint,gl.STATIC_DRAW)
    for(const a of [pos,tint,uv])gl.enableVertexAttribArray(a)
    const n=b.p.length/3
+   const animated=b.dynamic?b:null
    const draw=(p,eligible)=>{
     gl.uniform4fv(pu,p);gl.uniform4fv(ru,eligible?reveal:noReveal)
     gl.bindBuffer(gl.ARRAY_BUFFER,positions)
-    if(b.dirty){gl.bufferSubData(gl.ARRAY_BUFFER,0,b.p);b.dirty=false}
+    if(animated?.dirty){gl.bufferSubData(gl.ARRAY_BUFFER,0,animated.p);animated.dirty=false}
     gl.vertexAttribPointer(pos,3,gl.FLOAT,false,0,0)
     gl.bindBuffer(gl.ARRAY_BUFFER,surface)
     gl.vertexAttribPointer(tint,3,gl.FLOAT,false,0,0)
@@ -336,10 +339,13 @@ function babylon(B,field,sheet){
    let record={n:0,pool:[]};list.push(record)
    let base=new B.Mesh('District',scene);base.setEnabled(false)
    base.setVerticesData('position',b.p,!!b.dynamic,3);base.setVerticesData('tint',b.c,false,3);base.setVerticesData('uv',b.uv,false,2)
-   base.setIndices(Array.from({length:b.p.length/3},(_,i)=>i))
+   const animated=b.dynamic?b:null
+   const indices=b.p.length/3>65535?new Uint32Array(b.p.length/3):new Uint16Array(b.p.length/3)
+   for(let i=0;i<indices.length;i++)indices[i]=i
+   base.setIndices(indices)
    const submit=(p,eligible=fadeable,alpha=1)=>{
     let i=record.n++
-    if(b.dirty){base.updateVerticesData('position',b.p,false,false);b.dirty=false}
+    if(animated?.dirty){base.updateVerticesData('position',animated.p,false,false);animated.dirty=false}
     if(!record.pool[i]){
      let mesh=i?base.clone('Instance'):base
      let mat=new B.ShaderMaterial('Ink',scene,{vertexSource:vs,fragmentSource:fragment},opts)
@@ -407,14 +413,17 @@ function makeBlockCache(r,coarse){
   }
   return {x0,x1,z0,z1}
  })
- const queue=new Map()
+ const queue=new Map(),chunks=districtChunks(bounds)
  const update=(eye,opacity,benchmark=false)=>{
   const limit=districtView()
-  const ranges=bounds.map(b=>Math.hypot(Math.max(0,b.x0-eye.x,eye.x-b.x1),Math.max(0,b.z0-eye.z,eye.z-b.z1)))
+  const candidates=chunks(eye,limit+32),ranges=new Map()
+  for(const j of new Set([...candidates,...base.keys(),...full.keys(),...queue.keys()])){
+   const b=bounds[j]
+   ranges.set(j,Math.hypot(Math.max(0,b.x0-eye.x,eye.x-b.x1),Math.max(0,b.z0-eye.z,eye.z-b.z1)))
+  }
   const want=[],quality=grade()
-  for(let j=0;j<blocks.length;j++){
-     if(!coarse[j].p.length)continue // Entire cell owned by separate landmark draws.
-    let d=ranges[j]
+  for(const [j,d] of ranges){
+    if(!coarse[j].p.length)continue // Entire cell owned by separate landmark draws.
     if(d>limit+32&&base.has(j)){base.get(j).dispose();base.delete(j)}
     if(d>quality.near+(benchmark?0:23)&&full.has(j)){full.get(j).dispose();full.delete(j)}
     if(d>quality.near+11)queue.delete(j)
@@ -434,9 +443,9 @@ function makeBlockCache(r,coarse){
       }
     }
   }
-  for(let j=0;j<blocks.length;j++){
-     if(!coarse[j].p.length)continue // Entire cell owned by separate landmark draws.
-    if(ranges[j]>limit)continue
+  for(const [j,d] of ranges){
+    if(!coarse[j].p.length)continue // Entire cell owned by separate landmark draws.
+    if(d>limit)continue
     if(!full.has(j)&&!base.has(j))base.set(j,r.create(projectBatch(coarse[j])))
     if(full.has(j))full.get(j)(pos,opacity)
     else base.get(j)(pos,!!rideFrame)
@@ -460,16 +469,12 @@ function graphics(useBabylon){
  const models=[sky,town(furniture,storeWalls,overhead),buildTram(),doorPanel(),...[0,1,2,3,4].map(sedan),sodaGlass(),akard(),pegasus(),terminal(),railcar(true),railcar(false),coachDoor(),merc.b]
  for(let k of [1,10,12,16])projectBatch(models[k])
  projectBatch(furniture)
- const body=new Map()
- for(const r of localRoutes)for(let open of [true,false]){
-   const b=new Batch();drawLocalVehicle(b,{route:r.index,open})
-   body.set(r.index*2+Number(open),b)
- }
+ const body=fleetMeshes()
  if(MILESTONE>=4)for(let kind of ['train','coach','interurban','lorry','handcart']){
    const b=new Batch();drawRegional(b,kind)
-   body.set(kind,b)
+   body.define(kind,()=>b)
  }
- for(let key of [5,6,7])body.set('auto'+key,roadModel(key))
+ for(let key of [5,6,7])body.define('auto'+key,()=>roadModel(key))
  const drawCast=population(),castBatches=new Map()
  function submit(b,place,fadeable=false){
    // Actor buffers can be reused for different roles; reveal is per submission.
@@ -483,12 +488,13 @@ function graphics(useBabylon){
  }
  // Reserve every close-up sign before uploading the fixed texture.
  for(let k=0;k<16;k++)if(k%3===2)shop(new Batch(),0,12.77,8,k,true,'TAILOR')
+ corridorSigns()
  const coarse=blocks.map(b=>districtBlock(b,false))
  const siteLow=streamedSites.map(site=>finishAdolphus(site.build(0)))
  const wilsonLow=finishAdolphus(buildWilson(0)),majesticLow=finishAdolphus(buildMajestic(0)),unionLow=finishAdolphus(buildUnion(0)),mercLow=finishAdolphus(buildMerc(0)),hotelLow=finishAdolphus(buildAdolphus(0)),magnoliaLow=finishAdolphus(buildMagnolia(0)),lifeLow=finishAdolphus(buildLife(0)),gulfLow=finishAdolphus(buildGulf(0)),kirbyLow=finishAdolphus(buildKirby(0)),courtLow=finishAdolphus(buildCourthouse(0)),cityLow=finishAdolphus(buildMunicipal(0))
  rideRoof=rideRoofMap([...coarse,...siteLow,wilsonLow,majesticLow,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow,models[1],models[10],models[12],...Object.values(storeWalls)])
  const field=urbanField([...coarse,...siteLow,wilsonLow,majesticLow,unionLow,mercLow,hotelLow,magnoliaLow,lifeLow,gulfLow,kirbyLow,courtLow,cityLow]),sheet=materialSheet()
- const r=useBabylon?babylon((window as any).BABYLON,field,sheet):direct(field,sheet)
+ const r=visibleRenderer(useBabylon?babylon((window as any).BABYLON,field,sheet):direct(field,sheet))
  const draws=models.map((b,i)=>r.create(b,[2,3,4,5,6,7,8,13,14,15].includes(i)))
  const drawFurniture=r.create(furniture,true),drawRails=r.create(projectBatch(overhead))
  const fades=storeWallFades()
@@ -496,7 +502,10 @@ function graphics(useBabylon){
  const drawSites=streamedSites.map((site,i)=>landmarkRenderer(r,siteLow[i],site.build,site.bounds))
  const drawWilson=landmarkRenderer(r,wilsonLow,buildWilson),drawMajestic=landmarkRenderer(r,majesticLow,buildMajestic),drawUnion=landmarkRenderer(r,unionLow,buildUnion),drawMerc=landmarkRenderer(r,mercLow,buildMerc)
  const vehicles=new Map(),occupied=riderDraws(r)
+ let frameNo=0
+ const used=new Map()
  function moving(k,v){
+   used.set(k,frameNo)
    const q=poseM(v)
    if(rideFrame&&v===riding){
     occupied.draw(body.get(k),[q.x,0,q.z,q.yaw]);return
@@ -505,6 +514,7 @@ function graphics(useBabylon){
    vehicles.get(k)([q.x,0,q.z,q.yaw],!seatedView())
  }
  const wires=new Map(),signals=new Map()
+ const drawCorridor=streamCorridor(r),drawNeighborhoods=streamNeighborhoods(r)
  const neighborhoods=makeBlockCache(r,coarse),drawHotel=landmarkRenderer(r,hotelLow),drawMagnolia=landmarkRenderer(r,magnoliaLow,buildMagnolia),drawLife=landmarkRenderer(r,lifeLow,buildLife),drawGulf=landmarkRenderer(r,gulfLow,buildGulf),drawKirby=landmarkRenderer(r,kirbyLow,buildKirby),drawCourt=landmarkRenderer(r,courtLow,buildCourthouse),drawCity=landmarkRenderer(r,cityLow,buildMunicipal)
  function resize(){
    const [w,h]=renderSize(innerWidth,innerHeight,window.devicePixelRatio)
@@ -512,6 +522,11 @@ function graphics(useBabylon){
  }
  resizeScene=resize;resize()
  return (t,cam,train,persons,cars,benchmark=false)=>{
+   frameNo++
+   if(frameNo%60===0)for(const [key,seen] of used)if(frameNo-seen>180){
+    vehicles.get(key)?.dispose()
+    vehicles.delete(key);used.delete(key);body.drop(key)
+   }
    const lightingState=lighting(t,cam,train,cars,benchmark)
    let eye=projectedCamera(cam,train),tr=poseM(train)
    r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,districtView()],lightingState,benchmark?[0,0,0,0]:cameraReveal())
@@ -519,6 +534,7 @@ function graphics(useBabylon){
    draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0],!!rideFrame);drawFurniture([0,0,0,0],!seatedView());drawRails([0,0,0,0])
    const opacity=benchmark?solidWalls:fades(storeCutaway(cam))
    drawArchitecture(storeDraws,[0,0,0,0],opacity)
+   if(!benchmark){drawNeighborhoods(eye);drawCorridor(eye)}
    neighborhoods(eye,opacity,benchmark)
    drawMagnolia(eye,benchmark)
    drawKirby(eye,benchmark)
@@ -560,7 +576,11 @@ function graphics(useBabylon){
     }
    }
    const nearby=services.filter(v=>dist(v,cam)<188)
-   for(let v of nearby)moving(v.route*2+Number(v.open),v)
+   for(let v of nearby){
+    if(!v.mainline){moving(v.route*2+Number(v.open),v);continue}
+    moving('coach'+operatingLine(v.route).name+Number(v.open),v)
+    for(const unit of powerUnits(v))moving(unit.part,unit)
+   }
    for(let a of regional)if(a.kind!=='person'&&dist(a,cam)<155){
      if(a.kind==='taxi')draws[7](placement([a.x,0,a.z,a.yaw]),!seatedView())
      else moving(a.kind,a)

@@ -52,7 +52,7 @@ function changeCameraDistance(distance){
  if(orbit){
   orbit.radius=clamp(distance,rideDistanceMin(),rideDistanceMax())
   if(orbit===rideView.follow){
-   const key=rideView.key==='coach'?'trainDistance':'rideDistance'
+   const key=rideView.key==='coach'||riding?.mainline?'trainDistance':'rideDistance'
    cameraSettings[key]=orbit.radius;storeCameraSettings()
   }else orbit.pitch=ridePitch(orbit.pitch,orbit.radius)
   paintCameraPanel();return
@@ -81,7 +81,8 @@ function cameraSolidPoint(p,y=1.68){
  if(p.x>=11&&p.x<=27&&p.z>=156&&p.z<=165&&recordForecourt(p,y)===false)return false
  if(palacePorch(p))return true
  if(adolphusPost(p)||entranceProjectionBlocks(p))return false
- if(p.x< -91)return stationWalk(p)
+ if(terminalDistrict(p))return stationWalk(p)
+ if(beyondSurvey(p))return !environment.solid(metres(p))
  if(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)return false
  if(p.x>=12&&p.x<=24.8&&p.z>=12&&p.z<=24.8)return false
  // The walking buffer beside the door is empty air at camera height.
@@ -199,7 +200,7 @@ function chooseOrbit(anchor,yaw,pitch,d,safe,project,space,old=null,assist='bala
  return best
 }
 function avatarFor(base){
- const p=metres(base),ground=base.x< -91?.237:curb(base)<7.7?.013:.155+Math.max(0,courthouseFoot(base),municipalFoot(base),ferrisRise(base),porchRise(base),elmLanding(base))
+ const p=metres(base),ground=terminalDistrict(base)?.237:beyondSurvey(base)?.038:curb(base)<7.7?.013:.155+Math.max(0,courthouseFoot(base),municipalFoot(base),ferrisRise(base),porchRise(base),elmLanding(base))
  return {...p,y:ground,yaw:mode==='bench'?bench.yaw:avatarYaw,clip:mode==='bench'?'sit':walking?'walk':'idle',reference:base}
 }
 // Freeze the rendered view, including any street corner correction. Keep the
@@ -254,7 +255,7 @@ function playerCamera(base,dt=0){
  if(mode==='intro'||viewing){cameraContext='';cameraBlend=0;activeCameraRig='exhibit';resetOrbit();return base}
  if(indoorRig)return indoorCamera(base)
  const third=cameraSettings.mode==='third'
- const space=player.x< -91?'terminal':mode==='bench'?'bench':'street'
+ const space=terminalDistrict(player)?'terminal':mode==='bench'?'bench':'street'
  const context=v?v.key:space
  const anchorWorld=metres(base)
  const jumped=lastAnchor&&!v&&Math.hypot(anchorWorld.x-lastAnchor.x,anchorWorld.z-lastAnchor.z)>10
@@ -365,10 +366,10 @@ function paintCameraPanel(){
  $('cameraFovValue').textContent=Math.round(cameraSettings.fov)+'°';$('cameraDistanceValue').textContent=(currentDistance()/.3048).toFixed(1)+' ft'
  slider.setAttribute('aria-valuetext',$('cameraDistanceValue').textContent)
  $('cameraAssist').value=cameraSettings.assist;$('cameraVehicle').value=cameraSettings.vehicle
- const touch=uiProfile==='touch'
- $('cameraStatus').textContent=touch
-  ? (isThird?'Drag to turn. Pinch to zoom.'+(orbit?' Use the on-screen prompts to sit, stand or exit.':''):'Drag to look around. Spread two fingers to zoom in or pinch together to zoom out. The game starts in third person on reload.')
-  : orbit?'Drag to orbit. Scroll or pinch to zoom up to '+playerDistance(rideDistanceMax())+'. E to sit or stand. X to exit when doors open.':isThird?'Drag to turn. Scroll or pinch to zoom. On foot, WASD follows the view. Mouse look is available in first person only.':'Scroll up to narrow the field of view or down to widen it. Double-click the scene or press L to toggle mouse look.'
+ $('cameraFov').setAttribute('aria-valuetext',$('cameraFovValue').textContent)
+ $('cameraStatus').textContent=isThird?(orbit?'Zoom adjusts the vehicle view.':''):
+  uiProfile==='touch'?'Pinch to change your field of view.':'Press L to lock or release the mouse.'
+ $('cameraStatus').hidden=!$('cameraStatus').textContent
 }
 function changeCameraFov(value){
  const next=clamp(value,45,110)
@@ -377,15 +378,14 @@ function changeCameraFov(value){
  storeCameraSettings();paintCameraPanel()
 }
 function cameraPage(){
- $('contents').innerHTML='<div class="cameraChoices" role="group" aria-label="Camera perspective"><button id="cameraFirst" aria-pressed="false">First person</button><button id="cameraThird" aria-pressed="false">Third person</button></div><div id="cameraFovRow" class="cameraSetting"><label for="cameraFov">Vertical field of view <output id="cameraFovValue"></output></label><input id="cameraFov" type="range" min="45" max="110" step="1"><div class="cameraEnds"><span>Narrow</span><span>Wide</span></div></div><div id="cameraDistanceRow" class="cameraSetting"><label for="cameraDistance">Camera distance <output id="cameraDistanceValue"></output></label><input id="cameraDistance" type="range" min="1.5" max="8" step=".1"><div class="cameraEnds"><span>Close</span><span>Far</span></div><label for="cameraAssist">Automatic camera assistance</label><select id="cameraAssist"><option value="minimal">Minimal</option><option value="balanced">Balanced</option><option value="cinematic">Cinematic</option></select><label for="cameraVehicle">Vehicle camera</label><select id="cameraVehicle"><option value="contextual">Automatic · Aisle / seated</option><option value="interior">Keep cutaway</option><option value="exterior">Keep exterior</option><option value="cinematic">Cinematic travel</option></select><p class="fine">Automatic keeps the boarding view until you sit, then follows the vehicle.</p></div><p id="cameraStatus" role="status" class="fine"></p><button id="cameraReset" class="under">Reset camera settings</button>'+comfortPanel()+'<button class="primary" id="cameraDone">Return to Dallas</button>'
- bindComfort()
+ $('contents').innerHTML='<div class="cameraChoices" role="group" aria-label="Camera perspective"><button id="cameraFirst" aria-pressed="false">First person</button><button id="cameraThird" aria-pressed="false">Third person</button></div><div id="cameraFovRow" class="cameraSetting"><label for="cameraFov">Vertical field of view <output id="cameraFovValue"></output></label><input id="cameraFov" type="range" min="45" max="110" step="1"><div class="cameraEnds"><span>Narrow</span><span>Wide</span></div></div><div id="cameraDistanceRow" class="cameraSetting"><label for="cameraDistance">Camera distance <output id="cameraDistanceValue"></output></label><input id="cameraDistance" type="range" min="1.5" max="8" step=".1"><div class="cameraEnds"><span>Close</span><span>Far</span></div><label for="cameraAssist">Camera assistance</label><select id="cameraAssist"><option value="minimal">Minimal</option><option value="balanced">Balanced</option><option value="cinematic">Cinematic</option></select><label for="cameraVehicle">Vehicle camera</label><select id="cameraVehicle"><option value="contextual">Automatic</option><option value="interior">Keep cutaway</option><option value="exterior">Keep exterior</option><option value="cinematic">Cinematic travel</option></select></div><p id="cameraStatus" role="status" class="fine"></p><button id="cameraReset" class="under">Reset camera</button>'
  $('cameraFirst').onclick=()=>setCameraMode('first');$('cameraThird').onclick=()=>setCameraMode('third')
  $('cameraFov').oninput=()=>changeCameraFov(Number($('cameraFov').value))
  $('cameraDistance').oninput=()=>changeCameraDistance(Number($('cameraDistance').value))
  $('cameraAssist').onchange=()=>{cameraSettings.assist=$('cameraAssist').value;storeCameraSettings();orbitChoice=null;paintCameraPanel()}
  $('cameraVehicle').onchange=()=>{cameraSettings.vehicle=$('cameraVehicle').value;storeCameraSettings();cameraContext='';paintCameraPanel()}
  $('cameraReset').onclick=()=>{cameraSettings={...CAMERA_DEFAULT};if(vehicleCameraInfo())beginRideCamera(vehicleCameraInfo(),null);if(indoorRig)indoorRig.radius=cameraSettings.distance;setCameraMode(cameraSettings.mode)}
- $('cameraDone').onclick=()=>resume();paintCameraPanel()
+ paintCameraPanel()
 }
 function toggleCamera(){setCameraMode(cameraSettings.mode==='first'?'third':'first');notify(cameraSettings.mode==='third'?'Third person':'First person')}
 function cycleVehicleCamera(){

@@ -1,0 +1,380 @@
+Dallas 1947 | Player Experience 04 | December 30, 2026 | Node 24.22.1
+Local HTML SHA-256 552075fef7d1d051ede91d88657093d40561f6d7d06ccebe9e08fac2792bb230
+Automated checks only. Interactive browser results are in player-experience-04.md.
+
+npm test | exit 0
+npm notice run test
+npm notice run node build.mjs && node tests/roadmap.cjs && node tests/buildings.cjs && node tests/heroes.cjs && node tests/standalone.cjs && node tests/standalone.cjs --map-nav && node tests/expansion.cjs && node tests/atlas-network.cjs && node tests/paper.cjs
+Built 74867406 characters, 30 Blender primitives
+(node:10624) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Atlas passed · four tabs, twelve layers, split transit, photo placeholder, search, desktop and phone
+(node:38672) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Streetcar tests passed for 57 street features, 122 visits and 18 turns
+Streetcars passed · 196 features · 10 arrivals · broken links rejected
+Coaches passed · 151 features · 8 arrivals · broken links rejected
+Streetcar peak directions plus 5 min recovery 69
+Trolley coach peak directions plus 5 min recovery 6
+Bus peak directions plus 5 min recovery 32
+Stop playback passed · 1275 visits across 35 signs
+All signs fri { Streetcar: 111, Bus: 75, 'Trolley coach': 12 } 2463 96652 23
+All signs sat { Streetcar: 97, Bus: 68, 'Trolley coach': 10 } 2447 95116 44
+All signs sun { Streetcar: 83, Bus: 55, 'Trolley coach': 8 } 1946 75601 24
+drive 80.14 773.8370328822199
+walk 80.14 774.861279473129
+Fleet true { Streetcar: 83, Bus: 55, 'Trolley coach': 8 } 1946 2984 146 91397.65408508356
+Fleet false { Streetcar: 75, Bus: 43, 'Trolley coach': 8 } 1716 2524 126 91397.65408508356
+Scoped streets and shared runs passed for 18 reviewed destinations
+Game map: desktop and phone DOM checks, search, transit, gallery and seven states passed
+Roadmap verified {
+  revision: 'a22f3c0754',
+  districts: 16,
+  totalChecks: 5653,
+  retainedChecks: 5593,
+  milestones: 8,
+  checks: 3748,
+  counts: [ 806, 3690, 791 ],
+  weightedPercent: [ 25, 86, 16 ],
+  eligible: 850,
+  shown: 848,
+  segments: 202
+}
+Checked 133 buildings across all three tiers and block meshes
+114 unique landmark frames, camera, times and embedded assets verified
+Five shuffled cycles, title re-entry, 4 s cadence, crossfades and pause passed
+Majestic blade, canopy lamps, entry, arches, urns, street and map passed [ 3620, 18884, 46426 ]
+Old Red footprint and 12 arcade approaches, posts, rails, cresting, budgets and downgrade passed [ 8875, 31657, 115410 ]
+City Hall footprint and five stair approaches, columns, cheeks, cresting, budgets and downgrade passed [ 6923, 22797, 84807 ]
+City Hall default camera and entrance clearances passed 9
+Wilson street clearance, courts, pediment, crest, windows and streaming passed [ 3300, 25556, 96131 ]
+Priority and R3 meshes, transitions, clearances and survey coverage {
+  Greyhound: [ 6262, 14126, 28920 ],
+  Ferris: [ 9730, 11802, 16644 ],
+  Records: [ 4348, 15912, 49958 ],
+  Sanger: [ 10480, 40078, 72430 ],
+  Titche: [ 10109, 36065, 53801 ],
+  One: [ 10926, 31360, 56760 ],
+  Two: [ 10828, 30356, 36334 ],
+  Four: [ 5519, 18217, 22969 ],
+  Edwards: [ 520, 1222, 3211 ],
+  Sumpter: [ 3710, 8926, 12540 ],
+  Plaza: [ 10776, 23336, 62784 ],
+  Wood: [ 1370, 2834, 4336 ],
+  Bluitt: [ 1460, 3110, 4270 ],
+  Gas: [ 7430, 38866, 58284 ],
+  Reserve: [ 5032, 26706, 35104 ],
+  Church: [ 7452, 26954, 45650 ],
+  Bailey: [ 3812, 22792, 29844 ],
+  Allen: [ 3496, 24305, 54585 ],
+  Elm: [ 2608, 16966, 25612 ],
+  Lone: [ 1898, 12470, 20354 ],
+  Bell: [ 7692, 32536, 69486 ],
+  Katy: [ 3326, 14964, 24352 ],
+  Purse: [ 2826, 15868, 23860 ],
+  Scott: [ 2568, 15630, 21344 ],
+  Santa: [ 1861, 9343, 16491 ],
+  Freight: [ 2276, 5502, 7914 ],
+  Harris: [ 1260, 4956, 8594 ],
+  Andrews: [ 2954, 8044, 11752 ],
+  Carson: [ 2084, 5042, 7866 ],
+  Cokesbury: [ 1740, 3734, 5290 ],
+  DallasBank: [ 4931, 24523, 56114 ],
+  Dreyfuss: [ 3190, 13020, 28484 ],
+  Fidelity: [ 5470, 22270, 36324 ],
+  FirstBank: [ 6960, 21266, 36886 ],
+  CityBank: [ 2428, 8220, 13560 ],
+  Graham: [ 3112, 6946, 11818 ],
+  Maurice: [ 3390, 9356, 16660 ],
+  LaMode: [ 810, 1232, 1784 ],
+  Praetorian: [ 5978, 18904, 41712 ],
+  RioGrande: [ 5250, 15110, 31100 ],
+  Southland: [ 6500, 21810, 42112 ],
+  George: [ 1240, 2922, 4800 ],
+  TexasBank: [ 5686, 20596, 38146 ],
+  WoodFreight: [ 1778, 4874, 8410 ],
+  Bonnet: [ 8274, 22386, 44634 ],
+  Campbell: [ 3088, 7954, 16528 ],
+  Carnegie: [ 4068, 20464, 36230 ],
+  Columbia: [ 296, 1084, 1328 ],
+  Labor: [ 538, 2296, 3296 ],
+  Jefferson: [ 6856, 28658, 51750 ],
+  Sharp: [ 992, 1952, 3194 ],
+  Thomas: [ 1378, 7030, 11370 ],
+  Palace: [ 7564, 25384, 65620 ],
+  Paramount: [ 616, 1846, 2882 ],
+  Perkins: [ 2802, 7068, 12136 ],
+  Skillern: [ 262, 760, 1120 ],
+  Wyatt: [ 2576, 9492, 16332 ],
+  Akard: [ 2104, 6474, 14390 ],
+  Anderson: [ 1380, 3438, 4430 ],
+  Avery: [ 4404, 14968, 28360 ],
+  Baron: [ 1270, 4730, 9078 ],
+  Purvin: [ 410, 1512, 3242 ],
+  Rialto: [ 766, 2590, 3362 ],
+  Life1947: [ 710, 2736, 10356 ],
+  Roos: [ 1754, 5130, 5758 ],
+  Kress: [ 1188, 3840, 5506 ],
+  Furniture: [ 1652, 7720, 14798 ],
+  Motor: [ 1254, 3110, 5142 ],
+  WoodStore: [ 450, 2204, 3794 ],
+  Savoy: [ 692, 3252, 5638 ],
+  Saddlery: [ 1498, 6108, 13256 ],
+  Supply: [ 3634, 9314, 17238 ],
+  SouthlandLife: [ 3071, 10649, 17237 ],
+  Exchange: [ 2562, 7016, 13254 ],
+  Telenews: [ 1286, 2424, 4018 ],
+  Texan: [ 711, 3195, 5023 ],
+  Drug: [ 1745, 6675, 17091 ],
+  Trezevant: [ 636, 2932, 6718 ],
+  FilmCo: [ 800, 2592, 6046 ],
+  Volk: [ 1027, 3857, 7561 ],
+  Wade: [ 398, 1468, 2614 ],
+  Waters: [ 452, 1480, 4938 ],
+  Whitmore: [ 1522, 6306, 14856 ],
+  Merchants: [ 4118, 16364, 28646 ],
+  YWCA: [ 1190, 4254, 8470 ],
+  Capitol: [ 858, 2906, 4554 ],
+  Queen: [ 1502, 3514, 4916 ],
+  Construction: [ 1412, 7682, 25882 ],
+  Crowdus: [ 2786, 15634, 23298 ],
+  County: [ 466, 1960, 3192 ],
+  Cullum: [ 562, 2332, 2992 ],
+  Dorsey: [ 7304, 18990, 34302 ],
+  College: [ 632, 2336, 3312 ],
+  Kahn: [ 1126, 4996, 10932 ],
+  Garage: [ 892, 3820, 4980 ],
+  Life: [ 2930, 13380, 22288 ],
+  Film: [ 536, 1270, 1926 ],
+  Fox: [ 1317, 4977, 7977 ],
+  Graybar: [ 915, 2397, 3625 ],
+  Hart: [ 1824, 6656, 9318 ],
+  Warehouse: [ 1718, 4254, 6374 ],
+  Hite: [ 336, 1244, 1868 ],
+  ElmGarage: [ 588, 1810, 2622 ],
+  Liggett: [ 1019, 3619, 5491 ],
+  Lorch: [ 857, 2847, 4035 ],
+  Melba: [ 1674, 7248, 16876 ],
+  MetroCollege: [ 1917, 5581, 10109 ],
+  Donovan: [ 946, 2892, 4228 ],
+  Cinema: [ 432, 1758, 2148 ],
+  Bank: [ 6765, 20401, 33653 ],
+  Hall: [ 518, 2308, 4414 ],
+  Laundry: [ 2823, 9555, 14879 ],
+  Padgitt: [ 937, 5235, 10387 ],
+  FilmRow: [ 1180, 4200, 7644 ],
+  Cabin: [ 1668, 5224, 11972 ]
+}
+142 two-way routes, 23004 samples per preset with 21 new map arrivals and one revised arrival
+Nine landmark mesh and transition checks {
+  Neiman: [ 2072, 37859, 97199 ],
+  Interurban: [ 2476, 13388, 36388 ],
+  Baker: [ 3984, 15200, 84590 ],
+  Davis: [ 4220, 13749, 58107 ],
+  Petroleum: [ 2796, 17402, 61164 ],
+  Power: [ 4002, 23030, 91220 ],
+  Criminal: [ 2830, 11375, 61541 ],
+  Rite: [ 5973, 22921, 60394 ],
+  Postal: [ 5180, 26693, 80111 ]
+}
+Interurban rear walls, open passage, soffit, east facade and four awning connections passed at every level
+Magnolia threshold and adjacent window checks passed on both streets in all three tiers
+Seven pedestrian entrances, mesh quality and triangle budgets passed across all three tiers
+Kirby survey, bays, clear transom, carved soffit, threshold, court and mesh switching passed [ 8595, 32925, 94825 ]
+Southwestern Life geometry, annex, map destination, walks and collision passed [ 7182, 20152, 59420 ]
+Union Terminal colonnade, arches, door groups, midway, platform clearance and walks passed [ 8156, 22734, 98072 ]
+Mercantile four dials, 96 hand readings, mast, portals, street walks and collision passed [ 6001, 25589, 68857 ]
+Gulf States roof steps, five doors, street walks, collision and map passed [ 4334, 20634, 49224 ]
+Magnolia masses, mesh tiers, sign dimensions and rotation passed [ 7875, 29421, 96939 ]
+Adolphus crest and Main Street court passed at all three detail levels
+Adolphus meshes, posts, skyline, budget switching and eviction passed [ 8599, 36953, 118353 ]
+Verified fresh Main & Akard position, pagehide, title protection, restore and invalid saves
+Verified title preview, discard, saved minute, active day, presets, invalid input and all three load actions
+Mercantile close view matches live simulation seconds
+Player Experience 03: contextual stops, seat and exit, paused clock, Pegasus, store and platform actions passed
+Verified launch choices, game-only map, nested timetable and Back paths, time preservation and Continue
+Verified direct and shared line selection at desktop and phone map sizes, 878 stops and animated cluster bounds
+Verified terminal pins and map fitting, 381 dated calls, repeating-day isolation, midnight, date seeking, scroll and route previews
+Verified menu height changes, interruption, inline resize and reduced motion with simulated measurements
+Verified the searchable map, all 193 destinations, pan/zoom/pinch, 18 lines, day/time presets, switch and direct project notes
+Verified look toggle, release, menus, fallback, fountain visit and audio event wiring
+Packaged offline module: launched, drew scene, boarded, seated and exited via controls. 7293 draw calls across test frames.
+Verified indoor, Line 16, passenger coach and city service resume
+Camera mode, FOV, boom zoom, avatar draw, camera collision, transport third-person and persistence passed.
+Real street-lamp regression: camera retains boom and avatar; pedestrian remains blocked, architecture remains opaque; foreground reveal uniform wired.
+Surveyed corner {"rig":"street","visible":true,"reach":1,"angle":-0.9208913296517256,"cam":{"x":11.482720909886373,"z":16.59356652918825,"yaw":-2.6338794354749098,"pitch":-0.14281811930250837,"y":2.1159999999999997,"zoom":1.6003345290410504}}
+Skillern doorway {"rig":"building interior","visible":true,"reach":0,"angle":0,"cam":{"x":19.10872840030804,"z":9.08359590646024,"yaw":-0.21351894522466247,"pitch":-0.6733280549728357,"y":3.6748183743793197,"zoom":1.6003345290410504,"cameraMetric":{"x":19.217480688754943,"z":9.395916391706159,"yaw":-0.21351894522466247}}}
+Skillern counter {"rig":"building interior","visible":true,"reach":0,"angle":0,"cam":{"x":19.119262755676782,"z":13.471998576620651,"yaw":-0.21351894522466247,"pitch":-0.6733280549728357,"y":3.6748183743793197,"zoom":1.6003345290410504,"cameraMetric":{"x":19.227439999999998,"z":13.883956258660664,"yaw":-0.21351894522466247}}}
+Skillern exit {"rig":"street","visible":true,"reach":1,"angle":0,"cam":{"x":20.704979702388368,"z":7.301482635077997,"yaw":-0.5451640083113141,"pitch":-0.4531436203398247,"y":3.1632927380834484,"zoom":1.6003345290410504}}
+Skillern walk and action entry, centred view, drag, zoom, WASD, smooth wall fades, dialogue, 3P drag-only controls and camera continuity passed.
+Doorway movement, window approaches, E round trips and full rotations passed: 761 frames
+Commerce and Record continuous orbit and camera-relative WASD passed {
+  frames: 1324,
+  checks: 260,
+  slides: 152,
+  maxDegrees: 1.8379578530373104
+}
+Union Terminal platform {"rig":"terminal","visible":true,"reach":1,"angle":0,"cam":{"x":-141.18255813189,"z":-237.1135493852389,"yaw":-0.9928652668859826,"pitch":-0.19092756463860616,"y":2.342733815987975,"zoom":1.6003345290410504}}
+Union Terminal aisle {"rig":"vehicle interior","visible":true,"reach":1,"angle":0,"cam":{"x":-147.3183610513829,"z":-246.40122170665444,"yaw":-0.9928652668859826,"pitch":-0.19092756463860616,"y":3.0515685500905496,"zoom":1.6003345290410504,"cameraMetric":{"x":-147.3183610513829,"z":-246.40122170665444,"yaw":-0.9928652668859826}}}
+Union Terminal seated {"rig":"vehicle exterior","visible":true,"reach":1,"angle":0,"cam":{"x":-155.5072239875122,"z":-289.46679967501444,"yaw":0.09086523819801495,"pitch":-0.48,"y":28.35063383032304,"zoom":1.6003345290410504,"cameraMetric":{"x":-155.5072239875122,"z":-289.46679967501444,"yaw":0.09086523819801495}}}
+PCC aisle {"rig":"vehicle interior","visible":true,"reach":1,"angle":0,"cam":{"x":996.0939889609143,"z":93.40096514227695,"yaw":-2.5507963267948965,"pitch":-0.38,"y":3.3875396090875656,"zoom":1.6003345290410504,"cameraMetric":{"x":1133.4137764609145,"z":90.40096514227695,"yaw":-2.5507963267948965}}}
+PCC seated {"rig":"vehicle exterior","visible":true,"reach":1,"angle":0,"cam":{"x":1009.7603127296234,"z":96.1,"yaw":-2.0425630728351694,"pitch":-0.42,"y":7.815856271541754,"zoom":1.6003345290410504,"cameraMetric":{"x":1147.0801002296234,"z":93.1,"yaw":-2.0425630728351694}}}
+PCC cutaway override {"rig":"vehicle interior","visible":true,"reach":1,"angle":0,"cam":{"x":998.1267889342689,"z":93.84510194443632,"yaw":-2.2707963267948967,"pitch":-0.69,"y":5.619223093331807,"zoom":1.6003345290410504,"cameraMetric":{"x":1135.446576434269,"z":90.84510194443632,"yaw":-2.2707963267948967}}}
+PCC exterior override {"rig":"vehicle exterior","visible":true,"reach":1,"angle":0,"cam":{"x":1029.7212436462598,"z":84.71250944788217,"yaw":-1.4025630728351703,"pitch":-0.5609999999999999,"y":22.137261117309208,"zoom":1.6003345290410504,"cameraMetric":{"x":1167.04103114626,"z":81.71250944788217,"yaw":-1.4025630728351703}}}
+PCC cinematic {"rig":"cinematic","visible":true,"reach":1,"angle":0,"cam":{"x":1030.1727359881868,"z":90.52120297834429,"yaw":-1.583887501771797,"pitch":-0.5609999999999999,"y":22.137261117309208,"zoom":1.6003345290410504,"cameraMetric":{"x":1167.4925234881869,"z":87.52120297834429,"yaw":-1.583887501771797}}}
+tram aisle {"rig":"vehicle interior","visible":true,"reach":1,"angle":0,"cam":{"x":2076.6687272384434,"z":3821.421610452762,"yaw":1.7431661442959467,"pitch":-0.20992075470474858,"y":2.8378534045357546,"zoom":1.6003345290410504,"cameraMetric":{"x":2330.668727238444,"z":3809.4216104527613,"yaw":1.7431661442959312}}}
+tram seated {"rig":"vehicle exterior","visible":true,"reach":1,"angle":0,"cam":{"x":2099.775222670597,"z":3854.220629933571,"yaw":3.632342632292913,"pitch":-0.42,"y":17.549897216263666,"zoom":1.6003345290410504,"cameraMetric":{"x":2353.775222670597,"z":3842.2206299335717,"yaw":3.6323426322928976}}}
+trolley aisle {"rig":"vehicle interior","visible":true,"reach":1,"angle":0,"cam":{"x":980.083402884949,"z":508.0901552332275,"yaw":-2.662778819625545,"pitch":-0.20992075470474314,"y":2.837853404535731,"zoom":1.6003345290410504,"cameraMetric":{"x":1103.0834028848406,"z":496.09015523322756,"yaw":-2.662778819625553}}}
+trolley seated {"rig":"vehicle exterior","visible":true,"reach":1,"angle":0,"cam":{"x":1003.8871068890888,"z":476.89204198255294,"yaw":-0.7736023316286313,"pitch":-0.42,"y":17.439897216263667,"zoom":1.6003345290410504,"cameraMetric":{"x":1126.8871068889807,"z":464.8920419825531,"yaw":-0.7736023316286395}}}
+bus aisle {"rig":"vehicle interior","visible":true,"reach":1,"angle":0,"cam":{"x":2059.4108919741298,"z":560.178777031429,"yaw":2.1688003342654794,"pitch":-0.20992075470473737,"y":2.8378534045357147,"zoom":1.6003345290410504,"cameraMetric":{"x":2313.4108919741298,"z":548.178777031429,"yaw":2.16880033426549}}}
+bus seated {"rig":"vehicle exterior","visible":true,"reach":1,"angle":0,"cam":{"x":2093.218117383283,"z":580.1038894490134,"yaw":4.057976822262421,"pitch":-0.42,"y":17.439897216263667,"zoom":1.6003345290410504,"cameraMetric":{"x":2347.218117383283,"z":568.1038894490131,"yaw":4.0579768222624315}}}
+Vehicle entry, aisle walk, cutaways, seat fades, zoom, 1P restoration, exit and overrides passed
+Bench seat {"rig":"seated","visible":true,"reach":1,"angle":1.5707963267948966,"cam":{"x":1000.1256157823096,"z":99.01954505687343,"yaw":-1.7155773573935327,"pitch":-0.2582202477108992,"y":2.275834130412294,"zoom":1.6003345290410504}}
+Hybrid camera: corner orbit, indoor, terminal, passenger and exterior modes passed.
+Seated orbit 31 936/951 blocked requests cleared without fade, peak rad/50ms 0.112
+Seated orbit 24 1411/1419 blocked requests cleared without fade, peak rad/50ms 0.076
+Seated orbit 3 1406/1407 blocked requests cleared without fade, peak rad/50ms 0.110
+Seated orbit 16 973/975 blocked requests cleared without fade, peak rad/50ms 0.112
+Seated orbit coach 763/1269 blocked requests cleared without fade, peak rad/50ms 0.112
+First-person touch FOV, persistence, limits, cancellation and independent movement passed
+Player Experience 02: live profiles, HUD, scoped resets, sound, reduced motion and input-specific help passed
+District range, saved override, preset reset and distance detail tiers passed
+Graphics 09: presets, solar alignment, roof field, time isolation, lights, benchmark and cancellation passed
+Belmont and Myrtle passed {"listed":516,"links":476,"rides":456,"turns":8,"visits":664,"midnight":10,"samples":14078,"cells":6499,"lots":20605,"made":2030,"disposed":2019}
+Denison benchmark passed {"count":128,"samples":6362,"boards":64,"frames":1620,"removed":1571,"exit":{"s":12688.936307636255,"exit":true,"seconds":1084.2633965604182,"returns":[{"name":"Vickery","x":7069.522982964517,"z":8838.327899322829,"s":11748.2112,"localCall":true,"platform":{"x":7074.841488791924,"z":8842.171529867486},"yaw":0.43908961187631046,"sideX":6820.841488791924,"sideZ":8854.171529867486,"inside":true},{"name":"Lovers Lane","x":5611.868101108134,"z":6340.402977414226,"s":8851.392,"localCall":true,"platform":{"x":5617.625983711094,"z":6343.550482446872},"yaw":0.5646199064876438,"sideX":5363.625983711094,"sideZ":6355.550482446872,"inside":true}]},"entry":{"s":103229.94254450338,"exit":false,"seconds":486.9811901083449}}
+City streetcars passed {"listed":4620,"links":4231,"visits":5962,"calls":3732,"samples":126860,"platforms":954,"outside":8,"rides":88,"turns":18,"exits":5,"contactPairs":0}
+City buses and trolley coaches passed {"listed":5094,"links":4563,"visits":6534,"calls":3440,"samples":142839,"platforms":888,"outside":38,"rides":120,"turns":24,"exits":8,"contactPairs":3305}
+Regional and intercity road services {
+  samples: 241912,
+  calls: 1020,
+  passengers: 7140,
+  overnight: 84,
+  rides: 92,
+  entries: 23,
+  turns: 2,
+  exits: 23
+}
+Fort Worth local|false|0|34||3|Wood Street
+Fort Worth local|true|3|34|3||Wood Street
+Fort Worth express|false|0|26||3|Wood Street
+Fort Worth express|true|1|26|3||Wood Street
+Jefferson Highway · plant service|false|0|5||3|Wood Street
+Jefferson Highway · plant service|true|1|5|3||Wood Street
+Sherman via Celina|false|0|4||5|Wood Street
+Sherman via Celina|true|2|4|5||Wood Street
+Fort Worth|false|0|9||3|Greyhound · Commerce Street
+Fort Worth|true|1|8|3||Greyhound · Commerce Street
+Greenville via Garland|false|0|5||1|Greyhound · Commerce Street
+Greenville via Garland|true|3|5|1||Greyhound · Commerce Street
+Memphis via Texarkana|false|0|5||1|Greyhound · Commerce Street
+Memphis via Texarkana|true|4|5|1||Greyhound · Commerce Street
+Oklahoma City via Denton|false|0|4||3|Greyhound · Commerce Street
+Oklahoma City via Denton|true|6|4|3||Greyhound · Commerce Street
+Tulsa via Sherman|false|0|3||3|Greyhound · Commerce Street
+Tulsa via Sherman|true|6|3|3||Greyhound · Commerce Street
+McAlester|false|0|3||3|Greyhound · Commerce Street
+McAlester|true|8|3|3||Greyhound · Commerce Street
+El Paso via Ranger|false|0|2||3|Greyhound · Commerce Street
+El Paso via Ranger|true|14|2|3||Greyhound · Commerce Street
+Abilene via Breckenridge|false|0|2||3|Greyhound · Commerce Street
+Abilene via Breckenridge|true|6|2|3||Greyhound · Commerce Street
+San Antonio via Austin|false|0|4||1|Greyhound · Commerce Street
+San Antonio via Austin|true|15|4|1||Greyhound · Commerce Street
+Houston via Waco|false|0|3||1|Greyhound · Commerce Street
+Houston via Waco|true|11|3|1||Greyhound · Commerce Street
+Corpus Christi through service|false|0|2||1|Greyhound · Commerce Street
+Corpus Christi through service|true|9|2|1||Greyhound · Commerce Street
+Houston express|false|0|9||3|Jackson at Browder
+Houston express|true|1|9|3||Jackson at Browder
+Golden Gate Limited|false|0|1||3|Jackson at Browder
+Golden Gate Limited|true|2|1|3||Jackson at Browder
+Pacific Coast Limited|false|0|1||3|Jackson at Browder
+Pacific Coast Limited|true|2|1|3||Jackson at Browder
+Sherman–Houston connection|false|4|2|3|3|Jackson at Browder
+Sherman–Houston connection|true|1|2|3|3|Jackson at Browder
+Oklahoma City connection|false|0|2||3|Jackson at Browder
+Oklahoma City connection|true|2|2|3||Jackson at Browder
+El Paso via Fort Worth|false|0|1||3|Jackson at Browder
+El Paso via Fort Worth|true|4|1|3||Jackson at Browder
+St. Louis connection|false|1|1|3||Jackson at Browder
+St. Louis connection|true|0|1||3|Jackson at Browder
+Passenger railroads {
+  samples: 71695,
+  calls: 172,
+  overnight: 68,
+  boards: 252,
+  arrivals: 32,
+  through: 21,
+  exits: 63
+}
+Texas Sunshine Special | St. Louis | Fort Worth | 3 | 10:00 +1 | mountain | 5 | 3
+Texas Sunshine Special | Fort Worth | St. Louis | 2 | 16:15 | mountain | 5 | 5
+California Sunshine Special | Dallas | El Paso | 5 | 14:00 | mountain | 0 | 3
+California Sunshine Special | El Paso | Dallas | 4 | 07:54 +1 | mountain | 5 | 0
+The Texan | St. Louis | Fort Worth | 7 | 07:15 +1 | tpPacific | 5 | 3
+The Texan | Fort Worth | St. Louis | 6 | 18:00 | tpPacific | 5 | 5
+The Southerner | St. Louis | El Paso | 9 | 22:52 | mountain | 5 | 3
+The Southerner | El Paso | St. Louis | 8 | 04:50 +1 | mountain | 5 | 5
+Fast Mail · No. 4 | Fort Worth | Texarkana | 2 | 21:45 | tpPacific | 5 | 5
+New Orleans connection | New Orleans | Fort Worth | 3 | 01:05 +1 | tpPacific | 5 | 3
+New Orleans connection | Fort Worth | New Orleans | 4 | 08:07 | tpPacific | 5 | 5
+Texas Special | St. Louis | San Antonio | 6 | 10:05 +1 | katy | 1 | 3
+Texas Special | San Antonio | St. Louis | 5 | 16:15 | katy | 3 | 1
+Bluebonnet | St. Louis | San Antonio | 8 | 14:55 +1 | katy | 1 | 3
+Bluebonnet | San Antonio | St. Louis | 7 | 01:10 +1 | katy | 3 | 1
+Oil Field Special | Dallas | Tulsa | 9 | 22:10 | frisco | 0 | 1
+Oil Field Special | Tulsa | Dallas | 2 | 06:30 +1 | frisco | 1 | 0
+Katy Limited | Kansas City | San Antonio | 4 | 05:28 +1 | katy | 1 | 3
+Katy Limited | San Antonio | Kansas City | 3 | 02:28 +1 | katy | 3 | 1
+Katy Flyer | Kansas City | Galveston | 6 | 08:35 +1 | katy | 1 | 3
+Katy Flyer | Galveston | Kansas City | 5 | 07:15 +1 | katy | 3 | 1
+Sunbeam | Dallas | Houston | 8 | 17:00 | daylight | 0 | 1
+Sunbeam | Houston | Dallas | 7 | 21:10 | daylight | 1 | 0
+Hustler | Dallas | Houston | 2 | 08:10 | daylight | 0 | 1
+Hustler | Houston | Dallas | 9 | 13:50 | daylight | 1 | 0
+Owl | Dallas | Houston | 4 | 23:30 | owl | 0 | 1
+Owl | Houston | Dallas | 3 | 06:55 +1 | owl | 1 | 0
+Beaumont mixed train | Dallas | Beaumont | 6 | 20:00 | consolidation | 0 | 3
+Beaumont mixed train | Beaumont | Dallas | 5 | 08:05 +1 | consolidation | 3 | 0
+Paris line | Dallas | Paris | 8 | 08:45 | santaFe | 0 | 7
+Paris line | Paris | Dallas | 7 | 19:40 | santaFe | 9 | 0
+Fort Worth connection | Dallas | Fort Worth | 2 | 21:30 | santaFe | 0 | 5
+Fort Worth connection | Fort Worth | Dallas | 9 | 08:00 | santaFe | 5 | 0
+Sam Houston Zephyr | Fort Worth | Houston | 4 | 17:00 | streamliner | 1 | 3
+Sam Houston Zephyr | Houston | Fort Worth | 3 | 13:10 | streamliner | 3 | 1
+Twin Star Rocket | Minneapolis | Houston | 6 | 09:00 +1 | streamliner | 1 | 3
+Twin Star Rocket | Houston | Minneapolis | 5 | 21:10 | streamliner | 3 | 1
+Houston motor train | Dallas | Houston | 8 | 12:01 | motor | 0 | 3
+Houston motor train | Houston | Dallas | 7 | 18:30 | motor | 3 | 0
+Texas Zephyr | Dallas | Denver | 9 | 14:00 | streamliner | 0 | 1
+Texas Zephyr | Denver | Dallas | 2 | 08:25 +1 | streamliner | 1 | 0
+Gulf Coast Special | Dallas | Denver | 3 | 21:15 | denver | 0 | 1
+Gulf Coast Special | Denver | Dallas | 4 | 21:15 | denver | 1 | 0
+Citywide environment {
+  starts: 18,
+  platforms: 1434,
+  visits: 9,
+  made: 399,
+  removed: 269,
+  vertices: 1490772,
+  streets: 4342,
+  blocks: 495,
+  grounds: 34,
+  channels: 53,
+  rails: 15
+}
+Integration {"clearance":[74155,3944,3625,47221,70338],"variants":283,"viewed":1819,"rejected":2775,"boardings":64,"arrivals":64,"samples":8280,"landings":4,"links":44}
+Expansion 11 {"calls":640,"rides":40,"starts":1842,"projections":15771,"pedestrians":337,"cells":6499}
+Verified touch startup, saved opt-out, gated consent, directional buttons, accessibility, fullscreen and map-only recovery
+Verified simultaneous analog movement and aim, sprint, release, input switching, rotation, permission and sensor fallbacks
+Player Experience 04 · 81 map routes, 143 directions, 572 nonempty day boards, 13944 scheduled trips, pinning, history, guarded launch and ride restoration passed
+Generated with `node tests/expansion.cjs --write` after a build. 81 cards, 16 carriers, 483 direction and calendar boards, 14798 listed trips including repeated return listings.
+
+building 1710, street 567, park 26, rail 25, water 2508. 17 places, 15 locators, 7 municipal rings.
+
+1662 local intermediate calls and remote timetable points, 749 distinct labels, 934 local platform groups. Local endpoints are separate. Names are not unique station IDs.
+
+Streetcar 18, Bus 15, Trolley coach 2, interurban 2, coach 21, bus 1, steam 18, streamliner 3, motor 1. Fleet column uses local mode or regional illustration family. 22 streetcar directions, 26 motor bus directions, 4 trolley coach directions and 0 Downtown fragments, four Texas Electric directions, 43 scheduled railroad directions, plus the separate PCC 620 and Track 1 demonstrations. Terminal scenes do not establish a ride.
+[ 390, 81 ]
+[ 1366, 81 ]
+{"boards":243,"journeys":7942,"visits":301669,"companies":{"drt":{"Estimated":1633,"Extrapolated":298292,"Invented":35},"ter":{"Estimated":72,"Extrapolated":2404,"Invented":196},"tmc":{"Estimated":44,"Extrapolated":1040,"Invented":364},"metro":{"Estimated":16,"Extrapolated":132,"Invented":32},"celina":{"Estimated":24,"Extrapolated":134,"Invented":20},"swg":{"Estimated":632,"Extrapolated":2331,"Invented":160},"ct":{"Estimated":106,"Extrapolated":271,"Invented":45},"sft":{"Estimated":42,"Extrapolated":166,"Invented":28},"aa":{"Estimated":38,"Extrapolated":84,"Invented":16},"tp":{"Estimated":222,"Extrapolated":354,"Invented":32},"katy+frisco":{"Estimated":89,"Extrapolated":154,"Invented":13},"frisco":{"Estimated":20,"Extrapolated":38,"Invented":8},"katy":{"Estimated":68,"Extrapolated":188,"Invented":16},"sp":{"Estimated":184,"Extrapolated":184,"Invented":14},"sf":{"Estimated":78,"Extrapolated":76,"Invented":10},"bri":{"Verified":352,"Estimated":24},"fw":{"Estimated":83,"Verified":21,"Extrapolated":126,"Invented":10}},"groups":{"Local":{"Estimated":1633,"Extrapolated":298292,"Invented":35},"Regional":{"Estimated":414,"Extrapolated":3975,"Invented":616},"Intercity":{"Estimated":560,"Extrapolated":2587,"Invented":245},"Railroad":{"Estimated":768,"Extrapolated":1120,"Invented":103,"Verified":373}},"claims":{"Estimated":3375,"Extrapolated":305974,"Invented":999,"Verified":373}}

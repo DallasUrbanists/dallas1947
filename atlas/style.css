@@ -1,3 +1,30 @@
+.playMap>header .wordmark,.playMap>header .stamp,.playMap main>nav [data-tab],.playMap #back svg{display:none}
+.playMap>header .top{gap:12px;height:54px}
+.playMap #playTitle{font:bold 22px Georgia,serif}
+.playMap #playBack,.playMap #back{font:600 14px system-ui;min-height:44px;display:flex;align-items:center;color:#ffe2a8}
+.playMap main>nav{justify-content:flex-start;gap:16px;position:relative}
+.playMap main>nav button[data-play]{min-height:44px;font-size:14px}
+@media(max-width:540px){
+ .playMap main>nav{gap:clamp(6px,3vw,12px)}
+ .playMap main>nav button[data-play]{font-size:clamp(11px,3.4vw,14px)}
+ .playMap main>nav:has(#gmSearch:focus) button[data-play]{visibility:hidden}
+ .playMap #atlasSearch:not(:focus-within){max-width:40px}
+ .playMap #atlasSearch:not(:focus-within) span{display:none!important}
+}
+#gmLocate[hidden],#gmPin[hidden],#gmLegend[hidden]{display:none}
+#gmLocate{color:#fff;background:#164965}
+#gmLocate:hover{background:#11364b}
+#gmPin{color:#8d301e}
+#gmLegend{padding:8px 0 12px;border-bottom:1px solid #ddd6c5;font-size:13px;line-height:1.8}
+#gmLegend span{color:#075587}
+#gmLegend b{color:#135944}
+#gmLegend i,#gmLegend em{display:inline-block;vertical-align:middle;width:20px;border-top:3px dashed #12635b}
+#gmLegend em{border-top:3px solid #963d27}
+#gmNow.live{display:block;max-width:min(335px,65vw);font:600 13px/1.45 system-ui}
+#gmNow.live small{display:block;color:#165061;font-size:12px}
+#gmInfo button[data-gm="set"]{color:#963d27}
+@media(max-width:840px){#game-map:has(#gmLocate:not([hidden])) #gmInfo{top:60px}}
+@media(max-width:420px){#game-map .gmTools button{font-size:12px;padding-inline:8px}#gmLocate svg{display:none}}
 /* The Atlas shares the game's paper, ink, brass and serif wordmark. */
 main>nav[aria-label="Atlas"]{justify-content:flex-start;gap:26px}
 main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}

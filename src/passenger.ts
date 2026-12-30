@@ -1,0 +1,76 @@
+// Paused journey summary. Connections are scheduled calls near a platform,
+// never a guarantee that a particular transfer can be made.
+function tripNow(){
+ const v=riding,p=gamePlans().find(p=>p.key===v.route),r=operatingLine(v.route)
+ const day=v.serviceDay??localDay(activeDay,Math.floor((sec-v.age)/86400))
+ const trip=v.trip??p.starts[day].findIndex(t=>localKey(r,t)===v.key)
+ return {v,r,p,day,trip}
+}
+function nearbyTransfers(p,point,seconds,radius=500,count=6){
+ if(!point)return []
+ const day=localDay(activeDay,Math.floor(seconds/86400)),at=mod(seconds,86400)
+ const choices=[]
+ for(const q of gamePlans()){
+  if(q.id===p?.id||q.rows&&!q.outgoing)continue
+  let stop=-1,distance=radius
+  q.points.forEach((pair,i)=>{
+   if(!pair||q.kind==='electric'&&q.reverse&&i===q.first)return
+   const d=Math.hypot(pair[0]-point[0],pair[1]-point[1])
+   if(d<distance||stop<0&&d===distance){stop=i;distance=d}
+  })
+  if(stop<0)continue
+  let best=null
+  for(const shift of [-1,0,1]){
+   const d=localDay(day,shift)
+   if(shift&&day!==3&&d===day)continue
+   const j=q.starts[d].findIndex((_,j)=>transitAt(q,d,j,stop)+shift*86400>=at)
+   if(j<0)continue
+   const wait=transitAt(q,d,j,stop)+shift*86400-at
+   if(!best||wait<best.wait)best={q,stop,d,j,wait,distance,when:at+wait}
+  }
+  if(best&&best.wait<3600)choices.push(best)
+ }
+ // On foot match the map's nearest-first order. Aboard, compare
+ // departure times within the much smaller transfer area.
+ const byDistance=(a,b)=>a.distance-b.distance||a.wait-b.wait
+ const byTime=(a,b)=>a.wait-b.wait||a.distance-b.distance
+ return choices.sort(p?byTime:byDistance).slice(0,count)
+}
+function passengerPage(){
+ if(mode!=='local'||!riding){resume();return}
+ const {v,r,p,day,trip}=tripNow()
+ const i=v.stop,edge=!v.open&&Number.isFinite(v.exitIn)&&v.exitIn<=v.left
+ const name=edge?'Dallas city limit':v.name
+ const status=edge?'Return to '+v.returnName:v.turning?'Turning at the end of the line':
+  v.open?'Doors open · '+waitText(Math.max(0,v.left)):'In '+waitText(Math.max(0,v.left))
+ const q=r.stops[i],platform=p.points[i]||(!p.rows&&q?.inside&&q.platform?atlasFeet(q.platform):null)
+ const links=edge||v.turning?[]:nearbyTransfers(p,platform,sec+(v.open?0:Math.max(v.left,0)))
+ const mate=v.nextKey&&transitMate(p)
+ const next=trip>=0&&!edge&&!v.turning?p.names.slice(i+1,i+4).map((s,k)=>
+  '<li><time>'+transitClock(transitAt(p,day,trip,i+1+k))+'</time>'+transitEsc(s)+'</li>').join(''):''
+ $('contents').innerHTML='<div class="serviceBook"><div class="serviceHeading">'+serviceBadge(p)+'<div><h3>'+transitEsc(p.label)+'</h3><small>'+
+  transitEsc(p.type+' · To '+(p.kind==='local'?p.names.at(-1):p.to))+'</small></div></div>'+
+  '<div class="serviceWay"><div><small>'+(v.open?'At stop':edge?'Leaving Dallas':'Next stop')+'</small><strong>'+transitEsc(name)+'</strong><small>'+transitEsc(status)+'</small></div></div>'+
+  '<div class="serviceActions">'+(canStepOff()?'<button id="rideLeave" class="primary">Step off here</button>':'')+
+  '<button class="chip" id="rideSeat">'+(satDown?'Stand up':'Sit by the window')+'</button>'+
+  '<button class="chip" id="rideMap">Route map</button>'+
+  '<button class="chip" id="rideSchedule">Timetable</button></div>'+
+  (next?'<ol class="nextCalls">'+next+'</ol>':'')+
+  (mate?'<p class="serviceSummary">Continues as '+transitEsc(mate.code+' '+mate.to)+'</p>':'')+
+  (links.length?'<h4 class="groupHead">Nearby connections · Next hour</h4>'+links.map(({q,stop,distance,when},k)=>
+   '<button class="serviceRow" id="transfer'+k+'">'+serviceBadge(q)+'<span><b>'+transitEsc(q.label)+'</b><small>'+
+   transitEsc(q.station||q.names[stop])+' · '+(distance<35?'At stop':Math.round(distance)+' ft')+'</small></span><time>'+transitClock(when)+'</time></button>').join(''):'')+'</div>'
+ if(canStepOff())$('rideLeave').onclick=()=>{if(v===riding&&canStepOff()){resume();stepDown()}}
+ $('rideSeat').onclick=()=>{if(v===riding){resume();changeSeat()}}
+ $('rideMap').onclick=()=>openAtlas('rideMap','game-map',{view:'journey',key:p.key,day,trip,stop:i})
+ $('rideSchedule').onclick=()=>{selectTransit(p,i,day,trip);show('timetable')}
+ links.forEach(({q,stop,d,j},k)=>$('transfer'+k).onclick=()=>{selectTransit(q,stop,d,j);show('timetable')})
+}
+function changeSeat(){
+ satDown=!satDown
+ player.yaw=satDown?-1.19:0;player.pitch=-.035
+}
+function currentJourney(){
+ if(mode==='local'&&riding)return show('passenger')
+ return show(aboard()?'shuttle':'lines')
+}

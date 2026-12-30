@@ -2,6 +2,7 @@
 // bodies, rail heads and pole shoes. The operating clock stays in the old reference frame.
 const fleetProfiles=new Map()
 function fleetProfile(index){
+ if(operatingLine(index)?.through)return operatingLine(index).points
  if(fleetProfiles.has(index))return fleetProfiles.get(index)
  let path
  if(index<0){
@@ -31,7 +32,8 @@ function fleetStation(p,t){
  return mix(p[lo].s,p[hi].s,(t-p[lo].ref)/(p[hi].ref-p[lo].ref))
 }
 function articulatedM(v){
- const p=fleetProfile(v.kind?v.route:-1),s=fleetStation(p,v.s),h=v.kind?localRoutes[v.route].truck:4.44
+ const arm=v.coach&&(v.mainline?RAIL:COACHES).arms[v.arm]
+ const p=arm?(arm.travel||arm.points):fleetProfile(v.kind?v.route:-1),s=fleetStation(p,v.s),h=v.truck??(v.kind?operatingLine(v.route).truck:4.44)
  let d=h,a,b
  for(let k=0;k<5;k++){
   a=localAlong(p,s-d);b=localAlong(p,s+d)
@@ -98,7 +100,7 @@ function localWires(g,props=g){
  mark({x:13.9,z:2.1},{x:69.9,z:2.1},true,true)
  mark({x:-2.1,z:-13.9},rail(TRIPS.span+119),true,true)
  for(const r of localRoutes){
-  if(r.kind==='bus')continue
+  if(r.through||r.kind==='bus')continue
   const tram=r.kind==='tram'
   for(let j=1;j<r.points.length;j++){
    const a=r.points[j-1],b=r.points[j]
@@ -121,7 +123,14 @@ function localWires(g,props=g){
   g.cable([p.x,5.79,p.z],[p.x-16.68,5.79,p.z],.028,ink)
  }
  const stations=[]
+ for(const r of coachRoutes){
+  if(!r.outgoing)continue
+  const q=r.platform
+  if(stations.some(s=>s.coach&&Math.hypot(s.q.sideX-q.sideX,s.q.sideZ-q.sideZ)<6))continue
+  stations.push({q,lines:[r.line],kind:'bus',coach:true})
+ }
  for(const r of localRoutes)for(const q of r.stops){
+  if(r.through&&(q.x< -91||q.x>1152||q.z>273||q.z< -338))continue
   const group=stations.find(u=>u.q.name===q.name&&Math.hypot(u.q.sideX-q.sideX,u.q.sideZ-q.sideZ)<6)
   if(group)group.lines.push(r.line)
   else stations.push({q,lines:[r.line],kind:r.kind})
@@ -156,7 +165,7 @@ function localWireContact(v,offset){
 function drawLocalPoles(g,vehicles,train){
  g.set()
  function connect(v){
-  if(v.kind==='bus')return
+  if(v.kind==='bus'||v.mainline)return
   const ref=!v.kind,tram=ref||v.kind==='tram',gap=LOCAL_DATA.headGap*.5,pose=articulatedM(v)
   for(const side of tram?[0]:[-gap,gap]){
    const a=world(pose,side,ref?-1.85:tram?-1.05:-.93),b=localWireContact(v,side)
@@ -171,10 +180,10 @@ function drawLocalPoles(g,vehicles,train){
 // Dynamic models are authored in metres, +Z forward, +X towards the passenger's door.
 // One mesh per route and door state. The lookup number is a route key, never a fleet serial.
 function drawLocalVehicle(g,v){
- const r=localRoutes[v.route],rail=r.kind==='tram',electric=r.kind==='trolley',
+ const r=operatingLine(v.route),rail=r.kind==='tram',electric=r.kind==='trolley',
   side=1.21,h=r.half,door=r.door,truck=r.truck,roof=rail?3.29:3.07
- const paint=rail?'9d3425':electric?'265d51':'354d61',stripe=rail?'e9b557':electric?'ecbd62':'bb5237',
-  ivory='eedcb4',rubber='202528',metal='a69b85',oak='83573a',trim='503d30',inside='d8bc8b'
+ const paint=r.paint??(r.electricRail?'762539':rail?'9d3425':electric?'265d51':'354d61'),stripe=r.metal??(r.electricRail?'d2a362':rail?'e9b557':electric?'ecbd62':'bb5237'),
+  ivory=r.ivory||'eedcb4',rubber='202528',metal=r.metal||'a69b85',oak='83573a',trim='503d30',inside='d8bc8b'
  g.set()
  g.block(0,.53,0,1.81,.27,2*h-.87,'282929')
  g.block(0,.842,0,2.37,.156,2*h-.26,trim)
@@ -210,7 +219,7 @@ function drawLocalVehicle(g,v){
    g.block(s*1.148,1.567,z,.116,.106,l,ivory)
    g.block(s*1.172,roof-.238,z,.064,.343,l,ivory)
    g.block(s*1.17,roof-.083,z,.073,.072,l,paint)
-   const n=Math.max(1,Math.round(l/(rail?.869:1.037)))
+   const n=Math.max(1,Math.round(l/(r.coach?(2*h-.51)/r.windows:rail?.869:1.037)))
    for(let j=0;j<=n;j++)g.block(s*1.157,(roof+1.197)/2,a+l*j/n,.096,roof-1.941,.084,ivory)
    g.block(s*1.154,roof-.637,z,.077,.044,l,metal)
    if(rail)g.block(s*1.154,roof-.715,z,.075,.045,l,oak)
@@ -236,7 +245,7 @@ function drawLocalVehicle(g,v){
   g.set(0,0,s===1?PI:0)
   g.sign(0,roof-.258,-h-.008,1.691,.365,r.line+'  '+r.destination.toUpperCase(),cream,'151e20','bold 75px Arial')
   g.set(0,0,-PI/2*s)
-  g.sign(0,1.19,-1.203,3.151,.239,'DALLAS  RAILWAY  &  TERMINAL',ivory,paint,'bold 65px Georgia')
+  g.sign(0,1.19,-1.213,r.coach?h*.98:3.151,.239,r.label||(r.electricRail?'TEXAS  ELECTRIC  RAILWAY':'DALLAS  RAILWAY  &  TERMINAL'),ivory,paint,'bold 65px Georgia')
   g.sign(s*1.91,roof-.238,-1.211,1.846,.285,r.line+'  '+r.destination.toUpperCase(),cream,'151e20','bold 75px Arial')
   g.set()
  }
@@ -251,7 +260,13 @@ function drawLocalVehicle(g,v){
   g.block(1.205,.954,door+j*.258,.008,.853,.353,paint)
  }
  g.block(0,roof-.028,0,2.36,.099,2*h-.18,inside)
- g.block(0,roof+.045,0,2.42,.118,2*h-.32,rail?'8f8f83':'a9a28e')
+ g.block(0,roof+.045,0,2.42,.118,2*h-.32,r.metal||(rail?'8f8f83':'a9a28e'))
+ if(r.coach)for(const side of [-1,1]){
+  g.block(side*.883,roof-.433,-.32,.515,.053,h*2-2.26,metal)
+  g.block(side*.635,roof-.389,-.32,.045,.113,h*2-2.26,paint)
+  if(['swg','aa'].includes(r.op))for(let j=0;j<4;j++)
+   g.block(side*1.21,.78+j*.055,-.83,.024,.036,2*h-2.33,metal)
+ }
  g.block(0,roof+.154,0,2.094,.134,2*h-.685,rail?'7c7d74':'bbb6a4')
  if(rail){
   g.block(0,roof+.277,0,1.15,.159,2*h-1.62,'494339')
@@ -266,7 +281,7 @@ function drawLocalVehicle(g,v){
   g.block(x,1.573,z-.232,.803,.507,.081,rail?oak:'614131')
   g.block(x,1.835,z-.24,.782,.034,.056,metal)
  }
- for(let i=rail?-3:-2;i<=(rail?6:5);i++)for(const s of [-1,1])seat(s*.72,-1.9+i*.888)
+ for(let i=r.coach?Math.ceil((2.37-h)/.888):rail?-3:-2;i<=(r.coach?Math.floor((door+.91)/.888):rail?6:5);i++)for(const s of [-1,1])seat(s*.72,-1.9+i*.888)
  g.block(-.589,1.361,h-.553,.87,.214,.383,trim)
  g.block(-.63,1.494,h-.62,.45,.051,.235,metal)
  g.block(-.57,1.934,h-1,.391,.642,.272,'414a51')

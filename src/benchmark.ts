@@ -19,44 +19,30 @@ function graphicsPage(){
  const buttons=[['shadows','Shadows'],['materials','Surface detail'],['sky','Clouds & mist'],['wet','Wet pavement']]
  const option=(key,label,on)=>'<button id="gfx-'+key+'" class="chip" aria-pressed="'+on+'">'+label+'</button>'
  const r=trialResult
- out.innerHTML='<h3 class="groupHead" id="gradeTitle">Graphics quality</h3><div class="profileOptions" role="group" aria-labelledby="gradeTitle">'+
+ out.innerHTML='<div class="preferences"><h3 class="groupHead" id="gradeTitle">Graphics quality</h3><div class="profileOptions" role="group" aria-labelledby="gradeTitle">'+
   ['auto','low','medium','high'].map(k=>option(k,gradeTitle(k),k===(Object.hasOwn(grades,uiPrefs.quality)?uiPrefs.quality:'auto'))).join('')+
-  '</div><p class="profileNote">Auto suggests '+gradeTitle(suggested)+'. Using '+gradeTitle(quality)+' · '+cvs.width+' × '+cvs.height+' · '+grade().target+' fps goal.</p>'+
+  '</div><p class="profileNote">'+(Object.hasOwn(grades,uiPrefs.quality)?'':'Using '+gradeTitle(quality)+' · ')+cvs.width+' × '+cvs.height+'</p>'+
   '<div class="cameraSetting"><label for="drawDistance">Draw distance <output id="drawMetres" for="drawDistance"></output></label>'+
   '<input type="range" min="150" max="'+maxDistrictView+'" step="1" id="drawDistance" aria-describedby="rangeHint">'+
-  '<div class="cameraEnds"><span>'+playerDistance(150)+'</span><span>Full district · '+playerDistance(maxDistrictView)+'</span></div></div>'+
-  '<p class="profileNote" id="rangeHint">Longer views may reduce frame rate. Distant landmarks use simpler models.</p>'+
+  '<div class="cameraEnds"><span>'+playerDistance(150)+'</span><span>'+playerDistance(maxDistrictView)+'</span></div></div>'+
+  '<p class="profileNote" id="rangeHint">Longer views may reduce frame rate.</p>'+
   '<button class="under" id="rangeAuto">Reset to 0.75 mi</button>'+
    '<h3 class="groupHead" id="landmarkLabel">Landmark detail</h3><div class="profileOptions" role="group" aria-labelledby="landmarkLabel">'+
-   '<button class="chip" id="landmarkAuto">Follow graphics</button>'+
+   '<button class="chip" id="landmarkAuto">Auto</button>'+
    landmarkNames.map((label,i)=>'<button class="chip" id="landmark'+i+'" aria-pressed="'+(landmarkBudget()===i)+'">'+label+'</button>').join('')+
    '</div><p class="uiSub" id="detailNote" role="status"></p>'+
-  '<h3 class="groupHead">Effects</h3><div class="profileOptions" role="group" aria-label="Effects">'+
-  buttons.map(([k,l])=>option(k,l,k==='wet'?!!uiPrefs.wet:uiPrefs[k]!==false)).join('')+
-  '</div><p class="profileNote">Wet pavement applies only to Typical Dallas. Low uses simpler materials and lighting.</p>'+
-   '<h3 class="groupHead">Heads-up display</h3><div class="navList">'+
-   hudOptions.map(([id,label])=>'<button class="navItem soundSwitch" id="'+id+'" role="switch" aria-checked="'+hudOn(id)+'"><span class="navSymbol">'+uiIcon('controls')+'</span><strong>'+label+'</strong><span class="switchTrack" aria-hidden="true"></span></button>').join('')+
-   '<div class="cameraSetting"><label for="hudOpacity">HUD icon opacity <output id="hudPercent"></output></label><input type="range" min="10" max="100" step="1" id="hudOpacity"></div>'+
-   '</div>'+
+  '<h3 class="groupHead">Effects</h3>'+
+  buttons.map(([k,l])=>settingSwitch('gfx-'+k,l,k==='wet'?!!uiPrefs.wet:uiPrefs[k]!==false,k==='wet'?'Typical day only.':'')).join('')+
+  '<button class="under" id="resetGraphics">Reset graphics</button>'+
+  '<h3 class="groupHead">Performance</h3>'+
   '<button class="primary" id="runHotel">Run benchmark</button>'+
   '<p class="profileNote" role="status">'+trialMessage+'</p>'+
   (r?'<div class="gfxResults"><strong>Last run · '+r.label+'</strong><p>'+r.fps.toFixed(1)+' fps average · '+r.p95.toFixed(1)+' ms p95 · '+r.slow+' frames over 50 ms</p>'+
     '<table><thead><tr><th>View</th><th>FPS</th><th>p95 ms</th></tr></thead><tbody>'+
     r.rows.map((row,i)=>'<tr><th>'+hotelViews[i].name+'</th><td>'+row.fps.toFixed(1)+'</td><td>'+row.p95.toFixed(1)+'</td></tr>').join('')+
     '</tbody></table><p>95% of frames took at most the reported p95 time. Lower is better.</p></div>':'')+
-  '<p class="profileNote">Graphics 09 · '+engineName+(richPath?' · Enhanced':' · Standard')+'</p>'
-   for(const [id] of hudOptions)uiBind(id,()=>{
-    uiPrefs[id]=!hudOn(id);$(id).setAttribute('aria-checked',String(uiPrefs[id]))
-    uiSave();applyHudPrefs()
-   })
-   const opacity=$('hudOpacity')
-   opacity.value=String(clamp(Number(uiPrefs.hudOpacity)||100,10,100))
-   $('hudPercent').textContent=opacity.value+'%'
-   opacity.oninput=()=>{
-    uiPrefs.hudOpacity=clamp(Number(opacity.value),10,100)
-    $('hudPercent').textContent=uiPrefs.hudOpacity+'%'
-    uiSave();applyHudPrefs()
-   }
+  '</div>'
+ uiBind('resetGraphics',()=>resetSection(['quality','drawDistance','landmark',...buttons.map(([k])=>k)],()=>{resizeScene();graphicsPage()},'resetGraphics'))
  for(const k of ['auto','low','medium','high',...buttons.map(a=>a[0])]){
   uiBind('gfx-'+k,()=>{
    if(k==='auto')delete uiPrefs.quality
@@ -79,7 +65,7 @@ function graphicsPage(){
     const follows=!landmarkNames.includes(uiPrefs.landmark)
     $('landmarkAuto').setAttribute('aria-pressed',String(follows))
     landmarkNames.forEach((_,i)=>$('landmark'+i).setAttribute('aria-pressed',String(!follows&&i===landmarkBudget())))
-    $('detailNote').textContent='Landmark buildings and terminals · '+landmarkNames[landmarkBudget()]+' · '+['Simple façades for phones.','Balanced detail for laptops.','Fine detail nearby.'][landmarkBudget()]
+    $('detailNote').textContent=follows?'Using '+landmarkNames[landmarkBudget()]+' detail.':''; $('detailNote').hidden=!follows
    }
    uiBind('landmarkAuto',()=>{delete uiPrefs.landmark;uiSave();showBudget()})
    landmarkNames.forEach((label,i)=>uiBind('landmark'+i,()=>{uiPrefs.landmark=label;uiSave();showBudget()}))
@@ -131,9 +117,12 @@ function hotelFrame(now){
   endHotel('Benchmark complete. Results are kept for this session.')
  }
 }
+// Resizing the backing buffer clears it even while a journey panel pauses play.
+let pausedRedraw=false
 addEventListener('resize',()=>{
  if(trial)endHotel('Window size changed. Run again for consistent results.')
  resizeScene()
+ pausedRedraw=!!panel&&mode!=='intro'
  if(panel==='graphics'&&!trial){
   const focused=document.activeElement?.id
   graphicsPage()

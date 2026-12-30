@@ -80,6 +80,10 @@ function timePage(){
 }
 const terminalViews={'Union Terminal':[-145.7,-224,-2.04,-.035],'Greyhound':[227.3,-19,2.99,.036],'Interurban':[820.5,-151,.9,.03]}
 function goTerminal(key,call=null){
+ if(['Denison','Waco'].includes(call?.dest)&&key==='Interurban'){
+  activeDay=call.day
+  meetElectric(call.action==='Depart'?'platform':'arrival',call.sec+(call.action==='Depart'?-25:4),call.dest==='Waco'?wacoRoutes:denisonRoutes);return
+ }
  if(call){
    const off=call.action==='Depart'?Math.max(-24,-call.sec):4
    activeDay=call.day
@@ -91,13 +95,13 @@ function goTerminal(key,call=null){
  if(!openPoint(player)){
    for(let x1 of [x-1,x+1,x-2,x+2])if(openPoint({x:x1,z})){player.x=x1;break}
  }
- resume();notify(key+'  ·  '+(call?call.line:'N for services'))
+ resume();notify(call?key+' · '+call.line:key)
 }
 let selectedTerminal='Union Terminal'
 const terminalNotes={
- 'Union Terminal':'Track 1 has a separate rideable demonstration. Other tracks show representative equipment.',
- Greyhound:'Coach calls are staged for comparison. The operator, bay and terminal use remain uncertain.',
- Interurban:'Texas Electric movements at Jackson and Browder are illustrative.'
+ 'Union Terminal':'Track 1 offers a short ride. Choose Passenger railroads for scheduled trains.',
+ Greyhound:'Meet coaches on Commerce Street.',
+ Interurban:'Texas Electric serves Denison and Waco.'
 }
 function terminalSchedule(key){
  const {calls,next,wraps}=regionalBoard(key,sec,activeDay)
@@ -141,7 +145,7 @@ function regionalPage(){
    '<div class="timetable"><div class="scheduleBar"><div><h3 id="scheduleTitle"></h3><small>'+dayLabel[activeDay]+' · '+clock(sec,false)+'</small></div>'+
    '<button id="nextConnection" class="chip">Next connection</button></div>'+
    '<div id="connectionList" role="region" tabindex="0"></div>'+
-   '<small class="scheduleNote">Dallas time · Feb 28 – Mar 2, 1947. Listings do not guarantee a trip, boarding or a transfer.</small></div></div>'
+   '<small class="scheduleNote">Dallas time · Observe takes you to the station.</small></div></div>'
  const focus=mountCityMap(points,choose,{fitMarkers:true,selected:keys.indexOf(selectedTerminal)})
  function choose(i){
   const key=keys[i],place=points[i]
@@ -154,10 +158,14 @@ function regionalPage(){
   })
   $('terminalInfo').innerHTML='<div class="mapActions"><button class="primary" id="here">Visit now</button>'+
    '<button class="chip" id="terminalVisit">'+(key==='Union Terminal'?'Meet train':key==='Greyhound'?'Covered drive':'Train sheds')+'</button>' +
-   (key==='Union Terminal'?'<button class="chip" id="unionFront">Houston Street</button>':'')+'</div>'+
+   (key==='Greyhound'?'<button class="chip" id="coachBoard">Regional &amp; intercity coaches</button>':key==='Interurban'?'<button class="chip" id="electricBoard">Electric interurbans</button>':'')+
+   (key==='Union Terminal'?'<button class="chip" id="railBoard">Passenger railroads</button><button class="chip" id="unionFront">Houston Street</button>':'')+'</div>'+
    '<p>'+terminalNotes[key]+'</p>'+guideNotes(place.key)
   $('here').onclick=()=>goTerminal(key)
   $('terminalVisit').onclick=place.visit
+  if(key==='Union Terminal')$('railBoard').onclick=()=>show('railroads')
+  if(key==='Interurban')$('electricBoard').onclick=()=>show('interurbans')
+  if(key==='Greyhound')$('coachBoard').onclick=()=>show('coaches')
   if(key==='Union Terminal')$('unionFront').onclick=()=>visitSite(-1,['','Dallas Union Terminal','Houston Street entrance from Ferris Plaza',-72.4,-221.8,-Math.PI/2,.313])
   $('scheduleTitle').textContent=key
   terminalSchedule(key)

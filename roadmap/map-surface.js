@@ -99,6 +99,7 @@
   if(root.hidden||!W)return
   const ids=drawBase()
   const grounds=[],rails=[],leaders=[],boxes=[],labels=[],fills=[],cases=[],roads=[],water=[],dots=[],lines=[],endpoints=[],hits=[],candidates=[],highlight=[]
+  if(typeof drawNeighborhoodWays==='function')drawNeighborhoodWays(grounds)
   function reserve(x,y,w,h){
    const box=[x-w/2,y-h/2,x+w/2,y+h/2]
    if(box[0]<2||box[2]>W-2||box[1]<2||box[3]>H-2||boxes.some(b=>b[2]>box[0]&&b[0]<box[2]&&b[3]>box[1]&&b[1]<box[3]))return false
@@ -227,10 +228,10 @@
      ends.push({f,color,p,h,terminal:f.trip?.from?(i?f.trip.to:f.trip.from):null,base:screen(paths[k][i]),sign:Math.sign(p[axis]-q[axis])||1,tolerance:scale*6})
     }
     if(f.towns&&showMarkers&&(active(f)||(!selected&&scale<.001))){
-     for(const {name,p} of f.towns){
+     for(const {name,p,n} of f.towns){
       const [x,y]=screen(p)
       if(!near([x,y])||!reserve(x,y-6,name.length*7+14,26))continue
-      endpoints.push('<circle'+tag(f)+' cx="'+x+'" cy="'+y+'" r="3.5" fill="'+color+'" stroke="#fff"/>')
+      endpoints.push('<circle'+tag(n==null?f:{n})+' cx="'+x+'" cy="'+y+'" r="3.5" fill="'+color+'" stroke="#fff"/>')
       if(visible.labels)labels.push('<text x="'+x+'" y="'+(y-8)+'" text-anchor="middle" font-weight="700" font-size="12" stroke="#fffdf6" stroke-width="3" fill="#253d34">'+esc(name)+'</text>')
      }
     }

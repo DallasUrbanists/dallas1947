@@ -80,10 +80,13 @@ function roadModel(key){
  b.block(0,1.625,.237,.235,.046,.146,'313937')
  return b
 }
-function plazaWalk(t){
+function plazaWalk(t,focus=null){
  let pool=new Map()
  travelers=[]
  function offer(p){
+   // The cast draw radius is 83 m. Keep extra room for a following
+   // camera, adjacent collision cells and lateral walking offsets.
+   if(focus&&(Math.abs(p.x-focus.x)>180||Math.abs(p.z-focus.z)>180))return true
    let m=metres(p),k=spotKey(m.x,m.z),y=m.z
    if(blockedByTransport(p)||p.x>=-91&&curb(p)>11.59&&!surveyWalk(p))return false
    const sites=obstacleBuckets.get(k)

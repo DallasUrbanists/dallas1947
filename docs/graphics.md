@@ -1,5 +1,7 @@
 # Graphics 01–09 · Adolphus review
 
+[Expansion 11 measurements](expansion-11.md#performance) include two Hotel benchmark runs per preset, passenger travel and a separate CPU comparison with Expansion 10. The far corridor and neighborhood streamers retain a 225 m all-around margin and defer unseen detail changes. Atlas roof cells remain exempt. No preset or player override changed.
+
 Open **Settings & controls → Graphics** from the title or game menu. Auto chooses Low for a coarse primary pointer, at most four reported CPU threads or GB of memory, or a reported maximum texture dimension below 8192. Otherwise it starts at Medium. Missing texture information defaults to 4096. Manual selections override this heuristic. Settings share the existing local preferences. No GPU identifier, timing result or telemetry is sent.
 
 | Quality | Frame goal | Maximum width | Pixel budget | Detailed façades | District | Roof samples |
@@ -21,6 +23,10 @@ Distances use the existing block-distance calculation in the reference grid. Lan
 - **07** · Lamp pools use the actual fixture list. Medium and High add headlight cones from nearby vehicles. Pegasus glows onto rooftop equipment. Light spill can cross walls and is not evidence of historical illumination.
 - **08** · Procedural moving clouds, sun disc and distance haze. Wet pavement is an illustrative toggle confined to Typical Dallas. The benchmark stays dry. No actual weather record is asserted.
 - **09** · Resolution and district culling, early ray termination, lower distant shading cost and a regression harness. Device qualification is pending.
+
+## Citywide rendering
+
+[Expansion 10](expansion-10.md) keeps preset and distance settings unchanged. The shader uses placed geometry, so both renderers test the transformed mesh bounds before submission. Keep deforming geometry and the sky on their independent paths. Reserve destination and body lettering before uploading the sign sheet. Recheck the model cache and culling math with `node tests/standalone.cjs --integration` after building. For a CPU and draw workload comparison use `node tests/standalone.cjs --profile [path-to-game.html]`. Omit the path to use dist/index.html. The recording renderer cannot measure frame presentation or hardware memory.
 
 ## Repeatable comparison
 

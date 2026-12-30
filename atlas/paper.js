@@ -41,7 +41,8 @@ function openPaper(r,card,route){
  dialog.onclick=e=>{
   if(e.target.closest('[data-atlas-route]')){
    const r=paper.active
-   pendingLine=r.viaLakewood?'23':r.line?String(r.line):pamphletId(r)
+   paperMap={line:r.viaLakewood?'23':r.line?String(r.line):pamphletId(r),day:paper.day,
+    schedule:paper.schedule.key,back:paper.back&&(!r.line||r.inbound||r.viaLakewood),viaLakewood:r.viaLakewood}
    navigateAtlas('game-map')
    return
   }
@@ -58,9 +59,9 @@ function openPaper(r,card,route){
 }
 function paintPaper(){
  const {face}=paper,r=paper.active
- face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>View all routes</button><button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
+ face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>'+(typeof playNavigation!=='undefined'&&playNavigation?'Back':'View all routes')+'</button><button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
-  journeyDescription(r)+
+  journeyDescription(r)+boardingSelector(r)+
   timetable()+
   '<div class="paperMap" role="region" aria-label="Route map"><div class="todayMap" aria-hidden="true"></div><div class="compareMap" aria-hidden="true"></div><div class="mapYears" role="group" aria-label="Base map"><button data-era aria-pressed="true">1947</button><button data-era aria-pressed="false">Split</button><button data-era aria-pressed="false"></button></div><div class="mapDivider" tabindex="0" role="slider" aria-label="1947 map on left, modern map on right" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true"></span></div><span role="status" class="mapNotice"></span><span class="mapCredit"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &middot; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span><svg data-slot="gmCanvas"  tabindex="0" aria-label="Route and stops. Use arrow keys to pan and plus or minus to zoom."></svg>'+
   '<div class="paperLegend"></div><div class="mapButtons"><button data-plus aria-label="Zoom in">+</button><button data-minus aria-label="Zoom out">&minus;</button><button data-fit>Fit</button></div>'+
@@ -68,6 +69,28 @@ function paintPaper(){
   passengerGuide(r)+noteTools()+'</section>'
 }
 
+// Only the embedded game supplies operating lines. Keep the standalone
+// pamphlet and non-operating cards independent of gameplay controls.
+function boardingSelector(r){
+ if(!r.line&&(['coach','bus'].includes(r.plate)||r.group==='Railroad')&&embedded&&playableLines.length){
+  const b=paper.board,k=b.names.indexOf('Dallas'),arrive=k===b.names.length-1
+  const times=b.starts.map((t,j)=>t+(b.byTrip?.[j]||b.offsets)[k])
+  const selected=paper.trip!=null?Number(paper.trip):Math.max(0,times.findIndex(t=>t>=gameClock))
+  return '<div class="startCar"><label for="rideTrip">Dallas '+(arrive?'arrival':'departure')+'</label><select id="rideTrip" aria-label="Select a trip">'+
+   times.map((t,j)=>'<option value="'+j+'" '+(selected===j?'selected':'')+'>'+paperTime(t)+'</option>').join('')+
+   '</select><button data-action="coach">'+(arrive?'Meet arrival':r.group==='Railroad'?'Meet train':'Meet coach')+'</button></div>'
+ }
+ const electric=r.plate==='interurban'&&embedded&&playableLines.length
+ const line=electric?{stop:paper.back?'Arrive at Interurban Terminal':'Interurban Terminal · to city limit'}:playableLines.find(x=>x.through&&x.line===r.line&&!!x.inbound===!!(r.inbound||r.viaLakewood))
+ if(!line)return ''
+ const starts=electric&&paper.back?paper.board.starts.map(s=>s+paper.board.offsets.at(-1)):paper.board.starts
+ const next=starts.findIndex(t=>t+(line.offset||0)>=gameClock)
+ let j=Number(paper.trip)
+ if(!Number.isInteger(j)||starts[j]==null)j=Math.max(next,0)
+ const options=starts.map((s,i)=>'<option value="'+i+'"'+(i===j?' selected':'')+'>'+paperTime(s+(line.offset||0))+'</option>').join('')
+ return '<div class="startCar"><label for="rideTrip">'+esc(line.stop)+'</label><select id="rideTrip" aria-label="Select a trip">'+options+
+  '</select>'+(electric?'<button data-action="electric">'+(paper.back?'Meet arrival':'Meet car')+'</button>':'<button data-action="local">Meet '+(+line.line>=19?'bus ':'car ')+esc(line.line)+'</button>')+'</div>'
+}
 function journeyDescription(r){
  const local=!!r.line,rail=r.group==='Railroad',electric=r.plate==='interurban',op=r.companies[0]
  const end=r.points.length-1,b=paper.board
@@ -110,7 +133,7 @@ function passengerGuide(r){
 }
 const serviceDays=['friday','saturday','sunday']
 const partnerPairs=[[1,6],[2,16],[3,4],[5,15],[10,12],[11,14],[20,22]]
-// Atlas passenger estimates only. Never add these trips to the simulated fleet.
+// Provisional pairings shared by the pamphlets and operating compiler.
 const throughEnds={7:8,8:7,19:30,30:19}
 const pendingEnds={21:'Westmount',26:'an unclear Lake pairing',28:'Singleton',31:'Moore',33:'Meadow'}
 const twoWaySigns=[9,13,17,18,24,25,27,29,32,34,35]
@@ -161,6 +184,15 @@ function localBoard(r,day){
  }
  if(pendingEnds[id])method+=' The 1949 notice suggests '+pendingEnds[id]+'. Use a downtown return pending evidence of a 1947 partner.'
  if([7,8,19,20,22,23,27,30].includes(id)||pendingEnds[id])refs.push('D80')
+ const adjusted=city.carBoards?.[id+(r.inbound||r.viaLakewood?'R':'')]
+ if(id===34&&r.inbound&&city.vickeryReturns){
+  leg.starts=city.vickeryReturns[day]
+  method+=' Departures from Lamar are staggered against Capitol on the shared wires.'
+ }
+ if(adjusted){
+  leg.offsets=adjusted
+  method+=' Includes modeled dwell, acceleration, braking and curve allowances.'
+ }
  return {...leg,method,kind:'Extrapolated',refs}
 }
 // Central time. Public terminal pairs from D238 as transcribed in weekend.json.
@@ -248,6 +280,11 @@ function paperRoute(route){
  const notes=p.face.querySelector('#annotationMode')
  notes.onchange=()=>{p.notes=notes.checked;p.focus='annotationMode';p.path=null;paperRoute(route.split('/fact/')[0])}
  if(route.includes('/fact/'))showFact(route.split('/fact/')[1])
+ const tripChoice=p.face.querySelector('#rideTrip')
+ if(tripChoice)tripChoice.onchange=()=>{
+  p.focus='rideTrip'
+  navigateAtlas(timetablePath(p)+'/'+tripChoice.value)
+ }
  const dayChoice=p.face.querySelector('#rideDay')
  if(dayChoice)dayChoice.onchange=()=>{
   p.focus='rideDay'
@@ -443,8 +480,8 @@ function showFact(key){
 // Minutes from the first listed station. Intermediate times are leaving times.
 // Explicit arrays may vary by direction. Only nominated cells inherit printed clocks.
 const corridorPlans={
- 'Denison line':[360,390,[27,18,13,17,31,19,15,19,26],60,16],
- 'Waco line':[345,360,[35,47,24,22,18,31,40,38],60,16],
+ 'Denison line':[360,390,[13,4,10,18,13,17,31,19,15,19,26],60,16],
+ 'Waco line':[345,360,[8,5,4,18,47,24,22,18,31,40,38],60,16],
  'Fort Worth local':[330,335,[30,16,29],30,34],
  'Fort Worth express':[345,345,[60],40,26],
  'Jefferson Highway · plant service':[[330,390,810,870,1290],[430,490,930,990,1410],[45]],
@@ -472,7 +509,7 @@ const corridorPlans={
  'The Texan':[900,1020,[458,230,95,35,157,40],0,1,[60,157,35,95,230,458]],
  'The Southerner':[300,720,[520,245,82,35,190,50,245,190,525]],
  'Fast Mail · No. 4':[1215,0,[90,136,83,45,112]],
- 'New Orleans connection':[655,430,[300,230,75,42,203,45]],
+ 'New Orleans connection':[655,442,[300,230,75,42,203,45]],
  'Texas Special':[1050,600,[295,475,142,83,121,54,94,106],0,1,[106,94,54,121,80,145,455,295]],
  'Bluebonnet':[1260,1080,[335,500,140,100,140,62,105,123]],
  'Oil Field Special':[1330,1290,[170,370]],
@@ -481,13 +518,28 @@ const corridorPlans={
  Sunbeam:[1020,1005,[265],0,1,[265],'14/13'],
  Hustler:[490,480,[55,154,12,134],0,1,[130,12,152,56],'16/15'],
  Owl:[1410,1410,[62,37,60,100,16,46,99],0,1,[110,49,14,106,64,39,63],'18/17'],
- 'Beaumont mixed train':[1200,1170,[95,100,130,135,166,80,59]],
+ 'Beaumont mixed train':[1200,1160,[95,100,130,135,166,80,59]],
  'Paris line':[525,960,[46,17,38,39,30,50],0,1,null,'67/68'],
- 'Fort Worth connection':[1290,435,[50],0,1,[45]],
+ 'Fort Worth connection':[1290,375,[105],0,1,[105]],
  'Texas Zephyr':[840,900,[50,146,146,157,340,75,112],0,1,[105,80,339,160,150,146,65],'2/1'],
  'Gulf Coast Special':[1275,105,[50,181,177,200,413,99,128],0,1,[121,85,395,181,165,163,60],'8/7']
 }
+// Project the employee sheet onto the existing physical route. Only the
+// modeled continuation north of Fort Worth falls outside its Texas rows.
+function briCorridor(r,back){
+ const board=briBoard(r.trains[+back]),names=r.points
+ const times=names.map(name=>board.operatingRows.find(row=>row.name===name)?.time)
+ if(r.name==='Twin Star Rocket'){
+  const i=names.indexOf('Fort Worth')
+  if(back)[560,173,200,254,273,30].forEach((m,j)=>times[i+j+1]=times[i+j]+60*m)
+  else [554,164,201,244,277,30].forEach((m,j)=>times[i-j-1]=times[i-j]-60*m)
+ }
+ if(!times.every(Number.isFinite))throw Error('Missing BRI stop for '+r.name)
+ const start=times[0],offsets=times.map(t=>t-start)
+ return {names,starts:[(start+86400)%86400],offsets,byTrip:[offsets]}
+}
 function corridor(r,day,back){
+ if(r.companies[0]==='bri')return briCorridor(r,back)
  const n=r.name,k=r.companies[0],dir=+back
  const [out,rev,legs,gap,count=1,incoming,numbers]=corridorPlans[n]
  const seq=dir?rev:out
@@ -496,7 +548,7 @@ function corridor(r,day,back){
  for(const m of dir?incoming||[...legs].reverse():legs)offsets.push(offsets.at(-1)+60*m)
  const refs={ter:['D56','D121'],tmc:['D91'],metro:['D90'],celina:['D85'],swg:['D82'],ct:['D92','D82'],sft:['D83'],aa:['D84'],tp:['D96','D97'],katy:n==='Texas Special'?['D248']:['D97'],frisco:['D97'],sp:n.startsWith('Beaumont')?['D97']:['D265','D266'],sf:['D286','D287'],fw:['D238']}[k]
  const direct={'Texas Zephyr':[[0,1],[6,7]],'Gulf Coast Special':[[0,1],[6]]}[n]?.[dir]||[]
- const compare={Sunbeam:[0,1],Hustler:[0,4],Owl:[0,7],'Paris line':dir?[]:[0,1,2,6],'Fort Worth connection':dir?[0,1]:[0],'California Sunshine Special':dir?[]:[0,1],'Texas Special':dir?[4,5,8]:[0,3],'Texas Sunshine Special':dir?[0,1]:[6,7],'The Texan':dir?[0,1]:[5,6],'Fast Mail · No. 4':[0,1,2],'Gulf Coast Special':dir?[7]:[]}[n]||[]
+ const compare={Sunbeam:[0,1],Hustler:[0,4],Owl:[0,7],'Paris line':dir?[]:[0,1,2,6],'Fort Worth connection':dir?[1]:[0],'California Sunshine Special':dir?[]:[0,1],'Texas Special':dir?[4,5,8]:[0,3],'Texas Sunshine Special':dir?[0,1]:[6,7],'The Texan':dir?[0,1]:[5,6],'Fast Mail · No. 4':[0,1,2],'Gulf Coast Special':dir?[7]:[]}[n]||[]
  const grade=(j,i)=>direct.includes(i)?'Verified':compare.includes(i)||n==='Fort Worth'||(n==='Houston express'&&!dir)||(n==='Greenville via Garland')||(n==='Memphis via Texarkana'&&[0,1,4].includes(i))||(n==='Sherman via Celina'&&!dir&&!i&&[0,3].includes(j))?'Estimated':!i?'Invented':'Extrapolated'
  const byTrip=mins.map((m,j)=>{
   const row=offsets.slice()
@@ -563,10 +615,10 @@ function journeyActions(){
  return '<section class="passage"><h3>'+esc(b.names[ix])+(outbound?' · departures':' · arrivals')+'</h3><div class="jumps"><select id="rideTrip" aria-label="Select a trip"><option value="">Choose trip</option>'+options+'</select>'+
  (outbound?(next?btn('next','Next after '+paperTime(gameClock)+' · '+paperDays[next.day].split(',')[0]+' '+paperTime(next.t%86400)):'No later departure this weekend.'):'')+
  (r.line?btn('map','View route on map')+btn('stop','Find boarding location'):['Interurban','Greyhound'].includes(station)?btn('stop','Find '+station):'')+
- (embedded&&local?btn('local','Meet next downtown vehicle at '+local.stop):'')+
+ (embedded&&local?btn('local',local.through&&valid?'Meet '+paperTime(when)+' at '+local.stop:'Meet next vehicle at '+local.stop):'')+
  (embedded&&station?btn('terminal','Visit '+station)+(valid&&tripDay>=0&&tripDay<=2?btn('meet','Start 10 minutes before '+paperTime(when)):''):'')+
  '</div>'+(valid?'<p id="chosenTrip" tabindex="-1">Trip '+(j+1)+' · '+esc(b.names[0])+' '+paperTime(b.starts[j])+' → '+esc(b.names.at(-1))+' '+paperTime(b.starts[j]+(b.byTrip?.[j]||b.offsets).at(-1))+'</p>':'')+
- (embedded?(local?'Downtown boarding uses the next playable car at the indicated stop. Its clock differs from the full route.':station?'Station visit only. Boarding this service is unavailable.':'This journey is outside the playable service.'):'Open the game to visit available terminals.')+'</section>'
+ (embedded?(local?.through?'Board at the starting platform or select an intermediate stop on the map.':local?'Downtown boarding uses the next playable car at the indicated stop. Its clock differs from the full route.':station?'Station visit only. Boarding this service is unavailable.':'This journey is outside the playable service.'):'Open the game to visit available terminals.')+'</section>'
 }
 function actOnTrip(action){
  const p=paper,r=p.active,b=p.board
@@ -574,11 +626,20 @@ function actOnTrip(action){
   const n=nextTrip(p)
   if(n)navigateAtlas(timetablePath(p,n.day)+'/'+n.j)
  }else if(action==='map'||action==='stop'){
-  paperMap={line:r.line,day:p.day,station:boardingTerminal(r),stop:action==='stop'}
+  paperMap={line:r.line||pamphletId(r),day:p.day,station:boardingTerminal(r),stop:action==='stop'}
   navigateAtlas('game-map')
  }else if(embedded){
-  const i=b.names.indexOf('Dallas'),j=Number(p.trip)
-  const t=action==='meet'?b.starts[j]+(b.byTrip?.[j]||b.offsets)[i]-600:gameClock
-  window.parent.postMessage({type:'passenger',day:p.day+Math.floor(t/86400),seconds:(t+86400)%86400,line:r.line,terminal:boardingTerminal(r)},'*')
+  const i=b.names.indexOf('Dallas'),j=Number(p.face.querySelector('#rideTrip')?.value??p.trip)
+  if(action==='coach'&&b.starts[j]!=null){
+   window.parent.postMessage({type:'coach',id:p.id,day:p.day,back:p.back,trip:j},'*')
+   return
+  }
+  if(action==='electric'&&r.plate==='interurban'&&b.starts[j]!=null){
+   window.parent.postMessage({type:'electric',south:r.name==='Waco line',day:p.day,back:p.back,trip:j},'*')
+   return
+  }
+  const car=playableLines.find(x=>x.line===r.line&&x.through&&!!x.inbound===!!(r.inbound||r.viaLakewood))
+  const t=action==='local'&&car&&b.starts[j]!=null?b.starts[j]+(car.offset||0)-10:action==='meet'?b.starts[j]+(b.byTrip?.[j]||b.offsets)[i]-600:gameClock
+  window.parent.postMessage({type:'passenger',inbound:!!(r.inbound||r.viaLakewood),day:Math.min(2,p.day+Math.floor(t/86400)),seconds:(t+86400)%86400,line:r.line,terminal:boardingTerminal(r)},'*')
  }
 }

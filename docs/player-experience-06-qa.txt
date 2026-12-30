@@ -1,0 +1,11 @@
+Dallas 1947 · Player Experience 06 · Node 24.22.1
+SHA-256 3d89620b33f2160fbe0e6ca3bc8b289d60777406673699eee6b04a7667300b25
+Automated checks only. Browser observations are in player-experience-06.md.
+
+Packaged game checks
+node tests/standalone.cjs --passenger
+Player Experience 06 · Journey, timetable, seat, exit and paused clock at 109 open-door departures. Connection returns 81 · moving exit suppressed.
+node tests/standalone.cjs --map-nav
+Player Experience 04 · 81 map routes, 143 directions, 572 nonempty day boards, 13944 scheduled trips, pinning, history, guarded launch and ride restoration passed
+node tests/standalone.cjs --hud
+Touch HUD passed for Belmont and Myrtle, changed actions, door controls and 18 neighborhood starts

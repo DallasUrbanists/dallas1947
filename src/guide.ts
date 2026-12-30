@@ -5,11 +5,11 @@ const bonnetVisit=['D4K','Blue Bonnet Hotel','1302 Commerce · Kendall',516,9.6,
 const visits=[
  ['B10','Titche-Goettinger','Main at St. Paul · Seven floors of shopping',953,78.9,.892,.377],
  ['C12','City Hall','The Municipal Building on Harwood',1046,13.7,.78,.32],
- ['C10','Mercantile National Bank','C opens the rooftop clock view',860,97.7,2.27,.52],
+ ['C10','Mercantile National Bank','Rooftop clock at Main and Ervay',860,97.7,2.27,.52],
  ['C9','Neiman Marcus','Walk west along the windows on Main',889.7,98.61,PI+1.038,.258],
  ['B8','Wilson Building','The eagles at Main and Ervay and the arched Main entrance',890,78.5,-.721,.465],
  ['B8','Kirby Building','A. Harris, the Gothic tower and the 1509 Main arch',684,77.98,.9,.594],
- ['C9','Magnolia Building','G opens a close view of Pegasus',688,-9.12,.896,.56],
+ ['C9','Magnolia Building','Pegasus above Commerce and Akard',688,-9.12,.896,.56],
  ['C8','Adolphus Hotel','Find the steep roof above Commerce',719.5,-9.11,-.964,.52],
  ['B1','Criminal Courts','The 1914 building on Main',-45,78.21,-.38,.39],
  ['B1','County Records','An earlier skyline before the annex',8.4,114,-1.078,.393],
@@ -252,7 +252,7 @@ function guideDestinations(){
  }))
  items.push(
   {key:'',name:'Skillern’s',note:'Commerce & Record · Visit the corner drugstore',x:18.4,z:8.52,rank:0,visit:()=>{viewing=false;shopStart();resume()}},
-  {key:'',name:'Union Terminal',terminal:'Union Terminal',note:'Track 1 · Ride the illustrative passenger train',...berth,rank:1,visit:meetTrain}
+  {key:'',name:'Union Terminal',terminal:'Union Terminal',note:'Track 1 · Take a short train ride',...berth,rank:1,visit:meetTrain}
  )
  // Append landmark visits after the two special stops to preserve saved indices.
  for(const entry of [

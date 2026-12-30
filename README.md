@@ -1,14 +1,26 @@
 # Dallas 1947
 
-An interactive historical reconstruction of downtown Dallas in 1947, produced by Dallas Urbanists.
+An interactive historical reconstruction of Dallas in 1947, produced by Dallas Urbanists.
 
 Play at [Dallas1947.com](https://dallas1947.com/). This repository contains the browser game and the source files required to rebuild the standalone static page. Research notes, archival comparison images, raw source scans, private validation artifacts, and internal source archives are maintained separately.
 
+## Player Experience 11
+
+Choose **Start exploring** for a walk, transit or a suggested journey. **Continue** restores the saved game in this browser. Try **Suggested journeys → 1 Belmont**. At the open door press **E** to board, then **E** to sit. **X** steps off at a stop. Stay aboard for 6 Myrtle when the paired service is scheduled.
+
+- **Esc** opens the game menu or goes back. With mouse look locked, use **Tab** for the menu. **H** opens Help.
+- **N** shows nearby departures on foot and the current journey aboard a scheduled service. Nearby distance is straight-line distance. Check the walking route before relying on a transfer.
+- **Game menu → Transit** searches 81 services. Select a boarding point, direction, day and time. **Meet at stop** moves to the selected departure. **Set destination** keeps your position and clock.
+- **M** opens the game map. The **Atlas** on the title screen and the [standalone Atlas](https://dallas1947.com/atlas/) support independent browsing. The development Roadmap is separate.
+- **Places** searches the neighborhoods and Downtown guide. **B** opens the detailed Downtown guide. **T** changes the day and time. **K** opens Camera.
+
+See the [release review](docs/player-experience-11.md), [prototype history](docs/player-experience.md) and [coverage and limitations](docs/expansion-coverage.md). The municipal boundary and timetables are reconstructions. Many streets and building exteriors beyond the survey use procedural estimates.
+
 ## Reconstructing Dallas · Roadmap 11
 
-Run `node build.mjs` to generate the standalone game and `roadmap/index.html` together. The roadmap also opens from the title screen or game menu, with R during play, or by loading `index.html#roadmap`. Escape closes a detail panel first, then returns to the game. Both documents work offline. Run `node roadmap/build.mjs` for a quick roadmap-only preview while editing. Rebuild both documents before committing.
+Open the separate development Roadmap at `roadmap/index.html`. The legacy `index.html#roadmap` address redirects there when hosted. Run `node roadmap/build.mjs` for a quick Roadmap preview while editing. Rebuild all three documents before committing.
 
-The north-up atlas displays distances in feet and miles and combines self-contained WGS84 survey vectors with a separate historical reference. Select **Surveyed buildings** for the Magnolia Building at Commerce and Akard. Select a section, drag, pinch, wheel, use +/−, arrow keys or Home, or search by name, address or ID. The downloadable game opens at the roadmap when loaded with #roadmap.
+The north-up atlas displays distances in feet and miles and combines self-contained WGS84 survey vectors with a separate historical reference. Select **Surveyed buildings** for the Magnolia Building at Commerce and Akard. Select a section, drag, pinch, wheel, use +/−, arrow keys or Home, or search by name, address or ID. Use the standalone Roadmap file for offline development.
 
 ### Districts, names and progress
 
@@ -72,28 +84,15 @@ Run `npm test` for a standalone runtime smoke test using a minimal DOM and recor
 
 The public build uses `model/guide-index.json`, the generated aggregate guide counts. When a new verified building survey is integrated privately, regenerate that summary from the survey reconciliation before updating the game; private inputs are not published.
 
-## Player Interface 09 (feature prototype)
+## Travel and controls
 
-Choose **Explore Dallas** for a quick start, or **Choose an experience** for a specific place or ride. Use **Menu** (Tab while exploring) for the city map, day and time, settings, project notes and return to title. Each panel shows its name in the header. **Game menu** returns to the same menu from the HUD, shortcuts or nested screens. Escape dismisses a map choice, releases the mouse or closes a panel. Menu resizing respects reduced motion.
+**Transit → Stations & terminals** compares Union Terminal, Greyhound and Interurban departures. Friday, Saturday and Sunday have separate schedules, events and patterns of street activity. **Typical day** uses its own repeating illustrative schedule and activity mix.
 
-- **M** opens the city map. Select a numbered cluster to zoom to its places. Select a pin to see the place, open its field notes when available or visit. Drag to pan and use the wheel, pinch or zoom buttons to adjust scale. On the focused map, use arrow keys, plus, minus and Home.
-- **B** searches all destinations, including pins hidden at the current zoom. **N** opens transit lines and stops. Select a line on the map or from the list. Where lines share a segment, choose from the services on that segment. The red line has selectable stops. Other lines appear in blue at 75% opacity. Hover over a segment to see the service or number of lines. Hover or focus a shared-line choice to preview it in amber.
-- **Terminals** shows Union Terminal, Greyhound and Interurban. Select a purple T on the Places map, a terminal marker, or the matching button. Scroll through all three dates, expand a connection for its source, or select Next connection to return to the game clock. Observe moves to the listed date just before departure or just after arrival. The repeating Typical day schedule appears separately when active.
-- **T** opens the calendar and clock. Ordinary exploration restores the last in-game minute saved by this browser, falling back to the current Dallas time. Time-specific rides can still start at a scheduled departure. The four day choices and all five time shortcuts edit a draft. The day description stays visible above the selected time’s activity. The button shows **Choose a date/time** until a valid change is pending. Opening the calendar from the title leaves the game idle until you load a change.
-
-Friday, Saturday and Sunday have separate schedules, events and patterns of street activity. **Typical day** uses its own repeating illustrative schedule and activity mix.
-
-The map follows [Idea Map’s shared corridor design](https://github.com/DallasUrbanists/idea-map/issues/96) and the [original display corridor implementation](https://github.com/DallasUrbanists/improvement-map/blob/main/src/services/railDisplayCorridors.js). Route membership and lane order are calculated before clipping. Lanes and stop positions are display offsets only. The map uses the game’s existing local route fragments and the reconstructed Line 16 segment.
+The local schematic follows [Idea Map’s shared corridor design](https://github.com/DallasUrbanists/idea-map/issues/96) and the [original display corridor implementation](https://github.com/DallasUrbanists/improvement-map/blob/main/src/services/railDisplayCorridors.js). Display offsets do not determine vehicle positions.
 
 **Ride Line 16 · Seventh** follows Main at St. Paul to Record at Young, with landmark notes and the Commerce turn along the way. D53 identifies 16 Seventh and [D22](https://ceramembersblog.wordpress.com/2013/12/02/december-cera-texas-electric-and-the-journey-to-dart/) shows car 620 on the Ervay–Seventh turn in 1946. D35 and D78 differ on the approach. The game uses the earlier alignment. Stops, timings, return movement and the vehicle assignment on these dates are modeled. The guided ride ends at Young. Players may stay aboard for the return.
 
-Settings can override the suggested keyboard or touch profile. In **Settings & controls → Touch controls → Move joystick**, choose **Left** or **Right**. Move defaults to the right, with Look opposite. This preference is saved locally for the current browser and site. Push to the rim to run. The Look stick turns and tilts the camera. Dragging the scene remains available. Both sticks reset on menu open, lost focus, screen rotation or interrupted touches.
-
-Gyroscope look starts automatically in touch gameplay on supported secure pages. Where explicit permission is needed, tap **Enable gyroscope look** in the tutorial or use **Settings & controls → Gyroscope look**. The Look control stays available until valid readings arrive and returns on signal loss. Turning motion off is remembered on this site. Motion readings stay on the device.
-
-**Game menu → Fullscreen** follows browser fullscreen state. Exit with the same switch or the browser’s exit gesture. **Settings & controls → Camera & accessibility** adjusts look speed, vertical inversion, the center dot and reduced motion. Touch players can also choose directional buttons, size, joystick dead zone and automatic running. Reset restores control defaults without clearing the saved time.
-
-The title now has two main choices. Explore Dallas starts in one action, with one extra choice for ambiguous input. The eight permanent HUD tools are now Map and Menu. If WebGL fails, the title offers the searchable map, guide, timetables, project notes and a retry. No automatic quality changes or analytics.
+**Settings → Controls** selects the input profile and touch preferences including movement, running and gyroscope look. **Settings → Heads-up display** controls visibility and travel notices. Camera and graphics have separate controls. Fullscreen depends on browser support. If WebGL fails, the title offers a map and retry.
 
 For release review, time an uncoached first walk, look, landmark search, boarding, exit and return to Menu. Record wrong turns and accessibility feedback. Check portrait and landscape, 200% zoom, simultaneous touches, permission denial, fullscreen exit and frame statistics (P) on actual devices.
 
@@ -103,7 +102,7 @@ With an authorized Android phone connected over USB, run `node phone-preview.cjs
 
 Check movement with both thumbs, then open Settings and enable Gyroscope look. Turn the phone horizontally and vertically. Check both screen orientations, a menu pause and the return to manual aiming when the switch is off. Motion permission is optional.
 
-## Player Camera 11 — passenger views on the camera feature branch
+## Passenger camera views
 
 Open the matching standalone game offline. Press **K** (Camera HUD) to select third person, adjust camera distance, assistance, and the vehicle view. **Q** switches first/third person; scroll or pinch zooms without changing the first-person FOV. **J** cycles vehicle camera preferences while aboard.
 

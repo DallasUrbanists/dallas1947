@@ -4,7 +4,7 @@
 // separate repeating timetable and cannot supply a fourth historical date.
 function regionalBoard(terminal,sec,dayIndex){
  const days=dayIndex===3?[3,0,1,2]:[0,1,2]
- const calls=days.flatMap(d=>WEEKEND.calls[d].filter(c=>c.terminal===terminal).sort((a,b)=>a.sec-b.sec))
+ const calls=days.flatMap(d=>WEEKEND.calls[d].filter(c=>c.terminal===terminal&&!(terminal==='Interurban'&&['Denison','Waco'].includes(c.dest))).concat(terminal==='Interurban'?denisonCalls(d,electricLines):[]).sort((a,b)=>a.sec-b.sec))
  let next=calls.findIndex(c=>c.day===dayIndex?c.sec>=sec:dayIndex!==3&&c.day>dayIndex)
  const wraps=dayIndex===3&&next<0&&calls[0]?.day===3
  if(wraps)next=0
@@ -43,7 +43,7 @@ function weekendProfile(sec,d){
  const meals=bell(7.7,1.62)+bell(12.24,1.5)+bell(18.55,2)
  const shipping=Math.min(1, (.07+.81*span(5.8,9.6,2.55)+.43*span(12.5,15.2,2.64))*A.industry[d]+.33*factory)
  const trips={train:0,coach:0,interurban:0}
- for(const c of WEEKEND.calls[d]){
+ for(const c of WEEKEND.calls[d].filter(c=>c.terminal!=='Interurban'||!['Denison','Waco'].includes(c.dest)).concat(denisonCalls(d,electricLines))){
    const m=(60*min-c.sec)/60, up=c.action==='Depart'
    const lead=up?(c.kind==='train'?14:7):-4
    trips[c.kind]+=Math.max(0,1-Math.abs(m+lead)/(up?lead*1.7:11))
@@ -102,15 +102,11 @@ function regionalActors(sec,dayIndex){
   if(sec<j.start-240||sec>j.end+250)continue
   const base=60000+dayIndex*10000+i*70, k=j.kind, lane=j.lane, rail=k==='train', bus=k==='coach'
   const arrival=calls[j.a],departure=calls[j.b],line=arrival.line
+  if(k==='interurban'&&['Denison','Waco'].includes(arrival.dest))continue
   const seed={key:base,id:0,v:0,line,anim:sec,kind:k,origin:arrival.dest,dest:departure.dest}
   if(sec>=j.start&&sec<=j.end){
     const entry=1-ease((sec-j.start)/(j.arr-j.start)),exit=ease((sec-j.dep)/(j.end-j.dep))
-    if(rail){
-      const z=-235-93*entry+147*exit,a=trackX(z-7),b=trackX(z+7)
-      out.push({...seed,x:(a+b)/2-12.4*(lane+1),z,yaw:Math.atan2(b-a,14),halfW:1.54,halfL:9.78})
-    }else if(bus){
-      out.push({...seed,x:lane?230.6:223.15,z:-45-24*entry+26*exit,yaw:0,halfW:1.23,halfL:4.75})
-    }else{
+    if(!rail&&!bus){
       out.push({...seed,x:827.98+4.38*(entry+exit),z:lane?-154:-144.35,yaw:Math.PI/2,halfW:1.26,halfL:7.18})
     }
   }

@@ -3,10 +3,8 @@ function assembleGameMap(){
  const {review,photos,services}=snapshot.game
  const items=[],index=new Map(),colors=['#ad3924','#006560','#7044a5','#985715','#25438d','#963e72','#327532','#9c312e','#2c658a','#584097','#87511b','#046955','#843a67','#25458c','#6e5913','#8a353f','#546427','#2d6680']
  const ft=1/.3048
- const project=([lon,lat])=>[(lon+96.7998)*93684*ft,(32.7776-lat)*110906*ft]
- // Record at Commerce is the game origin. Rotate the street grid into the survey frame.
- const [ox,oy]=project([-96.8067298,32.7782781])
- const world=({x,y})=>[ox+(.97014*x+.24254*y)*ft,oy+(-.24254*x+.97014*y)*ft]
+ const project=surveyFeet
+ const world=({x,y})=>atlasFeet({x,z:-y})
  function add(f){
   if(['estimate-be0b0086b40be0','estimate-787f535c532fd1','estimate-5c72ef783534a3'].includes(f.id)){
    if(f.id==='estimate-be0b0086b40be0'){

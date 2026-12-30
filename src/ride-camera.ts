@@ -3,6 +3,7 @@
 let rideView=null,rideFrame=null
 function vehicleCameraInfo(){
  if(aboard())return {car:train,half:7.2,width:1.22,floor:.84,seatFloor:1.355,ceiling:3,seated:mode==='seat',key:'pcc'}
+ if(mode==='local'&&riding?.mainline)return {car:riding,half:riding.half,width:1.48,floor:1.242,seatFloor:1.691,ceiling:3.74,seated:satDown,key:'local:'+riding.key}
  if(mode==='local'&&riding)return {car:riding,half:riding.half,width:1.17,floor:riding.floor,seatFloor:1.396,ceiling:riding.kind==='tram'?3.19:2.97,seated:satDown,key:'local:'+riding.key}
  if(mode==='coach')return {car:consist(sec)[1],half:9.95,width:1.48,floor:1.242,seatFloor:1.691,ceiling:3.74,seated:!!coachSeat,key:'coach'}
  return null
@@ -27,7 +28,7 @@ function beginRideCamera(v=vehicleCameraInfo(),view=entryView){
  // Start over the street even when a narrow viewport requires a long pullback.
  // The Union Terminal consist spans three cars. Fit its near end below
  // the HUD, and keep its zoom preference separate from short city rides.
- const rail=v.key==='coach'
+ const rail=v.key==='coach'||v.car.mainline
  const distance=rail?cameraSettings.trainDistance??56:
   Math.max(Math.ceil(v.half+1),cameraSettings.rideDistance??fit)
  const offset=rail?Math.min(.52,aspect*.42):Math.asin(Math.min(.63,6/(distance*cos(.42))))
@@ -45,7 +46,7 @@ function activeRideOrbit(){
 }
 function currentDistance(){return activeRideOrbit()?.radius??cameraSettings.distance}
 function rideDistanceMax(){
- return rideView?.key==='coach'&&activeRideOrbit()===rideView.follow?maxTrainDistance:maxRideDistance
+ return (rideView?.key==='coach'||riding?.mainline)&&activeRideOrbit()===rideView.follow?maxTrainDistance:maxRideDistance
 }
 function rideDistanceMin(){
  const v=vehicleCameraInfo()
@@ -111,7 +112,7 @@ function rideSightline(pose,v,orbit,yaw,dx=0,dz=0){
    const height=y+rise*t
    const roof=Math.max(rideRoof(rx,rz),rideRoof(rx+sideX,rz+sideZ),rideRoof(rx-sideX,rz-sideZ))
    if(roof<height-.85)continue
-   if(v.key==='coach'&&rx< -125&&roof<12&&height<(roof>8?6:4.6))continue
+   if((v.key==='coach'||v.car.mainline)&&rx< -125&&roof<12&&height<(roof>8?6:4.6))continue
    return false
   }
  }
@@ -261,7 +262,8 @@ function partitionCabin(batch,v){
   let dest=parts.base
   // The suspended luggage racks run the length of the railway coach.
   // Hide them as a unit with the roof in an elevated aisle view.
-  const rack=v.key==='coach'&&bottom>3.48&&top<3.6&&side>.9&&end>8
+  const rack=v.car.coach&&!v.car.mainline?bottom>2.59&&top<2.76&&side>.57&&end>2.3:
+   (v.key==='coach'||v.car.mainline)&&bottom>3.48&&top<3.6&&side>.9&&end>8
   if(rack||bottom>=v.ceiling-.08)dest=parts.roof
   else if(top>v.floor+.04){
    if(Math.abs(z)>v.half-.53&&end>v.half-.53)dest=z>0?parts.front:parts.rear

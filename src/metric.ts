@@ -34,10 +34,17 @@ function coord(m,v,h){
 function metres(p){return {x:coord(0,p.x,p.z),z:coord(1,p.z,p.x)}}
 function findAxis(m,v){
  let i=m?-4:-1
+ const last=m?4:13
+ if(v>=axes[m][last])return last*88+(v-axes[m][last])
  while(i<(m?4:13)&&station(m,i+1)<v)i++
  return (i+(v-station(m,i))/(station(m,i+1)-station(m,i)))*88
 }
 function fromMetres(p){
+ // Outside both calibrated axes the registration is exactly linear.
+ // Keep the transition rows on the full inverse, including the yard.
+ if((p.x<station(0,-5)||p.x>=station(0,16))&&(p.z>=station(1,16)||p.z<station(1,-5)))
+  return {x:p.x>=station(0,16)?p.x-station(0,13)+13*88:p.x-station(0,-1)-88,
+          z:p.z>=station(1,16)?p.z-station(1,4)+4*88:p.z-station(1,-4)-4*88}
  let x=findAxis(0,p.x),z=p.x< -96?p.z:findAxis(1,p.z)
  for(let j=0;j<8;j++){
   let a=coord(0,x,z),b=coord(1,z,x)

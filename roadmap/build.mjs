@@ -207,7 +207,7 @@ export function renderRoadmap(data=inventory(),onModel){
  Object.assign(structure.registration,period.registration)
  Object.assign(structure.aerialHolds,period.held)
  structure.summary.additional=structure.additional.length
- const modelScripts=['data.js','geography.js','game-status.js','map-layout.js','street-network.js','streetcar.js','corridors.js','streetcar-run.js','route-stops.js','fleet.js','map-model.js']
+ const modelScripts=['data.js','geography.js','game-status.js','map-layout.js','street-network.js','streetcar.js','corridors.js','streetcar-run.js','route-stops.js','fleet.js','registration.js','map-model.js']
  const parts={game:readText('game-map.html'),styles:readText('style.css')+readText('game-map.css'),skyline:readText('skyline.svg'),map:readText('map.svg'),
   code:'const snapshot = '+json(data.snapshot)+';\nconst atlas = '+json(data.atlas)+';\n'+
    'const cityDisplay = '+json(JSON.parse(readText('display.json')))+';\n'+

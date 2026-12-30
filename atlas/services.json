@@ -18,8 +18,8 @@
   "fw": "Fort Worth & Denver City Railway"
 },
   "services": [
-    {"companies":["ter"],"group":"Regional","plate":"interurban","name":"Denison line","points":["Dallas","Richardson","Plano","Allen","McKinney","Anna","Van Alstyne","Howe","Sherman","Denison"],"references":["D55","D56","D121"]},
-    {"companies":["ter"],"group":"Regional","plate":"interurban","name":"Waco line","points":["Dallas","Lancaster","Waxahachie","Forreston","Italy","Milford","Hillsboro","West","Waco"],"references":["D55","D56","D173","D175","D281"]},
+    {"companies":["ter"],"group":"Regional","plate":"interurban","name":"Denison line","points":["Dallas","Lovers Lane","Vickery","Richardson","Plano","Allen","McKinney","Anna","Van Alstyne","Howe","Sherman","Denison"],"references":["D55","D56","D121"]},
+    {"companies":["ter"],"group":"Regional","plate":"interurban","name":"Waco line","points":["Dallas","Oak Cliff Junction","Monroe","Lisbon","Lancaster","Waxahachie","Forreston","Italy","Milford","Hillsboro","West","Waco"],"references":["D55","D56","D173","D175","D281"]},
     {"companies":["tmc"],"group":"Regional","plate":"coach","name":"Fort Worth local","points":["Dallas","Grand Prairie","Arlington","Fort Worth"],"references":["D90","D91"]},
     {"companies":["tmc"],"group":"Regional","plate":"coach","name":"Fort Worth express","points":["Dallas","Fort Worth"],"references":["D82"]},
     {"companies":["metro"],"group":"Regional","plate":"bus","name":"Jefferson Highway · plant service","points":["Dallas","Grand Prairie"],"references":["D90","D303","D306"]},

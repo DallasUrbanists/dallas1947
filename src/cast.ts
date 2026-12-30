@@ -134,6 +134,7 @@ function population(){
    if(mode==='foot'&&a.y>.1)submit(shade,[a.x,.159,a.z,a.yaw,1])
   }
   for(const p of persons){
+   if(Math.abs(p.x-cam.x)>83||Math.abs(p.z-cam.z)>83)continue
    // Keep the narrow strip between the display camera and glass clear.
    if(viewing==='windows' && dist(p,cam)<4)continue
    let id=p.id, ground=curb(p)<7.7?.013:.155+ferrisRise(p)
@@ -143,8 +144,15 @@ function population(){
   // Culling uses reference coordinates, placement follows the rigid truck chord in metres.
   const localSeats=[[1,2],[-1,4],[-1,-2],[1,0],[-1,1],[1,4],[1,-2],[-1,3],[1,1],[-1,-1]]
   for(const vehicle of services){
-   if(dist(cam,vehicle)>45)continue
-   const p=poseM(vehicle),seed=vehicle.route+Number(vehicle.key.split('@')[1])/5
+   if(vehicle.empty||dist(cam,vehicle)>45)continue
+   const p=poseM(vehicle),seed=vehicle.route+(vehicle.coach?vehicle.trip:Math.floor(Number(vehicle.key.split('@')[1])/5))
+   if(vehicle.mainline){
+    for(const [side,z,id,v] of coachRiders){
+     const q=world(p,side*.939,z)
+     show('coach',id,mod(v+seed,6),'sit',t+z,q.x,1.691,q.z,p.yaw,false,[q.x,1.691,q.z,p.yaw,1])
+    }
+    continue
+   }
    const count=Math.min(localSeats.length,Math.max(1,Math.round(vehicle.load/vehicle.capacity*12)))
    for(let j=0;j<count;j++){
     const [s,i]=localSeats[j],x=s*.72,z=-1.9+i*.888

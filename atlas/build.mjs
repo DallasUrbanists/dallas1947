@@ -1,4 +1,11 @@
+import {landscape} from '../model/landscape.mjs'
+import {railAccess,compileRail} from '../transport/railroad.mjs'
+import {coachAccess,compileCoaches} from '../transport/coaches.mjs'
+import {denisonSpine,wacoSpine,compileDenison,electricStops} from '../transport/denison.mjs'
 import vm from 'node:vm'
+import {compileRoad} from '../transport/local/road.mjs'
+import {compileCars,registerHarwood} from '../transport/local/streetcars.mjs'
+import {compileBelmont} from '../transport/local/belmont.mjs'
 import {vehicles} from './vehicles.mjs'
 import {modelSource} from './models.mjs'
 import {portraits} from './portraits.mjs'
@@ -68,7 +75,7 @@ export function walkingCast(people){
   return faces
  })
 }
-export function buildAtlas(model,files,people){
+export function buildAtlas(model,files,people,receive=()=>{}){
  const source=modelSource(files),records=JSON.parse(read('buildings.json'))
  const survey=JSON.parse(read('../roadmap/survey.json')).buildings
  const photos=JSON.parse(read('../roadmap/photos.json'))
@@ -90,7 +97,21 @@ export function buildAtlas(model,files,people){
  const skyline=portraits(source,records)
  const directory=JSON.stringify(records).replaceAll('<','\\u003c')
 
- const payload=JSON.stringify(playerData(model)).replaceAll('<','\\u003c')
+ const city=playerData(model)
+ const spine=denisonSpine(city),south=wacoSpine(city)
+ const atlasFeet=vm.runInNewContext(shared('registration.js')+';atlasFeet')
+ registerHarwood(city,p=>point(atlasFeet(p)))
+ city.electricStops={}
+ city.denison=electricStops(spine,false,city.electricStops,p=>point(atlasFeet(p)))
+ city.waco=electricStops(south,true,city.electricStops,p=>point(atlasFeet(p)))
+ city.coachAccess=coachAccess(p=>point(atlasFeet(p)))
+ const catalog=JSON.parse(read('services.json'))
+ const api=vm.runInNewContext(read('paper.js')+'\n'+read('app.js').split('const map=openMap()')[0]+
+  '\n;atlasNetwork(city,[],collect);({corridor,briBoard,returnLine,pamphletId,routes:atlasNetwork(city,linesCatalog.services,null,false)})',{city,linesCatalog:catalog,collect:roads=>{city.railAccess=railAccess(roads,p=>point(atlasFeet(p)))}})
+ const electric=(name,path)=>compileDenison(path,{...api,route:api.routes.find(r=>r.name===name)})
+ const interurban=[...electric('Denison line',spine),...electric('Waco line',south)]
+ receive([...compileBelmont(city),...compileCars(city,api.routes),...compileRoad(city,api.routes)],interurban,compileCoaches(api),compileRail(api),landscape(model,city))
+ const payload=JSON.stringify(city).replaceAll('<','\\u003c')
  const {carriers,services}=JSON.parse(read('services.json'))
  const local=JSON.parse(payload).routes
  const pairs=vm.runInNewContext(shared('fleet.js')+'\n;fleetPairs')
@@ -100,8 +121,8 @@ export function buildAtlas(model,files,people){
   if(!plates[r.image]||!r.companies.length||r.companies.some(k=>!carriers[k])||r.points.length<2||!r.references.length)throw Error('Incomplete service: '+r.name)
  }
  const routes=JSON.stringify({carriers,plates,localImages,services:services.map(({references,...record})=>record)})
- const code=source+'\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+'const linesCatalog='+routes+';\n'+read('paper.js')+'\n'+read('routes.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js'))
- const styles=shared('style.css')+shared('game-map.css')+read('style.css')+read('directory.css')+read('routes.css')+read('paper.css')
+ const code=source+'\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+'const linesCatalog='+routes+';\n'+read('paper.js')+'\n'+read('routes.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js')).replace('/*:play-guide*/',()=>read('../src/service-list.ts')+'\n'+read('play-map.js'))
+ const styles=shared('style.css')+shared('game-map.css')+read('style.css')+read('directory.css')+read('routes.css')+read('paper.css')+read('play-map.css')
  const html=read('template.html').replace('<!--:styles-->',()=>styles).replace('/*:code*/',()=>code)
  fs.writeFileSync(here('index.html'),html)
  return html

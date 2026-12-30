@@ -7,7 +7,7 @@ const metrics=['Research','Built','Complete']
 const phases=['Released','Now','Next','Later']
 const milestones=[
  ['Downtown foundations',0,'Identify each surveyed section and trace its plan.','Walk the first commercial blocks and inspect the survey.','Building Sync 005'],
- ['Transportation',0,'Compare routes, equipment and operating rules.','Ride the local network and change service days.','Transportation 01'],
+ ['Transportation',0,'Compare routes, equipment and operating rules.','Ride the local network and change service days.','Transportation 01 · Expansion 11 · Player Experience 11'],
  ['Architectural accuracy',1,'Check heights, façades and street dimensions against dated evidence.','Review the current model and correct estimates.'],
  ['A living downtown',2,'Verify entrances, hours, traffic and pedestrian activity.','Connect shops and public spaces to daily routines.'],
  ['The historical weekend',2,'Separate printed listings from confirmed journeys and events.','Match the local clock to each of the three days.'],

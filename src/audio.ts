@@ -47,8 +47,11 @@ function makeAudio(Ctx){
  let prev=-2,lastStep=-1,lastJoint=-1,lastClink=-1
  function step(cam){
    let inside=indoorRig&&!viewing?true:inStore(cam),riding=aboard(),d=dist(cam,train),speed=Math.abs(transit(sec+.05).s-train.s)*20
-   const passenger=mode==='coach'||cam.x< -91
-   if(passenger){
+   const vehicle=mode==='local'&&vehicleCameraInfo()?.car
+   const scheduled=vehicle?.mainline&&vehicle
+   const passenger=scheduled||mode==='coach'||terminalDistrict(cam)
+   if(scheduled){riding=true;d=0;speed=scheduled.speed}
+   else if(passenger){
     riding=mode==='coach';d=dist(cam,consist(sec)[1]);speed=Math.abs(trainTime(sec+.05).progress-trainTime(sec).progress)*2880
    }
    const bearing=o=>clamp(local(cam,o).x/(dist(o,cam)+.1),-1,1)
@@ -61,8 +64,8 @@ function makeAudio(Ctx){
    rail(passenger?39+speed*4:62+speed*23);wheel(passenger?61+speed*7:39+speed*6.5)
    const nearby=services.reduce((a,b)=>!a||dist(b,cam)<dist(a,cam)?b:a,null)
    if(nearby){
-     const d=dist(cam,nearby),r=localRoutes[nearby.route]
-     const q=localPose(r,Math.min(r.duration,nearby.age+.05)),dv=(q.s-nearby.s)*20
+     const d=dist(cam,nearby),r=operatingLine(nearby.route)
+     const dv=nearby.speed??(localPose(r,Math.min(r.duration,nearby.age+.05)).s-nearby.s)*20
      traction.place(mode==='local'?0:bearing(nearby),Math.min(.79,7/(d+1))*(inside?.14:1)*(.18+dv*.09))
      whine((nearby.kind==='bus'?47:91)+dv*(nearby.kind==='bus'?5:17))
      if(nearby.open&&nearby.left<=1.25&&nearby.left+sec-prev>1.25&&sec-prev<.35&&d<36)traction.event('noise',0,.38,.47,0,2740)
@@ -73,7 +76,7 @@ function makeAudio(Ctx){
      engine(64+closing*6);gears(114+closing*11)
      road.place(bearing(nearest),Math.min(.8,5/(dist(nearest,cam)+1))*(inside?.09:riding?.28:1))
    }else road.place(0,0)
-   let joint=Math.floor(passenger?trainTime(sec).progress*24:train.s/6)
+   let joint=Math.floor(scheduled?scheduled.s/12:passenger?trainTime(sec).progress*24:train.s/6)
    if(prev>=0&&Math.abs(prev-sec)<.35){
     let prior=transit(prev).sec,dwell=train.dwell
     if(prior<dwell-2.7&&train.sec>=dwell-2.7){
@@ -118,9 +121,10 @@ function audioPause(pause){
 function toggleAudio(){
  muted=!muted
  if(!muted)enableAudio()
+ uiPrefs.muted=muted;uiSave()
  $('speaker')?.setAttribute('aria-checked',String(!muted))
  audioPause(!!panel)
- notify(muted?'Sound off · V to restore':'Sound on · V to mute')
+ if(!panel)notify(muted?'Sound off':'Sound on')
 }
 function chime(){
  if(acoustics&&!muted){

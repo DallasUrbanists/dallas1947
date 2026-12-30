@@ -1,0 +1,142 @@
+// Pair the packaged game with its actual iframe script and a minimal DOM.
+// Only browser checks exercise layout, native focus and user gestures.
+const assert=require('node:assert/strict'),vm=require('node:vm')
+module.exports=function checkMap(state,ids,listeners){
+ state("gameReady=true;start(36000);player={...mainAkardStart};activeDay=3;refresh()")
+ const nodes=new Map(),noop=()=>{}
+ function select(k){
+  if(!nodes.has(k))nodes.set(k,{dataset:{},clientWidth:980,clientHeight:700,offsetHeight:150,offsetWidth:340,offsetLeft:14,offsetTop:14,
+   hidden:['#buildingDirectory','#gmLayers','#gmInfo','#gmTip','#gmKey','#photos'].includes(k),innerHTML:'',style:{},lastChild:{},
+   classList:{toggle:noop},setAttribute(a,v){this[a]=v},addEventListener(a,f){this['on'+a]=f},
+   insertBefore:noop,replaceChildren:noop,focus:noop,hasAttribute:()=>false,querySelectorAll:()=>[],querySelector:()=>null,
+   getBoundingClientRect:()=>({left:0,top:0,width:980,height:700})})
+  return nodes.get(k)
+ }
+ const tabs=['game-map','photos','buildings','routes'].map(tab=>({dataset:{tab},setAttribute:noop}))
+ const send=data=>listeners.message({source:ids.atlasFrame.contentWindow,data})
+ let last
+ const parent={postMessage(data){last=data}}
+ const env={document:{body:select('body'),createElement:tag=>select('new-'+tag),querySelector:select,
+  querySelectorAll:s=>s==='[data-tab]'?tabs:[],addEventListener:noop},location:{hash:''},
+  window:{frameElement:{id:'atlasFrame'},parent,scrollTo:noop,addEventListener(k,f){this[k]=f}},
+  ResizeObserver:class{observe(){}},requestAnimationFrame:()=>1,matchMedia:()=>({matches:true}),console}
+ vm.createContext(env)
+ vm.runInContext(state('ATLAS_PAGE').split('<script>')[1].split('</script>')[0],env)
+ const root=select('#game-map'),info=select('#gmInfo')
+ const post=data=>env.window.message({source:parent,data})
+ ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
+ ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
+ ids.atlasFrame.contentWindow={postMessage:post}
+ const map=vm.runInContext('map',env)
+ const click=dataset=>root.onclick({target:{closest:()=>({dataset})}})
+ const plans=state('gamePlans()')
+ assert.equal(new Set(plans.map(p=>p.key)).size,143)
+ assert.equal(new Set(plans.map(p=>p.id)).size,81)
+ const snapshot=()=>state('JSON.stringify([sec,activeDay,mode,player,cameraSettings.mode])')
+ const before=snapshot()
+ ids.mapBtn.onclick()
+ map.guide.openTab('nearby')
+ assert.match(info.innerHTML,/Nearby services/)
+ assert.match(info.innerHTML,/Main &amp; Akard/)
+ map.guide.openTab('routes')
+ assert.equal(info.innerHTML.match(/data-go=/g).length,81)
+ assert.match(info.innerHTML,/Belmont/)
+ const results=select('results'),query=select('query')
+ query.dataset={serviceSearch:''}
+ info.querySelector=s=>s==='[data-service-results]'?results:s==='[data-service-search]'?query:null
+ query.value='zephyr'
+ info.oninput({target:query})
+ assert.equal(results.innerHTML.match(/data-go=/g).length,2)
+ assert.match(results.innerHTML,/Sam Houston Zephyr/)
+ assert.match(results.innerHTML,/Texas Zephyr/)
+ query.value=''
+ info.oninput({target:query})
+ assert.equal(results.innerHTML.match(/data-go=/g).length,81)
+ info.querySelector=()=>null
+ click({go:info.innerHTML.match(/data-go="(\d+)"/)[1]})
+ assert.match(info.innerHTML,/Timetable/)
+ click({action:'back'});assert.match(info.innerHTML,/All services/)
+ map.guide.openTab('places')
+ assert.equal(info.innerHTML.match(/data-place=/g).length,18)
+ click({place:'0'});assert.match(info.innerHTML,/Fair Park/)
+ click({gm:'set'});send(last);assert.match(ids.waypoint.textContent,/Fair Park/)
+ click({gm:'pin'});click({gm:'unset'});send(last);assert(ids.waypoint.hidden)
+ let boards=0,slots=0
+ for(const p of plans){
+  assert.equal(map.guide.match(p.id,!!p.reverse).key,p.key)
+  assert(p.points[p.first]?.every(Number.isFinite),p.id)
+  assert.equal(p.points.length,p.names.length)
+  for(const day of [0,1,2,3]){
+   const starts=p.starts[day]
+   for(const [j,t] of starts.entries()){
+    const offsets=p.rows?.[day]?.[j]||p.daily?.[day]||p.offsets
+    assert.equal(offsets.length,p.names.length)
+    assert(offsets.every(a=>Number.isFinite(t+a)))
+    slots++
+   }
+   const trip=starts.length-1
+   map.guide.pickPlan(p,p.first)
+   info.onchange({target:{dataset:{field:'day'},value:String(day)}})
+   if(trip<0){assert.match(info.innerHTML,/No trips/);continue}
+   info.onchange({target:{dataset:{field:'trip'},value:String(trip)}})
+   assert(!/undefined|NaN|Infinity|annotationMode|data-fact|paperDialog/.test(info.innerHTML),p.id)
+   assert.equal(root.hidden,false)
+   click({action:'meet'})
+   assert.deepEqual({...last},{type:'game-trip',key:p.key,stop:p.first,day,trip,ride:false})
+   if(p.mate!=null){
+    click({action:'reverse'});click({action:'meet'});assert.equal(last.key,p.mate)
+   }
+   boards++
+  }
+ }
+ const valid={type:'game-trip',key:plans[0].key,stop:plans[0].first,day:3,trip:0,ride:false}
+ for(const bad of [{stop:-1},{day:4},{trip:99999},{key:999},{stop:0},{ride:true}]){
+  send({...valid,...bad})
+  assert(ids.atlasDialog.open)
+ }
+ send('play:resume')
+ assert.equal(snapshot(),before)
+ for(const at of [0,36000,86390]){
+  const nearby=state('nearbyTransfers(null,atlasFeet(passengerFix()),'+at+',5280,8)')
+  assert(nearby.length<=8)
+  assert(nearby.every(({distance,wait},i)=>distance<=5280&&wait>=0&&wait<3600&&(!i||distance>=nearby[i-1].distance)))
+ }
+ state("show('nearby')")
+ assert.match(ids.contents.innerHTML,/Within a mile/)
+ ids.nearTrip0.onclick()
+ assert.equal(state('panel'),'timetable')
+ ids.servicePin.onclick()
+ assert.equal(snapshot(),before)
+ const pinned=state('mapDestination.name')
+ assert(pinned)
+ ids.waypoint.onclick()
+ assert(info.innerHTML.includes('Clear destination'))
+ assert.equal(select('#gmPin').hidden,false)
+ click({gm:'unset'});send(last)
+ assert.equal(state('mapDestination'),null)
+ send('play:resume')
+ assert.equal(snapshot(),before)
+ console.log('Player Experience 11 · In-world departures, stop selection, HUD pin, map synchronization and clearing passed')
+ for(const id of ['drt-1','drt-6','drt-23','ter-denison-line',plans.find(p=>p.kind==='coach').id,plans.find(p=>p.kind==='rail').id]){
+  const p=plans.find(x=>x.id===id&&!x.reverse)
+  ids.mapBtn.onclick()
+  map.guide.pickPlan(p,p.first)
+  click({action:'meet'});send(last)
+  assert.equal(state('panel'),'')
+  assert.equal(state('mode'),'foot')
+  assert.equal(state('activeDay'),3)
+  assert.equal(ids.atlasDialog.open,false)
+  if(p.kind==='local'){
+   assert.equal(state('openCar()?.route'),p.key)
+   state('joinCar(openCar());crossing=null')
+   ids.journey.onclick()
+   assert.equal(state('panel'),'passenger')
+   ids.rideMap.onclick()
+   assert.match(info.innerHTML,/Timetable/)
+   assert.equal(select('#routes').hidden,true)
+   send('play:resume')
+   assert.equal(state('mode'),'local')
+  }
+ }
+ console.log('Player Experience 04 · 81 map routes, 143 directions, '+boards+' nonempty day boards, '+slots+' scheduled trips, pinning, history, guarded launch and ride restoration passed')
+}

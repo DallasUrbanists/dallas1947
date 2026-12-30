@@ -27,11 +27,11 @@ let displayedStops=null
 function routeMarkers(points,localLine){
  if(displayedStops===points)return
  displayedStops=points
- $('routeKey').textContent=localLine?'Lines · N':'Route · M'
- $('journey').setAttribute('aria-label',localLine?'Open city lines':'Open route map')
+ $('journey').title=localLine?'Current journey':'Seventh streetcar stops'
  $('routeDots').innerHTML=points.map((q,i)=>{
   const f=localLine?(q.s-points[0].s)/(points.at(-1).s-points[0].s):i/(points.length-1)
-  return '<i style="left:'+100*f+'%"></i>'
+  const size=points.length>35?'width:2px;height:5px;':''
+  return '<i style="left:'+100*f+'%;'+size+'"></i>'
  }).join('')
 }
 function routeStrip(){
@@ -43,20 +43,18 @@ function routeStrip(){
  $('endOfLine').textContent=(train.waiting?'Stop '+(i+1):'Next '+(train.next+1))+' of '+stops.length
  $('routeRun').style.width=((i+d*p)/LAST*100)+'%'
  $('bead').style.left=$('routeRun').style.width
- const title=train.waiting?stops[i]:'Next · '+stops[train.next]
- el.title=title+'   /   M for all stops'
 }
 function visitNeiman(tour=false){
  ervayStart()
  player={x:863.74,z:79.264,yaw:PI+.466,pitch:.16}
  if(tour){windowNo=0;toggleView('windows')}
- else notify('Neiman Marcus  ·  Press E to browse the displays')
+ else notify('Neiman Marcus · Spring window displays')
 }
 const stopNotes=[
  'Titche-Goettinger is on the north side of Main. Follow its arched storefronts up St. Paul to Elm.',
  'Step off at Ervay. On the south side of Main, Neiman Marcus is west of Ervay and the Mercantile is east.',
  'Look east along Main for the Wilson Building and the display windows of Neiman Marcus.',
- 'Walk south on Akard to Commerce for the Adolphus and Magnolia. Press G on foot for a close look at Pegasus.',
+ 'Walk south on Akard to Commerce for the Adolphus and Magnolia. Look up for Pegasus.',
  'Look east toward Akard. The Adolphus arcade opens onto the south side of Main.',
  'Follow the string of shops on Main between Martin and Field.',
  'Travel west toward Poydras through the older street grid.',
@@ -101,7 +99,7 @@ function shuttleCard(i){
   actions+='<button class="chip tripRide" id="take'+dir+'">Ride to '+destination(dir)+'<small>'+(wait?'Load '+clock(mod(sec+wait,86400),false):'Board now')+'</small></button>'
  }
  out.innerHTML='<div class="placeSummary"><div><h3>'+stops[i]+'</h3><p>'+countdown(i)+' · '+playerDistance(dist(metres(camera()),metres(q)))+' away</p></div><div class="mapActions">'+actions+'</div></div>'+
-   '<details><summary>Stop and route notes</summary><p>'+stopNotes[i]+'</p><p>Line 16 Seventh was a Dallas streetcar route. A 1946 photograph shows car 620 turning from Commerce onto Record. The approach, stops, timing and return trip are reconstructed for play. D22 · D35 · D53 · D78.</p></details>'
+   '<details><summary>Stop and route notes</summary><p>'+stopNotes[i]+'</p><p>Line 16 Seventh was a Dallas streetcar route. A 1946 photograph shows car 620 turning from Commerce onto Record. The approach, stops, timing and return trip are reconstructed for play.</p></details>'
  $('land').onclick=()=>{leave(i);resume();notify(stops[i])}
  for(const dir of [1,-1])if(i+dir>=0&&i+dir<=LAST)$('take'+dir).onclick=()=>{
    meet(i,dir);board();crossing=null
