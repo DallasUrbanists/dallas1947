@@ -1030,7 +1030,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     '<div class="departures">'+board.starts.map(t=>'<span>'+time(t+offset)+'</span>').join('')+'</div></details>'
  }
  function describe(f){
-  if(f.bridge)return '<strong>Railroad bridge</strong><h2>'+esc(f.name)+'</h2>'+button('data-bridge="'+f.bridge.id+'"','Inspect crossing')+waypoint(f)
+  if(f.bridge)return '<strong>'+(f.bridge.valley?'Road bridge':'Railroad bridge')+'</strong><h2>'+esc(f.name)+'</h2>'+button('data-bridge="'+f.bridge.id+'"','Inspect crossing')+waypoint(f)
   const head='<strong>'+esc(kind(f))+'</strong><h2>'+esc(f.name)+'</h2>'+evidenceLink(mapEvidence(f))+waypoint(f)
   if(f.type==='station'){
    const id=pamphletId(f.parent.service)
@@ -1240,6 +1240,7 @@ function page(route){
  atlasAudit.dismiss()
  streetPages.before(route)
  bridgePages.dispose()
+ terrainPages.dispose()
  const [tab,key]=(playNavigation?'game-map':route).split('/')
  for(const b of $$('[data-tab]')){
   const active=b.dataset.tab===tab
@@ -1248,6 +1249,7 @@ function page(route){
  }
  searchBox.hidden=true
  showBuildings(tab,key)
+ if(tab==='terrain'){if(paper)dismissPaper();return terrainPages.show(key)}
  if(tab==='bridges'){if(paper)dismissPaper();return bridgePages.show(key)}
  if(tab==='streets'){if(paper)dismissPaper();return streetPages.show(route)}
  if(paper&&key===paper.id&&tab==='routes')return paperRoute(route)
@@ -1287,7 +1289,7 @@ function setNavigation({game,playing,parentPanel,travel}){
 }
 const filePreview=!embedded&&window.parent&&window.parent!==window
 let previewTab='routes'
-const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
+const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
 const readTab=()=>filePreview?previewTab:validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
  window.addEventListener('message',e=>{
@@ -1328,6 +1330,7 @@ document.addEventListener('keydown',e=>{
  }
  if(e.key!=='Escape'||e.defaultPrevented)return
  if(paper||$('#photoZoom')?.open)return
+ if(!$('#terrain').hidden&&readTab().startsWith('terrain/')){e.preventDefault();return navigateAtlas('terrain')}
  if(!$('#bridges').hidden&&readTab().startsWith('bridges/')){e.preventDefault();return navigateAtlas('bridges')}
  if(!$('#streets').hidden&&streetPages.detail){e.preventDefault();return navigateAtlas('streets')}
  e.preventDefault();leave()

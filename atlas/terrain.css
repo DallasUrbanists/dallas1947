@@ -1,0 +1,29 @@
+#terrain{width:min(1180px,91%);margin:28px auto 72px;color:var(--ink)}
+#terrain h1,#terrain h2{font:normal 32px/1.12 Georgia,serif;letter-spacing:-.025em;margin:6px 0}
+#terrain h1{font-size:clamp(36px,4.5vw,54px)}
+#terrain .rdBack{color:var(--green);font-weight:600;min-height:36px}
+#trCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+#trCards .rdCard{--accent:#17634d}
+#trCards strong{display:block;margin-top:18px}
+.trRanges{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:18px 0 12px}
+.trRanges button{border:1px solid #acae96;color:var(--green);border-radius:7px;padding:8px;font-weight:600;font-size:14px}
+.trRanges button[aria-pressed=true]{color:white;background:#17634d}
+#trPosition{width:93.33%;margin:4px 3.33%;accent-color:var(--green);cursor:ew-resize}
+.trCaption,.trHint,#trCount{color:var(--muted);font-size:14px}
+.trCaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.trCaption output,.trLayout .brModel output{color:#a33721;font-weight:600}
+#trReadings{display:grid;grid-template-columns:auto 1fr;gap:8px 6px;margin:14px 0;padding:14px 0;border-block:1px solid var(--line);font-size:15px}
+#trReadings dd{margin:0;text-align:right;font-weight:600}
+#trVisits{margin-top:14px}
+#terrain button.claimBadge{color:var(--tone)}
+@media(max-width:980px){main>nav[aria-label="Atlas"] button[data-tab] svg{display:none}}
+@media(max-width:835px){main>nav[aria-label="Atlas"]{gap:8px}}
+@media(max-width:495px){
+ main>nav[aria-label="Atlas"]{flex-wrap:wrap}
+ main>nav[aria-label="Atlas"] button[data-tab]{flex:auto;justify-content:center;height:34px}
+ #atlasSearch:not(:has(input:focus)){order:2;flex:1 0 50%;max-width:none;border-color:#b2ae95}
+ #auditTools{order:3}
+ #auditTools .auditSwitch{flex-direction:row;padding-inline:6px}
+ .trLayout .rdRead{padding:12px}
+ .trRanges button{font-size:13px;padding-inline:3px;text-wrap:balance}
+}

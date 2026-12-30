@@ -69,6 +69,8 @@ function atlasScene(){
   id:c.id,label:c.label||c.id,
   ring:[c.lo,{x:c.hi.x,z:c.lo.z},c.hi,{x:c.lo.x,z:c.hi.z}].map(atlasFeet)
  }))
+ const v=relief.valley
+ if(v)levels.push({id:v.deck,label:v.label,ring:v.ring.map(atlasFeet)})
  const surface=surfaceOf(vehicleCameraInfo()?.car||player)
  return {center:atlasFeet(fix),surface,levels,angle:atlasBearing(fix.yaw),vehicles,citywide:true,destination:mapDestination,
   canVisit:mode==='foot'&&!blink&&!viewing,ways:environment.mapWays,

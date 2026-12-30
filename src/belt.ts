@@ -270,7 +270,7 @@ function corridorBatch(cell,detail){
    for(const end of [2.2,3.8])g.block(1.53,.38,end,.48,.49,.08,ink)
   }
  }
- for(const q of cell.lots)districtHouse(g,q,detail?2:1)
+ for(const q of cell.lots)if(!relief.valley?.contains(q))districtHouse(g,q,detail?2:1)
  return g
 }
 function streamCorridor(renderer){
@@ -296,7 +296,9 @@ function streamCorridor(renderer){
    const detail=d<grade().near+(previous?.detail?125:105)
    if(!previous||previous.detail!==detail){
     previous?.draw.dispose()
-    live.set(k,{detail,draw:renderer.create(corridorBatch(c,detail))})
+    const mesh=corridorBatch(c,detail)
+    const draw=mesh.p.length?renderer.create(mesh):Object.assign(()=>{},{dispose(){}})
+    live.set(k,{detail,draw})
    }
    live.get(k).draw([0,0,0,0],!!rideFrame)
   }

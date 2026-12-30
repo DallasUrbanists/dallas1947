@@ -31,6 +31,7 @@ function walkingArrival(target,yaw=null,surface=undefined){
   const id=surface??(surfaceOf(player)!=='ground'&&relief.at(target,player.surface)!==null?player.surface:'ground')
   if(id!=='ground'||relief.bridgeAt(target)){
    const spot={...fromMetres(target),surface:id,yaw:yaw??1.26,pitch:-.055}
+   if(yaw==null&&relief.valley?.contains(target))Object.assign(spot,relief.valley.arrival(target,id))
    return relief.support(target,id)&&openPoint(spot)?spot:null
   }
  }

@@ -73,15 +73,17 @@ function elevationModel(data,structures=[]){
    bins.get(key).push(strip)
   }
  }
- const active=all.length>0
+ const valley=data.valley?valleyModel(data.valley):null
+ const active=all.length>0||!!valley
  const bridges=structures.filter(b=>ids.has(b.upper)&&ids.has(b.lower))
- const bridgeAt=p=>bridges.find(b=>ids.get(b.lower).contains(p)&&ground(p)<-.001)
+ const bridgeAt=p=>valley?.contains(p)?valley:bridges.find(b=>ids.get(b.lower).contains(p)&&ground(p)<-.001)
  const landing=p=>bridges.some(b=>p.x>=b.west&&p.x<=b.east&&
   (p.z>=b.south-4&&p.z<=b.south||p.z>=b.north&&p.z<=b.north+4))
  const deckAt=p=>bridges.find(b=>ids.get(b.upper).contains(p))
- const ground=p=>bucket(p).find(c=>!c.thickness&&c.contains(p))?.height(p)??0
+ const ground=p=>valley?.contains(p)?valley.ground(p):valley?.bankHeight(p)??bucket(p).find(c=>!c.thickness&&c.contains(p))?.height(p)??0
  const at=(p,id='ground')=>{
   if(id==='ground')return ground(p)
+  if(id===valley?.deck)return valley.onDeck(p)?0:null
   const c=ids.get(id)
   return c?.thickness&&c.contains(p)?c.height(p):null
  }
@@ -101,7 +103,7 @@ function elevationModel(data,structures=[]){
   gates.push({c,s,target})
  }
  function free(p,y,h){
-  if(y<ground(p)-.001)return false
+  if(y<ground(p)-.001||valley?.contains(p)&&!valley.free(p,y,h))return false
   for(const b of bridges){
    const d=Math.max(b.west-p.x,p.x-b.east)
    if(d>=0&&d<=b.wing.length&&y<0&&Math.abs(Math.abs(p.z-b.cz)-b.abutment-d*b.wing.slope)<.64)return false
@@ -144,7 +146,7 @@ function elevationModel(data,structures=[]){
   }
   const prev=support(a,id,h)
   if(!prev)return null
-  let next=id
+  let next=valley?valley.transfer(a,b,id):id
   for(const {c,s,target} of gates){
    if(id!==target&&id!==c.id)continue
    const sign=s===0?1:-1
@@ -157,9 +159,9 @@ function elevationModel(data,structures=[]){
   return q&&Math.abs(q.y-prev.y)<=.025+distance*.55?q:null
  }
  function choices(p){
-  return ['ground',...bucket(p).filter(c=>c.thickness).map(c=>c.id)].flatMap(id=>{
+  return ['ground',...(valley?.onDeck(p)?[valley.deck]:[]),...bucket(p).filter(c=>c.thickness).map(c=>c.id)].flatMap(id=>{
    const hit=support(p,id)
-   return hit?[{...hit,label:ids.get(id)?.label||'Ground'}]:[]
+   return hit?[{...hit,label:id===valley?.deck?valley.label:ids.get(id)?.label||'Ground'}]:[]
   })
  }
  const entrances=new Map()
@@ -170,14 +172,15 @@ function elevationModel(data,structures=[]){
   if(Math.abs(rise)>.02&&!['steps','ramp'].includes(e.access))throw Error('Unserved threshold '+e.id)
   entrances.set(e.id,{...e,walk:y,rise})
  }
- const authored=p=>active&&bucket(p).some(c=>c.contains(p))
+ const authored=p=>active&&(valley?.contains(p)||valley?.bankHeight(p)!=null||bucket(p).some(c=>c.contains(p)))
  // Fade the legacy flat-scene sidewalk offsets near a modeled approach.
  function trimWeight(p){
+  if(valley?.contains(p))return 0
   let d=3
   for(const {lo,hi} of bucket(p))d=Math.min(d,Math.hypot(Math.max(lo.x-p.x,p.x-hi.x,0),Math.max(lo.z-p.z,p.z-hi.z,0)))
   return smooth(d/3)
  }
- return {active,bridges,bridgeAt,deckAt,landing,ground,at,free,support,step,choices,entrances,all,cuts,authored,trimWeight}
+ return {active,valley,bridges,bridgeAt,deckAt,landing,ground,at,free,support,step,choices,entrances,all,cuts,authored,trimWeight}
 }
 const relief=elevationModel(ELEVATION_DATA,typeof TERRAIN==='undefined'?[]:TERRAIN.bridges)
 const surfaceOf=p=>p?.surface||'ground'
@@ -197,6 +200,9 @@ function surfaceTag(p){
 function assignVehicleLevels(vehicles){
  for(const v of vehicles){
   const q=poseM(v)
+  const valley=relief.valley
+  if(valley&&(valley.lines.includes(String(v.line))||v.coach&&!v.mainline)&&valley.onDeck(q)){v.surface=valley.deck;continue}
+  if(valley&&v.surface===valley.deck)delete v.surface
   const matches=relief.all.filter(s=>s.thickness&&(s.lines?.includes(v.line)||s.mainline&&v.mainline)&&s.contains(q))
   if(matches.length>1)throw Error('Ambiguous vehicle surface '+v.line)
   if(matches.length)v.surface=matches[0].id
