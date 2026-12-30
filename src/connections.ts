@@ -127,7 +127,10 @@ function changeClock(dt){
 // It retains its own schedule, directions and boarding semantics.
 function dispatchView(i=chosenLine,j=chosenStop,viewport=null){
  const shuttle=i===-1,r=shuttle?null:localRoutes[i]
- if(r&&!r.path){setLine(i,j);show(r.kind==='tram'?'streetcars':'buses');return}
+ if(r&&!r.path){
+  const p=gamePlans().find(p=>p.key===i)
+  selectTransit(p,j,activeDay);show('timetable');return
+ }
  if(!shuttle)setLine(i,j)
  const lines=mapServices()
  const points=shuttle?platforms.map((p,k)=>({...rail(p.s),name:stops[k]})):r.stops
@@ -159,7 +162,7 @@ function dispatchView(i=chosenLine,j=chosenStop,viewport=null){
    })
   }else if(id===-1)near=nearest(p)
   else localRoutes[id].stops.slice(0,-1).forEach((v,n)=>{if(dist(p,v)<dist(p,localRoutes[id].stops[near]))near=n})
-  dispatchView(id,near,view);$(view?'cityMap':'chooseLine').focus({preventScroll:true})
+  dispatchView(id,near,view);$(panel==='timetable'?'close':view?'cityMap':'chooseLine').focus({preventScroll:true})
  }
 }
 function localTripCard(i,j){
@@ -181,57 +184,11 @@ function localTripCard(i,j){
   (!last&&next?'<button class="primary" id="goCar">Meet '+typeLabel[r.kind].toLowerCase()+' · '+clock(next.time,false)+'</button>':'')+'</div></div>'+
   (links?'<details><summary>Nearby connections</summary><div class="selectors">'+links+'</div></details>':'')+
   '<details><summary>Route evidence &amp; access</summary><p>'+r.note+' '+r.ids+' · '+r.confidence+'. Stops, intervals, assignment and loads are modeled. Nearby distances are straight-line estimates. Use E to board, sit or leave and X to leave at any open stop. '+(r.through?'Stay aboard through the terminal turn for the paired service when a return is scheduled.':'Cars continue beyond this window of downtown.')+'</p><p>Segregation constrained Black passengers’ access and seating in Dallas. The game does not enforce racial restrictions. Vehicle-specific rules, fares and transfer eligibility remain unresolved. A connection here indicates proximity only.</p></details>'
- nearby.slice(0,4).forEach(({other,n},k)=>$('link'+k).onclick=()=>{dispatchView(other.index,n);$(other.path?'chooseLine':'carCall').focus()})
+ nearby.slice(0,4).forEach(({other,n},k)=>$('link'+k).onclick=()=>{dispatchView(other.index,n);$(other.path?'chooseLine':'close').focus()})
  $('goSide').onclick=()=>localStreet(i,j)
  if(!last&&next)$('goCar').onclick=()=>localStreet(i,j,true)
 }
-// A single ticket picker for every direction. The Downtown schematic
-// retains its original 19 traces, while the Atlas owns citywide navigation.
-function streetcarPicker(i,j){
- const r=localRoutes[i],mate=localRoutes[r.partner]
- if(!r.stops[j]?.inside||j===r.stops.length-1)j=r.first
- const q=r.stops[j],day=activeDay,starts=localStarts(day,r)
- const dest=r.stops.at(-1).name
- const options=r.stops.map((s,k)=>k===r.stops.length-1?'':'<option value="'+k+'" '+(k===j?'selected ':'')+(s.inside?'':'disabled')+'>'+s.name+(s.inside?'':' · Outside Dallas')+'</option>').join('')
- const next=Math.max(0,starts.findIndex(s=>s+q.departure>sec+2))
- const times=starts.map((s,k)=>'<option value="'+k+'" '+(k===next?'selected':'')+'>'+clock(mod(s+q.departure,86400),false)+(s+q.departure>=86400?' · next day':'')+'</option>').join('')
- const road=r.kind!=='tram'
- const lines=(road?roadLines:streetcars).filter(a=>!a.inbound).sort((a,b)=>+a.line-+b.line)
- $('contents').innerHTML='<div class="carTicket'+(road?' roadTicket':'')+'"><div class="carHead"><span>Dallas Railway &amp; Terminal</span><span>'+dayLabel[day]+'</span></div>'+
-  '<div class="carLines" role="group" aria-label="'+(road?'Buses and trolley coaches':'Streetcar routes')+'">'+lines.map(a=>'<button data-kind="'+a.kind+'" id="carLine'+a.line+'" aria-pressed="'+((r.viaLakewood?'23':r.line)===a.line)+'"><b>'+a.line+'</b>'+a.destination+'</button>').join('')+'</div>'+
-  '<div class="carDirection"><div><small>'+(road?typeLabel[r.kind]+' · ':'')+'BOUND FOR</small><h3>'+dest+'</h3></div><button class="chip" id="swapCars">⇄ '+mate.line+' · '+mate.destination+'</button></div>'+
-  '<div class="carFields"><label>Board at<select id="carCall">'+options+'</select></label><label>Departure<select id="carTime">'+times+'</select></label></div>'+
-  '<div id="carRun"></div><button id="meetStreetcar" class="primary">Meet '+r.line+' · '+r.destination+'</button>'+
-  '<button class="chip" id="streetcarMap">View timetable</button></div>'
- for(const a of lines)$('carLine'+a.line).onclick=()=>streetcarPicker(a.index,a.first)
- $('swapCars').onclick=()=>streetcarPicker(mate.index,mate.first)
- $('carCall').onchange=()=>streetcarPicker(i,Number($('carCall').value))
- const edge=r.crossings.find(c=>c.exit&&c.s>q.s)
- function describe(){
-  const start=starts[Number($('carTime').value) || 0],end=r.stops.at(-1)
-  const minutes=Math.ceil(((edge?.seconds??end.arrival)-q.departure)/60)
-  const back=r.links[Math.min(2,day)].get(start)
-  $('carRun').textContent=edge?minutes+' min to Dallas city limits · Return to '+edge.returns[0].name:
-   minutes+' min to '+end.name+(back!=null?' · Continues as '+mate.line+' '+mate.destination+' at '+clock(back,false):'')
- }
- $('carTime').onchange=describe;describe()
- $('meetStreetcar').onclick=()=>{
-  const trip=starts[Number($('carTime').value)||0]
-  uiLaunch(()=>{
-   if(mode==='intro')start()
-   const t=trip+q.departure-10
-   activeDay=localDay(day,Math.floor(t/86400))
-   sec=mod(t,86400)
-   localStreet(i,j,true)
-  })
- }
- $('streetcarMap').onclick=()=>{
-  const trip=Number($('carTime').value)||0
-  const schedule=['friday','saturday','sunday'][Math.min(2,day)]
-  const route=(r.viaLakewood?'23':r.line)+'/'+schedule+'/'+(r.inbound?'return':'out')+'/'+trip
-  openAtlas('streetcarMap','routes/drt-'+route,{key:r.index,stop:j,day,trip})
- }
-}
+// Keep the original Downtown schematic for the detailed local stop view.
 function networkPage(){
  // Recovery mode must keep the map tabs available after a graphics failure.
  if(mapOnly){setLine(0,0);dispatchView();return}

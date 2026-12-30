@@ -9,7 +9,8 @@ const guide=(()=>{
  for(const r of allRoutes)routes.set(idOf(r),r)
  const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
  const away=d=>d<2640?Math.round(d).toLocaleString('en-US')+' ft':(d/5280).toFixed(1)+' mi'
- const at=(p,d,j,i)=>p.starts[d][j]+(p.rows?.[d]?.[j]||p.daily?.[d]||p.offsets)[i]
+ const at=transitAt
+ let directoryIndex=null,searchText=''
  const options=(rows,value)=>rows.map(([v,text])=>'<option value="'+esc(v)+'"'+(v===value?' selected':'')+'>'+esc(text)+'</option>').join('')
  const field=(name,label,rows,value)=>'<label>'+label+'<select data-field="'+name+'">'+options(rows,value)+'</select></label>'
  const action=(name,text,cls='')=>button('data-action="'+name+'" class="'+cls+'"',text)
@@ -22,20 +23,24 @@ const guide=(()=>{
  function remember(){
   if(info.hidden)return
   stack.push({html:info.innerHTML,scroll:info.scrollTop,focusIndex:[...info.querySelectorAll('button,select')].indexOf(document.activeElement),
-   tab,filter,ticket,selected,focusedStop,query:mapQuery,view:flight?.to||[cx,cy,scale]})
+   tab,filter,searchText,ticket,selected,focusedStop,query:mapQuery,view:flight?.to||[cx,cy,scale]})
   if(stack.length>16)stack.shift()
  }
  function back(){
   const s=stack.pop()
   if(!s){clear();canvas.focus();return}
-  tab=s.tab;filter=s.filter;ticket=s.ticket;selected=s.selected;focusedStop=s.focusedStop
+  tab=s.tab;filter=s.filter;searchText=s.searchText;ticket=s.ticket;selected=s.selected;focusedStop=s.focusedStop
   mapQuery=input.value=$('#atlasSearch span').textContent=s.query
   info.innerHTML=s.html;info.hidden=false;info.scrollTop=s.scroll
+  const search=info.querySelector('[data-service-search]')
+  if(search)search.value=searchText
   nav();move(s.view,240)
   info.querySelectorAll('button,select')[s.focusIndex]?.focus({preventScroll:true})
  }
  function render(html,focusField=''){
-  const before=stack.length?action('back','‹ Back','tripBack'):''
+  const parent=stack.at(-1)
+  const returnTo=parent&&!parent.ticket&&({routes:'Routes',nearby:'Nearby',places:'Places'})[parent.tab]
+  const before=parent?action('back','‹ '+(returnTo||'Back'),'tripBack'):''
   panel('<div class="tripHead">'+before+'</div>'+html)
   nav()
   const target=focusField?info.querySelector('[data-field="'+focusField+'"]'):info.querySelector('h2')
@@ -70,21 +75,39 @@ const guide=(()=>{
    action('departures','Stations &amp; terminals ›','tripText')+
    list.map(({p,i,d})=>link(p,i,away(d)+' · '+(p.station||p.names[i]))).join(''))
  }
- function directory(refocus=false){
-  const entries=[...routes].map(([id,r])=>({id,r,group:r.service?.group||'Local'}))
-  const groups=[...new Set(entries.map(x=>x.group))]
-  const list=entries.filter(x=>!filter||x.group===filter)
-  render('<strong>Transit</strong><h2>Routes</h2>'+
-   field('group','Service',[['','All services · '+entries.length],...groups.map(k=>[k,k])],filter)+
-   list.map(({r})=>button('data-go="'+r.n+'"',row(r.service?r.name:match(idOf(r))?.to||r.name,r.service?r.address:r.from+' → '+r.to,r.line,r.color))).join(''),refocus?'group':'')
+ function serviceResults(){
+  const family=Object.hasOwn(transitKinds,filter)
+  const list=findServices(directoryIndex,family?filter:'',searchText).filter(({p})=>
+   family||!filter||(routes.get(p.id).service?.group||'Local')===filter)
+  return list.map(({p})=>{
+   const r=routes.get(p.id)
+   return button('data-go="'+r.n+'"',row(p.label,serviceDetail(p,searchText),p.code,r.color))
+  }).join('')||'<p>No services found.</p>'
  }
- function openTab(name){
+ function directory(refocus=false){
+  directoryIndex??=indexServices(data.plans)
+  const groups=[...new Set([...routes.values()].map(r=>r.service?.group||'Local'))].filter(k=>k!=='Railroad')
+  render('<strong>Transit</strong><h2>Routes</h2>'+
+   '<label>Find a service<input type="search" autocomplete="off" data-service-search placeholder="Line, place or company" value="'+esc(searchText)+'"></label>'+
+   field('group','Service type',[['','All services · '+directoryIndex.length],...Object.entries(transitKinds),...groups.map(k=>[k,k])],filter)+
+   '<div data-service-results>'+serviceResults()+'</div>',refocus?'group':'')
+ }
+ info.oninput=e=>{
+  if(!data||e.target.dataset.serviceSearch==null)return
+  searchText=e.target.value
+  e.target.setAttribute('value',searchText)
+  info.querySelector('[data-service-results]').innerHTML=serviceResults()
+ }
+ function openTab(name,request=null){
   if(name===tab&&!info.hidden&&!ticket){clear();return}
-  clear();tab=name;filter=''
+  clear();tab=name;filter='';searchText=''
   if(name==='places')render('<strong>Explore on foot</strong><h2>Places</h2>'+
    action('places',row('Downtown guide','Buildings and landmarks'))+action('neighborhoods',row('Explore on foot','Choose a starting point'))+
    '<h3>On the map</h3>'+data.places.map((p,i)=>button('data-place="'+i+'"',row(p.name,p.detail))).join(''))
-  if(name==='routes')directory()
+  if(name==='routes'){
+   filter=request?.filter||'';searchText=request?.query||''
+   directory()
+  }
   if(name==='nearby'&&scene)nearby()
  }
  function match(id,reverse=false){
@@ -139,7 +162,7 @@ const guide=(()=>{
   render('<strong>'+esc(r.mode)+'</strong><h2>'+esc(heading)+'</h2>'+
    (r.address&&p.kind!=='local'?'<p>'+esc(r.address)+'</p>':'')+
    '<p class="tripDirection">'+summary+'</p><div class="tripOptions">'+direction+action('fit','Fit route','tripText')+'</div>'+(branch?action('branch','23 · Lakewood ›','tripText'):'')+
-   (board.length>1?field('stop','Board at',board,stop):'<p class="tripStation">'+esc(p.station||p.names[stop])+'</p>')+
+   (board.length>1?field('stop',arrival?'Arrival stop':'Board at',board,stop):'<p class="tripStation">'+esc(p.station||p.names[stop])+'</p>')+
    '<div class="tripFields">'+field('day','Service day',dayRows,d)+(times.length?field('trip',arrival?'Arrival':'Departure',times,j):'')+'</div>'+
    (times.length?((d===originDay&&when<gameClock?'<p>Earlier than game time</p>':'')+
     action('meet',(arrival?'Meet arrival':'Meet at '+(p.kind==='rail'?'platform':'stop'))+' · '+esc(paperTime(when)),'tripPrimary')+
@@ -225,12 +248,12 @@ const guide=(()=>{
   if(k==='group'){filter=v;directory(true);return}
   if(!ticket||!k)return
   const {p,d,stop}=ticket
-  showTrip(p,k==='stop'?+v:stop,k==='day'?+v:d,k==='trip'?+v:null,k)
+  showTrip(p,k==='stop'?+v:stop,k==='day'?+v:d,k==='trip'?+v:k==='stop'?j:null,k)
  }
  function configure(travel){
   data=travel;entry=data?.request
   if(entry?.view==='restore'){nav();return}
-  reset();plans.clear()
+  reset();plans.clear();directoryIndex=null
   if(!data)return
   originDay=data.day
   for(const p of data.plans)plans.set(p.key,p)
@@ -241,7 +264,7 @@ const guide=(()=>{
   entry=null
   if(req?.view==='restore')return
   if(req?.view==='pin'&&pin)return pick(pin)
-  if(['nearby','routes'].includes(req?.view))return openTab(req.view)
+  if(['nearby','routes'].includes(req?.view))return openTab(req.view,req)
   const [,id,day,way,j]=path.split('/')
   const p=plans.get(req?.key)||match(id,way==='return')
   if(p)showTrip(p,req?.stop,req?.day??dates.findIndex((_,i)=>serviceDays[i]===day),req?.trip??(j==null?null:+j))

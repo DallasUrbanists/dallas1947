@@ -121,7 +121,7 @@ export function buildAtlas(model,files,people,receive=()=>{}){
   if(!plates[r.image]||!r.companies.length||r.companies.some(k=>!carriers[k])||r.points.length<2||!r.references.length)throw Error('Incomplete service: '+r.name)
  }
  const routes=JSON.stringify({carriers,plates,localImages,services:services.map(({references,...record})=>record)})
- const code=source+'\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+'const linesCatalog='+routes+';\n'+read('paper.js')+'\n'+read('routes.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js')).replace('/*:play-guide*/',()=>read('play-map.js'))
+ const code=source+'\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+'const linesCatalog='+routes+';\n'+read('paper.js')+'\n'+read('routes.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js')).replace('/*:play-guide*/',()=>read('../src/service-list.ts')+'\n'+read('play-map.js'))
  const styles=shared('style.css')+shared('game-map.css')+read('style.css')+read('directory.css')+read('routes.css')+read('paper.css')+read('play-map.css')
  const html=read('template.html').replace('<!--:styles-->',()=>styles).replace('/*:code*/',()=>code)
  fs.writeFileSync(here('index.html'),html)

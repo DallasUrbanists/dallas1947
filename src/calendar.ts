@@ -158,12 +158,13 @@ function regionalPage(){
   })
   $('terminalInfo').innerHTML='<div class="mapActions"><button class="primary" id="here">Visit now</button>'+
    '<button class="chip" id="terminalVisit">'+(key==='Union Terminal'?'Meet train':key==='Greyhound'?'Covered drive':'Train sheds')+'</button>' +
-   (key==='Greyhound'?'<button class="chip" id="coachBoard">Regional &amp; intercity coaches</button>':'')+
+   (key==='Greyhound'?'<button class="chip" id="coachBoard">Regional &amp; intercity coaches</button>':key==='Interurban'?'<button class="chip" id="electricBoard">Electric interurbans</button>':'')+
    (key==='Union Terminal'?'<button class="chip" id="railBoard">Passenger railroads</button><button class="chip" id="unionFront">Houston Street</button>':'')+'</div>'+
    '<p>'+terminalNotes[key]+'</p>'+guideNotes(place.key)
   $('here').onclick=()=>goTerminal(key)
   $('terminalVisit').onclick=place.visit
   if(key==='Union Terminal')$('railBoard').onclick=()=>show('railroads')
+  if(key==='Interurban')$('electricBoard').onclick=()=>show('interurbans')
   if(key==='Greyhound')$('coachBoard').onclick=()=>show('coaches')
   if(key==='Union Terminal')$('unionFront').onclick=()=>visitSite(-1,['','Dallas Union Terminal','Houston Street entrance from Ferris Plaza',-72.4,-221.8,-Math.PI/2,.313])
   $('scheduleTitle').textContent=key

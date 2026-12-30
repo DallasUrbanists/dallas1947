@@ -1,13 +1,18 @@
 // Player Experience 01. Navigation owns the trail, never the simulation clock.
-const uiTrail:{page:string,focus:string,scroll:number,mapParent?:string}[]=[]
+const uiTrail:{page:string,focus:string,scroll:number,mapParent?:string,browse?:typeof transitBrowse,choice?:typeof transitChoice}[]=[]
 let uiReturning=false
 function uiRemember(next:string){
  if(!panel||panel===next||uiReturning||panel==='atlas')return
- uiTrail.push({page:panel,focus:document.activeElement?.id||'',scroll:$('dialog').scrollTop||0})
+ const directory=panel==='transit'||Object.hasOwn(transitKinds,panel)
+ const browse=directory?{...transitBrowse,scroll:$('serviceList').scrollTop||0}:undefined
+ uiTrail.push({page:panel,focus:document.activeElement?.id||'',scroll:$('dialog').scrollTop||0,
+  browse,choice:panel==='timetable'?transitChoice:undefined})
 }
 function uiBack(){
  const parent=uiTrail.pop()
  if(!parent){resume();return}
+ if(parent.browse)transitBrowse=parent.browse
+ if(parent.choice)transitChoice=parent.choice
  if(parent.page==='atlas'){
   panel=parent.mapParent||''
   if(panel){uiReturning=true;try{show(panel)}finally{uiReturning=false}}
@@ -72,21 +77,6 @@ function navigationPage(which){
   page('transitStart','Ride transit','tram','transit')
   page('suggestions','Suggested journeys','compass','journeys')
   page('dates','Day &amp; time','clock','time',uiWhen(activeDay,startingGameTime()))
- }else if(which==='transit'){
-  if(playing){
-   if(mode==='local'||aboard())row('journeyNow','Current journey','ticket',mapJourney,uiHere())
-   else row('tour','Nearby departures','clock',()=>openAtlas('tour','game-map',{view:'nearby'}))
-   row('routeMap','All routes on map','map',()=>openAtlas('routeMap','game-map',{view:'routes'}))
-   page('terminalBoard','Stations &amp; terminals','station','departures')
-  }
-  page('allStreetcars','Streetcars','tram','streetcars')
-  page('allBuses','Buses &amp; trolley coaches','bus','buses')
-  page('interurbanStart','Electric interurbans','bolt','interurbans')
-  page('allCoaches','Regional &amp; intercity coaches','bus','coaches')
-  page('allRailroads','Passenger railroads','station','railroads')
- }else if(which==='interurbans'){
-  launch('rideDenison','Denison','bolt',()=>meetElectric(),'Texas Electric · Interurban Terminal')
-  launch('rideWaco','Waco','bolt',()=>meetElectric('platform',null,wacoRoutes),'Texas Electric · Interurban Terminal')
  }else if(which==='journeys'){
   row('quick','A Downtown streetcar ride','tram',()=>uiLaunch(rideSeventh),'16 Seventh · Main to Record')
   for(const r of pairRoutes)launch('ride'+r.destination,r.line+' '+r.destination,'tram',()=>localStreet(r.index,0,true),r.line==1?'Myrtle at Lawrence to Matilda at Mockingbird':'Matilda at Mockingbird to Myrtle at Lawrence')

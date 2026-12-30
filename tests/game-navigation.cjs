@@ -41,6 +41,18 @@ module.exports=function checkMap(state,ids,listeners){
  map.guide.openTab('routes')
  assert.equal(info.innerHTML.match(/data-go=/g).length,81)
  assert.match(info.innerHTML,/Belmont/)
+ const results=select('results'),query=select('query')
+ query.dataset={serviceSearch:''}
+ info.querySelector=s=>s==='[data-service-results]'?results:s==='[data-service-search]'?query:null
+ query.value='zephyr'
+ info.oninput({target:query})
+ assert.equal(results.innerHTML.match(/data-go=/g).length,2)
+ assert.match(results.innerHTML,/Sam Houston Zephyr/)
+ assert.match(results.innerHTML,/Texas Zephyr/)
+ query.value=''
+ info.oninput({target:query})
+ assert.equal(results.innerHTML.match(/data-go=/g).length,81)
+ info.querySelector=()=>null
  click({go:info.innerHTML.match(/data-go="(\d+)"/)[1]})
  assert.match(info.innerHTML,/Timetable/)
  click({action:'back'});assert.match(info.innerHTML,/All services/)

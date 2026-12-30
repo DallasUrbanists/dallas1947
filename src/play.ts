@@ -365,7 +365,11 @@ function jump(t,i=-1){
  resume();notify(dayLabel[activeDay]+'  ·  '+clock(sec,false))
 }
 function show(which){
- if(which==='lines'&&mode==='local'&&riding?.coach)which=riding.mainline?'railroads':'coaches'
+ if(which==='lines'&&mode==='local'&&riding?.coach){
+  const p=gamePlans().find(p=>p.key===riding.route)
+  selectTransit(p,p.first,riding.serviceDay??activeDay,riding.trip)
+  which='timetable'
+ }
  if(which==='lines'&&mode==='local'&&riding?.electricRail){
   openAtlas('journey','routes/'+electricPaper(riding));return
  }
@@ -465,7 +469,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  if(panel)uiBack();else if(mode!=='intro'){if(capturing||fallbackLook)releaseLook();else show('game-menu')}return}
  if(panel&&uiTrap(e))return
  if(panel&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!document.activeElement?.matches?.('input,select,textarea,[contenteditable]')&&
-    ({time:'t',help:'h',transit:'n',lines:'n',streetcars:'n',buses:'n',railroads:'n',coaches:'n'}[panel]===k)){resume();return}
+    ({time:'t',help:'h',transit:'n',timetable:'n',interurbans:'n',lines:'n',streetcars:'n',buses:'n',railroads:'n',coaches:'n'}[panel]===k)){resume();return}
  if(k==='tab'&&!panel&&mode!=='intro'&&(capturing||fallbackLook)){e.preventDefault();show('game-menu');return}
  if(panel==='places'&&k==='b'&&document.activeElement!==$('findPlace')){resume();return}
  if(panel==='camera'&&k==='k'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){resume();return}

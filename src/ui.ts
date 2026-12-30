@@ -149,7 +149,7 @@ const uiItem=(id,title,desc,icon='pin')=>'<button class="navItem" id="'+id+'"><s
 const uiSub=(sub:string)=>'<p class="uiSub">'+sub+'</p>'
 const screenNames={
  graphics:'Graphics',camera:'Camera',controls:'Controls','hud-settings':'Heads-up display',
- 'game-menu':'Game menu',transit:'Transit',journeys:'Suggested journeys',interurbans:'Electric interurbans',neighborhoods:'Explore on foot',platforms:'Change platforms',railroads:'Passenger railroads',coaches:'Regional & intercity coaches',streetcars:'Streetcars',buses:'Buses & trolley coaches',experience:'Start exploring',settings:'Settings',
+ 'game-menu':'Game menu',transit:'Transit',journeys:'Suggested journeys',timetable:'Timetable',interurbans:'Transit',neighborhoods:'Explore on foot',platforms:'Change platforms',railroads:'Transit',coaches:'Transit',streetcars:'Transit',buses:'Transit',experience:'Start exploring',settings:'Settings',
  'input-choice':'Choose controls','confirm-home':'Return to title?',help:'How to play',
  places:'Downtown places',lines:'Local departures',departures:'Stations & terminals',time:'Day & time',about:'About Dallas 1947',
  titche:'Titche-Goettinger',main:'Main at Ervay',landmarks:'Commerce at Akard',
@@ -161,20 +161,14 @@ function uiPage(which){
  if(which==='graphics'){graphicsPage()}
  else if(which==='neighborhoods'){
   walkingPage()
- }else if(['game-menu','experience','transit','interurbans','journeys'].includes(which)){
+ }else if(['game-menu','experience','journeys'].includes(which)){
   navigationPage(which)
  }else if(which==='platforms'){
   platformBoard()
- }else if(which==='railroads'){
-  const trainTrip=mode==='local'&&riding?.mainline
-  coachPicker(trainTrip?operatingLine(riding.route):railRoutes[0],trainTrip?riding.trip:null)
- }else if(which==='coaches'){
-  const busTrip=mode==='local'&&riding?.coach&&!riding.mainline
-  coachPicker(busTrip?operatingLine(riding.route):undefined,busTrip?riding.trip:null)
- }else if(which==='streetcars'||which==='buses'){
-  const group=which==='buses'?roadLines:streetcars
-  const r=playing&&group.includes(localRoutes[chosenLine])?localRoutes[chosenLine]:group[0]
-  streetcarPicker(r.index,playing&&r.index===chosenLine?chosenStop:r.first)
+ }else if(which==='transit'||Object.hasOwn(transitKinds,which)){
+  transitPage(which==='transit'?'':which)
+ }else if(which==='timetable'){
+  timetablePage()
  }else if(which==='settings'){
    settingsPage()
  }else if(which==='controls'){
@@ -190,7 +184,7 @@ function uiPage(which){
    uiBind('confirmHome',()=>{saveSession();disableMotion();autoTried=false;viewing=false;riding=null;mode='intro';restartTitle();updateTitleAction();sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',uiBack)
  }
 }
-const uiNewPages=['controls','hud-settings','neighborhoods','platforms','railroads','coaches','buses','streetcars','graphics','game-menu','experience','transit','interurbans','journeys','settings','input-choice','confirm-home']
+const uiNewPages=['timetable','controls','hud-settings','neighborhoods','platforms','railroads','coaches','buses','streetcars','graphics','game-menu','experience','transit','interurbans','journeys','settings','input-choice','confirm-home']
 const uiMapTabs=[['navPlaces','places'],['navTransit','lines'],['navTerminals','departures']]
 const uiMapPages=uiMapTabs.map(([,page])=>page)
 // Observe the natural inner size so tabs, inline actions and disclosure rows

@@ -28,6 +28,7 @@ function gamePlans(){
    incoming:!!r.incoming,outgoing:!!r.outgoing
   }))
  ]
+ for(const p of mapPlans)Object.assign(p,transitIdentity(p))
  return mapPlans
 }
 function mapPlaces(){
