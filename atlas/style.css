@@ -1,4 +1,4 @@
-.playMap>header .wordmark,.playMap>header .stamp,.playMap main>nav [data-tab],.playMap #back svg{display:none}
+.playMap #auditTools,.playMap>header .wordmark,.playMap>header .stamp,.playMap main>nav [data-tab],.playMap #back svg{display:none}
 .playMap>header .top{gap:12px;height:54px}
 .playMap #playTitle{font:bold 22px Georgia,serif}
 .playMap #playBack,.playMap #back{font:600 14px system-ui;min-height:44px;display:flex;align-items:center;color:#ffe2a8}

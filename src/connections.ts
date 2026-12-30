@@ -5,7 +5,7 @@ const typeLabel={tram:'Streetcar',trolley:'Trolley coach',bus:'Motor bus'}
 function setLine(i,j){
  chosenLine=i;chosenStop=j
 }
-function stopSpot(q){return {x:q.sideX,z:q.sideZ}}
+function stopSpot(q){return {...surfaceTag(q),x:q.sideX,z:q.sideZ}}
 function localStreet(i,j,meet=false){
  const r=localRoutes[i],q=r.stops[j],next=localNext(sec,activeDay,i,j)
  if(q.inside===false)return
@@ -20,7 +20,7 @@ function placePassenger(q){
  const base={...stopSpot(q),yaw:q.yaw}
  player={...base,yaw:q.yaw-1.94,pitch:.015}
  for(let j of [0,-.65,.65,-1.3,1.3,-2.1,2.1]){
-  const p=world(base,0,j)
+  const p={...world(base,0,j),...surfaceTag(base)}
   if(openPoint(p)&&cityLimit(atlasFeet(metres(p))).inside){Object.assign(player,p);break}
  }
 }
@@ -43,6 +43,7 @@ function nearestConnection(p,limit=5.1){
   const bucket=connectionBins.get(i*10000+j)
   if(!bucket)continue
   for(const item of bucket){
+   if(!sameLevel(p,item.q))continue
    const l=Math.abs(p.x-item.q.sideX)+Math.abs(p.z-item.q.sideZ)
    if(l<d||l===d&&best&&item.order<best.order){d=l;best=item}
   }
@@ -52,7 +53,7 @@ function nearestConnection(p,limit=5.1){
 function openCar(){
  let near=null,d=1e5
  for(let v of services){
-  if(!v.open||v.final||v.left<.45)continue
+  if(!sameLevel(player,v)||!v.open||v.final||v.left<.45)continue
   let at=dist(player,stopSpot(v)),door=dist(player,{x:v.doorX,z:v.doorZ})
   if(v.mainline&&(at>3.25||local(v,player).x<1.8||island(player)!==island(stopSpot(v))))continue
   if(at>4.55&&(door>2.4||local(v,player).x<=0))continue
@@ -69,14 +70,14 @@ function rideChoice(){
 }
 let chosenBoard=0
 function joinCar(v){
- if(!v)return
+ if(!v||!sameLevel(player,v))return
  const before=camera(),r=operatingLine(v.route)
  riding=v;chosenBoard=v.stop;mode='local';satDown=false;aisle=v.door-.91
  player.yaw=0;player.pitch=-.03
  beginRideCamera();walking=false
  if(cameraSettings.mode==='first'&&last&&v.left>2.3){
-   let q=world(v,v.width*.5,v.door),into=camera()
-   crossing={from:before,points:[before,{...world(v,v.width*.5+1.35,v.door),y:1.65},{...q,y:1.98},{...world(v,.43,v.door),y:into.y},into],into,start:performance.now()}
+   let q=world(v,v.width*.5,v.door),into=camera(),rise=surfaceRise(v,poseM(v))
+   crossing={from:before,points:[before,{...world(v,v.width*.5+1.35,v.door),y:rise+1.65},{...q,y:rise+1.98},{...world(v,.43,v.door),y:into.y},into],into,start:performance.now()}
  }
  travelNotice('Aboard '+v.line+' · '+(v.mainline||v.coach?r.name:r.destination))
 }
@@ -86,7 +87,7 @@ function stepDown(){
  const r=operatingLine(v.route),j=Math.min(v.stop,r.stops.length-1),q=v.platform||r.stops[j]
  if(v.electricRail&&!q.localCall){if(leaveElectric(r))notify('Interurban Terminal  ·  Dallas');return}
  if(q.inside===false){streetcarLanding({returns:r.stops.filter(s=>s.inside)});return}
- placePassenger(q);travelNotice(q.name)
+ placePassenger(q.surface||!v.surface?q:{...q,surface:v.surface});travelNotice(q.name)
 }
 function syncRider(){
  if(mode!=='local'){riding=null;return}
@@ -102,9 +103,9 @@ function syncRider(){
  if(next.open&&next.final&&!next.nextKey&&next.left<4)stepDown()
 }
 function passengerCamera(v){
- const a=riding
- if(a.mainline)return {...v,...world(a,satDown?-.939:0,satDown?-2.4:aisle),y:satDown?2.46:2.87,yaw:a.yaw+player.yaw,zoom:1.31}
- return {...v,...world(a,satDown?-.72:0,satDown?-1.9:aisle),y:a.floor+(satDown?1.15:1.6),yaw:a.yaw+player.yaw,zoom:1.25}
+ const a=riding,rise=relief.active?surfaceRise(a,poseM(a)):0
+ if(a.mainline)return {...v,...world(a,satDown?-.939:0,satDown?-2.4:aisle),y:rise+(satDown?2.46:2.87),yaw:a.yaw+player.yaw,zoom:1.31}
+ return {...v,...world(a,satDown?-.72:0,satDown?-1.9:aisle),y:rise+a.floor+(satDown?1.15:1.6),yaw:a.yaw+player.yaw,zoom:1.25}
 }
 function connectionHud(){
  const a=riding,r=operatingLine(a.route)

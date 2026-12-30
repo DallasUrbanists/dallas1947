@@ -2,6 +2,7 @@
 let occupancy=new Map(),lastFleet=null
 const spotKey=(x,z)=>Math.floor(x/18)*10000+Math.floor(z/18)
 function boxesOverlap(a,b,pad=.08){
+ if(!sameLevel(a,b))return false
  if(Math.abs(a.x-b.x)>a.l+b.l+pad+2||Math.abs(a.z-b.z)>a.l+b.l+pad+2)return false
  for(const e of [a,b]){
    let n=e===a?b:a,delta=local(e,n),u=Math.abs(cos(e.yaw-n.yaw)),v=Math.abs(sin(e.yaw-n.yaw))
@@ -23,7 +24,7 @@ function blockedByTransport(p){
  let q=metres(p),l=occupancy.get(spotKey(q.x,q.z))
  if(!l)return false
  for(let b of l){
-  if(b.boarding)continue
+  if(b.boarding||!sameLevel(b,p))continue
   if(Math.abs(q.x-b.x)+Math.abs(q.z-b.z)>b.w+b.l+5)continue
   let pt=local(b,q)
   if(Math.abs(pt.x)<b.w+.21&&Math.abs(pt.z)<b.l+.24)return true
@@ -73,12 +74,12 @@ function streetFlow(t,focus=null){
    if(focus&&(Math.abs(a.x-focus.x)>275||Math.abs(a.z-focus.z)>275)&&
       (outside||a.x< -270||a.x>1290||a.z>407||a.z< -470))continue
    if(!focus&&a.kind==='tram'&&dist(a,player)>150&&dist(a,riding||player)>150&&(a.x< -170||a.x>1210||a.z>340||a.z< -400))continue
-   for(const unit of powerUnits(a))occupy({...poseM(unit),w:1.55,l:unit.half},true)
+   for(const unit of powerUnits(a))occupy({...poseM(unit),...surfaceTag(unit),w:1.55,l:unit.half},true)
    const b=poseM(a)
-   occupy({...b,w:a.width/2||a.halfW||1.26,l:a.half||a.halfL||7.25},true)
+   occupy({...b,...surfaceTag(a),w:a.width/2||a.halfW||1.26,l:a.half||a.halfL||7.25},true)
    if(a.open){
     const p=world(b,3.9,a.door===undefined?5.7:a.door)
-    occupy({...p,yaw:b.yaw,w:2.48,l:1.64,boarding:true},true)
+    occupy({...p,...surfaceTag(a),yaw:b.yaw,w:2.48,l:1.64,boarding:true},true)
    }
  }
  if(outside){travelers=[];return}

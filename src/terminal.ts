@@ -174,7 +174,7 @@ function atTerminal(){
 }
 function coachCamera(v){
  const car=consist(sec)[1]
- return {...v,...world(car,coachSeat*.916,coachZ),y:coachSeat?2.46:2.892,yaw:car.yaw+player.yaw,zoom:1.34}
+ return {...v,...world(car,coachSeat*.916,coachZ),y:surfaceRise(car,car)+(coachSeat?2.46:2.892),yaw:car.yaw+player.yaw,zoom:1.34}
 }
 function rideTrain(){
  if(mode!=='coach'){

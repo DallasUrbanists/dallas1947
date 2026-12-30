@@ -1,0 +1,64 @@
+html:not(.auditing) .auditOnly,html.auditing .readingOnly,
+html:not(.auditing) #biMeasurements details:not(:has(tbody tr:not(.auditOnly))){display:none!important}
+#auditTools{margin-left:auto;flex:none}
+#atlasSearch:not([hidden])+#auditTools{margin-left:0}
+#atlasSearch:has(input:focus){z-index:2}
+.auditSwitch{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;min-height:44px;font:600 14px/1.2 system-ui;color:#21453a;white-space:nowrap}
+.auditSwitch input{appearance:none;flex:none;min-width:0;min-height:0;cursor:pointer;margin:0;padding:3px;box-sizing:border-box;width:36px;height:21px;border:0;background:#727870;border-radius:14px}
+.auditSwitch input:before{content:"";display:block;background:white;width:15px;height:15px;border-radius:50%}
+.auditSwitch input:checked{background:#17634b}
+.auditSwitch input:checked:before{transform:translateX(15px)}
+.auditSwitch input:focus-visible,#atlasEvidence :focus-visible{outline:3px solid #b75019;outline-offset:3px}
+.rdRead>.biCaption{margin:0}
+#rdCatalogNotes{margin-top:14px}
+#biMeasurements{margin-top:10px}
+#biMeasurements th:first-child{width:auto}
+#biMeasurements th:not(:first-child){white-space:nowrap}
+#biMeasurements td{font-variant-numeric:tabular-nums}
+:is(.aeStatus,[data-proof]){--tone:#585e60;--mark:dotted}
+:is(.aeStatus,[data-proof]).Verified{--tone:#146039;--mark:solid}
+:is(.aeStatus,[data-proof]).Estimated{--tone:#144f90;--mark:dashed}
+:is(.aeStatus,[data-proof]).Extrapolated{--tone:#893d00;--mark:dotted}
+:is(.aeStatus,[data-proof]).Invented{--tone:#99202b;--mark:double}
+body :is(#streets,#buildingDirectory,#gmInfo) button.claimLink{display:inline;min-height:0;height:auto;width:auto;padding:0;background:none;border:none;font:inherit;color:var(--tone);text-decoration:underline var(--mark);text-underline-offset:3px;text-align:inherit}
+body :is(#streets,#buildingDirectory,#gmInfo) button.claimBadge,.aeStatus{position:static;display:inline-flex;align-items:center;min-height:30px;min-width:0;height:auto;width:auto;padding:4px 9px;cursor:pointer;color:var(--tone);background:color-mix(in srgb,var(--tone) 6%,#fffdf4);border:1px solid color-mix(in srgb,var(--tone) 45%,#fffdf4);border-radius:6px;font:600 13px/1.35 system-ui}
+#buildingDirectory button.claimBadge,#gmInfo button.claimBadge{margin:8px 0}
+body button[data-proof]:hover,body button[data-proof]:focus-visible{box-shadow:0 0 0 2px var(--tone);border-radius:3px}
+html:has(#atlasEvidence[open]){overflow:hidden}
+#atlasEvidence{position:fixed;inset:0;box-sizing:border-box;margin:0 0 0 auto;border:0;background:var(--card,#fffdf4);color:var(--ink,#173a35);width:min(420px,100%);max-width:none;height:100dvh;max-height:none;overflow:auto;overscroll-behavior:contain;padding:0 24px 38px;box-shadow:0 0 28px #17271e35;font:15px/1.55 system-ui;overflow-wrap:anywhere}
+#atlasEvidence::backdrop{background:#12261c40}
+.aeTop{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:14px 0;background:var(--card,#fffdf4);border-bottom:1px solid var(--line);z-index:1}
+.aeTop button{cursor:pointer;color:var(--green);background:none;border:1px solid var(--line);border-radius:6px;font:600 14px system-ui;padding:9px 12px}
+#atlasEvidence h2{font:30px/1.15 Georgia,serif;margin:5px 0 12px}
+#atlasEvidence h3{font:600 17px Georgia,serif;margin:24px 0 6px}
+#atlasEvidence p{margin:0;white-space:pre-line}
+#atlasEvidence .aeContext{font-size:13px;color:var(--muted);margin-top:18px}
+#atlasEvidence .aeStatus{cursor:default}
+#atlasEvidence dl{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line);padding:12px 0;gap:6px}
+#atlasEvidence dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+#atlasEvidence ul{padding-left:18px}
+#atlasEvidence a{color:#155b4a;text-decoration:underline;text-underline-offset:3px}
+#atlasEvidence li+li{margin-top:8px}
+#atlasEvidence img,#atlasEvidence svg{max-width:100%}
+@media(max-width:960px){main>nav[aria-label="Atlas"]{gap:12px}}
+@media(max-width:740px){
+ main>nav[aria-label="Atlas"]{gap:5px;justify-content:space-between;padding-inline:2.5%}
+ main>nav[aria-label="Atlas"] button[data-tab] svg{display:none}
+ .auditSwitch{font-size:12px;gap:4px}
+ #auditTools{margin-left:0}
+ #auditTools .auditSwitch{flex-direction:column;gap:2px;font-size:11px}
+ #atlasEvidence{margin:auto 0 0;width:100%;height:auto;max-height:86dvh;border-radius:16px 16px 0 0;padding-inline:18px}
+ .aeTop button{min-height:44px}
+}
+@media(max-width:470px){
+ main>nav[aria-label="Atlas"],main:has(#streets:not([hidden]))>nav[aria-label="Atlas"]{padding-inline:2%;gap:3px}
+ main>nav[aria-label="Atlas"] button[data-tab]{font-size:clamp(11px,3.15vw,14px)}
+ #auditTools .auditSwitch span{font-size:10px}
+ .paperNav .auditSwitch{flex-direction:column;gap:2px}
+ .paperDialog .paperNav button{font-size:12px}
+}
+@media(max-width:360px){
+ #auditTools .auditSwitch span{font-size:0}
+ #auditTools .auditSwitch span:before{content:"Audit";font-size:10px}
+ #biMeasurements table{font-size:12px}
+}

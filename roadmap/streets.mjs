@@ -266,7 +266,8 @@ export function streets(read,observations){
     const label=span(segments,h,x,z)
     const traces=(index.get(id)||[]).filter(t=>!s||s.name===ref?.name)
     const add=(parent,kind,evidence,build,detail,goal,source,value=null,review='pending')=>{
-      parent.children.push({name:label,key:'street/'+kind+'/'+id,evidence,build,review,links:traces.map(t=>t.id),value,
+      const reading=known&&confidence==='Inferred'?(kind==='paving'?ref.paving:kind==='walks'?[ref.left,ref.right]:null):null
+      parent.children.push({name:label,key:'street/'+kind+'/'+id,evidence,build,review,reading,links:traces.map(t=>t.id),value,
         phase:2,goal,record:[source+' · '+id,detail]})
     }
 

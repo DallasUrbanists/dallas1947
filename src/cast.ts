@@ -131,7 +131,8 @@ function population(){
   if(avatarVisible&&cameraAvatar&&!viewing){
    const a=cameraAvatar
    submit(avatar.pose(a.clip,a.clip==='walk'?walkCycle/8:t),[a.x,a.y,a.z,a.yaw,1])
-   if(mode==='foot'&&a.y>.1)submit(shade,[a.x,.159,a.z,a.yaw,1])
+   if(mode==='foot'&&relief.authored(a))submit(shade,[a.x,a.y+.004,a.z,a.yaw,1])
+   else if(mode==='foot'&&a.y>.1)submit(shade,[a.x,.159,a.z,a.yaw,1])
   }
   for(const p of persons){
    if(Math.abs(p.x-cam.x)>83||Math.abs(p.z-cam.z)>83)continue
@@ -145,11 +146,11 @@ function population(){
   const localSeats=[[1,2],[-1,4],[-1,-2],[1,0],[-1,1],[1,4],[1,-2],[-1,3],[1,1],[-1,-1]]
   for(const vehicle of services){
    if(vehicle.empty||dist(cam,vehicle)>45)continue
-   const p=poseM(vehicle),seed=vehicle.route+(vehicle.coach?vehicle.trip:Math.floor(Number(vehicle.key.split('@')[1])/5))
+   const p=poseM(vehicle),rise=surfaceRise(vehicle,p),seed=vehicle.route+(vehicle.coach?vehicle.trip:Math.floor(Number(vehicle.key.split('@')[1])/5))
    if(vehicle.mainline){
     for(const [side,z,id,v] of coachRiders){
      const q=world(p,side*.939,z)
-     show('coach',id,mod(v+seed,6),'sit',t+z,q.x,1.691,q.z,p.yaw,false,[q.x,1.691,q.z,p.yaw,1])
+     show('coach',id,mod(v+seed,6),'sit',t+z,q.x,1.691,q.z,p.yaw,false,[q.x,rise+1.691,q.z,p.yaw,1])
     }
     continue
    }
@@ -159,27 +160,28 @@ function population(){
     if(mode==='local'&&riding?.key===vehicle.key&&satDown&&Math.abs(x+.72)<.15&&Math.abs(z+1.9)<.45)continue
     const q=world(vehicle,x,z),actual=world(p,x,z)
     show('local'+j,mod(seed+3*j,4),mod(seed+j,6),'sit',t+1.317*j,q.x,1.396,q.z,vehicle.yaw,false,
-      [actual.x,1.396,actual.z,p.yaw,1])
+      [actual.x,rise+1.396,actual.z,p.yaw,1])
    }
   }
   const ruth=clerkPose(t,cam)
   show('ruth',4,0,'idle',t,ruth.x,.169,ruth.z,ruth.yaw)
   if(dist(cam,ruth)<9)submit(pin,[ruth.x,.169,ruth.z,ruth.yaw])
+  const carRise=relief.active?surfaceRise(tr,poseM(tr)):0
   riders.forEach(({side,row,id,v},j)=>{
     if(j>=2&&phase(t)<.45 || mode==='seat'&&seatSide===side&&Math.abs(seatZ-row*.975)<.1)return
     const pt=world(tr,side*.79,row*.975)
-    show('rider'+j,id,v,'sit',t+j*1.31,pt.x,1.355,pt.z,tr.yaw)
+    show('rider'+j,id,v,'sit',t+j*1.31,pt.x,carRise+1.355,pt.z,tr.yaw)
   })
   if(cam.x< -60){
    const cars=consist(t)
    for(let j=1;j<=2;j++)for(let [side,row,id,v] of coachRiders){
     if(mode==='coach'&&j===1&&coachSeat===side&&Math.abs(coachZ-row)<.1)continue
     const p=world(cars[j],side*.925,row)
-    show('coach',id,(v+j-1)%6,'sit',t+row+j*.9,p.x,1.691,p.z,cars[j].yaw)
+    show('coach',id,(v+j-1)%6,'sit',t+row+j*.9,p.x,surfaceRise(cars[j],cars[j])+1.691,p.z,cars[j].yaw)
    }
   }
   const end=tr.dir,pt=world(tr,-.51*end,5.921*end)
-  show('operator',5,0,'sit_desk',t,pt.x,1.355,pt.z,tr.yaw+(end<0?PI:0))
+  show('operator',5,0,'sit_desk',t,pt.x,carRise+1.355,pt.z,tr.yaw+(end<0?PI:0))
  }
  return renderPeople
 }

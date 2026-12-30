@@ -10,7 +10,8 @@ function crossDoor(from,into,dir){
  const a=world(train,.09,endSign*5.7)
  const street=world(train,2.5,endSign*5.7)
  if(reduced()||!last||train.left<1.83||dist(from,into)>10.4){crossing=null;return}
- let path=[{...street,y:1.67},{...h,y:2.053},{...a,y:2.414}]
+ const rise=surfaceRise(train,poseM(train))
+ let path=[{...street,y:rise+1.67},{...h,y:rise+2.053},{...a,y:rise+2.414}]
  crossing={from,points:[from,...(dir===1?path:path.reverse()),into],start:performance.now(),into}
 }
 function interpolate(cam,now){
@@ -64,6 +65,7 @@ function travelNotice(msg){notify(msg,'travel')}
 function refresh(activeFrame=false){
  train=transit(sec);services=localTraffic(sec,activeDay).concat(electricTraffic(sec,activeDay),coachTraffic(sec,activeDay))
  regional=MILESTONE>=4?regionalActors(sec,activeDay):[]
+ if(relief.active)assignVehicleLevels([train,...services,...regional])
  syncRider()
  const focus=activeFrame&&!viewing&&!blink&&(mode==='foot'||mode==='local')?(riding||player):null
  streetFlow(sec,focus)
@@ -75,7 +77,7 @@ function nearDoor(){
  let q=local(train,player)
  return q.x>0&&q.x<4.7&&Math.abs(Math.abs(q.z)-5.7)<1.85
 }
-function canBoard(){return train.open&&(nearPlatform()===train.i||nearDoor())}
+function canBoard(){return sameLevel(player,train)&&train.open&&(nearPlatform()===train.i||nearDoor())}
 function board(){
  if(!canBoard())return
  let before=eyeCamera(),p=local(train,player)
@@ -89,7 +91,7 @@ function leave(i){
  seventhTour=false
  viewing=false
  let s=platforms[i]
- player={x:s.x,z:s.z,yaw:i===0?1.03:i===1?PI+.947:i===2?PI-.87:i===3?PI+.68:s.vertical?1.18:PI-.48,pitch:i===0?.377:i<=2?.17:.012};mode='foot';bench=null
+ player={...surfaceTag(s),x:s.x,z:s.z,yaw:i===0?1.03:i===1?PI+.947:i===2?PI-.87:i===3?PI+.68:s.vertical?1.18:PI-.48,pitch:i===0?.377:i<=2?.17:.012};mode='foot';bench=null
 }
 // Main's north sidewalk, looking east past the two Akard street signs.
 const mainAkardStart={x:690.72,z:96.806,yaw:1.7166,pitch:.2006}
@@ -98,20 +100,21 @@ let nextPositionSave=0
 function savePosition(){
  if(blink)return
  if(mode==='intro'||trial||mapOnly)return
- const p={x:player.x,z:player.z,yaw:indoorRig?.yaw??player.yaw,
+ const p={...surfaceTag(player),x:player.x,z:player.z,yaw:indoorRig?.yaw??player.yaw,
    pitch:indoorRig?indoorRig.pitch+.13:player.pitch}
  // Transit is deterministic at a given service day and second. World coordinates
  // alone would leave a rider at the boarding point or in the roadway.
  const context=mode==='bench'?{index:benches.indexOf(bench)}:
   mode==='local'?{key:riding?.key,chosenBoard,satDown,aisle}:
   mode==='coach'?{coachSeat,coachZ}:aboard()?{boardedAt,rideZ,seatSide,seatZ}:{}
- try{localStorage.setItem(positionKey,JSON.stringify({p,mode,place:uiHere(),sec,day:activeDay,facing:avatarYaw,...context}))}catch{}
+ const rider=mode==='local'?riding:aboard()?train:mode==='coach'?consist(sec)[1]:player
+ try{localStorage.setItem(positionKey,JSON.stringify({p,level:surfaceOf(rider),mode,place:uiHere(),sec,day:activeDay,facing:avatarYaw,...context}))}catch{}
 }
 function readPosition(){
  try{
   const s=JSON.parse(localStorage.getItem(positionKey)),p=s?.p
   if(p&&[p.x,p.z,p.yaw,p.pitch,s.sec,s.facing].every(Number.isFinite)&&
-     (island(p)>=0||(p.x>=-148.35&&p.x<=extent.east&&p.z>=extent.south&&p.z<=extent.north)||neighborhoodWalk(p)&&cityLimit(atlasFeet(metres(p))).inside)&&
+     (island(p)>=0||(p.x>=-148.35&&p.x<=extent.east&&p.z>=extent.south&&p.z<=extent.north)||(neighborhoodWalk(p)||relief.bridgeAt(metres(p)))&&cityLimit(atlasFeet(metres(p))).inside)&&
      Math.abs(p.pitch)<=PI/2&&s.sec>=0&&s.sec<86400&&[0,1,2,3].includes(s.day)&&
      ['foot','bench','local','ride','seat','coach'].includes(s.mode)){
    if(s.mode==='local'&&(s.key==null||!Number.isInteger(s.chosenBoard)||s.chosenBoard<0||typeof s.satDown!=='boolean'||!Number.isFinite(s.aisle)))return null
@@ -125,6 +128,9 @@ function readPosition(){
 }
 function restorePosition(s){
  const bounded=(n,limit)=>Number.isFinite(n)&&Math.abs(n)<=limit
+ const savedCar=s.mode==='local'?services.find(a=>a.key===s.key):s.mode==='coach'?consist(sec)[1]:['ride','seat'].includes(s.mode)?train:null
+ if(s.level&&surfaceOf(savedCar||s.p)!==s.level)return false
+ if(!savedCar&&!relief.support(metres(s.p),surfaceOf(s.p)))return false
  if(s.mode==='foot'){
   if(!openPoint(s.p))return false
  }else if(s.mode==='bench'){
@@ -143,7 +149,7 @@ function restorePosition(s){
   boardedAt=s.boardedAt;rideZ=s.rideZ;seatSide=s.seatSide;seatZ=s.seatZ
  }
  const {x,z,yaw,pitch}=s.p
- player={x,z,yaw,pitch};mode=s.mode
+ player={...surfaceTag(s.p),x,z,yaw,pitch};mode=s.mode
  return true
 }
 function exploreDallas(){
@@ -244,6 +250,10 @@ function interact(){
  }
 }
 function openPoint(p){
+ if(relief.active){
+  if(!relief.support(metres(p),surfaceOf(p)))return false
+  if(surfaceOf(p)!=='ground'||relief.bridgeAt(metres(p)))return !blockedByTransport(p)
+ }
  if(beyondSurvey(p)&&!terminalDistrict(p))return neighborhoodWalk(p)&&!blockedByTransport(p)
  if(palacePorch(p))return !blockedByTransport(p)
  if(adolphusPost(p)||entranceProjectionBlocks(p))return false
@@ -263,7 +273,7 @@ function openPoint(p){
  if(curb(p)>11.51)return surveyWalk(p)
  if(benches.some(b=>{let q=local(b,p);return Math.abs(q.z)<.614&&Math.abs(q.x)<1.32}))return false
  let q=local(train,p)
- if(Math.abs(q.x)<1.56&&Math.abs(q.z)<7.48)return false
+ if(sameLevel(p,train)&&Math.abs(q.x)<1.56&&Math.abs(q.z)<7.48)return false
  // Street traffic is tested in physical metres in blockedByTransport.
  const [u,v]=offsets(p),dx=Math.abs(u),dz=Math.abs(v)
  for(let k of [10.6,29])if(Math.hypot(dx-8.34,dz-k)<.44||Math.hypot(dz-8.34,dx-k)<.44)return false
@@ -314,18 +324,21 @@ function move(dt){
    // Avoid inverse-survey roundoff while idle. Still check vehicle contacts below.
    if(f||s){
      let pos=fromMetres(world({...old,yaw:heading},s*v,f*v))
-     if(cityStep({x:pos.x,z:player.z}))player.x=pos.x
-     if(cityStep({x:player.x,z:pos.z}))player.z=pos.z
+     const alongX={x:pos.x,z:player.z}
+     if(cityStep(alongX))Object.assign(player,alongX)
+     const alongZ={x:player.x,z:pos.z}
+     if(cityStep(alongZ))Object.assign(player,alongZ)
    }
    if(!openPoint(player)){
     for(let veh of [train,...services,...regional.filter(v=>v.kind!=='person'),...traffic]){
+     if(!sameLevel(player,veh))continue
      const pose=poseM(veh),q=local(pose,metres(player)),isTrain=veh===train,w=isTrain?1.72:(veh.halfW||veh.width/2||1.12)+.35
      if(Math.abs(q.x)<w&&Math.abs(q.z)<(isTrain?7.68:(veh.halfL||veh.half||2.74)+.37)){
       let dest=fromMetres(world(pose,q.x<0?-w:w,q.z))
       if(cityStep(dest))Object.assign(player,dest)
      }
     }
-    if(!openPoint(player))leave(nearest(player))
+    if(!openPoint(player)&&!relief.authored(metres(player)))leave(nearest(player))
    }
    if(inStore(player)!==interior){syncIndoorCamera();chime()}
    walking=!!(f||s)
@@ -339,7 +352,9 @@ function eyeCamera(){
  if(viewing==='horse')return horseView()
  if(viewing==='bank')return bankView()
  if(viewing==='windows')return windowView(windowNo)
- let v={...player,y:1.636+Math.max(0,courthouseFoot(player),municipalFoot(player),ferrisRise(player),porchRise(player),elmLanding(player))+(curb(player)>7.68?.15:0)+(walking&&!reduced()?.024*sin(walkCycle):0),zoom:1.61}
+ const weight=relief.active?relief.trimWeight(metres(player)):1
+ const trim=weight*(Math.max(0,courthouseFoot(player),municipalFoot(player),ferrisRise(player),porchRise(player),elmLanding(player))+(curb(player)>7.68?.15:0))
+ let v={...player,y:(mode==='foot'?surfaceRise(player):0)+1.636+trim+(walking&&!reduced()?.024*sin(walkCycle):0),zoom:1.61}
  if(mode==='intro'){
    let aspect=innerWidth/innerHeight
    return {x:950,y:2.59,z:85.9,yaw:aspect<1?.943:.827,pitch:aspect<1?.212:.292,zoom:aspect<1?1.15:1.57}
@@ -348,10 +363,10 @@ function eyeCamera(){
  if(mode==='foot'&&Math.abs(player.x-880)<13&&player.z>93)v.zoom=1.36
  if(mode==='local')return passengerCamera(v)
  if(mode==='coach')return coachCamera(v)
- if(mode==='bench')return {...v,x:bench.x,z:bench.z,y:1.391}
+ if(mode==='bench')return {...v,x:bench.x,z:bench.z,y:1.391+surfaceRise(bench)}
  if(aboard()){
    let p=mode==='seat'?world(train,.764*seatSide,seatZ):world(train,0,rideZ)
-   return {...v,...p,y:mode==='seat'?2.064:2.412,yaw:player.yaw+train.yaw,zoom:1.33}
+   return {...v,...p,y:surfaceRise(train,poseM(train))+(mode==='seat'?2.064:2.412),yaw:player.yaw+train.yaw,zoom:1.33}
  }
  return v
 }

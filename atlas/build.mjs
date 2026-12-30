@@ -1,3 +1,4 @@
+import {compileCrossing} from '../model/crossing.mjs'
 import {landscape} from '../model/landscape.mjs'
 import {railAccess,compileRail} from '../transport/railroad.mjs'
 import {coachAccess,compileCoaches} from '../transport/coaches.mjs'
@@ -8,6 +9,7 @@ import {compileCars,registerHarwood} from '../transport/local/streetcars.mjs'
 import {compileBelmont} from '../transport/local/belmont.mjs'
 import {vehicles} from './vehicles.mjs'
 import {modelSource} from './models.mjs'
+import {projectStreets} from './street-inventory.mjs'
 import {portraits} from './portraits.mjs'
 import fs from 'node:fs'
 const here=name=>new URL(name,import.meta.url)
@@ -19,7 +21,7 @@ const paths=rings=>rings.map(p=>p.map(point))
 
 // Positive list only. No development records, unserved streets, source
 // descriptions, assessment colors or modern GIS aliases enter the Atlas.
-export function playerData(model){
+export function playerData(model,records=[]){
  const {features,allRoutes,places,locators,cityDisplay,phaseStreetPaths,serviceFor}=model
  const sites=new Map(),tapers={},objects=[]
  for(const f of features){
@@ -37,6 +39,7 @@ export function playerData(model){
  for(const [id,t] of Object.entries(model.tapers)){
   if(sites.has(id)&&sites.has(t.from))tapers[sites.get(id)]={from:String(sites.get(t.from)),feet:t.feet}
  }
+ for(const b of records)b.objects=b.sites.filter(id=>sites.has(id)).map(id=>String(sites.get(id)))
  const platforms=new Map()
  const routes=allRoutes.map(r=>{
   const {from,to,segments,length}=r.trip
@@ -54,7 +57,8 @@ export function playerData(model){
    paths:paths(segments.map(s=>s.points)),parts:segments.map(({part:{lane,normal,h}})=>({lane,normal,h}))}
  })
  const pin=({name,center,district})=>({name,center,district})
- return {objects,tapers,routes,places:places.map(pin),locators:locators.map(pin),outline:cityDisplay.outline}
+ return {objects,tapers,routes,places:places.map(pin),locators:locators.map(pin),outline:cityDisplay.outline,
+  streetRegister:projectStreets(sites)}
 }
 import {stripTypeScriptTypes} from 'node:module'
 export function walkingCast(people){
@@ -79,9 +83,13 @@ export function buildAtlas(model,files,people,receive=()=>{}){
  const source=modelSource(files),records=JSON.parse(read('buildings.json'))
  const survey=JSON.parse(read('../roadmap/survey.json')).buildings
  const photos=JSON.parse(read('../roadmap/photos.json'))
+ const stories=JSON.parse(read('building-stories.json'))
  for(const b of records){
+  b.story=stories[b.key]||b.about
   const set=new Set(b.sites)
-  const pts=survey.filter(f=>set.has(f.id)).flatMap(f=>f.rings.flat())
+  const footprints=survey.filter(f=>set.has(f.id))
+  b.footprints=footprints.map(({id,sheet,confidence})=>({id,sheet,confidence}))
+  const pts=footprints.flatMap(f=>f.rings.flat())
   if(!pts.length&&b.key!=='Union')throw Error('No footprint '+b.name)
   b.pin=pts.length?[0,1].map(i=>{
    const values=pts.map(p=>p[i])
@@ -90,14 +98,14 @@ export function buildAtlas(model,files,people,receive=()=>{}){
   for(const p of photos.filter(p=>set.has(p.site))){
    if(b.photos.some(([url])=>url===p.url))continue
    const src=p.license?'data:image/jpeg;base64,'+read('../roadmap/'+p.id+'.b64').trim():''
-   b.photos.unshift([p.url,[p.title,p.date,p.credit,p.license?'CC '+p.license.toUpperCase():''].filter(Boolean).join(' Ã‚Â· '),src])
-   b.refs[p.url]=p.subject+' Ã‚Â· '+p.credit
+   b.photos.unshift([p.url,[p.title,p.date,p.credit,p.license?'CC '+p.license.toUpperCase():''].filter(Boolean).join(' · '),src])
+   b.refs[p.url]=p.subject+' · '+p.credit
   }
  }
  const skyline=portraits(source,records)
+ const city=playerData(model,records)
  const directory=JSON.stringify(records).replaceAll('<','\\u003c')
 
- const city=playerData(model)
  const spine=denisonSpine(city),south=wacoSpine(city)
  const atlasFeet=vm.runInNewContext(shared('registration.js')+';atlasFeet')
  registerHarwood(city,p=>point(atlasFeet(p)))
@@ -110,7 +118,9 @@ export function buildAtlas(model,files,people,receive=()=>{}){
   '\n;atlasNetwork(city,[],collect);({corridor,briBoard,returnLine,pamphletId,routes:atlasNetwork(city,linesCatalog.services,null,false)})',{city,linesCatalog:catalog,collect:roads=>{city.railAccess=railAccess(roads,p=>point(atlasFeet(p)))}})
  const electric=(name,path)=>compileDenison(path,{...api,route:api.routes.find(r=>r.name===name)})
  const interurban=[...electric('Denison line',spine),...electric('Waco line',south)]
- receive([...compileBelmont(city),...compileCars(city,api.routes),...compileRoad(city,api.routes)],interurban,compileCoaches(api),compileRail(api),landscape(model,city))
+ const terrain=landscape(model,city),rail=compileRail(api)
+ terrain.bridges=[compileCrossing(terrain,rail,atlasFeet)]
+ receive([...compileBelmont(city),...compileCars(city,api.routes),...compileRoad(city,api.routes)],interurban,compileCoaches(api),rail,terrain)
  const payload=JSON.stringify(city).replaceAll('<','\\u003c')
  const {carriers,services}=JSON.parse(read('services.json'))
  const local=JSON.parse(payload).routes
@@ -121,8 +131,12 @@ export function buildAtlas(model,files,people,receive=()=>{}){
   if(!plates[r.image]||!r.companies.length||r.companies.some(k=>!carriers[k])||r.points.length<2||!r.references.length)throw Error('Incomplete service: '+r.name)
  }
  const routes=JSON.stringify({carriers,plates,localImages,services:services.map(({references,...record})=>record)})
- const code=source+'\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+'const linesCatalog='+routes+';\n'+read('paper.js')+'\n'+read('routes.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js')).replace('/*:play-guide*/',()=>read('../src/service-list.ts')+'\n'+read('play-map.js'))
- const styles=shared('style.css')+shared('game-map.css')+read('style.css')+read('directory.css')+read('routes.css')+read('paper.css')+read('play-map.css')
+ // Export only the segments needed by the bridge viewer.
+ const crossings=terrain.bridges.map(b=>({...b,tracks:b.tracks.map(t=>({...t,
+  points:rail.arms[t.arms[0]].points.filter(p=>p.z>=b.south-6&&p.z<=b.north+6&&Math.abs(p.x-b.cx)<42).map(({x,z})=>({x,z}))
+ }))}))
+ const code=source+'\nconst bridgeRegister='+JSON.stringify(crossings)+';\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+'const linesCatalog='+routes+';\n'+read('paper.js')+'\n'+read('routes.js')+'\n'+read('audit.js')+'\n'+read('block-inspector.js')+'\n'+read('streets.js')+'\n'+read('bridge-view.js')+'\n'+read('bridges.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js')).replace('/*:play-guide*/',()=>read('../src/service-list.ts')+'\n'+read('play-map.js'))
+ const styles=shared('style.css')+shared('game-map.css')+read('style.css')+read('directory.css')+read('routes.css')+read('paper.css')+read('streets.css')+read('block-inspector.css')+read('audit.css')+read('bridges.css')+read('play-map.css')
  const html=read('template.html').replace('<!--:styles-->',()=>styles).replace('/*:code*/',()=>code)
  fs.writeFileSync(here('index.html'),html)
  return html

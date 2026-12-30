@@ -1,3 +1,4 @@
+import {plazaLead} from '../model/crossing.mjs'
 import {survey,reduce} from './local/belmont.mjs'
 import {envelope} from './coaches.mjs'
 import {railroads,assignments,engines} from '../atlas/vehicles.mjs'
@@ -73,7 +74,7 @@ function approach(raw,back,track,restricted){
   let s=0
   return path.map((p,i)=>({x:+p.x.toFixed(5),z:+p.z.toFixed(5),s:i?s+=gap(path[i-1],p):0}))
  }
- const remote=station([back?axis[0]:axis.at(-1),...raw.slice(cut+1)]),points=station(axis),end=points.at(-1).s
+ const remote=station([back?axis[0]:axis.at(-1),...raw.slice(cut+1)]),points=station(north?plazaLead(axis,track,back):axis),end=points.at(-1).s
  // Meter simultaneous departures until the other consist clears the ladder.
  const limitAt=d=>restricted&&d<1150?4.6:d<380?8:d<1300?15:d<4000?21:29
  let minRadius=Infinity
@@ -128,7 +129,7 @@ export function compileRail(api){
     if(i===k||i===k-1){
      const incoming=i<k
      if(incoming)raw.reverse()
-     const restricted=!incoming&&!back&&['California Sunshine Special','Sunbeam'].includes(card.name)
+     const restricted=!incoming&&(back?card.name==='Twin Star Rocket':['California Sunshine Special','Sunbeam'].includes(card.name))
      const key=JSON.stringify([track,incoming,restricted,raw])
      if(!used.has(key)){used.set(key,arms.length);arms.push(approach(raw,incoming,track,restricted))}
      return {arm:used.get(key)}

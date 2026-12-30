@@ -31,8 +31,6 @@
 .jumps,.bands{display:flex;gap:4px;overflow:auto;padding-block:6px}
 .bands span{border-top:6px solid var(--ink);min-width:95px;font:600 13px system-ui;padding-top:4px}
 .bands span:nth-child(even){border-color:var(--trim)}
-.annotationTools,.proof{font:15px/1.5 system-ui}
-.annotationTools{margin-top:22px}
 .legend{display:flex;gap:12px;flex-wrap:wrap}
 .paperDialog .note{display:inline;padding:0;border:0;background:none;text-align:inherit;font:inherit;color:inherit;border-radius:0;text-decoration-line:underline;text-underline-offset:3px}
 .paperDialog .Verified{color:#146039;text-decoration-style:solid}
@@ -41,10 +39,6 @@
 .paperDialog .Invented{color:#99202b;text-decoration-style:double}
 .timesheet thead:has(.note) th{background:#f6edd9;color:#202924}
 .note:is(:hover,[aria-current]){background:#ffe393;outline:2px solid #be882e}
-.proof{flex:0 0 33%;padding:20px;box-sizing:border-box;overflow:auto;background:#fdf8ec;border-left:2px solid #cabc9d;overflow-wrap:anywhere}
-.fold:has(.proof){width:min(96vw,1500px)}
-.proof h4{margin:18px 0 4px;color:#18453f}
-@media(max-width:740px){.proof{position:fixed;inset:6% 3%;z-index:9;box-shadow:0 0 0 100vmax #041c1bd9}.fold:has(.proof){width:100%}}
 .print .mast{display:flex;align-items:center;gap:18px;font-size:clamp(16px,2vw,23px);border-bottom:2px solid var(--trim);line-height:1.08}
 .mast small{display:block;font:600 11px system-ui;letter-spacing:.14em;margin-top:6px}
 
@@ -77,13 +71,10 @@
 .lineBody [data-open]{margin-left:12px}
 .lineBody [data-open]:first-of-type{margin-left:0}
 .paperDialog .note{min-height:0}
-.proof h2,.proof h3{color:#1a3930}
 .paperDialog .print{padding-top:6px}
 .paperNav{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .paperDialog .paperNav button{display:inline-flex;align-items:center;gap:6px;background:none;border:none;font:500 14px system-ui;color:var(--ink);padding:0;min-height:44px}
 .paperNav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-@media(min-width:741px){.fold .proof{position:sticky;top:0;align-self:flex-start;max-height:90dvh}}
-@media(max-width:740px){.paperDialog:has(.proof){overflow:hidden}}
 .paperDialog .inkLink{background:none;color:var(--ink);font:inherit;border:none;border-radius:0;border-bottom:1px dotted currentColor;padding:2px 0;letter-spacing:inherit}
 .paperDialog .inkLink:hover,.paperDialog .paperNav button:hover{text-decoration:underline}
 .paperDialog #rideWay{font:600 14px system-ui;margin-left:.5em;white-space:nowrap}
@@ -104,10 +95,6 @@
 .timesheet table{display:inline-table;vertical-align:top}
 .timesheet .endSpace{display:inline-block;height:1px}
 .timesheet th{white-space:normal}
-.annotationTools{border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent);padding-top:5px;margin-top:16px}
-.annotationTools label{display:inline-flex;gap:9px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}
-.paperDialog #annotationMode{appearance:auto;accent-color:var(--ink);flex:0 0 16px;width:16px;height:16px;min-width:16px;min-height:16px;padding:0;margin:0;cursor:pointer}
-.annotationTools .legend{font-size:13px;gap:6px 16px}
 .inkLink:focus-visible,.dayChoice:focus-within{outline-offset:3px}
 .print .timesheet thead th{font-weight:700}
 .print .timesheet thead [data-hour]{white-space:nowrap}

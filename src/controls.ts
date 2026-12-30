@@ -66,6 +66,8 @@ let atlasOpenedAt=0,atlasFromMenu=false,atlasParent='',gamePage='',mapOrigin=''
 // The top window owns all in-game entries, including tabs in the srcdoc frame.
 function atlasTab(){
  if(typeof location==='undefined')return ''
+ if(/^#atlas\/bridges(?:\/BR-[0-9]+)?$/.test(location.hash))return location.hash.slice(7)
+ if(/^#atlas\/streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?$/.test(location.hash))return location.hash.slice(7)
  if(/^#atlas\/buildings(?:\/[a-zA-Z0-9-]+)?$/.test(location.hash))return location.hash.slice(7)
  if(/^#atlas\/routes(?:\/[a-z0-9-]+){0,6}$/.test(location.hash))return location.hash.slice(7)
  return location.hash==='#atlas/photos'?'photos':
@@ -83,7 +85,7 @@ function openAtlas(origin='',route='',request=null){
  if(panel&&panel!=='game-menu'&&!route)return
  atlasParent=panel
  atlasReturn=origin||document.activeElement?.id||''
- gamePage=route||(mode!=='intro'&&!atlasTab()?'game-map':'')
+ gamePage=route||(origin!=='atlas'&&mode!=='intro'&&!atlasTab()?'game-map':'')
  mapOrigin=gamePage
  atlasDialog.setAttribute('aria-label',gamePage?'Map and transit':'Dallas 1947 Atlas')
  atlasFrame.title=gamePage?'Map and transit':'Dallas 1947 Atlas'
@@ -134,7 +136,11 @@ addEventListener('message',(e:MessageEvent)=>{
  if(e.data?.type==='walk-here'&&mode==='foot'&&!viewing&&!blink){
   const data=e.data.point
   if(typeof data?.name!=='string'||data.name.length>200||!Array.isArray(data.center)||data.center.length!==2||!data.center.every(Number.isFinite)||!cityLimit(data.center).inside)return
-  const q=walkingArrival(atlasSurvey(data.center))
+  const target=atlasSurvey(data.center)
+  if(data.surface!==undefined&&!relief.choices(target).some(c=>c.id===data.surface)){
+   closeAtlas();resume();notify('No open path on that level');return
+  }
+  const q=walkingArrival(target,null,data.surface)
   closeAtlas()
   if(q)visitNeighborhood(data.name,q)
   else {resume();notify('No open path nearby')}
@@ -204,8 +210,15 @@ addEventListener('message',(e:MessageEvent)=>{
   return
  }
  if(e.data==='atlas:ready')return syncAtlas()
- if(typeof e.data!=='string'||!/^atlas:(routes(?:\/[a-z0-9-]+){0,6}|photos|game-map|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(e.data))return
+ if(typeof e.data!=='string'||!/^atlas:(routes(?:\/[a-z0-9-]+){0,6}|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|game-map|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(e.data))return
  const tab=e.data.slice(6)
+ if(gamePage&&tab.startsWith('bridges/')){
+  gamePage=''
+  atlasDialog.setAttribute('aria-label','Dallas 1947 Atlas')
+  atlasFrame.title='Dallas 1947 Atlas'
+  history.pushState(null,'','#atlas/'+tab)
+  syncAtlas();return
+ }
  if(gamePage){
   if(tab==='routes'&&mapOrigin!=='game-map')return closeAtlas()
   gamePage=tab.startsWith('routes/')?tab:'game-map'
@@ -221,7 +234,7 @@ addEventListener('hashchange',()=>{
 })
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
- if(e.key.toLowerCase()==='r'&&!panel&&mode==='intro'){e.preventDefault();openAtlas();return}
+ if(e.key.toLowerCase()==='r'&&!panel){e.preventDefault();openAtlas('atlas');return}
  if(mode==='intro')return
  if(e.key.toLowerCase()==='l'&&!panel){e.preventDefault();flipLook()}
  if(e.key.toLowerCase()==='v'&&!panel)toggleAudio()

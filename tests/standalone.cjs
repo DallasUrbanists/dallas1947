@@ -101,7 +101,7 @@ assert.match(html,/<button class="primary" id="enter" disabled>/)
 assert.match(html,/<div class="actions"><button/)
 ids.enter.disabled=true
 // The browser executes the standalone script as a strict ES module.
-vm.runInContext('"use strict";\n'+code,env)
+vm.runInContext('"use strict";\n'+(process.argv.includes('--elevation')?require('./crossing.cjs')(code):code),env)
 assert.equal(ids.load.hidden,true,'Boot must hide loading/error status')
 assert.equal(ids.enter.disabled,false,'Boot must enable Explore Dallas')
 assert.equal(ids.enterLabel.textContent,'Explore Dallas')
@@ -109,6 +109,9 @@ assert.equal(ids.enterSpinner.hidden,true)
 assert.equal(ids.enterArrow.hidden,false)
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
+if(process.argv.includes('--elevation')){require('./elevation.cjs')(state);process.exit(0)}
+if(process.argv.includes('--bridges')){require('./bridges.cjs')(state);process.exit(0)}
+if(process.argv.includes('--placement')){require('./placement.cjs')(state);process.exit(0)}
 if(profile>0){
  const counters=()=>({calls,vertices,live,uploads,released,bytes,peakBytes,heap:process.memoryUsage().heapUsed})
  require('./profile.cjs')(state,counters,performance.now()-begin)

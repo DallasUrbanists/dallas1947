@@ -96,13 +96,13 @@ function sweepOrbit(anchor,offset,safe,radius=.18,project=fromMetres){
  let lastSafe=0
  for(let j=1;j<=n;j++){
   const f=j/n,y=anchor.y+offset.y*f,p={x:anchor.x+offset.x*f,z:anchor.z+offset.z*f}
-  if(y<.40)break
+  if(y<(relief.active?relief.ground(p):0)+.40)break
   let clear=true
   // Use a centre ray near the pivot so a player close to a wall doesn't trap the rig.
   const r=radius*Math.min(1,length*f/.48)
   for(const [x,z] of [[0,0],[r,0],[-r,0],[0,r],[0,-r]]){
    const q=project({x:p.x+x,z:p.z+z})
-   if(!Number.isFinite(q.x+q.z)||!safe(q,y)){clear=false;break}
+   if(!Number.isFinite(q.x+q.z)||relief.active&&!relief.free({x:p.x+x,z:p.z+z},y-.15,.30)||!safe(q,y)){clear=false;break}
   }
   if(!clear)break
   lastSafe=f
@@ -201,7 +201,8 @@ function chooseOrbit(anchor,yaw,pitch,d,safe,project,space,old=null,assist='bala
 }
 function avatarFor(base){
  const p=metres(base),ground=terminalDistrict(base)?.237:beyondSurvey(base)?.038:curb(base)<7.7?.013:.155+Math.max(0,courthouseFoot(base),municipalFoot(base),ferrisRise(base),porchRise(base),elmLanding(base))
- return {...p,y:ground,yaw:mode==='bench'?bench.yaw:avatarYaw,clip:mode==='bench'?'sit':walking?'walk':'idle',reference:base}
+ const y=relief.active?ground*relief.trimWeight(p)+surfaceRise(base,p):ground
+ return {...p,y,yaw:mode==='bench'?bench.yaw:avatarYaw,clip:mode==='bench'?'sit':walking?'walk':'idle',reference:base}
 }
 // Freeze the rendered view, including any street corner correction. Keep the
 // follow target at a constant height so the walking cycle cannot move the lens.

@@ -184,7 +184,7 @@ function town(furniture,wallsBySide,overhead=null){
  buildStore(g,wallsBySide)
  g.set();localWires(overhead||g,furniture);g.set();if(MILESTONE>=4)regionalFixtures(g);g.set();curbFurniture(furniture)
  g.set()
- g.tile(490,-30,1980,1300,-.002,'7a7974')
+ // The downtown base is cut in survey space after projecting this batch.
  for(const b of cells){
    g.set();roundedWalk(g,b)
    for(let i=0;i<4;i++){

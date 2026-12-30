@@ -13,7 +13,7 @@ assert.match(html,/\.paperMap\s*>\s*\.todayMap\s*\{[^}]*position:\s*absolute;[^}
 assert(html.includes('>Split</button>'))
 assert(html.includes('role="slider"'))
 assert(html.includes('#game-map{background-color:#f8f4f0}'))
-const code=read('atlas/paper.js')+'\n'+read('roadmap/map-layout.js')+'\n'+read('atlas/app.js').split('const map=openMap()')[0]
+const code=read('atlas/audit.js')+'\n'+read('atlas/paper.js')+'\n'+read('roadmap/map-layout.js')+'\n'+read('atlas/app.js').split('const map=openMap()')[0]
  .replace('/*:play-guide*/',()=>read('src/service-list.ts')+'\n'+read('atlas/play-map.js'))
  .replace('/*:surface*/',()=>read('roadmap/map-surface.js')).replace('return {journeyView,resize','return {atlasLineStyle,cornerCandidates,sameCorner,transitPoints,transitStyle,testLayers(map,list,today){modern=map;layers=list;todayOn=today;syncLandscape();modern=null;todayOn=false},landscapeGroup,paperRuns,paperOverlay,draw,visible,allRoutes,pick,canvas,menu,chooser,info,clear,journeyView,resize')+'\nopenMap()'
 const setup=(city,linesCatalog,width,code)=>{

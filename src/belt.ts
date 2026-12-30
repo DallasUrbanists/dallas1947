@@ -137,6 +137,7 @@ function corridorWalk(p){
 function corridorBatch(cell,detail){
  const g=new Batch()
  for(const p of cell.railway){
+  if(relief.deckAt(p))continue
   g.set(p.x,p.z,p.yaw)
   const l=p.len
   g.tile(0,0,4.19,l+.24,.032,'827565')
@@ -167,6 +168,7 @@ function corridorBatch(cell,detail){
   g.cable([0,LOCAL_DATA.wire,-l/2],[0,LOCAL_DATA.wire,l/2],.049,ink)
  }
  for(const p of cell.roads){
+  if(relief.bridgeAt(p))continue
   g.set(p.x,p.z,p.yaw)
   const l=p.len
   if(p.main&&p.outer){
@@ -273,10 +275,11 @@ function corridorBatch(cell,detail){
 }
 function streamCorridor(renderer){
  const live=new Map(),ground=new Batch()
- ground.tile(0,0,5200,5200,-.036,'89905e')
+ if(relief.active)groundTile(ground,0,0,60000,60000,-.036,'89905e')
+ else ground.tile(0,0,5200,5200,-.036,'89905e')
  const grass=renderer.create(ground)
  return eye=>{
-  grass([eye.x,0,eye.z,0])
+  grass(relief.active?[0,0,0,0]:[eye.x,0,eye.z,0])
   const range=Math.min(districtView(),grade().far*1.85)
   const rad=range+155
   for(const [k,mesh] of live){
