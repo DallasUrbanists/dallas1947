@@ -447,7 +447,7 @@ function show(which){
  uiBeforePanel(which);keys.clear();crossing=null;panel=which
  releaseLook(true)
  audioPause(true)
- $('sheet').className=which==='camera'?'cameraSheet':which==='talk'?'conversation':uiMapPages.includes(which)?'atlas':''
+ $('sheet').className=which==='camera'?(mode==='intro'?'cameraSheet':'cameraSheet liveCamera'):which==='talk'?'conversation':uiMapPages.includes(which)?'atlas':''
  $('sheet').hidden=false
  const out=$('contents')
  let i=aboard()?(train.waiting?train.i:train.next):nearest(player)
