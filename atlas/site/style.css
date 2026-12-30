@@ -1,6 +1,10 @@
 *{box-sizing:border-box}
 :root{--paper:#f8f5ec;--card:#fffdf6;--ink:#183932;--muted:#586961;--line:#d6d4c3;--accent:#a13c22;--tint:#e5ebdf;--link:#196050;--rail:238px;--side:318px;color-scheme:light}
-:root[data-theme=dark]{--amber:#f7cc80;--paper:#142522;--card:#20342e;--ink:#f5eedc;--muted:#c1cdc2;--line:#41574e;--accent:#f29e77;--tint:#304940;--link:#9dd9bc;color-scheme:dark}
+:root[data-theme=dark]{--amber:#f7cc80;--paper:#1b1c1f;--card:#26282c;--ink:#f5f0e6;--muted:#c1c3c8;--line:#474a50;--accent:#f2aa82;--tint:#383b41;--link:#9dd9bc;color-scheme:dark}
+:root[data-theme=dark] header{background:#151619}
+:root[data-theme=dark]:not(.audit) #audit i{background:#636770}
+:root[data-theme=dark] .hero{background:var(--card);color:var(--ink);border-color:#786352;box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px #625447}
+:root[data-theme=dark] .hero :is(.tag,.engine span){color:var(--accent)}
 [hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
 a{color:var(--link);text-decoration:none}
@@ -98,7 +102,9 @@ h3{margin-bottom:10px}
 .actions{margin-top:16px;flex-wrap:wrap}
 .fact{padding:7px 0;border-top:1px solid var(--line);font-size:14px}
 .fact b{text-align:right}
-.large>.extra:not(:empty){padding:0 24px 28px}
+.card.large+#slot:not(:empty){margin-top:20px}
+.related h2{display:flex;align-items:baseline;gap:10px}
+.related h2:after{content:"";align-self:center;flex:1;border-top:1px solid var(--line)}
 .list{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
 .card.small{display:grid;grid-template-columns:90px 1fr;box-shadow:none}
 .small .body{padding:12px 24px 12px 12px;gap:3px}
@@ -168,7 +174,7 @@ dialog::backdrop{background:#061812cb}
  .lead{display:block}.media.large{min-height:230px}
  .intro{padding:19px}
 }
-@container(max-width:500px){.grid{grid-template-columns:1fr}.hero p{font-size:16px}.directory{gap:14px}.directory h3{font-size:20px}kbd{display:none}.large>.extra:not(:empty){padding:0 12px 12px}.tools{gap:3px}.tools #float{font-size:13px;padding:5px}.tools form{width:auto;min-width:0;flex:1}}
+@container(max-width:500px){.grid{grid-template-columns:1fr}.hero p{font-size:16px}.directory{gap:14px}.directory h3{font-size:20px}kbd{display:none}.tools{gap:3px}.tools #float{font-size:13px;padding:5px}.tools form{width:auto;min-width:0;flex:1}}
 @media(max-width:720px){
  header{padding:0 12px;gap:8px;height:84px;flex-wrap:wrap}
  .mast{font-size:22px;width:auto}header nav{order:4;width:100%;height:34px}

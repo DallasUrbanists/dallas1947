@@ -71,9 +71,15 @@ Use a green underlined action for evidence, amber for probable or inferred infor
 
 ## Cards and motion
 
+**One card represents one entity. A page brings cards and other material together.** A large card holds the entity’s picture, name, identifying text, simple key-value facts and actions. Scalar values, counts and short comma-separated values are welcome. If an item needs its own fields, link, or controls, give it a place in a separate section on the page.
+
+Keep cards flat at every size. Never put another card, a bulleted or numbered list, a table or a collection of cards inside a card. Put maps, diagrams, timetables and related collections alongside the primary card on the page. Only the selected entity takes part in the card transition. Surrounding sections appear after it settles.
+
+For example, Dallas Union Terminal’s main card can say “43 train calls” and “22 services.” The Calls section below it presents all 43 occurrences as small cards. Each call can show its direction and track. The map opens between the station card and the related sections.
+
 | Size | Use | Interaction |
 | --- | --- | --- |
-| Main · large | The entry itself. Full-width card with all its information, diagrams, facts and related entries. | Always show translucent arrows and dots for multiple slides. The picture opens the lightbox. |
+| Main · large | Full-width summary of the page’s primary entity, with its gallery and simple facts. | Always show translucent arrows and dots for multiple slides. The picture opens the lightbox. |
 | Catalog · medium | Browse a collection. Retain the title, picture and distinguishing facts. | Keep dots visible. Reveal arrows on hover, focus or focus within. Use swipe and touch-friendly controls on touch devices. The body opens the entry. |
 | List · small | Calls, connecting streets, buildings, search results and other related subjects. | The whole surface opens the entry, including its picture. No gallery controls. Include contextual facts such as destination and track. |
 
@@ -111,7 +117,7 @@ Use one palette and one layer specification keyed by feature class. Resolve both
 | Names | Dark green with an ivory halo | Major places first, street names from zoom 14 |
 | Selection | Brick red, light casing, clear endpoints | Fixed screen-space emphasis |
 
-Light and dark change the website, panels and map controls only. Map tiles, labels and highlights keep the same colors. Compare screenshots at identical coordinates for each year, divider position, theme and zoom threshold. Check sparse 1947 areas separately from alignment errors. If the comparison cannot load, keep 1947 usable and explain the failure.
+Light and dark change the website, panels and map controls only. In dark theme, use iron gray for page, masthead, navigation, drawer and card surfaces. Reserve green for interactive accents and copper for labels. Map tiles, labels and highlights keep the same colors. Compare screenshots at identical coordinates for each year, divider position, theme and zoom threshold. Check sparse 1947 areas separately from alignment errors. If the comparison cannot load, keep 1947 usable and explain the failure.
 
 ## Guides
 

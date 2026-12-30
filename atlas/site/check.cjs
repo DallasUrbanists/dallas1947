@@ -51,6 +51,31 @@ async function check(browser){
  await page.keyboard.press('Escape')
  await click('.card .body')
  assert.equal(await state(()=>current),'stations/ST-001')
+ // Check every entry, including both occurrences of a round-trip service.
+ const invalidCards=await state(()=>{
+  const sample=document.createElement('template')
+  return records.filter(r=>{
+   sample.innerHTML=detail(r)+card(r)+card(r,'small')
+   const fragment=sample.content
+   return fragment.querySelectorAll('.card.large').length!==1||
+    fragment.querySelector('.card :is(.card,.list,.grid,ul,ol,table,#slot,.related)')
+  }).map(r=>r.id)
+ })
+ assert.deepEqual(invalidCards,[])
+ await click('[data-map="inline"]')
+ assert(await page.isVisible('#page > #slot > #world.inline'))
+ await click('[data-map="inline"]')
+ await click('#theme')
+ assert(await state(()=>['body','header','#tree','.card.large','.card.small'].every(selector=>{
+  const [r,g,b]=getComputedStyle($(selector)).backgroundColor.match(/\d+/g).map(Number)
+  return Math.max(r,g,b)-Math.min(r,g,b)<12&&r<60
+ })))
+ await click('.large .prev')
+ await page.mouse.move(0,0)
+ await page.waitForTimeout(150)
+ await page.screenshot({path:'reports/atlas-station-dark.png'})
+ await click('.large .next')
+ await click('#theme')
  const calls=page.locator('.card.small[data-id^="routes/"]')
  assert.equal(await calls.count(),43)
  await calls.nth(1).locator('a').click()

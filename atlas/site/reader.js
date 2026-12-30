@@ -152,7 +152,7 @@ function related(label,ids){
  }
  return `<h2>${esc(label)} <small>${ids.length}</small></h2>${list(ids)}`
 }
-function detail(r){
+function mainCard(r){
  const facts=Object.entries(r.facts).filter(([,v])=>v!==undefined&&v!==null)
  const notes=[...new Set(Object.values(r.notes).filter(v=>['Probable','Inferred','Unknown','Confirmed'].includes(v)))]
  return `<article class="card large" data-id="${r.id}"><div class="lead">${media(r,'large')}
@@ -161,8 +161,12 @@ function detail(r){
  <div class="extra">${facts.map(([k,v])=>`<div class="fact"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}
  ${r.credit?`<a href="${esc(r.credit)}" target="_blank" rel="noopener">Photograph credit ↗</a>`:''}
  <div class="actions"><button data-map="inline">Map here</button><button data-map="float">Float map ↗</button>${evidence()}${notes.map(v=>evidence(v)).join('')}</div></div></div></div>
- <div id="slot"></div>
- <div class="extra">${Object.entries(r.links).filter(([,ids])=>ids.length).map(([label,ids])=>related(label,ids)).join('')}</div></article>`
+ </article>`
+}
+function detail(r){
+ const sections=Object.entries(r.links).filter(([,ids])=>ids.length)
+  .map(([label,ids])=>`<section class="related">${related(label,ids)}</section>`)
+ return mainCard(r)+'<div id="slot"></div>'+sections.join('')
 }
 function home(){
  return `<section class="hero"><div><span class="tag">City guide &nbsp; / &nbsp; March 1947</span>

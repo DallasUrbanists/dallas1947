@@ -105,6 +105,11 @@ for(const b of bridges)entry('bridges/'+b.id,b.name,b.area,[[b.center]],{Structu
 const river=city.objects.find(o=>o.name==='Trinity River')
 entry('terrain/TR-001',river.name,'River',river.paths,{}, {Record:'TR-001'},null,{'Nearby':['bridges/BR-001']})
 for(const item of Object.values(items)){
+ // Put structured data in page sections. Cards accept only simple facts.
+ for(const [label,value] of Object.entries(item.facts)){
+  if(value!=null&&!['string','number','boolean'].includes(typeof value))
+   throw Error(item.id+' · '+label+' needs a page section or a scalar summary')
+ }
  for(const [k,values] of Object.entries(item.links))item.links[k]=[...new Set(values.filter(id=>items[id]))]
  if(!images[item.art])delete item.art
  if(!item.paths.flat().every(p=>Number.isFinite(p[0]+p[1])))throw Error(item.id)
