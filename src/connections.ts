@@ -229,7 +229,7 @@ function streetcarPicker(i,j){
   const trip=Number($('carTime').value)||0
   const schedule=['friday','saturday','sunday'][Math.min(2,day)]
   const route=(r.viaLakewood?'23':r.line)+'/'+schedule+'/'+(r.inbound?'return':'out')+'/'+trip
-  openAtlas('streetcarMap','routes/drt-'+route)
+  openAtlas('streetcarMap','routes/drt-'+route,{key:r.index,stop:j,day,trip})
  }
 }
 function networkPage(){

@@ -71,13 +71,15 @@ function atlasTab(){
  return location.hash==='#atlas/photos'?'photos':
   ['#atlas','#atlas/game-map'].includes(location.hash)?'game-map':''
 }
+let mapRequest=null
 function syncAtlas(refreshScene=true){
  if(!atlasDialog.open)return
- if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',game:!!gamePage,parentPanel:!!atlasParent,playing:mode!=='intro',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,through:r.through,inbound:!!r.inbound,stop:r.stops[r.first??0].name,offset:r.stops[r.first??0].departure}))},'*')
+ if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',game:!!gamePage,travel:gamePage?{plans:gamePlans(),places:mapPlaces(),day:activeDay,request:mapRequest,reduced:reduced()}:null,parentPanel:!!atlasParent,playing:mode!=='intro',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,through:r.through,inbound:!!r.inbound,stop:r.stops[r.first??0].name,offset:r.stops[r.first??0].departure}))},'*')
  atlasFrame.contentWindow?.postMessage?.('atlas:view:'+(gamePage||atlasTab()||'game-map'),'*')
 }
 let atlasReturn=''
-function openAtlas(origin='',route=''){
+function openAtlas(origin='',route='',request=null){
+ mapRequest=request
  if(panel&&panel!=='game-menu'&&!route)return
  atlasParent=panel
  atlasReturn=origin||document.activeElement?.id||''
@@ -114,8 +116,9 @@ $('atlas').onclick=()=>openAtlas('atlas')
 atlasDialog.oncancel=e=>{e.preventDefault();closeAtlas()}
 addEventListener('message',(e:MessageEvent)=>{
  if(e.source!==atlasFrame.contentWindow||!atlasDialog.open)return
+ if(gamePage&&e.data?.type==='game-trip')return gameTrip(e.data)
  if(gamePage&&e.data==='play:resume'){atlasFromMenu=false;closeAtlas();return}
- if(gamePage&&mode!=='intro'&&['play:places','play:neighborhoods','play:transit'].includes(e.data)){
+ if(gamePage&&mode!=='intro'&&['play:places','play:neighborhoods','play:transit','play:departures'].includes(e.data)){
   const mapParent=atlasParent,focus=atlasReturn
   closeAtlas()
   uiTrail.push({page:'atlas',focus,mapParent,scroll:0})

@@ -99,7 +99,7 @@ function throughTraffic(out,r,t,day){
    const nextKey=back!=null?localKey(mate,back):null
    const key=waiting?nextKey:localKey(r,start)
    out.push({...v,key,nextKey:waiting?null:nextKey,route:sign.index,line:sign.line,kind:sign.kind,
-    age:clockAge,elapsed:clockAge,exitIn:edge?edge.seconds-clockAge:Infinity,returnName:edge?.returns[0]?.name,
+    serviceDay:waiting?localDay(serviceDay,Math.floor(back/86400)):serviceDay,age:clockAge,elapsed:clockAge,exitIn:edge?edge.seconds-clockAge:Infinity,returnName:edge?.returns[0]?.name,
     destination:sign.destination,name:v.turning?mate.destination:q.name,
     doorX:door.x,doorZ:door.z,sideX:q.sideX,sideZ:q.sideZ,load:Math.round(r.capacity*localFlow(t,day)*.76),
     capacity:r.capacity,half:r.half,width:r.width,door:r.door,floor:r.floor,truck:r.truck})

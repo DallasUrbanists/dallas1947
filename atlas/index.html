@@ -1222,6 +1222,97 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 .paperDialog .mapTuning input{width:9ch;height:auto;font:13px monospace;padding:2px;border:0;background:transparent;color:inherit;user-select:text}
 .paperDialog .mapTuning input[type=range]{width:clamp(80px,16vw,160px);accent-color:var(--ink);cursor:ew-resize}
 .mapTuning output{min-width:5ch}
+/* Only the embedded, paused game uses this chrome. */
+.playMap #playClock{color:#ffdf9f;font-weight:600;font-variant-numeric:tabular-nums;font-size:13px}
+.playMap .top{width:calc(100% - 40px)}
+.playMap #playTitle{font-size:25px}
+.playMap main:has(#game-map:not([hidden]))>nav{padding:6px 18px;gap:5px;min-height:56px;flex:none}
+.playMap main>nav button[data-play]{border:0;border-radius:7px;padding:0 14px;font-weight:650;justify-content:center;color:var(--ink)}
+.playMap main>nav button[data-play]:is(:hover,:focus-visible){background:#e4e6d6}
+.playMap main>nav button[data-play][aria-pressed=true]{background:#1b4c40;color:var(--card)}
+.playMap #atlasSearch{background:#fffdf7;border:1px solid #bbb7a6}
+.playMap #gmNow.live:not(.hasVehicle){display:none}
+.playMap main>nav button[data-play]{height:44px}
+.playMap main>nav button[data-play]:after{display:none}
+.playMap #gmInfo .tripOptions{display:flex;gap:8px}
+.playMap #gmInfo .tripOptions button:last-child:not(:only-child){text-align:right}
+.playMap #gmInfo .tripOptions button{font-size:13px}
+.playMap #gmInfo .tripOptions button:only-child{text-align:left}
+.playMap #gmInfo .tripDirection{margin:0 0 7px}
+.playMap #gmInfo .tripHead:empty{display:none}
+.playMap #gmInfo .tripHead:not(:empty){float:left;margin-right:10px}
+.playMap #gmInfo .tripHead:not(:empty)+strong{display:block;line-height:26px}
+.playMap #gmInfo .tripHead+h2,.playMap #gmInfo .tripHead+strong+h2{clear:both}
+.playMap #gmInfo .tripHead .tripBack{margin-bottom:0}
+.playMap #gmInfo .tripHead+h2{padding-top:8px}
+.playMap #game-map{--margin:14px}
+.playMap #gmInfo,.playMap #gmLayers{border:1px solid #c5bda7;background:#fffcf4;box-shadow:0 5px 20px #0a231d27}
+.playMap #game-map #gmInfo{width:min(340px,100% - 78px);padding:16px 17px;top:var(--margin);max-height:calc(100% - 70px);scrollbar-width:thin}
+.playMap #gmInfo h2{font:bold 24px/1.12 Georgia,serif;margin:6px 0 12px;padding-right:24px;outline:none}
+.playMap #gmInfo h3{font:bold 19px Georgia,serif;margin:16px 0 8px}
+.playMap #gmInfo strong{font-size:11px;letter-spacing:.11em;color:#91422e}
+.playMap #gmInfo p{line-height:1.4;margin:5px 0 10px}
+.playMap #gmInfo .gmClose,.playMap #gmLayers .gmClose{background:#eeeade;border-radius:50%;display:grid;place-items:center;width:36px;height:36px;margin:-5px -6px 0 0;position:relative;z-index:1}
+.playMap #gmInfo button:not(.gmClose){min-height:44px;line-height:1.32;font-size:14px}
+.playMap #gmInfo .tripBack{border:0;width:auto;min-height:32px;padding:4px 8px;margin:-3px 0 9px -6px;color:#1e5547}
+.playMap #gmInfo .tripText{color:#24594a}
+.playMap #gmInfo .tripRow{display:flex;align-items:center;gap:10px;min-height:33px}
+.playMap #gmInfo .tripRow b{min-width:32px;border-radius:6px;color:#fff;padding:6px 4px;text-align:center}
+.playMap #gmInfo .tripRow i{margin-left:auto;font:23px Georgia;color:#9d5839}
+.playMap #gmInfo .tripRow span{font-size:15px;overflow-wrap:anywhere}
+.playMap #gmInfo button small{display:block;font:400 13px/1.4 "Segoe UI",sans-serif;margin:3px 0 0}
+.playMap #gmInfo label{display:grid;gap:4px;margin:7px 0 10px;color:#445c52;font-size:13px;font-weight:600;min-width:0;grid-template-columns:minmax(0,1fr)}
+.playMap #gmInfo select,.playMap #gmLayers select{width:100%;min-width:0;min-height:44px;padding:6px;color:var(--ink);background:white;border:1px solid #bbb6a5;border-radius:6px;font-size:14px}
+.playMap #gmInfo .tripFields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.playMap #gmInfo .tripStation{font-weight:700}
+.playMap #gmInfo :is(.tripPrimary,[data-gm="visit"]){padding:10px;background:#205345;color:white;border-radius:7px;text-align:center;margin:4px 0}
+.playMap #gmInfo :is(.tripPrimary,[data-gm="visit"]):hover{background:#133c33}
+.playMap #gmInfo .tripTimes :is(button,div){display:flex;gap:9px;align-items:baseline;font-size:13px;min-height:36px;border-top:1px solid #ded7c4;padding:8px 5px;line-height:1.35}
+.playMap #gmInfo .tripTimes time{min-width:76px;font-variant-numeric:tabular-nums;color:#795032}
+.playMap #gmInfo .tripTimes [aria-pressed=true]{background:#e5ecda;color:#174438}
+.playMap #gmInfo button:focus-visible{outline-offset:-2px}
+.playMap #gmLayers{width:min(310px,96%);scrollbar-width:thin}
+.playMap #gmLayers label{min-height:42px}
+.playMap #gmLayers #gmLegend{font-size:13px}
+.playMap #gmLayers #gmLegend button{margin:6px 0 0}
+.playMap #gmLayers select{display:none}
+.playMap.mapReduced *{animation:none!important;transition:none!important}
+@media(max-width:840px){
+ .playMap #game-map{--margin:10px}
+ .playMap #game-map #gmInfo{top:62px;max-height:min(46dvh,calc(100% - 115px));padding:12px 15px}
+ .playMap #gmInfo h2{font-size:21px;margin-block:4px 6px}
+ .playMap .top{width:calc(100% - 24px)}
+ .playMap main:has(#game-map:not([hidden]))>nav{padding:4px 10px;min-height:52px;gap:2px}
+ .playMap main>nav button[data-play]{font-size:14px;padding:0 10px}
+ .playMap #gmInfo select{font-size:16px}
+}
+@media(max-width:550px){
+ .playMap>header .top{gap:10px;height:48px}
+ .playMap #playTitle{font-size:20px}
+ .playMap #playClock{font-size:11px}
+ .playMap #game-map .gmTools button{height:42px}
+ .playMap #gmInfo .tripFields{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5px}
+ .playMap #gmInfo .tripFields select{font-size:13px}
+ .playMap #gmInfo .tripRow span{font-size:14px}
+ .playMap #gmInfo .tripRow b{min-width:28px}
+ .playMap #gmInfo label{margin:2px 0 4px;gap:2px}
+ .playMap #gmInfo .tripDirection{font-size:13px;margin-bottom:4px}
+ .playMap #gmInfo .tripOptions button{padding-block:6px}
+ .playMap #gmInfo .tripStation{font-size:13px}
+ .playMap #gmInfo .tripTimes :is(button,div){padding-inline:2px}
+ .playMap #gmInfo .tripTimes :is(button,div){min-height:44px}
+}
+@media(max-width:370px){
+ .playMap main>nav button[data-play]{font-size:13px;padding:0 8px}
+ .playMap:has(#playBack:not([hidden])) #playClock{display:none}
+ .playMap #gmInfo .tripFields{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:500px) and (min-width:551px){
+ .playMap>header .top{height:44px}
+ .playMap #game-map #gmInfo{top:10px;max-height:calc(100% - 20px);width:min(330px,48%)}
+ .playMap #game-map:has(#gmInfo:not([hidden])) #gmScale{visibility:hidden}
+ .playMap #gmLayers{max-height:calc(100% - 68px)}
+}
 </style>
 </head>
 <body>
@@ -1231,13 +1322,13 @@ main:has(#routes:not([hidden]))>nav{padding:0 4.5%;border-top:0}
    <path d="M7 8Q21 3 35 8V28Q35 33 31 33H11Q7 33 7 28Z M7 20H35M7 10H35M16 10V20M26 10V20M14 33L8 40M28 33L34 40M10 37H32M16 6L13 2H29L26 6"/>
    <circle cx="21" cy="26.5" r="3.2"/><path d="M10 26H14M28 26H32"/></svg>Dallas <i>1947</i></div>
   <span class="stamp">Atlas</span>
-  <button id="playBack" hidden>‹ Back</button><strong id="playTitle" hidden>Map</strong>
+  <button id="playBack" hidden>‹ Back</button><strong id="playTitle" hidden>Map</strong><span id="playClock" hidden></span>
   <a class="return" id="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Back to game</a>
  </div>
 </header>
 <main>
  <nav aria-label="Atlas">
-  <button data-play="neighborhoods" hidden>Neighborhoods</button><button data-play="places" hidden>Downtown</button><button data-play="transit" hidden>Transit</button>
+  <button data-play="nearby" hidden>Nearby</button><button data-play="routes" hidden>Routes</button><button data-play="places" hidden>Places</button>
   <button aria-pressed="true" data-tab="game-map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M17 6l-3 8-8 4 4-9z"/></svg>Map</button>
   <button aria-pressed="false" data-tab="buildings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V8h5v13m0-18h10v18M12 7h1m2 0h1m-4 4h1m2 0h1m-4 4h1m2 0h1"/></svg>Buildings</button>
   <button aria-pressed="false" data-tab="routes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 12h16M12 3v9M8 19l-3 3m11-3 3 3M8 15v1m8-1v1"/></svg>Routes</button>
@@ -31050,7 +31141,14 @@ function mountPaperMap(p){
  const select=q=>root.querySelector('[data-slot="'+q.slice(1)+'"]')
  return openMap({root,active:p.active,other},select)
 }
+// Keep the shared callout layout, but show just the inspected line's
+// terminal badges in the game. Other lines remain selectable.
+const layoutTerminals=(...args)=>gameCallouts(...args)
 function openMap(inset=null,$=s=>document.querySelector(s)){
+ function gameCallouts(ends,...rest){
+  const route=selected?.type==='route'?selected:selected?.parent
+  return layoutTerminals(!inset&&route&&guide.active?ends.filter(end=>end.f===route):ends,...rest)
+ }
 
  const root=inset?.root||$('#game-map'),canvas=$('#gmCanvas'),key=$('#gmKey'),info=$('#gmInfo')
  const input=$('#gmSearch'),tip=$('#gmTip'),menu=$('#gmLayers')
@@ -31137,6 +31235,11 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     '<path d="M-5 -8 0 -16 5 -8"/><circle r="10"/></g>'+
     (!small&&v.line?'<text y="3.6" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700" font-size="10">'+esc(v.badge||v.line)+'</text>':'')+'</g>')
   }
+  const marker=guide.point||(guide.active&&selected&&selected!==pin&&selected.type!=='route'?selected.center:null)
+  if(marker){
+   const [x,y]=screen(marker)
+   symbols.push('<g pointer-events="none" transform="translate('+x+' '+y+')"><circle r="10" fill="#ffcc70" stroke="white" stroke-width="4"/><circle r="8" fill="none" stroke="#15392e" stroke-width="3"/></g>')
+  }
   if(pin){
    symbols.push('<g pointer-events="none" transform="translate('+screen(pin.center)+')"><path fill="#ac3f24" stroke="white" stroke-width="2" d="M0 0 Q-12-14-12-21 A12 12 0 1 1 12-21 Q12-14 0 0Z"/><circle cy="-21" r="4" fill="white"/></g>')
   }
@@ -31149,7 +31252,9 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   clear()
   move([...scene.center,W<620?.72:.95],duration)
  }
- function setScene(data,calendar){
+ function setScene(data,calendar,travel){
+  guide.configure(travel)
+  if(travel?.request?.view==='restore')return
   scene=data;day=calendar;meetDay=null;returnBoard=null
   $('#gmLocate').hidden=$('#gmLegend').hidden=!scene
   $('#gmPin').hidden=!scene||!pin
@@ -31157,12 +31262,16 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   now.classList.toggle('live',!!scene)
   if(!scene){
    now.textContent='Dallas · March 2, 1947'
-   if(selected)clear()
+   if(selected||!info.hidden||!menu.hidden)clear()
    queue();return
   }
   const car=scene.vehicles.find(v=>v.current)
   const heading=car?['N','NE','E','SE','S','SW','W','NW'][Math.round(car.angle/45)%8]:''
-  now.innerHTML=esc(scene.date+' · '+scene.clock)+'<small>'+esc(car?car.name+' · '+heading:'On foot')+'</small>'
+  if(guide.active){
+   $('#playClock').textContent=scene.date+' · '+scene.clock
+   now.classList.toggle('hasVehicle',!!car)
+  }
+  now.innerHTML=(guide.active?'':esc(scene.date+' · '+scene.clock))+'<small>'+esc(car?car.name+' · '+heading:'On foot')+'</small>'
   if(!root.hidden){resize();locate(0)}
   else {clear();scale=0}
  }
@@ -31332,6 +31441,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(inset){tip.hidden=!f;if(f)tip.textContent=f.name;return}
   if(scene&&unit!=null){
    const v=scene.vehicles[+unit],route=allRoutes.find(r=>r.service?pamphletId(r.service)===v.line:r.line&&r.line==(v.viaLakewood?23:v.line))
+   if(guide.active&&route){
+    const p=guide.match(route.service?pamphletId(route.service):'drt-'+route.line,!!v.inbound)
+    if(p)return guide.pickPlan(p)
+   }
    clear()
    return panel('<strong>'+(v.current?'Aboard':'In service')+'</strong><h2>'+esc(v.name)+'</h2>'+
     (route?go(route,'Show route')+button('data-schedule="'+(route.service?pamphletId(route.service):'drt-'+route.line)+'" data-reverse="'+Number(!!v.inbound)+'"','View timetable'):''))
@@ -31840,7 +31953,261 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    $('#atlasSearch span').textContent=''
   }
  }
+ // Included inside openMap. Use its feature index and camera, with gameplay
+// timetables supplied by the paused simulation. Never open an Atlas paper here.
+const guide=(()=>{
+ let data=null,entry=null,originDay=0,tab='',filter='',ticket=null
+ let focusedStop=false
+ const stack=[],plans=new Map(),routes=new Map()
+ const dates=['Fri · Feb 28','Sat · Mar 1','Sun · Mar 2','Typical day']
+ const idOf=r=>r.service?pamphletId(r.service):'drt-'+r.line
+ for(const r of allRoutes)routes.set(idOf(r),r)
+ const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+ const away=d=>d<2640?Math.round(d).toLocaleString('en-US')+' ft':(d/5280).toFixed(1)+' mi'
+ const at=(p,d,j,i)=>p.starts[d][j]+(p.rows?.[d]?.[j]||p.daily?.[d]||p.offsets)[i]
+ const options=(rows,value)=>rows.map(([v,text])=>'<option value="'+esc(v)+'"'+(v===value?' selected':'')+'>'+esc(text)+'</option>').join('')
+ const field=(name,label,rows,value)=>'<label>'+label+'<select data-field="'+name+'">'+options(rows,value)+'</select></label>'
+ const action=(name,text,cls='')=>button('data-action="'+name+'" class="'+cls+'"',text)
+ const row=(label,sub,badge='',color='')=>'<span class="tripRow">'+(badge?'<b style="background:'+esc(color||'#245944')+'">'+esc(badge)+'</b>':'')+
+  '<span>'+esc(label)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><i aria-hidden="true">›</i></span>'
+ const nav=()=>$$('[data-play]').forEach(b=>b.setAttribute('aria-pressed',String(tab===b.dataset.play&&!info.hidden)))
+ function reset(){
+  stack.length=0;tab='';ticket=null;focusedStop=false;nav()
+ }
+ function remember(){
+  if(info.hidden)return
+  stack.push({html:info.innerHTML,scroll:info.scrollTop,focusIndex:[...info.querySelectorAll('button,select')].indexOf(document.activeElement),
+   tab,filter,ticket,selected,focusedStop,query:mapQuery,view:flight?.to||[cx,cy,scale]})
+  if(stack.length>16)stack.shift()
+ }
+ function back(){
+  const s=stack.pop()
+  if(!s){clear();canvas.focus();return}
+  tab=s.tab;filter=s.filter;ticket=s.ticket;selected=s.selected;focusedStop=s.focusedStop
+  mapQuery=input.value=$('#atlasSearch span').textContent=s.query
+  info.innerHTML=s.html;info.hidden=false;info.scrollTop=s.scroll
+  nav();move(s.view,240)
+  info.querySelectorAll('button,select')[s.focusIndex]?.focus({preventScroll:true})
+ }
+ function render(html,focusField=''){
+  const before=stack.length?action('back','‹ Back','tripBack'):''
+  panel('<div class="tripHead">'+before+'</div>'+html)
+  nav()
+  const target=focusField?info.querySelector('[data-field="'+focusField+'"]'):info.querySelector('h2')
+  if(target){if(!focusField)target.tabIndex=-1;target.focus({preventScroll:true})}
+ }
+ function next(p,i,d=originDay){
+  const j=p.starts[d].findIndex((_,j)=>at(p,d,j,i)>=gameClock)
+  return j<0?null:{d,j,t:at(p,d,j,i)}
+ }
+ function link(p,i,sub=''){
+  const r=routes.get(p.id),n=next(p,i)
+  const time=n?paperTime(n.t):p.starts[originDay].length?'Last trip passed':'No service today'
+  const text=p.kind==='local'?p.to:r.name
+  const detail=[p.station?(p.outgoing?'To '+p.to:'From '+p.names[0]):'',sub,time].filter(Boolean).join(' · ')
+  return button('data-plan="'+p.key+'" data-stop="'+i+'"',row(text,detail,p.badge,r.color))
+ }
+ function nearby(){
+  const found=[]
+  for(const p of plans.values()){
+   let best=null
+   p.points.forEach((point,i)=>{
+    if(!point)return
+    const d=distance(scene.center,point)
+    if(!best||d<best.d)best={p,i,d}
+   })
+   if(best)found.push(best)
+  }
+  found.sort((a,b)=>a.d-b.d)
+  const near=found.filter(x=>x.d<=5280)
+  const list=(near.length?near:found.slice(0,5)).slice(0,20)
+  render('<strong>From your position</strong><h2>'+(near.length?'Nearby services':'Closest services')+'</h2>'+
+   action('departures','Stations &amp; terminals ›','tripText')+
+   list.map(({p,i,d})=>link(p,i,away(d)+' · '+(p.station||p.names[i]))).join(''))
+ }
+ function directory(refocus=false){
+  const entries=[...routes].map(([id,r])=>({id,r,group:r.service?.group||'Local'}))
+  const groups=[...new Set(entries.map(x=>x.group))]
+  const list=entries.filter(x=>!filter||x.group===filter)
+  render('<strong>Transit</strong><h2>Routes</h2>'+
+   field('group','Service',[['','All services · '+entries.length],...groups.map(k=>[k,k])],filter)+
+   list.map(({r})=>button('data-go="'+r.n+'"',row(r.service?r.name:match(idOf(r))?.to||r.name,r.service?r.address:r.from+' → '+r.to,r.line,r.color))).join(''),refocus?'group':'')
+ }
+ function openTab(name){
+  if(name===tab&&!info.hidden&&!ticket){clear();return}
+  clear();tab=name;filter=''
+  if(name==='places')render('<strong>Explore on foot</strong><h2>Places</h2>'+
+   action('places',row('Downtown guide','Buildings and landmarks'))+action('neighborhoods',row('Explore on foot','Choose a starting point'))+
+   '<h3>On the map</h3>'+data.places.map((p,i)=>button('data-place="'+i+'"',row(p.name,p.detail))).join(''))
+  if(name==='routes')directory()
+  if(name==='nearby'&&scene)nearby()
+ }
+ function match(id,reverse=false){
+  return [...plans.values()].find(p=>p.id===id&&!!p.reverse===reverse)
+ }
+ function inspect(f){
+  if(!data)return false
+  if(f.type==='route'){
+   const p=match(idOf(f))
+   if(p){showTrip(p);return true}
+  }
+  if(!f.parent){ticket=null;return false}
+  const ids=new Set((f.platform?.members||[f]).map(s=>idOf(s.parent)))
+  const links=[]
+  for(const p of plans.values()){
+   if(!ids.has(p.id))continue
+   const i=p.points.findIndex((pt,j)=>pt&&
+    (normalize(p.names[j])===normalize(f.name)||p.kind==='electric'&&f.name==='Dallas'&&j===p.first)&&
+    (p.kind!=='local'||distance(pt,f.center)<200))
+   if(i>=0)links.push(link(p,i,p.kind==='electric'?'To '+p.to:''))
+  }
+  selected=f;ticket=null
+  render('<strong>'+esc(kind(f))+'</strong><h2>'+esc(f.name)+'</h2>'+waypoint(f)+links.join('')+
+   [...ids].map(id=>go(routes.get(id),'Full route · '+routes.get(id).name)).join(''))
+  move(target(f.center,Math.max(scale,1.35),available()),320)
+  return true
+ }
+ function showTrip(p,stop=p.first,d=originDay,trip=null,focusField=''){
+  const r=routes.get(p.id)
+  if(!r)return
+  if(!p.points[stop])stop=p.first
+  if(!p.starts[d])d=originDay
+  const starts=p.starts[d]
+  const j=starts[trip]!=null?trip:next(p,stop,d)?.j??0
+  const mate=plans.get(p.mate)||match(p.id,!p.reverse)
+  if(ticket?.p!==p)focusedStop=false
+  ticket={p,stop,d,j}
+  const change=selected!==r
+  selected=r;tip.hidden=true;resetMapSearch()
+  visible.route=true
+  if(r.regional)visible.focus=false
+  sync()
+  const board=p.points.flatMap((pt,k)=>pt?[[k,p.names[k]]]:[])
+  const times=starts.map((_,k)=>[k,paperTime(at(p,d,k,stop))])
+  const arrival=p.rows?!p.outgoing:p.kind==='electric'&&p.reverse&&stop===p.first
+  const heading=p.kind==='local'?p.badge+' · '+p.to:r.name
+  const dayRows=dates.map((s,k)=>[k,s])
+  const when=times.length?at(p,d,j,stop):null
+  const summary=esc(p.names[0])+' → '+esc(p.names.at(-1))
+  const direction=mate?action('reverse','⇄ '+esc(mate.badge?mate.badge+' · '+mate.to:'To '+mate.to),'tripText'):''
+  const branch=p.id==='drt-22'&&!p.reverse&&match('drt-23')
+  render('<strong>'+esc(r.mode)+'</strong><h2>'+esc(heading)+'</h2>'+
+   (r.address&&p.kind!=='local'?'<p>'+esc(r.address)+'</p>':'')+
+   '<p class="tripDirection">'+summary+'</p><div class="tripOptions">'+direction+action('fit','Fit route','tripText')+'</div>'+(branch?action('branch','23 · Lakewood ›','tripText'):'')+
+   (board.length>1?field('stop','Board at',board,stop):'<p class="tripStation">'+esc(p.station||p.names[stop])+'</p>')+
+   '<div class="tripFields">'+field('day','Service day',dayRows,d)+(times.length?field('trip',arrival?'Arrival':'Departure',times,j):'')+'</div>'+
+   (times.length?((d===originDay&&when<gameClock?'<p>Earlier than game time</p>':'')+
+    action('meet',(arrival?'Meet arrival':'Meet at '+(p.kind==='rail'?'platform':'stop'))+' · '+esc(paperTime(when)),'tripPrimary')+
+    '<div class="tripOptions">'+action('center','Show stop','tripText')+(scene?action('pinStop','Set destination','tripText'):'')+'</div>'+
+    (p.rows?action('ride',p.incoming?'Ride into Dallas':'Ride to city limit','tripText'):'')+
+    '<div class="tripTimes"><h3>Timetable</h3>'+p.names.map((name,i)=>{
+     const label='<time>'+esc(paperTime(at(p,d,j,i)))+'</time><span>'+esc(name)+'</span>'
+     return p.points[i]?button('data-call="'+i+'" aria-pressed="'+(i===stop)+'"',label):'<div>'+label+'</div>'
+    }).join('')+'</div>'):'<p>No trips on this day.</p>'),focusField)
+  if(focusField==='stop')focusStop(stop)
+  else if(change)fitRoute()
+ }
+ // Measure the portion left for the map after the card and zoom controls.
+ function available(){
+  const right=W-65,side=info.offsetLeft+info.offsetWidth+12
+  const left=right-side>=155?side:12
+  const top=left===side?64:info.offsetTop+info.offsetHeight+22
+  const bottom=Math.max(top+40,H-(key.hidden?40:100))
+  return [(left+right)/2,(top+bottom)/2,right-left,bottom-top]
+ }
+ function fitRoute(ms=320){
+  focusedStop=false
+  const [x,y,a,b]=selected.box,box=available()
+  const s=Math.max(.00001,Math.min(1.3,box[2]/(a-x||1),box[3]/(b-y||1))*.85)
+  move(target(selected.center,s,box),ms)
+ }
+ function focusStop(i,ms=300){
+  focusedStop=true
+  move(target(ticket.p.points[i],1.12,available()),ms)
+ }
+ function refit(){
+  if(data&&ticket&&!info.hidden&&selected===routes.get(ticket.p.id)){
+   if(focusedStop)focusStop(ticket.stop,0)
+   else fitRoute(0)
+  }
+ }
+ function pickPlan(p,stop){
+  remember()
+  showTrip(p,stop)
+  if(stop!=null&&p.points[stop])focusStop(stop)
+ }
+ function handle(b){
+  const a=b.dataset.action
+  if(a==='back'){back();return true}
+  if(['departures','places','neighborhoods'].includes(a)){
+   window.parent.postMessage('play:'+a,'*');return true
+  }
+  if(b.dataset.place!=null){
+   const {name,center}=data.places[+b.dataset.place]
+   pick({name,center,box:[...center,...center],paths:[[center]],type:'place',area:true});return true
+  }
+  if(b.dataset.plan!=null){
+   pickPlan(plans.get(+b.dataset.plan),+b.dataset.stop);return true
+  }
+  if(!ticket)return false
+  const {p,d,j,stop}=ticket
+  if(a==='fit'){fitRoute();return true}
+  if(a==='center'){focusStop(stop);return true}
+  if(a==='pinStop'&&scene){
+   const center=p.points[stop],name=p.station||p.names[stop]
+   pin={name,center,box:[...center,...center],type:'place',paths:[[center]]}
+   $('#gmPin').hidden=false
+   window.parent.postMessage({type:'destination',point:{name,center}},'*')
+   focusStop(stop)
+   b.textContent='Destination set'
+   return true
+  }
+  if(a==='reverse'||a==='branch'){
+   const mate=a==='branch'?match('drt-23'):plans.get(p.mate)||match(p.id,!p.reverse)
+   const i=mate.names.findIndex((name,i)=>name===p.names[stop]&&mate.points[i])
+   showTrip(mate,i<0?mate.first:i,d);return true
+  }
+  if(b.dataset.call!=null){showTrip(p,+b.dataset.call,d,j,'stop');return true}
+  if(a==='meet'||a==='ride'){
+   window.parent.postMessage({type:'game-trip',key:p.key,stop,day:d,trip:j,ride:a==='ride'},'*')
+   return true
+  }
+  return false
+ }
+ info.onchange=e=>{
+  if(!data)return
+  const k=e.target.dataset.field,v=e.target.value
+  if(k==='group'){filter=v;directory(true);return}
+  if(!ticket||!k)return
+  const {p,d,stop}=ticket
+  showTrip(p,k==='stop'?+v:stop,k==='day'?+v:d,k==='trip'?+v:null,k)
+ }
+ function configure(travel){
+  data=travel;entry=data?.request
+  if(entry?.view==='restore'){nav();return}
+  reset();plans.clear()
+  if(!data)return
+  originDay=data.day
+  for(const p of data.plans)plans.set(p.key,p)
+ }
+ function enter(path){
+  if(!data)return
+  const req=entry
+  entry=null
+  if(req?.view==='restore')return
+  if(req?.view==='pin'&&pin)return pick(pin)
+  if(['nearby','routes'].includes(req?.view))return openTab(req.view)
+  const [,id,day,way,j]=path.split('/')
+  const p=plans.get(req?.key)||match(id,way==='return')
+  if(p)showTrip(p,req?.stop,req?.day??dates.findIndex((_,i)=>serviceDays[i]===day),req?.trip??(j==null?null:+j))
+ }
+ return {configure,enter,openTab,handle,inspect,remember,reset,back,match,pickPlan,available,refit,
+  get point(){return data&&ticket&&!info.hidden?ticket.p.points[ticket.stop]:null},
+  get active(){return !!data},get nested(){return stack.length>0}}
+})()
+
  function clear(){
+  guide.reset()
   if(selected)fade()
   closeMenu();info.hidden=tip.hidden=true;resetMapSearch();selected=null;queue()
  }
@@ -31852,16 +32219,21 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   const layer=f.type==='place'?'labels':f.parent?'route':f.type
   if(!visible[layer]){visible[layer]=true;sync()}
   if(focus&&f.regional){visible.focus=false;sync()}
+  if(guide.active){
+   guide.remember();closeMenu();resetMapSearch();tip.hidden=true
+   if(guide.inspect(f))return
+  }
   fade();selected=f;resetMapSearch();tip.hidden=true
-  panel(describe(f))
+  panel((guide.active&&guide.nested?button('data-action="back" class="tripBack"','‹ Back'):'')+describe(f))
   if(f.type==='route')move(fit([f],true),530)
   else if(f.parent)move(target(f.center,Math.max(1.35,scale),viewport(true)),490)
-  else if(fly){
+  else if(fly||guide.active){
    const view=fit([f],true)
-   move(target(f.center,Math.min(view[2],f.type==='place' ? .04:1.1),viewport(true)))
+   move(target(f.center,Math.min(view[2],f.area ? .09:f.type==='place'&&!guide.active ? .04:1.1),guide.active?guide.available():viewport(true)))
   }else queue()
  }
  function search(){
+  guide.reset()
   mapQuery=input.value
   const q=normalize(mapQuery)
   if(!q)return clear()
@@ -31910,6 +32282,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  root.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b)return
+  if(guide.active&&guide.handle(b))return
   const {go,gm,day:d}=b.dataset
   if(gm==='limits'){
    const xs=[],ys=[]
@@ -31955,7 +32328,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(gm==='home'||gm==='outlook'){clear();move(gm==='home'?home():fit(features),540)}
  })
  sync()
- new ResizeObserver(resize).observe(canvas)
+ new ResizeObserver(()=>{resize();if(!root.hidden)guide.refit()}).observe(canvas)
  function journeyView(v){
   day=v.day;meetDay=day
   if(!v.line)return pick(features.find(o=>o.name.startsWith(v.station)))
@@ -31972,7 +32345,12 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     (start?button('data-meet="0" data-line="'+esc(route.line)+'"','Meet next '+esc(route.line)+' · '+esc(start.name)):''))
   }
  }
- return {journeyView,resize,search,submit,setScene,selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
+ const basicKey=root.onkeydown
+ root.onkeydown=e=>{
+  if(guide.active&&e.key==='Escape'&&guide.nested){e.preventDefault();guide.back();return}
+  basicKey(e)
+ }
+ return {journeyView,resize,guide,search,submit,setScene,selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
 }
 
 let mapQuery=''
@@ -32000,7 +32378,7 @@ function searchMode(label,placeholder,value,update,submit){
  }
 }
 function page(route){
- const [tab,key]=route.split('/')
+ const [tab,key]=(playNavigation?'game-map':route).split('/')
  for(const b of $$('[data-tab]')){
   const active=b.dataset.tab===tab
   b.setAttribute('aria-pressed',active)
@@ -32018,6 +32396,7 @@ function page(route){
  if(tab==='game-map'){
   searchMode('Search the game map','Street, building, stop or route',mapQuery,map.search,map.submit)
   map.resize()
+  if(playNavigation){paperMap=null;pendingLine=null;map.guide.enter(route);return}
   if(paperMap){map.journeyView(paperMap);paperMap=null}
   if(pendingLine){map.selectLine(pendingLine);pendingLine=null}
  }
@@ -32026,17 +32405,19 @@ function page(route){
 // A file preview can also be an inline frame. Only the game owns its history.
 const embedded=window.frameElement?.id==='atlasFrame'
 let playNavigation=false
-function setNavigation({game,playing,parentPanel}){
+function setNavigation({game,playing,parentPanel,travel}){
  playNavigation=!!game
  document.body.classList.toggle('playMap',playNavigation)
  $('#playTitle').hidden=!game
+ $('#playClock').hidden=!game||!playing
+ document.body.classList.toggle('mapReduced',!!travel?.reduced)
  $('#playBack').hidden=!game||!parentPanel
  $('#playBack').onclick=leave
  $('#back').lastChild.textContent=game?(playing?'Resume':'Title screen'):'Back to game'
  $('main>nav').setAttribute('aria-label',game?'Game navigation':'Atlas')
  for(const b of $$('[data-play]')){
   b.hidden=!game||!playing
-  b.onclick=()=>window.parent.postMessage('play:'+b.dataset.play,'*')
+  b.onclick=()=>map.guide.openTab(b.dataset.play)
  }
 }
 const filePreview=!embedded&&window.parent&&window.parent!==window
@@ -32048,7 +32429,7 @@ if(embedded){
   if(e.source===window.parent&&e.data?.type==='clock'){
    setNavigation(e.data)
    selectedDay=e.data.day;gameClock=e.data.seconds;playableLines=e.data.lines
-   map.setScene(e.data.scene,e.data.day)
+   map.setScene(e.data.scene,e.data.day,e.data.travel)
   }
   if(e.source===window.parent&&typeof e.data==='string'&&e.data.startsWith('atlas:view:')&&validRoute(e.data.slice(11)))page(e.data.slice(11))
  })
@@ -32069,6 +32450,9 @@ function leave(){
 }
 $('#back').onclick=e=>{e.preventDefault();if(playNavigation)window.parent.postMessage('play:resume','*');else leave()}
 document.addEventListener('keydown',e=>{
+ if(playNavigation&&e.key.toLowerCase()==='n'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')&&!$('#playClock').hidden){
+  e.preventDefault();map.guide.openTab('nearby');return
+ }
  if(embedded&&e.key.toLowerCase()==='m'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!paper&&!$('#game-map').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){
   e.preventDefault();leave();return
  }

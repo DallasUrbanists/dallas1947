@@ -87,7 +87,7 @@ function coachTraffic(t,day,group=scheduledRoutes){
       const edge=!lead&&a.crossings.find(c=>c.exit&&c.time>=elapsed)
       const stop=open?k:i+1,q=stops[stop]
       out.push({...fromMetres(p),yaw:p.yaw,arm:leg.arm,s,age,speed:open||lead?0:(coachStation(a,elapsed+.05)-coachStation(a,elapsed))*20/scale,elapsed,open,stop,final:k===n,
-       key:localKey,trip:j,empty:lead>0,coach:true,mainline:r.mainline,route:r.index,kind:r.kind,line:r.line,destination:r.destination,
+       key:localKey,trip:j,serviceDay:localDay(day,shift),empty:lead>0,coach:true,mainline:r.mainline,route:r.index,kind:r.kind,line:r.line,destination:r.destination,
        name:q.name,left:row[stop]-age+(open&&k===n?45:stop===n||open?0:stop===k?-stopTime:-60),
        exitIn:edge?(edge.time-dt)*scale:Infinity,edge,returnName:r.platform.name,
        half:r.half,width:r.width,door:r.door,floor:r.floor,truck:r.truck,load:lead?0:Math.floor(r.capacity*.61),
@@ -163,6 +163,6 @@ function coachPicker(r=coachRoutes[0],trip=null){
  if(r.mainline&&r.incoming&&r.outgoing)$('railExit').onclick=()=>uiLaunch(()=>meetCoach(r,day,j(),'exit'))
  $('coachPaper').onclick=()=>{
   const path=[r.id,['friday','saturday','sunday'][Math.min(day,2)],r.back?'return':'out',j()].join('/')
-  openAtlas('coachPaper','routes/'+path)
+  openAtlas('coachPaper','routes/'+path,{key:r.index,day,trip:j()})
  }
 }

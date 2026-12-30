@@ -174,6 +174,7 @@ function testHudActions(){
  }
  console.log('Touch HUD passed for Belmont and Myrtle, changed actions, door controls and '+state('neighborhoodStops.length')+' neighborhood starts')
 }
+if(process.argv.includes('--map-nav')){require('./game-navigation.cjs')(state,ids,listeners);process.exit(0)}
 if(process.argv.includes('--hud')){testHudActions();process.exit(0)}
 if(process.argv.includes('--corridor')){gameCorridorTests();process.exit(0)}
 // Idle movement must not repeatedly invert the survey projection.
@@ -1782,7 +1783,7 @@ for(let i=-1;i<18;i++){
 assert.equal(totalStops,878)
 console.log('Verified direct and shared line selection at desktop and phone map sizes, 878 stops and animated cluster bounds')
 selectLine(2);ids.marker0.onclick();ids.goCar.onclick();frame(t+=12);assert.equal(ids.sheet.hidden,true)
-press('n');ids.navTerminals.onclick();header('Stations & terminals');assert.match(ids.contents.innerHTML,/Union Terminal/)
+press('n');assert.equal(state('mapRequest.view'),'nearby');mapMessage('play:departures');header('Stations & terminals');assert.match(ids.contents.innerHTML,/Union Terminal/)
 ids.navPlaces.onclick();assert.equal(state('panel'),'places')
 const names=['Union Terminal','Greyhound','Interurban']
 const days=state('WEEKEND.calls')
@@ -1859,7 +1860,7 @@ assert.equal(state('sec'),86399);assert.equal(state('activeDay'),0)
 const sunday=weekend.calls.findIndex(c=>c.day===2&&c.action==='Depart')
 ids['see'+sunday].onclick();assert.equal(state('activeDay'),2)
 assert.equal(state('sec'),weekend.calls[sunday].sec-24)
-state('sec=86399');press('n');ids.navTerminals.onclick()
+state('sec=86399');press('n');mapMessage('play:departures')
 assert(ids.nextConnection.disabled);assert.match(ids.connectionList.innerHTML,/No later connections/)
 ids.see0.onclick();assert.equal(state('activeDay'),0)
 assert.equal(state('sec'),weekend.calls[0].sec+4)

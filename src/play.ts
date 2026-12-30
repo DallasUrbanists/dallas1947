@@ -207,7 +207,7 @@ function interact(){
    return
  }
  if(cmd==='Change platforms'){show('platforms');return}
- if(cmd==='See local departures'){show('lines');return}
+ if(cmd==='See local departures'){openAtlas('prompt','game-map',{view:'nearby'});return}
  if(cmd.startsWith('Board ')&&cmd.includes(' · ')){joinCar(openCar());return}
  if(cmd==='About Titche-Goettinger'){show('titche');return}
  if(cmd==='Browse the windows'){windowNo=windowIndex(player);toggleView('windows');return}
@@ -417,7 +417,7 @@ function show(which){
 
 const exitButton=$('exit')
 $('when').onclick=()=>show('time')
-$('waypoint').onclick=()=>openAtlas('waypoint')
+$('waypoint').onclick=()=>openAtlas('waypoint','game-map',{view:'pin'})
 $('sight').onclick=()=>{
  const which=hudSight()
  if(!panel&&which&&!$('sight').hidden){toggleView(which);cvs.focus()}
@@ -425,7 +425,7 @@ $('sight').onclick=()=>{
 $('cameraBtn').onclick=()=>show('camera')
 $('fullBtn').onclick=toggleFullscreen;syncFullscreen()
 $('lookBtn').onclick=()=>{flipLook();cvs.focus()}
-$('journey').onclick=()=>show(mode==='local'?'lines':'shuttle')
+$('journey').onclick=mapJourney
 $('windowPrev').onclick=()=>browseWindows(-1)
 $('windowNext').onclick=()=>browseWindows(1)
 exitButton.onclick=()=>{
@@ -492,7 +492,10 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
    if(k==='e'&&!crossing)interact()
    if(k==='x')exitButton.onclick()
    if(k==='m')openAtlas()
-   if(k==='n')show('lines')
+   if(k==='n'){
+    if(aboard()||mode==='local')mapJourney()
+    else openAtlas('','game-map',{view:'nearby'})
+   }
    if(k==='b')show('guide')
    if(k==='t')show('time')
    if(k==='h')show('help')

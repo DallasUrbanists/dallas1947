@@ -124,7 +124,7 @@ function helpContent(){
   ['Look','Drag or use Gyro'],['Zoom','Pinch'],['Interact','Tap the prompt']
  ]:desktop([['Move / run','W A S D / Shift'],['Look','Drag / Arrow keys'],['Zoom','Scroll'],['Interact / exit vehicle','E / X'],['Mouse look in first person','L / Esc']])
  const travel=touch?[['Map and transit','Map'],['Change view','Camera'],['Day & time','Clock or Menu'],['Leave a vehicle','Step off at a stop']]:
-  desktop([['Map / local departures','M / N'],['Downtown places','B'],['Day & time','T'],['Camera / switch view','K / Q'],['Vehicle camera','J']])
+  desktop([['Map / nearby or current journey','M / N'],['Downtown places','B'],['Day & time','T'],['Camera / switch view','K / Q'],['Vehicle camera','J']])
  return '<div class="preferences">'+section('Getting around',move)+section('Travel and views',travel)+
   '<p>Board beside an open door. Walk along the aisle to choose a seat.</p>'+
   (touch?'':section('More shortcuts',desktop([['Game menu','Esc'],['Menu with mouse locked','Tab'],['How to play','H'],['Sound / frame statistics','V / P'],['Pegasus / clock','G / C'],['Window displays','← / →']])))+

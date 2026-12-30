@@ -1,5 +1,7 @@
 # Playable world expansion
 
+[Player Experience 04 · In-game map and transit navigation](player-experience-04.md) connects nearby services, places, route selection, scheduled trips and boarding stops in the game map. Future reviews reuse the same local HTML and browser tab.
+
 [Player Experience 03 · Heads-up display and contextual actions](player-experience-03.md) groups ride and landmark actions, shows relevant stops on foot and adds shortcuts from the clock, destination and current journey.
 
 [Player Experience 02 · Settings and controls](player-experience-02.md) separates controls, camera, graphics and HUD preferences. It preserves the two-section walking chooser and adds input-specific help, independent resets and saved sound preferences.

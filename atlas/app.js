@@ -598,7 +598,14 @@ function mountPaperMap(p){
  const select=q=>root.querySelector('[data-slot="'+q.slice(1)+'"]')
  return openMap({root,active:p.active,other},select)
 }
+// Keep the shared callout layout, but show just the inspected line's
+// terminal badges in the game. Other lines remain selectable.
+const layoutTerminals=(...args)=>gameCallouts(...args)
 function openMap(inset=null,$=s=>document.querySelector(s)){
+ function gameCallouts(ends,...rest){
+  const route=selected?.type==='route'?selected:selected?.parent
+  return layoutTerminals(!inset&&route&&guide.active?ends.filter(end=>end.f===route):ends,...rest)
+ }
 
  const root=inset?.root||$('#game-map'),canvas=$('#gmCanvas'),key=$('#gmKey'),info=$('#gmInfo')
  const input=$('#gmSearch'),tip=$('#gmTip'),menu=$('#gmLayers')
@@ -685,6 +692,11 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     '<path d="M-5 -8 0 -16 5 -8"/><circle r="10"/></g>'+
     (!small&&v.line?'<text y="3.6" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700" font-size="10">'+esc(v.badge||v.line)+'</text>':'')+'</g>')
   }
+  const marker=guide.point||(guide.active&&selected&&selected!==pin&&selected.type!=='route'?selected.center:null)
+  if(marker){
+   const [x,y]=screen(marker)
+   symbols.push('<g pointer-events="none" transform="translate('+x+' '+y+')"><circle r="10" fill="#ffcc70" stroke="white" stroke-width="4"/><circle r="8" fill="none" stroke="#15392e" stroke-width="3"/></g>')
+  }
   if(pin){
    symbols.push('<g pointer-events="none" transform="translate('+screen(pin.center)+')"><path fill="#ac3f24" stroke="white" stroke-width="2" d="M0 0 Q-12-14-12-21 A12 12 0 1 1 12-21 Q12-14 0 0Z"/><circle cy="-21" r="4" fill="white"/></g>')
   }
@@ -697,7 +709,9 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   clear()
   move([...scene.center,W<620?.72:.95],duration)
  }
- function setScene(data,calendar){
+ function setScene(data,calendar,travel){
+  guide.configure(travel)
+  if(travel?.request?.view==='restore')return
   scene=data;day=calendar;meetDay=null;returnBoard=null
   $('#gmLocate').hidden=$('#gmLegend').hidden=!scene
   $('#gmPin').hidden=!scene||!pin
@@ -705,12 +719,16 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   now.classList.toggle('live',!!scene)
   if(!scene){
    now.textContent='Dallas · March 2, 1947'
-   if(selected)clear()
+   if(selected||!info.hidden||!menu.hidden)clear()
    queue();return
   }
   const car=scene.vehicles.find(v=>v.current)
   const heading=car?['N','NE','E','SE','S','SW','W','NW'][Math.round(car.angle/45)%8]:''
-  now.innerHTML=esc(scene.date+' · '+scene.clock)+'<small>'+esc(car?car.name+' · '+heading:'On foot')+'</small>'
+  if(guide.active){
+   $('#playClock').textContent=scene.date+' · '+scene.clock
+   now.classList.toggle('hasVehicle',!!car)
+  }
+  now.innerHTML=(guide.active?'':esc(scene.date+' · '+scene.clock))+'<small>'+esc(car?car.name+' · '+heading:'On foot')+'</small>'
   if(!root.hidden){resize();locate(0)}
   else {clear();scale=0}
  }
@@ -880,6 +898,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(inset){tip.hidden=!f;if(f)tip.textContent=f.name;return}
   if(scene&&unit!=null){
    const v=scene.vehicles[+unit],route=allRoutes.find(r=>r.service?pamphletId(r.service)===v.line:r.line&&r.line==(v.viaLakewood?23:v.line))
+   if(guide.active&&route){
+    const p=guide.match(route.service?pamphletId(route.service):'drt-'+route.line,!!v.inbound)
+    if(p)return guide.pickPlan(p)
+   }
    clear()
    return panel('<strong>'+(v.current?'Aboard':'In service')+'</strong><h2>'+esc(v.name)+'</h2>'+
     (route?go(route,'Show route')+button('data-schedule="'+(route.service?pamphletId(route.service):'drt-'+route.line)+'" data-reverse="'+Number(!!v.inbound)+'"','View timetable'):''))
@@ -1006,7 +1028,9 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    $('#atlasSearch span').textContent=''
   }
  }
+ /*:play-guide*/
  function clear(){
+  guide.reset()
   if(selected)fade()
   closeMenu();info.hidden=tip.hidden=true;resetMapSearch();selected=null;queue()
  }
@@ -1018,16 +1042,21 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   const layer=f.type==='place'?'labels':f.parent?'route':f.type
   if(!visible[layer]){visible[layer]=true;sync()}
   if(focus&&f.regional){visible.focus=false;sync()}
+  if(guide.active){
+   guide.remember();closeMenu();resetMapSearch();tip.hidden=true
+   if(guide.inspect(f))return
+  }
   fade();selected=f;resetMapSearch();tip.hidden=true
-  panel(describe(f))
+  panel((guide.active&&guide.nested?button('data-action="back" class="tripBack"','‹ Back'):'')+describe(f))
   if(f.type==='route')move(fit([f],true),530)
   else if(f.parent)move(target(f.center,Math.max(1.35,scale),viewport(true)),490)
-  else if(fly){
+  else if(fly||guide.active){
    const view=fit([f],true)
-   move(target(f.center,Math.min(view[2],f.type==='place' ? .04:1.1),viewport(true)))
+   move(target(f.center,Math.min(view[2],f.area ? .09:f.type==='place'&&!guide.active ? .04:1.1),guide.active?guide.available():viewport(true)))
   }else queue()
  }
  function search(){
+  guide.reset()
   mapQuery=input.value
   const q=normalize(mapQuery)
   if(!q)return clear()
@@ -1076,6 +1105,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  root.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b)return
+  if(guide.active&&guide.handle(b))return
   const {go,gm,day:d}=b.dataset
   if(gm==='limits'){
    const xs=[],ys=[]
@@ -1121,7 +1151,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(gm==='home'||gm==='outlook'){clear();move(gm==='home'?home():fit(features),540)}
  })
  sync()
- new ResizeObserver(resize).observe(canvas)
+ new ResizeObserver(()=>{resize();if(!root.hidden)guide.refit()}).observe(canvas)
  function journeyView(v){
   day=v.day;meetDay=day
   if(!v.line)return pick(features.find(o=>o.name.startsWith(v.station)))
@@ -1138,7 +1168,12 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     (start?button('data-meet="0" data-line="'+esc(route.line)+'"','Meet next '+esc(route.line)+' · '+esc(start.name)):''))
   }
  }
- return {journeyView,resize,search,submit,setScene,selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
+ const basicKey=root.onkeydown
+ root.onkeydown=e=>{
+  if(guide.active&&e.key==='Escape'&&guide.nested){e.preventDefault();guide.back();return}
+  basicKey(e)
+ }
+ return {journeyView,resize,guide,search,submit,setScene,selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
 }
 
 let mapQuery=''
@@ -1166,7 +1201,7 @@ function searchMode(label,placeholder,value,update,submit){
  }
 }
 function page(route){
- const [tab,key]=route.split('/')
+ const [tab,key]=(playNavigation?'game-map':route).split('/')
  for(const b of $$('[data-tab]')){
   const active=b.dataset.tab===tab
   b.setAttribute('aria-pressed',active)
@@ -1184,6 +1219,7 @@ function page(route){
  if(tab==='game-map'){
   searchMode('Search the game map','Street, building, stop or route',mapQuery,map.search,map.submit)
   map.resize()
+  if(playNavigation){paperMap=null;pendingLine=null;map.guide.enter(route);return}
   if(paperMap){map.journeyView(paperMap);paperMap=null}
   if(pendingLine){map.selectLine(pendingLine);pendingLine=null}
  }
@@ -1192,17 +1228,19 @@ function page(route){
 // A file preview can also be an inline frame. Only the game owns its history.
 const embedded=window.frameElement?.id==='atlasFrame'
 let playNavigation=false
-function setNavigation({game,playing,parentPanel}){
+function setNavigation({game,playing,parentPanel,travel}){
  playNavigation=!!game
  document.body.classList.toggle('playMap',playNavigation)
  $('#playTitle').hidden=!game
+ $('#playClock').hidden=!game||!playing
+ document.body.classList.toggle('mapReduced',!!travel?.reduced)
  $('#playBack').hidden=!game||!parentPanel
  $('#playBack').onclick=leave
  $('#back').lastChild.textContent=game?(playing?'Resume':'Title screen'):'Back to game'
  $('main>nav').setAttribute('aria-label',game?'Game navigation':'Atlas')
  for(const b of $$('[data-play]')){
   b.hidden=!game||!playing
-  b.onclick=()=>window.parent.postMessage('play:'+b.dataset.play,'*')
+  b.onclick=()=>map.guide.openTab(b.dataset.play)
  }
 }
 const filePreview=!embedded&&window.parent&&window.parent!==window
@@ -1214,7 +1252,7 @@ if(embedded){
   if(e.source===window.parent&&e.data?.type==='clock'){
    setNavigation(e.data)
    selectedDay=e.data.day;gameClock=e.data.seconds;playableLines=e.data.lines
-   map.setScene(e.data.scene,e.data.day)
+   map.setScene(e.data.scene,e.data.day,e.data.travel)
   }
   if(e.source===window.parent&&typeof e.data==='string'&&e.data.startsWith('atlas:view:')&&validRoute(e.data.slice(11)))page(e.data.slice(11))
  })
@@ -1235,6 +1273,9 @@ function leave(){
 }
 $('#back').onclick=e=>{e.preventDefault();if(playNavigation)window.parent.postMessage('play:resume','*');else leave()}
 document.addEventListener('keydown',e=>{
+ if(playNavigation&&e.key.toLowerCase()==='n'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')&&!$('#playClock').hidden){
+  e.preventDefault();map.guide.openTab('nearby');return
+ }
  if(embedded&&e.key.toLowerCase()==='m'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!paper&&!$('#game-map').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){
   e.preventDefault();leave();return
  }

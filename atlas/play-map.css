@@ -1,0 +1,91 @@
+/* Only the embedded, paused game uses this chrome. */
+.playMap #playClock{color:#ffdf9f;font-weight:600;font-variant-numeric:tabular-nums;font-size:13px}
+.playMap .top{width:calc(100% - 40px)}
+.playMap #playTitle{font-size:25px}
+.playMap main:has(#game-map:not([hidden]))>nav{padding:6px 18px;gap:5px;min-height:56px;flex:none}
+.playMap main>nav button[data-play]{border:0;border-radius:7px;padding:0 14px;font-weight:650;justify-content:center;color:var(--ink)}
+.playMap main>nav button[data-play]:is(:hover,:focus-visible){background:#e4e6d6}
+.playMap main>nav button[data-play][aria-pressed=true]{background:#1b4c40;color:var(--card)}
+.playMap #atlasSearch{background:#fffdf7;border:1px solid #bbb7a6}
+.playMap #gmNow.live:not(.hasVehicle){display:none}
+.playMap main>nav button[data-play]{height:44px}
+.playMap main>nav button[data-play]:after{display:none}
+.playMap #gmInfo .tripOptions{display:flex;gap:8px}
+.playMap #gmInfo .tripOptions button:last-child:not(:only-child){text-align:right}
+.playMap #gmInfo .tripOptions button{font-size:13px}
+.playMap #gmInfo .tripOptions button:only-child{text-align:left}
+.playMap #gmInfo .tripDirection{margin:0 0 7px}
+.playMap #gmInfo .tripHead:empty{display:none}
+.playMap #gmInfo .tripHead:not(:empty){float:left;margin-right:10px}
+.playMap #gmInfo .tripHead:not(:empty)+strong{display:block;line-height:26px}
+.playMap #gmInfo .tripHead+h2,.playMap #gmInfo .tripHead+strong+h2{clear:both}
+.playMap #gmInfo .tripHead .tripBack{margin-bottom:0}
+.playMap #gmInfo .tripHead+h2{padding-top:8px}
+.playMap #game-map{--margin:14px}
+.playMap #gmInfo,.playMap #gmLayers{border:1px solid #c5bda7;background:#fffcf4;box-shadow:0 5px 20px #0a231d27}
+.playMap #game-map #gmInfo{width:min(340px,100% - 78px);padding:16px 17px;top:var(--margin);max-height:calc(100% - 70px);scrollbar-width:thin}
+.playMap #gmInfo h2{font:bold 24px/1.12 Georgia,serif;margin:6px 0 12px;padding-right:24px;outline:none}
+.playMap #gmInfo h3{font:bold 19px Georgia,serif;margin:16px 0 8px}
+.playMap #gmInfo strong{font-size:11px;letter-spacing:.11em;color:#91422e}
+.playMap #gmInfo p{line-height:1.4;margin:5px 0 10px}
+.playMap #gmInfo .gmClose,.playMap #gmLayers .gmClose{background:#eeeade;border-radius:50%;display:grid;place-items:center;width:36px;height:36px;margin:-5px -6px 0 0;position:relative;z-index:1}
+.playMap #gmInfo button:not(.gmClose){min-height:44px;line-height:1.32;font-size:14px}
+.playMap #gmInfo .tripBack{border:0;width:auto;min-height:32px;padding:4px 8px;margin:-3px 0 9px -6px;color:#1e5547}
+.playMap #gmInfo .tripText{color:#24594a}
+.playMap #gmInfo .tripRow{display:flex;align-items:center;gap:10px;min-height:33px}
+.playMap #gmInfo .tripRow b{min-width:32px;border-radius:6px;color:#fff;padding:6px 4px;text-align:center}
+.playMap #gmInfo .tripRow i{margin-left:auto;font:23px Georgia;color:#9d5839}
+.playMap #gmInfo .tripRow span{font-size:15px;overflow-wrap:anywhere}
+.playMap #gmInfo button small{display:block;font:400 13px/1.4 "Segoe UI",sans-serif;margin:3px 0 0}
+.playMap #gmInfo label{display:grid;gap:4px;margin:7px 0 10px;color:#445c52;font-size:13px;font-weight:600;min-width:0;grid-template-columns:minmax(0,1fr)}
+.playMap #gmInfo select,.playMap #gmLayers select{width:100%;min-width:0;min-height:44px;padding:6px;color:var(--ink);background:white;border:1px solid #bbb6a5;border-radius:6px;font-size:14px}
+.playMap #gmInfo .tripFields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.playMap #gmInfo .tripStation{font-weight:700}
+.playMap #gmInfo :is(.tripPrimary,[data-gm="visit"]){padding:10px;background:#205345;color:white;border-radius:7px;text-align:center;margin:4px 0}
+.playMap #gmInfo :is(.tripPrimary,[data-gm="visit"]):hover{background:#133c33}
+.playMap #gmInfo .tripTimes :is(button,div){display:flex;gap:9px;align-items:baseline;font-size:13px;min-height:36px;border-top:1px solid #ded7c4;padding:8px 5px;line-height:1.35}
+.playMap #gmInfo .tripTimes time{min-width:76px;font-variant-numeric:tabular-nums;color:#795032}
+.playMap #gmInfo .tripTimes [aria-pressed=true]{background:#e5ecda;color:#174438}
+.playMap #gmInfo button:focus-visible{outline-offset:-2px}
+.playMap #gmLayers{width:min(310px,96%);scrollbar-width:thin}
+.playMap #gmLayers label{min-height:42px}
+.playMap #gmLayers #gmLegend{font-size:13px}
+.playMap #gmLayers #gmLegend button{margin:6px 0 0}
+.playMap #gmLayers select{display:none}
+.playMap.mapReduced *{animation:none!important;transition:none!important}
+@media(max-width:840px){
+ .playMap #game-map{--margin:10px}
+ .playMap #game-map #gmInfo{top:62px;max-height:min(46dvh,calc(100% - 115px));padding:12px 15px}
+ .playMap #gmInfo h2{font-size:21px;margin-block:4px 6px}
+ .playMap .top{width:calc(100% - 24px)}
+ .playMap main:has(#game-map:not([hidden]))>nav{padding:4px 10px;min-height:52px;gap:2px}
+ .playMap main>nav button[data-play]{font-size:14px;padding:0 10px}
+ .playMap #gmInfo select{font-size:16px}
+}
+@media(max-width:550px){
+ .playMap>header .top{gap:10px;height:48px}
+ .playMap #playTitle{font-size:20px}
+ .playMap #playClock{font-size:11px}
+ .playMap #game-map .gmTools button{height:42px}
+ .playMap #gmInfo .tripFields{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5px}
+ .playMap #gmInfo .tripFields select{font-size:13px}
+ .playMap #gmInfo .tripRow span{font-size:14px}
+ .playMap #gmInfo .tripRow b{min-width:28px}
+ .playMap #gmInfo label{margin:2px 0 4px;gap:2px}
+ .playMap #gmInfo .tripDirection{font-size:13px;margin-bottom:4px}
+ .playMap #gmInfo .tripOptions button{padding-block:6px}
+ .playMap #gmInfo .tripStation{font-size:13px}
+ .playMap #gmInfo .tripTimes :is(button,div){padding-inline:2px}
+ .playMap #gmInfo .tripTimes :is(button,div){min-height:44px}
+}
+@media(max-width:370px){
+ .playMap main>nav button[data-play]{font-size:13px;padding:0 8px}
+ .playMap:has(#playBack:not([hidden])) #playClock{display:none}
+ .playMap #gmInfo .tripFields{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:500px) and (min-width:551px){
+ .playMap>header .top{height:44px}
+ .playMap #game-map #gmInfo{top:10px;max-height:calc(100% - 20px);width:min(330px,48%)}
+ .playMap #game-map:has(#gmInfo:not([hidden])) #gmScale{visibility:hidden}
+ .playMap #gmLayers{max-height:calc(100% - 68px)}
+}

@@ -12,7 +12,7 @@ function uiBack(){
   panel=parent.mapParent||''
   if(panel){uiReturning=true;try{show(panel)}finally{uiReturning=false}}
   else $('sheet').hidden=true
-  openAtlas(parent.focus,'game-map');return
+  openAtlas(parent.focus,'game-map',{view:'restore'});return
  }
  uiReturning=true
  try{
@@ -74,8 +74,9 @@ function navigationPage(which){
   page('dates','Day &amp; time','clock','time',uiWhen(activeDay,startingGameTime()))
  }else if(which==='transit'){
   if(playing){
-   if(mode==='local'||aboard())row('journeyNow','Current journey','ticket',()=>show(aboard()?'shuttle':'lines'),uiHere())
-   else page('tour','Local departures','clock','lines')
+   if(mode==='local'||aboard())row('journeyNow','Current journey','ticket',mapJourney,uiHere())
+   else row('tour','Nearby departures','clock',()=>openAtlas('tour','game-map',{view:'nearby'}))
+   row('routeMap','All routes on map','map',()=>openAtlas('routeMap','game-map',{view:'routes'}))
    page('terminalBoard','Stations &amp; terminals','station','departures')
   }
   page('allStreetcars','Streetcars','tram','streetcars')
