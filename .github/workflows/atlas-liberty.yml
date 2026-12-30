@@ -1,0 +1,64 @@
+name: Verify Atlas 87b standalone
+on:
+  push:
+    branches: [build/atlas-87-liberty]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Exercise both maps with Chrome
+        run: |
+          python3 -m http.server 8042 --bind 127.0.0.1 &
+          npm install --prefix "$RUNNER_TEMP/maptest" --ignore-scripts playwright-core@1.55.0
+          NODE_PATH="$RUNNER_TEMP/maptest/node_modules" node <<'JS'
+          const {chromium}=require('playwright-core')
+          ;(async()=>{
+           const b=await chromium.launch({channel:'chrome',args:['--no-sandbox','--enable-unsafe-swiftshader']})
+           try{
+            const p=await b.newPage({reducedMotion:'reduce'})
+            p.on('pageerror',e=>console.log(e.message))
+            p.on('requestfailed',r=>console.log(r.url().slice(0,80),r.failure()))
+            let tiles=0
+            p.on('response',r=>{if(r.ok()&&r.url().includes('tiles.openfreemap.org')&&/pbf|mvt|protobuf|vector-tile/.test(r.url()+r.headers()['content-type']))tiles++})
+            p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,150))})
+            for(const width of [390,1366]){
+             await p.setViewportSize({width,height:800})
+             await p.goto('http://127.0.0.1:8042/atlas/index.html#routes/drt-1')
+             const n=()=>p.locator('.paperMap [data-stop]').count()
+             await p.waitForSelector('.paperMap [data-stop]')
+             console.log('wide',width,await n())
+             await p.locator('[data-era]').last().click()
+             await p.waitForSelector('.todayMap[data-ready=true] canvas',{timeout:45000})
+             if(!tiles||await n()!==2)throw Error('Missing vector data or Belmont terminals')
+             console.log('Liberty loaded',width,tiles)
+             for(let i=0;i<6;i++){
+              await p.locator('.paperMap [data-plus]').click()
+              await p.waitForTimeout(250)
+              console.log('stop count',await n())
+             }
+             await p.locator('[data-era]').first().click()
+             await p.waitForSelector('.paperMap:not(.today) [data-stop]')
+             await p.locator('.paperMap [data-fit]').click()
+            }
+           }finally{await b.close()}
+          })().catch(e=>{console.log(e.message);process.exit(1)})
+          JS
+      - name: Stage only the verified standalone file
+        run: |
+          git hash-object index.html
+          git hash-object atlas/index.html
+          echo '4524bec566ec105d6f57320c30e724624fbe07a8f061eaa0e43f1af9f86442a1  atlas/index.html' | sha256sum -c -
+          node tests/paper.cjs
+          node tests/atlas-network.cjs
+          sha256sum index.html
+          git add index.html atlas/index.html
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Build verified Atlas 87b root'
+          git push origin HEAD:build/atlas-87-liberty
