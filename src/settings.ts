@@ -1,0 +1,132 @@
+// Settings use the live input, camera and renderer adapters. No draft state.
+function settingSwitch(id,label,on,description='',icon='',status=''){
+ const text=status?'<small id="'+status+'" role="status"></small>':description?'<small id="'+id+'Hint">'+description+'</small>':''
+ const ref=status||(description?id+'Hint':'')
+ return '<button class="navItem soundSwitch settingSwitch" id="'+id+'" role="switch" aria-label="'+label+'" aria-checked="'+!!on+'"'+(ref?' aria-describedby="'+ref+'"':'')+'>'+
+  (icon?'<span class="navSymbol">'+uiIcon(icon)+'</span>':'')+'<span><strong>'+label+'</strong>'+text+'</span><span class="switchTrack" aria-hidden="true"></span></button>'
+}
+function settingChoice(id,label,options,current){
+ return '<div class="settingLine"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+options.map(([key,text])=>
+  '<option value="'+key+'"'+(key===current?' selected':'')+'>'+text+'</option>').join('')+'</select></div>'
+}
+function settingGroup(name,items,selected){
+ return '<div class="profileOptions" role="group" aria-label="'+name+'">'+items.map(([id,text])=>
+  '<button class="chip" id="'+id+'" aria-pressed="'+(id===selected)+'">'+text+'</button>').join('')+'</div>'
+}
+function settingFlag(key,read,after=()=>{}){
+ uiBind(key,()=>{
+  uiPrefs[key]=!read()
+  $(key).setAttribute('aria-checked',String(read()))
+  uiSave();applyComfort();after()
+ })
+}
+function resetSection(keys,render,id){
+ for(const k of keys)delete uiPrefs[k]
+ uiSave();render();$(id).focus()
+}
+function settingsPage(){
+ const input=uiProfile==='touch'?'Touch':'Keyboard &amp; mouse'
+ const quality=gradeTitle(gradeName())
+ const rows=[
+  ['openControls','Controls','controls','controls',uiPrefs.profile?input:'Auto · '+input],
+  ['openCamera','Camera','camera','camera',cameraSettings.mode==='third'?'Third person':'First person'],
+  ['openGraphics','Graphics','graphics','graphics',Object.hasOwn(grades,uiPrefs.quality)?quality:'Auto · '+quality],
+  ['openHud','Heads-up display','hud','hud-settings','']
+ ]
+ $('contents').innerHTML='<div class="navList travelList settingsIndex">'+rows.map(([id,label,icon,,value])=>uiNav(id,label,icon,value)).join('')+
+  '<h3 class="groupHead">Quick settings</h3>'+
+  settingSwitch('speaker','City sound',!muted,'','sound')+
+  settingSwitch('fullSwitch','Fullscreen',isFull(),'','full','fullStatus')+
+  settingSwitch('reduced','Reduce motion',reduced(),'Limits camera movement and transitions.','motion')+'</div>'
+ for(const [id,,,page] of rows)uiBind(id,()=>show(page))
+ uiBind('speaker',toggleAudio)
+ uiBind('fullSwitch',toggleFullscreen);syncFullscreen()
+ settingFlag('reduced',reduced)
+}
+function controlsPage(){
+ const touch=uiProfile==='touch'
+ const percents=values=>values.map(v=>[v,v+'%'])
+ const method=uiPrefs.profile||'auto'
+ $('contents').innerHTML='<div class="preferences"><h3 class="groupHead">Input method</h3>'+
+  settingGroup('Input method',[['profile-auto','Auto'],['profile-desktop','Keyboard &amp; mouse'],['profile-touch','Touch']],'profile-'+method)+
+  (method==='auto'?'<p class="profileNote" role="status">Using '+(touch?'touch controls':'keyboard and mouse')+'.</p>':'')+
+  '<h3 class="groupHead">Looking around</h3>'+
+  settingChoice('gain','Look sensitivity',percents([50,75,100,125,150,200]),uiPrefs.gain||100)+
+  settingSwitch('invert','Invert vertical look',uiPrefs.invert)+
+  (touch?settingSwitch('motionSwitch','Gyroscope look',false,'','','motionStatus')+
+   '<h3 class="groupHead">Touch controls</h3>'+
+   '<div class="settingLine"><span>Movement side</span>'+settingGroup('Movement side',[['move-left','Left'],['move-right','Right']],'move-'+moveSide())+'</div>'+
+   settingChoice('size','Control size',[['compact','Small'],['regular','Standard'],['large','Large']],uiPrefs.size||'regular')+
+   settingSwitch('buttons','Directional buttons',uiPrefs.buttons,'Use arrows instead of the joystick.')+
+   '<div id="stickZone"'+(uiPrefs.buttons?' hidden':'')+'>'+settingChoice('dead','Joystick dead zone',percents([6,12,20,30]),uiPrefs.dead||12)+'</div>'+
+   settingSwitch('run','Always run on foot',uiPrefs.run):'')+
+  '<div class="navList travelList">'+uiNav('controlsHelp','How to play','help')+'</div>'+
+  '<button id="resetPrefs" class="under">Reset controls</button></div>'
+ for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{
+  if(p==='auto'){
+   delete uiPrefs.profile;uiSave()
+   const detected=uiDetect()
+   uiSetProfile(detected==='uncertain'?uiProfile:detected)
+  }else uiSetProfile(p as UIProfile,true)
+  controlsPage();$('profile-'+p).focus({preventScroll:true})
+ })
+ for(const key of touch?['gain','dead','size']:['gain']){
+  const el=$(key)
+  el.onchange=()=>{uiPrefs[key]=key==='size'?el.value:Number(el.value);uiSave();applyComfort()}
+ }
+ settingFlag('invert',()=>!!uiPrefs.invert)
+ if(touch){
+  layoutSticks()
+  for(const side of ['left','right'])uiBind('move-'+side,()=>{
+   resetTouch();uiPrefs.moveSide=side;uiSave();layoutSticks();paintLook()
+  })
+  settingFlag('buttons',()=>!!uiPrefs.buttons,()=>{resetTouch();$('stickZone').hidden=!!uiPrefs.buttons})
+  settingFlag('run',()=>!!uiPrefs.run)
+  uiBind('motionSwitch',()=>toggleMotion());paintMotion()
+ }
+ uiBind('controlsHelp',()=>show('help'))
+ uiBind('resetPrefs',()=>resetSection(['profile','moveSide','gain','invert','size','dead','run','buttons','motion'],()=>{
+  disableMotion();autoTried=false
+  const detected=uiDetect()
+  uiSetProfile(detected==='uncertain'?uiProfile:detected)
+  controlsPage()
+ },'resetPrefs'))
+}
+function hudPage(){
+ $('contents').innerHTML='<div class="preferences"><h3 class="groupHead">Visibility</h3>'+
+  hudOptions.map(([id,label])=>settingSwitch(id,label,hudOn(id))).join('')+
+  '<div class="cameraSetting"><label for="hudOpacity">HUD opacity <output id="hudPercent" for="hudOpacity"></output></label>'+
+  '<input type="range" min="10" max="100" step="1" id="hudOpacity"></div>'+
+  '<button id="resetHud" class="under">Reset display</button></div>'
+ for(const [key] of hudOptions)settingFlag(key,()=>hudOn(key))
+ const opacity=$('hudOpacity')
+ const paint=()=>{
+  $('hudPercent').textContent=opacity.value+'%'
+  opacity.setAttribute('aria-valuetext',opacity.value+'%')
+ }
+ opacity.value=String(clamp(Number(uiPrefs.hudOpacity)||100,10,100));paint()
+ opacity.oninput=()=>{
+  uiPrefs.hudOpacity=clamp(Number(opacity.value),10,100)
+  opacity.value=String(uiPrefs.hudOpacity);paint();uiSave();applyHudPrefs()
+ }
+ uiBind('resetHud',()=>resetSection([...hudOptions.map(([k])=>k),'hudOpacity'],()=>{applyComfort();hudPage()},'resetHud'))
+}
+
+function helpContent(){
+ const touch=uiProfile==='touch'
+ const section=(heading,actions)=>'<h3 class="groupHead">'+heading+'</h3>'+actions.map(([label,action])=>
+  '<div class="keyRow"><span>'+label+'</span><b>'+action+'</b></div>').join('')
+ const key=s=>'<kbd>'+s+'</kbd>'
+ const desktop=rows=>rows.map(([name,k])=>[name,k.split(' / ').map(key).join(' / ')])
+ const move=touch?[
+  ['Move',(moveSide()==='left'?'Left ':'Right ')+(uiPrefs.buttons?'arrows':'stick')],
+  ['Run',uiPrefs.run?'Automatic':uiPrefs.buttons?'Turn on Always run on foot':'Push to the edge'],
+  ['Look','Drag or use Gyro'],['Zoom','Pinch'],['Interact','Tap the prompt']
+ ]:desktop([['Move / run','W A S D / Shift'],['Look','Drag / Arrow keys'],['Zoom','Scroll'],['Interact / exit vehicle','E / X'],['Mouse look in first person','L / Esc']])
+ const travel=touch?[['Map and transit','Map'],['Change view','Camera'],['Day & time','Menu'],['Leave a vehicle','Exit at a stop']]:
+  desktop([['Map / local departures','M / N'],['Downtown places','B'],['Day & time','T'],['Camera / switch view','K / Q'],['Vehicle camera','J']])
+ return '<div class="preferences">'+section('Getting around',move)+section('Travel and views',travel)+
+  '<p>Board beside an open door. Walk along the aisle to choose a seat.</p>'+
+  (touch?'':section('More shortcuts',desktop([['Game menu','Esc'],['Menu with mouse locked','Tab'],['How to play','H'],['Sound / frame statistics','V / P'],['Pegasus / clock','G / C'],['Window displays','← / →']])))+
+  '<button id="info" class="uiQuiet">Reconstruction notes</button></div>'
+}

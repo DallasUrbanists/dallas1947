@@ -109,8 +109,8 @@ function paintMotion(){
  const button=$('motionSwitch')
  if(button){
   button.setAttribute('aria-checked',String(motionState!=='off'))
-  $('motionStatus').textContent=motionMessage||(active?'Turn your phone to look. Drag the scene to adjust your view.':
-   motionState==='off'?'Turn on to allow motion access. You can always drag to look.':'Waiting for motion access…')
+  $('motionStatus').textContent=motionMessage||(active?'Turn your phone to look.':
+   motionState==='off'?'May need motion permission.':'Waiting for motion access…')
  }
 }
 function disableMotion(reason=''){

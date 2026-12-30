@@ -230,6 +230,7 @@ function soundAndLookOnClose(recapture=false){
  if(mode!=='intro'&&recapture&&wantsLook&&uiProfile==='desktop')tryLook()
  audioPause(false)
 }
+muted=uiPrefs.muted===true
 uiSetProfile(uiPrefs.profile==='touch'||uiPrefs.profile==='desktop'?uiPrefs.profile:uiDetect()==='touch'?'touch':'desktop')
 // Preserve direct research bookmarks without exposing the editor in the game.
 if(typeof location!=='undefined'){

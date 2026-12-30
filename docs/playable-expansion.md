@@ -1,5 +1,7 @@
 # Playable world expansion
 
+[Player Experience 02 · Settings and controls](player-experience-02.md) separates controls, camera, graphics and HUD preferences. It preserves the two-section walking chooser and adds input-specific help, independent resets and saved sound preferences.
+
 [Player Experience 01 · Title screen and navigation](player-experience-01.md) carries Expansion 11 into a new interface series. It adds saved-trip summaries, grouped starts, a game menu and separate navigation for the shared map during play.
 
 [Expansion 11 · Comprehensive QA and regression testing](expansion-11.md) adds five Texas Electric calls, integrates Atlas 88, checks vehicle clearance against scenery and records interactive and automated measurements. See the [81-card coverage table](expansion-coverage.md).

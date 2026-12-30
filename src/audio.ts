@@ -121,9 +121,10 @@ function audioPause(pause){
 function toggleAudio(){
  muted=!muted
  if(!muted)enableAudio()
+ uiPrefs.muted=muted;uiSave()
  $('speaker')?.setAttribute('aria-checked',String(!muted))
  audioPause(!!panel)
- notify(muted?'Sound off · V to restore':'Sound on · V to mute')
+ if(!panel)notify(muted?'Sound off · V to restore':'Sound on · V to mute')
 }
 function chime(){
  if(acoustics&&!muted){

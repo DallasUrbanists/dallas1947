@@ -397,8 +397,6 @@ body[data-input=touch] #hud:not([data-context=view]) .sticks{display:block}
  display:grid;place-items:center;pointer-events:auto;touch-action:none;user-select:none;
  -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent
 }
-.stickSetting{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:14px 0;color:#193d36;font:15px system-ui}
-.stickSetting .chip{min-width:66px}
 .stick[data-side=left],#gyroBtn[data-side=left]{left:calc(var(--side) + env(safe-area-inset-left))}
 .stick[data-side=right],#gyroBtn[data-side=right]{right:calc(var(--side) + env(safe-area-inset-right))}
 .stick i{grid-area:1/1;width:37%;aspect-ratio:1;border-radius:50%;border:2px solid #fff2d8;
@@ -430,12 +428,6 @@ body[data-input=touch] #hud[data-context=view] #windowTour{bottom:calc(var(--bas
 
 
 }
-.comfort{margin:12px 0 18px;padding:8px 0 12px;border-block:1px solid #b89d7466}
-.adjust{font:600 15px/1.35 system-ui;color:#193d36;padding:14px 4px;cursor:pointer}
-.adjust{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-block:6px}
-.adjust select{min-height:44px;padding:6px 12px;border-radius:5px;color:inherit;background:#fff9eb;border:1px solid #847f65;font:inherit}
-.comfort button{width:100%;min-height:44px;margin-block:4px}
-.comfort .uiSub{font-size:14px;margin:8px 4px}
 #fullSwitch:disabled{opacity:.74;cursor:default}
 #fullStatus:empty{display:none}
 #hud[data-size=compact]{--pad:clamp(82px,min(25vw,27dvh),118px)!important}
@@ -472,7 +464,6 @@ body[data-map-only=true] :is(.mapActions,#scheduleList button[id^=see],button[id
 #sheet.cameraSheet{backdrop-filter:none;background:linear-gradient(90deg,#071c1c30,transparent);justify-items:start;padding-left:2.5vw}
 #sheet.cameraSheet #dialog{width:min(460px,94vw);max-height:94vh;padding:0 18px 18px}
 #sheet.cameraSheet .dialogBar{margin-inline:-18px}
-#sheet.cameraSheet .comfort .soundSwitch{grid-template-columns:34px minmax(0,1fr) 46px}
 #sheet.cameraSheet .cameraSetting select{min-width:0;max-width:100%;min-height:44px}
 #sheet.cameraSheet .cameraSetting output{white-space:nowrap}
 #sheet.cameraSheet .cameraChoices button[aria-pressed=false]{color:#25433d;background:#fff9eb}
@@ -670,6 +661,47 @@ body[data-reduced=true] #hud{transition:none}
 }
 @media(prefers-reduced-motion:reduce){#intro .actions button{transition:none}}
 body[data-reduced=true] #intro .actions button{transition:none}
+/* Player Experience 02 • settings and input */
+#sheet:is([data-view=settings],[data-view=controls],[data-view=hud-settings],[data-view=graphics],[data-view=help]) #dialog{width:min(490px,96vw);min-height:0;padding:0 22px 18px}
+#sheet:is([data-view=settings],[data-view=controls],[data-view=hud-settings],[data-view=graphics],[data-view=help]) #dialog .dialogBar{margin:0 -22px 8px;padding:10px 22px;border-bottom:3px double #b79c69}
+#sheet:is([data-view=settings],[data-view=controls],[data-view=hud-settings],[data-view=graphics],[data-view=help]) #panelTitle{font-size:25px}
+#dialog .settingsIndex .navItem{grid-template-columns:30px minmax(0,1fr) 14px;min-height:58px}
+#dialog .settingsIndex .navItem:not(.settingSwitch)>span:nth-child(2){display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:3px 8px}
+#dialog .settingsIndex .navItem small{margin:0;font-size:13px;color:#5a644e}
+#dialog .settingsIndex .settingSwitch{grid-template-columns:30px minmax(0,1fr) 46px}
+#dialog .settingSwitch small:empty,#dialog .preferences p:empty{display:none}
+#dialog .preferences .settingSwitch,.settingLine,.keyRow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:55px;background:transparent;border:0;border-radius:0;border-bottom:1px solid var(--px-rule);padding:7px 4px;color:var(--px-green);font:600 15px/1.35 "Segoe UI",sans-serif}
+#dialog .settingSwitch .switchTrack{flex:none}
+#dialog .preferences .settingSwitch:hover,#dialog .preferences .settingSwitch:focus-visible{background:#eae3c9}
+#dialog .preferences .settingSwitch strong{font-size:15px;font-weight:600}
+#dialog .preferences .settingSwitch small{font-size:13px;font-weight:400}
+#dialog :is(.settingsIndex,.preferences) .groupHead{margin:20px 0 6px;letter-spacing:.115em;color:#87582c;font-size:12px}
+#dialog .preferences .groupHead:first-child{margin-top:15px}
+#dialog .preferences .profileOptions{display:flex;gap:5px}
+#dialog .preferences .profileOptions button{flex:1 0 auto;padding:7px 10px!important;border-radius:5px}
+#dialog .preferences .profileOptions button[aria-pressed=true],#dialog .cameraChoices button[aria-pressed=true]{background:#204e42;color:#fff8e2}
+#dialog .preferences .profileOptions button[aria-pressed=false]{background:#fff9e9;color:#22463a}
+#dialog .preferences .profileOptions button:hover{box-shadow:inset 0 0 0 2px #b08b54}
+#dialog .preferences .cameraSetting{margin-top:17px}
+#dialog .preferences .cameraEnds{margin-bottom:3px}
+#dialog .preferences .settingLine select{min-width:106px;max-width:50%;min-height:44px;font:inherit;padding:7px 10px;border:1px solid #a7916e;background:#fff9e9;color:inherit;border-radius:5px}
+#dialog .preferences p,#dialog .cameraSetting .fine{font:400 13px/1.4 "Segoe UI",sans-serif;color:#526350;margin:6px 3px}
+#dialog .preferences .under,#dialog #cameraReset{border:0;min-height:44px;margin:6px 0 0;color:#813c29;text-decoration:underline;text-underline-offset:4px}
+#dialog .preferences #rangeAuto{color:#275949;margin-top:0}
+#dialog .preferences #rangeAuto:disabled{opacity:.65;text-decoration:none;cursor:default}
+#dialog .preferences .keyRow{min-height:42px;font-weight:400}
+.keyRow b{font-size:14px;text-align:right}
+.keyRow kbd{font:600 13px/1.5 "Segoe UI",sans-serif;border:1px solid #c7b48a;border-bottom-width:2px;border-radius:4px;padding:2px 6px;background:#fff9e9;display:inline-block}
+@media(max-width:760px){
+ #sheet:is([data-view=settings],[data-view=controls],[data-view=hud-settings],[data-view=graphics],[data-view=help]) #dialog{width:100%;padding:0 16px max(14px,env(safe-area-inset-bottom));border-radius:14px 14px 0 0}
+ #sheet:is([data-view=settings],[data-view=controls],[data-view=hud-settings],[data-view=graphics],[data-view=help]) #dialog .dialogBar{margin:0 -16px 6px;padding:8px 14px}
+ #dialog .preferences .settingLine select{font-size:16px}
+ #dialog .preferences .profileOptions button{font-size:14px;padding:6px 8px!important}
+ #dialog .settingsIndex .navItem:not(.settingSwitch)>span:nth-child(2){display:block}
+}
+@media(max-width:360px){
+ #dialog .preferences .profileOptions[aria-label="Input method"] button{flex:1 1 100%}
+}
 </style></head>
 <body data-input="desktop"><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div id="titleReel" aria-hidden="true"></div><div class="wash"></div>
 <div id="eyelids" hidden aria-hidden="true"></div>
@@ -34794,9 +34826,10 @@ function audioPause(pause){
 function toggleAudio(){
  muted=!muted
  if(!muted)enableAudio()
+ uiPrefs.muted=muted;uiSave()
  $('speaker')?.setAttribute('aria-checked',String(!muted))
  audioPause(!!panel)
- notify(muted?'Sound off · V to restore':'Sound on · V to mute')
+ if(!panel)notify(muted?'Sound off · V to restore':'Sound on · V to mute')
 }
 function chime(){
  if(acoustics&&!muted){
@@ -34836,9 +34869,10 @@ const reduced=()=>uiPrefs.reduced??uiMedia('(prefers-reduced-motion: reduce)')
 const sensitivity=()=>Number(uiPrefs.gain||100)/100
 const vertical=()=>uiPrefs.invert?-1:1
 const hudOptions=[
- ['labels','Show HUD button labels'],
- ['infoBox','Show top-left info box'],
- ['idleHide','Hide HUD after 2 seconds idle']
+ ['labels','Button labels'],
+ ['infoBox','Location and clock'],
+ ['reticle','Center dot'],
+ ['idleHide','Hide after 2 seconds of inactivity']
 ]
 const hudOn=key=>key==='idleHide'?!!uiPrefs[key]:uiPrefs[key]!==false
 let lastHudInput=performance.now(),hudIdle=false
@@ -34872,38 +34906,6 @@ function applyComfort(){
  document.body?.setAttribute('data-reduced',String(reduced()))
  $('walkPad').setAttribute('aria-label',uiPrefs.buttons?'Move':'Move. Push to the edge to run.')
  paintLook()
-}
-function comfortPanel(){
- const touch=uiProfile==='touch'
- const choice=(id,label,options,current)=>'<label class="adjust">'+label+'<select id="'+id+'">'+options.map(([key,name])=>'<option value="'+key+'"'+(current===key?' selected':'')+'>'+name+'</option>').join('')+'</select></label>'
- const flag=(id,label,on)=>'<button class="navItem soundSwitch" id="'+id+'" role="switch" aria-checked="'+on+'"><span class="navSymbol">'+uiIcon('controls')+'</span><strong>'+label+'</strong><span class="switchTrack" aria-hidden="true"></span></button>'
- return '<div role="group" class="comfort" aria-label="Camera and accessibility">'+
- choice('gain','Look sensitivity',[[50,'50%'],[75,'75%'],[100,'100%'],[125,'125%'],[150,'150%'],[200,'200%']],uiPrefs.gain||100)+
- flag('reticle','Show center dot',uiPrefs.reticle!==false)+flag('invert','Invert vertical look',!!uiPrefs.invert)+flag('reduced','Reduce motion',reduced())+
- '<p class="uiSub">Skip walking bob, boarding transitions and animated menu and map changes.</p>'+
- (touch?choice('size','Control size',[['compact','Small'],['regular','Standard'],['large','Large']],uiPrefs.size||'regular')+
- choice('dead','Joystick dead zone',[[6,'6%'],[12,'12%'],[20,'20%'],[30,'30%']],uiPrefs.dead||12)+
- flag('run','Always run on foot',!!uiPrefs.run)+flag('buttons','Directional buttons',!!uiPrefs.buttons)+
- '<p class="uiSub">Tap an arrow to step or hold to walk. Drag the scene to look.</p>':'')+
- '<button class="chip" id="resetPrefs">Reset control preferences</button></div>'
-}
-function bindComfort(){
- for(const key of ['gain','dead','size']){
-  const el=$(key)
-  if(el)el.onchange=()=>{uiPrefs[key]=key==='size'?el.value:Number(el.value);uiSave();applyComfort()}
- }
- for(const key of ['reticle','invert','reduced','run','buttons'])uiBind(key,()=>{
-  uiPrefs[key]=!(key==='reduced'?reduced():key==='reticle'?uiPrefs.reticle!==false:uiPrefs[key])
-  $(key).setAttribute('aria-checked',String(uiPrefs[key]))
-  uiSave();applyComfort()
- })
- uiBind('resetPrefs',()=>{
-  uiPrefs={landmark:uiPrefs.landmark,quality:uiPrefs.quality,shadows:uiPrefs.shadows,materials:uiPrefs.materials,sky:uiPrefs.sky,wet:uiPrefs.wet,drawDistance:uiPrefs.drawDistance};uiSave()
-  disableMotion();autoTried=false
-  const detected=uiDetect()
-  uiSetProfile(detected==='uncertain'?uiProfile:detected)
-  cameraPage();$('resetPrefs').focus()
- })
 }
 const fullDoc=document       
 const fullRoot=fullDoc.documentElement
@@ -34974,6 +34976,9 @@ const uiIcon=(name       )=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="n
  shop:'<path d="M3 11 5 4h14l2 7a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 14v7h14v-7M9 21v-5h6v5"/>',
  ticket:'<path d="M2 6h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4zM15 7v2m0 2v2m0 2v2"/>',
  camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',
+ graphics:'<path d="M2 5h20v13H2zM8 22h8m-4-4v4M5 15l5-6 4 4 2-2 3 4"/>',
+ hud:'<path d="M2 5h20v14H2zM5 9h5m-5 3h2m8 4h4"/><circle cx="18" cy="9" r="1"/>',
+ motion:'<path d="M2 8h6M1 12h4m-2 4h4"/><circle cx="15" cy="12" r="7"/><path d="M11 12h8"/>',
  full:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
  home:'<path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/>',
  sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>',
@@ -34990,7 +34995,7 @@ const uiIcon=(name       )=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="n
 const uiItem=(id,title,desc,icon='pin')=>'<button class="navItem" id="'+id+'"><span class="navSymbol">'+uiIcon(icon)+'</span><span><strong>'+title+'</strong><small>'+desc+'</small></span><span class="chevron" aria-hidden="true">›</span></button>'
 const uiSub=(sub       )=>'<p class="uiSub">'+sub+'</p>'
 const screenNames={
- graphics:'Graphics',camera:'Player camera',
+ graphics:'Graphics',camera:'Camera',controls:'Controls','hud-settings':'Heads-up display',
  'game-menu':'Game menu',transit:'Transit',journeys:'Suggested journeys',interurbans:'Electric interurbans',neighborhoods:'Explore on foot',platforms:'Change platforms',railroads:'Passenger railroads',coaches:'Regional & intercity coaches',streetcars:'Streetcars',buses:'Buses & trolley coaches',experience:'Start exploring',settings:'Settings',
  'input-choice':'Choose controls','confirm-home':'Return to title?',help:'How to play',
  places:'Downtown places',lines:'Local departures',departures:'Stations & terminals',time:'Day & time',about:'About Dallas 1947',
@@ -35018,36 +35023,13 @@ function uiPage(which){
   const r=playing&&group.includes(localRoutes[chosenLine])?localRoutes[chosenLine]:group[0]
   streetcarPicker(r.index,playing&&r.index===chosenLine?chosenStop:r.first)
  }else if(which==='settings'){
-   out.innerHTML='<h3 class="groupHead">Input method</h3><p class="uiSub">Choose how you move and look. You can change this at any time.</p><div class="profileOptions">'+
-   [['auto','Automatic'],['desktop','Keyboard & mouse'],['touch','Touch controls']].map(([id,label])=>'<button id="profile-'+id+'" class="chip" aria-pressed="'+((uiPrefs.profile||'auto')===id)+'">'+label+'</button>').join('')+'</div><p class="profileNote" id="profileNote"></p>'+
-   (uiProfile==='touch'?'<div class="stickSetting"><strong id="stickLabel">Move joystick</strong><div role="group" aria-labelledby="stickLabel" class="profileOptions"><button class="chip" id="move-left">Left</button><button class="chip" id="move-right">Right</button></div></div>':'')+
-   '<div class="navList">'+
-   uiItem('openCamera','Player camera','Perspective, zoom and accessibility','camera')+
-   uiItem('openGraphics','Graphics','Quality, draw distance and HUD','controls')+
-   '<button class="navItem soundSwitch" id="fullSwitch" role="switch" aria-label="Fullscreen" aria-describedby="fullStatus"><span class="navSymbol">'+uiIcon('full')+'</span><span><strong>Fullscreen</strong><small id="fullStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>'+
-   (uiProfile==='touch'?'<button class="navItem soundSwitch" id="motionSwitch" role="switch" aria-label="Gyroscope look" aria-describedby="motionStatus"><span class="navSymbol">'+uiIcon('controls')+'</span><span><strong>Gyroscope look</strong><small id="motionStatus" role="status"></small></span><span class="switchTrack" aria-hidden="true"></span></button>':'')+
-   '<button class="navItem soundSwitch" id="speaker" role="switch" aria-label="City sound" aria-checked="'+!muted+'"><span class="navSymbol">'+uiIcon('sound')+'</span><strong>City sound</strong><span class="switchTrack" aria-hidden="true"></span></button>'+
-   uiItem('controlsHelp','How to play','Movement, interaction and shortcuts','help')+
-   '</div>'
-   for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{if(p==='auto'){delete uiPrefs.profile;uiSave();const detected=uiDetect();if(detected!=='uncertain')uiSetProfile(detected)}else uiSetProfile(p             ,true);uiPage('settings');$('profile-'+p).focus()})
-   $('profileNote').textContent=uiProfile==='touch'?'Drag the scene to look. Tap Gyro to toggle motion.':'Keyboard profile: WASD to move, mouse or arrow keys to look.'
-   if(uiProfile==='touch'){
-    layoutSticks()
-    for(const side of ['left','right'])uiBind('move-'+side,()=>{
-     if(side===moveSide())return
-     resetTouch()
-     uiPrefs.moveSide=side;uiSave()
-     layoutSticks();paintLook()
-    })
-    uiBind('motionSwitch',()=>toggleMotion());paintMotion()
-   }
-   uiBind('fullSwitch',toggleFullscreen);syncFullscreen()
-   uiBind('openCamera',()=>show('camera'))
-   uiBind('openGraphics',()=>show('graphics'))
-   uiBind('speaker',toggleAudio)
-   uiBind('controlsHelp',()=>show('help'))
+   settingsPage()
+ }else if(which==='controls'){
+   controlsPage()
+ }else if(which==='hud-settings'){
+   hudPage()
  }else if(which==='input-choice'){
-   out.innerHTML=uiSub('Choose your controls. You can change them anytime in Settings.')+'<div class="navList">'+uiItem('chooseDesktop','Keyboard & mouse','Walk with WASD and look with the mouse','controls')+uiItem('chooseTouch','Touch controls','Move by touch and look by motion or touch','controls')+'</div>'
+   out.innerHTML='<div class="navList">'+uiItem('chooseDesktop','Keyboard & mouse','Walk with WASD and look with the mouse','controls')+uiItem('chooseTouch','Touch controls','Move by touch and look by motion or touch','controls')+'</div>'
    uiBind('chooseDesktop',()=>uiFinishChoice('desktop'));uiBind('chooseTouch',()=>uiFinishChoice('touch'))
  }else if(which==='confirm-home'){
    const saved=readPosition()
@@ -35055,7 +35037,7 @@ function uiPage(which){
    uiBind('confirmHome',()=>{saveSession();disableMotion();autoTried=false;viewing=false;riding=null;mode='intro';restartTitle();updateTitleAction();sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',uiBack)
  }
 }
-const uiNewPages=['neighborhoods','platforms','railroads','coaches','buses','streetcars','graphics','game-menu','experience','transit','interurbans','journeys','settings','input-choice','confirm-home']
+const uiNewPages=['controls','hud-settings','neighborhoods','platforms','railroads','coaches','buses','streetcars','graphics','game-menu','experience','transit','interurbans','journeys','settings','input-choice','confirm-home']
 const uiMapTabs=[['navPlaces','places'],['navTransit','lines'],['navTerminals','departures']]
 const uiMapPages=uiMapTabs.map(([,page])=>page)
 // Observe the natural inner size so tabs, inline actions and disclosure rows
@@ -35496,10 +35478,10 @@ function paintCameraPanel(){
  $('cameraFovValue').textContent=Math.round(cameraSettings.fov)+'°';$('cameraDistanceValue').textContent=(currentDistance()/.3048).toFixed(1)+' ft'
  slider.setAttribute('aria-valuetext',$('cameraDistanceValue').textContent)
  $('cameraAssist').value=cameraSettings.assist;$('cameraVehicle').value=cameraSettings.vehicle
- const touch=uiProfile==='touch'
- $('cameraStatus').textContent=touch
-  ? (isThird?'Drag to turn. Pinch to zoom.'+(orbit?' Use the on-screen prompts to sit, stand or exit.':''):'Drag to look around. Spread two fingers to zoom in or pinch together to zoom out. The game starts in third person on reload.')
-  : orbit?'Drag to orbit. Scroll or pinch to zoom up to '+playerDistance(rideDistanceMax())+'. E to sit or stand. X to exit when doors open.':isThird?'Drag to turn. Scroll or pinch to zoom. On foot, WASD follows the view. Mouse look is available in first person only.':'Scroll up to narrow the field of view or down to widen it. Double-click the scene or press L to toggle mouse look.'
+ $('cameraFov').setAttribute('aria-valuetext',$('cameraFovValue').textContent)
+ $('cameraStatus').textContent=isThird?(orbit?'Zoom adjusts the vehicle view.':''):
+  uiProfile==='touch'?'Pinch to change your field of view.':'Press L to lock or release the mouse.'
+ $('cameraStatus').hidden=!$('cameraStatus').textContent
 }
 function changeCameraFov(value){
  const next=clamp(value,45,110)
@@ -35508,15 +35490,14 @@ function changeCameraFov(value){
  storeCameraSettings();paintCameraPanel()
 }
 function cameraPage(){
- $('contents').innerHTML='<div class="cameraChoices" role="group" aria-label="Camera perspective"><button id="cameraFirst" aria-pressed="false">First person</button><button id="cameraThird" aria-pressed="false">Third person</button></div><div id="cameraFovRow" class="cameraSetting"><label for="cameraFov">Vertical field of view <output id="cameraFovValue"></output></label><input id="cameraFov" type="range" min="45" max="110" step="1"><div class="cameraEnds"><span>Narrow</span><span>Wide</span></div></div><div id="cameraDistanceRow" class="cameraSetting"><label for="cameraDistance">Camera distance <output id="cameraDistanceValue"></output></label><input id="cameraDistance" type="range" min="1.5" max="8" step=".1"><div class="cameraEnds"><span>Close</span><span>Far</span></div><label for="cameraAssist">Automatic camera assistance</label><select id="cameraAssist"><option value="minimal">Minimal</option><option value="balanced">Balanced</option><option value="cinematic">Cinematic</option></select><label for="cameraVehicle">Vehicle camera</label><select id="cameraVehicle"><option value="contextual">Automatic · Aisle / seated</option><option value="interior">Keep cutaway</option><option value="exterior">Keep exterior</option><option value="cinematic">Cinematic travel</option></select><p class="fine">Automatic keeps the boarding view until you sit, then follows the vehicle.</p></div><p id="cameraStatus" role="status" class="fine"></p><button id="cameraReset" class="under">Reset camera settings</button>'+comfortPanel()+'<button class="primary" id="cameraDone">Done</button>'
- bindComfort()
+ $('contents').innerHTML='<div class="cameraChoices" role="group" aria-label="Camera perspective"><button id="cameraFirst" aria-pressed="false">First person</button><button id="cameraThird" aria-pressed="false">Third person</button></div><div id="cameraFovRow" class="cameraSetting"><label for="cameraFov">Vertical field of view <output id="cameraFovValue"></output></label><input id="cameraFov" type="range" min="45" max="110" step="1"><div class="cameraEnds"><span>Narrow</span><span>Wide</span></div></div><div id="cameraDistanceRow" class="cameraSetting"><label for="cameraDistance">Camera distance <output id="cameraDistanceValue"></output></label><input id="cameraDistance" type="range" min="1.5" max="8" step=".1"><div class="cameraEnds"><span>Close</span><span>Far</span></div><label for="cameraAssist">Camera assistance</label><select id="cameraAssist"><option value="minimal">Minimal</option><option value="balanced">Balanced</option><option value="cinematic">Cinematic</option></select><label for="cameraVehicle">Vehicle camera</label><select id="cameraVehicle"><option value="contextual">Automatic</option><option value="interior">Keep cutaway</option><option value="exterior">Keep exterior</option><option value="cinematic">Cinematic travel</option></select></div><p id="cameraStatus" role="status" class="fine"></p><button id="cameraReset" class="under">Reset camera</button>'
  $('cameraFirst').onclick=()=>setCameraMode('first');$('cameraThird').onclick=()=>setCameraMode('third')
  $('cameraFov').oninput=()=>changeCameraFov(Number($('cameraFov').value))
  $('cameraDistance').oninput=()=>changeCameraDistance(Number($('cameraDistance').value))
  $('cameraAssist').onchange=()=>{cameraSettings.assist=$('cameraAssist').value;storeCameraSettings();orbitChoice=null;paintCameraPanel()}
  $('cameraVehicle').onchange=()=>{cameraSettings.vehicle=$('cameraVehicle').value;storeCameraSettings();cameraContext='';paintCameraPanel()}
  $('cameraReset').onclick=()=>{cameraSettings={...CAMERA_DEFAULT};if(vehicleCameraInfo())beginRideCamera(vehicleCameraInfo(),null);if(indoorRig)indoorRig.radius=cameraSettings.distance;setCameraMode(cameraSettings.mode)}
- $('cameraDone').onclick=uiBack;paintCameraPanel()
+ paintCameraPanel()
 }
 function toggleCamera(){setCameraMode(cameraSettings.mode==='first'?'third':'first');notify(cameraSettings.mode==='third'?'Third person':'First person')}
 function cycleVehicleCamera(){
@@ -35897,44 +35878,30 @@ function graphicsPage(){
  const buttons=[['shadows','Shadows'],['materials','Surface detail'],['sky','Clouds & mist'],['wet','Wet pavement']]
  const option=(key,label,on)=>'<button id="gfx-'+key+'" class="chip" aria-pressed="'+on+'">'+label+'</button>'
  const r=trialResult
- out.innerHTML='<h3 class="groupHead" id="gradeTitle">Graphics quality</h3><div class="profileOptions" role="group" aria-labelledby="gradeTitle">'+
+ out.innerHTML='<div class="preferences"><h3 class="groupHead" id="gradeTitle">Graphics quality</h3><div class="profileOptions" role="group" aria-labelledby="gradeTitle">'+
   ['auto','low','medium','high'].map(k=>option(k,gradeTitle(k),k===(Object.hasOwn(grades,uiPrefs.quality)?uiPrefs.quality:'auto'))).join('')+
-  '</div><p class="profileNote">Auto suggests '+gradeTitle(suggested)+'. Using '+gradeTitle(quality)+' · '+cvs.width+' × '+cvs.height+' · '+grade().target+' fps goal.</p>'+
+  '</div><p class="profileNote">'+(Object.hasOwn(grades,uiPrefs.quality)?'':'Using '+gradeTitle(quality)+' · ')+cvs.width+' × '+cvs.height+'</p>'+
   '<div class="cameraSetting"><label for="drawDistance">Draw distance <output id="drawMetres" for="drawDistance"></output></label>'+
   '<input type="range" min="150" max="'+maxDistrictView+'" step="1" id="drawDistance" aria-describedby="rangeHint">'+
-  '<div class="cameraEnds"><span>'+playerDistance(150)+'</span><span>Full district · '+playerDistance(maxDistrictView)+'</span></div></div>'+
-  '<p class="profileNote" id="rangeHint">Longer views may reduce frame rate. Distant landmarks use simpler models.</p>'+
+  '<div class="cameraEnds"><span>'+playerDistance(150)+'</span><span>'+playerDistance(maxDistrictView)+'</span></div></div>'+
+  '<p class="profileNote" id="rangeHint">Longer views may reduce frame rate.</p>'+
   '<button class="under" id="rangeAuto">Reset to 0.75 mi</button>'+
    '<h3 class="groupHead" id="landmarkLabel">Landmark detail</h3><div class="profileOptions" role="group" aria-labelledby="landmarkLabel">'+
-   '<button class="chip" id="landmarkAuto">Follow graphics</button>'+
+   '<button class="chip" id="landmarkAuto">Auto</button>'+
    landmarkNames.map((label,i)=>'<button class="chip" id="landmark'+i+'" aria-pressed="'+(landmarkBudget()===i)+'">'+label+'</button>').join('')+
    '</div><p class="uiSub" id="detailNote" role="status"></p>'+
-  '<h3 class="groupHead">Effects</h3><div class="profileOptions" role="group" aria-label="Effects">'+
-  buttons.map(([k,l])=>option(k,l,k==='wet'?!!uiPrefs.wet:uiPrefs[k]!==false)).join('')+
-  '</div><p class="profileNote">Wet pavement applies only to Typical Dallas. Low uses simpler materials and lighting.</p>'+
-   '<h3 class="groupHead">Heads-up display</h3><div class="navList">'+
-   hudOptions.map(([id,label])=>'<button class="navItem soundSwitch" id="'+id+'" role="switch" aria-checked="'+hudOn(id)+'"><span class="navSymbol">'+uiIcon('controls')+'</span><strong>'+label+'</strong><span class="switchTrack" aria-hidden="true"></span></button>').join('')+
-   '<div class="cameraSetting"><label for="hudOpacity">HUD icon opacity <output id="hudPercent"></output></label><input type="range" min="10" max="100" step="1" id="hudOpacity"></div>'+
-   '</div>'+
+  '<h3 class="groupHead">Effects</h3>'+
+  buttons.map(([k,l])=>settingSwitch('gfx-'+k,l,k==='wet'?!!uiPrefs.wet:uiPrefs[k]!==false,k==='wet'?'Typical day only.':'')).join('')+
+  '<button class="under" id="resetGraphics">Reset graphics</button>'+
+  '<h3 class="groupHead">Performance</h3>'+
   '<button class="primary" id="runHotel">Run benchmark</button>'+
   '<p class="profileNote" role="status">'+trialMessage+'</p>'+
   (r?'<div class="gfxResults"><strong>Last run · '+r.label+'</strong><p>'+r.fps.toFixed(1)+' fps average · '+r.p95.toFixed(1)+' ms p95 · '+r.slow+' frames over 50 ms</p>'+
     '<table><thead><tr><th>View</th><th>FPS</th><th>p95 ms</th></tr></thead><tbody>'+
     r.rows.map((row,i)=>'<tr><th>'+hotelViews[i].name+'</th><td>'+row.fps.toFixed(1)+'</td><td>'+row.p95.toFixed(1)+'</td></tr>').join('')+
     '</tbody></table><p>95% of frames took at most the reported p95 time. Lower is better.</p></div>':'')+
-  '<p class="profileNote">Graphics 09 · '+engineName+(richPath?' · Enhanced':' · Standard')+'</p>'
-   for(const [id] of hudOptions)uiBind(id,()=>{
-    uiPrefs[id]=!hudOn(id);$(id).setAttribute('aria-checked',String(uiPrefs[id]))
-    uiSave();applyHudPrefs()
-   })
-   const opacity=$('hudOpacity')
-   opacity.value=String(clamp(Number(uiPrefs.hudOpacity)||100,10,100))
-   $('hudPercent').textContent=opacity.value+'%'
-   opacity.oninput=()=>{
-    uiPrefs.hudOpacity=clamp(Number(opacity.value),10,100)
-    $('hudPercent').textContent=uiPrefs.hudOpacity+'%'
-    uiSave();applyHudPrefs()
-   }
+  '</div>'
+ uiBind('resetGraphics',()=>resetSection(['quality','drawDistance','landmark',...buttons.map(([k])=>k)],()=>{resizeScene();graphicsPage()},'resetGraphics'))
  for(const k of ['auto','low','medium','high',...buttons.map(a=>a[0])]){
   uiBind('gfx-'+k,()=>{
    if(k==='auto')delete uiPrefs.quality
@@ -35957,7 +35924,7 @@ function graphicsPage(){
     const follows=!landmarkNames.includes(uiPrefs.landmark)
     $('landmarkAuto').setAttribute('aria-pressed',String(follows))
     landmarkNames.forEach((_,i)=>$('landmark'+i).setAttribute('aria-pressed',String(!follows&&i===landmarkBudget())))
-    $('detailNote').textContent='Landmark buildings and terminals · '+landmarkNames[landmarkBudget()]+' · '+['Simple façades for phones.','Balanced detail for laptops.','Fine detail nearby.'][landmarkBudget()]
+    $('detailNote').textContent=follows?'Using '+landmarkNames[landmarkBudget()]+' detail.':''; $('detailNote').hidden=!follows
    }
    uiBind('landmarkAuto',()=>{delete uiPrefs.landmark;uiSave();showBudget()})
    landmarkNames.forEach((label,i)=>uiBind('landmark'+i,()=>{uiPrefs.landmark=label;uiSave();showBudget()}))
@@ -36242,6 +36209,139 @@ function walkingPage(){
    visit()
    if(panel)resume()
  }))
+}
+
+// Settings use the live input, camera and renderer adapters. No draft state.
+function settingSwitch(id,label,on,description='',icon='',status=''){
+ const text=status?'<small id="'+status+'" role="status"></small>':description?'<small id="'+id+'Hint">'+description+'</small>':''
+ const ref=status||(description?id+'Hint':'')
+ return '<button class="navItem soundSwitch settingSwitch" id="'+id+'" role="switch" aria-label="'+label+'" aria-checked="'+!!on+'"'+(ref?' aria-describedby="'+ref+'"':'')+'>'+
+  (icon?'<span class="navSymbol">'+uiIcon(icon)+'</span>':'')+'<span><strong>'+label+'</strong>'+text+'</span><span class="switchTrack" aria-hidden="true"></span></button>'
+}
+function settingChoice(id,label,options,current){
+ return '<div class="settingLine"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+options.map(([key,text])=>
+  '<option value="'+key+'"'+(key===current?' selected':'')+'>'+text+'</option>').join('')+'</select></div>'
+}
+function settingGroup(name,items,selected){
+ return '<div class="profileOptions" role="group" aria-label="'+name+'">'+items.map(([id,text])=>
+  '<button class="chip" id="'+id+'" aria-pressed="'+(id===selected)+'">'+text+'</button>').join('')+'</div>'
+}
+function settingFlag(key,read,after=()=>{}){
+ uiBind(key,()=>{
+  uiPrefs[key]=!read()
+  $(key).setAttribute('aria-checked',String(read()))
+  uiSave();applyComfort();after()
+ })
+}
+function resetSection(keys,render,id){
+ for(const k of keys)delete uiPrefs[k]
+ uiSave();render();$(id).focus()
+}
+function settingsPage(){
+ const input=uiProfile==='touch'?'Touch':'Keyboard &amp; mouse'
+ const quality=gradeTitle(gradeName())
+ const rows=[
+  ['openControls','Controls','controls','controls',uiPrefs.profile?input:'Auto · '+input],
+  ['openCamera','Camera','camera','camera',cameraSettings.mode==='third'?'Third person':'First person'],
+  ['openGraphics','Graphics','graphics','graphics',Object.hasOwn(grades,uiPrefs.quality)?quality:'Auto · '+quality],
+  ['openHud','Heads-up display','hud','hud-settings','']
+ ]
+ $('contents').innerHTML='<div class="navList travelList settingsIndex">'+rows.map(([id,label,icon,,value])=>uiNav(id,label,icon,value)).join('')+
+  '<h3 class="groupHead">Quick settings</h3>'+
+  settingSwitch('speaker','City sound',!muted,'','sound')+
+  settingSwitch('fullSwitch','Fullscreen',isFull(),'','full','fullStatus')+
+  settingSwitch('reduced','Reduce motion',reduced(),'Limits camera movement and transitions.','motion')+'</div>'
+ for(const [id,,,page] of rows)uiBind(id,()=>show(page))
+ uiBind('speaker',toggleAudio)
+ uiBind('fullSwitch',toggleFullscreen);syncFullscreen()
+ settingFlag('reduced',reduced)
+}
+function controlsPage(){
+ const touch=uiProfile==='touch'
+ const percents=values=>values.map(v=>[v,v+'%'])
+ const method=uiPrefs.profile||'auto'
+ $('contents').innerHTML='<div class="preferences"><h3 class="groupHead">Input method</h3>'+
+  settingGroup('Input method',[['profile-auto','Auto'],['profile-desktop','Keyboard &amp; mouse'],['profile-touch','Touch']],'profile-'+method)+
+  (method==='auto'?'<p class="profileNote" role="status">Using '+(touch?'touch controls':'keyboard and mouse')+'.</p>':'')+
+  '<h3 class="groupHead">Looking around</h3>'+
+  settingChoice('gain','Look sensitivity',percents([50,75,100,125,150,200]),uiPrefs.gain||100)+
+  settingSwitch('invert','Invert vertical look',uiPrefs.invert)+
+  (touch?settingSwitch('motionSwitch','Gyroscope look',false,'','','motionStatus')+
+   '<h3 class="groupHead">Touch controls</h3>'+
+   '<div class="settingLine"><span>Movement side</span>'+settingGroup('Movement side',[['move-left','Left'],['move-right','Right']],'move-'+moveSide())+'</div>'+
+   settingChoice('size','Control size',[['compact','Small'],['regular','Standard'],['large','Large']],uiPrefs.size||'regular')+
+   settingSwitch('buttons','Directional buttons',uiPrefs.buttons,'Use arrows instead of the joystick.')+
+   '<div id="stickZone"'+(uiPrefs.buttons?' hidden':'')+'>'+settingChoice('dead','Joystick dead zone',percents([6,12,20,30]),uiPrefs.dead||12)+'</div>'+
+   settingSwitch('run','Always run on foot',uiPrefs.run):'')+
+  '<div class="navList travelList">'+uiNav('controlsHelp','How to play','help')+'</div>'+
+  '<button id="resetPrefs" class="under">Reset controls</button></div>'
+ for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{
+  if(p==='auto'){
+   delete uiPrefs.profile;uiSave()
+   const detected=uiDetect()
+   uiSetProfile(detected==='uncertain'?uiProfile:detected)
+  }else uiSetProfile(p             ,true)
+  controlsPage();$('profile-'+p).focus({preventScroll:true})
+ })
+ for(const key of touch?['gain','dead','size']:['gain']){
+  const el=$(key)
+  el.onchange=()=>{uiPrefs[key]=key==='size'?el.value:Number(el.value);uiSave();applyComfort()}
+ }
+ settingFlag('invert',()=>!!uiPrefs.invert)
+ if(touch){
+  layoutSticks()
+  for(const side of ['left','right'])uiBind('move-'+side,()=>{
+   resetTouch();uiPrefs.moveSide=side;uiSave();layoutSticks();paintLook()
+  })
+  settingFlag('buttons',()=>!!uiPrefs.buttons,()=>{resetTouch();$('stickZone').hidden=!!uiPrefs.buttons})
+  settingFlag('run',()=>!!uiPrefs.run)
+  uiBind('motionSwitch',()=>toggleMotion());paintMotion()
+ }
+ uiBind('controlsHelp',()=>show('help'))
+ uiBind('resetPrefs',()=>resetSection(['profile','moveSide','gain','invert','size','dead','run','buttons','motion'],()=>{
+  disableMotion();autoTried=false
+  const detected=uiDetect()
+  uiSetProfile(detected==='uncertain'?uiProfile:detected)
+  controlsPage()
+ },'resetPrefs'))
+}
+function hudPage(){
+ $('contents').innerHTML='<div class="preferences"><h3 class="groupHead">Visibility</h3>'+
+  hudOptions.map(([id,label])=>settingSwitch(id,label,hudOn(id))).join('')+
+  '<div class="cameraSetting"><label for="hudOpacity">HUD opacity <output id="hudPercent" for="hudOpacity"></output></label>'+
+  '<input type="range" min="10" max="100" step="1" id="hudOpacity"></div>'+
+  '<button id="resetHud" class="under">Reset display</button></div>'
+ for(const [key] of hudOptions)settingFlag(key,()=>hudOn(key))
+ const opacity=$('hudOpacity')
+ const paint=()=>{
+  $('hudPercent').textContent=opacity.value+'%'
+  opacity.setAttribute('aria-valuetext',opacity.value+'%')
+ }
+ opacity.value=String(clamp(Number(uiPrefs.hudOpacity)||100,10,100));paint()
+ opacity.oninput=()=>{
+  uiPrefs.hudOpacity=clamp(Number(opacity.value),10,100)
+  opacity.value=String(uiPrefs.hudOpacity);paint();uiSave();applyHudPrefs()
+ }
+ uiBind('resetHud',()=>resetSection([...hudOptions.map(([k])=>k),'hudOpacity'],()=>{applyComfort();hudPage()},'resetHud'))
+}
+
+function helpContent(){
+ const touch=uiProfile==='touch'
+ const section=(heading,actions)=>'<h3 class="groupHead">'+heading+'</h3>'+actions.map(([label,action])=>
+  '<div class="keyRow"><span>'+label+'</span><b>'+action+'</b></div>').join('')
+ const key=s=>'<kbd>'+s+'</kbd>'
+ const desktop=rows=>rows.map(([name,k])=>[name,k.split(' / ').map(key).join(' / ')])
+ const move=touch?[
+  ['Move',(moveSide()==='left'?'Left ':'Right ')+(uiPrefs.buttons?'arrows':'stick')],
+  ['Run',uiPrefs.run?'Automatic':uiPrefs.buttons?'Turn on Always run on foot':'Push to the edge'],
+  ['Look','Drag or use Gyro'],['Zoom','Pinch'],['Interact','Tap the prompt']
+ ]:desktop([['Move / run','W A S D / Shift'],['Look','Drag / Arrow keys'],['Zoom','Scroll'],['Interact / exit vehicle','E / X'],['Mouse look in first person','L / Esc']])
+ const travel=touch?[['Map and transit','Map'],['Change view','Camera'],['Day & time','Menu'],['Leave a vehicle','Exit at a stop']]:
+  desktop([['Map / local departures','M / N'],['Downtown places','B'],['Day & time','T'],['Camera / switch view','K / Q'],['Vehicle camera','J']])
+ return '<div class="preferences">'+section('Getting around',move)+section('Travel and views',travel)+
+  '<p>Board beside an open door. Walk along the aisle to choose a seat.</p>'+
+  (touch?'':section('More shortcuts',desktop([['Game menu','Esc'],['Menu with mouse locked','Tab'],['How to play','H'],['Sound / frame statistics','V / P'],['Pegasus / clock','G / C'],['Window displays','← / →']])))+
+  '<button id="info" class="uiQuiet">Reconstruction notes</button></div>'
 }
 
 const $=(id       )=>document.getElementById(id)       
@@ -36722,7 +36822,7 @@ function show(which){
  }else if(which==='places'){
   fieldGuide()
  }else if(which==='help'){
-   out.innerHTML=uiSub(uiProfile==='touch'?'Move on the '+moveSide()+'. '+(uiPrefs.buttons?'Tap or hold the arrows.':'Push the stick to the edge to run.')+' Drag the scene to look, pinch to zoom or tap Gyro to turn with your phone. Tap the action prompt to interact.':'Walk with W A S D. Drag or use arrow keys to look around. Press E to interact.')+[['Move / run','W A S D / Shift'],['Look around','Mouse drag / arrows'],['Player camera / switch view','K / Q'],['Third-person zoom','Scroll / pinch'],['Vehicle view','J'],['First-person mouse look / release','L / Esc'],['Interaction / exit vehicle','E / X'],['City map / transit','M / N'],['Day & time / field guide','T / B'],['Game menu / help','Esc or captured Tab / H'],['Pegasus / Mercantile clock','G / C'],['Window display','← / →'],['Sound / frame statistics','V / P']].map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>Board beside an open door. Walk along the aisle, take a seat, and step off when doors open. Use the city map to choose services and find boarding points. Line 16 Seventh follows a reconstructed downtown segment. Stops and timing are modeled.</p><button id="info" class="uiQuiet">Reconstruction notes</button>'
+   out.innerHTML=helpContent()
    $('info').onclick=()=>show('about')
  }else{
  out.innerHTML='<p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>Line 16 · Seventh.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on the Ervay–Seventh line on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> The game models 14 stops from Main at St. Paul to Record at Young. The return trip, timings and assignment of car 620 are illustrative.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 09 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
@@ -37064,8 +37164,8 @@ function paintMotion(){
  const button=$('motionSwitch')
  if(button){
   button.setAttribute('aria-checked',String(motionState!=='off'))
-  $('motionStatus').textContent=motionMessage||(active?'Turn your phone to look. Drag the scene to adjust your view.':
-   motionState==='off'?'Turn on to allow motion access. You can always drag to look.':'Waiting for motion access…')
+  $('motionStatus').textContent=motionMessage||(active?'Turn your phone to look.':
+   motionState==='off'?'May need motion permission.':'Waiting for motion access…')
  }
 }
 function disableMotion(reason=''){
@@ -37406,6 +37506,7 @@ function soundAndLookOnClose(recapture=false){
  if(mode!=='intro'&&recapture&&wantsLook&&uiProfile==='desktop')tryLook()
  audioPause(false)
 }
+muted=uiPrefs.muted===true
 uiSetProfile(uiPrefs.profile==='touch'||uiPrefs.profile==='desktop'?uiPrefs.profile:uiDetect()==='touch'?'touch':'desktop')
 // Preserve direct research bookmarks without exposing the editor in the game.
 if(typeof location!=='undefined'){
