@@ -1,0 +1,12 @@
+name: Check map assets
+on:
+  push:
+    branches: [build/atlas-87-assets]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for ext in js css; do curl -fsSL "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.$ext" | openssl dgst -sha256 -binary | openssl base64; done
+          curl -fsSL -o /dev/null -w "%{http_code}" https://basemaps.cartocdn.com/light_all/10/236/413.png
