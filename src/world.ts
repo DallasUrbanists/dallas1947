@@ -205,15 +205,10 @@ function town(furniture,wallsBySide,overhead=null){
   for(let x=-6;x<8;x+=2)g.tile(cx+x,cz+s*34.13,.022,4.3,.154,'9e9082')
  }
  }
- // A distant layer continues each street vista outside the study limits.
+ // The streamed street network replaces the old skyline boxes. Retain
+ // the random sequence used by the original street furniture.
  for(let i=-4;i<=15;i++)for(let j=-6;j<=5;j++){
-  if(i>=-3&&i<=13&&j>=-4&&j<=3)continue
-  let x=88*i+44,z=88*j+44,h=15+rand()*43
-  // Preserve the seed sequence, but clear placeholder skyline blocks
-  // from the new rights-of-way. Surveyed parcels are separate.
-  if(corridor.nearTrack(metres({x,z}),60))continue
-  g.block(x,h/2,z,65,h,64,'af9785');g.block(x,h+1,z,44,5,47,'c6a67e')
-  for(let u of [-1,1])g.block(x+u*16,h*.54,z,22,h*1.14,61,'b08065')
+  if(i< -3||i>13||j< -4||j>3)rand()
  }
  // Street furniture is a separate eligible occlusion batch. Ground, rails,
  // storefronts and distant building silhouettes stay in the opaque base.

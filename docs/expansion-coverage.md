@@ -1,4 +1,4 @@
-# Playable coverage · Expansion 01–08
+# Playable coverage · Expansion 01–09
 
 Generated with `node tests/expansion.cjs --write` after a build. 81 cards, 16 carriers, 483 direction and calendar boards, 14798 listed trips including repeated return listings.
 

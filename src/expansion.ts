@@ -58,18 +58,9 @@ function atlasScene(){
  add(train,'620 · '+destination(train.dir),'',aboard(),train.dir<0)
  add(consist(sec)[1],'Union Terminal · Track 1','',mode==='coach',trainTime(sec).u>71)
  for(const v of regional)if(['train','interurban','coach'].includes(v.kind))add(v,v.line+' · '+v.dest)
- // Trace the current district access envelope, including the platform spur.
- // Building, curb and transport collision checks still apply within it.
- const {west,east,north,south}=extent
- const outline=[[west,north],[east,north],[east,south],[west,south],[west,-281],[-148.35,-281],[-148.35,-191.5],[-144.62,-191.5],[-144.62,-155.8],[west,-155.8]]
- const edge=[]
- for(let i=0;i<outline.length;i++){
-  const [x,z]=outline[i],[a,b]=outline[(i+1)%outline.length]
-  const n=Math.ceil(Math.hypot(x-a,z-b)/20)
-  for(let k=0;k<n;k++)edge.push(atlasFeet(metres({x:mix(x,a,k/n),z:mix(z,b,k/n)})))
- }
- const tracks=[...cityLines,...coachRoads].map(r=>r.points.filter(p=>p.s<=r.length).map(p=>atlasFeet(world(p,11.65-r.lateral,0))))
- return {center:atlasFeet(fix),angle:atlasBearing(fix.yaw),vehicles,edge,tracks,
+ // The walking boundary now coincides with all seven Atlas rings.
+ return {center:atlasFeet(fix),angle:atlasBearing(fix.yaw),vehicles,citywide:true,
+  canVisit:mode==='foot'&&!blink&&!viewing,ways:environment.mapWays,
   date:dayLabel[activeDay],clock:clock(sec,false),
   stops:localRoutes.flatMap(r=>r.stops.slice(0,-1).flatMap((s,i)=>s.inside===false?[]:[{line:r.line,inbound:!!r.inbound,viaLakewood:r.viaLakewood,destination:r.destination,name:s.name,i,center:atlasFeet(metres(stopSpot(s)))}]))}
 }

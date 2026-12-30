@@ -221,7 +221,7 @@ function corridorBatch(cell,detail){
    for(let j=0;j<11;j++){
     const t=j*.58,d=74+12*sin(j*371),x=d*sin(t),z=d*cos(t)-34
     const spot=world(p,x,z)
-    if(corridor.gap(spot)<30)continue
+    if(corridor.gap(spot)<30||environment.reserved(spot,4)||environment.solid(spot))continue
     g.pole(x,0,z,.39,7,'574733',6)
     g.pole(x,3.2,z,5.2,5.4,j%2?'778346':'556842',8,2.5)
    }
@@ -231,26 +231,7 @@ function corridorBatch(cell,detail){
    for(const end of [2.2,3.8])g.block(1.53,.38,end,.48,.49,.08,ink)
   }
  }
- for(const q of cell.lots){
-  streetParcel(g,q,detail)
-  // A second setback row, scattered shade trees and outbuildings.
-  const rear=world(q,0,-37)
-  if(corridor.nearTrack(rear,34)||corridor.gap(rear)<22||corridor.near(rear).some(c=>c.electric.some(t=>Math.hypot(t.x-rear.x,t.z-rear.z)<34)))continue
-  g.set(rear.x,rear.z,q.yaw)
-  if(q.id%4){
-   const h=q.industrial?6:3.7
-   g.block(0,h/2,0,12,h,12,q.industrial?'8c5c46':'bea789')
-   g.block(0,h,0,13,.5,13,'62514a')
-   g.front(0,1.7,6.04,2.2,1.47,'465661')
-   if(q.id%3===1)g.block(3,1.36,13,5,2.72,6,'8b7558')
-  }
-  for(let j=0;j<3;j++){
-   const along=17+j*6+q.seed*8,side=(j-1)*5,h=6+q.id%4
-   g.pole(side,0,along,.26,h,'68533f',5)
-   g.pole(side,h-3,along,3.9,5.3,j?'637342':'798752',7,2.2)
-   g.pole(side+1,h-2,along+1,3.35,3.86,'75834a',6,2)
-  }
- }
+ for(const q of cell.lots)districtHouse(g,q,detail?2:1)
  return g
 }
 function streamCorridor(renderer){
@@ -318,7 +299,8 @@ function streetParcel(g,q,detail){
    g.block(side*4.1,1.9,7.02,.2,3.32,.2,cream)
   }
   g.quad([[-w,3.82,5.51],[w,3.82,5.51],[0,6,5.51],[0,6,5.51]],wall)
-  g.block(0,.34,6.5,9,.54,2.4,'877966')
+  g.quad([[-w,3.82,-5.51],[w,3.82,-5.51],[0,6,-5.51],[0,6,-5.51]],wall)
+   g.block(0,.34,6.5,9,.54,2.4,'877966')
   g.block(0,3.52,6.57,9.6,.22,2.5,r)
   g.front(0,1.79,5.55,1.19,2.45,'634934')
   if(detail){

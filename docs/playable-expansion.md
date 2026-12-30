@@ -1,5 +1,7 @@
 # Playable world expansion
 
+[Expansion 09 · Citywide environment](expansion-09.md) opens the municipal area to walking, streams neighborhood scenery and adds Atlas walking destinations. See the [cumulative service inventory](expansion-coverage.md).
+
 [Expansion 08 · Passenger railroads](expansion-08.md) adds Union Terminal operations and updates the Santa Fe allowance flagged in the initial audit. It includes the [regional coaches](expansion-07.md) and all earlier prototypes.
 
 [Expansion 03 · Belmont and Myrtle](belmont-myrtle.md) supersedes the original fragment inventory and schedule limitations for signs 1 and 6. The following sections record the earlier baselines.

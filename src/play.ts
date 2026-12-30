@@ -102,7 +102,7 @@ function readPosition(){
  try{
   const s=JSON.parse(localStorage.getItem(positionKey)),p=s?.p
   if(p&&[p.x,p.z,p.yaw,p.pitch,s.sec,s.facing].every(Number.isFinite)&&
-     (island(p)>=0||(p.x>=-148.35&&p.x<=extent.east&&p.z>=extent.south&&p.z<=extent.north)||corridorWalk(p)&&cityLimit(atlasFeet(metres(p))).inside)&&
+     (island(p)>=0||(p.x>=-148.35&&p.x<=extent.east&&p.z>=extent.south&&p.z<=extent.north)||neighborhoodWalk(p)&&cityLimit(atlasFeet(metres(p))).inside)&&
      Math.abs(p.pitch)<=PI/2&&s.sec>=0&&s.sec<86400&&[0,1,2,3].includes(s.day)&&
      ['foot','bench','local','ride','seat','coach'].includes(s.mode))return s
  }catch{}
@@ -229,7 +229,7 @@ function interact(){
  }
 }
 function openPoint(p){
- if(!terminalDistrict(p)&&(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)&&corridorWalk(p))return !blockedByTransport(p)
+ if(beyondSurvey(p)&&!terminalDistrict(p))return neighborhoodWalk(p)&&!blockedByTransport(p)
  if(palacePorch(p))return !blockedByTransport(p)
  if(adolphusPost(p)||entranceProjectionBlocks(p))return false
  const rise=courthouseFoot(p)||municipalFoot(p)
@@ -318,7 +318,6 @@ function move(dt){
     if(walking)avatarYaw=angleToward(avatarYaw,heading+Math.atan2(s,f),1-Math.exp(-dt*14))
    }
    if(walking)walkCycle+=dt*speed*4.5
-   if(!corridorWalk(player)&&(player.x>=-91||player.x< -147)&&Math.min(player.x-extent.west,extent.east-player.x,player.z-extent.south,extent.north-player.z)<.35&&walking&&performance.now()>noticeEnd)notify('Edge of the district  ·  M opens the map')
  }
 }
 function eyeCamera(){
@@ -398,7 +397,7 @@ function updateHud(cam){
  $('compass').textContent=['N','NE','E','SE','S','SW','W','NW'][mod(Math.round(cam.yaw*4/PI),8)]
  $('exit').hidden=!(mode==='coach'&&trainTime(sec).open)&&!(aboard()&&train.open&&(train.j===boardedAt||cameraSettings.mode==='third'))
  routeStrip();connectionHud()
- if(mode==='foot'&&!station&&corridorWalk(player)){
+ if(mode==='foot'&&!station&&beyondSurvey(player)){
   const here=metres(player)
   let stop=pairRoutes[0].stops[0],distance=Infinity
   for(const r of cityLines)for(const q of r.stops){
@@ -406,6 +405,7 @@ function updateHud(cam){
    const d=dist(here,q.platform)
    if(d<distance){distance=d;stop=q}
   }
+  if(distance>55){neighborhoodHud(here);uiHud();return}
   $('where').textContent=stop.name
   $('route').textContent=playerDistance(distance)+' to stop'
   const line=cityLines.find(r=>r.stops.includes(stop))

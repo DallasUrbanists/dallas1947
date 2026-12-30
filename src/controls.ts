@@ -110,6 +110,15 @@ atlasDialog.oncancel=e=>{e.preventDefault();closeAtlas()}
 addEventListener('message',(e:MessageEvent)=>{
  if(e.source!==atlasFrame.contentWindow||!atlasDialog.open)return
  if(e.data==='dallas1947:close-atlas')return closeAtlas()
+ if(e.data?.type==='walk-here'&&mode==='foot'&&!viewing&&!blink){
+  const data=e.data.point
+  if(typeof data?.name!=='string'||data.name.length>200||!Array.isArray(data.center)||data.center.length!==2||!data.center.every(Number.isFinite)||!cityLimit(data.center).inside)return
+  const q=walkingArrival(atlasSurvey(data.center))
+  closeAtlas()
+  if(q)visitNeighborhood(data.name,q)
+  else {resume();notify('No open path nearby')}
+  return
+ }
  if(e.data?.type==='destination'&&mode!=='intro'){
   const p=e.data.point
   if(p===null||typeof p?.name==='string'&&p.name.length<=200&&Array.isArray(p.center)&&p.center.length===2&&p.center.every(Number.isFinite)){

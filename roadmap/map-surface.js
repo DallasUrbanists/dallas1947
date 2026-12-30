@@ -99,6 +99,7 @@
   if(root.hidden||!W)return
   const ids=drawBase()
   const grounds=[],rails=[],leaders=[],boxes=[],labels=[],fills=[],cases=[],roads=[],water=[],dots=[],lines=[],endpoints=[],hits=[],candidates=[],highlight=[]
+  if(typeof drawNeighborhoodWays==='function')drawNeighborhoodWays(grounds)
   function reserve(x,y,w,h){
    const box=[x-w/2,y-h/2,x+w/2,y+h/2]
    if(box[0]<2||box[2]>W-2||box[1]<2||box[3]>H-2||boxes.some(b=>b[2]>box[0]&&b[0]<box[2]&&b[3]>box[1]&&b[1]<box[3]))return false

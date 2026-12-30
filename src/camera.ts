@@ -82,7 +82,7 @@ function cameraSolidPoint(p,y=1.68){
  if(palacePorch(p))return true
  if(adolphusPost(p)||entranceProjectionBlocks(p))return false
  if(terminalDistrict(p))return stationWalk(p)
- if(corridorWalk(p))return true
+ if(beyondSurvey(p))return !environment.solid(metres(p))
  if(p.x<extent.west||p.x>extent.east||p.z<extent.south||p.z>extent.north)return false
  if(p.x>=12&&p.x<=24.8&&p.z>=12&&p.z<=24.8)return false
  // The walking buffer beside the door is empty air at camera height.
@@ -200,7 +200,7 @@ function chooseOrbit(anchor,yaw,pitch,d,safe,project,space,old=null,assist='bala
  return best
 }
 function avatarFor(base){
- const p=metres(base),ground=terminalDistrict(base)?.237:curb(base)<7.7?.013:.155+Math.max(0,courthouseFoot(base),municipalFoot(base),ferrisRise(base),porchRise(base),elmLanding(base))
+ const p=metres(base),ground=terminalDistrict(base)?.237:beyondSurvey(base)?.038:curb(base)<7.7?.013:.155+Math.max(0,courthouseFoot(base),municipalFoot(base),ferrisRise(base),porchRise(base),elmLanding(base))
  return {...p,y:ground,yaw:mode==='bench'?bench.yaw:avatarYaw,clip:mode==='bench'?'sit':walking?'walk':'idle',reference:base}
 }
 // Freeze the rendered view, including any street corner correction. Keep the

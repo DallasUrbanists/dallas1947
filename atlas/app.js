@@ -428,9 +428,17 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   reference.territoryView(cx,cy,scale,W,H,'translate('+(W/2-cx*scale)+' '+(H/2-cy*scale)+') scale('+scale+')',visible.limits,visible.shade,false)
   return ''
  }
- function drawOverlays(highlight){
-  if(scene?.tracks&&visible.limits)for(const track of scene.tracks)highlight.push('<path d="'+path(track.map(screen))+'" stroke="#12635b" stroke-dasharray="8 5" stroke-width="2"/>')
-  if(scene&&visible.limits)highlight.push('<path d="'+path(scene.edge.map(screen))+'Z" stroke="#12635b" stroke-dasharray="8 5" stroke-width="2.5"/>')
+ function drawOverlays(){} // The playable edge and the March limit coincide.
+ function drawNeighborhoodWays(grounds){
+  if(!scene?.ways||!visible.street||focus||scale<.032)return
+  const d=[]
+  for(const [x,z,X,Z,points] of scene.ways){
+   if(x>cx+W/(2*scale)||X<cx-W/(2*scale)||z>cy+H/(2*scale)||Z<cy-H/(2*scale))continue
+   d.push(path(points.map(screen)))
+  }
+  if(!d.length)return
+  const width=Math.max(1,scale*25),outline=d.join(' ')
+  grounds.push('<g pointer-events="none"><path d="'+outline+'" stroke="#c6bca6" stroke-width="'+(width+1.3)+'"/><path d="'+outline+'" stroke="#fffcf2" stroke-width="'+width+'"/></g>')
  }
  function collectLabels(){}
  function drawTrip(){}
@@ -483,12 +491,20 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(!root.hidden){resize();locate(0)}
   else {clear();scale=0}
  }
+ function inDallas([x,y]){
+  let inside=false
+  for(const r of city.outline)for(let i=0,j=r.length-2;i<r.length;j=i,i+=2){
+   if((r[i+1]>y)!==(r[j+1]>y)&&x<r[i]+(y-r[i+1])*(r[j]-r[i])/(r[j+1]-r[i+1]))inside=!inside
+  }
+  return inside
+ }
  function waypoint(f){
   if(!scene||f.type==='route')return ''
   const feet=Math.hypot(...f.center.map((v,i)=>v-scene.center[i]))
   const distance=feet>=5280?(feet/5280).toFixed(1)+' mi':Math.round(feet).toLocaleString('en-US')+' ft'
   return (f===pin?'<p>◆ Destination · '+distance+'</p>':button('data-gm="set"','◆ Set destination · '+distance))+
-   (pin?button('data-gm="unset"','Clear destination'):'')
+   (pin?button('data-gm="unset"','Clear destination'):'')+
+   (scene.canVisit&&inDallas(f.center)?button('data-gm="visit"','Walk here'):'')
  }
  function meet(s){
   if(!scene)return ''
@@ -698,6 +714,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   }
   if(gm==='locate'&&scene)return locate()
   if(gm==='pin'&&pin)return pick(pin)
+  if(scene?.canVisit&&gm==='visit'&&selected&&inDallas(selected.center)){
+   window.parent.postMessage({type:'walk-here',point:{center:selected.center,name:selected.name}},'*')
+   return
+  }
   if(scene&&(gm==='set'||gm==='unset')){
    pin=gm==='set'?selected:null
    $('#gmPin').hidden=!pin

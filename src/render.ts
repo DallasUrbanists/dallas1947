@@ -173,6 +173,8 @@ void main(){
  vec3 res=col*light;
  if(paint.r<2.&&letter.y>=-9.)res=surfaceLight(col,n,ray,d,air,windowPane,room);
  vec2 cell=abs(mod(vec2(${shadeAxis(0)},${shadeAxis(1)})+44.,88.)-44.);
+ // Curb shadows belong to the surveyed Downtown grid alone.
+ if(location.x< -96.||location.x>1390.||location.z< -339.||location.z>270.)cell=vec2(0.);
  if(location.y<.177){
   float tile=fract((location.x+location.z*.81)*.085);
   res*=1.-.10*smoothstep(10.3,12.,min(cell.x,cell.y));
@@ -515,7 +517,7 @@ function graphics(useBabylon){
    vehicles.get(k)([q.x,0,q.z,q.yaw],!seatedView())
  }
  const wires=new Map(),signals=new Map()
- const drawCorridor=streamCorridor(r)
+ const drawCorridor=streamCorridor(r),drawNeighborhoods=streamNeighborhoods(r)
  const neighborhoods=makeBlockCache(r,coarse),drawHotel=landmarkRenderer(r,hotelLow),drawMagnolia=landmarkRenderer(r,magnoliaLow,buildMagnolia),drawLife=landmarkRenderer(r,lifeLow,buildLife),drawGulf=landmarkRenderer(r,gulfLow,buildGulf),drawKirby=landmarkRenderer(r,kirbyLow,buildKirby),drawCourt=landmarkRenderer(r,courtLow,buildCourthouse),drawCity=landmarkRenderer(r,cityLow,buildMunicipal)
  function resize(){
    const [w,h]=renderSize(innerWidth,innerHeight,window.devicePixelRatio)
@@ -530,7 +532,7 @@ function graphics(useBabylon){
    draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0],!!rideFrame);drawFurniture([0,0,0,0],!seatedView());drawRails([0,0,0,0])
    const opacity=benchmark?solidWalls:fades(storeCutaway(cam))
    drawArchitecture(storeDraws,[0,0,0,0],opacity)
-   if(!benchmark)drawCorridor(eye)
+   if(!benchmark){drawNeighborhoods(eye);drawCorridor(eye)}
    neighborhoods(eye,opacity,benchmark)
    drawMagnolia(eye,benchmark)
    drawKirby(eye,benchmark)

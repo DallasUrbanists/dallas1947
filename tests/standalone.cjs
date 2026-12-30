@@ -92,8 +92,33 @@ function gameCorridorTests(){
  require('./expansion-streetcars.cjs')(state,true)
  require('./expansion-coaches.cjs')(state)
  require('./expansion-railroads.cjs')(state)
+ require('./expansion-environment.cjs')(state)
  state("mode='intro';resume();gameReady=false")
 }
+if(process.argv.includes('--census')){
+ const stats=state(`(()=>{
+  gameReady=true
+  start(36000)
+  const types=[0,0,0]
+  let lots=0,sites=0,blocks=0,disabled=0
+  for(const c of environment.cells.values()){
+   if(!c.sites.length)continue
+   sites+=c.sites.length
+   for(const q of environment.plots(c))if(cityLimit(atlasFeet(q)).inside){
+    types[q.industrial?2:q.shop?1:0]++
+    if(!environment.solid(q)||environment.wet(q)||environment.rail(q,4)||environment.close(q,'ways',4))disabled++
+   }
+  }
+  for(const c of corridor.cells.values())for(const q of c.lots)if(cityLimit(atlasFeet(q)).inside)lots++
+  for(const q of environment.blocks)if(cityLimit(atlasFeet(q)).inside)blocks++
+  return {sites,types,blocks,lots,disabled}
+ })()`)
+ console.log('Dallas procedural parcel census',stats)
+ assert.equal(stats.disabled,0)
+ assert(stats.types.every(n=>n>0))
+ process.exit(0)
+}
+if(process.argv.includes('--environment')){state('gameReady=true');require('./expansion-environment.cjs')(state);process.exit(0)}
 if(process.argv.includes('--railroads')){state('gameReady=true');require('./expansion-railroads.cjs')(state);process.exit(0)}
 if(process.argv.includes('--coaches')){state('gameReady=true');require('./expansion-coaches.cjs')(state);process.exit(0)}
 if(process.argv.includes('--buses')){state('gameReady=true');require('./expansion-streetcars.cjs')(state,true);process.exit(0)}
@@ -1897,7 +1922,8 @@ assert.equal(run('openPoint(occlusionCase.l)'),false,'Pedestrian collision is re
 assert.equal(run('cameraSolidPoint(occlusionCase.l)'),true,'Camera ignores the soft lamp collider')
 assert.equal(run('cameraSolidPoint({x:18,z:18})'),false,'Store building remains an architectural barrier')
 assert.equal(run('cameraSolidPoint({x:extent.east+1,z:0})'),true,'Camera follows the streetcar corridor beyond Downtown')
-assert.equal(run('cameraSolidPoint({x:extent.east+1,z:38})'),false,'Unmodeled land remains an architectural barrier')
+assert.equal(run('cameraSolidPoint({x:extent.east+1,z:38})'),true,'Open land beyond the former Downtown edge admits the camera')
+assert.equal(run('cameraSolidPoint(fromMetres(environment.blocks.find(q=>q.shell===4)))'),false,'The new hangar remains an architectural barrier')
 run('player={...fromMetres(occlusionCase.a),yaw:0,pitch:.13};mode="foot";viewing=false;crossing=null;resetCameraRig()')
 for(let i=0;i<12;i++)run('camera(.16)')
 assert(run('avatarVisible'),'Third-person avatar stays visible through the post')
