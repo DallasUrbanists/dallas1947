@@ -18,7 +18,16 @@ export function railAccess(roads,project){
    santa:[[1050,-2460]],eastRail:[[1060,-2480],[1827,-1777],[2257,-1460],[1887,-317],[1690,35],[1700,252]],
    trunk:[[1060,-2480],[3010,-690]],paris:[[1060,-2480]]
   }[key]
-  const raw=reduce(roads[key].map(survey),45)
+  // Keep the shared Rock Island approach identical through the Irving
+  // turnout. Simplifying the through and diverging paths separately had
+  // pulled their split several miles toward Dallas.
+  const path=roads[key]
+  let raw
+  if(key==='irving'||key==='frisco'){
+   const i=path.findLastIndex((p,j)=>String(p)===String(roads.irving[j])&&String(p)===String(roads.frisco[j]))
+   if(i<=0||i===path.length-1)throw Error('Missing Irving junction')
+   raw=[...reduce(path.slice(0,i+1).map(survey),45).slice(0,-1),...reduce(path.slice(i).map(survey),45)]
+  }else raw=reduce(path.map(survey),45)
   const start=raw.findIndex(p=>({
    westRail:p.x< -800,irving:p.z>1800,frisco:p.z>1800,katy:p.z>500,katySouth:p.x>1500,rock:p.x>1500,
    sp:p.x>1500,santa:p.z< -2700,eastRail:p.x>2500,trunk:p.x>3200,paris:p.x>1500
@@ -26,7 +35,7 @@ export function railAccess(roads,project){
   if(start<0)throw Error('Missing junction '+key)
   const tail=raw.slice(start).filter(p=>!(key==='eastRail'&&((p.x>7800&&p.x<7881&&p.z< -2000)||(p.x>4900&&p.x<5000&&p.z< -1000)))&&
    !(key==='santa'&&p.x> -380&&p.x< -310)&&
-   !(key==='frisco'&&p.x< -11600)&&!(key==='katy'&&p.x>3000&&p.z<4600))
+   !(key==='katy'&&p.x>3000&&p.z<4600))
   result[key]=[...lead,...tie].map(([x,z])=>({x,z})).concat(tail).map(project)
  }
  return result

@@ -98,7 +98,7 @@ const bridgePages=(()=>{
    const options=b.streets.map(s=>[s.id,s.name]).concat(b.tracks.map(t=>['T'+t.track,'Track '+t.track]))
    root.innerHTML=`<button class="rdBack" data-link="bridges">← All bridges</button>
     <div class="rdHeading"><div><div class="overline">${b.area}<span class="auditOnly"> · ${b.id}</span></div><h1>${b.name}</h1></div>
-    <div class="rdLines"><button id="brMap">View on map</button>${evidenceLink(record(b))}</div></div>
+    <div class="rdLines"><button id="brMap">View on map</button><button data-link="railroads/RR-003">North leads</button>${evidenceLink(record(b))}</div></div>
     <div class="brLayout"><div class="brColumn"><section class="rdRead brPlanPanel"><div class="brPick"><h2>Crossing plan</h2><select id="brSelect" aria-label="Inspect passage">${options.map(([id,label])=>`<option value="${id}" ${id===selected?'selected':''}>${label}</option>`).join('')}</select></div>
     <div id="brPlan"></div>
      <div class="brTracks" role="group" aria-label="${b.rail.name}"><span>Track</span>${b.tracks.map(t=>`<button aria-label="Track ${t.track}" data-track="T${t.track}">${t.track}</button>`).join('')}</div><p class="brHint">Select a street or track to focus the 3D view.</p></section>
@@ -141,7 +141,7 @@ const bridgePages=(()=>{
      field('Travel',t.track%2?'To terminal':'From terminal')+field('Track centres',feet(b.rail.spacing/Math.hypot(1,b.rail.slope)))+field('Deck edge margin',feet(t.margin))+field('Overhead','Open sky')
     const margins=s?Object.entries(s.checks).filter(([,v])=>v!=null).map(([k,v])=>field(({walk:'Walking envelope',roof:'Vehicle roof',overhead:'Overhead equipment',lateral:'Support margin'})[k],feet(v))).join(''):field('Between trains',feet(b.rail.spacing/Math.hypot(1,b.rail.slope)-3.5))
     $('#brDetail').innerHTML=`<div class="brPick"><h2>${s?s.name+' Street':'Track '+t.track}</h2>${evidenceLink(claim,'Clearances')}</div>
-     <dl>${rows}</dl><div class="auditOnly"><h3>Clearance margins</h3><dl>${margins}</dl></div>
+     <dl>${rows}</dl>${t?go('railroads/RR-003/L'+String(t.track).padStart(3,'0'),'Inspect lead '+t.track):''}<div class="auditOnly"><h3>Clearance margins</h3><dl>${margins}</dl></div>
      ${embedded&&map.canVisit?'<button class="brVisit">Walk here · '+(s?'Below':'Above')+'</button>':''}`
     const visit=$('#bridges .brVisit')
     if(visit)visit.onclick=()=>window.parent.postMessage({type:'walk-here',point:{surface:s?'ground':b.upper,center:(s||t).visit,name:b.name}},'*')

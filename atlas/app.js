@@ -347,7 +347,9 @@ function atlasNetwork(city,services,collect,display=true){
   south:[[-2460,-180],[-2070,1360],[-5600,7550],[-7100,11800],[-5350,17100],[-4500,36500],[-6600,57700],[-6800,81500]],
   houston:[[1450,-1140],[2130,1550],[5800,6700],[10100,12600],[19200,27700],[27700,45800],[37800,75100]],
   westRail:[...tower,...rail('Texas & Pacific · Fort Worth').slice().reverse()],
-  irving,frisco:[...to(irving,[-46101,-13585]),...rail('Frisco · Irving')],
+  // The registered west leg doubles back for a train from Dallas.
+  // Keep the running connection on the east leg of the Irving junction.
+  irving,frisco:[...to(irving,[-40210,-13451]),[-44970,-13569],...from(rail('Frisco · Irving'),[-44916,-14575])],
   katy:[...tower,...rail('Katy · Dallas')],
   katySouth:south,rock:south,
   sp:[...to(south,[5368,7466]),...rail('Southern Pacific · Hutchins')],
@@ -396,7 +398,7 @@ function atlasNetwork(city,services,collect,display=true){
    const point=geo(towns[name])
    positions.set(name,pts[nearest(pts,point)])
   }
-  return {type:'route',service:s,name:s.name,mode:electricCar?'Electric interurban':train?'Passenger train':s.companies[0]==='metro'?'Bus':'Motor coach',
+  return {type:'route',service:s,railKeys:train?plan.map(p=>p[0]):[],name:s.name,mode:electricCar?'Electric interurban':train?'Passenger train':s.companies[0]==='metro'?'Bus':'Motor coach',
    color:electricCar?'#98451e':train?'#524b89':'#096c68',address:s.companies.map(k=>linesCatalog.carriers[k]).join(' / '),
    from:s.points[0],to:s.points.at(-1),paths,parts,calls:[],towns:s.points.map(name=>({name,p:positions.get(name)}))}
  })
@@ -620,7 +622,8 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   f.center=[(f.box[0]+f.box[2])/2,(f.box[1]+f.box[3])/2]
   f.n=items.length
   if(f.id!=null)index.set(f.id,f)
-  f.terms=normalize([f.name,f.address,f.line?'Route '+f.line:'',f.from,f.to,...(f.service?.points||[])].join(' '))
+  if(f.type==='rail'&&typeof railPages!=='undefined')f.railTerms=railPages.terms(f)
+  f.terms=normalize([f.name,f.address,f.railTerms,f.line?'Route '+f.line:'',f.from,f.to,...(f.service?.points||[])].join(' '))
   items.push(f)
  }
  features.forEach(add)
@@ -662,7 +665,12 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   reference.territoryView(cx,cy,scale,W,H,'translate('+(W/2-cx*scale)+' '+(H/2-cy*scale)+') scale('+scale+')',visible.limits,visible.shade,false)
   return ''
  }
- function drawOverlays(){} // The playable edge and the March limit coincide.
+ function drawOverlays(out){
+  if(selected?.railScope&&visible.rail){
+   const d=selected.paths.map(p=>path(p.map(screen))).join('')
+   out.push(`<path d="${d}" fill="none" stroke="#fff9df" stroke-width="8"/><path data-rail-highlight d="${d}" fill="none" stroke="#ab3e25" stroke-width="4" stroke-linejoin="round"/>`)
+  }
+ }
  function drawNeighborhoodWays(grounds){
   if(!scene?.ways||!visible.street||focus||scale<.032)return
   const d=[]
@@ -1030,8 +1038,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     '<div class="departures">'+board.starts.map(t=>'<span>'+time(t+offset)+'</span>').join('')+'</div></details>'
  }
  function describe(f){
+  if(f.railScope)return '<strong>Railroad</strong><h2>'+esc(f.name)+'</h2>'+button('data-rail="'+f.railScope+'"','Inspect track')+waypoint(f)
   if(f.bridge)return '<strong>'+(f.bridge.valley?'Road bridge':'Railroad bridge')+'</strong><h2>'+esc(f.name)+'</h2>'+button('data-bridge="'+f.bridge.id+'"','Inspect crossing')+waypoint(f)
   const head='<strong>'+esc(kind(f))+'</strong><h2>'+esc(f.name)+'</h2>'+evidenceLink(mapEvidence(f))+waypoint(f)
+  if(f.type==='rail'&&typeof railPages!=='undefined')return head+railPages.forFeature(f,button)
   if(f.type==='station'){
    const id=pamphletId(f.parent.service)
    const electric=scene&&f.parent.service.plate==='interurban'&&city.electricStops?.[f.name]
@@ -1139,6 +1149,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  root.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b)return
+  if(b.dataset.rail)return navigateAtlas('railroads/'+b.dataset.rail)
   if(b.dataset.bridge)return navigateAtlas('bridges/'+b.dataset.bridge)
   if(guide.active&&guide.handle(b))return
   const {go,gm,day:d}=b.dataset
@@ -1209,7 +1220,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(guide.active&&e.key==='Escape'&&guide.nested){e.preventDefault();guide.back();return}
   basicKey(e)
  }
- return {journeyView,resize,guide,search,submit,setScene,showBridge:id=>pick(items.find(t=>t.bridge?.id===id)),get canVisit(){return scene?.canVisit},selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
+ return {journeyView,resize,guide,search,submit,setScene,showRail:f=>pick(f),showBridge:id=>pick(items.find(t=>t.bridge?.id===id)),get canVisit(){return scene?.canVisit},selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
 }
 
 let mapQuery=''
@@ -1249,6 +1260,7 @@ function page(route){
  }
  searchBox.hidden=true
  showBuildings(tab,key)
+ if(tab==='railroads'){if(paper)dismissPaper();return railPages.show(route)}
  if(tab==='terrain'){if(paper)dismissPaper();return terrainPages.show(key)}
  if(tab==='bridges'){if(paper)dismissPaper();return bridgePages.show(key)}
  if(tab==='streets'){if(paper)dismissPaper();return streetPages.show(route)}
@@ -1263,6 +1275,7 @@ function page(route){
   searchMode('Search the game map','Street, building, stop or route',mapQuery,map.search,map.submit)
   map.resize()
   if(playNavigation){paperMap=null;pendingLine=null;map.guide.enter(route);return}
+  if(railPages.pending){map.showRail(railPages.pending);railPages.pending=null}
   if(bridgePages.pending){map.showBridge(bridgePages.pending);bridgePages.pending=null}
   if(paperMap){map.journeyView(paperMap);paperMap=null}
   if(pendingLine){map.selectLine(pendingLine);pendingLine=null}
@@ -1289,7 +1302,7 @@ function setNavigation({game,playing,parentPanel,travel}){
 }
 const filePreview=!embedded&&window.parent&&window.parent!==window
 let previewTab='routes'
-const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
+const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|railroads(?:\/RR-[0-9]+(?:\/[MSPCXYLT][0-9]+)?)?|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
 const readTab=()=>filePreview?previewTab:validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
  window.addEventListener('message',e=>{
@@ -1330,6 +1343,7 @@ document.addEventListener('keydown',e=>{
  }
  if(e.key!=='Escape'||e.defaultPrevented)return
  if(paper||$('#photoZoom')?.open)return
+ if(!$('#railroads').hidden&&readTab().startsWith('railroads/')){e.preventDefault();return navigateAtlas('railroads')}
  if(!$('#terrain').hidden&&readTab().startsWith('terrain/')){e.preventDefault();return navigateAtlas('terrain')}
  if(!$('#bridges').hidden&&readTab().startsWith('bridges/')){e.preventDefault();return navigateAtlas('bridges')}
  if(!$('#streets').hidden&&streetPages.detail){e.preventDefault();return navigateAtlas('streets')}

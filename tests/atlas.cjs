@@ -8,7 +8,7 @@ module.exports=async function testAtlas(game){
  for(const path of ['atlas/index.html','roadmap/index.html']){
   if(fs.existsSync('dist/index.html'))assert.equal(fs.readFileSync('dist/'+path,'utf8'),fs.readFileSync(path,'utf8'))
  }
- assert.deepEqual([...page.matchAll(/<button [^>]*data-tab="([^"]+)"/g)].map(m=>m[1]),['game-map','buildings','streets','bridges','terrain','routes','photos'])
+ assert.deepEqual([...page.matchAll(/<button [^>]*data-tab="([^"]+)"/g)].map(m=>m[1]),['game-map','buildings','streets','railroads','bridges','terrain','routes','photos'])
  const script=page.split('<script>')[1].split('</script>')[0]
  const data=JSON.parse(script.split('const city=')[1].split(';\n')[0])
  const audit=/\b(roadmap|research|provisional|unverified|verified|trial|evidence|estimated?|assumed|D\d{2,}|GIS|progress|phase 0|source|audit|coverage|placeholder)\b/i
@@ -60,7 +60,7 @@ module.exports=async function testAtlas(game){
     showModal(){this.open=true},close(){this.open=false}})
    return els.get(k)
   }
-  const tabs=['game-map','photos','buildings','routes','streets','bridges','terrain'].map(tab=>({dataset:{tab},setAttribute:noop}))
+  const tabs=['game-map','photos','buildings','routes','streets','railroads','bridges','terrain'].map(tab=>({dataset:{tab},setAttribute:noop}))
   const env={document:{createElement:tag=>select('new-'+tag),querySelector:select,querySelectorAll:s=>s==='[data-tab]'?tabs:[],addEventListener:noop},
    location:{hash:''},history:{pushState(a,b,h){env.location.hash=h}},window:{scrollTo:noop,addEventListener(k,f){this[k]=f}},ResizeObserver:class{observe(){}},
    requestAnimationFrame:f=>pending.push(f),matchMedia:()=>({matches:true}),console}
@@ -225,5 +225,5 @@ module.exports=async function testAtlas(game){
   assert.match(info.innerHTML,/Meet next car to Waco/)
   assert.match(info.innerHTML,/Meet next car to Dallas/)
  }
- console.log('Atlas passed · seven tabs, twelve layers, split transit, photo placeholder, search, desktop and phone')
+ console.log('Atlas passed · eight tabs, twelve layers, split transit, photo placeholder, search, desktop and phone')
 }

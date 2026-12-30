@@ -41,7 +41,14 @@ export function landscape(model,city){
    const pts=line(ring)
    if(pts.length>=3)buildings.push([f.name.startsWith('Cotton Bowl')?2:f.shelter?1:0,pts])
   }
-  if(f.type==='rail'&&f.county&&!/Electric|Interurban/.test(f.name))railways.push(p)
+  if(f.type==='rail'&&f.county&&!/Electric|Interurban/.test(f.name)){
+   // The Rock Island trace owns the common edge at the northwest throat.
+   if(f.name.startsWith('Katy · Union')){
+    const i=f.paths[0].findIndex(q=>String(q)==='-6290,-9438')
+    if(i<1||String(f.paths[0][i+1])!=='-6090,-9242')throw Error('Review shared rail boundary')
+    railways.push(p.slice(0,i+1),p.slice(i+1))
+   }else railways.push(p)
+  }
   // Use the registered main river course as a continuous approximation.
   // Smaller lakes and creek controls below come from the period studies.
   if(f.type==='water'&&f.shape==='line'&&/^(Trinity River|West Fork Trinity River|Elm Fork Trinity River|Turtle Creek)$/.test(f.name))
