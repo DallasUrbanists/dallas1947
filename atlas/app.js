@@ -627,6 +627,15 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   items.push(f)
  }
  features.forEach(add)
+ // Multiple registered blocks share a street name. Distinguish their
+ // endpoints in search without changing map labels or survey geometry.
+ for(const road of city.streetRegister?.streets||[])for(const block of road.segments){
+  const f=index.get(block.object)
+  if(!f||f.type!=='street')continue
+  f.blockRange=road.intersections[block.from]+' – '+road.intersections[block.to]
+  f.blockRoute=road.id+'/'+block.id.split('-').at(-1)
+  f.terms+=' '+normalize([road.name,block.id,f.blockRange].join(' '))
+ }
  if(!inset&&typeof facilityPages!=='undefined')for(const f of unionRegister.facilities){
   add(facilityPages.feature(f))
   items.at(-1).terms+=' '+normalize([f.id,...f.aliases].join(' '))
@@ -1046,6 +1055,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(f.railScope)return '<strong>Railroad</strong><h2>'+esc(f.name)+'</h2>'+button('data-rail="'+f.railScope+'"','Inspect track')+waypoint(f)
   if(f.bridge)return '<strong>'+(f.bridge.valley?'Road bridge':'Railroad bridge')+'</strong><h2>'+esc(f.name)+'</h2>'+button('data-bridge="'+f.bridge.id+'"','Inspect crossing')+waypoint(f)
   const head='<strong>'+esc(kind(f))+'</strong><h2>'+esc(f.name)+'</h2>'+evidenceLink(mapEvidence(f))+waypoint(f)
+  if(f.blockRoute&&!guide.active)return head+'<p>'+esc(f.blockRange)+'</p>'+button('data-street="'+f.blockRoute+'"','Inspect block')
   if(f.type==='rail'&&typeof railPages!=='undefined')return head+railPages.forFeature(f,button)
   if(f.type==='station'){
    const id=pamphletId(f.parent.service)
@@ -1121,7 +1131,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   }
   results.sort((a,b)=>b.score-a.score)
   panel('<strong>'+results.length+' results</strong>'+results.slice(0,50).map(({f})=>go(f,f.name,f.platform?
-   'Routes '+f.platform.members.map(s=>s.parent.line).join(', '):f.address||kind(f))).join('')+
+   'Routes '+f.platform.members.map(s=>s.parent.line).join(', '):f.blockRange||f.address||kind(f))).join('')+
    (results.length>50?'<p>Enter a longer name to narrow the results.</p>':results.length?'':'<p>Try Main, Adolphus or Route 13.</p>'))
  }
  function submit(){info.querySelector('[data-go]')?.click()}
@@ -1154,6 +1164,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  root.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b)return
+  if(b.dataset.street)return navigateAtlas('streets/'+b.dataset.street)
   if(b.dataset.facility)return navigateAtlas(b.dataset.facility)
   if(b.dataset.rail)return navigateAtlas('railroads/'+b.dataset.rail)
   if(b.dataset.bridge)return navigateAtlas('bridges/'+b.dataset.bridge)
@@ -1255,6 +1266,8 @@ function searchMode(label,placeholder,value,update,submit){
 }
 function page(route){
  atlasAudit.dismiss()
+ closeAtlasMenu()
+ if($('#atProgress').open)$('#atProgress').close()
  streetPages.before(route)
  bridgePages.dispose()
  facilityPages.before(route)
@@ -1263,6 +1276,10 @@ function page(route){
  for(const b of $$('[data-tab]')){
   const active=b.dataset.tab===tab
   b.setAttribute('aria-pressed',active)
+  if(active){
+   $('#atStreets').setAttribute('aria-pressed',tab==='streets')
+   $('#atBrowse').textContent=['game-map','streets'].includes(tab)?'Browse':(b.textContent||tab).trim()
+  }
   $(b.dataset.tab==='buildings'?'#buildingDirectory':'#'+b.dataset.tab).hidden=!active
  }
  searchBox.hidden=true
@@ -1328,7 +1345,21 @@ if(embedded){
  })
  window.parent.postMessage('atlas:ready','*')
 }else window.addEventListener('hashchange',()=>page(readTab()))
-for(const b of $$('[data-tab]'))b.onclick=()=>navigateAtlas(b.dataset.tab)
+function closeAtlasMenu(){
+ $('#atBrowse').setAttribute('aria-expanded','false')
+}
+$('#atStreets').onclick=()=>navigateAtlas('streets')
+$('#atBrowse').onclick=e=>e.currentTarget.setAttribute('aria-expanded',e.currentTarget.getAttribute('aria-expanded')!=='true')
+document.addEventListener('click',e=>{if(!e.target.closest('#atBrowse,#atGroups'))closeAtlasMenu()})
+document.addEventListener('focusin',e=>{if(!e.target.closest('#atBrowse,#atGroups'))closeAtlasMenu()})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('#atBrowse').getAttribute('aria-expanded')==='true'){
+  e.preventDefault()
+  closeAtlasMenu()
+  $('#atBrowse').focus()
+ }
+})
+for(const b of $$('[data-tab]'))b.onclick=()=>{closeAtlasMenu();navigateAtlas(b.dataset.tab)}
 function navigateAtlas(tab){
  if(tab==='routes'&&paper&&streetPages.returnLink)tab=streetPages.returnLink
  if(embedded)return window.parent.postMessage('atlas:'+tab,'*')
@@ -1344,7 +1375,7 @@ function leave(){
 }
 $('#back').onclick=e=>{e.preventDefault();if(playNavigation)window.parent.postMessage('play:resume','*');else leave()}
 document.addEventListener('keydown',e=>{
- if(atlasAudit.open)return
+ if(atlasAudit.open||$('#atProgress').open)return
  if(playNavigation&&e.key.toLowerCase()==='n'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')&&!$('#playClock').hidden){
   e.preventDefault();map.guide.openTab('nearby');return
  }
@@ -1361,5 +1392,6 @@ document.addEventListener('keydown',e=>{
  e.preventDefault();leave()
 })
 const atlasAudit=createAtlasAudit()
+$('#atReport').onclick=openAtlasProgress
 page(readTab())
 if(filePreview)$('#back').hidden=true

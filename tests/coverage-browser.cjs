@@ -1,0 +1,78 @@
+// Run after a review build with Playwright and Chrome, with all network requests blocked.
+const {chromium}=require('playwright')
+const {pathToFileURL}=require('node:url')
+const fs=require('node:fs'),assert=require('node:assert/strict')
+async function run(){
+ const chrome='C:/Program Files/Google/Chrome/Application/chrome.exe'
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||(fs.existsSync(chrome)?chrome:undefined)})
+ try{
+  const url=pathToFileURL('atlas/index.html').href+'#'
+  const errors=[]
+  for(const width of [1366,390,320]){
+   const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'})
+   p.setDefaultTimeout(12000)
+   p.on('pageerror',e=>errors.push(e.message))
+   await p.route(/^https?:/,r=>r.abort())
+   await p.goto(url+'streets/RD-004/S006')
+   await p.waitForSelector('#biRange')
+   assert.equal(await p.isVisible('#atReport'),false)
+   await p.click('#auditTools input')
+   const compact=width<1100
+   if(compact){
+    await p.click('#atBrowse')
+    assert.equal(await p.locator('#atGroups [data-tab]:visible').count(),9)
+    await p.keyboard.press('Escape')
+    assert.equal(await p.getAttribute('#atBrowse','aria-expanded'),'false')
+   }
+   const fit=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&
+    ['main>nav','#atProgress[open]'].every(sel=>{const el=document.querySelector(sel);return !el||el.scrollWidth<=el.clientWidth+1}))
+   assert(await fit())
+   await p.click('#atReport')
+   await p.waitForSelector('#atProgress[open]')
+   assert.match(await p.innerText('#atProgress'),/65 of 194 ranges assigned/)
+   assert(await fit())
+   await p.screenshot({path:'reports/coverage-'+width+'.png'})
+   await p.selectOption('.atFilters select',{label:'Streets'})
+   const walk=p.locator('.atRows details').filter({hasText:'Sidewalk traversal'})
+   assert.equal(await walk.locator('[aria-label="Tested 15"]').count(),1)
+   assert.equal(await walk.locator('[aria-label="Verified 0"]').count(),1)
+   await walk.locator('summary').click()
+   assert.match(await walk.innerText(),/50 untested/)
+   await p.check('.atFilters input')
+   assert.equal(await p.locator('.atRows details').count(),0)
+   await p.selectOption('.atFilters select',{label:'Street grid'})
+   await p.click('.atRows summary')
+   assert.match(await p.innerText('.atRows'),/Wood Street/)
+   assert.match(await p.innerText('.atRows'),/Harwood Street/)
+   assert(await fit())
+   await p.keyboard.press('Escape')
+   await p.waitForSelector('#atProgress',{state:'hidden'})
+   assert(p.url().endsWith('streets/RD-004/S006'))
+   await p.click('#atReport')
+   await p.click('.atQueue summary')
+   await p.click('[data-jump="streets/RD-004/S007"]')
+   await p.waitForURL(url+'streets/RD-004/S007')
+   await p.click('#auditTools input')
+   if(compact)await p.click('#atBrowse')
+   await p.click('[data-tab="stations"]')
+   await p.waitForSelector('#stations .rdCard')
+   await p.click(compact?'#atStreets':'[data-tab="streets"]')
+   await p.fill('#gmSearch','Jackson')
+   await p.press('#gmSearch','Enter')
+   await p.waitForSelector('#rdRows')
+   assert.equal(await p.locator('#rdRows button').count(),15)
+   await p.screenshot({path:'reports/jackson-'+width+'.png'})
+   await p.click('[data-tab="game-map"]')
+   await p.fill('#gmSearch','RD-004-S006')
+   const match=p.locator('#gmInfo [data-go]').filter({hasText:'Poydras – Kendall'})
+   await match.click()
+   await p.click('#gmInfo [data-street="RD-004/S006"]')
+   await p.waitForSelector('#biRange')
+   assert(p.url().endsWith('streets/RD-004/S006'))
+   await p.close()
+  }
+  assert.deepEqual(errors,[])
+  console.log('Coverage and navigation passed at 1366, 390 and 320 px')
+ }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

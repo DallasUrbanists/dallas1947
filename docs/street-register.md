@@ -1,6 +1,6 @@
 # Auditing a downtown street
 
-[Open the Phase 01 crosswalk](street-crosswalk.md) for the complete block list and discrepancy queue. The first three cards cover the downtown survey extents of **Main, Commerce and Elm**. The Streets tab is a Phase 02 deliverable. The register is already available to the Atlas build and through a local query.
+[Open the street crosswalk](street-crosswalk.md) for the complete block list and discrepancy queue. The four cards cover the downtown survey extents of **Main, Commerce, Elm and Jackson**. The register powers the Streets tab and local queries. See [Phase 09](atlas-coverage.md) for the coverage report and review workflow.
 
 ## Find the scope of a correction
 

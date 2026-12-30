@@ -8,7 +8,7 @@ module.exports=async function testAtlas(game){
  for(const path of ['atlas/index.html','roadmap/index.html']){
   if(fs.existsSync('dist/index.html'))assert.equal(fs.readFileSync('dist/'+path,'utf8'),fs.readFileSync(path,'utf8'))
  }
- assert.deepEqual([...page.matchAll(/<button [^>]*data-tab="([^"]+)"/g)].map(m=>m[1]),['game-map','buildings','streets','railroads','bridges','terrain','stations','yards','routes','photos'])
+ assert.deepEqual([...page.matchAll(/<button [^>]*data-tab="([^"]+)"/g)].map(m=>m[1]),['game-map','buildings','terrain','streets','railroads','bridges','stations','yards','routes','photos'])
  const script=page.split('<script>')[1].split('</script>')[0]
  const data=JSON.parse(script.split('const city=')[1].split(';\n')[0])
  const audit=/\b(roadmap|research|provisional|unverified|verified|trial|evidence|estimated?|assumed|D\d{2,}|GIS|progress|phase 0|source|audit|coverage|placeholder)\b/i
@@ -178,14 +178,14 @@ module.exports=async function testAtlas(game){
   tabs[2].onclick()
   bInput.value='';bInput.oninput()
   tabs[4].onclick()
-  assert.equal(select('#rdCount').textContent,'3 of 3 streets')
+  assert.equal(select('#rdCount').textContent,'4 of 4 streets')
   for(const [term,target] of [['708 Main','RD-001/S003'],['RD-002-S011','RD-002/S011'],['Elm Street','RD-003']]){
    search.value=term;search.oninput()
-   assert.equal(select('#rdCount').textContent,'1 of 3 streets',term)
+   assert.equal(select('#rdCount').textContent,'1 of 4 streets',term)
    assert(select('#rdCards').innerHTML.includes('data-go="streets/'+target+'"'))
   }
   select('#rdRows').querySelector=()=>null
-  for(const [id,count] of [['001',15],['002',18],['003',17]]){
+  for(const [id,count] of [['001',15],['002',18],['003',17],['004',15]]){
    env.location.hash='#streets/RD-'+id+'/S003'
    env.window.hashchange()
    assert.equal((select('#streets').innerHTML.match(/aria-pressed="(?:true|false)"/g)||[]).length,count)

@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import {createHash} from 'node:crypto'
 import {compileStreets} from './street-inventory.mjs'
 import {resolveStreet} from './street-scope.mjs'
 
@@ -11,10 +12,20 @@ if(name){
  const keys=new Set(scope.runs.flat().flatMap(s=>s.grid))
  const pieces=Object.fromEntries([...keys].map(k=>[k,gridReview[k]]))
  const crossings=Object.fromEntries(Object.keys(scope.intersections).map(k=>[k,junctions[k]]))
- console.log(JSON.stringify({...scope,junctions:crossings,gridReview:pieces},null,2))
+ const selected=scope.runs.flat()
+ const ids=new Set(selected.map(s=>s.id))
+ const ends=new Set(Object.keys(scope.intersections))
+ const street=register.streets.find(r=>r.id===scope.street)
+ const adjacent=street.segments.filter(s=>!ids.has(s.id)&&(ends.has(s.from)||ends.has(s.to))).map(s=>s.id)
+ const shared=[...new Set(selected.flatMap(s=>s.sharedWith))].filter(id=>!ids.has(id))
+ const exclusions=street.segments.flatMap(s=>!ids.has(s.id)?[s.id]:
+  s.faces.filter(f=>!selected.find(t=>t.id===s.id).faces.some(x=>x.id===f.id)).map(f=>f.id))
+ const revision=createHash('sha256').update(JSON.stringify([scope,crossings,pieces])).digest('hex').slice(0,16)
+ const findings=issues.filter(q=>ids.has(q.id)||keys.has(q.id))
+ console.log(JSON.stringify({...scope,revision,adjacent,shared,exclusions,findings,junctions:crossings,gridReview:pieces},null,2))
 }else{
- const lines=['# Street register · downtown pilot','',
-  'March 2, 1947 · Phase 01 · Register version '+register.version,'',
+ const lines=['# Street register · downtown coverage','',
+  'March 2, 1947 · Phase 09 · Register version '+register.version,'',
   'These are bounded audits of downtown survey coverage. The endpoints do not assert historical street termini. Geometry remains in the survey and game sources. All directions follow the fixed west-to-east reference. F1 is north and F2 is south.','',
   '**Main Street, Market to Austin, both sides** — RD-001-S003, IN-003 to IN-004. Select RD-001-S003-F1 or RD-001-S003-F2 for a single face. See the [usage guide](street-register.md) for queries and validation rules.','',
   '## Coverage','',
@@ -51,7 +62,7 @@ if(name){
   baseline.joins+' source proposals. Unmatched proposals are listed for review, without inferring a missing connection.','')
  for(const pair of queue.pendingJoins)lines.push('- Join proposal — '+pair.join(' and '))
  for(const [id,entry] of Object.entries(queue.retired))lines.push('- Retired '+id+' → '+entry.keep+'. '+entry.reason)
- lines.push('','Rebuild with `npm run streets` in the expansion checkout. The full local review data is written to `reports/street-register.json`.','')
+ lines.push('','Rebuild with `npm run streets` in this checkout. The full local review data is written to `reports/street-register.json`.','')
  fs.mkdirSync('reports',{recursive:true})
  fs.writeFileSync('reports/street-register.json',JSON.stringify(inventory,null,2)+'\n')
  fs.writeFileSync('docs/street-crosswalk.md',lines.join('\n'))

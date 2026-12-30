@@ -26,7 +26,7 @@ async function verify(browser,width){
  await p.selectOption('[data-filter="review"]','Verified')
  assert.equal(await p.locator('.rdCard').count(),0)
  await toggle.click()
- assert.equal(await p.locator('.rdCard').count(),3)
+ assert.equal(await p.locator('.rdCard').count(),4)
  await go('streets/RD-001')
  await p.waitForSelector('#rdRows')
  assert.doesNotMatch(await p.innerText('.rdRead'),/inferred|historical/i)

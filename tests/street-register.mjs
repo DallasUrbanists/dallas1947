@@ -8,10 +8,10 @@ const audit=compileStreets(input)
 const {register,issues,gridReview,baseline,queue}=audit
 const select=(...args)=>resolveStreet(register,...args)
 const rows=result=>result.runs.flat()
-assert.deepEqual(register.streets.map(s=>s.segments.length),[15,18,17])
-assert.equal(Object.keys(gridReview).length,42)
-assert.equal(issues.filter(o=>o.reason.startsWith('Shared')).length,9)
-assert.equal(issues.filter(o=>o.reason.startsWith('Multiple')).length,2)
+assert.deepEqual(register.streets.map(s=>s.segments.length),[15,18,17,15])
+assert.equal(Object.keys(gridReview).length,56)
+assert.equal(issues.filter(o=>o.reason.startsWith('Shared')).length,11)
+assert.equal(issues.filter(o=>o.reason.startsWith('Multiple')).length,3)
 assert.equal(baseline.synthetic,43)
 assert.ok(queue.candidates.some(o=>o.id==='return-main'))
 assert.ok(!queue.candidates.some(o=>o.name==='MAIN PL'))
@@ -28,7 +28,7 @@ assert.deepEqual(market.faces.map(o=>o.id),['RD-001-S003-F1','RD-001-S003-F2'])
 assert.deepEqual(rows(select('RD-001-S003-F1'))[0].faces,[market.faces[0]])
 assert.deepEqual(rows(select('Main',{from:'Market',to:'Austin',side:'South'}))[0].faces,[market.faces[1]])
 assert.equal(rows(select('IN-003')).length,2)
-assert.equal(Object.keys(audit.junctions).length,53)
+assert.equal(Object.keys(audit.junctions).length,69)
 assert.deepEqual(audit.junctions['IN-003'].crossing,['dt-market-commerce-main','dt-market-main-elm'])
 assert.deepEqual(audit.junctions['IN-004'].crossing,['dt-austin-commerce-main','dt-austin-main-elm'])
 assert.equal(gridReview['H/1/1'].checks.paving.evidence,'Inferred')
@@ -117,7 +117,7 @@ for(const s of register.streets){
  }
 }
 const {junctions,access}=publicData
-assert.equal(Object.keys(junctions).length,53)
+assert.equal(Object.keys(junctions).length,69)
 const all=publicData.streets.flatMap(r=>r.segments)
 const byId=new Map(all.map(s=>[s.id,s]))
 const parcels=JSON.parse(fs.readFileSync('model/parcels.json'))
@@ -167,4 +167,4 @@ for(const road of ['RD-001','RD-003']){
  const sites=byId.get(road+'-S011').block.faces.flatMap(f=>f.sites)
  assert.ok(sites.some(s=>s.key==='Harris'))
 }
-console.log('Street register passed: 3 streets, 50 segments, 100 faces, 42 grid pieces and 53 junctions.')
+console.log('Street register passed: 4 streets, 65 segments, 130 faces, 56 grid pieces and 69 junctions.')

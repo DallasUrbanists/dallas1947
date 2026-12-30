@@ -1,6 +1,6 @@
 // Keep the directory independent of the game map's camera and network tiles.
 const streetPages=(()=>{
- const colors=['#a03f2d','#176951','#275f83']
+ const colors=['#a03f2d','#176951','#275f83','#845323']
  const text=s=>normalize(s).replace(/\bst\b/g,'street')
  const short=s=>s.split('-').at(-1)
  const endpoint=(r,s)=>r.intersections[s.from]+' – '+r.intersections[s.to]
@@ -150,7 +150,7 @@ const streetPages=(()=>{
    <div class="biKinds">${[['streets','Streets'],['junctions','Intersections'],['access','Alleys & service roads']].map(([k,v])=>`<button data-kind="${k}" aria-pressed="${kind===k}">${v}</button>`).join('')}</div>
    <div class="rdTools" ${kind==='streets'?'':'hidden'}>${filters.slice(0,3).map(select).join('')}<button id="rdMore" aria-expanded="${expanded}" aria-controls="rdExtra">More filters</button><button id="rdReset">Clear filters</button></div>
    <div class="rdTools" id="rdExtra" ${kind==='streets'&&expanded?'':'hidden'}>${filters.slice(3).map(select).join('')}</div>
-   <div id="rdCards"></div><div id="rdCatalogNotes" ${kind==='streets'?'':'hidden'}>${evidenceLink({title:'Street directory',kind:'Catalog extent',basis:'The directory covers only the mapped portions of Main, Commerce and Elm. Widths describe the game model.',open:'Historical curb positions and paving materials remain open questions.'},'About these records')}</div>`
+   <div id="rdCards"></div><div id="rdCatalogNotes" ${kind==='streets'?'':'hidden'}>${evidenceLink({title:'Street directory',kind:'Catalog extent',basis:'The directory covers only the mapped portions of Main, Commerce, Elm and Jackson. Widths describe the game model.',open:'Historical curb positions and paving materials remain open questions.'},'About these records')}</div>`
   function select([id,title,options]){
    if(!atlasAudit.on){
     if(reviewOnly.has(id))return ''

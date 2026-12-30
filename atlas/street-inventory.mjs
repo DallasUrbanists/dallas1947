@@ -56,9 +56,10 @@ function surveyRange(o,graph){
  return {nodes:ends,vertices:[0,last]}
 }
 
-function sourceQueue({network,names,edits,joins,repairs},pilotIDs){
+function sourceQueue({manifest,network,names,edits,joins,repairs},pilotIDs){
  const {links}=network.graph
- const candidates=sorted(names.filter(o=>/^(?:(?:west|east|w|e) )?(?:main|elm|commerce)(?: st(?:reet)?)?$/i.test(o.name))
+ const pilotNames=new Set(manifest.streets.map(r=>r.name.replace(/ Street$/,'').toLowerCase()))
+ const candidates=sorted(names.filter(o=>pilotNames.has(o.name.toLowerCase().replace(/^(west|east|w|e) /,'').replace(/ st(reet)?$/,'')))
   .map(({id,name})=>({id,name,edges:links[id]?.length||0,
    state:edits.retire[id]?'retired':links[id]?'check continuity and historical identity':'check absence from graph'})))
  const relevant=new Set([...pilotIDs,...candidates.map(o=>o.id)])
@@ -178,7 +179,7 @@ export function compileStreets(input=streetInputs()){
   outlyingSourceRows:input.outlyingSourceRows,
   graph:network.graph.stats,joins:joins.length,compiledJoins:network.joins.length,repairs:repairs.repairs.length}
  const gridReview=Object.fromEntries([...owners.keys()].sort().map(k=>[k,reviewed[k]]))
- return {register,baseline,junctions,gridReview,issues:sorted(issues),queue}
+ return {register,baseline,junctions,gridReview,reviewed,issues:sorted(issues),queue}
 }
 
 // Only publish card identities and existing Atlas path references. Keep

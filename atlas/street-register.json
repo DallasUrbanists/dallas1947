@@ -135,6 +135,47 @@
         {"id":"RD-003-S016","from":"IN-051","to":"IN-052","survey":"dt-elm-olive-pearl","grid":["H/12/2"]},
         {"id":"RD-003-S017","from":"IN-052","to":"IN-053","survey":"dt-elm-pearl-pearln","grid":["H/12/2"]}
       ]
+    },
+    {
+      "id": "RD-004", "name": "Jackson Street", "aliases": ["Jackson", "Jackson St"],
+      "reference": "west to east", "faces": ["north","south"],
+      "sections": [],
+      "catalogRanges": [{"id":"RD-004-DT","name":"Jackson Street (downtown)","from":"IN-054","to":"IN-069"}],
+      "intersections": {
+        "IN-054": "Houston",
+        "IN-055": "Record",
+        "IN-056": "Market",
+        "IN-057": "Austin",
+        "IN-058": "Lamar",
+        "IN-059": "Poydras",
+        "IN-060": "Kendall",
+        "IN-061": "Field",
+        "IN-062": "Akard",
+        "IN-063": "Browder",
+        "IN-064": "Lane",
+        "IN-065": "Ervay",
+        "IN-066": "Prather",
+        "IN-067": "St. Paul",
+        "IN-068": "Harwood",
+        "IN-069": "Pearl"
+      },
+      "segments": [
+        {"id":"RD-004-S001","from":"IN-054","to":"IN-055","survey":"dt-jackson-houston-record","grid":["H/-1/-1"]},
+        {"id":"RD-004-S002","from":"IN-055","to":"IN-056","survey":"dt-jackson-record-market","grid":["H/0/-1"]},
+        {"id":"RD-004-S003","from":"IN-056","to":"IN-057","survey":"dt-jackson-market-austin","grid":["H/1/-1"]},
+        {"id":"RD-004-S004","from":"IN-057","to":"IN-058","survey":"dt-jackson-austin-lamar","grid":["H/2/-1"]},
+        {"id":"RD-004-S005","from":"IN-058","to":"IN-059","survey":"dt-jackson-lamar-poydras","grid":["H/3/-1"]},
+        {"id":"RD-004-S006","from":"IN-059","to":"IN-060","survey":"dt-jackson-poydras-kendall","grid":["H/4/-1","H/5/-1"]},
+        {"id":"RD-004-S007","from":"IN-060","to":"IN-061","survey":"dt-jackson-kendall-field","grid":["H/6/-1"]},
+        {"id":"RD-004-S008","from":"IN-061","to":"IN-062","survey":"dt-jackson-field-akard","grid":["H/7/-1"]},
+        {"id":"RD-004-S009","from":"IN-062","to":"IN-063","survey":"dt-jackson-akard-browder","grid":["H/8/-1"]},
+        {"id":"RD-004-S010","from":"IN-063","to":"IN-064","survey":"dt-jackson-browder-lane","grid":["H/9/-1"]},
+        {"id":"RD-004-S011","from":"IN-064","to":"IN-065","survey":"dt-jackson-lane-ervay","grid":["H/9/-1"]},
+        {"id":"RD-004-S012","from":"IN-065","to":"IN-066","survey":"dt-jackson-ervay-prather","grid":["H/10/-1"]},
+        {"id":"RD-004-S013","from":"IN-066","to":"IN-067","survey":"dt-jackson-prather-stpaul","grid":["H/10/-1"]},
+        {"id":"RD-004-S014","from":"IN-067","to":"IN-068","survey":"dt-jackson-stpaul-harwood","grid":["H/11/-1"]},
+        {"id":"RD-004-S015","from":"IN-068","to":"IN-069","survey":"dt-jackson-harwood-pearl","grid":["H/12/-1"]}
+      ]
     }
   ]
 }

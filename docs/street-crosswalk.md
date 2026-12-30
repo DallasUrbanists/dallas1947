@@ -1,6 +1,6 @@
-# Street register · downtown pilot
+# Street register · downtown coverage
 
-March 2, 1947 · Phase 01 · Register version 1
+March 2, 1947 · Phase 09 · Register version 1
 
 These are bounded audits of downtown survey coverage. The endpoints do not assert historical street termini. Geometry remains in the survey and game sources. All directions follow the fixed west-to-east reference. F1 is north and F2 is south.
 
@@ -13,6 +13,7 @@ These are bounded audits of downtown survey coverage. The endpoints do not asser
 | Main Street | RD-001 | None | 15 | 16 | 14 |
 | Commerce Street | RD-002 | None | 18 | 19 | 14 |
 | Elm Street | RD-003 | None | 17 | 18 | 14 |
+| Jackson Street | RD-004 | None | 15 | 16 | 14 |
 
 The complete game grid has 246 pieces, including 43 synthetic perimeter links and 194 active interior pieces. The remaining 9 are inactive interior slots. Reviewed but missing: none. Disputed alignments: H/12/-2, V/12/-3.
 
@@ -22,6 +23,7 @@ The graph contains 9389 nodes and 10996 edges. There are 194 downtown observatio
 
 A shared grid piece cannot be modified in isolation. Check all associated segments before editing. Multiple-piece matches are source associations, not exact curb positions.
 
+- **H/10/-1** — Shared grid piece: RD-004-S012, RD-004-S013
 - **H/10/0** — Shared grid piece: RD-002-S015, RD-002-S016
 - **H/12/2** — Shared grid piece: RD-003-S015, RD-003-S016, RD-003-S017
 - **H/5/2** — Shared grid piece: RD-003-S006, RD-003-S007
@@ -30,9 +32,11 @@ A shared grid piece cannot be modified in isolation. Check all associated segmen
 - **H/7/1** — Shared grid piece: RD-001-S009, RD-001-S010
 - **H/7/2** — Shared grid piece: RD-003-S009, RD-003-S010
 - **H/8/0** — Shared grid piece: RD-002-S011, RD-002-S012
+- **H/9/-1** — Shared grid piece: RD-004-S010, RD-004-S011
 - **H/9/0** — Shared grid piece: RD-002-S013, RD-002-S014
 - **RD-002-S011** — Multiple grid pieces: H/7/0, H/8/0
 - **RD-003-S006** — Multiple grid pieces: H/4/2, H/5/2
+- **RD-004-S006** — Multiple grid pieces: H/4/-1, H/5/-1
 
 ## Main Street
 
@@ -99,6 +103,26 @@ A shared grid piece cannot be modified in isolation. Check all associated segmen
 | RD-003-S016 | IN-051 Olive | IN-052 Pearl | dt-elm-olive-pearl | H/12/2 | 12 | Probable |
 | RD-003-S017 | IN-052 Pearl | IN-053 Pearl (north leg) | dt-elm-pearl-pearln | H/12/2 | 12 | Inferred |
 
+## Jackson Street
+
+| Segment | From | To | Survey | Grid | D08 sheets | Survey evidence |
+|---|---|---|---|---|---|---|
+| RD-004-S001 | IN-054 Houston | IN-055 Record | dt-jackson-houston-record | H/-1/-1 | 1, 47 | Probable |
+| RD-004-S002 | IN-055 Record | IN-056 Market | dt-jackson-record-market | H/0/-1 | 2, 48 | Probable |
+| RD-004-S003 | IN-056 Market | IN-057 Austin | dt-jackson-market-austin | H/1/-1 | 2, 48 | Probable |
+| RD-004-S004 | IN-057 Austin | IN-058 Lamar | dt-jackson-austin-lamar | H/2/-1 | 2, 48 | Probable |
+| RD-004-S005 | IN-058 Lamar | IN-059 Poydras | dt-jackson-lamar-poydras | H/3/-1 | 3, 49 | Probable |
+| RD-004-S006 | IN-059 Poydras | IN-060 Kendall | dt-jackson-poydras-kendall | H/4/-1, H/5/-1 | 3, 7, 49 | Probable |
+| RD-004-S007 | IN-060 Kendall | IN-061 Field | dt-jackson-kendall-field | H/6/-1 | 7, 49 | Probable |
+| RD-004-S008 | IN-061 Field | IN-062 Akard | dt-jackson-field-akard | H/7/-1 | 7 | Probable |
+| RD-004-S009 | IN-062 Akard | IN-063 Browder | dt-jackson-akard-browder | H/8/-1 | 8, 52 | Probable |
+| RD-004-S010 | IN-063 Browder | IN-064 Lane | dt-jackson-browder-lane | H/9/-1 | 8, 52 | Probable |
+| RD-004-S011 | IN-064 Lane | IN-065 Ervay | dt-jackson-lane-ervay | H/9/-1 | 8, 52 | Probable |
+| RD-004-S012 | IN-065 Ervay | IN-066 Prather | dt-jackson-ervay-prather | H/10/-1 | 11 | Probable |
+| RD-004-S013 | IN-066 Prather | IN-067 St. Paul | dt-jackson-prather-stpaul | H/10/-1 | 11 | Probable |
+| RD-004-S014 | IN-067 St. Paul | IN-068 Harwood | dt-jackson-stpaul-harwood | H/11/-1 | 11 | Probable |
+| RD-004-S015 | IN-068 Harwood | IN-069 Pearl | dt-jackson-harwood-pearl | H/12/-1 | 15 | Probable |
+
 ## Unassigned same-name features
 
 Check continuity and period names before extending a card. Graph presence does not establish street identity.
@@ -119,6 +143,7 @@ Check continuity and period names before extending a card. Graph presence does n
 | estimate-2436f8afacc1e6 | MAIN ST | 5 | check continuity and historical identity |
 | estimate-5c72ef783534a3 | COMMERCE ST | 1 | check continuity and historical identity |
 | estimate-604df11e2ed544 | MAIN ST | 2 | check continuity and historical identity |
+| estimate-691e3c22a3fcb8 | JACKSON ST | 3 | check continuity and historical identity |
 | estimate-6f5c4045acb3d1 | W COMMERCE ST | 1 | check continuity and historical identity |
 | estimate-787f535c532fd1 | MAIN ST | 1 | check continuity and historical identity |
 | estimate-96fa0d78affdcf | W COMMERCE ST | 1 | check continuity and historical identity |
@@ -147,4 +172,4 @@ Network-wide checks include 16 repair groups and 76 compiled joins from 78 sourc
 - Retired estimate-04f60c2632fd68 → return-houston. The 113 ft offset fragment has no junctions. The period alignment already serves this block.
 - Retired estimate-ce93a0fb33aefd → return-houston. Remove the repeated approach at McKinney. Preserve the lead north of McKinney for a grade check at Lamar Viaduct.
 
-Rebuild with `npm run streets` in the expansion checkout. The full local review data is written to `reports/street-register.json`.
+Rebuild with `npm run streets` in this checkout. The full local review data is written to `reports/street-register.json`.
