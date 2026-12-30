@@ -232,7 +232,7 @@ body[data-reduced=true] .loadingSpinner{animation:none}
 #sheet[data-view=time] .selectors span{display:block;font-size:.87em;font-weight:400}
 #sheet[data-view=time] #go{display:block;width:100%;margin:16px 0 0;min-height:46px;text-transform:uppercase}
 #timeActivity{margin-top:5px;color:#46584a;font:600 13px/1.4 system-ui}
-#sheet[data-view=time] #go:disabled{text-transform:none;background:#ded6c3;color:#645e50;border-color:#c4bca9;box-shadow:none;cursor:default;transform:none}
+#sheet[data-view=time] #go:disabled{text-transform:none;background:#ded6c3;color:#504b40;border-color:#c4bca9;box-shadow:none;cursor:default;transform:none}
 .timeLabel,.tripFields label{display:block;font:600 13px/1.4 "Segoe UI",Arial,sans-serif;color:#425449}
 .timeEntry,.timePresets,.placeSearch,.tripFields{display:flex;gap:8px;align-items:center}
 .timeEntry{margin-top:6px}
@@ -625,7 +625,7 @@ body[data-reduced=true] #intro .actions button{transition:none}
 #dialog .preferences #rangeAuto:disabled{opacity:.65;text-decoration:none;cursor:default}
 #dialog .preferences .keyRow{min-height:42px;font-weight:400}
 .keyRow b{font-size:14px;text-align:right}
-.keyRow kbd{font:600 13px/1.5 "Segoe UI",sans-serif;border:1px solid #c7b48a;border-bottom-width:2px;border-radius:4px;padding:2px 6px;background:#fff9e9;display:inline-block}
+#dialog .keyRow kbd{color:var(--px-green);font:700 13px/1.5 "Segoe UI",sans-serif;border:1px solid #93815f;white-space:nowrap;border-bottom-width:2px;border-radius:4px;padding:2px 6px;background:#fff9e9;display:inline-block}
 @media(max-width:760px){
  #sheet:is([data-view=settings],[data-view=camera],[data-view=controls],[data-view=hud-settings],[data-view=graphics],[data-view=help]) #dialog{width:100%;padding:0 16px max(14px,env(safe-area-inset-bottom));border-radius:14px 14px 0 0}
  #sheet:is([data-view=settings],[data-view=camera],[data-view=controls],[data-view=hud-settings],[data-view=graphics],[data-view=help]) #dialog .dialogBar{margin:0 -16px 6px;padding:8px 14px}
@@ -773,6 +773,7 @@ body[data-reduced=true] #hud #notify{animation:none}
 .serviceBook label{display:block;font:600 13px/1.2 system-ui;min-width:0}
 .serviceBook>label{margin-bottom:9px}
 .serviceBook :is(input,select){display:block;width:100%;min-width:0;padding:8px 9px;margin:5px 0 0;font:15px system-ui;background:#fffaf0;color:#18372f;height:44px;border:1px solid #b4a37e;border-radius:5px}
+#dialog input::placeholder{color:#586254;opacity:1}
 .serviceCount{display:flex;justify-content:space-between;align-items:center;min-height:44px;font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#755438}
 .serviceCount button{font:600 14px system-ui;background:none;border:none;color:#245545;padding:8px 0;text-decoration:underline;text-underline-offset:3px;min-height:44px}
 #serviceList,#serviceTimes{position:relative;overflow:auto;scrollbar-width:thin;scrollbar-color:#af9065 transparent;border-block:1px solid #bb9d6b;scroll-padding:4px}
