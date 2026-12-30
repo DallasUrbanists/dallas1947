@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dallas 1947 · Atlas</title><style>/*css*/</style></head>
+<body>
+<header><a class="mast" href="#project"><span>✯</span> Dallas <i>1947</i></a>
+<nav aria-label="Dallas 1947"><a href="#project">Project</a><a href="#home">Atlas</a><a href="#play">Play ↗</a></nav>
+<button id="audit" role="switch" aria-checked="false">Audit mode <i></i></button>
+<button id="theme" aria-label="Change theme" title="Change theme">☾</button></header>
+<div id="shell">
+<aside id="tree"><div class="cap">Atlas index<button id="fold" aria-label="Collapse index">«</button></div><nav aria-label="Atlas index"></nav></aside>
+<main id="content">
+<div class="tools"><button id="unfold" aria-label="Toggle index">☰</button>
+<form role="search"><button aria-label="Search">⌕</button><input type="search" aria-label="Search the Atlas" placeholder="Search the Atlas" autocomplete="off"><kbd>/</kbd></form>
+<button id="float">◎ &nbsp;World Map</button></div>
+<div id="page"></div>
+</main>
+<aside id="drawer" hidden></aside>
+</div>
+<dialog aria-label="Image gallery"><button class="close" aria-label="Close gallery" onclick="this.parentElement.close()">×</button><div id="light"></div></dialog>
+<section id="world" aria-label="World Map" hidden>
+<div class="handle"><b>✥ &nbsp; World Map</b><button id="pop">Pop out ↗</button><button id="mapClose" aria-label="Close map">×</button></div>
+<div class="mapTools"><button data-year="1947">1947</button><button data-year="both">Compare</button><button data-year="2026">2026</button>
+<input aria-label="Year divider" type="range" min="0" max="100" value="50" hidden>
+<details><summary>Layers</summary><div></div></details></div>
+<div class="scene"><div id="tiles"></div><canvas></canvas><div class="divider"></div><span class="north">▲<br>N</span>
+<div class="zoom"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button><button aria-label="Fit selection">⌖</button></div>
+<small role="status"></small><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+</section>
+<script>/*js*/</script>
+</body></html>
