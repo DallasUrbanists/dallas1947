@@ -5961,7 +5961,7 @@ function dispatchView(i=chosenLine,j=chosenStop,viewport=null){
  $('contents').innerHTML='<button id="allStreetcars" class="chip">All streetcars</button> <button id="allBuses" class="chip">Buses &amp; trolley coaches</button><div class="tripFields"><label>Line<select id="chooseLine">'+
    lines.map(l=>'<option value="'+l.id+'"'+(l.id===i?' selected':'')+'>'+l.line+' · '+l.name+'</option>').join('')+'</select></label>'+
    '<label>Stop<select id="chooseStop">'+points.map((p,k)=>'<option value="'+k+'"'+(k===j?' selected':'')+'>'+(k+1)+' · '+p.name+'</option>').join('')+'</select></label></div>'+
-   mapMarkup()+'<div class="transitKey"><span>Selected line</span><span>Other lines</span>Choose a line on the map or above.</div><div id="tripCard" aria-live="polite"></div><div class="mapCaption"><span><i></i>You</span><span>'+dayLabel[activeDay]+' · '+clock(sec,false)+' · Modeled service</span></div>'
+   mapMarkup()+'<div class="transitKey"><span>Selected line</span><span>Other lines</span>Choose a line on the map or above.</div><div id="tripCard" aria-live="polite"></div><div class="mapCaption"><span><i></i>You</span><span>'+dayLabel[activeDay]+' · '+clock(sec,false)+'</span></div>'
  $('allStreetcars').onclick=()=>show('streetcars')
  $('allBuses').onclick=()=>show('buses')
  const focus=mountCityMap(points,k=>pick(k),{lines,routeId:i,selected:j,cars:current,viewport,onLine:selectService})
@@ -6006,7 +6006,7 @@ function localTripCard(i,j){
   '<div class="mapActions"><button class="chip" id="goSide">Visit stop</button>'+
   (!last&&next?'<button class="primary" id="goCar">Meet '+typeLabel[r.kind].toLowerCase()+' · '+clock(next.time,false)+'</button>':'')+'</div></div>'+
   (links?'<details><summary>Nearby connections</summary><div class="selectors">'+links+'</div></details>':'')+
-  '<details><summary>Route evidence &amp; access</summary><p>'+r.note+' '+r.ids+' · '+r.confidence+'. Stops, intervals, assignment and loads are modeled. Nearby distances are straight-line estimates. Use E to board, sit or leave and X to leave at any open stop. '+(r.through?'Stay aboard through the terminal turn for the paired service when a return is scheduled.':'Cars continue beyond this window of downtown.')+'</p><p>Segregation constrained Black passengers’ access and seating in Dallas. The game does not enforce racial restrictions. Vehicle-specific rules, fares and transfer eligibility remain unresolved. A connection here indicates proximity only.</p></details>'
+  '<details><summary>Transfers and access</summary><p>Nearby stops are listed by straight-line distance. A transfer may take longer on foot.</p><p>Segregation constrained Black passengers’ access and seating in Dallas. The game does not enforce racial restrictions. Vehicle-specific rules, fares and transfer eligibility remain unresolved. A connection here indicates proximity only.</p></details>'
  nearby.slice(0,4).forEach(({other,n},k)=>$('link'+k).onclick=()=>{dispatchView(other.index,n);$(other.path?'chooseLine':'close').focus()})
  $('goSide').onclick=()=>localStreet(i,j)
  if(!last&&next)$('goCar').onclick=()=>localStreet(i,j,true)
@@ -6123,9 +6123,9 @@ function goTerminal(key,call=null){
 }
 let selectedTerminal='Union Terminal'
 const terminalNotes={
- 'Union Terminal':'Choose Passenger railroads to travel. Track 1 has a separate ride. Listings below are timetable comparisons.',
- Greyhound:'Choose Regional & intercity coaches to travel. The listings below are timetable comparisons.',
- Interurban:'Board northbound Texas Electric cars at Interurban Terminal.'
+ 'Union Terminal':'Track 1 offers a short ride. Choose Passenger railroads for scheduled trains.',
+ Greyhound:'Meet coaches on Commerce Street.',
+ Interurban:'Texas Electric serves Denison and Waco.'
 }
 function terminalSchedule(key){
  const {calls,next,wraps}=regionalBoard(key,sec,activeDay)
@@ -6169,7 +6169,7 @@ function regionalPage(){
    '<div class="timetable"><div class="scheduleBar"><div><h3 id="scheduleTitle"></h3><small>'+dayLabel[activeDay]+' · '+clock(sec,false)+'</small></div>'+
    '<button id="nextConnection" class="chip">Next connection</button></div>'+
    '<div id="connectionList" role="region" tabindex="0"></div>'+
-   '<small class="scheduleNote">Dallas time · Feb 28 – Mar 2, 1947. Listings do not guarantee a trip, boarding or a transfer.</small></div></div>'
+   '<small class="scheduleNote">Dallas time · Observe takes you to the station.</small></div></div>'
  const focus=mountCityMap(points,choose,{fitMarkers:true,selected:keys.indexOf(selectedTerminal)})
  function choose(i){
   const key=keys[i],place=points[i]
@@ -31525,7 +31525,7 @@ const stopNotes=[
  'Titche-Goettinger is on the north side of Main. Follow its arched storefronts up St. Paul to Elm.',
  'Step off at Ervay. On the south side of Main, Neiman Marcus is west of Ervay and the Mercantile is east.',
  'Look east along Main for the Wilson Building and the display windows of Neiman Marcus.',
- 'Walk south on Akard to Commerce for the Adolphus and Magnolia. Press G on foot for a close look at Pegasus.',
+ 'Walk south on Akard to Commerce for the Adolphus and Magnolia. Look up for Pegasus.',
  'Look east toward Akard. The Adolphus arcade opens onto the south side of Main.',
  'Follow the string of shops on Main between Martin and Field.',
  'Travel west toward Poydras through the older street grid.',
@@ -31570,7 +31570,7 @@ function shuttleCard(i){
   actions+='<button class="chip tripRide" id="take'+dir+'">Ride to '+destination(dir)+'<small>'+(wait?'Load '+clock(mod(sec+wait,86400),false):'Board now')+'</small></button>'
  }
  out.innerHTML='<div class="placeSummary"><div><h3>'+stops[i]+'</h3><p>'+countdown(i)+' · '+playerDistance(dist(metres(camera()),metres(q)))+' away</p></div><div class="mapActions">'+actions+'</div></div>'+
-   '<details><summary>Stop and route notes</summary><p>'+stopNotes[i]+'</p><p>Line 16 Seventh was a Dallas streetcar route. A 1946 photograph shows car 620 turning from Commerce onto Record. The approach, stops, timing and return trip are reconstructed for play. D22 · D35 · D53 · D78.</p></details>'
+   '<details><summary>Stop and route notes</summary><p>'+stopNotes[i]+'</p><p>Line 16 Seventh was a Dallas streetcar route. A 1946 photograph shows car 620 turning from Commerce onto Record. The approach, stops, timing and return trip are reconstructed for play.</p></details>'
  $('land').onclick=()=>{leave(i);resume();notify(stops[i])}
  for(const dir of [1,-1])if(i+dir>=0&&i+dir<=LAST)$('take'+dir).onclick=()=>{
    meet(i,dir);board();crossing=null
@@ -36368,7 +36368,7 @@ function helpContent(){
  const travel=touch?[['Map and transit','Map'],['Change view','Camera'],['Day & time','Clock or Menu'],['Leave a vehicle','Step off at a stop']]:
   desktop([['Map / nearby or current journey','M / N'],['Downtown places','B'],['Day & time','T'],['Camera / switch view','K / Q'],['Vehicle camera','J']])
  return '<div class="preferences">'+section('Getting around',move)+section('Travel and views',travel)+
-  '<p>Board beside an open door. Walk along the aisle to choose a seat.</p>'+
+  '<p>Board at an open door. Select Journey to see upcoming stops and connections.</p>'+
   (touch?'':section('More shortcuts',desktop([['Game menu','Esc'],['Menu with mouse locked','Tab'],['How to play','H'],['Sound / frame statistics','V / P'],['Pegasus / clock','G / C'],['Window displays','← / →']])))+
   '<button id="info" class="uiQuiet">Reconstruction notes</button></div>'
 }
@@ -36701,20 +36701,22 @@ function currentJourney(){
 // One searchable list for both the walking chooser and in-session Places.
 // Keep the original Downtown visit handlers and their surveyed start poses.
 let placesQuery='',placeChoice=null
+const placeWords=s=>transitWords(s.replace(/[’']/g,''))
+let indexedPlaces=null
 function placeIndex(){
+ if(indexedPlaces)return indexedPlaces
  const landmarks=guideDestinations().map((p,i)=>({...p,i,center:atlasFeet(metres(p))}))
  const districts=mapPlaces().map(({name,detail,center},i)=>({
   name,note:detail,center,visit:()=>visitNeighborhood(name,placeStart(neighborhoodStops[i]))
  }))
- return [...districts,...landmarks]
+ indexedPlaces=[...districts,...landmarks].map(p=>({...p,sortName:placeWords(p.name),
+  searchText:placeWords(p.name+' '+p.note+' '+(p.terminal||''))}))
+ return indexedPlaces
 }
 function placeMatch(q){
- const clean=s=>transitWords(s.replace(/[’']/g,''))
- const terms=clean(q).split(' ').filter(Boolean)
- return placeIndex().filter(p=>{
-  const text=clean(p.name+' '+p.note+' '+(p.terminal||''))
-  return terms.every(t=>text.includes(t))
- }).sort((a,b)=>Number(clean(b.name).startsWith(clean(q)))-Number(clean(a.name).startsWith(clean(q))))
+ const query=placeWords(q),terms=query.split(' ').filter(Boolean)
+ return placeIndex().filter(p=>terms.every(t=>p.searchText.includes(t)))
+  .sort((a,b)=>Number(b.sortName.startsWith(query))-Number(a.sortName.startsWith(query)))
 }
 function bindPlaceSearch(){
  if(!uiReturning)placesQuery=''
@@ -37366,7 +37368,13 @@ function show(which){
    out.innerHTML=helpContent()
    $('info').onclick=()=>show('about')
  }else{
- out.innerHTML='<p class="uiSub">A historical reconstruction by Dallas Urbanists.</p><h3 class="notesTitle">Dallas in motion</h3><p>Use N for the city lines, connections and terminal boards. Choose Friday, Saturday, Sunday or an illustrative day with T. Texas Independence Day falls on Sunday. No holiday change has been assumed.</p><p><b>Line 16 · Seventh.</b> Richard H. Young photographed PCC 620 turning from Commerce onto Record on the Ervay–Seventh line on May 10, 1946. The turn is probable for March 1947.</p><p><b>The extension.</b> This ride follows the 1942 routing key via Main and Market. The 1953 key uses a different approach. Neither resolves the March 2 service. The southern limit at Young is a game boundary.</p><p><b>The street.</b> Main near Poydras draws on a view dated 1947. Skillern’s appears in 1946. The buildings, shop interiors, passengers and conversation are interpretations. Segregation shaped who could sit or travel where. The reconstruction leaves restrictions unenforced while carrier-specific rules and their application remain under study.</p><p><b>The timetable.</b> The game models 14 stops from Main at St. Paul to Record at Young. The return trip, timings and assignment of car 620 are illustrative.</p><p><b>St. Paul.</b> Look for Titche-Goettinger at Main. The guide (B) distinguishes provisional landmarks from footprints traced from Sanborn maps corrected through May 1950. No whole block is verified for this Sunday.</p><p><b>Ervay.</b> Neiman-Marcus has four floors and three imagined window displays. The Mercantile retains its earlier clock and spire. Both are exteriors.</p><p><b>Akard.</b> The hotel and Magnolia tower are exterior studies based on city landmark records. The Union Terminal train is a separate, invented two-minute demonstration. Sunday operations, streets and building dimensions remain approximate.</p><div class="micro">D19 / D22 / D23 / D35 / D48 / D52 / D53 / D54 / D64 / D72 / D78 / D120 / D129–134 / D139–140 / D201–209</div><small>Player Interface 09 &nbsp;·&nbsp; '+engineName+' &nbsp;·&nbsp; SUMO + Blender</small>'
+ out.innerHTML='<p class="uiSub">A reconstruction by Dallas Urbanists</p>'+
+  '<h3 class="notesTitle">Dallas in motion</h3><p>Explore Dallas from Friday, February 28 through Sunday, March 2, 1947. Typical day offers a repeating schedule. Sunday was Texas Independence Day.</p>'+
+  '<p>Many streets, schedules and interiors are estimates. Segregation shaped where Black Dallasites could sit, shop and travel. The game does not enforce those restrictions.</p>'+
+  '<details class="placeHistory"><summary>Streetcars and trains</summary><p>Richard H. Young photographed streetcar 620 turning from Commerce onto Record on May 10, 1946. The short Seventh ride follows 14 stops from Main at St. Paul to Record at Young. Its timing and return trip are illustrative.</p>'+
+  '<p>The Main and Market approach follows the 1942 routing key. The 1953 key shows another approach. Neither establishes the exact March 1947 service. The short Track 1 ride at Union Terminal is separate from scheduled passenger trains.</p></details>'+
+  '<details class="placeHistory"><summary>Downtown landmarks</summary><p>The view of Main near Poydras draws on a 1947 photograph. Skillern’s appears in a 1946 photograph. The drugstore interior and conversation are imagined.</p>'+
+  '<p>Look for Titche-Goettinger at St. Paul, Neiman Marcus and the Mercantile on Ervay, and the Adolphus and Magnolia on Akard. Building studies use local landmark records and fire insurance maps with corrections through May 1950.</p></details>'
  }
  // A connection can open the citywide direction picker instead of the schematic.
  if(panel!==which)return

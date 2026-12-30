@@ -126,7 +126,7 @@ function helpContent(){
  const travel=touch?[['Map and transit','Map'],['Change view','Camera'],['Day & time','Clock or Menu'],['Leave a vehicle','Step off at a stop']]:
   desktop([['Map / nearby or current journey','M / N'],['Downtown places','B'],['Day & time','T'],['Camera / switch view','K / Q'],['Vehicle camera','J']])
  return '<div class="preferences">'+section('Getting around',move)+section('Travel and views',travel)+
-  '<p>Board beside an open door. Walk along the aisle to choose a seat.</p>'+
+  '<p>Board at an open door. Select Journey to see upcoming stops and connections.</p>'+
   (touch?'':section('More shortcuts',desktop([['Game menu','Esc'],['Menu with mouse locked','Tab'],['How to play','H'],['Sound / frame statistics','V / P'],['Pegasus / clock','G / C'],['Window displays','← / →']])))+
   '<button id="info" class="uiQuiet">Reconstruction notes</button></div>'
 }

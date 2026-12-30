@@ -1,20 +1,22 @@
 // One searchable list for both the walking chooser and in-session Places.
 // Keep the original Downtown visit handlers and their surveyed start poses.
 let placesQuery='',placeChoice=null
+const placeWords=s=>transitWords(s.replace(/[’']/g,''))
+let indexedPlaces=null
 function placeIndex(){
+ if(indexedPlaces)return indexedPlaces
  const landmarks=guideDestinations().map((p,i)=>({...p,i,center:atlasFeet(metres(p))}))
  const districts=mapPlaces().map(({name,detail,center},i)=>({
   name,note:detail,center,visit:()=>visitNeighborhood(name,placeStart(neighborhoodStops[i]))
  }))
- return [...districts,...landmarks]
+ indexedPlaces=[...districts,...landmarks].map(p=>({...p,sortName:placeWords(p.name),
+  searchText:placeWords(p.name+' '+p.note+' '+(p.terminal||''))}))
+ return indexedPlaces
 }
 function placeMatch(q){
- const clean=s=>transitWords(s.replace(/[’']/g,''))
- const terms=clean(q).split(' ').filter(Boolean)
- return placeIndex().filter(p=>{
-  const text=clean(p.name+' '+p.note+' '+(p.terminal||''))
-  return terms.every(t=>text.includes(t))
- }).sort((a,b)=>Number(clean(b.name).startsWith(clean(q)))-Number(clean(a.name).startsWith(clean(q))))
+ const query=placeWords(q),terms=query.split(' ').filter(Boolean)
+ return placeIndex().filter(p=>terms.every(t=>p.searchText.includes(t)))
+  .sort((a,b)=>Number(b.sortName.startsWith(query))-Number(a.sortName.startsWith(query)))
 }
 function bindPlaceSearch(){
  if(!uiReturning)placesQuery=''

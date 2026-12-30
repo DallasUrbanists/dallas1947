@@ -99,9 +99,9 @@ function goTerminal(key,call=null){
 }
 let selectedTerminal='Union Terminal'
 const terminalNotes={
- 'Union Terminal':'Choose Passenger railroads to travel. Track 1 has a separate ride. Listings below are timetable comparisons.',
- Greyhound:'Choose Regional & intercity coaches to travel. The listings below are timetable comparisons.',
- Interurban:'Board northbound Texas Electric cars at Interurban Terminal.'
+ 'Union Terminal':'Track 1 offers a short ride. Choose Passenger railroads for scheduled trains.',
+ Greyhound:'Meet coaches on Commerce Street.',
+ Interurban:'Texas Electric serves Denison and Waco.'
 }
 function terminalSchedule(key){
  const {calls,next,wraps}=regionalBoard(key,sec,activeDay)
@@ -145,7 +145,7 @@ function regionalPage(){
    '<div class="timetable"><div class="scheduleBar"><div><h3 id="scheduleTitle"></h3><small>'+dayLabel[activeDay]+' · '+clock(sec,false)+'</small></div>'+
    '<button id="nextConnection" class="chip">Next connection</button></div>'+
    '<div id="connectionList" role="region" tabindex="0"></div>'+
-   '<small class="scheduleNote">Dallas time · Feb 28 – Mar 2, 1947. Listings do not guarantee a trip, boarding or a transfer.</small></div></div>'
+   '<small class="scheduleNote">Dallas time · Observe takes you to the station.</small></div></div>'
  const focus=mountCityMap(points,choose,{fitMarkers:true,selected:keys.indexOf(selectedTerminal)})
  function choose(i){
   const key=keys[i],place=points[i]

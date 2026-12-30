@@ -189,6 +189,8 @@ function testHudActions(){
  }
  console.log('Touch HUD passed for Belmont and Myrtle, changed actions, door controls and '+state('neighborhoodStops.length')+' neighborhood starts')
 }
+if(process.argv.includes('--flows')){require('./player-flows.cjs')(state,ids);process.exit(0)}
+if(process.argv.includes('--ui-profile')){require('./ui-profile.cjs')(state);process.exit(0)}
 if(process.argv.includes('--keys')){require('./list-keys.cjs')(state);process.exit(0)}
 if(process.argv.includes('--places')){require('./places.cjs')(state,ids);process.exit(0)}
 if(process.argv.includes('--passenger')){require('./passenger.cjs')(state,ids);process.exit(0)}
