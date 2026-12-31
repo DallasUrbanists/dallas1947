@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ pearl:['trace-pearl'],
  stpaul:['estimate-d215b17ef1cd93','paul-corinth','estimate-4be5c8499ddfc8','paul-gano','paul-park','estimate-c87f7bd2cbe426','trace-paul-south','trace-paul'],
  ervay:["estimate-f314b0cd15d426","ervay-gano","trace-ervay-south","return-ervay","trace-ervay"],
  austin:["trace-austin",null],
@@ -110,9 +111,19 @@ if(slug==='austin'){
  segments.push({id,from:id+'-start',to:id+'-end',trace:[start,[-1880.084,-1497.571]],ties:[]})
  history.push({id,sheets:'1934–35 p. 1645 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1651/ and 1961 p. 35 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2195/',note:'Both north headings reach Ross. Extend Elm–Pacific tangent to trace-ross between (-2130,-1415) and (-1676,-1565). Ordinance index p. 3 supports the pairing. Exact line and rail access unknown.',measured1947WidthFt:null})
 }
+if(slug==='pearl'){
+ const id='pearl-cedar',start=segments.at(-1).trace.at(-1)
+ const [a,b]=[109710,46501].map(key=>city.pavement.find(p=>p.sb_id===key).geometry.map(p=>feet(p).map(x=>+x.toFixed(3))))
+ assert(distance(start,a[0])<4)
+ assert.deepEqual(a.at(-1),b[0])
+ segments.push({id,from:id+'-start',to:id+'-end',trace:[start,...a.slice(1),...b.slice(1)],ties:[]})
+ history.push({id,sheets:'Dallas ordinance index p. 27, assessment McKinney to Cedar Springs. Priority crossing list.',note:'One modern line pinned at McKinney within four feet. Assessment supports the reach but cannot establish the 1947 curve or width.',measured1947WidthFt:null})
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const approaches={
+ 'trace-pearl':['Pacific to McKinney',38],
+ 'pearl-cedar':['McKinney to Cedar Springs',38],
  'estimate-d215b17ef1cd93':['Kelly to alley south of Corinth',28],
  'paul-corinth':['Alley south of Corinth to Corinth',28],
  'estimate-4be5c8499ddfc8':['Beaumont to bend near Gano',30],
@@ -147,6 +158,10 @@ const approaches={
 }
 for(const s of segments){
  const m=modern[s.id]
+ if(s.id==='pearl-cedar'){
+  m.segments=m.segments.filter(id=>id!==46817)
+  assert.deepEqual(m.segments,[109711,109710,62258,46501])
+ }
  if(slug==='ervay')m.segments=m.segments.filter(id=>![34463,112455,32734].includes(id))
  if(s.id==='return-houston')m.segments=m.segments.filter(id=>![47968,59543].includes(id))
  if(s.id==='dt-houston-elm-pacific')assert.deepEqual([...m.segments].sort(),[47968,59543])
@@ -172,7 +187,10 @@ for(const s of segments){
   const [block,width]=approaches[s.id]||[]
   const positive=pavement.map(p=>p.width_ft).filter(w=>w>0).sort((a,b)=>a-b)
   if(block){
-   if(slug==='austin'){
+   if(slug==='pearl'){
+    assert.equal(width,segments[5].section.provisionalFt)
+    s.basis='Adjacent Elm to Pacific model. Divided lanes and modern turns do not establish historical width.'
+   }else if(slug==='austin'){
     assert.equal(width,48)
     s.basis='Adjacent surveyed grid model width. No measured rail or Ross section.'
    }else{
@@ -217,7 +235,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -231,7 +249,7 @@ if(slug==='harwood'){
  for(const [x,y] of [[6094,3485],[6271,3729],[6644,4189]])
   assert(path.some(([u,v])=>u===x&&v===y),'Review South Dallas tie')
 }
-for(const s of segments.filter(s=>!s.grid&&!paulControls[s.id]&&!['akard-47350','austin-ross','ervay-gano'].includes(s.id))){
+for(const s of segments.filter(s=>!s.grid&&!paulControls[s.id]&&!['pearl-cedar','akard-47350','austin-ross','ervay-gano'].includes(s.id))){
   const links=g.links[s.id]
   const nodes=[links[0][0],...links.slice(0,s.trace.length-1).map(e=>e[1])]
   if(g.nodes[nodes[0]]!==s.trace[0])nodes.reverse()
@@ -291,6 +309,16 @@ if(slug==='stpaul'){
  assert.deepEqual(segments[3].comparison.pavement,[104039])
  assert.deepEqual(unmatched.pavement,[105052,105050,33312,105051,105049,105048,116245,46673])
  assert(segments.at(-1).graphTies.at(-1).includes('trace-mckinney-north'))
+}
+if(slug==='pearl'){
+ assert(segments[4].ties.includes('IN-052')&&segments[5].ties.includes('IN-053'))
+ assert(segments[6].graphTies[5].includes('trace-ross'))
+ gaps[0].reason='Offset at Elm. The two corners are distinct. Turning access unknown.'
+}
+// Check each section before copying a visitor draft, including one-block streets.
+for(const s of segments){
+ assert(s.section?.provisionalFt>0&&s.trace.length>=2,s.id)
+ assert(history.some(h=>h.id===s.id&&h.note&&h.sheets),s.id)
 }
 const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}

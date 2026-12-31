@@ -1,0 +1,1255 @@
+{
+  "review": [
+    {
+      "id": "estimate-2d478a167816ad",
+      "name": "N PEARL ST",
+      "ends": [
+        [
+          -2528,
+          -6650
+        ],
+        [
+          -2803,
+          -6927
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "pearl-cedar-end",
+          "ft": 1374.58
+        },
+        {
+          "end": "pearl-cedar-end",
+          "ft": 1764.2
+        }
+      ]
+    },
+    {
+      "id": "estimate-3f1a8e5410e2d6",
+      "name": "N PEARL ST",
+      "ends": [
+        [
+          -498,
+          -5128
+        ],
+        [
+          -1626,
+          -5608
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "trace-pearl-end",
+          "ft": 609.38
+        },
+        {
+          "end": "pearl-cedar-end",
+          "ft": 3.59
+        }
+      ]
+    },
+    {
+      "id": "estimate-a1d8d4ca0a20fe",
+      "name": "N PEARL ST",
+      "ends": [
+        [
+          1310,
+          -3199
+        ],
+        [
+          1161,
+          -3346.5
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "dt-pearln-elm-pacific-end",
+          "ft": 1347.19
+        },
+        {
+          "end": "dt-pearln-elm-pacific-end",
+          "ft": 1556.57
+        }
+      ]
+    },
+    {
+      "id": "estimate-5739001c9c9198",
+      "name": "N PEARL ST",
+      "ends": [
+        [
+          2202,
+          -2520
+        ],
+        [
+          1713,
+          -2762
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "dt-pearln-elm-pacific-end",
+          "ft": 321.02
+        },
+        {
+          "end": "dt-pearln-elm-pacific-end",
+          "ft": 752.8
+        }
+      ]
+    }
+  ],
+  "unmatched": {
+    "pavement": [
+      31268,
+      45118,
+      107200,
+      42424,
+      115885,
+      115884,
+      46788
+    ],
+    "ways": [
+      599521632,
+      1597280384,
+      1137098187,
+      10012633,
+      599937553,
+      1053548281,
+      441530335,
+      419528648,
+      934232458,
+      419528649,
+      471546641,
+      195939007,
+      755003103,
+      620115390,
+      620647721
+    ],
+    "cbd": [
+      "1053.05"
+    ]
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "dt-pearl-young-wood",
+      "sheets": [
+        "15"
+      ],
+      "note": "Young to Wood. Survey F8.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-pearl-wood-jackson",
+      "sheets": [
+        "15"
+      ],
+      "note": "Wood to Jackson. Survey E8.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-pearl-jackson-commerce",
+      "sheets": [
+        "15"
+      ],
+      "note": "Jackson to Commerce. Survey D8.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-pearl-commerce-main",
+      "sheets": [
+        "12"
+      ],
+      "note": "Commerce to Main. Survey C12.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-pearl-main-elm",
+      "sheets": [
+        "12"
+      ],
+      "note": "Main to Elm. Survey B11. The two legs of Pearl meet Elm at separate points.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-pearln-elm-pacific",
+      "sheets": [
+        "12"
+      ],
+      "note": "Elm to Pacific. Survey A11E. The two legs of Pearl meet Elm at separate points.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "trace-pearl",
+      "sheets": "D290 · sheet 8",
+      "note": "The older diagonal approaches Pacific south of Live Oak. Follow the printed crossings through Ross and the northern grid rather than the divided modern lanes.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "pearl-cedar",
+      "sheets": "Dallas ordinance index p. 27, assessment McKinney to Cedar Springs. Priority crossing list.",
+      "note": "One modern line pinned at McKinney within four feet. Assessment supports the reach but cannot establish the 1947 curve or width.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "dt-pearl-young-wood",
+      "from": "dt-pearl-young-wood-start",
+      "to": "dt-pearl-young-wood-end",
+      "trace": [
+        [
+          2525.534,
+          -901.002
+        ],
+        [
+          2447.402,
+          -1036.978
+        ]
+      ],
+      "ties": [
+        "IN-182",
+        "IN-197"
+      ],
+      "grid": [
+        {
+          "key": "V/13/-3",
+          "name": "Pearl",
+          "cl": 5.7912,
+          "cr": 5.7912,
+          "pl": 8.382,
+          "pr": 8.382,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        0,
+        156.83
+      ],
+      "section": {
+        "provisionalFt": 38,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": [
+          "1053.06"
+        ]
+      }
+    },
+    {
+      "id": "dt-pearl-wood-jackson",
+      "from": "dt-pearl-wood-jackson-start",
+      "to": "dt-pearl-wood-jackson-end",
+      "trace": [
+        [
+          2447.402,
+          -1036.978
+        ],
+        [
+          2400.376,
+          -1102.947
+        ]
+      ],
+      "ties": [
+        "IN-069",
+        "IN-182"
+      ],
+      "grid": [
+        {
+          "key": "V/13/-2",
+          "name": "Pearl",
+          "cl": 5.7912,
+          "cr": 5.7912,
+          "pl": 8.382,
+          "pr": 8.382,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        156.83,
+        237.84
+      ],
+      "section": {
+        "provisionalFt": 38,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": [
+          "1053.06"
+        ]
+      }
+    },
+    {
+      "id": "dt-pearl-jackson-commerce",
+      "from": "dt-pearl-jackson-commerce-start",
+      "to": "dt-pearl-jackson-commerce-end",
+      "trace": [
+        [
+          2400.376,
+          -1102.947
+        ],
+        [
+          2388.397,
+          -1140.731
+        ],
+        [
+          2318.925,
+          -1359.872
+        ]
+      ],
+      "ties": [
+        "IN-035",
+        "IN-069"
+      ],
+      "grid": [
+        {
+          "key": "V/13/-1",
+          "name": "Pearl",
+          "cl": 5.7912,
+          "cr": 5.7912,
+          "pl": 8.382,
+          "pr": 8.382,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        237.84,
+        507.37
+      ],
+      "section": {
+        "provisionalFt": 38,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": [
+          "1053.06",
+          "1053.07"
+        ]
+      }
+    },
+    {
+      "id": "dt-pearl-commerce-main",
+      "from": "dt-pearl-commerce-main-start",
+      "to": "dt-pearl-commerce-main-end",
+      "trace": [
+        [
+          2318.925,
+          -1359.872
+        ],
+        [
+          2251.797,
+          -1627.131
+        ]
+      ],
+      "ties": [
+        "IN-016",
+        "IN-035"
+      ],
+      "grid": [
+        {
+          "key": "V/13/0",
+          "name": "Pearl",
+          "cl": 5.6388,
+          "cr": 5.9436,
+          "pl": 8.382,
+          "pr": 8.382,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        507.37,
+        782.93
+      ],
+      "section": {
+        "provisionalFt": 38,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": [
+          "1053.08"
+        ]
+      }
+    },
+    {
+      "id": "dt-pearl-main-elm",
+      "from": "dt-pearl-main-elm-start",
+      "to": "dt-pearl-main-elm-end",
+      "trace": [
+        [
+          2251.797,
+          -1627.131
+        ],
+        [
+          2187.005,
+          -1898.356
+        ]
+      ],
+      "ties": [
+        "IN-016",
+        "IN-052"
+      ],
+      "grid": [
+        {
+          "key": "V/13/1",
+          "name": "Pearl",
+          "cl": 5.7912,
+          "cr": 5.7912,
+          "pl": 8.382,
+          "pr": 8.382,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        782.93,
+        1061.78
+      ],
+      "section": {
+        "provisionalFt": 38,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": [
+          "1053.09"
+        ]
+      }
+    },
+    {
+      "id": "dt-pearln-elm-pacific",
+      "from": "dt-pearln-elm-pacific-start",
+      "to": "dt-pearln-elm-pacific-end",
+      "trace": [
+        [
+          2282.472,
+          -1922.334
+        ],
+        [
+          2212.916,
+          -2199.163
+        ]
+      ],
+      "ties": [
+        "IN-053",
+        "IN-212"
+      ],
+      "grid": [
+        {
+          "key": "V/13/2",
+          "name": "Pearl",
+          "cl": 5.7912,
+          "cr": 5.7912,
+          "pl": 8.382,
+          "pr": 8.382,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1061.78,
+        1347.22
+      ],
+      "section": {
+        "provisionalFt": 38,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": [
+          "1053.10"
+        ]
+      }
+    },
+    {
+      "id": "trace-pearl",
+      "from": "trace-pearl-start",
+      "to": "trace-pearl-end",
+      "trace": [
+        [
+          2212.916,
+          -2199.163
+        ],
+        [
+          1805,
+          -2613
+        ],
+        [
+          1440,
+          -3035
+        ],
+        [
+          1287,
+          -3155
+        ],
+        [
+          923,
+          -3547
+        ],
+        [
+          619,
+          -3839
+        ],
+        [
+          314.805,
+          -4124.279
+        ],
+        [
+          98,
+          -4434
+        ],
+        [
+          -130.951,
+          -4676.316
+        ],
+        [
+          -766.475,
+          -5348.937
+        ],
+        [
+          -915.596,
+          -5506.763
+        ],
+        [
+          -947,
+          -5540
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        1347.22,
+        5953.85
+      ],
+      "basis": "Adjacent Elm to Pacific model. Divided lanes and modern turns do not establish historical width.",
+      "section": {
+        "block": "Pacific to McKinney",
+        "provisionalFt": 38,
+        "readings": [
+          {
+            "id": 42427,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 42425,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 41578,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 42426,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 31748,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 41577,
+            "year": 2017,
+            "widthFt": 32
+          },
+          {
+            "id": 82625,
+            "year": 2017,
+            "widthFt": 32
+          },
+          {
+            "id": 41576,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 82626,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 111395,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 111396,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 42213,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 42212,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 59041,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 59040,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 111397,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 111398,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 47241,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 46908,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 46922,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 47364,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 47338,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 59226,
+            "year": 2017,
+            "widthFt": 32
+          },
+          {
+            "id": 47340,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 62658,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 61079,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 62429,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 61076,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 47146,
+            "year": 2020,
+            "widthFt": 40
+          },
+          {
+            "id": 59282,
+            "year": 2020,
+            "widthFt": 40
+          },
+          {
+            "id": 47106,
+            "year": 2017,
+            "widthFt": 40
+          },
+          {
+            "id": 59283,
+            "year": 2017,
+            "widthFt": 40
+          },
+          {
+            "id": 47000,
+            "year": 2017,
+            "widthFt": 40
+          },
+          {
+            "id": 46892,
+            "year": 2018,
+            "widthFt": 40
+          },
+          {
+            "id": 46977,
+            "year": 2017,
+            "widthFt": 40
+          },
+          {
+            "id": 47098,
+            "year": 2020,
+            "widthFt": 40
+          },
+          {
+            "id": 59203,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62166,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 59202,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 59201,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 47068,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 46805,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 46817,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 46717,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1085281667,
+            "type": "secondary"
+          },
+          {
+            "id": 1085281668,
+            "type": "secondary"
+          },
+          {
+            "id": 241991632,
+            "type": "secondary"
+          },
+          {
+            "id": 1115800051,
+            "type": "secondary"
+          },
+          {
+            "id": 1302253264,
+            "type": "secondary"
+          },
+          {
+            "id": 915475797,
+            "type": "secondary"
+          },
+          {
+            "id": 915475792,
+            "type": "secondary"
+          },
+          {
+            "id": 915475796,
+            "type": "secondary"
+          },
+          {
+            "id": 915475793,
+            "type": "secondary"
+          },
+          {
+            "id": 927162001,
+            "type": "secondary"
+          },
+          {
+            "id": 1029588605,
+            "type": "secondary"
+          },
+          {
+            "id": 599964534,
+            "type": "secondary"
+          },
+          {
+            "id": 90990748,
+            "type": "secondary"
+          },
+          {
+            "id": 1034722440,
+            "type": "secondary"
+          },
+          {
+            "id": 1034740569,
+            "type": "secondary"
+          },
+          {
+            "id": 568958791,
+            "type": "secondary"
+          },
+          {
+            "id": 599989937,
+            "type": "secondary"
+          },
+          {
+            "id": 1034705193,
+            "type": "secondary"
+          },
+          {
+            "id": 1034794086,
+            "type": "secondary"
+          },
+          {
+            "id": 90990651,
+            "type": "secondary"
+          },
+          {
+            "id": 568958812,
+            "type": "secondary"
+          },
+          {
+            "id": 1034464466,
+            "type": "secondary"
+          },
+          {
+            "id": 1031991562,
+            "type": "secondary"
+          },
+          {
+            "id": 25856935,
+            "type": "secondary"
+          },
+          {
+            "id": 25856934,
+            "type": "secondary"
+          },
+          {
+            "id": 934232466,
+            "type": "secondary"
+          },
+          {
+            "id": 25856933,
+            "type": "secondary"
+          },
+          {
+            "id": 665698793,
+            "type": "secondary"
+          },
+          {
+            "id": 934232465,
+            "type": "secondary"
+          },
+          {
+            "id": 934232463,
+            "type": "secondary"
+          },
+          {
+            "id": 1156105474,
+            "type": "secondary"
+          },
+          {
+            "id": 1156105476,
+            "type": "secondary"
+          },
+          {
+            "id": 934232462,
+            "type": "secondary"
+          },
+          {
+            "id": 1156105477,
+            "type": "secondary"
+          },
+          {
+            "id": 1031970665,
+            "type": "secondary"
+          },
+          {
+            "id": 1031970667,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42427,
+          42425,
+          41578,
+          42426,
+          31748,
+          41577,
+          82625,
+          41576,
+          82626,
+          111395,
+          111396,
+          42213,
+          42212,
+          59041,
+          59040,
+          111397,
+          111398,
+          47241,
+          46908,
+          46922,
+          47364,
+          47338,
+          59226,
+          47340,
+          62658,
+          61079,
+          62429,
+          61076,
+          47146,
+          59282,
+          47106,
+          59283,
+          47000,
+          46892,
+          46977,
+          47098,
+          59203,
+          62166,
+          59202,
+          59201,
+          47068,
+          46805,
+          46817,
+          46717
+        ],
+        "ways": [
+          1085281667,
+          1085281668,
+          241991632,
+          1115800051,
+          1302253264,
+          915475797,
+          915475792,
+          915475796,
+          915475793,
+          927162001,
+          1029588605,
+          599964534,
+          90990748,
+          1034722440,
+          1034740569,
+          568958791,
+          599989937,
+          1034705193,
+          1034794086,
+          90990651,
+          568958812,
+          1034464466,
+          1031991562,
+          25856935,
+          25856934,
+          934232466,
+          25856933,
+          665698793,
+          934232465,
+          934232463,
+          1156105474,
+          1156105476,
+          934232462,
+          1156105477,
+          1031970665,
+          1031970667
+        ],
+        "cbd": [
+          "1053.11",
+          "1052.03",
+          "1052.01"
+        ]
+      },
+      "graphTies": [
+        [
+          "dt-pacific-olive-pearln",
+          "dt-pearln-elm-pacific",
+          "trace-pacific-east"
+        ],
+        [
+          "trace-live-oak"
+        ],
+        [
+          "trace-bryan"
+        ],
+        [
+          "trace-federal"
+        ],
+        [
+          "trace-jacinto"
+        ],
+        [
+          "trace-ross"
+        ],
+        [
+          "estimate-6895a6aabe0920"
+        ],
+        [
+          "restore-676a068f9101e9",
+          "restore-fc82e0c16fd309"
+        ],
+        [
+          "R8-087"
+        ],
+        [
+          "join-536b8206d736f6"
+        ],
+        [
+          "R8-067a"
+        ],
+        [
+          "car-park-4",
+          "trace-mckinney-north"
+        ]
+      ]
+    },
+    {
+      "id": "pearl-cedar",
+      "from": "pearl-cedar-start",
+      "to": "pearl-cedar-end",
+      "trace": [
+        [
+          -947,
+          -5540
+        ],
+        [
+          -963.365,
+          -5550.467
+        ],
+        [
+          -981.746,
+          -5560.873
+        ],
+        [
+          -994.778,
+          -5568.005
+        ],
+        [
+          -1014.664,
+          -5577.429
+        ],
+        [
+          -1023.332,
+          -5581.541
+        ],
+        [
+          -1043.187,
+          -5589.582
+        ],
+        [
+          -1051.947,
+          -5593.112
+        ],
+        [
+          -1075.337,
+          -5601.335
+        ],
+        [
+          -1101.402,
+          -5608.976
+        ],
+        [
+          -1124.208,
+          -5613.27
+        ],
+        [
+          -1154.883,
+          -5617.673
+        ],
+        [
+          -1188.846,
+          -5621.493
+        ],
+        [
+          -1220.873,
+          -5623.313
+        ],
+        [
+          -1259.447,
+          -5624.586
+        ],
+        [
+          -1291.475,
+          -5625.132
+        ],
+        [
+          -1335.304,
+          -5623.858
+        ],
+        [
+          -1380.517,
+          -5620.656
+        ],
+        [
+          -1413.928,
+          -5616.618
+        ],
+        [
+          -1453.915,
+          -5612.033
+        ],
+        [
+          -1558.111,
+          -5599.989
+        ],
+        [
+          -1577.752,
+          -5597.042
+        ],
+        [
+          -1590.661,
+          -5597.478
+        ],
+        [
+          -1628.343,
+          -5610.723
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        5953.85,
+        6655.44
+      ],
+      "basis": "Adjacent Elm to Pacific model. Divided lanes and modern turns do not establish historical width.",
+      "section": {
+        "block": "McKinney to Cedar Springs",
+        "provisionalFt": 38,
+        "readings": [
+          {
+            "id": 109711,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 109710,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62258,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 46501,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 934232462,
+            "type": "secondary"
+          },
+          {
+            "id": 934232460,
+            "type": "secondary"
+          },
+          {
+            "id": 1031970667,
+            "type": "secondary"
+          },
+          {
+            "id": 1031970663,
+            "type": "secondary"
+          },
+          {
+            "id": 934232459,
+            "type": "secondary"
+          },
+          {
+            "id": 10012630,
+            "type": "secondary"
+          },
+          {
+            "id": 1115800049,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          109711,
+          109710,
+          62258,
+          46501
+        ],
+        "ways": [
+          934232462,
+          934232460,
+          1031970667,
+          1031970663,
+          934232459,
+          10012630,
+          1115800049
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "dt-pearl-main-elm-end",
+      "to": "dt-pearln-elm-pacific-start",
+      "ft": 98.43,
+      "reason": "Offset at Elm. The two corners are distinct. Turning access unknown."
+    }
+  ]
+}

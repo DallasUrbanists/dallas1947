@@ -187,3 +187,7 @@ On Ervay keep the Forest leg even where Dallas 63447 has no width. Check project
 ### Distinguish closures from untraced reaches
 
 Read through the heading after the last address. St. Paul reaches Kelly in the listings before St. Ruth, while the heading names Santa Fe. Search St Paul and Saint Paul separately from Paulus. Pin both distances between controls and leave them out of station totals. Record a dated closure separately from an unverified line. Check the Ervay crossings against the break before importing modern pavement.
+
+### Check offsets and divided approaches independently
+
+Keep IN-052 and IN-053 separate at Elm. Compare both ends of each directional strip. Dallas 46817 ends at McKinney and must stay out of the Cedar Springs section. Split large spatial requests into named tiles when the service limit is reached. Run the section and history assertions on short streets too.

@@ -576,7 +576,7 @@
       "rank": 10,
       "group": 1,
       "street": "Pearl",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "Hart Furniture warehouse (2114–2116 Pacific / 209–217 N Pearl)",
         "Odd Fellows · IOOF (2033, 2035 Young / 315, 317, 319 Pearl)",
@@ -604,7 +604,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "pearl",
+      "note": "Check the 1947 guide and Sanborn sheets south of Young through Marilla, Taylor and Cadiz (ordinance index pp. 46, 56, 78) and beyond Cedar Springs (p. 27). Verify Elm turns on sheet 12 and date the one-way order on p. 82. Check construction records for the proposed Corinth to Maple widening. Compare pre-expressway plats to the divided approaches.",
+      "visitor": {
+        "slug": "pearl",
+        "name": "Pearl Street",
+        "type": "Street",
+        "story": "Pearl met Elm at two corners about 98 feet apart. North of Pacific the street angled past Live Oak and Ross toward McKinney. South of Elm it passed Purvin-Hexter at Commerce and the Odd Fellows building at Young.",
+        "limits": "The map stops at Young and Cedar Springs. A widening plan named Corinth and Maple, but the proposal alone cannot show what was built. Records also mention Pearl farther south at Marilla and Taylor. The line beyond McKinney follows one modern roadway. Its bends, the street widths and turns across Elm remain uncertain.",
+        "directory": {
+          "label": "The Kessler City Plan for Dallas, p. 12",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth207135/m1/16/"
+        }
+      }
     },
     {
       "rank": 11,
