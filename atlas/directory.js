@@ -45,16 +45,16 @@ function showBuildings(tab,key){
   return
  }
  document.title=b.name+' · Buildings · Dallas 1947'
- const controls=(label,pairs)=>'<div class="switches" role="group" aria-label="'+label+'">'+pairs.map(([key,title],i)=>'<button data-mode="'+key+'" aria-pressed="'+!i+'">'+title+'</button>').join('')+'</div>'
+ const controls=(label,pairs,selected=pairs[0][0])=>'<div class="switches" role="group" aria-label="'+label+'">'+pairs.map(([key,title])=>'<button data-mode="'+key+'" aria-pressed="'+(key===selected)+'">'+title+'</button>').join('')+'</div>'
  const link=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>'
  const gps=b.pin.slice().reverse().map(v=>v.toFixed(6)).join(',')
  const google='https://www.google.com/maps?q='+gps+'&z=18'
  root.innerHTML='<a class="crumb" data-record="" href="'+(streetPages.returnLink?(embedded?'#atlas/':'#')+streetPages.returnLink:href(''))+'">← '+(streetPages.returnLink?'Back to street':'All buildings')+'</a>'+
  '<h1>'+esc(b.name)+' <span>'+esc((b.displayYears||'').replace(/^c\. /,''))+'</span></h1><div class="baddress">'+esc(b.address)+'</div>'+(b.key==='Union'?'<div class="rdLines"><button data-union-station>Station &amp; platforms ↗</button></div>':'')+evidenceLink(buildingEvidence(b))+'<p class="story">'+esc(b.story)+'</p>'+
- '<div class="widgets"><section><div class="tools">'+controls('Lighting',[['day','Day'],['night','Night']])+controls('Setting',[['solo','Isolated'],['block','On block']])+'</div>'+
- '<div class="stage">'+plate(b)+'<canvas tabindex="0" aria-label="3D view of '+esc(b.name)+'. Use arrows to orbit and plus or minus to zoom."></canvas>'+
+ '<div class="widgets"><section class="buildingModel"><div class="tools">'+controls('Lighting',[['day','Day'],['night','Night']])+controls('Setting',[['solo','Isolated'],['block','On block']],'block')+'</div>'+
+ '<div class="stage"><canvas tabindex="0" aria-label="3D view of '+esc(b.name)+'. Use arrows to orbit and plus or minus to zoom." aria-describedby="modelHint"></canvas>'+
  '<div class="detailBar">'+controls('Detail',[['high','High'],['medium','Medium'],['low','Low']])+'</div>'+
- '<div class="bzoom"><button data-mode="in" aria-label="Zoom in on building">+</button><button data-mode="out" aria-label="Zoom out from building">−</button><button data-mode="reset" aria-label="Reset building view">↺</button></div></div><p class="hint">Drag to orbit · Scroll or pinch to zoom · Shift-drag to move vertically</p></section>'+
+ '<div class="bzoom"><button data-mode="in" aria-label="Zoom in on building">+</button><button data-mode="out" aria-label="Zoom out from building">−</button><button data-mode="reset" aria-label="Reset building view">↺</button></div></div><p id="modelHint" class="hint">Drag to orbit · Scroll or pinch to zoom · Shift-drag to move vertically</p></section>'+
  '<section><div class="tools">'+controls('Map',[['game','World Map'],['google','Google Maps']])+'</div><div class="location"></div><p class="hint">'+link(google,'Open Google Maps')+'</p></section></div>'+
  '<h2 class="subhead">Reference gallery</h2><div class="gallery"></div><dialog id="photoZoom" aria-label="Reference photographs"><button class="photoClose" aria-label="Close photograph">×</button><img referrerpolicy="no-referrer"><div class="photoNav"><button aria-label="Previous photograph">‹</button><span aria-live="polite"></span><button aria-label="Next photograph">›</button></div><p></p></dialog>'
  const gallery=$('.gallery'),dialog=$('#photoZoom')
@@ -135,13 +135,14 @@ function showBuildings(tab,key){
  }
  mapMode('game')
  function unavailable(){
-  $('.stage canvas').hidden=true;$('.bzoom').hidden=true;$('.detailBar').hidden=true
+  $('.stage canvas').outerHTML=plate(b)
+  $('.buildingModel').classList.add('modelFallback')
+  $('.bzoom').hidden=true;$('.detailBar').hidden=true
   $('.stage + .hint').textContent='Interactive view unavailable. Showing the architectural illustration.'
-  for(const el of $$('.widgets section:first-child button'))el.disabled=true
+  for(const el of $$('.buildingModel button'))el.disabled=true
  }
  try{
   activeView=modelView($('.stage canvas'),b)
-  $('.stage img').hidden=true
  }catch(error){console.error(error);unavailable()}
  for(const button of $$('[data-mode]'))button.onclick=()=>{
   const value=button.dataset.mode
@@ -176,5 +177,5 @@ function buildingMap(b){
    labels.set(item.name,{distance,text:'<text transform="translate('+X+' '+Y+') rotate('+angle+')" dy=".34em">'+esc(item.name)+'</text>'})
   }
  }
- return '<svg role="img" aria-label="'+esc(b.name)+' on the 1947 World Map" viewBox="-525 -525 1050 1050" preserveAspectRatio="xMidYMid slice"><g>'+paths.join('')+'<g fill="#364c44" font-size="26" text-anchor="middle">'+[...labels.values()].map(v=>v.text).join('')+'</g></g><path fill="#a33420" stroke="white" stroke-width="6" d="M0 0Q-48-58-48-87A48 48 0 1 1 48-87Q48-58 0 0Z"/><circle cy="-87" r="16" fill="white"/></svg>'
+ return '<svg role="img" aria-label="'+esc(b.name)+' on the 1947 World Map" viewBox="-525 -525 1050 1050" preserveAspectRatio="xMidYMid '+(website?'meet':'slice')+'"><g>'+paths.join('')+'<g fill="#364c44" font-size="26" text-anchor="middle">'+[...labels.values()].map(v=>v.text).join('')+'</g></g><path fill="#a33420" stroke="white" stroke-width="6" d="M0 0Q-48-58-48-87A48 48 0 1 1 48-87Q48-58 0 0Z"/><circle cy="-87" r="16" fill="white"/></svg>'
 }

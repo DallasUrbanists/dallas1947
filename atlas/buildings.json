@@ -1056,6 +1056,7 @@
   ],
   "block": "A1",
   "yaw": -1.115,
+  "blockYaw": 1.04,
   "refs": {
    "https://npgallery.nps.gov/GetAsset/46c02f0c-eff8-4f58-8a61-f298233bd7d9/": "National Park Service · 501 Elm warehouse description",
    "https://en.wikipedia.org/wiki/Dal-Tex_Building": "Dal-Tex Building · History and photographs",
