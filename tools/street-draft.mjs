@@ -50,6 +50,17 @@ const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 for(const s of segments){
  const m=modern[s.id]
  s.stationFt=[m.start,m.end]
+ if(s.grid){
+  assert.equal(s.grid.length,1)
+  const {cl,cr}=s.grid[0]
+  const pavement=m.segments.map(id=>city.pavement.find(p=>p.sb_id===id))
+  s.section={
+   provisionalFt:+((cl+cr)/0.3048).toFixed(2),
+   readings:pavement.map(p=>({id:p.sb_id,year:p.insp_year,widthFt:p.width_ft>0?p.width_ft:null})),
+   access:m.ways.map(id=>osm.ways.find(w=>w.way===id)).map(w=>({id:w.way,type:w.tags.highway}))
+  }
+  assert(s.section.provisionalFt>0)
+ }
  s.comparison={pavement:m.segments,ways:m.ways,cbd:m.cbd}
  assert(m.end>m.start)
 }

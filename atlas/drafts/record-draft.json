@@ -138,6 +138,22 @@
         368.66,
         647.5
       ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 62662,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1554056560,
+            "type": "residential"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           62662
@@ -186,6 +202,22 @@
         647.5,
         926.36
       ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 59548,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 27940304,
+            "type": "residential"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           59548
@@ -234,6 +266,17 @@
         926.36,
         1206.88
       ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 88617,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": []
+      },
       "comparison": {
         "pavement": [
           88617
@@ -278,6 +321,27 @@
         1206.88,
         1487.35
       ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 87067,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 61552,
+            "year": 2009,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 9958509,
+            "type": "pedestrian"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           87067,
@@ -325,6 +389,16 @@
         1487.35,
         1766.25
       ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [],
+        "access": [
+          {
+            "id": 1307056990,
+            "type": "path"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [],
         "ways": [
@@ -369,6 +443,26 @@
         1766.25,
         2045.11
       ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 47989,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1416843158,
+            "type": "unclassified"
+          },
+          {
+            "id": 1416647862,
+            "type": "unclassified"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           47989

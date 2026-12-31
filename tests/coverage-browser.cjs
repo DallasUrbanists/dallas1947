@@ -45,6 +45,10 @@ async function run(){
    await p.fill('#streetPriorities input','Ferris Plaza')
    await p.click('.spRows summary')
    assert.match(await p.innerText('.spRows'),/Record/)
+   if(inventory.find(r=>r.street==='Record').draft){
+    assert.equal(await p.locator('.spSection').count(),6)
+    assert.match(await p.locator('.spSection').nth(4).innerText(),/Main to Elm.*52 ft\s+No pavement match.*path/)
+   }
    assert(await fit())
    await p.goBack()
    await p.waitForSelector('#atProgress:visible')

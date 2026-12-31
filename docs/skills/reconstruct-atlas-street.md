@@ -117,3 +117,7 @@ Check `review` and `unmatched` in the draft before extending a street. Search di
 ### Offset junction checks
 
 Use `node tools/street-draft.mjs akard` to check IN-027 and IN-028 independently. The two Commerce ties must remain distinct and the next station must equal the previous end. Inspect the 1943 Baker Hotel sidewalk franchise on ordinance index page 77 before inferring clear walk widths. Resolve the five directional estimates separately. Repeat draft generation with record and harwood after changing shared logic.
+
+### Provisional sections
+
+Regenerate the draft before linking its slug in the priority row. Inspect all six sections. Convert grid offsets from metres and retain positive Dallas widths by inspection. Zero means unknown here. The [city survey, p. 93](https://www.dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Thematic%20Historic%20Context%20Statements%2C%20Volume%20II.pdf#page=93) identifies Jefferson as Record at the courthouse. Keep the rename date open. Check Commerce–Main pedestrian way 9958509 separately from Main–Elm path 1307056990. Remove the draft link on registration.
