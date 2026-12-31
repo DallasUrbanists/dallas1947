@@ -125,3 +125,7 @@ Regenerate the draft before linking its slug in the priority row. Inspect all si
 ### Directional estimates
 
 Check both nearest ends in review. Harwood estimates ab983e90e2ed16 and c6ccea1a0e31bf touch the outer controls exactly. The 3fec83fec166e4 approach misses by 4.24 ft. Do not snap it or add its length without a period tie. Follow modern Gano, Beaumont, Hickory, Corinth, Coombs and Sanger towards Park Row. The [Harwood nomination, p. 7](https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Harwood%20Landmark%20Nomination%20Form.pdf#page=7) supports the historical corridor but its 1873 directory bounds are too early for the target.
+
+### Undated inspections
+
+Check 86945 and 47384 south of Commerce as undated, width unknown. Way 322124919 is pedestrian. Do not carry the 22 ft inspection of 108715 across the offset. Compare the southern estimate d168d5da7a4f26 with the grade survey before extending. Check the [1944–45 directory, p. 1163](https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2940/) against postwar Payne and Highland entries. Run coverage-browser at both widths to catch raw nulls.

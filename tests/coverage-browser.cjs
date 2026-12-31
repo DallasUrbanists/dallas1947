@@ -47,6 +47,18 @@ async function run(){
    assert.match(await p.innerText('.spRows'),/Record/)
    if(inventory.find(r=>r.street==='Record').draft){
     assert.equal(await p.locator('.spSection').count(),6)
+    for(const name of ['Harwood','Akard']){
+     if(!inventory.find(r=>r.street===name).draft)continue
+     await p.fill('#streetPriorities input',name)
+     const card=p.locator('.spRows details').filter({has:p.locator('summary strong',{hasText:name})}).first()
+     await card.locator('summary').click()
+     assert.equal(await card.locator('.spSection').count(),6)
+     assert.doesNotMatch(await card.innerText(),/null|undefined/)
+     if(name==='Akard')assert.match(await card.innerText(),/undated, #86945/)
+     assert(await fit())
+    }
+    await p.fill('#streetPriorities input','Ferris Plaza')
+    await p.click('.spRows summary')
     assert.match(await p.locator('.spSection').nth(4).innerText(),/Main to Elm.*52 ft\s+No pavement match.*path/)
    }
    assert(await fit())

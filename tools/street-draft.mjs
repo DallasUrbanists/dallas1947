@@ -97,6 +97,10 @@ for(const [index,s] of segments.entries()){
  }
 }
 if(slug==='akard'){
+ const south=segments.find(s=>s.id==='dt-akard-jackson-commerce').section
+ assert.deepEqual(south.readings.map(p=>p.widthFt),[null,null])
+ assert.deepEqual(south.access,[{id:322124919,type:'pedestrian'}])
+ assert.equal(segments.find(s=>s.id==='dt-akardn-commerce-main').section.readings[0].widthFt,22)
  assert(segments.find(s=>s.id==='dt-akard-jackson-commerce').ties.includes('IN-027'))
  assert(segments.find(s=>s.id==='dt-akardn-commerce-main').ties.includes('IN-028'))
 }
