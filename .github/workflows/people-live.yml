@@ -1,0 +1,28 @@
+name: Verify People 07 live files
+on:
+  push:
+    branches: [verify/people-07-live]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Match the live game, Atlas, roadmap and Project to the release
+        run: |
+          set -eu
+          verify() {
+            for try in {1..8}; do
+              if curl --max-time 90 --fail --silent --show-error --location --compressed "https://dallas1947.com/$1?release=01b19930e9b1c7189e0124d8feac3f1eb35261c1" -o live && echo "$2  live" | sha256sum -c -; then
+                echo "Verified /$1 $2"
+                return
+              fi
+              sleep 15
+            done
+            exit 1
+          }
+          verify '' f5f000a63333a5a18b3543fc6a8d1ba2013eacb0a783c06b738401444e8fc3b3
+          verify atlas/ 4dff3626b3bba1835f96d3f5a006c47e743af1c99b68c3cef18e9cf3369ac3a8
+          verify roadmap/ 1cff7315642ab1ac5d793778d71589ecf039bdccbc77b2a9fe1b7045bc45ecd2
+          verify project/ a09a0fae6447732190f7a66993f769f52d52271457058d4daedeef5c9d86e161
