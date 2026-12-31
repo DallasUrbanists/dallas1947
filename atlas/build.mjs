@@ -80,7 +80,7 @@ export function walkingCast(people){
   rgb:hex=>[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255)
  })
  return [0,1,2,3,1,0,3].map((id,i)=>{
-  const {p,c}=actor(id,i%5).pose('walk',.17*i+.08)
+  const {p,c}=actor(id,i%5,1).pose('walk',.17*i+.08)
   const dir=i%2?1:-1,faces=[]
   for(let k=0;k<p.length;k+=9){
    const points=[k,k+3,k+6].map(j=>[dir*p[j],p[j+1],dir*p[j+2]])

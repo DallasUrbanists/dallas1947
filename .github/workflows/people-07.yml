@@ -1,0 +1,32 @@
+name: Verify People 07 game build
+on:
+  push:
+    branches: [build/people-07-atlas-check]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.1
+      - run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = "1b875dff834e32ceffd0e80e399a9720727ba8eb"
+          git switch --detach HEAD^
+          git restore --source="$GITHUB_SHA" --staged --worktree -- atlas/build.mjs build.mjs model/hm08.json people src tests
+          npm test
+          node tests/pages.cjs
+          node tests/standalone.cjs --crowd
+          cp model/hm08.json dist/mh.json
+          node people/build.mjs
+          node people/test.mjs
+          git add index.html atlas/index.html roadmap/index.html
+          test "$(git write-tree)" = "4b9a292d2a706294d742e94cce355d0669db8277"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Integrate People 07 with Atlas stages 1–5 and Konami crowd test"
+          git push origin HEAD:refs/heads/integration/people-07-verified
