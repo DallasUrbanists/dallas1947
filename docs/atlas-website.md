@@ -1,8 +1,16 @@
 # The Atlas as a website
 
-Stages 1 through 4 implementation and migration plan · December 30, 2026
+Stages 1 through 5 implementation and migration plan · December 30, 2026
 
 [Open the Atlas](../atlas/index.html) · [Website browser checks](../tests/website-browser.cjs) · [Design preview](../reports/atlas-website.html)
+
+## Stage 5 · Separate deployments
+
+[Release and rollback guide](atlas-release.md) · [Three-host browser checks](../tests/sites.cjs)
+
+Run `npm run sites:preview` to try the three hosts locally. Project includes a public roadmap, a link to the Sunbeam and invitation instructions. The hosted Atlas accepts direct paths and legacy fragments. Play checks each download, keeps the in-game Atlas and map in the paused session and offers an optional offline copy. The file-based Atlas and legacy game build retain their original navigation.
+
+The package prepares the redirects for deployment. Production DNS, GitHub Pages, public download history and invitation distribution are separate launch tasks.
 
 ## Stage 4 · World Map
 

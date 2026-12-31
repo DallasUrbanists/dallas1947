@@ -5,6 +5,10 @@
     "node": ">=24.0.0"
   },
   "scripts": {
+    "sites:build": "node deploy/build.mjs",
+    "sites:preview": "node deploy/build.mjs --preview && node deploy/server.mjs --preview --invite",
+    "sites:serve": "node deploy/server.mjs",
+    "test:sites": "node deploy/build.mjs --preview && node tests/sites.cjs",
     "build": "node build.mjs",
     "roadmap:sync": "node roadmap/sync.mjs",
     "roadmap:check": "node tests/roadmap.cjs",
