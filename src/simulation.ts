@@ -5,6 +5,7 @@ const simulation={paused:false,rate:1}
 let liveMinute=-1
 let paintedTime='',livePage='',liveSecond=-1,rideSignature='',nextMapPulse=0
 function resetSimulation(){
+ cancelReminder()
  simulation.paused=false;simulation.rate=1
  paintedTime=livePage=rideSignature='';liveSecond=-1;nextMapPulse=0
 }
@@ -26,6 +27,7 @@ function timeCommand(command,fromWalk=false){
   last=performance.now()
   audioPause(simulation.paused)
  }else{
+  rideBoost=null
   const i=rates.indexOf(simulation.rate)
   simulation.rate=command==='normal'?1:rates[clamp(i+(command==='faster'?1:-1),0,rates.length-1)]
  }
@@ -71,18 +73,20 @@ function paintSimulation(){
  }
 }
 function advanceSimulation(delta){
+ watchArrival()
  if(simulation.paused||delta<=0)return
  const moving=walkPad.x||walkPad.y||['w','a','s','d'].some(k=>keys.has(k))
  if(simulation.rate>1&&mode==='foot'&&moving&&uiPrefs.walkRealTime!==false)simulation.rate=1
  // Bound catch-up after a stall. Sample occupied trips in small steps so a
  // terminal hand-off, door interval or exit cannot disappear between frames.
  let remaining=mode==='local'?Math.min(delta,120):delta
- while(remaining>1e-8&&!blink){
+ while(remaining>1e-8&&!blink&&!simulation.paused){
   if(mode==='local'&&riding?.exitIn<=43&&simulation.rate>1)simulation.rate=1
-  const dt=Math.min(remaining*simulation.rate,mode==='local'?1:seventhTour?4:86400)
+  const dt=Math.min(remaining*simulation.rate,mode==='local'||rideTarget||rideBoost?1:seventhTour?4:86400)
   remaining-=dt/simulation.rate
   changeClock(dt)
   refresh(true)
+  watchArrival()
   if(seventhTour)updateSeventhTour()
  }
  rememberGameTime()
@@ -90,6 +94,7 @@ function advanceSimulation(delta){
 let lastMapYaw=0,lastMapPin=null
 function sendMapPulse(now,force=false){
  if(!gamePage||!atlasDialog.open||mode==='intro'||(!force&&now<nextMapPulse))return
+ paintRide()
  nextMapPulse=now+250
  if(!force&&simulation.paused&&lastMapYaw===player.yaw&&lastMapPin===mapDestination)return
  lastMapYaw=player.yaw;lastMapPin=mapDestination
@@ -106,16 +111,27 @@ function refreshLivePanel(now){
  liveMinute=minute
  livePage=panel;liveSecond=second
  if(panel==='departures')updateTerminalClock()
- if(panel==='lines')updateLineClock()
+ if(panel==='lines'){
+  updateLineClock()
+  if(aboard()&&$('shuttleJourney')){
+   const signature=['seventh',train.j,train.open,rideTarget?.i].join('/')
+   if(rideSignature!==signature){rideSignature=signature;renderShuttleControls()}
+  }
+ }
  if(panel==='timetable'){
   const {p,day,trip,stop}=transitChoice
   if(p.starts[day].length&&$('tripEarlier'))$('tripEarlier').hidden=!(day===activeDay&&transitAt(p,day,trip,stop)<sec)
  }
  if(panel!=='passenger'&&panel!=='nearby')return
+ if(panel==='passenger'&&mode==='coach'){
+  const signature='coach/'+canStepOff()+'/'+rideTarget?.stage
+  if(!opened&&rideSignature===signature&&!changed){hudText('rideStatus',rideSummary().detail);return}
+  rideSignature=signature;passengerPage();return
+ }
  const v=riding
  if(panel==='passenger'&&(mode!=='local'||!v)){resume();return}
  if(panel==='passenger'){
-  const signature=[v.key,v.stop,v.open,v.turning,canStepOff(),v.exitIn<=v.left].join('/')
+  const signature=[v.key,v.stop,v.open,v.turning,canStepOff(),v.exitIn<=v.left,rideTarget?.i].join('/')
   if(!opened&&signature===rideSignature&&!changed){
    if(!v.turning&&!(v.exitIn<=v.left))hudText('rideStatus',(v.open?'Doors open · ':'In ')+waitText(Math.max(0,v.left)))
    return

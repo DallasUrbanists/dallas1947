@@ -39,7 +39,7 @@ for(const event of ['pointerdown','pointermove','pointerup','pointercancel','key
  document.addEventListener(event,wakeHud,true)
 function updateHudIdle(){
  if(!uiPrefs.idleHide||hudIdle)return
- if(simulation.paused||simulation.rate!==1||panel||mode==='intro'||keys.size||drag||touchPoints.size||walkPad.pointer!=null||walkPad.x||walkPad.y){wakeHud();return}
+ if(rideTarget&&rideTarget.stage!=='riding'||simulation.paused||simulation.rate!==1||panel||mode==='intro'||keys.size||drag||touchPoints.size||walkPad.pointer!=null||walkPad.x||walkPad.y){wakeHud();return}
  if(performance.now()-lastHudInput>=2000){
   hudIdle=true;$('hud').setAttribute('data-idle','true')
  }
@@ -238,6 +238,8 @@ function measureDialog(){
  const box=$('dialog')
  if($('sheet').hidden||!box.getBoundingClientRect)return
  measurePlayfield()
+ const top=$('panelBar').offsetHeight
+ if(top)box.style.setProperty?.('--ride-top',top+'px')
  const from=dialogMotion?box.getBoundingClientRect().height:dialogHeight
  dialogMotion?.cancel();dialogMotion=null
  const to=box.getBoundingClientRect().height
@@ -276,10 +278,11 @@ function uiAfterPanel(which){
  $('sheet').setAttribute('data-view',which)
  const travel=mode!=='intro'&&['nearby','passenger','transit','streetcars','interurbans','railroads','coaches','buses','location','timetable','neighborhoods'].includes(which)
  $('sheet').setAttribute('data-travel',String(travel))
- const name=which==='neighborhoods'&&mode!=='intro'?'Places':screenNames[which]||'Visitor information'
+ const name=which==='lines'&&aboard()?'Current journey':which==='neighborhoods'&&mode!=='intro'?'Places':screenNames[which]||'Visitor information'
  $('panelTitle').textContent=name
  $('close').textContent=mode==='intro'?'Title screen':'Close'
  $('simBar').hidden=mode==='intro'||mapOnly
+ ridePaint='';paintRide()
  paintSimulation()
  $('dialog').setAttribute('aria-label',name)
  $('back').textContent='‹  Back'

@@ -103,5 +103,6 @@ module.exports=(state,ids,listeners,step)=>{
  state("resume();activeDay=3;show('shuttle')")
  run(500,1)
  assert(ids.shuttleDue.textContent.includes('away'))
+ require('./onboard.cjs')(state,ids)
  console.log('Live clock passed · seven rates, settings, manual pause, walking, draft time, midnight, moving streetcar, stale door, live map, boundary speed guard')
 }

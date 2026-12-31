@@ -468,10 +468,14 @@ $('cameraBtn').onclick=()=>show('camera')
 $('fullBtn').onclick=toggleFullscreen;syncFullscreen()
 $('lookBtn').onclick=()=>{flipLook();cvs.focus()}
 $('journey').onclick=currentJourney
+$('dialog').addEventListener?.('scroll',()=>{
+ if(panel==='passenger'||panel==='lines')paintRide()
+},{passive:true})
 $('windowPrev').onclick=()=>browseWindows(-1)
 $('windowNext').onclick=()=>browseWindows(1)
 exitButton.onclick=()=>{
  if(panel||blink||crossing||!canStepOff())return
+ cancelReminder()
  if(mode==='local')stepDown()
  else if(mode==='coach')atTerminal()
  else exitRide()
@@ -562,7 +566,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
    if(k==='x')exitButton.onclick()
    if(k==='m')openAtlas()
    if(k==='n'){
-    if(aboard()||mode==='local')currentJourney()
+    if(runKey())currentJourney()
     else show('nearby')
    }
    if(k==='b')show('guide')
@@ -643,7 +647,7 @@ function recoverGraphics(){
  $('load').textContent='3D graphics are unavailable. Explore the map, field guide and timetables here, or reload to retry WebGL.'
  $('enter').disabled=false
  $('enter').textContent='Browse city map'
- $('enter').onclick=()=>show('places')
+$('enter').onclick=()=>show('places')
  $('chooseExperience').textContent='Retry 3D'
  $('chooseExperience').onclick=()=>location.reload()
  if(readingAtlas){panel='atlas';atlasFromMenu=false;atlasFrame.focus()}

@@ -62,7 +62,7 @@ function placeMini(guide){
  const w=compact?Math.min(size,Math.round(size*.73/8)*8):size
  const pref=uiPrefs.miniCorner
  const corner=pref&&pref!=='auto'?pref:uiProfile==='touch'&&moveSide()==='left'?'br':'bl'
- const obstacles=Array.from(document.querySelectorAll('#hud .top>.panel,#hud .tools,#hudActions,#hud #gyroBtn,#walkPad,#stats,#notify,#leavingDallas,#hud .cross'),
+ const obstacles=Array.from(document.querySelectorAll('#hud .top>.panel,#hud .tools,#hudActions,#hudTrip,#hud #gyroBtn,#walkPad,#stats,#notify,#leavingDallas,#hud .cross'),
   (node:Element)=>node.getBoundingClientRect())
  const rect=miniFit(area,obstacles,corner,w,guide?24:0)
  if(rect&&(!miniLayout||rect.x!==miniLayout.x||rect.y!==miniLayout.y||rect.w!==miniLayout.w||rect.height!==miniLayout.height)){

@@ -131,6 +131,7 @@ function openAtlas(origin='',route='',request=null){
  if(!atlasFrame.srcdoc)atlasFrame.srcdoc=ATLAS_PAGE
  atlasDialog.setAttribute('aria-busy',String(!!gamePage))
  atlasDialog.showModal()
+ paintRide()
  atlasFrame.focus()
  syncAtlas()
 }
@@ -173,6 +174,7 @@ addEventListener('message',(e:MessageEvent)=>{
   timeCommand(e.data.command);return
  }
  if(gamePage&&e.data==='game-map:shown'){sendMapPulse(performance.now(),true);atlasDialog.setAttribute('aria-busy','false');return}
+ if(gamePage&&e.data==='play:journey'){openRidePanel();return}
  if(gamePage&&e.data?.type==='game-service'){
   if(gamePlans().some(p=>p.key===e.data.key))miniSelection=e.data.key
   return

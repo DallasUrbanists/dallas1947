@@ -314,6 +314,13 @@ module.exports=function checkMap(state,ids,listeners){
    ids.rideMap.onclick()
    assert.match(info.innerHTML,/Timetable/)
    assert.equal(select('#routes').hidden,true)
+   assert.equal(ids.mapTrip.hidden,false)
+   dispatch('keydown','n')
+   assert.equal(last,'play:journey')
+   send(last)
+   assert.equal(state('panel'),'passenger')
+   ids.back.onclick()
+   assert(ids.atlasDialog.open)
    send('play:resume')
    assert.equal(state('mode'),'local')
   }

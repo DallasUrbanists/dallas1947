@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict')
 module.exports=(state,ids)=>{
  state("gameReady=true;start(36000);setCameraMode('third');uiSetProfile('touch')")
- let calls=0,links=0
+ let calls=0,links=0,targets=0
  const skipped=[]
  for(const p of state('gamePlans()')){
   if(p.rows&&!p.outgoing||p.kind==='electric'&&p.reverse)continue
@@ -17,6 +17,12 @@ module.exports=(state,ids)=>{
   ids.journey.onclick()
   assert.equal(state('panel'),'passenger')
   assert.match(ids.contents.innerHTML,/Step off here/)
+  const choices=state('rideCalls()')
+  targets+=choices.length
+  for(const c of choices){
+   assert(Number.isFinite(c.eta)&&c.eta>=0&&c.eta<state('riding.exitIn??Infinity'))
+   assert(c.point?.every(Number.isFinite),p.id+' · '+c.name)
+  }
   const beforeTick=state('sec')
   const at=state('advanceSimulation(.1);sec')
   assert(Math.abs(at-beforeTick-.1)<1e-7)
@@ -40,7 +46,8 @@ module.exports=(state,ids)=>{
   calls++
  }
  if(skipped.length)console.log('No matching open door on first sample',skipped)
- assert(calls>=60&&links>0)
+ assert(calls>=60&&links>0&&targets>100)
+ console.log('2.0 07 · Reachable reminder choices with a boarding point',targets,'on',calls,'sample rides')
  state("sec=36000;localStreet(pairRoutes[0].index,0,true);joinCar(openCar());crossing=null;sec+=riding.left+1;refresh();syncRider()")
  ids.journey.onclick()
  assert(!ids.contents.innerHTML.includes('id="rideLeave"'))
