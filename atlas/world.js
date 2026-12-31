@@ -12,9 +12,10 @@ function worldStyle({sources,glyphs}){
  const round={'line-cap':'round','line-join':'round'}
  const major=['motorway','trunk','primary','secondary','tertiary']
  const rail=['rail','transit']
- for(const large of [true,false]){
-  const filter=large?['in','class',...major]:['!in','class',...major,...rail,'path','pier','aerialway','ferry']
-  for(const casing of [true,false]){
+ // Paint every road edge before any pavement so side streets join without a seam.
+ for(const casing of [true,false]){
+  for(const large of [true,false]){
+   const filter=large?['in','class',...major]:['!in','class',...major,...rail,'path','pier','aerialway','ferry']
    const width=z=>Math.max(.95,(large?52:30)*2**z/c.feet)+(casing?1.8:0)
    add((large?'major':'local')+(casing?'-case':''),'street','transportation','line',large?0:c.local,
     {'line-color':casing?c.case:c.street,'line-width':['interpolate',['exponential',2],['zoom'],10,width(10),13,width(13),20,width(20)]},round,filter)

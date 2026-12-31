@@ -2102,6 +2102,10 @@ html:has(#pictureViewer[open]){overflow:hidden}
 ::view-transition-group(atlas-index),::view-transition-group(atlas-header){animation-duration:0s;z-index:3}
 ::view-transition-group(portrait),::view-transition-group(subject-title){z-index:2}
 ::view-transition-group(subject){z-index:1}
+/* Transition snapshots have their own stacking order above the document. */
+::view-transition-group(world-float){z-index:40;animation-duration:0s}
+::view-transition-old(world-float){display:none}
+::view-transition-new(world-float){animation:none;mix-blend-mode:normal}
 /* The frame follows the reader theme. The drawing has a fixed paper palette. */
 #worldPanel{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--card);color:var(--ink);font:14px/1.4 "Segoe UI",sans-serif;container-type:inline-size}
 #worldPanel[data-host=page]{flex:1}
@@ -34372,9 +34376,10 @@ function worldStyle({sources,glyphs}){
  const round={'line-cap':'round','line-join':'round'}
  const major=['motorway','trunk','primary','secondary','tertiary']
  const rail=['rail','transit']
- for(const large of [true,false]){
-  const filter=large?['in','class',...major]:['!in','class',...major,...rail,'path','pier','aerialway','ferry']
-  for(const casing of [true,false]){
+ // Paint every road edge before any pavement so side streets join without a seam.
+ for(const casing of [true,false]){
+  for(const large of [true,false]){
+   const filter=large?['in','class',...major]:['!in','class',...major,...rail,'path','pier','aerialway','ferry']
    const width=z=>Math.max(.95,(large?52:30)*2**z/c.feet)+(casing?1.8:0)
    add((large?'major':'local')+(casing?'-case':''),'street','transportation','line',large?0:c.local,
     {'line-color':casing?c.case:c.street,'line-width':['interpolate',['exponential',2],['zoom'],10,width(10),13,width(13),20,width(20)]},round,filter)

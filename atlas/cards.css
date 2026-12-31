@@ -105,3 +105,7 @@ html:has(#pictureViewer[open]){overflow:hidden}
 ::view-transition-group(atlas-index),::view-transition-group(atlas-header){animation-duration:0s;z-index:3}
 ::view-transition-group(portrait),::view-transition-group(subject-title){z-index:2}
 ::view-transition-group(subject){z-index:1}
+/* Transition snapshots have their own stacking order above the document. */
+::view-transition-group(world-float){z-index:40;animation-duration:0s}
+::view-transition-old(world-float){display:none}
+::view-transition-new(world-float){animation:none;mix-blend-mode:normal}

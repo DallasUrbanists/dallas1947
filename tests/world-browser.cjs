@@ -3,6 +3,11 @@ const {chromium}=require('playwright')
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const url=require('node:url').pathToFileURL('atlas/index.html').href+'#'
 const online=process.argv.includes('--online')
+// A side street casing drawn after the major road fill leaves a cap across the junction.
+const source=fs.readFileSync('atlas/world.js','utf8')
+const style=require('node:vm').runInNewContext(source+'\nworldStyle({})')
+const roads=Array.from(style.layers).filter(l=>l.metadata?.group==='street')
+assert.deepEqual(roads.map(l=>l.id),['major-case','local-case','major','local'])
 async function run(){
  const chrome='C:/Program Files/Google/Chrome/Application/chrome.exe'
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||(fs.existsSync(chrome)?chrome:undefined),args:['--enable-unsafe-swiftshader']})
@@ -39,6 +44,10 @@ async function run(){
    await p.click('[data-year=current]')
    await p.waitForSelector('#game-map.today .maplibregl-canvas')
    assert.equal(await view(),initial)
+   await drag('#gmCanvas',0,215)
+   await p.waitForFunction(t=>document.querySelector('#gmTerritory').getAttribute('transform')!==t,initial)
+   await p.screenshot({path:'reports/world-junctions.png'})
+   await drag('#gmCanvas',0,-215)
    await p.click('[data-gm=layers]')
    await p.uncheck('[data-show=building]')
    await p.click('#gmLayers [data-gm=close]')
