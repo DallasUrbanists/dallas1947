@@ -126,13 +126,13 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "note": "City Park to McKinney and a separate Park Row–Metropolitan trace. Two estimates meet the outer ends. The City Park approach misses by 4.24 ft. Verify the bridge, the intervening 4,498 ft and both limits.",
+      "note": "D301/8 and D290/14 support the Hickory approach via Grand. Check the 1,105 ft separation at City Park, bridge access and both outer limits. The directional estimate misses by 4.24 ft.",
       "draft": "harwood",
       "visitor": {
         "name": "Harwood Street",
         "type": "Street",
-        "story": "Harwood ran past City Park toward downtown. The map below follows six blocks north from Young to Pacific.",
-        "limits": "A separate stretch survives on maps between Park Row and Metropolitan. About 4,500 feet separate the two traces. The bridge approach and the route between them remain uncertain.",
+        "story": "From Metropolitan, Harwood ran past Park Row and bent at Grand before reaching Hickory. Farther north, the line beside City Park leads through downtown to McKinney.",
+        "limits": "The map leaves a gap between Hickory and City Park. Their mapped points are about 1,105 feet apart. The bridge approach and both outer limits still need confirmation.",
         "slug": "harwood"
       }
     },

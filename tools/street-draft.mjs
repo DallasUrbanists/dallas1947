@@ -8,7 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
  akard:['trace-akard-south','return-akard','trace-akard'],
- harwood:['restore-03321637737523','trace-harwood-south','trace-harwood'],
+ harwood:['restore-03321637737523','sd-harwood','trace-harwood-south','trace-harwood'],
  record:['record-south-young','return-record']
 }
 assert(Object.hasOwn(runs,slug))
@@ -27,7 +27,10 @@ function add(id){
  if(g.nodes[nodes[0]][1]<g.nodes[nodes.at(-1)][1])nodes.reverse()
  const trace=nodes.map(n=>g.nodes[n])
  const survey=surveys.find(o=>o.id===id)
- const row=survey||input.names.find(o=>o.id===id)
+ const row=id==='sd-harwood'?{
+  sheets:'D301/8 ED 329 and 346, D290/14, D444/D457',
+  note:'roadmap/gis/south_dallas.py RUNS and TIES. Hickory through Grand to Park Row. Graph generalizes the line south of Corinth. Crossing rights unknown.'
+ }:survey||input.names.find(o=>o.id===id)
  const ties=Object.keys(junctions).filter(k=>junctions[k].crossing.includes(id))
  const block={id,from:id+'-start',to:id+'-end',trace,ties}
  if(survey){
@@ -49,6 +52,10 @@ add(runs[slug].at(-1))
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const approaches={
+ 'restore-03321637737523':['Metropolitan to Park Row',30],
+ 'sd-harwood':['Park Row to Hickory',40],
+ 'trace-harwood-south':['City Park to Young',50],
+ 'trace-harwood':['Pacific to McKinney',44],
  'record-south-young':['South study edge to Young',52],
  'return-record':['Pacific to McKinney',33],
 }
@@ -100,7 +107,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={record:[],harwood:[4497.57],akard:[65.63]}
+const expected={record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -108,6 +115,11 @@ for(const [index,s] of segments.entries()){
   const common=s.ties.filter(id=>segments[index-1].ties.includes(id))
   assert.equal(common.length,gaps.some(g=>g.to===s.from)?0:1)
  }
+}
+if(slug==='harwood'){
+ const path=segments.find(s=>s.id==='sd-harwood').trace
+ for(const [x,y] of [[6094,3485],[6271,3729],[6644,4189]])
+  assert(path.some(([u,v])=>u===x&&v===y),'Review South Dallas tie')
 }
 if(slug==='akard'){
  const south=segments.find(s=>s.id==='dt-akard-jackson-commerce').section

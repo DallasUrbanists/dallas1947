@@ -91,8 +91,8 @@
           "ft": 4.24
         },
         {
-          "end": "trace-harwood-south-start",
-          "ft": 1104.97
+          "end": "sd-harwood-end",
+          "ft": 0
         }
       ]
     },
@@ -181,22 +181,6 @@
       64323,
       104816,
       64322,
-      64213,
-      90079,
-      41962,
-      90075,
-      41961,
-      44140,
-      116194,
-      33870,
-      33601,
-      33662,
-      33568,
-      33528,
-      33482,
-      88575,
-      33377,
-      33191,
       33269,
       33186,
       87017,
@@ -216,10 +200,6 @@
       9950734,
       9950733,
       9950736,
-      1353021203,
-      28016575,
-      1353021204,
-      1311381415,
       1419969153,
       1089903089,
       866947449,
@@ -243,6 +223,12 @@
     {
       "id": "restore-03321637737523",
       "note": "D301/8 · South Dallas, Park Row to Metropolitan. Continuation of the D301 Park Row approach toward Lenway. D444/D457 street ties and map labels are provisional. No crossing rights inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "sd-harwood",
+      "sheets": "D301/8 ED 329 and 346, D290/14, D444/D457",
+      "note": "roadmap/gis/south_dallas.py RUNS and TIES. Hickory through Grand to Park Row. Graph generalizes the line south of Corinth. Crossing rights unknown.",
       "measured1947WidthFt": null
     },
     {
@@ -359,6 +345,104 @@
         0,
         3691.04
       ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Metropolitan to Park Row",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 41857,
+            "year": null,
+            "widthFt": 20
+          },
+          {
+            "id": 64049,
+            "year": null,
+            "widthFt": 20
+          },
+          {
+            "id": 64048,
+            "year": null,
+            "widthFt": 20
+          },
+          {
+            "id": 44832,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 34472,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 102912,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 34598,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 90091,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 34497,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 90090,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 34387,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 90081,
+            "year": 2021,
+            "widthFt": 40
+          },
+          {
+            "id": 64214,
+            "year": 2014,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 176695917,
+            "type": "residential"
+          },
+          {
+            "id": 1311698432,
+            "type": "residential"
+          },
+          {
+            "id": 1311183337,
+            "type": "residential"
+          },
+          {
+            "id": 1311185190,
+            "type": "residential"
+          },
+          {
+            "id": 1311187995,
+            "type": "residential"
+          },
+          {
+            "id": 419786376,
+            "type": "residential"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           41857,
@@ -382,6 +466,193 @@
           1311185190,
           1311187995,
           419786376
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "sd-harwood",
+      "from": "sd-harwood-start",
+      "to": "sd-harwood-end",
+      "trace": [
+        [
+          6963,
+          4506
+        ],
+        [
+          6644,
+          4189
+        ],
+        [
+          6271,
+          3729
+        ],
+        [
+          6094,
+          3485
+        ],
+        [
+          5497.158,
+          2652.022
+        ],
+        [
+          5236,
+          2295
+        ],
+        [
+          5062.437,
+          2053.966
+        ],
+        [
+          4863,
+          1777
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        3691.04,
+        7139.82
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Park Row to Hickory",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 64214,
+            "year": 2014,
+            "widthFt": null
+          },
+          {
+            "id": 64213,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 90079,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 41962,
+            "year": 2025,
+            "widthFt": 48
+          },
+          {
+            "id": 90075,
+            "year": 2025,
+            "widthFt": 48
+          },
+          {
+            "id": 41961,
+            "year": 2025,
+            "widthFt": 48
+          },
+          {
+            "id": 44140,
+            "year": 2025,
+            "widthFt": 48
+          },
+          {
+            "id": 116194,
+            "year": 2025,
+            "widthFt": 48
+          },
+          {
+            "id": 33870,
+            "year": 2025,
+            "widthFt": 48
+          },
+          {
+            "id": 33601,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 33662,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 33568,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 33528,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 33482,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 88575,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 33377,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 33191,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 419786376,
+            "type": "residential"
+          },
+          {
+            "id": 1353021203,
+            "type": "tertiary"
+          },
+          {
+            "id": 28016575,
+            "type": "tertiary"
+          },
+          {
+            "id": 1353021204,
+            "type": "tertiary"
+          },
+          {
+            "id": 1311381415,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64214,
+          64213,
+          90079,
+          41962,
+          90075,
+          41961,
+          44140,
+          116194,
+          33870,
+          33601,
+          33662,
+          33568,
+          33528,
+          33482,
+          88575,
+          33377,
+          33191
+        ],
+        "ways": [
+          419786376,
+          1353021203,
+          28016575,
+          1353021204,
+          1311381415
         ],
         "cbd": []
       }
@@ -434,9 +705,164 @@
       ],
       "ties": [],
       "stationFt": [
-        3691.04,
-        6207.33
+        7139.82,
+        9656.11
       ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "City Park to Young",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 108731,
+            "year": 2025,
+            "widthFt": 48
+          },
+          {
+            "id": 32412,
+            "year": 2020,
+            "widthFt": 48
+          },
+          {
+            "id": 32909,
+            "year": 2017,
+            "widthFt": 48
+          },
+          {
+            "id": 32985,
+            "year": 2017,
+            "widthFt": 48
+          },
+          {
+            "id": 32751,
+            "year": 2017,
+            "widthFt": 48
+          },
+          {
+            "id": 32410,
+            "year": 2017,
+            "widthFt": 50
+          },
+          {
+            "id": 32933,
+            "year": 2017,
+            "widthFt": 50
+          },
+          {
+            "id": 32925,
+            "year": 2017,
+            "widthFt": 50
+          },
+          {
+            "id": 84019,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 32391,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 32657,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 32693,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 108730,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 31793,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 32385,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 31808,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 32492,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 32486,
+            "year": 2025,
+            "widthFt": 48
+          }
+        ],
+        "access": [
+          {
+            "id": 1089903090,
+            "type": "secondary"
+          },
+          {
+            "id": 28016595,
+            "type": "secondary"
+          },
+          {
+            "id": 1098896419,
+            "type": "secondary"
+          },
+          {
+            "id": 1098896418,
+            "type": "secondary"
+          },
+          {
+            "id": 1098896417,
+            "type": "secondary"
+          },
+          {
+            "id": 1098896416,
+            "type": "secondary"
+          },
+          {
+            "id": 1461758359,
+            "type": "secondary"
+          },
+          {
+            "id": 90990750,
+            "type": "secondary"
+          },
+          {
+            "id": 601405803,
+            "type": "secondary"
+          },
+          {
+            "id": 601405804,
+            "type": "secondary"
+          },
+          {
+            "id": 1098896415,
+            "type": "secondary"
+          },
+          {
+            "id": 1089903087,
+            "type": "secondary"
+          },
+          {
+            "id": 90990583,
+            "type": "secondary"
+          },
+          {
+            "id": 618595138,
+            "type": "secondary"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           108731,
@@ -517,8 +943,8 @@
         }
       ],
       "stationFt": [
-        6207.33,
-        6456
+        9656.11,
+        9904.78
       ],
       "section": {
         "provisionalFt": 42,
@@ -586,8 +1012,8 @@
         }
       ],
       "stationFt": [
-        6456,
-        6698.68
+        9904.78,
+        10147.46
       ],
       "section": {
         "provisionalFt": 42,
@@ -655,8 +1081,8 @@
         }
       ],
       "stationFt": [
-        6698.68,
-        6967.21
+        10147.46,
+        10415.99
       ],
       "section": {
         "provisionalFt": 40,
@@ -729,8 +1155,8 @@
         }
       ],
       "stationFt": [
-        6967.21,
-        7245.88
+        10415.99,
+        10694.66
       ],
       "section": {
         "provisionalFt": 42,
@@ -798,8 +1224,8 @@
         }
       ],
       "stationFt": [
-        7245.88,
-        7523.02
+        10694.66,
+        10971.8
       ],
       "section": {
         "provisionalFt": 42,
@@ -862,8 +1288,8 @@
         }
       ],
       "stationFt": [
-        7523.02,
-        7801.85
+        10971.8,
+        11250.63
       ],
       "section": {
         "provisionalFt": 42,
@@ -969,9 +1395,122 @@
       ],
       "ties": [],
       "stationFt": [
-        7801.85,
-        11691.41
+        11250.63,
+        15140.19
       ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Pacific to McKinney",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44686,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 44668,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 60875,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 60871,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47512,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47475,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47460,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 46875,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47182,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 46997,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47355,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47174,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 613143286,
+            "type": "tertiary"
+          },
+          {
+            "id": 866947447,
+            "type": "tertiary"
+          },
+          {
+            "id": 1156105467,
+            "type": "tertiary"
+          },
+          {
+            "id": 90307392,
+            "type": "tertiary"
+          },
+          {
+            "id": 866993317,
+            "type": "tertiary"
+          },
+          {
+            "id": 1034774303,
+            "type": "tertiary"
+          },
+          {
+            "id": 866993316,
+            "type": "tertiary"
+          },
+          {
+            "id": 90307419,
+            "type": "tertiary"
+          },
+          {
+            "id": 1156105480,
+            "type": "construction"
+          },
+          {
+            "id": 1476710719,
+            "type": "tertiary"
+          },
+          {
+            "id": 859247592,
+            "type": "tertiary"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           44686,
@@ -1015,9 +1554,9 @@
   ],
   "gaps": [
     {
-      "from": "restore-03321637737523-end",
+      "from": "sd-harwood-end",
       "to": "trace-harwood-south-start",
-      "ft": 4497.57
+      "ft": 1104.97
     }
   ]
 }

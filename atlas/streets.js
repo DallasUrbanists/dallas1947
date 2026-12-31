@@ -173,7 +173,8 @@ const streetPages=(()=>{
     const [from,to]=s.block.split(' to ')
     return {...s,from,to,pieces:[{paving:s.provisionalFt+' ft'}]}
    })
-   const extent=rows.length?rows[0].from+' to '+rows.at(-1).to+' · '+rows.length+(rows.length===1?' section':' sections'):'Route under study'
+   const split=rows.some((s,i)=>i&&rows[i-1].to!==s.from)
+   const extent=rows.length?(split?'Separate stretches':rows[0].from+' to '+rows.at(-1).to)+' · '+rows.length+(rows.length===1?' section':' sections'):'Route under study'
    const intersections=Object.fromEntries(rows.flatMap(s=>[s.from,s.to]).map(n=>[n,n]))
    return {...r.visitor,street:r.street,id:'progress-'+r.visitor.slug,rows,extent,intersections,color:'#176951'}
   })

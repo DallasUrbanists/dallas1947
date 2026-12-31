@@ -143,3 +143,7 @@ Complete means the full defensible March 2, 1947 corridor is registered, documen
 ### Outer sections and name changes
 
 Run the draft check before copying a new approach. Inspect positive widths and record the proxy separately from the historical value. Record has four 33 ft readings and one unknown north of Pacific. Compare [Oak Cliff Advocate](https://oakcliff.advocatemag.com/2011/08/street-smarts/) and [D Magazine](https://www.dmagazine.com/publications/d-magazine/1984/november/bou-le-vard-at-a-cross-roads/) for the 1944 name change. Check the ordinance for the effective day and reach before extending the alias.
+
+### Check graph IDs beyond the name index
+
+Search graph links and street-edits.json for retained IDs before accepting a gap. The sd-harwood run in [South Dallas](../../roadmap/gis/south_dallas.py) supersedes the earlier 4,498 ft separation. Lock all three surveyed ties. Leave the 1,105 ft Hickory to City Park gap out of station totals.
