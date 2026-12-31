@@ -63,6 +63,10 @@ function notify(msg,kind='status'){
 }
 function travelNotice(msg){notify(msg,'travel')}
 function refresh(activeFrame=false){
+ if(crowdActive){
+  train=transit(sec);services=[];regional=[];travelers=[]
+  roadFrame();return
+ }
  train=transit(sec);services=localTraffic(sec,activeDay).concat(electricTraffic(sec,activeDay),coachTraffic(sec,activeDay))
  regional=MILESTONE>=4?regionalActors(sec,activeDay):[]
  if(relief.active)assignVehicleLevels([train,...services,...regional])
@@ -98,6 +102,7 @@ const mainAkardStart={x:690.72,z:96.806,yaw:1.7166,pitch:.2006}
 const positionKey='dallas1947.position.v1'
 let nextPositionSave=0
 function savePosition(){
+ if(crowdActive)return
  if(blink)return
  if(mode==='intro'||trial||mapOnly)return
  const p={...surfaceTag(player),x:player.x,z:player.z,yaw:indoorRig?.yaw??player.yaw,
@@ -494,7 +499,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  if(blink){e.preventDefault();return}
  if(panel==='atlas'||$('gameLoading').open)return // Escape belongs to the native dialog.
  let k=e.key.toLowerCase()
- if(e.defaultPrevented)return
+ if(e.defaultPrevented||crowdKey(e))return
  if(k==='escape'&&trial){endHotel('Benchmark canceled.');return}
  if(k==='escape'){if(panel&&dismissMapChoices())return
  if(panel==='places'&&!$('placeResults').hidden){$('placeResults').hidden=true;$('browsePlaces').setAttribute('aria-expanded','false');$('findPlace').focus();return}
@@ -636,6 +641,7 @@ function tick(now){
     }
     changeClock(delta)
     rememberGameTime()
+    if(crowdActive){roadClock+=Math.min(delta,.25);advanceWave(Math.min(delta,.25))}
     refresh(true)
     if(seventhTour)updateSeventhTour()
     let dt=Math.min(delta,.16)
@@ -647,7 +653,7 @@ function tick(now){
   const cam=blendZoomView(interpolate(camera(Math.min(delta,.16)),now),Math.min(delta,.16))
   sceneCamera=cam
   draw(sec,cam,train,travelers,traffic)
-  if(mode!=='intro'&&!panel){updateHud(cam);soundFrame(cam);recordFrame(delta,now)}
+  if(mode!=='intro'&&!panel){updateHud(cam);soundFrame(cam);recordFrame(delta,now);if(crowdActive)waveReport(delta)}
  }else if(repaint&&sceneCamera&&mode!=='intro'){
   draw(sec,sceneCamera,train,travelers,traffic)
  }
@@ -686,6 +692,7 @@ async function boot(){
  $('enterSpinner').hidden=true;$('enterArrow').hidden=false
  $('enter').disabled=false
  requestAnimationFrame(tick)
+ // REVIEW_LAUNCH
  if(pendingGameLaunch){
    const launch=pendingGameLaunch
    pendingGameLaunch=null

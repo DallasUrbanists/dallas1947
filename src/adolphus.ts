@@ -971,6 +971,7 @@ function finishAdolphus(iterator){
 const landmarkNames=['Low','Medium','High']
 let adolphusVisible=-1
 function landmarkBudget(){
+ if(typeof waveMaxGraphics!=='undefined'&&waveMaxGraphics)return landmarkNames.length-1
  const setting=landmarkNames.indexOf(uiPrefs.landmark)
  return setting<0?landmarkNames.indexOf(gradeTitle(gradeName())):setting
 }

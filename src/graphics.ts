@@ -12,12 +12,15 @@ function detectGrade(nav,maxTexture){
  return small||uiMedia('(pointer: coarse)')?'low':'medium'
 }
 let suggested='medium',gpuLimit=4096,resizeScene=()=>{},richPath=false
-function gradeName(){return Object.hasOwn(grades,uiPrefs.quality)?uiPrefs.quality:suggested}
+// A temporary stress-test override leaves saved preferences untouched.
+let waveMaxGraphics=false
+function gradeName(){return waveMaxGraphics?'high':Object.hasOwn(grades,uiPrefs.quality)?uiPrefs.quality:suggested}
 function grade(){return grades[gradeName()]}
 // Horizontal metres from the rendered eye. Two kilometres includes the
 // district diagonal, the terminal approach and the vehicle camera setback.
 const maxDistrictView=2000,defaultDistrictView=Math.round(.75*1609.344)
 function districtView(){
+ if(waveMaxGraphics)return maxDistrictView
  const d=uiPrefs.drawDistance
  return Number.isFinite(d)?clamp(Math.round(d),150,maxDistrictView):defaultDistrictView
 }
@@ -117,9 +120,9 @@ function lighting(t,cam,train,cars,benchmark){
  const dir=solar(t,benchmark?2:activeDay),q=grade()
  const day=clamp((dir[1]+.105)/.21,0,1)
  const warm=clamp(1-Math.abs(dir[1])/.45,0,1)
- const wet=!benchmark&&activeDay===3&&uiPrefs.wet===true
+ const wet=!benchmark&&activeDay===3&&(waveMaxGraphics||uiPrefs.wet===true)
  const local=[]
- if(!benchmark&&q!==grades.low&&(uiPrefs.shadows!==false||day<1)){
+ if(!benchmark&&q!==grades.low&&(waveMaxGraphics||uiPrefs.shadows!==false||day<1)){
   for(const a of [train,...cars,...services]){
    const d=dist(a,cam)
    if(d<50)local.push({d,a})
@@ -130,8 +133,8 @@ function lighting(t,cam,train,cars,benchmark){
    const p=poseM(a),size=a===train?7.2:a.half||2.3
    return [p.x,p.z,sin(p.yaw)*size,cos(p.yaw)*size]
  })
- return {sun:[day,warm,uiPrefs.shadows===false?0:q.steps,uiPrefs.materials===false?0:q===grades.low?1:q===grades.high?3:2],
-   solarDir:dir,weather:[wet?1:0,uiPrefs.sky===false?0:1,q===grades.high?1:0,0],
+ return {sun:[day,warm,!waveMaxGraphics&&uiPrefs.shadows===false?0:q.steps,!waveMaxGraphics&&uiPrefs.materials===false?0:q===grades.low?1:q===grades.high?3:2],
+   solarDir:dir,weather:[wet?1:0,!waveMaxGraphics&&uiPrefs.sky===false?0:1,q===grades.high?1:0,0],
    carA:lights[0]||noVehicle,carB:lights[1]||noVehicle,carC:lights[2]||noVehicle}
 }
 const lightKeys=['sun','solarDir','weather','carA','carB','carC']

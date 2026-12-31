@@ -916,5 +916,37 @@ window.onerror=function(msg){let load=document.getElementById('load');load.hidde
  <p><i class="loadingSpinner" aria-hidden="true"></i><span id="gameLoadingLabel">Loading Dallas…</span></p>
 </dialog>
 <script type="application/json" id="titleData">/*HEROES*/</script>
+<style>
+#waveLab{position:fixed;z-index:18;right:18px;background:#112e30f5;color:#fff5df;font:600 13px system-ui;border:1px solid #d8bc7d80;box-shadow:0 4px 22px #0003;border-radius:12px}
+
+#waveLab{bottom:70px;padding:13px;width:min(352px,94vw);box-sizing:border-box}
+#waveLab header,#waveLab footer,#waveLab nav{display:flex;align-items:center;gap:4px;justify-content:space-between}
+#waveLab header{color:#efd199;font:20px Georgia}
+#waveLab small{display:block;margin:3px 0 10px;font:600 10px system-ui;letter-spacing:1.55px;text-transform:uppercase}
+#waveLab button{color:inherit;min-height:34px;padding:5px 7px;font:600 13px system-ui;border:1px solid #c5cdbe65;border-radius:6px;background:transparent;cursor:pointer}
+#waveLab nav button{flex:1 1 auto;padding:5px 3px;font-size:12px;min-width:0}
+#waveLab .waveQuality{display:flex;align-items:center;gap:10px;margin-top:10px}
+#waveLab #waveMax{flex:1}
+#waveRange{font:600 12px system-ui;font-variant-numeric:tabular-nums}
+@media(max-width:360px){#waveLab nav{flex-wrap:wrap}#waveLab nav button{min-width:21%}}
+#waveLab button:hover{background:#49605e}
+#waveLab button[aria-pressed=true]{background:#f0cb85;color:#132e31}
+#waveMeter{white-space:pre-line;display:block;margin:10px 0;font:12px system-ui;font-variant-numeric:tabular-nums}
+#waveLab footer button{flex:1;font-size:12px}
+#waveLab:has(#waveFold:checked) :is(nav,footer,small,.waveQuality){display:none}
+#waveLab label{font:12px system-ui;color:white;cursor:pointer}
+body:has(#hud[hidden]) #waveLab{display:none}
+@media(max-width:680px),(max-height:520px){#waveLab{right:3vw;bottom:auto;top:88px;padding:8px}}
+</style>
+<aside id="waveLab" hidden aria-label="Sidewalk crowd test">
+<header>Main &amp; Akard<label><input type="checkbox" id="waveFold"> Compact</label><button id="waveClose" aria-label="End crowd test">×</button></header>
+<small>Pedestrian wave</small>
+<nav aria-label="Pedestrian wave size"><button id="wave10">10</button><button id="wave50">50</button><button id="wave100">100</button><button id="wave250">250</button><button id="wave500">500</button><button id="wave1000">1,000</button><button id="wave2000">2,000</button></nav>
+<small style="margin:11px 0 6px">Traffic</small>
+<nav aria-label="Traffic volume"><button id="road0" aria-label="No traffic">None</button><button id="road1" aria-label="Little traffic">Little</button><button id="road2" aria-label="Medium traffic">Medium</button><button id="road3" aria-label="Full traffic">Full</button></nav>
+<div class="waveQuality"><button id="waveMax" aria-pressed="false" title="High quality, full district, high landmark detail and all available effects. Toggle again to restore.">Max graphics</button><output id="waveRange" aria-label="Quality and draw distance"></output></div>
+<output id="waveMeter"></output>
+<footer><button id="waveHome">Recenter player</button><button id="waveClear">Clear wave</button></footer>
+</aside>
 <script type="module">/*GAME*/</script>
 </body></html>
