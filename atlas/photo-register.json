@@ -521,12 +521,16 @@
     },
     {
       "id": "elm-f085",
-      "status": "claimed",
+      "status": "reconstructed",
       "priority": 10,
-      "claim": {
-        "owner": "commerce-a85c7b6d-b56f-4a60-b06b-818d397bf9d2",
-        "until": "2027-01-01T01:45:29.615Z"
-      }
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f085.md",
+          "base": "bf264373f712733b15c30d98b50ed08e0bebaeb3",
+          "scope": "Katy Building paired Market windows and attic openings. Commerce at Record camera, four building links and one hotel site. Hat wall and hotel shop divisions unresolved."
+        }
+      ]
     },
     {
       "id": "elm-f086",

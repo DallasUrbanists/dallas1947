@@ -69,6 +69,24 @@ module.exports=state=>{
     }
     if(count<90)throw Error('Missing F010 paint '+[x0,i,count])
    }
+   // F085. Work along the surveyed Market edge. A central stile separates
+   // the lights. Two bars at thirds would turn the pair into a triplet.
+   const katy=finishAdolphus(prioritySites.find(s=>s.name==='Katy').build(i)).p
+   const ring=SECTIONS.C3W.find(r=>r.id==='C3W-P06').p.map(([x,z])=>metres({x,z}))
+   const dx=ring[0].x-ring[3].x,dz=ring[0].z-ring[3].z,len=Math.hypot(dx,dz),bay=len/6
+   const centers=new Set(),attic=new Set()
+   for(let k=0;k<katy.length;k+=3){
+    const x=katy[k]-ring[3].x,z=katy[k+2]-ring[3].z,h=katy[k+1]
+    const along=(dx*x+dz*z)/len,d=(dz*x-dx*z)/len
+    if(along<0||along>=len)continue
+    const b=Math.floor(along/bay),off=Math.abs(along-(b+.5)*bay)
+    if(Math.abs(h-4.592)<.001&&Math.abs(d-(i?-.246:.032))<.001){
+     if(off<.09)centers.add(b)
+     if(off>.4&&off<.7)throw Error('Katy triplet on Market')
+    }
+    if(Math.abs(h-22.36)<.001&&Math.abs(off-bay*.103)<.001)attic.add(b)
+   }
+   if(centers.size!==6||attic.size!==6)throw Error('Missing Katy pairs '+[i,centers.size,attic.size])
    const annex=finishAdolphus(buildWilson(i))
    const rows=[0,0,0]
    for(let k=0;k<annex.p.length;k+=3){

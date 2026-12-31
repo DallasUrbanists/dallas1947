@@ -10,7 +10,7 @@ const catalog=JSON.parse(read('atlas/photographs.json'))
 const count=catalog.length+2
 const models=Object.keys(JSON.parse(read('atlas/comparisons/cameras.json')).views)
 assert.deepEqual(views.map(v=>v.id),catalog.map(v=>v.id))
-assert(views.length>=105&&models.length>=10)
+assert(views.length>=105&&models.length>=11)
 assert.deepEqual(views.filter(v=>v.model).map(v=>v.id).sort(),models.sort())
 assert(views.filter(v=>v.upgrade).length>=23)
 assert(!views.some(v=>v.id==='elm-f040'))
@@ -21,6 +21,12 @@ for(const v of views){
  if(!v.model)continue
  for(const key of ['model','thumb'])assert.equal(v[key].split(',')[1],fs.readFileSync('.'+b[key]).toString('base64'))
 }
+const turn=views.find(v=>v.id==='elm-f085')
+const recordCamera=JSON.parse(read('atlas/comparisons/cameras.json')).views[turn.id]
+assert(turn.model&&turn.thumb&&turn.ratio===1000/545&&recordCamera.w/recordCamera.h===turn.ratio)
+assert.equal(turn.date,'May 10, 1946')
+assert.deepEqual(turn.seen.map(p=>p[0]),['Skillern','Katy','Magnolia','One','@recordhotel'])
+assert.equal(sites['site-recordhotel'].key,'D2-P01')
 const east=views.find(v=>v.id==='elm-f084')
 const exchange=JSON.parse(read('atlas/comparisons/cameras.json')).views[east.id]
 assert(east.model&&east.thumb&&east.ratio===1000/779&&exchange.w/exchange.h===east.ratio)
