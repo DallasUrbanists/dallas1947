@@ -12,6 +12,16 @@
           -3446,
           -6839
         ]
+      ],
+      "nearest": [
+        {
+          "end": "trace-harwood-end",
+          "ft": 1314.66
+        },
+        {
+          "end": "trace-harwood-end",
+          "ft": 3080.88
+        }
       ]
     },
     {
@@ -26,6 +36,16 @@
           -2226,
           -5545
         ]
+      ],
+      "nearest": [
+        {
+          "end": "trace-harwood-end",
+          "ft": 712.93
+        },
+        {
+          "end": "trace-harwood-end",
+          "ft": 1316.51
+        }
       ]
     },
     {
@@ -40,6 +60,16 @@
           -1591,
           -4795
         ]
+      ],
+      "nearest": [
+        {
+          "end": "trace-harwood-end",
+          "ft": 0
+        },
+        {
+          "end": "trace-harwood-end",
+          "ft": 435.33
+        }
       ]
     },
     {
@@ -54,6 +84,16 @@
           4863,
           1777
         ]
+      ],
+      "nearest": [
+        {
+          "end": "trace-harwood-south-start",
+          "ft": 4.24
+        },
+        {
+          "end": "trace-harwood-south-start",
+          "ft": 1104.97
+        }
       ]
     },
     {
@@ -68,6 +108,16 @@
           9353.08,
           6861.09
         ]
+      ],
+      "nearest": [
+        {
+          "end": "restore-03321637737523-start",
+          "ft": 576.67
+        },
+        {
+          "end": "restore-03321637737523-start",
+          "ft": 335.2
+        }
       ]
     },
     {
@@ -82,6 +132,16 @@
           10013,
           7828
         ]
+      ],
+      "nearest": [
+        {
+          "end": "restore-03321637737523-start",
+          "ft": 0
+        },
+        {
+          "end": "restore-03321637737523-start",
+          "ft": 835.48
+        }
       ]
     },
     {
@@ -96,6 +156,16 @@
           11893,
           9260
         ]
+      ],
+      "nearest": [
+        {
+          "end": "restore-03321637737523-start",
+          "ft": 2510.24
+        },
+        {
+          "end": "restore-03321637737523-start",
+          "ft": 3167.92
+        }
       ]
     }
   ],
@@ -450,6 +520,26 @@
         6207.33,
         6456
       ],
+      "section": {
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 32486,
+            "year": 2025,
+            "widthFt": 48
+          }
+        ],
+        "access": [
+          {
+            "id": 618595138,
+            "type": "secondary"
+          },
+          {
+            "id": 1098896414,
+            "type": "secondary"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           32486
@@ -499,6 +589,26 @@
         6456,
         6698.68
       ],
+      "section": {
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 32433,
+            "year": 2025,
+            "widthFt": 48
+          }
+        ],
+        "access": [
+          {
+            "id": 1098896413,
+            "type": "secondary"
+          },
+          {
+            "id": 9950740,
+            "type": "secondary"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           32433
@@ -548,6 +658,30 @@
         6698.68,
         6967.21
       ],
+      "section": {
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 31781,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 9950740,
+            "type": "secondary"
+          },
+          {
+            "id": 736871388,
+            "type": "secondary"
+          },
+          {
+            "id": 1434241039,
+            "type": "secondary"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           31781
@@ -598,6 +732,26 @@
         6967.21,
         7245.88
       ],
+      "section": {
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 32295,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1098896411,
+            "type": "secondary"
+          },
+          {
+            "id": 579192650,
+            "type": "secondary"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           32295
@@ -647,6 +801,22 @@
         7245.88,
         7523.02
       ],
+      "section": {
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 32033,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 10007095,
+            "type": "tertiary"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           32033
@@ -695,6 +865,48 @@
         7523.02,
         7801.85
       ],
+      "section": {
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 32229,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 63269,
+            "year": 2025,
+            "widthFt": 25
+          },
+          {
+            "id": 31765,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 599564523,
+            "type": "tertiary"
+          },
+          {
+            "id": 821093706,
+            "type": "tertiary"
+          },
+          {
+            "id": 10007098,
+            "type": "tertiary"
+          },
+          {
+            "id": 1037080780,
+            "type": "tertiary"
+          },
+          {
+            "id": 90307387,
+            "type": "tertiary"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           32229,

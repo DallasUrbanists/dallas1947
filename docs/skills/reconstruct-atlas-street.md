@@ -121,3 +121,7 @@ Use `node tools/street-draft.mjs akard` to check IN-027 and IN-028 independently
 ### Provisional sections
 
 Regenerate the draft before linking its slug in the priority row. Inspect all six sections. Convert grid offsets from metres and retain positive Dallas widths by inspection. Zero means unknown here. The [city survey, p. 93](https://www.dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Thematic%20Historic%20Context%20Statements%2C%20Volume%20II.pdf#page=93) identifies Jefferson as Record at the courthouse. Keep the rename date open. Check Commerce–Main pedestrian way 9958509 separately from Main–Elm path 1307056990. Remove the draft link on registration.
+
+### Directional estimates
+
+Check both nearest ends in review. Harwood estimates ab983e90e2ed16 and c6ccea1a0e31bf touch the outer controls exactly. The 3fec83fec166e4 approach misses by 4.24 ft. Do not snap it or add its length without a period tie. Follow modern Gano, Beaumont, Hickory, Corinth, Coombs and Sanger towards Park Row. The [Harwood nomination, p. 7](https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Harwood%20Landmark%20Nomination%20Form.pdf#page=7) supports the historical corridor but its 1873 directory bounds are too early for the target.

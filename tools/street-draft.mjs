@@ -73,6 +73,20 @@ const unmatched=Object.fromEntries([['pavement',city.pavement,'sb_id'],['ways',o
  const used=new Set(segments.flatMap(s=>s.comparison[key]))
  return [key,rows.map(r=>r[field]).filter(id=>!used.has(id))]
 }))
+// Report proximity only. A short separation does not authorize joining controls.
+for(const candidate of review){
+ candidate.nearest=candidate.ends.map(point=>{
+  const nearest=segments.flatMap(s=>[s.trace[0],s.trace.at(-1)].map((p,i)=>({
+   end:i?s.to:s.from,ft:+distance(point,p).toFixed(2)
+  }))).sort((a,b)=>a.ft-b.ft)[0]
+  return nearest
+ })
+}
+if(slug==='harwood'){
+ const meeting=review.find(r=>r.id==='estimate-c6ccea1a0e31bf')
+ assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
+ assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
+}
 const expected={record:[],harwood:[4497.57],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
