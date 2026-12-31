@@ -205,8 +205,16 @@
     },
     {
       "id": "elm-f028",
-      "status": "awaiting",
-      "priority": 10
+      "status": "reconstructed",
+      "priority": 10,
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f028.md",
+          "base": "d2e06d3d7cb2895cef2a51ae0780a5847cff60c8",
+          "scope": "Weather display bands and dial on A9S-P01 and rounded Haverty’s sign on A9S-P03. Four links. Lighting, forecast and nearby café positions unresolved. Original held."
+        }
+      ]
     },
     {
       "id": "elm-f029",

@@ -21,6 +21,14 @@ for(const v of views){
  if(!v.model)continue
  for(const key of ['model','thumb'])assert.equal(v[key].split(',')[1],fs.readFileSync('.'+b[key]).toString('base64'))
 }
+const fork=views.find(v=>v.id==='elm-f028')
+const lens=JSON.parse(read('atlas/comparisons/cameras.json')).views[fork.id]
+assert(fork.model&&fork.thumb&&fork.ratio===400/312&&lens.w/lens.h===fork.ratio)
+assert.deepEqual(fork.seen.map(p=>p[0]),['@wedge','@haverty','Petroleum','Majestic'])
+assert.equal(fork.related,'elm-f018')
+assert.equal(views.find(v=>v.id===fork.related).related,fork.id)
+assert.equal(sites['site-wedge'].key,'A9S-P01')
+assert.equal(sites['site-haverty'].key,'A9S-P03')
 const west=views.find(v=>v.id==='elm-f026')
 assert(west.model&&west.thumb&&west.related==='elm-f027')
 assert.equal(west.ratio,400/315)

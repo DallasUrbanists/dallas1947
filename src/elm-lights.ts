@@ -67,13 +67,30 @@ function elmFrontages(){
  }
  for(const f of [-1,1])trim(x+f*w*.351,8.45,-.42,.19,10.26,1.8,black,1,true)
  trim(x,9.03,.452,w+.08,7.58,.71,black,1,true)
- rect(x,9.402,.47,w-.202,4.94,'eaad51')
+ // F028 and F018. The horizontal light bands stop behind the dial.
+ // Keep the dark intervals distinct from the illuminated sponsor field.
+ rect(x,9.72,.47,w-.202,4.24,shade)
+ for(let i=0;i<3;i++){
+  const y=7.98+i*1.748
+  rect(x,y,.483,w-.202,.57,'eaad51')
+  for(const side of [-1,1])rect(x+side*(w/2-.185),y,.494,.148,.57,ivory)
+ }
+ for(const side of [-1,1])for(let j=0;j<2;j++){
+  rect(x+side*(w/2-.49-j*.146),12.32,.539,.093,.21,ivory)
+ }
  rect(x,6.464,.48,w-.227,2.253,'c73825')
- text("TOMORROW'S WEATHER",x,12.32,.54,w-.58,.417)
+ text("TOMORROW'S WEATHER",x,12.32,.54,w-1.64,.417)
  const arc=(r,t,d,col)=>loop(x,8.054,d,r,r,t,col,0,Math.PI,38)
  arc(3.29,0,.501,black)
  arc(3.38,.074,.523,ivory)
- arc(2.565,0,.532,milk)
+ arc(2.565,0,.532,'eaad51')
+ // Fixed fan behind the horizon. No lit forecast word or pointer.
+ for(let i=0;i<9;i++){
+  const a=(i+.5)*Math.PI/9
+  const ray=r=>[x+r*Math.cos(a),8.054+r*Math.sin(a)]
+  const [u,v]=ray(1.083),[l,h]=ray(2.462)
+  line(u,v,l,h,.543,.084,milk)
+ }
  for(let j=0;j<=20;j++){
   const a=j*Math.PI/20
   const tick=(r)=>[x+r*Math.cos(a),8.054+r*Math.sin(a)]
@@ -109,9 +126,13 @@ function elmFrontages(){
   rect(u,3.026,.207,a-.277,.255,'966a43')
  }
  blade(1.4,4.952,14.23,2.176,(x,w,y,h)=>{
+  // F028. The projecting cabinet carries a rounded cap on both
+  // faces. Keep the convention star in F018 out of the model.
+  loop(x,14.175,.02,w/2,w*.377,0,enamel,0,Math.PI,18,.184)
+  loop(x,14.175,.054,w/2-.07,w*.377-.07,.056,ivory,0,Math.PI,18)
   vertical("HAVERTYS",x,13.16,1.002,1.246,ivory)
   text("FURNITURE",x,5.427,.091,1.76,.256)
-  line(x+.524,7.86,x+.414,7.647,.089,.061,ivory)
+  line(x+.4,6.835,x+.286,6.618,.089,.061,ivory)
  },enamel)
  // B9-P09 west advertising face. Do not extrapolate a pitched roof
  // across the sales floors, stair or fan housing from the silhouette.

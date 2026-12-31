@@ -23,10 +23,21 @@ module.exports=state=>{
     const dx=mesh.p[k]-x,y=mesh.p[k+1]
     if(Math.abs(dx)<.55&&Math.abs(mesh.p[k+2]-z)<2&&y>y0&&y<y1&&mesh.uv[k/3*2]===-7.25)count[Number(dx>0)]++
    }
-   if(Math.min(...count)<12)throw Error('Missing F026 sign face '+[x,z,count])
+   if(Math.min(...count)<12)throw Error('Missing illuminated sign face '+[x,z,count])
   }
   litFaces({p,uv},1156.1,158.8,6.5,7.24)
   litFaces({p,uv},1173.34,158.1,11.9,12.55)
+  // F028. Both faces of the cap and the exposed ends of the stripes.
+  litFaces({p,uv},1016.42,182.3,14.3,15.1)
+  for(const edge of [184.65,191.9]){
+   const levels=new Set()
+   for(let k=0;k<p.length;k+=3){
+    const y=p[k+1]
+    if(Math.abs(p[k]-982.5)<.65&&Math.abs(p[k+2]-edge)<.16&&y>7.62&&y<11.9&&uv[k/3*2]===-7.25)
+     levels.add(Math.round(y*100))
+   }
+   if([...levels].sort((a,b)=>a-b).join()!=='770,827,944,1001,1119,1176')throw Error('Weather bands '+edge+' '+[...levels])
+  }
   let lit=0
   for(let j=0;j<uv.length;j+=2)if(uv[j]===-7.25)lit++
   if(!surveyMetres||p.length!==c.length||p.length/3!==uv.length/2||
