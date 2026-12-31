@@ -845,15 +845,6 @@ body[data-reduced=true] #hud #notify{animation:none}
  #sheet button[aria-pressed=true],#sheet [role=switch][aria-checked=true]{outline:2px solid Highlight;outline-offset:-3px}
  #hud .tool svg{stroke:ButtonText}
 }
-/* Retain the street view behind travel decisions. */
-body:has(#sheet[data-travel=true]:not([hidden])) #hud{visibility:hidden}
-#sheet[data-travel=true]{justify-items:start;align-items:center;backdrop-filter:none;background:linear-gradient(90deg,#0c201ec7,#0c201e22);padding:clamp(12px,2vw,30px)}
-#sheet[data-travel=true] #dialog:has(.serviceBook){width:min(492px,100%);max-height:calc(100dvh - 60px);box-shadow:0 12px 40px #0319174a}
-#sheet[data-travel=true] #dialog .dialogBar{margin-bottom:10px}
-#sheet[data-travel=true] #dialog .serviceTools{margin:8px 0 12px;gap:5px}
-#sheet[data-travel=true] .serviceTools .chip{padding-inline:8px;font-size:13px}
-#sheet:is([data-travel=true],[data-view=passenger]) .serviceActions .primary{flex-basis:100%}
-#sheet[data-travel=true] .serviceBook .serviceRow{grid-template-columns:48px minmax(0,1fr) auto;gap:9px}
 .departingFrom{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-block:6px}
 .departingFrom strong{font:700 19px Georgia}
 .departingFrom time,.serviceRow time{white-space:nowrap}
@@ -868,16 +859,7 @@ body:has(#sheet[data-travel=true]:not([hidden])) #hud{visibility:hidden}
 #atlasDialog[aria-label="Map and transit"][aria-busy=false] #atlasFrame{animation:mapReveal .17s ease-out}
 @keyframes mapReveal{from{opacity:.65;transform:scale(1.008)}}
 body[data-reduced=true] #atlasDialog[aria-label="Map and transit"] #atlasFrame{animation:none}
-@media(max-width:760px){
- #sheet[data-travel=true]{padding:0;align-items:end;justify-items:center;background:#1027234d}
- #sheet[data-travel=true] #dialog:has(.serviceBook){width:min(100%,540px);max-height:calc(85dvh - var(--safe-top));border-radius:16px 16px 0 0;padding-bottom:max(16px,var(--safe-bottom))}
- #sheet[data-travel=true] #dialog .dialogBar{padding-block:7px}
- #sheet[data-travel=true] .experienceGrid{grid-template-columns:1fr}
-}
-@media(max-height:520px) and (orientation:landscape){
- #sheet[data-travel=true]{align-items:center;justify-items:start;padding:0}
- #sheet[data-travel=true] #dialog:has(.serviceBook){width:min(490px,82vw);max-height:100dvh;border-radius:0 10px 10px 0}
-}
+
 
 
 #hud[data-info=false][data-time-status=true] .top>.panel{display:flex;opacity:1;padding-block:0}
@@ -1083,6 +1065,43 @@ body[data-pair=side] #sheet[data-live=true]{width:calc(.49 * var(--safe-width))}
  body:is([data-pair=side],[data-pair=stack]) #sheet #panelTrip{position:relative;top:auto}
  body:is([data-pair=side],[data-pair=stack]) #sheet #dialog:has(#panelTrip:not([hidden])){scroll-padding-top:70px}
 }
+/* Compact panels keep one sticky header and a single vertical scroll area. */
+#sheet #panelSize{
+ display:grid;place-items:center;flex:0 0 44px;min-width:44px;min-height:44px;border:none;
+ padding:0;color:#16483d;background:transparent;border-radius:6px
+}
+#sheet #panelSize:hover{background:#e7dcbe}
+#sheet #panelSize[aria-expanded=true] svg{transform:rotate(180deg)}
+#sheet #panelBar:has(#panelSize:not([hidden])){touch-action:none;user-select:none;gap:3px}
+#sheet #dialog #panelBar:has(#panelSize:not([hidden])) #panelTitle{min-width:0;overflow-wrap:break-word;font-size:clamp(16px,4.5vw,19px);line-height:1.13}
+#sheet #dialog #panelBar:has(#panelSize:not([hidden])) #back{font-size:14px;padding-inline:4px}
+#sheet #dialog #panelBar:has(#panelSize:not([hidden])) #close{padding-inline:7px;min-width:54px}
+body[data-expanded=true] #sheet[data-live=true]:not([data-running=true]){
+ inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+ padding:0;width:var(--safe-width);height:var(--safe-height);align-items:stretch;justify-items:stretch
+}
+body[data-expanded=true] #sheet[data-live=true] #dialog:not([data-placed=true]){
+ width:100%;height:100%;max-height:100%;border-radius:0;margin:0;padding-inline:14px
+}
+body[data-expanded=true] #sheet[data-live=true] #dialog #panelBar{margin-inline:-14px;padding:4px 10px}
+body[data-expanded=true] :is(#atlasDialog[data-window=true],#hud){visibility:hidden}
+body[data-expanded=true] #sheet #dialog :is(#serviceList,#serviceTimes){max-height:none;overflow:visible}
+body[data-expanded=true] #sheet #dialog #panelTrip,
+body:is([data-pair=side],[data-pair=stack]) #sheet #dialog #panelTrip:not([data-alert=true]){position:relative;top:auto}
+body[data-expanded=true] #sheet #dialog:has(#panelTrip:not([hidden])),
+body:is([data-pair=side],[data-pair=stack]) #sheet #dialog:has(#panelTrip:not([data-alert=true])){scroll-padding-top:74px}
+#sheet[data-live=true] #walkChoices .experienceGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+#sheet #dialog #placesMap{float:right;min-height:44px;margin:0 0 6px 10px}
+#sheet #dialog #placesMap+label{line-height:44px}
+#sheet #dialog #searchCity{clear:both}
+#sheet #dialog #placeDistance{font-weight:650;color:#245446;font-variant-numeric:tabular-nums}
+#sheet #dialog .placeBoard{border-top:1px solid var(--px-rule);margin-top:12px}
+#sheet #dialog .placeBoard summary{min-height:44px;padding:13px 2px;cursor:pointer;font:600 15px system-ui;color:var(--px-green)}
+#sheet #dialog .placeBoard .navList{margin:0}
+@media(max-width:540px){
+ #sheet[data-live=true] #dialog .serviceBook input[type=search]{font-size:16px}
+ #sheet #dialog #panelBar:has(#panelSize:not([hidden])){padding-inline:7px}
+}
 </style></head>
 <body data-input="desktop"><div id="safeBounds" aria-hidden="true"></div><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div id="titleReel" aria-hidden="true"></div><div class="wash"></div>
 <div id="eyelids" hidden aria-hidden="true"></div>
@@ -1111,7 +1130,7 @@ body[data-pair=side] #sheet[data-live=true]{width:calc(.49 * var(--safe-width))}
   <button id="gyroBtn" aria-pressed="false" aria-label="Gyroscope look"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-35 12 12)"/><ellipse cx="12" cy="12" rx="5" ry="11" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span>Gyro</span></button>
  </div>
 </section>
-<section id="sheet" hidden><article id="dialog" role="dialog" aria-modal="true" aria-label="Visitor information"><div id="dialogBody"><div class="dialogBar" id="panelBar"><button id="back" hidden>‹  Back</button><h2 id="panelTitle">Game menu</h2><button id="panelDock" class="dockControl" hidden aria-label="Move panel to opposite side" title="Move to opposite side · Arrow keys to position">⇄</button><button id="close">Close</button></div><div id="panelTrip" class="rideRibbon" hidden><span class="rideAnnounce" role="status" id="panelTripAnnouncement"></span><button id="panelTripOpen"><b id="panelTripLine"></b><span><strong id="panelTripName"></strong><small id="panelTripTime"></small></span><i>Journey ›</i></button><button class="rideLeave" id="panelTripLeave" hidden>Step off</button></div><div id="simBar" role="group" aria-label="Simulation" hidden><button id="simPause" aria-keyshortcuts="Z">Pause</button><span id="simClock"></span><button id="simSlower" aria-label="Slower" title="Slower ([)">−</button><button id="simRate" title="Normal speed">1×</button><button id="simFaster" aria-label="Faster" title="Faster (])">+</button></div><div id="simAlert" role="status" hidden></div><nav id="uiTabs" aria-label="Map and transit sections" hidden><button id="navPlaces">Places</button><button id="navTransit">Transit</button><button id="navTerminals">Terminals</button></nav><div id="contents"></div></div></article></section>
+<section id="sheet" hidden><article id="dialog" role="dialog" aria-modal="true" aria-label="Visitor information"><div id="dialogBody"><div class="dialogBar" id="panelBar"><button id="back" hidden>‹  Back</button><h2 id="panelTitle">Game menu</h2><button id="panelSize" hidden aria-label="Expand panel" aria-expanded="false" aria-controls="contents"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="m6 17 6-6 6 6M6 11l6-6 6 6"/></svg></button><button id="panelDock" class="dockControl" hidden aria-label="Move panel to opposite side" title="Move to opposite side · Arrow keys to position">⇄</button><button id="close">Close</button></div><div id="panelTrip" class="rideRibbon" hidden><span class="rideAnnounce" role="status" id="panelTripAnnouncement"></span><button id="panelTripOpen"><b id="panelTripLine"></b><span><strong id="panelTripName"></strong><small id="panelTripTime"></small></span><i>Journey ›</i></button><button class="rideLeave" id="panelTripLeave" hidden>Step off</button></div><div id="simBar" role="group" aria-label="Simulation" hidden><button id="simPause" aria-keyshortcuts="Z">Pause</button><span id="simClock"></span><button id="simSlower" aria-label="Slower" title="Slower ([)">−</button><button id="simRate" title="Normal speed">1×</button><button id="simFaster" aria-label="Faster" title="Faster (])">+</button></div><div id="simAlert" role="status" hidden></div><nav id="uiTabs" aria-label="Map and transit sections" hidden><button id="navPlaces">Places</button><button id="navTransit">Transit</button><button id="navTerminals">Terminals</button></nav><div id="contents"></div></div></article></section>
 <script>
 window.onerror=function(msg){let load=document.getElementById('load');load.hidden=false;load.textContent=String(msg).slice(0,155)}
 </script>

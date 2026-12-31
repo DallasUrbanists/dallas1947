@@ -259,13 +259,13 @@ const playPanels=new Set(['game-menu','settings','camera','controls','graphics',
 // The Seventh car shares its journey page with the on-foot line picker.
 const shuttleJourneyOpen=which=>which==='lines'&&aboard()
 function livePanel(which=panel){
- return (playPanels.has(which)||servicePanel(which)||shuttleJourneyOpen(which))&&mode!=='intro'&&!mapOnly&&!viewing&&!trial&&!blink
+ return (playPanels.has(which)||pairedPanel(which)||shuttleJourneyOpen(which))&&mode!=='intro'&&!mapOnly&&!viewing&&!trial&&!blink
 }
 function sceneInput(){
  return !blink&&(!panel||livePanel()||panel==='atlas'&&(splitMap||mapWalk.size>0))
 }
 function uiBeforePanel(which:string){
- if(compactService()&&!servicePanel(which))closeAtlas()
+ if(compactPair()&&!pairedPanel(which))closeAtlas()
  uiRemember(which)
  resetTouch()
  if(!panel){saveSession();resetDialogMotion();uiFocus=document.activeElement}
@@ -279,8 +279,7 @@ function uiAfterPanel(which){
  $('hud').setAttribute('data-live',String(live))
  $('dialog').setAttribute('aria-modal',String(!live&&!windowMap))
  $('sheet').setAttribute('data-view',which)
- const travel=mode!=='intro'&&['location','neighborhoods'].includes(which)
- $('sheet').setAttribute('data-travel',String(travel))
+ $('sheet').setAttribute('data-travel','false')
  const name=shuttleJourneyOpen(which)?'Current journey':which==='neighborhoods'&&mode!=='intro'?'Places':screenNames[which]||'Visitor information'
  $('panelTitle').textContent=name
  $('close').textContent=mode==='intro'?'Title screen':'Close'
@@ -292,7 +291,7 @@ function uiAfterPanel(which){
  $('back').hidden=!uiTrail.length;$('uiTabs').hidden=!uiMapPages.includes(which)
  for(const [id,p] of uiMapTabs)$(id).setAttribute('aria-pressed',String(which===p))
  paintPair();layoutPanel();if(windowMap)layoutMap()
- serviceTools();serviceNotice()
+ bindCompanionTools();syncCompanion()
  raiseWindow(false)
  $('dialog').scrollTop=0;$('close').focus({preventScroll:true});measureDialog()
 }
@@ -302,7 +301,7 @@ function uiClearPanel(){
  windowDrag=null
  resetTouch()
  $('hud').setAttribute('data-live','false')
- disposeMap();resetDialogMotion();panel='';uiPending=null;$('sheet').hidden=true;$('intro').inert=false;$('hud').inert=false;cvs.inert=false
+ disposeMap();resetDialogMotion();panel='';uiPending=null;$('sheet').hidden=true;compactHeader();$('intro').inert=false;$('hud').inert=false;cvs.inert=false
 }
 function uiRestoreFocus(){
  if(mode==='intro'){if(uiFocus&&uiFocus.isConnected!==false)uiFocus.focus();else $('enter').focus()}
@@ -311,7 +310,7 @@ function uiRestoreFocus(){
  uiFocus=null
 }
 function uiTrap(e:KeyboardEvent){
- if(!panel||windowMap||livePanel()||e.key!=='Tab')return false
+ if(!panel||e.key!=='Tab'||!panelExpanded&&(windowMap||livePanel()))return false
  const nodes=[...($('dialog').querySelectorAll?.('button:not([disabled]),a[href],summary,input:not([disabled]),select:not([disabled]),[tabindex="0"]')||[])].filter((x:any)=>x.getClientRects?.().length&&!x.closest('[hidden]')) as HTMLElement[]
  if(!nodes.length)return false
  const a=document.activeElement,first=nodes[0],last=nodes.at(-1)

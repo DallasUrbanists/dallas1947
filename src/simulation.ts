@@ -111,6 +111,10 @@ function refreshLivePanel(now){
  liveMinute=minute
  livePage=panel;liveSecond=second
  if(panel==='departures')updateTerminalClock()
+ if(panel==='location'){
+  hudText('placeDistance',placeDirection())
+  if(changed&&$('placeBoard')?.open)placeBoard()
+ }
  if(panel==='lines'){
   updateLineClock()
   if(aboard()&&$('shuttleJourney')){

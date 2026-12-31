@@ -376,8 +376,8 @@ function camera(dt=0){return playerCamera(eyeCamera(),dt)}
 function resume(recapture=false){
  if(mode==='intro'&&windowMap)closeAtlas()
  if(!livePanel())keys.clear()
- const expand=compactService()
- uiClearPanel();paintPair();serviceNotice();drag=null;last=performance.now()
+ const expand=compactPair()
+ uiClearPanel();paintPair();syncCompanion();drag=null;last=performance.now()
  rememberGameTime();syncIndoorCamera();uiRestoreFocus();soundAndLookOnClose(recapture)
  if(expand)mapWindowMode(false)
 }

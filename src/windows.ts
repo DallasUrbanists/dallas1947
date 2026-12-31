@@ -94,7 +94,47 @@ function positionWindow(isMap,requested){
  }
  measurePlayfield()
 }
+// The compact header changes only the available space. The same dialog,
+// focused field, scrolling list, map and simulation stay mounted.
+let panelExpanded=false,panelSwipe=null
+function compactHeader(){
+ const button=$('panelSize')
+ const enabled=!$('sheet').hidden&&livePanel()&&!windowRoom()
+ if(!enabled){panelExpanded=false;panelSwipe=null}
+ button.hidden=!enabled
+ button.setAttribute('aria-expanded',String(panelExpanded))
+ button.title=panelExpanded?'Restore split view':'Expand panel'
+ button.setAttribute('aria-label',button.title)
+ document.body?.setAttribute('data-expanded',String(panelExpanded))
+ if(windowMap)atlasDialog.inert=panelExpanded
+}
+function sizePanel(expanded){
+ if($('panelSize').hidden||expanded===panelExpanded)return
+ resetTouch();keys.clear();clearMapWalk();walking=false
+ panelExpanded=expanded
+ compactHeader()
+ resetDialogMotion()
+ measureDialog()
+}
+function initCompactHeader(){
+ const bar=$('panelBar'),button=$('panelSize')
+ button.onclick=()=>sizePanel(!panelExpanded)
+ // A short, deliberate swipe on the header also works when one-handed.
+ bar.addEventListener?.('pointerdown',e=>{
+  if(button.hidden||e.button!==0||!e.isPrimary||e.target.closest?.('button'))return
+  panelSwipe={id:e.pointerId,x:e.clientX,y:e.clientY}
+  bar.setPointerCapture(e.pointerId)
+ })
+ bar.addEventListener?.('pointerup',e=>{
+  if(panelSwipe?.id!==e.pointerId)return
+  const dy=e.clientY-panelSwipe.y,dx=e.clientX-panelSwipe.x
+  panelSwipe=null
+  if(Math.abs(dy)>=36&&Math.abs(dy)>Math.abs(dx)*1.5)sizePanel(dy<0)
+ })
+ for(const name of ['pointercancel','lostpointercapture'])bar.addEventListener?.(name,()=>{panelSwipe=null})
+}
 function layoutPanel(){
+ compactHeader()
  const box=$('dialog'),dock=$('panelDock')
  const enabled=mode!=='intro'&&!trial&&!mapOnly&&windowRoom()&&!$('sheet').hidden
  dock.hidden=!enabled
@@ -103,78 +143,88 @@ function layoutPanel(){
  const r=windowRect(false)
  if(r)positionWindow(false,{...r,x:panelPlace.x,y:panelPlace.y})
 }
-// A single game-owned directory and ticket can sit beside either the street
-// or the live map. Only the route and platform cross the frame boundary.
-const servicePanel=which=>['transit','nearby','timetable'].includes(which)||Object.hasOwn(transitKinds,which)
-function serviceLayout(){
+// The game keeps the place and timetable controls. The map only needs
+// a line and platform or the coordinates of a place to highlight.
+const pairedPanel=which=>['neighborhoods','location','transit','nearby','timetable'].includes(which)||Object.hasOwn(transitKinds,which)
+function companionLayout(){
  if(mode==='intro'||mapOnly||viewing||trial||blink)return ''
  if(windowRoom())return 'window'
  const {w,h}=workArea(),width=w+24,height=h+24
  if(width>=640&&width>height&&height>=300)return 'side'
  return width>=310&&height>=550?'stack':''
 }
-function compactService(){
- return windowMap&&!windowRoom()&&servicePanel(panel)
+function compactPair(){
+ return windowMap&&!windowRoom()&&pairedPanel(panel)
 }
 function paintPair(){
- const layout=windowMap&&servicePanel(panel)?serviceLayout():''
+ const layout=windowMap&&pairedPanel(panel)?companionLayout():''
  document.body?.setAttribute('data-pair',layout)
  $('mapBar').hidden=$('mapCorner').hidden=!windowMap||!!layout&&layout!=='window'
 }
-function serviceNotice(action=''){
+function syncCompanion(action=''){
  if(!gamePage)return
  if(!windowMap){atlasFrame.contentWindow?.postMessage?.({type:'service-view',page:''},'*');return}
  const choice=panel==='timetable'?transitChoice:null
- const page=choice?'timetable':panel==='nearby'?'nearby':servicePanel(panel)?'routes':''
- atlasFrame.contentWindow?.postMessage?.({type:'service-view',page,key:choice?.p.key,stop:choice?.stop,action},'*')
+ const place=panel==='location'?placePoint():null
+ const page=place?'location':panel==='neighborhoods'?'places':choice?'timetable':panel==='nearby'?'nearby':pairedPanel(panel)?'routes':''
+ atlasFrame.contentWindow?.postMessage?.({type:'service-view',page,place,key:choice?.p.key,stop:choice?.stop,action},'*')
 }
-function toggleServiceMap(id){
+function toggleCompanionMap(id){
+ if(panelExpanded)sizePanel(false)
  if(windowMap){closeAtlas();return}
  const c=panel==='timetable'?transitChoice:null
- const request=c?{key:c.p.key,stop:c.stop,day:c.day,trip:c.trip}:panel==='nearby'?{view:'nearby'}:
+ const request=panel==='location'?{view:'place',point:placePoint()}:panel==='neighborhoods'?{view:'places'}:
+  c?{key:c.p.key,stop:c.stop,day:c.day,trip:c.trip}:panel==='nearby'?{view:'nearby'}:
   {view:'routes',filter:transitBrowse.group,query:transitBrowse.query}
  openAtlas(id,'game-map',request)
- if(serviceLayout()){mapWindowMode(true);paintRide()}
+ if(companionLayout()){mapWindowMode(true);paintRide()}
 }
-function serviceTools(){
- if(!servicePanel(panel)||mode==='intro')return
- const id=panel==='nearby'?'nearMap':panel==='timetable'?'serviceMap':'routeMap'
+function bindCompanionTools(){
+ if(!pairedPanel(panel)||mode==='intro')return
+ const id=panel==='neighborhoods'?'placesMap':panel==='location'?'placeMap':panel==='nearby'?'nearMap':panel==='timetable'?'serviceMap':'routeMap'
  const button=$(id)
  if(button){
   button.textContent=windowMap?'Hide map':'Show map'
   button.setAttribute('aria-pressed',String(windowMap))
-  button.onclick=()=>toggleServiceMap(id)
+  button.onclick=()=>toggleCompanionMap(id)
+ }
+ if(panel==='location'&&$('placeCenter')){
+  $('placeCenter').hidden=!windowMap
+  $('placeCenter').onclick=()=>syncCompanion('center')
  }
  if(panel==='timetable'&&$('fitService')){
   $('fitService').hidden=$('centerService').hidden=!windowMap
-  $('fitService').onclick=()=>serviceNotice('fit')
-  $('centerService').onclick=()=>serviceNotice('stop')
+  $('fitService').onclick=()=>syncCompanion('fit')
+  $('centerService').onclick=()=>syncCompanion('stop')
  }
 }
 function browseFromMap({page,key,stop}){
- if(!serviceLayout()||!['routes','nearby','timetable'].includes(page))return
+ if(!companionLayout()||!['places','routes','nearby','timetable'].includes(page))return
  const p=page==='timetable'&&gamePlans().find(q=>q.key===key)
  if(page==='timetable'&&(!p||!Number.isInteger(stop)||!p.points[stop]))return
  if(splitMap)switchSplit(false)
  if(!windowMap)mapWindowMode(true,true)
- const next=page==='routes'?'transit':page
- // Switching between the two lists replaces a sibling. Returning from
+ const next=page==='routes'?'transit':page==='places'?'neighborhoods':page
+ // Switching directories replaces a sibling. Returning from
  // a ticket restores the original search, scroll position and focus.
- if(panel==='timetable'&&uiTrail.at(-1)?.page===next){uiBack();return}
- if(panel===next&&!p){layoutMap();serviceNotice();$('close').focus();raiseWindow(false);return}
+ if((panel==='timetable'||panel==='location')&&uiTrail.at(-1)?.page===next){uiBack();return}
+ if(panel===next&&!p){layoutMap();syncCompanion();$('close').focus();raiseWindow(false);return}
  if(p){
   const same=panel==='timetable'&&transitChoice.p.key===key
   selectTransit(p,stop,same?transitChoice.day:activeDay,same?transitChoice.trip:null)
  }
- if(servicePanel(panel)&&panel!==next&&next!=='timetable'){
-  if(panel==='timetable'&&servicePanel(uiTrail.at(-1)?.page))uiTrail.pop()
+ if(pairedPanel(panel)&&panel!==next&&next!=='timetable'){
+  while(pairedPanel(uiTrail.at(-1)?.page)){
+   if(uiTrail.at(-1).page===next){uiBack();return}
+   uiTrail.pop()
+  }
   uiReturning=true
-  try{if(next==='transit')transitBrowse={group:'',query:'',scroll:0};show(next)}
+  try{show(next)}
   finally{uiReturning=false}
  }else show(next)
 }
 function layoutMap(){
- if(compactService())return
+ if(compactPair())return
  const area=workArea()
  const w=clamp(area.w*.41,406,640),h=Math.max(450,Math.min(area.h-68,650))
  const other=panel&&windowRect(false)
@@ -193,14 +243,15 @@ function layoutMap(){
 }
 function windowNotice(){
  if(!gamePage||!atlasDialog.open)return
- atlasFrame.contentWindow?.postMessage?.({type:'map-window',companion:!!serviceLayout(),floating:windowMap,split:splitMap,compact:!!splitLayout(),available:windowRoom()&&!mapOnly,parentPanel:!!atlasParent},'*')
+ atlasFrame.contentWindow?.postMessage?.({type:'map-window',companion:!!companionLayout(),floating:windowMap,split:splitMap,compact:!!splitLayout(),available:windowRoom()&&!mapOnly,parentPanel:!!atlasParent},'*')
 }
 function raiseWindow(map){
  $('atlasDialog').setAttribute('data-front',String(map))
 }
 function mapWindowMode(floating,fromMap=false){
  if(!gamePage||!atlasDialog.open||floating===windowMap||floating&&mapOnly)return
- if(floating&&!windowRoom()&&!(serviceLayout()&&(fromMap||servicePanel(atlasParent))))return
+ if(panelExpanded)sizePanel(false)
+ if(floating&&!windowRoom()&&!(companionLayout()&&(fromMap||pairedPanel(atlasParent))))return
  windowDrag=null
  clearMapWalk();keys.clear();resetTouch();walking=false
  // Reuse the same iframe. Switching between the top layer and a modeless
@@ -223,7 +274,7 @@ function mapWindowMode(floating,fromMap=false){
   atlasDialog.showModal()
   atlasFrame.focus()
  }
- paintPair();serviceTools();windowNotice();serviceNotice();measurePlayfield()
+ paintPair();bindCompanionTools();windowNotice();syncCompanion();measurePlayfield()
 }
 function layoutWindows(){
  if(edgeMode!==edgeKey())applyClearance()
@@ -232,7 +283,7 @@ function layoutWindows(){
   if(layout)paintSplit(layout)
   else switchSplit(false)
  }
- if(windowMap&&!windowRoom()&&!(servicePanel(panel)&&serviceLayout()))mapWindowMode(false)
+ if(windowMap&&!windowRoom()&&!(pairedPanel(panel)&&companionLayout()))mapWindowMode(false)
  paintPair()
  layoutPanel()
  if(windowMap)layoutMap()
@@ -272,9 +323,9 @@ function bindWindowHandle(id,isMap,resize=false){
 function windowKey(e,k){
  if(e.ctrlKey||e.altKey||e.metaKey)return false
  const focus=document.activeElement
- if(k==='m'&&livePanel()&&servicePanel(panel)&&!focus?.matches?.('input,select,textarea,[contenteditable]')){
+ if(k==='m'&&livePanel()&&pairedPanel(panel)&&!focus?.matches?.('input,select,textarea,[contenteditable]')){
   e.preventDefault()
-  if(!e.repeat)toggleServiceMap('close')
+  if(!e.repeat)toggleCompanionMap('close')
   return true
  }
  if(k==='m'&&livePanel()&&windowRoom()&&!focus?.matches?.('input,select,textarea,[contenteditable]')){
@@ -295,6 +346,7 @@ function windowKey(e,k){
  return true
 }
 function initWindows(){
+ initCompactHeader()
  applyClearance()
  bindWindowHandle('panelBar',false)
  bindWindowHandle('mapBar',true)

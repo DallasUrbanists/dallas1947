@@ -1,18 +1,21 @@
 // Player Experience 01. Navigation owns the trail, never the simulation clock.
-const uiTrail:{page:string,focus:string,scroll:number,mapParent?:string,browse?:typeof transitBrowse,choice?:typeof transitChoice}[]=[]
+const uiTrail:{page:string,focus:string,scroll:number,mapParent?:string,browse?:typeof transitBrowse,choice?:typeof transitChoice,place?:typeof placeChoice,board?:boolean,query?:string}[]=[]
 let uiReturning=false
 function uiRemember(next:string){
  if(!panel||panel===next||uiReturning||panel==='atlas')return
  const directory=panel==='transit'||Object.hasOwn(transitKinds,panel)
  const browse=directory?{...transitBrowse,scroll:$('serviceList').scrollTop||0}:undefined
  uiTrail.push({page:panel,focus:document.activeElement?.id||'',scroll:$('dialog').scrollTop||0,
-  browse,choice:panel==='timetable'?transitChoice:undefined})
+  place:panel==='location'?placeChoice:null,board:panel==='location'&&!!$('placeBoard')?.open,
+  query:panel==='neighborhoods'?placesQuery:undefined,browse,choice:panel==='timetable'?transitChoice:undefined})
 }
 function uiBack(){
  const parent=uiTrail.pop()
  if(!parent){resume();return}
  if(parent.browse)transitBrowse=parent.browse
  if(parent.choice)transitChoice=parent.choice
+ if(parent.query!=null)placesQuery=parent.query
+ if(parent.place){placeChoice=parent.place;returnBoardOpen=!!parent.board}
  if(parent.page==='atlas'){
   panel=parent.mapParent||''
   if(panel){uiReturning=true;try{show(panel)}finally{uiReturning=false}}
@@ -25,7 +28,7 @@ function uiBack(){
   $('dialog').scrollTop=parent.scroll
   const target=parent.focus&&$(parent.focus)
   if(target&&!target.disabled)target.focus({preventScroll:true})
- }finally{uiReturning=false}
+ }finally{uiReturning=false;returnBoardOpen=false}
 }
 
 function uiPlace(p){
@@ -97,20 +100,28 @@ function navigationPage(which){
  for(const x of entries)uiBind(x.id,x.action)
 }
 function walkingPage(){
+ const playing=mode!=='intro'
+ const record={x:34.7,z:9.01,yaw:2.202,pitch:0}
  const sites=[
-  ['placeRecord','Commerce &amp; Record','The streetcar turn',()=>visitNeighborhood('Commerce & Record',{x:34.7,z:9.01,yaw:2.202,pitch:0})],
-  ['stpaul','Main &amp; St. Paul','Titche-Goettinger',()=>visitSite(0)],
-  ['ervay','Main &amp; Ervay','Neiman Marcus and the Mercantile',ervayStart],
-  ['akard','Commerce &amp; Akard','The Adolphus and Magnolia',akardStart]
+  ['placeRecord','Commerce &amp; Record','The streetcar turn',()=>visitNeighborhood('Commerce & Record',record),record],
+  ['stpaul','Main &amp; St. Paul','Titche-Goettinger',()=>visitSite(0),{x:visits[0][3],z:visits[0][4]}],
+  ['ervay','Main &amp; Ervay','Neiman Marcus and the Mercantile',ervayStart,ervayPose],
+  ['akard','Commerce &amp; Akard','The Adolphus and Magnolia',akardStart,akardPose]
  ]
- const stops=neighborhoodStops.map(([name,caption],i)=>['walkCity'+i,name==='Downtown'?'Main &amp; Akard':name,name==='Downtown'?'':caption,()=>visitNeighborhood(name,placeStart(neighborhoodStops[i]))])
+ const stops=neighborhoodStops.map(([name,caption],i)=>['walkCity'+i,name==='Downtown'?'Main &amp; Akard':name,name==='Downtown'?'':caption,()=>visitNeighborhood(name,placeStart(neighborhoodStops[i])),null,i])
  const cards=list=>'<div class="experienceGrid">'+list.map(([id,label,detail])=>uiNav(id,label,'pin',detail)).join('')+'</div>'
- $('contents').innerHTML='<div class="serviceBook"><label>Find a place<input type="search" id="searchCity" aria-controls="cityResults" enterkeyhint="search" placeholder="Neighborhood, street or landmark" autocomplete="off"></label><div id="cityResults" class="navList travelList" hidden></div></div><div id="walkChoices"><h3 class="groupHead">Downtown</h3>'+cards([stops.at(-1),...sites])+
+ $('contents').innerHTML='<div class="serviceBook">'+(playing?'<button class="chip" id="placesMap">Show map</button>':'')+'<label>Find a place<input type="search" id="searchCity" aria-controls="cityResults" enterkeyhint="search" placeholder="Neighborhood, street or landmark" autocomplete="off"></label><div id="cityResults" class="navList travelList" hidden></div></div><div id="walkChoices"><h3 class="groupHead">Downtown</h3>'+cards([stops.at(-1),...sites])+
   '<h3 class="groupHead">More places</h3>'+cards(stops.slice(0,-1))+'</div>'
  bindPlaceSearch()
- for(const [id,,,visit] of [...sites,...stops])uiBind(id,()=>uiLaunch(()=>{
+ for(const [id,label,note,visit,spot,i] of [...sites,...stops])uiBind(id,()=>{
+  if(playing){
+   const p=spot?{name:String(label).replaceAll('&amp;','&'),note,visit,center:atlasFeet(metres(spot))}:placeIndex()[i]
+   placeChoice=i===neighborhoodStops.length-1?{...p,name:'Main & Akard'}:p;show('location');return
+  }
+  uiLaunch(()=>{
    if(mode==='intro')start()
    visit()
    if(panel)resume()
- }))
+  })
+ })
 }

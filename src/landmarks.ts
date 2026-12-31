@@ -110,9 +110,10 @@ function hotelStonework(g,kind,j=0){
 
  }
 }
+const akardPose={x:702,z:-67,yaw:.141,pitch:.551}
 function akardStart(){
  mode='foot';walking=false;bench=null;crossing=null
- player={x:702,z:-67,yaw:.141,pitch:.551}
+ player={...akardPose}
  notify('Look up at the skyline')
 }
 function horseView(){

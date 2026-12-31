@@ -127,7 +127,19 @@ const guide=(()=>{
   const p=plans.get(key)
   const changed=selected!==routes.get(p?.id)||ticket?.p!==p
   const stopChanged=ticket?.stop!==stop
-  if(!info.hidden||page!=='timetable'&&previous==='timetable')clear()
+  if(!info.hidden||previous!==page&&['location','timetable'].includes(previous))clear()
+  if(page==='places'||page==='location'){
+   tab='places';nav()
+   if(msg.place){
+    const {name,center}=msg.place
+    selected={name,center,box:[...center,...center],type:'place',paths:[[center]],area:true,preview:true}
+    // Hiding the second clock changes the canvas height. Measure it before
+    // starting the flight, otherwise the pending resize cancels the move.
+    resize()
+    move(target(center,.42,available()),previous||action?280:0)
+   }
+   return
+  }
   tab=page==='nearby'?'nearby':'routes';nav()
   if(!p||!p.points[stop])return
   const r=routes.get(p.id)
@@ -141,7 +153,7 @@ const guide=(()=>{
   else queue()
  }
  function openTab(name,request=null){
-  if(!request&&['nearby','routes'].includes(name)&&browse(name))return
+  if(!request&&['nearby','routes','places'].includes(name)&&browse(name))return
   if(name===tab&&!info.hidden&&!ticket){clear();return}
   clear();tab=name;filter='';searchText=''
   if(name==='places')render('<strong>Explore on foot</strong><h2>Places</h2>'+
@@ -239,6 +251,9 @@ const guide=(()=>{
   move(target(ticket.p.points[i],1.12,available()),ms)
  }
  function refit(){
+  if(pairedPage==='location'&&selected?.preview&&info.hidden){
+   move(target(selected.center,.42,available()),0);return
+  }
   if(data&&ticket&&(!info.hidden||pairedPage)&&selected===routes.get(ticket.p.id)){
    if(focusedStop)focusStop(ticket.stop,0)
    else fitRoute(0)
@@ -337,13 +352,14 @@ const guide=(()=>{
    move([...scene.center,req.scale],0,'follow')
    return
   }
+  if(data.companion&&['places','place'].includes(req?.view))return
   if(req?.view==='place'&&req.point){
    const {name,center}=req.point
    return pick({name,center,box:[...center,...center],paths:[[center]],type:'place',area:true})
   }
   if(req?.view==='pin'&&pin)return pick(pin)
   if(data.companion&&req&&(!req.view||['nearby','routes'].includes(req.view)))return
-  if(['nearby','routes'].includes(req?.view))return openTab(req.view,req)
+  if(['nearby','routes','places'].includes(req?.view))return openTab(req.view,req)
   const [,id,day,way,j]=path.split('/')
   const p=plans.get(req?.key)||match(id,way==='return')
   if(p)showTrip(p,req?.stop,req?.day??dates.findIndex((_,i)=>serviceDays[i]===day),req?.trip??(j==null?null:+j))
@@ -365,6 +381,6 @@ const guide=(()=>{
  }
  function allowPair(enabled){if(data)data.companion=enabled}
  return {allowPair,companion,refreshClock,configure,serviceKey,enter,openTab,handle,inspect,remember,reset,back,match,pickPlan,available,refit,
-  get point(){return data&&ticket&&(!info.hidden||pairedPage)?ticket.p.points[ticket.stop]:null},
+  get point(){return selected?.preview?selected.center:data&&ticket&&(!info.hidden||pairedPage)?ticket.p.points[ticket.stop]:null},
   get active(){return !!data},get nested(){return stack.length>0}}
 })()

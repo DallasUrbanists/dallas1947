@@ -43,6 +43,6 @@ function nearbyPage(){
   (uiTrail.at(-1)?.page==='transit'?'':'<button class="chip" id="nearAll">All services</button>')+'</div></div>'
  matches.forEach(({q,stop,d,j},k)=>$('nearTrip'+k).onclick=()=>{selectTransit(q,stop,d,j);show('timetable')})
  $('nearTerminals').onclick=()=>show('departures')
- serviceTools()
+ bindCompanionTools()
  if($('nearAll'))$('nearAll').onclick=()=>show('transit')
 }

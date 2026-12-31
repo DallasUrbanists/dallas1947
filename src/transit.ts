@@ -34,7 +34,7 @@ function transitPage(group=''){
   '<div id="serviceList"></div></div>'
  if(playing){
   $('tour').onclick=current?currentJourney:()=>uiTrail.at(-1)?.page==='nearby'?uiBack():show('nearby')
-  $('routeMap').onclick=()=>toggleServiceMap('routeMap')
+  $('routeMap').onclick=()=>toggleCompanionMap('routeMap')
   $('terminalBoard').onclick=()=>show('departures')
  }
  const input=$('serviceSearch'),select=$('serviceGroup'),list=$('serviceList')
@@ -152,9 +152,9 @@ function timetablePage(focus=''){
   const list=$('serviceTimes')
   list.scrollTop=Math.max(0,$('callStop'+stop).offsetTop-list.clientHeight/3)
  }
- serviceTools()
+ bindCompanionTools()
  if(focus){
-  serviceNotice(focus==='serviceStop'||focus.startsWith('callStop')?'stop':'')
+  syncCompanion(focus==='serviceStop'||focus.startsWith('callStop')?'stop':'')
   $('dialog').scrollTop=scroll
   $(focus)?.focus({preventScroll:true})
   $(focus)?.scrollIntoView?.({block:'nearest'})
