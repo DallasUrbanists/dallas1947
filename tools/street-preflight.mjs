@@ -8,7 +8,7 @@ assert.match(slug||'',/^[a-z0-9-]+$/,'Supply the lowercase street slug')
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'))
 const layers=dir=>{
  const city=read(dir+'/'+slug+'-dallas.json'),osm=read(dir+'/'+slug+'-osm.json')
- return {...city,ways:osm.ways}
+ return {...city,ways:osm.ways,contextWays:osm.contextWays}
 }
 const current=layers(folder)
 const baseline=folder!=='atlas'&&fs.existsSync('atlas/'+slug+'-dallas.json')?layers('atlas'):null
@@ -38,13 +38,23 @@ result.accessReview=ways.filter(({tags:t})=>
 ).map(({way,tags:t})=>({way,highway:t.highway,service:t.service,access:t.access,vehicle:t.vehicle,motor_vehicle:t.motor_vehicle,bicycle:t.bicycle}))
 if(result.emptyLayers.length)console.log('Empty layers',result.emptyLayers.join(', '))
 if(result.accessReview.length)console.log('Review access on OSM ways',result.accessReview.map(o=>o.way).join(', '))
-assert.ok(pavement.length&&ways.length,'Missing street data')
+const surroundings=[]
+if(slug==='poydras'&&!roadID){
+ // A lost street requires two populated area searches, not just empty name searches.
+ assert.equal(pavement.length+city.length+ways.length,0,'Review new named Poydras matches')
+ for(const rows of [current.context,current.contextWays]){
+  for(const name of ['LAMAR','GRIFFIN'])assert(rows.some(r=>r.name?.toUpperCase().includes(name)))
+  assert(!rows.some(r=>/poydras/i.test(r.name)))
+  surroundings.push(...rows)
+ }
+ result.contextOnly=surroundings.length
+}else assert.ok(pavement.length&&ways.length,'Missing street data')
 result.missingRoadIDs=pavement.filter(p=>!city.some(o=>o.SEGMENT_ID===p.Dalroads_ID)).map(p=>p.Dalroads_ID)
 result.noWidth=pavement.filter(p=>!(p.width_ft>0)).map(p=>p.sb_id)
 const toFeet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const draw=(rows,stroke,width)=>rows.map(r=>'<polyline vector-effect="non-scaling-stroke" stroke="'+stroke+'" stroke-width="'+width+
  '" points="'+r.geometry.map(p=>toFeet(p).map(Math.round).join(',')).join(' ')+'"><title>'+Number(r.sb_id??r.SEGMENT_ID??r.way)+'</title></polyline>').join('')
-const pts=pavement.concat(ways,city).flatMap(r=>r.geometry.map(toFeet))
+const pts=pavement.concat(ways,city,surroundings).flatMap(r=>r.geometry.map(toFeet))
 const range=i=>{
  const values=pts.map(p=>p[i]),lo=Math.min(...values)-100
  return [lo,Math.max(...values)-lo+100]
@@ -52,8 +62,8 @@ const range=i=>{
 const [x,w]=range(0),[y,h]=range(1)
 const svg='<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="'+[x,y-250,w,h+500].join(' ')+'" width="2600">'+
  '<rect x="'+x+'" y="'+(y-250)+'" width="'+w+'" height="'+(h+500)+'" fill="white"/>'+
- draw(pavement,'#b84a22',8)+draw(city,'#18844a',4)+draw(ways,'#173890',2)+
- '<text x="'+x+'" y="'+(y+h+180)+'" font-size="'+(w/110)+'" fill="#173830">City of Dallas · pavement (red) and roads (green) · © OpenStreetMap contributors (blue) · openstreetmap.org/copyright</text></svg>'
+ draw(surroundings,'#999',2)+draw(pavement,'#b84a22',8)+draw(city,'#18844a',4)+draw(ways,'#173890',2)+
+ '<text x="'+x+'" y="'+(y+h+180)+'" font-size="'+(w/110)+'" fill="#173830">City of Dallas · nearby roads in gray · pavement (red) and roads (green) · © OpenStreetMap contributors (blue) · openstreetmap.org/copyright</text></svg>'
 fs.mkdirSync('reports',{recursive:true})
 fs.writeFileSync('reports/'+slug+'-modern.svg',svg)
 if(roadID){
