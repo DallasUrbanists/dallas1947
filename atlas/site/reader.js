@@ -1,9 +1,20 @@
 const page=$('#page'),root=document.documentElement,tree=$('#tree nav'),drawer=$('#drawer')
 const input=$('form input'),dialog=$('dialog')
-const titles={coverage:'Inventory coverage',home:'Atlas', 'world-map':'World Map',places:'Places',buildings:'Buildings',stations:'Stations',yards:'Yards',terrain:'Terrain',streets:'Streets',intersections:'Intersections',alleys:'Alleys & service roads',bridges:'Bridges',railroads:'Railroads',routes:'Routes',photos:'Photographs',ways:'Streets & crossings',transport:'Transportation',guide:'Reader’s guide','guide/read':'How to read the Atlas','guide/audit':'Reading the evidence','guide/system':'How Dallas fits together','guide/words':'Glossary',search:'Search',project:'Project website',play:'The game'}
-const groups={places:['buildings','terrain','photos'],ways:['streets','intersections','alleys','bridges'],transport:['routes','railroads','stations','yards'],guide:['guide/read','guide/audit','guide/system','guide/words']}
+const titles={coverage:'Inventory coverage',home:'Atlas', 'world-map':'World Map',physical:'Physical world',systems:'Plans & systems',buildings:'Buildings',stations:'Stations',yards:'Yards',terrain:'Terrain',streets:'Streets',intersections:'Intersections',alleys:'Alleys & service roads',bridges:'Bridges',railroads:'Railroads',routes:'Routes',photos:'Photographs',guide:'Reader’s guide','guide/read':'How to read the Atlas','guide/audit':'Reading the evidence','guide/system':'How Dallas fits together','guide/words':'Glossary',search:'Search',project:'Project website',play:'The game'}
+const groups={
+ physical:['buildings','streets','intersections','alleys','bridges','railroads','stations','yards','terrain'],
+ systems:['routes'],
+ guide:['guide/read','guide/audit','guide/system','guide/words']
+}
+const directory=['physical','systems','photos','guide']
+const descriptions={
+ physical:'Explore the ground beneath Dallas and the buildings, streets and tracks that stand upon it.',
+ systems:'Follow the services that connect Dallas. A route tells you where a train or streetcar runs and which stops it serves.',
+ photos:'See Dallas through the camera.',
+ guide:'Learn your way around the Atlas.'
+}
 const union='stations/ST-001',sun='routes/sp-sunbeam',triple='bridges/BR-001',main='streets/RD-001'
-const cats=Object.values(groups).flat().filter(k=>!k.includes('/'))
+const cats=[...groups.physical,...groups.systems,'photos']
 const records=Object.values(items)
 const catalog=k=>records.filter(r=>r.id.split('/')[0]===k&&r.id.split('/').length===2)
 const name=k=>items[k]?.title||titles[k]||'Entry unavailable'
@@ -11,7 +22,7 @@ const esc=(s='')=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').r
 const link=(k,label=name(k))=>`<a href="#${esc(k)}">${esc(label)}</a>`
 const readPref=(k,d)=>{try{return JSON.parse(localStorage.getItem('atlas.site.'+k))??d}catch{return d}}
 function save(k,v){try{localStorage.setItem('atlas.site.'+k,JSON.stringify(v))}catch{}}
-const picks=readPref('media',{}),openNodes=new Set(readPref('tree',['transport']))
+const picks=readPref('media',{}),openNodes=new Set(readPref('tree',['physical','systems']))
 let audit=false,current='',active,transition
 function theme(t){
  root.dataset.theme=t
@@ -49,7 +60,7 @@ function indexTree(reveal=false){
   const control=children.length?`<button aria-expanded="${open}" aria-label="Toggle ${esc(name(k))}" data-key="${k}">${open?'⌄':'›'}</button>`:'<span></span>'
   return `<li><div>${control}<a href="#${k}" ${selected?'aria-current="page"':''}>${esc(k==='home'?'Home':name(k))}</a></div>${open&&children.length?'<ul>'+children.map(row).join('')+'</ul>':''}</li>`
  }
- tree.innerHTML='<ul>'+['home','world-map',...Object.keys(groups),...(audit?['coverage']:[])].map(row).join('')+'</ul>'
+ tree.innerHTML='<ul>'+['home','world-map',...directory,...(audit?['coverage']:[])].map(row).join('')+'</ul>'
  if(reveal)$('[aria-current]',tree)?.scrollIntoView({block:'nearest'})
 }
 tree.onclick=e=>{
@@ -175,10 +186,16 @@ function home(){
  <a class="engine" href="#${sun}"><img alt="Sunbeam" src="${images[items[sun].art]}"><span>Southern Pacific &nbsp; · &nbsp; Sunbeam &nbsp; ↗</span></a></section>
  <div class="section"><h2>A first walk through Dallas</h2>${link('guide/read','How to read the Atlas →')}</div>
  <div class="grid">${[union,triple,main].map(k=>card(items[k])).join('')}</div>
- <h2>Browse the index</h2><div class="directory">${Object.keys(groups).map(group).join('')}</div>`
+ <h2>Browse the index</h2><div class="directory">${directory.map(group).join('')}</div>`
 }
 function group(k){
- return `<section><h3>${link(k)}</h3>${branches(k).map(p=>link(p)).join('')}</section>`
+ return `<section><h3>${link(k)}</h3>${groups[k]?branches(k).map(p=>link(p)).join(''):'<p>'+descriptions[k]+'</p>'}</section>`
+}
+function groupPage(k){
+ const examples={physical:[union,main,triple],systems:[sun,'routes/drt-1']}
+ const links=branches(k).map(p=>link(p)).join('')
+ return `<h1>${esc(name(k))}</h1><p>${descriptions[k]}</p><nav class="subjects" aria-label="${esc(name(k))}">${links}</nav>
+ ${examples[k]?'<h2>Explore Dallas</h2>'+list(examples[k]):''}`
 }
 function collection(k){
  const rows=catalog(k),art=rows.some(r=>r.art)
@@ -188,7 +205,7 @@ function collection(k){
 }
 const essays={
  'guide/read':[
- ['Find a place','Begin with the index at left, or type a name in the search box. The line above a heading traces the way back through the index.'],
+ ['Find a place','Search by name at the top of the page or open the index. Look under Physical world for a railroad, a street or a station. Look under Plans & systems for the routes that serve them. The line above a heading traces the way back through the index.'],
  ['Read a card','Small cards lead to entries. In a catalogue, choose the name to open the entry or the picture to see it enlarged. The dots below a picture mark other views.',[union]],
  ['Follow the map','Choose Map here for a look at the neighborhood. Float the World Map to keep it beside you as you turn the pages. Compare 1947 with 2026 by moving the divider.'],
  ['A closer look','Switch on Audit mode above to uncover hidden insights from the future.']
@@ -199,7 +216,7 @@ const essays={
  ['Compare a block','Open Houston – Record and choose Evidence. Read Model first, then Historical. The difference in feet is the model length minus the historical reading. Expand Record for the source sheet and confidence.',[main+'/S001']]
  ],
  'guide/system':[
- ['Places and services','A train calls at a station. Passengers use the station building and crews move the cars through the yard. Several services may travel over the same railroad.',[sun,union,'buildings/Union','yards/YD-001']],
+ ['Tracks and services','The railroad belongs to the physical world. The route describes the service along it. A train calls at a station. Passengers use the station building and crews move the cars through the yard. Several services may travel over the same railroad.',[sun,union,'buildings/Union','yards/YD-001']],
  ['Streets and crossings','Intersections bound blocks. At the Triple Underpass three streets pass beneath the railroad. Follow a street to see its blocks.',[triple,main,main+'/S001']]
  ],
  'guide/words':[
@@ -235,7 +252,7 @@ function contents(){
  if(k==='world-map')return '<h1>World Map</h1><div id="slot"></div><button class="bring" onclick="displayMap(&quot;page&quot;)">Bring map here</button>'
  if(k==='project'||k==='play')return `<article class="essay"><span class="tag">Site preview · ${k==='play'?'play.':''}dallas1947.com</span><h1>${name(k)}</h1><p>${k==='play'?'Closed beta access required.':'Project overview, development roadmap and closed beta access belong here.'}</p>${link('home','Return to the Atlas')}</article>`
  if(essays[k])return essay(k)
- if(groups[k])return `<h1>${name(k)}</h1><div class="directory">${group(k)}</div>`
+ if(groups[k])return groupPage(k)
  if(cats.includes(k))return collection(k)
  if(k==='search'){
   const q=input.value.toLowerCase().trim().replace(/^(rd-\d+|rr-\d+)-([a-z]\d+)$/, '$1/$2')
@@ -246,7 +263,7 @@ function contents(){
 }
 function render(scroll=0){
  const [key,part]=location.hash.slice(1).split(':')
- current=({'game-map':'world-map',map:'world-map'})[key]||key||'home'
+ current=({'game-map':'world-map',map:'world-map',places:'physical',ways:'physical',transport:'systems'})[key]||key||'home'
  if(current==='search')input.value=new URLSearchParams(location.hash.split(':')[1]).get('q')||''
  if(current==='coverage'&&!audit){current='home';history.replaceState({},'','#home')}
  if(dialog.open)dialog.close()

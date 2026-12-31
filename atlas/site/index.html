@@ -2,16 +2,16 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dallas 1947 · Atlas</title><style>/*css*/</style></head>
 <body>
-<header><a class="mast" href="#project"><span>✯</span> Dallas <i>1947</i></a>
+<header><button id="unfold" aria-label="Show Atlas index" aria-controls="tree">☰</button>
+<a class="mast" href="#project"><span>✯</span> Dallas <i>1947</i></a>
 <nav aria-label="Dallas 1947"><a href="#project">Project</a><a href="#home">Atlas</a><a href="#play">Play ↗</a></nav>
-<button id="audit" role="switch" aria-checked="false">Audit mode <i></i></button>
+<form role="search"><button aria-label="Search">⌕</button><input type="search" aria-label="Search the Atlas" placeholder="Search the Atlas" autocomplete="off"><kbd>/</kbd></form>
+<button id="float" aria-label="Float World Map" title="Float World Map"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 4 5-2 6 2 5-2v14l-5 2-6-2-5 2ZM7 2v14m6-12v14"/></svg><span>World Map</span></button>
+<button id="audit" role="switch" aria-checked="false" aria-label="Audit mode"><span>Audit<span> mode</span></span><i></i></button>
 <button id="theme" aria-label="Change theme" title="Change theme">☾</button></header>
 <div id="shell">
 <aside id="tree"><div class="cap">Atlas index<button id="fold" aria-label="Collapse index">«</button></div><nav aria-label="Atlas index"></nav></aside>
 <main id="content">
-<div class="tools"><button id="unfold" aria-label="Toggle index">☰</button>
-<form role="search"><button aria-label="Search">⌕</button><input type="search" aria-label="Search the Atlas" placeholder="Search the Atlas" autocomplete="off"><kbd>/</kbd></form>
-<button id="float">◎ &nbsp;World Map</button></div>
 <div id="page"></div>
 </main>
 <aside id="drawer" hidden></aside>

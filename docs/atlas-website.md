@@ -40,17 +40,21 @@ Set the scene with one illustrated plate, the date, an invitation and **Open Wor
 
 | Branch | Contents | Example of deeper nesting |
 | --- | --- | --- |
-| Home | Guided walk, search, subject directory | |
+| Home | Guided walk, subject directory | |
 | World Map | Full-page workspace | Year, layers and selected feature are view state |
-| Places | Buildings, Terrain, Photographs | Buildings › Dallas Union Terminal |
-| Streets & crossings | Streets, Intersections, Alleys & service roads, Bridges | Streets › Main Street › Houston – Record |
-| Transportation | Routes, Railroads, Stations, Yards | Railroads › Union Terminal · North leads › individual lead |
+| Physical world | Buildings, Streets, Intersections, Alleys & service roads, Bridges, Railroads, Stations, Yards, Terrain | Streets › Main Street › Houston – Record |
+| Plans & systems | Routes | Routes › Sunbeam |
+| Photographs | Picture collection | Photographs › Kirby Building |
 | Reader’s guide | How to read the Atlas, Reading the evidence, How Dallas fits together, Glossary | Expandable contents and links to sections |
 | Inventory coverage | Audit only | Group › measure › outstanding records |
 
+**Classify the subject of the entry.** If you can point to it on the ground, put it under Physical world. If it describes how people organize or use those things, put it under Plans & systems. The track, station and yard are physical. A route that uses them is a service. If timetables or operating rules eventually get their own catalogues, they belong with routes. Photographs are a reference collection that can document either branch. A photograph of a station links to that station without sharing its classification.
+
+Keep the sticky header available for search and the floating World Map control. The World Map entry in the index opens the full workspace. Reserve the center for breadcrumbs and page-specific material, including controls that focus the map on the current subject.
+
 The index uses disclosure buttons beside real links. Open the active branch automatically, allow several branches to stay open, preserve expansion choices and keep the current row in view. As catalogues grow, add letter or route-number ranges inside the tree for fast scanning. These ranges are navigation conveniences and never enter published addresses. On narrow displays the index becomes a dismissible panel. Give the evidence panel the same widths, dividers, controls and keyboard behavior on the opposite side. Let only one occupy a phone screen at a time.
 
-Breadcrumbs and the page title form one heading. For example, **Atlas › Transportation › Routes** sits directly above **Sunbeam**. The last line is the sole H1. A train reached through a station still belongs to Routes. Back restores station scroll position, selection, filters and keyboard focus. “Stations” and “Buildings” differentiate two entries with the same name. Search should show the type, address or endpoints, and accept aliases and record IDs.
+Breadcrumbs and the page title form one heading. For example, **Atlas › Plans & systems › Routes** sits directly above **Sunbeam**. The last line is the sole H1. A train reached through a station still belongs to Routes. Back restores station scroll position, selection, filters and keyboard focus. “Stations” and “Buildings” differentiate two entries with the same name. Search should show the type, address or endpoints, and accept aliases and record IDs.
 
 Keep physical hierarchy separate from geographic coverage. A named East or West section can sit between street and block. A mapped range such as Houston to Pearl is a description of coverage, never an invented Downtown section. A station owns passenger facilities and calls. A yard owns track arrangements and movements within its limits. Approaching railroads terminate at explicit handoffs. Connections link across these boundaries. A station may occupy a building that has its own address and evidence.
 
