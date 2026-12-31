@@ -716,7 +716,7 @@
   "alias": "Wilson Building and annex",
   "address": "1616, 1618 Elm",
   "years": "1904",
-  "about": "The Wilson Building followed the curve of the intersection. Paired eagles and a projecting cornice crowned the façade above the storefronts.",
+  "about": "The Wilson Building followed the curve of the intersection. Paired eagles and a projecting cornice crowned the façade above the storefronts. The tall W. A. Green lettering on the west wall of the Elm annex follows a wartime photograph. Its extent and survival in March 1947 are inferred.",
   "sites": [
    "B8E-P06",
    "B8E-P07",
@@ -742,7 +742,9 @@
    "https://commons.wikimedia.org/wiki/File:Dallas_-_Wilson_Building_detail_09.jpg": "Wilson Building · Joe Mabel · detail 9",
    "https://commons.wikimedia.org/wiki/File:Dallas_-_Wilson_Building_detail_10.jpg": "Wilson Building · Joe Mabel · detail 10",
    "https://www.loc.gov/item/sanborn08492_013/": "Library of Congress · Sanborn maps, vol. 1, corrected through 1950",
-   "https://www.loc.gov/item/sanborn08492_007/": "Library of Congress · Earlier Sanborn maps, vol. 1"
+   "https://www.loc.gov/item/sanborn08492_007/": "Library of Congress · Earlier Sanborn maps, vol. 1",
+   "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/": "PAO Productions · Elm Street looking east, circa 1943 and detail",
+   "https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1909/": "Dallas City Directory, 1955 · W. A. Green at 1616–18 Elm"
   },
   "photos": [
    [
@@ -805,7 +807,8 @@
     "The wilson building main and ervay · Flashback Dallas",
     "https://i0.wp.com/flashbackdallas.com/wp-content/uploads/2018/05/wilson-bldg_dallas-illust-hist_payne_sm.jpg"
    ]
-  ]
+  ],
+  "blockYaw": 2.14
  },
  {
   "key": "Wood",
@@ -2971,7 +2974,7 @@
   "alias": "Hite Building group",
   "address": "1602, 1604 Elm",
   "years": "",
-  "about": "The revised plan marks three stories, iron posts, a rear fan room and a height of 42 feet. The earlier directory puts W. T. Grant at 1602–06 Elm. The district record describes Italianate architecture.",
+  "about": "The revised plan marks three stories, iron posts, a rear fan room and a height of 42 feet. The earlier directory puts W. T. Grant at 1602–06 Elm. The district record describes Italianate architecture. Above the lower corner shop at 1600 Elm, Grant’s appears on the west wall. Its dimensions and colors are approximate.",
   "sites": [
    "B8E-P02"
   ],
@@ -2982,7 +2985,8 @@
    "https://www.dallascityhall.com/departments/sustainabledevelopment/historicpreservation/DCH%20documents/Demolition_Delay/Downtown_Dallas_Historic_Survey_2003.pdf": "City of Dallas · Downtown Dallas historic property inventory",
    "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1249/": "Dallas City Directory, 1944–45 · image 1249 · D30",
    "https://www.loc.gov/item/sanborn08492_013/": "Library of Congress · Sanborn maps, vol. 1, corrected through 1950",
-   "https://www.loc.gov/item/sanborn08492_007/": "Library of Congress · Earlier Sanborn maps, vol. 1"
+   "https://www.loc.gov/item/sanborn08492_007/": "Library of Congress · Earlier Sanborn maps, vol. 1",
+   "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/": "PAO Productions · Elm Street looking east, circa 1943 and detail"
   },
   "photos": [
    [
@@ -2990,7 +2994,8 @@
     "Context · Elm street at night coming going 1950s · Flashback Dallas · street context",
     "https://i0.wp.com/flashbackdallas.com/wp-content/uploads/2015/10/elm-st-night_ebay.jpg"
    ]
-  ]
+  ],
+  "blockYaw": 2.25
  },
  {
   "key": "ElmGarage",

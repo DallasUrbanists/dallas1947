@@ -446,7 +446,28 @@ function* buildWilson(level){
  trim(L/2,46.898,.6,L,.45,.645,lime)
  trim(L/2,44.394,.276,L,.25,.31,sand)
  for(let j=0;j<2;j++)returnWall('P07',j,j?3:1,[35.6,39.22,42.84,46.46,49.82])
- for(let j of [1,3])returnWall('P06',j,4,[35.6,39.22,42.84,46.46])
+ returnWall('P06',1,4,[35.6,39.22,42.84,46.46])
+ // F010. Keep the Elm end of the west return blind behind the painted field.
+ // Leave the rear pair of sash windows in their original positions.
+ const depth=wall(block[3],block[0])
+ for(const y of [35.6,39.22,42.84,46.46])for(const u of [.625,.875]){
+  const x=depth*u
+  pane(x,y,.029,depth*.14,2.164)
+  if(mid)band(x,y,.049,depth*.14,.062,sash)
+  if(hi)band(x,y-1.12,.059,depth*.14+.217,.104,lime)
+ }
+ mark('W. A. Green west wall paint')
+ const cx=depth*.25,ink='52473e',paint='f6e6cc'
+ rect(cx,30,.03,7.16,24,paint)
+ rect(cx,30,.055,6.58,23.31,ink)
+ if(mid){
+  rect(cx,30,.08,6.11,22.73,paint)
+  rect(cx,30,.105,5.85,22.42,ink)
+ }
+ title('W A',cx,38.1,.14,4.84,1.69,paint,{W:'0016335660'})
+ for(const [i,ch] of [...'GREEN'].entries())title(ch,cx,35.1-i*2.68,.14,2.69,1.91,paint)
+ title('CO',cx,21,.14,4.25,1.7,paint)
+ if(mid)for(const [x,y] of [[.03,37.42],[2.65,37.42],[2.52,20.32]])rect(cx+x,y,.14,.33,.33,paint)
  returnWall('P07',2,5,[49.82])
  for(let i=4;i<8;i++)returnWall('P07',i,Math.max(1,Math.round((rings.P07.p[i+1][0]-rings.P07.p[i][0])/3)),[17,21,25,29,33,37,41,45,49])
  const mesh=m.finish()

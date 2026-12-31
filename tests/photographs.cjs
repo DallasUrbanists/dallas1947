@@ -21,7 +21,14 @@ for(const v of views){
  if(!v.model)continue
  for(const key of ['model','thumb'])assert.equal(v[key].split(',')[1],fs.readFileSync('.'+b[key]).toString('base64'))
 }
-if(privateReview)assert(views.find(p=>p.id==='elm-f010').detail)
+const car=views.find(v=>v.id==='elm-f010'),detail=views.find(v=>v.id==='elm-f011')
+assert(car.model&&!detail.model&&car.related===detail.id&&detail.related===car.id)
+assert.equal(sites['site-pauls'].key,'B8E-P01')
+for(const key of ['Wilson','Hite','@pauls']){
+ const point=v=>v.seen.find(([k])=>k===key).slice(1,3)
+ assert.notDeepEqual(point(car),point(detail),key+' needs independent crop coordinates')
+}
+if(privateReview)assert.equal(car.detail,detail.original)
 for(const phone of [false,true]){
  const nodes=new Map(),routes=new Map(),handlers={},history={},noop=()=>{}
  const fields=['q','building','decade','light','type'].map(choice=>({dataset:{choice}}))

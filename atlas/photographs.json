@@ -348,28 +348,34 @@
     "title": "Streetcar 433 on Elm",
     "date": "Circa 1943",
     "credit": "PAO Productions · A View Down Elm Street",
-    "place": "Elm east of Akard",
-    "look": "Read the W. A. Green wall lettering beyond the streetcar. A closer look reveals the curb and neighboring shop signs.",
-    "caveat": "The model streetcar illustrates the corridor. It does not reproduce the exact vehicle, route or movement of car 433.",
+    "place": "Elm looking east from near Akard toward Stone and Ervay",
+    "look": "Start at the striped Rhealee awning on the right. Across Stone, the Paul’s Shoes blade rises in front of Grant’s painted wall. Farther east, GREEN reads down the Wilson annex.",
+    "caveat": "PAO dates the view to about 1943. The paint colors, scale and survival of both wall signs in March 1947 are estimates. The game shows a different car. Its route and timing cannot be read from this view.",
     "light": "Day",
     "seen": [
       [
         "Wilson",
-        15,
-        14,
-        "W. A. Green sign on the Elm frontage"
+        12.8,
+        17,
+        "W. A. Green wall sign on the Wilson annex at 1616–18 Elm"
       ],
       [
         "@fields",
-        91,
-        50,
-        "Rhealee Millinery at 1512 Elm, formerly Fields Millinery"
+        95,
+        49.8,
+        "Rhealee Millinery awning marked 1512 Elm"
       ],
       [
         "Hite",
-        25,
-        35,
-        "Grant’s painted lettering at 1602 Elm"
+        24.6,
+        35.2,
+        "Grant’s painted above the lower roof at Stone"
+      ],
+      [
+        "@pauls",
+        17.4,
+        44.8,
+        "Paul’s Shoes blade at 1600 Elm"
       ]
     ],
     "source": "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/",
@@ -380,7 +386,8 @@
     "dimensions": "900 × 502",
     "upgrade": false,
     "kind": "Photograph",
-    "related": "elm-f011"
+    "related": "elm-f011",
+    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1795/"
   },
   {
     "id": "elm-f011",
@@ -394,26 +401,33 @@
     "seen": [
       [
         "Wilson",
-        29,
-        12,
-        "Upper wall behind Grant’s, also seen in F010"
+        31,
+        10,
+        "Bottom of the W. A. Green wall sign"
       ],
       [
         "Hite",
-        59,
-        20,
-        "Grant’s storefront at 1602 Elm"
+        58.3,
+        20.7,
+        "Grant’s above the adjoining roof at 1602 Elm"
+      ],
+      [
+        "@pauls",
+        42,
+        40,
+        "Paul’s Shoes at the corner of Stone"
       ]
     ],
-    "look": "Upper wall behind Grant’s, also seen in F010 · Grant’s storefront at 1602 Elm",
-    "caveat": "A detail of F010, not an independent exposure.",
+    "look": "Look between the two painted walls for the vertical PAUL’S and the curved foot reading SHOES. Franklin’s appears lower and farther along Elm.",
+    "caveat": "Enlargement of the same exposure as F010. The exact Franklin’s frontage remains open.",
     "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
     "policy": "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/",
     "ref": "ELM006",
     "dimensions": "900 × 600",
     "upgrade": false,
     "kind": "Photograph",
-    "related": "elm-f010"
+    "related": "elm-f010",
+    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1640/"
   },
   {
     "id": "elm-f012",

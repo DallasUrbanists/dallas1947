@@ -8,7 +8,7 @@ export function photoCollection(buildings,survey){
  for(const [id,key,name] of [['wedge','A9S-P01','Live Oak wedge'],['haverty','A9S-P03','Haverty’s'],['halls','B10-P08',"Hall's"],
   ['schulte','B7E-P04','Schulte Cigars corner'],['finance','A7-P06','Community Finance vicinity'],
   ['mirror','A8-P07','Mirror Theatre site'],['green','B8W-P07','W. A. Green site'],
-  ['fields','B8W-P05','Fields Millinery site'],['leelands','B8W-P06','Leelands site'],
+  ['pauls','B8E-P01','Paul’s Shoes at Stone'],['fields','B8W-P05','Fields Millinery site'],['leelands','B8W-P06','Leelands site'],
   ['thomas','B8W-P04','Thomas Confectionery and Marjdon site'],['dundee','A8-P10','Dundee and Planters site'],
   ['dunton','A8-P11','Dunton’s Cafeteria site'],['collapse','A7-P12','1409 Elm'],['whittle','B5-P14','Whittle Music vicinity']]){
   const {rings,address}=survey.find(s=>s.id===key)

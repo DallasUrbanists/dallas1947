@@ -12,6 +12,20 @@ module.exports=state=>{
   for(let i=0;i<3;i++){
    uiPrefs.quality=['low','medium','high'][i]
    const track=[],meshes={}
+   // F010. Both west returns must carry non-emissive paint above the adjacent roof.
+   function paint(mesh,x0,x1,y0,y1,z0,z1){
+    let count=0
+    for(let k=0;k<mesh.p.length;k+=3){
+     const x=mesh.p[k],y=mesh.p[k+1],z=mesh.p[k+2]
+     if(x>x0&&x<x1&&y>y0&&y<y1&&z>z0&&z<z1){
+      if(mesh.uv[k/3*2]===-7.25)throw Error('Emissive wall paint')
+      count++
+     }
+    }
+    if(count<90)throw Error('Missing F010 paint '+[x0,i,count])
+   }
+   paint(finishAdolphus(buildWilson(i)),889.87,890.1,18,42,150,157)
+   paint(finishAdolphus(prioritySites.find(s=>s.name==='Hite').build(i)),828.68,828.8,9.754,12.802,147,157.3)
    for(const s of sites){
     const m=finishAdolphus(s.build(i))
     let n=0
