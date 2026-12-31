@@ -8,11 +8,21 @@ function resetSimulation(){
  simulation.paused=false;simulation.rate=1
  paintedTime=livePage=rideSignature='';liveSecond=-1;nextMapPulse=0
 }
-function timeCommand(command){
+function walkingIntent(){
+ if(uiPrefs.walkResume===true&&simulation.paused&&mode==='foot'&&!viewing&&!crossing&&sceneInput()){
+  timeCommand('pause',true)
+ }
+}
+function acceptPlayKey(key){
+ if(['w','a','s','d'].includes(key))walkingIntent()
+ keys.add(key)
+}
+function timeCommand(command,fromWalk=false){
  if(mode==='intro'||blink||trial||mapOnly)return
  if(command==='pause'){
   simulation.paused=!simulation.paused
-  walking=false;keys.clear();resetTouch()
+  walking=false
+  if(!fromWalk){keys.clear();resetTouch()}
   last=performance.now()
   audioPause(simulation.paused)
  }else{
@@ -20,7 +30,7 @@ function timeCommand(command){
   simulation.rate=command==='normal'?1:rates[clamp(i+(command==='faster'?1:-1),0,rates.length-1)]
  }
  wakeHud();paintSimulation()
- if(panel==='atlas')sendMapPulse(performance.now(),true)
+ if(panel==='atlas'||windowMap)sendMapPulse(performance.now(),true)
 }
 function timeShortcut(e,k){
  const cmd=({z:'pause','[':'slower',']':'faster'})[k]

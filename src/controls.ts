@@ -79,11 +79,15 @@ function atlasTab(){
 let mapRequest=null
 function syncAtlas(refreshScene=true){
  if(!atlasDialog.open)return
- if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',game:!!gamePage,travel:gamePage?{plans:gamePlans(),places:mapPlaces(),day:activeDay,request:mapRequest,reduced:reduced()}:null,parentPanel:!!atlasParent,playing:mode!=='intro',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,through:r.through,inbound:!!r.inbound,stop:r.stops[r.first??0].name,offset:r.stops[r.first??0].departure}))},'*')
+ if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',game:!!gamePage,canWindow:!!gamePage&&!mapOnly&&windowRoom(),floating:windowMap,travel:gamePage?{plans:gamePlans(),places:mapPlaces(),day:activeDay,request:mapRequest,reduced:reduced()}:null,parentPanel:!!atlasParent,playing:mode!=='intro',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,through:r.through,inbound:!!r.inbound,stop:r.stops[r.first??0].name,offset:r.stops[r.first??0].departure}))},'*')
  atlasFrame.contentWindow?.postMessage?.('atlas:view:'+(gamePage||atlasTab()||'game-map'),'*')
 }
 let atlasReturn=''
 function openAtlas(origin='',route='',request=null){
+ if(windowMap){
+  if(!route&&origin!=='atlas'){closeAtlas();return}
+  closeAtlas()
+ }
  mapRequest=request
  if(panel&&panel!=='game-menu'&&!route)return
  atlasParent=panel
@@ -113,6 +117,18 @@ function closeAtlas(){
  if(atlasTab())history.pushState(null,'',location.pathname+location.search)
  const returning=!!gamePage
  atlasDialog.close()
+ if(windowMap){
+  windowMap=false;windowDrag=null;gamePage=''
+  atlasDialog.setAttribute('data-window','false')
+  $('mapBar').hidden=$('mapCorner').hidden=true
+  if(panel){
+   $('dialog').setAttribute('aria-modal',String(!livePanel()))
+   updatePinAction()
+   $('close').focus({preventScroll:true})
+  }else cvs.focus()
+  measurePlayfield()
+  return
+ }
  gamePage=''
  if(returning&&!reduced())$('mapReturn')?.animate?.([{opacity:.3},{opacity:0}],{duration:180,easing:'ease-out'})
  if(atlasFromMenu){panel=atlasParent;updatePinAction();$(atlasReturn)?.focus?.({preventScroll:true});return}
@@ -123,6 +139,7 @@ $('atlas').onclick=()=>openAtlas('atlas')
 atlasDialog.oncancel=e=>{e.preventDefault();closeAtlas()}
 addEventListener('message',(e:MessageEvent)=>{
  if(e.source!==atlasFrame.contentWindow||!atlasDialog.open)return
+ if(gamePage&&e.data==='game-map:window'){mapWindowMode(true);return}
  if(gamePage&&e.data?.type==='game-time'&&['pause','slower','faster','normal'].includes(e.data.command)){
   timeCommand(e.data.command);return
  }
@@ -130,7 +147,7 @@ addEventListener('message',(e:MessageEvent)=>{
  if(gamePage&&e.data?.type==='game-trip')return gameTrip(e.data)
  if(gamePage&&e.data==='play:resume'){atlasFromMenu=false;closeAtlas();return}
  if(gamePage&&mode!=='intro'&&['play:places','play:neighborhoods','play:transit','play:departures'].includes(e.data)){
-  const mapParent=atlasParent,focus=atlasReturn
+  const mapParent=windowMap?panel:atlasParent,focus=atlasReturn
   closeAtlas()
   uiTrail.push({page:'atlas',focus,mapParent,scroll:0})
   uiReturning=true
@@ -218,6 +235,7 @@ addEventListener('message',(e:MessageEvent)=>{
  if(typeof e.data!=='string'||!/^atlas:(routes(?:\/[a-z0-9-]+){0,6}|stations(?:\/ST-\d+(?:\/T\d+)?)?|yards(?:\/YD-\d+(?:\/T\d+)?)?|railroads(?:\/RR-[0-9]+(?:\/[MSPCXYLT][0-9]+)?)?|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|game-map|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(e.data))return
  const tab=e.data.slice(6)
  if(gamePage&&(tab.startsWith('bridges/')||tab.startsWith('railroads/')||tab.startsWith('stations/')||tab.startsWith('yards/'))){
+  if(windowMap)mapWindowMode(false)
   gamePage=''
   atlasDialog.setAttribute('aria-label','Dallas 1947 Atlas')
   atlasFrame.title='Dallas 1947 Atlas'
@@ -254,6 +272,7 @@ function soundAndLookOnClose(recapture=false){
  if(mode!=='intro'&&recapture&&wantsLook&&uiProfile==='desktop')tryLook()
  audioPause(false)
 }
+initWindows()
 muted=uiPrefs.muted===true
 uiSetProfile(uiPrefs.profile==='touch'||uiPrefs.profile==='desktop'?uiPrefs.profile:uiDetect()==='touch'?'touch':'desktop')
 // Preserve direct research bookmarks without exposing the editor in the game.

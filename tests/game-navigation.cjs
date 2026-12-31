@@ -24,7 +24,7 @@ module.exports=function checkMap(state,ids,listeners){
  vm.runInContext(state('ATLAS_PAGE').split('<script>')[1].split('</script>')[0],env)
  const root=select('#game-map'),info=select('#gmInfo')
  const post=data=>env.window.message({source:parent,data})
- ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
+ ids.atlasDialog.show=ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
  ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
  ids.atlasFrame.contentWindow={postMessage:post}
  const map=vm.runInContext('map',env)
@@ -42,6 +42,38 @@ module.exports=function checkMap(state,ids,listeners){
  assert.equal(info.innerHTML.match(/data-go=/g).length,81)
  assert.match(info.innerHTML,/Belmont/)
  const directory=info.innerHTML
+ assert(!select('#playWindow').hidden)
+ select('#playWindow').onclick();send(last)
+ assert(state("windowMap&&panel===''&&atlasDialog.open"))
+ assert(select('#playWindow').hidden)
+ ids.atlasDialog.getBoundingClientRect=()=>{
+  const {x:left,y:top,w:width,h:height}=state('mapPlace')
+  return {left,top,width,height}
+ }
+ ids.mapSize.onclick()
+ const wide=state('mapPlace.w')
+ ids.mapSize.onclick()
+ assert(state('mapPlace.w')<wide)
+ ids.mapCorner.setPointerCapture=noop
+ ids.mapCorner.onpointerdown({pointerId:33,clientX:500,clientY:630,button:0,target:{},preventDefault:noop})
+ ids.mapCorner.onpointermove({pointerId:33,clientX:50,clientY:50})
+ assert(state('mapPlace.w===400&&mapPlace.h===450'))
+ ids.mapCorner.onpointerup({pointerId:33})
+ ids.cameraBtn.onclick()
+ assert(state("panel==='camera'&&windowMap"))
+ ids.mapExpand.onclick()
+ assert(state("panel==='atlas'&&!windowMap&&atlasParent==='camera'"))
+ assert(!select('#playWindow').hidden)
+ select('#playWindow').onclick();send(last)
+ ids.close.onclick()
+ assert(state("windowMap&&!panel"))
+ state("innerWidth=390;innerHeight=844;layoutWindows()")
+ assert(state("!windowMap&&panel==='atlas'"))
+ assert(select('#playWindow').hidden)
+ state("innerWidth=1280;innerHeight=720;layoutWindows()")
+ assert.equal(info.innerHTML,directory)
+ assert.equal(snapshot(),before)
+ console.log('Map window, independent camera panel, corner resize, size presets, compact fallback and selection preservation passed')
  state('sendMapPulse(0,true)')
  assert.match(select('#playClock').textContent,/1×/)
  select('#mapFaster').onclick();send(last)

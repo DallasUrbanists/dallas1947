@@ -19,6 +19,7 @@ function touchStick(id:string){
   const d=Math.hypot(x,y),extent=Math.min(d,radius)
   const dead=(uiPrefs.dead||12)/100
   const gain=clamp((extent/radius-dead)/(1-dead),0,1)/Math.max(1,d)
+  if(gain>0)walkingIntent()
   stick.x=x*gain;stick.y=y*gain
   const scale=extent/Math.max(1,d)
   knob.style.transform='translate('+x*scale+'px,'+y*scale+'px)'
@@ -49,7 +50,7 @@ function bindDirections(pad,stick,title){
  for(const [name,x,y] of directions){
   const el=$(pad+name)
   const allowed=()=>uiPrefs.buttons&&uiProfile==='touch'&&sceneInput()&&!viewing&&!crossing&&mode!=='intro'&&!$(pad).hidden
-  const engage=()=>{stick.x=x;stick.y=y;elapsed=remaining=0}
+  const engage=()=>{walkingIntent();stick.x=x;stick.y=y;elapsed=remaining=0}
   el.onpointerdown=e=>{
    if(!allowed()||held!==null||e.button!==0)return
    e.stopPropagation();el.setPointerCapture(e.pointerId);held=e.pointerId;engage()

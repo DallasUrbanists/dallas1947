@@ -374,6 +374,7 @@ function eyeCamera(){
 }
 function camera(dt=0){return playerCamera(eyeCamera(),dt)}
 function resume(recapture=false){
+ if(mode==='intro'&&windowMap)closeAtlas()
  if(!livePanel())keys.clear()
  uiClearPanel();drag=null;last=performance.now()
  rememberGameTime();syncIndoorCamera();uiRestoreFocus();soundAndLookOnClose(recapture)
@@ -502,7 +503,8 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  if(blink){e.preventDefault();return}
  if(panel==='atlas'||$('gameLoading').open)return // Escape belongs to the native dialog.
  let k=e.key.toLowerCase()
- if(e.defaultPrevented||timeShortcut(e,k))return
+ if(e.isComposing||e.defaultPrevented||timeShortcut(e,k))return
+ if(windowKey(e,k))return
  if(k==='escape'&&trial){endHotel('Benchmark canceled.');return}
  if(k==='escape'){if(panel&&dismissMapChoices())return
  if(panel==='places'&&!$('placeResults').hidden){$('placeResults').hidden=true;$('browsePlaces').setAttribute('aria-expanded','false');$('findPlace').focus();return}
@@ -514,7 +516,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
   const arrow=k.startsWith('arrow')
   if(!editing&&(['w','a','s','d','shift'].includes(k)||arrow&&!focus?.matches?.('input'))){
    if(k!=='shift')e.preventDefault()
-   if(!e.repeat)keys.add(k)
+   if(!e.repeat)acceptPlayKey(k)
    return
   }
  }
@@ -528,7 +530,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  // Restored HUD focus must retain native activation without swallowing camera arrows.
  if(document.activeElement?.matches?.('button,input,select,a[href]')&&['enter',' '].includes(k))return
  if(document.activeElement?.matches?.('input,select')&&k.startsWith('arrow'))return
- if(e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.altKey||e.metaKey||e.ctrlKey||document.activeElement?.matches?.('input:not([type=range]),select,textarea,[contenteditable]'))return
  if(k==='k'&&!e.repeat){e.preventDefault();show('camera');return}
  if(k==='q'&&!e.repeat){e.preventDefault();toggleCamera();return}
  if(k==='j'&&!e.repeat){e.preventDefault();cycleVehicleCamera();return}
@@ -539,7 +541,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift','e','n','m','h','t','x','g','c','b'].includes(k)){
    e.preventDefault()
    if(e.repeat)return
-   keys.add(k)
+   acceptPlayKey(k)
    if(viewing==='windows'&&(k==='arrowright'||k==='arrowleft'))browseWindows(k==='arrowright'?1:-1)
    if(k==='c'&&!crossing)toggleView('bank')
    if(k==='g'&&!crossing)toggleView()
@@ -615,6 +617,7 @@ let gameReady=false,pendingGameLaunch:(()=>void)|null=null
 function recoverGraphics(){
  if(mapOnly)return
  // A graphics failure must not discard an Atlas already open at startup.
+ if(windowMap)closeAtlas()
  const readingAtlas=panel==='atlas'
  mapOnly=true
  pendingGameLaunch=null
@@ -639,7 +642,7 @@ function tick(now){
  const repaint=pausedRedraw&&!document.hidden
  if(repaint)pausedRedraw=false
  if(blink&&!document.hidden){
-  if(panel==='atlas'){atlasFromMenu=false;closeAtlas()}
+  if(panel==='atlas'||windowMap){atlasFromMenu=false;closeAtlas()}
   if(panel)resume()
   advanceBlink(now)
   sceneCamera=camera(.016)
@@ -669,6 +672,7 @@ function tick(now){
   if(panel!=='atlas'||repaint)draw(sec,cam,train,travelers,traffic)
   if(mode!=='intro'){
    if(panel!=='atlas')updateHud(cam)
+   if(windowMap)sendMapPulse(now)
    if(panel)refreshLivePanel(now)
    else livePage=''
    if(!simulation.paused)soundFrame(cam)

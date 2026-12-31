@@ -1329,13 +1329,18 @@ function page(route){
 // A file preview can also be an inline frame. Only the game owns its history.
 const embedded=window.frameElement?.id==='atlasFrame'
 let playNavigation=false
-function setNavigation({game,playing,parentPanel,travel}){
+function mapWindowControl(available,floating,parentPanel){
+ document.body.classList.toggle('windowedMap',!!floating)
+ $('#playWindow').hidden=!available||floating
+ $('#playBack').hidden=!parentPanel||floating
+}
+function setNavigation({game,playing,parentPanel,travel,canWindow,floating}){
  playNavigation=!!game
  document.body.classList.toggle('playMap',playNavigation)
  $('#playTitle').hidden=!game
  $('#playTime').hidden=$('#playClock').hidden=!game||!playing
  document.body.classList.toggle('mapReduced',!!travel?.reduced)
- $('#playBack').hidden=!game||!parentPanel
+ mapWindowControl(game&&canWindow,floating,game&&parentPanel)
  $('#playBack').onclick=leave
  $('#back').lastChild.textContent=game?(playing?'Close':'Title screen'):'Back to game'
  $('main>nav').setAttribute('aria-label',game?'Game navigation':'Atlas')
@@ -1350,6 +1355,7 @@ const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|stations(?:\/ST-\d
 const readTab=()=>filePreview?previewTab:validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
  const control=command=>window.parent.postMessage({type:'game-time',command},'*')
+ $('#playWindow').onclick=()=>window.parent.postMessage('game-map:window','*')
  $('#playClock').onclick=()=>control('pause')
  $('#mapSlower').onclick=()=>control('slower')
  $('#mapFaster').onclick=()=>control('faster')
@@ -1359,6 +1365,9 @@ if(embedded){
   if(key){e.preventDefault();if(!e.repeat)control(key)}
  })
  window.addEventListener('message',e=>{
+  if(e.source===window.parent&&playNavigation&&e.data?.type==='map-window'){
+   mapWindowControl(e.data.available,e.data.floating,e.data.parentPanel);return
+  }
   if(e.source===window.parent&&e.data?.type==='game-live'&&playNavigation){map.pulse(e.data);return}
   if(e.source===window.parent&&e.data?.type==='clock'){
    setNavigation(e.data)

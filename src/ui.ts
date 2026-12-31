@@ -97,11 +97,11 @@ function layoutSticks(){
 function uiSetProfile(p:UIProfile,remember=false){
  resetTouch()
  uiProfile=p
+ if(document.body)document.body.dataset.input=p
  layoutSticks()
  if(p!=='touch'){disableMotion();autoTried=false}
  else if(mode!=='intro')autoMotion()
  if(remember){uiPrefs.profile=p;uiSave()}
- if(document.body)document.body.dataset.input=p
  keys.clear();drag=null
  if(p==='touch'&&(capturing||fallbackLook))releaseLook(false)
  applyComfort()
@@ -206,18 +206,26 @@ function resetDialogMotion(){
 let playOffset=[0,0],playShift=[0,0,0,0],lastProjection=0
 function playFieldOffset(rect,width,height){
  if(rect.width>=width*.8)return [0,clamp(1-rect.top/height,0,.7)]
- return [rect.left<width*.25?rect.right/width:rect.left/width-1,0]
+ return [rect.left+(rect.width||0)/2<width/2?rect.right/width:rect.left/width-1,0]
 }
 function measurePlayfield(){
  const rect=livePanel()&&$('dialog').getBoundingClientRect?.()
- playOffset=rect?playFieldOffset(rect,innerWidth,innerHeight):[0,0]
+ if(windowMap&&mapPlace){
+  const m=mapPlace
+  let left=0,right=innerWidth
+  for(const b of [rect,{left:m.x,right:m.x+m.w}])if(b){
+   if(b.left+b.right<innerWidth)left=Math.max(left,b.right)
+   else right=Math.min(right,b.left)
+  }
+  playOffset=[right>left?(left+right)/innerWidth-1:0,0]
+ }else playOffset=rect?playFieldOffset(rect,innerWidth,innerHeight):[0,0]
 }
 function framePlayfield(benchmark){
  const now=performance.now(),instant=benchmark||mode==='intro'||reduced()
  const amount=instant?1:1-Math.exp(-Math.max(0,now-lastProjection)/65)
  lastProjection=now
  for(let i=0;i<2;i++){
-  const target=!benchmark&&livePanel()?playOffset[i]:0
+  const target=!benchmark&&(livePanel()||windowMap)?playOffset[i]:0
   playShift[i]=Math.abs(playShift[i]-target)<.001?target:mix(playShift[i],target,amount)
  }
 }
@@ -237,7 +245,7 @@ function measureDialog(){
 }
 if(typeof ResizeObserver!=='undefined'){
  const observer=new ResizeObserver(measureDialog)
- new ResizeObserver(measurePlayfield).observe(document.getElementById('dialog'))
+ new ResizeObserver(()=>{if(panelPlace)layoutPanel();measurePlayfield()}).observe(document.getElementById('dialog'))
  observer.observe(document.getElementById('dialogBody'))
 }
 // Keep input ownership explicit. Only these nonmodal panels share the playfield.
@@ -258,7 +266,7 @@ function uiAfterPanel(which){
  $('intro').inert=true;$('hud').inert=!live;cvs.inert=!live
  $('sheet').setAttribute('data-live',String(live))
  $('hud').setAttribute('data-live',String(live))
- $('dialog').setAttribute('aria-modal',String(!live))
+ $('dialog').setAttribute('aria-modal',String(!live&&!windowMap))
  $('sheet').setAttribute('data-view',which)
  const travel=mode!=='intro'&&['nearby','passenger','transit','streetcars','interurbans','railroads','coaches','buses','location','timetable','neighborhoods'].includes(which)
  $('sheet').setAttribute('data-travel',String(travel))
@@ -271,11 +279,14 @@ function uiAfterPanel(which){
  $('back').textContent='‹  Back'
  $('back').hidden=!uiTrail.length;$('uiTabs').hidden=!uiMapPages.includes(which)
  for(const [id,p] of uiMapTabs)$(id).setAttribute('aria-pressed',String(which===p))
+ layoutPanel();if(windowMap)layoutMap()
+ raiseWindow(false)
  $('dialog').scrollTop=0;$('close').focus({preventScroll:true});measureDialog()
 }
 function openGameMenu(){show('game-menu')}
 function uiClearPanel(){
  uiTrail.length=0
+ windowDrag=null
  resetTouch()
  $('hud').setAttribute('data-live','false')
  disposeMap();resetDialogMotion();panel='';uiPending=null;$('sheet').hidden=true;$('intro').inert=false;$('hud').inert=false;cvs.inert=false
@@ -287,7 +298,7 @@ function uiRestoreFocus(){
  uiFocus=null
 }
 function uiTrap(e:KeyboardEvent){
- if(!panel||livePanel()||e.key!=='Tab')return false
+ if(!panel||windowMap||livePanel()||e.key!=='Tab')return false
  const nodes=[...($('dialog').querySelectorAll?.('button:not([disabled]),a[href],summary,input:not([disabled]),select:not([disabled]),[tabindex="0"]')||[])].filter((x:any)=>x.getClientRects?.().length&&!x.closest('[hidden]')) as HTMLElement[]
  if(!nodes.length)return false
  const a=document.activeElement,first=nodes[0],last=nodes.at(-1)

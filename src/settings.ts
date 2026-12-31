@@ -78,6 +78,7 @@ function controlsPage(){
   (method==='auto'?'<p class="profileNote" role="status">Using '+(touch?'touch controls':'keyboard and mouse')+'.</p>':'')+
   '<h3 class="groupHead">Movement</h3>'+paceKeys.map(paceRow).join('')+
   (touch?settingSwitch('run','Always run on foot',uiPrefs.run):'')+
+  settingSwitch('walkResume','Unpause when walking',uiPrefs.walkResume===true)+
   settingSwitch('walkRealTime','End fast-forward on foot',uiPrefs.walkRealTime!==false)+
   '<h3 class="groupHead">Looking around</h3>'+
   settingChoice('gain','Look sensitivity',percents([50,75,100,125,150,200]),uiPrefs.gain||100)+
@@ -113,9 +114,10 @@ function controlsPage(){
   settingFlag('run',()=>!!uiPrefs.run)
   uiBind('motionSwitch',()=>toggleMotion());paintMotion()
  }
+ settingFlag('walkResume',()=>uiPrefs.walkResume===true)
  settingFlag('walkRealTime',()=>uiPrefs.walkRealTime!==false)
  uiBind('controlsHelp',()=>show('help'))
- uiBind('resetPrefs',()=>resetSection(['profile','moveSide','gain','invert','size','dead','run','buttons','motion','walkRealTime','walkPace','runPace'],()=>{
+ uiBind('resetPrefs',()=>resetSection(['profile','moveSide','gain','invert','size','dead','run','buttons','motion','walkResume','walkRealTime','walkPace','runPace'],()=>{
   disableMotion();autoTried=false
   const detected=uiDetect()
   uiSetProfile(detected==='uncertain'?uiProfile:detected)
@@ -127,6 +129,7 @@ function hudPage(){
   hudOptions.map(([id,label])=>settingSwitch(id,label,hudOn(id))).join('')+
   '<div class="cameraSetting"><label for="hudOpacity">HUD opacity <output id="hudPercent" for="hudOpacity"></output></label>'+
   '<input type="range" min="10" max="100" step="1" id="hudOpacity"></div>'+
+  clearanceControls()+
   '<button id="resetHud" class="under">Reset display</button></div>'
  for(const [key] of hudOptions)settingFlag(key,()=>hudOn(key))
  const opacity=$('hudOpacity')
@@ -139,7 +142,8 @@ function hudPage(){
   uiPrefs.hudOpacity=clamp(Number(opacity.value),10,100)
   opacity.value=String(uiPrefs.hudOpacity);paint();uiSave();applyHudPrefs()
  }
- uiBind('resetHud',()=>resetSection([...hudOptions.map(([k])=>k),'hudOpacity'],()=>{applyComfort();hudPage()},'resetHud'))
+ bindClearance()
+ uiBind('resetHud',()=>resetSection([...hudOptions.map(([k])=>k),'hudOpacity','edgeWide','edgeTall'],()=>{applyClearance();applyComfort();hudPage()},'resetHud'))
 }
 
 function helpContent(){
@@ -157,6 +161,7 @@ function helpContent(){
   desktop([['Map / nearby or current journey','M / N'],['Downtown places','B'],['Pause / play','Z'],['Slower / faster','[ / ]'],['Day & time','T'],['Camera / switch view','K / Q'],['Vehicle camera','J']])
  return '<div class="preferences">'+section('Getting around',move)+section('Travel and views',travel)+
   '<p>Board at an open door. Select Journey to see upcoming stops and connections.</p>'+
+  (windowRoom()?'<p>Drag a panel by its title. Choose Window on the map to keep it beside the game.'+(touch?'':' Press M in Settings to open the map alongside it.')+'</p>':'')+
   (touch?'':section('More shortcuts',desktop([['Game menu','Esc'],['Menu with mouse locked','Tab'],['How to play','H'],['Sound / frame statistics','V / P'],['Pegasus / clock','G / C'],['Window displays','← / →']])))+
   '<button id="info" class="uiQuiet">Reconstruction notes</button></div>'
 }

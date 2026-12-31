@@ -102,3 +102,10 @@
  .playMap #game-map:has(#gmInfo:not([hidden])) #gmScale{visibility:hidden}
  .playMap #gmLayers{max-height:calc(100% - 68px)}
 }
+
+.playMap #playWindow:not([hidden]){min-height:44px;padding:0 14px;color:#fff4da;background:#ffffff12;border:1px solid #ffffff66;border-radius:6px;font:600 14px "Segoe UI",sans-serif;cursor:pointer}
+.playMap #playWindow:hover{background:#ffffff29}
+.playMap:has(#playWindow:not([hidden])) #playTime{margin-right:auto}
+
+.playMap.windowedMap #playTitle{display:none}
+.playMap.windowedMap #game-map .gmZoom{bottom:46px}
