@@ -68,7 +68,11 @@ if(roadID){
  for(const [i,s] of r.segments.entries()){
   if(!i||r.segments[i-1].to===s.from)continue
   const prev=r.segments[i-1]
-  const path=t=>t.trace||input.observations.find(o=>o.id===t.survey).points.map(toFeet).sort((a,b)=>a[0]-b[0])
+  const path=t=>{
+   if(t.trace)return t.trace
+   const points=input.observations.find(o=>o.id===t.survey).points.map(toFeet)
+   return t.vertices[0]?points.reverse():points
+  }
   const [x,y]=path(prev).at(-1),[u,v]=path(s)[0]
   result.transfers.push({from:prev.to,to:s.from,feet:+Math.hypot(u-x,v-y).toFixed(2),at:matches[s.id].start})
  }

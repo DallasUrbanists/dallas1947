@@ -1,0 +1,867 @@
+{
+  "street": "RD-006",
+  "target": "1947-03-02",
+  "units": "Feet east along the registered line. North offsets first. Local datum for profiles.",
+  "profiles": {
+    "grid52": {
+      "width": 52,
+      "lanes": 4,
+      "flow": "Both ways · direction rules open",
+      "basis": "Registered downtown sections and sheet controls",
+      "confidence": "Low for dimensions and traffic",
+      "note": "Use the local grid section. Exact 1947 curbs and lane rules remain open.",
+      "alternative": "Replace the proxy when dated engineering plans locate the curbs and travel lanes."
+    },
+    "grid42": {
+      "width": 42,
+      "lanes": 4,
+      "flow": "Both ways · direction rules open",
+      "basis": "Registered downtown sections and sheet controls",
+      "confidence": "Low for dimensions and traffic",
+      "note": "Use the local grid section. Exact 1947 curbs and lane rules remain open.",
+      "alternative": "Replace the proxy when dated engineering plans locate the curbs and travel lanes."
+    },
+    "east": {
+      "width": 42,
+      "lanes": 4,
+      "walks": [
+        9,
+        9
+      ],
+      "flow": "Both ways · direction rules open",
+      "basis": "Continuation of the adjacent grid section",
+      "confidence": "Low for dimensions and traffic",
+      "note": "Approximate alignment and section east of Pearl.",
+      "alternative": "Replace the proxy when dated engineering plans locate the curbs and travel lanes."
+    }
+  },
+  "decisions": {
+    "RD-006-S001": {
+      "profile": "grid52",
+      "claims": [
+        "young-guide",
+        "young-map",
+        "young-press"
+      ],
+      "note": "The Dallas Morning News opened at 508 Young in 1949. Exclude its finished frontage in March 1947.",
+      "geometry": "dt-young-houston-record",
+      "controls": [
+        [
+          -2199.21,
+          634.98
+        ],
+        [
+          -1928.79,
+          566.97
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 280.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        62763
+      ],
+      "ways": [
+        599487825,
+        1029978596
+      ],
+      "cbd": [
+        "1070.01"
+      ]
+    },
+    "RD-006-S002": {
+      "profile": "grid52",
+      "claims": [
+        "young-guide",
+        "young-map"
+      ],
+      "note": "",
+      "geometry": "dt-young-record-market",
+      "controls": [
+        [
+          -1928.79,
+          566.97
+        ],
+        [
+          -1652.01,
+          497.4
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 280.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        110092,
+        48428
+      ],
+      "ways": [
+        599487824,
+        599487825
+      ],
+      "cbd": [
+        "1070.03",
+        "1070.02"
+      ]
+    },
+    "RD-006-S003": {
+      "profile": "grid52",
+      "claims": [
+        "young-guide",
+        "young-map",
+        "young-austin"
+      ],
+      "note": "The city indexed partial abandonments at Young and Austin in blocks 36 and 51. Retain the earlier crossing.",
+      "geometry": "dt-young-market-austin",
+      "controls": [
+        [
+          -1652.01,
+          497.4
+        ],
+        [
+          -1384.79,
+          430.23
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 280.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        48396,
+        48174,
+        110091,
+        110092
+      ],
+      "ways": [
+        742385542,
+        599487824
+      ],
+      "cbd": [
+        "1070.03"
+      ]
+    },
+    "RD-006-S004": {
+      "profile": "grid52",
+      "claims": [
+        "young-guide",
+        "young-map",
+        "young-austin"
+      ],
+      "note": "The city indexed partial abandonments at Young and Austin in blocks 36 and 51. Retain the earlier crossing.",
+      "geometry": "dt-young-austin-lamar",
+      "controls": [
+        [
+          -1384.79,
+          430.23
+        ],
+        [
+          -1114.37,
+          362.23
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 283.79,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        48396
+      ],
+      "ways": [
+        742385542
+      ],
+      "cbd": [
+        "1070.03"
+      ]
+    },
+    "RD-006-S005": {
+      "profile": "grid42",
+      "claims": [
+        "young-guide",
+        "young-map"
+      ],
+      "note": "",
+      "geometry": "dt-young-lamar-poydras",
+      "controls": [
+        [
+          -1114.37,
+          362.23
+        ],
+        [
+          -863.04,
+          299.06
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 262.47,
+          "curbs": [
+            21,
+            21
+          ],
+          "walks": [
+            9,
+            9
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        62764
+      ],
+      "ways": [
+        599521231
+      ],
+      "cbd": [
+        "1070.04"
+      ]
+    },
+    "RD-006-S006": {
+      "profile": "grid42",
+      "claims": [
+        "young-guide",
+        "young-map",
+        "young-tunnel",
+        "young-median"
+      ],
+      "note": "The Santa Fe tunnel franchise includes Young. Keep the freight crossing below street level. The exact portal remains open. Dallas lists separate 30 ft carriageways through the civic center. Retain the single 42 ft section past Marilla.",
+      "geometry": "dt-young-poydras-marilla",
+      "controls": [
+        [
+          -863.04,
+          299.06
+        ],
+        [
+          -212.91,
+          207.69
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 287.07,
+          "curbs": [
+            21.25,
+            20.75
+          ],
+          "walks": [
+            8.75,
+            9.25
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "none"
+          ]
+        },
+        {
+          "from": 287.07,
+          "to": 536.42,
+          "curbs": [
+            21.25,
+            20.75
+          ],
+          "walks": [
+            8.75,
+            9.25
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "none"
+          ]
+        },
+        {
+          "from": 536.42,
+          "to": 704.97,
+          "curbs": [
+            21.25,
+            20.75
+          ],
+          "walks": [
+            8.75,
+            9.25
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        105838,
+        59645,
+        105837,
+        105836,
+        59366,
+        59644,
+        62110,
+        58573,
+        62764
+      ],
+      "ways": [
+        599521225,
+        1029622856,
+        10001727,
+        10007076,
+        1029620473,
+        599521231
+      ],
+      "cbd": [
+        "1070.05",
+        "1070.04"
+      ]
+    },
+    "RD-006-S007": {
+      "profile": "grid42",
+      "claims": [
+        "young-guide",
+        "young-map",
+        "young-median"
+      ],
+      "note": "Dallas lists separate 30 ft carriageways through the civic center. Retain the single 42 ft section past Marilla.",
+      "geometry": "dt-young-marilla-field",
+      "controls": [
+        [
+          -212.91,
+          207.69
+        ],
+        [
+          -98.26,
+          179.39
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 90.63,
+          "curbs": [
+            21.25,
+            20.75
+          ],
+          "walks": [
+            8.75,
+            9.25
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        48402,
+        59645
+      ],
+      "ways": [
+        599521225,
+        613143293
+      ],
+      "cbd": [
+        "1070.05"
+      ]
+    },
+    "RD-006-S008": {
+      "profile": "grid42",
+      "claims": [
+        "young-guide",
+        "young-map",
+        "young-median"
+      ],
+      "note": "Dallas lists separate 30 ft carriageways through the civic center. Retain the single 42 ft section past Marilla.",
+      "geometry": "dt-young-field-akard",
+      "controls": [
+        [
+          -98.26,
+          179.39
+        ],
+        [
+          328.39,
+          73.65
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 416.67,
+          "curbs": [
+            21,
+            21
+          ],
+          "walks": [
+            9,
+            9
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        48295,
+        59466,
+        48402,
+        59645
+      ],
+      "ways": [
+        866265416,
+        1065417809,
+        599521225,
+        613143293
+      ],
+      "cbd": [
+        "1070.06",
+        "1070.05"
+      ]
+    },
+    "RD-006-S009": {
+      "profile": "grid42",
+      "claims": [
+        "young-guide",
+        "young-map",
+        "young-median"
+      ],
+      "note": "Dallas lists separate 30 ft carriageways through the civic center. Retain the single 42 ft section past Marilla.",
+      "geometry": "dt-young-akard-browder",
+      "controls": [
+        [
+          328.39,
+          73.65
+        ],
+        [
+          701.89,
+          -28.45
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 351.05,
+          "curbs": [
+            21,
+            21
+          ],
+          "walks": [
+            9,
+            9
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        59597,
+        48086,
+        48058,
+        59465
+      ],
+      "ways": [
+        10001717,
+        1029983017,
+        599521315
+      ],
+      "cbd": [
+        "1070.07",
+        "1070.06"
+      ]
+    },
+    "RD-006-S010": {
+      "profile": "grid42",
+      "claims": [
+        "young-guide",
+        "young-map",
+        "young-median"
+      ],
+      "note": "Dallas lists separate 30 ft carriageways through the civic center. Retain the single 42 ft section past Marilla.",
+      "geometry": "dt-young-browder-ervay",
+      "controls": [
+        [
+          701.89,
+          -28.45
+        ],
+        [
+          1081.64,
+          -132.26
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 439.63,
+          "curbs": [
+            21,
+            21
+          ],
+          "walks": [
+            9,
+            9
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        32626,
+        42101,
+        104493,
+        59597,
+        59465
+      ],
+      "ways": [
+        1029983016,
+        419040594,
+        10001717,
+        613143290,
+        599521315
+      ],
+      "cbd": [
+        "1070.07"
+      ]
+    },
+    "RD-006-S011": {
+      "profile": "grid42",
+      "claims": [
+        "young-guide",
+        "young-map"
+      ],
+      "note": "",
+      "geometry": "dt-young-ervay-stpaul",
+      "controls": [
+        [
+          1081.64,
+          -132.26
+        ],
+        [
+          1579.53,
+          -264.13
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 469.16,
+          "curbs": [
+            21,
+            21
+          ],
+          "walks": [
+            9,
+            9
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        88934,
+        32197,
+        32636
+      ],
+      "ways": [
+        444157295
+      ],
+      "cbd": [
+        "1070.09",
+        "1070.08",
+        "1070.07"
+      ]
+    },
+    "RD-006-S012": {
+      "profile": "grid42",
+      "claims": [
+        "young-guide",
+        "young-map"
+      ],
+      "note": "",
+      "geometry": "dt-young-stpaul-parkavenue",
+      "controls": [
+        [
+          1579.53,
+          -264.13
+        ],
+        [
+          1863.44,
+          -345.64
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 199.68,
+          "curbs": [
+            21,
+            21
+          ],
+          "walks": [
+            9,
+            9
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        32611
+      ],
+      "ways": [
+        90307400
+      ],
+      "cbd": [
+        "1070.10"
+      ]
+    },
+    "RD-006-S013": {
+      "profile": "grid42",
+      "claims": [
+        "young-guide",
+        "young-map",
+        "young-bend"
+      ],
+      "note": "The index records realignment at Harwood. Keep the earlier hook by Park Avenue. Sheet 15 also suggests Cabell, while the directory carries Young across Harwood.",
+      "geometry": "dt-young-parkavenue-harwood",
+      "controls": [
+        [
+          1863.44,
+          -345.64
+        ],
+        [
+          2128.11,
+          -571.12
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 276.04,
+          "curbs": [
+            21,
+            21
+          ],
+          "walks": [
+            9,
+            9
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        32485,
+        68549,
+        32544
+      ],
+      "ways": [
+        419040590,
+        9973782,
+        419040591,
+        90307400
+      ],
+      "cbd": [
+        "1070.12",
+        "1070.11"
+      ]
+    },
+    "RD-006-S014": {
+      "profile": "grid42",
+      "claims": [
+        "young-guide",
+        "young-map",
+        "young-bend"
+      ],
+      "note": "The index records realignment at Harwood. Keep the earlier hook by Park Avenue. Sheet 15 also suggests Cabell, while the directory carries Young across Harwood.",
+      "geometry": "dt-young-harwood-pearl",
+      "controls": [
+        [
+          2128.11,
+          -571.12
+        ],
+        [
+          2525.53,
+          -901
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 531.5,
+          "curbs": [
+            21,
+            21
+          ],
+          "walks": [
+            9,
+            9
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        110122,
+        32485,
+        68549
+      ],
+      "ways": [
+        49857878,
+        1042609434,
+        419040590,
+        9973782
+      ],
+      "cbd": [
+        "1070.12"
+      ]
+    },
+    "RD-006-S015": {
+      "profile": "east",
+      "claims": [
+        "young-guide",
+        "young-after",
+        "young-tie"
+      ],
+      "note": "The later guide lists Pearl, 2108 Young, Central Expressway and 2220 Young. Preserve the earlier Preston name. The closure date remains open. Project the diagonal to the Preston corridor, then to Commerce near Hawkins. The land description supports the Preston name only. No present Young pavement continues here.",
+      "geometry": 2861.273,
+      "controls": [
+        [
+          2525.534,
+          -901.002
+        ],
+        [
+          2861.273,
+          -1199.81
+        ]
+      ],
+      "pavement": [],
+      "ways": [],
+      "cbd": []
+    },
+    "RD-006-S016": {
+      "profile": "east",
+      "claims": [
+        "young-guide",
+        "young-after",
+        "young-tie"
+      ],
+      "note": "The later guide lists Pearl, 2108 Young, Central Expressway and 2220 Young. Preserve the earlier Preston name. The closure date remains open. Project the diagonal to the Preston corridor, then to Commerce near Hawkins. The land description supports the Preston name only. No present Young pavement continues here.",
+      "geometry": 3383,
+      "controls": [
+        [
+          2861.273,
+          -1199.81
+        ],
+        [
+          3383,
+          -1619
+        ]
+      ],
+      "pavement": [],
+      "ways": [],
+      "cbd": []
+    }
+  },
+  "unmatched": {
+    "city": [],
+    "pavement": [],
+    "ways": [],
+    "cbd": [],
+    "plan": [],
+    "lights": [],
+    "signs": [
+      37506,
+      37997
+    ],
+    "walks": [],
+    "missing": [],
+    "ramps": [],
+    "signals": [],
+    "terrain": []
+  },
+  "exclusions": "Two sign records fall outside the station or distance window. The 2000 block Pearl turn is west of the lost reach."
+}

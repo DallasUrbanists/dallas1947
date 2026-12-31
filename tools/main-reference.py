@@ -8,7 +8,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 parser=argparse.ArgumentParser()
-parser.add_argument('--street', default='main', choices=['main','elm','commerce','jackson','wood'])
+parser.add_argument('--street', default='main', choices=['main','elm','commerce','jackson','wood','young','pacific','record','harwood','akard'])
 parser.add_argument('cache', nargs='?')
 parser.add_argument('--reuse',action='store_true', help='Reuse cached responses except the road query')
 args=parser.parse_args()
@@ -42,6 +42,14 @@ if slug=='wood':
           [-96.80227,32.77765],[-96.80164,32.77793],[-96.80034,32.77820],
           [-96.79811,32.77867],[-96.79502,32.77934],[-96.79345,32.77965],
           [-96.79273,32.77987],[-96.79184,32.78045],[-96.79065,32.78125]]
+suffix=' AVE' if slug=='pacific' else ' ST'
+if slug=='young':
+    axis=[[-96.806955,32.775855],[-96.802608,32.776778],[-96.800493,32.777029],[-96.793737,32.77855],[-96.791583,32.780076],[-96.79055,32.78082]]
+if slug=='pacific':
+    axis=[[-96.808308,32.780327],[-96.79260,32.783644],[-96.78948,32.78458],[-96.78775,32.78544],[-96.7839,32.78635],[-96.7796,32.7873],[-96.7761,32.7869],[-96.7745,32.78575]]
+if slug=='record':
+    axis=[[-96.8060978,32.7760285],[-96.8067353,32.7782682],[-96.8074246,32.7805031],[-96.8082772,32.7834053]]
+corridors={'akard':'-96.802,32.774,-96.794,32.783','harwood':'-96.806,32.785,-96.792,32.797','record':'-96.810,32.771,-96.803,32.786'}
 queries={}
 def get(name,url,params):
     path=cache/(name+'.json')
@@ -66,12 +74,12 @@ def records(key,service,layer,field,value,columns):
         params.update(where=f"UPPER({field}) LIKE '%{name}%'")
         if service is None:
             params.update(geometry='-96.92,32.74,-96.74,32.82',geometryType='esriGeometryEnvelope',inSR=4326)
-    if slug=='wood':
+    if slug in ('wood','young','pacific','record','harwood','akard'):
         # Avoid matching Harwood, Woodall Rodgers and every Woodcrest.
         values=','.join("'"+prefix+value+"'" for prefix in ("","W ","E ","WEST ","EAST ","N ","S "))
         params.update(where=f"UPPER({field}) IN ({values})")
         if service is None:
-            params.update(geometry="-96.92,32.74,-96.74,32.82",geometryType="esriGeometryEnvelope",inSR=4326)
+            params.update(geometry="-96.92,32.74,-96.72,32.82" if slug=="pacific" else "-96.92,32.74,-96.74,32.82",geometryType="esriGeometryEnvelope",inSR=4326)
     result=[]
     if slug!='main':
         if service is None:
@@ -84,7 +92,7 @@ def records(key,service,layer,field,value,columns):
     for row in get(key+slug,url+'/query',params)['features']:
         a,g=row['attributes'],row['geometry']
         if service is None and a['CITY_L']!='DALLAS': continue
-        if slug in ('commerce','jackson','wood'):
+        if slug in ('commerce','jackson','wood','young','pacific','record','harwood','akard'):
             if a[field].upper() not in (value,'W '+value,'WEST '+value,'E '+value,'EAST '+value,'N '+value,'S '+value): continue
         elif a[field].upper()!=value and not (service is None and slug=='elm' and a['NAME']=='ELM' and a['TYPE']=='ST'): continue
         if 'paths' in g:
@@ -92,20 +100,20 @@ def records(key,service,layer,field,value,columns):
             geom=list(map(point,g['paths'][0]))
         else:
             geom=point([g['x'],g['y']])
-        result.append({**({'name':a[field]} if slug in ('commerce','jackson','wood') or (service is None and slug=='elm') else {}),**{k:a[k] for k in columns.split()},'geometry':geom})
+        result.append({**({'name':a[field]} if slug in ('commerce','jackson','wood','young','pacific','record','harwood','akard') or (service is None and slug=='elm') else {}),**{k:a[k] for k in columns.split()},'geometry':geom})
     return result
 
-data={'city':records('road',None,2,'FULLSTREETNAME',name+' ST','SEGMENT_ID L_F_ADD L_T_ADD R_F_ADD R_T_ADD ONE_WAY SPEED F_ZLEV T_ZLEV'),
-      'pavement':records('p','PavementCondition',1,'Name',name+' ST','sb_id Dalroads_ID Block FromName ToName travel_dir length_ft width_ft pave_type insp_year cons_year rehab_year rehab_type blend_pci blend_cond curb_nw_pct curb_se_pct swlk_nw_pct swlk_se_pct'),
+data={'city':records('road',None,2,'FULLSTREETNAME',name+suffix,'SEGMENT_ID L_F_ADD L_T_ADD R_F_ADD R_T_ADD ONE_WAY SPEED F_ZLEV T_ZLEV'),
+      'pavement':records('p','PavementCondition',1,'Name',name+suffix,'sb_id Dalroads_ID Block FromName ToName travel_dir length_ft width_ft pave_type insp_year cons_year rehab_year rehab_type blend_pci blend_cond curb_nw_pct curb_se_pct swlk_nw_pct swlk_se_pct'),
       'cbd':records('cbd',plan,0,'STREETNAME',name,'CBD_ID FROMNAME TONAME EX_ROW EX_PAV PR_ROW PR_PAV OPERAT DIRECTION ORDNC_NO'),
       'plan':records('plan',plan,1,'STREETNAME',name,'UNIQUEID FROMNAME TONAME DESCRIPTION ORDNCNO'),
-      'lights':records('l','StreetLights',0,'Street',name+' ST','OBJECTID PoleType LightType PoleLength'),
-      'signs':records('sg','StreetNameBlades',3,'SIGN_TEXT',name+' ST','OBJECTID SIGN_TEXT')}
+      'lights':records('l','StreetLights',0,'Street',name+suffix,'OBJECTID PoleType LightType PoleLength'),
+      'signs':records('sg','StreetNameBlades',3,'SIGN_TEXT',name+suffix,'OBJECTID SIGN_TEXT')}
 if slug!='main':
-    data['city']+=records('major',None,1,'FULLSTREETNAME',name+' ST','SEGMENT_ID L_F_ADD L_T_ADD R_F_ADD R_T_ADD ONE_WAY SPEED F_ZLEV T_ZLEV')
+    data['city']+=records('major',None,1,'FULLSTREETNAME',name+suffix,'SEGMENT_ID L_F_ADD L_T_ADD R_F_ADD R_T_ADD ONE_WAY SPEED F_ZLEV T_ZLEV')
 for key,i in [('r',0),('w',1),('m',2)]:
     fields='MISSING DAMAGED MIDBLOCK SHARED' if i==0 else 'WIDTH LENGTH_FT OBSTRUCTIO DEFICIENCY'
-    data[['ramps','walks','missing'][i]]=records(key,walk,i,'STREETNAME',name+' ST','ID SB_ID COLLECTION SIDE_OF_RD '+fields)
+    data[['ramps','walks','missing'][i]]=records(key,walk,i,'STREETNAME',name+suffix,'ID SB_ID COLLECTION SIDE_OF_RD '+fields)
 signals=get('s'+slug,arc+'TRN_SignalCabinetsCD_Public/FeatureServer/0/query',
             dict(where=f"UPPER(INTERSNAME) LIKE '%{name}%'",outSR=4326,outFields='*',f='json'))
 data['signals']=[dict(**({'id':r['attributes']['OBJECTID']} if slug!='main' else {}),name=r['attributes']['INTERSNAME'],geometry=point([r['geometry']['x'],r['geometry']['y']])) for r in signals['features']
@@ -122,13 +130,23 @@ if slug=='jackson':
 
 # Intersections with the query axis are terrain context only. Avoid treating a
 # two-foot contour across a bridge or trench as a roadway spot elevation.
-contours=get('contour-'+slug if slug in ('commerce','jackson','wood') else 'contour',arc+'Contours/FeatureServer/0/query',dict(geometry=json.dumps({'paths':[axis]}),
+if slug=='akard':
+    axis=[[-96.78966,32.76739],[-96.79332,32.77108],[-96.79688,32.77448],
+          [-96.79873,32.7774],[-96.79951,32.77979],[-96.79930,32.77983],
+          [-96.79995,32.78206],[-96.80051,32.784],[-96.80422,32.78866]]
+if slug=='harwood':
+    # Approximate terrain guide along the registered spine, including the bend at Young.
+    axis=[[-96.7688,32.758],[-96.77715,32.76522],[-96.78701,32.77434],
+          [-96.7928762,32.7791696],[-96.7934489,32.7796523],[-96.7945929,32.7832023],
+          [-96.796,32.787],[-96.80356,32.79073]]
+contours=get('contour-'+slug if slug in ('commerce','jackson','wood','young','pacific','record','harwood','akard') else 'contour',arc+'Contours/FeatureServer/0/query',dict(geometry=json.dumps({'paths':[axis]}),
     geometryType='esriGeometryPolyline',inSR=4326,outSR=4326,geometryPrecision=7,outFields='OBJECTID,Elevation',f='json'))
 def crossings():
+    west,east=min(p[0] for p in axis),max(p[0] for p in axis)
     for f in contours['features']:
         for path in f['geometry']['paths']:
             for (x,y),(u,v) in zip(path,path[1:]):
-                if max(x,u)<axis[0][0] or min(x,u)>axis[-1][0]: continue
+                if max(x,u)<west or min(x,u)>east: continue
                 for (a,b),(c,d) in zip(axis,axis[1:]):
                     det=(c-a)*(v-y)-(d-b)*(u-x)
                     if not det: continue
@@ -142,6 +160,9 @@ if slug=='jackson':
     osm_query='[out:json][timeout:60];way["name"~"^(West |East )?Jackson Street$"]["highway"](32.74,-96.92,32.82,-96.74);out geom;'
 if slug=='wood':
     osm_query='[out:json][timeout:60];way["name"~"^(West |East |North |South )?Wood Street$"]["highway"](32.74,-96.92,32.82,-96.74);out geom;'
+if slug in ('young','pacific','record','harwood','akard'):
+    street='Pacific Avenue' if slug=='pacific' else slug.title()+' Street'
+    osm_query=f'[out:json][timeout:60];way["name"~"^(West |East |North |South )?{street}$"]["highway"](32.74,-96.92,32.82,-96.72);out geom;'
 osm=get('osm','https://overpass-api.de/api/interpreter',
         {'data':osm_query})
 ways=[dict(way=w['id'],geometry=[[p['lon'],p['lat']] for p in w['geometry']],
@@ -160,6 +181,29 @@ if slug=='wood':
     for area,box in [('terminal', '32.7762,-96.8100,32.7771,-96.8071'),
                      ('griffin', '32.7767,-96.8039,32.7781,-96.8018'),
                      ('park', '32.77945,-96.7936,32.78065,-96.7917')]:
+        get('context-'+area,'https://overpass-api.de/api/interpreter',
+            {'data':f'[out:json][timeout:60];way["highway"]({box});out geom;'})
+if slug in corridors:
+    envelope=corridors[slug]
+    for layer in (1,2):
+        get('spatial-'+str(layer),roads[:-1]+str(layer)+'/query',
+            dict(where='1=1',geometry=envelope,geometryType='esriGeometryEnvelope',inSR=4326,
+                 outSR=4326,outFields='FULLSTREETNAME,SEGMENT_ID,F_ZLEV,T_ZLEV',f='json'))
+if slug in ('young','pacific'):
+    # Search for renamed or unnamed connections beyond the named lines.
+    envelope='-96.808,32.775,-96.788,32.7825' if slug=='young' else '-96.813,32.779,-96.774,32.7882'
+    for layer in (1,2):
+        get('spatial-'+str(layer),roads[:-1]+str(layer)+'/query',
+            dict(where='1=1',geometry=envelope,geometryType='esriGeometryEnvelope',inSR=4326,
+                 outSR=4326,outFields='FULLSTREETNAME,SEGMENT_ID,F_ZLEV,T_ZLEV',f='json'))
+    if slug=='young':
+        get('context-factory','https://overpass-api.de/api/interpreter',
+            {'data':'[out:json][timeout:60];way["highway"](32.7804,-96.7908,32.7826,-96.7883);out geom;'})
+    box='32.7796,-96.7919,32.7812,-96.7900' if slug=='young' else '32.7844,-96.7900,32.7861,-96.7869'
+    get('context-east','https://overpass-api.de/api/interpreter',
+        {'data':f'[out:json][timeout:60];way["highway"]({box});out geom;'})
+if slug=='pacific':
+    for area,box in [('rail','32.7850,-96.7879,32.7882,-96.7740'),('west','32.7795,-96.8130,32.7811,-96.8080')]:
         get('context-'+area,'https://overpass-api.de/api/interpreter',
             {'data':f'[out:json][timeout:60];way["highway"]({box});out geom;'})
 def write(name,meta,layers):

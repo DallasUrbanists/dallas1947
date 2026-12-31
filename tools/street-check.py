@@ -46,6 +46,8 @@ def main():
     report = read('reports/'+slug+'-review.json')
     if report['missingRoadIDs'] or report.get('reviewBlocks'):
         raise ValueError('Inspect street preflight before delivery')
+    if 'unmatched' in model and model['unmatched'] != report['unmatched'] and slug in ('young', 'pacific'):
+        raise ValueError('Review changes to excluded records before delivery')
     run('node', 'tests/street-register.mjs')
     run('node', 'tests/coverage.mjs')
     # Validate the compiled edition before replacing any user-facing file.
@@ -61,6 +63,21 @@ def main():
         raise ValueError('Rebuild Atlas with the current event ledger')
     for block in built['segments']:
         decision = model['decisions'][block['id']]
+        if slug in ('young', 'pacific'):
+            # A valid block match can survive a stale bend, changed offset or lost break.
+            source = next(s for s in road['segments'] if s['id'] == block['id'])
+            section = block['block']
+            if 'trace' in source:
+                line = atlas['objects'][int(block['object'])]['paths'][0]
+                if line != decision['controls'] or line != source['trace']:
+                    raise ValueError('Stale extension geometry for '+block['id'])
+            else:
+                keys = ('from', 'to', 'curbs', 'walks', 'lanes', 'use')
+                parts = [{k: part[k] for k in keys} for part in section['parts']]
+                if parts != decision['pieces'] or section['alignment']['ties'] != decision['controls']:
+                    raise ValueError('Stale grid section for '+block['id'])
+            if (source['from'], source['to']) != (block['from'], block['to']):
+                raise ValueError('Stale junctions for '+block['id'])
         if block['claims'] != decision['claims'] or block['flow'] != model['profiles'][decision['profile']]['flow']:
             raise ValueError('Stale decision for '+block['id'])
     run(sys.executable, 'tools/street-package.py', slug, '--out', output)

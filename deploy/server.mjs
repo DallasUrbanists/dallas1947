@@ -21,7 +21,7 @@ const cookie=local?'dallasPlay':'__Host-dallasPlay'
 const cookieFor=(id,age)=>cookie+'='+id+'; HttpOnly; SameSite=Lax; Path=/; Max-Age='+age+(local?'':'; Secure')
 const types={html:'text/html; charset=utf-8',js:'text/javascript',svg:'image/svg+xml',png:'image/png',webmanifest:'application/manifest+json'}
 const gameFiles=new Map([['/','index.html'],['/index.html','index.html'],['/manifest.webmanifest','manifest.webmanifest'],['/sw.js','sw.js'],['/icon.svg','icon.svg']])
-const publicPath=/^\/(?:(?:home|world-map|game-map|map|project|coverage|search|physical|systems|guide|places|ways|transport|photos|railroads|stations|yards|terrain|bridges|buildings|streets|intersections|alleys|routes)(?:\/[A-Za-z0-9-]+){0,6}(?::\d+)?\/?)?$/
+const publicPath=/^\/(?:(?:home|world-map|game-map|map|project|coverage|street-priorities|search|physical|systems|guide|places|ways|transport|photos|railroads|stations|yards|terrain|bridges|buildings|streets|intersections|alleys|routes)(?:\/[A-Za-z0-9-]+){0,6}(?::\d+)?\/?)?$/
 async function handle(site,req,res){
  const origin=sites[site],privateSite=site==='play'
  const send=(code,body='',type=types.html,headers={})=>{

@@ -1,0 +1,115 @@
+{"source": "City of Dallas", "retrieved": "2026-12-31", "axis": [[-96.8060978, 32.7760285], [-96.8067353, 32.7782682], [-96.8074246, 32.7805031], [-96.8082772, 32.7834053]],
+"city":[
+{"name":"S RECORD ST","SEGMENT_ID":153750,"L_F_ADD":400,"L_T_ADD":498,"R_F_ADD":401,"R_T_ADD":499,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.8063101,32.7767772],[-96.8060978,32.7760285]]},
+{"name":"S RECORD ST","SEGMENT_ID":148208,"L_F_ADD":300,"L_T_ADD":398,"R_F_ADD":301,"R_T_ADD":399,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.8065252,32.7775233],[-96.8063101,32.7767772]]},
+{"name":"S RECORD ST","SEGMENT_ID":404384,"L_F_ADD":200,"L_T_ADD":298,"R_F_ADD":201,"R_T_ADD":299,"ONE_WAY":"B","SPEED":1,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.8067353,32.7782682],[-96.8067335,32.7782407]]},
+{"name":"S RECORD ST","SEGMENT_ID":400689,"L_F_ADD":150,"L_T_ADD":198,"R_F_ADD":151,"R_T_ADD":199,"ONE_WAY":"B","SPEED":1,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.8068378,32.7786061],[-96.8067353,32.7782682]]},
+{"name":"S RECORD ST","SEGMENT_ID":153130,"L_F_ADD":100,"L_T_ADD":148,"R_F_ADD":101,"R_T_ADD":149,"ONE_WAY":"B","SPEED":1,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.8069607,32.7790112],[-96.8068496,32.7786452]]},
+{"name":"N RECORD ST","SEGMENT_ID":117201,"L_F_ADD":201,"L_T_ADD":299,"R_F_ADD":200,"R_T_ADD":298,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.807175,32.7797672],[-96.8073251,32.7802672],[-96.8073808,32.7804109],[-96.8074246,32.7805031]]},
+{"name":"N RECORD ST","SEGMENT_ID":117139,"L_F_ADD":301,"L_T_ADD":399,"R_F_ADD":300,"R_T_ADD":398,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.8074246,32.7805031],[-96.8074503,32.7805575],[-96.8076205,32.7811095],[-96.8076442,32.7812114]]},
+{"name":"N RECORD ST","SEGMENT_ID":147460,"L_F_ADD":401,"L_T_ADD":499,"R_F_ADD":400,"R_T_ADD":498,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.8076442,32.7812114],[-96.807661,32.7812852]]},
+{"name":"N RECORD ST","SEGMENT_ID":116710,"L_F_ADD":1701,"L_T_ADD":1799,"R_F_ADD":1700,"R_T_ADD":1798,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.807661,32.7812852],[-96.8078687,32.7819966]]},
+{"name":"N RECORD ST","SEGMENT_ID":116702,"L_F_ADD":1801,"L_T_ADD":1899,"R_F_ADD":1800,"R_T_ADD":1898,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.8078687,32.7819966],[-96.8080859,32.7827493]]},
+{"name":"N RECORD ST","SEGMENT_ID":116666,"L_F_ADD":1901,"L_T_ADD":1999,"R_F_ADD":1900,"R_T_ADD":1998,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.8080859,32.7827493],[-96.8081825,32.7830907],[-96.8082772,32.7834053]]}
+],
+"pavement":[
+{"name":"S RECORD ST","sb_id":62662,"Dalroads_ID":153750,"Block":400,"FromName":"WOOD ST","ToName":"YOUNG ST","travel_dir":"Two Way","length_ft":280,"width_ft":50,"pave_type":"Asphalt","insp_year":2025,"cons_year":null,"rehab_year":2027,"rehab_type":"Microsurfacing","blend_pci":81.5,"blend_cond":"B","curb_nw_pct":80,"curb_se_pct":80,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.8063101,32.7767772],[-96.8060978,32.7760285]]},
+{"name":"S RECORD ST","sb_id":59548,"Dalroads_ID":148208,"Block":300,"FromName":"JACKSON ST","ToName":"WOOD ST","travel_dir":"Two Way","length_ft":279,"width_ft":50,"pave_type":"Asphalt","insp_year":2025,"cons_year":null,"rehab_year":2027,"rehab_type":"Microsurfacing","blend_pci":56.3,"blend_cond":"C","curb_nw_pct":80,"curb_se_pct":80,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.8065252,32.7775233],[-96.8063101,32.7767772]]},
+{"name":"S RECORD ST","sb_id":88617,"Dalroads_ID":404384,"Block":200,"FromName":"COMMERCE ST","ToName":"EOP","travel_dir":"Two Way","length_ft":10,"width_ft":0,"pave_type":"Unknown","insp_year":null,"cons_year":null,"rehab_year":null,"rehab_type":null,"blend_pci":null,"blend_cond":null,"curb_nw_pct":null,"curb_se_pct":null,"swlk_nw_pct":null,"swlk_se_pct":null,"geometry":[[-96.8067353,32.7782682],[-96.8067335,32.7782407]]},
+{"name":"S RECORD ST","sb_id":87067,"Dalroads_ID":400689,"Block":100,"FromName":"EOP","ToName":"COMMERCE ST","travel_dir":"Two Way","length_ft":127,"width_ft":0,"pave_type":"Concrete (JCP or CPCD)","insp_year":null,"cons_year":null,"rehab_year":null,"rehab_type":null,"blend_pci":null,"blend_cond":null,"curb_nw_pct":null,"curb_se_pct":null,"swlk_nw_pct":null,"swlk_se_pct":null,"geometry":[[-96.8068378,32.7786061],[-96.8067353,32.7782682]]},
+{"name":"S RECORD ST","sb_id":61552,"Dalroads_ID":153130,"Block":100,"FromName":"MAIN ST","ToName":"EOP","travel_dir":"Two Way","length_ft":137,"width_ft":0,"pave_type":"Concrete (JCP or CPCD)","insp_year":2009,"cons_year":null,"rehab_year":null,"rehab_type":null,"blend_pci":null,"blend_cond":null,"curb_nw_pct":null,"curb_se_pct":null,"swlk_nw_pct":null,"swlk_se_pct":null,"geometry":[[-96.8069607,32.7790112],[-96.8068496,32.7786452]]},
+{"name":"N RECORD ST","sb_id":47989,"Dalroads_ID":117201,"Block":200,"FromName":"ELM ST","ToName":"PACIFIC AVE","travel_dir":"Two Way","length_ft":279,"width_ft":30,"pave_type":"Asphalt","insp_year":2025,"cons_year":null,"rehab_year":2027,"rehab_type":"Slurry Seal","blend_pci":63.5,"blend_cond":"C","curb_nw_pct":80,"curb_se_pct":80,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.807175,32.7797672],[-96.8073251,32.7802672],[-96.8073808,32.7804109],[-96.8074246,32.7805031]]},
+{"name":"N RECORD ST","sb_id":47946,"Dalroads_ID":117139,"Block":300,"FromName":"PACIFIC AVE","ToName":"ROSS AVE","travel_dir":"Two Way","length_ft":267,"width_ft":33,"pave_type":"Asphalt Over Concrete","insp_year":2025,"cons_year":1994,"rehab_year":2027,"rehab_type":"Slurry Seal","blend_pci":63.5,"blend_cond":"C","curb_nw_pct":90,"curb_se_pct":90,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.8074246,32.7805031],[-96.8074503,32.7805575],[-96.8076205,32.7811095],[-96.8076442,32.7812114]]},
+{"name":"N RECORD ST","sb_id":67781,"Dalroads_ID":147460,"Block":400,"FromName":"ROSS AVE","ToName":"ROSS AVE","travel_dir":"Two Way","length_ft":27,"width_ft":0,"pave_type":"Unknown","insp_year":null,"cons_year":null,"rehab_year":null,"rehab_type":null,"blend_pci":null,"blend_cond":null,"curb_nw_pct":null,"curb_se_pct":null,"swlk_nw_pct":null,"swlk_se_pct":null,"geometry":[[-96.8076442,32.7812114],[-96.807661,32.7812852]]},
+{"name":"N RECORD ST","sb_id":68257,"Dalroads_ID":116710,"Block":1700,"FromName":"ROSS AVE","ToName":"CORBIN ST","travel_dir":"Two Way","length_ft":267,"width_ft":33,"pave_type":"Asphalt Over Concrete","insp_year":2025,"cons_year":1994,"rehab_year":2027,"rehab_type":"Slurry Seal","blend_pci":78.7,"blend_cond":"B","curb_nw_pct":90,"curb_se_pct":90,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.807661,32.7812852],[-96.8078687,32.7819966]]},
+{"name":"N RECORD ST","sb_id":67372,"Dalroads_ID":116702,"Block":1800,"FromName":"CORBIN ST","ToName":"MUNGER AVE","travel_dir":"Two Way","length_ft":282,"width_ft":33,"pave_type":"Asphalt Over Concrete","insp_year":2025,"cons_year":1978,"rehab_year":2027,"rehab_type":"Slurry Seal","blend_pci":64.4,"blend_cond":"C","curb_nw_pct":100,"curb_se_pct":90,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.8078687,32.7819966],[-96.8080859,32.7827493]]},
+{"name":"N RECORD ST","sb_id":68253,"Dalroads_ID":116666,"Block":1900,"FromName":"MUNGER AVE","ToName":"MCKINNEY AVE","travel_dir":"Two Way","length_ft":246,"width_ft":33,"pave_type":"Asphalt Over Concrete","insp_year":2025,"cons_year":1978,"rehab_year":2027,"rehab_type":"Slurry Seal","blend_pci":66.1,"blend_cond":"C","curb_nw_pct":90,"curb_se_pct":90,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.8080859,32.7827493],[-96.8081825,32.7830907],[-96.8082772,32.7834053]]}
+],
+"cbd":[
+{"name":"RECORD","CBD_ID":"1057.01","FROMNAME":"YOUNG","TONAME":"WOOD","EX_ROW":"80","EX_PAV":"45","PR_ROW":"64","PR_PAV":"45","OPERAT":"1 lane Southbound; 1 lane Northbound","DIRECTION":"TWO","ORDNC_NO":"# 30008","geometry":[[-96.8060904,32.7760301],[-96.8062974,32.7767797]]},
+{"name":"RECORD","CBD_ID":"1057.02","FROMNAME":"WOOD","TONAME":"JACKSON","EX_ROW":"80","EX_PAV":"45","PR_ROW":"80","PR_PAV":"36","OPERAT":"1 lane Southbound; 1 lane Northbound","DIRECTION":"TWO","ORDNC_NO":"# 25058","geometry":[[-96.8062974,32.7767797],[-96.8065087,32.7775268]]},
+{"name":"RECORD","CBD_ID":"1057.03","FROMNAME":"ELM","TONAME":"PACIFIC","EX_ROW":"80","EX_PAV":"60","PR_ROW":"80","PR_PAV":"33","OPERAT":"1 lane Southbound; 1 lane Northbound","DIRECTION":"TWO","ORDNC_NO":"# 13262","geometry":[[-96.807175,32.7797672],[-96.8074246,32.7805031]]},
+{"name":"RECORD","CBD_ID":"1057.04","FROMNAME":"PACIFIC","TONAME":"ROSS","EX_ROW":"80","EX_PAV":"44","PR_ROW":"80","PR_PAV":"33","OPERAT":"1 lane Southbound; 1 lane Northbound","DIRECTION":"TWO","ORDNC_NO":"# 13262","geometry":[[-96.8074246,32.7805031],[-96.8076523,32.7812469]]},
+{"name":"RECORD","CBD_ID":"1057.05","FROMNAME":"ROSS","TONAME":"CORBIN","EX_ROW":"80","EX_PAV":"44","PR_ROW":"80","PR_PAV":"33","OPERAT":"1 lane Southbound; 1 lane Northbound","DIRECTION":"TWO","ORDNC_NO":"# 13262","geometry":[[-96.8076523,32.7812469],[-96.8078687,32.7819966]]},
+{"name":"RECORD","CBD_ID":"1057.06","FROMNAME":"CORBIN","TONAME":"MUNGER","EX_ROW":"80","EX_PAV":"44","PR_ROW":"80","PR_PAV":"33","OPERAT":"1 lane Southbound; 1 lane Northbound","DIRECTION":"TWO","ORDNC_NO":"# 13262","geometry":[[-96.8078687,32.7819966],[-96.8080859,32.7827493]]},
+{"name":"RECORD","CBD_ID":"1057.07","FROMNAME":"MUNGER","TONAME":"WOODALL RODGERS","EX_ROW":"80","EX_PAV":"44","PR_ROW":"80","PR_PAV":"33","OPERAT":"1 lane Southbound; 1 lane Northbound","DIRECTION":"TWO","ORDNC_NO":"# 13262","geometry":[[-96.8080859,32.7827493],[-96.8082725,32.783409]]}
+],
+"plan":[
+
+],
+"lights":[
+{"name":"RECORD ST","OBJECTID":12598645,"PoleType":"ROAD","LightType":"LED","PoleLength":null,"geometry":[-96.8061572,32.7768789]},
+{"name":"RECORD ST","OBJECTID":12599800,"PoleType":"ROAD","LightType":"LED","PoleLength":null,"geometry":[-96.8063045,32.7771666]}
+],
+"signs":[
+{"name":"RECORD ST","OBJECTID":37992,"SIGN_TEXT":"RECORD ST","geometry":[-96.805937,32.7759743]},
+{"name":"RECORD ST","OBJECTID":37993,"SIGN_TEXT":"RECORD ST","geometry":[-96.8060069,32.776108]},
+{"name":"RECORD ST","OBJECTID":38013,"SIGN_TEXT":"RECORD ST","geometry":[-96.8062209,32.7761381]},
+{"name":"S RECORD ST","OBJECTID":36923,"SIGN_TEXT":"S RECORD ST","geometry":[-96.8063573,32.7774862]},
+{"name":"RECORD ST","OBJECTID":37882,"SIGN_TEXT":"RECORD ST","geometry":[-96.8064027,32.7766956]},
+{"name":"RECORD ST","OBJECTID":37869,"SIGN_TEXT":"RECORD ST","geometry":[-96.8064873,32.7768485]},
+{"name":"S RECORD ST","OBJECTID":36808,"SIGN_TEXT":"S RECORD ST","geometry":[-96.8066247,32.7782136]},
+{"name":"N RECORD ST","OBJECTID":36873,"SIGN_TEXT":"N RECORD ST","geometry":[-96.807345,32.7798383]}
+],
+"ramps":[
+{"name":"S RECORD ST","ID":30972,"SB_ID":59548,"COLLECTION":1673740800000,"SIDE_OF_RD":"Left","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.8062404,32.7768852]},
+{"name":"S RECORD ST","ID":31028,"SB_ID":59548,"COLLECTION":1673827200000,"SIDE_OF_RD":"Right","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.8063991,32.7774679]},
+{"name":"N RECORD ST","ID":30661,"SB_ID":47989,"COLLECTION":1673740800000,"SIDE_OF_RD":"Right","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.8071428,32.7798908]},
+{"name":"N RECORD ST","ID":28998,"SB_ID":47989,"COLLECTION":1672790400000,"SIDE_OF_RD":"Left","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.8073071,32.7798609]},
+{"name":"N RECORD ST","ID":34660,"SB_ID":68257,"COLLECTION":1673568000000,"SIDE_OF_RD":"Left","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.8077646,32.7813254]},
+{"name":"N RECORD ST","ID":31808,"SB_ID":68257,"COLLECTION":1673740800000,"SIDE_OF_RD":"Right","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"N","geometry":[-96.8077807,32.7819737]},
+{"name":"N RECORD ST","ID":31841,"SB_ID":67372,"COLLECTION":1673740800000,"SIDE_OF_RD":"Right","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"N","geometry":[-96.8078473,32.782099]},
+{"name":"N RECORD ST","ID":30110,"SB_ID":68253,"COLLECTION":1673827200000,"SIDE_OF_RD":"Right","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.8080351,32.7828354]}
+],
+"walks":[
+{"name":"S RECORD ST","ID":48158,"SB_ID":62662,"COLLECTION":1673827200000,"SIDE_OF_RD":"Left","WIDTH":0,"LENGTH_FT":207.21,"OBSTRUCTIO":"Multiple","DEFICIENCY":"None","geometry":[[-96.8062016,32.7767074],[-96.806203,32.7766983],[-96.8062006,32.776682],[-96.8061909,32.7766523],[-96.8060457,32.7761941],[-96.8060455,32.7761838],[-96.8060459,32.7761759],[-96.8060445,32.7761663],[-96.8060391,32.7761564]]},
+{"name":"S RECORD ST","ID":48304,"SB_ID":59548,"COLLECTION":1673827200000,"SIDE_OF_RD":"Left","WIDTH":0,"LENGTH_FT":216.96,"OBSTRUCTIO":"Multiple","DEFICIENCY":"None","geometry":[[-96.8063722,32.7774717],[-96.8063778,32.7774643],[-96.806382,32.7774557],[-96.8063828,32.777448],[-96.8063829,32.7774383],[-96.8062497,32.7769242],[-96.8062431,32.7769123],[-96.8062339,32.7769043],[-96.8062244,32.776898]]},
+{"name":"S RECORD ST","ID":43619,"SB_ID":62662,"COLLECTION":1673827200000,"SIDE_OF_RD":"Right","WIDTH":0,"LENGTH_FT":209.83,"OBSTRUCTIO":"Multiple","DEFICIENCY":"None","geometry":[[-96.8063842,32.7766725],[-96.8063771,32.7766653],[-96.8063726,32.7766574],[-96.8063706,32.77665],[-96.8062331,32.7761518],[-96.8062274,32.7761387],[-96.8062234,32.7761253],[-96.8062229,32.7761136]]},
+{"name":"S RECORD ST","ID":43953,"SB_ID":59548,"COLLECTION":1673827200000,"SIDE_OF_RD":"Right","WIDTH":0,"LENGTH_FT":212.44,"OBSTRUCTIO":"Multiple","DEFICIENCY":"None","geometry":[[-96.8065988,32.7774176],[-96.8065913,32.7774092],[-96.8065878,32.7773984],[-96.8065857,32.7773888],[-96.8064337,32.7768887],[-96.8064342,32.7768726],[-96.8064363,32.776862],[-96.8064412,32.7768537]]},
+{"name":"N RECORD ST","ID":43656,"SB_ID":47989,"COLLECTION":1672790400000,"SIDE_OF_RD":"Right","WIDTH":0,"LENGTH_FT":247.46,"OBSTRUCTIO":"Multiple","DEFICIENCY":"Damaged","geometry":[[-96.8071253,32.7798879],[-96.8071327,32.7798937],[-96.8071371,32.7799003],[-96.8071405,32.7799075],[-96.8071422,32.7799144],[-96.8071848,32.7800365],[-96.8071863,32.7800483],[-96.8071804,32.7800695],[-96.8071794,32.7800936],[-96.8072289,32.7802759],[-96.807235,32.7802843],[-96.8072351,32.7802843],[-96.8072552,32.7802882],[-96.8072626,32.7802995],[-96.8073067,32.7804271],[-96.8073068,32.7804272],[-96.8073593,32.7805212]]},
+{"name":"N RECORD ST","ID":43983,"SB_ID":47989,"COLLECTION":1672790400000,"SIDE_OF_RD":"Left","WIDTH":4.31,"LENGTH_FT":232.5,"OBSTRUCTIO":"Multiple","DEFICIENCY":"None","geometry":[[-96.8073309,32.7798571],[-96.8073295,32.779873],[-96.8073323,32.7798886],[-96.8073361,32.7799114],[-96.8073404,32.7799319],[-96.8074107,32.7802479],[-96.8074572,32.7803874],[-96.8075001,32.7804775]]},
+{"name":"N RECORD ST","ID":47632,"SB_ID":47946,"COLLECTION":1673740800000,"SIDE_OF_RD":"Right","WIDTH":0,"LENGTH_FT":246.85,"OBSTRUCTIO":"Multiple","DEFICIENCY":"Damaged","geometry":[[-96.8073593,32.7805212],[-96.8073818,32.7805772],[-96.8075412,32.7811248],[-96.8075627,32.7811772]]},
+{"name":"N RECORD ST","ID":49782,"SB_ID":47946,"COLLECTION":1673740800000,"SIDE_OF_RD":"Left","WIDTH":0,"LENGTH_FT":230.81,"OBSTRUCTIO":"Multiple","DEFICIENCY":"None","geometry":[[-96.8075002,32.7804776],[-96.8075275,32.7805359],[-96.8075276,32.7805362],[-96.8077165,32.7810605],[-96.807743,32.7810676]]},
+{"name":"N RECORD ST","ID":47008,"SB_ID":68257,"COLLECTION":1673740800000,"SIDE_OF_RD":"Right","WIDTH":0,"LENGTH_FT":215.99,"OBSTRUCTIO":"Multiple","DEFICIENCY":"None","geometry":[[-96.8076019,32.7813698],[-96.8077702,32.7819462]]},
+{"name":"N RECORD ST","ID":48786,"SB_ID":68257,"COLLECTION":1673568000000,"SIDE_OF_RD":"Left","WIDTH":0,"LENGTH_FT":245.68,"OBSTRUCTIO":"Multiple","DEFICIENCY":"None","geometry":[[-96.807779,32.7813244],[-96.80777,32.7813318],[-96.8077702,32.781341],[-96.8079541,32.7819778]]},
+{"name":"N RECORD ST","ID":47148,"SB_ID":67372,"COLLECTION":1673740800000,"SIDE_OF_RD":"Right","WIDTH":0,"LENGTH_FT":236.83,"OBSTRUCTIO":"Multiple","DEFICIENCY":"None","geometry":[[-96.8078089,32.7820797],[-96.8078242,32.7820826],[-96.8078352,32.782097],[-96.8078419,32.7821159],[-96.8079965,32.7826782],[-96.8079881,32.7827007]]},
+{"name":"N RECORD ST","ID":43132,"SB_ID":67372,"COLLECTION":1673740800000,"SIDE_OF_RD":"Left","WIDTH":0,"LENGTH_FT":282.11,"OBSTRUCTIO":"Multiple","DEFICIENCY":"None","geometry":[[-96.8079541,32.7819778],[-96.8081663,32.7827323]]},
+{"name":"N RECORD ST","ID":47854,"SB_ID":68253,"COLLECTION":1673740800000,"SIDE_OF_RD":"Right","WIDTH":0,"LENGTH_FT":204.96,"OBSTRUCTIO":"Multiple","DEFICIENCY":"None","geometry":[[-96.8080223,32.7828439],[-96.8080321,32.7828445],[-96.8080392,32.7828482],[-96.8081947,32.7833803]]},
+{"name":"N RECORD ST","ID":46024,"SB_ID":68253,"COLLECTION":1673740800000,"SIDE_OF_RD":"Left","WIDTH":0,"LENGTH_FT":224.13,"OBSTRUCTIO":"Multiple","DEFICIENCY":"None","geometry":[[-96.8081663,32.7827323],[-96.8082615,32.7830743],[-96.8083337,32.7833319]]}
+],
+"missing":[
+
+],
+"signals":[
+{"id":1291,"name":"Record-Young","geometry":[-96.8060978,32.7760285]},
+{"id":5,"name":"Record-Wood","geometry":[-96.8062974,32.7767797]},
+{"id":18,"name":"Commerce-Record","geometry":[-96.8067353,32.7782682]},
+{"id":17,"name":"Main-Record","geometry":[-96.8069607,32.7790112]},
+{"id":21,"name":"Elm-Record","geometry":[-96.807175,32.7797672]},
+{"id":1085,"name":"Pacific-Record","geometry":[-96.8074246,32.7805031]},
+{"id":514,"name":"Harry Hines-Record Crossing","geometry":[-96.844907,32.8181116]},
+{"id":1343,"name":"Record Crossing-Southwestern Medical","geometry":[-96.8469623,32.8176092]}
+],
+"terrain":[
+{"OBJECTID":810888,"Elevation":426,"geometry":[-96.8063118,32.7767803]},
+{"OBJECTID":810888,"Elevation":426,"geometry":[-96.8063278,32.7768366]},
+{"OBJECTID":810888,"Elevation":426,"geometry":[-96.8063284,32.7768386]},
+{"OBJECTID":810563,"Elevation":428,"geometry":[-96.8065019,32.7774483]},
+{"OBJECTID":485860,"Elevation":428,"geometry":[-96.8065709,32.7776908]},
+{"OBJECTID":485860,"Elevation":428,"geometry":[-96.8065991,32.7777896]},
+{"OBJECTID":485668,"Elevation":430,"geometry":[-96.8066568,32.7779923]},
+{"OBJECTID":485668,"Elevation":430,"geometry":[-96.8067064,32.7781667]},
+{"OBJECTID":484563,"Elevation":430,"geometry":[-96.8067272,32.7782396]},
+{"OBJECTID":484563,"Elevation":430,"geometry":[-96.8067431,32.7782935]},
+{"OBJECTID":484460,"Elevation":430,"geometry":[-96.8068167,32.7785322]},
+{"OBJECTID":481540,"Elevation":430,"geometry":[-96.8071015,32.7794557]},
+{"OBJECTID":481539,"Elevation":428,"geometry":[-96.8071154,32.7795005]},
+{"OBJECTID":481539,"Elevation":428,"geometry":[-96.8071262,32.7795355]},
+{"OBJECTID":481540,"Elevation":430,"geometry":[-96.8071559,32.7796319]},
+{"OBJECTID":484460,"Elevation":430,"geometry":[-96.8072445,32.7799191]},
+{"OBJECTID":476626,"Elevation":428,"geometry":[-96.8077338,32.7815555]},
+{"OBJECTID":476626,"Elevation":428,"geometry":[-96.8077543,32.7816253]},
+{"OBJECTID":810563,"Elevation":428,"geometry":[-96.8077705,32.7816807]},
+{"OBJECTID":810887,"Elevation":426,"geometry":[-96.8082749,32.7833975]}
+]
+}

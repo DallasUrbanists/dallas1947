@@ -1,5 +1,7 @@
 # Auditing a street
 
+[Young Street](young-street.md) follows RD-006 from Houston to Commerce through Preston. [Pacific Avenue](pacific-street.md) follows RD-007 from Houston to Main with separate ties at Hawkins. Use the -DT suffix to end either selection at Pearl.
+
 [Open the street crosswalk](street-crosswalk.md) for the complete block list and discrepancy queue. The [Main](main-street.md), [Commerce](commerce-street.md), [Elm](elm-street.md) and [Jackson](jackson-street.md) reconstructions extend their downtown ranges. Use RD-001-DT, RD-002-DT, RD-003-DT and RD-004-DT for the original limits. [Wood](wood-street.md) uses RD-005 for all 14 registered grid blocks. Run `node atlas/street-audit.mjs Wood Harwood Pearl both` to inspect the disputed eastern end. Five more cards cover alleys. Use the street ID for an unnamed alley. Its linked blocks establish the vicinity and remain outside its audit scope. A traced run has a segment ID even if it lacks surveyed junctions or block faces. Public service roads follow the same convention. Private drives belong to the serving frontage. The register powers the Streets tab and local queries. See [Phase 09](atlas-coverage.md) for the coverage report and review workflow.
 
 Use `node atlas/street-audit.mjs "West Commerce" Hampton Sylvan both` to select the western blocks. Commerce runs in register order from S100–S131 through S000–S038. Sorting the IDs would move the western approach to the wrong end.

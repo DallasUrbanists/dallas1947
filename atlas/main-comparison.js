@@ -14,7 +14,16 @@ function mainComparison(road,block){
  const commerce=road.id==='RD-002'
  const jackson=road.id==='RD-004'
  const wood=road.id==='RD-005'
- const history=wood?woodHistory:jackson?jacksonHistory:commerce?commerceHistory:elm?elmHistory:null
+ const added=road.id==='RD-006'?youngHistory:road.id==='RD-007'?pacificHistory:null
+ const history=added|| (wood?woodHistory:jackson?jacksonHistory:commerce?commerceHistory:elm?elmHistory:null)
+ if(added&&!block){
+  return `<section class="mainStudy"><h3>Following ${esc(road.aliases[0])} in 1947 · ${miles} mi</h3>
+   <p>${esc(added[0].note)}</p>
+   <div class="commerceStops">${added.filter(e=>e.block).map(e=>`<button data-go="streets/${road.id}/${e.block}">${esc(e.title)} →</button>`).join('')}</div>
+   <details><summary>What changed along ${esc(road.aliases[0])}?</summary>
+   ${added.map(e=>`<article><small>${esc(e.date)}</small><p>${esc(e.note)} ${e.url?link(e.url,e.title):''}</p></article>`).join('')}
+   ${sources}</details></section>`
+ }
  if(wood&&!block){
   const open=(id,title)=>`<button data-go="streets/RD-005/${id}">${esc(title)} →</button>`
   return `<section class="mainStudy"><h3>Following Wood in 1947 · ${miles} mi</h3>
@@ -78,7 +87,7 @@ function mainComparison(road,block){
  const contextPhoto=elm&&elmHistory.find(e=>e.context&&block.id.endsWith(e.block))
  const material=v=>v&&v!=='Unknown'?v:'No reading'
  const m=block.modern,p=block.block.parts[0],width=p.curbs[0]+p.curbs[1]
- const values=(arr,unit='')=>arr.length?esc([...new Set(arr)].sort((a,b)=>a-b).join(' / '))+unit:'No reading'
+ const values=(arr,unit='')=>arr.some(v=>v!=='--')?esc([...new Set(arr.filter(v=>v!=='--'))].sort((a,b)=>a-b).join(' / '))+unit:'No reading'
  const bar=(label,w,color)=>`<div class="mainBar"><span>${label}</span><i style="width:${100*w/60}%;background:${color}"></i><b>${w} ft</b></div>`
  const code=Number(block.id.slice(-3))
  const context=code===1||code===2?`The ${link('https://dallascityhall.com/departments/pnv/Documents/Comprehensive%20Transportation%20Plan%20for%20the%20Dallas%20Central%20Business%20District%202005.pdf#page=28','CBD transportation study')} describes narrowing to 36 ft. The plan lists 44 ft proposed and 52 ft existing. The pavement inventory also lists 52 ft. The finished curb line needs an independent check.`:
@@ -96,14 +105,14 @@ function mainComparison(road,block){
    <p>${history.filter(e=>block.claims.includes(e.id)&&e.url).map(citation).join(' · ')}</p>`:''}
   ${block.reconstruction?`<p>Approximate section · ${esc(block.basis)}. ${code===0?'Four lanes are approximate.':'Lane counts and walks are approximate. The flat profile uses local zero.'}</p>`:''}
   <details><summary>Modern records · ${road.referenceDate}</summary>
-  <p>${m.segments.length?'Nearby sections overlap this block.':'No surviving roadway match through Harwood Park.'} ${m.divided?'Some widths cover a single carriageway. Do not add them together.':''} A blank or zero width supplies no measurement.</p>
+  <p>${m.segments.length?'Nearby sections overlap this block.':wood?'No surviving roadway match through Harwood Park.':'No modern roadway matched this reach.'} ${m.divided?'Some widths cover a single carriageway. Do not add them together.':''} A blank or zero width supplies no measurement.</p>
   <dl>${[
    ['Inspections',values(m.inspections)],['Construction years',values(m.construction)],['Surface',esc(m.surfaces.map(material).join(' / ')||'No reading')],
    ...history?[
     ['CBD pavement',values(m.cbdWidths,' ft')],['CBD proposed',values(m.proposals,' ft')],
     ['CBD section IDs',values(m.cbd)],['City road IDs',values(m.roads)],['Speed · city',values(m.speeds,' mph')],
-    ...(jackson||wood)?m.operations.map(o=>['CBD '+o.id,esc(o.operation)]):[],
-   ...(jackson||wood)?m.access.map(o=>['OSM '+o.id,esc([o.kind,o.oneway==='yes'?'one-way':o.oneway==='no'?'two-way':null,o.bicycle?'bicycle · '+o.bicycle:null].filter(Boolean).join(' · '))]):[],
+    ...(jackson||wood||added)?m.operations.map(o=>['CBD '+o.id,esc(o.operation)]):[],
+   ...(jackson||wood||added)?m.access.map(o=>['OSM '+o.id,esc([o.kind,o.oneway==='yes'?'one-way':o.oneway==='no'?'two-way':null,o.bicycle?'bicycle · '+o.bicycle:null].filter(Boolean).join(' · '))]):[],
    ...commerce?m.planSections.map(t=>['Plan '+t.id,esc(t.text)]):m.plan.length?[['Thoroughfare plan','38 ft paving · 60 ft right-of-way']]:[]
    ]:[],
    ['CBD plan right-of-way',values(m.row,' ft')],['Lane tags · OSM',values(m.laneTags)],

@@ -418,6 +418,623 @@
         {"id":"RD-005-S014","from":"IN-181","to":"IN-182","survey":"dt-wood-harwood-pearl","grid":["H/12/-2"]}
       ]
     },
+    {
+      "id": "RD-006",
+      "type": "Street",
+      "name": "Young Street",
+      "aliases": [
+        "Young",
+        "Young St"
+      ],
+      "district": "Downtown",
+      "reference": "west to east",
+      "faces": [
+        "north",
+        "south"
+      ],
+      "sections": [],
+      "catalogRanges": [
+        {
+          "id": "RD-006-DT",
+          "name": "Young Street (downtown)",
+          "from": "IN-183",
+          "to": "IN-197"
+        }
+      ],
+      "intersections": {
+        "IN-183": "Houston",
+        "IN-184": "Record",
+        "IN-185": "Market",
+        "IN-186": "Austin",
+        "IN-187": "Lamar",
+        "IN-188": "Poydras",
+        "IN-189": "Marilla",
+        "IN-190": "Field",
+        "IN-191": "Akard",
+        "IN-192": "Browder",
+        "IN-193": "Ervay",
+        "IN-194": "St. Paul",
+        "IN-195": "Park Avenue",
+        "IN-196": "Harwood",
+        "IN-197": "Pearl",
+        "IN-198": "Preston",
+        "IN-147": "Commerce at Hawkins"
+      },
+      "segments": [
+        {
+          "id": "RD-006-S001",
+          "from": "IN-183",
+          "to": "IN-184",
+          "survey": "dt-young-houston-record",
+          "grid": [
+            "H/-1/-3"
+          ]
+        },
+        {
+          "id": "RD-006-S002",
+          "from": "IN-184",
+          "to": "IN-185",
+          "survey": "dt-young-record-market",
+          "grid": [
+            "H/0/-3"
+          ]
+        },
+        {
+          "id": "RD-006-S003",
+          "from": "IN-185",
+          "to": "IN-186",
+          "survey": "dt-young-market-austin",
+          "grid": [
+            "H/1/-3"
+          ]
+        },
+        {
+          "id": "RD-006-S004",
+          "from": "IN-186",
+          "to": "IN-187",
+          "survey": "dt-young-austin-lamar",
+          "grid": [
+            "H/2/-3"
+          ]
+        },
+        {
+          "id": "RD-006-S005",
+          "from": "IN-187",
+          "to": "IN-188",
+          "survey": "dt-young-lamar-poydras",
+          "grid": [
+            "H/3/-3"
+          ]
+        },
+        {
+          "id": "RD-006-S006",
+          "from": "IN-188",
+          "to": "IN-189",
+          "survey": "dt-young-poydras-marilla",
+          "grid": [
+            "H/4/-3",
+            "H/5/-3",
+            "H/6/-3"
+          ]
+        },
+        {
+          "id": "RD-006-S007",
+          "from": "IN-189",
+          "to": "IN-190",
+          "survey": "dt-young-marilla-field",
+          "grid": [
+            "H/6/-3"
+          ]
+        },
+        {
+          "id": "RD-006-S008",
+          "from": "IN-190",
+          "to": "IN-191",
+          "survey": "dt-young-field-akard",
+          "grid": [
+            "H/7/-3"
+          ]
+        },
+        {
+          "id": "RD-006-S009",
+          "from": "IN-191",
+          "to": "IN-192",
+          "survey": "dt-young-akard-browder",
+          "grid": [
+            "H/8/-3"
+          ]
+        },
+        {
+          "id": "RD-006-S010",
+          "from": "IN-192",
+          "to": "IN-193",
+          "survey": "dt-young-browder-ervay",
+          "grid": [
+            "H/9/-3"
+          ]
+        },
+        {
+          "id": "RD-006-S011",
+          "from": "IN-193",
+          "to": "IN-194",
+          "survey": "dt-young-ervay-stpaul",
+          "grid": [
+            "H/10/-3"
+          ]
+        },
+        {
+          "id": "RD-006-S012",
+          "from": "IN-194",
+          "to": "IN-195",
+          "survey": "dt-young-stpaul-parkavenue",
+          "grid": [
+            "H/11/-3"
+          ]
+        },
+        {
+          "id": "RD-006-S013",
+          "from": "IN-195",
+          "to": "IN-196",
+          "survey": "dt-young-parkavenue-harwood",
+          "grid": [
+            "H/11/-3"
+          ]
+        },
+        {
+          "id": "RD-006-S014",
+          "from": "IN-196",
+          "to": "IN-197",
+          "survey": "dt-young-harwood-pearl",
+          "grid": [
+            "H/12/-3"
+          ]
+        },
+        {
+          "id": "RD-006-S015",
+          "from": "IN-197",
+          "to": "IN-198",
+          "reconstruction": "east",
+          "endX": 2861.273,
+          "grid": [],
+          "trace": [
+            [
+              2525.534,
+              -901.002
+            ],
+            [
+              2861.273,
+              -1199.81
+            ]
+          ]
+        },
+        {
+          "id": "RD-006-S016",
+          "from": "IN-198",
+          "to": "IN-147",
+          "reconstruction": "east",
+          "endX": 3383,
+          "grid": [],
+          "trace": [
+            [
+              2861.273,
+              -1199.81
+            ],
+            [
+              3383,
+              -1619
+            ]
+          ]
+        }
+      ],
+      "sharedJunctions": {
+        "IN-147": "RD-002"
+      }
+    },
+    {
+      "id": "RD-007",
+      "gaps": [{"from":"IN-215","to":"IN-224","reason":"The two Hawkins controls differ by 72 ft. A street connection or registration error is possible. The transfer is outside Pacific stationing."}],
+      "type": "Avenue",
+      "name": "Pacific Avenue",
+      "aliases": [
+        "Pacific",
+        "Pacific Ave", "North Pacific Avenue", "N Pacific Ave", "North Pacific"
+      ],
+      "district": "Downtown",
+      "reference": "west to east",
+      "faces": [
+        "north",
+        "south"
+      ],
+      "sections": [],
+      "catalogRanges": [
+        {
+          "id": "RD-007-DT",
+          "name": "Pacific Avenue (downtown)",
+          "from": "IN-199",
+          "to": "IN-212"
+        }
+      ],
+      "intersections": {
+        "IN-199": "Houston",
+        "IN-200": "Record",
+        "IN-201": "Market",
+        "IN-202": "Austin",
+        "IN-203": "Lamar",
+        "IN-204": "Poydras",
+        "IN-205": "Griffin",
+        "IN-206": "Field",
+        "IN-207": "Akard",
+        "IN-208": "Ervay",
+        "IN-209": "St. Paul",
+        "IN-210": "Harwood",
+        "IN-211": "Olive",
+        "IN-212": "Pearl",
+        "IN-213": "Preston",
+        "IN-214": "Central",
+        "IN-215": "Hawkins (south leg)",
+        "IN-216": "Good",
+        "IN-217": "Cantegral",
+        "IN-218": "Crowdus",
+        "IN-219": "Junius",
+        "IN-220": "Walton",
+        "IN-221": "Worth",
+        "IN-222": "College",
+        "IN-223": "Main",
+        "IN-224": "Hawkins (north leg)"
+      },
+      "segments": [
+        {
+          "id": "RD-007-S001",
+          "from": "IN-199",
+          "to": "IN-200",
+          "survey": "dt-pacific-houston-record",
+          "grid": [
+            "H/-1/3"
+          ]
+        },
+        {
+          "id": "RD-007-S002",
+          "from": "IN-200",
+          "to": "IN-201",
+          "survey": "dt-pacific-record-market",
+          "grid": [
+            "H/0/3"
+          ]
+        },
+        {
+          "id": "RD-007-S003",
+          "from": "IN-201",
+          "to": "IN-202",
+          "survey": "dt-pacific-market-austin",
+          "grid": [
+            "H/1/3"
+          ]
+        },
+        {
+          "id": "RD-007-S004",
+          "from": "IN-202",
+          "to": "IN-203",
+          "survey": "dt-pacific-austin-lamar",
+          "grid": [
+            "H/2/3"
+          ]
+        },
+        {
+          "id": "RD-007-S005",
+          "from": "IN-203",
+          "to": "IN-204",
+          "survey": "dt-pacific-lamar-poydras",
+          "grid": [
+            "H/3/3"
+          ]
+        },
+        {
+          "id": "RD-007-S006",
+          "from": "IN-204",
+          "to": "IN-205",
+          "survey": "dt-pacific-poydras-griffin",
+          "grid": [
+            "H/4/3",
+            "H/5/3"
+          ]
+        },
+        {
+          "id": "RD-007-S007",
+          "from": "IN-205",
+          "to": "IN-206",
+          "survey": "dt-pacific-griffin-field",
+          "grid": [
+            "H/5/3",
+            "H/6/3"
+          ]
+        },
+        {
+          "id": "RD-007-S008",
+          "from": "IN-206",
+          "to": "IN-207",
+          "survey": "dt-pacific-field-akardn",
+          "grid": [
+            "H/7/3"
+          ]
+        },
+        {
+          "id": "RD-007-S009",
+          "from": "IN-207",
+          "to": "IN-208",
+          "survey": "dt-pacific-akardn-ervay",
+          "grid": [
+            "H/8/3",
+            "H/9/3"
+          ]
+        },
+        {
+          "id": "RD-007-S010",
+          "from": "IN-208",
+          "to": "IN-209",
+          "survey": "dt-pacific-ervay-stpaul",
+          "grid": [
+            "H/10/3"
+          ]
+        },
+        {
+          "id": "RD-007-S011",
+          "from": "IN-209",
+          "to": "IN-210",
+          "survey": "dt-pacific-stpaul-harwood",
+          "grid": [
+            "H/11/3"
+          ]
+        },
+        {
+          "id": "RD-007-S012",
+          "from": "IN-210",
+          "to": "IN-211",
+          "survey": "dt-pacific-harwood-olive",
+          "grid": [
+            "H/12/3"
+          ]
+        },
+        {
+          "id": "RD-007-S013",
+          "from": "IN-211",
+          "to": "IN-212",
+          "survey": "dt-pacific-olive-pearln",
+          "grid": [
+            "H/12/3"
+          ]
+        },
+        {
+          "id": "RD-007-S014",
+          "from": "IN-212",
+          "to": "IN-213",
+          "reconstruction": "east",
+          "endX": 2486,
+          "grid": [],
+          "trace": [
+            [
+              2212.916,
+              -2199.163
+            ],
+            [
+              2486,
+              -2279
+            ]
+          ]
+        },
+        {
+          "id": "RD-007-S015",
+          "from": "IN-213",
+          "to": "IN-214",
+          "reconstruction": "east",
+          "endX": 2989,
+          "grid": [],
+          "trace": [
+            [
+              2486,
+              -2279
+            ],
+            [
+              2698,
+              -2340
+            ],
+            [
+              2989,
+              -2443
+            ]
+          ]
+        },
+        {
+          "id": "RD-007-S016",
+          "from": "IN-214",
+          "to": "IN-215",
+          "reconstruction": "east",
+          "endX": 3245,
+          "grid": [],
+          "trace": [
+            [
+              2989,
+              -2443
+            ],
+            [
+              3245,
+              -2530
+            ]
+          ]
+        },
+        {
+          "id": "RD-007-S017",
+          "from": "IN-224",
+          "to": "IN-216",
+          "reconstruction": "east",
+          "endX": 3658.971,
+          "grid": [],
+          "trace": [
+            [
+              3174,
+              -2539
+            ],
+            [
+              3308,
+              -2618
+            ],
+            [
+              3617,
+              -2799
+            ],
+            [
+              3658.971,
+              -2824.182
+            ]
+          ]
+        },
+        {
+          "id": "RD-007-S018",
+          "from": "IN-216",
+          "to": "IN-217",
+          "reconstruction": "east",
+          "endX": 4200,
+          "grid": [],
+          "trace": [
+            [
+              3658.971,
+              -2824.182
+            ],
+            [
+              3702,
+              -2850
+            ],
+            [
+              4200,
+              -2955
+            ]
+          ]
+        },
+        {
+          "id": "RD-007-S019",
+          "from": "IN-217",
+          "to": "IN-218",
+          "reconstruction": "east",
+          "endX": 4840,
+          "grid": [],
+          "trace": [
+            [
+              4200,
+              -2955
+            ],
+            [
+              4840,
+              -3160
+            ]
+          ]
+        },
+        {
+          "id": "RD-007-S020",
+          "from": "IN-218",
+          "to": "IN-219",
+          "reconstruction": "east",
+          "endX": 5130,
+          "grid": [],
+          "trace": [
+            [
+              4840,
+              -3160
+            ],
+            [
+              5130,
+              -3292
+            ]
+          ]
+        },
+        {
+          "id": "RD-007-S021",
+          "from": "IN-219",
+          "to": "IN-220",
+          "reconstruction": "east",
+          "endX": 5580,
+          "grid": [],
+          "trace": [
+            [
+              5130,
+              -3292
+            ],
+            [
+              5580,
+              -3400
+            ]
+          ]
+        },
+        {
+          "id": "RD-007-S022",
+          "from": "IN-220",
+          "to": "IN-221",
+          "reconstruction": "east",
+          "endX": 5840,
+          "grid": [],
+          "trace": [
+            [
+              5580,
+              -3400
+            ],
+            [
+              5840,
+              -3480
+            ]
+          ]
+        },
+        {
+          "id": "RD-007-S023",
+          "from": "IN-221",
+          "to": "IN-222",
+          "reconstruction": "east",
+          "endX": 7292,
+          "grid": [],
+          "trace": [
+            [
+              5840,
+              -3480
+            ],
+            [
+              6209,
+              -3550
+            ],
+            [
+              6522,
+              -3558
+            ],
+            [
+              6855,
+              -3516
+            ],
+            [
+              7292,
+              -3389
+            ]
+          ]
+        },
+        {
+          "id": "RD-007-S024",
+          "from": "IN-222",
+          "to": "IN-223",
+          "reconstruction": "east",
+          "endX": 7736,
+          "grid": [],
+          "trace": [
+            [
+              7292,
+              -3389
+            ],
+            [
+              7510,
+              -3300
+            ],
+            [
+              7736,
+              -2955
+            ]
+          ]
+        }
+      ]
+    },
     {"id":"AL-001","name":"Clover Alley","type":"Alley","district":"Deep Ellum","area":"Between Commerce and Canton","ref":"Deep Ellum street plans. Continuations beyond the study remain unresolved.","publicAccess":null,"segments":[{"id":"AL-001-S001","source":"trace-canton-east"}]},
     {"id":"AL-002","name":"Taylor Alley","type":"Alley","district":"Deep Ellum","area":"Deep Ellum · south of Taylor","ref":"Sanborn · 23 and 24","publicAccess":null,"segments":[{"id":"AL-002-S001","source":"Taylor Alley"}]},
     {"id":"AL-003","name":"Unnamed alley","type":"Alley","district":"Downtown","area":"Main and Elm · Murphy to Field","ref":"Behind 1209 Main · Sanborn sheet 4","blocks":["RD-001-S008","RD-003-S008"],"publicAccess":null,"segments":[]},

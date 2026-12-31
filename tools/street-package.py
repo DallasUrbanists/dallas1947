@@ -19,7 +19,7 @@ def verify(folder, slug, title):
     lines = load(folder / (street + ' - centerline.geojson'))['features']
     strips = load(folder / (street + ' - pavement and walks.geojson'))['features']
     catalog = load(Path('atlas/street-register.json'))
-    road = next(r for r in catalog['streets'] if r['name'] == title + ' Street')
+    road = next(r for r in catalog['streets'] if title in r.get('aliases', []))
     with (folder / (street + '.csv')).open(encoding='utf-8-sig', newline='') as f:
         rows = list(csv.DictReader(f))
     ids = [s['id'] for s in road['segments']]
@@ -62,7 +62,7 @@ def verify(folder, slug, title):
                         assert pieces[value] == ring[last], (key, value, 'walk seam')
                     pieces[value] = ring[last]
             prior = pieces
-    page = folder / (title + ' Street Atlas.html')
+    page = folder / (road['name'] + ' Atlas.html')
     assert "location.hash='streets/" + road['id'] + "'" in page.read_text(encoding='utf-8')
     model = Path('atlas') / (slug + '-model.json')
     if model.exists():
@@ -87,8 +87,9 @@ def main():
     folder = Path('reports') / (slug + '-street')
     verify(folder, slug, title)
     args.out.mkdir(parents=True, exist_ok=True)
-    base = title + ' Street 1947'
-    for src, suffix in [(title + ' Street Atlas.html', ' - Atlas.html'), (title + ' 1947.csv', '.csv')]:
+    name = next(r['name'] for r in load(Path('atlas/street-register.json'))['streets'] if title in r.get('aliases', []))
+    base = name + ' 1947'
+    for src, suffix in [(name + ' Atlas.html', ' - Atlas.html'), (title + ' 1947.csv', '.csv')]:
         dest = args.out / (base + suffix)
         shutil.copyfile(folder / src, dest)
         assert dest.read_bytes() == (folder / src).read_bytes()

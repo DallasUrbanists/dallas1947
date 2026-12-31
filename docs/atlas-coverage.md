@@ -2,9 +2,13 @@
 
 Open [Jackson Street](../atlas/index.html#streets/RD-004). Turn on **Audit mode** at the foot of the index and choose **Coverage** below World Map. Filter the inventory, then open a measurement row for its evidence distribution, outstanding checks and disputed or missing records. Use Back to return to the previous page. The report retains filters and open rows until you disable Audit or reload. Map results show each block’s cross streets. Search for `RD-004-S006` and choose **Inspect block** to open the Poydras–Kendall record.
 
+## Young Street and Pacific Avenue review
+
+[Young](young-street.md) adds 16 sections and [Pacific](pacific-street.md) adds 24. Of the 40 sections, 27 match downtown surveys and 13 are Atlas-only. Commerce owns the shared Hawkins junction at the end of Young. Pacific retains two distinct Hawkins positions. The inventory now has 216 block alignments, 224 junctions, 98 grid pieces and 106 of 194 assigned survey ranges. Of 432 faces, 178 link to footprints. The new links comprise 12 on Young and 13 on Pacific. No additional walking or driving checks are credited. Review `374b0ca9fda36fd8` retains the 15 Jackson traversal blocks.
+
 ## Wood Street review
 
-[Wood](../atlas/index.html#streets/RD-005) adds 14 mapped blocks and 15 junctions. The survey now assigns 79 of 194 ranges. Of 352 faces, 153 have linked footprints, including 23 on Wood. The other five Wood faces have parcel references only. The disputed Harwood turn remains open. The 15-block traversal pilot still belongs to Jackson alone. See the [Wood notes](wood-street.md).
+[Wood](../atlas/index.html#streets/RD-005) adds 14 mapped blocks and 15 junctions. That review assigned 79 of 194 ranges. Of 352 faces, 153 have linked footprints, including 23 on Wood. The other five Wood faces have parcel references only. The disputed Harwood turn remains open. The 15-block traversal pilot still belongs to Jackson alone. See the [Wood notes](wood-street.md).
 
 ## Jackson Street review
 

@@ -1,0 +1,438 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "record-south-young",
+      "note": "D301 · 1950 Census sheet 8 shows Record continuing south of Young. Estimated to the Downtown model edge using the Record axis and the approach at V/0/-4. Provisional 52 ft matches the adjoining street. This is a study cutoff. The rail yard crossing, streetcar tracks, paving and sidewalks remain open.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-record-young-wood",
+      "sheets": [
+        "47",
+        "48"
+      ],
+      "note": "Young to Wood. Survey F1, F2. Earlier sheets also use the Jefferson name along this alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-record-wood-jackson",
+      "sheets": [
+        "47",
+        "48"
+      ],
+      "note": "Wood to Jackson. Survey E1, E2. Earlier sheets also use the Jefferson name along this alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-record-jackson-commerce",
+      "sheets": [
+        "1",
+        "2"
+      ],
+      "note": "Jackson to Commerce. Survey D1, D2. Earlier sheets also use the Jefferson name along this alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-record-commerce-main",
+      "sheets": [
+        "1",
+        "2"
+      ],
+      "note": "Commerce to Main. Survey C1, C2. Earlier sheets also use the Jefferson name along this alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-record-main-elm",
+      "sheets": [
+        "1",
+        "2"
+      ],
+      "note": "Main to Elm. Survey B1, B2. Earlier sheets also use the Jefferson name along this alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-record-elm-pacific",
+      "sheets": [
+        "1",
+        "2"
+      ],
+      "note": "Elm to Pacific. Survey A1, A2. Earlier sheets also use the Jefferson name along this alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "return-record",
+      "sheets": "D290 · sheet 8",
+      "note": "Pacific to McKinney along the east side of block 19.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "record-south-young",
+      "from": "record-south-young-start",
+      "to": "record-south-young-end",
+      "trace": [
+        [
+          -1837.246,
+          924.089
+        ],
+        [
+          -1928.79,
+          566.974
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        0,
+        368.66
+      ],
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-record-young-wood",
+      "from": "dt-record-young-wood-start",
+      "to": "dt-record-young-wood-end",
+      "trace": [
+        [
+          -1928.79,
+          566.974
+        ],
+        [
+          -1996.779,
+          296.55
+        ]
+      ],
+      "ties": [
+        "IN-169",
+        "IN-184"
+      ],
+      "grid": [
+        {
+          "key": "V/0/-3",
+          "name": "Record",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.4968,
+          "pr": 11.8872,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        368.66,
+        647.5
+      ],
+      "comparison": {
+        "pavement": [
+          62662
+        ],
+        "ways": [
+          1554056560
+        ],
+        "cbd": [
+          "1057.01"
+        ]
+      }
+    },
+    {
+      "id": "dt-record-wood-jackson",
+      "from": "dt-record-wood-jackson-start",
+      "to": "dt-record-wood-jackson-end",
+      "trace": [
+        [
+          -1996.779,
+          296.55
+        ],
+        [
+          -2061.571,
+          25.325
+        ]
+      ],
+      "ties": [
+        "IN-055",
+        "IN-169"
+      ],
+      "grid": [
+        {
+          "key": "V/0/-2",
+          "name": "Record",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.4968,
+          "pr": 11.8872,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        647.5,
+        926.36
+      ],
+      "comparison": {
+        "pavement": [
+          59548
+        ],
+        "ways": [
+          27940304
+        ],
+        "cbd": [
+          "1057.02"
+        ]
+      }
+    },
+    {
+      "id": "dt-record-jackson-commerce",
+      "from": "dt-record-jackson-commerce-start",
+      "to": "dt-record-jackson-commerce-end",
+      "trace": [
+        [
+          -2061.571,
+          25.325
+        ],
+        [
+          -2129.959,
+          -246.737
+        ]
+      ],
+      "ties": [
+        "IN-018",
+        "IN-055"
+      ],
+      "grid": [
+        {
+          "key": "V/0/-1",
+          "name": "Record",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 11.8872,
+          "pr": 12.4968,
+          "parkL": "transit",
+          "parkR": "transit",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        926.36,
+        1206.88
+      ],
+      "comparison": {
+        "pavement": [
+          88617
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-record-commerce-main",
+      "from": "dt-record-commerce-main-start",
+      "to": "dt-record-commerce-main-end",
+      "trace": [
+        [
+          -2129.959,
+          -246.737
+        ],
+        [
+          -2201.513,
+          -517.925
+        ]
+      ],
+      "ties": [
+        "IN-002",
+        "IN-018"
+      ],
+      "grid": [
+        {
+          "key": "V/0/0",
+          "name": "Record",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 11.8872,
+          "pr": 12.4968,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1206.88,
+        1487.35
+      ],
+      "comparison": {
+        "pavement": [
+          87067,
+          61552
+        ],
+        "ways": [
+          9958509
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-record-main-elm",
+      "from": "dt-record-main-elm-start",
+      "to": "dt-record-main-elm-end",
+      "trace": [
+        [
+          -2201.513,
+          -517.925
+        ],
+        [
+          -2272.698,
+          -787.585
+        ]
+      ],
+      "ties": [
+        "IN-002",
+        "IN-037"
+      ],
+      "grid": [
+        {
+          "key": "V/0/1",
+          "name": "Record",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.4968,
+          "pr": 11.8872,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1487.35,
+        1766.25
+      ],
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1307056990
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-record-elm-pacific",
+      "from": "dt-record-elm-pacific-start",
+      "to": "dt-record-elm-pacific-end",
+      "trace": [
+        [
+          -2272.698,
+          -787.585
+        ],
+        [
+          -2343.852,
+          -1057.209
+        ]
+      ],
+      "ties": [
+        "IN-037",
+        "IN-200"
+      ],
+      "grid": [
+        {
+          "key": "V/0/2",
+          "name": "Record",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.192,
+          "pr": 12.192,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1766.25,
+        2045.11
+      ],
+      "comparison": {
+        "pavement": [
+          47989
+        ],
+        "ways": [
+          1416843158,
+          1416647862
+        ],
+        "cbd": [
+          "1057.03"
+        ]
+      }
+    },
+    {
+      "id": "return-record",
+      "from": "return-record-start",
+      "to": "return-record-end",
+      "trace": [
+        [
+          -2343.852,
+          -1057.209
+        ],
+        [
+          -2414,
+          -1339
+        ],
+        [
+          -2478,
+          -1598
+        ],
+        [
+          -2545,
+          -1872
+        ],
+        [
+          -2603,
+          -2110
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        2045.11,
+        3129.32
+      ],
+      "comparison": {
+        "pavement": [
+          47946,
+          67781,
+          68257,
+          67372,
+          68253
+        ],
+        "ways": [
+          1416647862,
+          10011641
+        ],
+        "cbd": [
+          "1057.04",
+          "1057.05",
+          "1057.06",
+          "1057.07"
+        ]
+      }
+    }
+  ],
+  "gaps": []
+}

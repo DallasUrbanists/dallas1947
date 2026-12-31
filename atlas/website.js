@@ -52,13 +52,14 @@ function createAtlasWebsite(){
  for(const r of linesCatalog.services)add('routes/'+pamphletId(r),r.name,'routes',r.group,[...r.points,...r.companies.map(c=>linesCatalog.carriers[c])],img(linesCatalog.plates[r.image]))
  const cards=createAtlasCards(entries,read,save)
  const name=k=>{
+  if(k==='street-priorities')return 'Street reconstruction priorities'
   const entry=entries.get(k)
   return entry?.title==='Unnamed alley'?entry.title+' · '+entry.subtitle:entry?.title||titles[k]||k
  }
  function resolve(hash){
   const k=Object.hasOwn(aliases,hash)?aliases[hash]:hash.replace(/^(?:intersections|alleys)\//,'streets/')
   if(k==='coverage'&&!atlasAudit.on)return 'home'
-  if(entries.has(k)||validRoute(k)||/^search:q=/.test(k)||/^guide\/(read|audit|system|words):\d+$/.test(k)||k==='project')return k
+  if(k==='street-priorities'||entries.has(k)||validRoute(k)||/^search:q=/.test(k)||/^guide\/(read|audit|system|words):\d+$/.test(k)||k==='project')return k
   return 'home'
  }
  function keyOf(route){
@@ -264,6 +265,7 @@ function createAtlasWebsite(){
    <h2>Browse the index</h2><div class="webDirectory">${directory.map(k=>`<section><h3>${link(k)}</h3>${groups[k]?branches(k).map(p=>link(p)).join(''):'<p>'+descriptions[k]+'</p>'}</section>`).join('')}</div>`
  }
  function article(){
+  if(current==='street-priorities')return '<div id="streetPriorities"></div>'
   if(current==='home')return home()
   if(current==='project')return `<h1>Dallas 1947</h1><p>Explore Dallas on Sunday, March 2, 1947. Browse the illustrated Atlas or enter the city in the game.</p><div class="webLinks">${link('home','Read the Atlas')}<a href="../">Play Dallas 1947 ↗</a></div>`
   if(essays[current])return essay(current,{name,link,list,audit:atlasAudit.on})
@@ -299,6 +301,7 @@ function createAtlasWebsite(){
   $('#webLine nav').innerHTML=crumbs.join(' <span>›</span> ')
   $('#webLine').hidden=current==='home'||current==='world-map'
   panel.innerHTML=article()
+  if(current==='street-priorities')mountStreetPriorities(panel.querySelector('#streetPriorities'))
   panel.hidden=!panel.innerHTML
   if(route==='intersections')return 'streets'
   return route==='world-map'?'game-map':route
@@ -330,7 +333,7 @@ function createAtlasWebsite(){
   }
   drawTree(false)
   if(current==='streets'||current==='intersections')cards.mount(current,false)
-  if(!panel.hidden)panel.innerHTML=article()
+  if(!panel.hidden&&current!=='street-priorities')panel.innerHTML=article()
  }
  const focusables=()=>[...content.querySelectorAll('a,button,input,select,summary,[tabindex]')].filter(el=>el.getClientRects().length)
  history.scrollRestoration='manual'
