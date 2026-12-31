@@ -24,10 +24,10 @@ const facade=Function('STREET','entries',base+src('metric').split('function find
  return {p:points,c:colors}
 `)(JSON.parse(read('transport/streets/street.json')),sections)
 const pcc=Function('fs',cut(read('build.mjs'),'const glb=','const files=')+'return model')(fs)
-const data={MH:JSON.parse(read("dist/mh.json")),PEOPLE:JSON.parse(read('model/people.cache')).slice(0,1),PCC:pcc,facade}
+const data={MH:JSON.parse(read("dist/mh.json")),PEOPLE:JSON.parse(read('model/people.cache')),PCC:pcc,facade}
 const reviewFile=n=>read('people/'+n).trimEnd()+'\n\r\n'
 const script='const {MH,PEOPLE,PCC,facade}='+JSON.stringify(data)+';\n'+base+world.split('function town')[0]+world.slice(world.indexOf('function sedan'))+'\n'+cast.split('// Window seats')[0]+'\n'+reviewFile('figures.js')+'\n'+reviewFile('stage.js')
 new Function(script)
 fs.mkdirSync('dist',{recursive:true})
-fs.writeFileSync('dist/People_02.html',read('people/frame.html').trimEnd().concat('\r\n').replace('/*REVIEW*/',()=>script))
+fs.writeFileSync('dist/People_03.html',read('people/frame.html').trimEnd().concat('\r\n').replace('/*REVIEW*/',()=>script))
 console.log('Carson facade triangles',facade.p.length/9)

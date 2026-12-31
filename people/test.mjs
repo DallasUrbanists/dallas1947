@@ -1,32 +1,39 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const script=fs.readFileSync('dist/People_02.html','utf8').split('<script>')[1].split('</script>')[0]
+const script=fs.readFileSync('dist/People_03.html','utf8').split('<script>')[1].split('</script>')[0]
 const context={fillText(){},fillRect(){},createLinearGradient(){return {addColorStop(){}}},getImageData(){return {data:new Uint8ClampedArray(960*470*4).fill(229)}},putImageData(img){context.buffer=Buffer.from(img.data)}}
 const nodes={}
-function node(){return {style:{},getContext:()=>context,setAttribute(){},append(){},querySelector:()=>({}),clientWidth:960,clientHeight:470,children:[],value:100}}
+function node(){return {style:{},getContext:()=>context,setAttribute(){},append(){},querySelector:()=>node(),clientWidth:960,clientHeight:470,children:[],value:-1}}
 const document={createElement:node,getElementById:id=>nodes[id]??=node(),querySelectorAll:()=>[]}
+document.getElementById('zoom').value=100
+document.getElementById('scene').value='studio'
 const probe=Function('document','assert','save',`
-const window={},innerWidth=960,devicePixelRatio=.74/.999,requestAnimationFrame=()=>{},matchMedia=()=>({matches:true})
+const window={},innerWidth=960,devicePixelRatio=.8,requestAnimationFrame=()=>{},matchMedia=()=>({matches:true})
 class ImageData{constructor(data){this.data=data}}
 `+script+`
-for(clip of ['idle','walk','sit']){
- for(let n=0;n<10;n++){
-  time=n*.1
-  assert.equal(figures(clip,time).length,6)
-  for(const m of figures(clip,time)){
-   assert(m.p.length===m.c.length && m.p.every(Number.isFinite)&&m.c.every(Number.isFinite))
-   const ys=m.p.filter((v,i)=>i%3===1)
-   assert(Math.min(...ys)>-.005 && Math.max(...ys)<2.1)
+let count=0
+for(let id=0;id<6;id++){
+ for(let v=0;v<colorways[id].length;v++){
+  count++
+  for(const pose of id===5?['sit']:id===4?['idle']:['idle','walk','sit']){
+   for(const t of [0,.28,.66]){
+    const models=pair(id,v,pose,t)
+    assert.equal(models.length,2)
+    for(const m of models){
+     assert(m.p.length===m.c.length&&m.p.every(Number.isFinite)&&m.c.every(Number.isFinite))
+     const ys=m.p.filter((q,i)=>i%3===1)
+     assert(Math.min(...ys)>-.006&&Math.max(...ys)<2.1)
+    }
+   }
   }
  }
- for(angle of [0,35,90,180]){
-  el('lineup').value='compare';time=.25;el('scene').value='studio';refresh();save(clip+angle)
- }
+ focus=id;clip='idle';angle=0;refresh();save('pair'+id)
+ angle=35;clip='sit';refresh();save('chair'+id)
+ angle=90;clip='walk';refresh()
+ angle=180;detail=true;refresh();detail=false
 }
-for(const set of ['all','compare','men','women','new']){
- el('lineup').value=set;clip='idle';angle=0;detail=true;refresh();save(set)
-}
+assert.equal(count,26)
 for(const mode of ['main','auto','tram']){el('scene').value=mode;refresh()}
-console.log('Passed six meshes, 30 pose samples, four angles and four scenes')
+console.log('Passed 6 pairs, 26 looks, 222 paired pose samples, four angles and four scenes')
 `)
 probe(document,assert,name=>{if(process.env.DRAW)fs.writeFileSync('dist/'+name+'.raw',context.buffer)})

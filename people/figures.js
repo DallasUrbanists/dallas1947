@@ -1,5 +1,5 @@
 // Dimensions in metres. Retarget the player's clips onto original tailored silhouettes.
-const player=actor(0,2), suit=cast[0]
+const suit=cast[0]
 const add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i])
 const mul=(a,k)=>a.map(x=>x*k), lerp=(a,b,t)=>add(a,mul(sub(b,a),t))
 function bones(clip,t){
@@ -7,33 +7,45 @@ function bones(clip,t){
  const M=Array.from({length:300},(_,j)=>mix(mat[i*300+j],mat[(i+1)%n*300+j],f-i)/8192)
  return (k,x,y,z,w=1)=>[0,1,2].map(d=>{let j=k*12+d*4;return M[j]*x+M[j+1]*y+M[j+2]*z+M[j+3]*w})
 }
-function baseline(clip,t,adjust){
- const b=player.pose(clip,t),p=b.p.slice(),joint=bones(clip,t)
- const chin=mul(joint(5,0,1.5,0),1.023)
- let floor=Infinity
- for(let i=0;i<p.length;i+=3){
-  const j=suit.index[i/3]*8,id=suit.jw[j]
-  if(adjust){
-   const h=id===5?.59:id===4?.75:1
-   if(h<1){
-    p[i]=chin[0]+(p[i]-chin[0])*h
-    p[i+2]=chin[2]+(p[i+2]-chin[2])*h
-    if(id===5)p[i+1]=chin[1]+(p[i+1]-chin[1])*.66+.014
-   }else{
-    p[i]*=.92
-    if(id<=3)p[i+2]*=.8
-   }
-  }
-  floor=Math.min(floor,p[i+1])
+function ruthPin(tri,x,y,z){
+ function patch(x,y,z,w,h,col){
+  const a=[x-w,y+h,z],d=[x+w,y+h,z],f=[x-w,y-h,z],g=[x+w,y-h,z]
+  tri(col,a,d,f);tri(col,d,g,f)
  }
- for(let i=1;i<p.length;i+=3)p[i]-=floor
- return {p,c:b.c}
+ patch(x,y,z,.062,.023,'903222')
+ const lines=['110010101110101','101010100100101','110010100100111','101010100100101','101011100100101']
+ lines.forEach((line,row)=>[...line].forEach((bit,i)=>{
+  if(bit==='1')patch(x+(i-7)*.006,y+(2-row)*.006,z+.001,.0031,.0031,'fff4dc')
+ }))
 }
-function tailor(female,clip,t,mh=false){
+const originals=new Map()
+function pair(id,variant,pose,t){
+ const key=id*10+variant
+ if(!originals.has(key))originals.set(key,actor(id,variant))
+ const clip=id===4?'idle':id===5?'sit_desk':pose
+ const raw=originals.get(key).pose(clip,t),p=raw.p.slice()
+ let floor=Infinity
+ for(let i=1;i<p.length;i+=3)floor=Math.min(floor,p[i])
+ for(let i=1;i<p.length;i+=3)p[i]-=floor
+ let c=raw.c
+ if(id===4){
+  const pos=Array.from(p),colors=Array.from(c)
+  ruthPin((col,...points)=>{for(const v of points){pos.push(...v);colors.push(...rgb(col))}},-.092,1.158,.164)
+  return [{p:pos,c:colors},tailor(id,variant,clip,t)]
+ }
+ const adjusted=tailor(id,variant,id===5?'sit':clip,t)
+ return [{p,c:raw.c},adjusted]
+}
+function tint(col,f){
+ return rgb(col).map(v=>Math.round(255*clamp(v*f,0,1)).toString(16).padStart(2,'0')).join('')
+}
+function tailor(id,variant,clip,t){
+ const female=[1,3,4].includes(id),ruth=id===4,driver=id===5,scarf=id===2,felt=id===3
  const seated=clip==='sit',J=bones(clip,t),b=new Batch()
- const skin=female?'b87651':'da9b70',shade=female?'925334':'b96d47',hair=female?'352221':'422b23'
- const wool=female?'1b6867':'34465a',dark=female?'114846':'1e2a3c',light=female?'358681':'526780'
- const leather=female?'582e26':'412d28',white='f9eed4',accent=female?'f6ce76':'963a31'
+ const [wool,trim,accent,skin,hair,pants]=colorways[id][variant].split(' ')
+ const dark=ruth?wool:driver?trim:female?trim:pants,light=tint(wool,1.28)
+ const white=driver?'b3cbda':felt?trim:ruth?wool:scarf?'cdb695':'faefd7'
+ const leather=ruth?'48342a':female?tint(pants,.65):'392c26'
  let point=(x,y,z)=>[x,y,z]
  function tri(c,a,d,e){const color=rgb(c);for(const v of [a,d,e])b.vert(point(...v),color,[-1,-1])}
  // Elliptic sections with independent front/back displacement.
@@ -88,7 +100,7 @@ function tailor(female,clip,t,mh=false){
    const k=(j+1)%20,l=rows[i-1],r=rows[i];tri(dark,l[j],l[k],r[j]);tri(dark,r[j],l[k],r[k])
   }
  }
- if(mh){
+ {
   const model=MH[+female],{eye,crown,shoulder,elbow}=model
   const palette=[skin,wool,white].map(rgb)
   const idle=clip==='idle'?.006*sin(t*PI/2):0
@@ -107,8 +119,8 @@ function tailor(female,clip,t,mh=false){
     z=mix(z,elbow[2]+.048,.4*relax)
    }
    const p=[x,y,z]
-   const a=seated?-.30:stride*side*.37
-   const r=pivot(p,elbow,seated?-.79:-.04-Math.abs(stride)*.11)
+   const a=seated?(driver?-.61:-.30):stride*side*.37
+   const r=pivot(p,elbow,seated?(driver?-1.03:-.79):-.04-Math.abs(stride)*.11)
    const q=lerp(p,pivot(lerp(p,r,fore),shoulder,a),arm)
    if(arm<.2&&y>shoulder[1]+.015&&y<shoulder[1]+.107&&Math.abs(x)<.12){
     const cut=clamp((y-shoulder[1]-.015)/.05,0,1)
@@ -116,7 +128,7 @@ function tailor(female,clip,t,mh=false){
    }
    if(arm<.1&&y<.06)q[0]*=.96
    if(seated){
-    q[0]-=side*fore*.092
+    q[0]-=side*fore*(driver?.053:.092)
     if(y<.035&&arm<.2)q[1]=Math.max(y,.002)
    }
    return torso(...q)
@@ -128,8 +140,8 @@ function tailor(female,clip,t,mh=false){
   const sy=shoulder[1],w=female?.157:.177
   // A continuous coat skirt covers the waist and matches the reference trousers.
   loft(wool,[[seated?0:-.083,w+.018,.147,.016],[.04,w+.011,.151,.015],[.155,w-.008,.128,.023],[.245,w-.005,.122,.026]],18)
-  if(female)loft(dark,[[.13,.158,.141,.023],[.16,.154,.138,.023]],18)
-  for(const s of [-1,1]){
+  if(female)loft(ruth?trim:dark,[[.13,.158,.141,.023],[.16,.154,.138,.023]],18)
+  if(!ruth)for(const s of [-1,1]){
    const top=[s*.07,sy+.058,.1],corner=[s*.128,sy-.015,.143]
    const fold=[s*.073,sy-.113,.179],tip=[0,.206,.172]
    tri(light,top,corner,fold);tri(light,top,fold,tip)
@@ -137,12 +149,12 @@ function tailor(female,clip,t,mh=false){
    const shirt=[[0,sy+.058,.134],[s*.07,sy+.048,.118],[s*.068,sy-.053,.173],[0,sy-.053,.18]]
    tri(white,shirt[0],shirt[1],shirt[2]);tri(white,shirt[0],shirt[2],shirt[3])
    tri(white,shirt[2],shirt[3],[0,.226,.183])
-   tri('e3d3b4',shirt[1],[0,sy+.034,.146],[s*.047,sy-.048,.182])
+   tri(tint(white,.87),shirt[1],[0,sy+.034,.146],[s*.047,sy-.048,.182])
   }
   loft(wool,[[sy+.024,.144,.101,.012],[sy+.065,.109,.095,.012],[sy+.094,.073,.084,.012],[sy+.091,.053,.071,.012]],20)
   loft(white,[[sy+.025,.088,.104,.017],[sy+.06,.085,.099,.017],[sy+.09,.078,.09,.019]],16)
-  if(!female)loft(accent,[[.228,.003,.004,.186],[.3,.021,.008,.188],[sy-.046,.012,.008,.184],[sy-.017,.022,.012,.169],[sy+.023,.014,.011,.149]],8)
-  for(const y of [.023,.099,.172])oval(female?accent:dark,0,y,.166-.06*y,.008,.008,.005,6)
+  if(id===0)loft(trim,[[.228,.003,.004,.186],[.3,.021,.008,.188],[sy-.046,.012,.008,.184],[sy-.017,.022,.012,.169],[sy+.023,.014,.011,.149]],8)
+  if(!ruth)for(const y of [.023,.099,.172])oval(driver?accent:dark,0,y,.166-.06*y,.008,.008,.005,6)
   const [ex,ey,ez]=eye
   for(const s of [-1,1]){
    oval('f1dfc7',ex*s,ey,ez+.003,.012,.005,.011,8)
@@ -157,70 +169,53 @@ function tailor(female,clip,t,mh=false){
    oval(hair,0,ey-.049,hz-.061,.093,.056,.056)
    oval(hair,-.029,ey+.071,hz+.047,.066,.047,.055)
    oval(hair,.05,ey+.058,hz+.047,.048,.044,.049)
-   loft('873835',[[crown-.054,.108,.12,hz],[crown-.026,.119,.127,hz,-.013],[crown+.012,.091,.096,hz,-.023],[crown+.029,0,0,hz,-.024]],18)
-   oval(accent,-.1,crown-.016,hz+.057,.018,.012,.016)
+   if(ruth){
+    for(const s of [-1,1])oval(hair,s*.068,ey-.009,hz-.015,.035,.094,.084)
+    oval(hair,0,ey+.078,hz,.095,.054,.105)
+    oval(hair,0,ey-.046,hz-.059,.096,.071,.059)
+   }else if(felt){
+    loft(accent,[[ey+.046,0,0,hz],[ey+.042,.129,.146,hz],[ey+.055,.131,.148,hz],[ey+.065,.104,.119,hz],[crown+.012,.097,.11,hz],[crown+.029,.071,.08,hz],[crown+.03,0,0,hz]],18)
+    loft(tint(accent,.68),[[ey+.06,.107,.121,hz],[ey+.082,.105,.12,hz]],18)
+    oval(wool,.103,ey+.073,hz+.043,.017,.021,.025)
+   }else loft(accent,[[crown-.054,.108,.12,hz],[crown-.026,.119,.127,hz,-.013],[crown+.012,.091,.096,hz,-.023],[crown+.029,0,0,hz,-.024]],18)
+   if(id===1)oval('deb975',-.1,crown-.016,hz+.057,.018,.012,.016)
   }else{
    const y=ey+.05
-   loft('685044',[[y,0,0,hz],[y,.144,.165,hz+.009],[y+.008,.145,.166,hz+.009],[y+.014,.101,.118,hz],[y+.092,.088,.104,hz],[y+.104,.06,.076,hz],[y+.093,0,0,hz]],20)
-   loft('382f2e',[[y+.013,.102,.119,hz],[y+.04,.098,.116,hz]],20)
+   if(driver){
+    loft(trim,[[y-.009,0,0,hz],[y-.012,.102,.122,hz],[y+.04,.107,.118,hz],[y+.067,.131,.145,hz+.007],[y+.088,.122,.139,hz+.008],[y+.093,0,0,hz]],18)
+    loft(accent,[[y+.003,.105,.125,hz],[y+.024,.108,.125,hz]],18)
+    oval('242428',0,y-.009,hz+.091,.095,.01,.083)
+    oval(accent,0,y+.049,hz+.142,.018,.02,.006)
+    for(const s of [-1,1])oval(accent,s*.136,sy+.009,.097,.019,.007,.013)
+   }else if(scarf){
+    loft(trim,[[y-.012,.097,.112,hz],[y+.053,.11,.124,hz],[y+.083,.092,.103,hz],[y+.09,0,0,hz]],16)
+    oval(tint(trim,.79),0,y-.005,hz+.085,.102,.014,.067)
+    oval(hair,0,ey-.059,ez+.022,.033,.009,.011)
+    loft(accent,[[sy-.028,.126,.132,.035],[sy+.033,.128,.138,.03],[sy+.082,.103,.111,.025],[sy+.083,.064,.079,.023]],16)
+    loft(accent,[[.294,.045,.009,.188,.034],[sy+.03,.054,.018,.175,.03]],8)
+    loft(tint(accent,.76),[[.315,.046,.01,.189,.034],[.332,.046,.01,.189,.034]],8)
+   }else{
+   loft(trim,[[y,0,0,hz],[y,.144,.165,hz+.009],[y+.008,.145,.166,hz+.009],[y+.014,.101,.118,hz],[y+.092,.088,.104,hz],[y+.104,.06,.076,hz],[y+.093,0,0,hz]],20)
+   loft(tint(trim,.54),[[y+.013,.102,.119,hz],[y+.04,.098,.116,hz]],20)
   }
-  if(female)for(let i=0;i<b.p.length;i++)b.p[i]*=.946
+   }
+  if(ruth){
+   // Wrap apron follows the front half of the skirt.
+   const row=(y,w,z)=>Array.from({length:13},(_,k)=>[w*sin((k-6)*.195),y,z*cos((k-6)*.195)+.02])
+   const rows=[row(.145,.178,.165),row(-.06,.211,.169),row(-.245,.233,.199),row(-.45,.253,.221)]
+   for(let k=1;k<rows.length;k++)for(let i=0;i<12;i++){
+    const a=rows[k-1],d=rows[k];tri(trim,a[i],d[i],a[i+1]);tri(trim,a[i+1],d[i],d[i+1])
+   }
+   loft(trim,[[.11,.187,.174,.018],[.154,.179,.164,.018]],18)
+   ruthPin(tri,-.094,.348,.175)
+  }
+  const scale=[1,.965,.993,.943,.947,1][id]*(id<4?[1,.983,1.023,1.007,.971,1.016][variant]:1)
+  const width=[1,.96,1.088,1.04,.992,1.09][id]
+  for(let i=0;i<b.p.length;i+=3){
+   const face=clamp((b.p[i+1]-hipY-.54)/.095,0,1)
+   b.p[i]*=scale*mix(width,[1,.986,1.08,.964,1.044,1.062][id],face)
+   b.p[i+1]*=scale;b.p[i+2]*=scale*mix(width,1,face)
+  }
   return b
  }
- const sy=female?.51:.555,neck=sy+.064
- const S=female?.184:.211
- const trunk=(x,y,z)=>body(x,y*sy/.555,z)
- point=trunk
- loft(wool,[[seated?0:-.1,0,0],[seated?.004:-.095,.198,.14],[.045,.194,.137],[.17,female?.143:.171,.116],[.275,.164,.12],[.385,.191,.149,.013],[.486,S+.009,.136],[.534,S,.112],[.57,.122,.086],[.586,.061,.065],[.59,0,0]],16)
- loft(skin,[[.524,.062,.063],[.692,.053,.064]])
- tri(white,[-.091,.557,.115],[0,.309,.184],[.091,.557,.115])
- for(const s of [-1,1]){
-  tri(light,[s*.071,.561,.111],[s*.151,.477,.12],[0,.274,.15])
-  tri(light,[s*.134,.472,.126],[s*.149,.446,.123],[0,.274,.15])
-  tri(white,[s*.071,.566,.114],[s*.05,.473,.151],[0,.527,.137])
-  const pocket=s*.126
-  if(!female)tri(dark,[pocket-.048,.089,.121],[pocket+.04,.089,.121],[pocket+.036,.067,.12])
-  if(!female)tri(dark,[pocket-.048,.089,.121],[pocket+.036,.067,.12],[pocket-.046,.07,.12])
- }
- if(!female)loft(accent,[[.312,.004,.005,.162],[.392,.026,.01,.163],[.496,.012,.009,.141],[.523,.022,.013,.138],[.534,.014,.01,.134]],6)
- else {loft(dark,[[.155,.151,.12],[.189,.15,.122]],16);oval(accent,0,.175,.124,.026,.018,.006)}
- for(const y of [.04,.121,.218,.278])oval(female?accent:dark,0,y,y<.14?.139:.124,.009,.009,.005,6)
- for(const s of [-1,1]){
-  const shoulder=body(S*s,sy-.044,0)
-  const elbow=add(shoulder,[s*.044,-.29,(seated?.092:-s*stride*.088)-.015])
-  const wrist=add(elbow,[s*(seated?-.105:-.018),seated?-.091:-.242,seated?.195:.055-s*stride*.084])
-  point=(x,y,z)=>add(y<1?lerp(shoulder,elbow,y):lerp(elbow,wrist,y-1),seated&&y>=1?[x,z*.96,z*.29]:[x,0,z])
-  loft(wool,[[-.224,0,0],[-.154,.05,.061],[0,.073,.091],[.21,.07,.082],[.72,.057,.069],[1,.058,.065],[1.32,.057,.067],[1.91,.049,.056],[1.93,0,0]])
-  loft(white,[[1.89,.046,.054],[2,.043,.048],[2.01,0,0]])
-  point=(x,y,z)=>add(wrist,seated?[x,-z,-y]:[x,y,z])
-  loft(skin,[[.026,0,0],[0,.026,.035],[-.055,.028,.044],[-.109,.022,.042,.005],[-.154,.014,.033,.012],[-.17,0,0,.019]],8)
-  oval(skin,-s*.023,-.061,.034,.015,.043,.016,6)
- }
- const head=body(0,neck,.015)
- point=(x,y,z)=>add(head,J(5,x,y,z,0))
- loft(skin,[[-.021,0,0,.059],[-.013,.033,.041,.049],[.012,.057,.066,.027],[.054,.072,.083,.015],[.094,.079,.092,.004],[.142,.078,.095],[.182,.064,.079],[.213,.031,.047],[.219,0,0]],16)
- for(const s of [-1,1]){
-  oval(skin,s*.077,.074,0,.012,.023,.016,8)
-  oval(hair,s*.033,.09,.091,.014,.004,.004,6)
-  oval(hair,s*.033,.104,.091,.021,.003,.004,6)
-  if(female){oval(accent,s*.078,.052,.018,.007,.009,.007,6);oval(hair,s*.079,.115,-.025,.025,.064,.063)}
- }
- tri(skin,[-.014,.053,.097],[0,.058,.121],[0,.099,.096])
- tri(shade,[.014,.053,.097],[0,.058,.121],[0,.099,.096])
- oval(female?'882e33':'994e3b',0,.028,.096,.023,.005,.004,8)
- oval(hair,0,.119,-.042,.085,.098,.072)
- if(female){
-  oval(hair,0,.053,-.081,.094,.059,.061)
-  oval(hair,-.028,.167,.048,.071,.047,.057)
-  oval(hair,.054,.155,.045,.046,.04,.052)
-  loft('873835',[[.179,.105,.114,-.014],[.201,.126,.127,-.022,-.01],[.238,.097,.098,-.032,-.02],[.251,0,0,-.031,-.026]],16)
-  oval(accent,-.097,.212,.053,.021,.013,.019)
- }else{
-  loft('685044',[[.143,.001,.001],[.141,.14,.172,.012],[.15,.141,.174,.011],[.154,.097,.115],[.208,.088,.11],[.241,.084,.103],[.252,.06,.077],[.239,0,0]],20)
-  loft('382f2e',[[.153,.099,.117],[.179,.096,.116]],20)
- }
- const scale=female?.946:1
- for(let i=0;i<b.p.length;i++)b.p[i]*=scale
- return b
 }
-function figures(clip,t){return [baseline(clip,t,false),baseline(clip,t,true),tailor(false,clip,t),tailor(true,clip,t),tailor(false,clip,t,true),tailor(true,clip,t,true)]}
