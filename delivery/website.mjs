@@ -1,3 +1,4 @@
+import {networkModule} from './network.mjs'
 import {encodePoses,decodePoses} from './poses.mjs'
 import {splitAtlas} from './atlas.mjs'
 // Package the exact standalone revision without editing its offline entry point.
@@ -67,7 +68,7 @@ for(const key of ['TERRAIN','RAIL','COACHES','DENISON','THROUGH','PEOPLE']){
  if(offset<0||finish<0)throw Error('Missing '+key)
  const raw=game.slice(offset+token.length,finish).replace('/*CAST_BEGIN*/','').replace('/*CAST_END*/','')
  const value=JSON.parse(raw)
- const code='export default '+JSON.stringify(value)
+ const code=key==='PEOPLE'?'export default '+JSON.stringify(value):networkModule(key,value)
  const path=moduleFile(key.toLowerCase(),code)
  game=game.slice(0,offset)+'\nimport '+key+' from '+JSON.stringify(path)+game.slice(finish)
 }
