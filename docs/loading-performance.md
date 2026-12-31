@@ -15,3 +15,7 @@ Run node delivery/website.mjs after the normal build. The new dist/web shell use
 ## 03 · Load shared map and Atlas artwork on demand
 
 Verified the embedded Atlas matches the standalone source before splitting out building portraits, licensed photographs and vehicle illustrations. The shared HTML is 8,321,629 bytes before gzip. It is fetched on demand or shortly after play begins, subject to visibility and network preferences. Map initialization remains deferred to opening. A missing map can be retried or cancelled without reloading the game. The existing game module is now 12,469,739 gzip bytes before animation compression.
+
+## 04 · Encode character motion with reversible coordinate deltas
+
+All 3,607,959 signed pose coordinates round-tripped byte for byte for the six actors, including tests of signed overflow. Levels, colors and poses are preserved. The browser decodes on first use per actor. Gzip cast data fell from 6,695,559 to 1,782,698 bytes. One Node run decoded all six in 55 ms, which is not a phone benchmark. Run node tests/delivery-poses.mjs.

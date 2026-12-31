@@ -1,3 +1,4 @@
+import {encodePoses,decodePoses} from './poses.mjs'
 import {splitAtlas} from './atlas.mjs'
 // Package the exact standalone revision without editing its offline entry point.
 import fs from 'node:fs'
@@ -48,6 +49,11 @@ const reel=once(title,"image.src='data:image/webp;base64,'+frame.data",
  "image.fetchPriority=r.history.length?'low':'high';image.src=frame.url")
 const early=once(read('delivery/intro.js'),'/* reel */',reel)
 const cdn=game.match(/s.src='(https:\/\/cdn\.jsdelivr\.net\/npm\/babylonjs@[^']+)'/)[1]
+const poses=between('/*CAST_BEGIN*/','/*CAST_END*/')
+const people=JSON.parse(poses).map(p=>({...p,samples:encodePoses(p.samples)}))
+game=once(game,poses,JSON.stringify(people))
+game=once(game,'g.frames=g.samples.map(s=>new Int16Array(bytes(s).buffer))','g.frames=decodePoses(g.samples)')
+game=decodePoses.toString()+'\n'+game
 const core=asset('game','js',game)
 const preload='<script>if(navigator.onLine&&location.hash!=="#offline"){const l=document.createElement("link");l.rel="preload";l.as="script";l.href="'+cdn+'";document.head.append(l)}</script>'
 const boot=early+'\nimport('+JSON.stringify(core)+').then(dallasReel.connected,dallasReel.failed)'
