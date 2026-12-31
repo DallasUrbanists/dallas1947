@@ -94,10 +94,18 @@ function createAtlasCards(entries,read,save){
   const building=size==='large'&&key.startsWith('buildings/')
   const live=building&&slide.role==='portrait'
   const frame=live?'':`<span class="artwork" aria-hidden="true">${slide.render()}</span>`
-  const dots=list.map((s,j)=>`<button data-slide="${j}" aria-label="${building&&s.role==='portrait'?'3D model':roles[s.role]} · ${j+1} of ${list.length}" aria-pressed="${i===j}"></button>`).join('')
+  const chevron='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5 10.5 8 5 13.5"/></svg>'
+  // Keep the selection in view and taper the ends toward offscreen slides.
+  const offset=Math.max(0,Math.min(i-3,list.length-7))
+  const dots=list.slice(offset,offset+7).map((s,n)=>{
+   const j=n+offset
+   const distance=list.length>5?Math.abs(i-j):0
+   const scale=distance>=4 ? .5 : distance===3 ? .65 : distance===2 ? .85 : 1
+   return `<button style="--scale:${scale}" data-slide="${j}" aria-label="${building&&s.role==='portrait'?'3D model':roles[s.role]} · ${j+1} of ${list.length}" aria-pressed="${i===j}"></button>`
+  }).join('')
   return `<div class="pictures ${size}" data-pictures="${key}" data-role="${slide.role}">
    ${live?`<button class="enlarge modelExpand" aria-label="Enlarge illustration of ${label}" title="Enlarge illustration"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></button>`:small||light?frame:`<button class="enlarge" aria-label="Enlarge ${label} · ${i+1} of ${list.length}">${frame}</button>`}
-   ${small||list.length<2?'':`<button class="previous" data-step="-1" aria-label="Previous picture">‹</button><button class="next" data-step="1" aria-label="Next picture">›</button><div class="pictureDots">${dots}</div>`}
+   ${small||list.length<2?'':`<button class="previous" data-step="-1" aria-label="Previous picture">${chevron}</button><button class="next" data-step="1" aria-label="Next picture">${chevron}</button><div class="pictureDots">${dots}</div>`}
    ${light?`<p aria-live="polite">${esc(slide.caption)} ${slide.link?`<a href="${esc(slide.link)}" target="_blank" rel="noopener">Source ↗</a>`:''}</p>`:''}
   </div>`
  }
