@@ -110,6 +110,20 @@ function previewDirect(plan){
  transitChoice.direct=plan
  show('timetable')
 }
+function rideOption(a){
+ const leg=({p,stop,off,departure,arrival})=>'<span class="rideLeg">'+serviceBadge(p)+
+  '<span><b>'+transitEsc(p.label)+'</b><small>'+transitEsc(p.names[stop])+' → '+transitEsc(p.names[off])+'</small></span>'+
+  '<span class="rideTimes"><time>'+transitClock(departure)+'</time><small>'+transitClock(arrival)+'</small></span></span>'
+ const walk=a.next?'<span class="rideChange">Walk '+walkLength(a.next.before)+' · '+waitText(a.next.departure-a.arrival)+' to change</span>'+leg(a.next):''
+ return leg(a)+walk+'<small class="rideWalk">Walk '+walkLength(a.before)+' before · '+walkLength(a.after)+' after</small>'
+}
+function rideDescription(a){
+ const leg=({p,stop,off,departure,arrival})=>p.code+' '+p.label+', board at '+p.names[stop]+' at '+transitClock(departure)+
+  ', get off at '+p.names[off]+' at '+transitClock(arrival)
+ return transitEsc('Walk '+walkLength(a.before)+'. '+leg(a)+'. '+
+  (a.next?'Walk '+walkLength(a.next.before)+' to transfer. '+leg(a.next)+'. ':'')+
+  'Walk '+walkLength(a.after)+' to '+a.place.name+'.')
+}
 function directBoard(transfer=false){
  const prefix=transfer?'change':'direct'
  const list=$(prefix+'Results')
@@ -120,24 +134,14 @@ function directBoard(transfer=false){
  const active=focused?.id?.startsWith(prefix+'Trip')?focused.getAttribute?.('data-call'):null
  const callId=a=>[a.p.key,a.stop,a.off,a.leaveAt,a.next?.p.key,a.next?.leaveAt].join('/')
  list.innerHTML=links.length?'<small>Next hour · Straight-line walks'+(transfer?' · Up to 660 ft to change':' · Up to ¼ mile each way')+'</small>'+
-  links.map((a,i)=>{
-   const {p,stop,off,before,after,departure,arrival,next}=a
-   const label=transitEsc(p.label)+(next?' → '+transitEsc(next.p.code+' '+next.p.label):'')
-   const journey=transitEsc(p.names[stop])+' → '+transitEsc(p.names[off])
-   const change=next?'<small>Walk '+walkLength(next.before)+' to '+transitEsc(next.p.names[next.stop])+' · '+transitClock(next.departure)+'</small>':''
-   return '<button class="serviceRow" id="'+prefix+'Trip'+i+'" data-call="'+callId(a)+'">'+serviceBadge(p)+'<span><b>'+label+'</b><small>'+
-    journey+'</small>'+change+'<small>Walk '+walkLength(before)+' before · '+walkLength(after)+' after</small></span>'+
-    '<time>'+transitClock(departure)+'<small>'+transitClock(next?.arrival??arrival)+'</small></time></button>'
-  }).join(''):
+  links.map((a,i)=>'<button class="serviceRow rideOption" id="'+prefix+'Trip'+i+'" data-call="'+callId(a)+
+   '" aria-label="'+rideDescription(a)+'">'+rideOption(a)+'</button>').join(''):
   '<p>No '+(transfer?'one-transfer':'direct')+' rides in the next hour with both stops within ¼ mile.</p>'
  links.forEach((plan,i)=>$(prefix+'Trip'+i).onclick=()=>{
   if(!directValid(plan)){directBoard(transfer);return}
   previewDirect(plan)
  })
- if(active){
-  const index=links.findIndex(a=>callId(a)===active)
-  $(index<0?prefix+'Title':prefix+'Trip'+index).focus({preventScroll:true})
- }
+ if(active)focusAfterRefresh(focused.id,active)
 }
 function changeDetails(next){
  return '<small>Walk '+walkLength(next.before)+' to '+transitEsc(next.p.names[next.stop])+'</small>'+

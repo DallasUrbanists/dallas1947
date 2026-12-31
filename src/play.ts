@@ -527,7 +527,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
   }
   return
  }
- if(windowKey(e,k))return
+ if(windowKey(e,k)||panel&&boardKeys(e))return
  if(k==='escape'&&trial){endHotel('Benchmark canceled.');return}
  if(k==='escape'){if(panel&&dismissMapChoices())return
  if(panel==='places'&&!$('placeResults').hidden){$('placeResults').hidden=true;$('browsePlaces').setAttribute('aria-expanded','false');$('findPlace').focus();return}

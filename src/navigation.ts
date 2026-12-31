@@ -1,5 +1,5 @@
 // Player Experience 01. Navigation owns the trail, never the simulation clock.
-const uiTrail:{page:string,focus:string,scroll:number,mapParent?:string,browse?:typeof transitBrowse,choice?:typeof transitChoice,place?:typeof placeChoice,board?:boolean,direct?:boolean,change?:boolean,query?:string,restoreMap?:boolean,expanded?:boolean}[]=[]
+const uiTrail:{page:string,focus:string,call?:string,scroll:number,mapParent?:string,browse?:typeof transitBrowse,choice?:typeof transitChoice,place?:typeof placeChoice,board?:boolean,direct?:boolean,change?:boolean,query?:string,restoreMap?:boolean,expanded?:boolean}[]=[]
 let uiReturning=false
 function uiRemember(next:string){
  if(!panel||panel===next||uiReturning||panel==='atlas')return
@@ -9,7 +9,7 @@ function uiRemember(next:string){
 function currentPageState(){
  const directory=panel==='transit'||Object.hasOwn(transitKinds,panel)
  const browse=directory?{...transitBrowse,scroll:$('serviceList').scrollTop||0}:undefined
- return {page:panel,focus:document.activeElement?.id||'',scroll:$('dialog').scrollTop||0,
+ return {page:panel,call:focusedCall(),focus:document.activeElement?.id||'',scroll:$('dialog').scrollTop||0,
   place:panel==='location'?placeChoice:null,board:panel==='location'&&!!$('placeBoard')?.open,
   change:panel==='location'&&mode==='foot'&&!!$('changeBoard')?.open,
   direct:panel==='location'&&mode==='foot'&&!!$('directBoard')?.open,
@@ -39,8 +39,7 @@ function restorePage(parent:typeof uiTrail[number]){
    if(parent.expanded)sizePanel(true)
   }
   $('dialog').scrollTop=parent.scroll
-  const target=parent.focus&&$(parent.focus)
-  if(target&&!target.disabled)target.focus({preventScroll:true})
+  focusAfterRefresh(parent.focus,parent.call)
  }finally{uiReturning=false;returnBoardOpen=false;returnDirectOpen=false}
 }
 

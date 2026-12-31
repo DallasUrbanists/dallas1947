@@ -59,16 +59,16 @@ function placeBoard(){
  const list=$('placeDepartures')
  if(!list)return
  const links=nearbyTransfers(null,placeChoice.center,sec,1320,4)
- const active=document.activeElement
+ const active=document.activeElement,call=focusedCall()
  const focused=active?.id?.startsWith('placeTrip')?active.id:''
- list.innerHTML=links.length?'<small>Within ¼ mile · Next hour</small>'+links.map(({q,stop,when,distance},i)=>
-  '<button class="serviceRow" id="placeTrip'+i+'">'+serviceBadge(q)+'<span><b>'+transitEsc(q.label)+'</b><small>'+
+ list.innerHTML=links.length?'<small>Within ¼ mile · Next hour</small>'+links.map(({q,stop,when,distance,d,j},i)=>
+  '<button class="serviceRow" id="placeTrip'+i+'" data-call="place/'+[q.key,stop,d,j].join('/')+'">'+serviceBadge(q)+'<span><b>'+transitEsc(q.label)+'</b><small>'+
   transitEsc(q.station||q.names[stop])+' · '+playerDistance(distance*.3048)+'</small></span><time>'+transitClock(when)+'</time></button>'
  ).join(''):'<p>No departures within ¼ mile in the next hour.</p>'
  links.forEach(({q,stop,d,j},i)=>$('placeTrip'+i).onclick=()=>{
   selectTransit(q,stop,d,j);show('timetable')
  })
- if(focused)($(focused)||$('placeBoardTitle')).focus({preventScroll:true})
+ if(focused)focusAfterRefresh(focused,call)
 }
 function placePage(){
  const p=placeChoice,playing=mode!=='intro',pin=placePoint()

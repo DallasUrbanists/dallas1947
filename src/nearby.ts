@@ -36,8 +36,8 @@ function nearbyPage(){
  const label=uiHere()
  $('contents').innerHTML='<div class="serviceBook">'+travelBar('nearMap')+'<div class="departingFrom"><strong>'+transitEsc(label)+'</strong></div>'+
   (matches.length?'<h4 class="groupHead">Within a mile · Next hour</h4>'+
-   '<div class="navList">'+matches.map(({q,stop,distance,when},k)=>
-    '<button class="serviceRow" id="nearTrip'+k+'">'+serviceBadge(q)+'<span><b>'+transitEsc(q.label)+'</b><small>'+
+   '<div class="navList">'+matches.map(({q,stop,distance,when,d,j},k)=>
+    '<button class="serviceRow" id="nearTrip'+k+'" data-call="near/'+[q.key,stop,d,j].join('/')+'">'+serviceBadge(q)+'<span><b>'+transitEsc(q.label)+'</b><small>'+
     transitEsc(q.station||q.names[stop])+' · '+(distance<35?'At stop':playerDistance(distance*.3048))+'</small></span><time>'+transitClock(when)+'</time></button>').join('')+'</div>':
    '<p>No departures within a mile in the next hour.</p>')+
   '<div class="serviceTools"><button class="chip" id="nearTerminals">Stations &amp; terminals</button></div></div>'

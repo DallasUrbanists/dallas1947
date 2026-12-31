@@ -1111,6 +1111,26 @@ body:is([data-pair=window],[data-pair=side],[data-pair=stack]):not([data-expande
 #sheet #dialog .directSummary #directStatus{font-weight:650}
 #sheet #dialog :is(#directResults,#changeResults) time{text-align:right;white-space:nowrap}
 #sheet #dialog #servicePin:disabled{background:#e3dac5;color:#524738;opacity:1}
+/* Show each leg in reading order. Reserve a separate time column. */
+#sheet #dialog .placeBoard .rideOption{display:block;padding:12px 2px;text-align:left;overflow-wrap:anywhere}
+#sheet #dialog .rideLeg{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:start;gap:9px}
+#sheet #dialog .rideLeg .serviceBadge{align-self:start}
+#sheet #dialog .rideLeg .rideTimes{font-variant-numeric:tabular-nums;text-align:right;font-weight:650}
+#sheet #dialog .rideOption small{font-size:14px;color:#3d5346}
+#sheet #dialog .rideOption .rideChange{display:block;color:#773b21;font:600 13px/1.35 system-ui;padding:8px 0 8px 12px;margin:4px 0 4px 21px;border-left:2px dotted #a06d41}
+#sheet #dialog .rideOption .rideWalk{margin-top:8px;font-size:13px}
+#sheet #dialog .rideOption:is(:hover,:focus-visible){background:#eee7cc}
+#sheet #dialog summary:focus-visible{outline-offset:-3px}
+@media(max-width:420px),(pointer:coarse){
+ #hud #when,#hud #waypoint{min-height:44px}
+ #sheet #dialog:has(.serviceBook) .serviceFields select{font-size:16px}
+ #sheet #dialog .serviceBook .serviceFields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:370px){
+ #sheet #dialog .serviceBook .serviceFields{grid-template-columns:minmax(0,1fr)}
+ #sheet #dialog .rideLeg{gap:6px;grid-template-columns:39px minmax(0,1fr) auto}
+ #sheet #dialog .rideLeg .serviceBadge{font-size:16px}
+}
 #sheet #dialog .placeBoard{border-top:1px solid var(--px-rule);margin-top:12px}
 #sheet #dialog .placeBoard summary{min-height:44px;padding:13px 2px;cursor:pointer;font:600 15px system-ui;color:var(--px-green)}
 #sheet #dialog .placeBoard .navList{margin:0}

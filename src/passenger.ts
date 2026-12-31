@@ -41,8 +41,8 @@ function nearbyTransfers(p,point,seconds,radius=500,count=6,transfer=!!p){
 }
 function connectionList(links,where){
  if(!links.length)return ''
- return '<h4 class="groupHead">Connections · '+transitEsc(where)+'</h4>'+links.map(({q,stop,distance,when},k)=>
-  '<button class="serviceRow" id="transfer'+k+'">'+serviceBadge(q)+'<span><b>'+transitEsc(q.label)+'</b><small>'+
+ return '<h4 class="groupHead">Connections · '+transitEsc(where)+'</h4>'+links.map(({q,stop,distance,when,d,j},k)=>
+  '<button class="serviceRow" id="transfer'+k+'" data-call="link/'+[q.key,stop,d,j].join('/')+'">'+serviceBadge(q)+'<span><b>'+transitEsc(q.label)+'</b><small>'+
   transitEsc(q.station||q.names[stop])+' · '+(distance<35?'At stop':Math.round(distance)+' ft')+'</small></span><time>'+transitClock(when)+'</time></button>').join('')
 }
 function bindConnections(links){

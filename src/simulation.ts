@@ -149,9 +149,9 @@ function refreshLivePanel(now){
   }
   rideSignature=signature
  }else if(!opened&&!changed&&!nearbyMoved())return
- const focus=document.activeElement?.id,top=$('dialog').scrollTop
+ const focus=document.activeElement?.id,call=focusedCall(),top=$('dialog').scrollTop
  if(panel==='passenger')passengerPage()
  else nearbyPage()
  $('dialog').scrollTop=top
- if(focus&&focus!==document.activeElement?.id)($(focus)||$('close')).focus({preventScroll:true})
+ if(focus)focusAfterRefresh(focus,call)
 }
