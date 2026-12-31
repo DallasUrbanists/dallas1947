@@ -675,7 +675,7 @@ function tick(now){
   if(mode!=='intro'){
     if(!slowWarned&&delta>0&&delta<1){
      slowFor=Math.max(0,slowFor+(delta>0.1?delta:-delta*2))
-     if(slowFor>6){slowWarned=true;notify('3D is running slowly. Open Map to explore without moving.')}
+     if(slowFor>6){slowWarned=true;notify('3D is running slowly. Try a shorter draw distance in Settings.')}
     }
     advanceSimulation(delta)
     let dt=Math.min(delta,.16)
@@ -688,9 +688,13 @@ function tick(now){
   if(mode!=='intro'&&now>=nextPositionSave){savePosition();nextPositionSave=now+1000}
   const cam=blendZoomView(interpolate(camera(Math.min(delta,.16)),now),Math.min(delta,.16))
   sceneCamera=cam
-  if(panel!=='atlas'||splitMap||repaint)draw(sec,cam,train,travelers,traffic)
+  // A compact pair or enlarged sheet covers the playfield. Keep movement,
+  // camera, clock, alarms and passenger updates live behind it.
+  const sceneVisible=splitMap||panel!=='atlas'&&!panelExpanded&&!pairCoversScene
+  if(sceneVisible||repaint)draw(sec,cam,train,travelers,traffic)
   if(mode!=='intro'){
-   if(panel!=='atlas'||splitMap)updateHud(cam)
+   if(sceneVisible)updateHud(cam)
+   else if(panel!=='atlas'){electricNotice();paintSimulation();paintRide()}
    if(windowMap)sendMapPulse(now)
    if(panel)refreshLivePanel(now)
    else livePage=''

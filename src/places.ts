@@ -74,11 +74,11 @@ function placePage(){
  const p=placeChoice,playing=mode!=='intro',pin=placePoint()
  const extra=({2:['View the clock',()=>toggleView('bank')],3:['Browse the windows',()=>visitNeiman(true)],6:['View Pegasus',()=>toggleView('horse')]})[p.i]
  const subject=({0:'titche',3:'main',6:'landmarks',7:'landmarks'})[p.i]||(p.name==='Skillern’s'?'history':'')
- $('contents').innerHTML='<div class="serviceBook placeIntro"><h3>'+transitEsc(p.name)+'</h3><p>'+transitEsc(p.note)+'</p>'+
+ $('contents').innerHTML='<div class="serviceBook placeIntro">'+travelBar('placeMap')+'<h3>'+transitEsc(p.name)+'</h3><p>'+transitEsc(p.note)+'</p>'+
   (playing?'<div id="placeDistance" class="serviceSummary">'+placeDirection()+'</div>':'')+
   '<div class="serviceActions"><button class="primary" id="placeVisit">Visit now</button>'+
   (playing?'<button class="chip" id="placePin">Set destination</button>':'')+
-  '<button class="chip" id="placeMap">View on map</button>'+
+  (playing?'':'<button class="chip" id="placeMap">View on map</button>')+
   (playing?'<button class="chip" id="placeCenter" hidden>Center on place</button>':'')+'</div>'+
   (extra?uiNav('placeSpecial',extra[0],'compass'):'')+
   (subject?'<div class="placeHistory" id="placeHistory"></div>':'')+
@@ -97,7 +97,7 @@ function placePage(){
   board.ontoggle=()=>{if(board.open&&panel==='location')placeBoard()}
   if(uiReturning&&returnBoardOpen){board.open=true;placeBoard()}
  }
- $('placeMap').onclick=()=>openAtlas('placeMap','game-map',{view:'place',point:pin})
+ if(!playing)$('placeMap').onclick=()=>openAtlas('placeMap','game-map',{view:'place',point:pin})
  if(subject)$('placeHistory').innerHTML='<details><summary>History</summary>'+locationNotes(subject)+'</details>'
 }
 

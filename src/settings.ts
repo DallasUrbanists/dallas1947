@@ -162,6 +162,7 @@ function helpContent(){
   desktop([['Map / mini-map','M / I'],['Nearby or current journey','N'],['Downtown places','B'],['Pause / play','Z'],['Slower / faster','[ / ]'],['Day & time','T'],['Camera / switch view','K / Q'],['Vehicle camera','J']])
  return '<div class="preferences">'+section('Getting around',move)+section('Travel and views',travel)+
   '<p>Board at an open door. In Journey, choose a stop for a reminder, check connections or speed up the ride.</p>'+
+  '<p>Switch between Nearby, Routes and Places without losing your selections. Choose the active section again to see its list.</p>'+
   '<p>Follow me keeps you in view. Pan to browse freely.'+(touch?' Choose Split on a phone to walk beside the map.':' Use WASD to walk on the map and the arrow keys to pan.')+'</p>'+
   (windowRoom()?'<p>Drag a panel by its title. Choose Window on the map to keep it beside the game.'+(touch?'':' Press M in Settings to open the map alongside it.')+'</p>':'')+
   (touch?'':section('More shortcuts',desktop([['Game menu','Esc'],['Menu with mouse locked','Tab'],['How to play','H'],['Sound / frame statistics','V / P'],['Pegasus / clock','G / C'],['Window displays','← / →']])))+

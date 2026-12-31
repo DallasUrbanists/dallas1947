@@ -106,7 +106,11 @@ function compactHeader(){
  button.title=panelExpanded?'Restore split view':'Expand panel'
  button.setAttribute('aria-label',button.title)
  document.body?.setAttribute('data-expanded',String(panelExpanded))
- if(windowMap)atlasDialog.inert=panelExpanded
+ if(windowMap){
+  const covered=atlasDialog.inert
+  atlasDialog.inert=panelExpanded
+  if(covered&&!panelExpanded)sendMapPulse(performance.now(),true)
+ }
 }
 function sizePanel(expanded){
  if($('panelSize').hidden||expanded===panelExpanded)return
@@ -156,8 +160,10 @@ function companionLayout(){
 function compactPair(){
  return windowMap&&!windowRoom()&&pairedPanel(panel)
 }
+let pairCoversScene=false
 function paintPair(){
  const layout=windowMap&&pairedPanel(panel)?companionLayout():''
+ pairCoversScene=layout==='stack'||layout==='side'
  document.body?.setAttribute('data-pair',layout)
  $('mapBar').hidden=$('mapCorner').hidden=!windowMap||!!layout&&layout!=='window'
 }
@@ -182,11 +188,11 @@ function toggleCompanionMap(id){
 function bindCompanionTools(){
  if(!pairedPanel(panel)||mode==='intro')return
  const id=panel==='neighborhoods'?'placesMap':panel==='location'?'placeMap':panel==='nearby'?'nearMap':panel==='timetable'?'serviceMap':'routeMap'
+ for(const [page,name] of travelPages)$('browse'+name).onclick=()=>switchDirectory(page)
  const button=$(id)
  if(button){
-  button.textContent=windowMap?'Hide map':'Show map'
-  button.setAttribute('aria-pressed',String(windowMap))
-  button.onclick=()=>toggleCompanionMap(id)
+  button.textContent='Map'
+  button.onclick=()=>panelExpanded&&windowMap?sizePanel(false):toggleCompanionMap(id)
  }
  if(panel==='location'&&$('placeCenter')){
   $('placeCenter').hidden=!windowMap
@@ -205,23 +211,10 @@ function browseFromMap({page,key,stop}){
  if(splitMap)switchSplit(false)
  if(!windowMap)mapWindowMode(true,true)
  const next=page==='routes'?'transit':page==='places'?'neighborhoods':page
- // Switching directories replaces a sibling. Returning from
- // a ticket restores the original search, scroll position and focus.
- if((panel==='timetable'||panel==='location')&&uiTrail.at(-1)?.page===next){uiBack();return}
- if(panel===next&&!p){layoutMap();syncCompanion();$('close').focus();raiseWindow(false);return}
- if(p){
-  const same=panel==='timetable'&&transitChoice.p.key===key
-  selectTransit(p,stop,same?transitChoice.day:activeDay,same?transitChoice.trip:null)
- }
- if(pairedPanel(panel)&&panel!==next&&next!=='timetable'){
-  while(pairedPanel(uiTrail.at(-1)?.page)){
-   if(uiTrail.at(-1).page===next){uiBack();return}
-   uiTrail.pop()
-  }
-  uiReturning=true
-  try{show(next)}
-  finally{uiReturning=false}
- }else show(next)
+ if(!p){switchDirectory(next);return}
+ const same=panel==='timetable'&&transitChoice.p.key===key
+ selectTransit(p,stop,same?transitChoice.day:activeDay,same?transitChoice.trip:null)
+ show(next)
 }
 function layoutMap(){
  if(compactPair())return

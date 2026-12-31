@@ -266,6 +266,7 @@ function sceneInput(){
 }
 function uiBeforePanel(which:string){
  if(compactPair()&&!pairedPanel(which))closeAtlas()
+ if(!pairedPanel(which)&&which!=='atlas'&&!uiReturning)travelTabs.clear()
  uiRemember(which)
  resetTouch()
  if(!panel){saveSession();resetDialogMotion();uiFocus=document.activeElement}
@@ -297,6 +298,7 @@ function uiAfterPanel(which){
 }
 function openGameMenu(){show('game-menu')}
 function uiClearPanel(){
+ travelTabs.clear()
  uiTrail.length=0
  windowDrag=null
  resetTouch()

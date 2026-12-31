@@ -32,17 +32,14 @@ function nearbyPage(){
  nearbyOrigin=here
  const matches=nearbyTransfers(null,here,sec,5280,8)
  const label=uiHere()
- $('contents').innerHTML='<div class="serviceBook"><div class="departingFrom"><strong>'+transitEsc(label)+'</strong><time>'+clock(sec,false)+'</time></div>'+
+ $('contents').innerHTML='<div class="serviceBook">'+travelBar('nearMap')+'<div class="departingFrom"><strong>'+transitEsc(label)+'</strong></div>'+
   (matches.length?'<h4 class="groupHead">Within a mile · Next hour</h4>'+
    '<div class="navList">'+matches.map(({q,stop,distance,when},k)=>
     '<button class="serviceRow" id="nearTrip'+k+'">'+serviceBadge(q)+'<span><b>'+transitEsc(q.label)+'</b><small>'+
     transitEsc(q.station||q.names[stop])+' · '+(distance<35?'At stop':playerDistance(distance*.3048))+'</small></span><time>'+transitClock(when)+'</time></button>').join('')+'</div>':
    '<p>No departures within a mile in the next hour.</p>')+
-  '<div class="serviceTools"><button class="chip" id="nearMap">Show map</button>'+
-  '<button class="chip" id="nearTerminals">Stations &amp; terminals</button>'+
-  (uiTrail.at(-1)?.page==='transit'?'':'<button class="chip" id="nearAll">All services</button>')+'</div></div>'
+  '<div class="serviceTools"><button class="chip" id="nearTerminals">Stations &amp; terminals</button></div></div>'
  matches.forEach(({q,stop,d,j},k)=>$('nearTrip'+k).onclick=()=>{selectTransit(q,stop,d,j);show('timetable')})
  $('nearTerminals').onclick=()=>show('departures')
  bindCompanionTools()
- if($('nearAll'))$('nearAll').onclick=()=>show('transit')
 }

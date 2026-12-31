@@ -93,7 +93,7 @@ function advanceSimulation(delta){
 }
 let lastMapYaw=0,lastMapPin=null
 function sendMapPulse(now,force=false){
- if(!gamePage||!atlasDialog.open||mode==='intro'||(!force&&now<nextMapPulse))return
+ if(!gamePage||!atlasDialog.open||mode==='intro'||(!force&&(now<nextMapPulse||windowMap&&panelExpanded)))return
  paintRide()
  nextMapPulse=now+250
  if(!force&&simulation.paused&&lastMapYaw===player.yaw&&lastMapPin===mapDestination)return

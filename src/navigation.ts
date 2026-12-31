@@ -3,17 +3,23 @@ const uiTrail:{page:string,focus:string,scroll:number,mapParent?:string,browse?:
 let uiReturning=false
 function uiRemember(next:string){
  if(!panel||panel===next||uiReturning||panel==='atlas')return
+ uiTrail.push(currentPageState())
+}
+function currentPageState(){
  const directory=panel==='transit'||Object.hasOwn(transitKinds,panel)
  const browse=directory?{...transitBrowse,scroll:$('serviceList').scrollTop||0}:undefined
- uiTrail.push({page:panel,focus:document.activeElement?.id||'',scroll:$('dialog').scrollTop||0,
+ return {page:panel,focus:document.activeElement?.id||'',scroll:$('dialog').scrollTop||0,
   place:panel==='location'?placeChoice:null,board:panel==='location'&&!!$('placeBoard')?.open,
-  query:panel==='neighborhoods'?placesQuery:undefined,browse,choice:panel==='timetable'?transitChoice:undefined})
+  query:panel==='neighborhoods'?placesQuery:undefined,browse,choice:panel==='timetable'?transitChoice:undefined}
 }
 function uiBack(){
  const parent=uiTrail.pop()
  if(!parent){resume();return}
+ restorePage(parent)
+}
+function restorePage(parent:typeof uiTrail[number]){
  if(parent.browse)transitBrowse=parent.browse
- if(parent.choice)transitChoice=parent.choice
+ if(parent.choice){transitChoice=parent.choice;miniSelection=parent.choice.p.key}
  if(parent.query!=null)placesQuery=parent.query
  if(parent.place){placeChoice=parent.place;returnBoardOpen=!!parent.board}
  if(parent.page==='atlas'){
@@ -29,6 +35,51 @@ function uiBack(){
   const target=parent.focus&&$(parent.focus)
   if(target&&!target.disabled)target.focus({preventScroll:true})
  }finally{uiReturning=false;returnBoardOpen=false}
+}
+
+// Keep sibling directories out of Back history. Each one owns the part
+// of the trail above the menu or journey that opened this browsing session.
+const travelTabs=new Map<string,{current:typeof uiTrail[number],trail:typeof uiTrail}>()
+const travelSection=which=>which==='location'||which==='neighborhoods'?'neighborhoods':which==='nearby'?'nearby':'transit'
+const travelPages=[['nearby','Nearby'],['transit','Routes'],['neighborhoods','Places']]
+function travelBar(id){
+ if(mode==='intro')return ''
+ const section=travelSection(panel)
+ return '<nav class="travelBar" aria-label="Travel">'+travelPages.map(([page,name])=>
+  '<button id="browse'+name+'" aria-pressed="'+(section===page)+'">'+name+'</button>').join('')+
+  '<button id="'+id+'">Map</button></nav>'
+}
+function switchDirectory(next){
+ if(!pairedPanel(panel)){show(next);return}
+ if(panel===next){
+  if(windowMap){layoutMap();syncCompanion();raiseWindow(false)}
+  $('dialog').scrollTop=0
+  $(next==='transit'?'serviceSearch':next==='neighborhoods'?'searchCity':'close').focus({preventScroll:true})
+  return
+ }
+ const section=travelSection(panel)
+ if(section===next){
+  if(uiTrail.at(-1)?.page===next){uiBack();return}
+  // An active section on a detail card returns to its directory.
+  uiReturning=true
+  try{show(next)}finally{uiReturning=false}
+  return
+ }
+ let start=uiTrail.length
+ while(start&&pairedPanel(uiTrail[start-1].page))start--
+ travelTabs.set(section,{current:currentPageState(),trail:uiTrail.splice(start)})
+ const saved=travelTabs.get(next)
+ if(saved){
+  travelTabs.delete(next)
+  uiTrail.push(...saved.trail)
+  restorePage(saved.current)
+ }else{
+  // Open a fresh directory without adding a sibling to the trail.
+  if(next==='transit')transitBrowse={group:'',query:'',scroll:0}
+  if(next==='neighborhoods')placesQuery=''
+  uiReturning=true
+  try{show(next)}finally{uiReturning=false}
+ }
 }
 
 function uiPlace(p){
@@ -110,7 +161,7 @@ function walkingPage(){
  ]
  const stops=neighborhoodStops.map(([name,caption],i)=>['walkCity'+i,name==='Downtown'?'Main &amp; Akard':name,name==='Downtown'?'':caption,()=>visitNeighborhood(name,placeStart(neighborhoodStops[i])),null,i])
  const cards=list=>'<div class="experienceGrid">'+list.map(([id,label,detail])=>uiNav(id,label,'pin',detail)).join('')+'</div>'
- $('contents').innerHTML='<div class="serviceBook">'+(playing?'<button class="chip" id="placesMap">Show map</button>':'')+'<label>Find a place<input type="search" id="searchCity" aria-controls="cityResults" enterkeyhint="search" placeholder="Neighborhood, street or landmark" autocomplete="off"></label><div id="cityResults" class="navList travelList" hidden></div></div><div id="walkChoices"><h3 class="groupHead">Downtown</h3>'+cards([stops.at(-1),...sites])+
+ $('contents').innerHTML='<div class="serviceBook">'+travelBar('placesMap')+'<label>Find a place<input type="search" id="searchCity" aria-controls="cityResults" enterkeyhint="search" placeholder="Neighborhood, street or landmark" autocomplete="off"></label><div id="cityResults" class="navList travelList" hidden></div></div><div id="walkChoices"><h3 class="groupHead">Downtown</h3>'+cards([stops.at(-1),...sites])+
   '<h3 class="groupHead">More places</h3>'+cards(stops.slice(0,-1))+'</div>'
  bindPlaceSearch()
  for(const [id,label,note,visit,spot,i] of [...sites,...stops])uiBind(id,()=>{

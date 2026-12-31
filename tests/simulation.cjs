@@ -8,6 +8,39 @@ module.exports=(state,ids,listeners,step)=>{
   assert(Math.abs(diff-ms*rate/1000)<1e-7,'clock delta '+diff+' at '+rate+'× over '+ms+' ms')
  }
  state("gameReady=true;activeDay=3;start(36000);player={...mainAkardStart}")
+ const posts=[]
+ ids.atlasDialog.show=ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
+ ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
+ ids.atlasFrame.contentWindow={postMessage:v=>posts.push(v)}
+ // Intercept the real tick's renderer boundary while exercising live windows.
+ const previousSize=state('[innerWidth,innerHeight]')
+ state("globalThis.originalDraw=draw;globalThis.drawCount=0;draw=()=>drawCount++;innerWidth=390;innerHeight=844;show('neighborhoods');layoutWindows()")
+ run(100,1)
+ assert.equal(state('drawCount'),1)
+ ids.panelSize.onclick()
+ run(200,1)
+ assert.equal(state('drawCount'),1)
+ ids.placesMap.onclick()
+ assert(state('windowMap&&pairCoversScene&&!panelExpanded'))
+ run(300,1)
+ assert.equal(state('drawCount'),1)
+ ids.panelSize.onclick()
+ const pulses=()=>posts.filter(p=>p.type==='game-live').length
+ const count=pulses()
+ run(400,1)
+ assert.equal(state('drawCount'),1)
+ assert.equal(pulses(),count)
+ ids.placesMap.onclick()
+ assert.equal(pulses(),count+1)
+ assert.equal(posts.at(-1).seconds,state('sec'))
+ assert(state('!panelExpanded&&windowMap'))
+ ids.placesMap.onclick()
+ run(100,1)
+ assert.equal(state('drawCount'),2)
+ ids.close.onclick()
+ assert.equal(state('travelTabs.size'),0)
+ state('draw=originalDraw;innerWidth='+previousSize[0]+';innerHeight='+previousSize[1]+';layoutWindows()')
+ console.log('2.0 10 · Covered 3D draws skipped for three live ticks. Clock advanced 0.9s, drawing resumed on reveal')
  ids.menuBtn.onclick()
  for(const rate of [.25,.5,1,2,4,8,16]){
   if(rate===.25){key('[');ids.simSlower.onclick()}
@@ -55,10 +88,6 @@ module.exports=(state,ids,listeners,step)=>{
  assert.doesNotMatch(ids.contents.innerHTML,/Step off here/)
  stale()
  assert.equal(state('mode'),'local')
- const posts=[]
- ids.atlasDialog.show=ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
- ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
- ids.atlasFrame.contentWindow={postMessage:v=>posts.push(v)}
  ids.rideMap.onclick()
  assert(state("windowMap&&panel==='timetable'&&transitChoice.p.key===riding.route"))
  const send=command=>listeners.message({source:ids.atlasFrame.contentWindow,data:{type:'game-time',command}})
