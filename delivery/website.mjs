@@ -1,3 +1,4 @@
+import {splitAtlas} from './atlas.mjs'
 // Package the exact standalone revision without editing its offline entry point.
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
@@ -33,6 +34,15 @@ const deck=JSON.parse(between('id="titleData">','</script>')).map(({name,data})=
 })
 const title=stripTypeScriptTypes(read('src/title.ts'))
 let game=between('<script type="module">','</script>')
+const atlas=read('atlas/index.html')
+const end=game.indexOf(';\nconst ELEVATION_DATA=')
+if(!game.startsWith('const ATLAS_PAGE=')||end<0||JSON.parse(game.slice(17,end))!==atlas)throw Error('Rebuild matching Atlas first')
+const map=splitAtlas(atlas,asset)
+const mapUrl=asset('map','html',map)
+write('atlas/index.html',map)
+game=once(read('delivery/map.js'),'/* map URL */',JSON.stringify(mapUrl))+game.slice(end)
+game=once(game,'if(!atlasFrame.srcdoc)atlasFrame.srcdoc=ATLAS_PAGE','attachMap()')
+game=once(game,'\n beginSession()','\n beginSession();warmMap()')
 game=once(game,title,'const {restartTitle,titleFrame}=window.dallasReel')
 const reel=once(title,"image.src='data:image/webp;base64,'+frame.data",
  "image.fetchPriority=r.history.length?'low':'high';image.src=frame.url")

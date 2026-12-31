@@ -11,3 +11,7 @@ Baseline at 1280 CSS pixels in the in-app browser with the server gzip cache pri
 ## 02 · Stream the existing slideshow before game startup
 
 Run node delivery/website.mjs after the normal build. The new dist/web shell uses the same title controller, starts a single shuffled WebP plus one-frame lookahead and preloads the existing engine URL online. A title menu choice made before the module arrives is replayed on connection. The original standalone HTML and fallback renderer stay intact. The 114-image, five-cycle test passed. Initial separate shell gzip 32,990 bytes and game module 23,726,448 bytes before the Atlas and character work.
+
+## 03 · Load shared map and Atlas artwork on demand
+
+Verified the embedded Atlas matches the standalone source before splitting out building portraits, licensed photographs and vehicle illustrations. The shared HTML is 8,321,629 bytes before gzip. It is fetched on demand or shortly after play begins, subject to visibility and network preferences. Map initialization remains deferred to opening. A missing map can be retried or cancelled without reloading the game. The existing game module is now 12,469,739 gzip bytes before animation compression.
