@@ -1,3 +1,8 @@
+import {woodReference} from './wood-street.mjs'
+import {mainTraces,attachStreet} from './main-street.mjs'
+import {elmTraces,elmReference} from './elm-street.mjs'
+import {jacksonTraces,jacksonReference} from './jackson-street.mjs'
+import {commerceTraces,commerceReference} from './commerce-street.mjs'
 import fs from 'node:fs'
 import vm from 'node:vm'
 import {streets as reviewStreets} from '../roadmap/streets.mjs'
@@ -120,8 +125,17 @@ export function compileStreets(input=streetInputs()){
    }
    continue
   }
+  if(street.id==='RD-001')mainTraces(input,street,surveyFeet)
+  if(street.id==='RD-002')commerceTraces(input,street)
+  if(street.id==='RD-003')elmTraces(input,street)
+  if(street.id==='RD-004')jacksonTraces(input,street)
+  if(street.id==='RD-005')woodReference.validate(input,street)
   const {intersections,segments}=street
-  for(const id in intersections)reserve(id)
+  for(const id in intersections){
+   const owner=street.sharedJunctions?.[id]
+   if(!owner)reserve(id)
+   else if(junctions[id]?.street!==owner||junctions[id].label!==intersections[id])throw Error('Unknown shared junction '+id)
+  }
   for(const s of [...street.sections,...street.catalogRanges||[]])reserve(s.id)
   for(const [i,s] of segments.entries()){
    reserve(s.id)
@@ -133,6 +147,12 @@ export function compileStreets(input=streetInputs()){
     reserve(id)
     return {id,side}
    })
+   if(s.reconstruction){
+    if(!s.trace||s.grid.length)throw Error('Invalid reconstruction '+s.id)
+    s.vertices=[0,s.trace.length-1]
+    for(const id of [s.from,s.to])junctions[id]??={street:street.id,label:intersections[id],crossing:[]}
+    continue
+   }
    if(assigned.has(s.survey))throw Error('Duplicate survey assignment: '+s.survey)
    assigned.add(s.survey)
    const o=surveys.get(s.survey)
@@ -215,6 +235,17 @@ export function projectStreets(sites){
    walks:checks.walks.value,lanes:model.lanes,curbs:[model.parkL,model.parkR],
    alignment:checks.alignment.evidence,dimensions:checks.paving.evidence}
  }
+ // The native map indexes only playable grid blocks and existing alley traces.
+ for(const main of register.streets.filter(r=>r.segments.some(s=>s.reconstruction))){
+  main.segments=main.segments.filter(s=>!s.reconstruction)
+  const ids=new Set(main.segments.flatMap(s=>[s.from,s.to]))
+  for(const id in main.intersections)if(!ids.has(id))delete main.intersections[id]
+  main.aliases=input.manifest.streets.find(s=>s.id===main.id).aliases
+  delete main.district
+  delete main.gaps
+  delete main.sharedJunctions
+  delete main.spur
+ }
  const inspection=inspectBlocks(input,register,gridReview)
  return {version:register.version,junctions:inspection.junctions,streets:register.streets.map(street=>({
   ...street,district:street.district||'Downtown',
@@ -226,4 +257,15 @@ export function projectStreets(sites){
     pieces:grid.map(piece),sharedWith,block:inspection.blocks[id]}
   })
  }))}
+}
+
+// Expand only the Atlas view after compiling the shared simulation network.
+export function extendStreets(city){
+ const input=streetInputs()
+ const {register}=compileStreets(input)
+ // Keep already published Atlas object positions stable when adding roads.
+ for(const [id,reference] of [['RD-001',undefined],['RD-003',elmReference],['RD-002',commerceReference],['RD-004',jacksonReference],['RD-005',woodReference]]){
+  const road=register.streets.find(r=>r.id===id)
+  attachStreet(city,road,input.observations,surveyFeet,reference)
+ }
 }

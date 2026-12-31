@@ -1,0 +1,8 @@
+# Approve the sandbox launcher only. Keep the fetcher under the managed profile.
+prefix_rule(
+    pattern = ["codex", "sandbox", "-P", "dallas-atlas", "--include-managed-config", "--", "python", "tools/main-reference.py", "--street"],
+    decision = "allow",
+    justification = "Run the Dallas street fetcher under the restricted Dallas profile.",
+    match = ["codex sandbox -P dallas-atlas --include-managed-config -- python tools/main-reference.py --street wood"],
+    not_match = ["python tools/main-reference.py --street wood", "codex sandbox -P dallas-atlas --include-managed-config -- python -c print(42)"],
+)

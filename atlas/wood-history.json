@@ -1,0 +1,189 @@
+{
+  "street": "RD-005",
+  "target": "1947-03-02",
+  "events": [
+    {
+      "id": "wood-terminal",
+      "date": "1914–16",
+      "title": "Union Terminal",
+      "note": "The station and rail grounds occupy the river side of Houston. Start at Houston. The directory’s river reference gives no route across the tracks.",
+      "url": "https://www.greatamericanstations.org/stations/dallas-tx-dal/",
+      "block": "S001",
+      "locator": "History, terminal location and construction",
+      "confidence": "high for cited record only"
+    },
+    {
+      "id": "wood-freight",
+      "date": "1920s",
+      "title": "Santa Fe freight district",
+      "note": "Marilla served the Santa Fe complex. Keep the short blocks around Poydras and Marilla even where Griffin has changed the approaches.",
+      "url": "https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Santa%20Fe%20II%20National%20Register%20Form.pdf#page=8",
+      "block": "S007",
+      "locator": "National Register nomination, p. 8 and following",
+      "confidence": "high for cited record only"
+    },
+    {
+      "id": "wood-guide41",
+      "date": "1941",
+      "title": "The last numbered premises",
+      "note": "The street guide places Lone Star Gas at 1915 before South Harwood. Wood Alley begins a separate entry.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1387/",
+      "block": "S013",
+      "locator": "Dallas City Directory p. 1379, Wood to Wood Alley",
+      "confidence": "high for cited record only"
+    },
+    {
+      "id": "wood-spur",
+      "date": "March 26, 1943",
+      "title": "Rail spur at Market",
+      "note": "The city indexed a rail spur franchise on Wood between Market and Austin. Its precise track position and use in March 1947 need separate confirmation.",
+      "block": "S003",
+      "url": "https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=77",
+      "locator": "Dallas Municipal Archives 1996-002, March 26, 1943, ordinance 3410, RRTC",
+      "confidence": "high for indexed action. Check the signed instrument for terms and effective date."
+    },
+    {
+      "id": "wood-tunnel",
+      "date": "April 7, 1943",
+      "title": "Santa Fe tunnel",
+      "note": "The city indexed a Santa Fe tunnel franchise under Jackson, Wood, Marilla and Young. Keep this underground crossing separate from street tracks.",
+      "block": "S007",
+      "url": "https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=77",
+      "locator": "Dallas Municipal Archives 1996-002, April 7, 1943, ordinance 3414, GC&SF",
+      "confidence": "high for indexed action. Check the signed instrument for terms and effective date."
+    },
+    {
+      "id": "wood-west",
+      "date": "1944–45",
+      "title": "The west crossings",
+      "note": "Houston is the first listed crossing. Record, Market, Austin and Lamar lead to Poydras, the Wood Street Cafe at 1008, Marilla and Santa Fe Unit 3 before Field.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1488/",
+      "block": "S006",
+      "locator": "Dallas City Directory p. 1494, Wood heading and west addresses",
+      "confidence": "high for cited record only"
+    },
+    {
+      "id": "wood-east",
+      "date": "1944–45",
+      "title": "Thomas Building to Lone Star Gas",
+      "note": "The guide continues east past Akard and St. Paul to 1915 Wood and Harwood. It gives no addresses on a further block to Pearl.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1489/",
+      "block": "S010",
+      "locator": "Dallas City Directory p. 1495, continuation to Wood Alley",
+      "confidence": "high for cited record only"
+    },
+    {
+      "id": "wood-parking",
+      "date": "June 20, 1945",
+      "title": "Parking on Wood",
+      "note": "A parking ordinance covered Wood. The index gives no curb limits or hours. Parking symbols show a working layout only.",
+      "block": "S002",
+      "url": "https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=81",
+      "locator": "Dallas Municipal Archives 1996-002, June 20, 1945, Article 85-49, entry 44",
+      "confidence": "high for indexed action. Check the signed instrument for terms and effective date."
+    },
+    {
+      "id": "wood-oneway",
+      "date": "August 21, 1946",
+      "title": "One-way block at Pearl",
+      "note": "Dallas indexed a one-way rule for Wood from Pearl to Harwood before March 1947. This supports the last block beyond the earlier guide. The heading alone cannot settle the travel direction or the exact curbs.",
+      "block": "S014",
+      "url": "https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=85",
+      "locator": "Dallas Municipal Archives 1996-002, August 21, 1946, ordinance 3890, entry 90 after 3871",
+      "confidence": "high for indexed action. Check the signed instrument for terms and effective date."
+    },
+    {
+      "id": "wood-map",
+      "date": "1921, corrected to May 1950",
+      "title": "Bend toward Pearl",
+      "note": "The map turns toward Pearl through Film Row. The 1946 rule supports the connection, but later map corrections and overlapping building fronts leave the exact bend in doubt.",
+      "url": "https://www.loc.gov/item/sanborn08492_013/",
+      "block": "S014",
+      "locator": "D08, vol. 1, sheets 47–49, 7, 51–52, 11, 60 and 15. Registered trace dt-wood-harwood-pearl on east end",
+      "confidence": "medium for mapped course, low for date"
+    },
+    {
+      "id": "wood-abandon",
+      "date": "March 28, 1966",
+      "title": "Part of Wood at Griffin",
+      "note": "The city indexed a partial abandonment at Block 352. This helps explain why the modern turns differ from the earlier crossings. It does not date the full realignment.",
+      "block": "S005",
+      "url": "https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=192",
+      "locator": "Dallas Municipal Archives 1996-002, March 28, 1966, entry 20, abandonment, Block 352",
+      "confidence": "high for indexed action. Check the signed instrument for terms and effective date."
+    },
+    {
+      "id": "wood-plan",
+      "date": "1971 plan · amended through 2023",
+      "title": "Later downtown widths",
+      "note": "The downtown plan distinguishes existing and proposed widths. Near Houston the schedule lists 36 and 44 ft respectively. These figures cannot date the earlier curbs.",
+      "url": "https://dallascityhall.com/departments/transportation/DCH%20Documents/Transportation_Planning/pdf/2023-09_CBD_Plan_Table.pdf#page=14",
+      "block": "S003",
+      "locator": "CBD Plan Table, Wood rows",
+      "confidence": "high for cited record only"
+    },
+    {
+      "id": "wood-twoway",
+      "date": "April 12, 2017",
+      "title": "Two-way plan east of Field",
+      "note": "Ordinance 30429 changed the plan from Field to Harwood. The approval alone gives no date for a traffic switch.",
+      "url": "https://citysecretary2.dallascityhall.com/resolutions/2017/04-12-17/17-0644.pdf#page=3",
+      "block": "S008",
+      "locator": "Ordinance 30429, Wood row",
+      "confidence": "high for cited record only"
+    },
+    {
+      "id": "wood-eastbound",
+      "date": "October 4, 2018",
+      "title": "Eastbound traffic near Harwood",
+      "note": "City staff described eastbound traffic and metered parking while reviewing removal of the Harwood to Pearl block. The two-way plan and traffic on the ground differed.",
+      "url": "https://dallascityhall.com/government/meetings/DCH%20Documents/plan-commission/10-4-2018_CPC%20Docket.pdf#page=98",
+      "block": "S013",
+      "locator": "City Plan Commission docket pp. 98–99",
+      "confidence": "high for cited record only"
+    },
+    {
+      "id": "wood-delete",
+      "date": "November 14, 2018",
+      "title": "Council removes the east block from the plan",
+      "note": "Ordinance 31043 removed Wood between Harwood and Pearl from the downtown plan. The vote does not date the last vehicle trip.",
+      "url": "https://citysecretary2.dallascityhall.com/pdf/CC2018/111418AN.pdf#page=12",
+      "block": "S014",
+      "locator": "Council annotated agenda, resolution 18-1638",
+      "confidence": "high for cited record only"
+    },
+    {
+      "id": "wood-griffin",
+      "date": "September 13, 2023",
+      "title": "Griffin to Field",
+      "note": "The city reduced the planned right-of-way from 80 to 60 ft and retained a 36 ft pavement section. The two legs of modern Wood meet Griffin separately.",
+      "url": "https://citysecretary2.dallascityhall.com/pdf/CC2023/091323Min.pdf#page=61",
+      "block": "S007",
+      "locator": "Council minutes, ordinance 32552. Offset from city road geometry",
+      "confidence": "high for cited record only"
+    },
+    {
+      "id": "wood-park",
+      "date": "2021–23",
+      "title": "Harwood Park opens",
+      "note": "Work began in late 2021. The park opened September 23, 2023. Park paths supply no road width for the former street.",
+      "url": "https://dallasparks.org/632/Harwood-Park",
+      "block": "S014",
+      "locator": "Park history and opening",
+      "confidence": "high for cited record only"
+    }
+  ],
+  "unresolved": {
+    "riverApproach": null,
+    "griffinRealignmentDate": null,
+    "firstPearlConnection": null,
+    "closureDate": null,
+    "curbs1947": null,
+    "legalROW1947": null,
+    "surface1947": null,
+    "flowWestOfHarwood": null,
+    "pearlOneWayDirection": null,
+    "parkingLimits": null,
+    "spurPosition": null
+  }
+}

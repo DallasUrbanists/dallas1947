@@ -1,0 +1,890 @@
+{
+  "street": "RD-004",
+  "target": "1947-03-02",
+  "units": "Atlas feet, north then south. Positive station toward Preston, excluding the transfer along Pearl.",
+  "east": {
+    "link": "estimate-691e3c22a3fcb8",
+    "pearl": "dt-pearl-jackson-commerce",
+    "preston": "estimate-20247409660867",
+    "start": [
+      2388.397,
+      -1140.731
+    ],
+    "end": [
+      2732,
+      -1384
+    ],
+    "points": [
+      [
+        2388.397,
+        -1140.731
+      ],
+      [
+        2530,
+        -1243
+      ],
+      [
+        2671,
+        -1341
+      ],
+      [
+        2732,
+        -1384
+      ]
+    ]
+  },
+  "profiles": {
+    "west": {
+      "width": 52,
+      "lanes": 4,
+      "flow": "Both ways",
+      "basis": "Downtown grid, D08 sheets by block and D288 as a later analogue",
+      "confidence": "medium for alignment, low for exact sections and traffic",
+      "note": "Keep the wider grid section with 14 ft walks. The later city records give 50 ft of pavement. Two-way travel is a working choice.",
+      "alternative": "Keep registered pieces and curb offsets. Later administrative widths and westbound rules cannot establish the March section."
+    },
+    "core": {
+      "width": 36,
+      "lanes": 2,
+      "flow": "Both ways",
+      "basis": "Downtown grid, D08 sheets by block and D288 as a later analogue",
+      "confidence": "medium for alignment, low for exact sections and traffic",
+      "note": "Keep the narrow grid and both walks. The later pavement records give 30 ft. Two-way travel is a working choice.",
+      "alternative": "Keep registered pieces and curb offsets. Later administrative widths and westbound rules cannot establish the March section."
+    },
+    "east": {
+      "width": 36,
+      "walks": [
+        7,
+        7
+      ],
+      "lanes": 2,
+      "flow": "Both ways",
+      "basis": "2100 block · directory entries and Pearl approach",
+      "note": "Continue the 36 ft section and 7 ft walks just west of Pearl. The earlier city plan also used 36 ft here. Both directions are a working choice.",
+      "confidence": "high for existence, low for width, direction and precise ties",
+      "alternative": "Use the adjoining section over the 44 ft generic graph width and later 45, 46 and 50 ft records. No dated March curb measurements."
+    }
+  },
+  "decisions": {
+    "RD-004-S001": {
+      "profile": "west",
+      "geometry": "dt-jackson-houston-record",
+      "controls": [
+        [
+          -2331.99,
+          93.29
+        ],
+        [
+          -2061.57,
+          25.32
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 280.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "J00",
+        "J04",
+        "J12"
+      ],
+      "pavement": [
+        48087
+      ],
+      "ways": [
+        1422463855,
+        1419736794
+      ],
+      "cbd": [
+        "1034.01"
+      ],
+      "note": "The private service aisle beyond Houston is outside this route."
+    },
+    "RD-004-S002": {
+      "profile": "west",
+      "geometry": "dt-jackson-record-market",
+      "controls": [
+        [
+          -2061.57,
+          25.32
+        ],
+        [
+          -1787.99,
+          -43.48
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 280.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "J00",
+        "J04",
+        "J12"
+      ],
+      "pavement": [
+        47304
+      ],
+      "ways": [
+        1422463855
+      ],
+      "cbd": [
+        "1034.02"
+      ]
+    },
+    "RD-004-S003": {
+      "profile": "west",
+      "geometry": "dt-jackson-market-austin",
+      "controls": [
+        [
+          -1787.99,
+          -43.48
+        ],
+        [
+          -1517.57,
+          -111.45
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 280.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "J00",
+        "J04",
+        "J05",
+        "J12"
+      ],
+      "pavement": [
+        47315
+      ],
+      "ways": [
+        1422463855
+      ],
+      "cbd": [
+        "1034.03"
+      ]
+    },
+    "RD-004-S004": {
+      "profile": "west",
+      "geometry": "dt-jackson-austin-lamar",
+      "controls": [
+        [
+          -1517.57,
+          -111.45
+        ],
+        [
+          -1247.15,
+          -179.46
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 283.79,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "J00",
+        "J04",
+        "J05",
+        "J12"
+      ],
+      "pavement": [
+        47428
+      ],
+      "ways": [
+        317238836
+      ],
+      "cbd": [
+        "1034.04"
+      ]
+    },
+    "RD-004-S005": {
+      "profile": "core",
+      "geometry": "dt-jackson-lamar-poydras",
+      "controls": [
+        [
+          -1247.15,
+          -179.46
+        ],
+        [
+          -993.43,
+          -246.59
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 262.47,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            6,
+            8
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "claims": [
+        "J04",
+        "J12"
+      ],
+      "pavement": [
+        47321
+      ],
+      "ways": [
+        317238836
+      ],
+      "cbd": [
+        "1034.05"
+      ],
+      "note": "The change in width is placed at Lamar. The later plan extends a wider section to Griffin."
+    },
+    "RD-004-S006": {
+      "profile": "core",
+      "geometry": "dt-jackson-poydras-kendall",
+      "controls": [
+        [
+          -993.43,
+          -246.59
+        ],
+        [
+          -323.53,
+          -420.77
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 287.07,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            8,
+            6
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        },
+        {
+          "from": 287.07,
+          "to": 536.42,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            8,
+            6
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "claims": [
+        "J04",
+        "J12"
+      ],
+      "pavement": [
+        105555,
+        83700,
+        105554,
+        48161,
+        47299
+      ],
+      "ways": [
+        317238836
+      ],
+      "cbd": [
+        "1034.06",
+        "1034.05"
+      ],
+      "note": "Keep both grid pieces. The 692 ft map span and 536 ft game span allocate different amounts to the Kendall crossing. Griffin is a later reference."
+    },
+    "RD-004-S007": {
+      "profile": "core",
+      "geometry": "dt-jackson-kendall-field",
+      "controls": [
+        [
+          -323.53,
+          -420.77
+        ],
+        [
+          -215.58,
+          -448.86
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 259.19,
+          "curbs": [
+            17.75,
+            18.25
+          ],
+          "walks": [
+            8.25,
+            5.75
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "claims": [
+        "J04",
+        "J12"
+      ],
+      "pavement": [
+        83296,
+        105555
+      ],
+      "ways": [
+        317238836
+      ],
+      "cbd": [
+        "1034.06"
+      ],
+      "note": "The map places Field about 112 ft beyond Kendall. The game allows 259 ft here. Compare the previous block."
+    },
+    "RD-004-S008": {
+      "profile": "core",
+      "geometry": "dt-jackson-field-akard",
+      "controls": [
+        [
+          -215.58,
+          -448.86
+        ],
+        [
+          153.47,
+          -541.65
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 416.67,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            7.5,
+            6.5
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "claims": [
+        "J07",
+        "J08",
+        "J11",
+        "J12"
+      ],
+      "pavement": [
+        48026
+      ],
+      "ways": [
+        765132833,
+        1297185115
+      ],
+      "cbd": [
+        "1034.09",
+        "1034.07"
+      ],
+      "note": "Keep the connection through Akard. The later vehicle closure begins partway along this block."
+    },
+    "RD-004-S009": {
+      "profile": "core",
+      "geometry": "dt-jackson-akard-browder",
+      "controls": [
+        [
+          153.47,
+          -541.65
+        ],
+        [
+          455.7,
+          -617.62
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 351.05,
+          "curbs": [
+            17.5,
+            18.5
+          ],
+          "walks": [
+            6.5,
+            7.5
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "claims": [
+        "J07",
+        "J08",
+        "J11",
+        "J12"
+      ],
+      "pavement": [
+        48023
+      ],
+      "ways": [
+        1297185114,
+        765132833
+      ],
+      "cbd": [
+        "1034.10",
+        "1034.09"
+      ],
+      "note": "The 1947 route continues through today’s pedestrian space. The later closure ends within this block."
+    },
+    "RD-004-S010": {
+      "profile": "core",
+      "geometry": "dt-jackson-browder-lane",
+      "controls": [
+        [
+          455.7,
+          -617.62
+        ],
+        [
+          713.17,
+          -683.27
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 229.82,
+          "curbs": [
+            18.5,
+            17.5
+          ],
+          "walks": [
+            7.5,
+            6.5
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "claims": [
+        "J07",
+        "J01",
+        "J03",
+        "J12"
+      ],
+      "pavement": [
+        48011
+      ],
+      "ways": [
+        765132832
+      ],
+      "cbd": [
+        "1034.10"
+      ],
+      "note": "This block and the next share one grid section divided at Lane."
+    },
+    "RD-004-S011": {
+      "profile": "core",
+      "geometry": "dt-jackson-lane-ervay",
+      "controls": [
+        [
+          713.17,
+          -683.27
+        ],
+        [
+          948.24,
+          -743.19
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 209.82,
+          "curbs": [
+            18.5,
+            17.5
+          ],
+          "walks": [
+            7.5,
+            6.5
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "claims": [
+        "J07",
+        "J01",
+        "J03",
+        "J12"
+      ],
+      "pavement": [
+        47860
+      ],
+      "ways": [
+        996834679
+      ],
+      "cbd": [
+        "1034.10"
+      ]
+    },
+    "RD-004-S012": {
+      "profile": "core",
+      "geometry": "dt-jackson-ervay-prather",
+      "controls": [
+        [
+          948.24,
+          -743.19
+        ],
+        [
+          1196.35,
+          -806.43
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 261.46,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            8,
+            6
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "claims": [
+        "J07",
+        "J02",
+        "J01",
+        "J03",
+        "J12"
+      ],
+      "pavement": [
+        32432
+      ],
+      "ways": [
+        736871389
+      ],
+      "cbd": [
+        "1034.11"
+      ],
+      "note": "Split the shared grid section at Prather."
+    },
+    "RD-004-S013": {
+      "profile": "core",
+      "geometry": "dt-jackson-prather-stpaul",
+      "controls": [
+        [
+          1196.35,
+          -806.43
+        ],
+        [
+          1393.43,
+          -856.68
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 207.7,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            8,
+            6
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "claims": [
+        "J07",
+        "J02",
+        "J01",
+        "J03",
+        "J12"
+      ],
+      "pavement": [
+        32423
+      ],
+      "ways": [
+        736871389
+      ],
+      "cbd": [
+        "1034.12"
+      ],
+      "note": "The 1947 cafe view looks west along the south side at Prather."
+    },
+    "RD-004-S014": {
+      "profile": "core",
+      "geometry": "dt-jackson-stpaul-harwood",
+      "controls": [
+        [
+          1393.43,
+          -856.68
+        ],
+        [
+          1840.45,
+          -962.24
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 475.72,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            6,
+            8
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "claims": [
+        "J07",
+        "J01",
+        "J03",
+        "J12"
+      ],
+      "pavement": [
+        32140
+      ],
+      "ways": [
+        736871389
+      ],
+      "cbd": [
+        "1034.13"
+      ]
+    },
+    "RD-004-S015": {
+      "profile": "core",
+      "geometry": "dt-jackson-harwood-pearl",
+      "controls": [
+        [
+          1840.45,
+          -962.24
+        ],
+        [
+          2400.38,
+          -1102.95
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 531.5,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            7,
+            7
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "claims": [
+        "J07",
+        "J01",
+        "J03",
+        "J12"
+      ],
+      "pavement": [
+        82622,
+        82508,
+        83370
+      ],
+      "ways": [
+        9991165,
+        1419736804
+      ],
+      "cbd": [
+        "1034.14"
+      ],
+      "note": "Two modern approaches meet Pearl. Use the older grid tie, then go about 40 ft north on Pearl to reach the east leg."
+    },
+    "RD-004-S016": {
+      "profile": "east",
+      "geometry": 2732,
+      "controls": [
+        [
+          2388.397,
+          -1140.731
+        ],
+        [
+          2530,
+          -1243
+        ],
+        [
+          2671,
+          -1341
+        ],
+        [
+          2732,
+          -1384
+        ]
+      ],
+      "claims": [
+        "J06",
+        "J09",
+        "J10",
+        "J01",
+        "J03",
+        "J12"
+      ],
+      "pavement": [
+        67665,
+        42006,
+        41401
+      ],
+      "ways": [
+        276439911
+      ],
+      "cbd": [
+        "1069.01"
+      ],
+      "note": "The short transfer on Pearl is outside the length. End at the Preston crossing. Dallas 67665 is only a junction overlap."
+    }
+  },
+  "comparisonNotes": {
+    "outside": {
+      "city": [],
+      "pavement": [],
+      "ways": [
+        276439909
+      ],
+      "cbd": [],
+      "plan": [],
+      "lights": [],
+      "signs": [],
+      "walks": [],
+      "missing": [],
+      "ramps": [],
+      "signals": [],
+      "terrain": [
+        "748712@-96.7908941,32.7814167"
+      ]
+    },
+    "why": "OSM 276439909 is a private parking aisle. The last contour crossing lies beyond the Preston tie. Zero pavement widths at 48161 and 67665 are junctions. Separate the two Pearl approaches. A maintenance record cannot establish current access.",
+    "transfer": "Keep the registered Pearl offset between the D08 endpoint and the recovered east leg. The final 49.65 ft of the parent trace covers the modern crossing beyond its center."
+  }
+}

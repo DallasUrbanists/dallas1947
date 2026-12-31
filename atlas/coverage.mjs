@@ -69,13 +69,13 @@ export function coverage({city,inventory,union,crossings,valley,records,services
    group.rows.push({key,label,...result,issues})
   }
  }
- const blocks=group('Streets','streets','Each registered block counts once. Shared grid pieces count only in the separate grid inventory. Frontage counts cover both sides. Walks and drives cover Jackson from Houston to Pearl.')
+ const blocks=group('Streets','streets','Each registered block counts once. Shared grid pieces count only in the separate grid inventory. A frontage needs a linked footprint. Atlas-only sections do not establish game traversal. Walks and drives cover Jackson from Houston to Pearl.')
  const complete=segments.filter(s=>s.block&&s.object!=null)
- const jackson=complete.filter(s=>s.id.startsWith('RD-004-')).map(s=>s.id)
+ const jackson=complete.filter(s=>!s.reconstruction&&s.id.startsWith('RD-004-')).map(s=>s.id)
  blocks('blocks','Block alignments',segments.map(s=>claim(s.id,state(!!s.block),s.existence)),streetRev,complete.map(s=>s.id))
- blocks('faces','Block faces',segments.flatMap(s=>s.faces.map(f=>claim(f.id,state(s.block?.faces.find(t=>t.id===f.id)?.sites.length)))),streetRev,complete.flatMap(s=>s.faces.map(f=>f.id)))
+ blocks('faces','Block faces',segments.flatMap(s=>s.faces.map(f=>claim(f.id,state(s.block?.faces.find(t=>t.id===f.id)?.sites.length)))),streetRev,complete.flatMap(s=>s.block.faces.filter(f=>f.sites.length).map(f=>f.id)))
  for(const [key,label] of [['walk','Sidewalk traversal'],['drive','Vehicle traversal']])
-  blocks(key,label,segments.map(s=>claim(s.id,state(s.block?.parts.every(p=>key==='walk'?p.walks.every(w=>w>0):p.lanes>0)))),streetRev,jackson)
+  blocks(key,label,segments.map(s=>claim(s.id,state(!s.reconstruction&&s.block?.parts.every(p=>key==='walk'?p.walks.every(w=>w>0):p.lanes>0)))),streetRev,jackson)
  const surveyed=group('Downtown survey','streets','One observation per survey range. Missing here means no resolved Atlas block assignment. Other districts and unconfirmed extensions are excluded.')
  surveyed('survey','Assigned ranges',observed.map(o=>claim(o.id,state(!!byId.get(assigned.get(o.id))?.block),o.evidence,o.name)),streetRev)
  const pieces=group('Street grid','streets',audit.baseline.synthetic+' synthetic perimeter links excluded. Each reviewed interior piece remains in scope if removed. An envelope measures modeled width only. Legal boundaries remain open.')

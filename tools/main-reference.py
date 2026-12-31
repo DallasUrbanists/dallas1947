@@ -1,0 +1,177 @@
+"""Rebuild the independent modern reference layers. Run from the project root.
+Default to Main. Use --street elm to write a candidate under reports/elm-review.
+Pass a cache directory for offline reuse.
+Review changes in IDs, dates, units and coverage before accepting a new edition.
+"""
+import argparse, json, re, urllib.parse, urllib.request
+from pathlib import Path
+from datetime import datetime, timezone
+
+parser=argparse.ArgumentParser()
+parser.add_argument('--street', default='main', choices=['main','elm','commerce','jackson','wood'])
+parser.add_argument('cache', nargs='?')
+parser.add_argument('--reuse',action='store_true', help='Reuse cached responses except the road query')
+args=parser.parse_args()
+slug=args.street
+name=slug.upper()
+cache=Path(args.cache or f'reports/{slug}-raw')
+out=Path('atlas' if slug=='main' else f'reports/{slug}-review')
+out.mkdir(exist_ok=True, parents=True)
+cache.mkdir(exist_ok=True, parents=True)
+arc = 'https://services2.arcgis.com/rwnOSbfKSwyTBcwN/ArcGIS/rest/services/'
+plan = 'Dallas_Thoroughfare_and_CBD_Plan'
+walk = 'Dallas_Sidewalk_Master_Plan_June2021'
+roads = 'https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasAreaRoads/MapServer/2'
+axis = [[-96.810846,32.777999],[-96.80965,32.778455],[-96.792454,32.782084],
+        [-96.786350,32.783357],[-96.774957,32.785659],[-96.773565,32.785762],[-96.767631,32.791106]]
+if slug=='elm':
+    axis=[[-96.81084,32.778],[-96.8096,32.77857],[-96.80887,32.7787],[-96.80808,32.77958],
+          [-96.79237,32.78288],[-96.78666,32.78405],[-96.77557,32.78627],[-96.76253,32.79707]]
+if slug=='commerce':
+    # Follow both bends at the postal complex, then the southern plaza portal.
+    axis=[[-96.8738,32.77113],[-96.87244,32.77183],[-96.87124,32.77242],
+          [-96.8711,32.7745],[-96.87042,32.77546],[-96.86961,32.77562],
+          [-96.8667,32.77518],[-96.86526,32.77485],[-96.8631,32.77298],
+          [-96.85668,32.77280],[-96.848,32.77267],[-96.84145,32.77269],
+          [-96.83935,32.77293],[-96.8316,32.77302],[-96.8236,32.77471],
+          [-96.813,32.777],[-96.81108,32.77775],[-96.8095,32.77836],
+          [-96.8076,32.77808],[-96.79225,32.78135],[-96.78615,32.7826],
+          [-96.7763,32.78455],[-96.7738,32.78488],[-96.7660,32.78285]]
+if slug=='wood':
+    axis=[[-96.80718,32.77660],[-96.80365,32.77735],[-96.80284,32.77752],
+          [-96.80227,32.77765],[-96.80164,32.77793],[-96.80034,32.77820],
+          [-96.79811,32.77867],[-96.79502,32.77934],[-96.79345,32.77965],
+          [-96.79273,32.77987],[-96.79184,32.78045],[-96.79065,32.78125]]
+queries={}
+def get(name,url,params):
+    path=cache/(name+'.json')
+    queries[name]=url+'?'+urllib.parse.urlencode(params)
+    if not args.cache and not (args.reuse and path.exists() and name!='roadelm'):
+        req=urllib.request.Request(url+'?'+urllib.parse.urlencode(params), headers={'User-Agent':'Dallas1947-Atlas/1.0'})
+        with urllib.request.urlopen(req,timeout=120) as res:
+            path.write_bytes(res.read())
+    data=json.loads(path.read_bytes())
+    if data.get('exceededTransferLimit') or 'error' in data or 'remark' in data:
+        raise ValueError(name+' incomplete response')
+    return data
+
+def point(p):
+    return [round(v,7) for v in p]
+def records(key,service,layer,field,value,columns):
+    url=roads[:-1]+str(layer) if service is None else arc+service+'/FeatureServer/'+str(layer)
+    params=dict(where="UPPER("+field+")='"+value+"'",outSR=4326,outFields='*',f='json')
+    if slug=='elm' and service is None:
+        params.update(where="UPPER(FULLSTREETNAME) LIKE '%ELM%'",geometry='-96.812,32.777,-96.76,32.799',geometryType='esriGeometryEnvelope',inSR=4326)
+    if slug in ('commerce','jackson'):
+        params.update(where=f"UPPER({field}) LIKE '%{name}%'")
+        if service is None:
+            params.update(geometry='-96.92,32.74,-96.74,32.82',geometryType='esriGeometryEnvelope',inSR=4326)
+    if slug=='wood':
+        # Avoid matching Harwood, Woodall Rodgers and every Woodcrest.
+        values=','.join("'"+prefix+value+"'" for prefix in ("","W ","E ","WEST ","EAST ","N ","S "))
+        params.update(where=f"UPPER({field}) IN ({values})")
+        if service is None:
+            params.update(geometry="-96.92,32.74,-96.74,32.82",geometryType="esriGeometryEnvelope",inSR=4326)
+    result=[]
+    if slug!='main':
+        if service is None:
+            layers=get('layers',roads.rsplit('/',1)[0],dict(f='json'))['layers']
+            print([(layer['id'],layer['name']) for layer in layers])
+        meta=get('meta-'+key,url,dict(f='json'))
+        fields={f['name'] for f in meta['fields']}
+        if not set(columns.split()+[field])<=fields: raise ValueError((key,fields))
+        print(key, meta['maxRecordCount'],meta['geometryType'],flush=True)
+    for row in get(key+slug,url+'/query',params)['features']:
+        a,g=row['attributes'],row['geometry']
+        if service is None and a['CITY_L']!='DALLAS': continue
+        if slug in ('commerce','jackson','wood'):
+            if a[field].upper() not in (value,'W '+value,'WEST '+value,'E '+value,'EAST '+value,'N '+value,'S '+value): continue
+        elif a[field].upper()!=value and not (service is None and slug=='elm' and a['NAME']=='ELM' and a['TYPE']=='ST'): continue
+        if 'paths' in g:
+            assert len(g['paths'])==1
+            geom=list(map(point,g['paths'][0]))
+        else:
+            geom=point([g['x'],g['y']])
+        result.append({**({'name':a[field]} if slug in ('commerce','jackson','wood') or (service is None and slug=='elm') else {}),**{k:a[k] for k in columns.split()},'geometry':geom})
+    return result
+
+data={'city':records('road',None,2,'FULLSTREETNAME',name+' ST','SEGMENT_ID L_F_ADD L_T_ADD R_F_ADD R_T_ADD ONE_WAY SPEED F_ZLEV T_ZLEV'),
+      'pavement':records('p','PavementCondition',1,'Name',name+' ST','sb_id Dalroads_ID Block FromName ToName travel_dir length_ft width_ft pave_type insp_year cons_year rehab_year rehab_type blend_pci blend_cond curb_nw_pct curb_se_pct swlk_nw_pct swlk_se_pct'),
+      'cbd':records('cbd',plan,0,'STREETNAME',name,'CBD_ID FROMNAME TONAME EX_ROW EX_PAV PR_ROW PR_PAV OPERAT DIRECTION ORDNC_NO'),
+      'plan':records('plan',plan,1,'STREETNAME',name,'UNIQUEID FROMNAME TONAME DESCRIPTION ORDNCNO'),
+      'lights':records('l','StreetLights',0,'Street',name+' ST','OBJECTID PoleType LightType PoleLength'),
+      'signs':records('sg','StreetNameBlades',3,'SIGN_TEXT',name+' ST','OBJECTID SIGN_TEXT')}
+if slug!='main':
+    data['city']+=records('major',None,1,'FULLSTREETNAME',name+' ST','SEGMENT_ID L_F_ADD L_T_ADD R_F_ADD R_T_ADD ONE_WAY SPEED F_ZLEV T_ZLEV')
+for key,i in [('r',0),('w',1),('m',2)]:
+    fields='MISSING DAMAGED MIDBLOCK SHARED' if i==0 else 'WIDTH LENGTH_FT OBSTRUCTIO DEFICIENCY'
+    data[['ramps','walks','missing'][i]]=records(key,walk,i,'STREETNAME',name+' ST','ID SB_ID COLLECTION SIDE_OF_RD '+fields)
+signals=get('s'+slug,arc+'TRN_SignalCabinetsCD_Public/FeatureServer/0/query',
+            dict(where=f"UPPER(INTERSNAME) LIKE '%{name}%'",outSR=4326,outFields='*',f='json'))
+data['signals']=[dict(**({'id':r['attributes']['OBJECTID']} if slug!='main' else {}),name=r['attributes']['INTERSNAME'],geometry=point([r['geometry']['x'],r['geometry']['y']])) for r in signals['features']
+                 if slug!='wood' or re.search(r'\bWood\b', r['attributes']['INTERSNAME'], re.I)]
+
+if slug=='jackson':
+    # Use the continuous Dallas path. Keep the second Pearl approach in the
+    # inventory, outside the single terrain profile.
+    through=sorted((p for p in data['pavement'] if p['sb_id']!=82508),key=lambda p:p['geometry'][0][0])
+    axis=[through[0]['geometry'][0]]
+    for p in through:
+        if axis[-1]!=p['geometry'][0]: raise ValueError('Review Jackson contour path')
+        axis+=p['geometry'][1:]
+
+# Intersections with the query axis are terrain context only. Avoid treating a
+# two-foot contour across a bridge or trench as a roadway spot elevation.
+contours=get('contour-'+slug if slug in ('commerce','jackson','wood') else 'contour',arc+'Contours/FeatureServer/0/query',dict(geometry=json.dumps({'paths':[axis]}),
+    geometryType='esriGeometryPolyline',inSR=4326,outSR=4326,geometryPrecision=7,outFields='OBJECTID,Elevation',f='json'))
+def crossings():
+    for f in contours['features']:
+        for path in f['geometry']['paths']:
+            for (x,y),(u,v) in zip(path,path[1:]):
+                if max(x,u)<axis[0][0] or min(x,u)>axis[-1][0]: continue
+                for (a,b),(c,d) in zip(axis,axis[1:]):
+                    det=(c-a)*(v-y)-(d-b)*(u-x)
+                    if not det: continue
+                    t=((x-a)*(v-y)-(y-b)*(u-x))/det
+                    s=((x-a)*(d-b)-(y-b)*(c-a))/det
+                    if 0<=t<1 and 0<=s<1:
+                        yield dict(**f['attributes'],geometry=point([a+t*(c-a),b+t*(d-b)]))
+data['terrain']=list(crossings())
+osm_query='[out:json][timeout:60];way["name"~"^(West |East )?Commerce Street$"]["highway"](32.74,-96.92,32.82,-96.74);out geom;' if slug=='commerce' else f'[out:json][timeout:60];way["name"="{slug.title()} Street"]["highway"](32.77,-96.84,32.83,-96.71);out geom;'
+if slug=='jackson':
+    osm_query='[out:json][timeout:60];way["name"~"^(West |East )?Jackson Street$"]["highway"](32.74,-96.92,32.82,-96.74);out geom;'
+if slug=='wood':
+    osm_query='[out:json][timeout:60];way["name"~"^(West |East |North |South )?Wood Street$"]["highway"](32.74,-96.92,32.82,-96.74);out geom;'
+osm=get('osm','https://overpass-api.de/api/interpreter',
+        {'data':osm_query})
+ways=[dict(way=w['id'],geometry=[[p['lon'],p['lat']] for p in w['geometry']],
+           tags={k:v for k,v in w['tags'].items() if not k.startswith('tiger:')}) for w in osm['elements']]
+if slug=='commerce':
+    extra=get('exposition','https://overpass-api.de/api/interpreter',
+        {'data':'[out:json][timeout:60];way["highway"](32.78451,-96.77440,32.78504,-96.77336);out geom;'})
+    # The city includes this short link in Commerce. OSM leaves it unnamed.
+    row=next(w for w in extra['elements'] if w['id']==9941600)
+    if not any(w['way']==row['id'] for w in ways):
+        ways.append(dict(way=row['id'],role='junction link',snapshot=extra['osm3s']['timestamp_osm_base'],
+                         tags=row['tags'],geometry=[[p['lon'],p['lat']] for p in row['geometry']]))
+if slug=='wood':
+    # Look for alternate designations, station drives and park paths. Keep
+    # other streets in the local raw cache only.
+    for area,box in [('terminal', '32.7762,-96.8100,32.7771,-96.8071'),
+                     ('griffin', '32.7767,-96.8039,32.7781,-96.8018'),
+                     ('park', '32.77945,-96.7936,32.78065,-96.7917')]:
+        get('context-'+area,'https://overpass-api.de/api/interpreter',
+            {'data':f'[out:json][timeout:60];way["highway"]({box});out geom;'})
+def write(name,meta,layers):
+    parts=[json.dumps(meta,ensure_ascii=False)[:-1]]
+    for k,rows in layers.items():
+        print(k,len(rows))
+        if not rows: print('No matches',k)
+        parts.append('"'+k+'":[\n'+',\n'.join(json.dumps(r,separators=(',',':'),ensure_ascii=False)
+            for r in sorted(rows,key=lambda r:str(r['geometry'])))+'\n]')
+    (out/(slug+'-'+name+'.json')).write_text(',\n'.join(parts)+'\n}\n',encoding='utf8')
+write('dallas',dict(source='City of Dallas',retrieved=datetime.fromtimestamp((cache/('p'+slug+'.json')).stat().st_mtime,timezone.utc).date().isoformat(),axis=axis),data)
+write('osm',dict(**osm['osm3s'],license='https://www.openstreetmap.org/copyright'),dict(ways=ways))
+
+if slug!='main':
+    (out/'queries.json').write_text(json.dumps(queries,indent=2),encoding='utf8')

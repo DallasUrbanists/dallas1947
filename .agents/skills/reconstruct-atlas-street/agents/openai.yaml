@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dallas 1947 Street Reconstruction"
+  short_description: "Reconstruct a Dallas street and update its Atlas page"
+  default_prompt: "Use $reconstruct-atlas-street to reconstruct the requested Dallas street end to end for March 2, 1947, and update its Atlas page."

@@ -1,0 +1,838 @@
+{
+  "street": "RD-005",
+  "target": "1947-03-02",
+  "units": "Atlas feet east from Houston along the map trace. North offsets first. Travel in both directions west of Harwood is a working assumption.",
+  "profiles": {
+    "west": {
+      "width": 52,
+      "lanes": 4,
+      "flow": "Both ways",
+      "basis": "Registered downtown grid and D08 by block. North and south offsets retained individually.",
+      "confidence": "medium for course, low for exact curbs, lanes and traffic",
+      "note": "Use 14 ft walks and parallel parking on the station blocks. The city now lists 44 ft of pavement.",
+      "alternative": "Revisit the wider street if period curb measurements support 36 or 44 ft."
+    },
+    "freight": {
+      "width": 36,
+      "lanes": 2,
+      "flow": "Both ways",
+      "basis": "Registered downtown grid and D08 by block. North and south offsets retained individually.",
+      "confidence": "medium for course, low for exact curbs, lanes and traffic",
+      "note": "Follow the freight district grid through Poydras and Marilla.",
+      "alternative": "Reject the modern Griffin dogleg for 1947 pending a dated realignment plan."
+    },
+    "office": {
+      "width": 36,
+      "lanes": 2,
+      "flow": "Both ways",
+      "basis": "Registered downtown grid and D08 by block. North and south offsets retained individually.",
+      "confidence": "medium for course, low for exact curbs, lanes and traffic",
+      "note": "Keep the downtown grid section. Later 36 ft paving agrees in width only.",
+      "alternative": "Traffic regulation, lane division and parking may differ from later records."
+    },
+    "bend": {
+      "width": 36,
+      "lanes": 2,
+      "flow": "One way · direction open",
+      "basis": "Dallas ordinance index 3890 supports the block and restriction. D08 sheet 15 supplies its approximate course. Dimensions from grid H/12/-2.",
+      "confidence": "strong for connection, moderate for one-way rule, low for exact alignment and section. Direction unconfirmed.",
+      "note": "A 1946 one-way rule places Wood beyond the earlier guide’s endpoint at Harwood. The map bends toward Pearl through today’s Harwood Park. Building fronts overlap at the turn. Exact curbs and direction of travel remain open.",
+      "alternative": "Check the signed ordinance for direction and date of effect. Recheck both approaches against sheet 15 before relocating buildings."
+    }
+  },
+  "decisions": {
+    "RD-005-S001": {
+      "profile": "west",
+      "claims": [
+        "wood-map",
+        "wood-plan",
+        "wood-terminal",
+        "wood-west",
+        "wood-parking"
+      ],
+      "note": "Houston is the first street crossing listed from the river.",
+      "geometry": "dt-wood-houston-record",
+      "controls": [
+        [
+          -2267.17,
+          364.56
+        ],
+        [
+          -1996.78,
+          296.55
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 280.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        64148
+      ],
+      "ways": [
+        90307371
+      ],
+      "cbd": [
+        "1068.01"
+      ]
+    },
+    "RD-005-S002": {
+      "profile": "west",
+      "claims": [
+        "wood-map",
+        "wood-plan",
+        "wood-west",
+        "wood-parking"
+      ],
+      "note": "",
+      "geometry": "dt-wood-record-market",
+      "controls": [
+        [
+          -1996.78,
+          296.55
+        ],
+        [
+          -1720,
+          226.98
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 280.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        48292,
+        64149
+      ],
+      "ways": [
+        1032893342
+      ],
+      "cbd": [
+        "1068.03",
+        "1068.02"
+      ]
+    },
+    "RD-005-S003": {
+      "profile": "west",
+      "claims": [
+        "wood-map",
+        "wood-plan",
+        "wood-west",
+        "wood-parking",
+        "wood-spur"
+      ],
+      "note": "A rail spur franchise covered this block. Its exact track position is open.",
+      "geometry": "dt-wood-market-austin",
+      "controls": [
+        [
+          -1720,
+          226.98
+        ],
+        [
+          -1449.58,
+          158.97
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 280.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        48292
+      ],
+      "ways": [
+        317545103
+      ],
+      "cbd": [
+        "1068.03"
+      ]
+    },
+    "RD-005-S004": {
+      "profile": "west",
+      "claims": [
+        "wood-map",
+        "wood-plan",
+        "wood-west",
+        "wood-parking"
+      ],
+      "note": "",
+      "geometry": "dt-wood-austin-lamar",
+      "controls": [
+        [
+          -1449.58,
+          158.97
+        ],
+        [
+          -1182.36,
+          91.8
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 283.79,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        48093
+      ],
+      "ways": [
+        317545103
+      ],
+      "cbd": [
+        "1068.04"
+      ]
+    },
+    "RD-005-S005": {
+      "profile": "freight",
+      "claims": [
+        "wood-map",
+        "wood-plan",
+        "wood-west",
+        "wood-freight",
+        "wood-griffin",
+        "wood-parking",
+        "wood-abandon"
+      ],
+      "note": "The modern west leg swings south after Lamar.",
+      "geometry": "dt-wood-lamar-poydras",
+      "controls": [
+        [
+          -1182.36,
+          91.8
+        ],
+        [
+          -931.03,
+          28.6
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 262.47,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            7,
+            7
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        63884
+      ],
+      "ways": [
+        317545104
+      ],
+      "cbd": []
+    },
+    "RD-005-S006": {
+      "profile": "freight",
+      "claims": [
+        "wood-map",
+        "wood-plan",
+        "wood-west",
+        "wood-freight",
+        "wood-griffin",
+        "wood-parking",
+        "wood-abandon"
+      ],
+      "note": "The two modern approaches to Griffin are offset. Nearby paving belongs to those approaches.",
+      "geometry": "dt-wood-poydras-marilla",
+      "controls": [
+        [
+          -931.03,
+          28.6
+        ],
+        [
+          -711.02,
+          -42.83
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 157,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            8,
+            6
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        83715,
+        48003
+      ],
+      "ways": [
+        599989892,
+        599989904
+      ],
+      "cbd": [
+        "1068.06"
+      ]
+    },
+    "RD-005-S007": {
+      "profile": "freight",
+      "claims": [
+        "wood-map",
+        "wood-plan",
+        "wood-west",
+        "wood-freight",
+        "wood-griffin",
+        "wood-parking",
+        "wood-abandon",
+        "wood-tunnel"
+      ],
+      "note": "Follow all three grid pieces to Field. Marilla lies between Poydras and Field.",
+      "geometry": "dt-wood-marilla-field",
+      "controls": [
+        [
+          -711.02,
+          -42.83
+        ],
+        [
+          -163.92,
+          -216.61
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 130.07,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            8,
+            6
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        },
+        {
+          "from": 130.07,
+          "to": 379.41,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            8,
+            6
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        },
+        {
+          "from": 379.41,
+          "to": 638.6,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            8,
+            6
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        47411,
+        83242,
+        47999,
+        83715
+      ],
+      "ways": [
+        825853690,
+        599989892
+      ],
+      "cbd": [
+        "1068.08",
+        "1068.06"
+      ]
+    },
+    "RD-005-S008": {
+      "profile": "office",
+      "claims": [
+        "wood-map",
+        "wood-plan",
+        "wood-east",
+        "wood-twoway",
+        "wood-parking"
+      ],
+      "note": "",
+      "geometry": "dt-wood-field-akard",
+      "controls": [
+        [
+          -163.92,
+          -216.61
+        ],
+        [
+          218.2,
+          -311
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 416.67,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            8,
+            6
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        47411
+      ],
+      "ways": [
+        1419749344,
+        825853690
+      ],
+      "cbd": [
+        "1068.08"
+      ]
+    },
+    "RD-005-S009": {
+      "profile": "office",
+      "claims": [
+        "wood-map",
+        "wood-plan",
+        "wood-east",
+        "wood-twoway",
+        "wood-parking"
+      ],
+      "note": "",
+      "geometry": "dt-wood-akard-browder",
+      "controls": [
+        [
+          218.2,
+          -311
+        ],
+        [
+          519.75,
+          -389.44
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 351.05,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            6,
+            8
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        67718
+      ],
+      "ways": [
+        1419749344
+      ],
+      "cbd": [
+        "1068.09"
+      ]
+    },
+    "RD-005-S010": {
+      "profile": "office",
+      "claims": [
+        "wood-map",
+        "wood-plan",
+        "wood-east",
+        "wood-twoway",
+        "wood-parking"
+      ],
+      "note": "The north curb is half a foot nearer the center than a symmetric section would put it.",
+      "geometry": "dt-wood-browder-ervay",
+      "controls": [
+        [
+          519.75,
+          -389.44
+        ],
+        [
+          983.34,
+          -510.03
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 439.63,
+          "curbs": [
+            17.5,
+            18.5
+          ],
+          "walks": [
+            8,
+            6
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        86007,
+        68343
+      ],
+      "ways": [
+        10007075
+      ],
+      "cbd": [
+        "1068.10"
+      ]
+    },
+    "RD-005-S011": {
+      "profile": "office",
+      "claims": [
+        "wood-map",
+        "wood-plan",
+        "wood-east",
+        "wood-twoway",
+        "wood-parking"
+      ],
+      "note": "",
+      "geometry": "dt-wood-ervay-stpaul",
+      "controls": [
+        [
+          983.34,
+          -510.03
+        ],
+        [
+          1470.11,
+          -632.29
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 469.16,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            7,
+            7
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        88918,
+        88917,
+        67591
+      ],
+      "ways": [
+        10007075
+      ],
+      "cbd": [
+        "1068.11"
+      ]
+    },
+    "RD-005-S012": {
+      "profile": "office",
+      "claims": [
+        "wood-map",
+        "wood-plan",
+        "wood-east",
+        "wood-twoway",
+        "wood-parking"
+      ],
+      "note": "Park Avenue divides a single grid piece.",
+      "geometry": "dt-wood-stpaul-parkavenue",
+      "controls": [
+        [
+          1470.11,
+          -632.29
+        ],
+        [
+          1773.36,
+          -704.3
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 299.31,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            8,
+            6
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        32364,
+        32479
+      ],
+      "ways": [
+        825853689
+      ],
+      "cbd": [
+        "1068.12"
+      ]
+    },
+    "RD-005-S013": {
+      "profile": "office",
+      "claims": [
+        "wood-map",
+        "wood-plan",
+        "wood-east",
+        "wood-guide41",
+        "wood-twoway",
+        "wood-eastbound",
+        "wood-parking"
+      ],
+      "note": "Lone Star Gas stood at 1915 Wood.",
+      "geometry": "dt-wood-parkavenue-harwood",
+      "controls": [
+        [
+          1773.36,
+          -704.3
+        ],
+        [
+          1952.09,
+          -746.76
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 176.42,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            8,
+            6
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [
+        32364
+      ],
+      "ways": [
+        825853689
+      ],
+      "cbd": [
+        "1068.12"
+      ]
+    },
+    "RD-005-S014": {
+      "profile": "bend",
+      "claims": [
+        "wood-oneway",
+        "wood-map",
+        "wood-plan",
+        "wood-east",
+        "wood-guide41",
+        "wood-eastbound",
+        "wood-delete",
+        "wood-park",
+        "wood-parking"
+      ],
+      "note": "",
+      "geometry": "dt-wood-harwood-pearl",
+      "controls": [
+        [
+          1952.09,
+          -746.76
+        ],
+        [
+          2447.4,
+          -1036.98
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 531.5,
+          "curbs": [
+            18,
+            18
+          ],
+          "walks": [
+            7,
+            7
+          ],
+          "lanes": 2,
+          "use": [
+            "none",
+            "none"
+          ]
+        }
+      ],
+      "pavement": [],
+      "ways": [],
+      "cbd": []
+    }
+  },
+  "comparisonNotes": {
+    "outside": {
+      "city": [
+        147928
+      ],
+      "pavement": [
+        59369
+      ],
+      "ways": [
+        599487827
+      ],
+      "cbd": [],
+      "plan": [],
+      "lights": [
+        12600621
+      ],
+      "signs": [
+        36924
+      ],
+      "walks": [
+        42505,
+        42507,
+        44616,
+        45329
+      ],
+      "missing": [
+        20909
+      ],
+      "ramps": [
+        31475,
+        35313
+      ],
+      "signals": [],
+      "terrain": [
+        "748712@-96.7906855,32.7812262",
+        "749280@-96.791161,32.7809065",
+        "749863@-96.7914833,32.7806898"
+      ]
+    },
+    "griffin": "59369, city 147928 and OSM 599487827 turn away from the corridor. Keep in context only. 48003 gives no usable width.",
+    "park": "No current road match on S014. Retain nearby point and contour records independently."
+  }
+}

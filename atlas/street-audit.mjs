@@ -24,9 +24,9 @@ if(name){
  const findings=issues.filter(q=>ids.has(q.id)||keys.has(q.id))
  console.log(JSON.stringify({...scope,revision,adjacent,shared,exclusions,findings,junctions:crossings,gridReview:pieces},null,2))
 }else{
- const lines=['# Street register · downtown coverage','',
+ const lines=['# Street register · Atlas coverage','',
   'March 2, 1947 · Phase 09 · Register version '+register.version,'',
-  'These are bounded audits of downtown survey coverage. The endpoints do not assert historical street termini. Geometry remains in the survey and game sources. For surveyed blocks, directions follow the fixed west-to-east reference. F1 is north and F2 is south.','',
+  'Main, Commerce, Elm and Jackson extend beyond the downtown grid. See [Main Street](main-street.md), [Commerce Street](commerce-street.md), [Elm Street](elm-street.md) and [Jackson Street](jackson-street.md) for sources and assumptions. The [Wood Street assessment](wood-street.md) explains the conflicting endpoint accounts. The endpoints do not assert historical street termini. Geometry remains in the survey and game sources. For surveyed blocks, directions follow the fixed west-to-east reference. F1 is north and F2 is south.','',
   '**Main Street, Market to Austin, both sides** — RD-001-S003, IN-003 to IN-004. Select RD-001-S003-F1 or RD-001-S003-F2 for a single face. See the [usage guide](street-register.md) for queries and validation rules.','',
   '## Coverage','',
   '| Street | Street ID | Named sections | Segments | Junctions | Grid pieces |',
@@ -49,18 +49,20 @@ if(name){
    lines.push('','## '+s.name+' · '+s.id,'',s.area+' · '+s.ref,'',s.segments.map(t=>t.id+' · '+t.source).join(', ')||'Linked blocks · '+s.blocks.join(', '))
    continue
   }
-  lines.push('','## '+s.name,'','| Segment | From | To | Survey | Grid | D08 sheets | Survey evidence |',
+  lines.push('','## '+s.name)
+  for(const gap of s.gaps||[])lines.push('',gap.reason)
+  lines.push('','| Segment | From | To | Survey | Grid | D08 sheets | Survey evidence |',
    '|---|---|---|---|---|---|---|')
   for(const o of s.segments){
    const end=k=>k+' '+s.intersections[k]
-   lines.push('| '+[o.id,end(o.from),end(o.to),o.survey,o.grid.join(', '),o.sheets?.join(', '),
+   lines.push('| '+[o.id,end(o.from),end(o.to),o.survey||o.reconstruction,o.grid.join(', '),o.sheets?.join(', '),
     o.unresolved?'Needs review':o.evidence].join(' | ')+' |')
   }
  }
- lines.push('','## Unassigned same-name features','',
+ lines.push('','## Same-name features','',
   'Check continuity and period names before extending a card. Graph presence does not establish street identity.','',
   '| Source ID | Source label | Graph edges | Review |','|---|---|---:|---|')
- for(const o of queue.candidates)lines.push('| '+[o.id,o.name,o.edges,o.state].join(' | ')+' |')
+ for(const o of queue.candidates)lines.push('| '+[o.id,o.name,o.edges,['return-main','trace-main-east','car-junius-1','estimate-787f535c532fd1','estimate-604df11e2ed544','estimate-2436f8afacc1e6'].includes(o.id)?'Main reconstruction control':['return-elm','trace-elm-east','estimate-d35998dc828bc3','estimate-b9fbfd89c42a4a','estimate-f2c480be8a07c4'].includes(o.id)?'Elm reconstruction control':o.id==='estimate-691e3c22a3fcb8'?'Jackson east leg between Pearl and Preston':o.id==='bus-elmWest-1'?'Old Elm spur':/commerce/i.test(o.name)?'See Commerce controls and exclusions':o.state].join(' | ')+' |')
  lines.push('','## Network exceptions','',
   'Network-wide checks include '+baseline.repairs+' repair groups and '+baseline.compiledJoins+' compiled joins from '+
   baseline.joins+' source proposals. Unmatched proposals are listed for review, without inferring a missing connection.','')

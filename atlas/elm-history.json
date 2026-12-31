@@ -1,0 +1,140 @@
+{
+  "street": "RD-003",
+  "target": "1947-03-02",
+  "events": [
+    {
+      "id": "E07",
+      "date": "2014",
+      "title": "Good to Exposition",
+      "note": "Dallas completed reconstruction after a design for two travel lanes in place of three. The 2012 two-way plan amendment alone does not establish a traffic switch.",
+      "url": "https://dallascityhall.com/departments/pnv/Pages/elmstreetconceptualstudy.aspx",
+      "block": "S021",
+      "locator": "City conceptual study · project summary",
+      "confidence": "high"
+    },
+    {
+      "id": "E05",
+      "date": "1968–73",
+      "title": "Pearl to Good",
+      "note": "Elevated highway construction changed the western approach to Deep Ellum. The older street continues through Preston and Hawkins.",
+      "url": "https://atlas.thc.texas.gov/NR/pdfs/100009082/100009082.pdf#page=10",
+      "block": "S019",
+      "locator": "Deep Ellum nomination and project recovery trace return-elm, D290 sheet 14, D08 sheets 17–18",
+      "confidence": "medium"
+    },
+    {
+      "id": "E08",
+      "date": "1960–61",
+      "title": "Exposition to Haskell",
+      "note": "Dallas dates the paving near the fork to 1961. Two 20 ft leads flank an island today. Their date of origin is open.",
+      "url": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/ArcGIS/rest/services/PavementCondition/FeatureServer/1",
+      "block": "S028",
+      "locator": "31509, 107383, 107384, 86474, 107385, 115196–7, 31659, 31132, 31394 · construction fields",
+      "confidence": "medium"
+    },
+    {
+      "id": "E04",
+      "date": "September 9, 1956",
+      "title": "Downtown traffic",
+      "note": "Dallas Transit announced the change to one-way operation on Elm and Commerce and new boarding points. Keep two-way travel downtown in March 1947. The plaza has its own arrangement.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth1550313/m1/6/?q=%22%22~1",
+      "block": "S011",
+      "locator": "The Dallas Craftsman, September 7, 1956, p. 6. Effective date in transit notice, not an opening-day observation. D35 eastbound Greenway routing also predates the change.",
+      "confidence": "high"
+    },
+    {
+      "id": "E06",
+      "date": "1954–60",
+      "title": "Good to Second",
+      "note": "The city dates paving from Good to Walton to 1954 and much of the reach farther east to 1960. Keep the earlier corridor past Crowdus and Walton. A paving date cannot date a curb move.",
+      "url": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/ArcGIS/rest/services/PavementCondition/FeatureServer/1",
+      "block": "S023",
+      "locator": "88035, 31715, 31381, 31876, 31378, 44013, 31697. Project trace-elm-east, D290 sheet 14, D301 sheet 8 and D104 aerial.",
+      "confidence": "medium"
+    },
+    {
+      "id": "E11",
+      "date": "1946–48",
+      "title": "Theater Row",
+      "note": "A 1946 photograph shows the Palace on Elm. A 1948 view shows Theater Row after the target date. Keep the theater frontage without dating curb positions from the photographs.",
+      "url": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
+      "block": "S012",
+      "locator": "AIA Dallas, Palace Theatre and Theater Row at Night captions",
+      "confidence": "high",
+      "context": true
+    },
+    {
+      "id": "E12",
+      "date": "1939–48",
+      "title": "Live Oak at Ervay",
+      "note": "Views from 1939 and around 1948 place a weather sign near the meeting of Live Oak, Ervay and Elm. The precise approach geometry and mounting point remain open.",
+      "url": "https://flashbackdallas.com/2016/01/23/tomorrows-weather-at-live-oak-elm/",
+      "block": "S013",
+      "locator": "Live Oak and Elm weather sign, film and later photograph",
+      "confidence": "medium",
+      "context": true
+    },
+    {
+      "id": "E03",
+      "date": "Later street study",
+      "title": "Houston to Pearl",
+      "note": "The downtown grid follows a later street section. CBD entries range around 51–54 ft. The pavement file gives 60 ft on the first two blocks and 52 ft on much of the rest.",
+      "url": "https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/925c19ed-37bc-4426-abb9-c6fbea47deb8/content#page=34",
+      "block": "S001",
+      "locator": "D288 p. 26, D08 plates as listed by block. Compare 47386 and 47988 with CBD 1015.02–03.",
+      "confidence": "low"
+    },
+    {
+      "id": "E01",
+      "date": "May 1, 1936",
+      "title": "Triple Underpass",
+      "note": "The underpass opened before 1947. A later description gives a westbound concrete roadway, a 10 ft walk on the north and about 495 ft from Houston to the underpass.",
+      "url": "https://aarclibrary.org/publib/jfk/wc/wcvols/wh17/pdf/WH17_CE_877.pdf#page=1",
+      "block": "S000",
+      "locator": "Warren Commission exhibit 877, p. 1. Later description, 40 ft across each road. BR-001 supplies the local profile.",
+      "confidence": "medium"
+    },
+    {
+      "id": "E02",
+      "date": "Before 1936",
+      "title": "Old Elm",
+      "note": "The warehouse fronted the earlier straight Elm alignment. Keep the surviving spur separate from the sweeping plaza road.",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/88315def-c6a9-408b-ac2a-b44b473f0de8#page=11",
+      "block": "S000",
+      "locator": "Dealey Plaza nomination, warehouse description. Compare city 59544.",
+      "confidence": "medium"
+    },
+    {
+      "id": "E09",
+      "date": "Undated",
+      "title": "Peak to Collett",
+      "note": "The two Elm approaches at Carroll are offset in both the street graph and the city files. East of Carroll the pavement is much narrower. Its 1947 width and exact reach are open.",
+      "url": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/ArcGIS/rest/services/PavementCondition/FeatureServer/1",
+      "block": "S034",
+      "locator": "31105, 31201, 30590, 31055, 30910, 44003, 44365, 44356. Later analogue only. No 1947 value recovered.",
+      "confidence": "low"
+    },
+    {
+      "id": "E10",
+      "date": "March 2, 1947",
+      "title": "Gaps in measurements",
+      "note": "Exact curbs, legal boundaries, access and individual lane markings remain open. No full longitudinal level book was located.",
+      "url": null,
+      "block": "S039",
+      "locator": "Reviewed Atlas source register, city inventories, historic district and transit records. Seek 1946–48 Dallas engineering plans, paving assessments, ordinances and dated frontage photographs.",
+      "confidence": "open"
+    }
+  ],
+  "unresolved": {
+    "pavement1947": null,
+    "walks1947": null,
+    "legalWidth1947": null,
+    "grade1947": null,
+    "turns1947": null,
+    "drainage1947": null,
+    "curbUse1947": null,
+    "lighting1947": null,
+    "railsAndWiresOutsideGrid": null,
+    "carrollToCollett1947": null
+  }
+}

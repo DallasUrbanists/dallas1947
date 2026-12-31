@@ -1,0 +1,2446 @@
+{
+  "street": "RD-002",
+  "target": "1947-03-02",
+  "units": "Atlas feet, north then south. Positive station toward Parry.",
+  "west": [
+    [
+      -18370,
+      1732
+    ],
+    [
+      -18080,
+      1735
+    ],
+    [
+      -17484,
+      1740
+    ],
+    [
+      -17289,
+      1742
+    ],
+    [
+      -17000,
+      1745
+    ],
+    [
+      -16924,
+      1746
+    ],
+    [
+      -16065,
+      1757
+    ],
+    [
+      -15518,
+      1764
+    ],
+    [
+      -15076,
+      1770
+    ],
+    [
+      -14805,
+      1781
+    ],
+    [
+      -14555,
+      1790
+    ],
+    [
+      -14178,
+      1797
+    ],
+    [
+      -13771,
+      1800
+    ],
+    [
+      -13367,
+      1800
+    ],
+    [
+      -12943,
+      1810
+    ],
+    [
+      -12777.645,
+      1784.919
+    ],
+    [
+      -12569.53,
+      1739.57
+    ],
+    [
+      -12154,
+      1701
+    ],
+    [
+      -11914.33,
+      1680.77
+    ],
+    [
+      -11674,
+      1671
+    ],
+    [
+      -11425,
+      1672
+    ],
+    [
+      -11145,
+      1677
+    ],
+    [
+      -10950,
+      1676
+    ],
+    [
+      -10786,
+      1677
+    ],
+    [
+      -10710,
+      1679
+    ],
+    [
+      -10530,
+      1676
+    ],
+    [
+      -10360,
+      1676
+    ],
+    [
+      -9843.45,
+      1664.92
+    ],
+    [
+      -9775,
+      1653
+    ],
+    [
+      -9683,
+      1622
+    ],
+    [
+      -9605,
+      1598
+    ],
+    [
+      -9527,
+      1577
+    ],
+    [
+      -9400,
+      1544
+    ],
+    [
+      -9349.69,
+      1532.22
+    ],
+    [
+      -9242,
+      1507
+    ],
+    [
+      -9172,
+      1489
+    ],
+    [
+      -9042,
+      1457
+    ],
+    [
+      -8775,
+      1390
+    ],
+    [
+      -8545,
+      1333
+    ],
+    [
+      -8251,
+      1260
+    ],
+    [
+      -8174,
+      1240
+    ],
+    [
+      -7964,
+      1188
+    ],
+    [
+      -7775,
+      1142
+    ],
+    [
+      -7666,
+      1115
+    ],
+    [
+      -7571,
+      1091
+    ],
+    [
+      -7450,
+      1062
+    ],
+    [
+      -7398,
+      1050
+    ],
+    [
+      -7389,
+      1048
+    ],
+    [
+      -7311,
+      1053
+    ],
+    [
+      -7187.05,
+      1027.19
+    ],
+    [
+      -6860,
+      954.886
+    ],
+    [
+      -5651.469,
+      687.705
+    ],
+    [
+      -4946,
+      509.726
+    ],
+    [
+      -4613.012,
+      425.718
+    ],
+    [
+      -4179.026,
+      316.23
+    ],
+    [
+      -3959,
+      193
+    ],
+    [
+      -3753,
+      186
+    ],
+    [
+      -3639,
+      141
+    ],
+    [
+      -3526,
+      59
+    ],
+    [
+      -3470,
+      6
+    ],
+    [
+      -3369,
+      -93
+    ],
+    [
+      -3325,
+      -134
+    ],
+    [
+      -3291,
+      -162
+    ],
+    [
+      -3269,
+      -180
+    ],
+    [
+      -3248,
+      -185
+    ],
+    [
+      -3217,
+      -201
+    ],
+    [
+      -3180,
+      -221
+    ],
+    [
+      -3143,
+      -237
+    ],
+    [
+      -3107,
+      -250
+    ],
+    [
+      -3077,
+      -260
+    ],
+    [
+      -3050,
+      -267
+    ],
+    [
+      -3017,
+      -273
+    ],
+    [
+      -2990,
+      -280
+    ],
+    [
+      -2964,
+      -284
+    ],
+    [
+      -2918,
+      -292
+    ],
+    [
+      -2878,
+      -300
+    ],
+    [
+      -2857,
+      -302
+    ],
+    [
+      -2839,
+      -306
+    ],
+    [
+      -2820,
+      -308
+    ],
+    [
+      -2799,
+      -307
+    ],
+    [
+      -2778,
+      -307
+    ],
+    [
+      -2758,
+      -307
+    ],
+    [
+      -2740,
+      -305
+    ],
+    [
+      -2717,
+      -300
+    ],
+    [
+      -2696,
+      -295
+    ],
+    [
+      -2676,
+      -289
+    ],
+    [
+      -2674.94,
+      -288.63
+    ],
+    [
+      -2610,
+      -263
+    ],
+    [
+      -2510,
+      -208
+    ],
+    [
+      -2399.976,
+      -177.129
+    ]
+  ],
+  "east": [
+    "return-commerce",
+    "trace-commerce-east",
+    "estimate-9e67657101541f",
+    "estimate-079f9b69562f24"
+  ],
+  "bend": [
+    [
+      7890,
+      -2646
+    ],
+    [
+      7977,
+      -2662
+    ]
+  ],
+  "spur": {
+    "id": "RD-002-SP1",
+    "title": "Commerce frontage",
+    "width": 26,
+    "walks": null,
+    "flow": "Both ways",
+    "pavement": 59547,
+    "path": [
+      [
+        -2655,
+        -115
+      ],
+      [
+        -2399.976,
+        -177.129
+      ]
+    ],
+    "claims": [
+      "C07",
+      "C10"
+    ],
+    "confidence": "low",
+    "note": "The straight Houston stub follows the existing bus trace. Its period length and public use remain open."
+  },
+  "profiles": {
+    "west": {
+      "width": 20,
+      "walks": [
+        0,
+        0
+      ],
+      "lanes": 2,
+      "flow": "Both ways",
+      "basis": "West Dallas · route 35",
+      "note": "Carry the narrow 20 ft section west from Sylvan to the plant approach. No separate walks are drawn. Actual paths and the plant gate remain open.",
+      "claims": [
+        "C01",
+        "C02",
+        "C09"
+      ],
+      "alternative": "Prefer the repeated later local width to the divided 1980 approaches. Zero walks denote omitted geometry.",
+      "confidence": "low"
+    },
+    "shops": {
+      "width": 24,
+      "walks": [
+        4,
+        4
+      ],
+      "lanes": 2,
+      "flow": "Both ways",
+      "basis": "West Dallas · local approach",
+      "note": "Use the 24 ft through section near Topeka with narrow working walks. The leads near Fort Worth are separate.",
+      "claims": [
+        "C01",
+        "C09"
+      ],
+      "alternative": "Use a rounded local walk allowance. The 12 ft branches are not full sections.",
+      "confidence": "low"
+    },
+    "avenue": {
+      "width": 60,
+      "walks": [
+        5,
+        5
+      ],
+      "lanes": 4,
+      "flow": "Both ways",
+      "basis": "Beckley approach · bridge section",
+      "note": "Continue the bridge section toward Fort Worth. Dallas lists paired 30 ft roads with a 1947 construction year. The median and timing within the year remain open.",
+      "claims": [
+        "C01",
+        "C03",
+        "C09"
+      ],
+      "alternative": "Use a single working deck-width section. Retain individual directional rows and avoid dating the median.",
+      "confidence": "low"
+    },
+    "bridge": {
+      "width": 60,
+      "walks": [
+        5,
+        5
+      ],
+      "lanes": 4,
+      "flow": "Both ways",
+      "basis": "Commerce Street Bridge · Trinity River",
+      "note": "The registered crossing spans about 1,965 ft between approximate deck ends. The inventory gives 1,969 ft. Keep the 60 ft roadway with approximate outer walks.",
+      "claims": [
+        "C03",
+        "C09"
+      ],
+      "alternative": "Use the bridge inventory over 33 ft city fragments. Five feet approximates local modern walk readings. No contour is a deck measurement.",
+      "confidence": "low"
+    },
+    "industrial": {
+      "width": 40,
+      "walks": [
+        5,
+        5
+      ],
+      "lanes": 4,
+      "flow": "Both ways",
+      "basis": "West Commerce · Industrial approach",
+      "note": "Retain the Atlas approach east of the viaduct. The later divided roads near Industrial and Stemmons do not fix the earlier curbs.",
+      "claims": [
+        "C03",
+        "C09"
+      ],
+      "alternative": "Keep the registered plaza-west width over the divided approaches. Carry the deck walk allowance east.",
+      "confidence": "low"
+    },
+    "plaza": {
+      "width": 40,
+      "walks": [
+        0,
+        10
+      ],
+      "lanes": 4,
+      "flow": "Eastbound",
+      "basis": "Triple Underpass · BR-001",
+      "note": "Follow the eastbound southern passage beneath the tracks with a 10 ft walk on the south. The straight stub at Houston is a separate frontage.",
+      "claims": [
+        "C07",
+        "C09"
+      ],
+      "alternative": "Follow the outer curve and the BR-001 profile. Exclude the westbound Elm and Main leads from the through geometry.",
+      "confidence": "low",
+      "railCentre": [
+        -2926.386,
+        -253.544
+      ]
+    },
+    "grid": {
+      "width": 52,
+      "walks": null,
+      "lanes": 4,
+      "flow": "Both ways",
+      "basis": "Downtown grid · later section",
+      "note": "Keep the 52 ft grid with traffic in both directions before the 1956 change. The city plan lists 50 ft. Each full walk includes any occupied space.",
+      "claims": [
+        "C04",
+        "C08",
+        "C09"
+      ],
+      "alternative": "Preserve the registered blocks and their offsets. Do not move older curbs to fit later pavement inventories.",
+      "confidence": "low"
+    },
+    "approach": {
+      "width": 52,
+      "walks": [
+        14,
+        14
+      ],
+      "lanes": 4,
+      "flow": "Both ways",
+      "basis": "Pearl to Good · older grid",
+      "note": "Extend the Pearl section through the later freeway site. The Hawkins tie and the next crossing are approximate.",
+      "claims": [
+        "C05",
+        "C04",
+        "C09"
+      ],
+      "alternative": "Restore the older approaches across the ramps instead of following frontage roads.",
+      "confidence": "low"
+    },
+    "ellum": {
+      "width": 40,
+      "walks": [
+        10,
+        10
+      ],
+      "lanes": 2,
+      "flow": "Both ways",
+      "basis": "Deep Ellum · district maps",
+      "note": "Follow the earlier frontage line. Use the nearby Main section with two full walks in a working 60 ft envelope. Streetcar alignment details remain open.",
+      "claims": [
+        "C05",
+        "C11",
+        "C09"
+      ],
+      "alternative": "Use the nearby 40 ft Main analogue over the later 50 ft inventory or 38 ft plan. The residual 20 ft is split evenly.",
+      "confidence": "low"
+    },
+    "bend": {
+      "width": 40,
+      "walks": [
+        6,
+        6
+      ],
+      "lanes": 2,
+      "flow": "Both ways",
+      "basis": "Exposition approach · approximate bend",
+      "note": "Join the older road to Canton with a shallow bend. The streetcar turns onto Exposition. The modern junction has separate leads.",
+      "claims": [
+        "C01",
+        "C05",
+        "C11"
+      ],
+      "alternative": "Follow the through road, keeping the short junction link distinct from the turning track.",
+      "confidence": "low"
+    },
+    "fair": {
+      "width": 40,
+      "walks": [
+        4,
+        8
+      ],
+      "lanes": 2,
+      "flow": "Both ways",
+      "basis": "Fair Park approach · East Dallas",
+      "note": "Continue to the registered Parry approach. Nearby 40 ft paving and the rounded walk pair near Benson supply working dimensions.",
+      "claims": [
+        "C01",
+        "C02",
+        "C06"
+      ],
+      "alternative": "Prefer the earlier Parry tie over the modern extension across the junction. Compare 31930, 87937 and 31960.",
+      "confidence": "low"
+    }
+  },
+  "decisions": {
+    "RD-002-S100": {
+      "profile": "west",
+      "geometry": -18080,
+      "claims": [
+        "C12",
+        "C01",
+        "C02",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        62589,
+        62590,
+        116662,
+        116661
+      ],
+      "ways": [
+        599564542,
+        154257145
+      ]
+    },
+    "RD-002-S101": {
+      "profile": "west",
+      "geometry": -17484,
+      "claims": [
+        "C01",
+        "C02",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        103377,
+        103378,
+        62008,
+        62007,
+        62003,
+        48512,
+        62589,
+        62590
+      ],
+      "ways": [
+        1087434028,
+        1087434029,
+        599564542,
+        154257145
+      ]
+    },
+    "RD-002-S102": {
+      "profile": "west",
+      "geometry": -17289,
+      "claims": [
+        "C01",
+        "C02",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        61182,
+        108818
+      ],
+      "ways": [
+        1411012985,
+        1087434027,
+        154257145
+      ]
+    },
+    "RD-002-S103": {
+      "profile": "west",
+      "geometry": -16924,
+      "claims": [
+        "C01",
+        "C02",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        62588
+      ],
+      "ways": [
+        1411012985
+      ]
+    },
+    "RD-002-S104": {
+      "profile": "west",
+      "geometry": -16065,
+      "claims": [
+        "C01",
+        "C02",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        87150,
+        87151
+      ],
+      "ways": [
+        1411012985
+      ]
+    },
+    "RD-002-S105": {
+      "profile": "west",
+      "geometry": -15518,
+      "claims": [
+        "C01",
+        "C02",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        62587
+      ],
+      "ways": [
+        1411012985
+      ]
+    },
+    "RD-002-S106": {
+      "profile": "west",
+      "geometry": -14805,
+      "claims": [
+        "C01",
+        "C02",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        48513
+      ],
+      "ways": [
+        131467181
+      ]
+    },
+    "RD-002-S107": {
+      "profile": "west",
+      "geometry": -14555,
+      "claims": [
+        "C01",
+        "C02",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        48510
+      ],
+      "ways": [
+        131467181
+      ]
+    },
+    "RD-002-S108": {
+      "profile": "west",
+      "geometry": -14178,
+      "claims": [
+        "C01",
+        "C02",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        48507
+      ],
+      "ways": [
+        131467181
+      ]
+    },
+    "RD-002-S109": {
+      "profile": "west",
+      "geometry": -12943,
+      "claims": [
+        "C01",
+        "C02",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        85356,
+        85355,
+        48612
+      ],
+      "ways": [
+        131467181
+      ]
+    },
+    "RD-002-S110": {
+      "profile": "west",
+      "geometry": -11674,
+      "claims": [
+        "C01",
+        "C02",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        85354,
+        85353,
+        48541,
+        85356
+      ],
+      "ways": [
+        131467181
+      ]
+    },
+    "RD-002-S111": {
+      "profile": "west",
+      "geometry": -11425,
+      "claims": [
+        "C01",
+        "C02",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        48539
+      ],
+      "ways": [
+        1442256592
+      ]
+    },
+    "RD-002-S112": {
+      "profile": "west",
+      "geometry": -11145,
+      "claims": [
+        "C01",
+        "C02",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47625,
+        48537
+      ],
+      "ways": [
+        1065892890,
+        1442256592
+      ]
+    },
+    "RD-002-S113": {
+      "profile": "shops",
+      "geometry": -10950,
+      "claims": [
+        "C01",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47624
+      ],
+      "ways": [
+        1065892890
+      ]
+    },
+    "RD-002-S114": {
+      "profile": "shops",
+      "geometry": -10786,
+      "claims": [
+        "C01",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47622
+      ],
+      "ways": [
+        1065892890
+      ]
+    },
+    "RD-002-S115": {
+      "profile": "shops",
+      "geometry": -10710,
+      "claims": [
+        "C01",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        116660
+      ],
+      "ways": [
+        1065892890
+      ]
+    },
+    "RD-002-S116": {
+      "profile": "shops",
+      "geometry": -10530,
+      "claims": [
+        "C01",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47618
+      ],
+      "ways": [
+        1065892890
+      ]
+    },
+    "RD-002-S117": {
+      "profile": "shops",
+      "geometry": -10360,
+      "claims": [
+        "C01",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47616
+      ],
+      "ways": [
+        1442256591
+      ]
+    },
+    "RD-002-S118": {
+      "profile": "shops",
+      "geometry": -9775,
+      "claims": [
+        "C01",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47609,
+        59302,
+        59303,
+        59301,
+        88862,
+        47615
+      ],
+      "ways": [
+        427316870,
+        90990510,
+        427316869,
+        444157285,
+        131467182,
+        1442256591
+      ]
+    },
+    "RD-002-S119": {
+      "profile": "avenue",
+      "geometry": -9527,
+      "claims": [
+        "C01",
+        "C03",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        59310,
+        47598,
+        47607,
+        59306
+      ],
+      "ways": [
+        131451394,
+        1065090143,
+        1065090142
+      ]
+    },
+    "RD-002-S120": {
+      "profile": "avenue",
+      "geometry": -9042,
+      "claims": [
+        "C01",
+        "C03",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        110155,
+        110154,
+        62586,
+        62585
+      ],
+      "ways": [
+        131451394,
+        1065090145,
+        1065090144
+      ]
+    },
+    "RD-002-S121": {
+      "profile": "avenue",
+      "geometry": -8775,
+      "claims": [
+        "C01",
+        "C03",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        59317,
+        48320
+      ],
+      "ways": [
+        131451394,
+        561017109
+      ]
+    },
+    "RD-002-S122": {
+      "profile": "avenue",
+      "geometry": -8545,
+      "claims": [
+        "C01",
+        "C03",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        58981,
+        48492
+      ],
+      "ways": [
+        131451394,
+        561017109
+      ]
+    },
+    "RD-002-S123": {
+      "profile": "avenue",
+      "geometry": -8251,
+      "claims": [
+        "C01",
+        "C03",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        58984,
+        48386
+      ],
+      "ways": [
+        131451394,
+        1065090146,
+        561017109
+      ]
+    },
+    "RD-002-S124": {
+      "profile": "avenue",
+      "geometry": -7964,
+      "claims": [
+        "C01",
+        "C03",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        58986,
+        48299
+      ],
+      "ways": [
+        1049841354,
+        1029945722,
+        1049841353,
+        1029945721
+      ]
+    },
+    "RD-002-S125": {
+      "profile": "avenue",
+      "geometry": -7775,
+      "claims": [
+        "C01",
+        "C03",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        58987,
+        48453
+      ],
+      "ways": [
+        1049841354,
+        1368152586
+      ]
+    },
+    "RD-002-S126": {
+      "profile": "avenue",
+      "geometry": -7666,
+      "claims": [
+        "C01",
+        "C03",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        58988,
+        48364
+      ],
+      "ways": [
+        1049841355,
+        599564466
+      ]
+    },
+    "RD-002-S127": {
+      "profile": "avenue",
+      "geometry": -7311,
+      "claims": [
+        "C01",
+        "C03",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        116659,
+        48485,
+        62584,
+        58989
+      ],
+      "ways": [
+        1034417552,
+        1029606864,
+        1078389303,
+        1029945723,
+        599564465,
+        599564466
+      ]
+    },
+    "RD-002-S128": {
+      "profile": "avenue",
+      "geometry": -6860,
+      "claims": [
+        "C01",
+        "C03",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        48115,
+        108817
+      ],
+      "ways": [
+        9974301,
+        1376137914,
+        1376137913,
+        1098896424,
+        1029606862,
+        711879911
+      ]
+    },
+    "RD-002-S129": {
+      "profile": "bridge",
+      "geometry": -4946,
+      "claims": [
+        "C03",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        59217,
+        110863,
+        48477,
+        110864,
+        47928,
+        110153,
+        109986,
+        47921
+      ],
+      "ways": [
+        90307313,
+        30918191
+      ]
+    },
+    "RD-002-S130": {
+      "profile": "industrial",
+      "geometry": -4179.026,
+      "claims": [
+        "C03",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        59712,
+        110865,
+        59711,
+        59715,
+        59714,
+        59719,
+        59720,
+        59718
+      ],
+      "ways": [
+        9969652,
+        419228351,
+        1098896422,
+        25854486,
+        1046846514,
+        1098896423
+      ]
+    },
+    "RD-002-S131": {
+      "profile": "industrial",
+      "geometry": -3959,
+      "claims": [
+        "C03",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        62581,
+        62898,
+        59481,
+        62897,
+        59712
+      ],
+      "ways": [
+        419228089,
+        353628620,
+        144682790,
+        9969652,
+        90962775
+      ]
+    },
+    "RD-002-S000": {
+      "profile": "plaza",
+      "geometry": -2399.976,
+      "claims": [
+        "C07",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47591,
+        47796,
+        47319,
+        48001,
+        62330,
+        47824,
+        114895,
+        114894,
+        59081,
+        62327,
+        59080,
+        62326,
+        114896,
+        62899,
+        47798,
+        62898
+      ],
+      "ways": [
+        102686387,
+        102686368,
+        9991189,
+        1352778443,
+        499406761,
+        656591483,
+        90307403,
+        871344650,
+        1352779248,
+        419228089,
+        353628620
+      ]
+    },
+    "RD-002-S001": {
+      "profile": "grid",
+      "geometry": "dt-commerce-houston-record",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 280.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            15,
+            13
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        48265
+      ],
+      "ways": [
+        90307333
+      ]
+    },
+    "RD-002-S002": {
+      "profile": "grid",
+      "geometry": "dt-commerce-record-market",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 280.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            15,
+            13
+          ],
+          "lanes": 4,
+          "use": [
+            "transit",
+            "none"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47797
+      ],
+      "ways": [
+        90307333
+      ]
+    },
+    "RD-002-S003": {
+      "profile": "grid",
+      "geometry": "dt-commerce-market-austin",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 280.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            15,
+            13
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        48158
+      ],
+      "ways": [
+        599521644
+      ]
+    },
+    "RD-002-S004": {
+      "profile": "grid",
+      "geometry": "dt-commerce-austin-lamar",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 283.79,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14.5,
+            13.5
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47791
+      ],
+      "ways": [
+        599521644
+      ]
+    },
+    "RD-002-S005": {
+      "profile": "grid",
+      "geometry": "dt-commerce-lamar-poydras",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 262.47,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            15,
+            13
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47910
+      ],
+      "ways": [
+        599487839
+      ]
+    },
+    "RD-002-S006": {
+      "profile": "grid",
+      "geometry": "dt-commerce-poydras-martin",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 287.07,
+          "curbs": [
+            25.75,
+            26.25
+          ],
+          "walks": [
+            14.75,
+            13.25
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "loading"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        105409,
+        48025,
+        48034
+      ],
+      "ways": [
+        866244138,
+        599487839
+      ]
+    },
+    "RD-002-S007": {
+      "profile": "grid",
+      "geometry": "dt-commerce-martin-murphy",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 249.34,
+          "curbs": [
+            25.75,
+            26.25
+          ],
+          "walks": [
+            13.75,
+            14.25
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "loading"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        59221,
+        105409
+      ],
+      "ways": [
+        866244138
+      ]
+    },
+    "RD-002-S008": {
+      "profile": "grid",
+      "geometry": "dt-commerce-murphy-kendall",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 148.58,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            13,
+            15
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        58044
+      ],
+      "ways": [
+        866244138
+      ]
+    },
+    "RD-002-S009": {
+      "profile": "grid",
+      "geometry": "dt-commerce-kendall-field",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 110.61,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            13,
+            15
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47589,
+        58044
+      ],
+      "ways": [
+        1100990140
+      ]
+    },
+    "RD-002-S010": {
+      "profile": "grid",
+      "geometry": "dt-commerce-field-akard",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 383.33,
+          "curbs": [
+            25.5,
+            26.5
+          ],
+          "walks": [
+            13.5,
+            14.5
+          ],
+          "lanes": 4,
+          "use": [
+            "taxi",
+            "none"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47560,
+        47417
+      ],
+      "ways": [
+        90990726
+      ]
+    },
+    "RD-002-S011": {
+      "profile": "grid",
+      "geometry": "dt-commerce-akard-akardn",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 33.34,
+          "curbs": [
+            25.5,
+            26.5
+          ],
+          "walks": [
+            13.5,
+            14.5
+          ],
+          "lanes": 4,
+          "use": [
+            "taxi",
+            "none"
+          ]
+        },
+        {
+          "from": 33.34,
+          "to": 75.14,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            13,
+            15
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "taxi"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47578
+      ],
+      "ways": [
+        90990726
+      ],
+      "note": "The two pieces at Akard shift the curb offsets while keeping 52 ft of pavement. Move along the block to compare them."
+    },
+    "RD-002-S012": {
+      "profile": "grid",
+      "geometry": "dt-commerce-akardn-browder",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 309.24,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            13,
+            15
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "taxi"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47976,
+        47575
+      ],
+      "ways": [
+        90990726
+      ]
+    },
+    "RD-002-S013": {
+      "profile": "grid",
+      "geometry": "dt-commerce-browder-lane",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 226.73,
+          "curbs": [
+            25.5,
+            26.5
+          ],
+          "walks": [
+            13.5,
+            14.5
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47976
+      ],
+      "ways": [
+        922382960,
+        1029555380,
+        1029555379
+      ]
+    },
+    "RD-002-S014": {
+      "profile": "grid",
+      "geometry": "dt-commerce-lane-ervay",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 212.9,
+          "curbs": [
+            25.5,
+            26.5
+          ],
+          "walks": [
+            13.5,
+            14.5
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        47955,
+        47963
+      ],
+      "ways": [
+        922382960
+      ]
+    },
+    "RD-002-S015": {
+      "profile": "grid",
+      "geometry": "dt-commerce-ervay-prather",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 258.72,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            13,
+            15
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        32342,
+        32264
+      ],
+      "ways": [
+        599937571
+      ]
+    },
+    "RD-002-S016": {
+      "profile": "grid",
+      "geometry": "dt-commerce-prather-stpaul",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 210.44,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            13,
+            15
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        32277
+      ],
+      "ways": [
+        934281980
+      ]
+    },
+    "RD-002-S017": {
+      "profile": "grid",
+      "geometry": "dt-commerce-stpaul-harwood",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 475.72,
+          "curbs": [
+            25.5,
+            26.5
+          ],
+          "walks": [
+            13.5,
+            14.5
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        32076
+      ],
+      "ways": [
+        599487806
+      ]
+    },
+    "RD-002-S018": {
+      "profile": "grid",
+      "geometry": "dt-commerce-harwood-pearl",
+      "pieces": [
+        {
+          "from": 0,
+          "to": 531.5,
+          "curbs": [
+            25.5,
+            26.5
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "none",
+            "parallel"
+          ]
+        }
+      ],
+      "claims": [
+        "C04",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        32323
+      ],
+      "ways": [
+        1032537075,
+        599965018
+      ]
+    },
+    "RD-002-S019": {
+      "profile": "approach",
+      "geometry": 2697,
+      "claims": [
+        "C05",
+        "C04",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        41913
+      ],
+      "ways": [
+        866993319
+      ]
+    },
+    "RD-002-S020": {
+      "profile": "approach",
+      "geometry": 3383,
+      "claims": [
+        "C05",
+        "C04",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        83646,
+        42008,
+        42007,
+        41858
+      ],
+      "ways": [
+        90990650,
+        1444820828,
+        599487859,
+        600019935
+      ]
+    },
+    "RD-002-S021": {
+      "profile": "approach",
+      "geometry": 3847,
+      "claims": [
+        "C05",
+        "C04",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        32222,
+        32059,
+        114897
+      ],
+      "ways": [
+        90990650
+      ]
+    },
+    "RD-002-S022": {
+      "profile": "approach",
+      "geometry": 4189,
+      "claims": [
+        "C05",
+        "C04",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        42570,
+        31899,
+        31907,
+        31908,
+        32222
+      ],
+      "ways": [
+        599937569,
+        90990650
+      ]
+    },
+    "RD-002-S023": {
+      "profile": "ellum",
+      "geometry": 4648,
+      "claims": [
+        "C05",
+        "C11",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        44693,
+        42571
+      ],
+      "ways": [
+        90990547
+      ]
+    },
+    "RD-002-S024": {
+      "profile": "ellum",
+      "geometry": 4877,
+      "claims": [
+        "C05",
+        "C11",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        31836
+      ],
+      "ways": [
+        90990547
+      ]
+    },
+    "RD-002-S025": {
+      "profile": "ellum",
+      "geometry": 5096,
+      "claims": [
+        "C05",
+        "C11",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        31962
+      ],
+      "ways": [
+        821097045
+      ]
+    },
+    "RD-002-S026": {
+      "profile": "ellum",
+      "geometry": 5481,
+      "claims": [
+        "C05",
+        "C11",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        32014
+      ],
+      "ways": [
+        821097045
+      ]
+    },
+    "RD-002-S027": {
+      "profile": "ellum",
+      "geometry": 5965,
+      "claims": [
+        "C05",
+        "C11",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        31690
+      ],
+      "ways": [
+        928247882,
+        928247881,
+        821097045
+      ]
+    },
+    "RD-002-S028": {
+      "profile": "ellum",
+      "geometry": 6513,
+      "claims": [
+        "C05",
+        "C11",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        31677
+      ],
+      "ways": [
+        928247882
+      ]
+    },
+    "RD-002-S029": {
+      "profile": "ellum",
+      "geometry": 6830,
+      "claims": [
+        "C05",
+        "C11",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        31950
+      ],
+      "ways": [
+        866988572
+      ]
+    },
+    "RD-002-S030": {
+      "profile": "ellum",
+      "geometry": 7232,
+      "claims": [
+        "C05",
+        "C11",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        31826
+      ],
+      "ways": [
+        1156781194
+      ]
+    },
+    "RD-002-S031": {
+      "profile": "ellum",
+      "geometry": 7350,
+      "claims": [
+        "C05",
+        "C11",
+        "C09",
+        "C10"
+      ],
+      "pavement": [
+        31263
+      ],
+      "ways": [
+        1034721538
+      ]
+    },
+    "RD-002-S032": {
+      "profile": "bend",
+      "geometry": 7890,
+      "claims": [
+        "C01",
+        "C05",
+        "C11",
+        "C10"
+      ],
+      "pavement": [
+        67522,
+        44267,
+        41877,
+        41878,
+        41876
+      ],
+      "ways": [
+        656051246,
+        561006366,
+        144682791,
+        1034721538
+      ]
+    },
+    "RD-002-S033": {
+      "profile": "bend",
+      "geometry": 8065,
+      "claims": [
+        "C01",
+        "C05",
+        "C11",
+        "C10"
+      ],
+      "pavement": [
+        67522
+      ],
+      "ways": [
+        9941600
+      ],
+      "note": "Dallas 67522 overlaps an unnamed OpenStreetMap link here. Its width applies to the link alone."
+    },
+    "RD-002-S034": {
+      "profile": "fair",
+      "geometry": 8316,
+      "claims": [
+        "C01",
+        "C02",
+        "C06",
+        "C10"
+      ],
+      "pavement": [
+        41592
+      ],
+      "ways": [
+        9991201
+      ]
+    },
+    "RD-002-S035": {
+      "profile": "fair",
+      "geometry": 8570,
+      "claims": [
+        "C01",
+        "C02",
+        "C06",
+        "C10"
+      ],
+      "pavement": [
+        31259
+      ],
+      "ways": [
+        9991201
+      ]
+    },
+    "RD-002-S036": {
+      "profile": "fair",
+      "geometry": 8828,
+      "claims": [
+        "C01",
+        "C02",
+        "C06",
+        "C10"
+      ],
+      "pavement": [
+        31930
+      ],
+      "ways": [
+        9991201
+      ]
+    },
+    "RD-002-S037": {
+      "profile": "fair",
+      "geometry": 9745,
+      "claims": [
+        "C01",
+        "C02",
+        "C06",
+        "C10"
+      ],
+      "pavement": [
+        87937,
+        31682,
+        31672,
+        31307,
+        31717,
+        106994,
+        31361,
+        31685
+      ],
+      "ways": [
+        1351901654,
+        1351901655,
+        9991201
+      ]
+    },
+    "RD-002-S038": {
+      "profile": "fair",
+      "geometry": 10193.16,
+      "claims": [
+        "C01",
+        "C02",
+        "C06",
+        "C10"
+      ],
+      "pavement": [
+        31960
+      ],
+      "ways": [
+        1351901654
+      ],
+      "note": "The modern Parry junction lies about 230 ft farther southeast."
+    }
+  },
+  "westControls": [
+    "roadmap/corridors.js p45-west",
+    "bus-west-11 through bus-west-3",
+    "estimate-b2d355ad276443",
+    "roadmap/fleet.js plaza-west, plaza-in",
+    "estimate-5c72ef783534a3",
+    "plaza-commerce"
+  ],
+  "comparisonNotes": {
+    "outside": {
+      "pavement": [
+        31966,
+        58776,
+        62001,
+        61999,
+        58972,
+        58767,
+        58775,
+        58768,
+        61812,
+        62591,
+        62913,
+        82478,
+        62912,
+        62592,
+        109987,
+        116663,
+        58774,
+        116664,
+        62824,
+        62823,
+        116666,
+        116665,
+        116668,
+        116667,
+        103380,
+        103379,
+        62172,
+        59240
+      ],
+      "ways": [
+        656051248,
+        1087434030,
+        154257144,
+        599564544,
+        154257142,
+        555979447,
+        555979450
+      ],
+      "cbd": [],
+      "plan": [],
+      "lights": [
+        12589456
+      ],
+      "signs": [
+        37720,
+        34629,
+        46149,
+        45937
+      ],
+      "walks": [
+        42528,
+        85859,
+        85793,
+        85795
+      ],
+      "missing": [
+        20726,
+        40187,
+        40097,
+        40099,
+        40186,
+        40100,
+        40102,
+        40172,
+        40210,
+        40079,
+        40078,
+        40180,
+        40185,
+        40032,
+        40031,
+        40167,
+        40223,
+        40161,
+        40171,
+        40249,
+        40105,
+        40198,
+        40101,
+        40183,
+        40157
+      ],
+      "ramps": [
+        29115,
+        55899,
+        57545,
+        56777,
+        59908,
+        57276,
+        55878,
+        57640,
+        58418,
+        56592,
+        58758,
+        56825,
+        56446
+      ],
+      "signals": [],
+      "terrain": [
+        "535783@-96.8118063,32.7774663",
+        "486869@-96.8119618,32.7774055",
+        "486764@-96.8120062,32.7773882",
+        "897915@-96.8603417,32.7729027",
+        "897965@-96.8606243,32.7729106",
+        "897868@-96.8608076,32.7729157",
+        "897817@-96.8608895,32.772918",
+        "897715@-96.8610336,32.7729221",
+        "897766@-96.8611776,32.7729261",
+        "897609@-96.8613688,32.7729315",
+        "897663@-96.861606,32.7729381",
+        "897556@-96.8618551,32.7729451",
+        "897482@-96.8621025,32.772952",
+        "898576@-96.8622908,32.7729573",
+        "898513@-96.8624926,32.772963",
+        "898449@-96.8627818,32.7729711",
+        "898383@-96.8632609,32.7731193",
+        "898315@-96.8635846,32.7733995",
+        "899126@-96.8637421,32.7735359",
+        "898247@-96.8639126,32.7736835",
+        "898179@-96.8641646,32.7739016",
+        "898179@-96.8645086,32.7741995",
+        "898247@-96.8646736,32.7743424",
+        "899126@-96.8647601,32.7744172",
+        "898315@-96.8648631,32.7745064",
+        "898383@-96.8649818,32.7746091",
+        "898450@-96.865164,32.7747669",
+        "898450@-96.8653738,32.7748761",
+        "898383@-96.8656805,32.7749464",
+        "898315@-96.8658832,32.7749928",
+        "899126@-96.8660683,32.7750352",
+        "898247@-96.8663482,32.7750994",
+        "898179@-96.8665556,32.7751469",
+        "898108@-96.8667714,32.7751908",
+        "899056@-96.8669978,32.775225",
+        "899056@-96.8676161,32.7753185",
+        "898108@-96.8679452,32.7753683",
+        "898179@-96.868224,32.7754104",
+        "898248@-96.8685294,32.7754566",
+        "898248@-96.8691172,32.7755455",
+        "898179@-96.8692948,32.7755723",
+        "898108@-96.8694553,32.7755966",
+        "899056@-96.869646,32.7756129",
+        "493733@-96.8704943,32.775355",
+        "493733@-96.8705009,32.7753458",
+        "898985@-96.8708723,32.7748215",
+        "898985@-96.8708853,32.7748031",
+        "898985@-96.8711713,32.7734409",
+        "898913@-96.8711897,32.7731666",
+        "898840@-96.8712148,32.7727949",
+        "898769@-96.8712327,32.7725283",
+        "898769@-96.8714333,32.772325",
+        "898840@-96.8715025,32.7722909",
+        "898840@-96.871523,32.7722808",
+        "898769@-96.8716276,32.7722294",
+        "898696@-96.8716974,32.7721951",
+        "899312@-96.8719009,32.7720951",
+        "899240@-96.8724018,32.7718488",
+        "899582@-96.872852,32.7716179",
+        "503237@-96.8731745,32.7714519",
+        "502854@-96.8734454,32.7713125",
+        "502854@-96.8735237,32.7712722",
+        "503237@-96.8736823,32.7711906"
+      ]
+    },
+    "western": "Modern-only rows toward Westmoreland lie beyond the Cement approach.",
+    "eastern": "31966 and way 656051248 continue through the modern Parry junction.",
+    "pointRules": "Outside the 100 ft corridor or beyond a terminal. Includes light 12589456 and sign 34629. Walk 42528 follows the separate spur.",
+    "junctionLink": 9941600
+  }
+}

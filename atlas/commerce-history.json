@@ -1,0 +1,139 @@
+{
+  "street": "RD-002",
+  "target": "1947-03-02",
+  "events": [
+    {
+      "id": "C11",
+      "date": "2023–25",
+      "title": "Deep Ellum street work",
+      "note": "Dallas awarded a construction contract in September 2023. The project calls for two-way traffic and changes to parking and walks. The award alone cannot date the switch.",
+      "url": "https://citysecretary2.dallascityhall.com/resolutions/2025/02-26-25/25-0365.pdf#page=12",
+      "block": "S023",
+      "locator": "Deep Ellum TIF report, Commerce project, Resolution 23-1324. Compare the older eastbound pavement file with plan 68.02.",
+      "confidence": "high"
+    },
+    {
+      "id": "C12",
+      "date": "1978–80",
+      "title": "Beyond the cement plant",
+      "note": "The city dates much of the winding approach to Westmoreland to 1978 or 1980. The earlier directories end Commerce at the plant. Keep the western extension in the modern layer.",
+      "url": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/ArcGIS/rest/services/PavementCondition/FeatureServer/1",
+      "block": "S100",
+      "locator": "Construction fields on 59240, 62172, 116664, 58774 and 62001. Construction year alone cannot date a street opening.",
+      "confidence": "medium"
+    },
+    {
+      "id": "C05",
+      "date": "1968–73",
+      "title": "Pearl to Good",
+      "note": "The freeway altered the western edge of Deep Ellum. Restore the street across the later ramps. Streetcars once ran here and Dallas ended streetcar service in 1956.",
+      "url": "https://atlas.thc.texas.gov/NR/pdfs/100009082/100009082.pdf#page=10",
+      "block": "S020",
+      "locator": "District nomination pp. 10 and 69. Compare return-commerce and trace-commerce-east, D290 plate 14, D301 plate 8, D104 aerial.",
+      "confidence": "medium"
+    },
+    {
+      "id": "C06",
+      "date": "1960s",
+      "title": "Commerce toward Fair Park",
+      "note": "The East R. L. Thornton Freeway crossed the earlier street pattern. Carry Commerce through to Parry without freeway ramps or service roads.",
+      "url": "https://dfwfreeways.blob.core.windows.net/pdf/Dallas-Fort-Worth-Freeways-book-06-20140803.pdf#page=44",
+      "block": "S037",
+      "locator": "Dallas-Fort Worth Freeways, chapter 6, pp. 217–223. See the 1940 field on 31960 near Ash.",
+      "confidence": "medium"
+    },
+    {
+      "id": "C09",
+      "date": "1958–60",
+      "title": "City paving dates",
+      "note": "Many rows between Sylvan and Deep Ellum have later construction dates. The city gives 50 ft across much of downtown. Directional widths near Fort Worth and Industrial describe separate leads.",
+      "url": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/ArcGIS/rest/services/PavementCondition/FeatureServer/1",
+      "block": "S006",
+      "locator": "City inspection and construction fields. 48265 and 47797 list 50 ft. 105409 and 59221 list 20 ft. 48025 has no usable width.",
+      "confidence": "medium"
+    },
+    {
+      "id": "C04",
+      "date": "September 9, 1956",
+      "title": "One-way downtown",
+      "note": "Dallas Transit announced one-way operation on Commerce and Elm and new boarding locations. Restore two-way travel through the downtown grid. The plaza approach has a separate arrangement.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth1550313/m1/6/?q=%22%22~1",
+      "block": "S011",
+      "locator": "Dallas Craftsman, September 7, 1956, p. 6 transit notice. D35 shows opposing movements before the switch.",
+      "confidence": "high"
+    },
+    {
+      "id": "C02",
+      "date": "1955",
+      "title": "West Commerce",
+      "note": "The later directory still lists the plant at the western end and Parry at the eastern end. The Trinity separates the two street listings.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1355/",
+      "block": "S101",
+      "locator": "Dallas City Directory 1955, scan 1355, Commerce continuation and Commerce West. Later bracket.",
+      "confidence": "high"
+    },
+    {
+      "id": "C01",
+      "date": "1942–43",
+      "title": "Plant to Parry",
+      "note": "The street guide follows West Commerce to the Lone Star cement plant beyond Hampton and lists Parry at the other end of Commerce. The precise gate position is open.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1103/",
+      "block": "S038",
+      "locator": "Dallas City Directory 1942–43, printed p. 1095. D35 route 35 supports a turn near Cement. The turn point is an approximation for the plant approach.",
+      "confidence": "high"
+    },
+    {
+      "id": "C07",
+      "date": "May 1, 1936",
+      "title": "Dealey Plaza",
+      "note": "The railway underpass opened in 1936. A later account describes 40 ft concrete roads, the eastbound Commerce curve and a 10 ft south walk.",
+      "url": "https://aarclibrary.org/publib/jfk/wc/wcvols/wh17/pdf/WH17_CE_877.pdf#page=1",
+      "block": "S000",
+      "locator": "Commission Exhibit 877 p. 1. Compare D62, plaza-in, plaza-commerce, BR-001. Use the later description as an analogy.",
+      "confidence": "medium"
+    },
+    {
+      "id": "C03",
+      "date": "1930",
+      "title": "Trinity viaduct",
+      "note": "The bridge inventory dates the crossing to 1930 and reports a 60 ft roadway over a length of 1,969 ft. The deck profile and original walk widths remain open.",
+      "url": "https://historicbridges.org/bridges/browser/?bridgebrowser=texas%2Fcommerce%2F",
+      "block": "S129",
+      "locator": "Commerce Street Bridge details. Check bridge ends against Dallas 47921 and 59720, OSM 30918191 and the registered plaza-west trace.",
+      "confidence": "medium"
+    },
+    {
+      "id": "C08",
+      "date": "Later study",
+      "title": "Downtown section",
+      "note": "A later street study informs the 52 ft grid. Keep its curb offsets and full walks separate from later paving widths.",
+      "url": "https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/925c19ed-37bc-4426-abb9-c6fbea47deb8/content#page=34",
+      "block": "S004",
+      "locator": "D288 p. 26, later pattern only. D08 sheets are listed by block. CBD 1011.02–16 give 50 ft existing within 80 ft.",
+      "confidence": "low"
+    },
+    {
+      "id": "C10",
+      "date": "March 2, 1947",
+      "title": "Open measurements",
+      "note": "Some names locate crossings today. Exact March curbs, rights-of-way, lamp positions and pavement markings remain open.",
+      "url": null,
+      "block": "S100",
+      "locator": "Reviewed street guides, Dallas road inventories, engineering histories, D35, D08 and the recovered alignments. Seek dated paving plats, construction sections, field books, track diagrams and March photographs.",
+      "confidence": "open"
+    }
+  ],
+  "unresolved": {
+    "exactPlantGate": null,
+    "preciseParryTie": null,
+    "walkWidths1947": null,
+    "roadWidths1947": null,
+    "legalLimits": null,
+    "deckProfile": null,
+    "drainage": null,
+    "trafficControls": null,
+    "frontageOutsideGrid": null,
+    "trackOffsets": null,
+    "curbUseOutsideGrid": null
+  }
+}

@@ -2,7 +2,13 @@
 
 Open [Jackson Street](../atlas/index.html#streets/RD-004). Turn on **Audit mode** at the foot of the index and choose **Coverage** below World Map. Filter the inventory, then open a measurement row for its evidence distribution, outstanding checks and disputed or missing records. Use Back to return to the previous page. The report retains filters and open rows until you disable Audit or reload. Map results show each block’s cross streets. Search for `RD-004-S006` and choose **Inspect block** to open the Poydras–Kendall record.
 
+## Wood Street review
+
+[Wood](../atlas/index.html#streets/RD-005) adds 14 mapped blocks and 15 junctions. The survey now assigns 79 of 194 ranges. Of 352 faces, 153 have linked footprints, including 23 on Wood. The other five Wood faces have parcel references only. The disputed Harwood turn remains open. The 15-block traversal pilot still belongs to Jackson alone. See the [Wood notes](wood-street.md).
+
 ## Jackson Street review
+
+The [full Jackson reconstruction](jackson-street.md) adds S016 beyond Pearl to the Atlas alignment. Its two faces have no linked footprints. Walk and drive tests still cover only the original 15 blocks. The table below records the earlier review.
 
 Reviewed December 30, 2026 against commit `023e258` for the March 2, 1947 game. Review `2e12081d012cc044` adds the adjoining street immediately south of Commerce. Houston and Pearl bound the surveyed portion. Neither is asserted to be a historical terminus.
 

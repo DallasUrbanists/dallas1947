@@ -1,6 +1,6 @@
 // Keep the directory independent of the game map's camera and network tiles.
 const streetPages=(()=>{
- const colors=['#a03f2d','#176951','#275f83','#845323']
+ const colors=['#a03f2d','#176951','#275f83','#845323','#664983']
  const text=s=>normalize(s).replace(/\bst\b/g,'street')
  const short=s=>s.split('-').at(-1)
  const endpoint=(r,s)=>r.intersections[s.from]+' – '+r.intersections[s.to]
@@ -96,38 +96,47 @@ const streetPages=(()=>{
   return `<div class="rdMap"><svg role="img" aria-label="${esc(o.name)} · ${street?'intersection':area?'block area':'alignment'}, north up" viewBox="${x-w/2} ${y-h/2} ${w} ${h}">${background(x,y,w,h)}${mark}</svg></div>`
  }
  // Draw the same survey features at card, street and block scales.
- function chart(r,s,close=false,preview=false){
-  const points=(close&&s?.points.length?s.points:r.rows.flatMap(t=>t.points))
+ function chart(r,s,close=false,preview=false,compare=false){
+  // Modern leads affect framing only. Anchor labels on the historical path.
+  const alignment=close&&s?.points.length?s.points:r.rows.flatMap(t=>t.points)
+  const points=compare&&!close?alignment.concat(r.currentPaths.flat().map(localPin)):alignment
   if(!points.length)return '<p>No mapped alignment</p>'
   const xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
   const x=(Math.min(...xs)+Math.max(...xs))/2,y=(Math.min(...ys)+Math.max(...ys))/2
-  const w=Math.max(close?640:0,(Math.max(...xs)-Math.min(...xs))*(close?1.9:1.18)),h=w*(preview ? .415 : .36)
+  const ratio=preview ? .415 : .36
+  const w=Math.max(close?640:0,(Math.max(...xs)-Math.min(...xs))*(close?1.9:1.18),(Math.max(...ys)-Math.min(...ys))/(ratio*(close ? .61 : .74))),h=w*ratio
   const unit=w/(preview?390:880)
+  const overlay=compare?r.currentPaths.map(p=>`<path d="${svgPath(p.map(localPin))}" stroke="#195e90" stroke-width="${unit*3.5}" stroke-dasharray="${unit*7} ${unit*4}" fill="none"/>`).join(''):''
+  const pedestrian=compare&&r.pedestrianPaths?r.pedestrianPaths.map(p=>
+   `<path d="${svgPath(p.map(localPin))}" stroke="#653990" stroke-width="${unit*5}" stroke-linecap="round" fill="none"><title>Pedestrian stretch near Akard</title></path>`).join(''):''
+  const spur=r.spur?`<path d="${svgPath(r.spur.path)}" fill="none" stroke="#99582a" stroke-width="${unit*5}"><title>${esc(r.spur.title)}</title></path>`:''
   const body=r.rows.filter(t=>t.points.length).map(t=>{
    const d=svgPath(t.points),active=t===s
-   return `<path d="${d}" fill="none" stroke="${s&&!active?'#789690':r.color}" stroke-width="${unit*(active?10:preview?4:6)}" stroke-linecap="round"/>`
+   return `<path d="${d}" fill="none" stroke="${s&&!active?'#789690':compare?'#b34528':r.color}" stroke-width="${unit*(active?10:preview?4:6)}" stroke-linecap="round"/>`
   }).join('')
   const hits=preview?'':r.rows.filter(t=>t.points.length).map(t=>
     `<path data-block="${t.id}" d="${svgPath(t.points)}" stroke="transparent" stroke-width="${unit*36}" fill="none"><title>${esc(endpoint(r,t))}</title></path>`).join('')
   const marks=r.rows.flatMap(t=>[t.points[0],t.points.at(-1)]).filter(Boolean).map(p=>
    `<circle cx="${p[0]}" cy="${p[1]}" r="${unit*(preview?2.3:4.5)}" fill="#fffaf0" stroke="${r.color}" stroke-width="${unit*1.5}"/>`).join('')
   const focus=s?.points.length?s:null
-  const ends=focus?[focus.points[0],focus.points.at(-1)]:[points[0],points.at(-1)]
+  const ends=focus?[focus.points[0],focus.points.at(-1)]:[alignment[0],alignment.at(-1)]
   const names=focus?[focus.from,focus.to]:[r.rows[0].from,r.rows.at(-1).to]
   const labels=ends.map(([a,b],i)=>{
    const size=unit*(preview?13:window.innerWidth<680?28:18)
-   return `<circle cx="${a}" cy="${b}" r="${unit*(preview?4:7)}" fill="${r.color}" stroke="white" stroke-width="${unit*2}"/><text x="${a}" y="${b+(i?2:-1.35)*size}" font-size="${size}" font-weight="700" text-anchor="${i?'end':'start'}" paint-order="stroke" stroke="#f9f6eb" stroke-width="${unit*5}" fill="#173b34">${esc(r.intersections[names[i]])}</text>`
+   const baseline=b+(r.currentPaths?(i?-1:1.65):(i?2:-1.35))*size
+   const labelY=Math.max(y-h/2+size*1.2,Math.min(y+h/2-size*.55,baseline))
+   return `<circle cx="${a}" cy="${b}" r="${unit*(preview?4:7)}" fill="${r.color}" stroke="white" stroke-width="${unit*2}"/><text x="${a}" y="${labelY}" font-size="${size}" font-weight="700" text-anchor="${i?'end':'start'}" paint-order="stroke" stroke="#f9f6eb" stroke-width="${unit*5}" fill="#173b34">${esc(r.intersections[names[i]])}</text>`
   }).join('')
   return `<svg role="img" aria-label="${esc(r.name)} alignment, north up" viewBox="${x-w/2} ${y-h/2} ${w} ${h}">
-   ${background(x,y,w,h)}${body}${marks}${labels}${hits}</svg>`
+   ${background(x,y,w,h)}${body}${spur}${overlay}${pedestrian}${marks}${labels}${hits}</svg>`
  }
  const filters=[
   ['type','Road type',['Street','Avenue','Boulevard','Lane','Alley','Service road','Unknown'],r=>[r.type]],
   ['review','Existence',['Inferred','Probable','Disputed','Verified','Unknown'],(r,s)=>[s.existence]],
   ['build','Build',['Built','Not built','Unknown'],(r,s)=>s.pieces.map(p=>p.built?'Built':'Not built')],
   ['missing','Missing evidence',['Surface','Legal width','No gaps'],()=>['Surface','Legal width']],
-  ['paving','Pavement',['52 ft','Unknown'],(r,s)=>s.pieces.map(p=>p.paving)],
-  ['lanes','Lanes',['4 lanes','Unknown'],(r,s)=>s.pieces.map(p=>p.lanes&&p.lanes+' lanes')],
+  ['paving','Pavement',['16 ft','20 ft','24 ft','36 ft','40 ft','44 ft','52 ft','60 ft','Unknown'],(r,s)=>s.pieces.map(p=>p.paving)],
+  ['lanes','Lanes',['1 lane','2 lanes','4 lanes','Unknown'],(r,s)=>s.pieces.map(p=>p.lanes&&p.lanes+(p.lanes===1?' lane':' lanes'))],
   ['park','Curb use',['Parallel','Taxi','Transit','Loading','None','Unknown'],(r,s)=>s.pieces.flatMap(p=>p.curbs||[])],
   ['cars','Streetcar stops',['At either end','None listed','Unknown'],(r,s)=>[s.lines.some(l=>l.mode==='Streetcar')?'At either end':'None listed']],
   ['surface','Surface',['Unknown'],()=>['Unknown']]
@@ -248,11 +257,11 @@ const streetPages=(()=>{
    <div class="rdSheet" style="--accent:${r.color}">
     <div class="rdMap"><div id="rdPlot"></div><svg class="rdNorth" viewBox="0 0 30 52" role="img" aria-label="North"><text x="15" y="14" text-anchor="middle" fill="currentColor" font-weight="700">N</text><path d="M15 19 26 48 15 42 4 48Z" fill="white" stroke="currentColor" stroke-width="2"/><path d="M15 19V42L4 48Z" fill="currentColor"/></svg></div>
     <div class="rdStrip"><span>${esc(r.extent)}</span>
-    <button class="rdJump">Blocks ↓</button><button data-go="${path(r)}" ${s?'':'disabled'}>Overview</button><button id="rdZoom" ${s?.points.length?'':'disabled'}></button></div>
+    ${r.currentPaths?`<label><input type="checkbox" id="rdCompare" ${view.compare?"checked":""}>Modern ${esc(r.aliases[0])} · blue dashes</label>`:""}<button class="rdJump">Blocks ↓</button><button data-go="${path(r)}" ${s?'':'disabled'}>Overview</button><button id="rdZoom" ${s?.points.length?'':'disabled'}></button></div>
    </div>
    <div class="rdSplit">
     <div class="rdList"><h2>Blocks <small>West to east</small></h2><div id="rdRows">
-     ${r.rows.map(t=>`<button data-block="${t.id}" aria-pressed="${s===t}"><small class="auditOnly">${short(t.id)}</small>${esc(endpoint(r,t))}</button>`).join('')}</div></div>
+     ${r.rows.map(t=>`${r.gaps?.filter(g=>g.to===t.from).map(g=>`<p class="rdGap">${esc(g.reason)}</p>`).join('')||''}<button data-block="${t.id}" aria-pressed="${s===t}"><small class="auditOnly">${short(t.id)}</small>${esc(endpoint(r,t))}</button>`).join('')}</div></div>
     <section class="rdRead" aria-label="Street details">
      <div class="biCaption"><div class="overline ${s?'auditOnly':''}">${s?s.id:'Street overview'}</div>${evidenceLink(streetEvidence(r,s))}</div>
      <h2>${esc(s?endpoint(r,s):r.extent)}</h2>
@@ -260,6 +269,7 @@ const streetPages=(()=>{
        <span>${index+1} of ${r.rows.length}</span><button data-go="${path(r,r.rows[index+1])}" ${index===r.rows.length-1?'disabled':''}>Next →</button></div>`:
       `<p>Choose a block on the map or in the list to explore its dimensions.</p>
        <dl><dt>Pavement</dt><dd>${range(r)}</dd><dt>Sidewalks</dt><dd>${range(r,true)}</dd><dt>Intersections</dt><dd>${Object.keys(r.intersections).length}</dd></dl>`}
+     ${mainComparison(r,s)}
      ${!s?bridgeRegister.filter(b=>b.streets.some(a=>a.id===r.id)).map(b=>`<button class="brCross" data-go="bridges/${b.id}">${esc(b.name)} · west of Houston ↗</button>`).join(''):''}
      ${blockInspector.connections(r,s)}
      <h3>${lines.length} ${lines.length===1?'route':'routes'} ${s?'at these intersections':'with stops'}</h3>
@@ -270,7 +280,7 @@ const streetPages=(()=>{
     </section>
    </div>`
   const draw=()=>{
-   $('#rdPlot').innerHTML=chart(r,s,view.close)
+   $('#rdPlot').innerHTML=chart(r,s,view.close,false,view.compare)
    $('#rdZoom').textContent=view.close&&s?'Fit street':'Zoom to block'
   }
   draw()
@@ -281,6 +291,7 @@ const streetPages=(()=>{
   }
   $('#rdZoom').onclick=()=>{view.close=!view.close;draw()}
   root.onchange=e=>{
+   if(e.target.id==='rdCompare'){view.compare=e.target.checked;draw()}
    if(e.target.id==='rdSection')navigateAtlas(path(r,r.rows.find(t=>t.from===e.target.value)))
   }
   // A shorter detail panel can otherwise clamp the previous scroll position.
@@ -343,7 +354,7 @@ const streetPages=(()=>{
    if(go.startsWith('streets/')&&r){
     const view=views.get(current)
     const pager=b.closest('.rdPager')?(b.previousElementSibling?'last':'first'):null
-    views.set(go,{close:!!view?.close&&go!==path(r),pager,y:(pager||b.closest('#rdRows'))?window.scrollY:Math.min(window.scrollY,$('header').offsetHeight)})
+    views.set(go,{compare:view?.compare,close:!!view?.close&&go!==path(r),pager,y:(pager||b.closest('#rdRows'))?window.scrollY:Math.min(window.scrollY,$('header').offsetHeight)})
    }
    navigateAtlas(go)
    if(t)requestAnimationFrame(()=>$('#rdRows [aria-pressed=true]')?.focus({preventScroll:true}))

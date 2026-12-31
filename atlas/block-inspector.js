@@ -3,7 +3,7 @@
 const blockInspector=(()=>{
  const fmt=x=>x==null?'Unknown':Number(x.toFixed(2)).toLocaleString('en-US',{maximumFractionDigits:2})
  const ft=x=>x==null?'Unknown':fmt(x)+' ft'
- const title=x=>x[0].toUpperCase()+x.slice(1)
+ const title=x=>x&&x[0].toUpperCase()+x.slice(1)
  const doorAt=(b,at)=>b.faces.flatMap(f=>f.sites.flatMap(s=>s.doors.map(d=>({...d,site:s})))).find(d=>d.at===at)
  const junction=id=>city.streetRegister.junctions[id]
  const blockLink=id=>'streets/'+id.slice(0,6)+'/'+id.slice(7)
@@ -28,7 +28,7 @@ const blockInspector=(()=>{
    plan+=rect(start,Y(t.curbs[0]+t.walks[0]),w,(t.curbs[0]+t.walks[0]+t.curbs[1]+t.walks[1])*sy,walk)
    plan+=rect(start,Y(t.curbs[0]),w,(t.curbs[0]+t.curbs[1])*sy,road)
   }
-  plan+='<path d="M20 78H500" stroke="white" stroke-dasharray="8 5" stroke-width="2"/>'
+  if(p.lanes>1)plan+='<path d="M20 78H500" stroke="white" stroke-dasharray="8 5" stroke-width="2"/>'
   for(const [j,face] of b.faces.entries()){
    const baseline=j?131:27
    for(const site of face.sites){
@@ -47,7 +47,8 @@ const blockInspector=(()=>{
    plan+=rect(j?500-w:20,29,w,98,'#d4dad1')
   }
   plan+=tick(x,5,146)+marker(x,78)
-  plan+=txt(260,45,'North sidewalk')+txt(260,119,'South sidewalk')
+  if(p.walks[0])plan+=txt(260,45,'North sidewalk')
+  if(p.walks[1])plan+=txt(260,119,'South sidewalk')
   const [n,d]=p.walks,[cn,cs]=p.curbs,width=n+d+cn+cs,k=480/width
   const a=20+n*k,c=500-d*k,center=a+cn*k
   let section=rect(20,51,480,22,walk)+rect(a,51,c-a,22,road)
@@ -66,8 +67,8 @@ const blockInspector=(()=>{
   const stop=b.stops.find(t=>t.at===at),door=doorAt(b,at)
   return `<div class="biCaption"><b>Plan${b.parts.length>1?'<span class="auditOnly"> · Model piece '+(piece+1)+'</span>':''}</b><span>${esc(r.intersections[s.from])} → ${esc(r.intersections[s.to])}</span></div>
    <div data-chart="plan">${svg('Block plan, north side above',156,plan)}</div>
-   <div class="biKey"><span>Frontage</span>${b.rail?'<span data-rail>620 rails</span>':''}${b.stops.length?'<span data-stop>Stop</span>':''}${b.faces.some(f=>f.sites.some(t=>t.doors.length))?'<span data-door>Door</span>':''}</div>
-   <div class="biCaption"><b>Cross-section</b><span>${p.lanes} lanes</span></div>${svg('Full sidewalk and pavement widths',84,section)}
+   <div class="biKey">${b.faces.some(f=>f.sites.length)?'<span>Frontage</span>':''}${b.rail?'<span data-rail>620 rails</span>':''}${b.stops.length?'<span data-stop>Stop</span>':''}${b.faces.some(f=>f.sites.some(t=>t.doors.length))?'<span data-door>Door</span>':''}</div>
+   <div class="biCaption"><b>Cross-section</b><span>${p.lanes===1?'1 shared lane':p.lanes+' lanes'}</span></div>${svg('Full sidewalk and pavement widths',84,section)}
    ${station.clear.every(Number.isFinite)?`<div class="biClear"><span>${ft(station.clear[0])}</span>Clear walk<span>${ft(station.clear[1])}</span></div>`:''}
    <div class="biCaption"><b>Longitudinal profile</b><span>${ft(y)} · local</span></div>
    <div data-chart="profile">${svg('Height along the roadway',74,profile)}</div>
@@ -75,7 +76,7 @@ const blockInspector=(()=>{
  }
  function comparisons(r,s,i){
   const b=s.block,{alignment:a,stations}=b,q=stations[i],p=b.parts[q.piece],part=s.pieces[q.piece]
-  const drawing='Sanborn D08 · '+s.plates.join(', '),grid='Street model',width='D288 p. 26 · 1962 pattern / street model'
+  const drawing=s.basis||'Sanborn D08 · '+s.plates.join(', '),grid=s.basis||'Street model',width='D288 p. 26 · 1962 pattern / street model'
   const row=(label,h,m,confidence,ref,unit=' ft')=>{
    const field=q.fields[label]
    if(field){
@@ -108,20 +109,20 @@ const blockInspector=(()=>{
    model('North curb offset',p.curbs[0])+model('South curb offset',p.curbs[1])+
    model('Clear walk · north',q.clear[0],'Static path sample')+model('Clear walk · south',q.clear[1],'Static path sample')+
    model('Legal right-of-way',p.legal,'No ordinance on file'),true)+
-   group('Alignment',row('Length',a.surveyLength,a.span,part.alignment,drawing+' / '+grid)+
-    row('Bearing',a.bearing,a.modelBearing,part.alignment,drawing+' / '+grid,'°')+
-    ['West','East'].map((side,j)=>['X','Y'].map((axis,k)=>row(side+' tie · '+axis,a.ties[j][k],a.model[j][k],part.alignment,drawing+' / Atlas feet')).join('')).join('')+
-    model('Curves','Straight',grid)+no('Interruptions'))+
+   group('Alignment',row('Length',s.reconstruction?null:a.surveyLength,a.span,part.alignment,drawing+' / '+grid)+
+    row('Bearing',s.reconstruction?null:a.bearing,a.modelBearing,part.alignment,drawing+' / '+grid,'°')+
+    ['West','East'].map((side,j)=>['X','Y'].map((axis,k)=>row(side+' tie · '+axis,s.reconstruction?null:a.ties[j][k],a.model[j][k],part.alignment,drawing+' / Atlas feet')).join('')).join('')+
+    model('Curves',a.vertices>2?'Polyline':'Straight',grid)+model('Interruptions',r.gaps?.find(g=>g.from===s.to||g.to===s.from)?.reason,'Street register'))+
    group('Frontages',faces.map((site,j)=>model((j?'South':'North')+' face offset',site?.offset,'Model footprint')).join('')+
     model('Threshold at section',door?.threshold,door?.ref||'No recorded threshold')+
     model('Driveways',b.faces.find(f=>f.access)?.access.driveways?.map(driveway).join(', '),'Building directory')+
     model('Door frame sill',door?.sill,door?.ref)+no('Entrance floor','Parcel boundary','Setback'))+
    group('Road use',model('Lanes',p.lanes,grid,'')+model('North curb',title(p.use[0]))+model('South curb',title(p.use[1]))+
-    model('Directions','Both ways','Motor paths')+no('Turn movement','Turn restrictions','Loading access','Paving material','Condition','Drainage'))+
+    model('Directions',s.flow||'Both ways',s.flow?s.note:s.basis||'Motor paths')+no('Turn movement','Turn restrictions','Loading access','Paving material','Condition','Drainage'))+
    group('Streetscape',model('620 track offset',rail?.offset,'Reference rail path')+model('Rail centres',rail?.spacing,'Fleet geometry')+
     model('Contact wire',rail?.wire,'Fleet geometry')+model('620 stop',b.stops.find(t=>t.at===q.at)?.name,'Stop register')+
-    no('Stop offset')+model('Curb height',.49,'Sidewalk mesh')+model('Lamp poles',b.poles.length,'Block fixtures','')+
-    model('Street signs',b.poles.filter(t=>t.sign).length,'Lamp fixtures','')+no('Curb material','Trees','Hydrants'))+
+    no('Stop offset')+model('Curb height',s.reconstruction?null:.49,'Sidewalk mesh')+model('Lamp poles',s.reconstruction?null:b.poles.length,'Block fixtures','')+
+    model('Street signs',s.reconstruction?null:b.poles.filter(t=>t.sign).length,'Lamp fixtures','')+no('Curb material','Trees','Hydrants'))+
    group('Profile',model('West elevation',stations[0].y,'Local datum')+model('At section',q.y,'Local datum')+
     model('East elevation',stations.at(-1).y,'Local datum')+model('Interval grade',grade,'Surface samples','%')+
     model('Crests and dips',stations.every(t=>t.y===q.y)?'Flat':null,'Surface samples')+no('Historical grade changes'))
@@ -150,7 +151,7 @@ const blockInspector=(()=>{
    <div id="biDraw">${drawings(r,s,i)}</div>
    ${evidenceLink({title:'Reading the measurements',kind:'Method',context:r.name+' · '+s.id,
     basis:'Δ is the model value minus the historical reading. Confidence refers to the historical reading. A dash means no numeric comparison is available.',
-    why:(s.sharedWith.length?'Shared grid length is split in proportion to the survey runs. ':'')+'Width estimates use a later street study. Full sidewalks include obstructions. Clear walk measures the widest continuous space between static obstacles at the selected point.'},'How to read Δ')}
+    why:s.note||(s.sharedWith.length?'Shared grid length is split in proportion to the survey runs. ':'')+'Width estimates use a later street study. Full sidewalks include obstructions. Clear walk measures the widest continuous space between static obstacles at the selected point.'},'How to read Δ')}
    <div id="biMeasurements">${comparisons(r,s,i)}</div>
    <h3>Block faces</h3>${fronts(b)}
    </div>`
@@ -218,7 +219,7 @@ const blockInspector=(()=>{
   root.innerHTML=`<button class="rdBack" data-go="streets">← All streets</button>
    <h1>${esc(o.name)}</h1><p><span class="auditOnly">${o.id} · </span>${esc(areaName(o)||'Intersection')}</p>
    ${evidenceLink({title:o.name,context:o.id,kind:o.area?'Street record':'Intersection record',
-    basis:o.area?o.area+' · '+o.ref:'Sidewalk geometry and traffic controls describe the game.',
+    basis:o.reconstruction?'Reconstructed crossing. The links identify adjacent street sections.':o.area?o.area+' · '+o.ref:'Sidewalk geometry and traffic controls describe the game.',
     related:o.corners?.map(t=>t.side+' · '+(t.site||'No footprint')+' · '+t.face).join(', '),
     open:o.area?(!paths.length?'The exact route is unknown. ':'')+(o.publicAccess===true?'':'Public access in 1947 is unknown. ')+'Width and paving are unknown.':
      (o.limit==null?'Limits unresolved in the shared street model. ':'')+'Historical junction details remain unknown.'})}

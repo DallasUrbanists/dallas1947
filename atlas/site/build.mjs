@@ -76,7 +76,7 @@ for(const road of streets){
   const piece=seg.pieces[0],a=seg.block?.alignment
   const block=entry(id,road.intersections[seg.from]+' – '+road.intersections[seg.to],road.name,[shape],
    {Pavement:piece.paving,Sidewalks:piece.walks,Lanes:piece.lanes},
-   {'Existence':seg.existence,Alignment:piece.alignment,Dimensions:piece.dimensions,'Sanborn sheets':seg.plates.join(', ')},null,
+   {'Existence':seg.existence,Alignment:piece.alignment,Dimensions:piece.dimensions,...seg.basis?{Basis:seg.basis}:{'Sanborn sheets':seg.plates.join(', ')}},null,
    {Intersections:[seg.from,seg.to].map(k=>'intersections/'+k)})
   if(a)block.compare=[a.span,a.surveyLength]
  }

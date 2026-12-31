@@ -35,7 +35,7 @@ export function resolveStreet(register,query,{from,to,side='both',district}={}){
    if(key(s.id)===key(query))matches.push({street,segment:s})
    for(const face of s.faces)if(key(face.id)===key(query))matches.push({street,segment:s,face})
   }
-  for(const id of Object.keys(street.intersections))if(key(query)===key(id))matches.push({street,junction:id})
+  for(const id of Object.keys(street.intersections))if(!street.sharedJunctions?.[id]&&key(query)===key(id))matches.push({street,junction:id})
  }
  if(!matches.length)throw Error('Unknown street or ID: '+query)
  if(matches.length>1)throw Error('Ambiguous street: '+matches.map(m=>m.street.id).join(', '))

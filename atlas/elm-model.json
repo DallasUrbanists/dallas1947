@@ -1,0 +1,1153 @@
+{
+  "target": "1947-03-02",
+  "street": "RD-003",
+  "units": "Atlas feet, west to east. Walks in north then south order.",
+  "westCurve": [
+    [
+      -2987,
+      -360
+    ],
+    [
+      -2953,
+      -368
+    ],
+    [
+      -2926,
+      -376
+    ],
+    [
+      -2904,
+      -384
+    ],
+    [
+      -2878,
+      -394
+    ],
+    [
+      -2853,
+      -403
+    ],
+    [
+      -2832,
+      -416
+    ],
+    [
+      -2810,
+      -431
+    ],
+    [
+      -2793,
+      -444
+    ],
+    [
+      -2773,
+      -461
+    ],
+    [
+      -2756,
+      -478
+    ],
+    [
+      -2742,
+      -495
+    ],
+    [
+      -2730,
+      -511
+    ],
+    [
+      -2711,
+      -535
+    ],
+    [
+      -2701,
+      -551
+    ],
+    [
+      -2689,
+      -569
+    ],
+    [
+      -2676,
+      -584
+    ],
+    [
+      -2658,
+      -605
+    ],
+    [
+      -2636,
+      -630
+    ],
+    [
+      -2614,
+      -653
+    ],
+    [
+      -2590,
+      -673
+    ],
+    [
+      -2567,
+      -692
+    ],
+    [
+      -2546.281,
+      -718.779
+    ]
+  ],
+  "controls": [
+    "return-elm",
+    "trace-elm-east",
+    "estimate-d35998dc828bc3",
+    "estimate-b9fbfd89c42a4a",
+    "estimate-f2c480be8a07c4"
+  ],
+  "spur": {
+    "id": "RD-003-SP1",
+    "title": "Old Elm",
+    "path": [
+      [
+        -2795,
+        -676
+      ],
+      [
+        -2546.281,
+        -718.779
+      ]
+    ],
+    "width": 30,
+    "walks": null,
+    "flow": "Both ways",
+    "pavement": 59544,
+    "claims": [
+      "E02",
+      "E10"
+    ],
+    "confidence": "low",
+    "note": "Earlier frontage survives as a spur. Use the bus trace and the later pavement file as a proxy. Walks and period limits remain open."
+  },
+  "profiles": {
+    "plaza": {
+      "basis": "Triple Underpass · BR-001",
+      "note": "Follow the outer passage westbound. The plaza description gives a 40 ft roadway and a 10 ft north walk. The city now lists 36 ft for the curve.",
+      "claims": [
+        "E01",
+        "E02"
+      ],
+      "width": 40,
+      "walks": [
+        10,
+        0
+      ],
+      "lanes": 4,
+      "alternative": "Do not extend the downtown section or project the 35 ft CBD entry backward.",
+      "confidence": "low",
+      "flow": "Westbound"
+    },
+    "grid": {
+      "basis": "Downtown grid · later CBD section",
+      "note": "Keep the 52 ft grid and its two full walks. Elm carries traffic both ways here before the 1956 change. City pavement and CBD widths sometimes disagree.",
+      "claims": [
+        "E03",
+        "E04"
+      ],
+      "width": 52,
+      "walks": null,
+      "lanes": 4,
+      "alternative": "Do not impose the modern lane tags or a proposed CBD width.",
+      "confidence": "low",
+      "flow": "Both ways"
+    },
+    "approach": {
+      "basis": "Pearl to Good · map ties",
+      "note": "Carry the Pearl section through the later freeway site. The crossing at Hawkins is approximate. Omit the ramps.",
+      "claims": [
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "width": 52,
+      "walks": [
+        14,
+        14
+      ],
+      "lanes": 4,
+      "alternative": "Modern ramp and junction widths vary from 44 to 60 ft.",
+      "confidence": "low",
+      "flow": "Both ways"
+    },
+    "ellum": {
+      "basis": "Deep Ellum · earlier street grid",
+      "note": "Follow the printed frontages. Use the Atlas through-road section and rounded 8 ft walks. Later resurfacing and sidewalk work limit comparisons.",
+      "claims": [
+        "E05",
+        "E06",
+        "E07"
+      ],
+      "width": 44,
+      "walks": [
+        8,
+        8
+      ],
+      "lanes": 2,
+      "alternative": "Do not backdate the 50 ft paving or the 38 ft plan. Use the surviving 44 ft reach toward Second as a local analogue.",
+      "confidence": "low",
+      "flow": "Both ways"
+    },
+    "second": {
+      "basis": "Second to Exposition · through approach",
+      "note": "Keep the 44 ft approach. Round the two city walk readings independently. The traffic split beyond Exposition came later in the pavement file.",
+      "claims": [
+        "E06",
+        "E07",
+        "E08"
+      ],
+      "width": 44,
+      "walks": [
+        5,
+        10
+      ],
+      "lanes": 2,
+      "alternative": "Do not add the separate 20 ft leads to the approach.",
+      "confidence": "low",
+      "flow": "Both ways"
+    },
+    "east": {
+      "basis": "Exposition to Peak · East Dallas",
+      "note": "Use one approximate alignment at the divided approach. Carry 40 ft of pavement and typical 6 ft walks to Peak. The bend near Exposition is approximate.",
+      "claims": [
+        "E08",
+        "E09"
+      ],
+      "width": 40,
+      "walks": [
+        6,
+        6
+      ],
+      "lanes": 2,
+      "alternative": "Use repeated full widths near Washington instead of the individual leads or the generic 44 ft trace.",
+      "confidence": "low",
+      "flow": "Both ways"
+    },
+    "peak": {
+      "basis": "Peak to Carroll · East Dallas",
+      "note": "Both later sections give 36 ft. Carry the 6 ft walks from Peak. Elm meets Carroll south of the next leg.",
+      "claims": [
+        "E09"
+      ],
+      "width": 36,
+      "walks": [
+        6,
+        6
+      ],
+      "lanes": 2,
+      "alternative": "Prefer paired pavement entries to the generic 44 ft trace. Modern walks vary widely.",
+      "confidence": "low",
+      "flow": "Both ways"
+    },
+    "lane": {
+      "basis": "Carroll to Collett · narrow lane",
+      "note": "Use one shared lane on the northeast leg. Six later pavement widths range from 13 to 20 ft. No separate walks are drawn. Period access and the eastern limit are open.",
+      "claims": [
+        "E09",
+        "E10"
+      ],
+      "width": 16,
+      "walks": [
+        0,
+        0
+      ],
+      "lanes": 1,
+      "alternative": "Round the 15 ft median to an even 16 ft working section. Reject the generic 28 ft trace and any implication that absent walks are proven.",
+      "confidence": "low",
+      "flow": "Both ways"
+    }
+  },
+  "decisions": {
+    "RD-003-S000": {
+      "profile": "plaza",
+      "claims": [
+        "E01",
+        "E02",
+        "E10",
+        "E04"
+      ],
+      "geometry": -2546.281,
+      "pavement": [
+        62795
+      ],
+      "ways": [
+        143940200,
+        102686403,
+        102686354,
+        9991197
+      ],
+      "curbs": [
+        20,
+        20
+      ]
+    },
+    "RD-003-S001": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-houston-record",
+      "walks": [
+        14,
+        14
+      ],
+      "pavement": [
+        47386
+      ],
+      "ways": [
+        1029560880
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S002": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-record-market",
+      "walks": [
+        14,
+        14
+      ],
+      "pavement": [
+        47988
+      ],
+      "ways": [
+        1137049185
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S003": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-market-austin",
+      "walks": [
+        15,
+        13
+      ],
+      "pavement": [
+        47570
+      ],
+      "ways": [
+        143940201
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S004": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-austin-lamar",
+      "walks": [
+        14.5,
+        13.5
+      ],
+      "pavement": [
+        47962
+      ],
+      "ways": [
+        143940201
+      ],
+      "curbs": [
+        26.5,
+        25.5
+      ]
+    },
+    "RD-003-S005": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-lamar-poydras",
+      "walks": [
+        15,
+        13
+      ],
+      "pavement": [
+        61940,
+        61941
+      ],
+      "ways": [
+        599564469
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S006": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-poydras-griffin",
+      "walks": [
+        15,
+        13
+      ],
+      "pavement": [
+        47554,
+        47556,
+        61940
+      ],
+      "ways": [
+        866244140,
+        1032000266,
+        599564469
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S007": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-griffin-murphy",
+      "walks": [
+        15,
+        13
+      ],
+      "pavement": [
+        105487,
+        47554
+      ],
+      "ways": [
+        866244140
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S008": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-murphy-field",
+      "walks": [
+        13,
+        15
+      ],
+      "pavement": [
+        61942
+      ],
+      "ways": [
+        866244140
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S009": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-field-exchangeplace",
+      "walks": [
+        13,
+        15
+      ],
+      "pavement": [
+        115194
+      ],
+      "ways": [
+        599487856
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S010": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-exchangeplace-akardn",
+      "walks": [
+        13,
+        15
+      ],
+      "pavement": [
+        115195
+      ],
+      "ways": [
+        599487856
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S011": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-akardn-stone",
+      "walks": [
+        13,
+        15
+      ],
+      "pavement": [
+        47564,
+        47842
+      ],
+      "ways": [
+        599487856
+      ],
+      "curbs": [
+        26.5,
+        25.5
+      ]
+    },
+    "RD-003-S012": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-stone-ervay",
+      "walks": [
+        12.5,
+        15.5
+      ],
+      "pavement": [
+        47564
+      ],
+      "ways": [
+        599487856
+      ],
+      "curbs": [
+        26.5,
+        25.5
+      ]
+    },
+    "RD-003-S013": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-ervay-stpaul",
+      "walks": [
+        14,
+        14
+      ],
+      "pavement": [
+        32133,
+        86473
+      ],
+      "ways": [
+        599564606,
+        1034706896
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S014": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-stpaul-harwood",
+      "walks": [
+        14,
+        14
+      ],
+      "pavement": [
+        111131,
+        32242
+      ],
+      "ways": [
+        599564524
+      ],
+      "curbs": [
+        26.5,
+        25.5
+      ]
+    },
+    "RD-003-S015": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-harwood-olive",
+      "walks": [
+        14,
+        14
+      ],
+      "pavement": [
+        32228
+      ],
+      "ways": [
+        599487804
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S016": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-olive-pearl",
+      "walks": [
+        14,
+        14
+      ],
+      "pavement": [
+        32165
+      ],
+      "ways": [
+        599487804
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S017": {
+      "profile": "grid",
+      "claims": [
+        "E03",
+        "E04",
+        "E10"
+      ],
+      "geometry": "dt-elm-pearl-pearln",
+      "walks": [
+        14,
+        14
+      ],
+      "pavement": [
+        31763,
+        32165
+      ],
+      "ways": [
+        90990727,
+        599487804
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S018": {
+      "profile": "approach",
+      "claims": [
+        "E04",
+        "E05",
+        "E06",
+        "E10"
+      ],
+      "geometry": 2557,
+      "pavement": [
+        31763
+      ],
+      "ways": [
+        1034443096,
+        90990727
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S019": {
+      "profile": "approach",
+      "claims": [
+        "E04",
+        "E05",
+        "E06",
+        "E10"
+      ],
+      "geometry": 3223,
+      "pavement": [
+        41613,
+        32047,
+        32012,
+        42100,
+        42099,
+        107090
+      ],
+      "ways": [
+        90990562,
+        599965099,
+        1034443098
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S020": {
+      "profile": "approach",
+      "claims": [
+        "E04",
+        "E05",
+        "E06",
+        "E10"
+      ],
+      "geometry": 4039,
+      "pavement": [
+        118059,
+        32020,
+        118052,
+        41614,
+        41613
+      ],
+      "ways": [
+        90990562
+      ],
+      "curbs": [
+        26,
+        26
+      ]
+    },
+    "RD-003-S021": {
+      "profile": "ellum",
+      "claims": [
+        "E05",
+        "E06",
+        "E07",
+        "E10"
+      ],
+      "geometry": 4971,
+      "pavement": [
+        85374,
+        85375,
+        42423,
+        88035,
+        31738
+      ],
+      "ways": [
+        72279527,
+        599487775
+      ],
+      "curbs": [
+        22,
+        22
+      ]
+    },
+    "RD-003-S022": {
+      "profile": "ellum",
+      "claims": [
+        "E05",
+        "E06",
+        "E07",
+        "E10"
+      ],
+      "geometry": 5390,
+      "pavement": [
+        31381,
+        31715
+      ],
+      "ways": [
+        72279527
+      ],
+      "curbs": [
+        22,
+        22
+      ]
+    },
+    "RD-003-S023": {
+      "profile": "ellum",
+      "claims": [
+        "E05",
+        "E06",
+        "E07",
+        "E10"
+      ],
+      "geometry": 5836,
+      "pavement": [
+        31878,
+        31381
+      ],
+      "ways": [
+        72279527
+      ],
+      "curbs": [
+        22,
+        22
+      ]
+    },
+    "RD-003-S024": {
+      "profile": "ellum",
+      "claims": [
+        "E05",
+        "E06",
+        "E07",
+        "E10"
+      ],
+      "geometry": 6359,
+      "pavement": [
+        31876
+      ],
+      "ways": [
+        72279527
+      ],
+      "curbs": [
+        22,
+        22
+      ]
+    },
+    "RD-003-S025": {
+      "profile": "ellum",
+      "claims": [
+        "E05",
+        "E06",
+        "E07",
+        "E10"
+      ],
+      "geometry": 6777,
+      "pavement": [
+        87000,
+        31378
+      ],
+      "ways": [
+        940424033
+      ],
+      "curbs": [
+        22,
+        22
+      ]
+    },
+    "RD-003-S026": {
+      "profile": "ellum",
+      "claims": [
+        "E05",
+        "E06",
+        "E07",
+        "E10"
+      ],
+      "geometry": 7227,
+      "pavement": [
+        44013
+      ],
+      "ways": [
+        599937565
+      ],
+      "curbs": [
+        22,
+        22
+      ]
+    },
+    "RD-003-S027": {
+      "profile": "second",
+      "claims": [
+        "E06",
+        "E07",
+        "E08",
+        "E10"
+      ],
+      "geometry": 7445,
+      "pavement": [
+        31692,
+        31697
+      ],
+      "ways": [
+        561019196,
+        599937565
+      ],
+      "curbs": [
+        22,
+        22
+      ]
+    },
+    "RD-003-S028": {
+      "profile": "east",
+      "claims": [
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "geometry": 7943,
+      "note": "Bridge the 42 ft gap between the registered traces with one smooth bend through the present split. The 1947 island layout is open.",
+      "pavement": [
+        31659,
+        107384,
+        86474,
+        107385,
+        115196,
+        115197,
+        107383,
+        31509
+      ],
+      "ways": [
+        866985661,
+        1422964201,
+        1422964202,
+        561019196
+      ],
+      "curbs": [
+        20,
+        20
+      ]
+    },
+    "RD-003-S029": {
+      "profile": "east",
+      "claims": [
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "geometry": 8333,
+      "pavement": [
+        31132
+      ],
+      "ways": [
+        1442311629,
+        866993295
+      ],
+      "curbs": [
+        20,
+        20
+      ]
+    },
+    "RD-003-S030": {
+      "profile": "east",
+      "claims": [
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "geometry": 8668,
+      "pavement": [
+        31394
+      ],
+      "ways": [
+        10005600,
+        1554056586
+      ],
+      "curbs": [
+        20,
+        20
+      ]
+    },
+    "RD-003-S031": {
+      "profile": "east",
+      "claims": [
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "geometry": 9186,
+      "pavement": [
+        85376,
+        31316
+      ],
+      "ways": [
+        10005600
+      ],
+      "curbs": [
+        20,
+        20
+      ]
+    },
+    "RD-003-S032": {
+      "profile": "peak",
+      "claims": [
+        "E09",
+        "E10"
+      ],
+      "geometry": 9438,
+      "pavement": [
+        31105
+      ],
+      "ways": [
+        1554056585
+      ],
+      "curbs": [
+        18,
+        18
+      ]
+    },
+    "RD-003-S033": {
+      "profile": "peak",
+      "claims": [
+        "E09",
+        "E10"
+      ],
+      "geometry": 9700,
+      "pavement": [
+        31201
+      ],
+      "ways": [
+        1554056585
+      ],
+      "curbs": [
+        18,
+        18
+      ]
+    },
+    "RD-003-S034": {
+      "profile": "lane",
+      "claims": [
+        "E09",
+        "E10"
+      ],
+      "geometry": 9986,
+      "note": "Start about 47 ft up Carroll from the other Elm leg. Exclude this transfer from Elm mileage.",
+      "pavement": [
+        30590
+      ],
+      "ways": [
+        1444718723
+      ],
+      "curbs": [
+        8,
+        8
+      ]
+    },
+    "RD-003-S035": {
+      "profile": "lane",
+      "claims": [
+        "E09",
+        "E10"
+      ],
+      "geometry": 10301,
+      "pavement": [
+        31055
+      ],
+      "ways": [
+        10005593
+      ],
+      "curbs": [
+        8,
+        8
+      ]
+    },
+    "RD-003-S036": {
+      "profile": "lane",
+      "claims": [
+        "E09",
+        "E10"
+      ],
+      "geometry": 10617,
+      "pavement": [
+        30910
+      ],
+      "ways": [
+        10005593
+      ],
+      "curbs": [
+        8,
+        8
+      ]
+    },
+    "RD-003-S037": {
+      "profile": "lane",
+      "claims": [
+        "E09",
+        "E10"
+      ],
+      "geometry": 10935,
+      "pavement": [
+        44003
+      ],
+      "ways": [
+        10005593
+      ],
+      "curbs": [
+        8,
+        8
+      ]
+    },
+    "RD-003-S038": {
+      "profile": "lane",
+      "claims": [
+        "E09",
+        "E10"
+      ],
+      "geometry": 11306,
+      "pavement": [
+        44365
+      ],
+      "ways": [
+        1444718724
+      ],
+      "curbs": [
+        8,
+        8
+      ]
+    },
+    "RD-003-S039": {
+      "profile": "lane",
+      "claims": [
+        "E09",
+        "E10"
+      ],
+      "geometry": 11454,
+      "pavement": [
+        44356
+      ],
+      "ways": [
+        1444718724
+      ],
+      "curbs": [
+        8,
+        8
+      ]
+    }
+  },
+  "review": "Pavement and OSM IDs freeze the spatial match, not a claim of unchanged dimensions. Numerical choices belong to profiles or individual decisions. S000 follows the BR-001 local depression. Outside the grid all other heights are local zero."
+}

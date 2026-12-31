@@ -1,6 +1,12 @@
 # Auditing a street
 
-[Open the street crosswalk](street-crosswalk.md) for the complete block list and discrepancy queue. Four cards cover the downtown survey extents of **Main, Commerce, Elm and Jackson**. Five more cover alleys. Use the street ID for an unnamed alley. Its linked blocks establish the vicinity and remain outside its audit scope. A traced run has a segment ID even if it lacks surveyed junctions or block faces. Public service roads follow the same convention. Private drives belong to the serving frontage. The register powers the Streets tab and local queries. See [Phase 09](atlas-coverage.md) for the coverage report and review workflow.
+[Open the street crosswalk](street-crosswalk.md) for the complete block list and discrepancy queue. The [Main](main-street.md), [Commerce](commerce-street.md), [Elm](elm-street.md) and [Jackson](jackson-street.md) reconstructions extend their downtown ranges. Use RD-001-DT, RD-002-DT, RD-003-DT and RD-004-DT for the original limits. [Wood](wood-street.md) uses RD-005 for all 14 registered grid blocks. Run `node atlas/street-audit.mjs Wood Harwood Pearl both` to inspect the disputed eastern end. Five more cards cover alleys. Use the street ID for an unnamed alley. Its linked blocks establish the vicinity and remain outside its audit scope. A traced run has a segment ID even if it lacks surveyed junctions or block faces. Public service roads follow the same convention. Private drives belong to the serving frontage. The register powers the Streets tab and local queries. See [Phase 09](atlas-coverage.md) for the coverage report and review workflow.
+
+Use `node atlas/street-audit.mjs "West Commerce" Hampton Sylvan both` to select the western blocks. Commerce runs in register order from S100–S131 through S000–S038. Sorting the IDs would move the western approach to the wrong end.
+
+Use `node atlas/street-audit.mjs RD-003` to inspect both runs at Carroll. A gap separates them. At the Commerce fork, Main owns IN-070 and Elm references that same physical junction through `sharedJunctions`. A bare junction query retains its original owner. The Atlas junction page links both streets.
+
+Use `node atlas/street-audit.mjs "Jackson Street" "Pearl (east leg)" Preston both` for the 2100 block. A 40 ft transfer on Pearl separates the two runs. RD-004-DT ends at IN-069 and excludes this transfer and S016.
 
 ## Find the scope of a correction
 

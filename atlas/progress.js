@@ -14,7 +14,7 @@ function showAtlasProgress(){
  <div>${jump('streets/RD-004','Jackson Street')} ${jump('streets/RD-004/S006','Poydras to Kendall')}</div></div>
  <details class="atQueue"><summary>Open questions and next blocks</summary>
  <p>Check the position of Kendall before placing buildings on Jackson. Compare ${jump('streets/RD-004/S006','Poydras to Kendall')} and ${jump('streets/RD-004/S007','Kendall to Field')} together.</p>
- <p>Next street group · Wood from Harwood to Pearl and Harwood from Young to Wood. Projected building fronts overlap at these two approaches. Check Sanborn sheet 15 before moving either street.</p>
+ <p>Review ${jump('streets/RD-005/S014','Wood from Harwood to Pearl')} and Harwood from Young to Wood. Projected building fronts overlap at these two approaches. Check Sanborn sheet 15 before moving either street.</p>
  <p>${discovery.candidates} same-name features need an identity check. ${discovery.pending} proposed joins remain open. Neither count adds a block to the register.</p></details>
  <p>Each row has its own denominator. Modeled means fully built. Tested counts passing checks at the current revision. Historical verification is independent.</p>
  <div class="atFilters"><label>Inventory <select><option value="">All inventories</option>${groups.map(g=>`<option>${esc(g.name)}</option>`).join('')}</select></label>

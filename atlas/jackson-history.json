@@ -1,0 +1,152 @@
+{
+  "street": "RD-004",
+  "target": "1947-03-02",
+  "events": [
+    {
+      "id": "J11",
+      "date": "2017–18 inspections",
+      "title": "Modern Jackson",
+      "block": "S009",
+      "note": "The pavement inventory assigns a 30 ft westbound roadway near Akard. Two pedestrian ways on the same alignment and the city closure ordinance describe access more closely.",
+      "url": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/PavementCondition/FeatureServer/1",
+      "locator": "48026 and 48023. Compare OSM 765132833 and 1297185114. Width is a maintenance field.",
+      "confidence": "high"
+    },
+    {
+      "id": "J10",
+      "date": "November 14, 2018",
+      "title": "Reversing the east block",
+      "block": "S016",
+      "note": "Ordinance 31042 calls for a westbound lane, parking and a two-way bicycle facility. The 2023 table lists 45 ft existing and 46 ft proposed. Dallas pavement records list 50 ft.",
+      "url": "https://dallascityhall.com/departments/transportation/DCH%20Documents/Transportation_Planning/pdf/2023-09_CBD_Plan_Table.pdf#page=7",
+      "locator": "Page 7, Jackson from Pearl to Cesar Chavez. Check the separate date of implementation.",
+      "confidence": "high"
+    },
+    {
+      "id": "J09",
+      "date": "October 4, 2018",
+      "title": "Before the reversal",
+      "block": "S016",
+      "note": "City staff described two eastbound lanes with meters on both sides. The earlier plan allowed three eastbound lanes on 36 ft of pavement.",
+      "url": "https://dallascityhall.com/government/meetings/DCH%20Documents/plan-commission/10-4-2018_CPC%20Docket.pdf#page=103",
+      "locator": "Wood and Jackson fact sheet, project and background. Description of operations differs from the earlier plan.",
+      "confidence": "high"
+    },
+    {
+      "id": "J08",
+      "date": "2018",
+      "title": "Campus construction",
+      "block": "S009",
+      "note": "A report on the AT&T campus describes Jackson closed to traffic during construction. This supports a change in access at Akard.",
+      "url": "https://www.bisnow.com/news/dallas-ft-worth/mixed-use/att-pours-100m-into-downtown-campus-revamp-adds-food-and-retail-88673",
+      "locator": "Campus revamp, paragraph on closure along Jackson. Exact implementation date open.",
+      "confidence": "medium"
+    },
+    {
+      "id": "J07",
+      "date": "April 12, 2017",
+      "title": "Closing Jackson at Akard",
+      "block": "S008",
+      "note": "Dallas closed the portion from 190 ft west of Akard to 350 ft west of Lane to motor vehicles in the circulation plan. The same amendment changed traffic and bicycle provisions between Field and Pearl.",
+      "url": "https://citysecretary2.dallascityhall.com/resolutions/2017/04-12-17/17-0644.pdf#page=2",
+      "locator": "Ordinance 30429, sections 3–5 and Exhibit A. The limits fall inside blocks.",
+      "confidence": "high"
+    },
+    {
+      "id": "J06",
+      "date": "2013",
+      "title": "Preston and Cesar Chavez",
+      "block": "S016",
+      "note": "Dallas land records identify Preston Street with today’s South Cesar Chavez Boulevard. Use Preston as the earlier crossing name.",
+      "url": "https://citysecretary2.dallascityhall.com/resolutions/2013/05-22-13/13-0907.PDF#page=20",
+      "locator": "Exhibit A, bearing reference to the Railroad Addition. Name evidence only.",
+      "confidence": "medium"
+    },
+    {
+      "id": "J05",
+      "date": "2005",
+      "title": "Market to Lamar",
+      "block": "S003",
+      "note": "A transportation study considered closing two blocks on either side of Austin. Access to adjoining properties was a reason to keep them.",
+      "url": "https://dallascityhall.com/departments/pnv/Documents/Comprehensive%20Transportation%20Plan%20for%20the%20Dallas%20Central%20Business%20District%202005.pdf#page=26",
+      "locator": "Street closures discussion. D288 informs the earlier grid by analogy.",
+      "confidence": "medium"
+    },
+    {
+      "id": "J04",
+      "date": "1971 plan",
+      "title": "Westbound from Field",
+      "block": "S005",
+      "note": "The city table cites ordinance 13262 for westbound operation between Field and Houston. Griffin divides what had been the Poydras to Kendall reach.",
+      "url": "https://dallascityhall.com/departments/transportation/DCH%20Documents/Transportation_Planning/pdf/2023-09_CBD_Plan_Table.pdf#page=7",
+      "locator": "Page 7. Plan date does not date the start of one-way operation. Compare the D08 grid.",
+      "confidence": "high"
+    },
+    {
+      "id": "J03",
+      "date": "1955",
+      "title": "Pearl Expressway",
+      "block": "S015",
+      "note": "The directory places the 2100 block beyond Pearl Expressway. It also records a different street, West Jackson, renamed Pollard.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1464/",
+      "locator": "Page 1470, Jackson continued, 2035 through 2120s, then Jackson W.",
+      "confidence": "high"
+    },
+    {
+      "id": "J02",
+      "date": "1947",
+      "title": "Ross Graves’ Cafe",
+      "block": "S013",
+      "note": "A 1947 photograph places the cafe at 1800 Jackson, on the south side at Prather, looking west. It gives a street-level view without fixing curb dimensions.",
+      "url": "https://flashbackdallas.com/2021/05/03/ross-graves-cafe-1800-jackson-1947/",
+      "locator": "Paula Bosse, exterior view and directory extract. The date within 1947 is open.",
+      "confidence": "high"
+    },
+    {
+      "id": "J01",
+      "date": "1942–43",
+      "title": "Beyond South Pearl",
+      "block": "S016",
+      "note": "After South Pearl the directory continues from 2100 to 2126 Jackson. The next entry belongs to West Jackson in Cement City.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1193/",
+      "locator": "Page 1185, Jackson continued. Establishes the 2100 block without a precise last curb.",
+      "confidence": "high"
+    },
+    {
+      "id": "J00",
+      "date": "Location reference",
+      "title": "Houston and the terminal",
+      "block": "S001",
+      "note": "The Union Terminal map places Jackson opposite the station area at Houston. Keep the private parking aisle west of Houston separate.",
+      "url": "https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Union%20Station%20Terminal%20Ord%2015382.pdf#page=6",
+      "locator": "Historic area map, p. 6. Compare the D08 sheets 1 and 47 and modern OSM 276439909.",
+      "confidence": "medium"
+    },
+    {
+      "id": "J12",
+      "date": "March 2, 1947",
+      "title": "Open questions",
+      "block": "S006",
+      "note": "The two sections at Kendall divide the same distance differently in the street map and game. The exact curb lines and traffic orders are still open.",
+      "url": null,
+      "locator": "D08 sheets by block, D288 and the city directories. Seek paving sections, traffic orders, utility plats and dated views of the Pearl junction.",
+      "confidence": "open"
+    }
+  ],
+  "unresolved": {
+    "exactEndTies": null,
+    "publicExtentWestOfHouston": null,
+    "transferIn1947": null,
+    "directionalOrders": null,
+    "curbLocations": null,
+    "legalWidths": null,
+    "walkClearance": null,
+    "grades": null,
+    "surface": null,
+    "drainage": null,
+    "signalHardware": null,
+    "trackAndWireOffsets": null,
+    "crossingControls": null,
+    "eastFrontage": null
+  }
+}

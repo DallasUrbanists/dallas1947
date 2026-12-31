@@ -1,3 +1,4 @@
+import {extendStreets} from './street-inventory.mjs'
 import {coverage} from './coverage.mjs'
 import {compileUnion} from './union-inventory.mjs'
 import {compileRailInventory} from './rail-inventory.mjs'
@@ -65,6 +66,7 @@ export function buildAtlas({trinity,city,records,through,coaches,terrain,api,rai
  const source=modelSource(files,through,coaches)
  const skyline=portraits(source,records)
  const directory=JSON.stringify(records).replaceAll('<','\\u003c')
+ extendStreets(city)
  const payload=JSON.stringify(city).replaceAll('<','\\u003c')
  const {carriers,services}=JSON.parse(read('services.json'))
  const local=JSON.parse(payload).routes
@@ -84,7 +86,7 @@ export function buildAtlas({trinity,city,records,through,coaches,terrain,api,rai
  const leads=inventory.lines.find(r=>r.id==='RR-003').parts
  for(const t of crossings[0].tracks)t.margin=leads.find(p=>p.track===t.track).margin
  const progress=coverage({city,inventory,union,crossings,valley:JSON.parse(read('../model/elevations.json')).valley,records,services})
- const code=source+'\n'+read('../src/valley.ts')+'\nconst trinity=valleyModel('+JSON.stringify(trinity)+');\n'+'\nconst bridgeRegister='+JSON.stringify(crossings)+';\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+'const linesCatalog='+routes+';\n'+read('../shared/schedules.js')+'\n'+read('paper.js')+'\n'+read('routes.js')+'\n'+read('thumbnails.js')+'\n'+read('audit.js')+'\n'+read('block-inspector.js')+'\n'+read('streets.js')+'\n'+read('bridge-view.js')+'\n'+read('terrain.js')+'\n'+read('bridges.js')+'\nconst railRegister='+JSON.stringify(inventory).replaceAll('<','\\u003c')+';\n'+read('railroads.js')+'\nconst unionRegister='+JSON.stringify(union).replaceAll('<','\\u003c')+';\n'+read('terminal-view.js')+'\n'+read('facilities.js')+'\nconst atlasCoverage='+JSON.stringify(progress).replaceAll('<','\\u003c')+';\n'+read('progress.js')+'\n'+read('site/library.js')+'\n'+read('cards.js')+'\n'+read('world.js')+'\n'+read('website.js')+'\n'+mapCode(false)+'\n'+read('app.js')
+ const code=source+'\n'+read('../src/valley.ts')+'\nconst trinity=valleyModel('+JSON.stringify(trinity)+');\n'+'\nconst bridgeRegister='+JSON.stringify(crossings)+';\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+'const linesCatalog='+routes+';\n'+read('../shared/schedules.js')+'\n'+read('paper.js')+'\n'+read('routes.js')+'\n'+read('thumbnails.js')+'\n'+read('audit.js')+'\n'+read('block-inspector.js')+'\n'+'const elmHistory='+JSON.stringify(JSON.parse(read('elm-history.json')).events).replaceAll('<','\\u003c')+';\n'+'const commerceHistory='+JSON.stringify(JSON.parse(read('commerce-history.json')).events).replaceAll('<','\\u003c')+';\n'+'const jacksonHistory='+JSON.stringify(JSON.parse(read('jackson-history.json')).events).replaceAll('<','\\u003c')+';\n'+'const woodHistory='+JSON.stringify(JSON.parse(read('wood-history.json')).events).replaceAll('<','\\u003c')+';\n'+read('main-comparison.js')+'\n'+read('streets.js')+'\n'+read('bridge-view.js')+'\n'+read('terrain.js')+'\n'+read('bridges.js')+'\nconst railRegister='+JSON.stringify(inventory).replaceAll('<','\\u003c')+';\n'+read('railroads.js')+'\nconst unionRegister='+JSON.stringify(union).replaceAll('<','\\u003c')+';\n'+read('terminal-view.js')+'\n'+read('facilities.js')+'\nconst atlasCoverage='+JSON.stringify(progress).replaceAll('<','\\u003c')+';\n'+read('progress.js')+'\n'+read('site/library.js')+'\n'+read('cards.js')+'\n'+read('world.js')+'\n'+read('website.js')+'\n'+mapCode(false)+'\n'+read('app.js')
  const styles=mapStyles()+read('directory.css')+read('routes.css')+read('paper.css')+read('streets.css')+read('block-inspector.css')+read('audit.css')+read('bridges.css')+read('terrain.css')+read('railroads.css')+read('facilities.css')+read('progress.css')+read('website.css')+read('cards.css')+read('world.css')
  const html=mapTemplate(read('template.html'),false).replace('<!--:styles-->',()=>styles).replace('/*:code*/',()=>code)
  return html

@@ -1,0 +1,26 @@
+# Dallas 1947 only. Keep the proxy active whenever enabling network access.
+approval_policy = "never"
+default_permissions = "dallas-atlas"
+
+[features]
+network_proxy = true
+
+[permissions.dallas-atlas]
+description = "Dallas 1947 reconstruction, local edits and public GIS research"
+extends = ":workspace"
+
+[permissions.dallas-atlas.network]
+enabled = true
+
+[permissions.dallas-atlas.network.domains]
+"gis.dallascityhall.com" = "allow"
+"services2.arcgis.com" = "allow"
+"overpass-api.de" = "allow"
+"www.openstreetmap.org" = "allow"
+"texashistory.unt.edu" = "allow"
+"dallascityhall.com" = "allow"
+"www.dallascityhall.com" = "allow"
+"citysecretary2.dallascityhall.com" = "allow"
+"atlas.thc.texas.gov" = "allow"
+"www.loc.gov" = "allow"
+"tile.loc.gov" = "allow"
