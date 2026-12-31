@@ -2,8 +2,8 @@
 const suit=cast[0]
 const add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i])
 const mul=(a,k)=>a.map(x=>x*k), lerp=(a,b,t)=>add(a,mul(sub(b,a),t))
-function bones(clip,t){
- const {duration,n,mat}=suit.clips[clip],f=mod(t,duration)*n/duration,i=Math.floor(f)
+function bones(clip,t,source=suit){
+ const {duration,n,mat}=source.clips[clip],f=mod(t,duration)*n/duration,i=Math.floor(f)
  const M=Array.from({length:300},(_,j)=>mix(mat[i*300+j],mat[(i+1)%n*300+j],f-i)/8192)
  return (k,x,y,z,w=1)=>[0,1,2].map(d=>{let j=k*12+d*4;return M[j]*x+M[j+1]*y+M[j+2]*z+M[j+3]*w})
 }
@@ -22,18 +22,21 @@ const originals=new Map()
 function pair(id,variant,pose,t){
  const key=id*10+variant
  if(!originals.has(key))originals.set(key,actor(id,variant))
- const clip=id===4?'idle':id===5?'sit_desk':pose
+ const clip=pose==='drive'?'sit':pose
  const raw=originals.get(key).pose(clip,t),p=raw.p.slice()
  let floor=Infinity
  for(let i=1;i<p.length;i+=3)floor=Math.min(floor,p[i])
  for(let i=1;i<p.length;i+=3)p[i]-=floor
+ if(pose==='drive')reachOriginal(id,p,t)
  let c=raw.c
  if(id===4){
   const pos=Array.from(p),colors=Array.from(c)
-  ruthPin((col,...points)=>{for(const v of points){pos.push(...v);colors.push(...rgb(col))}},-.092,1.158,.164)
-  return [{p:pos,c:colors},tailor(id,variant,clip,t)]
+  const chest=bones(clip,t,cast[id])(3,-.092,1.158,.164)
+  chest[1]-=floor
+  ruthPin((col,...points)=>{for(const v of points){pos.push(...v);colors.push(...rgb(col))}},...chest)
+  return [{p:pos,c:colors},tailor(id,variant,pose,t)]
  }
- const adjusted=tailor(id,variant,id===5?'sit':clip,t)
+ const adjusted=tailor(id,variant,pose,t)
  return [{p,c:raw.c},adjusted]
 }
 function tint(col,f){
@@ -41,7 +44,10 @@ function tint(col,f){
 }
 function tailor(id,variant,clip,t){
  const female=[1,3,4].includes(id),ruth=id===4,driver=id===5,scarf=id===2,felt=id===3
- const seated=clip==='sit',J=bones(clip,t),b=new Batch()
+ const seated=sitting(clip),driving=clip==='drive',J=bones(seated?'sit':clip,t),b=new Batch()
+ const scale=[1,.965,.993,.943,.947,1][id]*(id<4?[1,.983,1.023,1.007,.971,1.016][variant]:1)
+ const width=[1,.96,1.088,1.04,.992,1.09][id]
+ const controls=driving?steering(t,false):null
  const [wool,trim,accent,skin,hair,pants]=colorways[id][variant].split(' ')
  const dark=ruth?wool:driver?trim:female?trim:pants,light=tint(wool,1.28)
  const white=driver?'b3cbda':felt?trim:ruth?wool:scarf?'cdb695':'faefd7'
@@ -72,7 +78,7 @@ function tailor(id,variant,clip,t){
   const k=s===1?15:20
   const hip=[s*.097,hipY,0],thigh=J(k,0,-.426,0,0),calf=J(k+1,0,-.396,0,0)
   const knee=seated?[s*.105,kneeY,.412]:add(hip,thigh)
-  const foot=seated?[s*.108,.093,.419]:add(knee,calf)
+  const foot=seated?[s*.108,.093,driving?.578+(s>0?.018*sin(PI*t):0):.419]:add(knee,calf)
   if(!seated)foot[1]=.093+(clip==='walk'?Math.max(0,foot[1]-.106):0)
   legs.push([knee,foot])
   function segment(a,d){point=(x,y,z)=>add(lerp(a,d,y),[x,0,z])}
@@ -96,6 +102,14 @@ function tailor(id,variant,clip,t){
    const h=i*PI/10;return [w*sin(h),y,z+r*cos(h)+skew*sin(h)]})
   const rows=seated?[ring(.07,.168,.116,0),ring(.032,.206,.248,.122),ring(.008,.214,.329,.163),ring(-.055,.224,.357,.185),ring(-.107,.223,.35,.198),ring(-.115,.22,.139,.393),ring(-.224,.219,.13,.40)]:
    [ring(.14,.153,.119,0),ring(-.025,.181,.124,0),ring(-.22,.21,.171,0,(d[2]-a[2])*.32),ring(-.445,.237,.208,(a[2]+d[2])*.5,(d[2]-a[2])*.8),ring(-.555,.25,.218,(a[2]+d[2])*.35+(u[2]+v[2])*.15,(d[2]-a[2])*.52+(v[2]-u[2])*.29)]
+  if(ruth){
+   // Carry the apron on the animated front skirt panels, including the knees.
+   const apron=rows.slice(0,-1).map((row,i)=>row.map(([x,y,z],j)=>[x*1.025,y+(seated?.009:.003),z+.012]))
+   for(let i=1;i<apron.length;i++)for(let j=-4;j<4;j++){
+    const k=mod(j,20),l=mod(j+1,20),a=apron[i-1],d=apron[i]
+    tri(trim,a[k],d[k],a[l]);tri(trim,a[l],d[k],d[l])
+   }
+  }
   for(let i=1;i<rows.length;i++)for(let j=0;j<20;j++){
    const k=(j+1)%20,l=rows[i-1],r=rows[i];tri(dark,l[j],l[k],r[j]);tri(dark,r[j],l[k],r[k])
   }
@@ -119,8 +133,8 @@ function tailor(id,variant,clip,t){
     z=mix(z,elbow[2]+.048,.4*relax)
    }
    const p=[x,y,z]
-   const a=seated?(driver?-.61:-.30):stride*side*.37
-   const r=pivot(p,elbow,seated?(driver?-1.03:-.79):-.04-Math.abs(stride)*.11)
+   const a=seated?(driving?-.61:-.30):stride*side*.37
+   const r=pivot(p,elbow,seated?(driving?-1.03:-.79):-.04-Math.abs(stride)*.11)
    const q=lerp(p,pivot(lerp(p,r,fore),shoulder,a),arm)
    if(arm<.2&&y>shoulder[1]+.015&&y<shoulder[1]+.107&&Math.abs(x)<.12){
     const cut=clamp((y-shoulder[1]-.015)/.05,0,1)
@@ -128,11 +142,27 @@ function tailor(id,variant,clip,t){
    }
    if(arm<.1&&y<.06)q[0]*=.96
    if(seated){
-    q[0]-=side*fore*(driver?.053:.092)
+    q[0]-=side*fore*(driving?.053:.092)
     if(y<.035&&arm<.2)q[1]=Math.max(y,.002)
    }
    return torso(...q)
   })
+  if(driving)for(const side of [-1,1]){
+   // Target palm centers in world metres despite differences in actor size.
+   const hand=[],target=controls.grip(side)
+   for(let i=0;i<model.points.length;i++){
+    const [x,y,,,fore]=model.points[i]
+    if(side*x>0&&fore>.9&&y<elbow[1]-.269&&y>elbow[1]-.345)hand.push(positions[i])
+   }
+   const palm=mul(hand.reduce(add,[0,0,0]),1/hand.length)
+   const delta=sub([target[0]/scale/width,target[1]/scale,target[2]/scale/width],palm)
+   for(let i=0;i<model.points.length;i++){
+    const [x,y,,arm,fore]=model.points[i]
+    if(side*x<=0||arm===0)continue
+    const reach=clamp((shoulder[1]-y)/.52,0,1)
+    positions[i]=add(positions[i],mul(delta,arm*reach*(.65+.35*fore)))
+   }
+  }
   for(const [i,j,k,c] of model.faces){
    for(const idx of [i,j,k]){b.p.push(...positions[idx]);b.c.push(...palette[c])}
   }
@@ -200,17 +230,10 @@ function tailor(id,variant,clip,t){
   }
    }
   if(ruth){
-   // Wrap apron follows the front half of the skirt.
-   const row=(y,w,z)=>Array.from({length:13},(_,k)=>[w*sin((k-6)*.195),y,z*cos((k-6)*.195)+.02])
-   const rows=[row(.145,.178,.165),row(-.06,.211,.169),row(-.245,.233,.199),row(-.45,.253,.221)]
-   for(let k=1;k<rows.length;k++)for(let i=0;i<12;i++){
-    const a=rows[k-1],d=rows[k];tri(trim,a[i],d[i],a[i+1]);tri(trim,a[i+1],d[i],d[i+1])
-   }
    loft(trim,[[.11,.187,.174,.018],[.154,.179,.164,.018]],18)
+   if(seated)loft(trim,[[.048,.191,.16,.032],[.116,.186,.176,.018]],18)
    ruthPin(tri,-.094,.348,.175)
   }
-  const scale=[1,.965,.993,.943,.947,1][id]*(id<4?[1,.983,1.023,1.007,.971,1.016][variant]:1)
-  const width=[1,.96,1.088,1.04,.992,1.09][id]
   for(let i=0;i<b.p.length;i+=3){
    const face=clamp((b.p[i+1]-hipY-.54)/.095,0,1)
    b.p[i]*=scale*mix(width,[1,.986,1.08,.964,1.044,1.062][id],face)

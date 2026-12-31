@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const script=fs.readFileSync('dist/People_03.html','utf8').split('<script>')[1].split('</script>')[0]
+const script=fs.readFileSync('dist/People_04.html','utf8').split('<script>')[1].split('</script>')[0]
 const context={fillText(){},fillRect(){},createLinearGradient(){return {addColorStop(){}}},getImageData(){return {data:new Uint8ClampedArray(960*470*4).fill(229)}},putImageData(img){context.buffer=Buffer.from(img.data)}}
 const nodes={}
 function node(){return {style:{},getContext:()=>context,setAttribute(){},append(){},querySelector:()=>node(),clientWidth:960,clientHeight:470,children:[],value:-1}}
@@ -15,7 +15,7 @@ let count=0
 for(let id=0;id<6;id++){
  for(let v=0;v<colorways[id].length;v++){
   count++
-  for(const pose of id===5?['sit']:id===4?['idle']:['idle','walk','sit']){
+  for(const pose of ['idle','walk','sit','drive']){
    for(const t of [0,.28,.66]){
     const models=pair(id,v,pose,t)
     assert.equal(models.length,2)
@@ -29,11 +29,19 @@ for(let id=0;id<6;id++){
  }
  focus=id;clip='idle';angle=0;refresh();save('pair'+id)
  angle=35;clip='sit';refresh();save('chair'+id)
- angle=90;clip='walk';refresh()
+ angle=90;clip='walk';refresh();save('step'+id)
+ angle=0;clip='drive';time=1.5;refresh();save('drive'+id)
+ angle=90;refresh();save('side'+id)
+ for(const pose of ['walk','drive']){
+  const p=pair(id,0,pose,0),q=pair(id,0,pose,.56)
+  for(let k=0;k<2;k++)assert(p[k].p.some((x,i)=>Math.abs(x-q[k].p[i])>.01))
+ }
+ const driving=pair(id,0,'drive',0),seated=pair(id,0,'sit',0)
+ for(let k=0;k<2;k++)assert(driving[k].p.some((v,i)=>Math.abs(v-seated[k].p[i])>.05))
  angle=180;detail=true;refresh();detail=false
 }
 assert.equal(count,26)
 for(const mode of ['main','auto','tram']){el('scene').value=mode;refresh()}
-console.log('Passed 6 pairs, 26 looks, 222 paired pose samples, four angles and four scenes')
+console.log('Passed 6 pairs, 26 looks, 312 paired pose samples, four angles and four scenes')
 `)
 probe(document,assert,name=>{if(process.env.DRAW)fs.writeFileSync('dist/'+name+'.raw',context.buffer)})
