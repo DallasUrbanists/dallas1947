@@ -50,8 +50,12 @@
     },
     {
       "id": "elm-f007",
-      "status": "awaiting",
-      "priority": 10
+      "status": "claimed",
+      "priority": 10,
+      "claim": {
+        "owner": "pg-20261231-f007-1754-4c83",
+        "until": "2026-12-31T19:54:53.074Z"
+      }
     },
     {
       "id": "elm-f008",
