@@ -354,7 +354,7 @@
       "rank": 6,
       "group": 1,
       "street": "Poydras",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "Baron Building (907½–07, 909, 911, 913, 915 Jackson / 209, 215 S Poydras)",
         "Dorsey stationery works (1000 Commerce, 200–214 Poydras, 1001–03 Jackson)",
@@ -381,7 +381,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "poydras",
+      "note": "Check Elm to Pacific against a postwar street guide and trace the south end beyond Arlington. Read the traffic order indexed on p. 52 for Main to Commerce and compare the rail approach with the Young paving limits on p. 41.",
+      "visitor": {
+        "slug": "poydras",
+        "name": "Poydras Street",
+        "type": "Street",
+        "story": "Poydras ran between Lamar and the shops around Murphy. The block from Main to Elm later disappeared when Dallas cleared land for One Main Place. No modern street with the Poydras name appears here.",
+        "limits": "The 1941 directory stops at Elm. The map shows a possible further block to Pacific from the survey. Farther south, the directory goes beyond Arlington. The rail approach uses the same estimated width as the next block.",
+        "directory": {
+          "label": "Dallas City Directory, 1941, p. 1301",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1309/"
+        }
+      }
     },
     {
       "rank": 7,

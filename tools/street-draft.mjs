@@ -75,6 +75,7 @@ if(slug==='akard'){
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const approaches={
+ 'return-poydras':['Rail approach to Young',32],
  'return-houston':['Pacific to McKinney',52],
  'trace-lamar-south':['Freight yard approach to Young',60],
  'return-lamar':['Pacific to Viaduct approach',54],
@@ -117,8 +118,8 @@ for(const s of segments){
   const [block,width]=approaches[s.id]||[]
   const positive=pavement.map(p=>p.width_ft).filter(w=>w>0).sort((a,b)=>a-b)
   if(block){
-   const fallback=s.id==='record-south-young'||s.id==='return-houston'
-   assert.equal(width,fallback?52:positive[Math.floor(positive.length/2)],s.id)
+   const fallback=['record-south-young','return-houston','return-poydras'].includes(s.id)
+   assert.equal(width,fallback?(s.id==='return-poydras'?32:52):positive[Math.floor(positive.length/2)],s.id)
    s.basis=s.id==='return-houston'?'Adjoining Elm–Pacific model. Modern directional widths do not establish a full historical section.':fallback?'Adjoining Young–Wood grid width. Study edge only.':'Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.'
   }
   const {cl,cr}=s.grid?.[0]||{}
@@ -200,6 +201,12 @@ if(slug==='akard'){
  assert.equal(segments.find(s=>s.id==='dt-akardn-commerce-main').section.readings[0].widthFt,22)
  assert(segments.find(s=>s.id==='dt-akard-jackson-commerce').ties.includes('IN-027'))
  assert(segments.find(s=>s.id==='dt-akardn-commerce-main').ties.includes('IN-028'))
+}
+if(slug==='poydras'){
+ assert(segments.every(s=>!s.comparison.pavement.length&&!s.comparison.ways.length))
+ assert.equal(segments[1].section.provisionalFt,32)
+ history.find(h=>h.id==='dt-poydras-main-elm').later='One Main Place nomination, General Setting and Map 5. Later abandonment. https://dallas.gov/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Resources%20Page/One%20Main%20Place%20National%20Register%20Nomination%20Report.pdf'
+ history.at(-1).conflict='Survey A4 and A5 support the Elm–Pacific trace. The 1941 directory p. 1301 stops at Elm. Retain alignment provisionally, access unconfirmed.'
 }
 const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}

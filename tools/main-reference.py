@@ -213,6 +213,15 @@ if slug=='pacific':
     for area,box in [('rail','32.7850,-96.7879,32.7882,-96.7740'),('west','32.7795,-96.8130,32.7811,-96.8080')]:
         get('context-'+area,'https://overpass-api.de/api/interpreter',
             {'data':f'[out:json][timeout:60];way["highway"]({box});out geom;'})
+if slug=='poydras':
+    # Preserve spatial evidence separately. Nearby streets are not named matches.
+    area=get('area-osm','https://overpass-api.de/api/interpreter',
+             {'data':'[out:json][timeout:60];way["highway"](32.772,-96.805,32.783,-96.801);out geom;'})
+    data['context']=[dict(SEGMENT_ID=f['attributes']['SEGMENT_ID'],name=f['attributes']['FULLSTREETNAME'],
+                         geometry=[point(p) for p in path])
+        for layer in (1,2) for f in json.loads((cache/f'spatial-{layer}.json').read_bytes())['features']
+        for path in f['geometry']['paths']]
+    data['contextWays']=[dict(way=w['id'],name=w.get('tags',{}).get('name'),geometry=[point([p['lon'],p['lat']]) for p in w['geometry']]) for w in area['elements']]
 def write(name,meta,layers):
     parts=[json.dumps(meta,ensure_ascii=False)[:-1]]
     for k,rows in layers.items():
@@ -221,8 +230,9 @@ def write(name,meta,layers):
         parts.append('"'+k+'":[\n'+',\n'.join(json.dumps(r,separators=(',',':'),ensure_ascii=False)
             for r in sorted(rows,key=lambda r:str(r['geometry'])))+'\n]')
     (out/(slug+'-'+name+'.json')).write_text(',\n'.join(parts)+'\n}\n',encoding='utf8')
+contextWays=data.pop('contextWays',[])
 write('dallas',dict(source='City of Dallas',retrieved=datetime.fromtimestamp((cache/('p'+slug+'.json')).stat().st_mtime,timezone.utc).date().isoformat(),axis=axis),data)
-write('osm',dict(**osm['osm3s'],license='https://www.openstreetmap.org/copyright'),dict(ways=ways))
+write('osm',dict(**osm['osm3s'],license='https://www.openstreetmap.org/copyright'),dict(ways=ways,**({'contextWays':contextWays} if contextWays else {})))
 
 if slug!='main':
     (out/'queries.json').write_text(json.dumps(queries,indent=2),encoding='utf8')

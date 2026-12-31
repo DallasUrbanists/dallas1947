@@ -171,3 +171,7 @@ Compare each repeated Dallas ID to both endpoint names. On Lamar keep 61014 on W
 ### Separate full widths from divided roads
 
 Do not transfer one modern carriageway width to the full 1947 Houston section. Keep 47968 and 59543 south of Pacific. Compare the surface street to the viaduct independently and retain the inherited width as a model estimate only.
+
+### Verify missing modern names
+
+Poydras requires both Dallas and OSM spatial searches with Lamar and Griffin as controls. Keep context out of named matches. Compare the [One Main Place nomination](https://dallas.gov/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Resources%20Page/One%20Main%20Place%20National%20Register%20Nomination%20Report.pdf), General Setting and map 5, with the 1941 heading. Do not extrapolate abandonment beyond the documented block. Review preflight if any named way returns.

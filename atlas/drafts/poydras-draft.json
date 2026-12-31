@@ -1,0 +1,412 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "return-poydras",
+      "sheets": "D290 · sheet 14",
+      "note": "From Young down the west edge of block 10. Stop at the rail approach.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-poydras-young-wood",
+      "sheets": [
+        "49",
+        "51"
+      ],
+      "note": "Young to Wood. Survey F4C, F4N, F4W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-poydras-wood-jackson",
+      "sheets": [
+        "7",
+        "49"
+      ],
+      "note": "Wood to Jackson. Survey E4C, E4W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-poydras-jackson-commerce",
+      "sheets": [
+        "3",
+        "7"
+      ],
+      "note": "Jackson to Commerce. Survey D4C, D4W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-poydras-commerce-main",
+      "sheets": [
+        "3"
+      ],
+      "note": "Commerce to Main. Survey C4, C5.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-poydras-main-elm",
+      "sheets": [
+        "3"
+      ],
+      "note": "Main to Elm. Survey B4, B5.",
+      "measured1947WidthFt": null,
+      "later": "One Main Place nomination, General Setting and Map 5. Later abandonment. https://dallas.gov/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Resources%20Page/One%20Main%20Place%20National%20Register%20Nomination%20Report.pdf"
+    },
+    {
+      "id": "dt-poydras-elm-pacific",
+      "sheets": [
+        "3"
+      ],
+      "note": "Elm to Pacific. Survey A4, A5.",
+      "measured1947WidthFt": null,
+      "conflict": "Survey A4 and A5 support the Elm–Pacific trace. The 1941 directory p. 1301 stops at Elm. Retain alignment provisionally, access unconfirmed."
+    }
+  ],
+  "segments": [
+    {
+      "id": "return-poydras",
+      "from": "return-poydras-start",
+      "to": "return-poydras-end",
+      "trace": [
+        [
+          -855,
+          1600
+        ],
+        [
+          -828.397,
+          1557.091
+        ],
+        [
+          -854.716,
+          333.196
+        ],
+        [
+          -863.042,
+          299.061
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        0,
+        1309.8
+      ],
+      "basis": "Adjoining Young–Wood grid width. Study edge only.",
+      "section": {
+        "block": "Rail approach to Young",
+        "provisionalFt": 32,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      },
+      "graphTies": [
+        [],
+        [
+          "trace-lamar-south"
+        ],
+        [
+          "estimate-27081e144f6958"
+        ],
+        [
+          "dt-poydras-young-wood",
+          "dt-young-lamar-poydras",
+          "dt-young-poydras-marilla"
+        ]
+      ]
+    },
+    {
+      "id": "dt-poydras-young-wood",
+      "from": "dt-poydras-young-wood-start",
+      "to": "dt-poydras-young-wood-end",
+      "trace": [
+        [
+          -863.042,
+          299.061
+        ],
+        [
+          -931.031,
+          28.6
+        ]
+      ],
+      "ties": [
+        "IN-173",
+        "IN-188"
+      ],
+      "grid": [
+        {
+          "key": "V/4/-3",
+          "name": "Poydras",
+          "cl": 4.8006,
+          "cr": 4.953,
+          "pl": 6.858,
+          "pr": 6.858,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1309.8,
+        1588.68
+      ],
+      "section": {
+        "provisionalFt": 32,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-poydras-wood-jackson",
+      "from": "dt-poydras-wood-jackson-start",
+      "to": "dt-poydras-wood-jackson-end",
+      "trace": [
+        [
+          -931.031,
+          28.6
+        ],
+        [
+          -993.425,
+          -246.591
+        ]
+      ],
+      "ties": [
+        "IN-059",
+        "IN-173"
+      ],
+      "grid": [
+        {
+          "key": "V/4/-2",
+          "name": "Poydras",
+          "cl": 4.8006,
+          "cr": 4.953,
+          "pl": 6.5532,
+          "pr": 7.1628,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1588.68,
+        1870.85
+      ],
+      "section": {
+        "provisionalFt": 32,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-poydras-jackson-commerce",
+      "from": "dt-poydras-jackson-commerce-start",
+      "to": "dt-poydras-jackson-commerce-end",
+      "trace": [
+        [
+          -993.425,
+          -246.591
+        ],
+        [
+          -1059.816,
+          -510.684
+        ]
+      ],
+      "ties": [
+        "IN-022",
+        "IN-059"
+      ],
+      "grid": [
+        {
+          "key": "V/4/-1",
+          "name": "Poydras",
+          "cl": 4.8006,
+          "cr": 4.953,
+          "pl": 7.1628,
+          "pr": 6.5532,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1870.85,
+        2143.16
+      ],
+      "section": {
+        "provisionalFt": 32,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-poydras-commerce-main",
+      "from": "dt-poydras-commerce-main-start",
+      "to": "dt-poydras-commerce-main-end",
+      "trace": [
+        [
+          -1059.816,
+          -510.684
+        ],
+        [
+          -1124.423,
+          -781.109
+        ]
+      ],
+      "ties": [
+        "IN-006",
+        "IN-022"
+      ],
+      "grid": [
+        {
+          "key": "V/4/0",
+          "name": "Poydras",
+          "cl": 4.8768,
+          "cr": 4.8768,
+          "pl": 7.0104,
+          "pr": 6.7056,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        2143.16,
+        2421.2
+      ],
+      "section": {
+        "provisionalFt": 32,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-poydras-main-elm",
+      "from": "dt-poydras-main-elm-start",
+      "to": "dt-poydras-main-elm-end",
+      "trace": [
+        [
+          -1124.423,
+          -781.109
+        ],
+        [
+          -1193.242,
+          -1054.99
+        ]
+      ],
+      "ties": [
+        "IN-006",
+        "IN-041"
+      ],
+      "grid": [
+        {
+          "key": "V/4/1",
+          "name": "Poydras",
+          "cl": 4.8768,
+          "cr": 4.8768,
+          "pl": 6.5532,
+          "pr": 7.1628,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        2421.2,
+        2703.59
+      ],
+      "section": {
+        "provisionalFt": 32,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-poydras-elm-pacific",
+      "from": "dt-poydras-elm-pacific-start",
+      "to": "dt-poydras-elm-pacific-end",
+      "trace": [
+        [
+          -1193.242,
+          -1054.99
+        ],
+        [
+          -1257.234,
+          -1323.013
+        ]
+      ],
+      "ties": [
+        "IN-041",
+        "IN-204"
+      ],
+      "grid": [
+        {
+          "key": "V/4/2",
+          "name": "Poydras",
+          "cl": 4.8768,
+          "cr": 4.8768,
+          "pl": 6.5532,
+          "pr": 7.1628,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        2703.59,
+        2979.15
+      ],
+      "section": {
+        "provisionalFt": 32,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}
