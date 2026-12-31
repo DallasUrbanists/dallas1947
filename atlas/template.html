@@ -41,15 +41,15 @@
    <button aria-pressed="false" data-tab="photos"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 17 6-6 6 6 3-3 4 4"/><circle cx="16" cy="9" r="1.5"/></svg>Photos</button>
   </div>
   <div id="atlasSearch" role="search">
-   <button type="button" aria-controls="gmSearch" aria-label="Search the game map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span></span></button>
-   <input id="gmSearch" type="search" aria-label="Search the game map" placeholder="Street, building, stop or route" autocomplete="off">
+   <button type="button" aria-controls="gmSearch" aria-label="Search the World Map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span></span></button>
+   <input id="gmSearch" type="search" aria-label="Search the World Map" placeholder="Street, building, stop or route" autocomplete="off">
   </div>
   <div id="auditTools"></div>
  </nav>
- <dialog id="atProgress" aria-labelledby="atTitle"></dialog>
- <section id="game-map" aria-label="Game map of Dallas, March 2, 1947">
+ <section id="atProgress" aria-labelledby="atTitle" hidden></section>
+ <section id="game-map" aria-label="World Map of Dallas, March 2, 1947">
   <div class="todayMap" aria-hidden="true"></div><span class="mapCredit"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &middot; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span>
-  <svg id="gmCanvas" role="group" tabindex="0" aria-label="Game map. Arrow keys to pan, plus or minus to zoom. Search for individual features."></svg>
+  <svg id="gmCanvas" role="group" tabindex="0" aria-label="World Map. Arrow keys to pan, plus or minus to zoom. Search for individual features."></svg>
   <svg id="gmVeil" aria-hidden="true" fill="none">
    <g id="gmTerritory">
     <path id="gmTint" fill-rule="evenodd"/>
@@ -66,7 +66,7 @@
   <div id="gmLayers" class="gmCard gmPop" hidden>
    <button data-gm="close" class="gmClose" aria-label="Close panel">×</button>
    <h2>Map layers</h2>
-   <div id="gmLegend" hidden><span>◆</span> Player &amp; heading<br><b>●</b> Vehicle &amp; direction<br><em></em> Playable boundary · March 1947 Dallas city limits<button data-gm="limits">Show Dallas city limits</button></div>
+   <div id="gmLegend" hidden><span>◆</span> Player &amp; heading<br><b>●</b> Vehicle &amp; direction<br><em></em> Explorable area · March 1947 Dallas city limits<button data-gm="limits">Show Dallas city limits</button></div>
    <div id="gmChoices"></div>
   </div>
   <div id="gmInfo" class="gmCard gmPop" hidden aria-live="polite"></div>
@@ -97,7 +97,7 @@
  </section>
  <section id="photos" hidden aria-label="Photo catalog">
   <h1>Photo catalog</h1>
-  <p>This page is under construction</p>
+  <p>Open a building’s entry to see its photographs and captions.</p>
  </section>
 </main>
 <dialog id="atlasEvidence" aria-labelledby="aeTitle"></dialog>

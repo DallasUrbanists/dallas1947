@@ -5,12 +5,13 @@ function auditSwitch(on){
 }
 function evidenceLink(c,label='Evidence',inline=false){
  const kind=c.kind||'Unknown',text=esc(label)
- const button=`<button type="button" class="auditOnly ${inline?'claimLink':'claimBadge'} ${auditColor(kind)}" data-proof="${esc(JSON.stringify(c))}" aria-haspopup="dialog" title="${esc(kind)} · View evidence">${text}</button>`
+ const status=auditColor(kind)==='Record'?'':kind
+ const button=`<button type="button" class="auditOnly ${inline?'claimLink':'claimBadge'} ${auditColor(kind)}" data-proof="${esc(JSON.stringify(c))}" aria-haspopup="dialog" title="${esc(kind)} · View evidence">${text}${!inline&&status&&label!==kind?` · ${esc(status)}`:''}</button>`
  return inline?`<span class="readingOnly">${text}</span>`+button:button
 }
 function auditColor(kind){
  kind=kind?.replace(/^./,c=>c.toUpperCase())
- return ({Verified:'Verified',Probable:'Estimated',Inferred:'Estimated',Estimated:'Estimated',Extrapolated:'Extrapolated',Uncertain:'Extrapolated',Unresolved:'Extrapolated',Invented:'Invented',Disputed:'Invented'})[kind]||'Unknown'
+ return ({Verified:'Verified',Probable:'Estimated',Inferred:'Estimated',Estimated:'Estimated',Extrapolated:'Extrapolated',Uncertain:'Extrapolated',Unresolved:'Extrapolated',Invented:'Invented',Disputed:'Invented',Unknown:'Unknown',Missing:'Unknown'})[kind]||'Record'
 }
 function buildingEvidence(b){
  const sites=b.footprints||[]
@@ -21,6 +22,15 @@ function buildingEvidence(b){
   history:[b.years,b.about].filter(Boolean).join('\n'),
   basis:b.key==='Union'?'The terminal has a separate location pin.':'The location pin uses the centre of the mapped footprint bounds. A footprint can cover more than one occupant.',
   links:b.refs,open:'Check the dates on each record before applying architectural details to March 1947.'}
+}
+function mapSources(){
+ const year=new Date().getFullYear()
+ return {title:'World Map',context:'Dallas · March 2, 1947',kind:'Map sources',
+  basis:'The streets, buildings and transit lines come from the Atlas registers. Downtown block measurements draw on Sanborn sheets (D08). The 1962 street study (D288, p. 26) informs width estimates.',
+  history:'Route maps compare 1947 with '+year+'. The comparison uses live OpenFreeMap tiles. Individual features can have different survey dates.',
+  why:'The two views share a camera. The width of a line on screen depends on zoom. Pins can mark the center of a footprint rather than its entrance.',
+  open:'Coverage varies by district. A blank area does not establish that a feature was absent. There is no single positional tolerance for the whole city. Select a street and inspect its block measurements for local differences in feet.',
+  links:{'https://openfreemap.org/':'OpenFreeMap','https://www.openstreetmap.org/copyright':'OpenStreetMap contributors'}}
 }
 function mapEvidence(f){
  if(f.id!=null){
@@ -51,10 +61,10 @@ function streetEvidence(r,s){
 }
 
 function createAtlasAudit(){
- const key='dallas1947.atlas.audit.v1'
+ const key='dallas1947.atlas.audit.visit'
  const drawer=$('#atlasEvidence')
  let on=false,trigger=null,exit=null
- try{on=localStorage.getItem(key)==='on'}catch{}
+ try{on=sessionStorage.getItem(key)==='on'}catch{}
  function sync(){
   document.documentElement?.classList.toggle('auditing',on)
   for(const el of $$('[data-audit-switch]'))el.checked=on
@@ -77,14 +87,14 @@ function createAtlasAudit(){
   if(!on)return
   dismiss()
   trigger=origin;exit=after
-  const part=(name,v)=>v?`<h3>${name}</h3><p>${esc(v)}</p>`:''
+  const part=(name,v)=>v?`<details open><summary>${name}</summary><p>${esc(v)}</p></details>`:''
   const links=Object.entries(c.links||{}).map(([url,label])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a></li>`).join('')
   drawer.innerHTML=`<div class="aeTop"><strong>Evidence &amp; rationale</strong><button type="button" aria-label="Close evidence">Close ×</button></div>
    <p class="aeContext">${esc(c.context||'Dallas 1947')}</p><h2 id="aeTitle">${esc(c.title)}</h2>
    <b class="aeStatus ${auditColor(c.kind)}">${esc((c.scope?c.scope+' · ':'')+(c.kind||'Unknown'))}</b>
    ${c.comparison?'<dl>'+c.comparison.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>':''}
-   ${c.art||''}${part('What we know',c.basis)}${links?'<h3>Sources &amp; further reading</h3><ul>'+links+'</ul>':''}
-   ${part('Historical context',c.history)}${part('Why this value',c.why)}${part('What remains open',c.open)}${part('Related records',c.related)}
+   ${c.art||''}${part('What we know',c.basis)}${links?'<details open><summary>Sources &amp; further reading</summary><ul>'+links+'</ul></details>':''}
+   ${part('Historical context',c.history)}${part('Why this value',c.why)}${part('What remains open',c.open)}${part('Related records',c.related)}${part('Audit scope',c.inventory)}
    ${c.assessed?'<p class="aeContext">Assessed '+esc(c.assessed)+'</p>':''}`
   const button=drawer.querySelector('button')
   button.onclick=close
@@ -93,17 +103,20 @@ function createAtlasAudit(){
   drawer.scrollTop=0
   button.focus({preventScroll:true})
  }
- function set(value,save=true){
+ function set(value){
   if(on===value)return
   if(!value&&drawer.open)close()
-  if(!value&&$('#atProgress').open)$('#atProgress').close()
+  if(!value){
+   if(!website&&!$('#atProgress').hidden)navigateAtlas('game-map')
+   $('#atProgress').replaceChildren?.()
+  }
   const anchor=$$('#streets .rdRead :is(h2,h3,summary,.biCaption,tr:not(.auditOnly)),#buildingDirectory h1').find(el=>{
    const b=el.getBoundingClientRect()
    return b.height&&b.top>=55&&b.top<innerHeight
   })
   const top=anchor?.getBoundingClientRect().top
   on=value
-  if(save)try{localStorage.setItem(key,on?'on':'off')}catch{}
+  try{sessionStorage.setItem(key,on?'on':'off')}catch{}
   sync()
   streetPages.auditChanged()
   website?.auditChanged()
@@ -124,8 +137,7 @@ function createAtlasAudit(){
  document.addEventListener('change',e=>{
   if(e.target.matches('[data-audit-switch]'))set(e.target.checked)
  })
- window.addEventListener('storage',e=>{if(e.key===key)set(e.newValue==='on',false)})
- $('#auditTools').innerHTML=auditSwitch(on)+'<button id="atReport" class="auditOnly" aria-haspopup="dialog">Coverage</button>'
+ $('#auditTools').innerHTML=auditSwitch(on)+(embedded||filePreview?'<button id="atReport" class="auditOnly">Coverage</button>':'')
  sync()
  return {get on(){return on},get open(){return !!drawer.open},show,dismiss,set}
 }

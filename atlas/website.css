@@ -1,7 +1,7 @@
 /* Standalone shell only. The game owns the layout of its embedded frame. */
 .atlasSite{--webTop:62px;--webSide:238px;--tint:#e5ebdf;--bar:#103f36}
 .atlasSite[data-theme=dark]{color-scheme:dark;--cream:#1b1c1f;--card:#26282c;--ink:#f5f0e6;--muted:#c1c3c8;--line:#474a50;--brick:#f2aa82;--tint:#383b41;--green:#9dd9bc;--blue:#97cde9;--bar:#151619}
-.atlasSite[data-theme=dark] :is(#rdRows button[aria-pressed=true],.rrParts [aria-pressed=true],.utYard .utRows article:has([aria-pressed=true]),.rrAudit,.atScope,.switches,.gallery .external,.bi thead th,#biDraw){background:var(--tint)}
+.atlasSite[data-theme=dark] :is(#rdRows button[aria-pressed=true],.rrParts [aria-pressed=true],.utYard .utRows article:has([aria-pressed=true]),.atScope,.switches,.gallery .external,.bi thead th,#biDraw){background:var(--tint)}
 .atlasSite[data-theme=dark] :is(#atlasEvidence a,.brTools button){color:var(--green)}
 .atlasSite[data-theme=dark] :is(.trCaption output,.trLayout .brModel output){color:var(--brick)}
 .atlasSite[data-theme=dark] :is(.rdMap,.brFigure,.utPlan,#gmCanvas,#gmVeil){color:#173b34;color-scheme:light;--ink:#173b34;--green:#21654e;--brick:#9e402d;--muted:#54635d;--card:#fffcf3;--cream:#f8f4e8;--line:#cec8b5}
@@ -14,11 +14,11 @@
 .atlasSite[data-theme=dark] #game-map :is(.gmDates button[aria-pressed=true],.gmTools button[aria-expanded=true]){background:#175343;color:white}
 .atlasSite[data-theme=dark] input::placeholder{color:#adafb5}
 .atlasSite[data-theme=dark] :is(.utPick button[aria-pressed=true],.utModel [data-cut][aria-pressed=true],.utYard [data-preview][aria-pressed=true],.utReplay button,.switches button[aria-pressed=true],.bzoom button:enabled:hover,#photoZoom button:hover){color:#142e26}
-.atlasSite[data-theme=dark] :is(#streets,#buildingDirectory,#gmInfo) .claimLink{--tone:#c4c9ca}
+.atlasSite[data-theme=dark] :is(#streets,#buildingDirectory,#gmInfo) .claimLink{--tone:#9dd9bc}
 .atlasSite[data-theme=dark] :is(#streets,#buildingDirectory,#gmInfo) .claimLink.Verified{--tone:#9dd9bc}
-.atlasSite[data-theme=dark] :is(#streets,#buildingDirectory,#gmInfo) .claimLink.Estimated{--tone:#94c7ff}
+.atlasSite[data-theme=dark] :is(#streets,#buildingDirectory,#gmInfo) .claimLink.Estimated{--tone:#f7cc80}
 .atlasSite[data-theme=dark] :is(#streets,#buildingDirectory,#gmInfo) .claimLink.Extrapolated{--tone:#f7cc80}
-.atlasSite[data-theme=dark] :is(#streets,#buildingDirectory,#gmInfo) .claimLink.Invented{--tone:#ff9696}
+.atlasSite[data-theme=dark] :is(#streets,#buildingDirectory,#gmInfo) .claimLink:is(.Invented,.Unknown){--tone:#ff9696}
 .atlasSite[data-theme=dark] .paperDialog{color-scheme:light;--ink:#173b34;--green:#21654e;--brick:#9e402d;--muted:#54635d;--card:#fffcf3;--cream:#f8f4e8;--line:#cec8b5}
 .atlasSite body{display:grid;grid-template-columns:var(--webSide) minmax(0,1fr);grid-template-rows:var(--webTop) auto;align-items:start}
 .atlasSite body:has(#game-map:not([hidden])){display:grid;grid-template-rows:var(--webTop) minmax(0,1fr)}
@@ -27,27 +27,30 @@
 .atlasSite :is(body>header,#webIndex,#webPage,#webLine) a{text-decoration:none}
 .atlasSite :where(body>header,#webIndex,#webPage,#webLine) nav{border:0;gap:0;padding:0;justify-content:flex-start}
 .webBrand{font:26px Georgia;letter-spacing:-1px;margin-right:3vw;white-space:nowrap}
-.webBrand :is(span,i){color:#e2c282}
-.atlasSite body>header nav{height:100%;gap:22px}
-.atlasSite body>header nav a{display:grid;align-items:center;height:100%;border-bottom:3px solid transparent;padding-top:3px;white-space:nowrap}
+.webBrand :is(span:first-child,i){color:#e2c282}
+.atlasSite body>header nav{height:100%;gap:8px}
+.atlasSite body>header nav a{display:grid;align-items:center;height:100%;border-bottom:3px solid transparent;padding:3px 14px 0;white-space:nowrap}
 .atlasSite body>header nav .webActive{border-color:#f6cf83;color:#f6cf83}
 .atlasSite body>header :is(a,button):hover{color:#efbd67}
-#webSearch{display:flex;align-items:center;gap:7px;min-width:0;flex:0 1 390px;margin-left:auto;padding:2px 9px;background:var(--card);color:var(--ink);border-radius:6px;border:1px solid var(--line)}
-#webSearch input{border:0;background:transparent;color:inherit;padding:0;min-height:34px;min-width:0;flex:1;outline:none;width:100%}
+#webSearch{display:flex;align-items:center;margin-left:auto;min-width:0;border-radius:6px}
+#webSearch:has(input:not([hidden])){background:var(--card);color:var(--ink);flex:0 1 385px}
+#webSearch input{border:0;background:transparent;color:inherit;padding:0 10px 0 0;min-height:38px;min-width:0;flex:1;outline:none;width:100%}
 #webSearch:focus-within{outline:2px solid #efbd67}
-#webSearch kbd{padding:0 5px;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
-#webSearch button,#webTheme,#webToggle{font-size:22px}
-#webMap{display:flex;gap:6px;align-items:center;font-weight:600;white-space:nowrap;font-size:14px}
-.atlasSite body:not(.playMap) header #auditTools{margin:0;order:0}
-.atlasSite #auditTools .auditSwitch{color:inherit}
-.atlasSite #auditTools input:checked{background:#bb572e}
-.atlasSite #auditTools input:not(:checked){background:#676c74}
+#webSearch button,#webToggle{display:grid;place-items:center;width:40px;height:40px;flex:none;font-size:22px}
+#webSearch:has(input:not([hidden])) button:hover{color:var(--brick)}
+#webSettings{border-top:1px solid var(--line);padding:8px 8px 0;margin-top:10px}
+.atlasSite body #webSettings #auditTools{display:block;margin:0}
+#webSettings .auditSwitch{justify-content:space-between;color:var(--ink);min-height:40px}
+#webSettings #auditTools .auditSwitch span{font-size:14px}
+#webSettings #auditTools .auditSwitch span:before{content:none}
+#webSettings input:checked{background:#17634b}
+#webSettings input:not(:checked){background:#676c74}
 .atlasSite:not(.webFold) #webToggle,.webFold #webIndex{display:none}
-#webIndex{position:sticky;top:var(--webTop);height:calc(100dvh - var(--webTop));background:var(--card);border-right:1px solid var(--line);padding:16px 14px;overflow:auto;overscroll-behavior:contain;font-size:15px;z-index:12}
+#webIndex{display:flex;flex-direction:column;position:sticky;top:var(--webTop);height:calc(100dvh - var(--webTop));background:var(--card);border-right:1px solid var(--line);padding:16px 14px;overflow:auto;overscroll-behavior:contain;font-size:15px;z-index:12}
 #webIndex>div,#webPage small{color:var(--brick);font:600 11px/1.45 "Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase}
 #webIndex>div{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 10px 10px;margin-bottom:10px}
 #webIndex>div button{font-size:20px}
-#webIndex nav{display:block}
+#webIndex nav{display:block;overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;scrollbar-width:thin}
 #webIndex ul{list-style:none;margin:0;padding:0}
 #webIndex ul ul{margin-left:12px;padding-left:4px;border-left:1px solid var(--line);font-size:14px}
 #webIndex li div{display:flex;align-items:baseline}
@@ -55,7 +58,6 @@
 #webIndex nav button,#webIndex li span{flex:none;display:grid;place-items:center;width:25px;height:30px;padding:0;border:0;font:20px Georgia;color:var(--muted)}
 #webIndex nav a{flex:1;padding:8px 3px;line-height:1.36;text-wrap:pretty;overflow-wrap:anywhere}
 #webIndex nav>ul>li>div>a{font-weight:600}
-#webIndex #atReport{display:block;font-size:14px;color:var(--green);margin:0 0 10px 10px}
 .atlasSite body>main{width:100%;min-width:0;margin:0;container-type:inline-size}
 .atlasSite body>main:has(#game-map:not([hidden])){height:100%}
 .atlasSite main>:is(#buildingDirectory,#streets,#bridges,#railroads,#terrain,.ut,#routes,#photos),#webPage,#webLine{width:min(1240px,93%);margin:0 auto 60px;padding:0}
@@ -108,38 +110,27 @@
 .essay figure a{padding:10px 3px;border:1px solid var(--line);border-radius:5px;background:var(--card);font-size:clamp(16px,3cqw,20px)}
 .essay figure span{font:13px "Segoe UI",sans-serif;position:relative;padding-bottom:10px;border-bottom:1px solid var(--green)}
 .essay figure span:after{content:"";position:absolute;right:0;bottom:-4px;border:4px solid transparent;border-left:6px solid var(--green);border-right:0}
-@media(max-width:1100px){
- .atlasSite body>header{gap:10px}
- .atlasSite body>header nav{gap:14px}
- .webBrand{font-size:23px;margin-right:6px}
- #webSearch kbd{display:none}
-}
 @media(max-width:900px){
  #webIndex{position:fixed;left:0;width:280px;max-width:95%;box-shadow:10px 0 30px #10291c24}
  .atlasSite body{grid-template-columns:minmax(0,1fr)}
- #webMap span{display:none}
+ .atlasSite body>header{gap:8px;padding-inline:10px}
+ .webBrand{font-size:22px;margin-right:6px}
+ .atlasSite body>header nav{gap:0}
+ .atlasSite body>header nav a{padding-inline:10px}
 }
 @media(max-width:760px){
- .atlasSite{--webTop:88px}
- .atlasSite body>header{display:grid;grid-template-columns:auto 1fr auto auto auto;grid-template-rows:40px 46px;gap:0 7px;padding-inline:10px}
- .webBrand{grid-column:1/3;grid-row:1;justify-self:start;font-size:21px}
- .atlasSite body>header nav{grid-column:2/-1;grid-row:1;font-size:14px;justify-self:end}
- #webSearch{grid-column:1/3;grid-row:2;margin:0;gap:4px;padding:0 6px}
- .webFold #webSearch{grid-column:2}
- #webToggle{grid-column:1;grid-row:2}
- #webMap{grid-column:3;grid-row:2}
- .atlasSite #auditTools{grid-column:4;grid-row:2}
- #webTheme{grid-column:5;grid-row:2}
+ .atlasSite:has(#webSearch input:not([hidden])){--webTop:104px}
+ .atlasSite body>header:has(#webSearch input:not([hidden])){display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:54px 44px;gap:0 8px}
+ .atlasSite body>header:has(#webSearch input:not([hidden])) nav{grid-column:3;grid-row:1}
+ #webSearch:has(input:not([hidden])){grid-row:2;grid-column:1/-1;width:100%;margin-inline:0}
  #webLine #atlasSearch:not([hidden]){flex:1 1 235px}
  #webLine{gap:7px}
 }
-@media(max-width:430px){
- .atlasSite #auditTools .auditSwitch span{font-size:0}
- .atlasSite #auditTools .auditSwitch span:before{content:"Audit";font-size:12px}
- .atlasSite #auditTools .auditSwitch{gap:4px}
- #webSearch input{font-size:13px}
- .webBrand{font-size:19px}
- .atlasSite body>header nav{gap:10px;font-size:13px}
+@media(max-width:520px){
+ .atlasSite body>header{gap:3px;padding-inline:6px}
+ .webBrand span:last-child{display:none}
+ .webBrand{font-size:25px}
+ .atlasSite body>header nav a{padding-inline:clamp(6px,2vw,10px);font-size:14px}
 }
 @container(max-width:750px){
  .webHero{grid-template-columns:1fr;padding:24px}

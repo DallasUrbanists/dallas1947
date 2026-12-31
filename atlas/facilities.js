@@ -29,6 +29,9 @@ const facilityPages=(()=>{
   const ops=f===yard
   return {title:f.name+(t?' · Track '+t.number:''),context:f.id+' · March 2, 1947 · '+revision,assessed:'December 30, 2026',
    kind:'Inferred',scope:'Operating limits',
+   inventory:(ops?'Empty movements only. Track records stay with ST-001. No dedicated yard track has been located.':
+    (t?t.record:'ST-001-T001 through T010')+' · Station tracks only. The building, approaches and yard operations have separate records.')+
+    '\nOutside this facility · '+freight.tracks.length+' freight tracks from '+freight.from+' to '+freight.to+' ('+freight.miles+' mi). Alignment unresolved.',
    basis:ops?'The game positions empty equipment before a Dallas start and clears it after a Dallas finish. A later labor case documents switching and hose coupling. It does not locate individual tracks.':
     'The 1918 account distinguishes ten parallel tracks from sidings and main track. The playable terminal has five sheltered islands. Game assignments come from train paths, not a period platform roster.',
    history:'The ICC places two through freight tracks between North and South towers, 0.57 mile apart in 1945. Freight Nos. 1 and 2 are separate from passenger track numbers. A dispute concerning February 1947 describes a north-end grade crossing for passengers and baggage trucks. The playable transfer uses the overhead midway. The museum catalogs a later August 1947 diagram. Its exact switch limits remain unresolved.',
@@ -118,10 +121,6 @@ const facilityPages=(()=>{
     <p>${summary}</p>
     <div class="rdLines">${go(uri(other,t&&records(other,t).length?t:null),ops?'Station & platforms ↗':'Equipment yard ↗')}${go('buildings/Union','Terminal building ↗')}</div>
     <h3>Approaches</h3><div class="rdLines">${!t?go('railroads/RR-003','North leads ↗')+go('railroads/RR-004','South approach ↗'):[...new Map(list.flatMap(c=>ops?[c.move.arm]:[c.incoming,c.outgoing]).filter(i=>i!=null).map(i=>[connections[i].link,link(i)])).values()].join('')||'No scheduled connection'}</div>
-    <div class="auditOnly rrAudit"><h3>Audit scope · ${revision}</h3>
-    <p>${ops?'Empty movements only. Track records stay with ST-001. No dedicated yard track has been located.':(t?t.record:'ST-001-T001 through T010')+' · Station tracks only. The building, approaches and yard operations have separate records.'}</p>
-    <p>Outside this facility · ${freight.tracks.length} freight tracks from ${freight.from} to ${freight.to} (${freight.miles} mi). Alignment unresolved.</p>
-    <p>Historical limits and track numbers remain unresolved.</p>${evidenceLink(evidence(f,t),'Review evidence')}</div>
    </section><section class="rdRead utBoard">
     <h2>${list.length} ${ops?'equipment moves':'train calls'}</h2>
     ${list.length?`<div class="utFilters"><select aria-label="Service day">${paperDays.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select>

@@ -1,8 +1,18 @@
 # The Atlas as a website
 
-Stage 1 implementation and migration plan · December 30, 2026
+Stages 1 and 2 implementation and migration plan · December 30, 2026
 
-[Open the Atlas](../atlas/index.html) · [Stage 1 browser checks](../tests/website-browser.cjs) · [Design preview](../reports/atlas-website.html)
+[Open the Atlas](../atlas/index.html) · [Website browser checks](../tests/website-browser.cjs) · [Design preview](../reports/atlas-website.html)
+
+## Stage 2 · Reading and evidence
+
+Choose the magnifying glass or press `/` to search the Atlas. An empty field folds away when you leave it. The index opens **World Map** and keeps **Audit mode** and **Dark theme** below the scrolling tree. Each new tab starts in immersive mode. A reload retains Audit in the same session when session storage is available.
+
+Open [Ferris Plaza](../atlas/index.html#buildings/Ferris) and compare the building date with **Historical context** in the evidence drawer. All 133 buildings have separate descriptions for March 1947. Railroads, the station and the yard keep their audit boundaries in the drawer. For map provenance, choose **Layers** and **Map sources**. [Reading the evidence](../atlas/index.html#guide/audit) is always readable by direct link.
+
+With Audit on, choose **Coverage** in the index. Follow an outstanding item and use Back to return to the same filters and open rows. Switching Audit off clears the report and its navigation entry. If Coverage is open, the Atlas returns to Home. The game frame keeps its compact navigation and uses the same report page.
+
+See the [audit checks](../tests/audit-browser.cjs) and [coverage checks](../tests/coverage-browser.cjs) for desktop and phone examples.
 
 ## Stage 1 · Site shell
 
@@ -10,7 +20,7 @@ Home is the standalone entry point. The physical and service indexes, breadcrumb
 
 Try [Main Street](../atlas/index.html#streets/RD-001), [Track 8](../atlas/index.html#stations/ST-001/T008), [North leads](../atlas/index.html#railroads/RR-003/L001) or [How Dallas fits together](../atlas/index.html#guide/system). Use Back after opening an entry from a scrolled catalogue. Reload to check the theme and index preference.
 
-The header’s World Map link goes to the full map in Stage 1. Project opens a short introduction and Play opens the local game. The route leaflet, specialist inspectors and photograph catalogue retain their current presentation. The remaining design below includes later stages. In particular, try the gallery and floating map instructions in the separate design preview.
+Project opens a short introduction and Play opens the local game. The route leaflet, specialist inspectors and photograph catalogue retain their current presentation. The remaining design below includes later stages. In particular, try the gallery and floating map instructions in the separate design preview.
 
 ## A first visit
 
@@ -34,7 +44,7 @@ A traveler arrives at Dallas Union Terminal. She opens the station, finds the Ho
 | atlas.dallas1947.com | Atlas | Public reference website, including during closed beta. Home introduces the city and how to read the guide. Every shareable entry opens without a game session. |
 | play.dallas1947.com | Play ↗ | The game. Access-controlled browser PWA during closed beta. Launch straight into gameplay after sign-in. |
 
-Use one compact masthead on Project and Atlas with the same wordmark, destinations, active indicator and theme control. Keep the Atlas-only Audit switch visually separate at the right. The game has no website masthead. Retain its existing pause and return controls when opening the Atlas from gameplay. Keep the current game map shortcut working.
+Use one compact masthead on Project and Atlas with the same wordmark, destinations and active indicator. Keep both Atlas preferences at the foot of its index. The game has no website masthead. Retain its existing pause and return controls when opening the Atlas from gameplay. Keep the current game map shortcut working.
 
 Separate the public Atlas export from restricted game code, assets and offline caches before enabling closed beta. Apply the access check to game downloads as well as the launch page. Keep the game service worker on the game origin. Review what is already publicly distributed and which data, photos and sources can appear in the public export. Audit mode is a presentation preference and confers no permission. The public brochure roadmap needs an editorial pass before exposing internal planning records.
 
@@ -54,11 +64,11 @@ Set the scene with one illustrated plate, the date, an invitation and **Open Wor
 | Plans & systems | Routes | Routes › Sunbeam |
 | Photographs | Picture collection | Photographs › Kirby Building |
 | Reader’s guide | How to read the Atlas, Reading the evidence, How Dallas fits together, Glossary | Expandable contents and links to sections |
-| Inventory coverage | Audit only | Group › measure › outstanding records |
+| Coverage | Audit only | Group › measure › outstanding records |
 
 **Classify the subject of the entry.** If you can point to it on the ground, put it under Physical world. If it describes how people organize or use those things, put it under Plans & systems. The track, station and yard are physical. A route that uses them is a service. If timetables or operating rules eventually get their own catalogues, they belong with routes. Photographs are a reference collection that can document either branch. A photograph of a station links to that station without sharing its classification.
 
-Keep the sticky header available for search and the floating World Map control. The World Map entry in the index opens the full workspace. Reserve the center for breadcrumbs and page-specific material, including controls that focus the map on the current subject.
+Keep the search button in the sticky header. The World Map entry in the index opens the full workspace. Reserve the center for breadcrumbs and page-specific material, including controls that focus the map on the current subject.
 
 The index uses disclosure buttons beside real links. Open the active branch automatically, allow several branches to stay open, preserve expansion choices and keep the current row in view. As catalogues grow, add letter or route-number ranges inside the tree for fast scanning. These ranges are navigation conveniences and never enter published addresses. On narrow displays the index becomes a dismissible panel. Give the evidence panel the same widths, dividers, controls and keyboard behavior on the opposite side. Let only one occupy a phone screen at a time.
 
@@ -135,7 +145,7 @@ Light and dark change the website, panels and map controls only. In dark theme, 
 
 Each page is a linear article with expandable contents, linkable headings and embedded examples.
 
-- **How to read the Atlas** introduces the index, breadcrumb, cards and maps. “Switch on Audit mode above to uncover hidden insights from the future.”
+- **How to read the Atlas** introduces the index, breadcrumb, cards and maps. “Switch on Audit mode at the foot of the index to uncover hidden insights from the future.”
 - **Reading the evidence** walks through the color key, drawer and Main Street length comparison. Direct access remains available in either mode.
 - **How Dallas fits together** pairs labeled relationship diagrams with live examples. Add cardinality and ownership detail for auditors. Illustrate how many services can use a railroad and how a block connects two intersections.
 - **Glossary** defines actual concepts and preferred Atlas wording. Preserve proper names such as a company’s use of Railway. Distinguish railroad, route, station, terminal, yard, block, section, explorable area and city limits.

@@ -2,9 +2,9 @@
 
 ## Standalone website
 
-Open [the Atlas](../atlas/index.html) directly to start at Home. The [Stage 1 website shell](atlas-website.md) wraps the original maps, catalogues and inspectors. The index, search results and breadcrumbs share one registry in `atlas/website.js`. The design preview and standalone build share the subject groups and guide articles in `atlas/site/library.js`. Build the website from the project root with `npm run build`. The preview generator is optional.
+Open [the Atlas](../atlas/index.html) directly to start at Home. The [website and reading modes](atlas-website.md) wraps the original maps, catalogues and inspectors. The index, search results and breadcrumbs share one registry in `atlas/website.js`. The design preview and standalone build share the subject groups and guide articles in `atlas/site/library.js`. Build the website from the project root with `npm run build`. The preview generator is optional.
 
-Use the search field in the header or press `/` to find entries across subjects. Search inside a catalogue to narrow that collection. Try `RD-004-S006`, `Greyhound` or `Sunbeam`. Open [Reading the evidence](../atlas/index.html#guide/audit) directly or switch on Audit mode to reveal it in the index. The Coverage button is at the top of the index in Audit mode.
+Choose the search icon in the header or press `/` to find entries across subjects. Search inside a catalogue to narrow that collection. Try `RD-004-S006`, `Greyhound` or `Sunbeam`. Open [Reading the evidence](../atlas/index.html#guide/audit) directly or switch on Audit mode to reveal it in the index. Audit mode and Dark theme sit at the foot of the index. With Audit on, Coverage opens a page from the index.
 
 The [World Map](../atlas/index.html#world-map) also accepts `#game-map` and `#map`. Intersection and alley catalogues have separate addresses. Existing `#streets/IN-…`, `#streets/AL-…` and `#streets/SR-…` records remain valid. Browser history retains each entry’s scroll offset and restores focus to the corresponding control on return.
 

@@ -334,6 +334,9 @@ const streetPages=(()=>{
   detail(root,r,s,views.get(current))
  }
  function auditChanged(){
+  if(!atlasAudit.on)for(const key of Object.keys(values)){
+   if(reviewOnly.has(key)||values[key]==='Unknown')delete values[key]
+  }
   if(route==='streets'){
    directoryY=window.scrollY
    directory($('#streets'))

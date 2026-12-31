@@ -91,13 +91,19 @@ export function walkingCast(people){
   return faces
  })
 }
+// The original caption is retained in the fourth field for Photo evidence.
+// Keep author credits, dates and license text on the public plate.
+const galleryCaptions=JSON.parse(read('photo-captions.json'))
 export function buildAtlas(model,files,people,receive=()=>{}){
  const source=modelSource(files),records=JSON.parse(read('buildings.json'))
  const survey=JSON.parse(read('../roadmap/survey.json')).buildings
  const photos=JSON.parse(read('../roadmap/photos.json'))
  const stories=JSON.parse(read('building-stories.json'))
  for(const b of records){
-  b.story=stories[b.key]||b.about
+  if(!stories[b.key])throw Error('Missing 1947 description for '+b.key)
+  b.story=stories[b.key]
+  // Keep the complete chronology for the evidence drawer.
+  b.displayYears=(b.years||'').replace(/(?: · )?demolished.*/i,'').replace(/–(\d{4})$/, (range,end)=>Number(end)>1947?'':range)
   const set=new Set(b.sites)
   const footprints=survey.filter(f=>set.has(f.id))
   b.footprints=footprints.map(({id,sheet,confidence})=>({id,sheet,confidence}))
@@ -112,6 +118,10 @@ export function buildAtlas(model,files,people,receive=()=>{}){
    const src=p.license?'data:image/jpeg;base64,'+read('../roadmap/'+p.id+'.b64').trim():''
    b.photos.unshift([p.url,[p.title,p.date,p.credit,p.license?'CC '+p.license.toUpperCase():''].filter(Boolean).join(' · '),src])
    b.refs[p.url]=p.subject+' · '+p.credit
+  }
+  for(const photo of b.photos){
+   const caption=galleryCaptions[photo[1]]
+   if(caption){photo[3]=photo[1];photo[1]=caption}
   }
  }
  const skyline=portraits(source,records)

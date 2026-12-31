@@ -1,3 +1,4 @@
+const toggleAudit=require('./atlas-preferences.cjs')
 // Run after build with Playwright and Chrome. Exercise both entry points offline.
 const assert=require('node:assert/strict'),fs=require('node:fs'),{chromium}=require('playwright')
 const {pathToFileURL}=require('node:url')
@@ -80,11 +81,11 @@ async function run(){
   await p.selectOption('#yards .utFilters select:last-child','Clear')
   assert.equal(await rows.count(),11)
   assert.equal(await p.locator('.utReplay option').count(),11)
-  await p.click('#auditTools input')
+  await toggleAudit(p)
   await p.click('#yards .rdHeading .claimBadge')
   assert.match(await p.innerText('#atlasEvidence'),/freight tracks/)
   await p.keyboard.press('Escape')
-  await p.click('#auditTools input')
+  await toggleAudit(p)
   await p.click('#yards [data-facility="buildings/Union"]')
   await p.click('#buildingDirectory [data-union-station]')
   await p.click('#stations [data-ut-map]')

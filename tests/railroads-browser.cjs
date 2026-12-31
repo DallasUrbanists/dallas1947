@@ -1,3 +1,4 @@
+const toggleAudit=require('./atlas-preferences.cjs')
 // Offline, after npm run build. Exercises both distribution entry points.
 const assert=require('node:assert/strict'),fs=require('node:fs'),{chromium}=require('playwright')
 const {pathToFileURL}=require('node:url')
@@ -32,11 +33,11 @@ async function run(){
   await p.waitForSelector('[data-rr="buildings/Four"]')
   assert.equal(await p.locator('#railroads .rrEvents li').count(),4)
   assert.doesNotMatch(await p.innerText('#railroads'),/inferred|unresolved|historical track|unbuilt/i)
-  await p.click('#auditTools input')
+  await toggleAudit(p)
   await p.click('#railroads .rdHeading .claimBadge')
   assert.match(await p.innerText('#atlasEvidence'),/tunnel/i)
   await p.keyboard.press('Escape')
-  await p.click('#auditTools input')
+  await toggleAudit(p)
   await p.click('#rrMap')
   await p.waitForSelector('#gmCanvas [data-rail-highlight]',{state:'attached'})
   await p.click('#gmInfo [data-rail="RR-001/P001"]')

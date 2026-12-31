@@ -19,6 +19,7 @@ function createAtlasWebsite(){
  }
  add('home','Home')
  add('world-map',titles['world-map'],'home')
+ add('coverage','Coverage','home','Inventory coverage')
  for(const k of directory){
   add(k,titles[k],'home')
   for(const c of groups[k]||[])add(c,titles[c],k)
@@ -36,13 +37,13 @@ function createAtlasWebsite(){
  for(const j of Object.values(junctions))add('streets/'+j.id,j.name,'intersections',j.id)
  for(const a of access)add('streets/'+a.id,a.name,'alleys',a.id,[a.area])
  const img=src=>()=>`<img alt="" loading="lazy" src="${src}">`
- for(const b of buildings)add('buildings/'+b.key,b.name,'buildings',b.address,[b.alias,b.years],img('data:image/png;base64,'+b.plate))
+ for(const b of buildings)add('buildings/'+b.key,b.name,'buildings',b.address,[b.alias,b.displayYears],img('data:image/png;base64,'+b.plate))
  for(const b of bridgeRegister)add('bridges/'+b.id,b.name,'bridges',b.area,b.aliases||[],b.valley?null:()=>bridgePages.plan(b))
  for(const t of terrainPages.records)add('terrain/'+t.id,t.name,'terrain',t.area,[t.kind])
  for(const r of railRegister.lines){
   const key='railroads/'+r.id
   add(key,r.name,'railroads',r.owner||r.id,[r.from,r.to,...r.history])
-  for(const p of r.parts)add(key+'/'+p.suffix,p.from+' – '+p.to,key,r.name,[p.id,p.role])
+  for(const p of r.parts)add(key+'/'+p.suffix,railEndpoint(p.from)+' – '+railEndpoint(p.to),key,r.name,[p.id,p.role])
  }
  for(const f of unionRegister.facilities){
   const key=f.tab+'/'+f.id
@@ -54,6 +55,7 @@ function createAtlasWebsite(){
  const name=k=>entries.get(k)?.title||titles[k]||k
  function resolve(hash){
   const k=Object.hasOwn(aliases,hash)?aliases[hash]:hash.replace(/^(?:intersections|alleys)\//,'streets/')
+  if(k==='coverage'&&!atlasAudit.on)return 'home'
   if(entries.has(k)||validRoute(k)||/^search:q=/.test(k)||/^guide\/(read|audit|system|words):\d+$/.test(k)||k==='project')return k
   return 'home'
  }
@@ -61,7 +63,7 @@ function createAtlasWebsite(){
   const key=route.split(':')[0]
   return entries.has(key)?key:key.startsWith('routes/')?key.split('/').slice(0,2).join('/'):key
  }
- const visible=k=>k!=='guide/audit'||atlasAudit.on
+ const visible=k=>atlasAudit.on||!['guide/audit','coverage'].includes(k)
  const branches=k=>(children.get(k)||[]).filter(visible)
  const link=(k,label=name(k))=>`<a href="#${esc(k)}">${esc(label)}</a>`
  function trail(k){
@@ -74,26 +76,40 @@ function createAtlasWebsite(){
  root.classList.add('atlasSite')
  const header=$('body>header'),content=$('main')
  header.innerHTML=`<button id="webToggle" aria-controls="webIndex" aria-label="Toggle Atlas index">☰</button>
-  <a href="#project" class="webBrand"><span>✯</span> Dallas <i>1947</i></a>
+  <a href="#project" class="webBrand" aria-label="Dallas 1947"><span>✯</span><span> Dallas <i>1947</i></span></a>
   <nav aria-label="Dallas 1947"><a href="#project">Project</a><a href="#home">Atlas</a><a href="../">Play ↗</a></nav>
-  <form role="search" id="webSearch"><button aria-label="Search">⌕</button><input type="search" aria-label="Search the Atlas" placeholder="Search the Atlas" autocomplete="off"><kbd>/</kbd></form>
-  <a href="#world-map" id="webMap" aria-label="World Map" title="World Map"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 4 5-2 6 2 5-2v14l-5 2-6-2-5 2ZM7 2v14m6-12v14"/></svg><span>World Map</span></a>
-  <button id="webTheme" aria-label="Change theme" title="Change theme"></button>`
- $('#webTheme').before($('#auditTools'))
- content.insertAdjacentHTML('beforebegin',`<aside id="webIndex"><div>Atlas index<button aria-label="Close index">«</button></div><nav aria-label="Atlas index"></nav></aside>`)
- $('#webIndex>div').after($('#atReport'))
+  <form role="search" id="webSearch">
+   <button type="button" aria-label="Search the Atlas" aria-controls="webQuery" aria-expanded="false" title="Search the Atlas (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+   <input id="webQuery" type="search" aria-label="Search the Atlas" placeholder="Search the Atlas" autocomplete="off" hidden>
+  </form>`
+ content.insertAdjacentHTML('beforebegin',`<aside id="webIndex"><div>Atlas index<button aria-label="Close index">&laquo;</button></div><nav aria-label="Atlas index"></nav>
+  <section id="webSettings" aria-label="Atlas preferences"><label class="auditSwitch"><span>Dark theme</span><input id="webTheme" type="checkbox" role="switch"></label></section></aside>`)
+ $('#webSettings').prepend($('#auditTools'))
  $('main>nav').hidden=true
  $('main>nav').insertAdjacentHTML('afterend','<div id="webLine"><nav aria-label="Breadcrumb"></nav></div><section id="webPage" hidden></section>')
  $('#webLine').append(searchBox)
  const tree=$('#webIndex nav'),panel=$('#webPage'),search=$('#webSearch input'),toggle=$('#webToggle')
  $('#game-map').setAttribute('aria-label','World Map of Dallas, March 2, 1947')
  $('#gmCanvas').setAttribute('aria-label','World Map. Arrow keys to pan, plus or minus to zoom. Search for individual features.')
+ const searchButton=$('#webSearch button')
+ function expandSearch(open){
+  search.hidden=!open&&!search.value
+  searchButton.setAttribute('aria-expanded',!search.hidden)
+ }
+ function focusSearch(){
+  if(compact.matches)showIndex(false)
+  expandSearch(true)
+  search.focus()
+  search.select()
+ }
+ searchButton.onclick=focusSearch
+ search.onblur=()=>expandSearch(false)
  function theme(value){
   root.dataset.theme=value
-  $('#webTheme').textContent=value==='dark'?'☀':'☾'
+  $('#webTheme').checked=value==='dark'
  }
  theme(read('theme','light'))
- $('#webTheme').onclick=()=>{
+ $('#webTheme').onchange=()=>{
   theme(root.dataset.theme==='dark'?'light':'dark')
   save('theme',root.dataset.theme)
  }
@@ -107,7 +123,6 @@ function createAtlasWebsite(){
  compact.addEventListener('change',layout)
  toggle.onclick=()=>showIndex(root.classList.contains('webFold'),true)
  $('#webIndex button').onclick=()=>{showIndex(false,true);toggle.focus()}
- $('#atReport').addEventListener('click',()=>{if(compact.matches)showIndex(false)})
  let current='',address=''
  function drawTree(reveal){
   const parents=trail(current)
@@ -157,6 +172,7 @@ function createAtlasWebsite(){
   if(current==='search'){
    const q=new URLSearchParams(address.slice(7)).get('q')||''
    search.value=q
+   expandSearch(false)
    const words=normalize(q).split(' ').filter(Boolean)
    const rows=[...entries.values()].filter(o=>visible(o.key)&&words.length&&words.every(w=>o.text.includes(w)))
    const score=o=>normalize(o.title)===normalize(q)?0:normalize(o.key).endsWith(normalize(q))?1:normalize(o.title).startsWith(words[0])?2:3
@@ -166,6 +182,7 @@ function createAtlasWebsite(){
   return ''
  }
  function begin(route){
+  if(route==='home'&&location.hash==='#coverage'&&!atlasAudit.on)history.replaceState({},'','#home')
   address=route;current=keyOf(route)
   if(compact.matches)showIndex(false)
   drawTree(true)
@@ -197,6 +214,11 @@ function createAtlasWebsite(){
   }
  }
  function auditChanged(){
+  if(current==='coverage'&&!atlasAudit.on){
+   history.replaceState({},'','#home')
+   page('home')
+   return
+  }
   drawTree(false)
   if(!panel.hidden)panel.innerHTML=article()
  }
@@ -209,7 +231,7 @@ function createAtlasWebsite(){
  document.addEventListener('click',e=>{
   if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
   const a=e.target.closest('a[href^="#"]')
-  if(!a||!a.closest('#webIndex,body>header,#webPage,#webLine'))return
+  if(!a||!a.closest('#webIndex,body>header,#webPage,#webLine,#atProgress'))return
   e.preventDefault()
   if(compact.matches)showIndex(false)
   navigateAtlas(resolve(a.hash.slice(1)))
@@ -218,11 +240,11 @@ function createAtlasWebsite(){
  document.addEventListener('keydown',e=>{
   if(paper||document.querySelector('dialog[open]'))return
   if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')){
-   e.preventDefault();search.focus();search.select()
+   e.preventDefault();focusSearch()
   }
   if(e.key==='Escape'&&compact.matches&&!root.classList.contains('webFold')){
    e.preventDefault();showIndex(false);toggle.focus()
-  }else if(e.key==='Escape'&&e.target===search){e.preventDefault();search.blur()}
+  }else if(e.key==='Escape'&&e.target===search){e.preventDefault();search.value='';search.blur();searchButton.focus()}
  },true)
  return {resolve,begin,finish,remember,auditChanged}
 }

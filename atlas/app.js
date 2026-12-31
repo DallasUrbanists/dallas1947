@@ -811,7 +811,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     interactive:false,attributionControl:false,trackResize:false,fadeDuration:0
    })
    comparison.on('idle',()=>{if(split)message.textContent=''})
-   comparison.on('error',()=>{if(split)message.textContent='Some modern map details are unavailable.'})
+   comparison.on('error',()=>{if(split)message.textContent='Some '+new Date().getFullYear()+' map details are unavailable.'})
   }catch{
    displayYear(false)
    message.textContent='Split view unavailable. Try switching years.'
@@ -834,7 +834,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   todayOn=today
   root.classList.toggle('today',today)
   years.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(split?1:today?2:0))))
-  if(message)message.textContent=(split&&!comparison)||(today&&!ready)?'Loading modern map...':''
+  if(message)message.textContent=(split&&!comparison)||(today&&!ready)?'Loading '+new Date().getFullYear()+' map...':''
   if(styleReady)syncLandscape()
   if((today||split)&&!modern&&!loading)attempted=false
   prepareComparison()
@@ -874,7 +874,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    modern.on('error',()=>{
     if(disposed)return
     root.classList.remove('landscape')
-    if(message&&todayOn)message.textContent='Some modern map details are unavailable.'
+    if(message&&todayOn)message.textContent='Some '+new Date().getFullYear()+' map details are unavailable.'
    })
    modern.on('idle',()=>{
     if(disposed||!modern.isStyleLoaded())return
@@ -888,7 +888,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    if(disposed)return
    if(todayOn||split){
     displayYear(false)
-    message.textContent='Modern map unavailable. Check your connection and retry.'
+    message.textContent=new Date().getFullYear()+' map unavailable. Check your connection and retry.'
    }
   }finally{loading=false}
  }
@@ -1273,7 +1273,7 @@ function page(route,restore=false){
 function renderPage(route,requested){
  atlasAudit.dismiss()
  closeAtlasMenu()
- if($('#atProgress').open)$('#atProgress').close()
+ $('#atProgress').hidden=true
  streetPages.before(route)
  bridgePages.dispose()
  facilityPages.before(route)
@@ -1307,13 +1307,14 @@ function renderPage(route,requested){
    return
   }
  }
+ if(tab==='coverage'&&atlasAudit.on)showAtlasProgress()
  if(tab==='routes'){
   if(!key||!book.length)showRoutes()
   const record=book.find(r=>pamphletId(r)===key)
   if(record){openPaper(record,$('[data-paper="'+key+'"]'),route);return}
  }
  if(tab==='game-map'){
-  searchMode(website?'Search the World Map':'Search the game map','Street, building, stop or route',mapQuery,map.search,map.submit)
+  searchMode('Search the World Map','Street, building, stop or route',mapQuery,map.search,map.submit)
   map.resize()
   if(playNavigation){paperMap=null;pendingLine=null;map.guide.enter(route);return}
   if(facilityPages.pending){map.showRail(facilityPages.pending);facilityPages.pending=null}
@@ -1344,7 +1345,7 @@ function setNavigation({game,playing,parentPanel,travel}){
 }
 const filePreview=!embedded&&window.parent&&window.parent!==window
 let previewTab='routes'
-const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|stations(?:\/ST-\d+(?:\/T\d+)?)?|yards(?:\/YD-\d+(?:\/T\d+)?)?|railroads(?:\/RR-[0-9]+(?:\/[MSPCXYLT][0-9]+)?)?|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
+const validRoute=s=>/^(?:coverage|game-map|routes(?:\/[a-z0-9-]+){0,6}|stations(?:\/ST-\d+(?:\/T\d+)?)?|yards(?:\/YD-\d+(?:\/T\d+)?)?|railroads(?:\/RR-[0-9]+(?:\/[MSPCXYLT][0-9]+)?)?|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
 const readTab=()=>filePreview?previewTab:website?website.resolve(location.hash.slice(1)):validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
  window.addEventListener('message',e=>{
@@ -1354,7 +1355,8 @@ if(embedded){
    map.setScene(e.data.scene,e.data.day,e.data.travel)
   }
   if(e.source===window.parent&&typeof e.data==='string'&&e.data.startsWith('atlas:view:')&&validRoute(e.data.slice(11))){
-   page(e.data.slice(11))
+   const requested=e.data.slice(11)
+   page(requested==='coverage'&&!atlasAudit.on?'game-map':requested)
    if(playNavigation)requestAnimationFrame(()=>window.parent.postMessage('game-map:shown','*'))
   }
  })
@@ -1393,7 +1395,7 @@ function leave(){
 }
 $('#back').onclick=e=>{e.preventDefault();if(playNavigation)window.parent.postMessage('play:resume','*');else leave()}
 document.addEventListener('keydown',e=>{
- if(atlasAudit.open||$('#atProgress').open)return
+ if(atlasAudit.open)return
  if(playNavigation&&e.key.toLowerCase()==='n'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')&&!$('#playClock').hidden){
   e.preventDefault();map.guide.openTab('nearby');return
  }
@@ -1410,7 +1412,8 @@ document.addEventListener('keydown',e=>{
  if(!website){e.preventDefault();leave()}
 })
 const atlasAudit=createAtlasAudit()
-$('#atReport').onclick=openAtlasProgress
+if(embedded||filePreview)$('#atReport').onclick=()=>navigateAtlas('coverage')
 const website=!embedded&&!filePreview&&document.documentElement?createAtlasWebsite():null
+if(website)$('#gmLayers').insertAdjacentHTML('beforeend',evidenceLink(mapSources(),'Map sources'))
 page(readTab())
 if(filePreview)$('#back').hidden=true
