@@ -34854,6 +34854,10 @@ function createAtlasWebsite(){
  $('main>nav').hidden=true
  $('main>nav').insertAdjacentHTML('afterend','<div id="webLine"><nav aria-label="Breadcrumb"></nav></div><section id="webPage" hidden></section>')
  $('#webLine').append(searchBox)
+ // The original Pages host serves the brochure alongside the legacy game.
+ if(location.hostname==='dallas1947.com'){
+  for(const a of header.querySelectorAll('a[href="#project"]'))a.href='/project/'
+ }
  const tree=$('#webIndex nav'),panel=$('#webPage'),search=$('#webSearch input'),toggle=$('#webToggle')
  $('#game-map').setAttribute('aria-label','World Map of Dallas, March 2, 1947')
  $('#gmCanvas').setAttribute('aria-label','World Map. Arrow keys to pan, plus or minus to zoom. Search for individual features.')

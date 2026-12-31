@@ -1,5 +1,6 @@
 import {guideIndex} from './model/guide-index.mjs'
 import {buildAtlas} from './atlas/build.mjs'
+import {brochure} from './deploy/project.mjs'
 import {buildRoadmap} from './roadmap/build.mjs'
 import fs from 'node:fs'
 import {stripTypeScriptTypes} from 'node:module'
@@ -39,4 +40,12 @@ for(const [id] of [...JSON.parse(read('roadmap/vicinity.json')),...cityTiles]){
 }
 fs.writeFileSync('dist/index.html',html)
 fs.writeFileSync('index.html',html)
+// GitHub Pages compatibility until the three hosts are provisioned.
+const catalog=JSON.parse(atlasHTML.split('const linesCatalog=')[1].split(';\n')[0])
+const train=catalog.plates[catalog.services.find(r=>r.name==='Sunbeam').image]
+const project=brochure({atlas:'/atlas',play:''},true)
+ .replaceAll('href="/atlas/','href="/atlas/#')
+ .replace('src="/sunbeam.png"','src="'+train+'"')
+fs.mkdirSync('project',{recursive:true})
+fs.writeFileSync('project/index.html',project)
 console.log('Built',html.length,'characters,',model.length,'Blender primitives')

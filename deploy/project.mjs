@@ -12,7 +12,8 @@ if(${old}||/^atlas(?:\\/|$)/.test(fragment)){
 export function legacy(sites){
  return start+'<title>Dallas Atlas</title>'+redirect(sites,true)+`<a href="${sites.atlas}/">Open the Dallas Atlas</a></html>`
 }
-export function brochure(sites){
+export function brochure(sites,publicGame=false){
+ const home=publicGame?'/project/':'/'
  return start+`<title>Dallas 1947 · A Dallas Urbanists project</title>
 ${redirect(sites)}
 <style>
@@ -50,21 +51,22 @@ footer{padding:22px 0;font-size:15px}
 }
 @media(prefers-color-scheme:dark){:root{--paper:#1b1d20;--bar:#141619;--ink:#fff6df;--line:#494c50;--link:#99dfc2;--accent:#f4ac83}}
 </style>
-<header><a href="/"><span>✯</span> Dallas <i>1947</i></a>
-<nav aria-label="Dallas 1947"><a href="/" aria-current="page">Project</a><a href="${sites.atlas}/">Atlas</a><a href="${sites.play}/">Play ↗</a></nav></header>
+<header><a href="${home}"><span>✯</span> Dallas <i>1947</i></a>
+<nav aria-label="Dallas 1947"><a href="${home}" aria-current="page">Project</a><a href="${sites.atlas}/">Atlas</a><a href="${sites.play}/">Play ↗</a></nav></header>
 <main>
 <section><div><small>A Dallas Urbanists project</small><h1>Dallas 1947</h1>
 <p>Step off a streetcar on Main Street, walk to Union Terminal and catch the Sunbeam. Explore one weekend in Dallas through a browser game and an illustrated atlas.</p>
-<a class="action" href="${sites.atlas}/">Explore the Atlas →</a><a href="#beta">Closed beta</a></div>
+<a class="action" href="${sites.atlas}/">Explore the Atlas →</a><a href="#beta">${publicGame?'Play in your browser':'Closed beta'}</a></div>
 <figure><a href="${sites.atlas}/routes/sp-sunbeam"><img src="/sunbeam.png" alt="Southern Pacific’s orange and red Sunbeam"></a>
 <figcaption><a href="${sites.atlas}/routes/sp-sunbeam">The Sunbeam ↗</a> · Southern Pacific</figcaption></figure></section>
 <section id="roadmap"><h2>Development roadmap</h2><div class="steps">
 <article><small>Open to everyone</small><h3>Explore the city</h3><p>Browse <a href="${sites.atlas}/streets/RD-001">Main Street</a> block by block. Find the buildings along it and trace the streetcar lines on the <a href="${sites.atlas}/world-map">World Map</a>.</p></article>
-<article><small>Closed beta</small><h3>Travel through Dallas</h3><p>Test the walk from a street corner to a station platform. Try a transfer, follow a timetable and tell us where the journey gets confusing.</p></article>
+<article><small>${publicGame?'Browser game':'Closed beta'}</small><h3>Travel through Dallas</h3><p>Test the walk from a street corner to a station platform. Try a transfer, follow a timetable and tell us where the journey gets confusing.</p></article>
 <article><small>Next</small><h3>Extend the map</h3><p>Connect more neighborhoods and refine street layouts and building entrances as new evidence comes to light. <a href="${sites.atlas}/guide/read">Learn how to read the Atlas</a>.</p></article>
 </div></section>
-<section id="beta"><small>Play Dallas 1947</small><h2>Joining the closed beta</h2>
-<p>To request an invitation, contact <a href="https://dallasurbanists.org/">Dallas Urbanists</a> and mention Dallas 1947 and the device you plan to use. If you already have an invitation, open Play and enter your code. You can save the game for offline play on a personal device.</p>
+<section id="beta"><small>Play Dallas 1947</small>${publicGame?
+ '<h2>Start exploring</h2><p>Choose a starting point on the title screen. Press M to open the city map or R to consult the Atlas during your trip.</p>':
+ '<h2>Joining the closed beta</h2><p>To request an invitation, contact <a href="https://dallasurbanists.org/">Dallas Urbanists</a> and mention Dallas 1947 and the device you plan to use. If you already have an invitation, open Play and enter your code. You can save the game for offline play on a personal device.</p>'}
 <a class="action" href="${sites.play}/">Open Play ↗</a></section></main>
 <footer><a href="https://dallasurbanists.org/">Dallas Urbanists</a> · Dallas 1947</footer></html>`
 }
