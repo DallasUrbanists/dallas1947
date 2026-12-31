@@ -14,10 +14,15 @@ module.exports=function checkMap(state,ids,listeners){
  }
  const tabs=['game-map','photos','buildings','routes'].map(tab=>({dataset:{tab},setAttribute:noop}))
  const send=data=>listeners.message({source:ids.atlasFrame.contentWindow,data})
+ const events={}
+ const dispatch=(event,key,editing=false,flags={})=>{
+  const data={key,target:{closest:()=>editing?{}:null},preventDefault(){this.defaultPrevented=true},...flags}
+  for(const fn of events[event]||[])fn(data)
+ }
  let last
  const parent={postMessage(data){last=data}}
  const env={document:{body:select('body'),createElement:tag=>select('new-'+tag),querySelector:select,
-  querySelectorAll:s=>s==='[data-tab]'?tabs:[],addEventListener:noop},location:{hash:''},
+  querySelectorAll:s=>s==='[data-tab]'?tabs:[],addEventListener:(k,f)=>(events[k]??=[]).push(f)},location:{hash:''},
   window:{frameElement:{id:'atlasFrame'},parent,scrollTo:noop,addEventListener(k,f){this[k]=f}},
   ResizeObserver:class{observe(){}},requestAnimationFrame:()=>1,matchMedia:()=>({matches:true}),console}
  vm.createContext(env)
@@ -42,6 +47,18 @@ module.exports=function checkMap(state,ids,listeners){
  assert.equal(info.innerHTML.match(/data-go=/g).length,81)
  assert.match(info.innerHTML,/Belmont/)
  const directory=info.innerHTML
+ const follows=()=>select('#gmLocate')['aria-pressed']
+ assert.equal(follows(),'true')
+ select('#gmCanvas').onkeydown({key:'ArrowRight',preventDefault:noop})
+ assert.equal(follows(),'false')
+ state('sendMapPulse(0,true)')
+ assert.equal(follows(),'false')
+ click({gm:'locate'})
+ assert.equal(follows(),'true')
+ click({gm:'in'})
+ assert.equal(follows(),'true')
+ assert.equal(info.innerHTML,directory)
+ console.log('Player follow, manual pan, zoom and directory retention passed')
  assert(!select('#playWindow').hidden)
  select('#playWindow').onclick();send(last)
  assert(state("windowMap&&panel===''&&atlasDialog.open"))
@@ -69,8 +86,24 @@ module.exports=function checkMap(state,ids,listeners){
  assert(state("windowMap&&!panel"))
  state("innerWidth=390;innerHeight=844;layoutWindows()")
  assert(state("!windowMap&&panel==='atlas'"))
+ // Small screens now offer Split in place of Window.
+ assert(!select('#playWindow').hidden)
+ assert.equal(select('#playWindow').textContent,'Split')
+ select('#playWindow').onclick();send(last)
+ assert(state("splitMap&&sceneInput()&&panel==='atlas'"))
+ assert.equal(ids.atlasDialog['data-split'],'bottom')
+ assert.equal(select('#playWindow').textContent,'Full')
+ state('innerWidth=844;innerHeight=390;layoutWindows()')
+ assert.equal(ids.atlasDialog['data-split'],'left')
+ state("uiPrefs.moveSide='left';layoutWindows()")
+ assert.equal(ids.atlasDialog['data-split'],'right')
+ state("delete uiPrefs.moveSide")
+ select('#playWindow').onclick();send(last)
+ assert(state("!splitMap&&panel==='atlas'"))
+ state("innerWidth=280;innerHeight=340;layoutWindows()")
  assert(select('#playWindow').hidden)
  state("innerWidth=1280;innerHeight=720;layoutWindows()")
+ assert.equal(select('#playWindow').textContent,'Window')
  assert.equal(info.innerHTML,directory)
  assert.equal(snapshot(),before)
  console.log('Map window, independent camera panel, corner resize, size presets, compact fallback and selection preservation passed')
@@ -85,6 +118,25 @@ module.exports=function checkMap(state,ids,listeners){
  select('#mapSlower').onclick();send(last)
  select('#playClock').onclick();send(last)
  assert(state('!simulation.paused&&simulation.rate===1'))
+ // Use the actual iframe keyboard listeners and deliver only their posted commands.
+ last=null
+ dispatch('keydown','w',true);dispatch('keydown','d',false,{ctrlKey:true})
+ dispatch('keydown','S',false,{isComposing:true})
+ assert.equal(last,null)
+ listeners.message({source:{},data:{type:'map-walk',key:'w',down:true}})
+ send({type:'map-walk',key:'e',down:true})
+ assert(state('!keys.size'))
+ dispatch('keydown','w');send(last)
+ assert(state("sceneInput()&&keys.has('w')"))
+ dispatch('keyup','w');send(last)
+ assert(state('!sceneInput()&&!keys.size'))
+ dispatch('keydown','a');send(last)
+ dispatch('focusin','',true);send(last)
+ assert(state('!keys.size'))
+ dispatch('keydown','d');send(last)
+ env.window.blur();send(last)
+ assert(state('!keys.size'))
+ console.log('Map walking, editor isolation, key release, source and key checks passed')
  const results=select('results'),query=select('query')
  query.dataset={serviceSearch:''}
  info.querySelector=s=>s==='[data-service-results]'?results:s==='[data-service-search]'?query:null
@@ -156,6 +208,8 @@ module.exports=function checkMap(state,ids,listeners){
  ids.waypoint.onclick()
  assert(info.innerHTML.includes('Clear destination'))
  assert.equal(select('#gmPin').hidden,false)
+ state('sendMapPulse(0,true)')
+ assert.match(select('#gmPin').textContent,/ft|mi|Here/)
  click({gm:'unset'});send(last)
  assert.equal(state('mapDestination'),null)
  send('play:resume')

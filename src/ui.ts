@@ -210,7 +210,10 @@ function playFieldOffset(rect,width,height){
 }
 function measurePlayfield(){
  const rect=livePanel()&&$('dialog').getBoundingClientRect?.()
- if(windowMap&&mapPlace){
+ if(splitMap){
+  const b=atlasDialog.getBoundingClientRect?.()
+  playOffset=b?playFieldOffset(b,innerWidth,innerHeight):[0,0]
+ }else if(windowMap&&mapPlace){
   const m=mapPlace
   let left=0,right=innerWidth
   for(const b of [rect,{left:m.x,right:m.x+m.w}])if(b){
@@ -225,7 +228,7 @@ function framePlayfield(benchmark){
  const amount=instant?1:1-Math.exp(-Math.max(0,now-lastProjection)/65)
  lastProjection=now
  for(let i=0;i<2;i++){
-  const target=!benchmark&&(livePanel()||windowMap)?playOffset[i]:0
+  const target=!benchmark&&(livePanel()||windowMap||splitMap)?playOffset[i]:0
   playShift[i]=Math.abs(playShift[i]-target)<.001?target:mix(playShift[i],target,amount)
  }
 }
@@ -253,7 +256,9 @@ const playPanels=new Set(['game-menu','settings','camera','controls','graphics',
 function livePanel(which=panel){
  return playPanels.has(which)&&mode!=='intro'&&!mapOnly&&!viewing&&!trial&&!blink
 }
-function sceneInput(){return !blink&&(!panel||livePanel())}
+function sceneInput(){
+ return !blink&&(!panel||livePanel()||panel==='atlas'&&(splitMap||mapWalk.size>0))
+}
 function uiBeforePanel(which:string){
  uiRemember(which)
  resetTouch()

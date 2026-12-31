@@ -501,9 +501,19 @@ $('close').onclick=()=>resume()
 $('back').onclick=uiBack
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(blink){e.preventDefault();return}
- if(panel==='atlas'||$('gameLoading').open)return // Escape belongs to the native dialog.
+ if($('gameLoading').open)return
+ if(panel==='atlas'&&!splitMap)return // The full map owns Escape and its own focus.
  let k=e.key.toLowerCase()
  if(e.isComposing||e.defaultPrevented||timeShortcut(e,k))return
+ if(splitMap&&panel==='atlas'){
+  if(e.ctrlKey||e.altKey||e.metaKey)return
+  if(k==='escape'||k==='m'){e.preventDefault();if(!e.repeat)closeAtlas();return}
+  if(['w','a','s','d','shift'].includes(k)||k.startsWith('arrow')){
+   if(k!=='shift')e.preventDefault()
+   if(!e.repeat)acceptPlayKey(k)
+  }
+  return
+ }
  if(windowKey(e,k))return
  if(k==='escape'&&trial){endHotel('Benchmark canceled.');return}
  if(k==='escape'){if(panel&&dismissMapChoices())return
@@ -617,7 +627,7 @@ let gameReady=false,pendingGameLaunch:(()=>void)|null=null
 function recoverGraphics(){
  if(mapOnly)return
  // A graphics failure must not discard an Atlas already open at startup.
- if(windowMap)closeAtlas()
+ if(windowMap||splitMap)closeAtlas()
  const readingAtlas=panel==='atlas'
  mapOnly=true
  pendingGameLaunch=null
@@ -669,9 +679,9 @@ function tick(now){
   if(mode!=='intro'&&now>=nextPositionSave){savePosition();nextPositionSave=now+1000}
   const cam=blendZoomView(interpolate(camera(Math.min(delta,.16)),now),Math.min(delta,.16))
   sceneCamera=cam
-  if(panel!=='atlas'||repaint)draw(sec,cam,train,travelers,traffic)
+  if(panel!=='atlas'||splitMap||repaint)draw(sec,cam,train,travelers,traffic)
   if(mode!=='intro'){
-   if(panel!=='atlas')updateHud(cam)
+   if(panel!=='atlas'||splitMap)updateHud(cam)
    if(windowMap)sendMapPulse(now)
    if(panel)refreshLivePanel(now)
    else livePage=''

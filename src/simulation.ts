@@ -22,7 +22,7 @@ function timeCommand(command,fromWalk=false){
  if(command==='pause'){
   simulation.paused=!simulation.paused
   walking=false
-  if(!fromWalk){keys.clear();resetTouch()}
+  if(!fromWalk){clearMapWalk();keys.clear();resetTouch()}
   last=performance.now()
   audioPause(simulation.paused)
  }else{
@@ -87,9 +87,12 @@ function advanceSimulation(delta){
  }
  rememberGameTime()
 }
+let lastMapYaw=0,lastMapPin=null
 function sendMapPulse(now,force=false){
  if(!gamePage||!atlasDialog.open||mode==='intro'||(!force&&now<nextMapPulse))return
- nextMapPulse=simulation.paused?Infinity:now+250
+ nextMapPulse=now+250
+ if(!force&&simulation.paused&&lastMapYaw===player.yaw&&lastMapPin===mapDestination)return
+ lastMapYaw=player.yaw;lastMapPin=mapDestination
  const warning=mode==='local'&&riding?.exitIn<=43?'Leaving Dallas · '+Math.ceil(riding.exitIn)+' sec':''
  atlasFrame.contentWindow?.postMessage({type:'game-live',scene:atlasScene(true),seconds:sec,
   day:activeDay,paused:simulation.paused,rate:simulation.rate,warning},'*')

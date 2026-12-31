@@ -3,7 +3,7 @@
  let W,H,cx,cy,scale,selected=null,focus=false,progress=false,frame=0
  const clampMap=(v,a,b)=>Math.min(b,Math.max(a,v))
  const motionOK=()=>typeof matchMedia==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches
- let flight=null,ghost=null
+ let flight=null,ghost=null,onMapNavigate=null,pressedVehicle=null
  function home(){return [-410,-1120,W<620 ? .34:Math.min(.57,W/2730)]}
  function viewport(inspect){
   if(!inspect)return [W/2,H/2,W-96,H-180]
@@ -27,6 +27,7 @@
   ghost?.remove();ghost=null
  }
  function move(to,duration=440,kind='travel'){
+  onMapNavigate?.(kind)
   cancelMotion()
   tip.hidden=true
   if(!duration||!motionOK()){[cx,cy,scale]=to}
@@ -341,6 +342,7 @@
   tip.hidden=true
   const p=local(e)
   pointers.set(e.pointerId,p);down=pointers.size===1?{p,f:feature(e),unit:e.target.closest?.('[data-unit]')?.dataset.unit}:null
+  if(down?.unit!=null)down.vehicle=pressedVehicle?.(down.unit)
   canvas.setPointerCapture(e.pointerId)
  }
  function gesture(){
@@ -359,6 +361,7 @@
   const [a,b,t]=gesture()
   if(down&&Math.hypot(down.p[0]-p[0],down.p[1]-p[1])>4)down=null
   if(down)return
+  if(!d)onMapNavigate?.('pan')
   cx-=(a-x)/scale;cy-=(b-y)/scale
   if(t&&d)zoom(t/d,a,b,0);else queue()
  }

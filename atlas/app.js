@@ -615,7 +615,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  const items=[],index=new Map(),platforms=new Map()
  const {objects:features,places,locators,tapers}=city
  const allRoutes=atlasNetwork(city,linesCatalog.services)
- let scene=null,pin=null,returnBoard=null,meetDay=null
+ let scene=null,pin=null,returnBoard=null,meetDay=null,following=false
  function add(f){
   const pts=f.paths.flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
   f.box=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
@@ -697,12 +697,18 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  }
  function collectLabels(){}
  function drawTrip(){}
- function paintGameVehicles(){
+ function paintGameVehicles(liveLayer=null){
   if(!scene)return
   const symbols=[]
-  if(scale>=.12)for(const level of scene.levels||[]){
-   const points=level.ring.map(p=>screen(p).join(',')).join(' ')
+  if(!liveLayer&&scale>=.12)for(const level of scene.levels||[]){
+   const ring=level.ring.map(screen)
+   if(ring.every(p=>p[0]<0)||ring.every(p=>p[0]>W)||ring.every(p=>p[1]<0)||ring.every(p=>p[1]>H))continue
+   const points=ring.map(point).join(' ')
    symbols.push('<polygon points="'+points+'" fill="#a48149" fill-opacity=".32" stroke="#76542b" stroke-width="1.3" style="cursor:pointer"><title>'+esc(level.label)+'</title></polygon>')
+  }
+  if(!liveLayer){
+   if(symbols.length)canvas.insertAdjacentHTML('beforeend',symbols.join(''))
+   symbols.length=0
   }
   for(const [i,v] of scene.vehicles.entries()){
    const [x,y]=screen(v.center)
@@ -730,13 +736,50 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    symbols.push('<g pointer-events="none" transform="translate('+screen(pin.center)+')"><path fill="#ac3f24" stroke="white" stroke-width="2" d="M0 0 Q-12-14-12-21 A12 12 0 1 1 12-21 Q12-14 0 0Z"/><circle cy="-21" r="4" fill="white"/></g>')
   }
   const [x,y]=screen(scene.center)
-  symbols.push('<g pointer-events="none" transform="translate('+x+' '+y+') rotate('+scene.angle+')">'+
+  if(guide.active&&Number.isFinite(scene.look)){
+   symbols.push('<g pointer-events="none" transform="translate('+x+' '+y+') rotate('+scene.look+')">'+
+    '<path d="M0 0L-26 -42Q0 -56 26 -42Z" fill="#167cb6" opacity=".24"/><path d="M-26 -42Q0 -56 26 -42" stroke="#07557e" stroke-width="2.5" fill="none"/></g>')
+  }
+  symbols.push('<g data-player="" pointer-events="none" transform="translate('+x+' '+y+') rotate('+scene.angle+')">'+
    '<circle r="21" fill="#096292" opacity=".16"/><path d="M0 -17 11 12 0 7 -11 12Z" fill="#055685" stroke="#fff" stroke-width="2.5"/></g>')
-  canvas.insertAdjacentHTML('beforeend',symbols.join(''))
+  if(liveLayer)liveLayer.innerHTML=symbols.join('')
+  else canvas.insertAdjacentHTML('beforeend','<g data-live-symbols="">'+symbols.join('')+'</g>')
+ }
+ function follow(enabled){
+  following=!!enabled
+  const button=$('#gmLocate')
+  button.setAttribute('aria-pressed',String(following))
+  button.setAttribute('aria-label',guide.active?'Follow player':'Center on player')
+  button.title=guide.active?(following?'Stop following':'Center and follow player'):'Center on player'
+  button.lastChild.textContent=guide.active?(following?'Following':'Follow me'):'Locate me'
+ }
+ function followView(s=scale||.8){
+  return target(scene.center,s,info.hidden?viewport(false):guide.available())
+ }
+ function trackPlayer(){
+  if(!following||!scene||flight||!scale||!W||!H||pointers.size)return false
+  const [x,y]=followView()
+  if(Math.hypot(cx-x,cy-y)*scale<1)return false
+  cx=x;cy=y
+  return true
+ }
+ function livePin(){
+  const b=$('#gmPin')
+  b.hidden=!pin
+  if(!pin)return
+  const dx=pin.center[0]-scene.center[0],dy=scene.center[1]-pin.center[1]
+  const feet=Math.hypot(dx,dy)
+  const direction=['N','NE','E','SE','S','SW','W','NW'][(8+Math.round(Math.atan2(dx,dy)*4/Math.PI))%8]
+  const distance=feet<30?'Here':(feet<2640?Math.round(feet)+' ft':(feet/5280).toFixed(1)+' mi')+' '+direction
+  const label=guide.active?'◆ '+distance:'Destination'
+  if(b.textContent!==label)b.textContent=label
+  b.title=pin.name+' · '+distance
+  b.setAttribute('aria-label','Destination · '+b.title)
  }
  function locate(duration=420){
   clear()
-  move([...scene.center,W<620?.72:.95],duration)
+  follow(guide.active)
+  move([...scene.center,W<620?.72:.95],duration,'follow')
  }
  function pulse(msg){
   if(!scene||!guide.active||!msg.scene)return
@@ -744,6 +787,14 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   selectedDay=day=msg.day===3?2:msg.day
   gameClock=msg.seconds
   guide.refreshClock(msg.day)
+  if(Object.hasOwn(msg.scene,'destination')){
+   const dest=msg.scene.destination
+   if(!dest)pin=null
+   else if(pin?.name!==dest.name||String(pin.center)!==String(dest.center))
+    pin={...dest,type:'place',box:[...dest.center,...dest.center],paths:[[dest.center]]}
+  }
+  livePin()
+  const shifted=trackPlayer()
   const label=msg.paused?'Play':'Pause',time=$('#playClock')
   time.textContent=(msg.paused?'▶ ':'Ⅱ ')+(msg.warning||scene.clock+' · '+msg.rate+'×')
   time.setAttribute('aria-label',label+' simulation · '+scene.date+' · '+scene.clock+' · '+msg.rate+'×')
@@ -753,7 +804,12 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   const car=scene.vehicles.find(v=>v.current)
   $('#gmNow').classList.toggle('hasVehicle',!!car)
   if(car)$('#gmNow').innerHTML='<small>'+esc(car.name+' · '+['N','NE','E','SE','S','SW','W','NW'][Math.round(car.angle/45)%8])+'</small>'
-  queue()
+  // Most pulses change only the symbols. Reuse the geographic layers and
+  // the current camera unless we actually need to move the map.
+  if(root.hidden||frame)return
+  const liveLayer=canvas.querySelector('[data-live-symbols]')
+  if(shifted||!liveLayer)queue()
+  else if(!pointers.size)paintGameVehicles(liveLayer)
  }
  function setScene(data,calendar,travel){
   guide.configure(travel)
@@ -762,7 +818,8 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   const dest=scene?.destination
   pin=dest?{...dest,type:'place',box:[...dest.center,...dest.center],paths:[[dest.center]]}:null
   $('#gmLocate').hidden=$('#gmLegend').hidden=!scene
-  $('#gmPin').hidden=!scene||!pin
+  follow(guide.active&&scene)
+  livePin()
   const now=$('#gmNow')
   now.classList.toggle('live',!!scene)
   if(!scene){
@@ -956,10 +1013,12 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    return name?{name}:null
   }
   return items[e.target.closest('[data-feature]')?.dataset.feature]}
- function tap({f,unit,p}){
+ function tap({f,unit,p,vehicle}){
   if(inset){tip.hidden=!f;if(f)tip.textContent=f.name;return}
   if(scene&&unit!=null){
-   const v=scene.vehicles[+unit],route=allRoutes.find(r=>r.service?pamphletId(r.service)===v.line:r.line&&r.line==(v.viaLakewood?23:v.line))
+   const v=vehicle||scene.vehicles[+unit]
+   if(!v)return
+   const route=allRoutes.find(r=>r.service?pamphletId(r.service)===v.line:r.line&&r.line==(v.viaLakewood?23:v.line))
    if(guide.active&&route){
     const p=guide.match(route.service?pamphletId(route.service):'drt-'+route.line,!!v.inbound)
     if(p)return guide.pickPlan(p)
@@ -1105,6 +1164,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   }
  }
  /*:play-guide*/
+ pressedVehicle=i=>scene?.vehicles[i]
+ onMapNavigate=kind=>{
+  if(following&&kind!=='zoom'&&kind!=='follow')follow(false)
+ }
  function clear(){
   guide.reset()
   if(selected)fade()
@@ -1193,7 +1256,15 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    clear();visible.limits=true;sync()
    return move(fit([{box:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}]),500)
   }
-  if(gm==='locate'&&scene)return locate()
+  if(gm==='locate'&&scene){
+   if(!guide.active)return locate()
+   follow(!following)
+   if(following){
+    const to=followView(scale<.12?(W<620?.72:.95):scale)
+    move(to,document.body.classList.contains?.('mapReduced')?0:260,'follow')
+   }else cancelMotion()
+   return
+  }
   if(gm==='pin'&&pin)return pick(pin)
   if(scene?.canVisit&&gm==='visit'&&selected&&inDallas(selected.center)){
    window.parent.postMessage({type:'walk-here',point:{surface:b.dataset.surface,center:selected.center,name:selected.name}},'*')
@@ -1201,7 +1272,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   }
   if(scene&&(gm==='set'||gm==='unset')){
    pin=gm==='set'?selected:null
-   $('#gmPin').hidden=!pin
+   livePin()
    window.parent.postMessage({type:'destination',point:pin&&{name:pin.name,center:pin.center}},'*')
    clear()
    return
@@ -1231,7 +1302,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(gm==='home'||gm==='outlook'){clear();move(gm==='home'?home():fit(features),540)}
  })
  sync()
- new ResizeObserver(()=>{resize();if(!root.hidden)guide.refit()}).observe(canvas)
+ new ResizeObserver(()=>{resize();if(!root.hidden){if(following)trackPlayer();else guide.refit()}}).observe(canvas)
  function journeyView(v){
   day=v.day;meetDay=day
   if(!v.line)return pick(features.find(o=>o.name.startsWith(v.station)))
@@ -1329,18 +1400,23 @@ function page(route){
 // A file preview can also be an inline frame. Only the game owns its history.
 const embedded=window.frameElement?.id==='atlasFrame'
 let playNavigation=false
-function mapWindowControl(available,floating,parentPanel){
+function mapWindowControl(available,floating,parentPanel,compact,split){
+ const action=$('#playWindow')
+ action.textContent=split?'Full':compact?'Split':'Window'
+ action.title=split?'Full map':compact?'Split map and game':'Open map in a window'
+ document.body.classList.toggle('splitGame',!!split)
+ document.body.classList.toggle('compactGame',!!compact)
  document.body.classList.toggle('windowedMap',!!floating)
- $('#playWindow').hidden=!available||floating
- $('#playBack').hidden=!parentPanel||floating
+ action.hidden=(!available&&!compact)||floating
+ $('#playBack').hidden=!parentPanel||floating||split
 }
-function setNavigation({game,playing,parentPanel,travel,canWindow,floating}){
+function setNavigation({game,playing,parentPanel,travel,canWindow,floating,compact,split}){
  playNavigation=!!game
  document.body.classList.toggle('playMap',playNavigation)
  $('#playTitle').hidden=!game
  $('#playTime').hidden=$('#playClock').hidden=!game||!playing
  document.body.classList.toggle('mapReduced',!!travel?.reduced)
- mapWindowControl(game&&canWindow,floating,game&&parentPanel)
+ mapWindowControl(game&&canWindow,floating,game&&parentPanel,game&&compact,game&&split)
  $('#playBack').onclick=leave
  $('#back').lastChild.textContent=game?(playing?'Close':'Title screen'):'Back to game'
  $('main>nav').setAttribute('aria-label',game?'Game navigation':'Atlas')
@@ -1355,6 +1431,30 @@ const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|stations(?:\/ST-\d
 const readTab=()=>filePreview?previewTab:validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
  const control=command=>window.parent.postMessage({type:'game-time',command},'*')
+ // Navigation keys always belong to the map. Walking keys are shared only
+ // outside native editors. Release on focus transitions even without keyup.
+ const walkingKeys=new Set()
+ const sendWalk=(key,down)=>window.parent.postMessage({type:'map-walk',key,down},'*')
+ const releaseWalk=()=>{
+  if(walkingKeys.size)sendWalk('release',false)
+  walkingKeys.clear()
+ }
+ const editing=e=>e.target?.closest?.('input,select,textarea,[contenteditable]')
+ document.addEventListener('keydown',e=>{
+  if(!playNavigation||$('#game-map').hidden||$('#playClock').hidden||e.defaultPrevented||
+    e.isComposing||e.ctrlKey||e.altKey||e.metaKey||editing(e))return
+  const key=e.key.toLowerCase()
+  if(!['w','a','s','d','shift'].includes(key))return
+  if(key!=='shift')e.preventDefault()
+  if(!e.repeat&&!walkingKeys.has(key)){walkingKeys.add(key);sendWalk(key,true)}
+ })
+ document.addEventListener('keyup',e=>{
+  const key=e.key.toLowerCase()
+  if(walkingKeys.delete(key))sendWalk(key,false)
+ })
+ document.addEventListener('focusin',e=>{if(editing(e))releaseWalk()})
+ document.addEventListener('visibilitychange',releaseWalk)
+ window.addEventListener('blur',releaseWalk)
  $('#playWindow').onclick=()=>window.parent.postMessage('game-map:window','*')
  $('#playClock').onclick=()=>control('pause')
  $('#mapSlower').onclick=()=>control('slower')
@@ -1366,11 +1466,11 @@ if(embedded){
  })
  window.addEventListener('message',e=>{
   if(e.source===window.parent&&playNavigation&&e.data?.type==='map-window'){
-   mapWindowControl(e.data.available,e.data.floating,e.data.parentPanel);return
+   mapWindowControl(e.data.available,e.data.floating,e.data.parentPanel,e.data.compact,e.data.split);return
   }
   if(e.source===window.parent&&e.data?.type==='game-live'&&playNavigation){map.pulse(e.data);return}
   if(e.source===window.parent&&e.data?.type==='clock'){
-   setNavigation(e.data)
+   releaseWalk();setNavigation(e.data)
    selectedDay=e.data.day;gameClock=e.data.seconds;playableLines=e.data.lines
    map.setScene(e.data.scene,e.data.day,e.data.travel)
   }

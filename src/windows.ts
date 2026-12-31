@@ -1,5 +1,32 @@
 // Shared work area. Keep geometry for this session, without storing screen coordinates.
 let windowMap=false,windowDrag=null,panelPlace=null,mapPlace=null
+// On compact screens keep the full map's navigation parent. Only the exposed
+// scene and the movement control join the map while it is split.
+let splitMap=false
+function splitLayout(){
+ if(windowRoom()||mode==='intro'||mapOnly||viewing||trial||blink)return ''
+ const area=workArea(),w=area.w+24,h=area.h+24
+ if(w>=540&&w>h&&h>=300)return moveSide()==='left'?'right':'left'
+ return w>=310&&h>=550?'bottom':''
+}
+function paintSplit(layout){
+ splitMap=!!layout
+ document.body?.setAttribute('data-split',layout)
+ atlasDialog.setAttribute('data-split',layout)
+ $('sheet').inert=splitMap
+ $('hud').inert=cvs.inert=!splitMap&&!!atlasParent&&!livePanel(atlasParent)
+ measurePlayfield()
+}
+function switchSplit(on){
+ const layout=on?splitLayout():''
+ if(!atlasDialog.open||gamePage!=='game-map'||windowMap||!!layout===splitMap)return
+ clearMapWalk();keys.clear();resetTouch();walking=false
+ atlasDialog.close()
+ paintSplit(layout)
+ if(splitMap){atlasDialog.show();cvs.focus({preventScroll:true})}
+ else{atlasDialog.showModal();atlasFrame.focus()}
+ windowNotice()
+}
 let edgeMode=''
 const edgeKey=()=>innerWidth>innerHeight?'edgeWide':'edgeTall'
 function clearanceControls(){
@@ -95,7 +122,7 @@ function layoutMap(){
 }
 function windowNotice(){
  if(!gamePage||!atlasDialog.open)return
- atlasFrame.contentWindow?.postMessage?.({type:'map-window',floating:windowMap,available:windowRoom()&&!mapOnly,parentPanel:!!atlasParent},'*')
+ atlasFrame.contentWindow?.postMessage?.({type:'map-window',floating:windowMap,split:splitMap,compact:!!splitLayout(),available:windowRoom()&&!mapOnly,parentPanel:!!atlasParent},'*')
 }
 function raiseWindow(map){
  $('atlasDialog').setAttribute('data-front',String(map))
@@ -103,7 +130,7 @@ function raiseWindow(map){
 function mapWindowMode(floating){
  if(!gamePage||!atlasDialog.open||floating===windowMap||floating&&(!windowRoom()||mapOnly))return
  windowDrag=null
- keys.clear();resetTouch();walking=false
+ clearMapWalk();keys.clear();resetTouch();walking=false
  // Reuse the same iframe. Switching between the top layer and a modeless
  // dialog must not reload the map, reset its pan or clear an open timetable.
  atlasDialog.close()
@@ -127,6 +154,11 @@ function mapWindowMode(floating){
 }
 function layoutWindows(){
  if(edgeMode!==edgeKey())applyClearance()
+ if(splitMap){
+  const layout=splitLayout()
+  if(layout)paintSplit(layout)
+  else switchSplit(false)
+ }
  if(windowMap&&!windowRoom())mapWindowMode(false)
  layoutPanel()
  if(windowMap)layoutMap()

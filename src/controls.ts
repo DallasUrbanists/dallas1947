@@ -76,10 +76,32 @@ function atlasTab(){
  return location.hash==='#atlas/photos'?'photos':
   ['#atlas','#atlas/game-map'].includes(location.hash)?'game-map':''
 }
+// Only the embedded gameplay map can forward walking. A keyup from the
+// frame must never cancel a newer keypress that belongs to the scene.
+const mapWalk=new Set<string>()
+function clearMapWalk(){
+ for(const key of mapWalk)keys.delete(key)
+ mapWalk.clear()
+ if(panel==='atlas'&&!splitMap)walking=false
+}
+function mapWalkInput(data){
+ const {key,down}=data
+ if(key==='release'){clearMapWalk();return}
+ if(!['w','a','s','d','shift'].includes(key)||typeof down!=='boolean')return
+ if(!down){
+  if(mapWalk.delete(key))keys.delete(key)
+  if(!mapWalk.size&&panel==='atlas'&&!splitMap)walking=false
+  return
+ }
+ if(gamePage!=='game-map'||blink||trial||mode==='intro'||viewing||crossing||
+    (panel!=='atlas'&&!sceneInput())||mapWalk.has(key))return
+ mapWalk.add(key)
+ acceptPlayKey(key)
+}
 let mapRequest=null
 function syncAtlas(refreshScene=true){
  if(!atlasDialog.open)return
- if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',game:!!gamePage,canWindow:!!gamePage&&!mapOnly&&windowRoom(),floating:windowMap,travel:gamePage?{plans:gamePlans(),places:mapPlaces(),day:activeDay,request:mapRequest,reduced:reduced()}:null,parentPanel:!!atlasParent,playing:mode!=='intro',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,through:r.through,inbound:!!r.inbound,stop:r.stops[r.first??0].name,offset:r.stops[r.first??0].departure}))},'*')
+ if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',game:!!gamePage,canWindow:!!gamePage&&!mapOnly&&windowRoom(),floating:windowMap,split:splitMap,compact:!!gamePage&&!!splitLayout(),travel:gamePage?{plans:gamePlans(),places:mapPlaces(),day:activeDay,request:mapRequest,reduced:reduced()}:null,parentPanel:!!atlasParent,playing:mode!=='intro',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,through:r.through,inbound:!!r.inbound,stop:r.stops[r.first??0].name,offset:r.stops[r.first??0].departure}))},'*')
  atlasFrame.contentWindow?.postMessage?.('atlas:view:'+(gamePage||atlasTab()||'game-map'),'*')
 }
 let atlasReturn=''
@@ -116,6 +138,8 @@ function closeAtlas(){
  if(!atlasDialog.open)return
  if(atlasTab())history.pushState(null,'',location.pathname+location.search)
  const returning=!!gamePage
+ clearMapWalk()
+ if(splitMap){keys.clear();resetTouch();walking=false;paintSplit('')}
  atlasDialog.close()
  if(windowMap){
   windowMap=false;windowDrag=null;gamePage=''
@@ -139,7 +163,12 @@ $('atlas').onclick=()=>openAtlas('atlas')
 atlasDialog.oncancel=e=>{e.preventDefault();closeAtlas()}
 addEventListener('message',(e:MessageEvent)=>{
  if(e.source!==atlasFrame.contentWindow||!atlasDialog.open)return
- if(gamePage&&e.data==='game-map:window'){mapWindowMode(true);return}
+ if(gamePage&&e.data?.type==='map-walk'){mapWalkInput(e.data);return}
+ if(gamePage&&e.data==='game-map:window'){
+  if(splitMap||!windowRoom())switchSplit(!splitMap)
+  else mapWindowMode(true)
+  return
+ }
  if(gamePage&&e.data?.type==='game-time'&&['pause','slower','faster','normal'].includes(e.data.command)){
   timeCommand(e.data.command);return
  }
@@ -235,6 +264,7 @@ addEventListener('message',(e:MessageEvent)=>{
  if(typeof e.data!=='string'||!/^atlas:(routes(?:\/[a-z0-9-]+){0,6}|stations(?:\/ST-\d+(?:\/T\d+)?)?|yards(?:\/YD-\d+(?:\/T\d+)?)?|railroads(?:\/RR-[0-9]+(?:\/[MSPCXYLT][0-9]+)?)?|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|game-map|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(e.data))return
  const tab=e.data.slice(6)
  if(gamePage&&(tab.startsWith('bridges/')||tab.startsWith('railroads/')||tab.startsWith('stations/')||tab.startsWith('yards/'))){
+  if(splitMap)switchSplit(false)
   if(windowMap)mapWindowMode(false)
   gamePage=''
   atlasDialog.setAttribute('aria-label','Dallas 1947 Atlas')

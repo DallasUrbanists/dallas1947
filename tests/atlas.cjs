@@ -55,7 +55,7 @@ module.exports=async function testAtlas(game){
   const els=new Map(),pending=[],noop=()=>{}
   function select(k){
    if(!els.has(k))els.set(k,{dataset:{},clientWidth:width,clientHeight:height,offsetHeight:150,
-    hidden:['#buildingDirectory','#gmLayers','#gmInfo','#gmTip','#gmKey','#photos'].includes(k),innerHTML:'',style:{},setAttribute(a,v){this[a]=v},addEventListener(a,f){this['on'+a]=f},
+    hidden:['#buildingDirectory','#gmLayers','#gmInfo','#gmTip','#gmKey','#photos'].includes(k),innerHTML:'',style:{},lastChild:{},setAttribute(a,v){this[a]=v},addEventListener(a,f){this['on'+a]=f},
     insertBefore:noop,replaceChildren:noop,focus:noop,hasAttribute:()=>false,querySelectorAll:()=>[],getBoundingClientRect:()=>({left:0,top:0,width,height}),
     showModal(){this.open=true},close(){this.open=false}})
    return els.get(k)

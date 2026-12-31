@@ -989,6 +989,19 @@ body:has(#atlasDialog[data-window=true]) #dialog{pointer-events:auto}
 #mapBar button:focus-visible,#mapCorner:focus-visible{outline:3px solid #bf5522;outline-offset:-3px}
 #mapCorner{position:absolute;z-index:2;right:0;bottom:0;width:44px;height:44px;cursor:nwse-resize;touch-action:none;color:#fff4da;background:linear-gradient(135deg,transparent 48%,#174b40 49%);border:0}
 #mapCorner:after{content:"";position:absolute;bottom:5px;right:5px;width:12px;height:12px;border:solid currentColor;border-width:0 2px 2px 0}
+
+/* A compact map shares the same game, clock, input and camera as the full map. */
+body:is([data-split=bottom],[data-split=left],[data-split=right]){
+ --split-height:calc(var(--safe-height) * .54);
+ --split-width:max(320px,calc(var(--safe-width) * .52))
+}
+body:is([data-split=bottom],[data-split=left],[data-split=right]) :is(#sheet,#hud>.top,#hudActions,#gyroBtn,#hud .cross,#hud #stats){display:none!important}
+#atlasDialog[data-split=bottom]{top:auto;height:var(--split-height);border-top:1px solid #d7b982}
+body[data-split=bottom] #hud #walkPad{bottom:calc(var(--split-height) + var(--safe-bottom) + 10px)}
+#atlasDialog:is([data-split=left],[data-split=right]){width:var(--split-width)}
+#atlasDialog[data-split=right]{left:auto;border-left:1px solid #cead78}
+#atlasDialog[data-split=left]{right:auto;border-right:1px solid #cead78}
+#atlasDialog:is([data-split=bottom],[data-split=left],[data-split=right]){z-index:12;box-sizing:border-box;box-shadow:0 0 24px #06171444}
 </style></head>
 <body data-input="desktop"><div id="safeBounds" aria-hidden="true"></div><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div id="titleReel" aria-hidden="true"></div><div class="wash"></div>
 <div id="eyelids" hidden aria-hidden="true"></div>

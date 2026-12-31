@@ -80,6 +80,7 @@ const guide=(()=>{
   const top=info.scrollTop
   area.innerHTML=content
   info.scrollTop=top
+  return true
  }
  function serviceResults(){
   const family=Object.hasOwn(transitKinds,filter)
@@ -293,13 +294,15 @@ const guide=(()=>{
   const p=plans.get(req?.key)||match(id,way==='return')
   if(p)showTrip(p,req?.stop,req?.day??dates.findIndex((_,i)=>serviceDays[i]===day),req?.trip??(j==null?null:+j))
  }
- let lastNearbyMinute=-1
+ let lastNearbyMinute=-1,lastNearbyCenter=null
  function refreshClock(day){
   originDay=day
   const minute=Math.floor(gameClock/60)
-  if(tab==='nearby'&&!ticket&&!info.hidden&&lastNearbyMinute!==minute){
-   lastNearbyMinute=minute
-   nearby(true)
+  if(tab==='nearby'&&!ticket&&!info.hidden&&(lastNearbyMinute!==minute||!lastNearbyCenter||distance(scene.center,lastNearbyCenter)>100)){
+   if(nearby(true)){
+    lastNearbyMinute=minute
+    lastNearbyCenter=scene.center
+   }
   }
   if(ticket&&$('#gmEarlier')){
    const {p,d,j,stop}=ticket

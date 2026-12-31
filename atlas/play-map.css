@@ -109,3 +109,32 @@
 
 .playMap.windowedMap #playTitle{display:none}
 .playMap.windowedMap #game-map .gmZoom{bottom:46px}
+
+/* Follow stays distinct from free panning, including in a compact game map. */
+.playMap #gmLocate[aria-pressed=true]{background:#165646;color:white;border-color:#103e35}
+.playMap #gmLocate[aria-pressed=false]{background:#fffaf0;color:#164965;border-color:#b9ae91}
+.playMap #gmLocate[aria-pressed=false]:hover{background:#f1ecda}
+.playMap #gmPin{font-variant-numeric:tabular-nums;white-space:nowrap}
+.playMap.compactGame #playTitle{display:none}
+.playMap.compactGame #playWindow{padding:0 8px;min-width:44px}
+.playMap.compactGame>header .top{gap:4px;width:calc(100% - 14px)}
+.playMap.compactGame #playTime{margin:auto;min-width:0}
+.playMap.compactGame #playClock{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:480px){
+ .playMap.compactGame>header .top{gap:1px;width:calc(100% - 6px)}
+ .playMap.compactGame #playWindow{font-size:13px;padding-inline:5px}
+ .playMap.compactGame :is(#back,#playBack){font-size:13px;padding-inline:3px;min-width:44px}
+ .playMap.compactGame #playTime #playClock{font-size:11px;padding:0;min-width:72px}
+ .playMap.compactGame #playTime{flex:1;justify-content:center}
+ .playMap #game-map .gmTools button{min-height:44px}
+}
+@media(max-height:400px){
+ .playMap #game-map .gmZoom{display:grid;grid-template-columns:44px 44px}
+ .playMap #game-map .gmTools button{min-height:44px}
+ .playMap #game-map:has(#gmLayers:not([hidden])) .gmZoom{visibility:hidden}
+ .playMap #gmBar{max-width:calc(100% - 120px)}
+}
+@media(max-height:400px) and (max-width:550px){
+ .playMap #game-map #gmInfo,.playMap #game-map #gmLayers{top:6px;max-height:calc(100% - 12px);width:calc(100% - 16px);left:8px;right:auto;z-index:6}
+ .playMap #game-map:has(:is(#gmInfo,#gmLayers):not([hidden])) :is(.gmTools,.gmZoom,#gmBar){visibility:hidden}
+}
