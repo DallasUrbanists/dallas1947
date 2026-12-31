@@ -52,6 +52,9 @@ add(runs[slug].at(-1))
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const approaches={
+ 'trace-akard-south':['Blakeney to Canton',50],
+ 'return-akard':['Canton to Young',28],
+ 'trace-akard':['Pacific to McKinney',44],
  'restore-03321637737523':['Metropolitan to Park Row',30],
  'sd-harwood':['Park Row to Hickory',40],
  'trace-harwood-south':['City Park to Young',50],
@@ -122,6 +125,16 @@ if(slug==='harwood'){
   assert(path.some(([u,v])=>u===x&&v===y),'Review South Dallas tie')
 }
 if(slug==='akard'){
+ for(const s of segments.filter(s=>!s.grid)){
+  const links=g.links[s.id]
+  const nodes=[links[0][0],...links.map(e=>e[1])]
+  if(g.nodes[nodes[0]]!==s.trace[0])nodes.reverse()
+  s.graphTies=nodes.map(node=>Object.keys(g.links).filter(k=>k!==s.id&&g.links[k].some(([a,b])=>a===node||b===node)))
+ }
+ assert(segments[0].graphTies[0].includes('trace-blakeney'))
+ assert(segments[1].graphTies[0].includes('return-canton'))
+ assert(segments.at(-1).graphTies[4].includes('trace-ross'))
+ assert(segments.at(-1).graphTies.at(-1).includes('trace-mckinney-north'))
  const south=segments.find(s=>s.id==='dt-akard-jackson-commerce').section
  assert.deepEqual(south.readings.map(p=>p.widthFt),[null,null])
  assert.deepEqual(south.access,[{id:322124919,type:'pedestrian'}])

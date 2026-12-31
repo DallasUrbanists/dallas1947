@@ -52,7 +52,7 @@ async function run(){
      await p.fill('#streetPriorities input',name)
      const card=p.locator('.spRows details').filter({has:p.locator('summary strong',{hasText:name})}).first()
      await card.locator('summary').click()
-     assert.equal(await card.locator('.spSection').count(),name==='Harwood'?10:6)
+     assert.equal(await card.locator('.spSection').count(),name==='Harwood'?10:9)
      assert.doesNotMatch(await card.innerText(),/null|undefined/)
      if(name==='Akard')assert.match(await card.innerText(),/undated, #86945/)
      assert(await fit())

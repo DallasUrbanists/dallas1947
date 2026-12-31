@@ -183,13 +183,13 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "note": "Canton to Ross with provisional extensions. Commerce ties are 65.63 ft apart. Modern Jackson–Commerce is pedestrian. Verify the grade beyond Blakeney and the prewar continuation to Payne.",
+      "note": "D290 sheets 14 and 8 with D301 support Blakeney to McKinney with a 65.63 ft offset at Commerce. Check the grade farther south and Payne beyond McKinney.",
       "draft": "akard",
       "visitor": {
         "name": "Akard Street",
         "type": "Street",
-        "story": "Akard meets Commerce in two places about 66 feet apart. The map keeps the two approaches separate. The block south of Commerce is a pedestrian way today.",
-        "limits": "The 1944–45 directory follows North Akard toward Payne. Its 1947 northern limit and the slope south of Blakeney still need confirmation.",
+        "story": "From Blakeney, Akard bends through Canton toward Young. The two approaches at Commerce are about 66 feet apart. The block just south of Commerce is a pedestrian way today. North of Pacific the street turns at Ross and continues to McKinney.",
+        "limits": "The 1944–45 directory follows North Akard toward Payne. We still need to confirm that stretch in 1947 and the grade south of Blakeney. The map leaves the offset at Commerce open.",
         "slug": "akard"
       }
     },

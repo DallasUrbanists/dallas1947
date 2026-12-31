@@ -276,6 +276,124 @@
         0,
         1652.52
       ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Blakeney to Canton",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 33562,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 33320,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 32860,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 33439,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 32765,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 33224,
+            "year": 2017,
+            "widthFt": 50
+          },
+          {
+            "id": 32095,
+            "year": 2017,
+            "widthFt": 50
+          },
+          {
+            "id": 32855,
+            "year": 2017,
+            "widthFt": 50
+          },
+          {
+            "id": 33099,
+            "year": 2020,
+            "widthFt": 50
+          },
+          {
+            "id": 42110,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 42112,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 42109,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 42111,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599521216,
+            "type": "secondary"
+          },
+          {
+            "id": 419042075,
+            "type": "secondary"
+          },
+          {
+            "id": 419042079,
+            "type": "secondary"
+          },
+          {
+            "id": 419042068,
+            "type": "secondary"
+          },
+          {
+            "id": 1468184010,
+            "type": "secondary"
+          },
+          {
+            "id": 419042082,
+            "type": "construction"
+          },
+          {
+            "id": 25848038,
+            "type": "construction"
+          },
+          {
+            "id": 1137894678,
+            "type": "construction"
+          },
+          {
+            "id": 1137894677,
+            "type": "construction"
+          },
+          {
+            "id": 1137894676,
+            "type": "secondary"
+          },
+          {
+            "id": 90961552,
+            "type": "secondary"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           33562,
@@ -309,7 +427,33 @@
           "1001.01",
           "1001.02"
         ]
-      }
+      },
+      "graphTies": [
+        [
+          "estimate-d168d5da7a4f26",
+          "trace-blakeney"
+        ],
+        [
+          "estimate-33fd30cb5e54b7"
+        ],
+        [
+          "estimate-544228ccca21f8",
+          "trace-pocahontas"
+        ],
+        [
+          "trace-saint-louis"
+        ],
+        [
+          "trace-corsicana"
+        ],
+        [
+          "trace-cadiz"
+        ],
+        [
+          "return-akard",
+          "return-canton"
+        ]
+      ]
     },
     {
       "id": "return-akard",
@@ -350,6 +494,73 @@
         1652.52,
         2873.29
       ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Canton to Young",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 67460,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 67459,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 48117,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 48395,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 47811,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 63405,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 90961553,
+            "type": "secondary"
+          },
+          {
+            "id": 599521303,
+            "type": "secondary"
+          },
+          {
+            "id": 9972377,
+            "type": "secondary"
+          },
+          {
+            "id": 1416433996,
+            "type": "secondary"
+          },
+          {
+            "id": 599521296,
+            "type": "secondary"
+          },
+          {
+            "id": 1416433997,
+            "type": "secondary"
+          },
+          {
+            "id": 1065417808,
+            "type": "secondary"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           67460,
@@ -373,7 +584,35 @@
           "1001.04",
           "1001.05"
         ]
-      }
+      },
+      "graphTies": [
+        [
+          "return-canton",
+          "trace-akard-south"
+        ],
+        [
+          "trace-royal-east"
+        ],
+        [
+          "join-9f4dd68cc38c8f"
+        ],
+        [
+          "estimate-a76568241df487",
+          "estimate-ce3e2c1f3c76b8",
+          "return-marilla"
+        ],
+        [
+          "trace-short"
+        ],
+        [
+          "estimate-1650e612be6fe0"
+        ],
+        [
+          "dt-akard-young-wood",
+          "dt-young-akard-browder",
+          "dt-young-field-akard"
+        ]
+      ]
     },
     {
       "id": "dt-akard-young-wood",
@@ -823,6 +1062,136 @@
         4612.27,
         7451.18
       ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Pacific to McKinney",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 47783,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47737,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47731,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47689,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47122,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47528,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47516,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47226,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 47508,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 46663,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 46863,
+            "year": 2017,
+            "widthFt": 66
+          },
+          {
+            "id": 47236,
+            "year": 2017,
+            "widthFt": 66
+          },
+          {
+            "id": 47362,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 765151196,
+            "type": "secondary"
+          },
+          {
+            "id": 9996228,
+            "type": "secondary"
+          },
+          {
+            "id": 1034410319,
+            "type": "secondary"
+          },
+          {
+            "id": 1034410318,
+            "type": "secondary"
+          },
+          {
+            "id": 1034410317,
+            "type": "secondary"
+          },
+          {
+            "id": 1034410315,
+            "type": "secondary"
+          },
+          {
+            "id": 1034410314,
+            "type": "secondary"
+          },
+          {
+            "id": 1029598032,
+            "type": "secondary"
+          },
+          {
+            "id": 1034390807,
+            "type": "secondary"
+          },
+          {
+            "id": 90307414,
+            "type": "secondary"
+          },
+          {
+            "id": 569001438,
+            "type": "secondary"
+          },
+          {
+            "id": 25856795,
+            "type": "secondary"
+          },
+          {
+            "id": 25856794,
+            "type": "secondary"
+          },
+          {
+            "id": 91331041,
+            "type": "secondary"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           47783,
@@ -863,7 +1232,42 @@
           "1001.15",
           "1001.16"
         ]
-      }
+      },
+      "graphTies": [
+        [
+          "dt-akardn-elm-pacific",
+          "dt-pacific-akardn-ervay",
+          "dt-pacific-field-akardn"
+        ],
+        [
+          "trace-federal"
+        ],
+        [
+          "trace-patterson"
+        ],
+        [
+          "trace-jacinto"
+        ],
+        [
+          "trace-ervay",
+          "trace-ross"
+        ],
+        [
+          "estimate-f461052e27519b",
+          "return-munger",
+          "trace-munger-east"
+        ],
+        [
+          "trace-cochran-east"
+        ],
+        [
+          "R8-087"
+        ],
+        [
+          "R8-084",
+          "trace-mckinney-north"
+        ]
+      ]
     }
   ],
   "gaps": [

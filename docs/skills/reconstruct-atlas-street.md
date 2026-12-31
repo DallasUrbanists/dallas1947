@@ -147,3 +147,7 @@ Run the draft check before copying a new approach. Inspect positive widths and r
 ### Check graph IDs beyond the name index
 
 Search graph links and street-edits.json for retained IDs before accepting a gap. The sd-harwood run in [South Dallas](../../roadmap/gis/south_dallas.py) supersedes the earlier 4,498 ft separation. Lock all three surveyed ties. Leave the 1,105 ft Hickory to City Park gap out of station totals.
+
+### Direction changes and junction order
+
+Compare graphTies with each trace in south to north order. Reverse the nodes with the geometry. On Akard check Blakeney, Canton, Ross and McKinney and review the [1941 Payne heading](https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1063/) against 1944–45. Graph adjacency alone does not establish crossing access. Test both story and limits on the visitor page.
