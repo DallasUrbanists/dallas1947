@@ -18,6 +18,7 @@ function renderPage(route,requested){
  }
  searchBox.hidden=true
  showBuildings(tab,key)
+ photoPages.show(tab,key)
  for(const key of ['stations','yards'])if(key!==tab)$('#'+key).dataset.active='no'
  if(tab==='stations'||tab==='yards'){if(paper)dismissPaper();return facilityPages.show(route)}
  if(tab==='railroads'){if(paper)dismissPaper();return railPages.show(route)}
@@ -74,6 +75,7 @@ document.addEventListener('keydown',e=>{
  if(!$('#streets').hidden&&streetPages.detail){e.preventDefault();return navigateAtlas('streets')}
 })
 const atlasAudit=createAtlasAudit()
+const photoPages=createPhotoPages(photoData,buildings)
 const website=createAtlasWebsite()
 if(website)$('#gmLayers').insertAdjacentHTML('beforeend',evidenceLink(mapSources(),'Map sources'))
 page(readTab())

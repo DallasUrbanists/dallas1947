@@ -19,6 +19,14 @@ export function splitAtlas(input,asset){
    for(const photo of b.photos)if(photo[2]?.startsWith('data:'))photo[2]=image(photo[2])
   }
  })
+ replaceData('photoData',({views})=>{
+  for(const item of views){
+   if(item.original||item.detail||item.preview)throw Error('Private photo in web build')
+   if(!item.model)continue
+   item.model=image(item.model)
+   item.thumb=image(item.thumb)
+  }
+ })
  replaceData('linesCatalog',({plates})=>{
   for(const key in plates)plates[key]=image(plates[key])
  })

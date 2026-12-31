@@ -1,0 +1,3307 @@
+[
+  {
+    "id": "elm-f007",
+    "title": "Theatre Row at night",
+    "date": "1941",
+    "credit": "UNT Media Library · Spotlight on North Texas",
+    "place": "Elm looking west",
+    "look": "The painted Titche name and the luminous theater blades sit at different depths. Follow the signs from the hotel to the distant Palace.",
+    "caveat": "The camera is estimated. The reconstruction has fewer illuminated signs and parked cars.",
+    "light": "Night",
+    "seen": [
+      [
+        "Campbell",
+        36,
+        62,
+        "HOTEL lettering above the camel"
+      ],
+      [
+        "Titche",
+        43,
+        53,
+        "Painted name on the tall wall"
+      ],
+      [
+        "Palace",
+        67,
+        73,
+        "Small vertical sign in the distance"
+      ],
+      [
+        "Melba",
+        72,
+        65,
+        "Sunburst beside the Majestic"
+      ],
+      [
+        "Majestic",
+        75,
+        53,
+        "Tall blade with THE in a circle"
+      ],
+      [
+        "Petroleum",
+        76,
+        30,
+        "Office tower behind the signs"
+      ]
+    ],
+    "source": "https://texashistory.unt.edu/ark:/67531/metapth1034612/",
+    "ratio": 0.7829977628635347,
+    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "policy": "https://texashistory.unt.edu/about/portal/policies/",
+    "ref": "ELM002",
+    "dimensions": "700 × 894",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f001",
+    "title": "The Palace and its neighbors",
+    "date": "1946",
+    "credit": "AIA Dallas · The Bright Lights of Elm Street",
+    "place": "1623–25 Elm",
+    "look": "Follow the tall blade down to the angled marquee and the narrow entrance. The marquee advertising belongs to this particular engagement.",
+    "caveat": "The 1947 program is unknown. The adjoining shops and sign proportions still need work.",
+    "light": "Day",
+    "seen": [
+      [
+        "Palace",
+        37,
+        35,
+        "Vertical Palace sign above the marquee"
+      ]
+    ],
+    "source": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
+    "ratio": 0.739,
+    "rights": "AIA Dallas reserves site rights. Confirm the individual image credit and permission.",
+    "policy": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
+    "ref": "ELM001",
+    "dimensions": "739 × 1000",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f002",
+    "title": "Premiere on Elm Street",
+    "date": "1948",
+    "credit": "AIA Dallas · The Bright Lights of Elm Street",
+    "place": "Elm at the Majestic",
+    "look": "Red River fills the later marquee. Compare it with the earlier canopy and look across the street for the tall shop signs.",
+    "caveat": "The crowd, wet paving and film program belong to the photograph. The model depicts an ordinary Sunday evening.",
+    "light": "Night",
+    "seen": [
+      [
+        "@halls",
+        21,
+        36,
+        "1918 above the vertical name"
+      ],
+      [
+        "Titche",
+        32,
+        34,
+        "Vertical sign on the left"
+      ],
+      [
+        "Palace",
+        46,
+        48,
+        "Small blade at the vanishing point"
+      ],
+      [
+        "Petroleum",
+        56,
+        34,
+        "TOWER sign beyond the marquee"
+      ],
+      [
+        "Majestic",
+        79,
+        42,
+        "Premiere marquee at right"
+      ]
+    ],
+    "source": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
+    "ratio": 1.4970059880239521,
+    "rights": "AIA Dallas reserves site rights. Confirm the individual image credit and permission.",
+    "policy": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
+    "ref": "ELM001",
+    "dimensions": "1000 × 668",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f003",
+    "title": "Majestic front",
+    "date": "1920s",
+    "place": "Elm Street",
+    "credit": "David Preziosi · AIA Dallas",
+    "source": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
+    "ratio": 1.2406947890818858,
+    "light": "Day",
+    "seen": [
+      [
+        "Majestic",
+        50,
+        54,
+        "Central canopy and arched window bays"
+      ]
+    ],
+    "look": "Central canopy and arched window bays",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "AIA Dallas reserves site rights. Confirm the individual image credit and permission.",
+    "policy": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
+    "ref": "ELM001",
+    "dimensions": "1000 × 806",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f004",
+    "title": "Majestic",
+    "date": "1929",
+    "place": "Elm Street",
+    "credit": "David Preziosi · AIA Dallas",
+    "source": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
+    "ratio": 1.3550135501355014,
+    "light": "Day",
+    "seen": [
+      [
+        "Majestic",
+        35,
+        32,
+        "Early blade and wide marquee"
+      ]
+    ],
+    "look": "Early blade and wide marquee",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "AIA Dallas reserves site rights. Confirm the individual image credit and permission.",
+    "policy": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
+    "ref": "ELM001",
+    "dimensions": "1000 × 738",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f005",
+    "title": "Majestic lobby",
+    "date": "1920s",
+    "place": "Elm Street",
+    "credit": "David Preziosi · AIA Dallas",
+    "source": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
+    "ratio": 0.795,
+    "light": "Other",
+    "seen": [
+      [
+        "Majestic",
+        40,
+        45,
+        "AIA Dallas identifies the lobby staircase"
+      ]
+    ],
+    "look": "AIA Dallas identifies the lobby staircase",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "AIA Dallas reserves site rights. Confirm the individual image credit and permission.",
+    "policy": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
+    "ref": "ELM001",
+    "dimensions": "795 × 1000",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f006",
+    "title": "Under the Majestic marquee",
+    "date": "1965",
+    "credit": "David Preziosi · AIA Dallas",
+    "place": "Majestic Theatre, Elm Street",
+    "look": "Look at the depth of the illuminated enclosure and the rows of bulbs. The city dates the marquee change to 1948. The model shows the earlier canopy.",
+    "caveat": "The 1965 premiere and its signage postdate the reconstruction. Compare the entrance rather than the film title.",
+    "light": "Night",
+    "seen": [
+      [
+        "Majestic",
+        44,
+        37,
+        "Lights and marquee over the entrance"
+      ]
+    ],
+    "source": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
+    "ratio": 1.1210762331838564,
+    "rights": "AIA Dallas reserves site rights. Confirm the individual image credit and permission.",
+    "policy": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
+    "ref": "ELM001",
+    "dimensions": "1000 × 892",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f008",
+    "title": "Looking west past the Campbell",
+    "date": "January 1942",
+    "credit": "Arthur Rothstein · Library of Congress · reproduction via Flashback Dallas",
+    "place": "Elm near Harwood",
+    "look": "The rooftop hotel sign, projecting camel and tall office tower help locate this wider view. Compare the original cars and shop windows with the sparser reconstruction.",
+    "caveat": "The adjacent Rothstein negatives require comparison. The hotel lettering and street reflections are incomplete.",
+    "light": "Night",
+    "seen": [
+      [
+        "Plaza",
+        11,
+        15,
+        "WHITE rooftop sign at upper left"
+      ],
+      [
+        "Campbell",
+        47,
+        60,
+        "Hotel sign over the camel"
+      ],
+      [
+        "Titche",
+        51,
+        53,
+        "Painted lettering left of center"
+      ],
+      [
+        "Palace",
+        65,
+        72,
+        "Distant vertical sign near street level"
+      ],
+      [
+        "Melba",
+        67.4,
+        64,
+        "Sunburst left of the Majestic"
+      ],
+      [
+        "Majestic",
+        69.4,
+        54,
+        "Round emblem and vertical sign"
+      ],
+      [
+        "Petroleum",
+        75,
+        30,
+        "Office tower beyond the Majestic"
+      ]
+    ],
+    "source": "https://www.loc.gov/item/2017775138/",
+    "ratio": 1.349527665317139,
+    "rights": "Library of Congress reports no known restrictions on the original. The earlier comparison crop has separate provenance. The archive frame is preserved in the research package.",
+    "policy": "https://www.loc.gov/item/2017775138/",
+    "ref": "ELM003",
+    "dimensions": "1000 × 741",
+    "upgrade": false,
+    "kind": "Photograph",
+    "evidence": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/09600/09600v.jpg"
+  },
+  {
+    "id": "elm-f009",
+    "title": "The Majestic and Melba from above",
+    "date": "Undated",
+    "place": "Elm Street",
+    "credit": "UNT Media Library · Spotlight on North Texas · Photographer unknown",
+    "source": "https://texashistory.unt.edu/ark:/67531/metapth1034255/",
+    "ratio": 0.8130081300813008,
+    "light": "Night",
+    "seen": [
+      [
+        "Majestic",
+        70,
+        55,
+        "Vertical theatre sign"
+      ],
+      [
+        "Melba",
+        52,
+        57,
+        "Shorter blade behind the Majestic"
+      ],
+      [
+        "Titche",
+        20,
+        56,
+        "Distant sign identified by UNT"
+      ],
+      [
+        "Petroleum",
+        56,
+        24,
+        "Setback tower above the theaters, probable"
+      ]
+    ],
+    "look": "Vertical theatre sign · Shorter blade behind the Majestic · Distant sign identified by UNT · Setback tower above the theaters, probable",
+    "caveat": "UNT names the Majestic, Melba and Titche. The upper tower is a visual interpretation.",
+    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "policy": "https://texashistory.unt.edu/about/portal/policies/",
+    "ref": "ELM005",
+    "dimensions": "300 × 369",
+    "upgrade": true,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f010",
+    "title": "Streetcar 433 on Elm",
+    "date": "Circa 1943",
+    "credit": "PAO Productions · A View Down Elm Street",
+    "place": "Elm east of Akard",
+    "look": "Read the W. A. Green wall lettering beyond the streetcar. A closer look reveals the curb and neighboring shop signs.",
+    "caveat": "The model streetcar illustrates the corridor. It does not reproduce the exact vehicle, route or movement of car 433.",
+    "light": "Day",
+    "seen": [
+      [
+        "Wilson",
+        15,
+        14,
+        "W. A. Green sign on the Elm frontage"
+      ],
+      [
+        "@fields",
+        91,
+        50,
+        "Rhealee Millinery at 1512 Elm, formerly Fields Millinery"
+      ],
+      [
+        "Hite",
+        25,
+        35,
+        "Grant’s painted lettering at 1602 Elm"
+      ]
+    ],
+    "source": "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/",
+    "ratio": 1.792828685258964,
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/",
+    "ref": "ELM006",
+    "dimensions": "900 × 502",
+    "upgrade": false,
+    "kind": "Photograph",
+    "related": "elm-f011"
+  },
+  {
+    "id": "elm-f011",
+    "title": "Grant’s and Paul’s Shoes beside car 433",
+    "date": "c. 1943 (detail)",
+    "place": "Elm Street",
+    "credit": "PAO Productions",
+    "source": "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/",
+    "ratio": 1.5,
+    "light": "Day",
+    "seen": [
+      [
+        "Wilson",
+        29,
+        12,
+        "Upper wall behind Grant’s, also seen in F010"
+      ],
+      [
+        "Hite",
+        59,
+        20,
+        "Grant’s storefront at 1602 Elm"
+      ]
+    ],
+    "look": "Upper wall behind Grant’s, also seen in F010 · Grant’s storefront at 1602 Elm",
+    "caveat": "A detail of F010, not an independent exposure.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/",
+    "ref": "ELM006",
+    "dimensions": "900 × 600",
+    "upgrade": false,
+    "kind": "Photograph",
+    "related": "elm-f010"
+  },
+  {
+    "id": "elm-f012",
+    "title": "Pedestrians outside Grant’s",
+    "date": "1940s estimate",
+    "place": "Elm Street",
+    "credit": "PAO Productions",
+    "source": "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/",
+    "ratio": 0.6388888888888888,
+    "light": "Day",
+    "seen": [
+      [
+        "Hite",
+        72,
+        16,
+        "Grant’s lettering behind pedestrians, probable"
+      ]
+    ],
+    "look": "Grant’s lettering behind pedestrians, probable",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/",
+    "ref": "ELM006",
+    "dimensions": "575 × 900",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f013",
+    "title": "Akard comparison",
+    "date": "1931 card",
+    "place": "Elm Street",
+    "credit": "PAO Productions",
+    "source": "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/",
+    "ratio": 1.5734265734265733,
+    "light": "Day",
+    "seen": [
+      [
+        "Cullum",
+        23,
+        56,
+        "Sporting goods sign"
+      ],
+      [
+        "@mirror",
+        33,
+        51,
+        "Ritz sign at 1517"
+      ],
+      [
+        "Palace",
+        41,
+        48,
+        "Pale tower"
+      ],
+      [
+        "Wilson",
+        54,
+        46,
+        "W. A. Green after its move into the Wilson annex"
+      ],
+      [
+        "Harris",
+        89,
+        46,
+        "Harris sign"
+      ]
+    ],
+    "look": "Sporting goods sign · Ritz sign at 1517 · Pale tower · W. A. Green after its move into the Wilson annex · Harris sign",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/",
+    "ref": "ELM006",
+    "dimensions": "900 × 572",
+    "upgrade": false,
+    "kind": "Illustration"
+  },
+  {
+    "id": "elm-f014",
+    "title": "Akard comparison",
+    "date": "c. 1911–12",
+    "place": "Elm Street",
+    "credit": "PAO Productions",
+    "source": "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/",
+    "ratio": 1.5570934256055364,
+    "light": "Day",
+    "seen": [
+      [
+        "Wilson",
+        48,
+        52,
+        "Early Titche lettering on Wilson annex"
+      ],
+      [
+        "Kress",
+        78,
+        32,
+        "Kress blade"
+      ],
+      [
+        "Praetorian",
+        65,
+        36,
+        "White tower, probable"
+      ],
+      [
+        "@green",
+        54,
+        51,
+        "W. A. Green lettering"
+      ]
+    ],
+    "look": "Early Titche lettering on Wilson annex · Kress blade · White tower, probable · W. A. Green lettering",
+    "caveat": "Titche occupied the Wilson annex before moving east. This is an illustrated view.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/",
+    "ref": "ELM006",
+    "dimensions": "900 × 578",
+    "upgrade": false,
+    "kind": "Illustration"
+  },
+  {
+    "id": "elm-f015",
+    "title": "East on Elm past the Fox",
+    "date": "Attributed 1945",
+    "place": "Elm Street",
+    "credit": "Noah Jeppson collection · via Flashback Dallas",
+    "source": "https://flashbackdallas.com/2015/06/08/wwii-era-elm-street-in-color-1945/",
+    "ratio": 1.4992503748125936,
+    "light": "Day",
+    "seen": [
+      [
+        "Cinema",
+        38,
+        46,
+        "Fox blade"
+      ],
+      [
+        "Cullum",
+        61,
+        34,
+        "Upper Cullum lettering"
+      ],
+      [
+        "Rialto",
+        74,
+        52,
+        "Blue blade"
+      ],
+      [
+        "Palace",
+        79,
+        31,
+        "Pale tower"
+      ]
+    ],
+    "look": "Fox blade · Upper Cullum lettering · Blue blade · Pale tower",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2015/06/08/wwii-era-elm-street-in-color-1945/",
+    "ref": "ELM007",
+    "dimensions": "1000 × 667",
+    "upgrade": true,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f016",
+    "title": "Looking east past Melba",
+    "date": "Attributed January 1941",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters · date unverified",
+    "source": "https://cinematreasures.org/theaters/7012/photos/407331",
+    "ratio": 0.7734375,
+    "light": "Day",
+    "seen": [
+      [
+        "Melba",
+        40,
+        42,
+        "Melba blade and entrance"
+      ],
+      [
+        "Majestic",
+        60,
+        41,
+        "Vertical sign beyond Melba"
+      ],
+      [
+        "Titche",
+        91,
+        31,
+        "Illuminated department store sign"
+      ],
+      [
+        "Hart",
+        74,
+        62,
+        "Circular Hart sign"
+      ]
+    ],
+    "look": "Melba blade and entrance · Vertical sign beyond Melba · Illuminated department store sign · Circular Hart sign",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM008",
+    "dimensions": "495 × 640",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f017",
+    "title": "Palace blade, tower and neighbors before the 1946 view",
+    "date": "April 1942 caption",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by 50sSNIPES",
+    "source": "https://cinematreasures.org/theaters/14700/photos/397127",
+    "ratio": 1.3250517598343685,
+    "light": "Day",
+    "seen": [
+      [
+        "Palace",
+        50,
+        43,
+        "Vertical blade and sculpted parapet"
+      ]
+    ],
+    "look": "Vertical blade and sculpted parapet",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM009",
+    "dimensions": "640 × 483",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f018",
+    "title": "The weather display at Elm and Ervay",
+    "date": "Late 1947–early 1949 estimate",
+    "place": "Elm Street",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2020/01/16/bright-lights-big-city-ca-1948/",
+    "ratio": 1.4992503748125936,
+    "light": "Night",
+    "seen": [
+      [
+        "@wedge",
+        16,
+        50,
+        "Weather dial above the corner"
+      ],
+      [
+        "@haverty",
+        36,
+        55,
+        "Haverty’s blade"
+      ],
+      [
+        "Volk",
+        67,
+        30,
+        "VOLK lettering, roof attribution uncertain"
+      ],
+      [
+        "Titche",
+        58,
+        58,
+        "Distant store sign"
+      ],
+      [
+        "Liggett",
+        77,
+        28,
+        "Later Mangel’s sign at 1700 Elm, excluded from March 1947"
+      ]
+    ],
+    "look": "Weather dial above the corner · Haverty’s blade · VOLK lettering, roof attribution uncertain · Distant store sign · Later Mangel’s sign at 1700 Elm, excluded from March 1947",
+    "caveat": "Mangel’s and the later billboard are excluded from March 2, 1947. The VOLK sign alone cannot establish a gable.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2020/01/16/bright-lights-big-city-ca-1948/",
+    "ref": "ELM010",
+    "dimensions": "1000 × 667",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f019",
+    "title": "Elm streetcars",
+    "date": "1920s",
+    "place": "Elm Street",
+    "credit": "D Magazine · historic illustration",
+    "source": "https://www.dmagazine.com/publications/d-magazine/2018/march/lost-dallas-history-secrets/page/2/",
+    "ratio": 1.4992503748125936,
+    "light": "Day",
+    "seen": [
+      [
+        "Queen",
+        8,
+        27,
+        "Queen sign at left"
+      ],
+      [
+        "Wilson",
+        60,
+        26,
+        "Titche sign on the Wilson annex"
+      ],
+      [
+        "@green",
+        70,
+        15,
+        "Early W. A. Green wall sign"
+      ]
+    ],
+    "look": "Queen sign at left · Titche sign on the Wilson annex · Early W. A. Green wall sign",
+    "caveat": "Compare F038 before treating the streetcar view as independent evidence.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://www.dmagazine.com/publications/d-magazine/2018/march/lost-dallas-history-secrets/page/2/",
+    "ref": "ELM018",
+    "dimensions": "1000 × 667",
+    "upgrade": false,
+    "kind": "Photograph",
+    "related": "elm-f038"
+  },
+  {
+    "id": "elm-f020",
+    "title": "Skyline context",
+    "date": "c. 1945 caption",
+    "place": "Downtown Dallas",
+    "credit": "D Magazine",
+    "source": "https://www.dmagazine.com/publications/d-magazine/2018/march/lost-dallas-history-secrets/page/2/",
+    "ratio": 1.4992503748125936,
+    "light": "Day",
+    "seen": [
+      [
+        "Merc",
+        37,
+        26,
+        "White stepped bank tower, probable"
+      ],
+      [
+        "Magnolia",
+        50,
+        25,
+        "Pegasus on the skyline"
+      ]
+    ],
+    "look": "White stepped bank tower, probable · Pegasus on the skyline",
+    "caveat": "The rider and cattle are in the floodplain. The smaller skyline silhouettes need a sharper print.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://www.dmagazine.com/publications/d-magazine/2018/march/lost-dallas-history-secrets/page/2/",
+    "ref": "ELM018",
+    "dimensions": "1000 × 667",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f021",
+    "title": "Neiman Marcus at Elm and Murphy",
+    "date": "Undated, earlier store",
+    "place": "Elm Street",
+    "credit": "D Magazine",
+    "source": "https://www.dmagazine.com/publications/d-magazine/2018/march/lost-dallas-history-secrets/page/2/",
+    "ratio": 1.4992503748125936,
+    "light": "Day",
+    "seen": [],
+    "look": "Neiman Marcus at its earlier Elm and Murphy address. The Main Street building is a different structure.",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://www.dmagazine.com/publications/d-magazine/2018/march/lost-dallas-history-secrets/page/2/",
+    "ref": "ELM018",
+    "dimensions": "1000 × 667",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f022",
+    "title": "Telenews artwork",
+    "date": "Undated",
+    "place": "Elm Street",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2014/05/13/theatre-row-at-night/",
+    "ratio": 1.550387596899225,
+    "light": "Night",
+    "seen": [
+      [
+        "Telenews",
+        7,
+        34,
+        "Illustrated Telenews blade"
+      ],
+      [
+        "Capitol",
+        40,
+        63,
+        "Illuminated arch"
+      ],
+      [
+        "Rialto",
+        48,
+        68,
+        "Red blade"
+      ],
+      [
+        "Palace",
+        56,
+        69,
+        "Vertical sign"
+      ]
+    ],
+    "look": "Illustrated Telenews blade · Illuminated arch · Red blade · Vertical sign",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2014/05/13/theatre-row-at-night/",
+    "ref": "ELM020",
+    "dimensions": "1000 × 645",
+    "upgrade": true,
+    "kind": "Illustration"
+  },
+  {
+    "id": "elm-f023",
+    "title": "Earlier Capitol and Rialto card",
+    "date": "c. 1935 attribution",
+    "place": "Elm Street",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2014/05/13/theatre-row-at-night/",
+    "ratio": 1.591796875,
+    "light": "Night",
+    "seen": [
+      [
+        "@mirror",
+        17,
+        27,
+        "Mirror sign"
+      ],
+      [
+        "Capitol",
+        32,
+        38,
+        "Capitol arch"
+      ],
+      [
+        "Rialto",
+        46,
+        45,
+        "Red blade"
+      ],
+      [
+        "Palace",
+        62,
+        54,
+        "Tower and blade"
+      ]
+    ],
+    "look": "Mirror sign · Capitol arch · Red blade · Tower and blade",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2014/05/13/theatre-row-at-night/",
+    "ref": "ELM020",
+    "dimensions": "815 × 512",
+    "upgrade": true,
+    "kind": "Illustration"
+  },
+  {
+    "id": "elm-f024",
+    "title": "East end and Majestic",
+    "date": "Undated",
+    "place": "Elm Street",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2014/05/13/theatre-row-at-night/",
+    "ratio": 1.6260162601626016,
+    "light": "Night",
+    "seen": [
+      [
+        "Majestic",
+        77,
+        37,
+        "Illustrated vertical sign"
+      ],
+      [
+        "Titche",
+        23,
+        36,
+        "Painted upper wall lettering"
+      ],
+      [
+        "Petroleum",
+        57,
+        72,
+        "Tower blade"
+      ],
+      [
+        "@halls",
+        31,
+        72,
+        "Hall’s sign"
+      ]
+    ],
+    "look": "Illustrated vertical sign · Painted upper wall lettering · Tower blade · Hall’s sign",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2014/05/13/theatre-row-at-night/",
+    "ref": "ELM020",
+    "dimensions": "1000 × 615",
+    "upgrade": true,
+    "kind": "Illustration"
+  },
+  {
+    "id": "elm-f025",
+    "title": "Theater Row lights",
+    "date": "Undated",
+    "place": "Elm Street",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2014/05/13/theatre-row-at-night/",
+    "ratio": 1.6286644951140066,
+    "light": "Night",
+    "seen": [
+      [
+        "Cullum",
+        12,
+        47,
+        "Sports sign"
+      ],
+      [
+        "@mirror",
+        27,
+        49,
+        "Mirror sign"
+      ],
+      [
+        "Capitol",
+        32,
+        57,
+        "Illuminated arch"
+      ],
+      [
+        "Rialto",
+        35,
+        60,
+        "Rialto sign"
+      ],
+      [
+        "Palace",
+        39,
+        49,
+        "Tower"
+      ],
+      [
+        "Wilson",
+        55,
+        44,
+        "W. A. Green after its move into the Wilson annex"
+      ]
+    ],
+    "look": "Sports sign · Mirror sign · Illuminated arch · Rialto sign · Tower · W. A. Green after its move into the Wilson annex",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2014/05/13/theatre-row-at-night/",
+    "ref": "ELM020",
+    "dimensions": "1000 × 614",
+    "upgrade": true,
+    "kind": "Illustration"
+  },
+  {
+    "id": "elm-f026",
+    "title": "Elm looking west past Hall’s",
+    "date": "1953-01-07",
+    "place": "Elm Street",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/3946/",
+    "ratio": 1.2698412698412698,
+    "light": "Night",
+    "seen": [
+      [
+        "@halls",
+        19,
+        44,
+        "Address 1918 and Hall’s sign"
+      ],
+      [
+        "Titche",
+        32,
+        40,
+        "Store blade"
+      ],
+      [
+        "Volk",
+        36,
+        49,
+        "Smaller blade behind Titche"
+      ],
+      [
+        "Palace",
+        60,
+        58,
+        "Distant PALACE sign"
+      ],
+      [
+        "@haverty",
+        65,
+        56,
+        "Haverty’s sign"
+      ],
+      [
+        "Petroleum",
+        74,
+        38,
+        "Tower blade"
+      ],
+      [
+        "Majestic",
+        90,
+        20,
+        "Cropped Majestic lettering"
+      ],
+      [
+        "Melba",
+        80,
+        53,
+        "Short blade between the theaters, probable"
+      ]
+    ],
+    "look": "Look past the large Hall’s and Titche signs. The more distant theater lights are easy to confuse in this exposure.",
+    "caveat": "UTA also names Sanger, Fakes and Rialto. Their exact locations in the image need a larger print.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM050",
+    "dimensions": "400 × 315",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f027",
+    "title": "West on Elm in the theater lights",
+    "date": "Undated",
+    "place": "Elm Street",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/3615/",
+    "ratio": 1.2779552715654952,
+    "light": "Night",
+    "seen": [
+      [
+        "@halls",
+        19,
+        44,
+        "Address 1918 and Hall’s sign"
+      ],
+      [
+        "Titche",
+        32,
+        40,
+        "Store blade"
+      ],
+      [
+        "Volk",
+        36,
+        49,
+        "Smaller blade behind Titche"
+      ],
+      [
+        "Palace",
+        60,
+        58,
+        "Distant Palace blade"
+      ],
+      [
+        "@haverty",
+        65,
+        56,
+        "Haverty’s lettering"
+      ],
+      [
+        "Petroleum",
+        74,
+        38,
+        "Tower sign"
+      ],
+      [
+        "Majestic",
+        90,
+        20,
+        "Cropped Majestic blade"
+      ],
+      [
+        "Melba",
+        80,
+        53,
+        "Short blade between the theaters, probable"
+      ]
+    ],
+    "look": "Look past the large Hall’s and Titche signs. The more distant theater lights are easy to confuse in this exposure.",
+    "caveat": "Compare F026. Near-identical framing, different traffic. Distant stores remain unresolved.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM051",
+    "dimensions": "400 × 313",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f028",
+    "title": "The weather sign at Live Oak",
+    "date": "January 7, 1953",
+    "credit": "Squire Haskins Photography · UTA Libraries Special Collections · AR447-12-27 [B2731-6]",
+    "place": "Elm, Ervay and Live Oak",
+    "look": "The Coca-Cola display marks the narrow end of the wedge. Haverty’s vertical sign is farther along Elm. Look for the narrow storefront and the fork in the street.",
+    "caveat": "A small archival preview limits detail. The dial and lighting are estimates. The reconstruction omits later advertising.",
+    "light": "Night",
+    "seen": [
+      [
+        "@wedge",
+        52,
+        54,
+        "Display on the wedge at the fork"
+      ],
+      [
+        "@haverty",
+        75,
+        53,
+        "Vertical lettering to the right"
+      ]
+    ],
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/3945/",
+    "ratio": 1.2820512820512822,
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM052",
+    "dimensions": "400 × 312",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f029",
+    "title": "Palace",
+    "date": "March 1926",
+    "place": "Elm Street",
+    "credit": "UTA Special Collections · Barry Burke Collection",
+    "source": "https://mavmatrix.uta.edu/specialcollections_barryburkephotos/3/",
+    "ratio": 0.8175,
+    "light": "Day",
+    "seen": [
+      [
+        "Palace",
+        49,
+        42,
+        "The Melting Pot on the marquee"
+      ]
+    ],
+    "look": "The Melting Pot on the marquee",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM053",
+    "dimensions": "327 × 400",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f030",
+    "title": "The Melba in the Cinerama era",
+    "date": "Date disputed",
+    "place": "Elm Street",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/3670/",
+    "ratio": 1.2903225806451613,
+    "light": "Day",
+    "seen": [
+      [
+        "Melba",
+        48,
+        30,
+        "Melba lettering, Cinerama program"
+      ]
+    ],
+    "look": "Melba lettering, Cinerama program",
+    "caveat": "UTA lists November 30, 1951 and 1311 Elm. The marquee says sixth month of This Is Cinerama. The Dallas engagement opened July 1, 1954 at 1913 Elm. Exact exposure unknown.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM054",
+    "dimensions": "400 × 310",
+    "upgrade": false,
+    "kind": "Photograph",
+    "evidence": "https://www.incinerama.com/ctcapri.htm"
+  },
+  {
+    "id": "elm-f031",
+    "title": "Capitol next to Rialto — the shared edge",
+    "date": "1935 caption",
+    "place": "Elm Street",
+    "credit": "Via Jim Foster · Cinema Treasures",
+    "source": "https://cinematreasures.org/theaters/21450/photos/261603",
+    "ratio": 1.2820512820512822,
+    "light": "Night",
+    "seen": [
+      [
+        "Capitol",
+        11,
+        50,
+        "Cropped Capitol lettering at left"
+      ],
+      [
+        "Rialto",
+        57,
+        42,
+        "Illuminated Rialto arch"
+      ]
+    ],
+    "look": "Cropped Capitol lettering at left · Illuminated Rialto arch",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM055",
+    "dimensions": "500 × 390",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f032",
+    "title": "The Ritz, Capitol and Old Mill",
+    "date": "Undated, earlier configuration",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by Don Lewis",
+    "source": "https://cinematreasures.org/theaters/21450/photos/206542",
+    "ratio": 1.56479217603912,
+    "light": "Night",
+    "seen": [
+      [
+        "@mirror",
+        24,
+        30,
+        "Ritz at 1517 Elm"
+      ],
+      [
+        "Capitol",
+        39,
+        44,
+        "Arch and lettering at 1521"
+      ],
+      [
+        "Rialto",
+        50,
+        48,
+        "Old Mill site at 1525–27"
+      ],
+      [
+        "Palace",
+        65,
+        49,
+        "Tower and sign"
+      ]
+    ],
+    "look": "Ritz at 1517 Elm · Arch and lettering at 1521 · Old Mill site at 1525–27 · Tower and sign",
+    "caveat": "The Ritz occupied the later Mirror site. The Old Mill preceded the Rialto.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM056",
+    "dimensions": "640 × 409",
+    "upgrade": false,
+    "kind": "Illustration"
+  },
+  {
+    "id": "elm-f033",
+    "title": "1517–19 — tiled storefront and passage",
+    "date": "Attributed 1940s–50s",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by JimThompson",
+    "source": "https://cinematreasures.org/theaters/13706/photos/267516",
+    "ratio": 1.675392670157068,
+    "light": "Day",
+    "seen": [
+      [
+        "@mirror",
+        54,
+        45,
+        "Tobacco Mart entrance at the former Mirror site"
+      ]
+    ],
+    "look": "Tobacco Mart entrance at the former Mirror site",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM063",
+    "dimensions": "640 × 382",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f034",
+    "title": "Rialto — display across the recessed entrance",
+    "date": "1939 caption",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/16689/photos/139489",
+    "ratio": 1.8768328445747802,
+    "light": "Day",
+    "seen": [
+      [
+        "Rialto",
+        50,
+        52,
+        "Temporary front with film portraits"
+      ]
+    ],
+    "look": "Temporary front with film portraits",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM074",
+    "dimensions": "640 × 341",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f035",
+    "title": "Rialto — second temporary front",
+    "date": "1940 caption",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/16689/photos/137782",
+    "ratio": 2.051282051282051,
+    "light": "Day",
+    "seen": [
+      [
+        "Rialto",
+        50,
+        52,
+        "Temporary front surrounding the entrance"
+      ]
+    ],
+    "look": "Temporary front surrounding the entrance",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM075",
+    "dimensions": "640 × 312",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f036",
+    "title": "Rialto gallery — crowded interior",
+    "date": "Undated",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by DavidZornig",
+    "source": "https://cinematreasures.org/theaters/16689/photos/289198",
+    "ratio": 1.3763440860215055,
+    "light": "Other",
+    "seen": [
+      [
+        "Rialto",
+        50,
+        40,
+        "Auditorium attributed by the theater gallery"
+      ]
+    ],
+    "look": "Auditorium attributed by the theater gallery",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM076",
+    "dimensions": "640 × 465",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f037",
+    "title": "Capitol — early illuminated arch",
+    "date": "1923 caption",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/21450/photos/175868",
+    "ratio": 0.8203125,
+    "light": "Night",
+    "seen": [
+      [
+        "Capitol",
+        52,
+        40,
+        "Illuminated Capitol arch"
+      ]
+    ],
+    "look": "Illuminated Capitol arch",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM077",
+    "dimensions": "525 × 640",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f038",
+    "title": "Streetcars outside the Queen",
+    "date": "Before mid-1924 per contributor",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/14141/photos/85362",
+    "ratio": 1.3445378151260505,
+    "light": "Day",
+    "seen": [
+      [
+        "Queen",
+        11,
+        30,
+        "Queen sign over the sidewalk"
+      ],
+      [
+        "Wilson",
+        60,
+        26,
+        "Titche sign on the Wilson annex"
+      ],
+      [
+        "@green",
+        70,
+        15,
+        "Early W. A. Green wall sign"
+      ]
+    ],
+    "look": "Queen sign over the sidewalk · Titche sign on the Wilson annex · Early W. A. Green wall sign",
+    "caveat": "Compare F019. Similar vehicles and camera position.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM078",
+    "dimensions": "640 × 476",
+    "upgrade": false,
+    "kind": "Photograph",
+    "related": "elm-f019"
+  },
+  {
+    "id": "elm-f039",
+    "title": "Pantages-era announcement on the future Mirror site",
+    "date": "December 1925",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/13706/photos/85134",
+    "ratio": 2.1491525423728812,
+    "light": "Other",
+    "seen": [],
+    "look": "The Pantages advertisement names a venue but shows no building.",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM079",
+    "dimensions": "634 × 295",
+    "upgrade": false,
+    "kind": "Printed material"
+  },
+  {
+    "id": "elm-f041",
+    "title": "Fox — advertising examples",
+    "date": "Mixed, including later campaigns",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/27566/photos/118739",
+    "ratio": 2.1621621621621623,
+    "light": "Other",
+    "seen": [],
+    "look": "Fox newspaper ads. No architectural view.",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM081",
+    "dimensions": "640 × 296",
+    "upgrade": false,
+    "kind": "Printed material"
+  },
+  {
+    "id": "elm-f042",
+    "title": "Palace concession service",
+    "date": "Late 1940s context, exposure unknown",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/14700/photos/135877",
+    "ratio": 1.3852813852813852,
+    "light": "Other",
+    "seen": [
+      [
+        "Palace",
+        51,
+        57,
+        "Concession service, gallery attribution"
+      ]
+    ],
+    "look": "Concession service, gallery attribution",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM082",
+    "dimensions": "640 × 462",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f043",
+    "title": "Palace auditorium — side view",
+    "date": "1921 opening group",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/14700/photos/154225",
+    "ratio": 1.2774451097804391,
+    "light": "Other",
+    "seen": [
+      [
+        "Palace",
+        50,
+        51,
+        "Side view of the auditorium, gallery attribution"
+      ]
+    ],
+    "look": "Side view of the auditorium, gallery attribution",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM083",
+    "dimensions": "640 × 501",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f044",
+    "title": "Palace lobby — floor and bay proportions",
+    "date": "1921 opening group",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/14700/photos/154231",
+    "ratio": 1.2698412698412698,
+    "light": "Other",
+    "seen": [
+      [
+        "Palace",
+        46,
+        50,
+        "Lobby and chandeliers, gallery attribution"
+      ]
+    ],
+    "look": "Lobby and chandeliers, gallery attribution",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM084",
+    "dimensions": "640 × 504",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f045",
+    "title": "Palace interior — lounge finish",
+    "date": "1921 opening group",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/14700/photos/154228",
+    "ratio": 1.2573673870333988,
+    "light": "Other",
+    "seen": [
+      [
+        "Palace",
+        50,
+        53,
+        "Furnished lounge, gallery attribution"
+      ]
+    ],
+    "look": "Furnished lounge, gallery attribution",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM085",
+    "dimensions": "640 × 509",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f046",
+    "title": "Palace temporary rooftop and marquee decoration",
+    "date": "1926 caption",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/14700/photos/195434",
+    "ratio": 1.6368286445012787,
+    "light": "Day",
+    "seen": [
+      [
+        "Palace",
+        56,
+        66,
+        "Decorated marquee"
+      ]
+    ],
+    "look": "Decorated marquee",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM086",
+    "dimensions": "640 × 391",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f047",
+    "title": "Palace — premiere advertising",
+    "date": "1939 caption",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/14700/photos/139493",
+    "ratio": 0.6375,
+    "light": "Other",
+    "seen": [],
+    "look": "The Palace is named in publicity artwork. No facade appears.",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM087",
+    "dimensions": "408 × 640",
+    "upgrade": false,
+    "kind": "Printed material"
+  },
+  {
+    "id": "elm-f048",
+    "title": "Palace — colonnade detail",
+    "date": "1921 opening group",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/14700/photos/154223",
+    "ratio": 0.7734375,
+    "light": "Other",
+    "seen": [
+      [
+        "Palace",
+        45,
+        50,
+        "Interior columns, gallery attribution"
+      ]
+    ],
+    "look": "Interior columns, gallery attribution",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM088",
+    "dimensions": "495 × 640",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f049",
+    "title": "Palace — overhead banner and linework",
+    "date": "1922 caption",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/14700/photos/167566",
+    "ratio": 1.1408199643493762,
+    "light": "Day",
+    "seen": [
+      [
+        "Palace",
+        40,
+        70,
+        "Distant exterior under the Palace contest banner, probable"
+      ]
+    ],
+    "look": "Distant exterior under the Palace contest banner, probable",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM089",
+    "dimensions": "640 × 561",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f050",
+    "title": "Grant and McCrory promotion with the Palace",
+    "date": "1929 caption",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/14700/photos/156741",
+    "ratio": 0.8109375,
+    "light": "Other",
+    "seen": [],
+    "look": "A Palace promotion in a store display. The host storefront needs confirmation.",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM090",
+    "dimensions": "519 × 640",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f051",
+    "title": "Palace — arched interior ornament",
+    "date": "1921 opening group",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/14700/photos/113865",
+    "ratio": 0.6794425087108014,
+    "light": "Other",
+    "seen": [
+      [
+        "Palace",
+        56,
+        44,
+        "Ornamental arch, gallery attribution"
+      ]
+    ],
+    "look": "Ornamental arch, gallery attribution",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM091",
+    "dimensions": "390 × 574",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f052",
+    "title": "Tower — rear auditorium wall",
+    "date": "c. February 1937",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/19850/photos/197349",
+    "ratio": 1.6284987277353689,
+    "light": "Day",
+    "seen": [
+      [
+        "Petroleum",
+        48,
+        46,
+        "Rear Tower Theatre wall"
+      ]
+    ],
+    "look": "Rear Tower Theatre wall",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM092",
+    "dimensions": "640 × 393",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f053",
+    "title": "Tower — box-office glazing and soffit",
+    "date": "February 1937",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/19850/photos/197347",
+    "ratio": 0.7328125,
+    "light": "Other",
+    "seen": [
+      [
+        "Petroleum",
+        58,
+        52,
+        "Tower box office and lights, gallery attribution"
+      ]
+    ],
+    "look": "Tower box office and lights, gallery attribution",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM093",
+    "dimensions": "469 × 640",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f054",
+    "title": "Tower — entrance passage through the office building",
+    "date": "February 1937",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/19850/photos/197344",
+    "ratio": 1.4253897550111359,
+    "light": "Other",
+    "seen": [
+      [
+        "Petroleum",
+        54,
+        48,
+        "Entrance passage, gallery attribution"
+      ]
+    ],
+    "look": "Entrance passage, gallery attribution",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM094",
+    "dimensions": "640 × 449",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f055",
+    "title": "Tower — view down the auditorium",
+    "date": "Undated",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/19850/photos/86316",
+    "ratio": 1.170018281535649,
+    "light": "Other",
+    "seen": [
+      [
+        "Petroleum",
+        52,
+        54,
+        "Tower auditorium, gallery attribution"
+      ]
+    ],
+    "look": "Tower auditorium, gallery attribution",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM095",
+    "dimensions": "640 × 547",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f056",
+    "title": "Tower — oversized promotion in a later period",
+    "date": "Later campaign",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/19850/photos/88235",
+    "ratio": 1.2403100775193798,
+    "light": "Day",
+    "seen": [
+      [
+        "Petroleum",
+        46,
+        44,
+        "Tower campaign frontage, gallery attribution"
+      ]
+    ],
+    "look": "Tower campaign frontage, gallery attribution",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM096",
+    "dimensions": "640 × 516",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f057",
+    "title": "Later night exposure",
+    "date": "Undated",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by Don Lewis",
+    "source": "https://cinematreasures.org/theaters/19850/photos/56721",
+    "ratio": 1.5533980582524272,
+    "light": "Night",
+    "seen": [
+      [
+        "Majestic",
+        71,
+        33,
+        "Vertical blade"
+      ],
+      [
+        "Petroleum",
+        47,
+        66,
+        "Tower blade"
+      ]
+    ],
+    "look": "Vertical blade · Tower blade",
+    "caveat": "Compare F070. These appear to reproduce the same photograph.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM097",
+    "dimensions": "640 × 412",
+    "upgrade": false,
+    "kind": "Photograph",
+    "related": "elm-f070"
+  },
+  {
+    "id": "elm-f058",
+    "title": "Tower — later marquee installation",
+    "date": "Late 1950s or later",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/19850/photos/86362",
+    "ratio": 0.76875,
+    "light": "Other",
+    "seen": [
+      [
+        "Petroleum",
+        48,
+        52,
+        "Tower marquee, gallery attribution"
+      ]
+    ],
+    "look": "Tower marquee, gallery attribution",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM098",
+    "dimensions": "492 × 640",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f059",
+    "title": "Melba — campaign front and entry depth",
+    "date": "1932 caption",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/7012/photos/233648",
+    "ratio": 1.8443804034582132,
+    "light": "Day",
+    "seen": [
+      [
+        "Melba",
+        52,
+        27,
+        "Name on the marquee"
+      ]
+    ],
+    "look": "Name on the marquee",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM099",
+    "dimensions": "640 × 347",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f060",
+    "title": "Hope Theatre — charity promotion before Melba",
+    "date": "Early Hope period",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "source": "https://cinematreasures.org/theaters/7012/photos/174810",
+    "ratio": 1.282565130260521,
+    "light": "Day",
+    "seen": [],
+    "look": "The Hope Theatre poster stands in the street. The theater itself cannot be placed in the frame.",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM100",
+    "dimensions": "640 × 499",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f061",
+    "title": "Hope/Melba — auditorium trade photograph",
+    "date": "Issue dated June 24, 1922. Exposure unknown",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by dbellis54",
+    "source": "https://cinematreasures.org/theaters/7012/photos/475548",
+    "ratio": 1.2211538461538463,
+    "light": "Other",
+    "seen": [
+      [
+        "Melba",
+        54,
+        47,
+        "Hope auditorium on the Melba site, trade publication attribution"
+      ]
+    ],
+    "look": "Hope auditorium on the Melba site, trade publication attribution",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM101",
+    "dimensions": "254 × 208",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f062",
+    "title": "Tower audience — Francis Photographers",
+    "date": "Undated",
+    "place": "Elm Street",
+    "credit": "Francis Photographers · UNT · Spotlight on North Texas · UNT Media Library",
+    "source": "https://texashistory.unt.edu/ark:/67531/metapth1034589/",
+    "ratio": 1.2280701754385965,
+    "light": "Other",
+    "seen": [
+      [
+        "Petroleum",
+        49,
+        53,
+        "UNT identifies the Tower auditorium"
+      ]
+    ],
+    "look": "UNT identifies the Tower auditorium",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "policy": "https://texashistory.unt.edu/about/portal/policies/",
+    "ref": "ELM103",
+    "dimensions": "700 × 570",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f063",
+    "title": "Majestic — east-end queue and street wall",
+    "date": "16 Oct 1933",
+    "place": "Elm Street",
+    "credit": "UNT · Spotlight on North Texas · UNT Media Library",
+    "source": "https://texashistory.unt.edu/ark:/67531/metapth1034874/",
+    "ratio": 1.218026796589525,
+    "light": "Day",
+    "seen": [
+      [
+        "Majestic",
+        74,
+        23,
+        "Queue under the Majestic marquee"
+      ],
+      [
+        "Melba",
+        51,
+        18,
+        "Melba blade down the block"
+      ],
+      [
+        "Titche",
+        28,
+        33,
+        "Titche blade on the left"
+      ],
+      [
+        "Volk",
+        33,
+        29,
+        "Volk sign beyond Titche"
+      ]
+    ],
+    "look": "Queue under the Majestic marquee · Melba blade down the block · Titche blade on the left · Volk sign beyond Titche",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "policy": "https://texashistory.unt.edu/about/portal/policies/",
+    "ref": "ELM104",
+    "dimensions": "1000 × 821",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f064",
+    "title": "Majestic gallery — earlier exterior and tower context",
+    "date": "1931 caption",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by DavidZornig",
+    "source": "https://cinematreasures.org/theaters/227/photos/294407",
+    "ratio": 0.7078125,
+    "light": "Day",
+    "seen": [
+      [
+        "Petroleum",
+        47,
+        35,
+        "Setback tower"
+      ],
+      [
+        "Majestic",
+        78,
+        69,
+        "Vertical theater sign"
+      ]
+    ],
+    "look": "Setback tower · Vertical theater sign",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM105",
+    "dimensions": "453 × 640",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f065",
+    "title": "Queue on Theater Row during the Cinerama era",
+    "date": "1955",
+    "place": "Elm Street",
+    "credit": "UNT · Spotlight on North Texas · UNT Media Library",
+    "source": "https://texashistory.unt.edu/ark:/67531/metapth1034482/",
+    "ratio": 0.803,
+    "light": "Day",
+    "seen": [
+      [
+        "Melba",
+        28,
+        31,
+        "Cinerama marquee above the queue"
+      ],
+      [
+        "Majestic",
+        81,
+        39,
+        "Vertical blade beyond the crowd"
+      ]
+    ],
+    "look": "Cinerama marquee above the queue · Vertical blade beyond the crowd",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "policy": "https://texashistory.unt.edu/about/portal/policies/",
+    "ref": "ELM106",
+    "dimensions": "803 × 1000",
+    "upgrade": true,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f066",
+    "title": "Palace and Dairy Queen — late exterior",
+    "date": "1969",
+    "place": "Elm Street",
+    "credit": "UNT · Spotlight on North Texas · UNT Media Library",
+    "source": "https://texashistory.unt.edu/ark:/67531/metapth1034555/",
+    "ratio": 0.778642936596218,
+    "light": "Night",
+    "seen": [
+      [
+        "Palace",
+        47,
+        46,
+        "Illuminated Palace blade"
+      ],
+      [
+        "@haverty",
+        88,
+        67,
+        "Haverty’s blade"
+      ],
+      [
+        "Petroleum",
+        95,
+        69,
+        "Tower sign at edge, probable"
+      ]
+    ],
+    "look": "Illuminated Palace blade · Haverty’s blade · Tower sign at edge, probable",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "policy": "https://texashistory.unt.edu/about/portal/policies/",
+    "ref": "ELM107",
+    "dimensions": "700 × 899",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f067",
+    "title": "Majestic queue beneath the later canopy",
+    "date": "1967",
+    "place": "Elm Street",
+    "credit": "Francis Photographers · UNT · Spotlight on North Texas · UNT Media Library",
+    "source": "https://texashistory.unt.edu/ark:/67531/metapth1034618/",
+    "ratio": 1.2345679012345678,
+    "light": "Day",
+    "seen": [
+      [
+        "Majestic",
+        55,
+        36,
+        "Vertical sign and long canopy"
+      ]
+    ],
+    "look": "Vertical sign and long canopy",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "policy": "https://texashistory.unt.edu/about/portal/policies/",
+    "ref": "ELM108",
+    "dimensions": "1000 × 810",
+    "upgrade": true,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f068",
+    "title": "Melba and early 3-D publicity",
+    "date": "1952 catalog label",
+    "place": "Elm Street",
+    "credit": "UNT · Spotlight on North Texas · UNT Media Library",
+    "source": "https://texashistory.unt.edu/ark:/67531/metapth1034835/",
+    "ratio": 1.2594458438287153,
+    "light": "Day",
+    "seen": [
+      [
+        "Melba",
+        57,
+        35,
+        "Bwana Devil display under the Melba name"
+      ]
+    ],
+    "look": "Bwana Devil display under the Melba name",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "policy": "https://texashistory.unt.edu/about/portal/policies/",
+    "ref": "ELM110",
+    "dimensions": "1000 × 794",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f069",
+    "title": "Melba — evening sidewalk queue",
+    "date": "1955 caption",
+    "place": "Elm Street",
+    "credit": "R. C. Hickman · Briscoe Center / Cinema Treasures",
+    "source": "https://cinematreasures.org/theaters/7012/photos/140208",
+    "ratio": 1.2723658051689861,
+    "light": "Night",
+    "seen": [
+      [
+        "Melba",
+        65,
+        26,
+        "Cinerama awning above the queue"
+      ]
+    ],
+    "look": "Cinerama awning above the queue",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM111",
+    "dimensions": "640 × 503",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f070",
+    "title": "Majestic and Tower — later color comparison",
+    "date": "1957 caption",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by DavidZornig",
+    "source": "https://cinematreasures.org/theaters/227/photos/304668",
+    "ratio": 1.5609756097560976,
+    "light": "Night",
+    "seen": [
+      [
+        "Majestic",
+        71,
+        33,
+        "Vertical blade"
+      ],
+      [
+        "Petroleum",
+        47,
+        66,
+        "Tower blade"
+      ]
+    ],
+    "look": "Vertical blade · Tower blade",
+    "caveat": "Compare F057. Treat the repeated view as one source of visual evidence.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM112",
+    "dimensions": "640 × 410",
+    "upgrade": false,
+    "kind": "Photograph",
+    "related": "elm-f057"
+  },
+  {
+    "id": "elm-f071",
+    "title": "Majestic — side of the later marquee",
+    "date": "1969 caption",
+    "place": "Elm Street",
+    "credit": "Cinema Treasures · posted by 50sSNIPES",
+    "source": "https://cinematreasures.org/theaters/227/photos/300545",
+    "ratio": 1.8028169014084507,
+    "light": "Day",
+    "seen": [
+      [
+        "Majestic",
+        47,
+        44,
+        "Rounded marquee and lettering"
+      ]
+    ],
+    "look": "Rounded marquee and lettering",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "policy": "https://cinematreasures.org/terms",
+    "ref": "ELM113",
+    "dimensions": "640 × 355",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f072",
+    "title": "Earlier Theater Row in neon",
+    "date": "1929",
+    "place": "Elm Street",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2015/08/04/dazzling-neon-theater-row-1929/",
+    "ratio": 1.4970760233918128,
+    "light": "Night",
+    "seen": [
+      [
+        "@mirror",
+        11,
+        28,
+        "Ritz sign at 1517 Elm"
+      ],
+      [
+        "Capitol",
+        33,
+        45,
+        "Capitol arch"
+      ],
+      [
+        "Rialto",
+        47,
+        52,
+        "Earlier Old Mill site"
+      ],
+      [
+        "Palace",
+        68,
+        60,
+        "Vertical sign"
+      ]
+    ],
+    "look": "Ritz sign at 1517 Elm · Capitol arch · Earlier Old Mill site · Vertical sign",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2015/08/04/dazzling-neon-theater-row-1929/",
+    "ref": "ELM116",
+    "dimensions": "256 × 171",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f073",
+    "title": "Schulte Cigars at Elm and Akard",
+    "date": "c. 1923",
+    "place": "Elm Street",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2023/06/05/schulte-cigars-elm-akard-ca-1923/",
+    "ratio": 1.25,
+    "light": "Day",
+    "seen": [
+      [
+        "@schulte",
+        51,
+        44,
+        "Schulte Cigars at the southwest corner of Elm and Akard"
+      ]
+    ],
+    "look": "Schulte Cigars at the southwest corner of Elm and Akard",
+    "caveat": "The earlier 1416 Elm storefront and Zesmer’s Bootery at 1412 predate the survey. The map locates the corner only. The survey lists 1414 Elm.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2023/06/05/schulte-cigars-elm-akard-ca-1923/",
+    "ref": "ELM118",
+    "dimensions": "1000 × 800",
+    "upgrade": true,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f074",
+    "title": "Thomas Confectionery and Marjdon",
+    "date": "1920s",
+    "place": "Elm Street",
+    "credit": "Frank Rogers · via Flashback Dallas",
+    "source": "https://flashbackdallas.com/2023/09/25/1500-block-of-elm-1920s/",
+    "ratio": 0.8124341412012644,
+    "light": "Day",
+    "seen": [
+      [
+        "@thomas",
+        49,
+        63,
+        "Thomas Confectionery and Marjdon at 1508–10 Elm"
+      ]
+    ],
+    "look": "Thomas Confectionery and Marjdon at 1508–10 Elm",
+    "caveat": "The adjacent Rogers exposure F075 overlaps at Marjdon. These are separate photographs.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2023/09/25/1500-block-of-elm-1920s/",
+    "ref": "ELM119",
+    "dimensions": "771 × 949",
+    "upgrade": true,
+    "kind": "Photograph",
+    "related": "elm-f075"
+  },
+  {
+    "id": "elm-f075",
+    "title": "Leelands and Fields Millinery",
+    "date": "1920s",
+    "place": "Elm Street",
+    "credit": "Frank Rogers · via Flashback Dallas",
+    "source": "https://flashbackdallas.com/2023/09/25/1500-block-of-elm-1920s/",
+    "ratio": 0.795,
+    "light": "Day",
+    "seen": [
+      [
+        "@leelands",
+        17,
+        51,
+        "Leelands lettering"
+      ],
+      [
+        "@fields",
+        50,
+        54,
+        "Fields Millinery storefront"
+      ],
+      [
+        "@thomas",
+        84,
+        54,
+        "Marjdon at the right edge"
+      ]
+    ],
+    "look": "Leelands lettering · Fields Millinery storefront · Marjdon at the right edge",
+    "caveat": "F074 continues the shop row to the right. The two views overlap.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2023/09/25/1500-block-of-elm-1920s/",
+    "ref": "ELM119",
+    "dimensions": "795 × 1000",
+    "upgrade": true,
+    "kind": "Photograph",
+    "related": "elm-f074"
+  },
+  {
+    "id": "elm-f076",
+    "title": "Looking along Live Oak from Elm and Ervay",
+    "date": "c. 1950s–60s",
+    "place": "Elm Street",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2020/09/20/live-oak-from-elm-and-ervay/",
+    "ratio": 0.684931506849315,
+    "light": "Day",
+    "seen": [],
+    "look": "The article names Mayflower Coffee Shop, Medical Arts, Southland Life, Sheraton, Mexico City Cafe and Dallas Athletic Club. The tiny preview cannot place them reliably.",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2020/09/20/live-oak-from-elm-and-ervay/",
+    "ref": "ELM122",
+    "dimensions": "50 × 73",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f077",
+    "title": "Looking both ways at night",
+    "date": "Early to mid-1950s",
+    "place": "Elm Street",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2015/10/21/elm-street-at-night-coming-going-1950s/",
+    "ratio": 1.6129032258064515,
+    "light": "Night",
+    "seen": [
+      [
+        "@dundee",
+        13,
+        61,
+        "Dundee and Planters signs"
+      ],
+      [
+        "@dunton",
+        35,
+        45,
+        "Dunton’s vertical blade"
+      ],
+      [
+        "Palace",
+        57,
+        51,
+        "Green Palace sign"
+      ],
+      [
+        "Liggett",
+        80,
+        56,
+        "Later Mangel’s blade at 1700 Elm"
+      ]
+    ],
+    "look": "Dundee and Planters signs · Dunton’s vertical blade · Green Palace sign · Later Mangel’s blade at 1700 Elm",
+    "caveat": "Mangel’s at 1700 Elm is later than the model date.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2015/10/21/elm-street-at-night-coming-going-1950s/",
+    "ref": "ELM125",
+    "dimensions": "1000 × 620",
+    "upgrade": true,
+    "kind": "Illustration"
+  },
+  {
+    "id": "elm-f078",
+    "title": "Palace approach",
+    "date": "1957 estimate",
+    "place": "Elm Street",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2016/12/09/whats-playing-at-the-palace-1950s/",
+    "ratio": 1.5649452269170578,
+    "light": "Night",
+    "seen": [
+      [
+        "Palace",
+        90,
+        41,
+        "Vertical Palace blade at right"
+      ]
+    ],
+    "look": "Vertical Palace blade at right",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2016/12/09/whats-playing-at-the-palace-1950s/",
+    "ref": "ELM126",
+    "dimensions": "1000 × 639",
+    "upgrade": true,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f079",
+    "title": "The Fox and its neighbors before the collapse",
+    "date": "1920s",
+    "place": "Elm Street",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2014/07/10/building-collapse-on-elm-street-1955/",
+    "ratio": 1.0704918032786885,
+    "light": "Day",
+    "seen": [
+      [
+        "Cinema",
+        38,
+        51,
+        "Fox marquee"
+      ],
+      [
+        "@collapse",
+        32,
+        66,
+        "Cafeteria frontage at 1409 before the collapse"
+      ]
+    ],
+    "look": "Fox marquee · Cafeteria frontage at 1409 before the collapse",
+    "caveat": "Pre-collapse view from the 1920s. The article describes a June 1955 event.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2014/07/10/building-collapse-on-elm-street-1955/",
+    "ref": "ELM128",
+    "dimensions": "653 × 610",
+    "upgrade": true,
+    "kind": "Photograph",
+    "related": "elm-f080"
+  },
+  {
+    "id": "elm-f080",
+    "title": "The collapse beside the Fox",
+    "date": "June 1, 1955 event",
+    "place": "Elm Street",
+    "credit": "UNT · Portal to Texas History",
+    "source": "https://texashistory.unt.edu/ark:/67531/metapth117331/",
+    "ratio": 1.2422360248447204,
+    "light": "Night",
+    "seen": [
+      [
+        "Cinema",
+        65,
+        13,
+        "Fox blade to the right of the wreckage"
+      ],
+      [
+        "@collapse",
+        44,
+        26,
+        "Damaged structure beside the Fox"
+      ]
+    ],
+    "look": "Fox blade to the right of the wreckage · Damaged structure beside the Fox",
+    "caveat": "June 1, 1955 is the event date. UNT assigns creation to the 1980s. The date of this copy is distinct from the scene.",
+    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "policy": "https://texashistory.unt.edu/about/portal/policies/",
+    "ref": "ELM129",
+    "dimensions": "1000 × 805",
+    "upgrade": true,
+    "kind": "Photograph",
+    "related": "elm-f079"
+  },
+  {
+    "id": "elm-f081",
+    "title": "Fox exterior near the collapse date",
+    "date": "1955-01",
+    "place": "Elm Street",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/2752/",
+    "ratio": 1.2861736334405145,
+    "light": "Day",
+    "seen": [
+      [
+        "Cinema",
+        54,
+        53,
+        "Fox Burlesque entrance"
+      ]
+    ],
+    "look": "Fox Burlesque entrance",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM130",
+    "dimensions": "400 × 311",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f082",
+    "title": "Commerce and Lamar",
+    "date": "1940s–1950s",
+    "place": "Commerce at Lamar",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2021/08/16/downtown-dallas-in-color-1940s-1950s/",
+    "ratio": 1.5313935681470139,
+    "light": "Day",
+    "seen": [
+      [
+        "Merchants",
+        60,
+        43,
+        "Wholesale Merchants sign"
+      ],
+      [
+        "Dorsey",
+        40,
+        48,
+        "Dorsey sign"
+      ],
+      [
+        "Padgitt",
+        34,
+        41,
+        "Padgitt Bros. wall lettering"
+      ],
+      [
+        "One",
+        33,
+        21,
+        "Probable Santa Fe tower behind Padgitt"
+      ]
+    ],
+    "look": "Wholesale Merchants sign · Dorsey sign · Padgitt Bros. wall lettering · Probable Santa Fe tower behind Padgitt",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2021/08/16/downtown-dallas-in-color-1940s-1950s/",
+    "ref": "ELM134",
+    "dimensions": "1000 × 653",
+    "upgrade": true,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f083",
+    "title": "Elm west from the Majestic vicinity",
+    "date": "1920s",
+    "place": "Elm Street",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2016/05/09/elm-street-1920s/",
+    "ratio": 1.6277056277056277,
+    "light": "Day",
+    "seen": [
+      [
+        "Melba",
+        81,
+        37,
+        "Melba blade on the right"
+      ]
+    ],
+    "look": "Melba blade on the right",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2016/05/09/elm-street-1920s/",
+    "ref": "ELM135",
+    "dimensions": "752 × 462",
+    "upgrade": true,
+    "kind": "Illustration"
+  },
+  {
+    "id": "elm-f084",
+    "title": "East on Elm from Exchange Place",
+    "date": "Early 1910s interpretation",
+    "place": "Elm Street",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2022/10/25/east-on-elm/",
+    "ratio": 1.2836970474967908,
+    "light": "Day",
+    "seen": [
+      [
+        "Wilson",
+        46,
+        44,
+        "Dark Wilson annex"
+      ],
+      [
+        "Praetorian",
+        69,
+        36,
+        "White tower above the shops"
+      ]
+    ],
+    "look": "Dark Wilson annex · White tower above the shops",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2022/10/25/east-on-elm/",
+    "ref": "ELM137",
+    "dimensions": "1000 × 779",
+    "upgrade": true,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f085",
+    "title": "Commerce and Record — adjacent control",
+    "date": "1946",
+    "place": "Commerce at Record",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2016/03/18/commerce-record-streets-1946/",
+    "ratio": 1.834862385321101,
+    "light": "Day",
+    "seen": [
+      [
+        "Katy",
+        8,
+        23,
+        "Cornice at Commerce and Market"
+      ],
+      [
+        "Magnolia",
+        17,
+        26,
+        "Distant Pegasus and tower"
+      ]
+    ],
+    "look": "Cornice at Commerce and Market · Distant Pegasus and tower",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2016/03/18/commerce-record-streets-1946/",
+    "ref": "ELM140",
+    "dimensions": "1000 × 545",
+    "upgrade": true,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f086",
+    "title": "Whittle Music — Elm and Murphy",
+    "date": "1952-04-25",
+    "place": "Elm Street",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/1989/",
+    "ratio": 1.4234875444839858,
+    "light": "Day",
+    "seen": [
+      [
+        "@whittle",
+        57,
+        47,
+        "Whittle Music at the Murphy corner, probable site only"
+      ]
+    ],
+    "look": "Whittle Music at the Murphy corner, probable site only",
+    "caveat": "The Murphy corner is a site association. Verify 1108 Elm against the survey address range.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM143",
+    "dimensions": "400 × 281",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f087",
+    "title": "Community Finance and Thrift on Elm",
+    "date": "Undated",
+    "place": "Elm Street",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/521/",
+    "ratio": 0.8175,
+    "light": "Day",
+    "seen": [
+      [
+        "@finance",
+        55,
+        65,
+        "Community Finance and Thrift storefront. Probable corner at 1301 Elm."
+      ]
+    ],
+    "look": "Community Finance and Thrift storefront. Probable corner at 1301 Elm.",
+    "caveat": "UTA identifies the business. The 1956 Dallas City Directory, page 2038, lists 1301 Elm. The undated image does not establish its 1947 tenant or the date of the facade.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM144",
+    "dimensions": "327 × 400",
+    "upgrade": false,
+    "kind": "Photograph",
+    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3449/"
+  },
+  {
+    "id": "elm-f088",
+    "title": "Southland Building Annex — identity check",
+    "date": "1953-10-21",
+    "place": "Downtown Dallas",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/1972/",
+    "ratio": 0.71,
+    "light": "Day",
+    "seen": [],
+    "look": "Southland Building Annex. Verify the address before matching a survey parcel or the hotel.",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM145",
+    "dimensions": "284 × 400",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f089",
+    "title": "Mercantile tower from the street",
+    "date": "1953-02-27",
+    "place": "Main Street",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/3955/",
+    "ratio": 0.805,
+    "light": "Day",
+    "seen": [
+      [
+        "Merc",
+        49,
+        46,
+        "Clock tower seen through branches"
+      ]
+    ],
+    "look": "Clock tower seen through branches",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM146",
+    "dimensions": "322 × 400",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f090",
+    "title": "Triple underpass — parade and street approaches",
+    "date": "1948",
+    "place": "Triple Underpass",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/4394/",
+    "ratio": 1.1730205278592376,
+    "light": "Day",
+    "seen": [
+      [
+        "Merc",
+        46,
+        8,
+        "Probable clock tower on the skyline"
+      ],
+      [
+        "Courthouse",
+        48,
+        35,
+        "Old Red roof and corner turrets"
+      ],
+      [
+        "Criminal",
+        35,
+        33,
+        "Probable courts building on the north side of Main"
+      ],
+      [
+        "Elm",
+        14,
+        32,
+        "Probable warehouse at Elm and Houston"
+      ]
+    ],
+    "look": "Probable clock tower on the skyline · Old Red roof and corner turrets · Probable courts building on the north side of Main · Probable warehouse at Elm and Houston",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM147",
+    "dimensions": "400 × 341",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f091",
+    "title": "Commerce bridge looking back at downtown",
+    "date": "1951-11-10",
+    "place": "Commerce Street bridge",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/4091/",
+    "ratio": 1.2618296529968454,
+    "light": "Day",
+    "seen": [
+      [
+        "Magnolia",
+        47,
+        53,
+        "Pegasus silhouette"
+      ],
+      [
+        "Merc",
+        66,
+        52,
+        "Clock tower with spire"
+      ]
+    ],
+    "look": "Pegasus silhouette · Clock tower with spire",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM148",
+    "dimensions": "400 × 317",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f092",
+    "title": "Downtown skyline from an approach",
+    "date": "1953-06-25",
+    "place": "Downtown Dallas",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/1939/",
+    "ratio": 1.4184397163120568,
+    "light": "Day",
+    "seen": [
+      [
+        "Merc",
+        40,
+        41,
+        "Probable tall light tower near the center"
+      ],
+      [
+        "Magnolia",
+        53,
+        40,
+        "Probable Pegasus silhouette"
+      ]
+    ],
+    "look": "Probable tall light tower near the center · Probable Pegasus silhouette",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM149",
+    "dimensions": "400 × 282",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f093",
+    "title": "Aerial looking northwest",
+    "date": "Undated",
+    "place": "Downtown Dallas",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/258/",
+    "ratio": 1.2578616352201257,
+    "light": "Day",
+    "seen": [],
+    "look": "Northwest aerial. Orient the rail approaches against the 1945 mosaic before placing buildings.",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM150",
+    "dimensions": "400 × 318",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f094",
+    "title": "Aerial looking south across downtown",
+    "date": "Undated",
+    "place": "Downtown Dallas",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/278/",
+    "ratio": 1.3157894736842106,
+    "light": "Day",
+    "seen": [],
+    "look": "Southward view over the northern neighborhoods. The foreground blocks need registration.",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM151",
+    "dimensions": "400 × 304",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f095",
+    "title": "Aerial — block and rooftop study",
+    "date": "Undated",
+    "place": "Downtown Dallas",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/287/",
+    "ratio": 1.2779552715654952,
+    "light": "Day",
+    "seen": [],
+    "look": "An L-shaped block dominates the foreground. A roof match alone is inconclusive.",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM152",
+    "dimensions": "400 × 313",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f096",
+    "title": "Aerial — high-contrast skyline",
+    "date": "Undated",
+    "place": "Downtown Dallas",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/68/",
+    "ratio": 1.2578616352201257,
+    "light": "Night",
+    "seen": [
+      [
+        "Merc",
+        44,
+        41,
+        "Probable illuminated clock tower"
+      ]
+    ],
+    "look": "Probable illuminated clock tower",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM153",
+    "dimensions": "400 × 318",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f097",
+    "title": "Aerial — downtown core and street grid",
+    "date": "Undated",
+    "place": "Downtown Dallas",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/271/",
+    "ratio": 1.2698412698412698,
+    "light": "Day",
+    "seen": [
+      [
+        "Merc",
+        74,
+        24,
+        "Setback clock tower and long shadow"
+      ]
+    ],
+    "look": "Setback clock tower and long shadow",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM154",
+    "dimensions": "400 × 315",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f098",
+    "title": "The Jefferson and the Texan",
+    "date": "Undated",
+    "place": "Houston Street",
+    "credit": "UTA Special Collections · UTA",
+    "source": "https://mavmatrix.uta.edu/specialcollections_startelegramundated/26/",
+    "ratio": 1.3605442176870748,
+    "light": "Day",
+    "seen": [
+      [
+        "Jefferson",
+        56,
+        33,
+        "Hotel name on roof"
+      ],
+      [
+        "Texan",
+        12,
+        50,
+        "Hotel at left identified by UTA"
+      ],
+      [
+        "Perkins",
+        95,
+        44,
+        "UTA identifies the warehouse at right"
+      ]
+    ],
+    "look": "Hotel name on roof · Hotel at left identified by UTA · UTA identifies the warehouse at right",
+    "caveat": "The Jefferson, Texan and Perkins identifications follow UTA. Verify the warehouse position against the block plan.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM155",
+    "dimensions": "400 × 294",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f099",
+    "title": "Earlier downtown transit",
+    "date": "c. 1890–1919",
+    "place": "Downtown Dallas",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/3916/",
+    "ratio": 1.2903225806451613,
+    "light": "Day",
+    "seen": [],
+    "look": "Streetcar and horse traffic. The street and early shop addresses need confirmation.",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM156",
+    "dimensions": "400 × 310",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f100",
+    "title": "Early scene near Main, Houston and Commerce",
+    "date": "c. 1890–1919",
+    "place": "Courthouse Square",
+    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/3919/",
+    "ratio": 0.785,
+    "light": "Day",
+    "seen": [
+      [
+        "Courthouse",
+        32,
+        25,
+        "Earlier courthouse tower behind the shop"
+      ]
+    ],
+    "look": "Earlier courthouse tower behind the shop",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM157",
+    "dimensions": "314 × 400",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f101",
+    "title": "Early Dallas car or interurban",
+    "date": "c. 1920",
+    "place": "Downtown Dallas",
+    "credit": "UTA Special Collections · UTA",
+    "source": "https://mavmatrix.uta.edu/specialcollections_startelegram1920s/235/",
+    "ratio": 1.3888888888888888,
+    "light": "Day",
+    "seen": [],
+    "look": "The station behind the interurban is unidentified. Check roof and platform plans.",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
+    "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "ref": "ELM158",
+    "dimensions": "400 × 288",
+    "upgrade": false,
+    "kind": "Photograph"
+  },
+  {
+    "id": "elm-f102",
+    "title": "Elm Street from Akard — daytime illustration",
+    "date": "Undated",
+    "place": "Elm Street",
+    "credit": "cardcow.com",
+    "source": "https://www.cardcow.com/311976/dallas-texas-elm-street-from-akard/",
+    "ratio": 1.592,
+    "light": "Day",
+    "seen": [
+      [
+        "Wilson",
+        67,
+        39,
+        "Titche lettering on the earlier Wilson annex"
+      ],
+      [
+        "@green",
+        89,
+        9,
+        "W. A. Green lettering"
+      ],
+      [
+        "@thomas",
+        92,
+        46,
+        "Rex Theatre on the later shop site"
+      ]
+    ],
+    "look": "Titche lettering on the earlier Wilson annex · W. A. Green lettering · Rex Theatre on the later shop site",
+    "caveat": "Titche signage belongs to its earlier location in the Wilson annex.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://www.cardcow.com/311976/dallas-texas-elm-street-from-akard/",
+    "ref": "ELM165",
+    "dimensions": "796 × 500",
+    "upgrade": true,
+    "kind": "Illustration"
+  },
+  {
+    "id": "elm-f103",
+    "title": "Elm west from St. Paul",
+    "date": "Undated",
+    "place": "Elm Street",
+    "credit": "cardcow.com",
+    "source": "https://www.cardcow.com/311974/dallas-texas-elm-street-west-from-paul/",
+    "ratio": 1.584,
+    "light": "Day",
+    "seen": [
+      [
+        "Wilson",
+        32,
+        47,
+        "Rounded corner and taller annex behind"
+      ]
+    ],
+    "look": "Rounded corner and taller annex behind",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://www.cardcow.com/311974/dallas-texas-elm-street-west-from-paul/",
+    "ref": "ELM166",
+    "dimensions": "792 × 500",
+    "upgrade": true,
+    "kind": "Illustration"
+  },
+  {
+    "id": "elm-f104",
+    "title": "The shopping center — Wilson corner context",
+    "date": "Undated",
+    "place": "Main at Ervay",
+    "credit": "cardcow.com",
+    "source": "https://www.cardcow.com/909793/dallas-texas-shopping-center/",
+    "ratio": 1.584,
+    "light": "Day",
+    "seen": [
+      [
+        "Wilson",
+        46,
+        31,
+        "Rounded corner and upper arches"
+      ]
+    ],
+    "look": "Rounded corner and upper arches",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://www.cardcow.com/909793/dallas-texas-shopping-center/",
+    "ref": "ELM167",
+    "dimensions": "792 × 500",
+    "upgrade": true,
+    "kind": "Illustration"
+  },
+  {
+    "id": "elm-f105",
+    "title": "Main at Ervay — the other Wilson exposure",
+    "date": "Earlier downtown comparison",
+    "place": "Main at Ervay",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2017/09/05/main-and-ervay-the-favorite-downtown-view-of-postcard-publishers/",
+    "ratio": 1.6286644951140066,
+    "light": "Day",
+    "seen": [
+      [
+        "Wilson",
+        89,
+        33,
+        "Curved corner at Main and Ervay"
+      ],
+      [
+        "Neiman",
+        17,
+        48,
+        "Earlier Neiman Marcus frontage"
+      ]
+    ],
+    "look": "Curved corner at Main and Ervay · Earlier Neiman Marcus frontage",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2017/09/05/main-and-ervay-the-favorite-downtown-view-of-postcard-publishers/",
+    "ref": "ELM168",
+    "dimensions": "1000 × 614",
+    "upgrade": true,
+    "kind": "Illustration"
+  },
+  {
+    "id": "elm-f106",
+    "title": "Dallas from the air — August 1945 comparison",
+    "date": "August 20, 1945 article label",
+    "place": "Downtown Dallas",
+    "credit": "Paula Bosse · Flashback Dallas",
+    "source": "https://flashbackdallas.com/2020/08/20/august-20-1945/",
+    "ratio": 1.3128205128205128,
+    "light": "Day",
+    "seen": [],
+    "look": "Aerial published in August 1945. The camera axis and individual roofs remain unverified.",
+    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
+    "policy": "https://flashbackdallas.com/2020/08/20/august-20-1945/",
+    "ref": "ELM169",
+    "dimensions": "256 × 195",
+    "upgrade": false,
+    "kind": "Photograph"
+  }
+]

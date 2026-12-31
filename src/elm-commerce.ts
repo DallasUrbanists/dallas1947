@@ -311,20 +311,25 @@ function* buildElmCommerceLandmark(name,entries,level,study=false){
   })
   for(const [i,q]of [.205,.325,.417,.583,.675,.795].entries()){
    const h=i===2||i===3?12.61:corn
-   trim(w*q,(h+5.13)/2,.071,.069,h-5.13,.082,putty)
+   trim(w*q,(h+5.13)/2,.071,.069,h-5.13,.082,'ef542c')
   }
   times(9,i=>{
-   const u=(i+.5)*w/9,top=12.192+[0,0,.071,.297,.588,.297,.071,0,0][i]
+   const u=(i+.5)*w/9,top=12.192+[0,.077,.17,.358,.588,.358,.17,.077,0][i]
    trim(u,(top+corn)/2,.012,w/9,top-corn,.263,creamStone,1,true)
    trim(u,top,.047,w/9,.063,.319,stone)
+   // Shallow scallops above the six narrow lights. The backing
+   // retains the surveyed auditorium height.
+   loop(u,top,.061,w/18,.226,0,creamStone,0,Math.PI,mid?10:5)
   })
   const proj=2.65
+  const tubing='ffce7b'
+  m.illuminate(tubing,'ef542c')
   trim(x,4.195,proj,w-.19,1.51,proj+.025,charcoal,1,true)
   rect(x,4.345,proj+.033,w-.39,1.034,cream,1,-7.25)
   for(const t of [3.478,3.712,4.307,4.873])trim(x,t,proj+.077,w-.193,.055,.084,bronze)
   const bulbs=hi?64:mid?36:14
   for(const t of [3.57,4.955])times(bulbs,i=>rect(.26+(i+.5)*(w-.52)/bulbs,t,proj+.036,.071,.077,cream,1,-7.25))
-  if(mid)for(let j=0;j<4;j++)times(20,i=>trim(.62+i*(w-1.24)/19,3.417,.47+j*.65,.093,.064,.105,cream,1,true))
+  if(mid)for(let j=0;j<4;j++)times(20,i=>trim(.62+i*(w-1.24)/19,3.417,.47+j*.65,.093,.064,.105,tubing,1,true))
   // Anchor the double-sided blade and cap to the driving wall.
   trim(x,9.48,2.43,.52,9.11,2.454,'612f2d',1,true)
   const sidesOfSign=[[-1,0,2.43],[1,2.43,0]]
@@ -332,7 +337,7 @@ function* buildElmCommerceLandmark(name,entries,level,study=false){
    wall(at(.5+side*.26/w,-l/59.35),at(.5+side*.26/w,-h/59.35))
    rect(1.215,9.5,.036,2.254,8.975,'482929')
    for(const u of [.138,2.286])rect(u,9.5,.067,.055,8.92,cream,1,-7.25)
-   for(const [i,ch]of [...'RIALTO'].entries())title(ch,1.215,13.17-i*1.465,.084,1.67,1.09,cream)
+   for(const [i,ch]of [...'RIALTO'].entries())title(ch,1.215,13.17-i*1.465,.084,1.67,1.09,tubing)
   }
   wall(A,B)
   for(const q of [x-.19,x+.19])rect(q,9.5,2.47,.048,8.985,cream,1,-7.25)

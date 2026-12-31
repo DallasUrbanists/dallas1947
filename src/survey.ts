@@ -277,7 +277,8 @@ function storeBays(g,r,w,h,j,close,main,hash,trim){
  g.front(0,cap-.271,-.125,w-.07,.59,shade)
  if(name&&w>2.3)g.sign(0,cap-.269,-.174,Math.min(w*.935,name.length*.42+.44),.57,name,cream,shade)
  if(close)brow(g,w,cap+.076,trim,true)
- if(close&&h>3.38&&!classical&&!steel&&hash%4===1&&w>2.86&&!r.id.includes('1921')){
+ const elmCanvas=/^(A9S-P03|B10-P0[46789])$/.test(r.id)
+ if(!elmCanvas&&close&&h>3.38&&!classical&&!steel&&hash%4===1&&w>2.86&&!r.id.includes('1921')){
   const n=Math.ceil(w/.46)
   for(let k=0;k<n;k++){
    const a=-w*.49+.98*k*w/n,b=a+.98*w/n,c=k%2?shade:'e1c596'

@@ -8,7 +8,7 @@ const esc=(s='')=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').r
 const link=(k,label=name(k))=>`<a href="#${esc(k)}">${esc(label)}</a>`
 const readPref=(k,d)=>{try{return JSON.parse(localStorage.getItem('atlas.site.'+k))??d}catch{return d}}
 function save(k,v){try{localStorage.setItem('atlas.site.'+k,JSON.stringify(v))}catch{}}
-const picks=readPref('media',{}),openNodes=new Set(readPref('tree',['physical','systems']))
+const picks=readPref('media',{}),openNodes=new Set(readPref('tree',['physical','systems','sources']))
 let audit=false,current='',active,transition
 function theme(t){
  root.dataset.theme=t

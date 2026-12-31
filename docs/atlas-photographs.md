@@ -1,0 +1,23 @@
+# Atlas Photographs 01–03
+
+The Elm inventory contains 105 files from 90 source records plus two existing Kirby photos. F040 was an exact duplicate and stays retired. F011 is a searchable detail of F010. The shop row in F074 continues in F075. These are adjacent photographs, not independent support for a date. F057 and F070 may reproduce one exposure.
+
+Seven Elm records have matched models. The model date remains March 2, 1947. A link can indicate an earlier or later use of a site. The evidence cue explains what is visible. F030 has disputed dating and F080 distinguishes a historic event from the date assigned to the copy. F087 is a provisional address supported by a later directory. Open the source and evidence links before using any of these to modify a facade.
+
+## Building and photo navigation
+
+Each appearance in atlas/photographs.json is a building key, horizontal and vertical percentage of the full photograph, and a short visible cue. Keys prefixed with @ use a surveyed site until a full entry is available. The build validates the key and frame position and rejects duplicate relationships. The browser derives both directions from this one list. Never use the article URL to identify a photo. The 1946 Palace, 1948 premiere and 1965 Majestic share a source.
+
+The Palace → Theatre Row at night → Titche-Goettinger walk uses #buildings/Palace, #photos/elm-f007 and #buildings/Titche in the standalone Atlas. Number 3 identifies the Palace and 2 identifies Titche. From a building page, the corresponding pin is selected. A map button locates a subject, never an inferred camera location. Sign identifications and distant outlines remain reviewable interpretations. No building on a reversed view should be inferred from proximity alone.
+
+## Reproduction and checks
+
+Run node build.mjs and node tests/photographs.cjs. The release build uses source records, never the 105 research images or their thumbnails. Seven views have model previews and two previously licensed Kirby images remain available. Keep reproduction approval separate from identification.
+
+For a private review, extract the references folder from Elm_Evidence_01.zip. Extract the replacement files from Atlas_Copies_05.zip into that folder. The additional LOC frame has a different crop and does not replace the F008 comparison. Optional small JPEGs go in thumbs/Fnnn.jpg under the same folder. Run node tools/photographs-review.mjs INPUT_DIRECTORY OUTPUT_DIRECTORY with private directories outside the checkout. The helper validates all 105 hashes, preferring replacements, and writes a new self-contained HTML file. Run node tests/photographs.cjs PATH_TO_REVIEW_HTML. Never copy that file into the website tree.
+
+## Render record
+
+The camera settings in atlas/comparisons/cameras.json were selected on bf7c98d. The seven current views were captured again on the integrated March 2 game at High. The renderGameSha256 field identifies that standalone game. The offline recorder captured draws and uniforms from the game harness, rendered with SwiftShader GLES and the generated sign atlas. The capture uses the recorded aspect, lens and shift instead of the gameplay HUD projection. These are approximations. The original framing is preserved in each comparison and both panes share the pan and zoom settings. The slider is for qualitative comparison only.
+
+The refreshed images include the Elm and rooftop integration. The weather dial, lighting and sign dimensions remain estimates. Later programs, lighting and crowd events do not document the model date. The streetcar view shows a different vehicle. Check each exposure against the full archive copy before refining its camera.

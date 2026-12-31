@@ -292,6 +292,12 @@ function createWorldMap(entries,card){
  function geometry(key){
   const [type,id,part]=key.split('/')
   let paths=[],kind='street'
+  if(type==='photos'){
+   const site=photoData.sites[id]
+   if(!site)return null
+   kind='building'
+   paths=site.rings.map(path=>path.map(([x,y])=>[(x+96.7998)*93684/.3048,(32.7776-y)*110906/.3048]))
+  }
   if(type==='streets')paths=streetPages.mapPaths(id,part)
   if(type==='buildings'){
    const b=buildings.find(b=>b.key===id)
@@ -361,5 +367,5 @@ function createWorldMap(entries,card){
    host('inline',el.closest('.mainCard'))
   }
  }
- return {before,after,pin}
+ return {before,after,pin,showSubject(key,button){origin=button;pin();locate(key)}}
 }

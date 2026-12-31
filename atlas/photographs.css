@@ -1,0 +1,122 @@
+/* Atlas print cabinet. The image frame, not the viewport, owns marker coordinates. */
+#photos,.phRelated{container-type:inline-size;min-width:0}
+#photos [hidden],.phRelated [hidden]{display:none!important}
+#photos h1,.phRelated h2{margin:12px 0 6px}
+#photos h1{font-size:clamp(31px,4.6cqw,57px);line-height:1.08;letter-spacing:-.03em}
+#photos h2{font-size:clamp(21px,2.5cqw,29px);margin:0 0 10px}
+#photos p,.phRelated{line-height:1.5}
+#photos a,.phRelated a{color:var(--green)}
+.phLine,.phBar,.phBar>div,.phRow,.phCut{display:flex;align-items:center;gap:8px}
+.phLine,.phBar{justify-content:space-between;flex-wrap:wrap}
+.phLine,.phBar,.phTools,.phCut,.phRow,.phHint,.phCredit,.phCard{font:14px/1.45 "Segoe UI",sans-serif}
+.phLine h1,.phLine h2{font-family:Georgia,serif}
+.phLine{padding:5px 0 10px}
+.phMeta,#photos p.phMeta{font:650 12px/1.45 "Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--brick);margin:8px 0}
+.phTools{display:grid;grid-template-columns:1.8fr 1.4fr 1fr .8fr 1fr auto;align-items:end;gap:10px;background:var(--tint);padding:15px;margin:24px 0 18px;border-radius:6px}
+.phTools label{font-weight:600;min-width:0}
+.phTools :is(select,input),#photos button{font:inherit;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--green);padding:8px 12px;min-height:40px;cursor:pointer}
+.phTools :is(select,input){width:100%;min-width:0;margin-top:4px;text-overflow:ellipsis;box-sizing:border-box;font-weight:400;padding:8px}
+#photos button:is(:hover,[aria-pressed=true]){background:var(--green);color:var(--card)}
+.phGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(255px,100%),1fr));gap:22px 18px}
+.phGrid a.phCard{display:flex;flex-direction:column;align-items:stretch;text-decoration:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;overflow:hidden;padding-bottom:15px}
+.phGrid a.phCard:hover{border-color:var(--green);box-shadow:0 4px 16px #17271f15}
+.phCard>:not(.phPrint){margin-inline:15px}
+.phCard strong{font:700 22px/1.12 Georgia,serif;margin-bottom:6px}
+.phCard .phMeta{margin-top:14px}
+.phPrint{position:relative;display:block;aspect-ratio:1.54;background:#19231f}
+.phPrint img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phPrint b{position:absolute;bottom:10px;left:12px;background:#102e28eb;color:white;font-size:12px;padding:4px 9px;border-radius:3px}
+.phRelated{border-top:1px solid var(--line);padding:17px 0 26px;margin-top:1.6em}
+.phBar{margin:18px 0 12px}
+.phBar>div{flex-wrap:wrap;gap:4px}
+.phStage{display:grid;grid-template-columns:1fr;gap:8px;position:relative;background:#13221f;border:8px solid #13221f;border-radius:6px}
+.phStage[data-view=pair]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.phPane{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.phPane figcaption{color:#f5f1e5;padding:4px 0 10px;font:600 14px/1.3 "Segoe UI",sans-serif;text-align:center}
+.phFrame{position:relative;overflow:hidden;width:fit-content;max-width:100%;background:#14221e;color:white}
+.phMove{position:relative;width:fit-content;max-width:100%;line-height:0}
+.phMove img{display:block;max-height:70vh;max-width:100%;width:auto;height:auto;user-select:none}
+
+.phStage[data-view=photo] .ph-model,.phStage[data-view=model] .ph-photo{display:none}
+.phStage[data-view=wipe] .phPane{grid-area:1/1}
+.phStage[data-view=wipe] .phPane figcaption{visibility:hidden}
+.phStage[data-view=wipe] .ph-photo{z-index:1}
+.phStage[data-view=wipe] .ph-photo .phFrame{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.phStage[data-view=wipe] .ph-photo .phFrame:after{content:'';position:absolute;inset:0 auto 0 calc(var(--cut) - 2px);width:2px;background:white}
+.phStage[data-view=wipe]:before{content:'Photograph   /   March 2, 1947 model';position:absolute;top:2px;color:white;width:100%;font:600 14px "Segoe UI",sans-serif;text-align:center}
+.phCut{margin:auto;max-width:600px;padding:12px 0}
+.phCut input{flex:1;min-width:0;accent-color:var(--green)}
+#photos button.phPin,#photos .phRow button[data-point]{border-radius:50%;border:2px solid white;background:#174e42;color:white;height:31px;width:31px;min-height:0;flex:none;padding:0;font:700 14px/1 "Segoe UI",sans-serif}
+#photos button.phPin{position:absolute;transform:translate(-50%,-50%) scale(calc(1 / var(--scale)));box-shadow:0 1px 6px #0009}
+#photos button[data-point][aria-pressed=true],#photos button.phPin:hover{background:#b1441d;z-index:2}
+.phInfo{display:grid;grid-template-columns:1fr 1.1fr;gap:5%;margin-top:20px;border-top:1px solid var(--line);padding-top:24px}
+.phInfo details img{max-width:100%}
+.phInfo summary{cursor:pointer}
+.phRow{border-top:1px solid var(--line);padding:12px 6px;gap:12px}
+.phRow.phActive{background:var(--tint)}
+.phRow div{flex:1}
+.phRow small{display:block;font-size:13px;color:var(--muted)}
+.phBuilding{font-size:16px;font-weight:650}
+.phCredit,.phHint{color:var(--muted)}
+@container(max-width:870px){.phTools{grid-template-columns:1fr 1fr 1fr}}
+@container(max-width:680px){
+ .phTools{grid-template-columns:1fr 1fr}
+ .phInfo{grid-template-columns:1fr;gap:22px}
+ .phStage[data-view=pair]{grid-template-columns:1fr}
+ .phStage[data-view=pair] img{max-height:45vh}
+ #photos .phBar button{padding:7px 9px}
+ .phLine{font-size:13px}
+}
+
+/* A photograph uses the site's card transition, but occupies a full row. */
+#photos .phView.mainCard{display:block;overflow:visible;background:none;border:none;box-shadow:none;margin:0}
+#photos .phMeta,#photos .phHint,#photos .phCredit{font:14px/1.5 "Segoe UI",sans-serif;margin:10px 0 14px}
+#photos p.phMeta{color:var(--brick);font-weight:650;font-size:12px}
+#photos .phView nav{display:flex;align-items:center;gap:8px;font:14px "Segoe UI",sans-serif}
+#photos .phPane figcaption{background:#13221f;color:#fff}
+#photos .phPane{min-width:0}
+.phFrame,.phMove{width:100%}
+.phMove img{width:100%;max-height:none;height:auto;object-fit:contain}
+.phPane .phFrame{max-width:calc(70vh * var(--ratio,2))}
+.phStage[data-view=wipe] .phMove img{aspect-ratio:var(--ratio);object-fit:contain}
+.phStage[data-view=wipe] .ph-photo .phFrame{pointer-events:none}
+.phStage[data-view=wipe] .ph-photo{pointer-events:none}
+#photos .phBar button{font-weight:600;text-align:center}
+#photos .phRow button[data-point],#photos button.phPin{text-align:center}
+#photos .phRow button[data-point][aria-pressed=true]{background:#a03f25}
+#photos .phFrame button.phPin:focus-visible{z-index:4;outline:3px solid #ffce55}
+#photos .phStage[data-zoomed=true] .phFrame{touch-action:none;cursor:grab}
+@container(max-width:680px){
+ .phStage[data-view=pair] .phFrame{max-width:calc(45vh * var(--ratio,2))}
+ .phInfo button{min-height:40px}
+}
+
+/* Keep small Atlas cards in the building index and on the image. */
+#photos .phRow .webCard{flex:1;min-width:0;text-decoration:none}
+#photos .phRow .webCard .webPlate{flex:0 0 30%;min-height:82px}
+#photos .phRow .webCard>div:last-child{min-width:0;padding:10px}
+#photos .phRow .webCard strong{font-size:19px}
+#photos .phRow .webCard small{font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+.phPopups{display:contents}
+.phPopups.hasDock{display:flex;grid-column:1/-1;flex-wrap:wrap;gap:5px}
+.phTip{position:absolute;z-index:6;display:flex;width:202px;max-width:100%;height:64px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;box-shadow:0 3px 13px #0005;pointer-events:none}
+.phTip.locked{pointer-events:auto;border-color:var(--brick)}
+.phTip.docked{position:static}
+#photos .phTip .webCard{border:0;box-shadow:none;min-width:0;flex:1;text-decoration:none}
+#photos .phTip .webCard>div:last-child{padding:3px 4px 3px 8px}
+#photos .phTip .webCard strong{font:600 13px/1.18 "Segoe UI",sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#photos .phTip .webCard :is(small,div:last-child>span:not(.artwork)){display:none}
+#photos .phTip .webPlate{flex:0 0 56px}
+.phTip>span{position:absolute;z-index:1;left:1px;top:1px;background:#184c41;color:#fff;font:600 11px/18px "Segoe UI",sans-serif;width:18px;text-align:center;border-radius:5px}
+#photos .phTip button{min-height:0;padding:0;width:28px;font-size:20px;border:none;text-align:center}
+.phTip:not(.locked) button{display:none}
+.phTip:not(.locked) .webCard{visibility:visible}
+@container(max-width:520px){
+ #photos .phRow{padding:8px 0;gap:5px}
+ #photos .phRow .webCard strong{font-size:16px}
+ #photos .phRow .webCard span{font-size:12px}
+ #photos .phRow button[data-map-key]{padding:6px}
+}
+.phSlip{display:grid;place-content:center;height:100%;background:#e4dfcd;color:#21453a;text-align:center;font:600 30px Georgia,serif;letter-spacing:.06em}
+.phSlip small{font:600 12px 'Segoe UI',sans-serif}
+.phInfo summary{cursor:pointer;color:var(--green);font-weight:600}

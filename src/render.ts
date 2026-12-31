@@ -48,6 +48,10 @@ uniform vec4 sun;
 uniform vec4 reveal;
 uniform vec4 rideAxis;
 uniform float wallAlpha;
+float elmPool(vec2 p,vec2 center,vec2 reach){
+ vec2 r=(p-center)/reach;
+ return 1.-smoothstep(.0,1.,dot(r,r));
+}
 float hash2(vec2 x){return fract(sin(dot(x,vec2(17.213,71.619)))*4401.395);}
 // Screen-door alpha coverage is order-independent, so objects between the
 // camera and the avatar remain visible without writing depth over every pixel.
@@ -214,7 +218,20 @@ void main(){
  float haze=1.-exp(-(.0023+mist)*max(airDistance-6.,0.)-.000018*airDistance*airDistance);
  res=mix(res,air,haze*(1.-.69*smoothstep(16.,88.,location.y)));
  // Incandescent bill faces and lamps. Warm spill fades at the canopy ends.
- if(letter.x== -7.25)res=mix(res,col*vec3(1.24,1.13,.94),1.-day);
+ // Interpolated UV tags can differ by an ulp on long, oblique quads.
+ if(abs(letter.x+7.25)<.01)res=mix(res,col*vec3(1.24,1.13,.94),1.-day);
+ // Warm pools under the three marquees, the wedge and the larger
+ // projecting signs. Restrict spill to the street and lower storefronts.
+ if(day<1. && location.y<7. && location.z>151. && location.z<195. && location.x>776. && location.x<1206.){
+  vec2 p=location.xz;
+  float light=max(elmPool(p,vec2(790.5,180.),vec2(9.,6.)),elmPool(p,vec2(804.6,180.),vec2(9.,6.)));
+  light=max(light,elmPool(p,vec2(914.,179.),vec2(10.,7.)));
+  light=max(light,elmPool(p,vec2(982.,188.),vec2(9.,10.)));
+  light=max(light,elmPool(p,vec2(1022.,182.),vec2(15.,6.)));
+  light=max(light,elmPool(p,vec2(1127.,158.),vec2(9.,6.)));
+  light=max(light,elmPool(p,vec2(1182.,158.),vec2(19.,6.)));
+  res+=col*vec3(.79,.48,.27)*light*(1.-day)*(1.-smoothstep(3.,7.,location.y));
+ }
  if(location.x>1173. && location.x<1199. && location.z>176. && location.z<184. && location.y<5.4){
   float pool=(1.-smoothstep(9.,12.,abs(location.x-1185.72)))*(1.-smoothstep(1.55,4.,abs(location.z-180.49)));
   res+=col*vec3(.65,.42,.19)*pool*(1.-day);
@@ -510,6 +527,7 @@ function graphics(useBabylon){
  const drawFurniture=r.create(furniture,true),drawRails=r.create(projectBatch(overhead))
  const fades=storeWallFades()
  const storeDraws=Object.entries(storeWalls).map(([name,b])=>({name,submit:r.create(projectBatch(b))}))
+ const drawElm=r.create(elmFrontages())
  const drawSites=streamedSites.map((site,i)=>landmarkRenderer(r,siteLow[i],site.build,site.bounds))
  const drawWilson=landmarkRenderer(r,wilsonLow,buildWilson),drawMajestic=landmarkRenderer(r,majesticLow,buildMajestic),drawUnion=landmarkRenderer(r,unionLow,buildUnion),drawMerc=landmarkRenderer(r,mercLow,buildMerc)
  const vehicles=new Map(),occupied=riderDraws(r)
@@ -558,6 +576,7 @@ function graphics(useBabylon){
    drawKirby(eye,benchmark)
    drawCourt(eye,benchmark)
    drawCity(eye,benchmark)
+   if(Math.hypot(eye.x-990,eye.z-170)<districtView()+225)drawElm([0,0,0,0])
    for(const [i,draw] of drawSites.entries())draw(eye,benchmark,streamedSites[i].name==='Skillern'?opacity.adjoining:1)
    drawWilson(eye,benchmark)
    drawMajestic(eye,benchmark)

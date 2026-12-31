@@ -5,7 +5,7 @@ function createAtlasWebsite(){
  const entries=new Map(),children=new Map()
  const {read,compact}=atlasLayout
  function save(k,v){try{localStorage.setItem('atlas.site.'+k,JSON.stringify(v))}catch{}}
- const expanded=new Set(read('tree',['physical','systems']))
+ const expanded=new Set(read('tree',['physical','systems','sources']))
  const aliases={alleys:'streets','game-map':'world-map',map:'world-map',places:'physical',ways:'physical',transport:'systems'}
  function add(key,title,parent,subtitle='',terms=[],image){
   if(entries.has(key))throw Error('Duplicate Atlas address '+key)
@@ -35,6 +35,7 @@ function createAtlasWebsite(){
  for(const j of Object.values(junctions))add('streets/'+j.id,j.name,'intersections',j.id)
  const img=src=>()=>`<img alt="" loading="lazy" src="${src}">`
  for(const b of buildings)add('buildings/'+b.key,b.name,'buildings',b.address,[b.alias,b.displayYears],img('data:image/png;base64,'+b.plate))
+ photoPages.register(add,img)
  for(const b of bridgeRegister)add('bridges/'+b.id,b.name,'bridges',b.area,b.aliases||[],b.valley?null:()=>bridgePages.plan(b))
  for(const t of terrainPages.records)add('terrain/'+t.id,t.name,'terrain',t.area,[t.kind])
  for(const r of railRegister.lines){
@@ -248,7 +249,7 @@ function createAtlasWebsite(){
  }
  function card(k,large=false){
   const o=entries.get(k)
-  const picture=cards.media(k,'small')
+  const picture=k.startsWith('photos/')?o.image?.():cards.media(k,'small')
   return `<a data-entity="${k}" class="webCard${large?' feature':''}" href="#${k}">
    ${picture?'<div class="webPlate">'+picture+'</div>':''}
    <div><small>${esc(name(o.parent))}</small><strong>${esc(o.title)}</strong>${o.subtitle?'<span>'+esc(o.subtitle)+'</span>':''}</div></a>`
@@ -358,7 +359,7 @@ function createAtlasWebsite(){
   const index=subject?matches(subject).indexOf(source):-1
   const call=source?.closest('[data-call]')?.dataset.call
   const board=call!=null?[...source.closest('.utBoard').querySelectorAll('.utFilters select')].map(el=>el.value):null
-  history.replaceState({atlas:true,y:window.scrollY,focus,subject,index,call,board},'')
+  history.replaceState({atlas:true,y:window.scrollY,photoState:photoPages.capture(),focus,subject,index,call,board},'')
  }
  function mark(card){
   if(!card)return
@@ -421,5 +422,5 @@ function createAtlasWebsite(){
   }else if(e.key==='Escape'&&e.target===search){e.preventDefault();search.value='';search.blur();searchButton.focus()}
   else if(e.key==='Escape'&&paper&&!e.target.closest('input,select')){e.preventDefault();navigateAtlas('routes')}
  },true)
- return {resolve,begin,finish,remember,auditChanged,cards,move,world}
+ return {resolve,begin,finish,remember,auditChanged,cards,card,move,world}
 }

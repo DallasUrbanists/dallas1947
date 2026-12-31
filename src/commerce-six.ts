@@ -214,7 +214,7 @@ function sixFacade(g,r){
   for(let s of [-1,1])box(x+s*(w/2+.038),y,.037,.083,h,.122,shadow)
   box(x,y+h/2+.04,.049,w+.21,.107,.135,stone)
  }
- function service(w,lo,top){
+ function service(w,lo,top,east){
   if(one)top=Math.min(top,H)
   face(0,(lo+top)/2,0,w,top-lo,hotel?'b38b6c':life?'c2b49c':shop?'af8167':stone)
   if(w<1.84||top-lo<1.52)return
@@ -249,6 +249,9 @@ if((two&&w>49&&w<60)||(four&&w>27&&w<38)){
    }
    band(w,H-.23,.23);return
   }
+  // Keep the original face numbering for the reviewed lighting runs.
+  // Only the upper office windows on the east return are replaced.
+  const first=g.p.length/9
   const pitch=(H-4.64)/Math.max(1,one?15:r.n-1)
   for(let i=1;i<(one?16:r.n);i++){
    const y=4.31+(i-.5)*pitch
@@ -258,6 +261,7 @@ if((two&&w>49&&w<60)||(four&&w>27&&w<38)){
     else sash(x,y,s*(rear?.69:.48),pitch*.562,rear?5:2,rear?4:2,i<3||hotel)
    })
   }
+  if(east)g.eastOffice=[first,g.p.length/9]
   if(top===H)band(w,H-.26,.16)
  }
  // Commerce. Five large lights and narrow end piers. The high parapet is
@@ -832,7 +836,7 @@ if((two&&w>49&&w<60)||(four&&w>27&&w<38)){
     sash(s*w*.32,2.25,w*.223,2.891,4,4)
    }
    portal(0,2.952,.159,top-.159,.473,true,iron)
-  }else if(!street)service(w,lo,top)
+  }else if(!street)service(w,lo,top,one&&x===r.p[1][0]&&z===r.p[1][1])
   else if(one)commerce(w)
   else if(hotel)r.id==='B10-P17'?lobby(w):hotelFront(w)
   else if(life||shop)mainStreet(w)

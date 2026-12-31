@@ -1,20 +1,22 @@
 // Shared by the standalone Atlas and design preview.
 function atlasLibrary({preview=false}={}){
-const titles={coverage:'Inventory coverage',home:'Atlas', 'world-map':'World Map',physical:'Physical world',systems:'Plans & systems',buildings:'Buildings',stations:'Stations',yards:'Yards',terrain:'Terrain',streets:'Streets',intersections:'Intersections',bridges:'Bridges',railroads:'Railroads',routes:'Routes',photos:'Photographs',guide:'Reader’s guide','guide/read':'How to read the Atlas','guide/audit':'Reading the evidence','guide/system':'How Dallas fits together','guide/words':'Glossary',search:'Search',project:'Project website',play:'The game'}
+const titles={coverage:'Inventory coverage',home:'Atlas', 'world-map':'World Map',physical:'Physical world',systems:'Plans & systems',buildings:'Buildings',stations:'Stations',yards:'Yards',terrain:'Terrain',streets:'Streets',intersections:'Intersections',bridges:'Bridges',railroads:'Railroads',routes:'Routes',sources:'Source library',photos:'Photographs',guide:'Reader’s guide','guide/read':'How to read the Atlas','guide/audit':'Reading the evidence','guide/system':'How Dallas fits together','guide/words':'Glossary',search:'Search',project:'Project website',play:'The game'}
 const groups={
  physical:['buildings','streets','intersections','bridges','railroads','stations','yards','terrain'],
  systems:['routes'],
+ sources:['photos'],
  guide:['guide/read','guide/audit','guide/system','guide/words']
 }
-const directory=['physical','systems','photos','guide']
+const directory=['physical','systems','sources','guide']
 const descriptions={
  physical:'Explore the ground beneath Dallas and the buildings, streets and tracks that stand upon it.',
  systems:'Follow the services that connect Dallas. A route tells you where a train or streetcar runs and which stops it serves.',
+ sources:'Explore the historical records behind the reconstruction. Each photograph has its own date, source and connections to the buildings it shows.',
  photos:'See Dallas through the camera.',
  guide:'Learn your way around the Atlas.'
 }
 const union='stations/ST-001',sun='routes/sp-sunbeam',triple='bridges/BR-001',main='streets/RD-001'
-const cats=[...groups.physical,...groups.systems,'photos']
+const cats=[...groups.physical,...groups.systems,...groups.sources]
 const essays={
  'guide/read':[
  ['Find a place','Search by name at the top of the page or open the index. Look under Physical world for a railroad, a street or a station. Look under Plans & systems for the routes that serve them. The line above a heading traces the way back through the index.'],
