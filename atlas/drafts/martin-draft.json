@@ -1,0 +1,74 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      35894
+    ],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "dt-martin-commerce-main",
+      "sheets": [
+        "3"
+      ],
+      "note": "Commerce to Main. Survey C5, C6. Directory 1944-45 p. 1749 lists 107 Martin. See https://texashistory.unt.edu/ark:/67531/metapth806908/m1/5290/ and https://www.davenportandwiggins.com/id5.html for later block merger. Exclude the Cheyenne Road namesake and its sidewalks. Verify vacation date and both entrances against plats.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "dt-martin-commerce-main",
+      "from": "dt-martin-commerce-main-start",
+      "to": "dt-martin-commerce-main-end",
+      "trace": [
+        [
+          -779.839,
+          -581.056
+        ],
+        [
+          -847.398,
+          -849.843
+        ]
+      ],
+      "ties": [
+        "IN-007",
+        "IN-023"
+      ],
+      "grid": [
+        {
+          "key": "V/5/0",
+          "name": "Martin",
+          "cl": 4.8768,
+          "cr": 4.8768,
+          "pl": 7.1628,
+          "pr": 6.5532,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        0,
+        277.15
+      ],
+      "section": {
+        "provisionalFt": 32,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

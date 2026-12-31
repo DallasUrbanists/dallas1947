@@ -191,3 +191,7 @@ Read through the heading after the last address. St. Paul reaches Kelly in the l
 ### Check offsets and divided approaches independently
 
 Keep IN-052 and IN-053 separate at Elm. Compare both ends of each directional strip. Dallas 46817 ends at McKinney and must stay out of the Cedar Springs section. Split large spatial requests into named tiles when the service limit is reached. Run the section and history assertions on short streets too.
+
+### Separate distant namesakes from downtown evidence
+
+Keep the Cheyenne Road record 35894 in unmatched. Use only the local envelope for the preflight plot. Verify Main and Commerce plus Griffin and Murphy in both spatial sources. On the next street, check the extent of every unmatched record before choosing an outer width.

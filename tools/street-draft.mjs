@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ martin:[null],
  pearl:['trace-pearl'],
  stpaul:['estimate-d215b17ef1cd93','paul-corinth','estimate-4be5c8499ddfc8','paul-gano','paul-park','estimate-c87f7bd2cbe426','trace-paul-south','trace-paul'],
  ervay:["estimate-f314b0cd15d426","ervay-gano","trace-ervay-south","return-ervay","trace-ervay"],
@@ -24,7 +25,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,6)
+assert.equal(surveys.length,slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -235,7 +236,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -314,6 +315,12 @@ if(slug==='pearl'){
  assert(segments[4].ties.includes('IN-052')&&segments[5].ties.includes('IN-053'))
  assert(segments[6].graphTies[5].includes('trace-ross'))
  gaps[0].reason='Offset at Elm. The two corners are distinct. Turning access unknown.'
+}
+if(slug==='martin'){
+ assert.deepEqual(segments[0].ties.sort(),['IN-007','IN-023'])
+ assert.deepEqual(unmatched.pavement,[35894])
+ assert.deepEqual(segments[0].section.readings,[])
+ history[0].note+=' Directory 1944-45 p. 1749 lists 107 Martin. See https://texashistory.unt.edu/ark:/67531/metapth806908/m1/5290/ and https://www.davenportandwiggins.com/id5.html for later block merger. Exclude the Cheyenne Road namesake and its sidewalks. Verify vacation date and both entrances against plats.'
 }
 // Check each section before copying a visitor draft, including one-block streets.
 for(const s of segments){

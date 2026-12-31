@@ -2,7 +2,10 @@ const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
 const atlas=process.argv[2]||pathToFileURL('dist/atlas/index.html').href
-const rows=require('../atlas/street-priorities.json').streets.filter(r=>r.visitor&&!r.roadId)
+// Optional local focus. Always exercise the entire published directory on live runs.
+const focus=process.argv[2]?null:process.env.ATLAS_PROGRESS_SLUG
+const rows=require('../atlas/street-priorities.json').streets.filter(r=>r.visitor&&!r.roadId&&(!focus||focus===r.visitor.slug))
+if(focus)assert.equal(rows.length,1,'Unknown or duplicate progress slug')
 async function check(){
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'})
  try{

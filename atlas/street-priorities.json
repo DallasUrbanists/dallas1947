@@ -623,7 +623,7 @@
       "rank": 11,
       "group": 1,
       "street": "Martin",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "Rio Grande National Building (1100, 1102, 1104 Main / 100, 102 Martin)",
         "St. George Hotel (1016, 1018, 1020 Main / 103, 105, 107 Martin)",
@@ -642,7 +642,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "martin",
+      "note": "Verify both openings, legal limits and any alley continuation on sheet 3 and the 1947 guide. Date the closure with the vacation plat for the merged Main–Commerce blocks. Check curb widths against a survey. Exclude Dallas 35894 at Cheyenne Road.",
+      "visitor": {
+        "slug": "martin",
+        "name": "Martin Street",
+        "type": "Street",
+        "story": "Martin ran one short block between Commerce and Main. The St. George Hotel faced the Rio Grande National Building across Martin. The 1944–45 directory lists a cigar stand at 107 Martin. The street later disappeared when neighboring blocks merged.",
+        "limits": "The map follows the two old corners. Neither modern street map shows Martin here. The 32-foot width is an estimate. The exact entrances, any continuation and the date of closure still need confirmation.",
+        "directory": {
+          "label": "Dallas City Directory, 1944–45, p. 1749",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/5290/"
+        }
+      }
     },
     {
       "rank": 12,
