@@ -249,7 +249,6 @@ function onGameAction(message){
 }
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
- if(e.key.toLowerCase()==='r'&&!panel&&!e.target?.closest?.('input,select,textarea,[contenteditable]')){e.preventDefault();browseAtlas();return}
  if(mode==='intro')return
  if(e.key.toLowerCase()==='l'&&!panel){e.preventDefault();flipLook()}
  if(e.key.toLowerCase()==='v'&&!panel)toggleAudio()

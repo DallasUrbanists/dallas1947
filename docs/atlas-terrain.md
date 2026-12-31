@@ -14,7 +14,7 @@ Catalog continuous landforms by TR id and split long corridors into named sectio
 
 ## Implemented reach
 
-Open `atlas/index.html#terrain/TR-001` or `#bridges/BR-002`. The shared section also links TR-002 and TR-003, the two levees. In play, R opens the Atlas. On foot, select any of the five walking destinations at the bottom of the record. Use M for the in-game map.
+Open `atlas/index.html#terrain/TR-001` or `#bridges/BR-002`. The shared section also links TR-002 and TR-003, the two levees. On foot, use M to open the game map and select a walking destination.
 
 The road runs from station −290 m to +640 m in the local grid. The channel runs obliquely across it. Within the modeled floodway the water is at −19 m, the bed at −22 m, the floodplain at −14 m and both levee crests at −4 m. The two end profiles meet flat ground. Within the detailed reach, `model/elevations.json` supplies the controls for the game and the interactive Atlas. The 3D study clips the margins to show the channel section.
 

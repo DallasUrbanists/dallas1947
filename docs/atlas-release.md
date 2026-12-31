@@ -32,7 +32,7 @@ Run npm run sites:serve from the release working directory behind an HTTPS rever
 | atlas.dallas1947.com | 4711 | Public reader with deep links |
 | play.dallas1947.com | 4712 | Session check, game, manifest and offline worker |
 
-The old /atlas/ and /atlas/index.html addresses use a browser redirect so that the server never has to see the fragment. Try /atlas/#streets/RD-001/S003 and /#atlas/stations/ST-001. Old /roadmap/ goes to the brochure roadmap. Play forwards #atlas/... bookmarks to the public Atlas. During play, R pauses the simulation and opens a new tab. The native map uses direct callbacks and remains available offline.
+The old /atlas/ and /atlas/index.html addresses use a browser redirect so that the server never has to see the fragment. Try /atlas/#streets/RD-001/S003 and /#atlas/stations/ST-001. Old /roadmap/ goes to the brochure roadmap. Play forwards #atlas/... bookmarks to the public Atlas. During play, View in Atlas pauses the simulation and opens a new tab. The native map uses direct callbacks and remains available offline.
 
 ## Invitations and offline access
 

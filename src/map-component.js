@@ -79,9 +79,6 @@ function setNavigation({playing,parentPanel,travel,canWindow,floating,compact,sp
  }
  scope.addEventListener('keydown',e=>{
   e.stopPropagation()
-  if(e.key.toLowerCase()==='r'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!editing(e)){
-   e.preventDefault();navigateAtlas('');return
-  }
  if(playNavigation&&e.key.toLowerCase()==='n'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')&&!$('#playClock').hidden){
   e.preventDefault()
   if(map.onboard)onGameAction('play:journey')

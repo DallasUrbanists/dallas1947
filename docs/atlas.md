@@ -10,7 +10,7 @@ The [World Map](../atlas/index.html#world-map) also accepts `#game-map` and `#ma
 
 ## In the game
 
-From the title screen, **Atlas** opens the website. During play, **M** opens the game map. **R** and **View in Atlas** pause the clock and open a separate reader tab. Legacy `/#atlas/...` links navigate to the same records. The game and reader share geographic and transit data. Each site owns its navigation and controls.
+From the title screen, **Atlas** opens the website. During play, **M** opens the game map. **View in Atlas** pauses the clock and opens a separate reader tab. Legacy `/#atlas/...` links navigate to the same records. The game and reader share geographic and transit data. Each site owns its navigation and controls.
 
 See [Phase 04.5 · Audit mode](atlas-audit.md) for the shared evidence drawer, historical comparisons and browser checks.
 

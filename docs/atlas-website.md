@@ -8,7 +8,7 @@ Stages 1 through 6 implementation and migration plan · December 31, 2026
 
 [Implementation steps](#stage-6-implementation-steps) · [Build and release](atlas-release.md) · [Isolation checks](../tests/site-isolation.cjs)
 
-The title screen opens the Atlas website. During play, **M** opens the native map. **R** pauses the game and opens the Atlas in a separate tab. **View in Atlas** opens the relevant record. The player resumes the clock explicitly upon returning. The offline game includes its own map and timetable controls.
+The title screen opens the Atlas website. During play, **M** opens the native map. **View in Atlas** pauses the game and opens the relevant record in a separate tab. The player resumes the clock explicitly upon returning. The offline game includes its own map and timetable controls.
 
 ## Stage 5 · Separate deployments
 
@@ -206,7 +206,7 @@ The game and Atlas are peers. Each owns its document, interface, navigation, sta
 1. **Trace dependencies.** The standalone game used to serialize the entire reader. Hosted play downloaded it into a frame. The frame interpreted game messages for live position, walking, service selection, time, window management and boarding. The Atlas shipped both navigation systems and replaced the old one during startup.
 2. **Extract shared sources.** Compile world geometry, transit schedules and registration from common data. Share map drawing, layout, search and projection. Keep articles, evidence, galleries and comparison controls in the Atlas. Keep player state, input and trip actions in the game.
 3. **Mount the game map.** Preserve full, split, floating and companion views. Use a local component with scoped styles, live scene updates and direct callbacks. Keep map controls usable offline.
-4. **Remove the frame protocol.** From the title, Atlas navigates to the reader. During play, R and View in Atlas pause play and open a separate tab. Preserve the game session, support old bookmarks and handle offline or blocked navigation.
+4. **Remove the frame protocol.** From the title, Atlas navigates to the reader. During play, View in Atlas pauses play and opens a separate tab. Preserve the game session, support old bookmarks and handle offline or blocked navigation.
 5. **Render the website shell immediately.** Deliver the global header and sidebar in the original HTML. Initialize the tree and current article in place. Retire the former tab bar.
 6. **Separate delivery.** Build either target from shared sources. Give each its own runtime assets and cache lifecycle. Keep the game PWA and beta gate confined to Play. Retain a combined local build for convenience.
 7. **Verify isolation.** Deny all requests to the other application in each direction. Exercise startup, navigation, map operations, pause and return, offline play and direct Atlas links. Inspect generated files for frames, bundled pages and unintended cross-site fetches.

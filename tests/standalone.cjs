@@ -1403,7 +1403,7 @@ assert.equal(env.location.destination,'atlas/index.html')
 assert(!ids.mapDialog.open)
 env.location.destination=''
 press('r')
-assert.equal(env.location.destination,'atlas/index.html')
+assert.equal(env.location.destination,'')
 assert(!ids.mapDialog.open)
 assert(!handlers.message)
 state('openGameMap()')

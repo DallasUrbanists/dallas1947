@@ -23,7 +23,12 @@ async function check(){
    await p.goto(root)
    if(key==='keyboard')await p.waitForFunction(()=>typeof document.querySelector('#atlas').onclick==='function')
    if(key==='click')await p.click('#atlas')
-   else await p.keyboard.press('r')
+   else {
+    await p.keyboard.press('r')
+    assert.equal(p.url(),root)
+    await p.focus('#atlas')
+    await p.keyboard.press('Enter')
+   }
    await p.waitForURL(root+'atlas/')
    await p.locator('.webHero').waitFor()
    const links=p.locator('body>header nav a')
