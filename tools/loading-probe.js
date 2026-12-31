@@ -6,9 +6,22 @@
   if(name in seen)return
   seen[name]=Math.round(value)
   const nav=performance.getEntriesByType('navigation')[0],files=performance.getEntriesByType('resource')
-  console.info('LPD '+JSON.stringify({name,ms:seen[name],width:innerWidth,
+  const entry={name,ms:seen[name],width:innerWidth,
    bytes:(nav?.transferSize||0)+files.reduce((s,f)=>s+f.transferSize,0),
-   heapMB:performance.memory?Math.round(performance.memory.usedJSHeapSize/1e6):null}))
+   heapMB:performance.memory?Math.round(performance.memory.usedJSHeapSize/1e6):null}
+  console.info('LPD '+JSON.stringify(entry))
+  if(document.body){
+   let panel=id('deliveryResults')
+   if(!panel){
+    panel=document.createElement('details')
+    panel.id='deliveryResults'
+    panel.style.cssText='position:fixed;bottom:0;right:0;background:#182926ee;padding:4px;color:white;font:11px monospace;z-index:100000;max-width:90vw'
+    panel.innerHTML='<summary>Loading timings</summary><pre></pre>'
+    document.body.append(panel)
+   }
+   const stats=panel.querySelector('pre')
+   stats.textContent+=name+' '+entry.ms+' ms '+entry.bytes+' B '+entry.heapMB+' MB\n'
+  }
  }
  document.addEventListener('click',()=>{launch=start()},true)
  const watch=new MutationObserver(()=>{

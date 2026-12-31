@@ -10,6 +10,8 @@ function serve(req,res){
  try{
   const url=new URL(req.url,'http://localhost'),page=url.pathname.replace(/\/$/,'/index.html').slice(1)
   if(!/^(?:index\.html|baseline\.html|(?:project|atlas|roadmap)\/index\.html|roadmap\/tiles\/[\w.-]+|assets\/[\w.-]+)$/.test(page))throw Error()
+  // 19480 deliberately fails only the map for the recovery check.
+  if(req.socket.localPort===19480&&page.startsWith('assets/map-'))throw Error()
   const file=page==='baseline.html'?'index.html':root+page
   const stat=fs.statSync(file),type=types[extname(file)]
   const measure=url.searchParams.has('measure')&&/^(index|baseline)\.html$/.test(page)
@@ -25,22 +27,25 @@ function serve(req,res){
   const b=hit.body
   res.writeHead(200,{'Content-Type':type,'Content-Length':b.length,'Cache-Control':page.startsWith('assets/')?'public,max-age=31536000,immutable':'no-cache','Vary':'Accept-Encoding',...(gzip?{'Content-Encoding':'gzip'}:{})})
   if(req.method==='HEAD')return res.end()
-  if(req.socket.localPort===19479)queue.push({b,res,pos:0})
+  if([19479,19481].includes(req.socket.localPort))queue.push({b,res,pos:0})
   else res.end(b)
  }catch{res.writeHead(404);res.end('Unavailable')}
 }
 // 10 megabits/s shared among this origin's requests. No latency emulation.
 const queue=[]
+let last=performance.now()
 setInterval(()=>{
- let budget=25000
+ const now=performance.now()
+ let budget=Math.min(125000,Math.floor((now-last)*1250))
+ last=now
  while(queue.length&&budget>0){
   const q=queue.shift()
   if(q.res.destroyed)continue
-  const end=Math.min(q.pos+budget,q.b.length)
+  const end=Math.min(q.pos+budget,q.pos+8192,q.b.length)
   q.res.write(q.b.subarray(q.pos,end))
   budget-=end-q.pos;q.pos=end
   if(end===q.b.length)q.res.end()
   else queue.push(q)
  }
 },20).unref()
-for(const port of [19477,19478,19479])http.createServer(serve).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port+'/?measure'))
+for(const port of [19477,19478,19479,19480,19481])http.createServer(serve).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port+'/?measure'))

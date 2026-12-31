@@ -2,7 +2,12 @@
 window.dallasReel=(()=>{
  const $=id=>document.getElementById(id)
  /* reel */
- let loading=true,queued
+ let loading=true,queued,startModules
+ // The deadline also allows startup with blocked images or a background tab.
+ const painted=new Promise(resolve=>{
+  startModules=resolve
+  setTimeout(resolve,450)
+ })
  const actions=['chooseExperience','atlas','titleSettings','about']
  function wait(e){
   if(!loading||!actions.includes(e.target.closest('button')?.id))return
@@ -14,9 +19,13 @@ window.dallasReel=(()=>{
  document.addEventListener('click',wait,true)
  function tickEarly(now){
   if(!loading)return
-  if(!document.hidden)titleFrame(now)
+  if(!document.hidden&&!$('intro').hidden&&titleFrame(now)&&startModules){
+   requestAnimationFrame(startModules)
+   startModules=null
+  }
   requestAnimationFrame(tickEarly)
  }
+ // Give the first image the first connection, ahead of background module requests.
  tickEarly(performance.now())
  function connected(){
   loading=false
@@ -37,5 +46,5 @@ window.dallasReel=(()=>{
   $('enter').onclick=()=>location.reload()
   for(const id of actions)$(id).disabled=true
  }
- return {titleFrame,restartTitle,connected,failed}
+ return {painted,titleFrame,restartTitle,connected,failed}
 })()

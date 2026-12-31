@@ -41,11 +41,20 @@ const end=game.indexOf(';\nconst ELEVATION_DATA=')
 if(!game.startsWith('const ATLAS_PAGE=')||end<0||JSON.parse(game.slice(17,end))!==atlas)throw Error('Rebuild matching Atlas first')
 const map=splitAtlas(atlas,asset)
 const mapUrl=asset('map','html',map)
-game=once(read('delivery/map.js'),'/* map URL */',JSON.stringify(mapUrl))+game.slice(end)
+game=game.slice(end)
 game=once(game,'if(!atlasFrame.srcdoc)atlasFrame.srcdoc=ATLAS_PAGE','attachMap()')
 game=once(game,'\n beginSession()','\n beginSession();warmMap()')
+game=once(game,"atlasDialog.setAttribute('aria-busy',String(!!gamePage))",
+ "atlasDialog.setAttribute('aria-busy',String(!!gamePage&&mapAttached))")
+game=once(read('delivery/map.js'),'/* map URL */',JSON.stringify(mapUrl))+game
 game=once(game,title,'const {restartTitle,titleFrame}=window.dallasReel')
-const reel=once(title,"image.src='data:image/webp;base64,'+frame.data",
+// A large photograph can still appear anywhere else in the shuffled deck.
+const first=once(title,' r.index=0',` if(!r.last&&a[0].bytes>450000){
+  const j=a.findIndex(f=>f.bytes<=450000)
+  if(j>0)[a[0],a[j]]=[a[j],a[0]]
+ }
+ r.index=0`)
+const reel=once(first,"image.src='data:image/webp;base64,'+frame.data",
  "image.fetchPriority=r.history.length?'low':'high';image.src=frame.url")
 const early=once(read('delivery/intro.js'),'/* reel */',reel)
 const cdn=game.match(/s.src='(https:\/\/cdn\.jsdelivr\.net\/npm\/babylonjs@[^']+)'/)[1]
@@ -84,10 +93,10 @@ segment('services','const MILESTONE=',';\n'+read('src/motion.ts').slice(0,29),'M
 const core=moduleFile('game',game)
 const links=coreFiles.map(src=>'<link rel="modulepreload" href="'+src+'">').join('')
 const preload='<script>if(navigator.onLine&&location.hash!=="#offline"){const l=document.createElement("link");l.rel="preload";l.as="script";l.href="'+cdn+'";document.head.append(l)}</script>'
-const boot=early+'\nimport('+JSON.stringify(core)+').then(dallasReel.connected,dallasReel.failed)'
+const boot='dallasReel.painted.then(()=>{document.head.append(document.getElementById("gameModules").content);return import('+JSON.stringify(core)+')}).then(dallasReel.connected,dallasReel.failed)'
 let shell=once(frame,'/*HEROES*/',JSON.stringify(deck).replaceAll('<','\\u003c'))
-shell=once(shell,'<script type="module">/*GAME*/</script>','<script>'+boot+'</script>')
-shell=once(shell,'</head>',preload+links+'</head>')
+shell=once(shell,'<script type="module">/*GAME*/</script>','<script>'+early+'</script><template id="gameModules">'+links+'</template><script>'+boot+'</script>')
+shell=once(shell,'</head>',preload+'</head>')
 // Immutable assets first, mutable entry points last. Publish only manifest members.
 write('atlas/index.html',map)
 write('project/index.html',fs.readFileSync('project/index.html'))

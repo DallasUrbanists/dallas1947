@@ -12,6 +12,7 @@
     "build": "node build.mjs",
     "build:web": "node build.mjs && node delivery/website.mjs",
     "preview:web": "node tools/loading-preview.mjs",
+    "test:web": "node tests/delivery-poses.mjs && node tests/delivery-map.mjs && node tests/delivery.mjs",
     "stage:web": "node delivery/stage.mjs",
     "roadmap:sync": "node roadmap/sync.mjs",
     "roadmap:check": "node tests/roadmap.cjs",
