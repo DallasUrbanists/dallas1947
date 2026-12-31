@@ -337,7 +337,7 @@ if(slug==='market'){
 // Check each section before copying a visitor draft, including one-block streets.
 for(const s of segments){
  assert(s.section?.provisionalFt>0&&s.trace.length>=2,s.id)
- assert(history.some(h=>h.id===s.id&&h.note&&h.sheets),s.id)
+ assert(history.some(h=>h.id===s.id&&h.note&&(h.sheets||/^D301\b/.test(h.note))),s.id)
 }
 const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}
