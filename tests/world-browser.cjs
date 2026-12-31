@@ -25,6 +25,9 @@ async function run(){
   }
   await p.goto(url+'world-map')
   await p.waitForSelector('#gmCanvas path',{state:'attached'})
+  assert(await p.isHidden('#webLine'))
+  assert(await p.isVisible('#game-map #gmSearch'))
+  assert(await p.isHidden('.worldBar strong'))
   const initial=await view()
   await p.click('[data-year=split]')
   if(online){
@@ -90,6 +93,8 @@ async function run(){
    return win
   }
   const win=await pop()
+  assert.equal(await win.title(),'World Map')
+  assert(await win.isHidden('.worldBar strong'))
   await visit('stations/ST-001')
   await win.click('[data-gm=in]')
   await win.waitForFunction(t=>document.querySelector('#gmTerritory').getAttribute('transform').split('scale(').pop()!==t,first)
@@ -115,10 +120,27 @@ async function run(){
   await p.focus('#webIndex [data-branch=physical]')
   await p.click('#webIndex [data-all=physical]')
   assert.equal(await p.locator('#webIndex [data-branch=physical]').getAttribute('aria-expanded'),'true')
-  assert.equal(await p.locator('#webIndex [data-branch="streets/RD-001"]').getAttribute('aria-expanded'),'true')
+  assert.equal(await p.locator('#webIndex [data-branch="streets"]').getAttribute('aria-expanded'),'false')
+  await p.click('#webIndex [data-all=physical]')
+  assert.equal(await p.locator('#webIndex [data-branch="streets/RD-001"]').getAttribute('aria-expanded'),'false')
   assert(await p.evaluate(()=>['#webIndex','#webIndex nav'].every(s=>{const e=document.querySelector(s);return e.scrollWidth===e.clientWidth})))
   await p.click('#webIndex [data-all=physical]')
   assert.equal(await p.locator('#webIndex [data-all=physical]').innerText(),'Expand all')
+  await p.setViewportSize({width:1240,height:810})
+  await p.click('#webIndex [data-branch=physical]')
+  await p.click('#webIndex [data-branch=buildings]')
+  await p.dblclick('#webResize')
+  assert(await p.evaluate(()=>[...document.querySelectorAll('#webIndex nav a')].every(a=>a.offsetHeight<44)))
+  await p.evaluate(()=>{document.querySelector('#webIndex nav').scrollTop=200})
+  await p.waitForSelector('#webIndex.hasAbove.hasMore')
+  await p.goto(url+'world-map')
+  await p.fill('#gmSearch','Katy Flyer')
+  await p.press('#gmSearch','Enter')
+  await p.waitForFunction(()=>{
+   const d=document.querySelector('.worldSelection path')?.getAttribute('d')
+   return d&&[...document.querySelectorAll('#gmCanvas path')].some(path=>path.getAttribute('d')===d)
+  })
+  assert.equal(await p.locator('#gmCanvas circle[r="10.5"]').count(),0)
   assert.deepEqual(errors,[])
   console.log('World Map passed · '+(online?'live split':'offline fallback')+', selection, camera, layers, four hosts, recovery, phone, index')
  }finally{await browser.close()}

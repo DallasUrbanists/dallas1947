@@ -165,13 +165,24 @@ function createAtlasWebsite(){
  }
  grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))width=resize(e.clientX)}
  grip.onlostpointercapture=()=>{index.classList.remove('dragging');save('width',width)}
- grip.ondblclick=()=>{width=resize(264);save('width',width)}
+ grip.ondblclick=()=>{
+  // Measure the rendered font and indent at every open depth, including offscreen rows.
+  tree.classList.add('measuring')
+  const left=tree.getBoundingClientRect().left
+  const edge=Math.max(...Array.from(tree.querySelectorAll('a'),a=>a.getBoundingClientRect().right-left))
+  tree.classList.remove('measuring')
+  width=resize(Math.ceil(edge+tree.offsetWidth-tree.clientWidth+12))
+  save('width',width)
+ }
  grip.onkeydown=e=>{
   const size=+grip.getAttribute('aria-valuenow')
   const next={ArrowLeft:size-12,ArrowRight:size+12,Home:238,End:480}[e.key]
   if(next){e.preventDefault();width=resize(next);save('width',width)}
  }
- const shade=()=>index.classList.toggle('hasMore',tree.scrollHeight-tree.clientHeight-tree.scrollTop>2)
+ function shade(){
+  index.classList.toggle('hasAbove',tree.scrollTop>2)
+  index.classList.toggle('hasMore',tree.scrollHeight-tree.clientHeight-tree.scrollTop>2)
+ }
  tree.addEventListener('scroll',shade)
  new ResizeObserver(shade).observe(tree)
  function showIndex(open,persist=false){
@@ -193,17 +204,16 @@ function createAtlasWebsite(){
   const nested=branches(k).filter(child=>branches(child).length)
   return !nested.length||nested.some(child=>expanded.has(child))
  }
- function drawTree(reveal){
-  const parents=trail(current)
-  if(reveal)for(const p of parents)expanded.add(p)
-  function row(k){
+ function row(k){
    const kids=k==='home'?[]:branches(k),open=expanded.has(k)
-   const control=kids.length?`<button aria-label="Toggle ${esc(name(k))}" aria-expanded="${open}" data-branch="${k}">${open?'⌄':'›'}</button>`:'<span></span>'
+   const control=kids.length?`<button aria-label="Toggle ${esc(name(k))}" aria-expanded="${open}" data-branch="${k}"><svg aria-hidden="true" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg></button>`:'<span></span>'
    const action=collapseBranch(k)?'Collapse all':'Expand all'
    const bulk=kids.length?`<button data-all="${k}" aria-label="${action} under ${esc(name(k))}">${action}</button>`:''
    const tab=k==='world-map'?'game-map':cats.includes(k)?k:''
    return `<li><div>${control}<a href="#${k}"${tab?' data-tab="'+tab+'"':''}${current===k?' aria-current="page"':''}>${esc(name(k))}</a>${bulk}</div>${open&&kids.length?'<ul>'+kids.map(row).join('')+'</ul>':''}</li>`
   }
+ function drawTree(reveal){
+  if(reveal)for(const p of trail(current))expanded.add(p)
   tree.innerHTML='<ul>'+['home',...branches('home')].map(row).join('')+'</ul>'
   shade()
   const selected=reveal&&tree.querySelector('[aria-current]')
@@ -217,13 +227,41 @@ function createAtlasWebsite(){
   const {branch,all}=e.target.dataset,key=branch||all
   if(!key)return
   const close=all?collapseBranch(key):expanded.has(key)
-  function update(k){
-   if(close)expanded.delete(k);else expanded.add(k)
-   if(all)for(const child of branches(k))if(branches(child).length)update(child)
+  const wasOpen=expanded.has(key)
+  function clearBranch(k){
+   expanded.delete(k)
+   for(const child of branches(k))if(branches(child).length)clearBranch(child)
   }
-  update(key)
-  save('tree',[...expanded]);drawTree(false)
-  tree.querySelector('[data-'+(all?'all':'branch')+'="'+key+'"]').focus({preventScroll:true})
+  if(all){
+   clearBranch(key)
+   if(!close){
+    expanded.add(key)
+    if(wasOpen)for(const child of branches(key))if(branches(child).length)expanded.add(child)
+   }
+  }else if(close)expanded.delete(key)
+  else expanded.add(key)
+  save('tree',[...expanded])
+  const li=e.target.closest('li'),button=li.querySelector('[data-branch]')
+  button.setAttribute('aria-expanded',!close)
+  for(const bulk of tree.querySelectorAll('[data-all]')){
+   const k=bulk.dataset.all
+   bulk.textContent=collapseBranch(k)?'Collapse all':'Expand all'
+   bulk.setAttribute('aria-label',bulk.textContent+' under '+name(k))
+  }
+  let list=li.querySelector(':scope>ul')
+  const from=list?.getBoundingClientRect().height||0
+  list?.getAnimations().forEach(a=>a.cancel())
+  if(!close){
+   if(!list)list=li.appendChild(document.createElement('ul'))
+   list.innerHTML=branches(key).map(row).join('')
+  }
+  list.inert=close
+  const finish=()=>{if(close)list.remove();shade()}
+  if(root.classList.contains('lessMotion'))return finish()
+  const to=close?0:list.scrollHeight
+  const animation=list.animate([{height:from+'px',overflow:'hidden'},{height:to+'px',overflow:'hidden'}],{duration:200,easing:'ease-out'})
+  animation.onfinish=finish
+  shade()
  }
  function card(k,large=false){
   const o=entries.get(k)
@@ -276,7 +314,7 @@ function createAtlasWebsite(){
   // The inspector's H1 names the parent when a track or block is selected.
   if(current==='world-map'||current.split('/').length===3)crumbs.push(`<span aria-current="page">${esc(name(current))}</span>`)
   $('#webLine nav').innerHTML=crumbs.join(' <span>›</span> ')
-  $('#webLine').hidden=current==='home'
+  $('#webLine').hidden=current==='home'||current==='world-map'
   panel.innerHTML=article()
   panel.hidden=!panel.innerHTML
   if(['intersections','alleys'].includes(route))return 'streets'

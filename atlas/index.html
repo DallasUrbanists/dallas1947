@@ -1892,7 +1892,12 @@ body:not(.playMap) #auditTools{gap:8px}
 .webFold #webIndex{visibility:hidden;transform:translateX(-101%);transition-delay:0s,.22s}
 #webIndex{display:flex;flex-direction:column;position:sticky;top:var(--webTop);height:calc(100dvh - var(--webTop));background:var(--card);border-right:1px solid var(--line);padding:6px 0 9px;width:var(--webSide);min-width:0;transition:transform .22s ease,visibility 0s;overscroll-behavior:contain;font-size:15px;z-index:12}
 #webIndex>div,#webPage small{color:var(--brick);font:600 11px/1.45 "Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase}
-#webIndex>div{display:flex;align-items:center;justify-content:flex-end;padding:0 10px}
+#webIndex.hasAbove>div:after{content:"";pointer-events:none;position:absolute;inset:100% 0 auto;height:24px;background:linear-gradient(#20190e14,transparent)}
+[data-theme=dark] #webIndex.hasAbove>div:after{background:linear-gradient(#0004,transparent)}
+#webIndex nav.measuring li a{flex:none;width:max-content;white-space:nowrap;padding-right:3px!important}
+#webIndex nav [data-branch] svg{display:block;width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:transform .2s ease}
+#webIndex [data-branch][aria-expanded=true] svg{transform:rotate(90deg)}
+#webIndex>div{position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;padding:0 10px}
 #webIndex>div button{font-size:20px;width:34px;height:32px}
 #webIndex nav{display:block;overflow-x:hidden;overflow-y:auto;margin:0;overscroll-behavior:contain;flex:1;min-height:0;scrollbar-width:thin}
 #webIndex ul{list-style:none;margin:0;padding:0}
@@ -2098,7 +2103,7 @@ html:has(#pictureViewer[open]){overflow:hidden}
 ::view-transition-group(portrait),::view-transition-group(subject-title){z-index:2}
 ::view-transition-group(subject){z-index:1}
 /* The frame follows the reader theme. The drawing has a fixed paper palette. */
-#worldPanel{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--card);color:var(--ink);font:14px/1.4 "Segoe UI",sans-serif;container-type:inline-size}
+#worldPanel{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--card);color:var(--ink);font:14px/1.4 "Segoe UI",sans-serif;container-type:inline-size}
 #worldPanel[data-host=page]{flex:1}
 #worldPanel[data-host=inline]{margin:14px auto;width:100%;height:clamp(400px,66dvh,670px);border:1px solid var(--line);border-radius:10px;scroll-margin-top:var(--webTop);grid-column:1/-1}
 #worldPanel[data-host=float]{position:fixed;z-index:40;box-shadow:0 12px 50px #0004,0 0 0 1px #0002;border-radius:12px;view-transition-name:world-float}
@@ -2130,7 +2135,29 @@ html:has(#pictureViewer[open]){overflow:hidden}
 #worldPanel #gmNow{display:none}
 #worldPanel #gmInfo{top:66px}
 #worldPanel .gmPop{z-index:3;max-height:calc(100% - 104px);padding:12px}
-#worldPanel #gmInfo:has(.webCard){padding:8px 34px 8px 8px}
+#worldPanel #gmInfo:has(.webCard){padding:0}
+#worldPanel #gmInfo:has(.webCard) .gmClose{float:none;position:absolute;z-index:1;right:4px;top:4px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;padding:0;line-height:1;color:var(--ink)}
+#worldPanel #gmInfo:has(.webCard) .webCard{border:0}
+#worldPanel #gmInfo .webCard>div:last-child{padding-right:36px}
+#worldPanel #gmInfo:has(.webCard)>:is(b,.claimBadge){display:block;margin:8px 36px 8px 10px}
+#worldPanel #atlasSearch{position:static;order:-1;flex:0 1 308px;margin:0;background:var(--card);max-width:calc(100% - 94px);border:1px solid var(--line);box-shadow:0 2px 7px #2b342b26}
+#worldPanel #atlasSearch button{width:38px;height:40px;padding:0;flex:none}
+#worldPanel #atlasSearch svg{display:block}
+#worldPanel #atlasSearch span{display:none}
+#worldPanel #atlasSearch #gmSearch{position:static;opacity:1;pointer-events:auto;flex:1;width:100%;padding:0 8px 0 0;min-height:38px;border:0}
+#worldPanel:not([data-host=float]) .worldBar{position:absolute;z-index:5;bottom:28px;left:50%;transform:translateX(-50%);padding:0;background:none;border:0;pointer-events:none;flex-wrap:nowrap;white-space:nowrap}
+#worldPanel:not([data-host=float]) .worldBar strong{display:none}
+#worldPanel:not([data-host=float]) .worldBar>*{pointer-events:auto;box-shadow:0 2px 7px #2b342b36;border-radius:7px}
+#worldPanel:not([data-host=float]) .worldYears{background:var(--card)}
+#worldPanel:not([data-host=float]) .worldBar>button{height:32px}
+#worldPanel:not([data-host=float]) .worldBar button:hover{background:var(--tint)}
+#worldPanel:not([data-host=float]) .worldYears button[aria-pressed=true]{background:#195947}
+@container (max-width:610px){
+ #worldPanel:not([data-host=float]) .worldBar{left:10px;bottom:76px;transform:none;flex-wrap:wrap;width:210px}
+ #worldPanel:not([data-host=float]) .worldYears{order:-1;flex:1 0 100%}
+ #worldPanel:not([data-host=float]) .worldYears button{flex:1}
+ #worldPanel:not([data-host=float]) .gmPop{max-height:max(90px,calc(100% - 228px))}
+}
 #worldPanel .webCard{box-shadow:none;text-decoration:none}
 #worldPanel .webCard h2{font-size:19px;margin:0;color:var(--ink)}
 #worldPanel .webCard small{font-size:11px;margin:0;color:var(--brick)}
@@ -34448,12 +34475,12 @@ function worldComparison(root,bar){
  function paint(state){
   latest=state
   render()
-  const {selected:f,screen,path}=state
-  if(!f){overlay.replaceChildren();return}
+  const {selected:f,screen,path,route}=state
+  if(!f||f.type==='route'&&!route){overlay.replaceChildren();return}
   const linear=['route','street','rail'].includes(f.type)
   const points=linear?[f.paths[0][0],f.paths.at(-1).at(-1)]:[f.center]
-  const pins=points.map(screen).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/>`).join('')
-  const line=f.paths?.map(p=>path(p.map(screen))).join('')||''
+  const pins=(route?.ends||points.map(screen)).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/>`).join('')
+  const line=route?.d||f.paths?.map(p=>path(p.map(screen))).join('')||''
   overlay.innerHTML=`<g fill="#ad3f2a" stroke="#fffdf6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
    <path d="${line}" fill="none" stroke-width="7"/><path d="${line}" fill="none" stroke="#ad3f2a" stroke-width="3.5"/>
    ${pins}</g>`
@@ -34552,6 +34579,8 @@ function createWorldMap(entries,card){
    if(borrowed?.window===old)old.document.body.textContent='The map is open in the Atlas. Close the inline map to return here.'
    else old.close()
   }
+  if(next==='page')find('.gmTools').prepend(searchBox)
+  else if(deck.contains(searchBox))$('#webLine').append(searchBox)
   search.hidden=next==='page'
   find('[data-host=float]').hidden=next==='float'
   find('[data-host=float]').textContent=next==='pop'?'↙ Pop in':'Float map'
@@ -34566,7 +34595,7 @@ function createWorldMap(entries,card){
   const win=window.open('','','popup,width=760,height=600')
   if(!win){find('.mapNotice').textContent='Allow pop-ups to open a separate map.';return}
   popup=win
-  win.document.title='World Map · Dallas 1947'
+  win.document.title='World Map'
   for(const el of document.querySelectorAll('head style,head link[rel=stylesheet]'))win.document.head.append(el.cloneNode(true))
   theme()
   win.onpagehide=()=>{if(popup===win){popup=null;host('float')}}
@@ -34861,13 +34890,24 @@ function createAtlasWebsite(){
  }
  grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))width=resize(e.clientX)}
  grip.onlostpointercapture=()=>{index.classList.remove('dragging');save('width',width)}
- grip.ondblclick=()=>{width=resize(264);save('width',width)}
+ grip.ondblclick=()=>{
+  // Measure the rendered font and indent at every open depth, including offscreen rows.
+  tree.classList.add('measuring')
+  const left=tree.getBoundingClientRect().left
+  const edge=Math.max(...Array.from(tree.querySelectorAll('a'),a=>a.getBoundingClientRect().right-left))
+  tree.classList.remove('measuring')
+  width=resize(Math.ceil(edge+tree.offsetWidth-tree.clientWidth+12))
+  save('width',width)
+ }
  grip.onkeydown=e=>{
   const size=+grip.getAttribute('aria-valuenow')
   const next={ArrowLeft:size-12,ArrowRight:size+12,Home:238,End:480}[e.key]
   if(next){e.preventDefault();width=resize(next);save('width',width)}
  }
- const shade=()=>index.classList.toggle('hasMore',tree.scrollHeight-tree.clientHeight-tree.scrollTop>2)
+ function shade(){
+  index.classList.toggle('hasAbove',tree.scrollTop>2)
+  index.classList.toggle('hasMore',tree.scrollHeight-tree.clientHeight-tree.scrollTop>2)
+ }
  tree.addEventListener('scroll',shade)
  new ResizeObserver(shade).observe(tree)
  function showIndex(open,persist=false){
@@ -34889,17 +34929,16 @@ function createAtlasWebsite(){
   const nested=branches(k).filter(child=>branches(child).length)
   return !nested.length||nested.some(child=>expanded.has(child))
  }
- function drawTree(reveal){
-  const parents=trail(current)
-  if(reveal)for(const p of parents)expanded.add(p)
-  function row(k){
+ function row(k){
    const kids=k==='home'?[]:branches(k),open=expanded.has(k)
-   const control=kids.length?`<button aria-label="Toggle ${esc(name(k))}" aria-expanded="${open}" data-branch="${k}">${open?'⌄':'›'}</button>`:'<span></span>'
+   const control=kids.length?`<button aria-label="Toggle ${esc(name(k))}" aria-expanded="${open}" data-branch="${k}"><svg aria-hidden="true" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg></button>`:'<span></span>'
    const action=collapseBranch(k)?'Collapse all':'Expand all'
    const bulk=kids.length?`<button data-all="${k}" aria-label="${action} under ${esc(name(k))}">${action}</button>`:''
    const tab=k==='world-map'?'game-map':cats.includes(k)?k:''
    return `<li><div>${control}<a href="#${k}"${tab?' data-tab="'+tab+'"':''}${current===k?' aria-current="page"':''}>${esc(name(k))}</a>${bulk}</div>${open&&kids.length?'<ul>'+kids.map(row).join('')+'</ul>':''}</li>`
   }
+ function drawTree(reveal){
+  if(reveal)for(const p of trail(current))expanded.add(p)
   tree.innerHTML='<ul>'+['home',...branches('home')].map(row).join('')+'</ul>'
   shade()
   const selected=reveal&&tree.querySelector('[aria-current]')
@@ -34913,13 +34952,41 @@ function createAtlasWebsite(){
   const {branch,all}=e.target.dataset,key=branch||all
   if(!key)return
   const close=all?collapseBranch(key):expanded.has(key)
-  function update(k){
-   if(close)expanded.delete(k);else expanded.add(k)
-   if(all)for(const child of branches(k))if(branches(child).length)update(child)
+  const wasOpen=expanded.has(key)
+  function clearBranch(k){
+   expanded.delete(k)
+   for(const child of branches(k))if(branches(child).length)clearBranch(child)
   }
-  update(key)
-  save('tree',[...expanded]);drawTree(false)
-  tree.querySelector('[data-'+(all?'all':'branch')+'="'+key+'"]').focus({preventScroll:true})
+  if(all){
+   clearBranch(key)
+   if(!close){
+    expanded.add(key)
+    if(wasOpen)for(const child of branches(key))if(branches(child).length)expanded.add(child)
+   }
+  }else if(close)expanded.delete(key)
+  else expanded.add(key)
+  save('tree',[...expanded])
+  const li=e.target.closest('li'),button=li.querySelector('[data-branch]')
+  button.setAttribute('aria-expanded',!close)
+  for(const bulk of tree.querySelectorAll('[data-all]')){
+   const k=bulk.dataset.all
+   bulk.textContent=collapseBranch(k)?'Collapse all':'Expand all'
+   bulk.setAttribute('aria-label',bulk.textContent+' under '+name(k))
+  }
+  let list=li.querySelector(':scope>ul')
+  const from=list?.getBoundingClientRect().height||0
+  list?.getAnimations().forEach(a=>a.cancel())
+  if(!close){
+   if(!list)list=li.appendChild(document.createElement('ul'))
+   list.innerHTML=branches(key).map(row).join('')
+  }
+  list.inert=close
+  const finish=()=>{if(close)list.remove();shade()}
+  if(root.classList.contains('lessMotion'))return finish()
+  const to=close?0:list.scrollHeight
+  const animation=list.animate([{height:from+'px',overflow:'hidden'},{height:to+'px',overflow:'hidden'}],{duration:200,easing:'ease-out'})
+  animation.onfinish=finish
+  shade()
  }
  function card(k,large=false){
   const o=entries.get(k)
@@ -34972,7 +35039,7 @@ function createAtlasWebsite(){
   // The inspector's H1 names the parent when a track or block is selected.
   if(current==='world-map'||current.split('/').length===3)crumbs.push(`<span aria-current="page">${esc(name(current))}</span>`)
   $('#webLine nav').innerHTML=crumbs.join(' <span>›</span> ')
-  $('#webLine').hidden=current==='home'
+  $('#webLine').hidden=current==='home'||current==='world-map'
   panel.innerHTML=article()
   panel.hidden=!panel.innerHTML
   if(['intersections','alleys'].includes(route))return 'streets'
@@ -35704,6 +35771,13 @@ function mountPaperMap(p){
 const layoutTerminals=(...args)=>gameCallouts(...args)
 function openMap(inset=null,$=s=>document.querySelector(s)){
  function gameCallouts(ends,...rest){
+  if(world){
+   // Prefer isolated termini. A cluster should not turn into a row of displaced badges.
+   const gap=Math.min(70,34+1.5/scale)
+   const isolated=ends.filter(a=>!ends.some(b=>a!==b&&Math.hypot(a.p[0]-b.p[0],a.p[1]-b.p[1])<gap))
+   const badges=layoutTerminals(isolated,...rest)
+   return badges.filter(a=>!badges.some(b=>a!==b&&Math.hypot(a.a-b.a,a.b-b.b)<gap))
+  }
   const route=selected?.type==='route'?selected:selected?.parent
   return layoutTerminals(!inset&&route&&guide.active?ends.filter(end=>end.f===route):ends,...rest)
  }
@@ -35776,7 +35850,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  function drawBase(){
   if(inset)return ''
   reference.territoryView(cx,cy,scale,W,H,'translate('+(W/2-cx*scale)+' '+(H/2-cy*scale)+') scale('+scale+')',visible.limits,visible.shade,false)
-  if(world)world.boundary(visible.explorable)
+  if(world){world.route=null;world.boundary(visible.explorable)}
   return ''
  }
  function drawOverlays(out){
@@ -36014,7 +36088,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    if(zoom.value!==value)zoom.value=value
   }
   if(world){
-   world.paint({cx,cy,scale,z,selected,visible,screen,path})
+   world.paint({cx,cy,scale,z,selected,visible,screen,path,route:world.route})
    return
   }
   if(!modern)startLandscape()
@@ -36258,7 +36332,8 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   }
   reference.placeNames(places,screen,reserve,visible.labels,scale)
   drawOverlays(highlight)
-  const showMarkers=visible.markers??visible.route
+  const reader=!!ink
+  const showMarkers=(visible.markers??visible.route)&&(!ink||scale>=.024)
   if((visible.route||showMarkers)&&selected?.type!=='fleet'){
    const style=typeof atlasLineStyle==='function'?atlasLineStyle(scale):null
    const gap=style?2*style.offset:clampMap(scale*27,1.7,5.5),width=style?style.thickness:gap*.73,ends=[],boarding=new Map()
@@ -36299,6 +36374,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
      if(progress)lines.push(line+' stroke="#fffaf0" stroke-width="'+(width+1.55)+'"/>')
      lines.push(line+tag(f)+' stroke="'+color+'" stroke-width="'+width+'" opacity="'+(dim ? .26:focus||progress||active(f)?1:.52)+'"/>')
      if(active(f))highlight.push(line+' stroke="'+color+'" stroke-width="'+(style?width:width+1.5)+'"/>')
+     if(reader&&selected===f)world.route={d,ends:[runs[0][0],runs.at(-1)[1]]}
      hits.push(line+tag(f)+' stroke-width="'+(focus?9:5)+'"/>')
     }
     if(showMarkers&&!f.towns&&(visible.offset==null||scale>=.001||active(f)))for(const i of [0,1]){
@@ -36307,6 +36383,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
      const h=parts[k].h,axis=h?0:1
      ends.push({f,color,p,h,terminal:f.trip?.from?(i?f.trip.to:f.trip.from):null,base:screen(paths[k][i]),sign:Math.sign(p[axis]-q[axis])||1,tolerance:scale*6})
     }
+    if(reader&&!showMarkers)continue
     if(f.towns&&showMarkers&&(active(f)||(!selected&&scale<.001))){
      for(const {name,p,n} of f.towns){
       const [x,y]=screen(p)

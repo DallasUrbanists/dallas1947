@@ -115,12 +115,12 @@ function worldComparison(root,bar){
  function paint(state){
   latest=state
   render()
-  const {selected:f,screen,path}=state
-  if(!f){overlay.replaceChildren();return}
+  const {selected:f,screen,path,route}=state
+  if(!f||f.type==='route'&&!route){overlay.replaceChildren();return}
   const linear=['route','street','rail'].includes(f.type)
   const points=linear?[f.paths[0][0],f.paths.at(-1).at(-1)]:[f.center]
-  const pins=points.map(screen).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/>`).join('')
-  const line=f.paths?.map(p=>path(p.map(screen))).join('')||''
+  const pins=(route?.ends||points.map(screen)).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/>`).join('')
+  const line=route?.d||f.paths?.map(p=>path(p.map(screen))).join('')||''
   overlay.innerHTML=`<g fill="#ad3f2a" stroke="#fffdf6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
    <path d="${line}" fill="none" stroke-width="7"/><path d="${line}" fill="none" stroke="#ad3f2a" stroke-width="3.5"/>
    ${pins}</g>`
@@ -219,6 +219,8 @@ function createWorldMap(entries,card){
    if(borrowed?.window===old)old.document.body.textContent='The map is open in the Atlas. Close the inline map to return here.'
    else old.close()
   }
+  if(next==='page')find('.gmTools').prepend(searchBox)
+  else if(deck.contains(searchBox))$('#webLine').append(searchBox)
   search.hidden=next==='page'
   find('[data-host=float]').hidden=next==='float'
   find('[data-host=float]').textContent=next==='pop'?'↙ Pop in':'Float map'
@@ -233,7 +235,7 @@ function createWorldMap(entries,card){
   const win=window.open('','','popup,width=760,height=600')
   if(!win){find('.mapNotice').textContent='Allow pop-ups to open a separate map.';return}
   popup=win
-  win.document.title='World Map · Dallas 1947'
+  win.document.title='World Map'
   for(const el of document.querySelectorAll('head style,head link[rel=stylesheet]'))win.document.head.append(el.cloneNode(true))
   theme()
   win.onpagehide=()=>{if(popup===win){popup=null;host('float')}}

@@ -1,5 +1,5 @@
 /* The frame follows the reader theme. The drawing has a fixed paper palette. */
-#worldPanel{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--card);color:var(--ink);font:14px/1.4 "Segoe UI",sans-serif;container-type:inline-size}
+#worldPanel{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--card);color:var(--ink);font:14px/1.4 "Segoe UI",sans-serif;container-type:inline-size}
 #worldPanel[data-host=page]{flex:1}
 #worldPanel[data-host=inline]{margin:14px auto;width:100%;height:clamp(400px,66dvh,670px);border:1px solid var(--line);border-radius:10px;scroll-margin-top:var(--webTop);grid-column:1/-1}
 #worldPanel[data-host=float]{position:fixed;z-index:40;box-shadow:0 12px 50px #0004,0 0 0 1px #0002;border-radius:12px;view-transition-name:world-float}
@@ -31,7 +31,29 @@
 #worldPanel #gmNow{display:none}
 #worldPanel #gmInfo{top:66px}
 #worldPanel .gmPop{z-index:3;max-height:calc(100% - 104px);padding:12px}
-#worldPanel #gmInfo:has(.webCard){padding:8px 34px 8px 8px}
+#worldPanel #gmInfo:has(.webCard){padding:0}
+#worldPanel #gmInfo:has(.webCard) .gmClose{float:none;position:absolute;z-index:1;right:4px;top:4px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;padding:0;line-height:1;color:var(--ink)}
+#worldPanel #gmInfo:has(.webCard) .webCard{border:0}
+#worldPanel #gmInfo .webCard>div:last-child{padding-right:36px}
+#worldPanel #gmInfo:has(.webCard)>:is(b,.claimBadge){display:block;margin:8px 36px 8px 10px}
+#worldPanel #atlasSearch{position:static;order:-1;flex:0 1 308px;margin:0;background:var(--card);max-width:calc(100% - 94px);border:1px solid var(--line);box-shadow:0 2px 7px #2b342b26}
+#worldPanel #atlasSearch button{width:38px;height:40px;padding:0;flex:none}
+#worldPanel #atlasSearch svg{display:block}
+#worldPanel #atlasSearch span{display:none}
+#worldPanel #atlasSearch #gmSearch{position:static;opacity:1;pointer-events:auto;flex:1;width:100%;padding:0 8px 0 0;min-height:38px;border:0}
+#worldPanel:not([data-host=float]) .worldBar{position:absolute;z-index:5;bottom:28px;left:50%;transform:translateX(-50%);padding:0;background:none;border:0;pointer-events:none;flex-wrap:nowrap;white-space:nowrap}
+#worldPanel:not([data-host=float]) .worldBar strong{display:none}
+#worldPanel:not([data-host=float]) .worldBar>*{pointer-events:auto;box-shadow:0 2px 7px #2b342b36;border-radius:7px}
+#worldPanel:not([data-host=float]) .worldYears{background:var(--card)}
+#worldPanel:not([data-host=float]) .worldBar>button{height:32px}
+#worldPanel:not([data-host=float]) .worldBar button:hover{background:var(--tint)}
+#worldPanel:not([data-host=float]) .worldYears button[aria-pressed=true]{background:#195947}
+@container (max-width:610px){
+ #worldPanel:not([data-host=float]) .worldBar{left:10px;bottom:76px;transform:none;flex-wrap:wrap;width:210px}
+ #worldPanel:not([data-host=float]) .worldYears{order:-1;flex:1 0 100%}
+ #worldPanel:not([data-host=float]) .worldYears button{flex:1}
+ #worldPanel:not([data-host=float]) .gmPop{max-height:max(90px,calc(100% - 228px))}
+}
 #worldPanel .webCard{box-shadow:none;text-decoration:none}
 #worldPanel .webCard h2{font-size:19px;margin:0;color:var(--ink)}
 #worldPanel .webCard small{font-size:11px;margin:0;color:var(--brick)}

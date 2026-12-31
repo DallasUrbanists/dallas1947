@@ -605,6 +605,13 @@ function mountPaperMap(p){
 const layoutTerminals=(...args)=>gameCallouts(...args)
 function openMap(inset=null,$=s=>document.querySelector(s)){
  function gameCallouts(ends,...rest){
+  if(world){
+   // Prefer isolated termini. A cluster should not turn into a row of displaced badges.
+   const gap=Math.min(70,34+1.5/scale)
+   const isolated=ends.filter(a=>!ends.some(b=>a!==b&&Math.hypot(a.p[0]-b.p[0],a.p[1]-b.p[1])<gap))
+   const badges=layoutTerminals(isolated,...rest)
+   return badges.filter(a=>!badges.some(b=>a!==b&&Math.hypot(a.a-b.a,a.b-b.b)<gap))
+  }
   const route=selected?.type==='route'?selected:selected?.parent
   return layoutTerminals(!inset&&route&&guide.active?ends.filter(end=>end.f===route):ends,...rest)
  }
@@ -677,7 +684,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  function drawBase(){
   if(inset)return ''
   reference.territoryView(cx,cy,scale,W,H,'translate('+(W/2-cx*scale)+' '+(H/2-cy*scale)+') scale('+scale+')',visible.limits,visible.shade,false)
-  if(world)world.boundary(visible.explorable)
+  if(world){world.route=null;world.boundary(visible.explorable)}
   return ''
  }
  function drawOverlays(out){
@@ -915,7 +922,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    if(zoom.value!==value)zoom.value=value
   }
   if(world){
-   world.paint({cx,cy,scale,z,selected,visible,screen,path})
+   world.paint({cx,cy,scale,z,selected,visible,screen,path,route:world.route})
    return
   }
   if(!modern)startLandscape()

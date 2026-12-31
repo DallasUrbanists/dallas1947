@@ -76,7 +76,12 @@
 .webFold #webIndex{visibility:hidden;transform:translateX(-101%);transition-delay:0s,.22s}
 #webIndex{display:flex;flex-direction:column;position:sticky;top:var(--webTop);height:calc(100dvh - var(--webTop));background:var(--card);border-right:1px solid var(--line);padding:6px 0 9px;width:var(--webSide);min-width:0;transition:transform .22s ease,visibility 0s;overscroll-behavior:contain;font-size:15px;z-index:12}
 #webIndex>div,#webPage small{color:var(--brick);font:600 11px/1.45 "Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase}
-#webIndex>div{display:flex;align-items:center;justify-content:flex-end;padding:0 10px}
+#webIndex.hasAbove>div:after{content:"";pointer-events:none;position:absolute;inset:100% 0 auto;height:24px;background:linear-gradient(#20190e14,transparent)}
+[data-theme=dark] #webIndex.hasAbove>div:after{background:linear-gradient(#0004,transparent)}
+#webIndex nav.measuring li a{flex:none;width:max-content;white-space:nowrap;padding-right:3px!important}
+#webIndex nav [data-branch] svg{display:block;width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:transform .2s ease}
+#webIndex [data-branch][aria-expanded=true] svg{transform:rotate(90deg)}
+#webIndex>div{position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;padding:0 10px}
 #webIndex>div button{font-size:20px;width:34px;height:32px}
 #webIndex nav{display:block;overflow-x:hidden;overflow-y:auto;margin:0;overscroll-behavior:contain;flex:1;min-height:0;scrollbar-width:thin}
 #webIndex ul{list-style:none;margin:0;padding:0}

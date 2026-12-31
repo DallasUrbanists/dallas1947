@@ -183,7 +183,8 @@
   }
   reference.placeNames(places,screen,reserve,visible.labels,scale)
   drawOverlays(highlight)
-  const showMarkers=visible.markers??visible.route
+  const reader=!!ink
+  const showMarkers=(visible.markers??visible.route)&&(!ink||scale>=.024)
   if((visible.route||showMarkers)&&selected?.type!=='fleet'){
    const style=typeof atlasLineStyle==='function'?atlasLineStyle(scale):null
    const gap=style?2*style.offset:clampMap(scale*27,1.7,5.5),width=style?style.thickness:gap*.73,ends=[],boarding=new Map()
@@ -224,6 +225,7 @@
      if(progress)lines.push(line+' stroke="#fffaf0" stroke-width="'+(width+1.55)+'"/>')
      lines.push(line+tag(f)+' stroke="'+color+'" stroke-width="'+width+'" opacity="'+(dim ? .26:focus||progress||active(f)?1:.52)+'"/>')
      if(active(f))highlight.push(line+' stroke="'+color+'" stroke-width="'+(style?width:width+1.5)+'"/>')
+     if(reader&&selected===f)world.route={d,ends:[runs[0][0],runs.at(-1)[1]]}
      hits.push(line+tag(f)+' stroke-width="'+(focus?9:5)+'"/>')
     }
     if(showMarkers&&!f.towns&&(visible.offset==null||scale>=.001||active(f)))for(const i of [0,1]){
@@ -232,6 +234,7 @@
      const h=parts[k].h,axis=h?0:1
      ends.push({f,color,p,h,terminal:f.trip?.from?(i?f.trip.to:f.trip.from):null,base:screen(paths[k][i]),sign:Math.sign(p[axis]-q[axis])||1,tolerance:scale*6})
     }
+    if(reader&&!showMarkers)continue
     if(f.towns&&showMarkers&&(active(f)||(!selected&&scale<.001))){
      for(const {name,p,n} of f.towns){
       const [x,y]=screen(p)
