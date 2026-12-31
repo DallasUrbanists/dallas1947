@@ -73,7 +73,8 @@
           "label": "Dallas City Directory, 1944–45, p. 1421",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4962/"
         }
-      }
+      },
+      "jobStatus": "complete"
     },
     {
       "rank": 2,
@@ -142,7 +143,8 @@
           "label": "Dallas City Directory, 1944–45, p. 1298",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3075/"
         }
-      }
+      },
+      "jobStatus": "complete"
     },
     {
       "rank": 3,
@@ -203,7 +205,8 @@
           "label": "Dallas City Directory, 1944–45, p. 1164",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1162/"
         }
-      }
+      },
+      "jobStatus": "complete"
     },
     {
       "rank": 4,
@@ -268,7 +271,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 5,
@@ -317,7 +321,8 @@
       ],
       "unconfirmed": [
         31
-      ]
+      ],
+      "jobStatus": "available"
     },
     {
       "rank": 6,
@@ -349,7 +354,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 7,
@@ -385,7 +391,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 8,
@@ -439,7 +446,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 9,
@@ -483,7 +491,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 10,
@@ -516,7 +525,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 11,
@@ -540,7 +550,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 12,
@@ -573,7 +584,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 13,
@@ -604,7 +616,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 14,
@@ -627,7 +640,8 @@
         "Address",
         "Register"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 15,
@@ -650,7 +664,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 16,
@@ -672,7 +687,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 17,
@@ -693,7 +709,8 @@
         "Address",
         "Register"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 18,
@@ -714,7 +731,8 @@
         "Address",
         "Register"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 19,
@@ -735,7 +753,8 @@
         "Address",
         "Register"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 20,
@@ -757,7 +776,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 21,
@@ -791,7 +811,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 22,
@@ -823,7 +844,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 23,
@@ -866,7 +888,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 24,
@@ -914,7 +937,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 25,
@@ -949,7 +973,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 26,
@@ -978,7 +1003,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 27,
@@ -1023,7 +1049,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 28,
@@ -1055,7 +1082,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 29,
@@ -1088,7 +1116,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 30,
@@ -1119,7 +1148,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 31,
@@ -1159,7 +1189,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 32,
@@ -1193,7 +1224,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 33,
@@ -1226,7 +1258,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 34,
@@ -1260,7 +1293,8 @@
       ],
       "unconfirmed": [
         32
-      ]
+      ],
+      "jobStatus": "available"
     },
     {
       "rank": 35,
@@ -1292,7 +1326,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 36,
@@ -1326,7 +1361,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 37,
@@ -1358,7 +1394,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 38,
@@ -1390,7 +1427,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 39,
@@ -1422,7 +1460,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 40,
@@ -1452,7 +1491,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 41,
@@ -1482,7 +1522,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 42,
@@ -1511,7 +1552,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 43,
@@ -1538,7 +1580,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 44,
@@ -1566,7 +1609,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 45,
@@ -1593,7 +1637,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 46,
@@ -1619,7 +1664,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 47,
@@ -1645,7 +1691,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 48,
@@ -1670,7 +1717,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 49,
@@ -1695,7 +1743,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 50,
@@ -1720,7 +1769,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 51,
@@ -1745,7 +1795,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 52,
@@ -1770,7 +1821,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 53,
@@ -1794,7 +1846,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 54,
@@ -1819,7 +1872,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 55,
@@ -1843,7 +1897,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 56,
@@ -1867,7 +1922,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 57,
@@ -1889,7 +1945,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 58,
@@ -1911,7 +1968,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 59,
@@ -1933,7 +1991,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 60,
@@ -1953,7 +2012,8 @@
       "evidence": [
         "Drawn"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 61,
@@ -1973,7 +2033,8 @@
       "evidence": [
         "Drawn"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 62,
@@ -1995,7 +2056,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 63,
@@ -2043,7 +2105,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 64,
@@ -2069,7 +2132,8 @@
       "evidence": [
         "Drawn"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 65,
@@ -2118,7 +2182,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 66,
@@ -2158,7 +2223,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 67,
@@ -2191,7 +2257,8 @@
       "unconfirmed": [
         3,
         4
-      ]
+      ],
+      "jobStatus": "available"
     },
     {
       "rank": 68,
@@ -2219,7 +2286,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 69,
@@ -2247,7 +2315,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 70,
@@ -2274,7 +2343,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 71,
@@ -2296,7 +2366,8 @@
       "evidence": [
         "Drawn"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 72,
@@ -2336,7 +2407,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 73,
@@ -2371,7 +2443,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 74,
@@ -2405,7 +2478,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 75,
@@ -2433,7 +2507,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 76,
@@ -2461,7 +2536,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 77,
@@ -2487,7 +2563,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 78,
@@ -2511,7 +2588,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 79,
@@ -2533,7 +2611,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 80,
@@ -2569,7 +2648,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 81,
@@ -2601,7 +2681,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 82,
@@ -2631,7 +2712,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 83,
@@ -2659,7 +2741,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 84,
@@ -2686,7 +2769,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 85,
@@ -2713,7 +2797,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 86,
@@ -2740,7 +2825,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 87,
@@ -2766,7 +2852,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 88,
@@ -2792,7 +2879,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 89,
@@ -2818,7 +2906,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 90,
@@ -2843,7 +2932,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 91,
@@ -2867,7 +2957,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 92,
@@ -2890,7 +2981,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 93,
@@ -2913,7 +3005,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 94,
@@ -2936,7 +3029,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 95,
@@ -2959,7 +3053,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 96,
@@ -2984,7 +3079,8 @@
       ],
       "unconfirmed": [
         23
-      ]
+      ],
+      "jobStatus": "available"
     },
     {
       "rank": 97,
@@ -3006,7 +3102,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 98,
@@ -3028,7 +3125,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 99,
@@ -3050,7 +3148,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 100,
@@ -3072,7 +3171,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 101,
@@ -3094,7 +3194,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 102,
@@ -3115,7 +3216,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 103,
@@ -3136,7 +3238,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 104,
@@ -3156,7 +3259,8 @@
       "evidence": [
         "Drawn"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 105,
@@ -3176,7 +3280,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 106,
@@ -3196,7 +3301,8 @@
         "Drawn",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "jobStatus": "available"
     },
     {
       "rank": 107,
@@ -3223,7 +3329,8 @@
       ],
       "unconfirmed": [
         27
-      ]
+      ],
+      "jobStatus": "available"
     },
     {
       "rank": 108,
@@ -3247,7 +3354,8 @@
       ],
       "unconfirmed": [
         27
-      ]
+      ],
+      "jobStatus": "available"
     },
     {
       "rank": 109,
@@ -3269,7 +3377,8 @@
       ],
       "unconfirmed": [
         31
-      ]
+      ],
+      "jobStatus": "available"
     },
     {
       "rank": 110,
@@ -3297,7 +3406,8 @@
         14,
         15,
         16
-      ]
+      ],
+      "jobStatus": "available"
     },
     {
       "rank": 111,
@@ -3317,7 +3427,8 @@
       ],
       "unconfirmed": [
         24
-      ]
+      ],
+      "jobStatus": "available"
     },
     {
       "rank": 112,
@@ -3338,7 +3449,8 @@
       ],
       "unconfirmed": [
         34
-      ]
+      ],
+      "jobStatus": "available"
     },
     {
       "rank": 113,
@@ -3357,7 +3469,8 @@
       ],
       "unconfirmed": [
         24
-      ]
+      ],
+      "jobStatus": "available"
     },
     {
       "rank": null,

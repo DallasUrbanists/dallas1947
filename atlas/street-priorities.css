@@ -5,3 +5,10 @@
 #streetPriorities .spRows details{border-bottom:1px solid #a5b3a8}
 #streetPriorities .spRows span{display:block;font:14px/1.55 system-ui;margin:4px 0 0 18px}
 #streetPriorities .spRows details div{padding:8px 16px;background:#fffdf6;color:#183931}
+
+#streetPriorities .spTotals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+#streetPriorities .spTotals div{padding:16px;background:#edf1e7;color:#183931;border-left:4px solid #276754}
+#streetPriorities .spTotals div+div{border-color:#99582a;background:#f8eedc}
+#streetPriorities .spTotals strong{display:block;font:26px Georgia,serif;margin:6px 0}
+#streetPriorities .spRows .spState{margin-left:0;color:var(--ink)}
+#streetPriorities .spVerify{border-left:3px solid #99582a;padding-left:12px}

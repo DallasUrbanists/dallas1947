@@ -159,3 +159,7 @@ Attach the directory page to visitor.directory with label and url. Compare the l
 ### Directory pagination and endpoint spillover
 
 Search by printed page and names when consecutive scan numbers fail. Akard p. 1163 is scan 2940 but p. 1164 is scan 1162. Compare both named ends of every pavement match against the selected stretch. Exclude 44618 and 68634 beyond the endpoints. Keep only the unused part of d168d5da7a4f26 in review. A 1955 construction date cannot establish the earlier grade.
+
+### Job queue and historical review
+
+Use jobStatus for scheduling alone. Set it to complete for a finished, checked and committed research pass. Keep status and roadId for historical verification. Record outstanding checks in note. Interrupted work stays available with retry set to true and a specific resume step. Remove retry when done. Claimed rows are excluded while active. Retry delivery separately. Preserve the visitor draft until registration.
