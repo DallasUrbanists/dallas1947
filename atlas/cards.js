@@ -91,10 +91,12 @@ function createAtlasCards(entries,read,save){
   if(!slide)return ''
   const i=list.indexOf(slide),light=size==='light',small=size==='small'
   const label=esc(entries.get(key).title)
-  const frame=`<span class="artwork" aria-hidden="true">${slide.render()}</span>`
-  const dots=list.map((s,j)=>`<button data-slide="${j}" aria-label="${roles[s.role]} · ${j+1} of ${list.length}" aria-pressed="${i===j}"></button>`).join('')
+  const building=size==='large'&&key.startsWith('buildings/')
+  const live=building&&slide.role==='portrait'
+  const frame=live?'':`<span class="artwork" aria-hidden="true">${slide.render()}</span>`
+  const dots=list.map((s,j)=>`<button data-slide="${j}" aria-label="${building&&s.role==='portrait'?'3D model':roles[s.role]} · ${j+1} of ${list.length}" aria-pressed="${i===j}"></button>`).join('')
   return `<div class="pictures ${size}" data-pictures="${key}" data-role="${slide.role}">
-   ${small||light?frame:`<button class="enlarge" aria-label="Enlarge ${label} · ${i+1} of ${list.length}">${frame}</button>`}
+   ${live?`<button class="enlarge modelExpand" aria-label="Enlarge illustration of ${label}" title="Enlarge illustration"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></button>`:small||light?frame:`<button class="enlarge" aria-label="Enlarge ${label} · ${i+1} of ${list.length}">${frame}</button>`}
    ${small||list.length<2?'':`<button class="previous" data-step="-1" aria-label="Previous picture">‹</button><button class="next" data-step="1" aria-label="Next picture">›</button><div class="pictureDots">${dots}</div>`}
    ${light?`<p aria-live="polite">${esc(slide.caption)} ${slide.link?`<a href="${esc(slide.link)}" target="_blank" rel="noopener">Source ↗</a>`:''}</p>`:''}
   </div>`
@@ -144,6 +146,8 @@ function createAtlasCards(entries,read,save){
   save('pictures',picks);update(key)
  },true)
  let start,swiped
+ // Suppress the click synthesized by a swipe only until the next gesture.
+ document.addEventListener('pointerdown',()=>{swiped=null},true)
  document.addEventListener('touchstart',e=>{
   const node=e.target.closest('.pictures:not(.small)')
   start=node&&e.touches.length===1?{node,x:e.touches[0].clientX,y:e.touches[0].clientY}:null
@@ -202,7 +206,15 @@ function createAtlasCards(entries,read,save){
   }
   parent.before(bar)
  }
- // Keep specialist diagrams, boards and interactive widgets outside the main card.
+ // Keep the model mounted beside the carousel overlay. Slide changes replace
+ // the overlay's children only, leaving WebGL, camera and input state intact.
+ function buildingMedia(card,model){
+  const gallery=card.querySelector('.pictures')
+  const panel=document.createElement('div')
+  panel.className='buildingMedia'
+  gallery.before(panel)
+  panel.append(model,gallery)
+ }
  function summary(key,heading){
   const card=document.createElement('article')
   card.className='mainCard'
@@ -267,6 +279,7 @@ function createAtlasCards(entries,read,save){
    if(heading&&!heading.closest('.mainCard')){
     const body=summary(key,heading)
     if(key.startsWith('buildings/')){
+     buildingMedia(body.parentNode,root.querySelector('.buildingModel'))
      for(const node of root.querySelectorAll(':scope>.baddress,:scope>.story,:scope>.rdLines,:scope>.claimBadge'))body.append(node)
     }else if(root.querySelector('.utBoard')){
      const calls=root.querySelectorAll('.utRows article')

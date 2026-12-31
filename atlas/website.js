@@ -384,7 +384,7 @@ function createAtlasWebsite(){
  function mark(card){
   if(!card)return
   card.style.viewTransitionName='subject'
-  const art=card.querySelector('.pictures')
+  const art=card.querySelector('.buildingMedia,.pictures')
   if(art)art.style.viewTransitionName='portrait'
   const title=card.querySelector('h1,h2,strong,.utName button>span,.rdPlace>span,.serviceLink>span')
   if(title)title.style.viewTransitionName='subject-title'

@@ -95,7 +95,7 @@ export function walkingCast(people){
 // Keep author credits, dates and license text on the public plate.
 const galleryCaptions=JSON.parse(read('photo-captions.json'))
 export function buildAtlas(model,files,people,receive=()=>{}){
- const source=modelSource(files),records=JSON.parse(read('buildings.json'))
+ const records=JSON.parse(read('buildings.json'))
  const survey=JSON.parse(read('../roadmap/survey.json')).buildings
  const photos=JSON.parse(read('../roadmap/photos.json'))
  const stories=JSON.parse(read('building-stories.json'))
@@ -124,9 +124,7 @@ export function buildAtlas(model,files,people,receive=()=>{}){
    if(caption){photo[3]=photo[1];photo[1]=caption}
   }
  }
- const skyline=portraits(source,records)
  const city=playerData(model,records)
- const directory=JSON.stringify(records).replaceAll('<','\\u003c')
 
  const spine=denisonSpine(city),south=wacoSpine(city)
  const atlasFeet=vm.runInNewContext(shared('registration.js')+';atlasFeet')
@@ -142,7 +140,11 @@ export function buildAtlas(model,files,people,receive=()=>{}){
  const interurban=[...electric('Denison line',spine),...electric('Waco line',south)]
  const terrain=landscape(model,city),rail=compileRail(api)
  terrain.bridges=[compileCrossing(terrain,rail,atlasFeet)]
- receive([...compileBelmont(city),...compileCars(city,api.routes),...compileRoad(city,api.routes)],interurban,compileCoaches(api),rail,terrain)
+ const through=[...compileBelmont(city),...compileCars(city,api.routes),...compileRoad(city,api.routes)],coaches=compileCoaches(api)
+ receive(through,interurban,coaches,rail,terrain)
+ const source=modelSource(files,through,coaches)
+ const skyline=portraits(source,records)
+ const directory=JSON.stringify(records).replaceAll('<','\\u003c')
  const payload=JSON.stringify(city).replaceAll('<','\\u003c')
  const {carriers,services}=JSON.parse(read('services.json'))
  const local=JSON.parse(payload).routes
