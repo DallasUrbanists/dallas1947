@@ -518,7 +518,7 @@
       "rank": 9,
       "group": 1,
       "street": "St. Paul",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "Metropolitan Business College (1809–11 Commerce / 115 S St Paul)",
         "Titche-Goettinger (1900 Elm / 114 N St Paul)",
@@ -557,7 +557,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "stpaul",
+      "note": "Check the 1947 guide and City Park plats for reopening between Pocahontas and Gano. Resolve Beaumont–Corinth and the former Sealy end beyond Kelly with Sanborn sheets and ordinance index p. 152. Compare p. 125 with the 1941 McKinney listings before extending toward Cedar Springs. Verify pre-freeway grades on D290.",
+      "visitor": {
+        "slug": "stpaul",
+        "name": "St. Paul Street",
+        "type": "Street",
+        "story": "Film exchanges clustered near Wood, a few blocks south of Titche-Goettinger at Elm. Farther south, the 1941 directory says the street did not open through from Pocahontas to Gano. The stretch from Corinth toward Santa Fe once went by Sealy.",
+        "limits": "The map leaves the reported closure open as a gap. Another gap between Beaumont and Corinth marks an uncertain route. The directory names Santa Fe but lists Kelly last. The map stops at Kelly and McKinney. The outer widths and the corner at Pocahontas are estimates.",
+        "directory": {
+          "label": "Dallas City Directory, 1941, p. 1323",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/"
+        }
+      }
     },
     {
       "rank": 10,

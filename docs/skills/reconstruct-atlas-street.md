@@ -183,3 +183,7 @@ For Austin compare Dallas 119622 (unknown width), the absent Main–Elm pavement
 ### Test branches against the printed destination
 
 On Ervay keep the Forest leg even where Dallas 63447 has no width. Check projected matches against both ends before aggregating. Reject 34463 to Colonial and the paired Belleview leg. Lock Hickory, Park Row and the joint Ross and Akard control. For a neighboring street, test any shared crossing from both directions.
+
+### Distinguish closures from untraced reaches
+
+Read through the heading after the last address. St. Paul reaches Kelly in the listings before St. Ruth, while the heading names Santa Fe. Search St Paul and Saint Paul separately from Paulus. Pin both distances between controls and leave them out of station totals. Record a dated closure separately from an unverified line. Check the Ervay crossings against the break before importing modern pavement.

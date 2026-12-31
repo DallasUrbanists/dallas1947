@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ stpaul:['estimate-d215b17ef1cd93','paul-corinth','estimate-4be5c8499ddfc8','paul-gano','paul-park','estimate-c87f7bd2cbe426','trace-paul-south','trace-paul'],
  ervay:["estimate-f314b0cd15d426","ervay-gano","trace-ervay-south","return-ervay","trace-ervay"],
  austin:["trace-austin",null],
  lamar:['trace-lamar-south','return-lamar'],
@@ -21,11 +22,25 @@ const read=key=>JSON.parse(fs.readFileSync(dir+'/'+slug+'-'+key+'.json'))
 const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
-const surveys=input.observations.filter(o=>o.name.toLowerCase()===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
+const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
 assert.equal(surveys.length,6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
+const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
+const paulControls={
+ 'paul-corinth':[[4882,3123],[4748,3014],'Complete former Sealy to Corinth via Dallas 88624 between graph controls.'],
+ 'paul-gano':[[3863,1869],[3758,1764],'Dallas 104039 to the Gano control. No continuation through the park assumed.'],
+ 'paul-park':[[2706.914,1228.284],[2515,1012],'Project the Corsicana–St. Louis leg to its intersection with the final Pocahontas chord on D290 sheet 14. Exact corner uncertain.']
+}
 function add(id){
+ if(paulControls[id]){
+  const [a,b,note]=paulControls[id]
+  const last=segments.at(-1),ft=distance(last.trace.at(-1),a)
+  if(ft)gaps.push({from:last.to,to:id+'-start',ft:+ft.toFixed(2)})
+  segments.push({id,from:id+'-start',to:id+'-end',trace:[a,b],ties:[]})
+  history.push({id,sheets:paulSource,note,measured1947WidthFt:null})
+  return
+ }
  if(id==='ervay-gano'){
   // Connect the two dated controls along a separately identified modern proxy.
   const trace=[]
@@ -98,6 +113,14 @@ if(slug==='austin'){
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const approaches={
+ 'estimate-d215b17ef1cd93':['Kelly to alley south of Corinth',28],
+ 'paul-corinth':['Alley south of Corinth to Corinth',28],
+ 'estimate-4be5c8499ddfc8':['Beaumont to bend near Gano',30],
+ 'paul-gano':['Bend near Gano to Gano',30],
+ 'paul-park':['Pocahontas to St. Louis',36],
+ 'estimate-c87f7bd2cbe426':['St. Louis to Corsicana',36],
+ 'trace-paul-south':['Corsicana to Young',36],
+ 'trace-paul':['Pacific to McKinney',44],
  'estimate-f314b0cd15d426':['Forest to Hickory',44],
  'ervay-gano':['Hickory to Blakeney',44],
  'trace-ervay-south':['Blakeney to Canton',42],
@@ -171,7 +194,7 @@ for(const s of segments){
  assert(m.end>m.start)
 }
 // Directional estimates may overlap the surveyed route. Keep them outside station totals.
-const review=input.names.filter(o=>!segments.some(s=>s.id===o.id&&s.id!=='estimate-d168d5da7a4f26')&&o.name.toLowerCase().match(new RegExp('^[ns] '+slug+' st$'))).map(o=>{
+const review=input.names.filter(o=>!segments.some(s=>s.id===o.id&&s.id!=='estimate-d168d5da7a4f26')&&o.name.toLowerCase().match(new RegExp('^[ns] '+(slug==='stpaul'?'st paul':slug)+' st$'))).map(o=>{
  const links=g.links[o.id]
  const first=o.id==='estimate-d168d5da7a4f26'?1:0
  return {id:o.id,name:o.name,ends:[g.nodes[links[first][0]],g.nodes[links.at(-1)[1]]]}
@@ -194,7 +217,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -208,7 +231,7 @@ if(slug==='harwood'){
  for(const [x,y] of [[6094,3485],[6271,3729],[6644,4189]])
   assert(path.some(([u,v])=>u===x&&v===y),'Review South Dallas tie')
 }
-for(const s of segments.filter(s=>!s.grid&&!['akard-47350','austin-ross','ervay-gano'].includes(s.id))){
+for(const s of segments.filter(s=>!s.grid&&!paulControls[s.id]&&!['akard-47350','austin-ross','ervay-gano'].includes(s.id))){
   const links=g.links[s.id]
   const nodes=[links[0][0],...links.slice(0,s.trace.length-1).map(e=>e[1])]
   if(g.nodes[nodes[0]]!==s.trace[0])nodes.reverse()
@@ -258,6 +281,16 @@ if(slug==='ervay'){
  assert(south.section.readings.some(p=>p.id===63447&&p.widthFt===null))
  assert.deepEqual(segments.at(-1).graphTies.at(-1),['trace-akard','trace-ross'])
  assert.deepEqual(unmatched.pavement,[34463,112455,32734])
+}
+if(slug==='stpaul'){
+ for(const [i,note] of [[0,'Former Sealy. Dallas via Richardson to Kelly. Santa Fe tie unresolved.'],[2,'Dallas approach from Beaumont toward the Gano listings. No confirmed through line to Corinth.'],[5,'Corsicana and St. Louis in printed order. Graph estimate before freeway construction.']])
+  Object.assign(history[i],{sheets:paulSource,note})
+ gaps[0].reason='Beaumont to Corinth alignment unresolved.'
+ gaps[1].reason='Gano to Pocahontas listed closed in 1941. Reopening date unknown.'
+ assert.deepEqual(segments[1].comparison.pavement,[88624])
+ assert.deepEqual(segments[3].comparison.pavement,[104039])
+ assert.deepEqual(unmatched.pavement,[105052,105050,33312,105051,105049,105048,116245,46673])
+ assert(segments.at(-1).graphTies.at(-1).includes('trace-mckinney-north'))
 }
 const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}

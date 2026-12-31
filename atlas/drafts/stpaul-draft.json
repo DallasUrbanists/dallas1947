@@ -1,0 +1,1323 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      105052,
+      105050,
+      33312,
+      105051,
+      105049,
+      105048,
+      116245,
+      46673
+    ],
+    "ways": [
+      25848090,
+      419042090,
+      25856797
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "estimate-d215b17ef1cd93",
+      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/",
+      "note": "Former Sealy. Dallas via Richardson to Kelly. Santa Fe tie unresolved.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "paul-corinth",
+      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/",
+      "note": "Complete former Sealy to Corinth via Dallas 88624 between graph controls.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "estimate-4be5c8499ddfc8",
+      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/",
+      "note": "Dallas approach from Beaumont toward the Gano listings. No confirmed through line to Corinth.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "paul-gano",
+      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/",
+      "note": "Dallas 104039 to the Gano control. No continuation through the park assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "paul-park",
+      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/",
+      "note": "Project the Corsicana�St. Louis leg to its intersection with the final Pocahontas chord on D290 sheet 14. Exact corner uncertain.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "estimate-c87f7bd2cbe426",
+      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/",
+      "note": "Corsicana and St. Louis in printed order. Graph estimate before freeway construction.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "trace-paul-south",
+      "sheets": "D290 · sheet 14",
+      "note": "The turn at Marilla and crossing of Canton are shown. Stop before the ambiguous southward extension across the larger blocks.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-stpaul-young-wood",
+      "sheets": [
+        "60"
+      ],
+      "note": "Young to Wood. Survey F6, F7W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-stpaul-wood-jackson",
+      "sheets": [
+        "11"
+      ],
+      "note": "Wood to Jackson. Survey E6, E7.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-stpaul-jackson-commerce",
+      "sheets": [
+        "11"
+      ],
+      "note": "Jackson to Commerce. Survey D6E, D7.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-stpaul-commerce-main",
+      "sheets": [
+        "11"
+      ],
+      "note": "Commerce to Main. Survey C10, C11.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-stpaul-main-elm",
+      "sheets": [
+        "11"
+      ],
+      "note": "Main to Elm. Survey B10, B9.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-stpaul-elm-pacific",
+      "sheets": [
+        "10"
+      ],
+      "note": "Elm to Pacific. Survey A10, A9N, A9S.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "trace-paul",
+      "sheets": "D290 · sheet 8",
+      "note": "Follow the continuous diagonal through Ross to the northwest side of the present Woodall Rodgers corridor.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "estimate-d215b17ef1cd93",
+      "from": "estimate-d215b17ef1cd93-start",
+      "to": "estimate-d215b17ef1cd93-end",
+      "trace": [
+        [
+          5327,
+          3477
+        ],
+        [
+          5166.505,
+          3349.655
+        ],
+        [
+          5024,
+          3236
+        ],
+        [
+          4882,
+          3123
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        0,
+        568.63
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Kelly to alley south of Corinth",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 102941,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 33109,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 33151,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9965591,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          102941,
+          33109,
+          33151
+        ],
+        "ways": [
+          9965591
+        ],
+        "cbd": []
+      },
+      "graphTies": [
+        [
+          "estimate-dd11579f079e2e"
+        ],
+        [
+          "R14-069"
+        ],
+        [
+          "estimate-5f467db98ca7c8"
+        ],
+        []
+      ]
+    },
+    {
+      "id": "paul-corinth",
+      "from": "paul-corinth-start",
+      "to": "paul-corinth-end",
+      "trace": [
+        [
+          4882,
+          3123
+        ],
+        [
+          4748,
+          3014
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        568.63,
+        741.37
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Alley south of Corinth to Corinth",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 88624,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9965591,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88624
+        ],
+        "ways": [
+          9965591
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "estimate-4be5c8499ddfc8",
+      "from": "estimate-4be5c8499ddfc8-start",
+      "to": "estimate-4be5c8499ddfc8-end",
+      "trace": [
+        [
+          4191,
+          2195
+        ],
+        [
+          3863,
+          1869
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        741.37,
+        1203.82
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Beaumont to bend near Gano",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 104040,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 33446,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9965592,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          104040,
+          33446
+        ],
+        "ways": [
+          9965592
+        ],
+        "cbd": []
+      },
+      "graphTies": [
+        [
+          "estimate-8a3dd764fdde3e"
+        ],
+        []
+      ]
+    },
+    {
+      "id": "paul-gano",
+      "from": "paul-gano-start",
+      "to": "paul-gano-end",
+      "trace": [
+        [
+          3863,
+          1869
+        ],
+        [
+          3758,
+          1764
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        1203.82,
+        1352.31
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Bend near Gano to Gano",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 104039,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9965592,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          104039
+        ],
+        "ways": [
+          9965592
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "paul-park",
+      "from": "paul-park-start",
+      "to": "paul-park-end",
+      "trace": [
+        [
+          2706.914,
+          1228.284
+        ],
+        [
+          2515,
+          1012
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        1352.31,
+        1641.46
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Pocahontas to St. Louis",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 32811,
+            "year": 2017,
+            "widthFt": 36
+          },
+          {
+            "id": 32981,
+            "year": 2020,
+            "widthFt": 36
+          },
+          {
+            "id": 32352,
+            "year": 2020,
+            "widthFt": 36
+          },
+          {
+            "id": 32911,
+            "year": 2017,
+            "widthFt": 36
+          },
+          {
+            "id": 32745,
+            "year": 2017,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 28017149,
+            "type": "secondary"
+          },
+          {
+            "id": 1598091809,
+            "type": "secondary"
+          },
+          {
+            "id": 90960266,
+            "type": "secondary"
+          },
+          {
+            "id": 9965590,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32811,
+          32981,
+          32352,
+          32911,
+          32745
+        ],
+        "ways": [
+          28017149,
+          1598091809,
+          90960266,
+          9965590
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "estimate-c87f7bd2cbe426",
+      "from": "estimate-c87f7bd2cbe426-start",
+      "to": "estimate-c87f7bd2cbe426-end",
+      "trace": [
+        [
+          2515,
+          1012
+        ],
+        [
+          2263,
+          728
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        1641.46,
+        2021.15
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "St. Louis to Corsicana",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 32962,
+            "year": 2017,
+            "widthFt": 36
+          },
+          {
+            "id": 32952,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9965590,
+            "type": "secondary"
+          },
+          {
+            "id": 90307320,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32962,
+          32952
+        ],
+        "ways": [
+          9965590,
+          90307320
+        ],
+        "cbd": [
+          "1063.01"
+        ]
+      },
+      "graphTies": [
+        [
+          "trace-saint-louis"
+        ],
+        [
+          "trace-corsicana",
+          "trace-paul-south"
+        ]
+      ]
+    },
+    {
+      "id": "trace-paul-south",
+      "from": "trace-paul-south-start",
+      "to": "trace-paul-south-end",
+      "trace": [
+        [
+          2263,
+          728
+        ],
+        [
+          2030,
+          492
+        ],
+        [
+          1794,
+          255
+        ],
+        [
+          1683,
+          109
+        ],
+        [
+          1579.534,
+          -264.129
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        2021.15,
+        3257.86
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Corsicana to Young",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 32100,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 32388,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 32579,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 32494,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 90307320,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32100,
+          32388,
+          32579,
+          32494
+        ],
+        "ways": [
+          90307320
+        ],
+        "cbd": [
+          "1063.02",
+          "1063.03",
+          "1063.04",
+          "1063.05"
+        ]
+      },
+      "graphTies": [
+        [
+          "estimate-c87f7bd2cbe426",
+          "trace-corsicana"
+        ],
+        [
+          "trace-cadiz"
+        ],
+        [
+          "trace-canton-park"
+        ],
+        [
+          "trace-marilla-east"
+        ],
+        [
+          "dt-stpaul-young-wood",
+          "dt-young-ervay-stpaul",
+          "dt-young-stpaul-parkavenue"
+        ]
+      ]
+    },
+    {
+      "id": "dt-stpaul-young-wood",
+      "from": "dt-stpaul-young-wood-start",
+      "to": "dt-stpaul-young-wood-end",
+      "trace": [
+        [
+          1579.534,
+          -264.129
+        ],
+        [
+          1470.113,
+          -632.288
+        ]
+      ],
+      "ties": [
+        "IN-179",
+        "IN-194"
+      ],
+      "grid": [
+        {
+          "key": "V/11/-3",
+          "name": "St. Paul",
+          "cl": 6.096,
+          "cr": 6.096,
+          "pl": 8.382,
+          "pr": 8.382,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        3257.86,
+        3641.94
+      ],
+      "section": {
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 88625,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 32612,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 825853688,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88625,
+          32612
+        ],
+        "ways": [
+          825853688
+        ],
+        "cbd": [
+          "1063.06"
+        ]
+      }
+    },
+    {
+      "id": "dt-stpaul-wood-jackson",
+      "from": "dt-stpaul-wood-jackson-start",
+      "to": "dt-stpaul-wood-jackson-end",
+      "trace": [
+        [
+          1470.113,
+          -632.288
+        ],
+        [
+          1393.427,
+          -856.683
+        ]
+      ],
+      "ties": [
+        "IN-067",
+        "IN-179"
+      ],
+      "grid": [
+        {
+          "key": "V/11/-2",
+          "name": "St. Paul",
+          "cl": 6.096,
+          "cr": 6.096,
+          "pl": 8.6868,
+          "pr": 8.0772,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        3641.94,
+        3879.07
+      ],
+      "section": {
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 32480,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 9965595,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32480
+        ],
+        "ways": [
+          9965595
+        ],
+        "cbd": [
+          "1063.07"
+        ]
+      }
+    },
+    {
+      "id": "dt-stpaul-jackson-commerce",
+      "from": "dt-stpaul-jackson-commerce-start",
+      "to": "dt-stpaul-jackson-commerce-end",
+      "trace": [
+        [
+          1393.427,
+          -856.683
+        ],
+        [
+          1326.852,
+          -1108.223
+        ]
+      ],
+      "ties": [
+        "IN-033",
+        "IN-067"
+      ],
+      "grid": [
+        {
+          "key": "V/11/-1",
+          "name": "St. Paul",
+          "cl": 6.096,
+          "cr": 6.096,
+          "pl": 8.382,
+          "pr": 8.382,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        3879.07,
+        4139.27
+      ],
+      "section": {
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 32141,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 9965595,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32141
+        ],
+        "ways": [
+          9965595
+        ],
+        "cbd": [
+          "1063.08"
+        ]
+      }
+    },
+    {
+      "id": "dt-stpaul-commerce-main",
+      "from": "dt-stpaul-commerce-main-start",
+      "to": "dt-stpaul-commerce-main-end",
+      "trace": [
+        [
+          1326.852,
+          -1108.223
+        ],
+        [
+          1261.507,
+          -1381.668
+        ]
+      ],
+      "ties": [
+        "IN-014",
+        "IN-033"
+      ],
+      "grid": [
+        {
+          "key": "V/11/0",
+          "name": "St. Paul",
+          "cl": 6.2484,
+          "cr": 5.9436,
+          "pl": 8.382,
+          "pr": 8.382,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        4139.27,
+        4420.42
+      ],
+      "section": {
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 31852,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 599487858,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31852
+        ],
+        "ways": [
+          599487858
+        ],
+        "cbd": [
+          "1063.09"
+        ]
+      }
+    },
+    {
+      "id": "dt-stpaul-main-elm",
+      "from": "dt-stpaul-main-elm-start",
+      "to": "dt-stpaul-main-elm-end",
+      "trace": [
+        [
+          1261.507,
+          -1381.668
+        ],
+        [
+          1197.545,
+          -1649.727
+        ]
+      ],
+      "ties": [
+        "IN-014",
+        "IN-049"
+      ],
+      "grid": [
+        {
+          "key": "V/11/1",
+          "name": "St. Paul",
+          "cl": 6.2484,
+          "cr": 5.9436,
+          "pl": 8.382,
+          "pr": 8.382,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        4420.42,
+        4696
+      ],
+      "section": {
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 32305,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 599564605,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32305
+        ],
+        "ways": [
+          599564605
+        ],
+        "cbd": [
+          "1063.10"
+        ]
+      }
+    },
+    {
+      "id": "dt-stpaul-elm-pacific",
+      "from": "dt-stpaul-elm-pacific-start",
+      "to": "dt-stpaul-elm-pacific-end",
+      "trace": [
+        [
+          1197.545,
+          -1649.727
+        ],
+        [
+          1129.587,
+          -1920.151
+        ]
+      ],
+      "ties": [
+        "IN-049",
+        "IN-209"
+      ],
+      "grid": [
+        {
+          "key": "V/11/2",
+          "name": "St. Paul",
+          "cl": 6.4008,
+          "cr": 6.4008,
+          "pl": 9.144,
+          "pr": 9.144,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        4696,
+        4974.83
+      ],
+      "section": {
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 111421,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 32243,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 90307291,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          111421,
+          32243
+        ],
+        "ways": [
+          90307291
+        ],
+        "cbd": [
+          "1063.11"
+        ]
+      }
+    },
+    {
+      "id": "trace-paul",
+      "from": "trace-paul-start",
+      "to": "trace-paul-end",
+      "trace": [
+        [
+          1129.587,
+          -1920.151
+        ],
+        [
+          692,
+          -2264
+        ],
+        [
+          504,
+          -2458
+        ],
+        [
+          64,
+          -2910
+        ],
+        [
+          -122,
+          -3097
+        ],
+        [
+          -589,
+          -3564
+        ],
+        [
+          -836,
+          -3810
+        ],
+        [
+          -973.186,
+          -3947.186
+        ],
+        [
+          -1293,
+          -4267
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        4974.83,
+        8351.39
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Pacific to McKinney",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 32110,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 111423,
+            "year": 2017,
+            "widthFt": 44
+          },
+          {
+            "id": 47667,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 61152,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 60877,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 104374,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47525,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47085,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47500,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47462,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 46661,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 59280,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 59281,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47234,
+            "year": 2018,
+            "widthFt": 40
+          },
+          {
+            "id": 46670,
+            "year": 2017,
+            "widthFt": 40
+          },
+          {
+            "id": 46899,
+            "year": 2017,
+            "widthFt": 40
+          },
+          {
+            "id": 46993,
+            "year": 2017,
+            "widthFt": 40
+          },
+          {
+            "id": 47357,
+            "year": 2020,
+            "widthFt": 40
+          },
+          {
+            "id": 47353,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1029614407,
+            "type": "tertiary"
+          },
+          {
+            "id": 1029614408,
+            "type": "tertiary"
+          },
+          {
+            "id": 441530346,
+            "type": "tertiary"
+          },
+          {
+            "id": 1029614406,
+            "type": "tertiary"
+          },
+          {
+            "id": 1029614405,
+            "type": "tertiary"
+          },
+          {
+            "id": 907230667,
+            "type": "tertiary"
+          },
+          {
+            "id": 617223104,
+            "type": "tertiary"
+          },
+          {
+            "id": 617223105,
+            "type": "tertiary"
+          },
+          {
+            "id": 9953339,
+            "type": "tertiary"
+          },
+          {
+            "id": 599564607,
+            "type": "tertiary"
+          },
+          {
+            "id": 1032519992,
+            "type": "tertiary"
+          },
+          {
+            "id": 441530340,
+            "type": "tertiary"
+          },
+          {
+            "id": 1032519991,
+            "type": "tertiary"
+          },
+          {
+            "id": 25856796,
+            "type": "tertiary"
+          },
+          {
+            "id": 599989945,
+            "type": "tertiary"
+          },
+          {
+            "id": 599564485,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32110,
+          111423,
+          47667,
+          61152,
+          60877,
+          104374,
+          47525,
+          47085,
+          47500,
+          47462,
+          46661,
+          59280,
+          59281,
+          47234,
+          46670,
+          46899,
+          46993,
+          47357,
+          47353
+        ],
+        "ways": [
+          1029614407,
+          1029614408,
+          441530346,
+          1029614406,
+          1029614405,
+          907230667,
+          617223104,
+          617223105,
+          9953339,
+          599564607,
+          1032519992,
+          441530340,
+          1032519991,
+          25856796,
+          599989945,
+          599564485
+        ],
+        "cbd": [
+          "1063.12",
+          "1063.13",
+          "1063.14",
+          "1063.15",
+          "1063.16",
+          "1063.17"
+        ]
+      },
+      "graphTies": [
+        [
+          "dt-liveoak-elm-pacific",
+          "dt-pacific-ervay-stpaul",
+          "dt-pacific-stpaul-harwood",
+          "dt-stpaul-elm-pacific",
+          "trace-live-oak"
+        ],
+        [
+          "trace-bryan"
+        ],
+        [
+          "trace-federal"
+        ],
+        [
+          "trace-jacinto"
+        ],
+        [
+          "trace-ross"
+        ],
+        [
+          "restore-676a068f9101e9",
+          "trace-munger-east"
+        ],
+        [
+          "trace-cochran-east"
+        ],
+        [
+          "R8-087"
+        ],
+        [
+          "trace-mckinney-north"
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "from": "paul-corinth-end",
+      "to": "estimate-4be5c8499ddfc8-start",
+      "ft": 990.46,
+      "reason": "Beaumont to Corinth alignment unresolved."
+    },
+    {
+      "from": "paul-gano-end",
+      "to": "paul-park-start",
+      "ft": 1179.73,
+      "reason": "Gano to Pocahontas listed closed in 1941. Reopening date unknown."
+    }
+  ]
+}
