@@ -109,3 +109,7 @@ node tests/atlas-network.cjs
 ### Northbound draft review
 
 Run `node tools/street-draft.mjs record atlas/drafts` after preflight. Compare reports/record-draft.json with the saved draft. Use graph vertices in travel order and retain both shared junction IDs per surveyed block. Record has no modern pavement match from Main to Elm. Keep its period survey, flag the zero widths separately and review pedestrian way 9958509 and path 1307056990. Check the municipal ordinance index pages 192 and 223 for later Main–Commerce and Elm changes. A study cutoff south of Young does not establish a terminus. Obtain directory headings on both sides of 1947 before promotion.
+
+### Disconnected controls
+
+Check `review` and `unmatched` in the draft before extending a street. Search directional names as well as the bare name. Harwood has seven directional estimates and a separate D301/8 trace. The 4,498 ft separation is a straight distance between controls, not a measured street length or a documented closure. Inspect the bridge and extension leads on ordinance index pages 11 and 13. Exclude modern construction way 1156105480 as evidence of historical access.

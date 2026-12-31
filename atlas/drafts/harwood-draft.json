@@ -1,0 +1,811 @@
+{
+  "review": [
+    {
+      "id": "estimate-a96dfc015dd177",
+      "name": "N HARWOOD ST",
+      "ends": [
+        [
+          -2215,
+          -5557
+        ],
+        [
+          -3446,
+          -6839
+        ]
+      ]
+    },
+    {
+      "id": "estimate-131a8d80e40ac1",
+      "name": "N HARWOOD ST",
+      "ends": [
+        [
+          -1789,
+          -5106
+        ],
+        [
+          -2226,
+          -5545
+        ]
+      ]
+    },
+    {
+      "id": "estimate-ab983e90e2ed16",
+      "name": "N HARWOOD ST",
+      "ends": [
+        [
+          -1156,
+          -4778
+        ],
+        [
+          -1591,
+          -4795
+        ]
+      ]
+    },
+    {
+      "id": "estimate-3fec83fec166e4",
+      "name": "S HARWOOD ST",
+      "ends": [
+        [
+          3927,
+          1182
+        ],
+        [
+          4863,
+          1777
+        ]
+      ]
+    },
+    {
+      "id": "estimate-d8cbc32cf2fd66",
+      "name": "S HARWOOD ST",
+      "ends": [
+        [
+          9212,
+          6665
+        ],
+        [
+          9353.08,
+          6861.09
+        ]
+      ]
+    },
+    {
+      "id": "estimate-c6ccea1a0e31bf",
+      "name": "S HARWOOD ST",
+      "ends": [
+        [
+          9539,
+          7140
+        ],
+        [
+          10013,
+          7828
+        ]
+      ]
+    },
+    {
+      "id": "estimate-c078fee94d012f",
+      "name": "S HARWOOD ST",
+      "ends": [
+        [
+          11422,
+          8800
+        ],
+        [
+          11893,
+          9260
+        ]
+      ]
+    }
+  ],
+  "unmatched": {
+    "pavement": [
+      35294,
+      35225,
+      35535,
+      109859,
+      109858,
+      35291,
+      34841,
+      64323,
+      104816,
+      64322,
+      64213,
+      90079,
+      41962,
+      90075,
+      41961,
+      44140,
+      116194,
+      33870,
+      33601,
+      33662,
+      33568,
+      33528,
+      33482,
+      88575,
+      33377,
+      33191,
+      33269,
+      33186,
+      87017,
+      44747,
+      108732,
+      46896,
+      46897,
+      46808,
+      46980,
+      46880,
+      46507,
+      46879,
+      46399,
+      46566
+    ],
+    "ways": [
+      9950734,
+      9950733,
+      9950736,
+      1353021203,
+      28016575,
+      1353021204,
+      1311381415,
+      1419969153,
+      1089903089,
+      866947449,
+      1476710718,
+      10007097,
+      25856799,
+      1598888451,
+      599520991,
+      1099004351,
+      317573725,
+      599520983,
+      755034420
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "restore-03321637737523",
+      "note": "D301/8 · South Dallas, Park Row to Metropolitan. Continuation of the D301 Park Row approach toward Lenway. D444/D457 street ties and map labels are provisional. No crossing rights inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "trace-harwood-south",
+      "sheets": "D290 · sheet 14",
+      "note": "The earlier and later prints support the diagonal past St. Louis. The eastern Census fold limits precision. Follow the frontage along the park without modeling its gate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-harwood-young-wood",
+      "sheets": [
+        "15"
+      ],
+      "note": "Young to Wood. Survey F7E, F8. The angled street is supported. Sheet registration differs near Wood.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-harwood-wood-jackson",
+      "sheets": [
+        "11",
+        "15"
+      ],
+      "note": "Wood to Jackson. Survey E7, E8.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-harwood-jackson-commerce",
+      "sheets": [
+        "11",
+        "15"
+      ],
+      "note": "Jackson to Commerce. Survey D7, D8.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-harwood-commerce-main",
+      "sheets": [
+        "11",
+        "12"
+      ],
+      "note": "Commerce to Main. Survey C11, C12.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-harwood-main-elm",
+      "sheets": [
+        "11",
+        "12"
+      ],
+      "note": "Main to Elm. Survey B10, B11.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-harwood-elm-pacific",
+      "sheets": [
+        "10",
+        "12"
+      ],
+      "note": "Elm to Pacific. Survey A10, A11W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "trace-harwood",
+      "sheets": "D290 · sheet 8",
+      "note": "Cross street running through the later freeway footprint. The trace stops at the McKinney junction on the outer side.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "restore-03321637737523",
+      "from": "restore-03321637737523-start",
+      "to": "restore-03321637737523-end",
+      "trace": [
+        [
+          9539,
+          7140
+        ],
+        [
+          9179,
+          6700
+        ],
+        [
+          8831,
+          6419
+        ],
+        [
+          8578,
+          6130
+        ],
+        [
+          8171,
+          5734
+        ],
+        [
+          7902,
+          5456
+        ],
+        [
+          7598,
+          5176
+        ],
+        [
+          7294.233,
+          4848.467
+        ],
+        [
+          6963,
+          4506
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        0,
+        3691.04
+      ],
+      "comparison": {
+        "pavement": [
+          41857,
+          64049,
+          64048,
+          44832,
+          34472,
+          102912,
+          34598,
+          90091,
+          34497,
+          90090,
+          34387,
+          90081,
+          64214
+        ],
+        "ways": [
+          176695917,
+          1311698432,
+          1311183337,
+          1311185190,
+          1311187995,
+          419786376
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "trace-harwood-south",
+      "from": "trace-harwood-south-start",
+      "to": "trace-harwood-south-end",
+      "trace": [
+        [
+          3930,
+          1185
+        ],
+        [
+          3927,
+          1182
+        ],
+        [
+          3895.762,
+          1153.261
+        ],
+        [
+          3090,
+          381
+        ],
+        [
+          2911,
+          201
+        ],
+        [
+          2579,
+          -131
+        ],
+        [
+          2525,
+          -186
+        ],
+        [
+          2369,
+          -342
+        ],
+        [
+          2251.381,
+          -453.876
+        ],
+        [
+          2128.114,
+          -571.122
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        3691.04,
+        6207.33
+      ],
+      "comparison": {
+        "pavement": [
+          108731,
+          32412,
+          32909,
+          32985,
+          32751,
+          32410,
+          32933,
+          32925,
+          84019,
+          32391,
+          32657,
+          32693,
+          108730,
+          31793,
+          32385,
+          31808,
+          32492,
+          32486
+        ],
+        "ways": [
+          1089903090,
+          28016595,
+          1098896419,
+          1098896418,
+          1098896417,
+          1098896416,
+          1461758359,
+          90990750,
+          601405803,
+          601405804,
+          1098896415,
+          1089903087,
+          90990583,
+          618595138
+        ],
+        "cbd": [
+          "1027.01",
+          "1027.02",
+          "1027.03",
+          "1027.04",
+          "1027.05",
+          "1027.06"
+        ]
+      }
+    },
+    {
+      "id": "dt-harwood-young-wood",
+      "from": "dt-harwood-young-wood-start",
+      "to": "dt-harwood-young-wood-end",
+      "trace": [
+        [
+          2128.114,
+          -571.122
+        ],
+        [
+          1952.088,
+          -746.76
+        ]
+      ],
+      "ties": [
+        "IN-181",
+        "IN-196"
+      ],
+      "grid": [
+        {
+          "key": "V/12/-3",
+          "name": "Harwood",
+          "cl": 6.4008,
+          "cr": 6.4008,
+          "pl": 9.144,
+          "pr": 9.144,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        6207.33,
+        6456
+      ],
+      "comparison": {
+        "pavement": [
+          32486
+        ],
+        "ways": [
+          618595138,
+          1098896414
+        ],
+        "cbd": [
+          "1027.06"
+        ]
+      }
+    },
+    {
+      "id": "dt-harwood-wood-jackson",
+      "from": "dt-harwood-wood-jackson-start",
+      "to": "dt-harwood-wood-jackson-end",
+      "trace": [
+        [
+          1952.088,
+          -746.76
+        ],
+        [
+          1840.454,
+          -962.241
+        ]
+      ],
+      "ties": [
+        "IN-068",
+        "IN-181"
+      ],
+      "grid": [
+        {
+          "key": "V/12/-2",
+          "name": "Harwood",
+          "cl": 6.4008,
+          "cr": 6.4008,
+          "pl": 9.144,
+          "pr": 9.144,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        6456,
+        6698.68
+      ],
+      "comparison": {
+        "pavement": [
+          32433
+        ],
+        "ways": [
+          1098896413,
+          9950740
+        ],
+        "cbd": [
+          "1027.07"
+        ]
+      }
+    },
+    {
+      "id": "dt-harwood-jackson-commerce",
+      "from": "dt-harwood-jackson-commerce-start",
+      "to": "dt-harwood-jackson-commerce-end",
+      "trace": [
+        [
+          1840.454,
+          -962.241
+        ],
+        [
+          1794.258,
+          -1226.77
+        ]
+      ],
+      "ties": [
+        "IN-034",
+        "IN-068"
+      ],
+      "grid": [
+        {
+          "key": "V/12/-1",
+          "name": "Harwood",
+          "cl": 6.096,
+          "cr": 6.096,
+          "pl": 8.382,
+          "pr": 8.382,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        6698.68,
+        6967.21
+      ],
+      "comparison": {
+        "pavement": [
+          31781
+        ],
+        "ways": [
+          9950740,
+          736871388,
+          1434241039
+        ],
+        "cbd": [
+          "1027.08"
+        ]
+      }
+    },
+    {
+      "id": "dt-harwood-commerce-main",
+      "from": "dt-harwood-commerce-main-start",
+      "to": "dt-harwood-commerce-main-end",
+      "trace": [
+        [
+          1794.258,
+          -1226.77
+        ],
+        [
+          1735.951,
+          -1499.269
+        ]
+      ],
+      "ties": [
+        "IN-015",
+        "IN-034"
+      ],
+      "grid": [
+        {
+          "key": "V/12/0",
+          "name": "Harwood",
+          "cl": 6.4008,
+          "cr": 6.4008,
+          "pl": 8.8392,
+          "pr": 9.4488,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        6967.21,
+        7245.88
+      ],
+      "comparison": {
+        "pavement": [
+          32295
+        ],
+        "ways": [
+          1098896411,
+          579192650
+        ],
+        "cbd": [
+          "1027.09"
+        ]
+      }
+    },
+    {
+      "id": "dt-harwood-main-elm",
+      "from": "dt-harwood-main-elm-start",
+      "to": "dt-harwood-main-elm-end",
+      "trace": [
+        [
+          1735.951,
+          -1499.269
+        ],
+        [
+          1668.424,
+          -1768.056
+        ]
+      ],
+      "ties": [
+        "IN-015",
+        "IN-050"
+      ],
+      "grid": [
+        {
+          "key": "V/12/1",
+          "name": "Harwood",
+          "cl": 6.2484,
+          "cr": 6.5532,
+          "pl": 8.8392,
+          "pr": 9.4488,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        7245.88,
+        7523.02
+      ],
+      "comparison": {
+        "pavement": [
+          32033
+        ],
+        "ways": [
+          10007095
+        ],
+        "cbd": [
+          "1027.10"
+        ]
+      }
+    },
+    {
+      "id": "dt-harwood-elm-pacific",
+      "from": "dt-harwood-elm-pacific-start",
+      "to": "dt-harwood-elm-pacific-end",
+      "trace": [
+        [
+          1668.424,
+          -1768.056
+        ],
+        [
+          1600.466,
+          -2038.48
+        ]
+      ],
+      "ties": [
+        "IN-050",
+        "IN-210"
+      ],
+      "grid": [
+        {
+          "key": "V/12/2",
+          "name": "Harwood",
+          "cl": 6.4008,
+          "cr": 6.4008,
+          "pl": 8.8392,
+          "pr": 9.4488,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        7523.02,
+        7801.85
+      ],
+      "comparison": {
+        "pavement": [
+          32229,
+          63269,
+          31765
+        ],
+        "ways": [
+          599564523,
+          821093706,
+          10007098,
+          1037080780,
+          90307387
+        ],
+        "cbd": [
+          "1027.11"
+        ]
+      }
+    },
+    {
+      "id": "trace-harwood",
+      "from": "trace-harwood-start",
+      "to": "trace-harwood-end",
+      "trace": [
+        [
+          1600.466,
+          -2038.48
+        ],
+        [
+          1389,
+          -2203
+        ],
+        [
+          984,
+          -2578
+        ],
+        [
+          833,
+          -2720
+        ],
+        [
+          464,
+          -3099
+        ],
+        [
+          173,
+          -3389
+        ],
+        [
+          -291.052,
+          -3853.982
+        ],
+        [
+          -644.585,
+          -4231.659
+        ],
+        [
+          -1156,
+          -4778
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        7801.85,
+        11691.41
+      ],
+      "comparison": {
+        "pavement": [
+          44686,
+          44668,
+          60875,
+          60871,
+          47512,
+          47475,
+          47460,
+          46875,
+          47182,
+          46997,
+          47355,
+          47174
+        ],
+        "ways": [
+          613143286,
+          866947447,
+          1156105467,
+          90307392,
+          866993317,
+          1034774303,
+          866993316,
+          90307419,
+          1156105480,
+          1476710719,
+          859247592
+        ],
+        "cbd": [
+          "1027.12",
+          "1027.13",
+          "1027.14",
+          "1027.15",
+          "1027.16",
+          "1027.17",
+          "1027.18",
+          "1027.19"
+        ]
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "restore-03321637737523-end",
+      "to": "trace-harwood-south-start",
+      "ft": 4497.57
+    }
+  ]
+}

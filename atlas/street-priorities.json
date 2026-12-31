@@ -67,7 +67,7 @@
       "rank": 2,
       "group": 1,
       "street": "Harwood",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "Campbell Hotel (2000 / 2002 / 2002½ / 2004 Elm, 110–114 N Harwood)",
         "Carnegie Library (1926 Commerce, 201 Harwood)",
@@ -117,7 +117,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "note": "Draft covers City Park to McKinney and a separate Park Row–Metropolitan trace. Resolve the 4,498 ft gap between controls, the bridge approach and both outer limits before connecting them."
     },
     {
       "rank": 3,
