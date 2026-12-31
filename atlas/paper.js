@@ -9,34 +9,25 @@ function paperClaim(key,value,kind='Estimated',why='',sources=[],related=[]){
  paper.claims.set(id,record)
  return paper.notes?'<button class="note '+kind+'" title="'+kind+' · View evidence" data-fact="'+esc(id)+'" aria-label="'+esc(value)+' · '+kind+'">'+esc(value)+'</button>':esc(value)
 }
-function paperMotion(close,owner=paper){
- const {face,card,dialog}=owner
- if(!card||!card.getBoundingClientRect().width||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
- const a=card.getBoundingClientRect(),b=face.getBoundingClientRect()
- const from='translate('+(a.left+a.width/2-b.left-b.width/2)+'px,'+(a.top+a.height/2-b.top-b.height/2)+'px) scale('+a.width/b.width+','+a.height/b.height+')'
- const front=card.cloneNode(true)
- front.inert=true
- front.style.cssText='visibility:visible;position:fixed;left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px;pointer-events:none;transform:none'
- dialog.append(front)
- const opts={duration:560,easing:'cubic-bezier(.27,.65,.32,1)',direction:close?'reverse':'normal',fill:'both'}
- front.animate([{transform:'perspective(1600px) rotateY(0)'},{offset:.35,transform:'perspective(1600px) rotateY(90deg)'},{transform:'rotateY(90deg)'}],opts).finished.then(()=>front.remove())
- return face.animate([{transform:from+' rotateY(-90deg)',opacity:0},{offset:.35,transform:from+' rotateY(-90deg)',opacity:1},{transform:'none'}],opts).finished
-}
 function dismissPaper(){
  if(!paper||paper.closing)return
  const p=paper;p.disposeMap?.();p.observer?.disconnect();p.closing=true;paper=null
- const finish=()=>{p.dialog.close();p.dialog.remove();if(!paper)document.documentElement.style.overflow=p.overflow
- if(p.card&&p.card!==paper?.card){p.card.style.visibility='';if(p.card.isConnected)p.card.querySelector('[data-open]').focus({preventScroll:true})}
- if(paper===p)paper=null}
- const wait=paperMotion(true,p);if(wait)wait.then(finish);else finish()
+ if(!p.inline){
+  p.dialog.close()
+  document.documentElement.style.overflow=p.overflow
+  p.card?.querySelector('[data-open]')?.focus({preventScroll:true})
+ }
+ p.dialog.remove()
 }
 function openPaper(r,card,route){
- const dialog=document.createElement('dialog')
+ const inline=!!website
+ const dialog=document.createElement(inline?'section':'dialog')
  dialog.className='paperDialog';dialog.setAttribute('aria-labelledby','paperTitle')
- dialog.innerHTML='<div class="fold"><main class="leaf"></main></div>'
- document.body.append(dialog)
- paper={notes:atlasAudit.on,id:pamphletId(r),r,card,dialog,face:dialog.firstChild,day:selectedDay,claims:new Map(),overflow:document.documentElement.style.overflow}
- document.documentElement.style.overflow='hidden'
+ dialog.innerHTML='<div class="fold"><div class="leaf"></div></div>'
+ if(inline)$('#routes').append(dialog)
+ else document.body.append(dialog)
+ paper={inline,notes:atlasAudit.on,id:pamphletId(r),r,card,dialog,face:dialog.firstChild,day:selectedDay,claims:new Map(),overflow:document.documentElement.style.overflow}
+ if(!inline)document.documentElement.style.overflow='hidden'
  dialog.oncancel=e=>{e.preventDefault();navigateAtlas('routes')}
  dialog.onclick=e=>{
   const facility=e.target.closest('[data-facility]')
@@ -55,18 +46,17 @@ function openPaper(r,card,route){
   const fact=e.target.closest('[data-fact]')
   if(fact&&atlasAudit.on)return navigateAtlas(paper.path+'/fact/'+fact.dataset.fact.split('/')[1])
   if(e.target===dialog||e.target.closest('[data-close]'))navigateAtlas('routes')}
- dialog.showModal()
+ if(!inline)dialog.showModal()
+ else window.scrollTo(0,0)
  paperRoute(route)
- paperMotion(false)
- if(card)card.style.visibility='hidden'
 }
 function paintPaper(){
  const {face}=paper,r=paper.active
- face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>'+(typeof playNavigation!=='undefined'&&playNavigation?'Back':'View all routes')+'</button>'+auditSwitch(paper.notes)+'<button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
+ face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>'+(typeof playNavigation!=='undefined'&&playNavigation?'Back':'View all routes')+'</button>'+(paper.inline?'':auditSwitch(paper.notes))+'<button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
   journeyDescription(r)+(typeof railPages==='undefined'||typeof playNavigation!=='undefined'&&playNavigation?'':railPages.forPaper(paper.id)+facilityPages.forPaper(paper.id))+boardingSelector(r)+
   timetable()+
-  '<div class="paperMap" role="region" aria-label="Route map"><div class="todayMap" aria-hidden="true"></div><div class="compareMap" aria-hidden="true"></div><div class="mapYears" role="group" aria-label="Base map"><button data-era aria-pressed="true">1947</button><button data-era aria-pressed="false">Split</button><button data-era aria-pressed="false"></button></div><div class="mapDivider" tabindex="0" role="slider" aria-label="1947 map on left, modern map on right" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true"></span></div><span role="status" class="mapNotice"></span><span class="mapCredit"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &middot; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span><svg data-slot="gmCanvas"  tabindex="0" aria-label="Route and stops. Use arrow keys to pan and plus or minus to zoom."></svg>'+
+  '<div class="paperMap" role="region" aria-label="Route map"><div class="todayMap" aria-hidden="true"></div><div class="compareMap" aria-hidden="true"></div><div class="mapYears" role="group" aria-label="Base map"><button data-era aria-pressed="true">1947</button><button data-era aria-pressed="false">Split</button><button data-era aria-pressed="false"></button></div><div class="mapDivider" tabindex="0" role="slider" aria-label="1947 map on left, '+new Date().getFullYear()+' map on right" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true"></span></div><span role="status" class="mapNotice"></span><span class="mapCredit"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &middot; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span><svg data-slot="gmCanvas"  tabindex="0" aria-label="Route and stops. Use arrow keys to pan and plus or minus to zoom."></svg>'+
   '<div class="paperLegend"></div><div class="mapButtons"><button data-plus aria-label="Zoom in">+</button><button data-minus aria-label="Zoom out">&minus;</button><button data-fit>Fit</button></div>'+
   '<span data-slot="gmScale"></span><span hidden data-slot="gmTip"></span><span hidden data-slot="gmInfo"></span><span hidden data-slot="gmLayers"></span></div>'+
   passengerGuide(r)+'</section>'
@@ -275,6 +265,7 @@ function paperRoute(route,keepMap=false){
  const mapNode=keepMap&&p.face.querySelector('.paperMap')
  if(!mapNode)p.disposeMap?.()
  paintPaper()
+ if(p.inline)website.cards.timetable(p)
  if(mapNode)p.face.querySelector('.paperMap').replaceWith(mapNode)
  else p.disposeMap=mountPaperMap(p)
  p.dialog.scrollTop=top
@@ -598,7 +589,7 @@ function journeyActions(){
  (embedded&&local?btn('local',local.through&&valid?'Meet '+paperTime(when)+' at '+local.stop:'Meet next vehicle at '+local.stop):'')+
  (embedded&&station?btn('terminal','Visit '+station)+(valid&&tripDay>=0&&tripDay<=2?btn('meet','Start 10 minutes before '+paperTime(when)):''):'')+
  '</div>'+(valid?'<p id="chosenTrip" tabindex="-1">Trip '+(j+1)+' · '+esc(b.names[0])+' '+paperTime(b.starts[j])+' → '+esc(b.names.at(-1))+' '+paperTime(b.starts[j]+(b.byTrip?.[j]||b.offsets).at(-1))+'</p>':'')+
- (embedded?(local?.through?'Board at the starting platform or select an intermediate stop on the map.':local?'Downtown boarding uses the next playable car at the indicated stop. Its clock differs from the full route.':station?'Station visit only. Boarding this service is unavailable.':'This journey is outside the playable service.'):'Open the game to visit available terminals.')+'</section>'
+ (embedded?(local?.through?'Board at the starting platform or select an intermediate stop on the map.':local?'Downtown boarding uses the next playable car at the indicated stop. Its clock differs from the full route.':station?'Station visit only. Boarding this service is unavailable.':'This journey is outside the playable service.'):'Choose a departure to follow the journey.')+'</section>'
 }
 function actOnTrip(action){
  const p=paper,r=p.active,b=p.board

@@ -158,5 +158,5 @@ const bridgePages=(()=>{
   window.scrollTo(0,0)
  }
  const session=new Map()
- return {show,dispose,pending:null}
+ return {show,dispose,plan,pending:null}
 })()

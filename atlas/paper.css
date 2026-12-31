@@ -34,7 +34,7 @@
 .legend{display:flex;gap:12px;flex-wrap:wrap}
 .paperDialog .note{display:inline;padding:0;border:0;background:none;text-align:inherit;font:inherit;color:inherit;border-radius:0;text-decoration-line:underline;text-underline-offset:3px}
 .paperDialog .Verified{color:#146039;text-decoration-style:solid}
-.paperDialog .Estimated{color:#144f90;text-decoration-style:dashed}
+.paperDialog .Estimated{color:#893d00;text-decoration-style:dashed}
 .paperDialog .Extrapolated{color:#893d00;text-decoration-style:dotted}
 .paperDialog .Invented{color:#99202b;text-decoration-style:double}
 .timesheet thead:has(.note) th{background:#f6edd9;color:#202924}

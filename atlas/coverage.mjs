@@ -47,8 +47,8 @@ export function coverage({city,inventory,union,crossings,valley,records,services
  const input=streetInputs(),audit=compileStreets(input)
  const prior=JSON.parse(file('atlas/coverage-review.json'))
  const groups=[],ledger={}
- const streets=city.streetRegister,segments=streets.streets.flatMap(r=>r.segments)
- const assigned=new Map(audit.register.streets.flatMap(r=>r.segments.map(s=>[s.survey,s.id])))
+ const streets=city.streetRegister,segments=streets.streets.flatMap(r=>r.segments.filter(s=>s.from&&s.to))
+ const assigned=new Map(audit.register.streets.flatMap(r=>r.segments.filter(s=>s.survey).map(s=>[s.survey,s.id])))
  const observed=input.observations
  const byId=new Map(segments.map(s=>[s.id,s]))
  const grid=Object.entries(audit.reviewed)
@@ -81,10 +81,10 @@ export function coverage({city,inventory,union,crossings,valley,records,services
  const pieces=group('Street grid','streets',audit.baseline.synthetic+' synthetic perimeter links excluded. Each reviewed interior piece remains in scope if removed. An envelope measures modeled width only. Legal boundaries remain open.')
  for(const [field,label] of Object.entries({existence:'Existence',alignment:'Alignment',paving:'Pavement',walks:'Sidewalks',row:'Street envelope'}))
   pieces('grid-'+field,label,grid.map(([id,r])=>claim(id,r.checks[field].build,r.checks[field].evidence,r.name)),streetRev)
- const nodes=group('Street connections','streets','Junctions count once per shared record. Access records without a traced path remain missing.')
+ const nodes=group('Street connections','streets','Junctions count once per shared record. Streets without a traced path remain missing.')
  const junctions=[...new Set(segments.flatMap(s=>[s.from,s.to]))]
  nodes('junctions','Intersections',junctions.map(id=>claim(id,state(streets.junctions[id]?.links.length))),streetRev,Object.keys(streets.junctions))
- nodes('access','Alleys and service roads',streets.access.map(a=>claim(a.id,state(a.path?.length>1))),streetRev)
+ nodes('access','Alleys and service roads',streets.streets.filter(r=>['Alley','Service road'].includes(r.type)).map(r=>claim(r.id,state(r.segments.some(s=>s.path?.length>1||s.object!=null)))),streetRev)
  const lines=group('Railroads','railroads','Individual components, including known gaps. Shared edges have one owner. Partial construction includes mapped alignments without complete track detail. Tests cover continuity, ownership and service links.')
  lines('rail','Track components',parts.map(p=>claim(p.id,p.gap||!p.path?.length?'Not started':p.construction,p.evidence)),[inventory.revision,file('tests/rail-inventory.cjs')],parts.filter(p=>!p.gap).map(p=>p.id))
  const facilityRev=hash([union,file('src/terminal.ts'),file('src/railroad.ts'),file('tests/union.cjs')])

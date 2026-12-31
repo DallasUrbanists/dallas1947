@@ -4,7 +4,7 @@
   "history": [],
   "streets": [
     {
-      "id": "RD-001", "name": "Main Street", "aliases": ["Main", "Main St"],
+      "id": "RD-001", "type": "Street", "name": "Main Street", "aliases": ["Main", "Main St"],
       "reference": "west to east", "faces": ["north","south"],
       "sections": [],
       "catalogRanges": [{"id":"RD-001-DT","name":"Main Street (downtown)","from":"IN-001","to":"IN-016"}],
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "id": "RD-002", "name": "Commerce Street", "aliases": ["Commerce", "Commerce St"],
+      "id": "RD-002", "type": "Street", "name": "Commerce Street", "aliases": ["Commerce", "Commerce St"],
       "reference": "west to east", "faces": ["north","south"],
       "sections": [],
       "catalogRanges": [{"id":"RD-002-DT","name":"Commerce Street (downtown)","from":"IN-017","to":"IN-035"}],
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "id": "RD-003", "name": "Elm Street", "aliases": ["Elm", "Elm St"],
+      "id": "RD-003", "type": "Street", "name": "Elm Street", "aliases": ["Elm", "Elm St"],
       "reference": "west to east", "faces": ["north","south"],
       "sections": [],
       "catalogRanges": [{"id":"RD-003-DT","name":"Elm Street (downtown)","from":"IN-036","to":"IN-053"}],
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "id": "RD-004", "name": "Jackson Street", "aliases": ["Jackson", "Jackson St"],
+      "id": "RD-004", "type": "Street", "name": "Jackson Street", "aliases": ["Jackson", "Jackson St"],
       "reference": "west to east", "faces": ["north","south"],
       "sections": [],
       "catalogRanges": [{"id":"RD-004-DT","name":"Jackson Street (downtown)","from":"IN-054","to":"IN-069"}],
@@ -176,6 +176,11 @@
         {"id":"RD-004-S014","from":"IN-067","to":"IN-068","survey":"dt-jackson-stpaul-harwood","grid":["H/11/-1"]},
         {"id":"RD-004-S015","from":"IN-068","to":"IN-069","survey":"dt-jackson-harwood-pearl","grid":["H/12/-1"]}
       ]
-    }
+    },
+    {"id":"AL-001","name":"Clover Alley","type":"Alley","district":"Deep Ellum","area":"Between Commerce and Canton","ref":"Deep Ellum street plans. Continuations beyond the study remain unresolved.","publicAccess":null,"segments":[{"id":"AL-001-S001","source":"trace-canton-east"}]},
+    {"id":"AL-002","name":"Taylor Alley","type":"Alley","district":"Deep Ellum","area":"Deep Ellum · south of Taylor","ref":"Sanborn · 23 and 24","publicAccess":null,"segments":[{"id":"AL-002-S001","source":"Taylor Alley"}]},
+    {"id":"AL-003","name":"Unnamed alley","type":"Alley","district":"Downtown","area":"Main and Elm · Murphy to Field","ref":"Behind 1209 Main · Sanborn sheet 4","blocks":["RD-001-S008","RD-003-S008"],"publicAccess":null,"segments":[]},
+    {"id":"AL-004","name":"Unnamed alley","type":"Alley","district":"Downtown","area":"Commerce and Main · Lamar to Poydras","ref":"By 908 Main · Sanborn sheet 3","blocks":["RD-001-S005","RD-002-S005"],"publicAccess":null,"segments":[]},
+    {"id":"AL-005","name":"Unnamed alley","type":"Alley","district":"Downtown","area":"Main and Elm · Akard to Stone","ref":"A. Harris annexes · National Register 96001015, pp. 6–7","blocks":["RD-001-S011","RD-003-S011"],"publicAccess":null,"segments":[]}
   ]
 }

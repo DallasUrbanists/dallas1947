@@ -85,7 +85,7 @@ function modelView(canvas,b,scene=null){
   stop()
   const start=performance.now(),from={yaw,pitch,zoom,shift,...scene.center}
   const angle=target.yaw-yaw,turn=Math.atan2(Math.sin(angle),Math.cos(angle))
-  const instant=!scene.ready||matchMedia('(prefers-reduced-motion: reduce)').matches
+  const instant=!scene.ready||document.documentElement.classList.contains('lessMotion')||matchMedia('(prefers-reduced-motion: reduce)').matches
   scene.ready=true
   function tick(){
    const t=instant?1:Math.min(1,(performance.now()-start)/460)

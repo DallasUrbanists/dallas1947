@@ -8,7 +8,16 @@ const audit=compileStreets(input)
 const {register,issues,gridReview,baseline,queue}=audit
 const select=(...args)=>resolveStreet(register,...args)
 const rows=result=>result.runs.flat()
-assert.deepEqual(register.streets.map(s=>s.segments.length),[15,18,17,15])
+assert.deepEqual(register.streets.map(s=>s.segments.length),[15,18,17,15,1,1,0,0,0])
+assert.equal(rows(select('Clover Alley'))[0].id,'AL-001-S001')
+assert.equal(select('AL-004').area,'Commerce and Main · Lamar to Poydras')
+assert.throws(()=>select('Unnamed alley'),/Ambiguous/)
+const service=structuredClone(input)
+const sr={id:'SR-001',type:'Service road',name:'Test service road',area:'Test block',ref:'Fixture',publicAccess:true,segments:[{id:'SR-001-S001',path:[[0,0],[1,0]]}]}
+service.manifest.streets.push(sr)
+assert.equal(resolveStreet(compileStreets(service).register,sr.name).street,sr.id)
+sr.publicAccess=false
+assert.throws(()=>compileStreets(service),/public identity/)
 assert.equal(Object.keys(gridReview).length,56)
 assert.equal(issues.filter(o=>o.reason.startsWith('Shared')).length,11)
 assert.equal(issues.filter(o=>o.reason.startsWith('Multiple')).length,3)
@@ -104,6 +113,7 @@ for(const s of register.streets){
  const projection=rows(resolveStreet(publicData,s.id))
  assert.deepEqual(projection.map(p=>p.id),s.segments.map(o=>o.id))
  for(const [i,p] of projection.entries()){
+  if(p.path){assert.deepEqual(p.path,s.segments[i].path);continue}
   assert.ok(!p.unresolved,p.id)
   const feature=city.objects[p.object]
   assert.equal(feature.type,'street')
@@ -116,9 +126,12 @@ for(const s of register.streets){
   }
  }
 }
-const {junctions,access}=publicData
+assert(!('access' in publicData))
+const {junctions}=publicData
+const alleys=publicData.streets.filter(r=>r.type==='Alley')
+assert.equal(alleys.length,5)
 assert.equal(Object.keys(junctions).length,69)
-const all=publicData.streets.flatMap(r=>r.segments)
+const all=publicData.streets.flatMap(r=>r.segments.filter(s=>!s.path))
 const byId=new Map(all.map(s=>[s.id,s]))
 const parcels=JSON.parse(fs.readFileSync('model/parcels.json'))
 const directory=new Set(JSON.parse(fs.readFileSync('atlas/buildings.json')).map(t=>t.key))
@@ -161,10 +174,10 @@ assert.ok(main.stations.some(q=>q.clear[0]&&q.clear[0]<15))
 assert.equal(main.stations.find(q=>q.fields['Stop offset']).at,main.stops[0].at)
 assert.equal(main.stations.find(q=>q.fields['Stop offset']).fields['Stop offset'].model,main.stops[0].offset)
 assert.equal(byId.get('RD-002-S004').block.faces[1].access.building,'Greyhound')
-assert.ok(access.some(a=>a.name==='Clover Alley'))
-assert.ok(access.some(a=>a.name==='Unnamed alley'&&a.blocks.includes('RD-001-S005')))
+assert.ok(alleys.some(a=>a.name==='Clover Alley'))
+assert.ok(alleys.some(a=>a.name==='Unnamed alley'&&a.blocks.includes('RD-001-S005')))
 for(const road of ['RD-001','RD-003']){
  const sites=byId.get(road+'-S011').block.faces.flatMap(f=>f.sites)
  assert.ok(sites.some(s=>s.key==='Harris'))
 }
-console.log('Street register passed: 4 streets, 65 segments, 130 faces, 56 grid pieces and 69 junctions.')
+console.log('Street register passed: 9 streets, 65 blocks, 2 alley traces, 130 faces, 56 grid pieces and 69 junctions.')

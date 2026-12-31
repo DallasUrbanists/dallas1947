@@ -15,13 +15,13 @@ html:not(.auditing) #biMeasurements details:not(:has(tbody tr:not(.auditOnly))){
 #biMeasurements th:first-child{width:auto}
 #biMeasurements th:not(:first-child){white-space:nowrap}
 #biMeasurements td{font-variant-numeric:tabular-nums}
-:is(.aeStatus,[data-proof]){--tone:#585e60;--mark:dotted}
+:is(.aeStatus,[data-proof]){--tone:#146039;--mark:dotted}
 :is(.aeStatus,[data-proof]).Verified{--tone:#146039;--mark:solid}
-:is(.aeStatus,[data-proof]).Estimated{--tone:#144f90;--mark:dashed}
+:is(.aeStatus,[data-proof]).Estimated{--tone:#893d00;--mark:dashed}
 :is(.aeStatus,[data-proof]).Extrapolated{--tone:#893d00;--mark:dotted}
-:is(.aeStatus,[data-proof]).Invented{--tone:#99202b;--mark:double}
+:is(.aeStatus,[data-proof]).Invented,:is(.aeStatus,[data-proof]).Unknown{--tone:#99202b;--mark:double}
 body :is(#streets,#buildingDirectory,#gmInfo) button.claimLink{display:inline;min-height:0;height:auto;width:auto;padding:0;background:none;border:none;font:inherit;color:var(--tone);text-decoration:underline var(--mark);text-underline-offset:3px;text-align:inherit}
-body :is(#streets,#buildingDirectory,#gmInfo) button.claimBadge,.aeStatus{position:static;display:inline-flex;align-items:center;min-height:30px;min-width:0;height:auto;width:auto;padding:4px 9px;cursor:pointer;color:var(--tone);background:color-mix(in srgb,var(--tone) 6%,#fffdf4);border:1px solid color-mix(in srgb,var(--tone) 45%,#fffdf4);border-radius:6px;font:600 13px/1.35 system-ui}
+body main button.claimBadge[data-proof],.aeStatus{position:static;display:inline-flex;align-items:center;min-height:30px;min-width:0;height:auto;width:auto;padding:4px 9px;cursor:pointer;color:var(--tone);background:color-mix(in srgb,var(--tone) 6%,#fffdf4);border:1px solid color-mix(in srgb,var(--tone) 45%,#fffdf4);border-radius:6px;font:600 13px/1.35 system-ui}
 #buildingDirectory button.claimBadge,#gmInfo button.claimBadge{margin:8px 0}
 body button[data-proof]:hover,body button[data-proof]:focus-visible{box-shadow:0 0 0 2px var(--tone);border-radius:3px}
 html:has(#atlasEvidence[open]){overflow:hidden}
@@ -30,7 +30,7 @@ html:has(#atlasEvidence[open]){overflow:hidden}
 .aeTop{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:14px 0;background:var(--card,#fffdf4);border-bottom:1px solid var(--line);z-index:1}
 .aeTop button{cursor:pointer;color:var(--green);background:none;border:1px solid var(--line);border-radius:6px;font:600 14px system-ui;padding:9px 12px}
 #atlasEvidence h2{font:30px/1.15 Georgia,serif;margin:5px 0 12px}
-#atlasEvidence h3{font:600 17px Georgia,serif;margin:24px 0 6px}
+#atlasEvidence summary{cursor:pointer;font:600 17px Georgia,serif;margin:24px 0 6px}
 #atlasEvidence p{margin:0;white-space:pre-line}
 #atlasEvidence .aeContext{font-size:13px;color:var(--muted);margin-top:18px}
 #atlasEvidence .aeStatus{cursor:default}

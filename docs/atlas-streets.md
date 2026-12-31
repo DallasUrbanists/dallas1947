@@ -1,6 +1,6 @@
 # Streets · downtown pilot
 
-Open [Streets](../atlas/index.html#streets) or choose Streets from the Atlas in the game. The [Main Street, Market to Austin](../atlas/index.html#streets/RD-001/S003) link opens the same segment as `#atlas/streets/RD-001/S003` in the game. The shared register powers both views. The directory currently covers mapped portions of Main, Commerce, Elm and Jackson. Their bounds describe catalog coverage. None has a named section assigned. A street can extend across districts without splitting its card. Reserve sections for documented subdivisions such as East and West.
+Open [Streets](../atlas/index.html#streets) or choose Streets from the Atlas in the game. The [Main Street, Market to Austin](../atlas/index.html#streets/RD-001/S003) link opens the same segment as `#atlas/streets/RD-001/S003` in the game. The shared register powers both views. The directory covers mapped portions of Main, Commerce, Elm and Jackson and five alleys. Use Road type to narrow the catalog. Clover and Taylor each have a traced segment. Three unnamed alleys identify their surrounding blocks. Their bounds describe catalog coverage. None has a named section assigned. A street can extend across districts without splitting its card. Reserve sections for documented subdivisions such as East and West.
 
 ## Using the directory
 

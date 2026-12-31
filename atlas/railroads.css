@@ -31,7 +31,6 @@
 .rrPaper{font:14px/1.4 system-ui;color:var(--green);margin:10px 0}
 .rrPaper summary{cursor:pointer;font-weight:600}
 .rrPaper button{display:block;padding:7px 0}
-.rrAudit{padding:0 15px 16px;background:#f4eedb;border:1px solid var(--line);margin-top:20px;border-radius:8px;overflow-wrap:anywhere}
 #railroads .claimBadge{color:var(--tone)}
 @media(max-width:1350px){main>nav[aria-label="Atlas"]{gap:14px}}
 @media(max-width:1040px){main>nav[aria-label="Atlas"] button[data-tab] svg{display:none}}
