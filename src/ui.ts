@@ -255,9 +255,11 @@ if(typeof ResizeObserver!=='undefined'){
  observer.observe(document.getElementById('dialogBody'))
 }
 // Keep input ownership explicit. Only these nonmodal panels share the playfield.
-const playPanels=new Set(['game-menu','settings','camera','controls','graphics','hud-settings'])
+const playPanels=new Set(['game-menu','settings','camera','controls','graphics','hud-settings','passenger'])
+// The Seventh car shares its journey page with the on-foot line picker.
+const shuttleJourneyOpen=which=>which==='lines'&&aboard()
 function livePanel(which=panel){
- return playPanels.has(which)&&mode!=='intro'&&!mapOnly&&!viewing&&!trial&&!blink
+ return (playPanels.has(which)||shuttleJourneyOpen(which))&&mode!=='intro'&&!mapOnly&&!viewing&&!trial&&!blink
 }
 function sceneInput(){
  return !blink&&(!panel||livePanel()||panel==='atlas'&&(splitMap||mapWalk.size>0))
@@ -276,9 +278,9 @@ function uiAfterPanel(which){
  $('hud').setAttribute('data-live',String(live))
  $('dialog').setAttribute('aria-modal',String(!live&&!windowMap))
  $('sheet').setAttribute('data-view',which)
- const travel=mode!=='intro'&&['nearby','passenger','transit','streetcars','interurbans','railroads','coaches','buses','location','timetable','neighborhoods'].includes(which)
+ const travel=mode!=='intro'&&['nearby','transit','streetcars','interurbans','railroads','coaches','buses','location','timetable','neighborhoods'].includes(which)
  $('sheet').setAttribute('data-travel',String(travel))
- const name=which==='lines'&&aboard()?'Current journey':which==='neighborhoods'&&mode!=='intro'?'Places':screenNames[which]||'Visitor information'
+ const name=shuttleJourneyOpen(which)?'Current journey':which==='neighborhoods'&&mode!=='intro'?'Places':screenNames[which]||'Visitor information'
  $('panelTitle').textContent=name
  $('close').textContent=mode==='intro'?'Title screen':'Close'
  $('simBar').hidden=mode==='intro'||mapOnly

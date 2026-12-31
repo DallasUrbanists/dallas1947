@@ -26,3 +26,11 @@ The final local file was checked at 1093 × 1021, 320 × 568 and 844 × 390. Als
 ## Archive
 
 The game index, distribution and rolling `Dallas_1947_Player_Experience_2.0.html` match at 75,996,467 bytes, SHA-256 `b170124c464c3f085eb41d65635fcb07cb268e06d53d779a09a8134af71886c6`. Local Git history and the private catalog retain the record. No full-game ZIP, external upload, merge or publication.
+
+## Current journey framing follow-up
+
+Current journey shares Camera’s live panel and shifts the scene into the free space without shading or blur. The Seventh streetcar shares a screen with the line picker, so only its onboard view gets this treatment. Timetables and the on-foot directory keep their previous behavior.
+
+The four targeted suites passed. In the same review tab, the 22 Beckley via Lakewood bus remained centered beside either desktop dock and the landscape panel, and above the portrait sheet. The original viewport was restored. These were browser viewport checks only.
+
+The updated rolling file, game index and distribution match at 75,996,654 bytes, SHA-256 `184fd99163bd615a13f11a45b74162d965dd4e1670ca1b326a6d491eaad37d01`.

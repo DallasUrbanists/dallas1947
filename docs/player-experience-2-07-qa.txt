@@ -470,3 +470,10 @@ Trinity {
   vertices: 20430
 }
 Exit 0
+
+Current journey framing follow-up
+PASS node tests/standalone.cjs --live (left, right, bottom projection, scene input on Belmont, Seventh and Track 1, timetable isolation)
+PASS node tests/standalone.cjs --passenger (109 open-door departures)
+PASS node tests/standalone.cjs --movement
+PASS node tests/standalone.cjs --map-nav
+In-app review on route 22 at 1093 × 1021 (both sides), 390 × 844 and 844 × 390. Clear background, no gradient or blur, no horizontal overflow or console errors.

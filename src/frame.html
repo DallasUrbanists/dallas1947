@@ -852,7 +852,7 @@ body:has(#sheet[data-travel=true]:not([hidden])) #hud{visibility:hidden}
 #sheet[data-travel=true] #dialog .dialogBar{margin-bottom:10px}
 #sheet[data-travel=true] #dialog .serviceTools{margin:8px 0 12px;gap:5px}
 #sheet[data-travel=true] .serviceTools .chip{padding-inline:8px;font-size:13px}
-#sheet[data-travel=true] .serviceActions .primary{flex-basis:100%}
+#sheet:is([data-travel=true],[data-view=passenger]) .serviceActions .primary{flex-basis:100%}
 #sheet[data-travel=true] .serviceBook .serviceRow{grid-template-columns:48px minmax(0,1fr) auto;gap:9px}
 .departingFrom{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-block:6px}
 .departingFrom strong{font:700 19px Georgia}

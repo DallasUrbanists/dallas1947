@@ -11,6 +11,25 @@ module.exports=(state,ids)=>{
  start()
  assert.equal(state('rideTarget'),null)
  assert(!state('uiPrefs.pauseOnArrival'))
+ const previousRect=ids.dialog.getBoundingClientRect
+ const width=state('innerWidth'),height=state('innerHeight')
+ for(const [rect,x,y] of [
+  [{left:0,right:width/3,width:width/3,top:0},1/3,0],
+  [{left:width*2/3,right:width,width:width/3,top:0},-1/3,0],
+  [{left:0,right:width,width,top:height*.45},0,.55]
+ ]){
+  ids.dialog.getBoundingClientRect=()=>rect
+  const offset=state('measurePlayfield();playOffset')
+  assert(Math.abs(offset[0]-x)<1e-6&&Math.abs(offset[1]-y)<1e-6)
+ }
+ ids.dialog.getBoundingClientRect=previousRect
+ const checkJourney=()=>{
+  assert.equal(ids.sheet['data-live'],'true')
+  assert.equal(ids.sheet['data-travel'],'false')
+  assert.equal(ids.dialog['aria-modal'],'false')
+  assert(!ids.view.inert&&state('sceneInput()'))
+ }
+ checkJourney()
  const call=state('rideCalls().find(c=>c.eta>55&&c.eta<240)')
  assert(call&&call.point)
  const links=state('nearbyTransfers(tripNow().p,rideCalls()[0].point,sec+rideCalls()[0].eta)')
@@ -22,6 +41,9 @@ module.exports=(state,ids)=>{
  ids.rideFast.onclick()
  assert.equal(state('simulation.rate'),8)
  ids.rideSchedule.onclick()
+ assert.equal(ids.sheet['data-live'],'false')
+ assert.equal(ids.sheet['data-travel'],'true')
+ assert(ids.view.inert)
  run(1)
  assert.equal(ids.panelTrip.hidden,false)
  assert.equal(ids.panelTripName.textContent,call.name)
@@ -64,11 +86,13 @@ module.exports=(state,ids)=>{
  ids.alightAt.value='off';ids.alightAt.onchange()
  assert(state('!rideTarget&&!rideBoost&&simulation.rate===1'))
  state("start(36000);rideSeventh();uiPrefs.pauseOnArrival=true;currentJourney()")
+ checkJourney()
  const next=state('train.next')
  select(next)
  run(state('train.eta')+3)
  assert(state('simulation.paused&&train.open&&rideTarget.i===train.i'))
  state("start(36000);meetTrain();rideTrain();currentJourney()")
+ checkJourney()
  select(0)
  assert(!state('simulation.paused'),'current boarding is not the return')
  ids.rideFast.onclick()
@@ -91,6 +115,7 @@ module.exports=(state,ids)=>{
   run(3)
   assert(state("simulation.paused&&rideTarget.stage==='open'&&canStepOff()"),kind+' terminal pause')
  }
+ console.log('Current journey · left, right and bottom projection, nonmodal input on Belmont, Seventh and Track 1, timetable isolation passed')
  console.log('2.0 07 · Scheduled coach and passenger railroad inbound alerts passed')
  console.log('2.0 07 · Belmont reminders, transfer walking allowance, menu and map alerts, pause, safe alighting, missed stop, departure, cancellation, Seventh, Track 1 and Denison passed')
 }
