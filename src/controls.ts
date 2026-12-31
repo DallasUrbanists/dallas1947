@@ -164,7 +164,18 @@ function closeAtlas(){
  resume()
  if(mode==='intro'&&atlasReturn==='atlas')$('atlas').focus()
 }
-$('atlas').onclick=()=>openAtlas('atlas')
+// The Pages game has a sibling Atlas website. Offline files and the
+// installed Play app keep their self-contained reader and return controls.
+const publicSite=typeof location!=='undefined'&&/^https?:$/.test(location.protocol)&&!document.querySelector('link[rel="manifest"]')
+function browseAtlas(){
+ if(publicSite&&mode==='intro')location.assign('atlas/')
+ else openAtlas('atlas')
+}
+if(publicSite){
+ $('atlas').removeAttribute('aria-haspopup')
+ $('atlas').removeAttribute('aria-controls')
+}
+$('atlas').onclick=browseAtlas
 atlasDialog.oncancel=e=>{e.preventDefault();closeAtlas()}
 addEventListener('message',(e:MessageEvent)=>{
  if(e.source!==atlasFrame.contentWindow||!atlasDialog.open)return
@@ -298,7 +309,7 @@ addEventListener('hashchange',()=>{
 })
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
- if(e.key.toLowerCase()==='r'&&!panel){e.preventDefault();openAtlas('atlas');return}
+ if(e.key.toLowerCase()==='r'&&!panel){e.preventDefault();browseAtlas();return}
  if(mode==='intro')return
  if(e.key.toLowerCase()==='l'&&!panel){e.preventDefault();flipLook()}
  if(e.key.toLowerCase()==='v'&&!panel)toggleAudio()
@@ -318,7 +329,9 @@ muted=uiPrefs.muted===true
 uiSetProfile(uiPrefs.profile==='touch'||uiPrefs.profile==='desktop'?uiPrefs.profile:uiDetect()==='touch'?'touch':'desktop')
 // Preserve direct research bookmarks without exposing the editor in the game.
 if(typeof location!=='undefined'){
- if(location.hash==='#roadmap')location.replace('roadmap/')
+ if(publicSite&&/^#atlas(?:\/|$)/.test(location.hash))location.replace('atlas/'+location.hash.replace(/^#atlas\/?/,'#'))
+ else if(publicSite&&location.hash==='#roadmap')location.replace('project/#roadmap')
+ else if(location.hash==='#roadmap')location.replace('roadmap/')
  else if(atlasTab())openAtlas()
 }
 boot().catch(e=>{console.error(e);recoverGraphics()})
