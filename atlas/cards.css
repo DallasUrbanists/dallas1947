@@ -39,17 +39,32 @@
 .webTrain .pictures{height:auto;aspect-ratio:80/37;margin-bottom:8px}
 .atlasSite .pictures button{display:grid;place-items:center;cursor:pointer;background:transparent;border:0;border-radius:0;color:white;padding:0;margin:0;min-width:0;min-height:0}
 .atlasSite .pictures .enlarge{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in;touch-action:pan-y pinch-zoom}
-.atlasSite .pictures :is(.previous,.next){position:absolute;top:calc(50% - 19px);width:38px;height:38px;background:#092b26b8;font:32px/1 Georgia;color:white;border-radius:50%;transition:opacity .18s;padding-bottom:5px}
-.pictures .previous{left:9px}
-.pictures .next{right:9px}
+/* Scale the marks independently of their pointer targets. */
+.pictures.medium{--dot:4px;--arrow:14px}
+.pictures.large{--dot:5px;--arrow:20px}
+.pictures.light{--dot:6px;--arrow:24px}
+.atlasSite .pictures :is(.previous,.next){position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;opacity:.82;transition:opacity .15s,background-color .15s}
+.pictures .previous{left:0}
+.pictures .next{right:0}
+.atlasSite .pictures :is(.previous,.next) svg{width:var(--arrow);height:var(--arrow);fill:none;stroke:white;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #000b) drop-shadow(0 0 1px #0007);pointer-events:none}
+.pictures .previous svg{transform:rotate(180deg)}
+.atlasSite .pictures.medium :is(.previous,.next){opacity:0;pointer-events:none;width:34px}
 @media(hover:hover) and (pointer:fine){
- [data-entity]:not(:hover,:focus-within) .pictures.medium :is(.previous,.next){opacity:0;pointer-events:none}
+ .atlasSite .pictures.medium:is(:hover,:focus-within) :is(.previous,.next){opacity:1;pointer-events:auto}
+ .atlasSite .pictures.medium:has(.next):after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0002,transparent 18% 82%,#0002);opacity:0;transition:opacity .15s}
+ .atlasSite .pictures.medium:is(:hover,:focus-within):after{opacity:1}
+ .atlasSite .pictures :is(.previous,.next):hover{background:#0002;opacity:1}
 }
-.atlasSite .pictures :is(.previous,.next):hover{background:#092b26}
-.pictureDots{display:flex;position:absolute;bottom:8px;justify-self:center;align-items:center;border-radius:18px;background:#0c2923a8;padding:0 4px;max-width:94%;flex-wrap:wrap;justify-content:center}
-.pictures .pictureDots button{width:20px;height:22px}
-.pictureDots button:before{content:"";width:7px;height:7px;background:#fff9;border-radius:50%}
-.pictureDots button[aria-pressed=true]:before{background:white;transform:scale(1.28)}
+@media(hover:none),(pointer:coarse){
+ .atlasSite .pictures.medium :is(.previous,.next){display:none}
+ .atlasSite .pictures.large :is(.previous,.next){opacity:.72}
+}
+.atlasSite .pictures :is(.previous,.next):focus-visible{opacity:1;background:#0004}
+.pictureDots{display:flex;position:absolute;bottom:0;justify-self:center;align-items:center}
+.atlasSite .pictures .pictureDots button{width:calc(var(--dot) + 5px);height:18px}
+.pictureDots button:before{content:"";width:var(--dot);height:var(--dot);background:white;opacity:.5;box-shadow:0 0 2px #000,0 1px 3px #0008;border-radius:50%;transform:scale(var(--scale))}
+.pictureDots button[aria-pressed=true]:before{opacity:1;transform:scale(1.25)}
+.atlasSite .pictures .pictureDots button:focus-visible{outline:2px solid #db763c;outline-offset:0}
 .atlasSite .pictures button:focus-visible{outline:3px solid #db763c;outline-offset:-3px}
 .atlasSite :is(.rdPlace,.serviceLink,.utName button) .pictures{width:86px;height:55px;flex:none;border-radius:5px}
 .atlasSite .utName button .pictures{width:clamp(78px,10cqw,120px);height:65px}
@@ -69,10 +84,10 @@
 #pictureViewer .pictures{height:min(80dvh,830px);background:#151619;--caption:76px}
 #pictureViewer .pictures:is([data-role=vehicle],[data-role=map],[data-role=detail],[data-role=plan]){height:min(80dvh,calc(64vw + 132px),830px)}
 #pictureViewer .artwork{bottom:var(--caption)}
-#pictureViewer .pictureDots{bottom:calc(var(--caption) + 10px)}
+#pictureViewer .pictureDots{bottom:calc(var(--caption) + 4px)}
 #pictureViewer .pictures p{position:absolute;bottom:0;inset-inline:0;height:var(--caption);overflow:auto;text-align:center;padding:12px 20px;font:16px/1.5 system-ui;color:white;margin:0}
 #pictureViewer a{color:#bfead9}
-#pictureViewer .pictures :is(.previous,.next){top:calc(50% - 58px)}
+#pictureViewer .pictures :is(.previous,.next){top:calc(50% - var(--caption)/2)}
 html:has(#pictureViewer[open]){overflow:hidden}
 .atlasSite #routes:has(.paperDialog)>:not(.paperDialog){display:none}
 .atlasSite #routes .paperDialog{padding:0;width:100%;height:auto;overflow:visible}
@@ -83,11 +98,6 @@ html:has(#pictureViewer[open]){overflow:hidden}
 .atlasSite .paperDialog .mainCard #paperTitle button{font:inherit}
 .atlasSite[data-theme=dark] .paperDialog .mainCard{--card:#26282c;--ink:#f5f0e6;--line:#474a50;--brick:#f2aa82}
 .atlasSite[data-theme=dark] .paperDialog .mainCard .note{color:#f7cc80}
-.atlasSite .pictures .pictureDots button{min-width:20px;min-height:22px}
-@media(pointer:coarse){
- .atlasSite .pictures .pictureDots button{min-width:28px;min-height:28px}
- .atlasSite .pictures :is(.previous,.next){width:44px;height:44px}
-}
 @container(max-width:760px){
  .atlasSite .mainCard{grid-template-columns:minmax(0,1fr)}
  .pictures.large{min-height:0;aspect-ratio:2/1}

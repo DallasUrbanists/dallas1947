@@ -10,13 +10,56 @@ function createAtlasCards(entries,read,save){
  const image=src=>()=>`<img loading="lazy" alt="" src="${esc(src)}">`
  // North-up locator plates use the same survey points as the World Map.
  const surroundings=city.objects.filter(o=>o.box&&['water','street','rail','building','park'].includes(o.type))
- function locator(paths,color='#ad412e'){
+ // Place readable, upright names near the closest point on each road.
+ function streetNames(roads,footprints){
+  const blocks=[[323,0,360,40],[135,238,225,267]]
+  const names=new Set(),options=[]
+  for(const [name,path] of roads){
+   if(!name)continue
+   const width=12+name.length*10
+   for(let j=1;j<path.length;j++){
+    const [x,y]=path[j-1],dx=path[j][0]-x,dy=path[j][1]-y
+    const length=Math.hypot(dx,dy)
+    if(length<width)continue
+    const cos=dx/length,sin=dy/length
+    const near=(180-x)*cos+(133-y)*sin
+    const w=(width*Math.abs(cos)+24*Math.abs(sin))/2
+    const h=(width*Math.abs(sin)+24*Math.abs(cos))/2
+    for(const shift of [0,-45,45,-90,90,-135,135]){
+     const d=Math.min(length-width/2,Math.max(width/2,near+shift))
+     const cx=Math.round(x+cos*d),cy=Math.round(y+sin*d)
+     if(cx-w<5||cx+w>355||cy-h<5||cy+h>262)continue
+     // Test against the road's axes so a diagonal facade leaves its street clear.
+     if(footprints.some(poly=>{
+      const along=poly.map(([a,b])=>(a-cx)*cos+(b-cy)*sin)
+      const across=poly.map(([a,b])=>(b-cy)*cos-(a-cx)*sin)
+      return Math.min(...along)<width/2+4&&Math.max(...along)>-width/2-4&&
+       Math.min(...across)<15&&Math.max(...across)>-15
+     }))continue
+     options.push({name,cx,cy,angle:Math.round(Math.atan2(sin,cos)*180/Math.PI)+(cos<0?180:0),
+      box:[cx-w,cy-h,cx+w,cy+h],score:Math.hypot(cx-180,cy-133)})
+    }
+   }
+  }
+  let labels=''
+  for(const {name,cx,cy,angle,box} of options.sort((a,b)=>a.score-b.score)){
+   const id=name.replace(/^[NSEW] /,'').replace(/ (St|Ave|Blvd)$/,'')
+   if(names.has(id)||blocks.some(([l,t,r,b])=>box[0]<r&&box[2]>l&&box[1]<b&&box[3]>t))continue
+   names.add(id)
+   blocks.push(box)
+   labels+=`<text transform="translate(${cx} ${cy}) rotate(${angle})" y="6">${esc(name)}</text>`
+   if(names.size===4)break
+  }
+  return labels
+ }
+ function locator(paths,color='#ad412e',building=false){
   const points=paths.flat()
   if(!points.length)return ''
   const xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
   const left=Math.min(...xs),top=Math.min(...ys),right=Math.max(...xs),bottom=Math.max(...ys)
-  const u=Math.max(2.4,(right-left)/490,(bottom-top)/191)
-  const x=(right+left)/2-300*u,y=(top+bottom)/2-123*u
+  const [width,height]=building?[360,267]:[600,246]
+  const u=building?Math.max(1.85,(right-left)/258,(bottom-top)/175):Math.max(2.4,(right-left)/490,(bottom-top)/191)
+  const x=(right+left-width*u)/2,y=(top+bottom-height*u)/2
   const xy=p=>[Math.round((p[0]-x)/u),Math.round((p[1]-y)/u)]
   const d=path=>{
    const pts=[]
@@ -26,14 +69,29 @@ function createAtlasCards(entries,read,save){
    }
    return pts.length>1?'M'+pts.join('L'):''
   }
+  const roads=[]
   const layers={street:'',rail:'',building:'',water:'',park:''}
   for(const o of surroundings){
    const [a,b,c,e]=o.box
-   if(c<x||e<y||a>x+600*u||b>y+246*u||u>12&&o.type==='building'||u>45&&o.type==='street'&&o.width<65)continue
-   for(const p of o.paths)layers[o.type]+=d(p)
+   if(c<x||e<y||a>x+width*u||b>y+height*u||u>12&&o.type==='building'||u>45&&o.type==='street'&&o.width<65)continue
+   for(const p of o.paths){
+    layers[o.type]+=d(p)
+    if(building&&o.type==='street')roads.push([o.label,p.map(xy)])
+   }
   }
-  const ink=esc(color||'#ad412e'),line=paths.map(d).join('')
+  const ink=esc(color||'#ad412e'),lines=paths.map(d).filter(Boolean),line=lines.join('')
   const pin=p=>{const [cx,cy]=xy(p);return `<circle cx="${cx}" cy="${cy}" r="${line?7:12}" fill="${ink}" stroke="white" stroke-width="3"/>`}
+  if(building){
+   const labels=streetNames(roads,paths.map(p=>p.map(xy)))
+   const highlight=line?lines.map(part=>`<path d="${part}Z" fill="${ink}" stroke="#fffdf6" stroke-width="2"/>`).join(''):pin(points[0])
+   return `<svg class="buildingLocator" viewBox="0 0 360 267" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="-600" y="-400" width="1560" height="1067" fill="#e8e7d6"/>
+    <path d="${layers.park}" fill="#cddcb6"/><path d="${layers.building}" fill="#d4d1bb"/>
+    <g fill="none"><path d="${layers.water}" stroke="#90bcbf" stroke-width="7"/><path d="${layers.street}" stroke="#fffdf6" stroke-width="${Math.min(22,48/u)}"/>
+    <path d="${layers.rail}" stroke="#b2a690" stroke-width="2"/></g>
+    ${highlight}<g fill="#164740" stroke="#fffdf6" stroke-width="5" paint-order="stroke" text-anchor="middle" style="font:600 18px system-ui">${labels}</g>
+    <path d="M340 10l-7 21 7-5 7 5Z" fill="#164740"/></svg>`
+  }
   return `<svg viewBox="0 0 600 246" aria-hidden="true" fill="none" stroke-linecap="round">
    <rect width="600" height="246" fill="#e8e7d6"/><path d="${layers.park}" fill="#cddcb6"/><path d="${layers.building}" fill="#d4d1bb"/>
    <path d="${layers.water}" stroke="#90bcbf" stroke-width="7"/><path d="${layers.street}" stroke="#fffdf6" stroke-width="${Math.max(1.4,Math.min(14,48/u))}"/>
@@ -53,7 +111,7 @@ function createAtlasCards(entries,read,save){
   add(key,'portrait',entries.get(key).image,b.name+' · '+b.address)
   const paths=b.objects.flatMap(id=>objects.get(String(id))?.paths||[])
   const pin=[(b.pin[0]+96.7998)*93684/.3048,(32.7776-b.pin[1])*110906/.3048]
-  add(key,'map',()=>locator(paths.length?paths:[[pin]]),b.address+' · World Map, 1947')
+  add(key,'map',()=>locator(paths.length?paths:[[pin]],'#be3929',true),b.address+' · World Map, 1947')
   for(const [url,caption,src] of b.photos)if(src?.startsWith('data:'))add(key,'photo',image(src),caption,url,'photo:'+url)
  }
  for(const f of unionRegister.facilities){
@@ -94,10 +152,18 @@ function createAtlasCards(entries,read,save){
   const building=size==='large'&&key.startsWith('buildings/')
   const live=building&&slide.role==='portrait'
   const frame=live?'':`<span class="artwork" aria-hidden="true">${slide.render()}</span>`
-  const dots=list.map((s,j)=>`<button data-slide="${j}" aria-label="${building&&s.role==='portrait'?'3D model':roles[s.role]} · ${j+1} of ${list.length}" aria-pressed="${i===j}"></button>`).join('')
+  const chevron='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5 10.5 8 5 13.5"/></svg>'
+  // Keep the selection in view and taper the ends toward offscreen slides.
+  const offset=Math.max(0,Math.min(i-3,list.length-7))
+  const dots=list.slice(offset,offset+7).map((s,n)=>{
+   const j=n+offset
+   const distance=list.length>5?Math.abs(i-j):0
+   const scale=distance>=4 ? .5 : distance===3 ? .65 : distance===2 ? .85 : 1
+   return `<button style="--scale:${scale}" data-slide="${j}" aria-label="${building&&s.role==='portrait'?'3D model':roles[s.role]} · ${j+1} of ${list.length}" aria-pressed="${i===j}"></button>`
+  }).join('')
   return `<div class="pictures ${size}" data-pictures="${key}" data-role="${slide.role}">
    ${live?`<button class="enlarge modelExpand" aria-label="Enlarge illustration of ${label}" title="Enlarge illustration"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></button>`:small||light?frame:`<button class="enlarge" aria-label="Enlarge ${label} · ${i+1} of ${list.length}">${frame}</button>`}
-   ${small||list.length<2?'':`<button class="previous" data-step="-1" aria-label="Previous picture">‹</button><button class="next" data-step="1" aria-label="Next picture">›</button><div class="pictureDots">${dots}</div>`}
+   ${small||list.length<2?'':`<button class="previous" data-step="-1" aria-label="Previous picture">${chevron}</button><button class="next" data-step="1" aria-label="Next picture">${chevron}</button><div class="pictureDots">${dots}</div>`}
    ${light?`<p aria-live="polite">${esc(slide.caption)} ${slide.link?`<a href="${esc(slide.link)}" target="_blank" rel="noopener">Source ↗</a>`:''}</p>`:''}
   </div>`
  }
