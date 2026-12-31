@@ -369,7 +369,7 @@ function paintCameraPanel(){
  $('cameraAssist').value=cameraSettings.assist;$('cameraVehicle').value=cameraSettings.vehicle
  $('cameraFov').setAttribute('aria-valuetext',$('cameraFovValue').textContent)
  $('cameraStatus').textContent=isThird?(orbit?'Zoom adjusts the vehicle view.':''):
-  uiProfile==='touch'?'Pinch to change your field of view.':'Press L to lock or release the mouse.'
+  uiProfile==='touch'?'Pinch to change your field of view.':livePanel()?'Drag the scene to look.':'Press L to lock or release the mouse.'
  $('cameraStatus').hidden=!$('cameraStatus').textContent
 }
 function changeCameraFov(value){
@@ -431,7 +431,7 @@ function cameraTouchMove(e){
  touchPoints.set(e.pointerId,{x:e.clientX,y:e.clientY})
  if(touchPoints.size<2)return false
  let gap=touchGap()
- if(pinchGap>0&&gap>0&&!panel&&thirdAvailable()){
+ if(pinchGap>0&&gap>0&&sceneInput()&&thirdAvailable()){
   zoomPerspective(pinchGap/gap-1,true)
  }
  pinchGap=gap;return true

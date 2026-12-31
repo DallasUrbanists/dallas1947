@@ -43,6 +43,32 @@ function settingsPage(){
  uiBind('fullSwitch',toggleFullscreen);syncFullscreen()
  settingFlag('reduced',reduced)
 }
+const paceKeys=(['walk','run'] as const)
+function paceRow(key){
+ const id=key+'Pace'
+ return '<div class="cameraSetting"><label for="'+id+'">'+(key==='walk'?'Walk':'Run')+' speed <output id="'+id+'Value"></output></label>'+
+  '<input type="range" id="'+id+'" step="0.1"></div>'
+}
+function bindPaces(){
+ function paint(){
+  for(const key of paceKeys){
+   const id=key+'Pace',input=$(id),value=(pace(key)/10).toFixed(1)
+   input.min=String((key==='run'?Math.max(stride.run.min,pace('walk')+1):stride.walk.min)/10)
+   input.max=String((key==='walk'?Math.min(stride.walk.max,pace('run')-1):stride.run.max)/10)
+   input.value=value
+   input.setAttribute('aria-valuetext',value+' mph')
+   $(id+'Value').textContent=value+' mph'
+  }
+ }
+ for(const key of paceKeys){
+  const id=key+'Pace',input=$(id)
+  input.oninput=()=>{
+   uiPrefs[id]=Math.round(clamp(Number(input.value),Number(input.min),Number(input.max))*10)
+   paint();uiSave()
+  }
+ }
+ paint()
+}
 function controlsPage(){
  const touch=uiProfile==='touch'
  const percents=values=>values.map(v=>[v,v+'%'])
@@ -50,6 +76,9 @@ function controlsPage(){
  $('contents').innerHTML='<div class="preferences"><h3 class="groupHead">Input method</h3>'+
   settingGroup('Input method',[['profile-auto','Auto'],['profile-desktop','Keyboard &amp; mouse'],['profile-touch','Touch']],'profile-'+method)+
   (method==='auto'?'<p class="profileNote" role="status">Using '+(touch?'touch controls':'keyboard and mouse')+'.</p>':'')+
+  '<h3 class="groupHead">Movement</h3>'+paceKeys.map(paceRow).join('')+
+  (touch?settingSwitch('run','Always run on foot',uiPrefs.run):'')+
+  settingSwitch('walkRealTime','End fast-forward on foot',uiPrefs.walkRealTime!==false)+
   '<h3 class="groupHead">Looking around</h3>'+
   settingChoice('gain','Look sensitivity',percents([50,75,100,125,150,200]),uiPrefs.gain||100)+
   settingSwitch('invert','Invert vertical look',uiPrefs.invert)+
@@ -58,11 +87,10 @@ function controlsPage(){
    '<div class="settingLine"><span>Movement side</span>'+settingGroup('Movement side',[['move-left','Left'],['move-right','Right']],'move-'+moveSide())+'</div>'+
    settingChoice('size','Control size',[['compact','Small'],['regular','Standard'],['large','Large']],uiPrefs.size||'regular')+
    settingSwitch('buttons','Directional buttons',uiPrefs.buttons,'Use arrows instead of the joystick.')+
-   '<div id="stickZone"'+(uiPrefs.buttons?' hidden':'')+'>'+settingChoice('dead','Joystick dead zone',percents([6,12,20,30]),uiPrefs.dead||12)+'</div>'+
-   settingSwitch('run','Always run on foot',uiPrefs.run):'')+
-  settingSwitch('walkRealTime','Normal speed when walking',uiPrefs.walkRealTime!==false,'End fast-forward when you start moving on foot.')+
+   '<div id="stickZone"'+(uiPrefs.buttons?' hidden':'')+'>'+settingChoice('dead','Joystick dead zone',percents([6,12,20,30]),uiPrefs.dead||12)+'</div>':'')+
   '<div class="navList travelList">'+uiNav('controlsHelp','How to play','help')+'</div>'+
   '<button id="resetPrefs" class="under">Reset controls</button></div>'
+ bindPaces()
  for(const p of ['auto','desktop','touch'])uiBind('profile-'+p,()=>{
   if(p==='auto'){
    delete uiPrefs.profile;uiSave()
@@ -87,7 +115,7 @@ function controlsPage(){
  }
  settingFlag('walkRealTime',()=>uiPrefs.walkRealTime!==false)
  uiBind('controlsHelp',()=>show('help'))
- uiBind('resetPrefs',()=>resetSection(['profile','moveSide','gain','invert','size','dead','run','buttons','motion','walkRealTime'],()=>{
+ uiBind('resetPrefs',()=>resetSection(['profile','moveSide','gain','invert','size','dead','run','buttons','motion','walkRealTime','walkPace','runPace'],()=>{
   disableMotion();autoTried=false
   const detected=uiDetect()
   uiSetProfile(detected==='uncertain'?uiProfile:detected)

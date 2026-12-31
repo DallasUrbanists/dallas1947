@@ -291,7 +291,7 @@ function move(dt){
  }
  let f=clamp(axis('w','s')-walkPad.y,-1,1),s=clamp(axis('d','a')+walkPad.x,-1,1)
  if(simulation.paused)return
- const speed=keys.has('shift')?4.9:touchRunSpeed()
+ const speed=keys.has('shift')?footSpeed('run'):touchRunSpeed()
  walkKeys.tick(dt)
  walking=false
  if(storeRoute){
@@ -374,7 +374,8 @@ function eyeCamera(){
 }
 function camera(dt=0){return playerCamera(eyeCamera(),dt)}
 function resume(recapture=false){
- uiClearPanel();keys.clear();drag=null;last=performance.now()
+ if(!livePanel())keys.clear()
+ uiClearPanel();drag=null;last=performance.now()
  rememberGameTime();syncIndoorCamera();uiRestoreFocus();soundAndLookOnClose(recapture)
 }
 function jump(t,i=-1){
@@ -402,7 +403,9 @@ function show(which){
  const shuttle=which==='shuttle',search=which==='guide'
  if(shuttle)which='lines'
  if(search)which='places'
- uiBeforePanel(which);keys.clear();walking=false;crossing=null;panel=which
+ uiBeforePanel(which)
+ if(!livePanel(which)){keys.clear();walking=false}
+ crossing=null;panel=which
  releaseLook(true)
  audioPause(false)
  $('sheet').className=which==='camera'?(mode==='intro'?'cameraSheet':'cameraSheet liveCamera'):which==='talk'?'conversation':uiMapPages.includes(which)?'atlas':''
@@ -505,6 +508,16 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  if(panel==='places'&&!$('placeResults').hidden){$('placeResults').hidden=true;$('browsePlaces').setAttribute('aria-expanded','false');$('findPlace').focus();return}
  if(panel)uiBack();else if(mode!=='intro'){if(capturing||fallbackLook)releaseLook();else show('game-menu')}return}
  if(panel&&(uiTrap(e)||listKeys(e)))return
+ if(livePanel()&&!e.isComposing&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
+  const focus=document.activeElement
+  const editing=focus?.matches?.('input:not([type=range]),select,textarea,[contenteditable]')
+  const arrow=k.startsWith('arrow')
+  if(!editing&&(['w','a','s','d','shift'].includes(k)||arrow&&!focus?.matches?.('input'))){
+   if(k!=='shift')e.preventDefault()
+   if(!e.repeat)keys.add(k)
+   return
+  }
+ }
  if(panel&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!document.activeElement?.matches?.('input,select,textarea,[contenteditable]')&&
     ({time:'t',help:'h',transit:'n',nearby:'n',passenger:'n',timetable:'n',interurbans:'n',lines:'n',streetcars:'n',buses:'n',railroads:'n',coaches:'n'}[panel]===k)){resume();return}
  if(k==='tab'&&!panel&&mode!=='intro'&&(capturing||fallbackLook)){e.preventDefault();show('game-menu');return}
@@ -549,11 +562,12 @@ addEventListener('pagehide',saveSession)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSession();clearCameraTouches();keys.clear();last=performance.now();audioPause(document.hidden)})
 let drag=null
 function look(dx,dy){
- if(viewing||mode==='intro'||panel||crossing)return
+ if(viewing||mode==='intro'||!sceneInput()||crossing)return
  manualLookAt=performance.now();turnPlayer(dx*.004*sensitivity(),-dy*.003*sensitivity()*vertical())
 }
 cvs.onpointerdown=e=>{
- if(document.pointerLockElement||panel||mode==='intro'||(e.pointerType==='mouse'&&e.button>0))return
+ if(document.pointerLockElement||!sceneInput()||mode==='intro'||(e.pointerType==='mouse'&&e.button>0))return
+ if(livePanel()&&e.pointerType==='mouse')cvs.focus({preventScroll:true})
  if(cameraTouchDown(e))return
  if(drag)return
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:0};cvs.setPointerCapture(e.pointerId)
@@ -573,11 +587,11 @@ cvs.onpointerup=e=>{
 }
 // Pointer lock bypasses drag setup. Handle the gesture independently of drag.
 cvs.ondblclick=e=>{
- if(e.button===0&&(!e.pointerType||e.pointerType==='mouse'))flipLook()
+ if(!panel&&e.button===0&&(!e.pointerType||e.pointerType==='mouse'))flipLook()
 }
 cvs.onpointercancel=cvs.onlostpointercapture=e=>{cameraTouchEnd(e);if(drag?.id===e.pointerId)drag=null}
 cvs.onwheel=e=>{
- if(panel||!thirdAvailable()||e.ctrlKey||e.metaKey||!e.deltaY)return
+ if(!sceneInput()||!thirdAvailable()||e.ctrlKey||e.metaKey||!e.deltaY)return
  e.preventDefault()
  const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?500:1)
  zoomPerspective(delta)
@@ -643,9 +657,11 @@ function tick(now){
     }
     advanceSimulation(delta)
     let dt=Math.min(delta,.16)
-    if(blink||panel)dt=0
-    if(!panel)applyMotion(dt)
-    while(dt>0&&!crossing){move(Math.min(.025,dt));dt-=.025}
+    if(!sceneInput())dt=0
+    if(dt)applyMotion(dt)
+    // Keep collision probes within the original 4.9 m/s sprint interval.
+    const step=Math.min(.025,.1225/footSpeed('run'))
+    while(dt>0&&!crossing){move(Math.min(step,dt));dt-=step}
   }
   if(mode!=='intro'&&now>=nextPositionSave){savePosition();nextPositionSave=now+1000}
   const cam=blendZoomView(interpolate(camera(Math.min(delta,.16)),now),Math.min(delta,.16))

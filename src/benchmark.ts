@@ -74,6 +74,7 @@ function graphicsPage(){
 }
 function startHotel(){
  if(trial||mapOnly||!draw||panel!=='graphics')return
+ keys.clear();resetTouch();walking=false
  resetDialogMotion()
  const effects=['shadows','materials','sky'].filter(k=>uiPrefs[k]!==false)
  trial={index:0,start:null,prev:null,times:[],rows:[],samples:[],
@@ -90,7 +91,7 @@ function endHotel(message){
  $('sheet').setAttribute('data-running','false')
  $('intro').hidden=mode!=='intro';$('hud').hidden=mode==='intro'
  if(mapOnly)return
- graphicsPage();$('runHotel').focus()
+ measurePlayfield();graphicsPage();$('runHotel').focus()
  if(sceneCamera)draw(sec,sceneCamera,train,travelers,traffic)
  measureDialog()
 }

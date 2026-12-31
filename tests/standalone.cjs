@@ -109,6 +109,7 @@ assert.equal(ids.enterSpinner.hidden,true)
 assert.equal(ids.enterArrow.hidden,false)
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
+if(process.argv.includes('--movement')){require('./movement.cjs')(state,ids,listeners,ms=>frame(t+=ms));process.exit(0)}
 if(process.argv.includes('--live')){require('./simulation.cjs')(state,ids,listeners,ms=>frame(t+=ms));process.exit(0)}
 if(process.argv.includes('--elevation')){require('./elevation.cjs')(state);process.exit(0)}
 if(process.argv.includes('--union')){require('./union.cjs')(state);process.exit(0)}
@@ -1942,7 +1943,7 @@ press('t');ids.picker.valueAsNumber=61320000;ids.go.onclick();assert.equal(state
 let measuredHeight=460,visibleHeight=null,reduced=false
 const transitions=[]
 env.window.matchMedia=q=>({matches:reduced&&q.includes('reduced-motion')})
-ids.dialog.getBoundingClientRect=()=>({height:visibleHeight??measuredHeight})
+ids.dialog.getBoundingClientRect=()=>({height:visibleHeight??measuredHeight,width:404,top:12,left:12,right:416})
 ids.dialog.animate=(frames,options)=>{
  const motion={frames,options,cancel(){this.cancelled=true;visibleHeight=null}}
  transitions.push(motion)
@@ -2077,8 +2078,10 @@ assert.equal(run('cameraSettings.mode'),'first')
  assert(run('zoomView!==null'))
  reduced=true
  run('changeCameraDistance('+distance+')')
- press('k');scroll(-100);assert.equal(run('cameraSettings.fov'),110)
- assert.equal(ids.cameraFov.value,'110')
+ // Scene wheel input now works beside Camera, but stays blocked behind Help.
+ press('h');scroll(-100);assert.equal(run('cameraSettings.fov'),110)
+ ids.close.onclick();press('k');scroll(-100);assert.equal(run('cameraSettings.fov'),106)
+ assert.equal(ids.cameraFov.value,'106')
 }
 ids.cameraFov.value='100';ids.cameraFov.oninput();ids.close.onclick()
 for(let i=0;i<6;i++)frame(t+=100)

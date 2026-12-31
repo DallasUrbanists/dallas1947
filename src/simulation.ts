@@ -25,7 +25,7 @@ function timeCommand(command){
 function timeShortcut(e,k){
  const cmd=({z:'pause','[':'slower',']':'faster'})[k]
  if(!cmd||mode==='intro'||e.altKey||e.ctrlKey||e.metaKey||trial||
-    document.activeElement?.matches?.('input,select,textarea,[contenteditable]'))return false
+    document.activeElement?.matches?.('input:not([type=range]),select,textarea,[contenteditable]'))return false
  e.preventDefault()
  if(!e.repeat)timeCommand(cmd)
  return true

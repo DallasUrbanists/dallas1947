@@ -7,6 +7,7 @@ attribute vec2 uv;
 uniform vec4 eye;
 uniform vec4 lens;
 uniform vec4 place;
+uniform vec4 playShift;
 varying vec3 paint;
 varying vec2 letter;
 varying vec3 location;
@@ -20,6 +21,7 @@ void main(){
  float f=d*cos(lens.x)+v.y*sin(lens.x);
  float y=-d*sin(lens.x)+v.y*cos(lens.x);
  gl_Position=vec4((v.x*cos(eye.w)-v.z*sin(eye.w))*lens.y/lens.z,y*lens.y,(1.+.118/(lens.w+220.))*f-.118,f);
+ gl_Position.xy+=playShift.xy*f;
  // The sky must stay behind distant landmarks beyond the old sky cube.
  if(tint.r>2.)gl_Position.z=.999999*f;
  paint=tint;letter=uv;
@@ -254,7 +256,7 @@ function direct(field,sheet){
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas)
  gl.generateMipmap(gl.TEXTURE_2D)
  const uniform=name=>gl.getUniformLocation(program,name)
- let eu=uniform('eye'),lu=uniform('lens'),su=lightKeys.map(k=>uniform(k)),pu=uniform('place'),ru=uniform('reveal'),au=uniform('rideAxis')
+ let shift=uniform('playShift'),eu=uniform('eye'),lu=uniform('lens'),su=lightKeys.map(k=>uniform(k)),pu=uniform('place'),ru=uniform('reveal'),au=uniform('rideAxis')
  const opacity=uniform('wallAlpha'),translucent=[]
  for(const [i,name,w,h,bytes] of [[1,'cityField',2048,1024,field],[2,'materials',256,256,sheet]] as any){
    gl.activeTexture(gl.TEXTURE0+i)
@@ -269,7 +271,7 @@ function direct(field,sheet){
  let reveal=[0,0,0,0],noReveal=[0,0,0,0]
  return {
   resize(w,h){cvs.width=w;cvs.height=h;gl.viewport(0,0,w,h)},
-  start(e,l,s,o){reveal=o;gl.uniform4fv(au,rideFrame?.axis??noReveal);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4fv(eu,e);gl.uniform4fv(lu,l);lightKeys.forEach((k,i)=>gl.uniform4fv(su[i],s[k]))},
+  start(e,l,s,o){reveal=o;gl.uniform4fv(shift,playShift);gl.uniform4fv(au,rideFrame?.axis??noReveal);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4fv(eu,e);gl.uniform4fv(lu,l);lightKeys.forEach((k,i)=>gl.uniform4fv(su[i],s[k]))},
   create(b,fadeable=false){
    // Cutaway panels add draw calls. Share one static buffer for tint and UV
    // data while keeping positions independently updatable for animated meshes.
@@ -326,7 +328,7 @@ function babylon(B,field,sheet){
  const material=B.RawTexture.CreateRGBATexture(sheet,256,256,scene,true,false,B.Texture.TRILINEAR_SAMPLINGMODE)
  material.wrapU=material.wrapV=B.Texture.WRAP_ADDRESSMODE
  scene.activeCamera=new B.FreeCamera('Rider',new B.Vector3(0,1,0),scene)
- const opts={attributes:['position','tint','uv'],uniforms:['eye','lens',...lightKeys,'place','reveal','rideAxis','wallAlpha'],samplers:['page','cityField','materials']}
+ const opts={attributes:['position','tint','uv'],uniforms:['eye','lens','playShift',...lightKeys,'place','reveal','rideAxis','wallAlpha'],samplers:['page','cityField','materials']}
  let tex=new B.DynamicTexture('Storefront signs',atlas,scene,true,B.Texture.TRILINEAR_SAMPLINGMODE)
  tex.update(false)
  let eye,lens,sun,reveal
@@ -358,7 +360,7 @@ function babylon(B,field,sheet){
     m.material.alpha=alpha
     m.material.needDepthPrePass=alpha<1
     m.material.setFloat('wallAlpha',alpha)
-    for(let [k,v] of [['eye',eye],...Object.entries(sun),['lens',lens],['place',p],['reveal',eligible?reveal:noReveal],['rideAxis',rideFrame?.axis??noReveal]] as any)m.material.setVector4(k,B.Vector4.FromArray(v))
+    for(let [k,v] of [['eye',eye],...Object.entries(sun),['lens',lens],['playShift',playShift],['place',p],['reveal',eligible?reveal:noReveal],['rideAxis',rideFrame?.axis??noReveal]] as any)m.material.setVector4(k,B.Vector4.FromArray(v))
    }
    submit.dispose=()=>{
      list.splice(list.indexOf(record),1)
@@ -536,7 +538,9 @@ function graphics(useBabylon){
    }
    const lightingState=lighting(t,cam,train,cars,benchmark)
    let eye=projectedCamera(cam,train),tr=poseM(train)
-   r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,cam.zoom,innerWidth/innerHeight,districtView()],lightingState,benchmark?[0,0,0,0]:cameraReveal())
+   framePlayfield(benchmark)
+   const visibleZoom=cam.zoom*(1-playShift[1])
+   r.start([eye.x,cam.y,eye.z,eye.yaw],[cam.pitch,visibleZoom,innerWidth/innerHeight,districtView()],lightingState,benchmark?[0,0,0,0]:cameraReveal())
    if(!rideFrame&&!benchmark)occupied.release()
    draws[0]([eye.x,cam.y,eye.z,0]);draws[1]([0,0,0,0],!!rideFrame);drawFurniture([0,0,0,0],!seatedView());drawRails([0,0,0,0])
    const opacity=benchmark?solidWalls:fades(storeCutaway(cam))
@@ -614,7 +618,7 @@ function graphics(useBabylon){
      }
      const [b,f]=wires.get(id);b.p.set(g.p);b.dirty=true;f([0,0,0,0],!seatedView())
    }
-   drawCast(t,cam,train,persons,submit)
+   drawCast(t,playShift[1]?{...cam,zoom:visibleZoom}:cam,train,persons,submit)
    if(served)draws[9](placement([18.062,1.196,19.315,0]))
    r.end()
  }

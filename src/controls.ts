@@ -95,6 +95,7 @@ function openAtlas(origin='',route='',request=null){
  if(!gamePage&&!atlasTab()&&typeof history!=='undefined')history.pushState(null,'','#atlas')
  atlasFromMenu=!!panel
  if(!atlasFromMenu)uiBeforePanel('atlas')
+ else resetTouch()
  walking=false
  panel='atlas'
  keys.clear()
