@@ -28,7 +28,7 @@ async function run(){
   const rows=p.locator('.ut:visible .utRows article')
   await visit('stations','#stations .rdCard')
   await p.fill('#gmSearch','Sunbeam')
-  await p.click('#stations .rdCard button')
+  await p.click('#stations .rdCard h2 button')
   assert.equal(await rows.count(),43)
   assert.equal(await rows.locator('.utName img[src^="data:image/"]').count(),43)
   await rows.first().locator('img').evaluate(img=>img.decode())
@@ -119,8 +119,8 @@ async function run(){
    row.querySelector('.rdLines button').dataset.facility]))
   assert.equal(new Set(returns.map(([route])=>route)).size,43)
   for(const [route,track] of returns){
-   await visit(route,'.paperDialog[open] .utLinks [data-facility="'+track+'"]')
-   await p.click('.paperDialog[open] .utLinks [data-facility="'+track+'"]')
+   await visit(route,'.paperDialog .utLinks [data-facility="'+track+'"]')
+   await p.click('.paperDialog .utLinks [data-facility="'+track+'"]')
    await p.waitForSelector('#stations .utPick [data-facility="'+track+'"][aria-pressed=true]')
   }
   await p.close()

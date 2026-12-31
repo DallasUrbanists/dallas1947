@@ -173,5 +173,5 @@ const terrainPages=(()=>{
   }
   select(o.range)
  }
- return {show,card,dispose,records}
+ return {show,card,dispose,records,figure}
 })()

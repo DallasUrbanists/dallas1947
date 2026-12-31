@@ -99,7 +99,7 @@ function showRoutes(){
   const vehicle=profiles[r.plate],kind=cardDirection(r)
   const [start,...rest]=r.points,end=rest.pop()
   const stops=rest.length?rest.map(cardStop).join(' · '):'Only terminals listed'
-  return '<article class="lineCard" data-paper="'+pamphletId(r)+'"><div class="linePlate"><img loading="lazy" alt="'+esc(vehicle)+' approaching on '+(r.plate==='bus'||r.plate==='coach'||r.plate==='trolley'?'the road':'rails')+'" src="'+plates[r.image]+'">'+cardMarks(r)+'</div>'+
+  return '<article class="lineCard" data-entity="routes/'+pamphletId(r)+'" data-paper="'+pamphletId(r)+'"><div class="linePlate">'+(typeof website!=='undefined'&&website?website.cards.media('routes/'+pamphletId(r),'medium'):'<img loading="lazy" alt="'+esc(vehicle)+' approaching on '+(r.plate==='bus'||r.plate==='coach'||r.plate==='trolley'?'the road':'rails')+'" src="'+plates[r.image]+'">')+cardMarks(r)+'</div>'+
    '<div class="lineBody"><div class="lineKind">'+r.group+' · '+vehicle+' &middot; <span>'+kind+'</span></div><h2>'+
    (r.line?'<span style="background:'+esc(r.color)+'">'+esc(r.line)+'</span>':'')+esc(r.name)+'</h2>'+
    '<p>'+esc(companyName(r))+'</p><dl>'+cardTerminals(kind,start,end)+

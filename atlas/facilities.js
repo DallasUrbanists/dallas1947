@@ -144,7 +144,7 @@ const facilityPages=(()=>{
    root.querySelector('.utRows').innerHTML=rows.map(({c,s})=>{
     const a=ops?connections[c.move.arm]:null
     const route=ops?(a.side+' · '+(c.move.kind==='Position'?'into station':'out of station')):c.from+' → '+c.to
-    return `<article><div class="utTop"><strong>${ops?clock(s)+' – '+clock(s+c.move.end-c.move.start):time(s)}</strong><span>${kind(c)}</span></div>
+    return `<article data-call="${calls.indexOf(c)}"><div class="utTop"><strong>${ops?clock(s)+' – '+clock(s+c.move.end-c.move.start):time(s)}</strong><span>${kind(c)}</span></div>
      <div class="utName"><button data-facility="routes/${c.id}/${serviceDays[d]}/${c.back?'return':'out'}">${serviceThumb(c.id)}<span>${esc(c.name)} ↗<small>${esc(route)}</small></span></button></div>
      <div class="rdLines">${go(uri(station,tracks[c.track-1]),'Track '+c.track+' · Platform '+tracks[c.track-1].platform)}
      ${ops?link(c.move.arm)+`<button data-preview="${calls.indexOf(c)}">Preview</button><button data-trace="${c.move.arm}">Trace move</button>`:embedded&&c.outgoing!==null?`<button data-meet="${calls.indexOf(c)}">Meet train</button>`:''}</div></article>`
@@ -193,5 +193,5 @@ const facilityPages=(()=>{
    replay=null
   }
  }
- return {before,show,feature,forPaper,pending:null}
+ return {before,show,plan,feature,forPaper,pending:null}
 })()

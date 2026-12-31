@@ -32,7 +32,7 @@ function showBuildings(tab,key){
     list.sort((a,b)=>Number(nameMatch(b))-Number(nameMatch(a)))
    }
    $('.resultCount').textContent=list.length+' of '+buildings.length+' buildings'
-   $('.bgrid').innerHTML=list.map(b=>'<a class="bcard" data-record="'+b.key+'" href="'+href(b.key)+'"><div class="bplate">'+plate(b)+'</div><div class="cardtext"><h2>'+esc(b.name)+'</h2><p>'+esc(b.address)+'</p></div></a>').join('')||'<div class="empty">No matching buildings. <button>Clear search</button></div>'
+   $('.bgrid').innerHTML=list.map(b=>website?`<article class="bcard" data-entity="buildings/${b.key}">${website.cards.media('buildings/'+b.key,'medium')}<a class="cardtext" data-record="${b.key}" href="${href(b.key)}"><h2>${esc(b.name)}</h2><p>${esc(b.address)}</p></a></article>`:'<a class="bcard" data-record="'+b.key+'" href="'+href(b.key)+'"><div class="bplate">'+plate(b)+'</div><div class="cardtext"><h2>'+esc(b.name)+'</h2><p>'+esc(b.address)+'</p></div></a>').join('')||'<div class="empty">No matching buildings. <button>Clear search</button></div>'
    if($('.empty button'))$('.empty button').onclick=()=>{input.value='';input.oninput();input.focus()}
   }
   searchMode('Search buildings','Search by name, street or year',query,()=>{

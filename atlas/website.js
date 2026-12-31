@@ -52,6 +52,7 @@ function createAtlasWebsite(){
  }
  for(const r of city.routes)add('routes/'+pamphletId(r),r.name,'routes',r.mode,[r.from,r.to,...r.calls.map(c=>c.name)],img(linesCatalog.plates[linesCatalog.localImages[r.line]]))
  for(const r of linesCatalog.services)add('routes/'+pamphletId(r),r.name,'routes',r.group,[...r.points,...r.companies.map(c=>linesCatalog.carriers[c])],img(linesCatalog.plates[r.image]))
+ const cards=createAtlasCards(entries,read,save)
  const name=k=>entries.get(k)?.title||titles[k]||k
  function resolve(hash){
   const k=Object.hasOwn(aliases,hash)?aliases[hash]:hash.replace(/^(?:intersections|alleys)\//,'streets/')
@@ -83,8 +84,15 @@ function createAtlasWebsite(){
    <input id="webQuery" type="search" aria-label="Search the Atlas" placeholder="Search the Atlas" autocomplete="off" hidden>
   </form>`
  content.insertAdjacentHTML('beforebegin',`<aside id="webIndex"><div>Atlas index<button aria-label="Close index">&laquo;</button></div><nav aria-label="Atlas index"></nav>
-  <section id="webSettings" aria-label="Atlas preferences"><label class="auditSwitch"><span>Dark theme</span><input id="webTheme" type="checkbox" role="switch"></label></section></aside>`)
- $('#webSettings').prepend($('#auditTools'))
+  <section id="webSettings" aria-label="Atlas preferences">
+   <button id="visitor" aria-expanded="false" aria-controls="visitorMenu"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Visitor</button>
+   <section id="visitorMenu" aria-label="Visitor preferences" hidden>
+    <label class="auditSwitch"><span>Dark theme</span><input id="webTheme" type="checkbox" role="switch" aria-label="Dark theme" aria-describedby="themeHint"><small role="tooltip" id="themeHint">Use darker pages and panels. Map colors stay the same.</small></label>
+    <label class="auditSwitch"><span>Reduced motion</span><input id="webMotion" type="checkbox" role="switch" aria-label="Reduced motion" aria-describedby="motionHint"><small role="tooltip" id="motionHint">Skip animations and start yard movements paused. Your device’s reduced motion setting always takes priority.</small></label>
+   </section>
+  </section>
+  <span id="webResize" role="separator" aria-label="Resize Atlas index" aria-orientation="vertical" tabindex="0" aria-valuemin="238"></span></aside>`)
+ $('#webSettings').append($('#auditTools'))
  $('main>nav').hidden=true
  $('main>nav').insertAdjacentHTML('afterend','<div id="webLine"><nav aria-label="Breadcrumb"></nav></div><section id="webPage" hidden></section>')
  $('#webLine').append(searchBox)
@@ -113,7 +121,61 @@ function createAtlasWebsite(){
   theme(root.dataset.theme==='dark'?'light':'dark')
   save('theme',root.dataset.theme)
  }
+ const visitor=$('#visitor'),menu=$('#visitorMenu'),motion=$('#webMotion')
+ function userMenu(open){
+  menu.hidden=!open
+  visitor.setAttribute('aria-expanded',open)
+ }
+ visitor.onclick=()=>userMenu(menu.hidden)
+ const dismiss=e=>{if(!menu.hidden&&!menu.contains(e.target)&&!visitor.contains(e.target))userMenu(false)}
+ document.addEventListener('pointerdown',dismiss)
+ document.addEventListener('focusin',dismiss)
+ const system=matchMedia('(prefers-reduced-motion: reduce)')
+ function applyMotion(){
+  const reduced=system.matches||read('reduced',false)===true
+  root.classList.toggle('lessMotion',reduced)
+  motion.checked=reduced
+  motion.setAttribute('aria-disabled',system.matches)
+  if(reduced){
+   document.dispatchEvent(new Event('atlasreduce'))
+  }
+ }
+ system.addEventListener('change',applyMotion)
+ motion.onchange=()=>{
+  if(!system.matches)save('reduced',motion.checked)
+  applyMotion()
+ }
+ applyMotion()
+ const index=$('#webIndex'),grip=$('#webResize')
+ let width=Number(read('width',264))||264
+ function resize(next){
+  const max=compact.matches?Math.min(innerWidth-16,460):Math.min(innerWidth-620,480)
+  const size=Math.max(238,Math.min(max,Math.round(next)))
+  root.style.setProperty('--webSide',size+'px')
+  grip.setAttribute('aria-valuenow',size)
+  grip.setAttribute('aria-valuemax',max)
+  return size
+ }
+ resize(width)
+ window.addEventListener('resize',()=>resize(width))
+ grip.onpointerdown=e=>{
+  if(e.button!==0)return
+  grip.setPointerCapture(e.pointerId)
+  index.classList.add('dragging')
+ }
+ grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))width=resize(e.clientX)}
+ grip.onlostpointercapture=()=>{index.classList.remove('dragging');save('width',width)}
+ grip.ondblclick=()=>{width=resize(264);save('width',width)}
+ grip.onkeydown=e=>{
+  const size=+grip.getAttribute('aria-valuenow')
+  const next={ArrowLeft:size-12,ArrowRight:size+12,Home:238,End:480}[e.key]
+  if(next){e.preventDefault();width=resize(next);save('width',width)}
+ }
+ const shade=()=>index.classList.toggle('hasMore',tree.scrollHeight-tree.clientHeight-tree.scrollTop>2)
+ tree.addEventListener('scroll',shade)
+ new ResizeObserver(shade).observe(tree)
  function showIndex(open,persist=false){
+  if(!open)userMenu(false)
   root.classList.toggle('webFold',!open)
   toggle.setAttribute('aria-expanded',open)
   if(!compact.matches&&persist)save('folded',!open)
@@ -134,7 +196,13 @@ function createAtlasWebsite(){
    return `<li><div>${control}<a href="#${k}"${tab?' data-tab="'+tab+'"':''}${current===k?' aria-current="page"':''}>${esc(name(k))}</a></div>${open&&kids.length?'<ul>'+kids.map(row).join('')+'</ul>':''}</li>`
   }
   tree.innerHTML='<ul>'+['home',...branches('home')].map(row).join('')+'</ul>'
-  if(reveal)tree.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})
+  shade()
+  const selected=reveal&&tree.querySelector('[aria-current]')
+  if(selected){
+   const row=selected.getBoundingClientRect(),bounds=tree.getBoundingClientRect()
+   if(row.top<bounds.top)tree.scrollTop+=row.top-bounds.top
+   else if(row.bottom>bounds.bottom)tree.scrollTop+=row.bottom-bounds.bottom
+  }
  }
  tree.onclick=e=>{
   const key=e.target.dataset.branch
@@ -145,8 +213,8 @@ function createAtlasWebsite(){
  }
  function card(k,large=false){
   const o=entries.get(k)
-  const picture=o.image?.()||''
-  return `<a class="webCard${large?' feature':''}" href="#${k}">
+  const picture=cards.media(k,'small')
+  return `<a data-entity="${k}" class="webCard${large?' feature':''}" href="#${k}">
    ${picture?'<div class="webPlate">'+picture+'</div>':''}
    <div><small>${esc(name(o.parent))}</small><strong>${esc(o.title)}</strong>${o.subtitle?'<span>'+esc(o.subtitle)+'</span>':''}</div></a>`
  }
@@ -155,7 +223,7 @@ function createAtlasWebsite(){
   return `<div class="webHero"><div><small>City guide &nbsp; / &nbsp; March 1947</small>
    <h1>Dallas Atlas</h1><p>Find your way through Dallas, from the steps of Union Terminal to the streetcars on Main Street.</p>
    <a href="#world-map">Open World Map &nbsp; ↗</a></div>
-   <a class="webTrain" href="#${sun}">${entries.get(sun).image()}<small>Southern Pacific &nbsp; · &nbsp; Sunbeam &nbsp; ↗</small></a></div>
+   <a class="webTrain" data-entity="${sun}" href="#${sun}">${cards.media(sun,'small')}<small>Southern Pacific &nbsp; · &nbsp; Sunbeam &nbsp; ↗</small></a></div>
    <div class="webHeading"><h2>A first walk through Dallas</h2>${link('guide/read','How to read the Atlas →')}</div>
    <div class="webWalk">${[union,triple,main].map(k=>card(k,true)).join('')}</div>
    <h2>Browse the index</h2><div class="webDirectory">${directory.map(k=>`<section><h3>${link(k)}</h3>${groups[k]?branches(k).map(p=>link(p)).join(''):'<p>'+descriptions[k]+'</p>'}</section>`).join('')}</div>`
@@ -184,6 +252,7 @@ function createAtlasWebsite(){
  function begin(route){
   if(route==='home'&&location.hash==='#coverage'&&!atlasAudit.on)history.replaceState({},'','#home')
   address=route;current=keyOf(route)
+  userMenu(false)
   if(compact.matches)showIndex(false)
   drawTree(true)
   for(const a of header.querySelectorAll('nav a'))a.classList.toggle('webActive',a.hash===(current==='project'?'#project':'#home'))
@@ -198,6 +267,9 @@ function createAtlasWebsite(){
   return route==='world-map'?'game-map':route
  }
  function finish(route,restore){
+  const y=window.scrollY
+  cards.mount(current,restore)
+  if(!restore&&current.startsWith('streets/'))window.scrollTo(0,y)
   document.title=(current==='home'?'Atlas':name(current))+' · Dallas 1947'
   const part=route.split(':')[1]
   if(essays[current]&&part){
@@ -206,11 +278,10 @@ function createAtlasWebsite(){
   }
   else if(restore&&history.state?.atlas){
    const {y,focus}=history.state
-   requestAnimationFrame(()=>{
-    if(address!==route)return
-    window.scrollTo(0,y)
-    if(focus>=0&&!paper)focusables()[focus]?.focus({preventScroll:true})
-   })
+   window.scrollTo(0,y)
+   const target=originCard(history.state)
+   const link=target?.matches('button,a')?target:target?.querySelector('[data-open],.cardtext,h2 button')
+   ;(link||focusables()[focus])?.focus({preventScroll:true})
   }
  }
  function auditChanged(){
@@ -220,13 +291,75 @@ function createAtlasWebsite(){
    return
   }
   drawTree(false)
+  if(current==='streets'||current==='intersections'||current==='alleys')cards.mount(current,false)
   if(!panel.hidden)panel.innerHTML=article()
  }
  const focusables=()=>[...content.querySelectorAll('a,button,input,select,summary,[tabindex]')].filter(el=>el.getClientRects().length)
  history.scrollRestoration='manual'
+ // Occurrences matter when two departures of the same train share a portrait.
+ let pressed,source,transition
+ content.addEventListener('click',e=>{
+  pressed=e.target.closest('[data-entity]')
+  setTimeout(()=>pressed=null,0)
+ },true)
+ function matches(key){
+  return [...content.querySelectorAll('[data-entity]')].filter(el=>el.dataset.entity===key&&el.getClientRects().length)
+ }
+ function originCard(state){
+  if(!state?.subject)return null
+  const list=matches(state.subject)
+  if(state.call!=null)return list.find(el=>el.closest('[data-call]')?.dataset.call===state.call)
+  return list[state.index]
+ }
  function remember(){
   const focus=content.contains(document.activeElement)?focusables().indexOf(document.activeElement):-1
-  history.replaceState({atlas:true,y:window.scrollY,focus},'')
+  source=pressed&&!pressed.matches('.mainCard')?pressed:null
+  const subject=source?.dataset.entity
+  const index=subject?matches(subject).indexOf(source):-1
+  const call=source?.closest('[data-call]')?.dataset.call
+  const board=call!=null?[...source.closest('.utBoard').querySelectorAll('.utFilters select')].map(el=>el.value):null
+  history.replaceState({atlas:true,y:window.scrollY,focus,subject,index,call,board},'')
+ }
+ function mark(card){
+  if(!card)return
+  card.style.viewTransitionName='subject'
+  const art=card.querySelector('.pictures')
+  if(art)art.style.viewTransitionName='portrait'
+  const title=card.querySelector('h1,h2,strong,.utName button>span,.rdPlace>span,.serviceLink>span')
+  if(title)title.style.viewTransitionName='subject-title'
+ }
+ function resetMarks(){
+  for(const el of content.querySelectorAll('[style*="view-transition-name"]'))el.style.viewTransitionName=''
+ }
+ document.addEventListener('atlasreduce',()=>transition?.skipTransition())
+ function move(route,restore,render){
+  transition?.skipTransition()
+  resetMarks()
+  const target=keyOf(route)
+  const reverse=restore&&current&&current===history.state?.subject
+  const start=reverse?matches(current).find(el=>el.matches('.mainCard')):source
+  source=null
+  if(cards.box.open)cards.box.close()
+  if(!start||!reverse&&start.dataset.entity!==target||!start.isConnected)return render()
+  const update=()=>{
+   render()
+   const dest=reverse?originCard(history.state):matches(target).find(el=>el.matches('.mainCard'))
+   if(!reverse&&dest){
+    const title=dest.querySelector('h1')
+    title.tabIndex=-1
+    title.focus({preventScroll:true})
+   }
+   return dest
+  }
+  if(!document.startViewTransition||root.classList.contains('lessMotion'))return update()
+  mark(start)
+  const active=transition=document.startViewTransition(()=>{
+   resetMarks()
+   mark(update())
+  })
+  active.finished.finally(()=>{
+   if(active===transition){transition=null;resetMarks()}
+  })
  }
  document.addEventListener('click',e=>{
   if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
@@ -238,13 +371,15 @@ function createAtlasWebsite(){
  })
  $('#webSearch').onsubmit=e=>{e.preventDefault();search.blur();navigateAtlas('search:q='+encodeURIComponent(search.value.trim()))}
  document.addEventListener('keydown',e=>{
-  if(paper||document.querySelector('dialog[open]'))return
+  if(document.querySelector('dialog[open]'))return
+  if(e.key==='Escape'&&!menu.hidden){e.preventDefault();userMenu(false);visitor.focus();return}
   if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')){
    e.preventDefault();focusSearch()
   }
   if(e.key==='Escape'&&compact.matches&&!root.classList.contains('webFold')){
    e.preventDefault();showIndex(false);toggle.focus()
   }else if(e.key==='Escape'&&e.target===search){e.preventDefault();search.value='';search.blur();searchButton.focus()}
+  else if(e.key==='Escape'&&paper&&!e.target.closest('input,select')){e.preventDefault();navigateAtlas('routes')}
  },true)
- return {resolve,begin,finish,remember,auditChanged}
+ return {resolve,begin,finish,remember,auditChanged,cards,move}
 }

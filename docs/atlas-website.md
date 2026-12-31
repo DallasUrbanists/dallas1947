@@ -1,12 +1,24 @@
 # The Atlas as a website
 
-Stages 1 and 2 implementation and migration plan · December 30, 2026
+Stages 1 through 3 implementation and migration plan · December 30, 2026
 
 [Open the Atlas](../atlas/index.html) · [Website browser checks](../tests/website-browser.cjs) · [Design preview](../reports/atlas-website.html)
 
+## Stage 3 · Cards and visitor preferences
+
+In the standalone Atlas, choose **Visitor** at the foot of the index for Dark theme and Reduced motion. Visitor is a local preference menu. It creates no account. Audit mode stays alongside it. Drag the right edge of the index or focus the divider and use Left and Right. Home and End select the limits. Double-click to reset the width. A shadow above the footer shows that entries remain below.
+
+Choose a picture in [Routes](../atlas/index.html#routes) to enlarge it. Change views with the arrows, dots, keyboard or a swipe. The card body opens the route as a page. The timetable, comparison map and connecting records sit outside the summary. In [Buildings](../atlas/index.html#buildings), try **Pictures → Photograph**. The command applies to every building with a bundled photograph, even with a filter active. External reference links remain in the entry. Switch one card or choose **Reset to defaults** to change the selection.
+
+[Union Terminal](../atlas/index.html#stations/ST-001) has 43 call occurrences. The service owns the picture. The call owns its time, direction and track. Open a second call for the same service, then use Back. The website restores the board filters, position and focus on that occurrence. The small cards on [Main Street](../atlas/index.html#streets/RD-001) also follow the picture choices in their catalogues.
+
+[Card rendering](../atlas/cards.js) uses the shared entry registry. [Website navigation](../atlas/website.js) matches the original occurrence and transfers the picture and title through the browser’s View Transition API. Without support, or when the site or device requests reduced motion, the destination appears immediately. The embedded game preserves its own compact navigation and timetable overlay.
+
+Run `node tests/cards-browser.cjs` after a build with Chrome and Playwright available. It checks saved preferences, search and gallery interactions, bulk changes, repeated calls, Back, focus, reduced motion and a phone swipe. Run `node tests/website-browser.cjs` for the full navigation checks.
+
 ## Stage 2 · Reading and evidence
 
-Choose the magnifying glass or press `/` to search the Atlas. An empty field folds away when you leave it. The index opens **World Map** and keeps **Audit mode** and **Dark theme** below the scrolling tree. Each new tab starts in immersive mode. A reload retains Audit in the same session when session storage is available.
+Choose the magnifying glass or press `/` to search the Atlas. An empty field folds away when you leave it. The index opens **World Map** and keeps **Audit mode** and **Visitor** below the scrolling tree. Each new tab starts in immersive mode. A reload retains Audit in the same session when session storage is available.
 
 Open [Ferris Plaza](../atlas/index.html#buildings/Ferris) and compare the building date with **Historical context** in the evidence drawer. All 133 buildings have separate descriptions for March 1947. Railroads, the station and the yard keep their audit boundaries in the drawer. For map provenance, choose **Layers** and **Map sources**. [Reading the evidence](../atlas/index.html#guide/audit) is always readable by direct link.
 
@@ -20,7 +32,7 @@ Home is the standalone entry point. The physical and service indexes, breadcrumb
 
 Try [Main Street](../atlas/index.html#streets/RD-001), [Track 8](../atlas/index.html#stations/ST-001/T008), [North leads](../atlas/index.html#railroads/RR-003/L001) or [How Dallas fits together](../atlas/index.html#guide/system). Use Back after opening an entry from a scrolled catalogue. Reload to check the theme and index preference.
 
-Project opens a short introduction and Play opens the local game. The route leaflet, specialist inspectors and photograph catalogue retain their current presentation. The remaining design below includes later stages. In particular, try the gallery and floating map instructions in the separate design preview.
+Project opens a short introduction and Play opens the local game. The remaining design below includes later stages. In particular, try the gallery and floating map instructions in the separate design preview.
 
 ## A first visit
 
@@ -44,7 +56,7 @@ A traveler arrives at Dallas Union Terminal. She opens the station, finds the Ho
 | atlas.dallas1947.com | Atlas | Public reference website, including during closed beta. Home introduces the city and how to read the guide. Every shareable entry opens without a game session. |
 | play.dallas1947.com | Play ↗ | The game. Access-controlled browser PWA during closed beta. Launch straight into gameplay after sign-in. |
 
-Use one compact masthead on Project and Atlas with the same wordmark, destinations and active indicator. Keep both Atlas preferences at the foot of its index. The game has no website masthead. Retain its existing pause and return controls when opening the Atlas from gameplay. Keep the current game map shortcut working.
+Use one compact masthead on Project and Atlas with the same wordmark, destinations and active indicator. Keep Audit mode and the Visitor menu at the foot of the index. The game has no website masthead. Retain its existing pause and return controls when opening the Atlas from gameplay. Keep the current game map shortcut working.
 
 Separate the public Atlas export from restricted game code, assets and offline caches before enabling closed beta. Apply the access check to game downloads as well as the launch page. Keep the game service worker on the game origin. Review what is already publicly distributed and which data, photos and sources can appear in the public export. Audit mode is a presentation preference and confers no permission. The public brochure roadmap needs an editorial pass before exposing internal planning records.
 

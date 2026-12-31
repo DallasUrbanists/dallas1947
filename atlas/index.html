@@ -1854,15 +1854,39 @@ body:not(.playMap) #auditTools{gap:8px}
 #webSearch:focus-within{outline:2px solid #efbd67}
 #webSearch button,#webToggle{display:grid;place-items:center;width:40px;height:40px;flex:none;font-size:22px}
 #webSearch:has(input:not([hidden])) button:hover{color:var(--brick)}
-#webSettings{border-top:1px solid var(--line);padding:8px 8px 0;margin-top:10px}
+#webSettings{position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0 0}
+#webIndex.hasMore #webSettings:before{content:"";pointer-events:none;position:absolute;inset:-18px -5px 100%;background:linear-gradient(transparent,#20190e14)}
+[data-theme=dark] #webIndex.hasMore #webSettings:before{background:linear-gradient(transparent,#0004)}
+#visitor{display:flex;align-items:center;gap:8px;background:none;border:0;border-radius:8px;padding:7px;color:var(--ink);font:600 14px system-ui}
+#visitor:is(:hover,[aria-expanded=true]),#visitorMenu label:hover{background:var(--tint)}
+#visitor span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#ae4a26}
+#visitor svg{width:19px;height:19px;fill:#fff4df}
+#visitorMenu{position:absolute;z-index:2;bottom:calc(100% + 4px);inset-inline:0;background:var(--card);border:1px solid var(--line);box-shadow:0 5px 22px #0003;border-radius:14px;padding:6px}
+#visitorMenu label{border-radius:8px;padding:6px 9px}
+#visitorMenu small{display:none;position:absolute;bottom:calc(100% + 6px);left:0;width:100%;padding:10px 12px;background:#151619;color:#fff;white-space:normal;border-radius:8px;font:13px/1.4 system-ui;pointer-events:none;box-shadow:0 2px 10px #0002}
+#visitorMenu label:hover small,#visitorMenu:not(:has(label:hover)) label:focus-within small{display:block}
+#webMotion[aria-disabled=true]{opacity:.72}
+#webResize{position:absolute;inset:0 -1px 0 auto;width:8px;cursor:ew-resize;touch-action:none}
+#webResize:is(:hover,:focus-visible),.dragging #webResize{box-shadow:inset -3px 0 var(--green)}
+#webIndex.dragging{user-select:none}
+#webIndex nav{scrollbar-color:color-mix(in srgb,var(--ink) 20%,transparent) transparent;scrollbar-gutter:stable}
+#webIndex nav:hover{scrollbar-color:color-mix(in srgb,var(--ink) 36%,transparent) transparent}
+#webIndex nav::-webkit-scrollbar{width:7px}
+#webIndex nav::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 20%,transparent);border-radius:9px}
+#webIndex nav::-webkit-scrollbar-track{background:transparent}
+.atlasSite.lessMotion *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+@keyframes searchGrow{from{clip-path:inset(0 0 0 calc(100% - 40px) round 6px)}to{clip-path:inset(0 round 6px)}}
+@keyframes searchTravel{from{left:calc(100% - 40px)}to{left:0}}
+#webSearch:has(input:focus){animation:searchGrow .24s ease-out}
+#webSearch:has(input:focus) button{position:relative;animation:searchTravel .24s ease-out}
 .atlasSite body #webSettings #auditTools{display:block;margin:0}
 #webSettings .auditSwitch{justify-content:space-between;color:var(--ink);min-height:40px}
-#webSettings #auditTools .auditSwitch span{font-size:14px}
+#webSettings #auditTools .auditSwitch span{font-size:13px}
 #webSettings #auditTools .auditSwitch span:before{content:none}
 #webSettings input:checked{background:#17634b}
 #webSettings input:not(:checked){background:#676c74}
 .atlasSite:not(.webFold) #webToggle,.webFold #webIndex{display:none}
-#webIndex{display:flex;flex-direction:column;position:sticky;top:var(--webTop);height:calc(100dvh - var(--webTop));background:var(--card);border-right:1px solid var(--line);padding:16px 14px;overflow:auto;overscroll-behavior:contain;font-size:15px;z-index:12}
+#webIndex{display:flex;flex-direction:column;position:sticky;top:var(--webTop);height:calc(100dvh - var(--webTop));background:var(--card);border-right:1px solid var(--line);padding:12px 12px 9px;overflow:auto;overscroll-behavior:contain;font-size:15px;z-index:12}
 #webIndex>div,#webPage small{color:var(--brick);font:600 11px/1.45 "Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase}
 #webIndex>div{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 10px 10px;margin-bottom:10px}
 #webIndex>div button{font-size:20px}
@@ -1927,7 +1951,7 @@ body:not(.playMap) #auditTools{gap:8px}
 .essay figure span{font:13px "Segoe UI",sans-serif;position:relative;padding-bottom:10px;border-bottom:1px solid var(--green)}
 .essay figure span:after{content:"";position:absolute;right:0;bottom:-4px;border:4px solid transparent;border-left:6px solid var(--green);border-right:0}
 @media(max-width:900px){
- #webIndex{position:fixed;left:0;width:280px;max-width:95%;box-shadow:10px 0 30px #10291c24}
+ #webIndex{position:fixed;left:0;width:var(--webSide);max-width:95%;box-shadow:10px 0 30px #10291c24}
  .atlasSite body{grid-template-columns:minmax(0,1fr)}
  .atlasSite body>header{gap:8px;padding-inline:10px}
  .webBrand{font-size:22px;margin-right:6px}
@@ -1957,6 +1981,113 @@ body:not(.playMap) #auditTools{gap:8px}
  .webWalk{grid-template-columns:minmax(0,1fr)}
  .webDirectory h3{font-size:19px}
 }
+/* Gallery controls add height after a specialist view restores its scroll. */
+.atlasSite{overflow-anchor:none}
+.atlasSite body>main>section[id]{scroll-margin-top:100vh}
+.atlasSite .pictures .artwork svg{stroke:none;stroke-width:1;color:#164740}
+.planPlate{background:#eeecde;font:600 12px system-ui}
+.atlasSite #visitor svg{stroke:none}
+.atlasSite #buildingDirectory .mainCard h1{font-size:clamp(29px,4cqw,49px)}
+/* The catalogue and detail page share a picture, title and single-subject surface. */
+.atlasSite .mainCard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;border:1px solid var(--line);background:var(--card);border-radius:12px;overflow:hidden;margin:12px 0 26px;box-shadow:0 2px 5px #3528060a}
+.cardFacts{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:clamp(18px,3cqw,36px);overflow-wrap:anywhere;min-width:0}
+.atlasSite main .mainCard :is(.rdHeading,h1,.baddress,.rdLines,.story){margin:0}
+.atlasSite main .mainCard h1{font:normal clamp(29px,4cqw,49px)/1.08 Georgia,serif;color:var(--ink);text-wrap:pretty;letter-spacing:-.025em}
+.cardFacts .rdHeading{display:grid;gap:14px;justify-items:start;padding:0}
+.cardFacts .cardType{font:600 12px/1.45 system-ui;color:var(--brick);text-transform:uppercase;letter-spacing:.09em}
+.cardFacts p{margin:0;font:16px/1.5 "Segoe UI",sans-serif;color:var(--ink)}
+.atlasSite .bcard{display:flex;flex-direction:column}
+.atlasSite .bcard a{display:block;flex:1;color:inherit;text-decoration:none}
+.atlasSite .bcard a:focus-visible{outline-offset:-4px}
+.atlasSite .lineCard:is(:hover,:focus-within,:active){transform:none}
+.atlasSite .linePlate{aspect-ratio:auto}
+.atlasSite .linePlate .cardMarks{pointer-events:none;z-index:2;bottom:16%}
+.linePlate:has([data-role=map]) .cardMarks{display:none}
+.pictureTools{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0 19px;font:14px system-ui;color:var(--muted)}
+.pictureTools select{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;margin-left:5px;color:var(--ink);max-width:100%}
+.pictures{position:relative;isolation:isolate;display:grid;min-width:0;place-items:stretch;overflow:hidden;background:#eae9dc;touch-action:pan-y pinch-zoom}
+.pictures:not(.small){z-index:1}
+.pictures[data-role=portrait]{background:linear-gradient(#dce6e3,#f3efdf)}
+.pictures:is([data-role=map],[data-role=detail],[data-role=plan]){background:#e7e8d7}
+.pictures.medium{height:clamp(170px,18cqw,226px)}
+.pictures.large{min-height:clamp(225px,28cqw,385px)}
+.pictures.small{height:100%;width:100%}
+.pictures .artwork{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.pictures .artwork>*{grid-area:1/1}
+.atlasSite .pictures .artwork :is(img,svg,.rdMap){position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;object-fit:contain;margin:0;padding:0;border:0;border-radius:0}
+.atlasSite .pictures[data-role=portrait] img{padding:5% 4% 7%;filter:drop-shadow(2px 6px 4px #30210c22)}
+.atlasSite .pictures[data-role=vehicle] img{object-fit:contain;background:#e1e7df}
+.atlasSite .pictures[data-role=photo]:not(.light) img{object-fit:cover}
+.webPlate .pictures{position:absolute;inset:0}
+.webTrain .pictures{height:auto;aspect-ratio:80/37;margin-bottom:8px}
+.atlasSite .pictures button{display:grid;place-items:center;cursor:pointer;background:transparent;border:0;border-radius:0;color:white;padding:0;margin:0;min-width:0;min-height:0}
+.atlasSite .pictures .enlarge{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+.atlasSite .pictures :is(.previous,.next){position:absolute;top:calc(50% - 19px);width:38px;height:38px;background:#092b26b8;font:32px/1 Georgia;color:white;border-radius:50%;transition:opacity .18s;padding-bottom:5px}
+.pictures .previous{left:9px}
+.pictures .next{right:9px}
+@media(hover:hover) and (pointer:fine){
+ [data-entity]:not(:hover,:focus-within) .pictures.medium :is(.previous,.next){opacity:0;pointer-events:none}
+}
+.atlasSite .pictures :is(.previous,.next):hover{background:#092b26}
+.pictureDots{display:flex;position:absolute;bottom:8px;justify-self:center;align-items:center;border-radius:18px;background:#0c2923a8;padding:0 4px;max-width:94%;flex-wrap:wrap;justify-content:center}
+.pictures .pictureDots button{width:20px;height:22px}
+.pictureDots button:before{content:"";width:7px;height:7px;background:#fff9;border-radius:50%}
+.pictureDots button[aria-pressed=true]:before{background:white;transform:scale(1.28)}
+.atlasSite .pictures button:focus-visible{outline:3px solid #db763c;outline-offset:-3px}
+.atlasSite :is(.rdPlace,.serviceLink,.utName button) .pictures{width:86px;height:55px;flex:none;border-radius:5px}
+.atlasSite .utName button .pictures{width:clamp(78px,10cqw,120px);height:65px}
+.atlasSite .utRows article,.atlasSite .rdPlace{background:var(--card);border:1px solid var(--line);border-radius:9px;margin-top:10px;padding:12px}
+.atlasSite :is(.utName button,.rdPlace,.serviceLink):hover{color:var(--brick)}
+.atlasSite .utName button{width:100%}
+.atlasSite main button.relatedCard{display:flex;align-items:center;text-align:left;gap:9px;flex:1 1 186px;max-width:100%;border:1px solid var(--line);background:var(--card);border-radius:7px;padding:6px 9px 6px 6px;overflow-wrap:anywhere}
+.atlasSite .relatedCard .pictures{width:72px;height:47px;flex:none;border-radius:4px}
+.atlasSite .biRecord .relatedCard{width:100%;margin-top:8px}
+.atlasSite main button.relatedCard:hover{border-color:var(--green)}
+.atlasSite .utRows article{position:relative}
+.atlasSite .utName button:after{content:"";position:absolute;inset:0}
+.atlasSite .utRows .rdLines button{position:relative}
+#pictureViewer{background:#151619;color:#fffdf6;padding:0;border:none;border-radius:10px;max-width:96vw;max-height:94dvh;margin:auto;width:min(1100px,96vw)}
+#pictureViewer::backdrop{background:#08130fde}
+#pictureViewer .pictureClose{display:grid;place-items:center;padding:0;position:absolute;z-index:3;right:9px;top:9px;width:40px;height:40px;border:none;border-radius:50%;background:#0a1414d6;color:white;font-size:25px;cursor:pointer}
+#pictureViewer .pictures{height:min(80dvh,830px);background:#151619;--caption:76px}
+#pictureViewer .pictures:is([data-role=vehicle],[data-role=map],[data-role=detail],[data-role=plan]){height:min(80dvh,calc(64vw + 132px),830px)}
+#pictureViewer .artwork{bottom:var(--caption)}
+#pictureViewer .pictureDots{bottom:calc(var(--caption) + 10px)}
+#pictureViewer .pictures p{position:absolute;bottom:0;inset-inline:0;height:var(--caption);overflow:auto;text-align:center;padding:12px 20px;font:16px/1.5 system-ui;color:white;margin:0}
+#pictureViewer a{color:#bfead9}
+#pictureViewer .pictures :is(.previous,.next){top:calc(50% - 58px)}
+html:has(#pictureViewer[open]){overflow:hidden}
+.atlasSite #routes:has(.paperDialog)>:not(.paperDialog){display:none}
+.atlasSite #routes .paperDialog{padding:0;width:100%;height:auto;overflow:visible}
+.atlasSite .paperDialog .fold{width:100%;display:block;box-shadow:none}
+.atlasSite .paperDialog .leaf{border-radius:10px}
+.atlasSite .paperDialog .print{padding:clamp(12px,2cqw,26px)}
+.atlasSite .paperDialog .print .mainCard{margin-top:10px}
+.atlasSite .paperDialog .mainCard #paperTitle button{font:inherit}
+.atlasSite[data-theme=dark] .paperDialog .mainCard{--card:#26282c;--ink:#f5f0e6;--line:#474a50;--brick:#f2aa82}
+.atlasSite[data-theme=dark] .paperDialog .mainCard .note{color:#f7cc80}
+.atlasSite .pictures .pictureDots button{min-width:20px;min-height:22px}
+@media(pointer:coarse){
+ .atlasSite .pictures .pictureDots button{min-width:28px;min-height:28px}
+ .atlasSite .pictures :is(.previous,.next){width:44px;height:44px}
+}
+@container(max-width:760px){
+ .atlasSite .mainCard{grid-template-columns:minmax(0,1fr)}
+ .pictures.large{min-height:0;aspect-ratio:2/1}
+ .atlasSite .paperDialog .print{padding:10px}
+}
+@keyframes cardsDepart{to{opacity:0}}
+@keyframes cardsArrive{from{opacity:0}}
+.atlasSite:has([style*="view-transition-name"]) body>header{view-transition-name:atlas-header}
+.atlasSite:has([style*="view-transition-name"]) #webIndex{view-transition-name:atlas-index}
+::view-transition-group(subject),::view-transition-group(subject-title),::view-transition-group(portrait){animation-duration:.44s;animation-timing-function:cubic-bezier(.22,.66,.32,1)}
+::view-transition-old(root){animation:cardsDepart .14s both}
+::view-transition-new(root){animation:cardsArrive .22s .44s both}
+::view-transition-old(subject){animation:cardsDepart .24s .2s both}
+::view-transition-new(subject){animation:cardsArrive .2s .24s both}
+::view-transition-group(atlas-index),::view-transition-group(atlas-header){animation-duration:0s;z-index:3}
+::view-transition-group(portrait),::view-transition-group(subject-title){z-index:2}
+::view-transition-group(subject){z-index:1}
 </style>
 </head>
 <body>
@@ -30696,7 +30827,7 @@ function modelView(canvas,b,scene=null){
   stop()
   const start=performance.now(),from={yaw,pitch,zoom,shift,...scene.center}
   const angle=target.yaw-yaw,turn=Math.atan2(Math.sin(angle),Math.cos(angle))
-  const instant=!scene.ready||matchMedia('(prefers-reduced-motion: reduce)').matches
+  const instant=!scene.ready||document.documentElement.classList.contains('lessMotion')||matchMedia('(prefers-reduced-motion: reduce)').matches
   scene.ready=true
   function tick(){
    const t=instant?1:Math.min(1,(performance.now()-start)/460)
@@ -30801,7 +30932,7 @@ function showBuildings(tab,key){
     list.sort((a,b)=>Number(nameMatch(b))-Number(nameMatch(a)))
    }
    $('.resultCount').textContent=list.length+' of '+buildings.length+' buildings'
-   $('.bgrid').innerHTML=list.map(b=>'<a class="bcard" data-record="'+b.key+'" href="'+href(b.key)+'"><div class="bplate">'+plate(b)+'</div><div class="cardtext"><h2>'+esc(b.name)+'</h2><p>'+esc(b.address)+'</p></div></a>').join('')||'<div class="empty">No matching buildings. <button>Clear search</button></div>'
+   $('.bgrid').innerHTML=list.map(b=>website?`<article class="bcard" data-entity="buildings/${b.key}">${website.cards.media('buildings/'+b.key,'medium')}<a class="cardtext" data-record="${b.key}" href="${href(b.key)}"><h2>${esc(b.name)}</h2><p>${esc(b.address)}</p></a></article>`:'<a class="bcard" data-record="'+b.key+'" href="'+href(b.key)+'"><div class="bplate">'+plate(b)+'</div><div class="cardtext"><h2>'+esc(b.name)+'</h2><p>'+esc(b.address)+'</p></div></a>').join('')||'<div class="empty">No matching buildings. <button>Clear search</button></div>'
    if($('.empty button'))$('.empty button').onclick=()=>{input.value='';input.oninput();input.focus()}
   }
   searchMode('Search buildings','Search by name, street or year',query,()=>{
@@ -31091,34 +31222,25 @@ function paperClaim(key,value,kind='Estimated',why='',sources=[],related=[]){
  paper.claims.set(id,record)
  return paper.notes?'<button class="note '+kind+'" title="'+kind+' · View evidence" data-fact="'+esc(id)+'" aria-label="'+esc(value)+' · '+kind+'">'+esc(value)+'</button>':esc(value)
 }
-function paperMotion(close,owner=paper){
- const {face,card,dialog}=owner
- if(!card||!card.getBoundingClientRect().width||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
- const a=card.getBoundingClientRect(),b=face.getBoundingClientRect()
- const from='translate('+(a.left+a.width/2-b.left-b.width/2)+'px,'+(a.top+a.height/2-b.top-b.height/2)+'px) scale('+a.width/b.width+','+a.height/b.height+')'
- const front=card.cloneNode(true)
- front.inert=true
- front.style.cssText='visibility:visible;position:fixed;left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px;pointer-events:none;transform:none'
- dialog.append(front)
- const opts={duration:560,easing:'cubic-bezier(.27,.65,.32,1)',direction:close?'reverse':'normal',fill:'both'}
- front.animate([{transform:'perspective(1600px) rotateY(0)'},{offset:.35,transform:'perspective(1600px) rotateY(90deg)'},{transform:'rotateY(90deg)'}],opts).finished.then(()=>front.remove())
- return face.animate([{transform:from+' rotateY(-90deg)',opacity:0},{offset:.35,transform:from+' rotateY(-90deg)',opacity:1},{transform:'none'}],opts).finished
-}
 function dismissPaper(){
  if(!paper||paper.closing)return
  const p=paper;p.disposeMap?.();p.observer?.disconnect();p.closing=true;paper=null
- const finish=()=>{p.dialog.close();p.dialog.remove();if(!paper)document.documentElement.style.overflow=p.overflow
- if(p.card&&p.card!==paper?.card){p.card.style.visibility='';if(p.card.isConnected)p.card.querySelector('[data-open]').focus({preventScroll:true})}
- if(paper===p)paper=null}
- const wait=paperMotion(true,p);if(wait)wait.then(finish);else finish()
+ if(!p.inline){
+  p.dialog.close()
+  document.documentElement.style.overflow=p.overflow
+  p.card?.querySelector('[data-open]')?.focus({preventScroll:true})
+ }
+ p.dialog.remove()
 }
 function openPaper(r,card,route){
- const dialog=document.createElement('dialog')
+ const inline=!!website
+ const dialog=document.createElement(inline?'section':'dialog')
  dialog.className='paperDialog';dialog.setAttribute('aria-labelledby','paperTitle')
- dialog.innerHTML='<div class="fold"><main class="leaf"></main></div>'
- document.body.append(dialog)
- paper={notes:atlasAudit.on,id:pamphletId(r),r,card,dialog,face:dialog.firstChild,day:selectedDay,claims:new Map(),overflow:document.documentElement.style.overflow}
- document.documentElement.style.overflow='hidden'
+ dialog.innerHTML='<div class="fold"><div class="leaf"></div></div>'
+ if(inline)$('#routes').append(dialog)
+ else document.body.append(dialog)
+ paper={inline,notes:atlasAudit.on,id:pamphletId(r),r,card,dialog,face:dialog.firstChild,day:selectedDay,claims:new Map(),overflow:document.documentElement.style.overflow}
+ if(!inline)document.documentElement.style.overflow='hidden'
  dialog.oncancel=e=>{e.preventDefault();navigateAtlas('routes')}
  dialog.onclick=e=>{
   const facility=e.target.closest('[data-facility]')
@@ -31137,14 +31259,13 @@ function openPaper(r,card,route){
   const fact=e.target.closest('[data-fact]')
   if(fact&&atlasAudit.on)return navigateAtlas(paper.path+'/fact/'+fact.dataset.fact.split('/')[1])
   if(e.target===dialog||e.target.closest('[data-close]'))navigateAtlas('routes')}
- dialog.showModal()
+ if(!inline)dialog.showModal()
+ else window.scrollTo(0,0)
  paperRoute(route)
- paperMotion(false)
- if(card)card.style.visibility='hidden'
 }
 function paintPaper(){
  const {face}=paper,r=paper.active
- face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>'+(typeof playNavigation!=='undefined'&&playNavigation?'Back':'View all routes')+'</button>'+auditSwitch(paper.notes)+'<button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
+ face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>'+(typeof playNavigation!=='undefined'&&playNavigation?'Back':'View all routes')+'</button>'+(paper.inline?'':auditSwitch(paper.notes))+'<button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
   journeyDescription(r)+(typeof railPages==='undefined'||typeof playNavigation!=='undefined'&&playNavigation?'':railPages.forPaper(paper.id)+facilityPages.forPaper(paper.id))+boardingSelector(r)+
   timetable()+
@@ -31357,6 +31478,7 @@ function paperRoute(route,keepMap=false){
  const mapNode=keepMap&&p.face.querySelector('.paperMap')
  if(!mapNode)p.disposeMap?.()
  paintPaper()
+ if(p.inline)website.cards.timetable(p)
  if(mapNode)p.face.querySelector('.paperMap').replaceWith(mapNode)
  else p.disposeMap=mountPaperMap(p)
  p.dialog.scrollTop=top
@@ -31807,7 +31929,7 @@ function showRoutes(){
   const vehicle=profiles[r.plate],kind=cardDirection(r)
   const [start,...rest]=r.points,end=rest.pop()
   const stops=rest.length?rest.map(cardStop).join(' · '):'Only terminals listed'
-  return '<article class="lineCard" data-paper="'+pamphletId(r)+'"><div class="linePlate"><img loading="lazy" alt="'+esc(vehicle)+' approaching on '+(r.plate==='bus'||r.plate==='coach'||r.plate==='trolley'?'the road':'rails')+'" src="'+plates[r.image]+'">'+cardMarks(r)+'</div>'+
+  return '<article class="lineCard" data-entity="routes/'+pamphletId(r)+'" data-paper="'+pamphletId(r)+'"><div class="linePlate">'+(typeof website!=='undefined'&&website?website.cards.media('routes/'+pamphletId(r),'medium'):'<img loading="lazy" alt="'+esc(vehicle)+' approaching on '+(r.plate==='bus'||r.plate==='coach'||r.plate==='trolley'?'the road':'rails')+'" src="'+plates[r.image]+'">')+cardMarks(r)+'</div>'+
    '<div class="lineBody"><div class="lineKind">'+r.group+' · '+vehicle+' &middot; <span>'+kind+'</span></div><h2>'+
    (r.line?'<span style="background:'+esc(r.color)+'">'+esc(r.line)+'</span>':'')+esc(r.name)+'</h2>'+
    '<p>'+esc(companyName(r))+'</p><dl>'+cardTerminals(kind,start,end)+
@@ -32529,10 +32651,20 @@ const streetPages=(()=>{
     o.paths.filter(p=>p.length>1).map(points=>({building:o.type==='building',points,d:svgPath(points)})))
   }
  }
- function preview(id){
+ function preview(id,code,close=false){
   prepareData()
   const r=data.find(row=>row.id===id)
-  return r?chart(r,null,false,true):''
+  if(r){
+   const segment=code?r.rows.find(s=>short(s.id)===code):close?r.rows[0]:null
+   return '<div class="rdMap">'+chart(r,segment,!!segment,true)+'</div>'
+  }
+  const o=city.streetRegister.junctions[id]||city.streetRegister.access.find(o=>o.id===id)
+  if(!o)return ''
+  const art=thumbnail(o)
+  return close?art.replace(/viewBox="([^"]+)"/,(_,box)=>{
+   const [x,y,w,h]=box.split(' ').map(Number)
+   return `viewBox="${x-w/2} ${y-h/2} ${w*2} ${h*2}"`
+  }):art
  }
  function show(current,category){
   prepareData()
@@ -32868,7 +33000,7 @@ const terrainPages=(()=>{
   }
   select(o.range)
  }
- return {show,card,dispose,records}
+ return {show,card,dispose,records,figure}
 })()
 
 // Read only. The build resolves the references against street and train paths.
@@ -33234,7 +33366,7 @@ const railPages=(()=>{
   else detail(root,r,p)
   if(!id||previous!==id)window.scrollTo(0,0)
  }
- return {show,pending:null,forPaper,terms:f=>atMap(f).map(aliases).join(' '),
+ return {show,preview:(r,t)=>mapArt(r,t,true),pending:null,forPaper,terms:f=>atMap(f).map(aliases).join(' '),
   forFeature:(f,button)=>atMap(f).map(r=>button('data-rail="'+r.id+'"',esc(r.name)+' ↗')).join('')}
 })()
 
@@ -33267,7 +33399,9 @@ function yardReplay(){
  let viewer,root,plan,marker,picker,play,slider,output,track,arm,sign,duration,elapsed
  const visible=new Set()
  const speed=8
- let frame=0,last=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
+ let frame=0,last=0,playing=!document.documentElement.classList.contains('lessMotion')&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+ function pause(){playing=false;playState()}
+ document.addEventListener('atlasreduce',pause)
  const observer=new IntersectionObserver(entries=>{
   for(const e of entries){
    if(e.isIntersecting)visible.add(e.target)
@@ -33391,6 +33525,7 @@ function yardReplay(){
    picker.focus({preventScroll:true})
   },
   dispose(){
+   document.removeEventListener('atlasreduce',pause)
    playing=false
    cancelAnimationFrame(frame)
    observer.disconnect()
@@ -33649,7 +33784,7 @@ const facilityPages=(()=>{
    root.querySelector('.utRows').innerHTML=rows.map(({c,s})=>{
     const a=ops?connections[c.move.arm]:null
     const route=ops?(a.side+' · '+(c.move.kind==='Position'?'into station':'out of station')):c.from+' → '+c.to
-    return `<article><div class="utTop"><strong>${ops?clock(s)+' – '+clock(s+c.move.end-c.move.start):time(s)}</strong><span>${kind(c)}</span></div>
+    return `<article data-call="${calls.indexOf(c)}"><div class="utTop"><strong>${ops?clock(s)+' – '+clock(s+c.move.end-c.move.start):time(s)}</strong><span>${kind(c)}</span></div>
      <div class="utName"><button data-facility="routes/${c.id}/${serviceDays[d]}/${c.back?'return':'out'}">${serviceThumb(c.id)}<span>${esc(c.name)} ↗<small>${esc(route)}</small></span></button></div>
      <div class="rdLines">${go(uri(station,tracks[c.track-1]),'Track '+c.track+' · Platform '+tracks[c.track-1].platform)}
      ${ops?link(c.move.arm)+`<button data-preview="${calls.indexOf(c)}">Preview</button><button data-trace="${c.move.arm}">Trace move</button>`:embedded&&c.outgoing!==null?`<button data-meet="${calls.indexOf(c)}">Meet train</button>`:''}</div></article>`
@@ -33698,10 +33833,10 @@ const facilityPages=(()=>{
    replay=null
   }
  }
- return {before,show,feature,forPaper,pending:null}
+ return {before,show,plan,feature,forPaper,pending:null}
 })()
 
-const atlasCoverage={"revision":"2e12b8996f1b6258","review":"2026-12-30","groups":[{"name":"Streets","target":"streets","note":"Each registered block counts once. Shared grid pieces count only in the separate grid inventory. Frontage counts cover both sides. Walks and drives cover Jackson from Houston to Pearl.","rows":[{"key":"blocks","label":"Block alignments","counts":{"identified":65,"modeled":65,"partial":0,"tested":65,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Probable":63,"Inferred":2},"issues":[]},{"key":"faces","label":"Block faces","counts":{"identified":130,"modeled":130,"partial":0,"tested":130,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Unknown":130},"issues":[]},{"key":"walk","label":"Sidewalk traversal","counts":{"identified":65,"modeled":65,"partial":0,"tested":15,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Unknown":65},"issues":[]},{"key":"drive","label":"Vehicle traversal","counts":{"identified":65,"modeled":65,"partial":0,"tested":15,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Unknown":65},"issues":[]}]},{"name":"Downtown survey","target":"streets","note":"One observation per survey range. Missing here means no resolved Atlas block assignment. Other districts and unconfirmed extensions are excluded.","rows":[{"key":"survey","label":"Assigned ranges","counts":{"identified":194,"modeled":65,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":0,"missing":129,"added":0,"stale":0},"evidence":{"Probable":190,"Inferred":4},"issues":[{"label":"Akard","missing":true,"disputed":false,"correction":false},{"label":"Akard","missing":true,"disputed":false,"correction":false},{"label":"Akard","missing":true,"disputed":false,"correction":false},{"label":"Akard","missing":true,"disputed":false,"correction":false},{"label":"Akard","missing":true,"disputed":false,"correction":false},{"label":"Akard","missing":true,"disputed":false,"correction":false},{"label":"Austin","missing":true,"disputed":false,"correction":false},{"label":"Austin","missing":true,"disputed":false,"correction":false},{"label":"Austin","missing":true,"disputed":false,"correction":false},{"label":"Austin","missing":true,"disputed":false,"correction":false},{"label":"Austin","missing":true,"disputed":false,"correction":false},{"label":"Austin","missing":true,"disputed":false,"correction":false},{"label":"Browder","missing":true,"disputed":false,"correction":false},{"label":"Browder","missing":true,"disputed":false,"correction":false},{"label":"Browder","missing":true,"disputed":false,"correction":false},{"label":"Ervay","missing":true,"disputed":false,"correction":false},{"label":"Ervay","missing":true,"disputed":false,"correction":false},{"label":"Ervay","missing":true,"disputed":false,"correction":false},{"label":"Ervay","missing":true,"disputed":false,"correction":false},{"label":"Ervay","missing":true,"disputed":false,"correction":false},{"label":"Ervay","missing":true,"disputed":false,"correction":false},{"label":"Exchange Place","missing":true,"disputed":false,"correction":false},{"label":"Field","missing":true,"disputed":false,"correction":false},{"label":"Field","missing":true,"disputed":false,"correction":false},{"label":"Field","missing":true,"disputed":false,"correction":false},{"label":"Field","missing":true,"disputed":false,"correction":false},{"label":"Field","missing":true,"disputed":false,"correction":false},{"label":"Field","missing":true,"disputed":false,"correction":false},{"label":"Griffin","missing":true,"disputed":false,"correction":false},{"label":"Harwood","missing":true,"disputed":false,"correction":false},{"label":"Harwood","missing":true,"disputed":false,"correction":false},{"label":"Harwood","missing":true,"disputed":false,"correction":false},{"label":"Harwood","missing":true,"disputed":false,"correction":false},{"label":"Harwood","missing":true,"disputed":false,"correction":false},{"label":"Harwood","missing":true,"disputed":false,"correction":false},{"label":"Houston","missing":true,"disputed":false,"correction":false},{"label":"Houston","missing":true,"disputed":false,"correction":false},{"label":"Houston","missing":true,"disputed":false,"correction":false},{"label":"Houston","missing":true,"disputed":false,"correction":false},{"label":"Houston","missing":true,"disputed":false,"correction":false},{"label":"Houston","missing":true,"disputed":false,"correction":false},{"label":"Kendall","missing":true,"disputed":false,"correction":false},{"label":"Lamar","missing":true,"disputed":false,"correction":false},{"label":"Lamar","missing":true,"disputed":false,"correction":false},{"label":"Lamar","missing":true,"disputed":false,"correction":false},{"label":"Lamar","missing":true,"disputed":false,"correction":false},{"label":"Lamar","missing":true,"disputed":false,"correction":false},{"label":"Lamar","missing":true,"disputed":false,"correction":false},{"label":"Lane","missing":true,"disputed":false,"correction":false},{"label":"Live Oak","missing":true,"disputed":false,"correction":false},{"label":"Marilla","missing":true,"disputed":false,"correction":false},{"label":"Market","missing":true,"disputed":false,"correction":false},{"label":"Market","missing":true,"disputed":false,"correction":false},{"label":"Market","missing":true,"disputed":false,"correction":false},{"label":"Market","missing":true,"disputed":false,"correction":false},{"label":"Market","missing":true,"disputed":false,"correction":false},{"label":"Market","missing":true,"disputed":false,"correction":false},{"label":"Martin","missing":true,"disputed":false,"correction":false},{"label":"Murphy","missing":true,"disputed":false,"correction":false},{"label":"Murphy","missing":true,"disputed":false,"correction":false},{"label":"Olive","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Park Avenue","missing":true,"disputed":false,"correction":false},{"label":"Pearl","missing":true,"disputed":false,"correction":false},{"label":"Pearl","missing":true,"disputed":false,"correction":false},{"label":"Pearl","missing":true,"disputed":false,"correction":false},{"label":"Pearl","missing":true,"disputed":false,"correction":false},{"label":"Pearl","missing":true,"disputed":false,"correction":false},{"label":"Pearl","missing":true,"disputed":false,"correction":false},{"label":"Poydras","missing":true,"disputed":false,"correction":false},{"label":"Poydras","missing":true,"disputed":false,"correction":false},{"label":"Poydras","missing":true,"disputed":false,"correction":false},{"label":"Poydras","missing":true,"disputed":false,"correction":false},{"label":"Poydras","missing":true,"disputed":false,"correction":false},{"label":"Poydras","missing":true,"disputed":false,"correction":false},{"label":"Prather","missing":true,"disputed":false,"correction":false},{"label":"Record","missing":true,"disputed":false,"correction":false},{"label":"Record","missing":true,"disputed":false,"correction":false},{"label":"Record","missing":true,"disputed":false,"correction":false},{"label":"Record","missing":true,"disputed":false,"correction":false},{"label":"Record","missing":true,"disputed":false,"correction":false},{"label":"Record","missing":true,"disputed":false,"correction":false},{"label":"Stone","missing":true,"disputed":false,"correction":false},{"label":"St. Paul","missing":true,"disputed":false,"correction":false},{"label":"St. Paul","missing":true,"disputed":false,"correction":false},{"label":"St. Paul","missing":true,"disputed":false,"correction":false},{"label":"St. Paul","missing":true,"disputed":false,"correction":false},{"label":"St. Paul","missing":true,"disputed":false,"correction":false},{"label":"St. Paul","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false}]}]},{"name":"Street grid","target":"streets","note":"43 synthetic perimeter links excluded. Each reviewed interior piece remains in scope if removed. An envelope measures modeled width only. Legal boundaries remain open.","rows":[{"key":"grid-existence","label":"Existence","counts":{"identified":194,"modeled":194,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Probable":173,"Inferred":5,"Unknown":16},"issues":[]},{"key":"grid-alignment","label":"Alignment","counts":{"identified":194,"modeled":194,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":2,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":176,"Disputed":2,"Unknown":16},"issues":[{"label":"Wood Street","missing":false,"disputed":true,"correction":false},{"label":"Harwood Street","missing":false,"disputed":true,"correction":false}]},{"key":"grid-paving","label":"Pavement","counts":{"identified":194,"modeled":194,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":167,"Unknown":27},"issues":[]},{"key":"grid-walks","label":"Sidewalks","counts":{"identified":194,"modeled":194,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":167,"Unknown":27},"issues":[]},{"key":"grid-row","label":"Street envelope","counts":{"identified":194,"modeled":194,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":167,"Unknown":27},"issues":[]}]},{"name":"Street connections","target":"streets","note":"Junctions count once per shared record. Access records without a traced path remain missing.","rows":[{"key":"junctions","label":"Intersections","counts":{"identified":69,"modeled":69,"partial":0,"tested":69,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Unknown":69},"issues":[]},{"key":"access","label":"Alleys and service roads","counts":{"identified":5,"modeled":2,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":0,"missing":3,"added":0,"stale":0},"evidence":{"Unknown":5},"issues":[{"label":"AL-003","missing":true,"disputed":false,"correction":false},{"label":"AL-004","missing":true,"disputed":false,"correction":false},{"label":"AL-005","missing":true,"disputed":false,"correction":false}]}]},{"name":"Railroads","target":"railroads","note":"Individual components, including known gaps. Shared edges have one owner. Partial construction includes mapped alignments without complete track detail. Tests cover continuity, ownership and service links.","rows":[{"key":"rail","label":"Track components","counts":{"identified":49,"modeled":8,"partial":40,"tested":48,"correction":0,"verified":0,"disputed":0,"missing":1,"added":0,"stale":0},"evidence":{"Inferred":49},"issues":[{"label":"RR-001-P001","missing":true,"disputed":false,"correction":false}]}]},{"name":"Stations","target":"stations/ST-001","note":"Union Terminal only. Platform assignments are inferred. Through freight and curb stops are excluded.","rows":[{"key":"station","label":"Station tracks","counts":{"identified":10,"modeled":10,"partial":0,"tested":10,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":10},"issues":[]}]},{"name":"Yards","target":"yards/YD-001","note":"Scheduled empty moves only. Each direction counts separately. Unlocated storage tracks and switches are excluded.","rows":[{"key":"yard","label":"Equipment moves","counts":{"identified":22,"modeled":22,"partial":0,"tested":22,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":22},"issues":[]}]},{"name":"Bridges","target":"bridges","note":"Registered crossings only. Road opening checks cover the Triple Underpass.","rows":[{"key":"bridges","label":"Structures","counts":{"identified":2,"modeled":2,"partial":0,"tested":2,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":2},"issues":[]},{"key":"openings","label":"Road openings","counts":{"identified":3,"modeled":3,"partial":0,"tested":3,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":3},"issues":[]}]},{"name":"Terrain","target":"terrain","note":"Trinity crossing study area only. Flat districts outside the study are excluded.","rows":[{"key":"terrain","label":"River and levees","counts":{"identified":3,"modeled":3,"partial":0,"tested":3,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":3},"issues":[]}]},{"name":"Buildings","target":"buildings","note":"One record per directory entry. Background footprints and unassigned outbuildings are excluded.","rows":[{"key":"buildings","label":"Illustrated models","counts":{"identified":133,"modeled":133,"partial":0,"tested":133,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Unknown":133},"issues":[]}]},{"name":"Routes","target":"routes","note":"Tests cover published schedules. Local lines and regional timetables count once per service. Return trips and operating days do not create extra records.","rows":[{"key":"routes","label":"Timetables","counts":{"identified":81,"modeled":81,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":81},"evidence":{"Unknown":81},"issues":[]}]}],"discovery":{"observed":194,"assigned":65,"outside":3722,"candidates":33,"pending":2}};
+const atlasCoverage={"revision":"0db46f53fe7af896","review":"2026-12-30","groups":[{"name":"Streets","target":"streets","note":"Each registered block counts once. Shared grid pieces count only in the separate grid inventory. Frontage counts cover both sides. Walks and drives cover Jackson from Houston to Pearl.","rows":[{"key":"blocks","label":"Block alignments","counts":{"identified":65,"modeled":65,"partial":0,"tested":65,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Probable":63,"Inferred":2},"issues":[]},{"key":"faces","label":"Block faces","counts":{"identified":130,"modeled":130,"partial":0,"tested":130,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Unknown":130},"issues":[]},{"key":"walk","label":"Sidewalk traversal","counts":{"identified":65,"modeled":65,"partial":0,"tested":15,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Unknown":65},"issues":[]},{"key":"drive","label":"Vehicle traversal","counts":{"identified":65,"modeled":65,"partial":0,"tested":15,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Unknown":65},"issues":[]}]},{"name":"Downtown survey","target":"streets","note":"One observation per survey range. Missing here means no resolved Atlas block assignment. Other districts and unconfirmed extensions are excluded.","rows":[{"key":"survey","label":"Assigned ranges","counts":{"identified":194,"modeled":65,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":0,"missing":129,"added":0,"stale":0},"evidence":{"Probable":190,"Inferred":4},"issues":[{"label":"Akard","missing":true,"disputed":false,"correction":false},{"label":"Akard","missing":true,"disputed":false,"correction":false},{"label":"Akard","missing":true,"disputed":false,"correction":false},{"label":"Akard","missing":true,"disputed":false,"correction":false},{"label":"Akard","missing":true,"disputed":false,"correction":false},{"label":"Akard","missing":true,"disputed":false,"correction":false},{"label":"Austin","missing":true,"disputed":false,"correction":false},{"label":"Austin","missing":true,"disputed":false,"correction":false},{"label":"Austin","missing":true,"disputed":false,"correction":false},{"label":"Austin","missing":true,"disputed":false,"correction":false},{"label":"Austin","missing":true,"disputed":false,"correction":false},{"label":"Austin","missing":true,"disputed":false,"correction":false},{"label":"Browder","missing":true,"disputed":false,"correction":false},{"label":"Browder","missing":true,"disputed":false,"correction":false},{"label":"Browder","missing":true,"disputed":false,"correction":false},{"label":"Ervay","missing":true,"disputed":false,"correction":false},{"label":"Ervay","missing":true,"disputed":false,"correction":false},{"label":"Ervay","missing":true,"disputed":false,"correction":false},{"label":"Ervay","missing":true,"disputed":false,"correction":false},{"label":"Ervay","missing":true,"disputed":false,"correction":false},{"label":"Ervay","missing":true,"disputed":false,"correction":false},{"label":"Exchange Place","missing":true,"disputed":false,"correction":false},{"label":"Field","missing":true,"disputed":false,"correction":false},{"label":"Field","missing":true,"disputed":false,"correction":false},{"label":"Field","missing":true,"disputed":false,"correction":false},{"label":"Field","missing":true,"disputed":false,"correction":false},{"label":"Field","missing":true,"disputed":false,"correction":false},{"label":"Field","missing":true,"disputed":false,"correction":false},{"label":"Griffin","missing":true,"disputed":false,"correction":false},{"label":"Harwood","missing":true,"disputed":false,"correction":false},{"label":"Harwood","missing":true,"disputed":false,"correction":false},{"label":"Harwood","missing":true,"disputed":false,"correction":false},{"label":"Harwood","missing":true,"disputed":false,"correction":false},{"label":"Harwood","missing":true,"disputed":false,"correction":false},{"label":"Harwood","missing":true,"disputed":false,"correction":false},{"label":"Houston","missing":true,"disputed":false,"correction":false},{"label":"Houston","missing":true,"disputed":false,"correction":false},{"label":"Houston","missing":true,"disputed":false,"correction":false},{"label":"Houston","missing":true,"disputed":false,"correction":false},{"label":"Houston","missing":true,"disputed":false,"correction":false},{"label":"Houston","missing":true,"disputed":false,"correction":false},{"label":"Kendall","missing":true,"disputed":false,"correction":false},{"label":"Lamar","missing":true,"disputed":false,"correction":false},{"label":"Lamar","missing":true,"disputed":false,"correction":false},{"label":"Lamar","missing":true,"disputed":false,"correction":false},{"label":"Lamar","missing":true,"disputed":false,"correction":false},{"label":"Lamar","missing":true,"disputed":false,"correction":false},{"label":"Lamar","missing":true,"disputed":false,"correction":false},{"label":"Lane","missing":true,"disputed":false,"correction":false},{"label":"Live Oak","missing":true,"disputed":false,"correction":false},{"label":"Marilla","missing":true,"disputed":false,"correction":false},{"label":"Market","missing":true,"disputed":false,"correction":false},{"label":"Market","missing":true,"disputed":false,"correction":false},{"label":"Market","missing":true,"disputed":false,"correction":false},{"label":"Market","missing":true,"disputed":false,"correction":false},{"label":"Market","missing":true,"disputed":false,"correction":false},{"label":"Market","missing":true,"disputed":false,"correction":false},{"label":"Martin","missing":true,"disputed":false,"correction":false},{"label":"Murphy","missing":true,"disputed":false,"correction":false},{"label":"Murphy","missing":true,"disputed":false,"correction":false},{"label":"Olive","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Pacific","missing":true,"disputed":false,"correction":false},{"label":"Park Avenue","missing":true,"disputed":false,"correction":false},{"label":"Pearl","missing":true,"disputed":false,"correction":false},{"label":"Pearl","missing":true,"disputed":false,"correction":false},{"label":"Pearl","missing":true,"disputed":false,"correction":false},{"label":"Pearl","missing":true,"disputed":false,"correction":false},{"label":"Pearl","missing":true,"disputed":false,"correction":false},{"label":"Pearl","missing":true,"disputed":false,"correction":false},{"label":"Poydras","missing":true,"disputed":false,"correction":false},{"label":"Poydras","missing":true,"disputed":false,"correction":false},{"label":"Poydras","missing":true,"disputed":false,"correction":false},{"label":"Poydras","missing":true,"disputed":false,"correction":false},{"label":"Poydras","missing":true,"disputed":false,"correction":false},{"label":"Poydras","missing":true,"disputed":false,"correction":false},{"label":"Prather","missing":true,"disputed":false,"correction":false},{"label":"Record","missing":true,"disputed":false,"correction":false},{"label":"Record","missing":true,"disputed":false,"correction":false},{"label":"Record","missing":true,"disputed":false,"correction":false},{"label":"Record","missing":true,"disputed":false,"correction":false},{"label":"Record","missing":true,"disputed":false,"correction":false},{"label":"Record","missing":true,"disputed":false,"correction":false},{"label":"Stone","missing":true,"disputed":false,"correction":false},{"label":"St. Paul","missing":true,"disputed":false,"correction":false},{"label":"St. Paul","missing":true,"disputed":false,"correction":false},{"label":"St. Paul","missing":true,"disputed":false,"correction":false},{"label":"St. Paul","missing":true,"disputed":false,"correction":false},{"label":"St. Paul","missing":true,"disputed":false,"correction":false},{"label":"St. Paul","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Wood","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false},{"label":"Young","missing":true,"disputed":false,"correction":false}]}]},{"name":"Street grid","target":"streets","note":"43 synthetic perimeter links excluded. Each reviewed interior piece remains in scope if removed. An envelope measures modeled width only. Legal boundaries remain open.","rows":[{"key":"grid-existence","label":"Existence","counts":{"identified":194,"modeled":194,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Probable":173,"Inferred":5,"Unknown":16},"issues":[]},{"key":"grid-alignment","label":"Alignment","counts":{"identified":194,"modeled":194,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":2,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":176,"Disputed":2,"Unknown":16},"issues":[{"label":"Wood Street","missing":false,"disputed":true,"correction":false},{"label":"Harwood Street","missing":false,"disputed":true,"correction":false}]},{"key":"grid-paving","label":"Pavement","counts":{"identified":194,"modeled":194,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":167,"Unknown":27},"issues":[]},{"key":"grid-walks","label":"Sidewalks","counts":{"identified":194,"modeled":194,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":167,"Unknown":27},"issues":[]},{"key":"grid-row","label":"Street envelope","counts":{"identified":194,"modeled":194,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":167,"Unknown":27},"issues":[]}]},{"name":"Street connections","target":"streets","note":"Junctions count once per shared record. Access records without a traced path remain missing.","rows":[{"key":"junctions","label":"Intersections","counts":{"identified":69,"modeled":69,"partial":0,"tested":69,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Unknown":69},"issues":[]},{"key":"access","label":"Alleys and service roads","counts":{"identified":5,"modeled":2,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":0,"missing":3,"added":0,"stale":0},"evidence":{"Unknown":5},"issues":[{"label":"AL-003","missing":true,"disputed":false,"correction":false},{"label":"AL-004","missing":true,"disputed":false,"correction":false},{"label":"AL-005","missing":true,"disputed":false,"correction":false}]}]},{"name":"Railroads","target":"railroads","note":"Individual components, including known gaps. Shared edges have one owner. Partial construction includes mapped alignments without complete track detail. Tests cover continuity, ownership and service links.","rows":[{"key":"rail","label":"Track components","counts":{"identified":49,"modeled":8,"partial":40,"tested":48,"correction":0,"verified":0,"disputed":0,"missing":1,"added":0,"stale":0},"evidence":{"Inferred":49},"issues":[{"label":"RR-001-P001","missing":true,"disputed":false,"correction":false}]}]},{"name":"Stations","target":"stations/ST-001","note":"Union Terminal only. Platform assignments are inferred. Through freight and curb stops are excluded.","rows":[{"key":"station","label":"Station tracks","counts":{"identified":10,"modeled":10,"partial":0,"tested":10,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":10},"issues":[]}]},{"name":"Yards","target":"yards/YD-001","note":"Scheduled empty moves only. Each direction counts separately. Unlocated storage tracks and switches are excluded.","rows":[{"key":"yard","label":"Equipment moves","counts":{"identified":22,"modeled":22,"partial":0,"tested":22,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":22},"issues":[]}]},{"name":"Bridges","target":"bridges","note":"Registered crossings only. Road opening checks cover the Triple Underpass.","rows":[{"key":"bridges","label":"Structures","counts":{"identified":2,"modeled":2,"partial":0,"tested":2,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":2},"issues":[]},{"key":"openings","label":"Road openings","counts":{"identified":3,"modeled":3,"partial":0,"tested":3,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":3},"issues":[]}]},{"name":"Terrain","target":"terrain","note":"Trinity crossing study area only. Flat districts outside the study are excluded.","rows":[{"key":"terrain","label":"River and levees","counts":{"identified":3,"modeled":3,"partial":0,"tested":3,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Inferred":3},"issues":[]}]},{"name":"Buildings","target":"buildings","note":"One record per directory entry. Background footprints and unassigned outbuildings are excluded.","rows":[{"key":"buildings","label":"Illustrated models","counts":{"identified":133,"modeled":133,"partial":0,"tested":133,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":0},"evidence":{"Unknown":133},"issues":[]}]},{"name":"Routes","target":"routes","note":"Tests cover published schedules. Local lines and regional timetables count once per service. Return trips and operating days do not create extra records.","rows":[{"key":"routes","label":"Timetables","counts":{"identified":81,"modeled":81,"partial":0,"tested":0,"correction":0,"verified":0,"disputed":0,"missing":0,"added":0,"stale":81},"evidence":{"Unknown":81},"issues":[]}]}],"discovery":{"observed":194,"assigned":65,"outside":3722,"candidates":33,"pending":2}};
 // Keep the report mounted across navigation so Back retains the reader's filters.
 function showAtlasProgress(){
  const report=$('#atProgress')
@@ -33772,7 +33907,7 @@ const cats=[...groups.physical,...groups.systems,'photos']
 const essays={
  'guide/read':[
  ['Find a place','Search by name at the top of the page or open the index. Look under Physical world for a railroad, a street or a station. Look under Plans & systems for the routes that serve them. The line above a heading traces the way back through the index.'],
- ['Read a card',preview?'Small cards lead to entries. In a catalogue, choose the name to open the entry or the picture to see it enlarged. The dots below a picture mark other views.':'Choose a name in a catalogue to read its entry. At Union Terminal, choose a platform track to see the trains that call there. Open a train’s timetable to follow its journey.',[union]],
+ ['Read a card','Small cards lead to entries. In a catalogue, choose a name to open its entry or a picture to see it enlarged. The dots show other views. Use Pictures above the catalogue to choose a view for all entries.',[union]],
  ['Follow the map',preview?'Choose Map here for a look at the neighborhood. Float the World Map to keep it beside you as you turn the pages. Compare 1947 with 2026 by moving the divider.':'Choose World Map in the index. Search the map for a street, building, stop or route. Use Back to return to your reading.'],
  ['A closer look','Switch on Audit mode '+(preview?'above':'at the foot of the index')+' to uncover hidden insights from the future.']
  ],
@@ -33806,6 +33941,301 @@ function essay(k,{name,link,list,audit}){
  return `<article class="essay"><h1>${name(k)}</h1><details><summary>On this page</summary>${sections.map(([title],i)=>`<a href="#${k}:${i}">${title}</a>`).join('')}</details>${sections.map(([title,text,ids],i)=>`<h2 id="part${i}">${title}</h2><p>${text}</p>${k==='guide/system'?diagram(i):''}${ids?list(ids):''}`).join('')}${audit&&k!=='guide/audit'?link('guide/audit'):''}</article>`
 }
  return {titles,groups,directory,descriptions,union,sun,triple,main,cats,essays,essay}
+}
+
+// Standalone card pictures. Store stable subject and slide IDs, never DOM positions.
+function createAtlasCards(entries,read,save){
+ const roles={vehicle:'Vehicle · front three-quarter',portrait:'Building illustration',photo:'Photograph',plan:'Plan',map:'World Map',detail:'Detail'}
+ const sets=new Map(),picks=read('pictures',{})||{},failed=new Set()
+ function add(key,role,render,caption,link='',id=role){
+  if(!entries.has(key))return
+  if(!sets.has(key))sets.set(key,[])
+  sets.get(key).push({role,id,caption:caption||entries.get(key).title+' · '+roles[role],render,link})
+ }
+ const image=src=>()=>`<img loading="lazy" alt="" src="${esc(src)}">`
+ // North-up locator plates use the same survey points as the World Map.
+ const surroundings=city.objects.filter(o=>o.box&&['water','street','rail','building','park'].includes(o.type))
+ function locator(paths,color='#ad412e'){
+  const points=paths.flat()
+  if(!points.length)return ''
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
+  const left=Math.min(...xs),top=Math.min(...ys),right=Math.max(...xs),bottom=Math.max(...ys)
+  const u=Math.max(2.4,(right-left)/490,(bottom-top)/191)
+  const x=(right+left)/2-300*u,y=(top+bottom)/2-123*u
+  const xy=p=>[Math.round((p[0]-x)/u),Math.round((p[1]-y)/u)]
+  const d=path=>{
+   const pts=[]
+   for(const p of path){
+    const q=xy(p),last=pts.at(-1)
+    if(!last||Math.abs(last[0]-q[0])+Math.abs(last[1]-q[1])>2)pts.push(q)
+   }
+   return pts.length>1?'M'+pts.join('L'):''
+  }
+  const layers={street:'',rail:'',building:'',water:'',park:''}
+  for(const o of surroundings){
+   const [a,b,c,e]=o.box
+   if(c<x||e<y||a>x+600*u||b>y+246*u||u>12&&o.type==='building'||u>45&&o.type==='street'&&o.width<65)continue
+   for(const p of o.paths)layers[o.type]+=d(p)
+  }
+  const ink=esc(color||'#ad412e'),line=paths.map(d).join('')
+  const pin=p=>{const [cx,cy]=xy(p);return `<circle cx="${cx}" cy="${cy}" r="${line?7:12}" fill="${ink}" stroke="white" stroke-width="3"/>`}
+  return `<svg viewBox="0 0 600 246" aria-hidden="true" fill="none" stroke-linecap="round">
+   <rect width="600" height="246" fill="#e8e7d6"/><path d="${layers.park}" fill="#cddcb6"/><path d="${layers.building}" fill="#d4d1bb"/>
+   <path d="${layers.water}" stroke="#90bcbf" stroke-width="7"/><path d="${layers.street}" stroke="#fffdf6" stroke-width="${Math.max(1.4,Math.min(14,48/u))}"/>
+   <path d="${layers.rail}" stroke="#b2a690" stroke-width="2"/><path d="${line}" stroke="white" stroke-width="9"/><path d="${line}" stroke="${ink}" stroke-width="5"/>
+   ${pin(points[0])}${line?pin(points.at(-1)):''}<path d="M574 18l-7 21 7-5 7 5Z" fill="#164740"/></svg>`
+ }
+ for(const r of map.routes){
+  const key='routes/'+pamphletId(r.service||r)
+  const record=entries.get(key)
+  if(!record)continue
+  add(key,'vehicle',record.image,record.title+' · '+r.mode+' · Dallas 1947')
+  if(r.paths?.length)add(key,'map',()=>locator(r.paths,r.color),r.from+' – '+r.to+' · World Map, 1947')
+ }
+ const objects=new Map(city.objects.map(o=>[String(o.id),o]))
+ for(const b of buildings){
+  const key='buildings/'+b.key
+  add(key,'portrait',entries.get(key).image,b.name+' · '+b.address)
+  const paths=b.objects.flatMap(id=>objects.get(String(id))?.paths||[])
+  const pin=[(b.pin[0]+96.7998)*93684/.3048,(32.7776-b.pin[1])*110906/.3048]
+  add(key,'map',()=>locator(paths.length?paths:[[pin]]),b.address+' · World Map, 1947')
+  for(const [url,caption,src] of b.photos)if(src?.startsWith('data:'))add(key,'photo',image(src),caption,url,'photo:'+url)
+ }
+ for(const f of unionRegister.facilities){
+  const key=f.tab+'/'+f.id
+  const plan=t=>()=>facilityPages.plan(f,t,true).replace('class="utPlan"','class="planPlate"')
+  if(f.tab==='stations')add(key,'portrait',entries.get('buildings/Union').image,'Dallas Union Terminal · Houston Street')
+  add(key,'plan',plan(null),f.name+' · North to the left')
+  if(f.tab==='yards')add(key,'map',()=>locator(unionRegister.tracks.map(t=>t.path)))
+  for(const t of unionRegister.tracks)add(key+'/'+t.id,'plan',plan(t))
+ }
+ for(const b of bridgeRegister){
+  const key='bridges/'+b.id
+  add(key,'plan',()=>b.valley?terrainPages.figure(b.range):bridgePages.plan(b))
+  add(key,'map',()=>locator([[b.center]]))
+ }
+ for(const o of terrainPages.records){
+  add('terrain/'+o.id,'plan',()=>terrainPages.figure(o.range))
+  add('terrain/'+o.id,'map',()=>locator(city.objects.find(o=>o.name==='Trinity River').paths,'#246b85'))
+ }
+ for(const r of railRegister.lines){
+  const key='railroads/'+r.id
+  add(key,'map',()=>railPages.preview(r))
+  add(key,'detail',()=>railPages.preview(r,r.parts[0]),r.name+' · '+r.parts[0].role)
+  for(const t of r.parts)add(key+'/'+t.suffix,'map',()=>railPages.preview(r,t))
+ }
+ for(const k of entries.keys())if(k.startsWith('streets/')){
+  const [,id,block]=k.split('/')
+  add(k,'map',()=>streetPages.preview(id,block))
+  if(!block)add(k,'detail',()=>streetPages.preview(id,null,true))
+ }
+ function slides(key){return (sets.get(key)||[]).filter(s=>!failed.has(s.id))}
+ function active(key,list=slides(key)){return list.find(s=>s.id===picks[key])||list[0]}
+ function media(key,size){
+  const list=slides(key),slide=active(key,list)
+  if(!slide)return ''
+  const i=list.indexOf(slide),light=size==='light',small=size==='small'
+  const label=esc(entries.get(key).title)
+  const frame=`<span class="artwork" aria-hidden="true">${slide.render()}</span>`
+  const dots=list.map((s,j)=>`<button data-slide="${j}" aria-label="${roles[s.role]} · ${j+1} of ${list.length}" aria-pressed="${i===j}"></button>`).join('')
+  return `<div class="pictures ${size}" data-pictures="${key}" data-role="${slide.role}">
+   ${small||light?frame:`<button class="enlarge" aria-label="Enlarge ${label} · ${i+1} of ${list.length}">${frame}</button>`}
+   ${small||list.length<2?'':`<button class="previous" data-step="-1" aria-label="Previous picture">‹</button><button class="next" data-step="1" aria-label="Next picture">›</button><div class="pictureDots">${dots}</div>`}
+   ${light?`<p aria-live="polite">${esc(slide.caption)} ${slide.link?`<a href="${esc(slide.link)}" target="_blank" rel="noopener">Source ↗</a>`:''}</p>`:''}
+  </div>`
+ }
+ const box=document.createElement('dialog')
+ box.id='pictureViewer'
+ box.setAttribute('aria-label','Picture gallery')
+ box.innerHTML='<button class="pictureClose" aria-label="Close gallery">×</button><section></section>'
+ document.body.append(box)
+ let origin
+ box.querySelector('button').onclick=()=>box.close()
+ box.onclick=e=>{if(e.target===box)box.close()}
+ box.onclose=()=>{
+  box.querySelector('section').replaceChildren()
+  origin?.querySelector('.enlarge')?.focus({preventScroll:true})
+  origin=null
+ }
+ function update(key){
+  for(const node of document.querySelectorAll('[data-pictures="'+key+'"]')){
+   const size=node.classList[1],focus=node.contains(document.activeElement)?document.activeElement:null
+   const keep=focus?.matches('[data-slide]')?'[aria-pressed=true]':focus?'.'+focus.className:null
+   const holder=document.createElement('template')
+   holder.innerHTML=media(key,size)
+   const next=holder.content.firstElementChild
+   if(!next)continue
+   node.replaceChildren(...next.childNodes)
+   node.dataset.role=next.dataset.role
+   if(keep)node.querySelector(keep)?.focus({preventScroll:true})
+  }
+ }
+ function choose(key,step,index){
+  const list=slides(key)
+  const i=index??(list.indexOf(active(key,list))+step+list.length)%list.length
+  if(!list[i])return
+  picks[key]=list[i].id
+  save('pictures',picks)
+  update(key)
+ }
+ document.addEventListener('error',e=>{
+  const key=e.target.closest?.('[data-pictures]')?.dataset.pictures
+  if(!key||!e.target.isConnected)return
+  const slide=active(key)
+  if(!slide)return
+  if(slide.role==='photo')failed.add(slide.id)
+  else if(!picks[key])return
+  delete picks[key]
+  save('pictures',picks);update(key)
+ },true)
+ let start,swiped
+ document.addEventListener('touchstart',e=>{
+  const node=e.target.closest('.pictures:not(.small)')
+  start=node&&e.touches.length===1?{node,x:e.touches[0].clientX,y:e.touches[0].clientY}:null
+ },{passive:true})
+ document.addEventListener('touchend',e=>{
+  if(!start)return
+  const {node,x,y}=start,touch=e.changedTouches[0]
+  start=null
+  const dx=touch.clientX-x
+  if(Math.abs(dx)<42||Math.abs(dx)<=Math.abs(touch.clientY-y))return
+  swiped=node
+  setTimeout(()=>swiped=null,320)
+  choose(node.dataset.pictures,dx<0?1:-1)
+ },{passive:true})
+ document.addEventListener('click',e=>{
+  const node=e.target.closest('.pictures:not(.small)')
+  if(!node||e.target.closest('a'))return
+  e.preventDefault();e.stopPropagation()
+  if(node===swiped)return
+  const key=node.dataset.pictures,b=e.target.closest('button')
+  if(b?.matches('.enlarge')){
+   origin=node
+   box.querySelector('section').innerHTML=media(key,'light')
+   box.showModal()
+  }else if(b?.hasAttribute('data-slide'))choose(key,0,+b.dataset.slide)
+  else if(b?.dataset.step)choose(key,+b.dataset.step)
+ },true)
+ document.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+  const node=box.open?box.querySelector('.pictures'):e.target.closest('.pictures:not(.small)')
+  if(node){e.preventDefault();e.stopPropagation();choose(node.dataset.pictures,e.key==='ArrowLeft'?-1:1)}
+ },true)
+ function toolbar(parent,category){
+  const ids=[...sets.keys()].filter(k=>entries.get(k).parent===category)
+  if(!ids.some(k=>slides(k).length>1))return
+  const options=Object.keys(roles).filter(role=>ids.some(k=>slides(k).some(s=>s.role===role)))
+  const bar=document.createElement('div')
+  bar.className='pictureTools'
+  bar.innerHTML=`<label>Pictures <select aria-label="Set all pictures"><option value="">Choose for all…</option>${options.map(r=>`<option value="${r}">${roles[r]}</option>`).join('')}<option value="reset">Reset to defaults</option></select></label><span role="status"></span>`
+  bar.querySelector('select').onchange=e=>{
+   e.stopPropagation()
+   const role=e.target.value
+   if(!role)return
+   let count=0
+   for(const k of ids){
+    const slide=slides(k).find(s=>s.role===role)
+    if(role==='reset')delete picks[k]
+    else if(slide)picks[k]=slide.id
+    else continue
+    count++
+    update(k)
+   }
+   save('pictures',picks)
+   bar.querySelector('span').textContent=count+' '+(count===1?'picture':'pictures')+' set'
+   e.target.value=''
+  }
+  parent.before(bar)
+ }
+ // Keep specialist diagrams, boards and interactive widgets outside the main card.
+ function summary(key,heading){
+  const card=document.createElement('article')
+  card.className='mainCard'
+  card.dataset.entity=key
+  card.innerHTML=media(key,'large')+'<div class="cardFacts"></div>'
+  heading.before(card)
+  card.lastChild.append(heading)
+  return card.lastChild
+ }
+ function timetable(p){
+  const key='routes/'+p.id
+  const leaf=p.face.querySelector('.print'),heading=leaf.querySelector('h1')
+  const body=summary(key,heading)
+  const r=p.active
+  const carrier=r.companies.map(c=>linesCatalog.carriers[c]).join(', ')
+  body.insertAdjacentHTML('afterbegin',`<div class="cardType">${esc(r.group)} · ${esc(carrier)}</div>`)
+  body.insertAdjacentHTML('beforeend',`<p>${esc(r.points[0])} → ${esc(r.points.at(-1))}</p>`)
+  const head=leaf.querySelector('header')
+  if(head)head.before(body.parentNode)
+ }
+ function destination(el){
+  const d=el?.dataset
+  return d&&(d.go||d.facility||d.rr||d.link||el.hash?.slice(1))
+ }
+ function catalog(root){
+  for(const card of root.querySelectorAll('.rdCard:not([data-entity])')){
+   const key=destination(card.querySelector('h2 button'))?.split('/').slice(0,2).join('/')
+   if(!sets.has(key))continue
+   card.dataset.entity=key
+   card.firstElementChild.outerHTML=media(key,'medium')
+  }
+  const related='.rdLines[role=group] [data-go],.biRecord [data-go],.rrDetails .rdLines [data-rr],.utLayout .rdLines [data-facility],.brLayout .rdLines [data-link]'
+  for(const el of root.querySelectorAll('.rdPlace,.serviceLink,.utName button,'+related)){
+   if(el.dataset.entity||el.closest('.mainCard'))continue
+   const path=destination(el)
+   const key=path?.startsWith('routes/')?path.split('/').slice(0,2).join('/'):path
+   if(!sets.has(key))continue
+   if(el.matches(related))el.classList.add('relatedCard')
+   el.dataset.entity=key
+   el.querySelector('img')?.remove()
+   el.insertAdjacentHTML('afterbegin',media(key,'small'))
+  }
+ }
+ const observer=new MutationObserver(records=>{
+  for(const record of records)if(record.addedNodes.length)catalog(record.target)
+ })
+ function mount(key,restore){
+  observer.disconnect()
+  const entry=entries.get(key)
+  const root=document.querySelector('body>main>section:not([hidden]):not(#webPage)')
+  if(!root||!entry||paper)return
+  const group=root.querySelector('.bgrid,#routeCards,#rdCards,#rrCards,#brCards,#trCards,.utRows')
+  if(group){
+   if(!group.matches('.utRows')){
+    root.querySelector('.pictureTools')?.remove()
+    toolbar(group,key)
+   }
+   observer.observe(group,{childList:true})
+  }else if(root.matches('.ut')&&root.querySelector('.rdCard'))toolbar(root.querySelector('.rdCard'),key)
+  if(sets.has(key)){
+   const heading=root.querySelector('.rdHeading,h1')
+   if(heading&&!heading.closest('.mainCard')){
+    const body=summary(key,heading)
+    if(key.startsWith('buildings/')){
+     for(const node of root.querySelectorAll(':scope>.baddress,:scope>.story,:scope>.rdLines,:scope>.claimBadge'))body.append(node)
+    }else if(root.querySelector('.utBoard')){
+     const calls=root.querySelectorAll('.utRows article')
+     const count=new Set([...calls].map(c=>c.querySelector('.utName button').dataset.facility.split('/')[1])).size
+     const track=key.split('/')[2]?entry.title+' · ':''
+     body.insertAdjacentHTML('beforeend',`<p>${track}${esc(root.querySelector('.utBoard h2').textContent)} · ${count} ${count===1?'service':'services'}</p>`)
+    }else if(heading.matches('h1')){
+     const description=body.parentNode.nextElementSibling
+     if(description?.matches('p'))body.append(description)
+    }else if(key.split('/').length===3){
+     body.insertAdjacentHTML('beforeend',`<p>${esc(entry.title)}</p>`)
+    }else if(entry.subtitle&&entry.subtitle!==entry.title&&!heading.textContent.includes(entry.subtitle)){
+     body.insertAdjacentHTML('beforeend',`<p>${esc(entry.subtitle)}</p>`)
+    }
+   }
+  }
+  if(restore&&history.state?.board&&root.querySelector('.utFilters')){
+   const [day,kind]=root.querySelectorAll('.utFilters select')
+   ;[day.value,kind.value]=history.state.board
+   day.onchange()
+  }
+  catalog(root)
+ }
+ return {media,toolbar,sets,box,mount,timetable}
 }
 
 // The standalone reader wraps the existing catalogues and inspectors.
@@ -33862,6 +34292,7 @@ function createAtlasWebsite(){
  }
  for(const r of city.routes)add('routes/'+pamphletId(r),r.name,'routes',r.mode,[r.from,r.to,...r.calls.map(c=>c.name)],img(linesCatalog.plates[linesCatalog.localImages[r.line]]))
  for(const r of linesCatalog.services)add('routes/'+pamphletId(r),r.name,'routes',r.group,[...r.points,...r.companies.map(c=>linesCatalog.carriers[c])],img(linesCatalog.plates[r.image]))
+ const cards=createAtlasCards(entries,read,save)
  const name=k=>entries.get(k)?.title||titles[k]||k
  function resolve(hash){
   const k=Object.hasOwn(aliases,hash)?aliases[hash]:hash.replace(/^(?:intersections|alleys)\//,'streets/')
@@ -33893,8 +34324,15 @@ function createAtlasWebsite(){
    <input id="webQuery" type="search" aria-label="Search the Atlas" placeholder="Search the Atlas" autocomplete="off" hidden>
   </form>`
  content.insertAdjacentHTML('beforebegin',`<aside id="webIndex"><div>Atlas index<button aria-label="Close index">&laquo;</button></div><nav aria-label="Atlas index"></nav>
-  <section id="webSettings" aria-label="Atlas preferences"><label class="auditSwitch"><span>Dark theme</span><input id="webTheme" type="checkbox" role="switch"></label></section></aside>`)
- $('#webSettings').prepend($('#auditTools'))
+  <section id="webSettings" aria-label="Atlas preferences">
+   <button id="visitor" aria-expanded="false" aria-controls="visitorMenu"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Visitor</button>
+   <section id="visitorMenu" aria-label="Visitor preferences" hidden>
+    <label class="auditSwitch"><span>Dark theme</span><input id="webTheme" type="checkbox" role="switch" aria-label="Dark theme" aria-describedby="themeHint"><small role="tooltip" id="themeHint">Use darker pages and panels. Map colors stay the same.</small></label>
+    <label class="auditSwitch"><span>Reduced motion</span><input id="webMotion" type="checkbox" role="switch" aria-label="Reduced motion" aria-describedby="motionHint"><small role="tooltip" id="motionHint">Skip animations and start yard movements paused. Your device’s reduced motion setting always takes priority.</small></label>
+   </section>
+  </section>
+  <span id="webResize" role="separator" aria-label="Resize Atlas index" aria-orientation="vertical" tabindex="0" aria-valuemin="238"></span></aside>`)
+ $('#webSettings').append($('#auditTools'))
  $('main>nav').hidden=true
  $('main>nav').insertAdjacentHTML('afterend','<div id="webLine"><nav aria-label="Breadcrumb"></nav></div><section id="webPage" hidden></section>')
  $('#webLine').append(searchBox)
@@ -33923,7 +34361,61 @@ function createAtlasWebsite(){
   theme(root.dataset.theme==='dark'?'light':'dark')
   save('theme',root.dataset.theme)
  }
+ const visitor=$('#visitor'),menu=$('#visitorMenu'),motion=$('#webMotion')
+ function userMenu(open){
+  menu.hidden=!open
+  visitor.setAttribute('aria-expanded',open)
+ }
+ visitor.onclick=()=>userMenu(menu.hidden)
+ const dismiss=e=>{if(!menu.hidden&&!menu.contains(e.target)&&!visitor.contains(e.target))userMenu(false)}
+ document.addEventListener('pointerdown',dismiss)
+ document.addEventListener('focusin',dismiss)
+ const system=matchMedia('(prefers-reduced-motion: reduce)')
+ function applyMotion(){
+  const reduced=system.matches||read('reduced',false)===true
+  root.classList.toggle('lessMotion',reduced)
+  motion.checked=reduced
+  motion.setAttribute('aria-disabled',system.matches)
+  if(reduced){
+   document.dispatchEvent(new Event('atlasreduce'))
+  }
+ }
+ system.addEventListener('change',applyMotion)
+ motion.onchange=()=>{
+  if(!system.matches)save('reduced',motion.checked)
+  applyMotion()
+ }
+ applyMotion()
+ const index=$('#webIndex'),grip=$('#webResize')
+ let width=Number(read('width',264))||264
+ function resize(next){
+  const max=compact.matches?Math.min(innerWidth-16,460):Math.min(innerWidth-620,480)
+  const size=Math.max(238,Math.min(max,Math.round(next)))
+  root.style.setProperty('--webSide',size+'px')
+  grip.setAttribute('aria-valuenow',size)
+  grip.setAttribute('aria-valuemax',max)
+  return size
+ }
+ resize(width)
+ window.addEventListener('resize',()=>resize(width))
+ grip.onpointerdown=e=>{
+  if(e.button!==0)return
+  grip.setPointerCapture(e.pointerId)
+  index.classList.add('dragging')
+ }
+ grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))width=resize(e.clientX)}
+ grip.onlostpointercapture=()=>{index.classList.remove('dragging');save('width',width)}
+ grip.ondblclick=()=>{width=resize(264);save('width',width)}
+ grip.onkeydown=e=>{
+  const size=+grip.getAttribute('aria-valuenow')
+  const next={ArrowLeft:size-12,ArrowRight:size+12,Home:238,End:480}[e.key]
+  if(next){e.preventDefault();width=resize(next);save('width',width)}
+ }
+ const shade=()=>index.classList.toggle('hasMore',tree.scrollHeight-tree.clientHeight-tree.scrollTop>2)
+ tree.addEventListener('scroll',shade)
+ new ResizeObserver(shade).observe(tree)
  function showIndex(open,persist=false){
+  if(!open)userMenu(false)
   root.classList.toggle('webFold',!open)
   toggle.setAttribute('aria-expanded',open)
   if(!compact.matches&&persist)save('folded',!open)
@@ -33944,7 +34436,13 @@ function createAtlasWebsite(){
    return `<li><div>${control}<a href="#${k}"${tab?' data-tab="'+tab+'"':''}${current===k?' aria-current="page"':''}>${esc(name(k))}</a></div>${open&&kids.length?'<ul>'+kids.map(row).join('')+'</ul>':''}</li>`
   }
   tree.innerHTML='<ul>'+['home',...branches('home')].map(row).join('')+'</ul>'
-  if(reveal)tree.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})
+  shade()
+  const selected=reveal&&tree.querySelector('[aria-current]')
+  if(selected){
+   const row=selected.getBoundingClientRect(),bounds=tree.getBoundingClientRect()
+   if(row.top<bounds.top)tree.scrollTop+=row.top-bounds.top
+   else if(row.bottom>bounds.bottom)tree.scrollTop+=row.bottom-bounds.bottom
+  }
  }
  tree.onclick=e=>{
   const key=e.target.dataset.branch
@@ -33955,8 +34453,8 @@ function createAtlasWebsite(){
  }
  function card(k,large=false){
   const o=entries.get(k)
-  const picture=o.image?.()||''
-  return `<a class="webCard${large?' feature':''}" href="#${k}">
+  const picture=cards.media(k,'small')
+  return `<a data-entity="${k}" class="webCard${large?' feature':''}" href="#${k}">
    ${picture?'<div class="webPlate">'+picture+'</div>':''}
    <div><small>${esc(name(o.parent))}</small><strong>${esc(o.title)}</strong>${o.subtitle?'<span>'+esc(o.subtitle)+'</span>':''}</div></a>`
  }
@@ -33965,7 +34463,7 @@ function createAtlasWebsite(){
   return `<div class="webHero"><div><small>City guide &nbsp; / &nbsp; March 1947</small>
    <h1>Dallas Atlas</h1><p>Find your way through Dallas, from the steps of Union Terminal to the streetcars on Main Street.</p>
    <a href="#world-map">Open World Map &nbsp; ↗</a></div>
-   <a class="webTrain" href="#${sun}">${entries.get(sun).image()}<small>Southern Pacific &nbsp; · &nbsp; Sunbeam &nbsp; ↗</small></a></div>
+   <a class="webTrain" data-entity="${sun}" href="#${sun}">${cards.media(sun,'small')}<small>Southern Pacific &nbsp; · &nbsp; Sunbeam &nbsp; ↗</small></a></div>
    <div class="webHeading"><h2>A first walk through Dallas</h2>${link('guide/read','How to read the Atlas →')}</div>
    <div class="webWalk">${[union,triple,main].map(k=>card(k,true)).join('')}</div>
    <h2>Browse the index</h2><div class="webDirectory">${directory.map(k=>`<section><h3>${link(k)}</h3>${groups[k]?branches(k).map(p=>link(p)).join(''):'<p>'+descriptions[k]+'</p>'}</section>`).join('')}</div>`
@@ -33994,6 +34492,7 @@ function createAtlasWebsite(){
  function begin(route){
   if(route==='home'&&location.hash==='#coverage'&&!atlasAudit.on)history.replaceState({},'','#home')
   address=route;current=keyOf(route)
+  userMenu(false)
   if(compact.matches)showIndex(false)
   drawTree(true)
   for(const a of header.querySelectorAll('nav a'))a.classList.toggle('webActive',a.hash===(current==='project'?'#project':'#home'))
@@ -34008,6 +34507,9 @@ function createAtlasWebsite(){
   return route==='world-map'?'game-map':route
  }
  function finish(route,restore){
+  const y=window.scrollY
+  cards.mount(current,restore)
+  if(!restore&&current.startsWith('streets/'))window.scrollTo(0,y)
   document.title=(current==='home'?'Atlas':name(current))+' · Dallas 1947'
   const part=route.split(':')[1]
   if(essays[current]&&part){
@@ -34016,11 +34518,10 @@ function createAtlasWebsite(){
   }
   else if(restore&&history.state?.atlas){
    const {y,focus}=history.state
-   requestAnimationFrame(()=>{
-    if(address!==route)return
-    window.scrollTo(0,y)
-    if(focus>=0&&!paper)focusables()[focus]?.focus({preventScroll:true})
-   })
+   window.scrollTo(0,y)
+   const target=originCard(history.state)
+   const link=target?.matches('button,a')?target:target?.querySelector('[data-open],.cardtext,h2 button')
+   ;(link||focusables()[focus])?.focus({preventScroll:true})
   }
  }
  function auditChanged(){
@@ -34030,13 +34531,75 @@ function createAtlasWebsite(){
    return
   }
   drawTree(false)
+  if(current==='streets'||current==='intersections'||current==='alleys')cards.mount(current,false)
   if(!panel.hidden)panel.innerHTML=article()
  }
  const focusables=()=>[...content.querySelectorAll('a,button,input,select,summary,[tabindex]')].filter(el=>el.getClientRects().length)
  history.scrollRestoration='manual'
+ // Occurrences matter when two departures of the same train share a portrait.
+ let pressed,source,transition
+ content.addEventListener('click',e=>{
+  pressed=e.target.closest('[data-entity]')
+  setTimeout(()=>pressed=null,0)
+ },true)
+ function matches(key){
+  return [...content.querySelectorAll('[data-entity]')].filter(el=>el.dataset.entity===key&&el.getClientRects().length)
+ }
+ function originCard(state){
+  if(!state?.subject)return null
+  const list=matches(state.subject)
+  if(state.call!=null)return list.find(el=>el.closest('[data-call]')?.dataset.call===state.call)
+  return list[state.index]
+ }
  function remember(){
   const focus=content.contains(document.activeElement)?focusables().indexOf(document.activeElement):-1
-  history.replaceState({atlas:true,y:window.scrollY,focus},'')
+  source=pressed&&!pressed.matches('.mainCard')?pressed:null
+  const subject=source?.dataset.entity
+  const index=subject?matches(subject).indexOf(source):-1
+  const call=source?.closest('[data-call]')?.dataset.call
+  const board=call!=null?[...source.closest('.utBoard').querySelectorAll('.utFilters select')].map(el=>el.value):null
+  history.replaceState({atlas:true,y:window.scrollY,focus,subject,index,call,board},'')
+ }
+ function mark(card){
+  if(!card)return
+  card.style.viewTransitionName='subject'
+  const art=card.querySelector('.pictures')
+  if(art)art.style.viewTransitionName='portrait'
+  const title=card.querySelector('h1,h2,strong,.utName button>span,.rdPlace>span,.serviceLink>span')
+  if(title)title.style.viewTransitionName='subject-title'
+ }
+ function resetMarks(){
+  for(const el of content.querySelectorAll('[style*="view-transition-name"]'))el.style.viewTransitionName=''
+ }
+ document.addEventListener('atlasreduce',()=>transition?.skipTransition())
+ function move(route,restore,render){
+  transition?.skipTransition()
+  resetMarks()
+  const target=keyOf(route)
+  const reverse=restore&&current&&current===history.state?.subject
+  const start=reverse?matches(current).find(el=>el.matches('.mainCard')):source
+  source=null
+  if(cards.box.open)cards.box.close()
+  if(!start||!reverse&&start.dataset.entity!==target||!start.isConnected)return render()
+  const update=()=>{
+   render()
+   const dest=reverse?originCard(history.state):matches(target).find(el=>el.matches('.mainCard'))
+   if(!reverse&&dest){
+    const title=dest.querySelector('h1')
+    title.tabIndex=-1
+    title.focus({preventScroll:true})
+   }
+   return dest
+  }
+  if(!document.startViewTransition||root.classList.contains('lessMotion'))return update()
+  mark(start)
+  const active=transition=document.startViewTransition(()=>{
+   resetMarks()
+   mark(update())
+  })
+  active.finished.finally(()=>{
+   if(active===transition){transition=null;resetMarks()}
+  })
  }
  document.addEventListener('click',e=>{
   if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
@@ -34048,15 +34611,17 @@ function createAtlasWebsite(){
  })
  $('#webSearch').onsubmit=e=>{e.preventDefault();search.blur();navigateAtlas('search:q='+encodeURIComponent(search.value.trim()))}
  document.addEventListener('keydown',e=>{
-  if(paper||document.querySelector('dialog[open]'))return
+  if(document.querySelector('dialog[open]'))return
+  if(e.key==='Escape'&&!menu.hidden){e.preventDefault();userMenu(false);visitor.focus();return}
   if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')){
    e.preventDefault();focusSearch()
   }
   if(e.key==='Escape'&&compact.matches&&!root.classList.contains('webFold')){
    e.preventDefault();showIndex(false);toggle.focus()
   }else if(e.key==='Escape'&&e.target===search){e.preventDefault();search.value='';search.blur();searchButton.focus()}
+  else if(e.key==='Escape'&&paper&&!e.target.closest('input,select')){e.preventDefault();navigateAtlas('routes')}
  },true)
- return {resolve,begin,finish,remember,auditChanged}
+ return {resolve,begin,finish,remember,auditChanged,cards,move}
 }
 
 // Invert only samples consistent with roadmap/streetcar-run.js roundStreetcarPath.
@@ -35023,6 +35588,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   }
   if(f)pick(f,false);else clear()
  }
+ // The shared camera reads this media query at the start of each flight.
+ const matchMedia=typeof window!=='undefined'&&typeof window.matchMedia==='function'?query=>
+  query==='(prefers-reduced-motion: reduce)'&&document.documentElement?.classList.contains('lessMotion')
+   ?{matches:true}:window.matchMedia(query):undefined
  // Included inside each controller so both maps use one camera and the
 // same layer ordering, typography, route offsets and pointer handling.
  let W,H,cx,cy,scale,selected=null,focus=false,progress=false,frame=0
@@ -36002,7 +36571,7 @@ const guide=(()=>{
   if(guide.active&&e.key==='Escape'&&guide.nested){e.preventDefault();guide.back();return}
   basicKey(e)
  }
- return {journeyView,resize,guide,search,submit,setScene,showRail:f=>pick(f),showBridge:id=>pick(items.find(t=>t.bridge?.id===id)),get canVisit(){return scene?.canVisit},selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
+ return {journeyView,resize,routes:allRoutes,guide,search,submit,setScene,showRail:f=>pick(f),showBridge:id=>pick(items.find(t=>t.bridge?.id===id)),get canVisit(){return scene?.canVisit},selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
 }
 
 let mapQuery=''
@@ -36031,9 +36600,12 @@ function searchMode(label,placeholder,value,update,submit){
 }
 const atlasTabs=$$('[data-tab]')
 function page(route,restore=false){
- const target=website?.begin(route)||route
- renderPage(target,route)
- website?.finish(route,restore)
+ if(!website)return renderPage(route,route)
+ website.move(route,restore,()=>{
+  const target=website.begin(route)
+  renderPage(target,route)
+  website.finish(route,restore)
+ })
 }
 function renderPage(route,requested){
  atlasAudit.dismiss()
@@ -36067,7 +36639,7 @@ function renderPage(route,requested){
  if(paper&&key===paper.id&&tab==='routes')return paperRoute(route)
  if(paper){
   dismissPaper()
-  if(route==='routes'){
+  if(route==='routes'&&!website){
    searchBox.hidden=false
    return
   }
@@ -36076,7 +36648,7 @@ function renderPage(route,requested){
  if(tab==='routes'){
   if(!key||!book.length)showRoutes()
   const record=book.find(r=>pamphletId(r)===key)
-  if(record){openPaper(record,$('[data-paper="'+key+'"]'),route);return}
+  if(record){if(website)searchBox.hidden=true;openPaper(record,$('[data-paper="'+key+'"]'),route);return}
  }
  if(tab==='game-map'){
   searchMode('Search the World Map','Street, building, stop or route',mapQuery,map.search,map.submit)
@@ -36168,7 +36740,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();leave();return
  }
  if(e.key!=='Escape'||e.defaultPrevented)return
- if(paper||$('#photoZoom')?.open)return
+ if(paper||$('#photoZoom')?.open||website?.cards.box.open)return
  for(const tab of ['stations','yards'])if(readTab().startsWith(tab+'/')){e.preventDefault();return navigateAtlas(readTab().split('/').slice(0,-1).join('/'))}
  if(!$('#railroads').hidden&&readTab().startsWith('railroads/')){e.preventDefault();return navigateAtlas('railroads')}
  if(!$('#terrain').hidden&&readTab().startsWith('terrain/')){e.preventDefault();return navigateAtlas('terrain')}

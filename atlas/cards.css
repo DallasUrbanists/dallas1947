@@ -1,0 +1,107 @@
+/* Gallery controls add height after a specialist view restores its scroll. */
+.atlasSite{overflow-anchor:none}
+.atlasSite body>main>section[id]{scroll-margin-top:100vh}
+.atlasSite .pictures .artwork svg{stroke:none;stroke-width:1;color:#164740}
+.planPlate{background:#eeecde;font:600 12px system-ui}
+.atlasSite #visitor svg{stroke:none}
+.atlasSite #buildingDirectory .mainCard h1{font-size:clamp(29px,4cqw,49px)}
+/* The catalogue and detail page share a picture, title and single-subject surface. */
+.atlasSite .mainCard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;border:1px solid var(--line);background:var(--card);border-radius:12px;overflow:hidden;margin:12px 0 26px;box-shadow:0 2px 5px #3528060a}
+.cardFacts{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:clamp(18px,3cqw,36px);overflow-wrap:anywhere;min-width:0}
+.atlasSite main .mainCard :is(.rdHeading,h1,.baddress,.rdLines,.story){margin:0}
+.atlasSite main .mainCard h1{font:normal clamp(29px,4cqw,49px)/1.08 Georgia,serif;color:var(--ink);text-wrap:pretty;letter-spacing:-.025em}
+.cardFacts .rdHeading{display:grid;gap:14px;justify-items:start;padding:0}
+.cardFacts .cardType{font:600 12px/1.45 system-ui;color:var(--brick);text-transform:uppercase;letter-spacing:.09em}
+.cardFacts p{margin:0;font:16px/1.5 "Segoe UI",sans-serif;color:var(--ink)}
+.atlasSite .bcard{display:flex;flex-direction:column}
+.atlasSite .bcard a{display:block;flex:1;color:inherit;text-decoration:none}
+.atlasSite .bcard a:focus-visible{outline-offset:-4px}
+.atlasSite .lineCard:is(:hover,:focus-within,:active){transform:none}
+.atlasSite .linePlate{aspect-ratio:auto}
+.atlasSite .linePlate .cardMarks{pointer-events:none;z-index:2;bottom:16%}
+.linePlate:has([data-role=map]) .cardMarks{display:none}
+.pictureTools{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0 19px;font:14px system-ui;color:var(--muted)}
+.pictureTools select{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;margin-left:5px;color:var(--ink);max-width:100%}
+.pictures{position:relative;isolation:isolate;display:grid;min-width:0;place-items:stretch;overflow:hidden;background:#eae9dc;touch-action:pan-y pinch-zoom}
+.pictures:not(.small){z-index:1}
+.pictures[data-role=portrait]{background:linear-gradient(#dce6e3,#f3efdf)}
+.pictures:is([data-role=map],[data-role=detail],[data-role=plan]){background:#e7e8d7}
+.pictures.medium{height:clamp(170px,18cqw,226px)}
+.pictures.large{min-height:clamp(225px,28cqw,385px)}
+.pictures.small{height:100%;width:100%}
+.pictures .artwork{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.pictures .artwork>*{grid-area:1/1}
+.atlasSite .pictures .artwork :is(img,svg,.rdMap){position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;object-fit:contain;margin:0;padding:0;border:0;border-radius:0}
+.atlasSite .pictures[data-role=portrait] img{padding:5% 4% 7%;filter:drop-shadow(2px 6px 4px #30210c22)}
+.atlasSite .pictures[data-role=vehicle] img{object-fit:contain;background:#e1e7df}
+.atlasSite .pictures[data-role=photo]:not(.light) img{object-fit:cover}
+.webPlate .pictures{position:absolute;inset:0}
+.webTrain .pictures{height:auto;aspect-ratio:80/37;margin-bottom:8px}
+.atlasSite .pictures button{display:grid;place-items:center;cursor:pointer;background:transparent;border:0;border-radius:0;color:white;padding:0;margin:0;min-width:0;min-height:0}
+.atlasSite .pictures .enlarge{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+.atlasSite .pictures :is(.previous,.next){position:absolute;top:calc(50% - 19px);width:38px;height:38px;background:#092b26b8;font:32px/1 Georgia;color:white;border-radius:50%;transition:opacity .18s;padding-bottom:5px}
+.pictures .previous{left:9px}
+.pictures .next{right:9px}
+@media(hover:hover) and (pointer:fine){
+ [data-entity]:not(:hover,:focus-within) .pictures.medium :is(.previous,.next){opacity:0;pointer-events:none}
+}
+.atlasSite .pictures :is(.previous,.next):hover{background:#092b26}
+.pictureDots{display:flex;position:absolute;bottom:8px;justify-self:center;align-items:center;border-radius:18px;background:#0c2923a8;padding:0 4px;max-width:94%;flex-wrap:wrap;justify-content:center}
+.pictures .pictureDots button{width:20px;height:22px}
+.pictureDots button:before{content:"";width:7px;height:7px;background:#fff9;border-radius:50%}
+.pictureDots button[aria-pressed=true]:before{background:white;transform:scale(1.28)}
+.atlasSite .pictures button:focus-visible{outline:3px solid #db763c;outline-offset:-3px}
+.atlasSite :is(.rdPlace,.serviceLink,.utName button) .pictures{width:86px;height:55px;flex:none;border-radius:5px}
+.atlasSite .utName button .pictures{width:clamp(78px,10cqw,120px);height:65px}
+.atlasSite .utRows article,.atlasSite .rdPlace{background:var(--card);border:1px solid var(--line);border-radius:9px;margin-top:10px;padding:12px}
+.atlasSite :is(.utName button,.rdPlace,.serviceLink):hover{color:var(--brick)}
+.atlasSite .utName button{width:100%}
+.atlasSite main button.relatedCard{display:flex;align-items:center;text-align:left;gap:9px;flex:1 1 186px;max-width:100%;border:1px solid var(--line);background:var(--card);border-radius:7px;padding:6px 9px 6px 6px;overflow-wrap:anywhere}
+.atlasSite .relatedCard .pictures{width:72px;height:47px;flex:none;border-radius:4px}
+.atlasSite .biRecord .relatedCard{width:100%;margin-top:8px}
+.atlasSite main button.relatedCard:hover{border-color:var(--green)}
+.atlasSite .utRows article{position:relative}
+.atlasSite .utName button:after{content:"";position:absolute;inset:0}
+.atlasSite .utRows .rdLines button{position:relative}
+#pictureViewer{background:#151619;color:#fffdf6;padding:0;border:none;border-radius:10px;max-width:96vw;max-height:94dvh;margin:auto;width:min(1100px,96vw)}
+#pictureViewer::backdrop{background:#08130fde}
+#pictureViewer .pictureClose{display:grid;place-items:center;padding:0;position:absolute;z-index:3;right:9px;top:9px;width:40px;height:40px;border:none;border-radius:50%;background:#0a1414d6;color:white;font-size:25px;cursor:pointer}
+#pictureViewer .pictures{height:min(80dvh,830px);background:#151619;--caption:76px}
+#pictureViewer .pictures:is([data-role=vehicle],[data-role=map],[data-role=detail],[data-role=plan]){height:min(80dvh,calc(64vw + 132px),830px)}
+#pictureViewer .artwork{bottom:var(--caption)}
+#pictureViewer .pictureDots{bottom:calc(var(--caption) + 10px)}
+#pictureViewer .pictures p{position:absolute;bottom:0;inset-inline:0;height:var(--caption);overflow:auto;text-align:center;padding:12px 20px;font:16px/1.5 system-ui;color:white;margin:0}
+#pictureViewer a{color:#bfead9}
+#pictureViewer .pictures :is(.previous,.next){top:calc(50% - 58px)}
+html:has(#pictureViewer[open]){overflow:hidden}
+.atlasSite #routes:has(.paperDialog)>:not(.paperDialog){display:none}
+.atlasSite #routes .paperDialog{padding:0;width:100%;height:auto;overflow:visible}
+.atlasSite .paperDialog .fold{width:100%;display:block;box-shadow:none}
+.atlasSite .paperDialog .leaf{border-radius:10px}
+.atlasSite .paperDialog .print{padding:clamp(12px,2cqw,26px)}
+.atlasSite .paperDialog .print .mainCard{margin-top:10px}
+.atlasSite .paperDialog .mainCard #paperTitle button{font:inherit}
+.atlasSite[data-theme=dark] .paperDialog .mainCard{--card:#26282c;--ink:#f5f0e6;--line:#474a50;--brick:#f2aa82}
+.atlasSite[data-theme=dark] .paperDialog .mainCard .note{color:#f7cc80}
+.atlasSite .pictures .pictureDots button{min-width:20px;min-height:22px}
+@media(pointer:coarse){
+ .atlasSite .pictures .pictureDots button{min-width:28px;min-height:28px}
+ .atlasSite .pictures :is(.previous,.next){width:44px;height:44px}
+}
+@container(max-width:760px){
+ .atlasSite .mainCard{grid-template-columns:minmax(0,1fr)}
+ .pictures.large{min-height:0;aspect-ratio:2/1}
+ .atlasSite .paperDialog .print{padding:10px}
+}
+@keyframes cardsDepart{to{opacity:0}}
+@keyframes cardsArrive{from{opacity:0}}
+.atlasSite:has([style*="view-transition-name"]) body>header{view-transition-name:atlas-header}
+.atlasSite:has([style*="view-transition-name"]) #webIndex{view-transition-name:atlas-index}
+::view-transition-group(subject),::view-transition-group(subject-title),::view-transition-group(portrait){animation-duration:.44s;animation-timing-function:cubic-bezier(.22,.66,.32,1)}
+::view-transition-old(root){animation:cardsDepart .14s both}
+::view-transition-new(root){animation:cardsArrive .22s .44s both}
+::view-transition-old(subject){animation:cardsDepart .24s .2s both}
+::view-transition-new(subject){animation:cardsArrive .2s .24s both}
+::view-transition-group(atlas-index),::view-transition-group(atlas-header){animation-duration:0s;z-index:3}
+::view-transition-group(portrait),::view-transition-group(subject-title){z-index:2}
+::view-transition-group(subject){z-index:1}

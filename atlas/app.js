@@ -962,6 +962,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   }
   if(f)pick(f,false);else clear()
  }
+ // The shared camera reads this media query at the start of each flight.
+ const matchMedia=typeof window!=='undefined'&&typeof window.matchMedia==='function'?query=>
+  query==='(prefers-reduced-motion: reduce)'&&document.documentElement?.classList.contains('lessMotion')
+   ?{matches:true}:window.matchMedia(query):undefined
  /*:surface*/
  if(inset){
 
@@ -1237,7 +1241,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(guide.active&&e.key==='Escape'&&guide.nested){e.preventDefault();guide.back();return}
   basicKey(e)
  }
- return {journeyView,resize,guide,search,submit,setScene,showRail:f=>pick(f),showBridge:id=>pick(items.find(t=>t.bridge?.id===id)),get canVisit(){return scene?.canVisit},selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
+ return {journeyView,resize,routes:allRoutes,guide,search,submit,setScene,showRail:f=>pick(f),showBridge:id=>pick(items.find(t=>t.bridge?.id===id)),get canVisit(){return scene?.canVisit},selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
 }
 
 let mapQuery=''
@@ -1266,9 +1270,12 @@ function searchMode(label,placeholder,value,update,submit){
 }
 const atlasTabs=$$('[data-tab]')
 function page(route,restore=false){
- const target=website?.begin(route)||route
- renderPage(target,route)
- website?.finish(route,restore)
+ if(!website)return renderPage(route,route)
+ website.move(route,restore,()=>{
+  const target=website.begin(route)
+  renderPage(target,route)
+  website.finish(route,restore)
+ })
 }
 function renderPage(route,requested){
  atlasAudit.dismiss()
@@ -1302,7 +1309,7 @@ function renderPage(route,requested){
  if(paper&&key===paper.id&&tab==='routes')return paperRoute(route)
  if(paper){
   dismissPaper()
-  if(route==='routes'){
+  if(route==='routes'&&!website){
    searchBox.hidden=false
    return
   }
@@ -1311,7 +1318,7 @@ function renderPage(route,requested){
  if(tab==='routes'){
   if(!key||!book.length)showRoutes()
   const record=book.find(r=>pamphletId(r)===key)
-  if(record){openPaper(record,$('[data-paper="'+key+'"]'),route);return}
+  if(record){if(website)searchBox.hidden=true;openPaper(record,$('[data-paper="'+key+'"]'),route);return}
  }
  if(tab==='game-map'){
   searchMode('Search the World Map','Street, building, stop or route',mapQuery,map.search,map.submit)
@@ -1403,7 +1410,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();leave();return
  }
  if(e.key!=='Escape'||e.defaultPrevented)return
- if(paper||$('#photoZoom')?.open)return
+ if(paper||$('#photoZoom')?.open||website?.cards.box.open)return
  for(const tab of ['stations','yards'])if(readTab().startsWith(tab+'/')){e.preventDefault();return navigateAtlas(readTab().split('/').slice(0,-1).join('/'))}
  if(!$('#railroads').hidden&&readTab().startsWith('railroads/')){e.preventDefault();return navigateAtlas('railroads')}
  if(!$('#terrain').hidden&&readTab().startsWith('terrain/')){e.preventDefault();return navigateAtlas('terrain')}

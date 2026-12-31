@@ -9,34 +9,25 @@ function paperClaim(key,value,kind='Estimated',why='',sources=[],related=[]){
  paper.claims.set(id,record)
  return paper.notes?'<button class="note '+kind+'" title="'+kind+' · View evidence" data-fact="'+esc(id)+'" aria-label="'+esc(value)+' · '+kind+'">'+esc(value)+'</button>':esc(value)
 }
-function paperMotion(close,owner=paper){
- const {face,card,dialog}=owner
- if(!card||!card.getBoundingClientRect().width||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
- const a=card.getBoundingClientRect(),b=face.getBoundingClientRect()
- const from='translate('+(a.left+a.width/2-b.left-b.width/2)+'px,'+(a.top+a.height/2-b.top-b.height/2)+'px) scale('+a.width/b.width+','+a.height/b.height+')'
- const front=card.cloneNode(true)
- front.inert=true
- front.style.cssText='visibility:visible;position:fixed;left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px;pointer-events:none;transform:none'
- dialog.append(front)
- const opts={duration:560,easing:'cubic-bezier(.27,.65,.32,1)',direction:close?'reverse':'normal',fill:'both'}
- front.animate([{transform:'perspective(1600px) rotateY(0)'},{offset:.35,transform:'perspective(1600px) rotateY(90deg)'},{transform:'rotateY(90deg)'}],opts).finished.then(()=>front.remove())
- return face.animate([{transform:from+' rotateY(-90deg)',opacity:0},{offset:.35,transform:from+' rotateY(-90deg)',opacity:1},{transform:'none'}],opts).finished
-}
 function dismissPaper(){
  if(!paper||paper.closing)return
  const p=paper;p.disposeMap?.();p.observer?.disconnect();p.closing=true;paper=null
- const finish=()=>{p.dialog.close();p.dialog.remove();if(!paper)document.documentElement.style.overflow=p.overflow
- if(p.card&&p.card!==paper?.card){p.card.style.visibility='';if(p.card.isConnected)p.card.querySelector('[data-open]').focus({preventScroll:true})}
- if(paper===p)paper=null}
- const wait=paperMotion(true,p);if(wait)wait.then(finish);else finish()
+ if(!p.inline){
+  p.dialog.close()
+  document.documentElement.style.overflow=p.overflow
+  p.card?.querySelector('[data-open]')?.focus({preventScroll:true})
+ }
+ p.dialog.remove()
 }
 function openPaper(r,card,route){
- const dialog=document.createElement('dialog')
+ const inline=!!website
+ const dialog=document.createElement(inline?'section':'dialog')
  dialog.className='paperDialog';dialog.setAttribute('aria-labelledby','paperTitle')
- dialog.innerHTML='<div class="fold"><main class="leaf"></main></div>'
- document.body.append(dialog)
- paper={notes:atlasAudit.on,id:pamphletId(r),r,card,dialog,face:dialog.firstChild,day:selectedDay,claims:new Map(),overflow:document.documentElement.style.overflow}
- document.documentElement.style.overflow='hidden'
+ dialog.innerHTML='<div class="fold"><div class="leaf"></div></div>'
+ if(inline)$('#routes').append(dialog)
+ else document.body.append(dialog)
+ paper={inline,notes:atlasAudit.on,id:pamphletId(r),r,card,dialog,face:dialog.firstChild,day:selectedDay,claims:new Map(),overflow:document.documentElement.style.overflow}
+ if(!inline)document.documentElement.style.overflow='hidden'
  dialog.oncancel=e=>{e.preventDefault();navigateAtlas('routes')}
  dialog.onclick=e=>{
   const facility=e.target.closest('[data-facility]')
@@ -55,14 +46,13 @@ function openPaper(r,card,route){
   const fact=e.target.closest('[data-fact]')
   if(fact&&atlasAudit.on)return navigateAtlas(paper.path+'/fact/'+fact.dataset.fact.split('/')[1])
   if(e.target===dialog||e.target.closest('[data-close]'))navigateAtlas('routes')}
- dialog.showModal()
+ if(!inline)dialog.showModal()
+ else window.scrollTo(0,0)
  paperRoute(route)
- paperMotion(false)
- if(card)card.style.visibility='hidden'
 }
 function paintPaper(){
  const {face}=paper,r=paper.active
- face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>'+(typeof playNavigation!=='undefined'&&playNavigation?'Back':'View all routes')+'</button>'+auditSwitch(paper.notes)+'<button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
+ face.firstChild.innerHTML='<section class="print"><div role="group" class="paperNav" aria-label="Route navigation"><button type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>'+(typeof playNavigation!=='undefined'&&playNavigation?'Back':'View all routes')+'</button>'+(paper.inline?'':auditSwitch(paper.notes))+'<button type="button" data-atlas-route>View on map<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button></div>'+masthead(r)+
   '<h1 id="paperTitle">'+paperClaim('name',(r.line?r.line+' · ':'')+r.name)+'</h1>'+
   journeyDescription(r)+(typeof railPages==='undefined'||typeof playNavigation!=='undefined'&&playNavigation?'':railPages.forPaper(paper.id)+facilityPages.forPaper(paper.id))+boardingSelector(r)+
   timetable()+
@@ -275,6 +265,7 @@ function paperRoute(route,keepMap=false){
  const mapNode=keepMap&&p.face.querySelector('.paperMap')
  if(!mapNode)p.disposeMap?.()
  paintPaper()
+ if(p.inline)website.cards.timetable(p)
  if(mapNode)p.face.querySelector('.paperMap').replaceWith(mapNode)
  else p.disposeMap=mountPaperMap(p)
  p.dialog.scrollTop=top

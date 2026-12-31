@@ -18,7 +18,7 @@ const cats=[...groups.physical,...groups.systems,'photos']
 const essays={
  'guide/read':[
  ['Find a place','Search by name at the top of the page or open the index. Look under Physical world for a railroad, a street or a station. Look under Plans & systems for the routes that serve them. The line above a heading traces the way back through the index.'],
- ['Read a card',preview?'Small cards lead to entries. In a catalogue, choose the name to open the entry or the picture to see it enlarged. The dots below a picture mark other views.':'Choose a name in a catalogue to read its entry. At Union Terminal, choose a platform track to see the trains that call there. Open a train’s timetable to follow its journey.',[union]],
+ ['Read a card','Small cards lead to entries. In a catalogue, choose a name to open its entry or a picture to see it enlarged. The dots show other views. Use Pictures above the catalogue to choose a view for all entries.',[union]],
  ['Follow the map',preview?'Choose Map here for a look at the neighborhood. Float the World Map to keep it beside you as you turn the pages. Compare 1947 with 2026 by moving the divider.':'Choose World Map in the index. Search the map for a street, building, stop or route. Use Back to return to your reading.'],
  ['A closer look','Switch on Audit mode '+(preview?'above':'at the foot of the index')+' to uncover hidden insights from the future.']
  ],

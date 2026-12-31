@@ -197,6 +197,6 @@ const railPages=(()=>{
   else detail(root,r,p)
   if(!id||previous!==id)window.scrollTo(0,0)
  }
- return {show,pending:null,forPaper,terms:f=>atMap(f).map(aliases).join(' '),
+ return {show,preview:(r,t)=>mapArt(r,t,true),pending:null,forPaper,terms:f=>atMap(f).map(aliases).join(' '),
   forFeature:(f,button)=>atMap(f).map(r=>button('data-rail="'+r.id+'"',esc(r.name)+' ↗')).join('')}
 })()

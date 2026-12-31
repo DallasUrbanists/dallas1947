@@ -26,7 +26,9 @@ function yardReplay(){
  let viewer,root,plan,marker,picker,play,slider,output,track,arm,sign,duration,elapsed
  const visible=new Set()
  const speed=8
- let frame=0,last=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
+ let frame=0,last=0,playing=!document.documentElement.classList.contains('lessMotion')&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+ function pause(){playing=false;playState()}
+ document.addEventListener('atlasreduce',pause)
  const observer=new IntersectionObserver(entries=>{
   for(const e of entries){
    if(e.isIntersecting)visible.add(e.target)
@@ -150,6 +152,7 @@ function yardReplay(){
    picker.focus({preventScroll:true})
   },
   dispose(){
+   document.removeEventListener('atlasreduce',pause)
    playing=false
    cancelAnimationFrame(frame)
    observer.disconnect()

@@ -1,6 +1,6 @@
 # Atlas Phase 04.5 · Audit mode
 
-Open [Main Street between Market and Austin](../atlas/index.html#streets/RD-001/S003) or [the same block in the game](../index.html#atlas/streets/RD-001/S003). The Atlas opens in its ordinary reading view at the start of a visit. The switch at the foot of the index applies to the entire Atlas. The switch in an open timetable controls the same preference.
+Open [Main Street between Market and Austin](../atlas/index.html#streets/RD-001/S003) or [the same block in the game](../index.html#atlas/streets/RD-001/S003). The Atlas opens in its ordinary reading view at the start of a visit. The switch at the foot of the index applies to the entire Atlas. Standalone timetables use this same switch. The game’s timetable overlay has a copy of it.
 
 ## Try a block audit
 

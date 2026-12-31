@@ -295,10 +295,20 @@ const streetPages=(()=>{
     o.paths.filter(p=>p.length>1).map(points=>({building:o.type==='building',points,d:svgPath(points)})))
   }
  }
- function preview(id){
+ function preview(id,code,close=false){
   prepareData()
   const r=data.find(row=>row.id===id)
-  return r?chart(r,null,false,true):''
+  if(r){
+   const segment=code?r.rows.find(s=>short(s.id)===code):close?r.rows[0]:null
+   return '<div class="rdMap">'+chart(r,segment,!!segment,true)+'</div>'
+  }
+  const o=city.streetRegister.junctions[id]||city.streetRegister.access.find(o=>o.id===id)
+  if(!o)return ''
+  const art=thumbnail(o)
+  return close?art.replace(/viewBox="([^"]+)"/,(_,box)=>{
+   const [x,y,w,h]=box.split(' ').map(Number)
+   return `viewBox="${x-w/2} ${y-h/2} ${w*2} ${h*2}"`
+  }):art
  }
  function show(current,category){
   prepareData()
