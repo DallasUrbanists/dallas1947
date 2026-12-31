@@ -123,6 +123,43 @@ function* buildElmStagesLandmark(name,entries,level,study=false){
  }
  const ink='262728',wine='70222b',ruby='9e3431',lamp='ffe4a2',ivory='f2ebd5',tile='715f4d'
  // All lettering is stroke geometry. The marquee message panels stay empty.
+ // F007, F008 and the reverse side in F016. The marquee and blade are
+ // separate structures. Keep both returns on the same surveyed wall.
+ function melbaBlade(x){
+  const ink='48222b',tube='fff1bf',rim='ffd498'
+  m.illuminate(tube,rim,lamp)
+  const b=6.08,h=10.17,cy=b+h,d=2.46,r=1.08
+  const L=pos(0,0,0),R=pos(1,0,0)
+  for(const y of [b+.44,b+4.92,cy-.36]){
+   trim(x,y,d,.155,.136,d+.05,iron,1,true)
+   if(mid)segment([x,y+1.06,.03],[x,y,d-.54],.044,.044,iron,6)
+  }
+  trim(x,b+h/2,d+r,.4,h,2*r,ink,1,true)
+  for(const s of [-1,1]){
+   const p=pos(x+s*.2,0,d),q=pos(x+s*.2,0,d-s)
+   wall([p[0],p[2]],[q[0],q[2]])
+   const n=hi?28:mid?18:10
+   // Two half-depth shells meet along the central seam.
+   loop(0,cy,.013,1.31,1.31,0,ink,0,PI,n,.213)
+   loop(0,cy,.04,1.082,1.082,.109,tube,0,PI,n)
+   if(mid)loop(0,cy,.053,1.286,1.286,.069,rim,0,PI,n)
+   for(let i=0;i<=n;i++){
+    const t=PI*i/n,a=cos(t),v=sin(t)
+    line(1.22*a,cy+1.22*v,1.64*a,cy+1.64*v,.029,hi?.074:mid?.102:.137,rim)
+   }
+   for(const u of [-1,1]){
+    line(u*1.008,b,u*1.008,cy,.041,.067,rim)
+    if(mid)for(let k=0;k<5;k++){
+     const y=b+k*h/5
+     line(u*1.015,y,u*1.205,y+.44,.027,.057,gold)
+     line(u*1.205,y+.44,u*1.015,y+h/5,.027,.057,gold)
+     if(hi)times(8,i=>rect(u*.903,y+(i+.5)*h/40,.035,.057,.065,lamp))
+    }
+   }
+   times(5,i=>m.title('MELBA'[i],0,cy-(i+.5)*h/5,.062,1.80,1.44,tube))
+   wall([L[0],L[2]],[R[0],R[2]])
+  }
+ }
  function blade(x,b,H,d,W,text,c,bead=false){
   for(const y of [b+.52,b+H-.58])trim(x,y,d-W*.42,.169,.14,d-W*.42+.07,iron,1,true)
   trim(x,b+H/2,d,.386,H,W,c,1,true)
@@ -303,7 +340,7 @@ function* buildElmStagesLandmark(name,entries,level,study=false){
   loop(x,7.014,3.424,.418,.416,0,cream)
   m.title('M',x,7.025,3.451,.503,.384,wine)
   for(const s of [-1,1])for(const k of [1.2,6.87])segment([x+s*k,7.866,0],[x+s*k,5.593,3.161],.027,.027,iron)
-  if(!study)blade(x+7.414,5.686,9.106,2.371,1.735,'MELBA',wine,true)
+  melbaBlade(x+7.414)
  }
 
  function fox(w,j,b,h){

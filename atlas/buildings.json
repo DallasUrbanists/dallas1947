@@ -3070,7 +3070,7 @@
   "alias": "Melba Theatre",
   "address": "1913 Elm Street · 1908–12 Pacific Avenue",
   "years": "1922",
-  "about": "The Hope Theatre became Loew’s Melba in its first year and later took the name Capri. The Elm Street entrance led through a low lobby to a much taller auditorium facing Pacific Avenue.",
+  "about": "The Hope Theatre became Loew’s Melba in its first year and later took the name Capri. The Elm Street entrance led through a low lobby to a much taller auditorium facing Pacific Avenue. A fan of light crowned the vertical MELBA sign above the marquee. Its shape follows early 1940s photographs. The color and the number of rays are estimates.",
   "sites": [
    "A10-P04",
    "A10-P05"
@@ -3078,6 +3078,8 @@
   "block": "A10",
   "yaw": -0.44,
   "refs": {
+   "https://texashistory.unt.edu/ark:/67531/metapth1034612/": "UNT Media Library | Dallas Theatre Row at Night, cataloged 1941",
+   "https://cinematreasures.org/theaters/7012/photos/407331": "Melba from the west | attributed to January 1941",
    "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/3670/": "Squire Haskins · AR447-B9448 · UTA",
    "https://texashistory.unt.edu/ark:/67531/metapth1034579/": "UNT Media Library · Homecoming at the Melba · 1948",
    "https://cinematreasures.org/theaters/7012/": "Cinema Treasures records demolition at 1913 Elm. Match by address because theater names changed.",

@@ -50,12 +50,17 @@
     },
     {
       "id": "elm-f007",
-      "status": "claimed",
+      "status": "reconstructed",
       "priority": 10,
-      "claim": {
-        "owner": "pg-20261231-f007-1754-4c83",
-        "until": "2026-12-31T19:54:53.074Z"
-      }
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f007.md",
+          "base": "bf9eda5fb915faca0ceef5daa551cf766c6b36fa",
+          "study": "F007 | Theatre Row at night",
+          "scope": "Melba illuminated blade, crown and supports. Six markers checked. Winn site unresolved."
+        }
+      ]
     },
     {
       "id": "elm-f008",

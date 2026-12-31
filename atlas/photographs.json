@@ -2,58 +2,59 @@
   {
     "id": "elm-f007",
     "title": "Theatre Row at night",
-    "date": "1941",
+    "date": "1941 (UNT catalog)",
     "credit": "UNT Media Library · Spotlight on North Texas",
     "place": "Elm looking west",
-    "look": "The painted Titche name and the luminous theater blades sit at different depths. Follow the signs from the hotel to the distant Palace.",
-    "caveat": "The camera is estimated. The reconstruction has fewer illuminated signs and parked cars.",
+    "look": "Look just left of the Majestic circle for the fan above MELBA. Across Elm, the Campbell camel hangs below HOTEL. The Titche name appears twice, painted high on the wall and lit on a projecting sign.",
+    "caveat": "The Library of Congress dates a very similar view to January 1942. The exposure date and the location of the Winn sign at far right remain uncertain. The Melba colors, ray count and camera position are estimates.",
     "light": "Night",
     "seen": [
       [
         "Campbell",
-        36,
-        62,
-        "HOTEL lettering above the camel"
+        36.1,
+        61.2,
+        "HOTEL above the camel outline"
       ],
       [
         "Titche",
-        43,
-        53,
-        "Painted name on the tall wall"
+        41.9,
+        53.1,
+        "Three lines of painted lettering above the projecting sign"
       ],
       [
         "Palace",
-        67,
-        73,
-        "Small vertical sign in the distance"
+        67.4,
+        73.8,
+        "Distant vertical PALACE sign"
       ],
       [
         "Melba",
-        72,
-        65,
-        "Sunburst beside the Majestic"
+        71.9,
+        60.4,
+        "Fan of light above the M, just left of the Majestic"
       ],
       [
         "Majestic",
-        75,
-        53,
-        "Tall blade with THE in a circle"
+        74.6,
+        50.9,
+        "THE inside a circle above the letters"
       ],
       [
         "Petroleum",
-        76,
-        30,
-        "Office tower behind the signs"
+        77,
+        26.3,
+        "Narrow lit windows high behind the Majestic, probable"
       ]
     ],
     "source": "https://texashistory.unt.edu/ark:/67531/metapth1034612/",
     "ratio": 0.7829977628635347,
-    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "rights": "UNT provides research access. The photographer is unknown. Reproduction permission has not been established.",
     "policy": "https://texashistory.unt.edu/about/portal/policies/",
     "ref": "ELM002",
     "dimensions": "700 × 894",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "evidence": "https://www.loc.gov/item/2017775138/"
   },
   {
     "id": "elm-f001",
