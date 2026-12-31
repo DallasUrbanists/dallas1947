@@ -80,6 +80,7 @@ function placePage(){
   (playing?'<button class="chip" id="placePin">Set destination</button>':'')+
   (playing?'':'<button class="chip" id="placeMap">View on map</button>')+
   (playing?'<button class="chip" id="placeCenter" hidden>Center on place</button>':'')+'</div>'+
+  (mode==='foot'?'<details class="placeBoard" id="directBoard"><summary id="directTitle">Direct rides here</summary><div class="navList" id="directResults"></div></details>':'')+
   (extra?uiNav('placeSpecial',extra[0],'compass'):'')+
   (subject?'<div class="placeHistory" id="placeHistory"></div>':'')+
   (playing?'<details class="placeBoard" id="placeBoard"><summary id="placeBoardTitle">Departures near this place</summary><div class="navList" id="placeDepartures"></div></details>':'')+'</div>'
@@ -94,6 +95,15 @@ function placePage(){
  if(playing){
   bindDestination('placePin',pin)
   paintStopShortcut(true)
+  if(mode==='foot'){
+   const rides=$('directBoard')
+   let restored=uiReturning&&returnDirectOpen
+   if(restored){rides.open=true;directBoard()}
+   rides.ontoggle=()=>{
+    if(!restored&&rides.open&&panel==='location')directBoard()
+    restored=false
+   }
+  }
   const board=$('placeBoard')
   board.ontoggle=()=>{if(board.open&&panel==='location')placeBoard()}
   if(uiReturning&&returnBoardOpen){board.open=true;placeBoard()}

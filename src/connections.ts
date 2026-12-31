@@ -58,7 +58,7 @@ function openCar(){
   if(v.mainline&&(at>3.25||local(v,player).x<1.8||island(player)!==island(stopSpot(v))))continue
   if(at>4.55&&(door>2.4||local(v,player).x<=0))continue
   if(operatingLine(v.route).stops[v.stop].inside===false)continue
-  const rank=at-(v.route===chosenLine&&v.stop===chosenStop?5:0)
+  const rank=at-(plannedBoard(v)?12:v.route===chosenLine&&v.stop===chosenStop?5:0)
   if(rank<d){d=rank;near=v}
  }
  return near
@@ -80,6 +80,7 @@ function joinCar(v){
    crossing={from:before,points:[before,{...world(v,v.width*.5+1.35,v.door),y:rise+1.65},{...q,y:rise+1.98},{...world(v,.43,v.door),y:into.y},into],into,start:performance.now()}
  }
  travelNotice('Aboard '+v.line+' · '+(v.mainline||v.coach?r.name:r.destination))
+ boardWalk()
 }
 function stepDown(){
  const v=riding
@@ -118,6 +119,7 @@ function connectionHud(){
 }
 function changeClock(dt){
  let t=sec+dt
+ travelMidnights+=Math.floor(t/86400)
  if(t>=86400&&activeDay!==3){
   if(activeDay===2){activeDay=3;notify('Weekend complete · continuing in '+dayLabel[3])}
   else activeDay++

@@ -1,5 +1,5 @@
 // Player Experience 01. Navigation owns the trail, never the simulation clock.
-const uiTrail:{page:string,focus:string,scroll:number,mapParent?:string,browse?:typeof transitBrowse,choice?:typeof transitChoice,place?:typeof placeChoice,board?:boolean,query?:string,restoreMap?:boolean,expanded?:boolean}[]=[]
+const uiTrail:{page:string,focus:string,scroll:number,mapParent?:string,browse?:typeof transitBrowse,choice?:typeof transitChoice,place?:typeof placeChoice,board?:boolean,direct?:boolean,query?:string,restoreMap?:boolean,expanded?:boolean}[]=[]
 let uiReturning=false
 function uiRemember(next:string){
  if(!panel||panel===next||uiReturning||panel==='atlas')return
@@ -11,6 +11,7 @@ function currentPageState(){
  const browse=directory?{...transitBrowse,scroll:$('serviceList').scrollTop||0}:undefined
  return {page:panel,focus:document.activeElement?.id||'',scroll:$('dialog').scrollTop||0,
   place:panel==='location'?placeChoice:null,board:panel==='location'&&!!$('placeBoard')?.open,
+  direct:panel==='location'&&mode==='foot'&&!!$('directBoard')?.open,
   query:panel==='neighborhoods'?placesQuery:undefined,browse,choice:panel==='timetable'?transitChoice:undefined}
 }
 function uiBack(){
@@ -22,7 +23,7 @@ function restorePage(parent:typeof uiTrail[number]){
  if(parent.browse)transitBrowse=parent.browse
  if(parent.choice){transitChoice=parent.choice;miniSelection=parent.choice.p.key}
  if(parent.query!=null)placesQuery=parent.query
- if(parent.place){placeChoice=parent.place;returnBoardOpen=!!parent.board}
+ if(parent.place){placeChoice=parent.place;returnBoardOpen=!!parent.board;returnDirectOpen=!!parent.direct}
  if(parent.page==='atlas'){
   panel=parent.mapParent||''
   if(panel){uiReturning=true;try{show(panel)}finally{uiReturning=false}}
@@ -39,7 +40,7 @@ function restorePage(parent:typeof uiTrail[number]){
   $('dialog').scrollTop=parent.scroll
   const target=parent.focus&&$(parent.focus)
   if(target&&!target.disabled)target.focus({preventScroll:true})
- }finally{uiReturning=false;returnBoardOpen=false}
+ }finally{uiReturning=false;returnBoardOpen=false;returnDirectOpen=false}
 }
 
 // Keep sibling directories out of Back history. Each one owns the part
@@ -130,6 +131,9 @@ function navigationPage(which){
  if(which==='game-menu'){
   intro='<div class="pausePlace"><span>'+uiIcon('pin')+'</span><b id="pauseLocation"></b></div>'
   row('menuMap','Map','map',()=>openAtlas('menuMap'))
+  const plan=activeWalk()
+  if(plan)row('menuWalk','To '+transitEsc(plan.place.name),'tram',()=>{if(activeWalk()===plan)previewDirect(plan)},
+   transitEsc(plan.p.code+' · '+plan.pin.name+' · '+transitClock(plan.departure)))
   page('menuPlaces','Places','pin','neighborhoods')
   page('menuTransit','Transit','tram','transit')
   page('menuTime','Day &amp; time','clock','time',dayLabel[activeDay])

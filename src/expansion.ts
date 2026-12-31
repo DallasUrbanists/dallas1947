@@ -48,7 +48,10 @@ function updateDestination(){
  const [x,y]=atlasFeet(passengerFix()),[a,b]=mapDestination.center
  const bearing=mod(Math.round(Math.atan2(a-x,y-b)*4/PI),8)
  const distance=Math.hypot(a-x,b-y),dir=['N','NE','E','SE','S','SW','W','NW'][bearing]
- const text='◆ '+mapDestination.name+' · '+playerDistance(distance*.3048)+(distance<30?' · Here':' '+dir)
+ const plan=activeWalk()
+ const range=distance<30?'Here':playerDistance(distance*.3048)+' '+dir
+ const text=plan?'◆ '+plan.p.code+' · '+transitClock(plan.departure)+' · '+range+' · '+mapDestination.name:
+  '◆ '+mapDestination.name+' · '+playerDistance(distance*.3048)+(distance<30?' · Here':' '+dir)
  if(el.textContent!==text)el.textContent=text
 }
 function atlasScene(live=false){

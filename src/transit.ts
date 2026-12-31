@@ -100,7 +100,8 @@ function timetablePage(focus=''){
  const branch=p.id==='drt-22'&&!p.reverse?gamePlans().find(q=>q.id==='drt-23'&&!q.reverse):null
  const earlier=when!=null&&day===activeDay&&when<(mode==='intro'?startingGameTime():sec)
  const title=transitEsc(p.label)
- const meetLabel=runKey()?(arrival?'Jump to arrival':p.kind==='rail'?'Jump to platform':'Jump to stop'):
+ const direct=transitChoice.direct
+ const meetLabel=direct||runKey()?(arrival?'Jump to arrival':p.kind==='rail'?'Jump to platform':'Jump to stop'):
   arrival?'Meet arrival':p.kind==='rail'?'Meet at platform':'Meet at stop'
  const other=mate&&(mate.kind==='local'?mate.code+' '+mate.to:'To '+mate.to)
  const calls=when==null?'':p.names.map((name,i)=>{
@@ -115,9 +116,10 @@ function timetablePage(focus=''){
   (stops.filter(Boolean).length>1?field('serviceStop',arrival?'Arrival stop':runKey()?'Stop':'Board at',stops,stop):'<div class="serviceStation">'+transitEsc(p.station||p.names[stop])+'</div>')+
   '<div class="serviceFields">'+field('serviceDay','Service day',dayLabel,day)+
   (times.length?field('serviceTrip',arrival?'Arrival':'Departure',times.map(transitClock),trip):'')+'</div>'+
-  (times.length?'<div class="serviceSummary">'+'<b id="tripEarlier"'+(earlier?'':' hidden')+'>Earlier than game time · </b>'+transitEsc(transitSummary(p,stop,day,trip))+'</div>'+
-  stopShortcut()+'<div class="serviceActions"><button class="primary" id="serviceMeet">'+meetLabel+' · '+transitClock(when)+'</button>'+
-  (mode!=='intro'?'<button class="chip" id="servicePin">Set destination</button>':'')+
+  (times.length?(direct?directSummary(direct):'<div class="serviceSummary">'+'<b id="tripEarlier"'+(earlier?'':' hidden')+'>Earlier than game time · </b>'+transitEsc(transitSummary(p,stop,day,trip))+'</div>')+
+  stopShortcut()+'<div class="serviceActions">'+(direct?'<button class="primary" id="servicePin"></button>':'')+
+  '<button class="'+(direct?'chip':'primary')+'" id="serviceMeet">'+meetLabel+' · '+transitClock(when)+'</button>'+
+  (!direct&&mode!=='intro'?'<button class="chip" id="servicePin">Set destination</button>':'')+
   (mode==='intro'?'<button class="chip" id="serviceMap">View on map</button>':'')+
   (mode!=='intro'?'<button class="chip" id="fitService" hidden>Fit route</button><button class="chip" id="centerService" hidden>Show stop</button>':'')+
   (p.rows?'<button class="chip" id="serviceRide">'+(p.incoming?'Ride into Dallas':'Ride to city limit')+'</button>':'')+
@@ -138,7 +140,8 @@ function timetablePage(focus=''){
  if(times.length){
   $('serviceTrip').onchange=()=>reset(p,stop,day,+$('serviceTrip').value,'serviceTrip')
   const request={key:p.key,day,stop,trip}
-  if(mode!=='intro')bindDestination('servicePin',{name:p.station||p.names[stop],center:p.points[stop]})
+  if(direct)paintWalk(direct)
+  else if(mode!=='intro')bindDestination('servicePin',{name:p.station||p.names[stop],center:p.points[stop]})
   $('serviceMeet').onclick=()=>gameTrip({...request,ride:false})
   if(mode==='intro')$('serviceMap').onclick=()=>openAtlas('serviceMap','game-map',request)
   if(p.rows)$('serviceRide').onclick=()=>gameTrip({...request,ride:true})

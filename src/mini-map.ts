@@ -248,15 +248,16 @@ function updateMiniMap(){
  const fix=passengerFix(),center=atlasFeet(fix),ride=miniRide()
  const yaw=ride?poseM(ride.vehicle).yaw+(ride.back?PI:0):fix.yaw
  const angle=atlasBearing(yaw)*PI/180,w=miniLayout.w-4,dpr=Math.min(window.devicePixelRatio||1,2)
- const signature=[guide,hudOn('infoBox'),...center,angle,player.yaw,ride?.name,mapDestination?.name,mapDestination?.center,w,dpr,key].join('/')
+ const walking=activeWalk()
+ const signature=[guide,hudOn('infoBox'),walking?.leaveAt,...center,angle,player.yaw,ride?.name,mapDestination?.name,mapDestination?.center,w,dpr,key].join('/')
  if(miniLast===signature)return
  miniLast=signature
  paintMini($('miniCanvas'),w,dpr,center,angle,ride,key)
  if(guide){
-  const dest=!hudOn('infoBox')&&mapDestination
+  const dest=(walking||!hudOn('infoBox'))&&mapDestination
   const plan=key!=null&&key>=0?gamePlans().find(p=>p.key===key):null
   const service=plan?plan.code+' '+plan.to:key===-1?'16 Seventh':'Union Terminal'
-  hudText('miniName',dest?dest.name:ride?.name?'Next · '+ride.name:service)
+  hudText('miniName',walking?walking.p.code+' · '+transitClock(walking.departure):dest?dest.name:ride?.name?'Next · '+ride.name:service)
   const feet=dest?Math.hypot(dest.center[0]-center[0],dest.center[1]-center[1]):0
   hudText('miniDistance',dest?feet<30?'Here':playerDistance(feet*.3048):'')
  }

@@ -5,6 +5,8 @@ const simulation={paused:false,rate:1}
 let liveMinute=-1
 let paintedTime='',livePage='',liveSecond=-1,rideSignature='',nextMapPulse=0
 function resetSimulation(){
+ if(activeWalk())mapDestination=null
+ walkPlan=null;travelMidnights=0
  cancelReminder()
  simulation.paused=false;simulation.rate=1
  paintedTime=livePage=rideSignature='';liveSecond=-1;nextMapPulse=0
@@ -74,7 +76,7 @@ function paintSimulation(){
 }
 function advanceSimulation(delta){
  watchArrival()
- if(simulation.paused||delta<=0)return
+ if(simulation.paused||delta<=0){checkWalk();return}
  const moving=walkPad.x||walkPad.y||['w','a','s','d'].some(k=>keys.has(k))
  if(simulation.rate>1&&mode==='foot'&&moving&&uiPrefs.walkRealTime!==false)simulation.rate=1
  // Bound catch-up after a stall. Sample occupied trips in small steps so a
@@ -89,6 +91,7 @@ function advanceSimulation(delta){
   watchArrival()
   if(seventhTour)updateSeventhTour()
  }
+ checkWalk()
  rememberGameTime()
 }
 let lastMapYaw=0,lastMapPin=null
@@ -115,6 +118,7 @@ function refreshLivePanel(now){
  if(panel==='location'){
   hudText('placeDistance',placeDirection())
   if(changed&&$('placeBoard')?.open)placeBoard()
+  if(mode==='foot'&&$('directBoard')?.open&&(changed||!directOrigin||feetApart(directOrigin,atlasFeet(passengerFix()))>=100))directBoard()
  }
  if(panel==='lines'){
   updateLineClock()
@@ -124,8 +128,9 @@ function refreshLivePanel(now){
   }
  }
  if(panel==='timetable'){
+  if(transitChoice.direct)paintWalk(transitChoice.direct)
   const {p,day,trip,stop}=transitChoice
-  if(p.starts[day].length&&$('tripEarlier'))$('tripEarlier').hidden=!(day===activeDay&&transitAt(p,day,trip,stop)<sec)
+  if(!transitChoice.direct&&p.starts[day].length&&$('tripEarlier'))$('tripEarlier').hidden=!(day===activeDay&&transitAt(p,day,trip,stop)<sec)
  }
  if(panel!=='passenger'&&panel!=='nearby')return
  if(panel==='passenger'&&mode==='coach'){

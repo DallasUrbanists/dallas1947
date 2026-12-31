@@ -34,5 +34,6 @@ module.exports=(state,ids)=>{
   state("show('"+k+"')")
   assert.doesNotMatch(ids.contents.innerHTML,/D22 ·|D23 ·|undefined|NaN|Keep exploring/)
  }
+ require('./direct.cjs')(state,ids)
  console.log('Player Experience 08 ·',all.length,'place coordinates, combined search, history, pin, windows, Ruth, soda and landmark sheets passed.')
 }
