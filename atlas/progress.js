@@ -7,6 +7,7 @@ function showAtlasProgress(){
  const metrics={identified:'Identified',modeled:'Modeled',partial:'Partial',tested:'Tested',verified:'Verified',disputed:'Disputed',missing:'Missing'}
  const jump=(path,label)=>website?`<a href="#${esc(path)}" data-jump="${esc(path)}">${esc(label)} ↗</a>`:`<button data-jump="${esc(path)}">${esc(label)} ↗</button>`
  report.innerHTML=`<h1 id="atTitle">Coverage</h1>
+ <p><a href="#street-priorities">Street reconstruction priorities →</a></p>
  <div class="atBody">
  <div class="atScope"><h3>Downtown street survey</h3><strong>${discovery.assigned} of ${discovery.observed} ranges assigned</strong>
  <progress value="${discovery.assigned}" max="${discovery.observed}" aria-label="Survey ranges assigned"></progress>

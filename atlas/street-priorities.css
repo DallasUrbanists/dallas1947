@@ -1,0 +1,7 @@
+#streetPriorities{max-width:920px;overflow-wrap:anywhere}
+#streetPriorities summary{cursor:pointer;color:var(--green);padding:12px 0}
+#streetPriorities .spFilters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+#streetPriorities :is(select,input){min-width:0;max-width:100%;flex:1 1 190px;padding:10px;font:inherit;background:#fffdf6;color:#183931;border:1px solid #87998e;border-radius:5px}
+#streetPriorities .spRows details{border-bottom:1px solid #a5b3a8}
+#streetPriorities .spRows span{display:block;font:14px/1.55 system-ui;margin:4px 0 0 18px}
+#streetPriorities .spRows details div{padding:8px 16px;background:#fffdf6;color:#183931}
