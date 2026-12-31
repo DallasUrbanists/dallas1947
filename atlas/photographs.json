@@ -596,9 +596,9 @@
   {
     "id": "elm-f016",
     "title": "Looking east past Melba",
-    "date": "Attributed January 1941",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters · date unverified",
+    "date": "January 7, 1941 (contributor attribution)",
+    "place": "Elm looking east from near St. Paul toward Harwood",
+    "credit": "Cinema Treasures · dallasmovietheaters · uploaded February 24, 2023 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/7012/photos/407331",
     "ratio": 0.7734375,
     "light": "Day",
@@ -606,36 +606,37 @@
       [
         "Melba",
         40,
-        42,
-        "Melba blade and entrance"
+        39,
+        "Fan over the MELBA blade and a separate medallion on the marquee end"
       ],
       [
         "Majestic",
-        60,
-        41,
-        "Vertical sign beyond Melba"
+        60.6,
+        31.5,
+        "Round THE above the vertical MAJESTIC letters"
       ],
       [
         "Titche",
-        91,
-        31,
-        "Illuminated department store sign"
+        89.8,
+        10.6,
+        "Cropped TITCHE crossbar and curved trim beside GOETTINGER"
       ],
       [
         "Hart",
-        74,
-        62,
-        "Circular Hart sign"
+        74.6,
+        62.8,
+        "Small Hart Furniture sign beyond the Majestic near Harwood"
       ]
     ],
-    "look": "Melba blade and entrance · Vertical sign beyond Melba · Illuminated department store sign · Circular Hart sign",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "Look under the vertical MELBA letters for the round medallion on the end of the marquee. Farther east, THE sits in a circle above MAJESTIC. Across Elm, fine rails curve around the shoulders of the Titche sign.",
+    "caveat": "The contributor identifies the film as Wyoming. The date and the colors of this copy remain unconfirmed. The March 1947 model leaves the program blank. The camera position and sign proportions are approximate.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM008",
     "dimensions": "495 × 640",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth1034579/"
   },
   {
     "id": "elm-f017",

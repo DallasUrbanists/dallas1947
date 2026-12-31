@@ -121,8 +121,16 @@
     },
     {
       "id": "elm-f016",
-      "status": "awaiting",
-      "priority": 10
+      "status": "reconstructed",
+      "priority": 10,
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f016.md",
+          "base": "1a458341ea09c0ee015c73fdbae88390bd02369a",
+          "scope": "Melba marquee end panels and Titche sign rails. Four Elm identifications and an approximate eastward comparison. Program and exact finishes unresolved."
+        }
+      ]
     },
     {
       "id": "elm-f017",

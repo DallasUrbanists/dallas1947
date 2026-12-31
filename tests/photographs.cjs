@@ -10,7 +10,7 @@ const catalog=JSON.parse(read('atlas/photographs.json'))
 const count=catalog.length+2
 const models=Object.keys(JSON.parse(read('atlas/comparisons/cameras.json')).views)
 assert.deepEqual(views.map(v=>v.id),catalog.map(v=>v.id))
-assert(views.length>=105&&models.length>=7)
+assert(views.length>=105&&models.length>=8)
 assert.deepEqual(views.filter(v=>v.model).map(v=>v.id).sort(),models.sort())
 assert(views.filter(v=>v.upgrade).length>=23)
 assert(!views.some(v=>v.id==='elm-f040'))
@@ -21,6 +21,10 @@ for(const v of views){
  if(!v.model)continue
  for(const key of ['model','thumb'])assert.equal(v[key].split(',')[1],fs.readFileSync('.'+b[key]).toString('base64'))
 }
+const row=views.find(v=>v.id==='elm-f016')
+assert(row.model&&row.thumb&&models.includes(row.id))
+assert.deepEqual(row.seen.map(([key])=>key),['Melba','Majestic','Titche','Hart'])
+assert.equal(row.ratio,495/640)
 const car=views.find(v=>v.id==='elm-f010'),detail=views.find(v=>v.id==='elm-f011')
 assert(car.model&&!detail.model&&car.related===detail.id&&detail.related===car.id)
 assert.equal(sites['site-pauls'].key,'B8E-P01')

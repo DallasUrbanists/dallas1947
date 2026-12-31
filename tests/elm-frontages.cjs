@@ -5,6 +5,16 @@ module.exports=state=>{
  const data=state(`(()=>{
   const tiers=[],sites=prioritySites.filter(s=>['Volk','Capitol','Rialto','Palace','Titche','Liggett','Melba'].includes(s.name))
   const {p,c,uv,surveyMetres}=elmFrontages()
+  // F016. Check the upper Titche rails independently of the old crossbar.
+  function crest(points,x,z,h){
+   let n=0
+   for(let k=0;k<points.length;k+=3){
+    if(Math.abs(points[k]-x)<.22&&Math.abs(points[k+2]-z)<1.6&&
+       points[k+1]>h&&points[k+1]<h+.45)n++
+   }
+   if(n<12)throw Error('Missing F016 crest '+[x,z,h,n])
+  }
+  crest(p,1126.5,158.6,21.25)
   let lit=0
   for(let j=0;j<uv.length;j+=2)if(uv[j]===-7.25)lit++
   if(!surveyMetres||p.length!==c.length||p.length/3!==uv.length/2||
@@ -32,6 +42,8 @@ module.exports=state=>{
     let n=0
     for(let k=0;k<m.uv.length;k+=2)if(m.uv[k]===-7.25)n++
     if(s.name==='Melba'){
+     crest(m.p,1134.27,181,6.05)
+     crest(m.p,1149.60,181,6.05)
      const peaks=[0,0]
      for(let k=0;k<m.p.length;k+=3){
       if(m.uv[k/3*2]!==-7.25||m.p[k+1]<17.65)continue
