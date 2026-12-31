@@ -508,12 +508,16 @@
     },
     {
       "id": "elm-f084",
-      "status": "claimed",
+      "status": "reconstructed",
       "priority": 10,
-      "claim": {
-        "owner": "elm-94fb6309-7e61-41b8-99c3-73a2cea488cd",
-        "until": "2027-01-01T00:43:58.959Z"
-      }
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f084.md",
+          "base": "cdd89bab569af89d5aa588a3f055c46d78b1f9f4",
+          "scope": "Wilson annex west sash above and beside the paint. Praetorian upper Stone window divisions. Five links. Circa 1912–13 estimate. Earlier tenants excluded. Roof equipment unresolved. Source held."
+        }
+      ]
     },
     {
       "id": "elm-f085",

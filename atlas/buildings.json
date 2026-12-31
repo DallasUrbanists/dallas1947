@@ -718,7 +718,7 @@
   "alias": "Wilson Building and annex",
   "address": "1616, 1618 Elm",
   "years": "1904",
-  "about": "The Wilson Building followed the curve of the intersection. Paired eagles and a projecting cornice crowned the façade above the storefronts. The tall W. A. Green lettering on the west wall of the Elm annex follows a wartime photograph. Its extent and survival in March 1947 are inferred.",
+  "about": "The Wilson Building followed the curve of the intersection. Paired eagles and a projecting cornice crowned the façade above the storefronts. The tall W. A. Green lettering on the west wall of the Elm annex follows a wartime photograph. Its extent and survival in March 1947 are inferred. The top row of west windows continues above the painted panel. The lower openings stop beside it. Their spacing follows an early view and a wartime photograph.",
   "sites": [
    "B8E-P06",
    "B8E-P07",
@@ -746,7 +746,8 @@
    "https://www.loc.gov/item/sanborn08492_013/": "Library of Congress · Sanborn maps, vol. 1, corrected through 1950",
    "https://www.loc.gov/item/sanborn08492_007/": "Library of Congress · Earlier Sanborn maps, vol. 1",
    "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/": "PAO Productions · Elm Street looking east, circa 1943 and detail",
-   "https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1909/": "Dallas City Directory, 1955 · W. A. Green at 1616–18 Elm"
+   "https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1909/": "Dallas City Directory, 1955 · W. A. Green at 1616–18 Elm",
+   "https://flashbackdallas.com/2022/10/25/east-on-elm/": "Flashback Dallas · East on Elm from Exchange Place, circa 1912–13"
   },
   "photos": [
    [
@@ -1914,7 +1915,7 @@
   "alias": "Praetorian",
   "address": "1601, 1601½, 1603 Main / (102), 104, 106 Stone",
   "years": "1909–2013",
-  "about": "The Stone view and 1952 photograph agree on seven groups along Stone and three on Main. Sheet 8 gives a 190 ft principal tower with localized higher marks. Both photos show the original masonry treatment.",
+  "about": "The Stone view and 1952 photograph agree on seven groups along Stone and three on Main. Sheet 8 gives a 190 ft principal tower with localized higher marks. Both photos show the original masonry treatment. On the upper Stone façade, light vertical strips separate the three windows in each group. Their width is estimated from an early view down Elm.",
   "sites": [
    "B8E-P11"
   ],
@@ -1927,7 +1928,8 @@
    "https://en.wikipedia.org/wiki/Praetorian_Building": "The historic tower was demolished.",
    "https://flashbackdallas.com/2018/08/16/dallas-in-the-western-architect-1914-skyscrapers-and-other-sources-of-civic-pride/": "The Western Architect · July 1914 · Flashback Dallas",
    "https://www.loc.gov/item/sanborn08492_013/": "Library of Congress · Sanborn maps, vol. 1, corrected through 1950",
-   "https://www.loc.gov/item/sanborn08492_007/": "Library of Congress · Earlier Sanborn maps, vol. 1"
+   "https://www.loc.gov/item/sanborn08492_007/": "Library of Congress · Earlier Sanborn maps, vol. 1",
+   "https://flashbackdallas.com/2022/10/25/east-on-elm/": "Flashback Dallas · East on Elm from Exchange Place, circa 1912–13"
   },
   "photos": [
    [
@@ -3473,7 +3475,7 @@
   "alias": "S. H. Kress",
   "address": "1404, 1406, 1408 Elm",
   "years": "",
-  "about": "The directory connects one store to 1404–10. An earlier sheet shows three stories. The corrected plan shows five floors, a 74 ft west range, steel framing and a rear roof with wire-glass lights.",
+  "about": "The directory connects one store to 1404–10. An earlier sheet shows three stories. The corrected plan shows five floors, a 74 ft west range, steel framing and a rear roof with wire-glass lights. In the early Exchange Place photograph, a narrow building with a Spirella sign stands beside Kress at 1410. By the 1944–45 listing the store included that address.",
   "sites": [
    "B7E-P02",
    "B7E-P03"
@@ -3481,7 +3483,7 @@
   "block": "B7E",
   "yaw": 2.9050000000000002,
   "refs": {
-   "https://flashbackdallas.com/2022/10/25/east-on-elm/": "Paula Bosse · East on Elm · City of Dallas image",
+   "https://flashbackdallas.com/2022/10/25/east-on-elm/": "Flashback Dallas · East on Elm from Exchange Place, circa 1912–13",
    "https://flashbackdallas.com/2023/06/05/schulte-cigars-elm-akard-ca-1923/": "Paula Bosse · Schulte Cigars, Elm & Akard — ca. 1923",
    "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1249/": "Dallas City Directory, 1944–45 · image 1249 · D30",
    "https://www.loc.gov/item/sanborn08492_013/": "Library of Congress · Sanborn maps, vol. 1, corrected through 1950",

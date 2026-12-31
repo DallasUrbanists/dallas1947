@@ -447,15 +447,21 @@ function* buildWilson(level){
  trim(L/2,44.394,.276,L,.25,.31,sand)
  for(let j=0;j<2;j++)returnWall('P07',j,j?3:1,[35.6,39.22,42.84,46.46,49.82])
  returnWall('P06',1,4,[35.6,39.22,42.84,46.46])
- // F010. Keep the Elm end of the west return blind behind the painted field.
- // Leave the rear pair of sash windows in their original positions.
- const depth=wall(block[3],block[0])
- for(const y of [35.6,39.22,42.84,46.46])for(const u of [.625,.875]){
-  const x=depth*u
-  pane(x,y,.029,depth*.14,2.164)
-  if(mid)band(x,y,.049,depth*.14,.062,sash)
-  if(hi)band(x,y-1.12,.059,depth*.14+.217,.104,lime)
+ // F084 and F010. The west row crosses the roof step. Only the
+ // uppermost three lights continue over the F010 paint at the Elm end.
+ mark('Annex west sash and courses')
+ function westLights(depth,centers,front){
+  for(const [i,u] of centers.entries()){
+   const rows=front&&i<3?1:6
+   for(let j=0;j<rows;j++)sashWindow(depth*u,45.326-j*3.628,1.294,2.126)
+  }
+  for(const y of [42.852,46.898])trim(depth/2,y,.21,depth,.203,.23,sand)
+  if(mid)trim(depth/2,46.64,.125,depth,.095,.146,shadow)
  }
+ const rear=rings.P07.p
+ westLights(wall(rear[3],rear[4]),[.175,.439,.657,.854],false)
+ const depth=wall(block[3],block[0])
+ westLights(depth,[.098,.244,.39,.561,.718,.898],true)
  mark('W. A. Green west wall paint')
  const cx=depth*.25,ink='52473e',paint=m.pale
  rect(cx,30,.03,7.16,24,paint)

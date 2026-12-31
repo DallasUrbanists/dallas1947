@@ -10,7 +10,7 @@ const catalog=JSON.parse(read('atlas/photographs.json'))
 const count=catalog.length+2
 const models=Object.keys(JSON.parse(read('atlas/comparisons/cameras.json')).views)
 assert.deepEqual(views.map(v=>v.id),catalog.map(v=>v.id))
-assert(views.length>=105&&models.length>=9)
+assert(views.length>=105&&models.length>=10)
 assert.deepEqual(views.filter(v=>v.model).map(v=>v.id).sort(),models.sort())
 assert(views.filter(v=>v.upgrade).length>=23)
 assert(!views.some(v=>v.id==='elm-f040'))
@@ -21,6 +21,14 @@ for(const v of views){
  if(!v.model)continue
  for(const key of ['model','thumb'])assert.equal(v[key].split(',')[1],fs.readFileSync('.'+b[key]).toString('base64'))
 }
+const east=views.find(v=>v.id==='elm-f084')
+const exchange=JSON.parse(read('atlas/comparisons/cameras.json')).views[east.id]
+assert(east.model&&east.thumb&&east.ratio===1000/779&&exchange.w/exchange.h===east.ratio)
+assert.equal(sites['site-gentry'].key,'B8W-P01')
+assert.equal(sites['site-collapse'].key,'A7-P12')
+assert.deepEqual(east.seen.map(p=>p[0]),['Wilson','Praetorian','Kress','@collapse','@gentry'])
+assert.equal(east.related,'elm-f014')
+assert.equal(views.find(v=>v.id===east.related).related,east.id)
 const fork=views.find(v=>v.id==='elm-f028')
 const lens=JSON.parse(read('atlas/comparisons/cameras.json')).views[fork.id]
 assert(fork.model&&fork.thumb&&fork.ratio===400/312&&lens.w/lens.h===fork.ratio)
