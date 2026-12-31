@@ -1,0 +1,152 @@
+/* Standalone shell only. The game owns the layout of its embedded frame. */
+.atlasSite{--webTop:62px;--webSide:238px;--tint:#e5ebdf;--bar:#103f36}
+.atlasSite[data-theme=dark]{color-scheme:dark;--cream:#1b1c1f;--card:#26282c;--ink:#f5f0e6;--muted:#c1c3c8;--line:#474a50;--brick:#f2aa82;--tint:#383b41;--green:#9dd9bc;--blue:#97cde9;--bar:#151619}
+.atlasSite[data-theme=dark] :is(#rdRows button[aria-pressed=true],.rrParts [aria-pressed=true],.utYard .utRows article:has([aria-pressed=true]),.rrAudit,.atScope,.switches,.gallery .external,.bi thead th,#biDraw){background:var(--tint)}
+.atlasSite[data-theme=dark] :is(#atlasEvidence a,.brTools button){color:var(--green)}
+.atlasSite[data-theme=dark] :is(.trCaption output,.trLayout .brModel output){color:var(--brick)}
+.atlasSite[data-theme=dark] :is(.rdMap,.brFigure,.utPlan,#gmCanvas,#gmVeil){color:#173b34;color-scheme:light;--ink:#173b34;--green:#21654e;--brick:#9e402d;--muted:#54635d;--card:#fffcf3;--cream:#f8f4e8;--line:#cec8b5}
+.atlasSite[data-theme=dark] #game-map :is(.gmCard,#gmBar button,#gmScale,#gmTip){background:var(--card);color:var(--ink)}
+.atlasSite[data-theme=dark] #game-map :is(.gmPop p,.gmPop small,.gmSection,.gmAudit span,.gmNext),
+.atlasSite[data-theme=dark] #photos p{color:var(--muted)}
+.atlasSite[data-theme=dark] #game-map :is(.gmAudit b,.gmJourney,.gmLeg,.gmDial output){color:var(--ink)}
+.atlasSite[data-theme=dark] #game-map :is(.gmEvidence,.gmDates,.gmSunday,.gmAuditNote,.gmRank button[aria-current=true],.gmPop select,.gmCard button:hover){background:var(--tint);color:var(--ink)}
+.atlasSite[data-theme=dark] #game-map :is(.gmGain,.gmRank b,.gmEvidence a,.gmKeyFleet,[data-gm=city]){color:var(--green)}
+.atlasSite[data-theme=dark] #game-map :is(.gmDates button[aria-pressed=true],.gmTools button[aria-expanded=true]){background:#175343;color:white}
+.atlasSite[data-theme=dark] input::placeholder{color:#adafb5}
+.atlasSite[data-theme=dark] :is(.utPick button[aria-pressed=true],.utModel [data-cut][aria-pressed=true],.utYard [data-preview][aria-pressed=true],.utReplay button,.switches button[aria-pressed=true],.bzoom button:enabled:hover,#photoZoom button:hover){color:#142e26}
+.atlasSite[data-theme=dark] :is(#streets,#buildingDirectory,#gmInfo) .claimLink{--tone:#c4c9ca}
+.atlasSite[data-theme=dark] :is(#streets,#buildingDirectory,#gmInfo) .claimLink.Verified{--tone:#9dd9bc}
+.atlasSite[data-theme=dark] :is(#streets,#buildingDirectory,#gmInfo) .claimLink.Estimated{--tone:#94c7ff}
+.atlasSite[data-theme=dark] :is(#streets,#buildingDirectory,#gmInfo) .claimLink.Extrapolated{--tone:#f7cc80}
+.atlasSite[data-theme=dark] :is(#streets,#buildingDirectory,#gmInfo) .claimLink.Invented{--tone:#ff9696}
+.atlasSite[data-theme=dark] .paperDialog{color-scheme:light;--ink:#173b34;--green:#21654e;--brick:#9e402d;--muted:#54635d;--card:#fffcf3;--cream:#f8f4e8;--line:#cec8b5}
+.atlasSite body{display:grid;grid-template-columns:var(--webSide) minmax(0,1fr);grid-template-rows:var(--webTop) auto;align-items:start}
+.atlasSite body:has(#game-map:not([hidden])){display:grid;grid-template-rows:var(--webTop) minmax(0,1fr)}
+.atlasSite.webFold body{grid-template-columns:minmax(0,1fr)}
+.atlasSite body>header{grid-column:1/-1;position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:14px;padding:0 2vw;height:var(--webTop);background:var(--bar);color:#fff6df;border-bottom:2px solid #b49b64;font-size:15px}
+.atlasSite :is(body>header,#webIndex,#webPage,#webLine) a{text-decoration:none}
+.atlasSite :where(body>header,#webIndex,#webPage,#webLine) nav{border:0;gap:0;padding:0;justify-content:flex-start}
+.webBrand{font:26px Georgia;letter-spacing:-1px;margin-right:3vw;white-space:nowrap}
+.webBrand :is(span,i){color:#e2c282}
+.atlasSite body>header nav{height:100%;gap:22px}
+.atlasSite body>header nav a{display:grid;align-items:center;height:100%;border-bottom:3px solid transparent;padding-top:3px;white-space:nowrap}
+.atlasSite body>header nav .webActive{border-color:#f6cf83;color:#f6cf83}
+.atlasSite body>header :is(a,button):hover{color:#efbd67}
+#webSearch{display:flex;align-items:center;gap:7px;min-width:0;flex:0 1 390px;margin-left:auto;padding:2px 9px;background:var(--card);color:var(--ink);border-radius:6px;border:1px solid var(--line)}
+#webSearch input{border:0;background:transparent;color:inherit;padding:0;min-height:34px;min-width:0;flex:1;outline:none;width:100%}
+#webSearch:focus-within{outline:2px solid #efbd67}
+#webSearch kbd{padding:0 5px;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
+#webSearch button,#webTheme,#webToggle{font-size:22px}
+#webMap{display:flex;gap:6px;align-items:center;font-weight:600;white-space:nowrap;font-size:14px}
+.atlasSite body:not(.playMap) header #auditTools{margin:0;order:0}
+.atlasSite #auditTools .auditSwitch{color:inherit}
+.atlasSite #auditTools input:checked{background:#bb572e}
+.atlasSite #auditTools input:not(:checked){background:#676c74}
+.atlasSite:not(.webFold) #webToggle,.webFold #webIndex{display:none}
+#webIndex{position:sticky;top:var(--webTop);height:calc(100dvh - var(--webTop));background:var(--card);border-right:1px solid var(--line);padding:16px 14px;overflow:auto;overscroll-behavior:contain;font-size:15px;z-index:12}
+#webIndex>div,#webPage small{color:var(--brick);font:600 11px/1.45 "Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+#webIndex>div{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 10px 10px;margin-bottom:10px}
+#webIndex>div button{font-size:20px}
+#webIndex nav{display:block}
+#webIndex ul{list-style:none;margin:0;padding:0}
+#webIndex ul ul{margin-left:12px;padding-left:4px;border-left:1px solid var(--line);font-size:14px}
+#webIndex li div{display:flex;align-items:baseline}
+#webIndex li div:has([aria-current]){background:var(--tint);border-radius:4px;box-shadow:inset 3px 0 var(--green)}
+#webIndex nav button,#webIndex li span{flex:none;display:grid;place-items:center;width:25px;height:30px;padding:0;border:0;font:20px Georgia;color:var(--muted)}
+#webIndex nav a{flex:1;padding:8px 3px;line-height:1.36;text-wrap:pretty;overflow-wrap:anywhere}
+#webIndex nav>ul>li>div>a{font-weight:600}
+#webIndex #atReport{display:block;font-size:14px;color:var(--green);margin:0 0 10px 10px}
+.atlasSite body>main{width:100%;min-width:0;margin:0;container-type:inline-size}
+.atlasSite body>main:has(#game-map:not([hidden])){height:100%}
+.atlasSite main>:is(#buildingDirectory,#streets,#bridges,#railroads,#terrain,.ut,#routes,#photos),#webPage,#webLine{width:min(1240px,93%);margin:0 auto 60px;padding:0}
+#webLine{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px auto 12px}
+#webLine nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--green)}
+#webLine #atlasSearch:not([hidden]){position:static;flex:0 1 310px;max-width:100%;margin-left:auto;order:0;border:1px solid var(--line);background:var(--card)}
+#webLine #atlasSearch button{display:grid;place-items:center;width:38px;min-width:38px;padding:0;height:36px}
+#webLine #atlasSearch #gmSearch{position:static;opacity:1;pointer-events:auto;min-height:36px;width:100%;font-size:14px}
+#webLine #atlasSearch span{display:none}
+#webPage{margin-top:18px;padding-bottom:20px}
+#webPage :is(h1,h2,h3),.webCard strong{font:normal 40px/1.1 Georgia,serif;letter-spacing:-.035em;text-wrap:pretty}
+#webPage h2{font-size:29px;margin:30px 0 16px}
+#webPage h3{font-size:23px;margin-bottom:10px}
+#webPage p{margin:12px 0}
+#webPage a{color:var(--green)}
+#webPage a:hover,#webLine a:hover,#webIndex a:hover{color:var(--brick)}
+.webHero{display:grid;grid-template-columns:44fr 56fr;align-items:center;gap:18px;background:#ede8d5;border:1px solid #ccbfa0;outline:1px solid #bca987;outline-offset:-6px;border-radius:7px;padding:30px 3.6%}
+[data-theme=dark] .webHero{background:var(--card);border-color:#786352;outline-color:#625447}
+#webPage .webHero h1{font-size:clamp(42px,6.3cqw,80px);margin-top:8px}
+#webPage .webHero p{font:18px/1.45 Georgia;max-width:370px;margin:10px 0 20px;text-wrap:pretty}
+#webPage .webHero div a{display:inline-block;padding:10px 16px;background:#175343;color:white;border-radius:5px;font-size:14px}
+#webPage .webHero div a:hover{background:#903922}
+.webTrain{text-align:right}
+.webTrain img{display:block;width:100%;margin:8px 0}
+.webHeading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0 15px}
+#webPage .webHeading h2{margin:0}
+.webHeading a{font-size:14px}
+.webWalk,.webList,.webDirectory{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.webDirectory{grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding-top:20px}
+.webDirectory section>a,.essay details a{display:block;padding:4px 0;font:15px/1.5 "Segoe UI",sans-serif}
+.webList{grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:12px;margin:16px 0}
+.webCard{display:flex;align-items:stretch;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 3px 6px #2b201309}
+.webCard.feature{display:block}
+.webCard:hover{border-color:var(--green)}
+.webCard>div:last-child{display:grid;align-content:center;gap:4px;padding:12px;min-width:0;overflow-wrap:anywhere}
+.webCard.feature>div:last-child{padding:16px 18px}
+.webCard strong{font-size:20px;color:var(--ink)}
+.webCard.feature strong{font-size:clamp(22px,2.6cqw,32px)}
+.webCard span{font:14px/1.4 "Segoe UI",sans-serif;color:var(--muted)}
+.webPlate{background:#eeeada;display:grid;place-items:center;overflow:hidden;flex:0 0 30%;min-width:0;position:relative}
+.webPlate :is(svg,img){width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.webPlate img{padding:4%}
+.feature .webPlate{aspect-ratio:2}
+.webLinks{display:flex;gap:12px 24px;flex-wrap:wrap;padding:18px 0;border-block:1px solid var(--line)}
+#webPage .essay{max-width:750px;margin:auto;font:19px/1.6 Georgia}
+.essay h2{scroll-margin-top:calc(var(--webTop) + 12px)}
+.essay details{padding:14px 0;border-block:1px solid var(--line);margin:20px 0}
+.essay figure{background:var(--tint);padding:14px;margin:16px 0;text-align:center}
+.essay figure div{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:center;margin:8px 0}
+.essay figure a{padding:10px 3px;border:1px solid var(--line);border-radius:5px;background:var(--card);font-size:clamp(16px,3cqw,20px)}
+.essay figure span{font:13px "Segoe UI",sans-serif;position:relative;padding-bottom:10px;border-bottom:1px solid var(--green)}
+.essay figure span:after{content:"";position:absolute;right:0;bottom:-4px;border:4px solid transparent;border-left:6px solid var(--green);border-right:0}
+@media(max-width:1100px){
+ .atlasSite body>header{gap:10px}
+ .atlasSite body>header nav{gap:14px}
+ .webBrand{font-size:23px;margin-right:6px}
+ #webSearch kbd{display:none}
+}
+@media(max-width:900px){
+ #webIndex{position:fixed;left:0;width:280px;max-width:95%;box-shadow:10px 0 30px #10291c24}
+ .atlasSite body{grid-template-columns:minmax(0,1fr)}
+ #webMap span{display:none}
+}
+@media(max-width:760px){
+ .atlasSite{--webTop:88px}
+ .atlasSite body>header{display:grid;grid-template-columns:auto 1fr auto auto auto;grid-template-rows:40px 46px;gap:0 7px;padding-inline:10px}
+ .webBrand{grid-column:1/3;grid-row:1;justify-self:start;font-size:21px}
+ .atlasSite body>header nav{grid-column:2/-1;grid-row:1;font-size:14px;justify-self:end}
+ #webSearch{grid-column:1/3;grid-row:2;margin:0;gap:4px;padding:0 6px}
+ .webFold #webSearch{grid-column:2}
+ #webToggle{grid-column:1;grid-row:2}
+ #webMap{grid-column:3;grid-row:2}
+ .atlasSite #auditTools{grid-column:4;grid-row:2}
+ #webTheme{grid-column:5;grid-row:2}
+ #webLine #atlasSearch:not([hidden]){flex:1 1 235px}
+ #webLine{gap:7px}
+}
+@media(max-width:430px){
+ .atlasSite #auditTools .auditSwitch span{font-size:0}
+ .atlasSite #auditTools .auditSwitch span:before{content:"Audit";font-size:12px}
+ .atlasSite #auditTools .auditSwitch{gap:4px}
+ #webSearch input{font-size:13px}
+ .webBrand{font-size:19px}
+ .atlasSite body>header nav{gap:10px;font-size:13px}
+}
+@container(max-width:750px){
+ .webHero{grid-template-columns:1fr;padding:24px}
+ .webTrain img{max-height:180px;object-fit:contain}
+ .webWalk,.webDirectory{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container(max-width:520px){
+ .webWalk{grid-template-columns:minmax(0,1fr)}
+ .webDirectory h3{font-size:19px}
+}

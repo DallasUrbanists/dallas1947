@@ -1,20 +1,6 @@
 const page=$('#page'),root=document.documentElement,tree=$('#tree nav'),drawer=$('#drawer')
 const input=$('form input'),dialog=$('dialog')
-const titles={coverage:'Inventory coverage',home:'Atlas', 'world-map':'World Map',physical:'Physical world',systems:'Plans & systems',buildings:'Buildings',stations:'Stations',yards:'Yards',terrain:'Terrain',streets:'Streets',intersections:'Intersections',alleys:'Alleys & service roads',bridges:'Bridges',railroads:'Railroads',routes:'Routes',photos:'Photographs',guide:'Reader’s guide','guide/read':'How to read the Atlas','guide/audit':'Reading the evidence','guide/system':'How Dallas fits together','guide/words':'Glossary',search:'Search',project:'Project website',play:'The game'}
-const groups={
- physical:['buildings','streets','intersections','alleys','bridges','railroads','stations','yards','terrain'],
- systems:['routes'],
- guide:['guide/read','guide/audit','guide/system','guide/words']
-}
-const directory=['physical','systems','photos','guide']
-const descriptions={
- physical:'Explore the ground beneath Dallas and the buildings, streets and tracks that stand upon it.',
- systems:'Follow the services that connect Dallas. A route tells you where a train or streetcar runs and which stops it serves.',
- photos:'See Dallas through the camera.',
- guide:'Learn your way around the Atlas.'
-}
-const union='stations/ST-001',sun='routes/sp-sunbeam',triple='bridges/BR-001',main='streets/RD-001'
-const cats=[...groups.physical,...groups.systems,'photos']
+const {titles,groups,directory,descriptions,union,sun,triple,main,cats,essays,essay}=atlasLibrary({preview:true})
 const records=Object.values(items)
 const catalog=k=>records.filter(r=>r.id.split('/')[0]===k&&r.id.split('/').length===2)
 const name=k=>items[k]?.title||titles[k]||'Entry unavailable'
@@ -203,42 +189,6 @@ function collection(k){
  <label>Show on all &nbsp;<select id="bulk"><option value="">Individual views</option><option value="map">World Map</option>${art?`<option value="art">${k==='routes'?'Vehicle · front three-quarter':'Illustration or photograph'}</option>`:'<option value="close">Detail</option>'}</select></label></div>
  <div class="grid">${rows.map(r=>card(r)).join('')}</div>`
 }
-const essays={
- 'guide/read':[
- ['Find a place','Search by name at the top of the page or open the index. Look under Physical world for a railroad, a street or a station. Look under Plans & systems for the routes that serve them. The line above a heading traces the way back through the index.'],
- ['Read a card','Small cards lead to entries. In a catalogue, choose the name to open the entry or the picture to see it enlarged. The dots below a picture mark other views.',[union]],
- ['Follow the map','Choose Map here for a look at the neighborhood. Float the World Map to keep it beside you as you turn the pages. Compare 1947 with 2026 by moving the divider.'],
- ['A closer look','Switch on Audit mode above to uncover hidden insights from the future.']
- ],
- 'guide/audit':[
- ['Audit mode','Turn on Audit mode in the masthead to inspect records. Switch it off to close the drawer and return to ordinary reading.'],
- ['Read the marks','A green link opens the record. Amber marks probable or inferred readings. Red marks an unknown value. The words carry the meaning even without color.'],
- ['Compare a block','Open Houston – Record and choose Evidence. Read Model first, then Historical. The difference in feet is the model length minus the historical reading. Expand Record for the source sheet and confidence.',[main+'/S001']]
- ],
- 'guide/system':[
- ['Tracks and services','The railroad belongs to the physical world. The route describes the service along it. A train calls at a station. Passengers use the station building and crews move the cars through the yard. Several services may travel over the same railroad.',[sun,union,'buildings/Union','yards/YD-001']],
- ['Streets and crossings','Intersections bound blocks. At the Triple Underpass three streets pass beneath the railroad. Follow a street to see its blocks.',[triple,main,main+'/S001']]
- ],
- 'guide/words':[
- ['Block','The stretch of a street between two successive intersections.'],
- ['Explorable area','The ground open to exploration. City limits mark the municipal boundary.'],
- ['Railroad','A connected line of track. A branch leaves the main line and a spur serves a particular destination. In this guide, railroad is the usual word for a railway.'],
- ['Route','A service that carries passengers between places. Several routes may share one road or railroad.'],
- ['Station','A place where passengers board or leave a train. A terminal is a station where journeys begin or end.'],
- ['World Map','The map of Dallas in 1947. The comparison view bears its own year.'],
- ['Yard','A group of tracks where crews sort, store and prepare cars.']
- ]
-}
-function essay(k){
- const sections=essays[k]
- const diagrams=[
-  [[sun,'Train','calls at',union,'Station'],[union,'Station','occupies','buildings/Union','Building'],[sun,'Train','uses','yards/YD-001','Yard']],
-  [[triple,'Bridge','crosses',main,'Street'],[main,'Street','contains',main+'/S001','Block']]
- ]
- const diagram=i=>'<figure>'+diagrams[i].map(([a,label,verb,b,name])=>
-  `<div>${link(a,label)}<span>${verb}</span>${link(b,name)}</div>`).join('')+'</figure>'
- return `<article class="essay"><h1>${name(k)}</h1><details><summary>On this page</summary>${sections.map(([title],i)=>`<a href="#${k}:${i}">${title}</a>`).join('')}</details>${sections.map(([title,text,ids],i)=>`<h2 id="part${i}">${title}</h2><p>${text}</p>${k==='guide/system'?diagram(i):''}${ids?list(ids):''}`).join('')}${audit&&k!=='guide/audit'?link('guide/audit'):''}</article>`
-}
 function inventory(){
  const row=({label,counts:c})=>`<tr><th>${esc(label)}</th><td>${c.identified}</td><td>${c.modeled}</td><td>${c.tested}</td><td>${c.verified}</td></tr>`
  return `<h1>Inventory coverage</h1><p>Review · ${data.coverage.review}</p>`+data.coverage.groups.map(g=>`<details class="report"><summary>${esc(g.name)}</summary><p>${esc(g.note)}</p>
@@ -251,7 +201,7 @@ function contents(){
  if(k==='home')return home()
  if(k==='world-map')return '<h1>World Map</h1><div id="slot"></div><button class="bring" onclick="displayMap(&quot;page&quot;)">Bring map here</button>'
  if(k==='project'||k==='play')return `<article class="essay"><span class="tag">Site preview · ${k==='play'?'play.':''}dallas1947.com</span><h1>${name(k)}</h1><p>${k==='play'?'Closed beta access required.':'Project overview, development roadmap and closed beta access belong here.'}</p>${link('home','Return to the Atlas')}</article>`
- if(essays[k])return essay(k)
+ if(essays[k])return essay(k,{name,link,list,audit})
  if(groups[k])return groupPage(k)
  if(cats.includes(k))return collection(k)
  if(k==='search'){

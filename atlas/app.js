@@ -1264,7 +1264,13 @@ function searchMode(label,placeholder,value,update,submit){
   searchInput.blur()
  }
 }
-function page(route){
+const atlasTabs=$$('[data-tab]')
+function page(route,restore=false){
+ const target=website?.begin(route)||route
+ renderPage(target,route)
+ website?.finish(route,restore)
+}
+function renderPage(route,requested){
  atlasAudit.dismiss()
  closeAtlasMenu()
  if($('#atProgress').open)$('#atProgress').close()
@@ -1273,7 +1279,7 @@ function page(route){
  facilityPages.before(route)
  terrainPages.dispose()
  const [tab,key]=(playNavigation?'game-map':route).split('/')
- for(const b of $$('[data-tab]')){
+ for(const b of atlasTabs){
   const active=b.dataset.tab===tab
   b.setAttribute('aria-pressed',active)
   if(active){
@@ -1289,16 +1295,25 @@ function page(route){
  if(tab==='railroads'){if(paper)dismissPaper();return railPages.show(route)}
  if(tab==='terrain'){if(paper)dismissPaper();return terrainPages.show(key)}
  if(tab==='bridges'){if(paper)dismissPaper();return bridgePages.show(key)}
- if(tab==='streets'){if(paper)dismissPaper();return streetPages.show(route)}
+ if(tab==='streets'){
+  if(paper)dismissPaper()
+  return streetPages.show(route,website&&{intersections:'junctions',alleys:'access',streets:'streets'}[requested])
+ }
  if(paper&&key===paper.id&&tab==='routes')return paperRoute(route)
- if(paper){dismissPaper();if(route==='routes')return}
+ if(paper){
+  dismissPaper()
+  if(route==='routes'){
+   searchBox.hidden=false
+   return
+  }
+ }
  if(tab==='routes'){
   if(!key||!book.length)showRoutes()
   const record=book.find(r=>pamphletId(r)===key)
   if(record){openPaper(record,$('[data-paper="'+key+'"]'),route);return}
  }
  if(tab==='game-map'){
-  searchMode('Search the game map','Street, building, stop or route',mapQuery,map.search,map.submit)
+  searchMode(website?'Search the World Map':'Search the game map','Street, building, stop or route',mapQuery,map.search,map.submit)
   map.resize()
   if(playNavigation){paperMap=null;pendingLine=null;map.guide.enter(route);return}
   if(facilityPages.pending){map.showRail(facilityPages.pending);facilityPages.pending=null}
@@ -1330,7 +1345,7 @@ function setNavigation({game,playing,parentPanel,travel}){
 const filePreview=!embedded&&window.parent&&window.parent!==window
 let previewTab='routes'
 const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|stations(?:\/ST-\d+(?:\/T\d+)?)?|yards(?:\/YD-\d+(?:\/T\d+)?)?|railroads(?:\/RR-[0-9]+(?:\/[MSPCXYLT][0-9]+)?)?|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
-const readTab=()=>filePreview?previewTab:validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
+const readTab=()=>filePreview?previewTab:website?website.resolve(location.hash.slice(1)):validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
  window.addEventListener('message',e=>{
   if(e.source===window.parent&&e.data?.type==='clock'){
@@ -1344,7 +1359,7 @@ if(embedded){
   }
  })
  window.parent.postMessage('atlas:ready','*')
-}else window.addEventListener('hashchange',()=>page(readTab()))
+}else window.addEventListener('hashchange',()=>page(readTab(),true))
 function closeAtlasMenu(){
  $('#atBrowse').setAttribute('aria-expanded','false')
 }
@@ -1363,10 +1378,13 @@ for(const b of $$('[data-tab]'))b.onclick=()=>{closeAtlasMenu();navigateAtlas(b.
 function navigateAtlas(tab){
  if(tab==='routes'&&paper&&streetPages.returnLink)tab=streetPages.returnLink
  if(embedded)return window.parent.postMessage('atlas:'+tab,'*')
- if(tab===readTab())return
+ if(tab===readTab()||website&&website.resolve(tab)===readTab())return
  if(filePreview)previewTab=tab
- else history.pushState(null,'','#'+tab)
- page(tab)
+ else {
+  website?.remember()
+  history.pushState(null,'','#'+tab)
+ }
+ page(website?website.resolve(tab):tab)
 }
 function leave(){
  if(filePreview)return navigateAtlas('routes')
@@ -1389,9 +1407,10 @@ document.addEventListener('keydown',e=>{
  if(!$('#terrain').hidden&&readTab().startsWith('terrain/')){e.preventDefault();return navigateAtlas('terrain')}
  if(!$('#bridges').hidden&&readTab().startsWith('bridges/')){e.preventDefault();return navigateAtlas('bridges')}
  if(!$('#streets').hidden&&streetPages.detail){e.preventDefault();return navigateAtlas('streets')}
- e.preventDefault();leave()
+ if(!website){e.preventDefault();leave()}
 })
 const atlasAudit=createAtlasAudit()
 $('#atReport').onclick=openAtlasProgress
+const website=!embedded&&!filePreview&&document.documentElement?createAtlasWebsite():null
 page(readTab())
 if(filePreview)$('#back').hidden=true

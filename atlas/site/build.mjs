@@ -118,7 +118,7 @@ const visits=calls.map(({id,from,to,track})=>({route:'routes/'+id,from,to,track}
 for(const v of visits)if(!items[v.route])throw Error(v.route)
 const objects=city.objects.map(({type,name,width,paths})=>({type,name,width,paths}))
 const lib=app.slice(app.indexOf('let libertyReady'),app.indexOf('// Only geographic context'))
-const script=['world','reader'].map(k=>read('atlas/site/'+k+'.js')).join('\n')
+const script=['library','world','reader'].map(k=>read('atlas/site/'+k+'.js')).join('\n')
 const coverage=extract('atlasCoverage')
 const payload=JSON.stringify({items,objects,images,visits,coverage}).replaceAll('<','\\u003c')
 const html=read('atlas/site/index.html').replace('/*css*/',()=>read('atlas/site/style.css'))

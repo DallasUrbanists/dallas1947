@@ -106,6 +106,7 @@ function createAtlasAudit(){
   if(save)try{localStorage.setItem(key,on?'on':'off')}catch{}
   sync()
   streetPages.auditChanged()
+  website?.auditChanged()
   if(paper){
    const path=paper.path
    paper.path=null;paper.notes=on

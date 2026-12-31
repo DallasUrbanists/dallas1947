@@ -145,8 +145,9 @@ const streetPages=(()=>{
   return targets.length?targets:words.every(w=>r.terms.includes(w))?r.rows:[]
  }
  function directory(root){
-  document.title='Streets · Dallas 1947'
-  root.innerHTML=`<div class="rdHeading"><div><h1>Streets</h1></div><span role="status" id="rdCount"></span></div>
+  const heading={streets:'Streets',junctions:'Intersections',access:'Alleys & service roads'}[kind]
+  document.title=heading+' · Dallas 1947'
+  root.innerHTML=`<div class="rdHeading"><div><h1>${esc(heading)}</h1></div><span role="status" id="rdCount"></span></div>
    <div class="biKinds">${[['streets','Streets'],['junctions','Intersections'],['access','Alleys & service roads']].map(([k,v])=>`<button data-kind="${k}" aria-pressed="${kind===k}">${v}</button>`).join('')}</div>
    <div class="rdTools" ${kind==='streets'?'':'hidden'}>${filters.slice(0,3).map(select).join('')}<button id="rdMore" aria-expanded="${expanded}" aria-controls="rdExtra">More filters</button><button id="rdReset">Clear filters</button></div>
    <div class="rdTools" id="rdExtra" ${kind==='streets'&&expanded?'':'hidden'}>${filters.slice(3).map(select).join('')}</div>
@@ -200,6 +201,7 @@ const streetPages=(()=>{
   }
   $('.biKinds').onclick=e=>{
    const k=e.target.closest('[data-kind]')?.dataset.kind
+   if(k&&website&&kind!==k)return navigateAtlas({streets:'streets',junctions:'intersections',access:'alleys'}[k])
    if(k){kind=k;query='';directoryY=0;directory(root)}
   }
   root.onchange=e=>{values[e.target.dataset.filter]=e.target.value;render()}
@@ -286,12 +288,21 @@ const streetPages=(()=>{
   if(!/^(buildings|routes)\//.test(next))returnLink=''
   route=next
  }
- function show(current){
+ function prepareData(){
   if(!data){
    data=city.streetRegister.streets.map(prepare)
    base=city.objects.filter(o=>['building','street'].includes(o.type)).flatMap(o=>
     o.paths.filter(p=>p.length>1).map(points=>({building:o.type==='building',points,d:svgPath(points)})))
   }
+ }
+ function preview(id){
+  prepareData()
+  const r=data.find(row=>row.id===id)
+  return r?chart(r,null,false,true):''
+ }
+ function show(current,category){
+  prepareData()
+  if(category&&category!==kind){kind=category;query='';directoryY=0}
   const root=$('#streets'),[,id,code]=current.split('/')
   const r=data.find(o=>o.id===id),s=r?.rows.find(t=>short(t.id)===code)
   root.style.paddingBottom=''
@@ -328,5 +339,5 @@ const streetPages=(()=>{
    directory($('#streets'))
   }
  }
- return {before,show,auditChanged,get detail(){return route.startsWith('streets/')},get returnLink(){return returnLink}}
+ return {before,show,preview,auditChanged,get detail(){return route.startsWith('streets/')},get returnLink(){return returnLink}}
 })()

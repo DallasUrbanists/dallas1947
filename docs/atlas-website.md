@@ -1,8 +1,16 @@
 # The Atlas as a website
 
-Design proposal and interactive reading sample · December 30, 2026
+Stage 1 implementation and migration plan · December 30, 2026
 
-[Open the local preview](../reports/atlas-website.html) · [Source and browser checks](../atlas/site/) · [Existing Atlas](../atlas/index.html)
+[Open the Atlas](../atlas/index.html) · [Stage 1 browser checks](../tests/website-browser.cjs) · [Design preview](../reports/atlas-website.html)
+
+## Stage 1 · Site shell
+
+Home is the standalone entry point. The physical and service indexes, breadcrumbs, global search, saved theme, Reader’s guide and audit-only navigation surround the existing renderers. The standalone shell and game frame share data and rendering code. The game retains its compact navigation and parent-owned history. The public host and game access settings are unchanged.
+
+Try [Main Street](../atlas/index.html#streets/RD-001), [Track 8](../atlas/index.html#stations/ST-001/T008), [North leads](../atlas/index.html#railroads/RR-003/L001) or [How Dallas fits together](../atlas/index.html#guide/system). Use Back after opening an entry from a scrolled catalogue. Reload to check the theme and index preference.
+
+The header’s World Map link goes to the full map in Stage 1. Project opens a short introduction and Play opens the local game. The route leaflet, specialist inspectors and photograph catalogue retain their current presentation. The remaining design below includes later stages. In particular, try the gallery and floating map instructions in the separate design preview.
 
 ## A first visit
 
@@ -10,7 +18,7 @@ A traveler arrives at Dallas Union Terminal. She opens the station, finds the Ho
 
 **Give each subject one permanent address, and give readers several ways to reach it.** The index describes where a subject belongs. Cards describe how it connects to other subjects. Back remembers how the reader arrived. The map can stay with the reader throughout the visit.
 
-### Try it
+### Try the design preview
 
 1. Open **Dallas Union Terminal** on Home. Follow a call, then its railroad. Check the breadcrumb after each jump. The building, station and yard have separate records.
 2. Open **Routes**. Set **Show on all** to **World Map**. Change a single picture, open the lightbox, then the card. Return to the catalogue and reload.
@@ -148,4 +156,4 @@ For launch, prefer canonical paths such as `/stations/ST-001` and `/streets/RD-0
 
 Run `node atlas/site/build.mjs` after generating the current Atlas. Open `reports/atlas-website.html`. With Playwright available run `node atlas/site/check.cjs` and add `--online` to exercise live comparison tiles. The HTML and screenshots are local reports. Source is in `atlas/site/`. The shipping build is unchanged.
 
-The sample adapts 435 entries. It uses real plates, route paths, a subset of the evidence and two embedded photographs. Cards with no second illustration can use a locator or close-up. The sample shows representative relationships and compact summaries. It does not port the full specialist inspectors, timetables, photo archive, 3D views, game integration or coverage workflow. The relationship illustrations are simple linked diagrams. The two map renderers demonstrate shared colors and controls. Exact label placement, road classification, zoom parity and 1947 coverage still need production work. The 2026 comparison uses live OpenFreeMap data and requires a connection. The local HTML keeps thumbnail choices in the browser where storage is available.
+The sample adapts 435 entries. It uses real plates, route paths, a subset of the evidence and two embedded photographs. Cards with no second illustration can use a locator or close-up. The sample shows representative relationships and compact summaries. The standalone Atlas retains the specialist inspectors, timetables, 3D views and coverage workflow. The relationship illustrations are simple linked diagrams. The two preview map renderers demonstrate shared colors and controls. Exact label placement, road classification, zoom parity and 1947 coverage still need production work. The 2026 comparison uses live OpenFreeMap data and requires a connection. The local HTML keeps thumbnail choices in the browser where storage is available.
