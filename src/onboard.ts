@@ -144,7 +144,7 @@ function paintRide(){
  if((rideTarget&&rideTarget.key!==key)||(rideBoost&&rideBoost.key!==key))cancelReminder()
  if(!key&&ridePaint==='off')return
  const a=rideSummary(),active=!!a
- const showMap=active&&!!gamePage&&atlasDialog.open
+ const showMap=active&&!!gamePage&&atlasDialog.open&&!(windowMap&&servicePanel(panel))
  const journeyPage=panel==='passenger'||panel==='lines'&&aboard()
  const showPanel=active&&!!panel&&panel!=='atlas'&&(!journeyPage||$('dialog').scrollTop>165)
  const showHud=active&&!panel&&!windowMap&&(!!rideTarget||mode==='coach'||!hudOn('infoBox'))

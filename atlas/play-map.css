@@ -138,3 +138,18 @@
  .playMap #game-map #gmInfo,.playMap #game-map #gmLayers{top:6px;max-height:calc(100% - 12px);width:calc(100% - 16px);left:8px;right:auto;z-index:6}
  .playMap #game-map:has(:is(#gmInfo,#gmLayers):not([hidden])) :is(.gmTools,.gmZoom,#gmBar){visibility:hidden}
 }
+/* Paired transit uses the parent clock and journey bar. */
+.playMap.windowedMap.pairedMap>header{display:none}
+.playMap.windowedMap.pairedMap main>nav{min-height:46px;padding:1px 6px}
+.playMap.windowedMap.pairedMap #game-map .gmZoom{bottom:12px}
+.playMap #closePair:not([hidden]){
+ display:flex;order:5;align-items:center;justify-content:center;flex:0 0 44px;height:44px;padding:0;
+ font:24px/1 system-ui;border:0;background:transparent;color:#15463c;border-radius:5px
+}
+.playMap #closePair:hover{background:#e4e6d6}
+.playMap #closePair::after{display:none}
+@media(max-width:400px){
+ .playMap.windowedMap.pairedMap main>nav{gap:2px;padding-inline:3px}
+ .playMap.windowedMap.pairedMap main>nav button[data-play]{padding-inline:7px}
+ .playMap main>nav:has(#gmSearch:focus) #closePair{visibility:hidden}
+}

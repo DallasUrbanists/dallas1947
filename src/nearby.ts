@@ -21,19 +21,28 @@ function updatePinAction(){
   bindDestination('servicePin',{name:p.station||p.names[stop],center:p.points[stop]})
  }
 }
+let nearbyOrigin=null
+function nearbyMoved(){
+ if(!nearbyOrigin)return true
+ const [x,y]=atlasFeet(passengerFix())
+ return Math.hypot(x-nearbyOrigin[0],y-nearbyOrigin[1])>=100
+}
 function nearbyPage(){
  const here=atlasFeet(passengerFix())
+ nearbyOrigin=here
  const matches=nearbyTransfers(null,here,sec,5280,8)
- const label=uiPlace(player)
+ const label=uiHere()
  $('contents').innerHTML='<div class="serviceBook"><div class="departingFrom"><strong>'+transitEsc(label)+'</strong><time>'+clock(sec,false)+'</time></div>'+
   (matches.length?'<h4 class="groupHead">Within a mile · Next hour</h4>'+
    '<div class="navList">'+matches.map(({q,stop,distance,when},k)=>
     '<button class="serviceRow" id="nearTrip'+k+'">'+serviceBadge(q)+'<span><b>'+transitEsc(q.label)+'</b><small>'+
     transitEsc(q.station||q.names[stop])+' · '+(distance<35?'At stop':playerDistance(distance*.3048))+'</small></span><time>'+transitClock(when)+'</time></button>').join('')+'</div>':
    '<p>No departures within a mile in the next hour.</p>')+
-  '<div class="serviceTools"><button class="chip" id="nearMap">Nearby on map</button>'+
+  '<div class="serviceTools"><button class="chip" id="nearMap">Show map</button>'+
+  '<button class="chip" id="nearTerminals">Stations &amp; terminals</button>'+
   (uiTrail.at(-1)?.page==='transit'?'':'<button class="chip" id="nearAll">All services</button>')+'</div></div>'
  matches.forEach(({q,stop,d,j},k)=>$('nearTrip'+k).onclick=()=>{selectTransit(q,stop,d,j);show('timetable')})
- $('nearMap').onclick=()=>openAtlas('nearMap','game-map',{view:'nearby'})
+ $('nearTerminals').onclick=()=>show('departures')
+ serviceTools()
  if($('nearAll'))$('nearAll').onclick=()=>show('transit')
 }

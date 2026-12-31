@@ -1473,6 +1473,7 @@ function mapWindowControl(available,floating,parentPanel,compact,split){
  document.body.classList.toggle('splitGame',!!split)
  document.body.classList.toggle('compactGame',!!compact)
  document.body.classList.toggle('windowedMap',!!floating)
+ if(!floating)document.body.classList.toggle('pairedMap',false)
  action.hidden=(!available&&!compact)||floating
  $('#playBack').hidden=!parentPanel||floating||split
 }
@@ -1522,6 +1523,7 @@ if(embedded){
  document.addEventListener('focusin',e=>{if(editing(e))releaseWalk()})
  document.addEventListener('visibilitychange',releaseWalk)
  window.addEventListener('blur',releaseWalk)
+ $('#closePair').onclick=()=>window.parent.postMessage('dallas1947:close-atlas','*')
  $('#playWindow').onclick=()=>window.parent.postMessage('game-map:window','*')
  $('#playClock').onclick=()=>control('pause')
  $('#mapSlower').onclick=()=>control('slower')
@@ -1532,7 +1534,9 @@ if(embedded){
   if(key){e.preventDefault();if(!e.repeat)control(key)}
  })
  window.addEventListener('message',e=>{
+  if(e.source===window.parent&&playNavigation&&e.data?.type==='service-view'){map.guide.companion(e.data);return}
   if(e.source===window.parent&&playNavigation&&e.data?.type==='map-window'){
+   map.guide.allowPair(e.data.companion)
    mapWindowControl(e.data.available,e.data.floating,e.data.parentPanel,e.data.compact,e.data.split);return
   }
   if(e.source===window.parent&&e.data?.type==='game-live'&&playNavigation){map.pulse(e.data);return}

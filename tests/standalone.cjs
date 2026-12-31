@@ -1395,7 +1395,7 @@ function header(name){
 assert.match(html,/id="back" hidden>‹  Back</)
 assert.doesNotMatch(html,/← Back|class="dialogBrand"/)
 // An Atlas visit preserves the title or menu beneath the native dialog.
-ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
+ids.atlasDialog.show=ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
 ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
 ids.atlasFrame.contentWindow={postMessage:noop}
 ids.atlas.onclick()

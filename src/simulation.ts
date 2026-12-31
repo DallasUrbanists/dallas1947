@@ -137,7 +137,7 @@ function refreshLivePanel(now){
    return
   }
   rideSignature=signature
- }else if(!opened&&!changed)return
+ }else if(!opened&&!changed&&!nearbyMoved())return
  const focus=document.activeElement?.id,top=$('dialog').scrollTop
  if(panel==='passenger')passengerPage()
  else nearbyPage()

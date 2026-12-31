@@ -56,10 +56,11 @@ module.exports=(state,ids,listeners,step)=>{
  stale()
  assert.equal(state('mode'),'local')
  const posts=[]
- ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
+ ids.atlasDialog.show=ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
  ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
  ids.atlasFrame.contentWindow={postMessage:v=>posts.push(v)}
  ids.rideMap.onclick()
+ assert(state("windowMap&&panel==='timetable'&&transitChoice.p.key===riding.route"))
  const send=command=>listeners.message({source:ids.atlasFrame.contentWindow,data:{type:'game-time',command}})
  const fix=state("JSON.stringify(passengerFix())")
  run(500,16)

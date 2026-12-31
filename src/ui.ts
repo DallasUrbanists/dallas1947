@@ -259,12 +259,13 @@ const playPanels=new Set(['game-menu','settings','camera','controls','graphics',
 // The Seventh car shares its journey page with the on-foot line picker.
 const shuttleJourneyOpen=which=>which==='lines'&&aboard()
 function livePanel(which=panel){
- return (playPanels.has(which)||shuttleJourneyOpen(which))&&mode!=='intro'&&!mapOnly&&!viewing&&!trial&&!blink
+ return (playPanels.has(which)||servicePanel(which)||shuttleJourneyOpen(which))&&mode!=='intro'&&!mapOnly&&!viewing&&!trial&&!blink
 }
 function sceneInput(){
  return !blink&&(!panel||livePanel()||panel==='atlas'&&(splitMap||mapWalk.size>0))
 }
 function uiBeforePanel(which:string){
+ if(compactService()&&!servicePanel(which))closeAtlas()
  uiRemember(which)
  resetTouch()
  if(!panel){saveSession();resetDialogMotion();uiFocus=document.activeElement}
@@ -278,7 +279,7 @@ function uiAfterPanel(which){
  $('hud').setAttribute('data-live',String(live))
  $('dialog').setAttribute('aria-modal',String(!live&&!windowMap))
  $('sheet').setAttribute('data-view',which)
- const travel=mode!=='intro'&&['nearby','transit','streetcars','interurbans','railroads','coaches','buses','location','timetable','neighborhoods'].includes(which)
+ const travel=mode!=='intro'&&['location','neighborhoods'].includes(which)
  $('sheet').setAttribute('data-travel',String(travel))
  const name=shuttleJourneyOpen(which)?'Current journey':which==='neighborhoods'&&mode!=='intro'?'Places':screenNames[which]||'Visitor information'
  $('panelTitle').textContent=name
@@ -290,7 +291,8 @@ function uiAfterPanel(which){
  $('back').textContent='‹  Back'
  $('back').hidden=!uiTrail.length;$('uiTabs').hidden=!uiMapPages.includes(which)
  for(const [id,p] of uiMapTabs)$(id).setAttribute('aria-pressed',String(which===p))
- layoutPanel();if(windowMap)layoutMap()
+ paintPair();layoutPanel();if(windowMap)layoutMap()
+ serviceTools();serviceNotice()
  raiseWindow(false)
  $('dialog').scrollTop=0;$('close').focus({preventScroll:true});measureDialog()
 }

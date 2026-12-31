@@ -101,7 +101,7 @@ function mapWalkInput(data){
 let mapRequest=null
 function syncAtlas(refreshScene=true){
  if(!atlasDialog.open)return
- if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',game:!!gamePage,canWindow:!!gamePage&&!mapOnly&&windowRoom(),floating:windowMap,split:splitMap,compact:!!gamePage&&!!splitLayout(),travel:gamePage?{plans:gamePlans(),places:mapPlaces(),day:activeDay,request:mapRequest,reduced:reduced()}:null,parentPanel:!!atlasParent,playing:mode!=='intro',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,through:r.through,inbound:!!r.inbound,stop:r.stops[r.first??0].name,offset:r.stops[r.first??0].departure}))},'*')
+ if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',game:!!gamePage,canWindow:!!gamePage&&!mapOnly&&windowRoom(),floating:windowMap,split:splitMap,compact:!!gamePage&&!!splitLayout(),travel:gamePage?{companion:!!serviceLayout(),plans:gamePlans(),places:mapPlaces(),day:activeDay,request:mapRequest,reduced:reduced()}:null,parentPanel:!!atlasParent,playing:mode!=='intro',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,through:r.through,inbound:!!r.inbound,stop:r.stops[r.first??0].name,offset:r.stops[r.first??0].departure}))},'*')
  atlasFrame.contentWindow?.postMessage?.('atlas:view:'+(gamePage||atlasTab()||'game-map'),'*')
 }
 let atlasReturn=''
@@ -144,6 +144,7 @@ function closeAtlas(){
  atlasDialog.close()
  if(windowMap){
   windowMap=false;windowDrag=null;gamePage=''
+  paintPair();serviceTools()
   atlasDialog.setAttribute('data-window','false')
   $('mapBar').hidden=$('mapCorner').hidden=true
   if(panel){
@@ -173,7 +174,8 @@ addEventListener('message',(e:MessageEvent)=>{
  if(gamePage&&e.data?.type==='game-time'&&['pause','slower','faster','normal'].includes(e.data.command)){
   timeCommand(e.data.command);return
  }
- if(gamePage&&e.data==='game-map:shown'){sendMapPulse(performance.now(),true);atlasDialog.setAttribute('aria-busy','false');return}
+ if(gamePage&&e.data?.type==='browse-service')return browseFromMap(e.data)
+ if(gamePage&&e.data==='game-map:shown'){serviceNotice();sendMapPulse(performance.now(),true);atlasDialog.setAttribute('aria-busy','false');return}
  if(gamePage&&e.data==='play:journey'){openRidePanel();return}
  if(gamePage&&e.data?.type==='game-service'){
   if(gamePlans().some(p=>p.key===e.data.key))miniSelection=e.data.key

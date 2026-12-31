@@ -1049,6 +1049,40 @@ body[data-split=bottom] #hud #walkPad{bottom:calc(var(--split-height) + var(--sa
 #dialog .rideControls #rideFast:disabled{opacity:.64;cursor:default}
 #dialog .rideControls #arrivalStatus{margin:2px 0;padding:0 2px;color:#873622;font-weight:700}
 @media(max-width:420px){.rideRibbon:has(.rideLeave:not([hidden])) i{display:none}}
+/* The same transit panel owns the controls with or without the map. */
+#sheet[data-live=true] .serviceBook .serviceRow{grid-template-columns:45px minmax(0,1fr) auto;gap:8px;padding-inline:2px}
+#sheet[data-live=true] .serviceBook .serviceRow time{white-space:nowrap;font-size:13px}
+#sheet[data-live=true] .serviceBook .serviceTools{gap:6px;margin:0 0 12px}
+#sheet[data-live=true] .serviceBook :is(.serviceTools,.serviceActions) .chip{font-size:13px;padding-inline:8px}
+#sheet[data-live=true] .serviceBook .serviceTools .chip[aria-pressed=true],#sheet[data-live=true] #serviceMap[aria-pressed=true]{background:#dce5ce}
+#sheet[data-live=true] .serviceBook .serviceActions .primary{flex-basis:100%}
+#sheet[data-live=true] .serviceBook .serviceFields{gap:8px}
+#sheet[data-live=true] .serviceBook>.serviceTools+.serviceFields{grid-template-columns:1fr}
+#sheet[data-live=true] .serviceBook .serviceHeading{grid-template-columns:48px minmax(0,1fr)}
+#sheet[data-live=true] .serviceBook #serviceTimes>*{grid-template-columns:102px 1fr;padding-inline:4px;font-size:14px}
+#sheet[data-live=true] .serviceBook #serviceTimes time{overflow-wrap:normal}
+body:is([data-pair=side],[data-pair=stack]) #atlasDialog[data-window=true]{
+ inset:var(--safe-top) auto auto var(--safe-left);border:none;border-radius:0;box-shadow:none
+}
+body:is([data-pair=side],[data-pair=stack]) #sheet[data-live=true]{
+ inset:var(--safe-top) var(--safe-right) var(--safe-bottom) auto;padding:0;width:var(--safe-width);height:var(--safe-height);align-items:end;justify-items:end
+}
+body:is([data-pair=side],[data-pair=stack]) #sheet[data-live=true] #dialog{
+ width:100%;height:100%;max-height:100%;border-radius:0;padding-inline:12px;margin:0
+}
+body:is([data-pair=side],[data-pair=stack]) #sheet[data-live=true] #dialog #panelBar{margin-inline:-12px}
+body:is([data-pair=side],[data-pair=stack]) #hud{visibility:hidden}
+body[data-pair=stack] #atlasDialog[data-window=true]{width:var(--safe-width);height:calc(.44 * var(--safe-height))}
+body[data-pair=stack] #sheet[data-live=true]{height:calc(.56 * var(--safe-height));top:auto}
+body[data-pair=side] #atlasDialog[data-window=true]{width:calc(.51 * var(--safe-width));height:var(--safe-height)}
+body[data-pair=side] #sheet[data-live=true]{width:calc(.49 * var(--safe-width))}
+
+/* In short panes the ride alert scrolls with the controls so a focused
+   departure is never obscured underneath two sticky rows. */
+@media(max-height:500px),(max-height:750px) and (orientation:portrait){
+ body:is([data-pair=side],[data-pair=stack]) #sheet #panelTrip{position:relative;top:auto}
+ body:is([data-pair=side],[data-pair=stack]) #sheet #dialog:has(#panelTrip:not([hidden])){scroll-padding-top:70px}
+}
 </style></head>
 <body data-input="desktop"><div id="safeBounds" aria-hidden="true"></div><canvas id="view" tabindex="0" aria-label="3D Dallas. Press K for camera controls. Use W A S D to walk, arrow keys to look, E to interact and M for the map."></canvas><div id="titleReel" aria-hidden="true"></div><div class="wash"></div>
 <div id="eyelids" hidden aria-hidden="true"></div>

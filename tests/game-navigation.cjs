@@ -45,7 +45,8 @@ module.exports=function checkMap(state,ids,listeners){
  const post=data=>env.window.message({source:parent,data})
  ids.atlasDialog.show=ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
  ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
- ids.atlasFrame.contentWindow={postMessage:post}
+ let compactFallback=false
+ ids.atlasFrame.contentWindow={postMessage:msg=>post(compactFallback&&msg?.travel?{...msg,travel:{...msg.travel,companion:false}}:compactFallback&&msg?.type==='map-window'?{...msg,companion:false}:msg)}
  const map=vm.runInContext('map',env)
  const click=dataset=>root.onclick({target:{closest:()=>({dataset})}})
  const plans=state('gamePlans()')
@@ -93,6 +94,59 @@ module.exports=function checkMap(state,ids,listeners){
  fix(0)
  assert(Math.abs(shift())<.001,'reduced motion snaps to fix')
  console.log('Map follow midpoint, pause cancellation and reduced motion passed')
+ // Exercise the real cross-frame requests first, then the self-contained
+ // timetable fallback used for title previews and exceptionally small windows.
+ map.guide.openTab('nearby')
+ assert.equal(last.type,'browse-service')
+ send(last)
+ assert(state("windowMap&&panel==='nearby'&&livePanel()&&sceneInput()"))
+ assert.match(ids.contents.innerHTML,/Within a mile/)
+ assert(info.hidden)
+ ids.nearTrip0.onclick()
+ assert.equal(state('panel'),'timetable')
+ assert.deepEqual(map.guide.point,state('transitChoice.p.points[transitChoice.stop]'))
+ ids.back.onclick()
+ map.guide.openTab('routes');send(last)
+ assert.equal(ids.serviceCount.textContent,'81 services')
+ ids.serviceSearch.value='Belmont';ids.serviceSearch.oninput()
+ const chosen=plans.find(p=>p.id==='drt-1')
+ ids['service'+chosen.key].onclick()
+ ids.reverseService.onclick()
+ ids.serviceStop.value='2';ids.serviceStop.onchange()
+ ids.serviceTrip.value='1';ids.serviceTrip.onchange()
+ assert.deepEqual(map.guide.point,state('transitChoice.p.points[2]'))
+ ids.fitService.onclick();ids.centerService.onclick()
+ for(const [w,h,layout] of [[390,844,'stack'],[844,390,'side'],[1280,720,'window']]){
+  state('innerWidth='+w+';innerHeight='+h+';layoutWindows()')
+  assert.equal(state('serviceLayout()'),layout)
+  assert(state("windowMap&&panel==='timetable'&&transitChoice.p.id==='drt-6'&&transitChoice.trip===1&&transitChoice.stop===2"))
+ }
+ ids.serviceMap.onclick()
+ assert(state("!atlasDialog.open&&panel==='timetable'"))
+ ids.serviceMap.onclick()
+ assert(state("windowMap&&panel==='timetable'&&mapRequest.trip===1"))
+ ids.back.onclick()
+ assert.equal(ids.serviceSearch.value,'Belmont')
+ for(const p of plans){
+  map.guide.pickPlan(p,p.first);send(last)
+  assert.equal(state('transitChoice.p.key'),p.key)
+  assert.deepEqual(map.guide.point,p.points[p.first])
+  assert(info.hidden)
+ }
+ const unchanged=state('transitChoice')
+ for(const bad of [{key:-10000},{stop:-1},{stop:1.5},{page:'settings'}])send({...last,...bad})
+ assert.equal(state('transitChoice'),unchanged)
+ ids.back.onclick()
+ assert.equal(ids.serviceSearch.value,'Belmont')
+ state('innerWidth=390;innerHeight=844;layoutWindows()')
+ ids.close.onclick()
+ assert(state("atlasDialog.open&&!windowMap&&panel==='atlas'"))
+ send('play:resume')
+ assert.equal(snapshot(),before)
+ state('innerWidth=1280;innerHeight=720;layoutWindows()')
+ console.log('2.0 08 · Single transit panel, 143 map selections, stop and trip sync, filters, compact rotation, invalid requests and map return passed')
+ compactFallback=true
+ ids.mapBtn.onclick()
  map.guide.openTab('nearby')
  assert.match(info.innerHTML,/Nearby services/)
  assert.match(info.innerHTML,/Main &amp; Akard/)
@@ -293,11 +347,13 @@ module.exports=function checkMap(state,ids,listeners){
  send('play:resume')
  assert.equal(snapshot(),before)
  console.log('Player Experience 11 · In-world departures, stop selection, HUD pin, map synchronization and clearing passed')
+ compactFallback=false
  for(const id of ['drt-1','drt-6','drt-23','ter-denison-line',plans.find(p=>p.kind==='coach').id,plans.find(p=>p.kind==='rail').id]){
   const p=plans.find(x=>x.id===id&&!x.reverse)
   ids.mapBtn.onclick()
-  map.guide.pickPlan(p,p.first)
-  click({action:'meet'});send(last)
+  map.guide.pickPlan(p,p.first);send(last)
+  assert(state("windowMap&&panel==='timetable'"))
+  ids.serviceMeet.onclick()
   assert.equal(state('panel'),'')
   assert.equal(state('mode'),'foot')
   assert.equal(state('activeDay'),3)
@@ -312,9 +368,11 @@ module.exports=function checkMap(state,ids,listeners){
    ids.journey.onclick()
    assert.equal(state('panel'),'passenger')
    ids.rideMap.onclick()
-   assert.match(info.innerHTML,/Timetable/)
+   assert(state("windowMap&&panel==='timetable'&&transitChoice.p.key===riding.route"))
+   assert(info.hidden)
    assert.equal(select('#routes').hidden,true)
-   assert.equal(ids.mapTrip.hidden,false)
+   assert.equal(ids.panelTrip.hidden,false)
+   assert.equal(ids.mapTrip.hidden,true)
    dispatch('keydown','n')
    assert.equal(last,'play:journey')
    send(last)
@@ -322,6 +380,8 @@ module.exports=function checkMap(state,ids,listeners){
    ids.back.onclick()
    assert(ids.atlasDialog.open)
    send('play:resume')
+   assert.equal(state('panel'),'timetable')
+   ids.close.onclick()
    assert.equal(state('mode'),'local')
   }
  }

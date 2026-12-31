@@ -92,7 +92,12 @@ function passengerPage(){
   $('rideLeave').onclick=()=>leaveFromRide(key,at)
  }
  $('rideSeat').onclick=()=>{if(v.key===riding?.key){resume();changeSeat()}}
- $('rideMap').onclick=()=>openAtlas('rideMap','game-map',{view:'journey',key:p.key,day,trip,stop:i})
+ $('rideMap').onclick=()=>{
+  if(!serviceLayout())return openAtlas('rideMap','game-map',{view:'journey',key:p.key,day,trip,stop:i})
+  selectTransit(p,i,day,trip);show('timetable')
+  if(!windowMap)toggleServiceMap('serviceMap')
+  else serviceNotice('fit')
+ }
  $('rideSchedule').onclick=()=>{selectTransit(p,i,day,trip);show('timetable')}
  bindConnections(links)
 }

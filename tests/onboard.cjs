@@ -41,9 +41,8 @@ module.exports=(state,ids)=>{
  ids.rideFast.onclick()
  assert.equal(state('simulation.rate'),8)
  ids.rideSchedule.onclick()
- assert.equal(ids.sheet['data-live'],'false')
- assert.equal(ids.sheet['data-travel'],'true')
- assert(ids.view.inert)
+ checkJourney()
+ assert.equal(state('panel'),'timetable')
  run(1)
  assert.equal(ids.panelTrip.hidden,false)
  assert.equal(ids.panelTripName.textContent,call.name)
@@ -115,7 +114,7 @@ module.exports=(state,ids)=>{
   run(3)
   assert(state("simulation.paused&&rideTarget.stage==='open'&&canStepOff()"),kind+' terminal pause')
  }
- console.log('Current journey · left, right and bottom projection, nonmodal input on Belmont, Seventh and Track 1, timetable isolation passed')
+ console.log('Current journey · left, right and bottom projection, nonmodal input on Belmont, Seventh and Track 1, live timetable passed')
  console.log('2.0 07 · Scheduled coach and passenger railroad inbound alerts passed')
  console.log('2.0 07 · Belmont reminders, transfer walking allowance, menu and map alerts, pause, safe alighting, missed stop, departure, cancellation, Seventh, Track 1 and Denison passed')
 }

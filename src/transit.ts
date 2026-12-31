@@ -22,7 +22,7 @@ let transitBrowse={group:'',query:'',scroll:0},transitChoice=null
 function transitPage(group=''){
  if(!uiReturning)transitBrowse={group,query:'',scroll:0}
  const state=transitBrowse,playing=mode!=='intro'
- const current=mode==='local'||aboard()
+ const current=mode==='local'||mode==='coach'||aboard()
  $('contents').innerHTML='<div class="serviceBook">'+(playing?'<div class="serviceTools">'+
   '<button class="chip" id="tour">'+(current?'Current journey':'Nearby departures')+'</button>'+
   '<button class="chip" id="terminalBoard">Stations &amp; terminals</button>'+
@@ -34,7 +34,7 @@ function transitPage(group=''){
   '<div id="serviceList"></div></div>'
  if(playing){
   $('tour').onclick=current?currentJourney:()=>uiTrail.at(-1)?.page==='nearby'?uiBack():show('nearby')
-  $('routeMap').onclick=()=>openAtlas('routeMap','game-map',{view:'routes',filter:state.group,query:state.query})
+  $('routeMap').onclick=()=>toggleServiceMap('routeMap')
   $('terminalBoard').onclick=()=>show('departures')
  }
  const input=$('serviceSearch'),select=$('serviceGroup'),list=$('serviceList')
@@ -124,6 +124,7 @@ function timetablePage(focus=''){
   '<div class="serviceActions"><button class="primary" id="serviceMeet">'+(arrival?'Meet arrival':p.kind==='rail'?'Meet at platform':'Meet at stop')+' · '+transitClock(when)+'</button>'+
   (mode!=='intro'?'<button class="chip" id="servicePin">Set destination</button>':'')+
   '<button class="chip" id="serviceMap">View on map</button>'+
+  (mode!=='intro'?'<button class="chip" id="fitService" hidden>Fit route</button><button class="chip" id="centerService" hidden>Show stop</button>':'')+
   (p.rows?'<button class="chip" id="serviceRide">'+(p.incoming?'Ride into Dallas':'Ride to city limit')+'</button>':'')+
   (p.kind==='rail'&&p.incoming&&p.outgoing?'<button class="chip" id="serviceExit">Ride to city limit</button>':'')+'</div>'+
   '<h4 class="groupHead">Stop times'+(at(p.names.length-1)>=172800?' · +1 next day, +2 two days later':at(p.names.length-1)>=86400?' · +1 next day':'')+'</h4>'+
@@ -151,7 +152,9 @@ function timetablePage(focus=''){
   const list=$('serviceTimes')
   list.scrollTop=Math.max(0,$('callStop'+stop).offsetTop-list.clientHeight/3)
  }
+ serviceTools()
  if(focus){
+  serviceNotice(focus==='serviceStop'||focus.startsWith('callStop')?'stop':'')
   $('dialog').scrollTop=scroll
   $(focus)?.focus({preventScroll:true})
   $(focus)?.scrollIntoView?.({block:'nearest'})
