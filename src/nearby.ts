@@ -15,6 +15,7 @@ function bindDestination(id,point){
  }
 }
 function updatePinAction(){
+ paintStopShortcut(true)
  if(panel==='location')bindDestination('placePin',{name:placeChoice.name,center:placeChoice.center})
  if(panel==='timetable'){
   const {p,stop}=transitChoice

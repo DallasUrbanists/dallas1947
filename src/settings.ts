@@ -161,7 +161,7 @@ function helpContent(){
  const travel=touch?[['Map and transit','Map'],['Change view','Camera'],['Pause / play','Ⅱ / ▶'],['Simulation speed','Clock · − / +'],['Day & time','Clock or Menu'],['Leave a vehicle','Step off at a stop']]:
   desktop([['Map / mini-map','M / I'],['Nearby or current journey','N'],['Downtown places','B'],['Pause / play','Z'],['Slower / faster','[ / ]'],['Day & time','T'],['Camera / switch view','K / Q'],['Vehicle camera','J']])
  return '<div class="preferences">'+section('Getting around',move)+section('Travel and views',travel)+
-  '<p>Board at an open door. In Journey, choose a stop for a reminder, check connections or speed up the ride.</p>'+
+  '<p>Board at an open door. Choose a reminder in Journey or on your trip’s timetable. Places suggests a stop when your ride comes within ¼ mile.</p>'+
   '<p>Switch between Nearby, Routes and Places without losing your selections. Choose the active section again to see its list.</p>'+
   '<p>Follow me keeps you in view. Pan to browse freely.'+(touch?' Choose Split on a phone to walk beside the map.':' Use WASD to walk on the map and the arrow keys to pan.')+'</p>'+
   (windowRoom()?'<p>Drag a panel by its title. Choose Window on the map to keep it beside the game.'+(touch?'':' Press M in Settings to open the map alongside it.')+'</p>':'')+

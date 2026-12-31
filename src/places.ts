@@ -75,8 +75,8 @@ function placePage(){
  const extra=({2:['View the clock',()=>toggleView('bank')],3:['Browse the windows',()=>visitNeiman(true)],6:['View Pegasus',()=>toggleView('horse')]})[p.i]
  const subject=({0:'titche',3:'main',6:'landmarks',7:'landmarks'})[p.i]||(p.name==='Skillern’s'?'history':'')
  $('contents').innerHTML='<div class="serviceBook placeIntro">'+travelBar('placeMap')+'<h3>'+transitEsc(p.name)+'</h3><p>'+transitEsc(p.note)+'</p>'+
-  (playing?'<div id="placeDistance" class="serviceSummary">'+placeDirection()+'</div>':'')+
-  '<div class="serviceActions"><button class="primary" id="placeVisit">Visit now</button>'+
+  (playing?'<div id="placeDistance" class="serviceSummary">'+placeDirection()+'</div>'+stopShortcut():'')+
+  '<div class="serviceActions"><button class="primary" id="placeVisit">'+(runKey()?'Leave ride &amp; visit':'Visit now')+'</button>'+
   (playing?'<button class="chip" id="placePin">Set destination</button>':'')+
   (playing?'':'<button class="chip" id="placeMap">View on map</button>')+
   (playing?'<button class="chip" id="placeCenter" hidden>Center on place</button>':'')+'</div>'+
@@ -93,6 +93,7 @@ function placePage(){
  if(extra)$('placeSpecial').onclick=()=>go(()=>{p.visit();extra[1]()})
  if(playing){
   bindDestination('placePin',pin)
+  paintStopShortcut(true)
   const board=$('placeBoard')
   board.ontoggle=()=>{if(board.open&&panel==='location')placeBoard()}
   if(uiReturning&&returnBoardOpen){board.open=true;placeBoard()}

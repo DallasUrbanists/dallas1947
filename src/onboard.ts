@@ -49,6 +49,67 @@ function rideCalls(){
  }
  return calls
 }
+// Offer one upcoming call on the occupied run. A place is a geographic
+// hint only. A timetable must identify the exact scheduled vehicle.
+function stopSuggestion(){
+ if(!runKey()||blink||crossing||rideTarget?.stage==='open')return null
+ if(panel==='timetable'){
+  if(mode!=='local'||!riding)return null
+  const {p,day,trip}=tripNow(),c=transitChoice
+  if(c.p.key!==p.key||c.day!==day||c.trip!==trip)return null
+  const call=rideCalls().find(q=>q.i===c.stop)
+  return call?{call,detail:'On this trip'}:null
+ }
+ const place=panel==='location'?placeChoice:mapDestination
+ if(!place)return null
+ let best=null,distance=1320
+ for(const call of rideCalls()){
+  if(!call.point||!Number.isFinite(call.eta))continue
+  const d=Math.hypot(call.point[0]-place.center[0],call.point[1]-place.center[1])
+  if(d<distance||!best&&d===distance){best=call;distance=d}
+ }
+ if(!best)return null
+ const where=panel==='location'?'this place':place.name
+ return {call:best,detail:playerDistance(distance*.3048)+' from '+where+' · straight line'}
+}
+function stopShortcut(){
+ return runKey()?'<button id="stopReminder" hidden><strong id="stopReminderName"></strong><small id="stopReminderDetail"></small></button>':''
+}
+let reminderView=''
+function paintStopShortcut(force=false){
+ if(!['timetable','location','passenger'].includes(panel)&&!shuttleJourneyOpen(panel))return
+ if(!force&&!runKey())return
+ const button=$('stopReminder')
+ if(!button)return
+ const key=runKey(),v=mode==='local'?riding:null
+ const signature=[panel,key,v?.stop,v?.open,v?.turning,aboard()?train.next:null,train.dir,
+  !!crossing,!!blink,rideTarget?.i,rideTarget?.stage,mapDestination?.name,mapDestination?.center].join('/')
+ if(!force&&signature===reminderView)return
+ reminderView=signature
+ const suggestion=stopSuggestion()
+ button.hidden=!suggestion
+ if(!suggestion){
+  button.onclick=null
+  if(document.activeElement===button)$('close').focus({preventScroll:true})
+  return
+ }
+ const {call,detail}=suggestion
+ const selected=rideTarget?.i===call.i
+ const verb=selected?'Cancel reminder':rideTarget?'Move reminder to':'Remind me at'
+ hudText('stopReminderName',verb+(selected?' · ':' ')+call.name)
+ hudText('stopReminderDetail',detail)
+ button.setAttribute('data-selected',String(selected))
+ const owner=panel,prior=rideTarget
+ button.onclick=()=>{
+  // A live stop may have passed between pointer-down and activation.
+  if(panel!==owner||runKey()!==key||rideTarget!==prior||stopSuggestion()?.call.i!==call.i)return
+  requestArrival(selected?-1:call.i)
+  if(panel==='passenger')passengerPage()
+  else if(shuttleJourneyOpen(panel))renderShuttleControls()
+  else paintStopShortcut(true)
+  $('stopReminder')?.focus({preventScroll:true})
+ }
+}
 function requestArrival(i){
  cancelReminder()
  const call=rideCalls().find(q=>q.i===i)
@@ -189,12 +250,13 @@ function rideControls(){
  const dropdown=calls.length?settingChoice('alightAt','Remind me at',options,rideTarget?String(rideTarget.i):'off'):''
  const fast=canStepOff()||calls.length||rideBoost||Number.isFinite(riding?.exitIn)&&riding.exitIn>43
  if(!dropdown&&!fast)return ''
- return '<div class="rideControls preferences">'+dropdown+
+ return '<div class="rideControls preferences">'+stopShortcut()+dropdown+
   (rideTarget?'<p id="arrivalStatus"></p>'+settingSwitch('pauseOnArrival','Pause at my stop',uiPrefs.pauseOnArrival)+
    settingSwitch('arrivalBell','Arrival sound',uiPrefs.arrivalBell):'')+
   (fast?'<button class="chip" id="rideFast"></button>':'')+'</div>'
 }
 function bindRideControls(){
+ paintStopShortcut(true)
  function redraw(focus){
   if(panel==='passenger')passengerPage()
   else if(panel==='lines')renderShuttleControls()

@@ -100,6 +100,8 @@ function timetablePage(focus=''){
  const branch=p.id==='drt-22'&&!p.reverse?gamePlans().find(q=>q.id==='drt-23'&&!q.reverse):null
  const earlier=when!=null&&day===activeDay&&when<(mode==='intro'?startingGameTime():sec)
  const title=transitEsc(p.label)
+ const meetLabel=runKey()?(arrival?'Jump to arrival':p.kind==='rail'?'Jump to platform':'Jump to stop'):
+  arrival?'Meet arrival':p.kind==='rail'?'Meet at platform':'Meet at stop'
  const other=mate&&(mate.kind==='local'?mate.code+' '+mate.to:'To '+mate.to)
  const calls=when==null?'':p.names.map((name,i)=>{
   const label='<time>'+transitClock(at(i))+'</time><span>'+transitEsc(name)+'</span>'
@@ -110,11 +112,11 @@ function timetablePage(focus=''){
   '<div class="serviceWay"><strong>'+transitEsc(p.names[0])+' → '+transitEsc(p.names.at(-1))+'</strong>'+
   (mate?'<button id="reverseService" class="chip">⇄ '+transitEsc(other)+'</button>':'')+
   (branch?'<button class="chip" id="serviceBranch">23 Lakewood</button>':'')+'</div>'+
-  (stops.filter(Boolean).length>1?field('serviceStop',arrival?'Arrival stop':'Board at',stops,stop):'<div class="serviceStation">'+transitEsc(p.station||p.names[stop])+'</div>')+
+  (stops.filter(Boolean).length>1?field('serviceStop',arrival?'Arrival stop':runKey()?'Stop':'Board at',stops,stop):'<div class="serviceStation">'+transitEsc(p.station||p.names[stop])+'</div>')+
   '<div class="serviceFields">'+field('serviceDay','Service day',dayLabel,day)+
   (times.length?field('serviceTrip',arrival?'Arrival':'Departure',times.map(transitClock),trip):'')+'</div>'+
   (times.length?'<div class="serviceSummary">'+'<b id="tripEarlier"'+(earlier?'':' hidden')+'>Earlier than game time · </b>'+transitEsc(transitSummary(p,stop,day,trip))+'</div>'+
-  '<div class="serviceActions"><button class="primary" id="serviceMeet">'+(arrival?'Meet arrival':p.kind==='rail'?'Meet at platform':'Meet at stop')+' · '+transitClock(when)+'</button>'+
+  stopShortcut()+'<div class="serviceActions"><button class="primary" id="serviceMeet">'+meetLabel+' · '+transitClock(when)+'</button>'+
   (mode!=='intro'?'<button class="chip" id="servicePin">Set destination</button>':'')+
   (mode==='intro'?'<button class="chip" id="serviceMap">View on map</button>':'')+
   (mode!=='intro'?'<button class="chip" id="fitService" hidden>Fit route</button><button class="chip" id="centerService" hidden>Show stop</button>':'')+
@@ -145,7 +147,7 @@ function timetablePage(focus=''){
   const list=$('serviceTimes')
   list.scrollTop=Math.max(0,$('callStop'+stop).offsetTop-list.clientHeight/3)
  }
- bindCompanionTools()
+ bindCompanionTools();paintStopShortcut(true)
  if(focus){
   syncCompanion(focus==='serviceStop'||focus.startsWith('callStop')?'stop':'')
   $('dialog').scrollTop=scroll

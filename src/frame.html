@@ -1024,6 +1024,15 @@ body[data-split=bottom] #hud #walkPad{bottom:calc(var(--split-height) + var(--sa
 #mapTrip button:first-of-type{max-width:570px;margin:auto}
 #atlasDialog:not([data-window=true]) #mapTrip:not([hidden])~#atlasFrame{height:calc(100% - 46px)}
 #mapTrip{height:46px}
+#sheet #dialog #stopReminder{
+ display:block;width:100%;min-height:48px;margin:8px 0 12px;padding:9px 12px;
+ border:1px solid #77927a;border-left:4px solid #215848;border-radius:6px;
+ background:#e5edd9;color:#123f35;text-align:left;font:600 15px/1.3 system-ui;overflow-wrap:anywhere
+}
+#sheet #dialog #stopReminder[hidden]{display:none}
+#sheet #dialog #stopReminder small{color:#354b3e;font-weight:500;margin-top:2px}
+#sheet #dialog #stopReminder[data-selected=true]{background:#fff4dc;border-color:#ad8354;color:#793a24}
+#sheet #dialog #stopReminder:hover{box-shadow:inset 0 0 0 1px currentColor}
 #dialog .rideControls{border-block:1px solid #d4bc90;padding:3px 0 8px;margin:8px 0}
 #dialog .rideControls .settingLine{min-height:49px}
 #dialog .rideControls select{max-width:58%;text-overflow:ellipsis}

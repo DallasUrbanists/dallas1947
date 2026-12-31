@@ -531,6 +531,14 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  if(livePanel()&&!e.isComposing&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
   const focus=document.activeElement
   const editing=focus?.matches?.('input:not([type=range]),select,textarea,[contenteditable]')
+  // N should behave the same whether focus is in the map or its panel.
+  if(k==='n'&&!editing&&runKey()){
+   if(e.repeat)return
+   if(pairedPanel(panel)){e.preventDefault();openRidePanel();return}
+   if((panel==='passenger'||shuttleJourneyOpen(panel))&&pairedPanel(uiTrail.at(-1)?.page)){
+    e.preventDefault();uiBack();return
+   }
+  }
   const arrow=k.startsWith('arrow')
   if(!editing&&(['w','a','s','d','shift'].includes(k)||arrow&&!focus?.matches?.('input'))){
    if(k!=='shift')e.preventDefault()

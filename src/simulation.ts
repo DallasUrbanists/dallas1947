@@ -108,6 +108,7 @@ function refreshLivePanel(now){
  const opened=livePage!==panel
  const minute=Math.floor(sec/60),changed=liveMinute!==minute
  if(!opened&&second===liveSecond)return
+ paintStopShortcut()
  liveMinute=minute
  livePage=panel;liveSecond=second
  if(panel==='departures')updateTerminalClock()

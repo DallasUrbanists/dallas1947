@@ -1,9 +1,10 @@
 // Player Experience 01. Navigation owns the trail, never the simulation clock.
-const uiTrail:{page:string,focus:string,scroll:number,mapParent?:string,browse?:typeof transitBrowse,choice?:typeof transitChoice,place?:typeof placeChoice,board?:boolean,query?:string}[]=[]
+const uiTrail:{page:string,focus:string,scroll:number,mapParent?:string,browse?:typeof transitBrowse,choice?:typeof transitChoice,place?:typeof placeChoice,board?:boolean,query?:string,restoreMap?:boolean,expanded?:boolean}[]=[]
 let uiReturning=false
 function uiRemember(next:string){
  if(!panel||panel===next||uiReturning||panel==='atlas')return
- uiTrail.push(currentPageState())
+ const restoreMap=compactPair()&&(next==='passenger'||shuttleJourneyOpen(next))
+ uiTrail.push({...currentPageState(),restoreMap,expanded:restoreMap&&panelExpanded})
 }
 function currentPageState(){
  const directory=panel==='transit'||Object.hasOwn(transitKinds,panel)
@@ -31,6 +32,10 @@ function restorePage(parent:typeof uiTrail[number]){
  uiReturning=true
  try{
   show(parent.page)
+  if(parent.restoreMap&&!windowMap&&pairedPanel(panel)&&companionLayout()){
+   toggleCompanionMap('close')
+   if(parent.expanded)sizePanel(true)
+  }
   $('dialog').scrollTop=parent.scroll
   const target=parent.focus&&$(parent.focus)
   if(target&&!target.disabled)target.focus({preventScroll:true})
@@ -67,8 +72,12 @@ function switchDirectory(next){
  }
  let start=uiTrail.length
  while(start&&pairedPanel(uiTrail[start-1].page))start--
- travelTabs.set(section,{current:currentPageState(),trail:uiTrail.splice(start)})
- const saved=travelTabs.get(next)
+ const trail=uiTrail.splice(start)
+ travelTabs.set(section,{current:currentPageState(),trail})
+ // A departure opened from a place or Nearby already has a parent.
+ // Give that live card precedence over an older cached directory.
+ const parent=trail.findLastIndex(item=>travelSection(item.page)===next)
+ const saved=parent>=0?{current:trail[parent],trail:trail.slice(0,parent)}:travelTabs.get(next)
  if(saved){
   travelTabs.delete(next)
   uiTrail.push(...saved.trail)

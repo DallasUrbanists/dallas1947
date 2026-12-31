@@ -265,9 +265,9 @@ function sceneInput(){
  return !blink&&(!panel||livePanel()||panel==='atlas'&&(splitMap||mapWalk.size>0))
 }
 function uiBeforePanel(which:string){
- if(compactPair()&&!pairedPanel(which))closeAtlas()
- if(!pairedPanel(which)&&which!=='atlas'&&!uiReturning)travelTabs.clear()
  uiRemember(which)
+ if(compactPair()&&!pairedPanel(which))closeAtlas()
+ if(!pairedPanel(which)&&which!=='atlas'&&which!=='passenger'&&!shuttleJourneyOpen(which)&&!uiReturning)travelTabs.clear()
  resetTouch()
  if(!panel){saveSession();resetDialogMotion();uiFocus=document.activeElement}
  disposeMap()
