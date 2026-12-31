@@ -40,6 +40,11 @@ for(const [i,f] of title.entries()){
 }
 const buildings=html=>data(html,'\nconst buildings='),catalog=html=>data(html,'\nconst linesCatalog=')
 const bs=buildings(map),ls=catalog(map)
+const coverage=data(map,'\nconst atlasCoverage=')
+assert.deepEqual(coverage,data(atlas,'\nconst atlasCoverage='))
+const portraits=coverage.groups.flatMap(g=>g.rows).find(row=>row.key==='buildings')
+assert.equal(portraits.counts.identified,bs.length)
+if(portraits.counts.stale)console.warn('Atlas building checks are stale. Run npm run coverage:review to refresh the test record.')
 let photos=0
 for(const b of bs){
  b.plate=bytes(b.plate)
