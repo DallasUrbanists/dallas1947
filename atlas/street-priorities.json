@@ -13,7 +13,7 @@
       "rank": 1,
       "group": 1,
       "street": "Record",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "County Records Building (508–514 Elm, 511 Main, 101–115 N Record)",
         "Dallas County women’s rest room (511–513 Commerce, 115 S Jefferson)",
@@ -60,7 +60,8 @@
         "Register",
         "Stop"
       ],
-      "unconfirmed": []
+      "unconfirmed": [],
+      "note": "Draft from the south study limit through Young and Pacific to McKinney. Verify the southern rail crossing and Jefferson name change against period directories. Main to Elm has no modern pavement match."
     },
     {
       "rank": 2,
