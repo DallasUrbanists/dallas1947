@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict')
 module.exports=state=>{
  const data=state(`(()=>{
-  const tiers=[],sites=prioritySites.filter(s=>['Volk','Capitol','Rialto','Palace','Titche','Liggett'].includes(s.name))
+  const tiers=[],sites=prioritySites.filter(s=>['Volk','Capitol','Rialto','Palace','Titche','Liggett','Melba'].includes(s.name))
   const {p,c,uv,surveyMetres}=elmFrontages()
   let lit=0
   for(let j=0;j<uv.length;j+=2)if(uv[j]===-7.25)lit++
@@ -12,10 +12,33 @@ module.exports=state=>{
   for(let i=0;i<3;i++){
    uiPrefs.quality=['low','medium','high'][i]
    const track=[],meshes={}
+   // F010. Both west returns must carry non-emissive paint above the adjacent roof.
+   function paint(mesh,x0,x1,y0,y1,z0,z1){
+    let count=0
+    for(let k=0;k<mesh.p.length;k+=3){
+     const x=mesh.p[k],y=mesh.p[k+1],z=mesh.p[k+2]
+     if(x>x0&&x<x1&&y>y0&&y<y1&&z>z0&&z<z1){
+      const tag=mesh.uv[k/3*2]
+      if(tag===-7.25||tag!==-6&&mesh.c[k]>.784&&mesh.c[k+1]>.73)throw Error('Emissive wall paint '+[x,y,z,tag])
+      count++
+     }
+    }
+    if(count<90)throw Error('Missing F010 paint '+[x0,i,count])
+   }
+   paint(finishAdolphus(buildWilson(i)),889.87,890.1,18,42,150,157)
+   paint(finishAdolphus(prioritySites.find(s=>s.name==='Hite').build(i)),828.68,828.8,9.754,12.802,147,157.15)
    for(const s of sites){
     const m=finishAdolphus(s.build(i))
     let n=0
     for(let k=0;k<m.uv.length;k+=2)if(m.uv[k]===-7.25)n++
+    if(s.name==='Melba'){
+     const peaks=[0,0]
+     for(let k=0;k<m.p.length;k+=3){
+      if(m.uv[k/3*2]!==-7.25||m.p[k+1]<17.65)continue
+      peaks[Number(m.p[k]>1149.36)]++
+     }
+     if(Math.min(...peaks)<3)throw Error('Melba rays missing on a face '+peaks)
+    }
     meshes[s.name]=[m.p.length/9,n/3]
    }
    for(const [a,b,z] of [[769,857,186],[905,934,186],[936,948,166],[982,1033,166]]){
@@ -27,8 +50,8 @@ module.exports=state=>{
  })()`)
  assert(data.triangles<6000&&data.lit>100,'check Elm detail budget and light tags')
  for(const {meshes,track} of data.tiers){
-  assert.equal(Object.keys(meshes).length,6)
-  for(const name of ['Capitol','Rialto','Palace'])assert(meshes[name][1]>30,name+' lamps')
+  assert.equal(Object.keys(meshes).length,7)
+  for(const name of ['Capitol','Rialto','Palace','Melba'])assert(meshes[name][1]>30,name+' lamps')
   assert.deepEqual(track,data.tiers[0].track)
   assert(track.every(([walk,cam])=>walk&&cam),'Elm street clearance')
   console.log(meshes)

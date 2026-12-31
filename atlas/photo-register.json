@@ -50,8 +50,17 @@
     },
     {
       "id": "elm-f007",
-      "status": "awaiting",
-      "priority": 10
+      "status": "reconstructed",
+      "priority": 10,
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f007.md",
+          "base": "bf9eda5fb915faca0ceef5daa551cf766c6b36fa",
+          "study": "F007 | Theatre Row at night",
+          "scope": "Melba illuminated blade, crown and supports. Six markers checked. Winn site unresolved."
+        }
+      ]
     },
     {
       "id": "elm-f008",
@@ -73,8 +82,16 @@
     },
     {
       "id": "elm-f010",
-      "status": "awaiting",
-      "priority": 10
+      "status": "reconstructed",
+      "priority": 10,
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f010.md",
+          "base": "42be22173f6cf33cbd89dbd38d0e7cd8c848796f",
+          "scope": "West wall paint on the Wilson annex and Hite, Paul’s Shoes site, F010 camera and independent F011 pins. Colors and March survival inferred. Reproduction held."
+        }
+      ]
     },
     {
       "id": "elm-f011",
