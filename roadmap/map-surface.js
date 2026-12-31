@@ -4,6 +4,7 @@
  const clampMap=(v,a,b)=>Math.min(b,Math.max(a,v))
  const motionOK=()=>typeof matchMedia==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches
  let flight=null,ghost=null,onMapNavigate=null,pressedVehicle=null
+ let previewView=null,viewDirty=true,overscan=0
  function home(){return [-410,-1120,W<620 ? .34:Math.min(.57,W/2730)]}
  function viewport(inspect){
   if(!inspect)return [W/2,H/2,W-96,H-180]
@@ -32,7 +33,7 @@
   tip.hidden=true
   if(!duration||!motionOK()){[cx,cy,scale]=to}
   else flight={from:[cx,cy,scale],to,start:performance.now(),duration,kind}
-  queue()
+  queue(kind==='zoom'||kind==='pan')
  }
  function zoom(k,x=W/2,y=H/2,duration=230){
   const [u,v,s]=flight?.kind==='zoom'?flight.to:[cx,cy,scale]
@@ -52,11 +53,15 @@
    cx=from[0]+(to[0]-from[0])*p
    cy=from[1]+(to[1]-from[1])*p
    if(t>=1){[cx,cy,scale]=to;flight=null}
-   else queue()
+   else queue(true)
   }
+  if(!viewDirty&&(flight||pointers.size)&&previewView?.())return
   draw()
  }
- function queue(){if(!frame)frame=requestAnimationFrame(animate)}
+ function queue(motion=false){
+  if(!motion)viewDirty=true
+  if(!frame)frame=requestAnimationFrame(animate)
+ }
  // The renderer replaces SVG elements, so fade the previous drawing as one
  // compositor layer. The new drawing owns hit testing from the first frame.
  function fade(){
@@ -86,6 +91,58 @@
  const near=([x,y],m=0)=>x>=-m&&x<=W+m&&y>=-m&&y<=H+m
  const point=p=>p.map(v=>v.toFixed(1)).join(',')
  const path=pts=>'M'+pts.map(point).join('L')
+ // Store at most one padded window per service. Only the display copy uses
+ // this cache. Keep test paths and source alignments independent of the view.
+ const curveWindows=new WeakMap()
+ function routeWindow(f,runs,style,gap){
+  const key=[scale,W,H,visible.offset,gap,style.smooth,style.radius,overscan].join('/')
+  const old=curveWindows.get(f)
+  if(old&&old.key===key&&old.paths===f.paths&&old.parts===f.parts){
+   const dx=(old.x-cx)*scale,dy=(old.y-cy)*scale
+   if(Math.abs(dx)<=80&&Math.abs(dy)<=80)return {curves:old.curves,ink:old.ink,dx,dy}
+  }
+  const curves=[]
+  const margin=overscan+96
+  // A rounded sample integrates the line on either side. Keep an extra
+  // radius for the displacement and another for its entire integration span.
+  const reach=(style.radius||0)+(style.smooth?24:0)
+  const pad=margin+2*reach+2
+  let first=-1,last=-1
+  function flush(){
+   if(first<0)return
+   // Include a neighbor on each side, even for a single long crossing.
+   // A two-point input would otherwise bypass the corner sampler.
+   const points=[first?runs[first-1][1]:runs[0][0]]
+   for(let i=first;i<=last;i++)points.push(runs[i][1])
+   const pts=transitPoints(points,style)
+   let stroke=null
+   for(let i=1;i<pts.length;i++){
+    const a=pts[i-1],b=pts[i]
+    if(outside(a,b,margin)){stroke=null;continue}
+    if(!stroke){stroke=[a];curves.push(stroke)}
+    stroke.push(b)
+   }
+   first=last=-1
+  }
+  function outside(a,b,p){
+   return a[0]<-p&&b[0]<-p||a[0]>W+p&&b[0]>W+p||
+    a[1]<-p&&b[1]<-p||a[1]>H+p&&b[1]>H+p
+  }
+  let a=runs[0][0]
+  for(let i=0;i<runs.length;i++){
+   const b=runs[i][1]
+   if(!outside(a,b,pad)){
+    if(first>=0&&i>last+2)flush()
+    if(first<0)first=Math.max(0,i-1)
+    last=Math.min(runs.length-1,i+1)
+   }
+   a=b
+  }
+  flush()
+  const ink=curves.map(path).join('')
+  curveWindows.set(f,{key,x:cx,y:cy,paths:f.paths,parts:f.parts,curves,ink})
+  return {curves,ink,dx:0,dy:0}
+ }
  const batches=new Map()
  for(const f of features.filter(f=>f.network))for(const archive of [false,true]){
   const {width,context}=f,key=[width,context,status(f),archive].join('/')
@@ -98,6 +155,7 @@
  const button=(data,label)=>'<button '+data+'>'+label+'</button>'
  function draw(){
   if(root.hidden||!W)return
+  viewDirty=false
   const ids=drawBase()
   const grounds=[],rails=[],leaders=[],boxes=[],labels=[],fills=[],cases=[],roads=[],water=[],dots=[],lines=[],endpoints=[],hits=[],candidates=[],highlight=[]
   if(typeof drawNeighborhoodWays==='function')drawNeighborhoodWays(grounds)
@@ -124,7 +182,7 @@
    if(f.network&&(!visible.network||overview&&!active(f)))continue
    if(f.part&&!visible.parts||f.recovered&&!visible.recovered||!visible[f.type]||f.type==='building'&&scale<.056||focus&&f.regional)continue
    const [x,y,x2,y2]=f.box
-   if(x>cx+W/2/scale||x2<cx-W/2/scale||y>cy+H/2/scale||y2<cy-H/2/scale)continue
+   if(x>cx+(W/2+overscan)/scale||x2<cx-(W/2+overscan)/scale||y>cy+(H/2+overscan)/scale||y2<cy-(H/2+overscan)/scale)continue
    if(f.county&&!active(f)&&Math.max(x2-x,y2-y)*scale<2)continue
    const paths=scale<.018&&f.overview&&!active(f)?[f.overview]:phaseStreetPaths(f,references())
    if(!paths.length)continue
@@ -209,14 +267,21 @@
       prev[1]=next[0]=[a[0]+u[0]*t,a[1]+u[1]*t]
      }
     }
-    let displayRuns=runs
+    let displayRuns=runs,ink=null,shiftPath=''
     if(visible.route&&style&&(style.radius||style.smooth)&&runs.length){
-     const pts=transitPoints([runs[0][0],...runs.map(r=>r[1])],style)
-     displayRuns=pts.slice(1).map((p,i)=>[pts[i],p])
+     const windowPath=routeWindow(f,runs,style,gap)
+     const {curves,dx,dy}=windowPath
+     ink=windowPath.ink
+     if(dx||dy)shiftPath='transform="translate('+dx+' '+dy+')" '
+     displayRuns=[]
+     if(scale>=(focus ? .24 : .55))for(const curve of curves){
+      const pts=dx||dy?curve.map(([x,y])=>[x+dx,y+dy]):curve
+      for(let i=1;i<pts.length;i++)displayRuns.push([pts[i-1],pts[i]])
+     }
     }
     const dim=selected&&(selected.type==='route'||selected.parent)&&!active(f)
-    if(visible.route){
-     const d=path(displayRuns.flat()),line='<path '+(routeDashed(f)?'stroke-dasharray="7 4" ':'')+'d="'+d+'"'
+    if(visible.route&&ink!==''){
+     const d=ink??path(displayRuns.flat()),line='<path '+shiftPath+(routeDashed(f)?'stroke-dasharray="7 4" ':'')+'d="'+d+'"'
      if(progress)lines.push(line+' stroke="#fffaf0" stroke-width="'+(width+1.55)+'"/>')
      lines.push(line+tag(f)+' stroke="'+color+'" stroke-width="'+width+'" opacity="'+(dim ? .26:focus||progress||active(f)?1:.52)+'"/>')
      if(active(f))highlight.push(line+' stroke="'+color+'" stroke-width="'+(style?width:width+1.5)+'"/>')
@@ -237,7 +302,7 @@
      }
     }
     if(visible.route&&scale>=(focus ? .24:.55))for(const stop of f.calls){
-     if(!near(screen(stop.center)))continue
+     if(!near(screen(stop.center),overscan))continue
      // Place the boarding symbol on its own display lane. Keep the source point untouched.
      const [sx,sy]=screen(stop.center)
      let x=sx,y=sy,best=Infinity
@@ -260,7 +325,7 @@
     let shape
     if(points.length===1){
      const {x,y}=hit
-     if(!near([x,y],r))continue
+     if(!near([x,y],r+overscan))continue
      boxes.push([x-r-2,y-r-2,x+r+2,y+r+2])
      shape='<circle cx="'+x+'" cy="'+y+'" r="'+r+'"'
     }else{
@@ -274,7 +339,7 @@
      const across=points.reduce((s,p)=>s+p.y*u-p.x*v,0)/points.length
      const x=(lo+hi)*u/2-across*v,y=(lo+hi)*v/2+across*u
      const dx=Math.abs(u)*(hi-lo)/2+r+2,dy=Math.abs(v)*(hi-lo)/2+r+2
-     if(!near([x,y],Math.max(dx,dy)))continue
+     if(!near([x,y],Math.max(dx,dy)+overscan))continue
      boxes.push([x-dx,y-dy,x+dx,y+dy])
      const w=hi-lo+2*r
      shape='<rect transform="translate('+x+' '+y+') rotate('+angle*180/Math.PI+')" x="'+(-w/2)+'" y="'+(-r)+'" width="'+w+'" height="'+2*r+'" rx="'+r+'"'
@@ -327,6 +392,9 @@
    group(lines)+group(highlight,'pointer-events="none"')+group(labels,'pointer-events="none"')+
    group(hits,'stroke="transparent"')+group(dots)+group(leaders)+group(endpoints)+ids+(selected?.type==='fleet'&&visible.route?'<g id="gmUnits"></g>':'')+(selected?.train&&visible.route?carIcon:'')+'</g>'
   paintVehicles()
+  paintScale()
+ }
+ function paintScale(){
   const target=(W<520?58:92)/scale
   const dist=[5,10,20,25,50,100,200,500,1000,2000,2640,5280,10560,26400,52800,132000,264000,528000,1056000,2640000,5280000].filter(n=>n<=target).at(-1)||5
   $('#gmScale').innerHTML=(dist>=2640?dist/5280+' mi':dist+' ft')+'<b style="width:'+Math.round(dist*scale)+'px"></b>'
@@ -363,15 +431,19 @@
   if(down)return
   if(!d)onMapNavigate?.('pan')
   cx-=(a-x)/scale;cy-=(b-y)/scale
-  if(t&&d)zoom(t/d,a,b,0);else queue()
+  if(t&&d)zoom(t/d,a,b,0);else queue(true)
  }
  canvas.onpointerleave=()=>tip.hidden=true
  canvas.onpointerup=e=>{
   if(!pointers.delete(e.pointerId))return
   if(down)tap(down)
+  else if(!pointers.size&&previewView)queue()
   down=null
  }
- canvas.onlostpointercapture=canvas.onpointercancel=e=>{pointers.delete(e.pointerId);down=null}
+ canvas.onlostpointercapture=canvas.onpointercancel=e=>{
+  if(pointers.delete(e.pointerId)&&!pointers.size&&previewView)queue()
+  down=null
+ }
  canvas.addEventListener('wheel',e=>{e.preventDefault();tip.hidden=true;zoom(Math.exp(-clampMap(e.deltaY*(e.deltaMode?16:1),-170,170)*.003),...local(e),170)},{passive:false})
  canvas.onkeydown=e=>{
   if(['+','=','-'].includes(e.key))zoom(e.key==='-' ? .75:1.333)

@@ -21,10 +21,24 @@ module.exports=function checkMap(state,ids,listeners){
  }
  let last
  const parent={postMessage(data){last=data}}
+ let motion=false,now=0,next=0
+ const pending=new Map()
+ const advance=t=>{
+  now=t
+  const calls=[...pending.values()]
+  pending.clear()
+  calls.forEach(f=>f(t))
+ }
  const env={document:{body:select('body'),createElement:tag=>select('new-'+tag),querySelector:select,
   querySelectorAll:s=>s==='[data-tab]'?tabs:[],addEventListener:(k,f)=>(events[k]??=[]).push(f)},location:{hash:''},
   window:{frameElement:{id:'atlasFrame'},parent,scrollTo:noop,addEventListener(k,f){this[k]=f}},
-  ResizeObserver:class{observe(){}},requestAnimationFrame:()=>1,matchMedia:()=>({matches:true}),console}
+  ResizeObserver:class{observe(){}},performance:{now:()=>now},requestAnimationFrame:f=>{pending.set(++next,f);return next},
+  cancelAnimationFrame:id=>pending.delete(id),matchMedia:()=>({matches:!motion}),console}
+ const canvas=select('#gmCanvas'),staticLayer=select('drawing'),movingLayer=select('live')
+ staticLayer.insertAdjacentHTML=noop
+ Object.assign(canvas,{firstElementChild:staticLayer,lastElementChild:movingLayer,
+  querySelector:q=>q==='[data-live-symbols]'?movingLayer:null,insertAdjacentHTML:noop})
+ env.document.body.classList.contains=()=>false
  vm.createContext(env)
  vm.runInContext(state('ATLAS_PAGE').split('<script>')[1].split('</script>')[0],env)
  const root=select('#game-map'),info=select('#gmInfo')
@@ -40,6 +54,24 @@ module.exports=function checkMap(state,ids,listeners){
  const snapshot=()=>state('JSON.stringify([sec,activeDay,mode,player,cameraSettings.mode])')
  const before=snapshot()
  ids.mapBtn.onclick()
+ advance(0)
+ const [x,y]=state('atlasScene().center')
+ const fix=(step,paused=false)=>post({type:'game-live',day:3,seconds:36000,rate:1,paused,scene:{center:[x+step,y]}})
+ const shift=()=>Number(staticLayer.transform.match(/^translate\(([^ ]+)/)[1])
+ motion=true
+ fix(20)
+ advance(120)
+ const middle=shift()
+ advance(240)
+ assert(middle<0&&Math.abs(shift()-middle*2)<.001,'follow interpolates midway')
+ fix(30)
+ fix(20,true)
+ advance(360)
+ assert(Math.abs(shift()-middle*2)<.001,'pause cancels interpolation')
+ motion=false
+ fix(0)
+ assert(Math.abs(shift())<.001,'reduced motion snaps to fix')
+ console.log('Map follow midpoint, pause cancellation and reduced motion passed')
  map.guide.openTab('nearby')
  assert.match(info.innerHTML,/Nearby services/)
  assert.match(info.innerHTML,/Main &amp; Akard/)

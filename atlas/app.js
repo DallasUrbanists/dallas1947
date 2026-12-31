@@ -675,6 +675,8 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  function initializeView(){[cx,cy,scale]=scene?[...scene.center,W<620?.72:.95]:inset?fit(runs.map(r=>r.route)):home()}
  function drawBase(){
   if(inset)return ''
+  $('#gmTowns').removeAttribute?.('transform')
+  paintedView=null
   reference.territoryView(cx,cy,scale,W,H,'translate('+(W/2-cx*scale)+' '+(H/2-cy*scale)+') scale('+scale+')',visible.limits,visible.shade,false)
   return ''
  }
@@ -688,7 +690,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(!scene?.ways||!visible.street||focus||scale<.032)return
   const d=[]
   for(const [x,z,X,Z,points] of scene.ways){
-   if(x>cx+W/(2*scale)||X<cx-W/(2*scale)||z>cy+H/(2*scale)||Z<cy-H/(2*scale))continue
+   if(x>cx+(W/2+overscan)/scale||X<cx-(W/2+overscan)/scale||z>cy+(H/2+overscan)/scale||Z<cy-(H/2+overscan)/scale)continue
    d.push(path(points.map(screen)))
   }
   if(!d.length)return
@@ -697,21 +699,39 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  }
  function collectLabels(){}
  function drawTrip(){}
+ let paintedView=null,displayCenter=null,glide=null,glideFrame=0
+ // During a short move retain the padded street drawing and its hit targets.
+ // Live symbols stay in screen pixels. A settled gesture always refreshes labels.
+ function previewGameView(){
+  const view=paintedView
+  if(!view||view.w!==W||view.h!==H||viewDirty||root.hidden)return false
+  const k=scale/view.scale
+  const x=(view.x-cx)*scale,y=(view.y-cy)*scale
+  const crop=Math.max(0,1-k)
+  if(k>1.45||k<.7||Math.abs(x)+W*crop/2>overscan*k||Math.abs(y)+H*crop/2>overscan*k)return false
+  const matrix='translate('+(x+(1-k)*W/2)+' '+(y+(1-k)*H/2)+') scale('+k+')'
+  view.geo.setAttribute('transform',matrix)
+  $('#gmTowns').setAttribute('transform',matrix)
+  reference.territoryView(cx,cy,scale,W,H,'translate('+(W/2-cx*scale)+' '+(H/2-cy*scale)+') scale('+scale+')',visible.limits,visible.shade,false)
+  if(k!==1)paintScale()
+  paintGameVehicles(view.live)
+  return true
+ }
  function paintGameVehicles(liveLayer=null){
   if(!scene)return
   const symbols=[]
   if(!liveLayer&&scale>=.12)for(const level of scene.levels||[]){
    const ring=level.ring.map(screen)
-   if(ring.every(p=>p[0]<0)||ring.every(p=>p[0]>W)||ring.every(p=>p[1]<0)||ring.every(p=>p[1]>H))continue
+   if(ring.every(p=>p[0]<-overscan)||ring.every(p=>p[0]>W+overscan)||ring.every(p=>p[1]<-overscan)||ring.every(p=>p[1]>H+overscan))continue
    const points=ring.map(point).join(' ')
    symbols.push('<polygon points="'+points+'" fill="#a48149" fill-opacity=".32" stroke="#76542b" stroke-width="1.3" style="cursor:pointer"><title>'+esc(level.label)+'</title></polygon>')
   }
   if(!liveLayer){
-   if(symbols.length)canvas.insertAdjacentHTML('beforeend',symbols.join(''))
+   if(symbols.length)(canvas.firstElementChild||canvas).insertAdjacentHTML('beforeend',symbols.join(''))
    symbols.length=0
   }
   for(const [i,v] of scene.vehicles.entries()){
-   const [x,y]=screen(v.center)
+   const [x,y]=screen(v.current&&displayCenter?displayCenter:v.center)
    if(!near([x,y],25)||(!v.current&&(!visible.markers||scale<.06)))continue
    const label=esc(v.name),angle=v.angle,small=scale<.38
    if(v.current){
@@ -735,7 +755,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(pin){
    symbols.push('<g pointer-events="none" transform="translate('+screen(pin.center)+')"><path fill="#ac3f24" stroke="white" stroke-width="2" d="M0 0 Q-12-14-12-21 A12 12 0 1 1 12-21 Q12-14 0 0Z"/><circle cy="-21" r="4" fill="white"/></g>')
   }
-  const [x,y]=screen(scene.center)
+  const [x,y]=screen(displayCenter||scene.center)
   if(guide.active&&Number.isFinite(scene.look)){
    symbols.push('<g pointer-events="none" transform="translate('+x+' '+y+') rotate('+scene.look+')">'+
     '<path d="M0 0L-26 -42Q0 -56 26 -42Z" fill="#167cb6" opacity=".24"/><path d="M-26 -42Q0 -56 26 -42" stroke="#07557e" stroke-width="2.5" fill="none"/></g>')
@@ -743,9 +763,27 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   symbols.push('<g data-player="" pointer-events="none" transform="translate('+x+' '+y+') rotate('+scene.angle+')">'+
    '<circle r="21" fill="#096292" opacity=".16"/><path d="M0 -17 11 12 0 7 -11 12Z" fill="#055685" stroke="#fff" stroke-width="2.5"/></g>')
   if(liveLayer)liveLayer.innerHTML=symbols.join('')
-  else canvas.insertAdjacentHTML('beforeend','<g data-live-symbols="">'+symbols.join('')+'</g>')
+  else{
+   canvas.insertAdjacentHTML('beforeend','<g data-live-symbols="">'+symbols.join('')+'</g>')
+   if(previewView&&canvas.firstElementChild)paintedView={x:cx,y:cy,w:W,h:H,scale,geo:canvas.firstElementChild,live:canvas.lastElementChild}
+  }
+ }
+ function stopGlide(){
+  if(glideFrame)cancelAnimationFrame(glideFrame)
+  glideFrame=0;glide=displayCenter=null
+ }
+ function interpolateFix(now){
+  glideFrame=0
+  if(!glide||root.hidden||!following||flight||pointers.size){stopGlide();return}
+  const t=clampMap((now-glide.start)/glide.duration,0,1)
+  displayCenter=t===1?null:tramMix(glide.from,scene.center,t)
+  trackPlayer()
+  if(!frame&&!previewGameView())queue()
+  if(t===1)glide=null
+  else glideFrame=requestAnimationFrame(interpolateFix)
  }
  function follow(enabled){
+  stopGlide()
   following=!!enabled
   const button=$('#gmLocate')
   button.setAttribute('aria-pressed',String(following))
@@ -754,12 +792,12 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   button.lastChild.textContent=guide.active?(following?'Following':'Follow me'):'Locate me'
  }
  function followView(s=scale||.8){
-  return target(scene.center,s,info.hidden?viewport(false):guide.available())
+  return target(displayCenter||scene.center,s,info.hidden?viewport(false):guide.available())
  }
  function trackPlayer(){
   if(!following||!scene||flight||!scale||!W||!H||pointers.size)return false
   const [x,y]=followView()
-  if(Math.hypot(cx-x,cy-y)*scale<1)return false
+  if(Math.hypot(cx-x,cy-y)*scale<.05)return false
   cx=x;cy=y
   return true
  }
@@ -783,6 +821,9 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  }
  function pulse(msg){
   if(!scene||!guide.active||!msg.scene)return
+  const from=displayCenter||scene.center
+  const changing=scene.center[0]!==msg.scene.center[0]||scene.center[1]!==msg.scene.center[1]
+  stopGlide()
   Object.assign(scene,msg.scene)
   selectedDay=day=msg.day===3?2:msg.day
   gameClock=msg.seconds
@@ -794,6 +835,15 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     pin={...dest,type:'place',box:[...dest.center,...dest.center],paths:[[dest.center]]}
   }
   livePin()
+  if(changing&&paintedView&&following&&!flight&&!pointers.size&&!msg.paused&&!root.hidden&&
+     !document.body.classList.contains('mapReduced')&&motionOK()){
+   const delta=Math.hypot(from[0]-scene.center[0],from[1]-scene.center[1])*scale
+   if(delta>.1&&delta<Math.min(W,H)*.5){
+    displayCenter=from
+    glide={from,start:performance.now(),duration:240}
+    glideFrame=requestAnimationFrame(interpolateFix)
+   }
+  }
   const shifted=trackPlayer()
   const label=msg.paused?'Play':'Pause',time=$('#playClock')
   time.textContent=(msg.paused?'▶ ':'Ⅱ ')+(msg.warning||scene.clock+' · '+msg.rate+'×')
@@ -808,10 +858,21 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   // the current camera unless we actually need to move the map.
   if(root.hidden||frame)return
   const liveLayer=canvas.querySelector('[data-live-symbols]')
-  if(shifted||!liveLayer)queue()
+  if(shifted||!liveLayer){if(!previewGameView())queue()}
   else if(!pointers.size)paintGameVehicles(liveLayer)
  }
  function setScene(data,calendar,travel){
+  stopGlide()
+  paintedView=null
+  previewView=travel&&data?previewGameView:null
+  overscan=previewView?96:0
+  if(playNavigation&&modern){
+   const previous=modern
+   modern=null;attempted=styleReady=ready=false
+   root.classList.remove('landscape')
+   delete host.dataset.ready
+   previous.remove()
+  }
   guide.configure(travel)
   if(travel?.request?.view==='restore')return
   scene=data;day=calendar;meetDay=null;returnBoard=null
@@ -920,7 +981,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   loading=true
   try{
    const [,style]=await Promise.all([loadMapLibre(),landscapeStyle()])
-   if(disposed)return
+   if(disposed||(!inset&&playNavigation)){attempted=false;return}
    if(inset){
     for(const layer of style.layers){
      const place=layer.id==='label_other'
@@ -944,14 +1005,15 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     interactive:false,attributionControl:false,trackResize:false,fadeDuration:0
    })
    prepareComparison()
-   modern.on('style.load',()=>{styleReady=true;syncLandscape();queue()})
+   const instance=modern
+   modern.on('style.load',()=>{if(modern===instance){styleReady=true;syncLandscape();queue()}})
    modern.on('error',()=>{
-    if(disposed)return
+    if(disposed||modern!==instance)return
     root.classList.remove('landscape')
     if(message&&todayOn)message.textContent='Some modern map details are unavailable.'
    })
    modern.on('idle',()=>{
-    if(disposed||!modern.isStyleLoaded())return
+    if(disposed||modern!==instance||!modern.isStyleLoaded())return
     ready=true
     host.dataset.ready='true'
     root.classList.add('landscape')
@@ -967,6 +1029,9 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   }finally{loading=false}
  }
  function paintVehicles(){
+  // The initial srcdoc can paint before the parent identifies the experience.
+  // Leave modern context and comparison maps to Atlas browsing.
+  if(!inset&&embedded&&(!navigationKnown||playNavigation))return paintGameVehicles()
   const z=atlasZoom(scale)
   if(inset&&z!==lastZoom){
    lastZoom=z
@@ -1399,6 +1464,7 @@ function page(route){
 }
 // A file preview can also be an inline frame. Only the game owns its history.
 const embedded=window.frameElement?.id==='atlasFrame'
+let navigationKnown=false
 let playNavigation=false
 function mapWindowControl(available,floating,parentPanel,compact,split){
  const action=$('#playWindow')
@@ -1411,6 +1477,7 @@ function mapWindowControl(available,floating,parentPanel,compact,split){
  $('#playBack').hidden=!parentPanel||floating||split
 }
 function setNavigation({game,playing,parentPanel,travel,canWindow,floating,compact,split}){
+ navigationKnown=true
  playNavigation=!!game
  document.body.classList.toggle('playMap',playNavigation)
  $('#playTitle').hidden=!game
