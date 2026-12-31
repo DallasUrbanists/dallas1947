@@ -19,7 +19,7 @@ function mountStreetPriorities(root){
  const field=(label,list)=>list?.length?`<p><b>${label}</b><br>${list.map(x=>esc(String(x))).join(' · ')}</p>`:''
  function sections(rows){
   if(!rows)return ''
-  return '<p><b>Downtown draft · south to north</b><br>Model widths are provisional. Dallas pavement inspections and OpenStreetMap ways describe modern conditions.</p>'+rows.map(s=>{
+  return '<p><b>Mapped sections · south to north</b><br>Model widths are provisional. Dallas pavement inspections and OpenStreetMap ways describe modern conditions.</p>'+rows.map(s=>{
    const widths=s.readings.map(p=>(p.widthFt?p.widthFt+' ft':'width unknown')+' ('+(p.year||'undated')+', #'+p.id+')')
    const kinds=[...new Set(s.access.map(w=>w.type))]
    return '<p class="spSection"><b>'+esc(s.block)+'</b> · model '+s.provisionalFt+' ft<br>'+esc(widths.length?'Dallas '+widths.join(', '):'No pavement match')+(kinds.length?' · '+esc(kinds.join(', ')):'')+'</p>'

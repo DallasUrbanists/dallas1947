@@ -46,7 +46,7 @@ async function run(){
    await p.click('.spRows summary')
    assert.match(await p.innerText('.spRows'),/Record/)
    if(inventory.find(r=>r.street==='Record'&&!r.roadId)?.draft){
-    assert.equal(await p.locator('.spSection').count(),6)
+    assert.equal(await p.locator('.spSection').count(),8)
     for(const name of ['Harwood','Akard']){
      if(!inventory.find(r=>r.street===name&&!r.roadId)?.draft)continue
      await p.fill('#streetPriorities input',name)
@@ -59,7 +59,7 @@ async function run(){
     }
     await p.fill('#streetPriorities input','Ferris Plaza')
     await p.click('.spRows summary')
-    assert.match(await p.locator('.spSection').nth(4).innerText(),/Main to Elm.*52 ft\s+No pavement match.*path/)
+    assert.match(await p.locator('.spSection').filter({hasText:'Main to Elm'}).innerText(),/Main to Elm.*52 ft\s+No pavement match.*path/)
    }
    assert(await fit())
    await p.goBack()

@@ -173,7 +173,7 @@ const streetPages=(()=>{
     const [from,to]=s.block.split(' to ')
     return {...s,from,to,pieces:[{paving:s.provisionalFt+' ft'}]}
    })
-   const extent=rows.length?rows[0].from+' to '+rows.at(-1).to+' · '+rows.length+(rows.length===1?' block':' blocks'):'Route under study'
+   const extent=rows.length?rows[0].from+' to '+rows.at(-1).to+' · '+rows.length+(rows.length===1?' section':' sections'):'Route under study'
    const intersections=Object.fromEntries(rows.flatMap(s=>[s.from,s.to]).map(n=>[n,n]))
    return {...r.visitor,street:r.street,id:'progress-'+r.visitor.slug,rows,extent,intersections,color:'#176951'}
   })
@@ -190,8 +190,8 @@ const streetPages=(()=>{
    <div class="rdProgress"><div class="rdSheet">${draftMap(r)}
    <div class="rdBody"><h2>${esc(r.extent)}</h2><p>${esc(r.story)}</p>
    <h3>What remains uncertain</h3><p>${esc(r.limits)}</p></div></div>
-   ${r.rows.length?`<div class="rdRead"><h2>Block by block</h2>
-   <p>These pavement widths are estimates for the 1947 model. The map shows only the blocks listed here.</p>
+   ${r.rows.length?`<div class="rdRead"><h2>Mapped sections</h2>
+   <p>Downtown widths come from the model. Beyond Young and Pacific we use the middle of the available modern widths or an adjoining estimate. A section may span several blocks.</p>
    <dl>${r.rows.map(s=>`<dt>${esc(s.block)}</dt><dd>${s.provisionalFt} ft</dd>`).join('')}</dl></div>`:''}</div>`
  }
  function directory(root){

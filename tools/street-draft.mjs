@@ -47,15 +47,28 @@ runs[slug].slice(0,-1).forEach(add)
 surveys.forEach(o=>add(o.id))
 add(runs[slug].at(-1))
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
+// Width proxies are pinned so an extract refresh cannot silently revise the model.
+const approaches={
+ 'record-south-young':['South study edge to Young',52],
+ 'return-record':['Pacific to McKinney',33],
+}
 for(const s of segments){
  const m=modern[s.id]
  s.stationFt=[m.start,m.end]
- if(s.grid){
-  assert.equal(s.grid.length,1)
-  const {cl,cr}=s.grid[0]
+ if(s.grid||approaches[s.id]){
+  if(s.grid)assert.equal(s.grid.length,1)
   const pavement=m.segments.map(id=>city.pavement.find(p=>p.sb_id===id))
+  const [block,width]=approaches[s.id]||[]
+  const positive=pavement.map(p=>p.width_ft).filter(w=>w>0).sort((a,b)=>a-b)
+  if(block){
+   const fallback=s.id==='record-south-young'
+   assert.equal(width,fallback?52:positive[Math.floor(positive.length/2)],s.id)
+   s.basis=fallback?'Adjoining Young–Wood grid width. Study edge only.':'Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.'
+  }
+  const {cl,cr}=s.grid?.[0]||{}
   s.section={
-   provisionalFt:+((cl+cr)/0.3048).toFixed(2),
+   ...(block?{block}:{}),
+   provisionalFt:width??+((cl+cr)/0.3048).toFixed(2),
    readings:pavement.map(p=>({id:p.sb_id,year:p.insp_year,widthFt:p.width_ft>0?p.width_ft:null})),
    access:m.ways.map(id=>osm.ways.find(w=>w.way===id)).map(w=>({id:w.way,type:w.tags.highway}))
   }

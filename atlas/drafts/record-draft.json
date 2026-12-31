@@ -96,6 +96,13 @@
         0,
         368.66
       ],
+      "basis": "Adjoining Young–Wood grid width. Study edge only.",
+      "section": {
+        "block": "South study edge to Young",
+        "provisionalFt": 52,
+        "readings": [],
+        "access": []
+      },
       "comparison": {
         "pavement": [],
         "ways": [],
@@ -507,6 +514,48 @@
         2045.11,
         3129.32
       ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Pacific to McKinney",
+        "provisionalFt": 33,
+        "readings": [
+          {
+            "id": 47946,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 67781,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 68257,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 67372,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 68253,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1416647862,
+            "type": "unclassified"
+          },
+          {
+            "id": 10011641,
+            "type": "unclassified"
+          }
+        ]
+      },
       "comparison": {
         "pavement": [
           47946,

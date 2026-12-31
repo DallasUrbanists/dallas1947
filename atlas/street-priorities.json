@@ -61,13 +61,13 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "note": "South study edge to McKinney. The courthouse block confirms the Jefferson alias. Check the effective date and rail crossing south of Young. Main to Elm has a modern path and no pavement match.",
+      "note": "D290 sheet 8 supports Pacific to McKinney. D301 sheet 8 supports the southern approach only. Verify both limits and rail access. Two accounts date the rename to 1944.",
       "draft": "record",
       "visitor": {
         "name": "Record Street",
         "type": "Street",
-        "story": "At the courthouse, earlier maps call this street Jefferson. The block from Main to Elm follows that same line, where a path runs today.",
-        "limits": "The street continued south of Young. How it crossed the rail yard and when the name changed are still open questions.",
+        "story": "Downtown Jefferson became Record Street in 1944. From the courthouse, follow the old street line past Elm and Pacific along the east side of block 19 to McKinney. A path now occupies the Main to Elm stretch.",
+        "limits": "South of Young the line stops at the edge of our study. A 1950 map supports a continuation, but we still need to establish how far Record went in 1947 and whether it crossed the rail yard.",
         "slug": "record"
       }
     },
