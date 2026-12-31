@@ -195,3 +195,7 @@ Keep IN-052 and IN-053 separate at Elm. Compare both ends of each directional st
 ### Separate distant namesakes from downtown evidence
 
 Keep the Cheyenne Road record 35894 in unmatched. Use only the local envelope for the preflight plot. Verify Main and Commerce plus Griffin and Murphy in both spatial sources. On the next street, check the extent of every unmatched record before choosing an outer width.
+
+### Check modern approach dates against the whole route
+
+At Young keep CBD 1043.01 and all three Jefferson approach ways outside the historical line. Lock Ross, Corbin and Munger in sequence and keep 62120 unknown. Check overlapping plan and pavement widths by reach. Use ATLAS_PROGRESS_SLUG for a focused offline browser run and clear it before the full release checks.

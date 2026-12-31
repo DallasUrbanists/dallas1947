@@ -661,7 +661,7 @@
       "rank": 12,
       "group": 1,
       "street": "Market",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "B. F. Avery and Sons (700–706 Pacific, 208–214 Market)",
         "Wyatt Food Stores and warehouse (700–714 Wood / 400–415 Market / 401–415 Austin / 701, 703, 705, 707–715 Young)"
@@ -689,7 +689,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "market",
+      "note": "Check the 1947 guide and rail plats south of Young for access before the Jefferson Viaduct. Confirm Munger and any continuation on D290 sheet 8 and Sanborn. Resolve 21 versus 27 feet north of Pacific and date one-way operation with original cross sections and traffic orders.",
+      "visitor": {
+        "slug": "market",
+        "name": "Market Street",
+        "type": "Street",
+        "story": "The 1944–45 directory places a side entrance to B. F. Avery & Sons at Market and Pacific. To the south, Wyatt had a warehouse between Wood and Young. The map follows Market north past Ross and Corbin to Munger.",
+        "limits": "The Jefferson Viaduct opened in 1973. Its modern approach cannot tell us how far Market ran south of Young in 1947. Munger is the last mapped crossing. North of Pacific the city plan gives 21 feet and later pavement records give 27. The map uses 27 as an estimate.",
+        "directory": {
+          "label": "Dallas City Directory, 1944–45, p. 1397",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4938/"
+        }
+      }
     },
     {
       "rank": 13,

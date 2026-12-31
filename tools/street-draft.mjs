@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ market:['return-market'],
  martin:[null],
  pearl:['trace-pearl'],
  stpaul:['estimate-d215b17ef1cd93','paul-corinth','estimate-4be5c8499ddfc8','paul-gano','paul-park','estimate-c87f7bd2cbe426','trace-paul-south','trace-paul'],
@@ -123,6 +124,7 @@ if(slug==='pearl'){
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const approaches={
+ 'return-market':['Pacific to Munger',27],
  'trace-pearl':['Pacific to McKinney',38],
  'pearl-cedar':['McKinney to Cedar Springs',38],
  'estimate-d215b17ef1cd93':['Kelly to alley south of Corinth',28],
@@ -236,7 +238,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -320,7 +322,17 @@ if(slug==='martin'){
  assert.deepEqual(segments[0].ties.sort(),['IN-007','IN-023'])
  assert.deepEqual(unmatched.pavement,[35894])
  assert.deepEqual(segments[0].section.readings,[])
- history[0].note+=' Directory 1944-45 p. 1749 lists 107 Martin. See https://texashistory.unt.edu/ark:/67531/metapth806908/m1/5290/ and https://www.davenportandwiggins.com/id5.html for later block merger. Exclude the Cheyenne Road namesake and its sidewalks. Verify vacation date and both entrances against plats.'
+ history[0].note+=' 1941 directory p. 1253 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1261/ lists Main to Commerce before a separate West Dallas heading. Directory 1944-45 p. 1749 lists 107 Martin. See https://texashistory.unt.edu/ark:/67531/metapth806908/m1/5290/ and https://www.davenportandwiggins.com/id5.html for later block merger. Exclude the Cheyenne Road namesake and its sidewalks. Verify vacation date and both entrances against plats.'
+}
+if(slug==='market'){
+ const north=segments.at(-1)
+ assert.deepEqual(north.graphTies.slice(1).flat(),['trace-ross','trace-corbin-west','return-munger'])
+ assert.deepEqual(unmatched.cbd,['1043.01'])
+ assert.deepEqual(unmatched.ways,[9986363,1416618342,1416618343])
+ assert.deepEqual(unmatched.pavement,[])
+ assert.equal(north.section.readings.find(r=>r.id===62120).widthFt,null)
+ history[0].note+=' Omit the three modern ways south of Young and CBD 1043.01 toward Jefferson. Viaduct opened February 1973 per https://oakcliff.advocatemag.com/2018/01/past-present-skylines-streetcars-houston-street-viaduct-trinity-river-downtown-dallas/ . Earlier rail access unresolved.'
+ history.at(-1).note+=' Avery at Pacific in 1944-45 directory p. 1397 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4938/ . Modern plan 1043.08 to .10 reports 21 feet versus 27 on 1978 pavement. Use inspected proxy only. Neither proves historical width or flow.'
 }
 // Check each section before copying a visitor draft, including one-block streets.
 for(const s of segments){

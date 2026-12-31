@@ -1,0 +1,585 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [
+      9986363,
+      1416618342,
+      1416618343
+    ],
+    "cbd": [
+      "1043.01"
+    ]
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "dt-market-young-wood",
+      "sheets": [
+        "48"
+      ],
+      "note": "Young to Wood. Survey F2, F3W. Omit the three modern ways south of Young and CBD 1043.01 toward Jefferson. Viaduct opened February 1973 per https://oakcliff.advocatemag.com/2018/01/past-present-skylines-streetcars-houston-street-viaduct-trinity-river-downtown-dallas/ . Earlier rail access unresolved.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-market-wood-jackson",
+      "sheets": [
+        "48"
+      ],
+      "note": "Wood to Jackson. Survey E2, E3W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-market-jackson-commerce",
+      "sheets": [
+        "2"
+      ],
+      "note": "Jackson to Commerce. Survey D2, D3W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-market-commerce-main",
+      "sheets": [
+        "2"
+      ],
+      "note": "Commerce to Main. Survey C2, C3W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-market-main-elm",
+      "sheets": [
+        "2"
+      ],
+      "note": "Main to Elm. Survey B2, B3W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-market-elm-pacific",
+      "sheets": [
+        "2"
+      ],
+      "note": "Elm to Pacific. Survey A2, A3W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "return-market",
+      "sheets": "D290 · sheet 8",
+      "note": "Pacific to Munger. Terminus follows the old block face. Avery at Pacific in 1944-45 directory p. 1397 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4938/ . Modern plan 1043.08 to .10 reports 21 feet versus 27 on 1978 pavement. Use inspected proxy only. Neither proves historical width or flow.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "dt-market-young-wood",
+      "from": "dt-market-young-wood-start",
+      "to": "dt-market-young-wood-end",
+      "trace": [
+        [
+          -1652.01,
+          497.403
+        ],
+        [
+          -1719.999,
+          226.979
+        ]
+      ],
+      "ties": [
+        "IN-170",
+        "IN-185"
+      ],
+      "grid": [
+        {
+          "key": "V/1/-3",
+          "name": "Market",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 11.8872,
+          "pr": 12.4968,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        0,
+        278.84
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 48175,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 9988294,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48175
+        ],
+        "ways": [
+          9988294
+        ],
+        "cbd": [
+          "1043.02"
+        ]
+      }
+    },
+    {
+      "id": "dt-market-wood-jackson",
+      "from": "dt-market-wood-jackson-start",
+      "to": "dt-market-wood-jackson-end",
+      "trace": [
+        [
+          -1719.999,
+          226.979
+        ],
+        [
+          -1787.987,
+          -43.482
+        ]
+      ],
+      "ties": [
+        "IN-056",
+        "IN-170"
+      ],
+      "grid": [
+        {
+          "key": "V/1/-2",
+          "name": "Market",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.192,
+          "pr": 12.192,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        278.84,
+        557.72
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 48400,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 90307299,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48400
+        ],
+        "ways": [
+          90307299
+        ],
+        "cbd": [
+          "1043.03"
+        ]
+      }
+    },
+    {
+      "id": "dt-market-jackson-commerce",
+      "from": "dt-market-jackson-commerce-start",
+      "to": "dt-market-jackson-commerce-end",
+      "trace": [
+        [
+          -1787.987,
+          -43.482
+        ],
+        [
+          -1859.91,
+          -316.235
+        ]
+      ],
+      "ties": [
+        "IN-019",
+        "IN-056"
+      ],
+      "grid": [
+        {
+          "key": "V/1/-1",
+          "name": "Market",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 11.8872,
+          "pr": 12.4968,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        557.72,
+        839.79
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 48002,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 90307299,
+            "type": "secondary"
+          },
+          {
+            "id": 419040588,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48002
+        ],
+        "ways": [
+          90307299,
+          419040588
+        ],
+        "cbd": [
+          "1043.04"
+        ]
+      }
+    },
+    {
+      "id": "dt-market-commerce-main",
+      "from": "dt-market-commerce-main-start",
+      "to": "dt-market-commerce-main-end",
+      "trace": [
+        [
+          -1859.91,
+          -316.235
+        ],
+        [
+          -1931.095,
+          -585.895
+        ]
+      ],
+      "ties": [
+        "IN-003",
+        "IN-019"
+      ],
+      "grid": [
+        {
+          "key": "V/1/0",
+          "name": "Market",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.4968,
+          "pr": 11.8872,
+          "parkL": "transit",
+          "parkR": "transit",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        839.79,
+        1118.69
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 48159,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 419040589,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48159
+        ],
+        "ways": [
+          419040589
+        ],
+        "cbd": [
+          "1043.05"
+        ]
+      }
+    },
+    {
+      "id": "dt-market-main-elm",
+      "from": "dt-market-main-elm-start",
+      "to": "dt-market-main-elm-end",
+      "trace": [
+        [
+          -1931.095,
+          -585.895
+        ],
+        [
+          -2002.28,
+          -855.555
+        ]
+      ],
+      "ties": [
+        "IN-003",
+        "IN-038"
+      ],
+      "grid": [
+        {
+          "key": "V/1/1",
+          "name": "Market",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.4968,
+          "pr": 11.8872,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1118.69,
+        1397.59
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 64560,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9976620,
+            "type": "secondary"
+          },
+          {
+            "id": 419038959,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64560
+        ],
+        "ways": [
+          9976620,
+          419038959
+        ],
+        "cbd": [
+          "1043.06"
+        ]
+      }
+    },
+    {
+      "id": "dt-market-elm-pacific",
+      "from": "dt-market-elm-pacific-start",
+      "to": "dt-market-elm-pacific-end",
+      "trace": [
+        [
+          -2002.28,
+          -855.555
+        ],
+        [
+          -2072.636,
+          -1122.05
+        ]
+      ],
+      "ties": [
+        "IN-038",
+        "IN-201"
+      ],
+      "grid": [
+        {
+          "key": "V/1/2",
+          "name": "Market",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.192,
+          "pr": 12.192,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1397.59,
+        1673.21
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 59542,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1422463877,
+            "type": "tertiary"
+          },
+          {
+            "id": 90962530,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59542
+        ],
+        "ways": [
+          1422463877,
+          90962530
+        ],
+        "cbd": [
+          "1043.07"
+        ]
+      }
+    },
+    {
+      "id": "return-market",
+      "from": "return-market-start",
+      "to": "return-market-end",
+      "trace": [
+        [
+          -2072.636,
+          -1122.05
+        ],
+        [
+          -2130,
+          -1415
+        ],
+        [
+          -2204,
+          -1709
+        ],
+        [
+          -2281,
+          -1944
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        1673.21,
+        2522.19
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Pacific to Munger",
+        "provisionalFt": 27,
+        "readings": [
+          {
+            "id": 64555,
+            "year": 2025,
+            "widthFt": 27
+          },
+          {
+            "id": 62120,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 67787,
+            "year": 2025,
+            "widthFt": 27
+          },
+          {
+            "id": 67710,
+            "year": 2025,
+            "widthFt": 27
+          },
+          {
+            "id": 47774,
+            "year": 2025,
+            "widthFt": 27
+          }
+        ],
+        "access": [
+          {
+            "id": 90962530,
+            "type": "tertiary"
+          },
+          {
+            "id": 90307427,
+            "type": "tertiary"
+          },
+          {
+            "id": 90990743,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64555,
+          62120,
+          67787,
+          67710,
+          47774
+        ],
+        "ways": [
+          90962530,
+          90307427,
+          90990743
+        ],
+        "cbd": [
+          "1043.08",
+          "1043.09",
+          "1043.10"
+        ]
+      },
+      "graphTies": [
+        [
+          "dt-market-elm-pacific",
+          "dt-pacific-market-austin",
+          "dt-pacific-record-market"
+        ],
+        [
+          "trace-ross"
+        ],
+        [
+          "trace-corbin-west"
+        ],
+        [
+          "return-munger"
+        ]
+      ]
+    }
+  ],
+  "gaps": []
+}
