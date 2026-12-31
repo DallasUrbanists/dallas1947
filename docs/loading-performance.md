@@ -19,3 +19,9 @@ Verified the embedded Atlas matches the standalone source before splitting out b
 ## 04 · Encode character motion with reversible coordinate deltas
 
 All 3,607,959 signed pose coordinates round-tripped byte for byte for the six actors, including tests of signed overflow. Levels, colors and poses are preserved. The browser decodes on first use per actor. Gzip cast data fell from 6,695,559 to 1,782,698 bytes. One Node run decoded all six in 55 ms, which is not a phone benchmark. Run node tests/delivery-poses.mjs.
+
+## 05 · Separate cached modules and produce a versioned local release
+
+npm run build:web creates both outputs. The root and dist/index.html are still offline editions. The website lives in dist/web. The build separates animations, transit, terrain, survey, service tables and game logic. Every lazy asset and module is named by content. The entry references exact versions, so a new deployment cannot supply a different map to an old game. dist/web-release.json lists full SHA-256 values and sizes. npm run stage:web validates the manifest and copies only its named members into an isolated local release. No upload is performed.
+
+The preview simulates long caching on /assets/. The _headers file is for hosts that support it. Actual GitHub Pages cache lifetimes still apply on that host. Keep previous assets available for open sessions when deploying. A browser session on the hosted site still needs connectivity for uncached content. The single-file build remains the offline option.

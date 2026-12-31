@@ -40,7 +40,6 @@ const end=game.indexOf(';\nconst ELEVATION_DATA=')
 if(!game.startsWith('const ATLAS_PAGE=')||end<0||JSON.parse(game.slice(17,end))!==atlas)throw Error('Rebuild matching Atlas first')
 const map=splitAtlas(atlas,asset)
 const mapUrl=asset('map','html',map)
-write('atlas/index.html',map)
 game=once(read('delivery/map.js'),'/* map URL */',JSON.stringify(mapUrl))+game.slice(end)
 game=once(game,'if(!atlasFrame.srcdoc)atlasFrame.srcdoc=ATLAS_PAGE','attachMap()')
 game=once(game,'\n beginSession()','\n beginSession();warmMap()')
@@ -54,11 +53,52 @@ const people=JSON.parse(poses).map(p=>({...p,samples:encodePoses(p.samples)}))
 game=once(game,poses,JSON.stringify(people))
 game=once(game,'g.frames=g.samples.map(s=>new Int16Array(bytes(s).buffer))','g.frames=decodePoses(g.samples)')
 game=decodePoses.toString()+'\n'+game
-const core=asset('game','js',game)
+// Independent immutable modules. All simulation data loads before play.
+// Static imports and preload links use the very same versioned URLs.
+const coreFiles=[]
+function moduleFile(label,code){
+ const url=asset(label,'js',code)
+ coreFiles.push(url)
+ return url
+}
+for(const key of ['TERRAIN','RAIL','COACHES','DENISON','THROUGH','PEOPLE']){
+ const token='\nconst '+key+'=',offset=game.indexOf(token)
+ const finish=game.indexOf(';\n',offset+token.length)
+ if(offset<0||finish<0)throw Error('Missing '+key)
+ const raw=game.slice(offset+token.length,finish).replace('/*CAST_BEGIN*/','').replace('/*CAST_END*/','')
+ const value=JSON.parse(raw)
+ const code='export default '+JSON.stringify(value)
+ const path=moduleFile(key.toLowerCase(),code)
+ game=game.slice(0,offset)+'\nimport '+key+' from '+JSON.stringify(path)+game.slice(finish)
+}
+function segment(label,left,right,names){
+ const i=game.indexOf(left),j=game.indexOf(right,i+left.length)
+ if(i<0||j<0)throw Error('Missing '+label)
+ const path=moduleFile(label,game.slice(i,j)+';\nexport {'+names+'}')
+ game=game.slice(0,i)+'import {'+names+'} from '+JSON.stringify(path)+game.slice(j)
+}
+segment('district','const PARCELS=',';\n'+read('roadmap/registration.js').slice(0,26),'PARCELS,SECTIONS,TRIPS,PCC')
+segment('survey','const DALLAS_RINGS=',';\nconst MILESTONE=','DALLAS_RINGS,REVIEW56,BLOCK_INDEX')
+segment('services','const MILESTONE=',';\n'+read('src/motion.ts').slice(0,29),'MILESTONE,LOCAL_DATA,WEEKEND,STREET')
+const core=moduleFile('game',game)
+const links=coreFiles.map(src=>'<link rel="modulepreload" href="'+src+'">').join('')
 const preload='<script>if(navigator.onLine&&location.hash!=="#offline"){const l=document.createElement("link");l.rel="preload";l.as="script";l.href="'+cdn+'";document.head.append(l)}</script>'
 const boot=early+'\nimport('+JSON.stringify(core)+').then(dallasReel.connected,dallasReel.failed)'
 let shell=once(frame,'/*HEROES*/',JSON.stringify(deck).replaceAll('<','\\u003c'))
 shell=once(shell,'<script type="module">/*GAME*/</script>','<script>'+boot+'</script>')
-shell=once(shell,'</head>',preload+'</head>')
+shell=once(shell,'</head>',preload+links+'</head>')
+// Immutable assets first, mutable entry points last. Publish only manifest members.
+write('atlas/index.html',map)
+write('project/index.html',fs.readFileSync('project/index.html'))
+write('roadmap/index.html',fs.readFileSync('roadmap/index.html'))
+for(const name of fs.readdirSync('dist/roadmap/tiles').sort()){
+ if(/^[\w-]+\.webp$/.test(name))write('roadmap/tiles/'+name,fs.readFileSync('dist/roadmap/tiles/'+name))
+}
+write('.nojekyll','')
+write('CNAME',read('CNAME'))
+write('_headers','/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n')
 write('index.html',shell)
-console.log('Title frames',deck.length,'shell gzip',files['index.html'].gzip,'engine payload gzip',files[core.slice(1)].gzip)
+const release={id:hash(JSON.stringify(files)),standalone:hash(standalone),coreFiles,mapUrl,files}
+fs.writeFileSync('dist/web-release.json',JSON.stringify(release,null,2)+'\n')
+console.log('web release',release.id,'files',Object.keys(files).length)
+console.log('Core gzip including HTML',files['index.html'].gzip+coreFiles.reduce((n,s)=>n+files[s.slice(1)].gzip,0),'map gzip',files[mapUrl.slice(1)].gzip)
