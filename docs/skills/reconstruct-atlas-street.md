@@ -112,7 +112,7 @@ Run `node tools/street-draft.mjs record atlas/drafts` after preflight. Compare r
 
 ### Disconnected controls
 
-Check `review` and `unmatched` in the draft before extending a street. Search directional names as well as the bare name. Harwood has seven directional estimates and a separate D301/8 trace. The 4,498 ft separation is a straight distance between controls, not a measured street length or a documented closure. Inspect the bridge and extension leads on ordinance index pages 11 and 13. Exclude modern construction way 1156105480 as evidence of historical access.
+Check `review` and `unmatched` in the draft before extending a street. Search directional names as well as the bare name. Harwood has seven directional estimates and a separate D301/8 trace. The current 1,105 ft separation measures straight-line distance between controls. Street length and crossing access remain unknown. Inspect the bridge and extension leads on ordinance index pages 11 and 13. Exclude modern construction way 1156105480 as evidence of historical access.
 
 ### Offset junction checks
 
@@ -120,7 +120,7 @@ Use `node tools/street-draft.mjs akard` to check IN-027 and IN-028 independently
 
 ### Provisional sections
 
-Regenerate the draft before linking its slug in the priority row. Inspect all six sections. Convert grid offsets from metres and retain positive Dallas widths by inspection. Zero means unknown here. The [city survey, p. 93](https://www.dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Thematic%20Historic%20Context%20Statements%2C%20Volume%20II.pdf#page=93) identifies Jefferson as Record at the courthouse. Keep the rename date open. Check Commerce–Main pedestrian way 9958509 separately from Main–Elm path 1307056990. Remove the draft link on registration.
+Regenerate the draft before linking its slug in the priority row. Inspect the six downtown sections and each outer approach. Convert grid offsets from metres and retain positive Dallas widths by inspection. Zero means unknown here. The [city survey, p. 93](https://www.dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Thematic%20Historic%20Context%20Statements%2C%20Volume%20II.pdf#page=93) identifies Jefferson as Record at the courthouse. Use 1944 as the reported year and keep the effective day open. Check Commerce–Main pedestrian way 9958509 separately from Main–Elm path 1307056990. Remove the draft link on registration.
 
 ### Directional estimates
 
