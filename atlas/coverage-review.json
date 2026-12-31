@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "revision": "9aa1a813fe82d92e",
+  "revision": "8ca3819d8d1fb7aa",
   "groups": {
     "blocks": {
       "revision": "5db89b8e44bf69a5",
@@ -3420,7 +3420,7 @@
       ]
     },
     "buildings": {
-      "revision": "e3161768ea2c2a03",
+      "revision": "63a6ad8f959df6e1",
       "ids": [
         "Adolphus",
         "Akard",

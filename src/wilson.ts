@@ -457,7 +457,7 @@ function* buildWilson(level){
   if(hi)band(x,y-1.12,.059,depth*.14+.217,.104,lime)
  }
  mark('W. A. Green west wall paint')
- const cx=depth*.25,ink='52473e',paint='f6e6cc'
+ const cx=depth*.25,ink='52473e',paint=m.pale
  rect(cx,30,.03,7.16,24,paint)
  rect(cx,30,.055,6.58,23.31,ink)
  if(mid){
