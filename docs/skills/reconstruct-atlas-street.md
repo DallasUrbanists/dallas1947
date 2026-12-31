@@ -163,3 +163,7 @@ Search by printed page and names when consecutive scan numbers fail. Akard p. 11
 ### Job queue and historical review
 
 Use jobStatus for scheduling alone. Set it to complete for a finished, checked and committed research pass. Keep status and roadId for historical verification. Record outstanding checks in note. Interrupted work stays available with retry set to true and a specific resume step. Remove retry when done. Claimed rows are excluded while active. Retry delivery separately. Preserve the visitor draft until registration.
+
+### Review pavement spillover at Wood
+
+Compare each repeated Dallas ID to both endpoint names. On Lamar keep 61014 on Wood–Jackson only. Check the zone south of Young against D01 before interpreting modern paired roads as a 1947 crossing. Keep Lamar Street Court separate.

@@ -7,6 +7,9 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ lamar:['trace-lamar-south','return-lamar'],
+ houston:['return-houston'],
+ poydras:['return-poydras',null],
  akard:['trace-akard-south','return-akard','trace-akard'],
  harwood:['restore-03321637737523','sd-harwood','trace-harwood-south','trace-harwood'],
  record:['record-south-young','return-record']
@@ -58,7 +61,7 @@ if(slug==='akard'){
 }
 runs[slug].slice(0,-1).forEach(add)
 surveys.forEach(o=>add(o.id))
-add(runs[slug].at(-1))
+if(runs[slug].at(-1))add(runs[slug].at(-1))
 if(slug==='harwood')add('estimate-ab983e90e2ed16')
 if(slug==='akard'){
  const id='akard-47350'
@@ -72,6 +75,8 @@ if(slug==='akard'){
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const approaches={
+ 'trace-lamar-south':['Freight yard approach to Young',60],
+ 'return-lamar':['Pacific to Viaduct approach',54],
  'akard-47350':['McKinney to Cedar Springs',55],
  'estimate-d168d5da7a4f26':['Belleview to Blakeney',50],
  'trace-akard-south':['Blakeney to Canton',50],
@@ -87,6 +92,9 @@ const approaches={
 }
 for(const s of segments){
  const m=modern[s.id]
+ // Projection at Wood spills across the corner. Check the Dallas endpoints.
+ if(s.id==='dt-lamar-young-wood')m.segments=m.segments.filter(id=>id!==61014)
+ if(s.id==='dt-lamar-wood-jackson')assert.deepEqual(m.segments,[61014])
  if(slug==='akard'){
   // 44618 continues south from Belleview to Sullivan, outside this draft.
   // 68634 continues north from Cedar Springs to Harry Hines.
@@ -144,7 +152,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={record:[],harwood:[1104.97],akard:[65.63]}
+const expected={lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)

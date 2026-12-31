@@ -212,7 +212,7 @@
       "rank": 4,
       "group": 1,
       "street": "Lamar",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "E. M. Kahn (900, 904 Elm / 114 N Lamar)",
         "Higginbotham–Bailey (900, 902, 904 Jackson / 300, 314 S Lamar / 901, 903, 905 Wood)",
@@ -272,7 +272,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "lamar",
+      "note": "Check the 1947 route past Camp toward the Katy railway and south beyond Pennsylvania. Compare the 1945 aerial with rail plans and the spur south of Young in the ordinance index, p. 119. Confirm approach widths.",
+      "visitor": {
+        "slug": "lamar",
+        "name": "Lamar Street",
+        "type": "Street",
+        "story": "Lamar ran from the freight yards through downtown. North of Pacific the route passed Ross and McKinney before bending toward the viaduct. The 1938 directory lists a separate Lamar Street Court.",
+        "limits": "The 1938 directory points north to the Katy railway and south beyond Pennsylvania. The mapped approaches stop short of proving either 1947 terminus. Their widths use modern pavement records.",
+        "directory": {
+          "label": "Dallas City Directory, 1938, p. 1820",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1814/"
+        }
+      }
     },
     {
       "rank": 5,

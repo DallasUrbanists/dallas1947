@@ -1,0 +1,897 @@
+{
+  "review": [
+    {
+      "id": "estimate-61bbda9577954a",
+      "name": "N LAMAR ST",
+      "ends": [
+        [
+          -3318.39,
+          -2742.23
+        ],
+        [
+          -3566,
+          -2395
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "return-lamar-end",
+          "ft": 779.24
+        },
+        {
+          "end": "return-lamar-end",
+          "ft": 1018.29
+        }
+      ]
+    }
+  ],
+  "unmatched": {
+    "pavement": [
+      60506,
+      60505,
+      60504,
+      119512,
+      60503,
+      64692,
+      64691,
+      105046,
+      68262,
+      107439,
+      107438,
+      107440,
+      107441,
+      115881
+    ],
+    "ways": [
+      419786379,
+      1475566412,
+      441530554,
+      25847456,
+      441530556,
+      614531296,
+      26470087,
+      614531294,
+      614531295,
+      865223346,
+      865223340,
+      1029529147,
+      599521284,
+      1029583321,
+      738584022,
+      28182844
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "trace-lamar-south",
+      "sheets": "D290 · sheet 14",
+      "note": "The 1945 D01 aerial shows the former station and yard approaches. Stop at the rail approach rather than projecting the modern viaduct.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-lamar-young-wood",
+      "sheets": [
+        "48",
+        "49"
+      ],
+      "note": "Young to Wood. Survey F3E, F4W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-lamar-wood-jackson",
+      "sheets": [
+        "48",
+        "49"
+      ],
+      "note": "Wood to Jackson. Survey E3E, E4W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-lamar-jackson-commerce",
+      "sheets": [
+        "2",
+        "3"
+      ],
+      "note": "Jackson to Commerce. Survey D3E, D4W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-lamar-commerce-main",
+      "sheets": [
+        "2",
+        "3"
+      ],
+      "note": "Commerce to Main. Survey C3E, C4.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-lamar-main-elm",
+      "sheets": [
+        "2",
+        "3"
+      ],
+      "note": "Main to Elm. Survey B3E, B4.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-lamar-elm-pacific",
+      "sheets": [
+        "2",
+        "3"
+      ],
+      "note": "Elm to Pacific. Survey A3E, A4.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "return-lamar",
+      "sheets": "D290 · sheet 8",
+      "note": "From Pacific to the approach of the viaduct. Only the surface approach is traced.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "trace-lamar-south",
+      "from": "trace-lamar-south-start",
+      "to": "trace-lamar-south-end",
+      "trace": [
+        [
+          -806,
+          1660
+        ],
+        [
+          -828.397,
+          1557.091
+        ],
+        [
+          -1114.372,
+          362.227
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        0,
+        1333.93
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Freight yard approach to Young",
+        "provisionalFt": 60,
+        "readings": [
+          {
+            "id": 62472,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 104419,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 62474,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 109861,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 109860,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 61167,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 104034,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 1136803214,
+            "type": "construction"
+          },
+          {
+            "id": 910965814,
+            "type": "construction"
+          },
+          {
+            "id": 867176332,
+            "type": "construction"
+          },
+          {
+            "id": 601405805,
+            "type": "construction"
+          },
+          {
+            "id": 614531297,
+            "type": "construction"
+          },
+          {
+            "id": 317554158,
+            "type": "secondary"
+          },
+          {
+            "id": 910965815,
+            "type": "construction"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62472,
+          104419,
+          62474,
+          109861,
+          109860,
+          61167,
+          104034
+        ],
+        "ways": [
+          1136803214,
+          910965814,
+          867176332,
+          601405805,
+          614531297,
+          317554158,
+          910965815
+        ],
+        "cbd": [
+          "1035.01"
+        ]
+      },
+      "graphTies": [
+        [
+          "car-myrtle-2"
+        ],
+        [
+          "return-poydras"
+        ],
+        [
+          "dt-lamar-young-wood",
+          "dt-young-austin-lamar",
+          "dt-young-lamar-poydras"
+        ]
+      ]
+    },
+    {
+      "id": "dt-lamar-young-wood",
+      "from": "dt-lamar-young-wood-start",
+      "to": "dt-lamar-young-wood-end",
+      "trace": [
+        [
+          -1114.372,
+          362.227
+        ],
+        [
+          -1182.361,
+          91.803
+        ]
+      ],
+      "ties": [
+        "IN-172",
+        "IN-187"
+      ],
+      "grid": [
+        {
+          "key": "V/3/-3",
+          "name": "Lamar",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.4968,
+          "pr": 11.8872,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1333.93,
+        1612.77
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 61015,
+            "year": 2025,
+            "widthFt": 58
+          }
+        ],
+        "access": [
+          {
+            "id": 599487823,
+            "type": "secondary"
+          },
+          {
+            "id": 317554159,
+            "type": "secondary"
+          },
+          {
+            "id": 143940229,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61015
+        ],
+        "ways": [
+          599487823,
+          317554159,
+          143940229
+        ],
+        "cbd": [
+          "1035.02",
+          "1035.03"
+        ]
+      }
+    },
+    {
+      "id": "dt-lamar-wood-jackson",
+      "from": "dt-lamar-wood-jackson-start",
+      "to": "dt-lamar-wood-jackson-end",
+      "trace": [
+        [
+          -1182.361,
+          91.803
+        ],
+        [
+          -1247.153,
+          -179.458
+        ]
+      ],
+      "ties": [
+        "IN-058",
+        "IN-172"
+      ],
+      "grid": [
+        {
+          "key": "V/3/-2",
+          "name": "Lamar",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.4968,
+          "pr": 11.8872,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1612.77,
+        1891.66
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 61014,
+            "year": 2025,
+            "widthFt": 58
+          }
+        ],
+        "access": [
+          {
+            "id": 143940229,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61014
+        ],
+        "ways": [
+          143940229
+        ],
+        "cbd": [
+          "1035.03"
+        ]
+      }
+    },
+    {
+      "id": "dt-lamar-jackson-commerce",
+      "from": "dt-lamar-jackson-commerce-start",
+      "to": "dt-lamar-jackson-commerce-end",
+      "trace": [
+        [
+          -1247.153,
+          -179.458
+        ],
+        [
+          -1311.146,
+          -447.481
+        ]
+      ],
+      "ties": [
+        "IN-021",
+        "IN-058"
+      ],
+      "grid": [
+        {
+          "key": "V/3/-1",
+          "name": "Lamar",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 11.8872,
+          "pr": 12.4968,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1891.66,
+        2167.22
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 61161,
+            "year": 2025,
+            "widthFt": 58
+          }
+        ],
+        "access": [
+          {
+            "id": 1137894690,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61161
+        ],
+        "ways": [
+          1137894690
+        ],
+        "cbd": [
+          "1035.04"
+        ]
+      }
+    },
+    {
+      "id": "dt-lamar-commerce-main",
+      "from": "dt-lamar-commerce-main-start",
+      "to": "dt-lamar-commerce-main-end",
+      "trace": [
+        [
+          -1311.146,
+          -447.481
+        ],
+        [
+          -1379.103,
+          -717.942
+        ]
+      ],
+      "ties": [
+        "IN-005",
+        "IN-021"
+      ],
+      "grid": [
+        {
+          "key": "V/3/0",
+          "name": "Lamar",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 11.8872,
+          "pr": 12.4968,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        2167.22,
+        2446.08
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 61160,
+            "year": 2025,
+            "widthFt": 58
+          }
+        ],
+        "access": [
+          {
+            "id": 10004747,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61160
+        ],
+        "ways": [
+          10004747
+        ],
+        "cbd": [
+          "1035.05"
+        ]
+      }
+    },
+    {
+      "id": "dt-lamar-main-elm",
+      "from": "dt-lamar-main-elm-start",
+      "to": "dt-lamar-main-elm-end",
+      "trace": [
+        [
+          -1379.103,
+          -717.942
+        ],
+        [
+          -1447.891,
+          -991.568
+        ]
+      ],
+      "ties": [
+        "IN-005",
+        "IN-040"
+      ],
+      "grid": [
+        {
+          "key": "V/3/1",
+          "name": "Lamar",
+          "cl": 7.7724,
+          "cr": 8.0772,
+          "pl": 11.8872,
+          "pr": 12.4968,
+          "parkL": "transit",
+          "parkR": "transit",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        2446.08,
+        2728.22
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 60621,
+            "year": 2025,
+            "widthFt": 58
+          }
+        ],
+        "access": [
+          {
+            "id": 599487855,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60621
+        ],
+        "ways": [
+          599487855
+        ],
+        "cbd": [
+          "1035.06"
+        ]
+      }
+    },
+    {
+      "id": "dt-lamar-elm-pacific",
+      "from": "dt-lamar-elm-pacific-start",
+      "to": "dt-lamar-elm-pacific-end",
+      "trace": [
+        [
+          -1447.891,
+          -991.568
+        ],
+        [
+          -1515.081,
+          -1258.79
+        ]
+      ],
+      "ties": [
+        "IN-040",
+        "IN-203"
+      ],
+      "grid": [
+        {
+          "key": "V/3/2",
+          "name": "Lamar",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.192,
+          "pr": 12.192,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        2728.22,
+        3003.76
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 60620,
+            "year": 2025,
+            "widthFt": 76
+          }
+        ],
+        "access": [
+          {
+            "id": 419038958,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60620
+        ],
+        "ways": [
+          419038958
+        ],
+        "cbd": [
+          "1035.07"
+        ]
+      }
+    },
+    {
+      "id": "return-lamar",
+      "from": "return-lamar-start",
+      "to": "return-lamar-end",
+      "trace": [
+        [
+          -1515.081,
+          -1258.79
+        ],
+        [
+          -1575,
+          -1373
+        ],
+        [
+          -1676,
+          -1565
+        ],
+        [
+          -1834,
+          -1738
+        ],
+        [
+          -1986,
+          -1912
+        ],
+        [
+          -2145,
+          -2089
+        ],
+        [
+          -2359,
+          -2329
+        ],
+        [
+          -2485.914,
+          -2473.506
+        ],
+        [
+          -2519.455,
+          -2511.696
+        ],
+        [
+          -2561,
+          -2559
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        3003.76,
+        4680.61
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Pacific to Viaduct approach",
+        "provisionalFt": 54,
+        "readings": [
+          {
+            "id": 47940,
+            "year": 2025,
+            "widthFt": 54
+          },
+          {
+            "id": 47845,
+            "year": 2025,
+            "widthFt": 54
+          },
+          {
+            "id": 47712,
+            "year": 2025,
+            "widthFt": 54
+          },
+          {
+            "id": 47545,
+            "year": 2025,
+            "widthFt": 54
+          },
+          {
+            "id": 47205,
+            "year": 2025,
+            "widthFt": 54
+          },
+          {
+            "id": 47740,
+            "year": 2025,
+            "widthFt": 54
+          },
+          {
+            "id": 47437,
+            "year": 2025,
+            "widthFt": 54
+          },
+          {
+            "id": 61153,
+            "year": 2025,
+            "widthFt": 54
+          },
+          {
+            "id": 47135,
+            "year": 2025,
+            "widthFt": 54
+          },
+          {
+            "id": 67784,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 68268,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 67377,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 419038958,
+            "type": "secondary"
+          },
+          {
+            "id": 419038957,
+            "type": "secondary"
+          },
+          {
+            "id": 599487808,
+            "type": "secondary"
+          },
+          {
+            "id": 599487854,
+            "type": "secondary"
+          },
+          {
+            "id": 599521030,
+            "type": "secondary"
+          },
+          {
+            "id": 9997203,
+            "type": "secondary"
+          },
+          {
+            "id": 453530723,
+            "type": "secondary"
+          },
+          {
+            "id": 1029529146,
+            "type": "secondary"
+          },
+          {
+            "id": 1423526146,
+            "type": "secondary"
+          },
+          {
+            "id": 9997205,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47940,
+          47845,
+          47712,
+          47545,
+          47205,
+          47740,
+          47437,
+          61153,
+          47135,
+          67784,
+          68268,
+          67377
+        ],
+        "ways": [
+          419038958,
+          419038957,
+          599487808,
+          599487854,
+          599521030,
+          9997203,
+          453530723,
+          1029529146,
+          1423526146,
+          9997205
+        ],
+        "cbd": [
+          "1035.08",
+          "1035.09",
+          "1035.10",
+          "1035.11",
+          "1035.12",
+          "1035.13"
+        ]
+      },
+      "graphTies": [
+        [
+          "dt-lamar-elm-pacific",
+          "dt-pacific-austin-lamar",
+          "dt-pacific-lamar-poydras"
+        ],
+        [
+          "trace-jacinto"
+        ],
+        [
+          "trace-ross"
+        ],
+        [
+          "estimate-6ed689d4eecd08",
+          "trace-hord"
+        ],
+        [
+          "trace-corbin-west"
+        ],
+        [
+          "return-munger"
+        ],
+        [
+          "return-mckinney"
+        ],
+        [],
+        [
+          "join-7da2f011e60768"
+        ],
+        [
+          "estimate-fcc37e275c6f1e"
+        ]
+      ]
+    }
+  ],
+  "gaps": []
+}
