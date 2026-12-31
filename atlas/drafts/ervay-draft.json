@@ -1,0 +1,1305 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      34463,
+      112455,
+      32734
+    ],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "estimate-f314b0cd15d426",
+      "sheets": "1944�45 directory p. 1257 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1255/",
+      "note": "Forest to Hickory via South Boulevard, Park Row and Corinth. Modern graph estimate with period destination and priority crossings. Exclude Colonial branch. Confirm the 1947 fork.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ervay-gano",
+      "sheets": "1944�45 directory p. 1257 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1255/",
+      "note": "Main to Forest heading and Gano crossing in priority sources. Dallas via Gano and Belleview pinned within four feet at Hickory and Blakeney. Divided approach, alignment and grade uncertain.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "trace-ervay-south",
+      "sheets": "D290 · sheet 14",
+      "note": "Follow Ervay across the future I-30 site toward City Park. D01 provides prewar context for the diagonal. Later ramp approaches are excluded.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "return-ervay",
+      "sheets": "D290 · sheet 14",
+      "note": "East of the future plaza to Canton.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-ervay-young-wood",
+      "sheets": [
+        "52",
+        "60"
+      ],
+      "note": "Young to Wood. Survey F5E, F6.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-ervay-wood-jackson",
+      "sheets": [
+        "11",
+        "52"
+      ],
+      "note": "Wood to Jackson. Survey E5E, E6.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-ervay-jackson-commerce",
+      "sheets": [
+        "8",
+        "11"
+      ],
+      "note": "Jackson to Commerce. Survey D5E, D6W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-ervay-commerce-main",
+      "sheets": [
+        "8",
+        "11"
+      ],
+      "note": "Commerce to Main. Survey C10, C9.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-ervay-main-elm",
+      "sheets": [
+        "8",
+        "11"
+      ],
+      "note": "Main to Elm. Survey B8E, B9.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-ervay-elm-pacific",
+      "sheets": [
+        "9",
+        "10"
+      ],
+      "note": "Elm to Pacific. Survey A8, A9N, A9S.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "trace-ervay",
+      "sheets": "D290 · sheet 8",
+      "note": "Diagonal connection between the two grids. The acute angle at Akard is printed on both maps.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "estimate-f314b0cd15d426",
+      "from": "estimate-f314b0cd15d426-start",
+      "to": "estimate-f314b0cd15d426-end",
+      "trace": [
+        [
+          6925,
+          5852
+        ],
+        [
+          6633,
+          5517
+        ],
+        [
+          6284.08,
+          5189.981
+        ],
+        [
+          5983,
+          4838
+        ],
+        [
+          5764,
+          4582
+        ],
+        [
+          4880.537,
+          3590.43
+        ],
+        [
+          4795,
+          3522
+        ],
+        [
+          4466.081,
+          3252.659
+        ],
+        [
+          4311,
+          3126
+        ],
+        [
+          4188,
+          3025
+        ],
+        [
+          4046,
+          2910
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        0,
+        4127.52
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Forest to Hickory",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 63447,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 85381,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 34077,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 98513,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 34252,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 33795,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 33432,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 34012,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 33976,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33762,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 33427,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33344,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33878,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33571,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 88557,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33495,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 116186,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33551,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 441530548,
+            "type": "secondary"
+          },
+          {
+            "id": 441530549,
+            "type": "residential"
+          },
+          {
+            "id": 25848089,
+            "type": "secondary"
+          },
+          {
+            "id": 1431843990,
+            "type": "secondary"
+          },
+          {
+            "id": 1431723124,
+            "type": "secondary"
+          },
+          {
+            "id": 1353020943,
+            "type": "secondary"
+          },
+          {
+            "id": 1353020944,
+            "type": "secondary"
+          },
+          {
+            "id": 599521159,
+            "type": "secondary"
+          },
+          {
+            "id": 441530547,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          63447,
+          85381,
+          34077,
+          98513,
+          34252,
+          33795,
+          33432,
+          34012,
+          33976,
+          33762,
+          33427,
+          33344,
+          33878,
+          33571,
+          88557,
+          33495,
+          116186,
+          33551
+        ],
+        "ways": [
+          441530548,
+          441530549,
+          25848089,
+          1431843990,
+          1431723124,
+          1353020943,
+          1353020944,
+          599521159,
+          441530547
+        ],
+        "cbd": []
+      },
+      "graphTies": [
+        [
+          "restore-6187ab5359797e"
+        ],
+        [
+          "sd-south-boulevard"
+        ],
+        [
+          "restore-6ce2391e3d9f11"
+        ],
+        [
+          "sd-grand"
+        ],
+        [
+          "estimate-c5db70f4af8188"
+        ],
+        [
+          "R14-069"
+        ],
+        [
+          "estimate-5f467db98ca7c8"
+        ],
+        [
+          "estimate-d37f7ab5edd6bf"
+        ],
+        [
+          "estimate-a73f383a0eb77b"
+        ],
+        [
+          "estimate-b5aa40689f2dc8"
+        ],
+        [
+          "estimate-c64c5ad7896d2c"
+        ]
+      ]
+    },
+    {
+      "id": "ervay-gano",
+      "from": "ervay-gano-start",
+      "to": "ervay-gano-end",
+      "trace": [
+        [
+          4046,
+          2910
+        ],
+        [
+          3781.047,
+          2693.182
+        ],
+        [
+          3513.918,
+          2477.265
+        ],
+        [
+          3430.285,
+          2400.453
+        ],
+        [
+          3380.062,
+          2351.84
+        ],
+        [
+          3330.362,
+          2301.409
+        ],
+        [
+          3274.36,
+          2236.277
+        ],
+        [
+          3225.459,
+          2190.357
+        ],
+        [
+          3209.077,
+          2175.075
+        ],
+        [
+          3074.974,
+          2013.228
+        ],
+        [
+          2928.178,
+          1847.305
+        ],
+        [
+          2651,
+          1766
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        4127.52,
+        5963.58
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Hickory to Blakeney",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33249,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33641,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33005,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33131,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 33313,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 33288,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 441530547,
+            "type": "secondary"
+          },
+          {
+            "id": 90307354,
+            "type": "secondary"
+          },
+          {
+            "id": 1417650984,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33249,
+          33641,
+          33005,
+          33131,
+          33313,
+          33288
+        ],
+        "ways": [
+          441530547,
+          90307354,
+          1417650984
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "trace-ervay-south",
+      "from": "trace-ervay-south-start",
+      "to": "trace-ervay-south-end",
+      "trace": [
+        [
+          2651,
+          1766
+        ],
+        [
+          2407,
+          1516
+        ],
+        [
+          2190,
+          1297
+        ],
+        [
+          1943,
+          1046
+        ],
+        [
+          1708,
+          809
+        ],
+        [
+          1475,
+          571
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        5963.58,
+        7640.19
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Blakeney to Canton",
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 33267,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 33170,
+            "year": 2020,
+            "widthFt": 42
+          },
+          {
+            "id": 41495,
+            "year": 2017,
+            "widthFt": 42
+          },
+          {
+            "id": 41494,
+            "year": 2017,
+            "widthFt": 42
+          },
+          {
+            "id": 33073,
+            "year": 2017,
+            "widthFt": 42
+          },
+          {
+            "id": 32832,
+            "year": 2017,
+            "widthFt": 42
+          },
+          {
+            "id": 32824,
+            "year": 2017,
+            "widthFt": 40
+          },
+          {
+            "id": 32815,
+            "year": 2017,
+            "widthFt": 40
+          },
+          {
+            "id": 32355,
+            "year": 2020,
+            "widthFt": 40
+          },
+          {
+            "id": 32470,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 32946,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1417650983,
+            "type": "secondary"
+          },
+          {
+            "id": 1598090054,
+            "type": "secondary"
+          },
+          {
+            "id": 1598090053,
+            "type": "secondary"
+          },
+          {
+            "id": 25848088,
+            "type": "secondary"
+          },
+          {
+            "id": 419045309,
+            "type": "secondary"
+          },
+          {
+            "id": 9984089,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33267,
+          33170,
+          41495,
+          41494,
+          33073,
+          32832,
+          32824,
+          32815,
+          32355,
+          32470,
+          32946
+        ],
+        "ways": [
+          1417650983,
+          1598090054,
+          1598090053,
+          25848088,
+          419045309,
+          9984089
+        ],
+        "cbd": [
+          "1016.01",
+          "1016.02",
+          "1016.03"
+        ]
+      },
+      "graphTies": [
+        [
+          "trace-blakeney"
+        ],
+        [
+          "trace-pocahontas"
+        ],
+        [
+          "trace-saint-louis"
+        ],
+        [
+          "trace-corsicana"
+        ],
+        [
+          "trace-cadiz"
+        ],
+        [
+          "return-canton",
+          "return-ervay",
+          "trace-canton-park"
+        ]
+      ]
+    },
+    {
+      "id": "return-ervay",
+      "from": "return-ervay-start",
+      "to": "return-ervay-end",
+      "trace": [
+        [
+          1475,
+          571
+        ],
+        [
+          1338,
+          403
+        ],
+        [
+          1206,
+          241
+        ],
+        [
+          1084.155,
+          -124.712
+        ],
+        [
+          1081.638,
+          -132.265
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        7640.19,
+        8459.37
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Canton to Young",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 32520,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 32513,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 32577,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9984089,
+            "type": "secondary"
+          },
+          {
+            "id": 928273049,
+            "type": "secondary"
+          },
+          {
+            "id": 419042085,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32520,
+          32513,
+          32577
+        ],
+        "ways": [
+          9984089,
+          928273049,
+          419042085
+        ],
+        "cbd": [
+          "1016.04",
+          "1016.05"
+        ]
+      },
+      "graphTies": [
+        [
+          "return-canton",
+          "trace-canton-park",
+          "trace-ervay-south"
+        ],
+        [
+          "trace-royal-east"
+        ],
+        [
+          "return-marilla",
+          "trace-marilla-east"
+        ],
+        [
+          "estimate-1650e612be6fe0"
+        ],
+        [
+          "dt-ervay-young-wood",
+          "dt-young-browder-ervay",
+          "dt-young-ervay-stpaul"
+        ]
+      ]
+    },
+    {
+      "id": "dt-ervay-young-wood",
+      "from": "dt-ervay-young-wood-start",
+      "to": "dt-ervay-young-wood-end",
+      "trace": [
+        [
+          1081.638,
+          -132.265
+        ],
+        [
+          983.344,
+          -510.029
+        ]
+      ],
+      "ties": [
+        "IN-178",
+        "IN-193"
+      ],
+      "grid": [
+        {
+          "key": "V/10/-3",
+          "name": "Ervay",
+          "cl": 6.4008,
+          "cr": 6.4008,
+          "pl": 9.144,
+          "pr": 9.144,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        8459.37,
+        8849.72
+      ],
+      "section": {
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 67588,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 90307315,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          67588
+        ],
+        "ways": [
+          90307315
+        ],
+        "cbd": [
+          "1016.06"
+        ]
+      }
+    },
+    {
+      "id": "dt-ervay-wood-jackson",
+      "from": "dt-ervay-wood-jackson-start",
+      "to": "dt-ervay-wood-jackson-end",
+      "trace": [
+        [
+          983.344,
+          -510.029
+        ],
+        [
+          948.243,
+          -743.194
+        ]
+      ],
+      "ties": [
+        "IN-065",
+        "IN-178"
+      ],
+      "grid": [
+        {
+          "key": "V/10/-2",
+          "name": "Ervay",
+          "cl": 5.9436,
+          "cr": 6.2484,
+          "pl": 8.382,
+          "pr": 8.382,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        8849.72,
+        9085.51
+      ],
+      "section": {
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 67714,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 90307315,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          67714
+        ],
+        "ways": [
+          90307315
+        ],
+        "cbd": [
+          "1016.07"
+        ]
+      }
+    },
+    {
+      "id": "dt-ervay-jackson-commerce",
+      "from": "dt-ervay-jackson-commerce-start",
+      "to": "dt-ervay-jackson-commerce-end",
+      "trace": [
+        [
+          948.243,
+          -743.194
+        ],
+        [
+          894.393,
+          -998.518
+        ]
+      ],
+      "ties": [
+        "IN-031",
+        "IN-065"
+      ],
+      "grid": [
+        {
+          "key": "V/10/-1",
+          "name": "Ervay",
+          "cl": 6.096,
+          "cr": 6.096,
+          "pl": 8.0772,
+          "pr": 8.6868,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        9085.51,
+        9346.45
+      ],
+      "section": {
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 47986,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 996834678,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47986
+        ],
+        "ways": [
+          996834678
+        ],
+        "cbd": [
+          "1016.08"
+        ]
+      }
+    },
+    {
+      "id": "dt-ervay-commerce-main",
+      "from": "dt-ervay-commerce-main-start",
+      "to": "dt-ervay-commerce-main-end",
+      "trace": [
+        [
+          894.393,
+          -998.518
+        ],
+        [
+          823.27,
+          -1268.142
+        ]
+      ],
+      "ties": [
+        "IN-013",
+        "IN-031"
+      ],
+      "grid": [
+        {
+          "key": "V/10/0",
+          "name": "Ervay",
+          "cl": 5.9436,
+          "cr": 6.2484,
+          "pl": 8.382,
+          "pr": 8.382,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        9346.45,
+        9625.3
+      ],
+      "section": {
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 47378,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 599937572,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47378
+        ],
+        "ways": [
+          599937572
+        ],
+        "cbd": [
+          "1016.09"
+        ]
+      }
+    },
+    {
+      "id": "dt-ervay-main-elm",
+      "from": "dt-ervay-main-elm-start",
+      "to": "dt-ervay-main-elm-end",
+      "trace": [
+        [
+          823.27,
+          -1268.142
+        ],
+        [
+          755.312,
+          -1538.566
+        ]
+      ],
+      "ties": [
+        "IN-013",
+        "IN-048"
+      ],
+      "grid": [
+        {
+          "key": "V/10/1",
+          "name": "Ervay",
+          "cl": 6.2484,
+          "cr": 6.5532,
+          "pl": 9.144,
+          "pr": 9.144,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        9625.3,
+        9904.13
+      ],
+      "section": {
+        "provisionalFt": 42,
+        "readings": [
+          {
+            "id": 47902,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 574051359,
+            "type": "secondary"
+          },
+          {
+            "id": 599487857,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47902
+        ],
+        "ways": [
+          574051359,
+          599487857
+        ],
+        "cbd": [
+          "1016.10"
+        ]
+      }
+    },
+    {
+      "id": "dt-ervay-elm-pacific",
+      "from": "dt-ervay-elm-pacific-start",
+      "to": "dt-ervay-elm-pacific-end",
+      "trace": [
+        [
+          755.312,
+          -1538.566
+        ],
+        [
+          687.323,
+          -1809.027
+        ]
+      ],
+      "ties": [
+        "IN-048",
+        "IN-208"
+      ],
+      "grid": [
+        {
+          "key": "V/10/2",
+          "name": "Ervay",
+          "cl": 6.096,
+          "cr": 6.096,
+          "pl": 8.382,
+          "pr": 8.382,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        9904.13,
+        10183
+      ],
+      "section": {
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 47781,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9978059,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47781
+        ],
+        "ways": [
+          9978059
+        ],
+        "cbd": [
+          "1016.11"
+        ]
+      }
+    },
+    {
+      "id": "trace-ervay",
+      "from": "trace-ervay-start",
+      "to": "trace-ervay-end",
+      "trace": [
+        [
+          687.323,
+          -1809.027
+        ],
+        [
+          466,
+          -2031
+        ],
+        [
+          254,
+          -2245
+        ],
+        [
+          51,
+          -2450
+        ],
+        [
+          -185,
+          -2694
+        ],
+        [
+          -362,
+          -2866
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        10183,
+        11672.46
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Pacific to Ross",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 47684,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 111334,
+            "year": 2017,
+            "widthFt": 44
+          },
+          {
+            "id": 47714,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47672,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47120,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47398,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 46682,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47532,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 9978059,
+            "type": "secondary"
+          },
+          {
+            "id": 90307397,
+            "type": "secondary"
+          },
+          {
+            "id": 1561765768,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47684,
+          111334,
+          47714,
+          47672,
+          47120,
+          47398,
+          46682,
+          47532
+        ],
+        "ways": [
+          9978059,
+          90307397,
+          1561765768
+        ],
+        "cbd": [
+          "1016.12",
+          "1016.13",
+          "1016.14",
+          "1016.15",
+          "1016.16"
+        ]
+      },
+      "graphTies": [
+        [
+          "dt-ervay-elm-pacific",
+          "dt-pacific-akardn-ervay",
+          "dt-pacific-ervay-stpaul"
+        ],
+        [
+          "trace-bryan"
+        ],
+        [
+          "trace-federal"
+        ],
+        [
+          "trace-patterson"
+        ],
+        [
+          "trace-jacinto"
+        ],
+        [
+          "trace-akard",
+          "trace-ross"
+        ]
+      ]
+    }
+  ],
+  "gaps": []
+}

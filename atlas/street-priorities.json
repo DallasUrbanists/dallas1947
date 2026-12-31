@@ -450,7 +450,7 @@
       "rank": 8,
       "group": 1,
       "street": "Ervay",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "Dreyfuss and Son (1701, 1703, 1705 Main / 100, 106 N Ervay)",
         "Irwin and Keasler · Allen Building (1700–06A Commerce, 200–210 Ervay)",
@@ -499,7 +499,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "ervay",
+      "note": "Compare 1944–45 pp. 1256–57 with a postwar heading and a Forest junction plat. Exclude Dallas 34463 to Colonial and paired 112455/32734 from the guide. Check D01 against pre-freeway engineering sheets for grade at Corsicana and the Gano–Belleview bend. Confirm Akard traffic at Ross against ordinance index p. 56.",
+      "visitor": {
+        "slug": "ervay",
+        "name": "Ervay Street",
+        "type": "Street",
+        "story": "The 1944–45 directory places Neiman Marcus and the Mercantile Bank on South Ervay at Main. North of Pacific, Ervay crossed Bryan and Federal before meeting Akard at Ross. In the other direction the street reached Forest Avenue.",
+        "limits": "The map follows the older street across the site of today’s freeway. Between Blakeney and Hickory we used the modern street as a guide. The exact bend, the approaches near St. Paul and the widths outside downtown are estimates.",
+        "directory": {
+          "label": "Dallas City Directory, 1944–45, p. 1257",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1255/"
+        }
+      }
     },
     {
       "rank": 9,

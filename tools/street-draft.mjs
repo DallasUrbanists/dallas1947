@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ ervay:["estimate-f314b0cd15d426","ervay-gano","trace-ervay-south","return-ervay","trace-ervay"],
  austin:["trace-austin",null],
  lamar:['trace-lamar-south','return-lamar'],
  houston:['return-houston'],
@@ -25,6 +26,21 @@ assert.equal(surveys.length,6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 function add(id){
+ if(id==='ervay-gano'){
+  // Connect the two dated controls along a separately identified modern proxy.
+  const trace=[]
+  for(const key of [33249,33641,33005,33131,33313,33288]){
+   const part=city.pavement.find(p=>p.sb_id===key).geometry.map(p=>feet(p).map(x=>+x.toFixed(3))).reverse()
+   if(trace.length){assert(distance(trace.at(-1),part[0])<1);part.shift()}
+   trace.push(...part)
+  }
+  assert(distance(trace[0],segments.at(-1).trace.at(-1))<4&&distance(trace.at(-1),[2651,1766])<4)
+  trace[0]=segments.at(-1).trace.at(-1)
+  trace[trace.length-1]=[2651,1766]
+  segments.push({id,from:id+'-start',to:id+'-end',trace,ties:[]})
+  history.push({id,sheets:'1944–45 directory p. 1257 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1255/',note:'Main to Forest heading and Gano crossing in priority sources. Dallas via Gano and Belleview pinned within four feet at Hickory and Blakeney. Divided approach, alignment and grade uncertain.',measured1947WidthFt:null})
+  return
+ }
  const edges=g.links[id]
  assert(edges.every(([a],i)=>!i||a===edges[i-1][1]),id)
  const nodes=[edges[0][0],...edges.map(e=>e[1])]
@@ -82,6 +98,11 @@ if(slug==='austin'){
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const approaches={
+ 'estimate-f314b0cd15d426':['Forest to Hickory',44],
+ 'ervay-gano':['Hickory to Blakeney',44],
+ 'trace-ervay-south':['Blakeney to Canton',42],
+ 'return-ervay':['Canton to Young',40],
+ 'trace-ervay':['Pacific to Ross',44],
  'trace-austin':['Rail approach to Young',48],
  'austin-ross':['Pacific to Ross',48],
  'return-poydras':['Rail approach to Young',32],
@@ -103,6 +124,7 @@ const approaches={
 }
 for(const s of segments){
  const m=modern[s.id]
+ if(slug==='ervay')m.segments=m.segments.filter(id=>![34463,112455,32734].includes(id))
  if(s.id==='return-houston')m.segments=m.segments.filter(id=>![47968,59543].includes(id))
  if(s.id==='dt-houston-elm-pacific')assert.deepEqual([...m.segments].sort(),[47968,59543])
  if(s.id==='dt-houston-wood-jackson')m.segments=m.segments.filter(id=>id!==112506)
@@ -172,7 +194,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -186,7 +208,7 @@ if(slug==='harwood'){
  for(const [x,y] of [[6094,3485],[6271,3729],[6644,4189]])
   assert(path.some(([u,v])=>u===x&&v===y),'Review South Dallas tie')
 }
-for(const s of segments.filter(s=>!s.grid&&!['akard-47350','austin-ross'].includes(s.id))){
+for(const s of segments.filter(s=>!s.grid&&!['akard-47350','austin-ross','ervay-gano'].includes(s.id))){
   const links=g.links[s.id]
   const nodes=[links[0][0],...links.slice(0,s.trace.length-1).map(e=>e[1])]
   if(g.nodes[nodes[0]]!==s.trace[0])nodes.reverse()
@@ -227,6 +249,15 @@ if(slug==='austin'){
  assert.deepEqual(segments[5].comparison.pavement,[])
  assert.deepEqual(segments[1].section.readings.map(r=>r.widthFt),[null])
  assert(unmatched.ways.includes(626820287))
+}
+if(slug==='ervay'){
+ const south=segments[0]
+ Object.assign(history[0],{sheets:history[1].sheets,note:'Forest to Hickory via South Boulevard, Park Row and Corinth. Modern graph estimate with period destination and priority crossings. Exclude Colonial branch. Confirm the 1947 fork.'})
+ assert(south.graphTies.at(-1).includes('estimate-c64c5ad7896d2c'))
+ assert(south.trace.some(([x])=>x===6284.08))
+ assert(south.section.readings.some(p=>p.id===63447&&p.widthFt===null))
+ assert.deepEqual(segments.at(-1).graphTies.at(-1),['trace-akard','trace-ross'])
+ assert.deepEqual(unmatched.pavement,[34463,112455,32734])
 }
 const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}

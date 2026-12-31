@@ -179,3 +179,7 @@ Poydras requires both Dallas and OSM spatial searches with Lamar and Griffin as 
 ### Check missing modern blocks independently
 
 For Austin compare Dallas 119622 (unknown width), the absent Main–Elm pavement and private way 626820287 separately. Check each outer control against adjoining graph vertices and a second directory. A construction year of 1947 does not establish a March width. Keep projected ties outside the shared graph.
+
+### Test branches against the printed destination
+
+On Ervay keep the Forest leg even where Dallas 63447 has no width. Check projected matches against both ends before aggregating. Reject 34463 to Colonial and the paired Belleview leg. Lock Hickory, Park Row and the joint Ross and Akard control. For a neighboring street, test any shared crossing from both directions.
