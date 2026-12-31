@@ -103,7 +103,7 @@ function createPhotoPages({views,sites},buildings){
  }
  function site(root,id){
   const b=sites[id],key='@'+id.slice(5)
-  root.innerHTML=`<a href="#photos">← Photographs</a><h1>${esc(b.name)}</h1><p>${esc(b.address)} · Survey ${b.key}</p><p>This location has a surveyed footprint. Its full architectural entry is still in development.</p>
+  root.innerHTML=`<a href="#photos">← Photographs</a><h1>${esc(b.name)}</h1><p>${esc(b.address)} · Survey ${b.key}</p>${b.note?`<p>${esc(b.note)}</p>`:''}<p>This location has a surveyed footprint. Its full architectural entry is still in development.</p>
     <button data-locate>Show on World Map</button><h2>Photographs</h2>${grid(reverse.get(key),key)}`
   $('[data-locate]').onclick=e=>website.world.showSubject(path(key),e.currentTarget)
  }

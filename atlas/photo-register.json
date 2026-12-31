@@ -187,8 +187,16 @@
     },
     {
       "id": "elm-f026",
-      "status": "awaiting",
-      "priority": 10
+      "status": "reconstructed",
+      "priority": 10,
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f026.md",
+          "base": "82186fd774b28de6b1944e19862a8bbc97d1539f",
+          "scope": "Hall’s number panel, Wales at 1914 and Tower blade lights. Eight locations. F027 possibly dependent. Melba unconfirmed. 1947 sign details inferred."
+        }
+      ]
     },
     {
       "id": "elm-f027",

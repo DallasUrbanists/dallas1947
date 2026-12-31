@@ -154,16 +154,24 @@ function elmFrontages(){
  fascia(w/2,w-.114,3.904,"HALL'S",ox)
  canvas(w/2,w-.22,3.388,16,ox)
  blade(w*.43,4.72,12.781,2.074,(u,a)=>{
-  text('1918',u,12.234,.089,1.715,.521)
+  // F026 / F002. Wider address panel, distinct from the vertical name.
+  rect(u,12.227,.063,a+.39,1.098,black)
+  for(const k of [-1,1])rect(u,12.227+k*.504,.071,a+.39,.058,rim)
+  text('1918',u,12.234,.089,1.843,.555)
   vertical('HALLS',u,11.029,1.283,1.24,ivory)
-  line(u+.546,7.997,u+.398,7.699,.094,.093,ivory)
-  text('CREDIT',u,5.249,.089,1.506,.304)
+  line(u+.226,6.787,u+.099,6.555,.094,.108,ivory)
  })
- // Ben Morris Jewelry, 1924-A. Other shared addresses retain plain bays.
  const front=(id)=>{
   const e=SECTIONS.B10.find(r=>r.id===id).edges.find(e=>e[1]>160&&e[0]-e[2]>2)
   return wall(point(e.slice(0,2)),point(e.slice(2,4)))
  }
+ // Wales at 1914. Only the short name is clear across the two views.
+ w=front('B10-P06')
+ blade(w/2,5.45,7.59,3.03,u=>{
+  text('WALES',u,6.877,.088,2.66,.66,milk)
+  rect(u,6.397,.061,2.62,.044,rim)
+ },enamel)
+ // Ben Morris Jewelry, 1924-A. Other shared addresses retain plain bays.
  w=front('B10-P10')
  fascia(w*.754,w*.46,3.67,'BEN MORRIS',enamel)
  blade(w*.774,4.42,11.385,1.667,(x,w)=>{

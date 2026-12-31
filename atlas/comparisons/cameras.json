@@ -1,6 +1,6 @@
 {
   "base": "bf7c98d7523ff535ed26316381e3a33585aa22df",
-  "renderGameSha256": "5bda712fd22838540a65aa19fbe943dee3632e05956720bdb3b3e648fa7a7f87",
+  "renderGameSha256": "c85b91582df0bfd572a0e19f87578d92b7b0dca2c99826514f230289093328d0",
   "date": "1947-03-02",
   "quality": "high",
   "note": "Review camera estimates. x, y, z in game frame, yaw and pitch in radians, f divided by 600 gives vertical projection scale, sx and sy in clip space. Width and height are the GL viewport. Sunday local time in hours.",
@@ -123,6 +123,21 @@
       "hour": 13,
       "w": 990,
       "h": 1280,
+      "frames": 35
+    },
+    "elm-f026": {
+      "id": 426,
+      "x": 1058.0000000000216,
+      "z": 175.4499999999999,
+      "y": 1.53,
+      "yaw": -1.592,
+      "pitch": 0,
+      "f": 3040,
+      "sx": 0,
+      "sy": -0.458,
+      "hour": 20,
+      "w": 1200,
+      "h": 945,
       "frames": 35
     }
   }

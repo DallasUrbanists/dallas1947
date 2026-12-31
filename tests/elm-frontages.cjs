@@ -15,6 +15,18 @@ module.exports=state=>{
    if(n<12)throw Error('Missing F016 crest '+[x,z,h,n])
   }
   crest(p,1126.5,158.6,21.25)
+  // F026. Wales belongs over the Elm frontage of B10-P06. The
+  // opposite edge would bury the sign in the adjoining shop.
+  function litFaces(mesh,x,z,y0,y1){
+   const count=[0,0]
+   for(let k=0;k<mesh.p.length;k+=3){
+    const dx=mesh.p[k]-x,y=mesh.p[k+1]
+    if(Math.abs(dx)<.55&&Math.abs(mesh.p[k+2]-z)<2&&y>y0&&y<y1&&mesh.uv[k/3*2]===-7.25)count[Number(dx>0)]++
+   }
+   if(Math.min(...count)<12)throw Error('Missing F026 sign face '+[x,z,count])
+  }
+  litFaces({p,uv},1156.1,158.8,6.5,7.24)
+  litFaces({p,uv},1173.34,158.1,11.9,12.55)
   let lit=0
   for(let j=0;j<uv.length;j+=2)if(uv[j]===-7.25)lit++
   if(!surveyMetres||p.length!==c.length||p.length/3!==uv.length/2||
@@ -22,6 +34,7 @@ module.exports=state=>{
   for(let i=0;i<3;i++){
    uiPrefs.quality=['low','medium','high'][i]
    const track=[],meshes={}
+   litFaces(finishAdolphus(buildPetroleum(i)),1120.18,181.5,15.5,16.3)
    // F010. Both west returns must carry non-emissive paint above the adjacent roof.
    function paint(mesh,x0,x1,y0,y1,z0,z1){
     let count=0
