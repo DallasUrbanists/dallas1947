@@ -77,8 +77,8 @@
       "name": "S AKARD ST",
       "ends": [
         [
-          1993,
-          2373
+          2156,
+          2563
         ],
         [
           2412,
@@ -87,12 +87,12 @@
       ],
       "nearest": [
         {
-          "end": "trace-akard-south-start",
+          "end": "estimate-d168d5da7a4f26-start",
           "ft": 0
         },
         {
-          "end": "trace-akard-south-start",
-          "ft": 647
+          "end": "estimate-d168d5da7a4f26-start",
+          "ft": 396.67
         }
       ]
     },
@@ -111,12 +111,12 @@
       ],
       "nearest": [
         {
-          "end": "trace-akard-south-start",
-          "ft": 823.92
+          "end": "estimate-d168d5da7a4f26-start",
+          "ft": 573.65
         },
         {
-          "end": "trace-akard-south-start",
-          "ft": 1751.29
+          "end": "estimate-d168d5da7a4f26-start",
+          "ft": 1500.98
         }
       ]
     }
@@ -136,7 +136,6 @@
       47189,
       47184,
       46677,
-      47350,
       68634,
       57924,
       111282,
@@ -147,9 +146,7 @@
       1417743307,
       25848039,
       1417743311,
-      1417743310,
       599520876,
-      599520868,
       896923988,
       1031936169,
       90307341,
@@ -163,6 +160,12 @@
   "direction": "south to north",
   "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
   "history": [
+    {
+      "id": "estimate-d168d5da7a4f26",
+      "sheets": "1944–45 directory p. 1164 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1162/",
+      "note": "Belleview to Blakeney only. Printed order and Dallas 33562 support the line. Construction dated 1955. Grade unknown.",
+      "measured1947WidthFt": null
+    },
     {
       "id": "trace-akard-south",
       "sheets": "D290 · sheet 14",
@@ -234,9 +237,76 @@
       "sheets": "D290 · sheet 8",
       "note": "The street turns at Ross. The printed path north of Munger traverses the later freeway site.",
       "measured1947WidthFt": null
+    },
+    {
+      "id": "akard-47350",
+      "sheets": "1944–45 directory p. 1164 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1162/",
+      "note": "Printed sequence from McKinney to Cedar Springs. Dallas 47350 with first point pinned within five feet to D290. Historical curb and grade unknown.",
+      "measured1947WidthFt": null
     }
   ],
   "segments": [
+    {
+      "id": "estimate-d168d5da7a4f26",
+      "from": "estimate-d168d5da7a4f26-start",
+      "to": "estimate-d168d5da7a4f26-end",
+      "trace": [
+        [
+          2156,
+          2563
+        ],
+        [
+          1993,
+          2373
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        0,
+        250.34
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Belleview to Blakeney",
+        "provisionalFt": 50,
+        "readings": [
+          {
+            "id": 33562,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1417743310,
+            "type": "secondary"
+          },
+          {
+            "id": 599521216,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33562
+        ],
+        "ways": [
+          1417743310,
+          599521216
+        ],
+        "cbd": []
+      },
+      "graphTies": [
+        [
+          "estimate-11b1456fc7bab1"
+        ],
+        [
+          "trace-akard-south",
+          "trace-blakeney"
+        ]
+      ]
+    },
     {
       "id": "trace-akard-south",
       "from": "trace-akard-south-start",
@@ -273,19 +343,14 @@
       ],
       "ties": [],
       "stationFt": [
-        0,
-        1652.52
+        250.34,
+        1902.86
       ],
       "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
       "section": {
         "block": "Blakeney to Canton",
         "provisionalFt": 50,
         "readings": [
-          {
-            "id": 33562,
-            "year": 2025,
-            "widthFt": 50
-          },
           {
             "id": 33320,
             "year": 2025,
@@ -396,7 +461,6 @@
       },
       "comparison": {
         "pavement": [
-          33562,
           33320,
           32860,
           33439,
@@ -491,8 +555,8 @@
       ],
       "ties": [],
       "stationFt": [
-        1652.52,
-        2873.29
+        1902.86,
+        3123.62
       ],
       "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
       "section": {
@@ -647,8 +711,8 @@
         }
       ],
       "stationFt": [
-        2873.29,
-        3273.4
+        3123.62,
+        3523.74
       ],
       "section": {
         "provisionalFt": 36,
@@ -711,8 +775,8 @@
         }
       ],
       "stationFt": [
-        3273.4,
-        3512.96
+        3523.74,
+        3763.3
       ],
       "section": {
         "provisionalFt": 42,
@@ -773,8 +837,8 @@
         }
       ],
       "stationFt": [
-        3512.96,
-        3775.71
+        3763.3,
+        4026.04
       ],
       "section": {
         "provisionalFt": 42,
@@ -841,8 +905,8 @@
         }
       ],
       "stationFt": [
-        3775.71,
-        4054.58
+        4026.04,
+        4304.92
       ],
       "section": {
         "provisionalFt": 36,
@@ -905,8 +969,8 @@
         }
       ],
       "stationFt": [
-        4054.58,
-        4336.68
+        4304.92,
+        4587.02
       ],
       "section": {
         "provisionalFt": 36,
@@ -969,8 +1033,8 @@
         }
       ],
       "stationFt": [
-        4336.68,
-        4612.27
+        4587.02,
+        4862.61
       ],
       "section": {
         "provisionalFt": 36,
@@ -1059,8 +1123,8 @@
       ],
       "ties": [],
       "stationFt": [
-        4612.27,
-        7451.18
+        4862.61,
+        7701.51
       ],
       "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
       "section": {
@@ -1268,6 +1332,57 @@
           "trace-mckinney-north"
         ]
       ]
+    },
+    {
+      "id": "akard-47350",
+      "from": "akard-47350-start",
+      "to": "akard-47350-end",
+      "trace": [
+        [
+          -1357,
+          -4026
+        ],
+        [
+          -1544.341,
+          -4217.448
+        ],
+        [
+          -1605.599,
+          -4280.142
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        7701.51,
+        8057.03
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "McKinney to Cedar Springs",
+        "provisionalFt": 55,
+        "readings": [
+          {
+            "id": 47350,
+            "year": 2025,
+            "widthFt": 55
+          }
+        ],
+        "access": [
+          {
+            "id": 599520868,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47350
+        ],
+        "ways": [
+          599520868
+        ],
+        "cbd": []
+      }
     }
   ],
   "gaps": [

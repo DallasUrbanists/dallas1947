@@ -155,3 +155,7 @@ Compare graphTies with each trace in south to north order. Reverse the nodes wit
 ### Read through the next heading
 
 Attach the directory page to visitor.directory with label and url. Compare the last listing with the heading destination on each leg. Record p. 1421 ends the south listings at Young before Record Crossing Road, despite naming the Trinity. Check graphTies for each outer run against the printed crossings before extending.
+
+### Directory pagination and endpoint spillover
+
+Search by printed page and names when consecutive scan numbers fail. Akard p. 1163 is scan 2940 but p. 1164 is scan 1162. Compare both named ends of every pavement match against the selected stretch. Exclude 44618 and 68634 beyond the endpoints. Keep only the unused part of d168d5da7a4f26 in review. A 1955 construction date cannot establish the earlier grade.

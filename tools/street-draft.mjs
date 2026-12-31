@@ -49,13 +49,31 @@ function add(id){
  }
  segments.push(block)
 }
+const akardSource='1944–45 directory p. 1164 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1162/'
+if(slug==='akard'){
+ const id='estimate-d168d5da7a4f26'
+ const [a,b]=g.links[id][0]
+ segments.push({id,from:id+'-start',to:id+'-end',trace:[g.nodes[b],g.nodes[a]],ties:[]})
+ history.push({id,sheets:akardSource,note:'Belleview to Blakeney only. Printed order and Dallas 33562 support the line. Construction dated 1955. Grade unknown.',measured1947WidthFt:null})
+}
 runs[slug].slice(0,-1).forEach(add)
 surveys.forEach(o=>add(o.id))
 add(runs[slug].at(-1))
 if(slug==='harwood')add('estimate-ab983e90e2ed16')
+if(slug==='akard'){
+ const id='akard-47350'
+ const trace=city.pavement.find(p=>p.sb_id===47350).geometry.map(p=>feet(p).map(x=>+x.toFixed(3)))
+ const tie=segments.at(-1).trace.at(-1)
+ assert(distance(trace[0],tie)<5)
+ trace[0]=tie
+ segments.push({id,from:id+'-start',to:id+'-end',trace,ties:[]})
+ history.push({id,sheets:akardSource,note:'Printed sequence from McKinney to Cedar Springs. Dallas 47350 with first point pinned within five feet to D290. Historical curb and grade unknown.',measured1947WidthFt:null})
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const approaches={
+ 'akard-47350':['McKinney to Cedar Springs',55],
+ 'estimate-d168d5da7a4f26':['Belleview to Blakeney',50],
  'trace-akard-south':['Blakeney to Canton',50],
  'return-akard':['Canton to Young',28],
  'trace-akard':['Pacific to McKinney',44],
@@ -69,6 +87,16 @@ const approaches={
 }
 for(const s of segments){
  const m=modern[s.id]
+ if(slug==='akard'){
+  // 44618 continues south from Belleview to Sullivan, outside this draft.
+  // 68634 continues north from Cedar Springs to Harry Hines.
+  m.segments=m.segments.filter(p=>p!==44618&&p!==68634)
+  // A small projection across the junction does not move the next block.
+  for(const [id,owner] of [[33562,'estimate-d168d5da7a4f26'],[47350,'akard-47350']]){
+   if(s.id===owner)assert(m.segments.includes(id))
+   else m.segments=m.segments.filter(p=>p!==id)
+  }
+ }
  s.stationFt=[m.start,m.end]
  if(s.grid||approaches[s.id]){
   if(s.grid)assert.equal(s.grid.length,1)
@@ -93,9 +121,10 @@ for(const s of segments){
  assert(m.end>m.start)
 }
 // Directional estimates may overlap the surveyed route. Keep them outside station totals.
-const review=input.names.filter(o=>!segments.some(s=>s.id===o.id)&&o.name.toLowerCase().match(new RegExp('^[ns] '+slug+' st$'))).map(o=>{
+const review=input.names.filter(o=>!segments.some(s=>s.id===o.id&&s.id!=='estimate-d168d5da7a4f26')&&o.name.toLowerCase().match(new RegExp('^[ns] '+slug+' st$'))).map(o=>{
  const links=g.links[o.id]
- return {id:o.id,name:o.name,ends:[g.nodes[links[0][0]],g.nodes[links.at(-1)[1]]]}
+ const first=o.id==='estimate-d168d5da7a4f26'?1:0
+ return {id:o.id,name:o.name,ends:[g.nodes[links[first][0]],g.nodes[links.at(-1)[1]]]}
 })
 const unmatched=Object.fromEntries([['pavement',city.pavement,'sb_id'],['ways',osm.ways,'way'],['cbd',city.cbd,'CBD_ID']].map(([key,rows,field])=>{
  const used=new Set(segments.flatMap(s=>s.comparison[key]))
@@ -129,9 +158,9 @@ if(slug==='harwood'){
  for(const [x,y] of [[6094,3485],[6271,3729],[6644,4189]])
   assert(path.some(([u,v])=>u===x&&v===y),'Review South Dallas tie')
 }
-for(const s of segments.filter(s=>!s.grid)){
+for(const s of segments.filter(s=>!s.grid&&s.id!=='akard-47350')){
   const links=g.links[s.id]
-  const nodes=[links[0][0],...links.map(e=>e[1])]
+  const nodes=[links[0][0],...links.slice(0,s.trace.length-1).map(e=>e[1])]
   if(g.nodes[nodes[0]]!==s.trace[0])nodes.reverse()
   s.graphTies=nodes.map(node=>Object.keys(g.links).filter(k=>k!==s.id&&g.links[k].some(([a,b])=>a===node||b===node)))
  }
@@ -146,10 +175,12 @@ if(slug==='record'){
  assert.deepEqual(segments.at(-1).graphTies.slice(1).flat(),['trace-ross','trace-corbin-west','return-munger','return-mckinney'])
 }
 if(slug==='akard'){
- assert(segments[0].graphTies[0].includes('trace-blakeney'))
- assert(segments[1].graphTies[0].includes('return-canton'))
- assert(segments.at(-1).graphTies[4].includes('trace-ross'))
- assert(segments.at(-1).graphTies.at(-1).includes('trace-mckinney-north'))
+ assert(segments[0].graphTies[1].includes('trace-blakeney'))
+ assert.deepEqual(segments[0].comparison.pavement,[33562])
+ assert.deepEqual(segments.at(-1).comparison.pavement,[47350])
+ assert(segments[2].graphTies[0].includes('return-canton'))
+ assert(segments.at(-2).graphTies[4].includes('trace-ross'))
+ assert(segments.at(-2).graphTies.at(-1).includes('trace-mckinney-north'))
  const south=segments.find(s=>s.id==='dt-akard-jackson-commerce').section
  assert.deepEqual(south.readings.map(p=>p.widthFt),[null,null])
  assert.deepEqual(south.access,[{id:322124919,type:'pedestrian'}])
