@@ -47,6 +47,7 @@ function updateHudIdle(){
 function applyHudPrefs(){
  wakeHud()
  const hud=$('hud')
+ $('miniToggle').setAttribute('aria-pressed',String(!!uiPrefs.miniEnabled))
  hud.setAttribute('data-labels',String(hudOn('labels')))
  hud.setAttribute('data-info',String(hudOn('infoBox')))
  const alpha=clamp(Number(uiPrefs.hudOpacity)||100,10,100)

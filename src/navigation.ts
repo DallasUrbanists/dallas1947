@@ -89,8 +89,11 @@ function navigationPage(which){
   launch('wacoExit','South toward Lancaster','bolt',()=>meetElectric('outbound',null,wacoRoutes),'Texas Electric · Approaching the city limit')
   launch('wacoEntry','Into Dallas from Waco','bolt',()=>meetElectric('inbound',null,wacoRoutes),'Texas Electric · Bound for Downtown')
  }
- $('contents').innerHTML=intro+'<div class="navList travelList">'+entries.map(x=>uiNav(x.id,x.label,x.icon,x.detail)).join('')+'</div>'
- if(which==='game-menu')$('pauseLocation').textContent=uiHere()
+ $('contents').innerHTML=intro+'<div class="navList travelList">'+entries.map(x=>uiNav(x.id,x.label,x.icon,x.detail)+(x.id==='menuMap'?settingSwitch('menuMini','Mini-map',uiPrefs.miniEnabled,'','compass'):'')).join('')+'</div>'
+ if(which==='game-menu'){
+  $('pauseLocation').textContent=uiHere()
+  uiBind('menuMini',()=>{toggleMini();$('menuMini').setAttribute('aria-checked',String(uiPrefs.miniEnabled))})
+ }
  for(const x of entries)uiBind(x.id,x.action)
 }
 function walkingPage(){

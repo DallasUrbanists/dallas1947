@@ -136,4 +136,5 @@ function updateHud(cam){
  if(!note.hidden&&(performance.now()>noticeEnd||noticeKind==='travel'&&(
     !hudOn('travelNotices')||hudOn('infoBox')&&note.textContent===$('where').textContent)))note.hidden=true
  uiHud()
+ updateMiniMap()
 }

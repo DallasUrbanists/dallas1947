@@ -76,6 +76,7 @@ function selectTransit(p,stop,day,trip=null){
  const now=mode==='intro'?startingGameTime():sec
  const starts=p.starts[day]
  const next=starts.findIndex((_,j)=>transitAt(p,day,j,stop)>=now)
+ miniSelection=p.key
  transitChoice={p,stop,day,trip:starts[trip]!=null?trip:Math.max(0,next)}
 }
 function transitSummary(p,stop,d,j){

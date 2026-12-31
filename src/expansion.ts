@@ -33,7 +33,7 @@ function cityStep(p){
  return inside&&openPoint(p)
 }
 
-// A map visit freezes the scene. Derive the fix from the passenger or
+// Derive the live map position from the passenger or
 // pedestrian, never from a third-person orbit or a cartographic offset.
 function passengerFix(){
  if(aboard()||mode==='local'||mode==='coach')return projectedCamera(eyeCamera(),train)

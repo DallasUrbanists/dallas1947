@@ -483,6 +483,8 @@ $('titleSettings').onclick=()=>show('settings')
 $('gameLoading').oncancel=e=>e.preventDefault()
 $('about').onclick=()=>show('about')
 $('mapBtn').onclick=()=>openAtlas()
+$('miniToggle').onclick=toggleMini
+$('miniMap').onclick=expandMini
 $('menuBtn').onclick=()=>show('game-menu')
 // A departure can replace Board with a different action while a finger is down.
 let pressedCommand='',pressedCar=''
@@ -541,6 +543,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  if(document.activeElement?.matches?.('button,input,select,a[href]')&&['enter',' '].includes(k))return
  if(document.activeElement?.matches?.('input,select')&&k.startsWith('arrow'))return
  if(e.altKey||e.metaKey||e.ctrlKey||document.activeElement?.matches?.('input:not([type=range]),select,textarea,[contenteditable]'))return
+ if(k==='i'&&!e.repeat){e.preventDefault();toggleMini();return}
  if(k==='k'&&!e.repeat){e.preventDefault();show('camera');return}
  if(k==='q'&&!e.repeat){e.preventDefault();toggleCamera();return}
  if(k==='j'&&!e.repeat){e.preventDefault();cycleVehicleCamera();return}

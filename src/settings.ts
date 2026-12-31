@@ -129,7 +129,7 @@ function hudPage(){
   hudOptions.map(([id,label])=>settingSwitch(id,label,hudOn(id))).join('')+
   '<div class="cameraSetting"><label for="hudOpacity">HUD opacity <output id="hudPercent" for="hudOpacity"></output></label>'+
   '<input type="range" min="10" max="100" step="1" id="hudOpacity"></div>'+
-  clearanceControls()+
+  miniSettings()+clearanceControls()+
   '<button id="resetHud" class="under">Reset display</button></div>'
  for(const [key] of hudOptions)settingFlag(key,()=>hudOn(key))
  const opacity=$('hudOpacity')
@@ -142,8 +142,9 @@ function hudPage(){
   uiPrefs.hudOpacity=clamp(Number(opacity.value),10,100)
   opacity.value=String(uiPrefs.hudOpacity);paint();uiSave();applyHudPrefs()
  }
+ bindMiniSettings()
  bindClearance()
- uiBind('resetHud',()=>resetSection([...hudOptions.map(([k])=>k),'hudOpacity','edgeWide','edgeTall'],()=>{applyClearance();applyComfort();hudPage()},'resetHud'))
+ uiBind('resetHud',()=>resetSection([...hudOptions.map(([k])=>k),...miniKeys,'hudOpacity','edgeWide','edgeTall'],()=>{miniReset();applyClearance();applyComfort();hudPage()},'resetHud'))
 }
 
 function helpContent(){
@@ -158,7 +159,7 @@ function helpContent(){
   ['Look','Drag or use Gyro'],['Zoom','Pinch'],['Interact','Tap the prompt']
  ]:desktop([['Move / run','W A S D / Shift'],['Look','Drag / Arrow keys'],['Zoom','Scroll'],['Interact / exit vehicle','E / X'],['Mouse look in first person','L / Esc']])
  const travel=touch?[['Map and transit','Map'],['Change view','Camera'],['Pause / play','Ⅱ / ▶'],['Simulation speed','Clock · − / +'],['Day & time','Clock or Menu'],['Leave a vehicle','Step off at a stop']]:
-  desktop([['Map / nearby or current journey','M / N'],['Downtown places','B'],['Pause / play','Z'],['Slower / faster','[ / ]'],['Day & time','T'],['Camera / switch view','K / Q'],['Vehicle camera','J']])
+  desktop([['Map / mini-map','M / I'],['Nearby or current journey','N'],['Downtown places','B'],['Pause / play','Z'],['Slower / faster','[ / ]'],['Day & time','T'],['Camera / switch view','K / Q'],['Vehicle camera','J']])
  return '<div class="preferences">'+section('Getting around',move)+section('Travel and views',travel)+
   '<p>Board at an open door. Select Journey to see upcoming stops and connections.</p>'+
   '<p>Follow me keeps you in view. Pan to browse freely.'+(touch?' Choose Split on a phone to walk beside the map.':' Use WASD to walk on the map and the arrow keys to pan.')+'</p>'+

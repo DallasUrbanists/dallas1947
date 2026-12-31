@@ -151,6 +151,7 @@ const guide=(()=>{
   const j=starts[trip]!=null?trip:next(p,stop,d)?.j??0
   const mate=plans.get(p.mate)||match(p.id,!p.reverse)
   if(ticket?.p!==p)focusedStop=false
+  if(ticket?.p!==p)window.parent.postMessage({type:'game-service',key:p.key},'*')
   ticket={p,stop,d,j}
   const change=selected!==r
   selected=r;tip.hidden=true;resetMapSearch()
@@ -284,6 +285,17 @@ const guide=(()=>{
   const req=entry
   entry=null
   if(req?.view==='restore')return
+  if(req?.view==='mini'&&scene){
+   const plan=plans.get(req.key),line=plan&&routes.get(plan.id)
+   if(line){
+    selected=line;visible.route=true
+    if(line.regional)visible.focus=false
+    sync()
+   }
+   follow(true)
+   move([...scene.center,req.scale],0,'follow')
+   return
+  }
   if(req?.view==='place'&&req.point){
    const {name,center}=req.point
    return pick({name,center,box:[...center,...center],paths:[[center]],type:'place',area:true})

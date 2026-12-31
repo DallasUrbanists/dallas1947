@@ -173,6 +173,10 @@ addEventListener('message',(e:MessageEvent)=>{
   timeCommand(e.data.command);return
  }
  if(gamePage&&e.data==='game-map:shown'){sendMapPulse(performance.now(),true);atlasDialog.setAttribute('aria-busy','false');return}
+ if(gamePage&&e.data?.type==='game-service'){
+  if(gamePlans().some(p=>p.key===e.data.key))miniSelection=e.data.key
+  return
+ }
  if(gamePage&&e.data?.type==='game-trip')return gameTrip(e.data)
  if(gamePage&&e.data==='play:resume'){atlasFromMenu=false;closeAtlas();return}
  if(gamePage&&mode!=='intro'&&['play:places','play:neighborhoods','play:transit','play:departures'].includes(e.data)){
