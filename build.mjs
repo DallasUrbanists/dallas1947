@@ -38,7 +38,7 @@ for(const [id] of [...JSON.parse(read('roadmap/vicinity.json')),...cityTiles]){
  fs.copyFileSync(path,'dist/'+path)
 }
 fs.writeFileSync('dist/index.html',html)
-fs.writeFileSync('index.html',html)
+// Keep the self-contained edition in dist. Pages serves the split build.
 // GitHub Pages compatibility until the three hosts are provisioned.
 const catalog=JSON.parse(atlasHTML.split('const linesCatalog=')[1].split(';\n')[0])
 const train=catalog.plates[catalog.services.find(r=>r.name==='Sunbeam').image]
@@ -47,4 +47,5 @@ const project=brochure({atlas:'/atlas',play:''},true)
  .replace('src="/sunbeam.png"','src="'+train+'"')
 fs.mkdirSync('project',{recursive:true})
 fs.writeFileSync('project/index.html',project)
+await import('./delivery/website.mjs')
 console.log('Built',html.length,'characters,',model.length,'Blender primitives')

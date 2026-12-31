@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {gzipSync} from 'node:zlib'
 import {encodePoses,decodePoses} from '../delivery/poses.mjs'
-const cast=JSON.parse(fs.readFileSync('index.html','utf8').split('/*CAST_BEGIN*/')[1].split('/*CAST_END*/')[0])
+const cast=JSON.parse(fs.readFileSync('dist/index.html','utf8').split('/*CAST_BEGIN*/')[1].split('/*CAST_END*/')[0])
 const encoded=cast.map(p=>({...p,samples:encodePoses(p.samples)}))
 const start=performance.now()
 const restored=encoded.map(p=>decodePoses(p.samples))

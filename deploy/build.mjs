@@ -5,7 +5,7 @@ import {brochure,legacy} from './project.mjs'
 
 const read=path=>fs.readFileSync(path,'utf8').replaceAll('\r\n','\n')
 const digest=s=>createHash('sha256').update(s).digest('hex')
-const atlas=read('atlas/index.html'),game=read('index.html')
+const atlas=read('dist/atlas/index.html'),game=read('dist/index.html')
 const embedded=game.match(/const ATLAS_PAGE=(.*);\n/)
 if(!embedded||JSON.parse(embedded[1]).replaceAll('\r\n','\n')!==atlas)throw Error('Rebuild the matching game and Atlas first')
 if(/\/\*CAST_BEGIN\*\/|const (ATLAS_PAGE|ROADMAP_PAGE|PEOPLE)=|id="titleData"|file:\/\/\/|[A-Z]:\\+Users\\/i.test(atlas))

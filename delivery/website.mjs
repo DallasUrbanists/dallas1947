@@ -24,7 +24,7 @@ function once(text,token,next){
  if(!token||text.indexOf(token)<0||text.indexOf(token)!==text.lastIndexOf(token))throw Error('Recheck packaging hook '+token.slice(0,55))
  return text.replace(token,()=>next)
 }
-const standalone=read('index.html'),frame=read('src/frame.html')
+const standalone=read('dist/index.html'),frame=read('src/frame.html')
 const between=(start,end)=>{
  const i=standalone.indexOf(start),j=standalone.indexOf(end,i+start.length)
  if(i<0||j<0)throw Error('Missing game section '+start)
@@ -36,7 +36,7 @@ const deck=JSON.parse(between('id="titleData">','</script>')).map(({name,data})=
 })
 const title=stripTypeScriptTypes(read('src/title.ts'))
 let game=between('<script type="module">','</script>')
-const atlas=read('atlas/index.html')
+const atlas=read('dist/atlas/index.html')
 const end=game.indexOf(';\nconst ELEVATION_DATA=')
 if(!game.startsWith('const ATLAS_PAGE=')||end<0||JSON.parse(game.slice(17,end))!==atlas)throw Error('Rebuild matching Atlas first')
 const map=splitAtlas(atlas,asset)
@@ -110,5 +110,17 @@ write('_headers','/assets/*\n  Cache-Control: public, max-age=31536000, immutabl
 write('index.html',shell)
 const release={id:hash(JSON.stringify(files)),standalone:hash(standalone),coreFiles,mapUrl,files}
 fs.writeFileSync('dist/web-release.json',JSON.stringify(release,null,2)+'\n')
+// Pages serves the main branch root. Copy dependencies before either entry
+// and leave previous content-addressed files intact for open tabs.
+function pagesFile(path){
+ const bytes=fs.readFileSync(root+path)
+ if(hash(bytes)!==files[path].sha256)throw Error('Damaged web asset '+path)
+ if(fs.existsSync(path)&&hash(fs.readFileSync(path))===files[path].sha256)return
+ fs.writeFileSync(path,bytes)
+}
+fs.mkdirSync('assets',{recursive:true})
+for(const path of Object.keys(files))if(path.startsWith('assets/'))pagesFile(path)
+pagesFile('atlas/index.html')
+pagesFile('index.html')
 console.log('web release',release.id,'files',Object.keys(files).length)
 console.log('Core gzip including HTML',files['index.html'].gzip+coreFiles.reduce((n,s)=>n+files[s.slice(1)].gzip,0),'map gzip',files[mapUrl.slice(1)].gzip)

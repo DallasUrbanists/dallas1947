@@ -39,7 +39,7 @@ function timing(){
  }
  requestAnimationFrame(sample)
 }
-const src=fs.readFileSync('index.html','utf8')
+const src=fs.readFileSync('dist/index.html','utf8')
 const match=/const ATLAS_PAGE=(.*);\n/.exec(src)
 const start='function openMap(inset=null,$=s=>document.querySelector(s)){'
 const server=http.createServer((req,res)=>{

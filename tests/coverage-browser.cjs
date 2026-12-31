@@ -7,7 +7,7 @@ async function run(){
  const chrome='C:/Program Files/Google/Chrome/Application/chrome.exe'
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||(fs.existsSync(chrome)?chrome:undefined)})
  try{
-  const url=pathToFileURL('atlas/index.html').href+'#'
+  const url=pathToFileURL('dist/atlas/index.html').href+'#'
   const errors=[]
   for(const width of [1366,390,320]){
    const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'})

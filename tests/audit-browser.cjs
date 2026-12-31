@@ -4,7 +4,7 @@ const {chromium}=require('playwright')
 const {pathToFileURL}=require('node:url')
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
-const base=pathToFileURL('atlas/index.html').href
+const base=pathToFileURL('dist/atlas/index.html').href
 async function verify(browser,width){
  const p=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'})
  const errors=[]

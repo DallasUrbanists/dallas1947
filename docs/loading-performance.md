@@ -1,5 +1,7 @@
 # Dallas 1947 · Loading Performance & Delivery
 
+See [Pages delivery](loading-pages.md) for the subsequent Atlas integration, current build paths and release checks.
+
 Local development on `feature/loading-performance-delivery`, based on `c44b0ba`.
 
 ## 01 · Benchmark the shipping page

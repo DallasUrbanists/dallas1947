@@ -16,7 +16,7 @@ async function run(){
    return p
   }
   const p=await page(1320,960)
-  const url=pathToFileURL('atlas/index.html').href+'#'
+  const url=pathToFileURL('dist/atlas/index.html').href+'#'
   const visit=async(path,selector)=>{
    await p.goto(url+path)
    await p.waitForSelector(selector)
@@ -127,7 +127,7 @@ async function run(){
   console.log('Station and yard links, filters, audit, map and all track selections passed')
   const game=await page(1200,860)
   game.setDefaultTimeout(35000)
-  await game.goto(pathToFileURL('index.html').href+'#atlas/stations/ST-001/T008',{waitUntil:'domcontentloaded'})
+  await game.goto(pathToFileURL('dist/index.html').href+'#atlas/stations/ST-001/T008',{waitUntil:'domcontentloaded'})
   const frame=game.frameLocator('#atlasFrame')
   await frame.locator('#stations [data-facility="yards/YD-001/T008"]').click()
   await game.waitForURL(u=>u.hash==='#atlas/yards/YD-001/T008')

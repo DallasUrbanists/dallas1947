@@ -2,12 +2,11 @@ const fs=require('node:fs')
 const vm=require('node:vm')
 const assert=require('node:assert/strict')
 module.exports=async function testAtlas(game){
- const page=fs.readFileSync('atlas/index.html','utf8')
+ const page=fs.readFileSync('dist/atlas/index.html','utf8')
  assert.equal(JSON.parse(game.match(/const ATLAS_PAGE=(.*);\n/)[1]),page)
  assert(!game.includes('const ROADMAP_PAGE='))
- for(const path of ['atlas/index.html','roadmap/index.html']){
-  if(fs.existsSync('dist/index.html'))assert.equal(fs.readFileSync('dist/'+path,'utf8'),fs.readFileSync(path,'utf8'))
- }
+ assert.equal(fs.readFileSync('dist/roadmap/index.html','utf8'),fs.readFileSync('roadmap/index.html','utf8'))
+ assert.equal(fs.readFileSync('dist/web/atlas/index.html','utf8'),fs.readFileSync('atlas/index.html','utf8'))
  assert.deepEqual([...page.matchAll(/<button [^>]*data-tab="([^"]+)"/g)].map(m=>m[1]),['game-map','buildings','terrain','streets','railroads','bridges','stations','yards','routes','photos'])
  const script=page.split('<script>')[1].split('</script>')[0]
  const data=JSON.parse(script.split('const city=')[1].split(';\n')[0])

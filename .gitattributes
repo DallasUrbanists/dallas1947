@@ -1,0 +1,4 @@
+# Preserve generated asset bytes and their release hashes across checkouts.
+/assets/* binary linguist-generated=true
+/index.html -text
+/atlas/index.html -text

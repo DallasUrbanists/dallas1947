@@ -20,7 +20,7 @@ module.exports=fixture
 
 // Offline visual inspection. Keep the simulation and its saves isolated.
 if(require.main===module){
- const page=fixture(fs.readFileSync('index.html','utf8'))
+ const page=fixture(fs.readFileSync('dist/index.html','utf8'))
  const marker='boot().catch(e=>{console.error(e);recoverGraphics()})'
  if(!page.includes(marker))throw Error('Missing game boot')
  function preview(){

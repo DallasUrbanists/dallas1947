@@ -8,16 +8,18 @@ const read=file=>fs.readFileSync(file,'utf8')
 const hash=b=>createHash('sha256').update(b).digest('hex')
 const {files,standalone,coreFiles,mapUrl,id}=JSON.parse(read('dist/web-release.json'))
 const root='dist/web'
-const offline=read('dist/index.html'),web=read(root+'/index.html'),atlas=read('atlas/index.html'),map=read(root+mapUrl)
+const offline=read('dist/index.html'),web=read(root+'/index.html'),atlas=read('dist/atlas/index.html'),map=read(root+mapUrl)
 assert.equal(hash(JSON.stringify(files)),id)
 assert.equal(hash(offline),standalone)
-assert.equal(hash(read('index.html')),standalone)
+assert.equal(hash(read('index.html')),hash(web))
+assert.equal(hash(read('atlas/index.html')),hash(map))
 assert.equal(hash(map),hash(read(root+'/atlas/index.html')))
 assert(!web.includes('LPD ')&&!web.includes('ATLAS_PAGE=')&&!web.includes('data:image/webp;base64,'))
 assert.equal(Object.keys(files).filter(p=>p.startsWith('roadmap/tiles/')).length,319)
 for(const path in files){
  const data=fs.readFileSync(root+'/'+path)
  assert.equal(hash(data),files[path].sha256,path)
+ if(path!=='_headers')assert.equal(hash(fs.readFileSync(path)),files[path].sha256,'Pages '+path)
  if(path.startsWith('assets/'))assert(path.includes(hash(data).slice(0,20)),path)
 }
 function data(html,tag,end=';\n'){

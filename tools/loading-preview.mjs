@@ -12,7 +12,7 @@ function serve(req,res){
   if(!/^(?:index\.html|baseline\.html|(?:project|atlas|roadmap)\/index\.html|roadmap\/tiles\/[\w.-]+|assets\/[\w.-]+)$/.test(page))throw Error()
   // 19480 deliberately fails only the map for the recovery check.
   if(req.socket.localPort===19480&&page.startsWith('assets/map-'))throw Error()
-  const file=page==='baseline.html'?'index.html':root+page
+  const file=page==='baseline.html'?'dist/index.html':root+page
   const stat=fs.statSync(file),type=types[extname(file)]
   const measure=url.searchParams.has('measure')&&/^(index|baseline)\.html$/.test(page)
   const gzip=/gzip/.test(req.headers['accept-encoding'])&&!type.startsWith('image/')

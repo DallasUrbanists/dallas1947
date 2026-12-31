@@ -2,14 +2,15 @@
 const {chromium}=require('playwright')
 const {pathToFileURL}=require('node:url')
 const fs=require('node:fs'),assert=require('node:assert/strict')
-const url=pathToFileURL('atlas/index.html').href
+const preview=process.argv.includes('--pages')?'http://127.0.0.1:19477/':null
+const url=preview?preview+'atlas/':pathToFileURL('dist/atlas/index.html').href
 async function check(browser){
  const errors=[]
  const context=await browser.newContext({viewport:{width:1240,height:860},reducedMotion:'reduce'})
  const page=await context.newPage()
  page.on('pageerror',e=>errors.push(e.message))
  page.setDefaultTimeout(7000)
- await page.route(/^https?:/,route=>route.abort())
+ await page.route(/^https?:/,route=>preview&&route.request().url().startsWith(preview)?route.continue():route.abort())
  const open=async (key,selector)=>{
   await page.goto(url+'#'+key)
   await page.waitForSelector(selector)
@@ -71,7 +72,7 @@ async function check(browser){
  await page.waitForSelector('#webPage a[href="#coverage"]')
  await open('search:q=evidence','#webPage a[href="#guide/audit"]')
  const fresh=await context.newPage()
- await fresh.route(/^https?:/,route=>route.abort())
+ await fresh.route(/^https?:/,route=>preview&&route.request().url().startsWith(preview)?route.continue():route.abort())
  await fresh.goto(url+'#coverage')
  await fresh.waitForSelector('.webHero')
  assert.equal(await fresh.isChecked('#auditTools input'),false)

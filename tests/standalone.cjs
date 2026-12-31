@@ -1401,7 +1401,7 @@ ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
 ids.atlasFrame.contentWindow={postMessage:noop}
 ids.atlas.onclick()
 assert.equal(state('panel'),'atlas')
-assert.equal(ids.atlasFrame.srcdoc,fs.readFileSync('atlas/index.html','utf8'))
+assert.equal(ids.atlasFrame.srcdoc,fs.readFileSync('dist/atlas/index.html','utf8'))
 listeners.message({source:{},data:'dallas1947:close-atlas'})
 assert(ids.atlasDialog.open)
 listeners.message({source:ids.atlasFrame.contentWindow,data:'dallas1947:close-atlas'})

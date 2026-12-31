@@ -3,7 +3,7 @@ const toggleAudit=require('./atlas-preferences.cjs')
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
 const {chromium}=require('playwright')
-const base=pathToFileURL('atlas/index.html').href
+const base=pathToFileURL('dist/atlas/index.html').href
 async function run(){
  const chrome='C:/Program Files/Google/Chrome/Application/chrome.exe'
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||(fs.existsSync(chrome)?chrome:undefined),args:['--enable-unsafe-swiftshader']})
@@ -121,7 +121,7 @@ async function run(){
   game.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
   await game.route(/^https?:/,r=>r.abort())
   game.setDefaultTimeout(45000)
-  const html=fs.readFileSync('index.html','utf8')
+  const html=fs.readFileSync('dist/index.html','utf8')
   const boot='boot().catch(e=>{console.error(e);recoverGraphics()})'
   function inspection(){
    start(43200)
@@ -145,7 +145,7 @@ async function run(){
   }
   assert(html.includes(boot))
   await game.route('**/index.html',r=>r.fulfill({contentType:'text/html',body:html.replace(boot,()=>boot+'\n;('+inspection.toString()+')()')}))
-  await game.goto(pathToFileURL('index.html').href,{waitUntil:'domcontentloaded'})
+  await game.goto(pathToFileURL('dist/index.html').href,{waitUntil:'domcontentloaded'})
   await game.waitForSelector('#cameraPoint',{state:'attached'})
   for(const [i,name] of ['west','east','walk','deck','drainage','tr-deck','tr-below','tr-bank','tr-levee'].entries()){
    if(i)await game.locator('#cameraPoint').evaluate(b=>b.click())
