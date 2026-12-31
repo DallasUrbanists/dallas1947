@@ -547,7 +547,8 @@
     "ref": "ELM006",
     "dimensions": "900 × 578",
     "upgrade": false,
-    "kind": "Illustration"
+    "kind": "Illustration",
+    "related": "elm-f084"
   },
   {
     "id": "elm-f015",
@@ -2718,34 +2719,54 @@
   {
     "id": "elm-f084",
     "title": "East on Elm from Exchange Place",
-    "date": "Early 1910s interpretation",
-    "place": "Elm Street",
-    "credit": "Paula Bosse · Flashback Dallas",
+    "date": "Circa 1912–13, estimated",
+    "place": "Elm looking east from Exchange Place (Scollard Court) toward Akard",
+    "credit": "Photographer unknown · City of Dallas website image reproduced by Paula Bosse, Flashback Dallas",
     "source": "https://flashbackdallas.com/2022/10/25/east-on-elm/",
     "ratio": 1.2836970474967908,
     "light": "Day",
     "seen": [
       [
         "Wilson",
-        46,
-        44,
-        "Dark Wilson annex"
+        45,
+        42.1,
+        "Upper windows continuing across the dark annex below the roof step"
       ],
       [
         "Praetorian",
-        69,
-        36,
-        "White tower above the shops"
+        68.9,
+        35.5,
+        "Pale groups of three windows on the Stone side of the tower"
+      ],
+      [
+        "Kress",
+        92.1,
+        28.5,
+        "Early Kress frontage at the right edge, beside the narrower 1410 storefront"
+      ],
+      [
+        "@collapse",
+        19.9,
+        43,
+        "Empress sign behind the lamp at 1409 Elm, an earlier use of the site"
+      ],
+      [
+        "@gentry",
+        61.9,
+        60.1,
+        "Vertical Gentry’s studio sign above the southeast corner of Elm and Akard"
       ]
     ],
-    "look": "Dark Wilson annex · White tower above the shops",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "Find the Empress sign behind the lamp at left. Across Elm, the narrow Spirella front stands beside Kress. Beyond Gentry’s, follow the top row of windows across the Wilson annex. The white Praetorian rises to its right.",
+    "caveat": "The date follows Gentry’s move to 1502 and the short life of the Empress. Both are earlier uses. The 1947 Kress store extends across 1410 Elm. The annex window spacing is estimated. The Praetorian cornice appears higher in the model. The rooftop tank and period street fittings are omitted.",
     "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
     "policy": "https://flashbackdallas.com/2022/10/25/east-on-elm/",
     "ref": "ELM137",
     "dimensions": "1000 × 779",
     "upgrade": true,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f014",
+    "evidence": "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/"
   },
   {
     "id": "elm-f085",

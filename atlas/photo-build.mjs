@@ -6,12 +6,14 @@ const json=name=>JSON.parse(fs.readFileSync(file(name),'utf8'))
 export function photoCollection(buildings,survey){
  const sites={}
  const notes={
+  gentry:'The vertical sign marks L. W. Gentry’s upstairs studio at 1502 Elm, southeast of Akard. The earlier address at 1304 would put the camera on the wrong block. The pin locates the site, with no claim of studio occupancy in 1947.',
+  collapse:'The Empress Theatre sign places an early use here. Later photographs show a cafeteria beside the Fox. The same address does not establish that the building survived unchanged.',
   halls:'The number 1918 sits above the vertical name. The directories and the 1948 premiere support this location. The panel dimensions are estimates.',
   wales:'Wales occupied 1914 Elm in the 1944–45 directory. In the 1948 premiere view its sign peeks out behind Hall’s. The model estimates the projection and omits the smaller lettering.',
   wedge:'The narrow west wall faces Ervay. A 1939 film documents an earlier weather display here. Nearer views suggest bands on either side of the dial. Their spacing and color are estimates. The display stays fixed because the March 2 forecast and lighting sequence are unknown.',
   haverty:'The 1944–45 listing covers 1713–1801 Elm. The survey continues to 1803, so the model stops the furniture frontage short of the last bay. Two night views suggest a curved top on the projecting sign. The exact 1947 profile is uncertain.'
  }
- for(const [id,key,name] of [['wedge','A9S-P01','Live Oak wedge'],['haverty','A9S-P03','Haverty’s'],['halls','B10-P08',"Hall's"],
+ for(const [id,key,name] of [['gentry','B8W-P01','Gentry’s studio site'],['wedge','A9S-P01','Live Oak wedge'],['haverty','A9S-P03','Haverty’s'],['halls','B10-P08',"Hall's"],
   ['wales','B10-P06','Wales'],['schulte','B7E-P04','Schulte Cigars corner'],['finance','A7-P06','Community Finance vicinity'],
   ['mirror','A8-P07','Mirror Theatre site'],['green','B8W-P07','W. A. Green site'],
   ['pauls','B8E-P01','Paul’s Shoes at Stone'],['fields','B8W-P05','Fields Millinery site'],['leelands','B8W-P06','Leelands site'],

@@ -253,5 +253,12 @@ function elmFrontages(){
     rect(s/2+(i-8.5)*.202,y,.084,.064,.072,ivory)
   })
  }
+ // F084. Light divisions in the upper Stone triplets. Mirror the
+ // tower frame in main-hotels.ts without changing R3 face indices.
+ const bayWidth=frame('B8E-P11',3,8)/7
+ for(let k=6;k<12;k++)for(let i=0;i<7;i++)for(const side of [-1,1]){
+  const u=bayWidth*(i+.5+side*.135)
+  trim(u,8.954+k*3.516+1.8325,.064,.128,2.195,.425,m.pale,1,true)
+ }
  return m.finish()
 }

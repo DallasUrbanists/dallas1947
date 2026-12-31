@@ -38,6 +38,16 @@ module.exports=state=>{
    }
    if([...levels].sort((a,b)=>a-b).join()!=='770,827,944,1001,1119,1176')throw Error('Weather bands '+edge+' '+[...levels])
   }
+  // F084. Two dividers per Stone group on six upper floors.
+  const fronts=new Set(),heights=new Set()
+  for(let j=0;j<p.length;j+=3){
+   if(p[j]>820&&p[j]<820.11&&p[j+1]>30&&p[j+1]<51&&p[j+2]>96&&p[j+2]<127){
+    if(uv[j/3*2]!==-6)throw Error('Praetorian divider material')
+    fronts.add(Math.round(p[j+2]*1000))
+    heights.add(Math.round(p[j+1]*1000))
+   }
+  }
+  if(fronts.size!==28||heights.size!==12)throw Error('Stone divider edges '+fronts.size)
   let lit=0
   for(let j=0;j<uv.length;j+=2)if(uv[j]===-7.25)lit++
   if(!surveyMetres||p.length!==c.length||p.length/3!==uv.length/2||
@@ -59,7 +69,16 @@ module.exports=state=>{
     }
     if(count<90)throw Error('Missing F010 paint '+[x0,i,count])
    }
-   paint(finishAdolphus(buildWilson(i)),889.87,890.1,18,42,150,157)
+   const annex=finishAdolphus(buildWilson(i))
+   const rows=[0,0,0]
+   for(let k=0;k<annex.p.length;k+=3){
+    const x=annex.p[k],y=annex.p[k+1],z=annex.p[k+2]
+    if(annex.uv[k/3*2]!==-3||x<889.9||x>890.4||z<127.3||z>157.1||y<25)continue
+    if(z>149.75&&y<43)throw Error('Sash across Green paint')
+    rows[y>44?0:z>142.26?1:2]++
+   }
+   if(rows.join()!=='60,90,120')throw Error('Wilson west sash '+rows)
+   paint(annex,889.87,890.1,18,42,150,157)
    paint(finishAdolphus(prioritySites.find(s=>s.name==='Hite').build(i)),828.68,828.8,9.754,12.802,147,157.15)
    for(const s of sites){
     const m=finishAdolphus(s.build(i))
