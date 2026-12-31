@@ -340,6 +340,29 @@ function* buildElmStagesLandmark(name,entries,level,study=false){
   loop(x,7.014,3.424,.418,.416,0,cream)
   m.title('M',x,7.025,3.451,.503,.384,wine)
   for(const s of [-1,1])for(const k of [1.2,6.87])segment([x+s*k,7.866,0],[x+s*k,5.593,3.161],.027,.027,iron)
+  // F016 shows the west end of the suspended board. Mirror the return,
+  // leaving all three copy lanes blank. Stay over the existing canopy.
+  const left=pos(0,0,0),right=pos(1,0,0)
+  for(const side of [-1,1]){
+   const a=pos(x+side*7.665,0,1.69),e=pos(x+side*7.665,0,1.69-side)
+   wall([a[0],a[2]],[e[0],e[2]])
+   rect(0,4.79,.018,3.18,1.47,wine)
+   rect(0,4.78,.036,2.55,1.17,ink)
+   for(const y of [4.57,4.98])rect(0,y,.051,2.55,.036,gold)
+   for(const u of [-1,1]){
+    line(u*1.59,5.44,u*.44,5.92,.049,.094,gold)
+    face(pos(u*1.59,5.39,.012),pos(u*1.59,5.44,.012),pos(u*.44,5.92,.012),pos(u*.44,5.39,.012),wine)
+    if(mid){
+     rect(u*1.418,4.78,.062,.153,1.19,bronze)
+     times(hi?9:5,k=>rect(u*1.418,4.26+k*1.04/(hi?8:4),.084,.071,.069,lamp))
+    }
+   }
+   loop(0,5.94,.014,.54,.54,0,wine,0,PI,hi?20:10,.115)
+   rect(0,5.7,.025,1.08,.48,wine)
+   loop(0,5.961,.063,.348,.348,0,pale,0,2*PI,mid?18:10)
+   if(mid)loop(0,5.961,.085,.394,.394,.054,gold,0,2*PI,hi?28:14)
+   wall([left[0],left[2]],[right[0],right[2]])
+  }
   melbaBlade(x+7.414)
  }
 

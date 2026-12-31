@@ -126,6 +126,19 @@ function elmFrontages(){
  w=frame('B10-P01',1)
  blade(2.115,6.28,21.04,2.49,(u,a)=>{
   trim(u,20.169,.104,4.93,1.538,.286,black,1,true)
+  // F016. Repeated rails wrap around the shoulders of the projecting T.
+  // Keep the bars behind the letters and off the painted east wall.
+  for(const s of [-1,1])for(let i=0;i<3;i++){
+   const r=.39+.105*i,x=u+s*1.28
+   const arc=(a,b)=>loop(x,19.4,.061,r,r,.043,rim,a,b,9)
+   if(s<0)arc(Math.PI,1.5*Math.PI)
+   else arc(1.5*Math.PI,2*Math.PI)
+   line(x,19.4-r,u+s*(1.28-r),19.4-r,.061,.043,rim)
+   rect(u+s*(1.28-r),12.79,.061,.042,13.22-2*r,rim)
+   const a=s<0?Math.PI/2:0
+   loop(u+s*.52,20.943,.071,r,r,.046,rim,a,a+Math.PI/2,9)
+   rect(u,20.943+r,.071,1.04,.045,rim)
+  }
   text('TITCHE',u,20.15,.128,4.373,.988,milk)
   vertical('GOETTINGER',u,18.55,1.262,1.312,ivory)
  },enamel)
