@@ -61,7 +61,15 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "note": "Draft from the south study limit through Young and Pacific to McKinney. Verify the southern rail crossing and Jefferson name change against period directories. Main to Elm has no modern pavement match."
+      "note": "South study edge to McKinney. The courthouse block confirms the Jefferson alias. Check the effective date and rail crossing south of Young. Main to Elm has a modern path and no pavement match.",
+      "draft": "record",
+      "visitor": {
+        "name": "Record Street",
+        "type": "Street",
+        "story": "At the courthouse, earlier maps call this street Jefferson. The block from Main to Elm follows that same line, where a path runs today.",
+        "limits": "The street continued south of Young. How it crossed the rail yard and when the name changed are still open questions.",
+        "slug": "record"
+      }
     },
     {
       "rank": 2,
@@ -118,7 +126,15 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "note": "Draft covers City Park to McKinney and a separate Park Row–Metropolitan trace. Resolve the 4,498 ft gap between controls, the bridge approach and both outer limits before connecting them."
+      "note": "City Park to McKinney and a separate Park Row–Metropolitan trace. Two estimates meet the outer ends. The City Park approach misses by 4.24 ft. Verify the bridge, the intervening 4,498 ft and both limits.",
+      "draft": "harwood",
+      "visitor": {
+        "name": "Harwood Street",
+        "type": "Street",
+        "story": "Harwood ran past City Park toward downtown. The map below follows six blocks north from Young to Pacific.",
+        "limits": "A separate stretch survives on maps between Park Row and Metropolitan. About 4,500 feet separate the two traces. The bridge approach and the route between them remain uncertain.",
+        "slug": "harwood"
+      }
     },
     {
       "rank": 3,
@@ -167,7 +183,15 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "note": "Draft through Canton and Ross. At Commerce the two Akard legs meet separate junctions 65.63 ft apart. Check the southern grade past Blakeney and northern continuation beyond Munger against period guides."
+      "note": "Canton to Ross with provisional extensions. Commerce ties are 65.63 ft apart. Modern Jackson–Commerce is pedestrian. Verify the grade beyond Blakeney and the prewar continuation to Payne.",
+      "draft": "akard",
+      "visitor": {
+        "name": "Akard Street",
+        "type": "Street",
+        "story": "Akard meets Commerce in two places about 66 feet apart. The map keeps the two approaches separate. The block south of Commerce is a pedestrian way today.",
+        "limits": "The 1944–45 directory follows North Akard toward Payne. Its 1947 northern limit and the slope south of Blakeney still need confirmation.",
+        "slug": "akard"
+      }
     },
     {
       "rank": 4,

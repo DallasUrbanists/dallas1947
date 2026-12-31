@@ -27,7 +27,7 @@ async function verify(browser,width){
  await p.selectOption('[data-filter="review"]','Verified')
  assert.equal(await p.locator('.rdCard').count(),0)
  await toggleAudit(p)
- assert.equal(await p.locator('.rdCard').count(),12)
+ assert.equal(await p.locator('.rdCard').count(),12+require('../atlas/street-priorities.json').streets.filter(r=>r.visitor&&!r.roadId).length)
  await go('streets/RD-001')
  await p.waitForSelector('#rdRows')
  assert.doesNotMatch(await p.innerText('.rdRead'),/inferred|historical/i)

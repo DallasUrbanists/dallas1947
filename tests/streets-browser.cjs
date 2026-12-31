@@ -48,7 +48,7 @@ async function check(){
    await p.route(/^https?:/,r=>r.abort())
    await p.goto(atlas+'#streets')
    await p.waitForSelector('.rdCard')
-   assert.equal(await p.locator('.rdCard').count(),12)
+   assert.equal(await p.locator('.rdCard').count(),12+require('../atlas/street-priorities.json').streets.filter(r=>r.visitor&&!r.roadId).length)
    assert(await p.locator('#streets h1').evaluate(h=>h.getBoundingClientRect().top>document.querySelector('nav').getBoundingClientRect().bottom-1))
    assert.equal(await p.locator('#streets .rdHeading .overline').count(),0)
    if(!await p.locator('#auditTools input').isChecked())await toggleAudit(p)

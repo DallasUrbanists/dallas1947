@@ -117,3 +117,25 @@ Check `review` and `unmatched` in the draft before extending a street. Search di
 ### Offset junction checks
 
 Use `node tools/street-draft.mjs akard` to check IN-027 and IN-028 independently. The two Commerce ties must remain distinct and the next station must equal the previous end. Inspect the 1943 Baker Hotel sidewalk franchise on ordinance index page 77 before inferring clear walk widths. Resolve the five directional estimates separately. Repeat draft generation with record and harwood after changing shared logic.
+
+### Provisional sections
+
+Regenerate the draft before linking its slug in the priority row. Inspect all six sections. Convert grid offsets from metres and retain positive Dallas widths by inspection. Zero means unknown here. The [city survey, p. 93](https://www.dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Thematic%20Historic%20Context%20Statements%2C%20Volume%20II.pdf#page=93) identifies Jefferson as Record at the courthouse. Keep the rename date open. Check Commerce–Main pedestrian way 9958509 separately from Main–Elm path 1307056990. Remove the draft link on registration.
+
+### Directional estimates
+
+Check both nearest ends in review. Harwood estimates ab983e90e2ed16 and c6ccea1a0e31bf touch the outer controls exactly. The 3fec83fec166e4 approach misses by 4.24 ft. Do not snap it or add its length without a period tie. Follow modern Gano, Beaumont, Hickory, Corinth, Coombs and Sanger towards Park Row. The [Harwood nomination, p. 7](https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Harwood%20Landmark%20Nomination%20Form.pdf#page=7) supports the historical corridor but its 1873 directory bounds are too early for the target.
+
+### Undated inspections
+
+Check 86945 and 47384 south of Commerce as undated, width unknown. Way 322124919 is pedestrian. Do not carry the 22 ft inspection of 108715 across the offset. Compare the southern estimate d168d5da7a4f26 with the grade survey before extending. Check the [1944–45 directory, p. 1163](https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2940/) against postwar Payne and Highland entries. Run coverage-browser at both widths to catch raw nulls.
+
+## Visitor drafts and completion
+
+Publish useful findings after every pass, including unfinished or blocked work. In atlas/street-priorities.json keep a visitor object with a stable lowercase slug, full name, type, story and limits. Explain the street to a visitor in plain language. Separate period facts, modern observations and model assumptions. Write the note for the research queue separately. A row with no defensible geometry can omit draft. It still gets a Streets card and a page explaining the findings and limits.
+
+For mapped work, set draft to the saved file slug. Each defensible section needs its own trace, section.provisionalFt in feet, readings and access. Supply section.block as “Start to End” for multiword labels or IDs outside the downtown convention. Keep separate traces at offsets and gaps. Check the order and visible labels. Do not describe a model edge as a historical terminus. Preserve visitor.slug on promotion so #streets/progress-<slug> resolves to the permanent page. Remove draft when promoting. Never use a temporary road ID.
+
+After building, run node tests/street-progress-browser.cjs and the normal street and audit checks. Repeat the progress check with https://dallas1947.com/atlas/ as its argument after release. Verify every changed card, exact-name search, progress page, map if present, uncertainty, Back and direct reload with audit off at desktop and phone widths. A priorities entry alone does not deliver a visitor page.
+
+Complete means the full defensible March 2, 1947 corridor is registered, documented and verified. Reconcile both ends, aliases, approaches and breaks. Account for each section, junction and face. Link modern records, dated evidence, decisions and explicit gaps. Verify stable IDs, visitor pages, block comparisons, generated exports, packaging and applicable skill checks. Set complete and roadId together only on a verified pass. Missing exact dimensions can remain documented estimates. A material unresolved endpoint or connection keeps the row in-progress, or blocked with the specific obstacle when work cannot advance. Track gameplay, traversal testing and live deployment separately.

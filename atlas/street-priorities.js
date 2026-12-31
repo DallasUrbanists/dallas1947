@@ -17,6 +17,14 @@ function mountStreetPriorities(root){
  <div role="status"></div><div class="spRows"></div>`
  const [query,group,status]=root.querySelectorAll('input,select')
  const field=(label,list)=>list?.length?`<p><b>${label}</b><br>${list.map(x=>esc(String(x))).join(' · ')}</p>`:''
+ function sections(rows){
+  if(!rows)return ''
+  return '<p><b>Downtown draft · south to north</b><br>Model widths are provisional. Dallas pavement inspections and OpenStreetMap ways describe modern conditions.</p>'+rows.map(s=>{
+   const widths=s.readings.map(p=>(p.widthFt?p.widthFt+' ft':'width unknown')+' ('+(p.year||'undated')+', #'+p.id+')')
+   const kinds=[...new Set(s.access.map(w=>w.type))]
+   return '<p class="spSection"><b>'+esc(s.block)+'</b> · model '+s.provisionalFt+' ft<br>'+esc(widths.length?'Dallas '+widths.join(', '):'No pavement match')+(kinds.length?' · '+esc(kinds.join(', ')):'')+'</p>'
+  }).join('')
+ }
  function draw(){
   const q=query.value.trim().toLowerCase()
   const matches=(+group.value===5?rows:ranked).filter(r=>
@@ -29,6 +37,7 @@ function mountStreetPriorities(root){
    <div>${esc(groups[r.group])} · ${r.evidence.map(esc).join(', ')}
    ${r.roadId?`<p><a href="#streets/${esc(r.roadId)}">Open Atlas entry →</a></p>`:''}
    ${r.note?`<p>${esc(r.note)}</p>`:''}
+   ${sections(r.sections)}
    ${field('Published landmarks',r.landmarks)}${field('Streetcars',r.streetcars)}
    ${field('Buses and trolley coaches',r.buses)}${field('Regional services',r.regional)}
    ${field('Cross streets',r.crossStreets)}${field('Unconfirmed route tags',r.unconfirmed)}</div></details>`).join('')

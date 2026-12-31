@@ -50,6 +50,17 @@ const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 for(const s of segments){
  const m=modern[s.id]
  s.stationFt=[m.start,m.end]
+ if(s.grid){
+  assert.equal(s.grid.length,1)
+  const {cl,cr}=s.grid[0]
+  const pavement=m.segments.map(id=>city.pavement.find(p=>p.sb_id===id))
+  s.section={
+   provisionalFt:+((cl+cr)/0.3048).toFixed(2),
+   readings:pavement.map(p=>({id:p.sb_id,year:p.insp_year,widthFt:p.width_ft>0?p.width_ft:null})),
+   access:m.ways.map(id=>osm.ways.find(w=>w.way===id)).map(w=>({id:w.way,type:w.tags.highway}))
+  }
+  assert(s.section.provisionalFt>0)
+ }
  s.comparison={pavement:m.segments,ways:m.ways,cbd:m.cbd}
  assert(m.end>m.start)
 }
@@ -62,6 +73,20 @@ const unmatched=Object.fromEntries([['pavement',city.pavement,'sb_id'],['ways',o
  const used=new Set(segments.flatMap(s=>s.comparison[key]))
  return [key,rows.map(r=>r[field]).filter(id=>!used.has(id))]
 }))
+// Report proximity only. A short separation does not authorize joining controls.
+for(const candidate of review){
+ candidate.nearest=candidate.ends.map(point=>{
+  const nearest=segments.flatMap(s=>[s.trace[0],s.trace.at(-1)].map((p,i)=>({
+   end:i?s.to:s.from,ft:+distance(point,p).toFixed(2)
+  }))).sort((a,b)=>a.ft-b.ft)[0]
+  return nearest
+ })
+}
+if(slug==='harwood'){
+ const meeting=review.find(r=>r.id==='estimate-c6ccea1a0e31bf')
+ assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
+ assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
+}
 const expected={record:[],harwood:[4497.57],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
@@ -72,6 +97,10 @@ for(const [index,s] of segments.entries()){
  }
 }
 if(slug==='akard'){
+ const south=segments.find(s=>s.id==='dt-akard-jackson-commerce').section
+ assert.deepEqual(south.readings.map(p=>p.widthFt),[null,null])
+ assert.deepEqual(south.access,[{id:322124919,type:'pedestrian'}])
+ assert.equal(segments.find(s=>s.id==='dt-akardn-commerce-main').section.readings[0].widthFt,22)
  assert(segments.find(s=>s.id==='dt-akard-jackson-commerce').ties.includes('IN-027'))
  assert(segments.find(s=>s.id==='dt-akardn-commerce-main').ties.includes('IN-028'))
 }

@@ -104,3 +104,8 @@ main:has(#streets:not([hidden]))>nav{border-top:0;padding-inline:max(4.5%, (100%
 
 .commerceStops{display:flex;gap:6px 14px;flex-wrap:wrap;margin:12px 0}
 .commerceStops button{font-size:14px;padding:5px 0}
+
+.rdProgress{display:grid;gap:20px;align-items:start;line-height:1.55}
+.rdProgress dl>*{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}
+.rdProgress dd{font-variant-numeric:tabular-nums}
+@media(min-width:900px){.rdProgress:has(.rdRead){grid-template-columns:3fr 2fr}}

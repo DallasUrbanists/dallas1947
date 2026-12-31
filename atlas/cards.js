@@ -139,6 +139,7 @@ function createAtlasCards(entries,read,save){
  }
  for(const k of entries.keys())if(k.startsWith('streets/')){
   const [,id,block]=k.split('/')
+  if(id.startsWith('progress-')&&!streetPages.drafts().find(d=>d.id===id)?.rows.length)continue
   add(k,'map',()=>streetPages.preview(id,block))
   if(!block)add(k,'detail',()=>streetPages.preview(id,null,true))
  }

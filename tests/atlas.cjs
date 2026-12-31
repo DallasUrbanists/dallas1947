@@ -193,10 +193,11 @@ module.exports=async function testAtlas(game){
   tabs[2].onclick()
   bInput.value='';bInput.oninput()
   tabs[4].onclick()
-  assert.equal(select('#rdCount').textContent,'12 of 12 streets')
+  const total=12+require('../atlas/street-priorities.json').streets.filter(r=>r.visitor&&!r.roadId).length
+  assert.equal(select('#rdCount').textContent,total+' of '+total+' streets')
   for(const [term,target] of [['708 Main','RD-001/S003'],['RD-002-S011','RD-002/S011'],['Elm Street','RD-003']]){
    search.value=term;search.oninput()
-   assert.equal(select('#rdCount').textContent,'1 of 12 streets',term)
+   assert.equal(select('#rdCount').textContent,'1 of '+total+' streets',term)
    assert(select('#rdCards').innerHTML.includes('data-go="streets/'+target+'"'))
   }
   select('#rdRows').querySelector=()=>null

@@ -1,0 +1,72 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const {pathToFileURL}=require('node:url')
+const atlas=process.argv[2]||pathToFileURL('dist/atlas/index.html').href
+const rows=require('../atlas/street-priorities.json').streets.filter(r=>r.visitor&&!r.roadId)
+async function check(){
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'})
+ try{
+  for(const width of [1366,390]){
+   const p=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'})
+   p.setDefaultTimeout(9000)
+   const errors=[]
+   p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
+   await p.goto(atlas+'#streets')
+   await p.waitForSelector('.rdCard')
+   assert.equal(await p.isChecked('#auditTools input'),false)
+   for(const {visitor:v,draft} of rows){
+    const key='streets/progress-'+v.slug
+    if(width<800)await p.click('#atlasSearch button')
+    await p.fill('#gmSearch',v.name)
+    await p.press('#gmSearch','Escape')
+    const card=p.locator('.rdCard')
+    assert.equal(await card.count(),1,v.name)
+    assert.match(await card.innerText(),/in progress/i)
+    await card.locator('h2 button').click()
+    await p.waitForURL(atlas+'#'+key)
+    await p.waitForSelector('.rdProgress')
+    assert.equal(await p.innerText('#streets h1'),v.name)
+    assert((await p.innerText('.rdProgress')).includes(v.limits))
+    if(draft){
+     const count=require('../atlas/drafts/'+draft+'-draft.json').segments.filter(s=>s.section).length
+     assert.equal(await p.locator('.rdProgress dt').count(),count)
+     if(count)await p.waitForSelector('.rdProgress svg')
+    }
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await p.click('.rdBack')
+    await p.waitForSelector('#rdReset:visible')
+    await p.click('#rdReset')
+    await p.goto(atlas+'#'+key)
+    await p.waitForSelector('.rdProgress')
+    await p.reload()
+    await p.waitForSelector('.rdProgress')
+    assert.equal(await p.isChecked('#auditTools input'),false)
+    await p.click('.rdBack')
+    await p.waitForSelector('.rdCard')
+    console.log(width,v.name,'passed')
+   }
+   assert.deepEqual(errors,[])
+   await p.close()
+  }
+  // Exercise a text-only finding in memory without changing the public queue.
+  if(!process.argv[2]){
+   const p=await browser.newPage()
+   p.setDefaultTimeout(8000)
+   const source=require('node:fs').readFileSync('dist/atlas/index.html','utf8')
+   const marker='const streetPriorities='
+   const fixture={rank:999,street:'Example',status:'blocked',visitor:{
+    slug:'example',name:'Example Street',type:'Street',story:'No surveyed route.',limits:'Endpoints under review.'
+   }}
+   const start=source.indexOf('"streets":[',source.indexOf(marker))+'"streets":['.length
+   assert(start>source.indexOf(marker))
+   await p.route(atlas,r=>r.fulfill({contentType:'text/html',body:source.slice(0,start)+JSON.stringify(fixture)+','+source.slice(start)}))
+   await p.goto(atlas+'#streets')
+   await p.click('h2 [data-go="streets/progress-example"]')
+   await p.waitForSelector('.rdProgress')
+   assert.match(await p.innerText('.rdProgress'),/Endpoints under review/)
+   assert.equal(await p.locator('.rdProgress svg').count(),0)
+   console.log('Text-only progress passed')
+  }
+ }finally{await browser.close()}
+}
+check().catch(e=>{console.error(e);process.exitCode=1})

@@ -32,6 +32,10 @@ function createAtlasWebsite(){
    add(key+'/'+s.id.split('-').at(-1),title,key,r.name,[s.id])
   }
  }
+ for(const r of streetPages.drafts()){
+  add('streets/'+r.id,r.name,'streets','In progress · '+r.extent,[r.story],()=>streetPages.preview(r.id))
+ }
+ for(const row of streetPriorities.streets)if(row.roadId&&row.visitor)aliases['streets/progress-'+row.visitor.slug]='streets/'+row.roadId
  for(const j of Object.values(junctions))add('streets/'+j.id,j.name,'intersections',j.id)
  const img=src=>()=>`<img alt="" loading="lazy" src="${src}">`
  for(const b of buildings)add('buildings/'+b.key,b.name,'buildings',b.address,[b.alias,b.displayYears],img('data:image/png;base64,'+b.plate))
