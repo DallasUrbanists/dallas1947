@@ -94,6 +94,8 @@ export function buildAtlas({trinity,city,records,through,coaches,terrain,api,rai
   for(const row of inventory.streets){
    if(row.visitor){
     if(slugs.has(row.visitor.slug))throw Error('Duplicate visitor street '+row.street)
+    if(row.visitor.directory && !row.visitor.directory.url.startsWith('https://texashistory.unt.edu/ark:/'))
+     throw Error('Review directory link for '+row.street)
     slugs.add(row.visitor.slug)
    }
    if(row.roadId)continue

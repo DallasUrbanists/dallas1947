@@ -27,6 +27,7 @@ async function check(){
     await p.waitForSelector('.rdProgress')
     assert.equal(await p.innerText('#streets h1'),v.name)
     for(const text of [v.story,v.limits])assert((await p.innerText('.rdProgress')).includes(text))
+    if(v.directory)assert.equal(await p.getByRole('link',{name:v.directory.label}).getAttribute('href'),v.directory.url)
     if(draft){
      const count=require('../atlas/drafts/'+draft+'-draft.json').segments.filter(s=>s.section).length
      assert.equal(await p.locator('.rdProgress dt').count(),count)

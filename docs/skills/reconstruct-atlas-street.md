@@ -151,3 +151,7 @@ Search graph links and street-edits.json for retained IDs before accepting a gap
 ### Direction changes and junction order
 
 Compare graphTies with each trace in south to north order. Reverse the nodes with the geometry. On Akard check Blakeney, Canton, Ross and McKinney and review the [1941 Payne heading](https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1063/) against 1944–45. Graph adjacency alone does not establish crossing access. Test both story and limits on the visitor page.
+
+### Read through the next heading
+
+Attach the directory page to visitor.directory with label and url. Compare the last listing with the heading destination on each leg. Record p. 1421 ends the south listings at Young before Record Crossing Road, despite naming the Trinity. Check graphTies for each outer run against the printed crossings before extending.

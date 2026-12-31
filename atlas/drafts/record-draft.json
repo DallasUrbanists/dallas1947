@@ -107,7 +107,15 @@
         "pavement": [],
         "ways": [],
         "cbd": []
-      }
+      },
+      "graphTies": [
+        [],
+        [
+          "dt-record-young-wood",
+          "dt-young-houston-record",
+          "dt-young-record-market"
+        ]
+      ]
     },
     {
       "id": "dt-record-young-wood",
@@ -574,7 +582,26 @@
           "1057.06",
           "1057.07"
         ]
-      }
+      },
+      "graphTies": [
+        [
+          "dt-pacific-houston-record",
+          "dt-pacific-record-market",
+          "dt-record-elm-pacific"
+        ],
+        [
+          "trace-ross"
+        ],
+        [
+          "trace-corbin-west"
+        ],
+        [
+          "return-munger"
+        ],
+        [
+          "return-mckinney"
+        ]
+      ]
     }
   ],
   "gaps": []

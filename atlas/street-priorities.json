@@ -61,14 +61,18 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "note": "D290 sheet 8 supports Pacific to McKinney. D301 sheet 8 supports the southern approach only. Verify both limits and rail access. Two accounts date the rename to 1944.",
+      "note": "1944–45 p. 1421 names both former Jefferson legs. Check beyond McKinney and south of Young across the railway against postwar plans. Record Crossing Road is separate.",
       "draft": "record",
       "visitor": {
         "name": "Record Street",
         "type": "Street",
-        "story": "Downtown Jefferson became Record Street in 1944. From the courthouse, follow the old street line past Elm and Pacific along the east side of block 19 to McKinney. A path now occupies the Main to Elm stretch.",
-        "limits": "South of Young the line stops at the edge of our study. A 1950 map supports a continuation, but we still need to establish how far Record went in 1947 and whether it crossed the rail yard.",
-        "slug": "record"
+        "story": "The 1944–45 directory calls both halves of the old Jefferson Street Record. From the courthouse, head north past Pacific to the Katy freight depot at 301 North Record. South of Main, Ferris Plaza had a side entrance on Record near Young.",
+        "limits": "The directory describes a street reaching past McKinney and south to the Trinity. Its last southern listing is at Young. The map follows a later survey partway beyond Young. We still need the 1947 endpoints and evidence of a rail crossing.",
+        "slug": "record",
+        "directory": {
+          "label": "Dallas City Directory, 1944–45, p. 1421",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4962/"
+        }
       }
     },
     {

@@ -124,13 +124,16 @@ if(slug==='harwood'){
  for(const [x,y] of [[6094,3485],[6271,3729],[6644,4189]])
   assert(path.some(([u,v])=>u===x&&v===y),'Review South Dallas tie')
 }
-if(slug==='akard'){
- for(const s of segments.filter(s=>!s.grid)){
+for(const s of segments.filter(s=>!s.grid)){
   const links=g.links[s.id]
   const nodes=[links[0][0],...links.map(e=>e[1])]
   if(g.nodes[nodes[0]]!==s.trace[0])nodes.reverse()
   s.graphTies=nodes.map(node=>Object.keys(g.links).filter(k=>k!==s.id&&g.links[k].some(([a,b])=>a===node||b===node)))
  }
+if(slug==='record'){
+ assert.deepEqual(segments.at(-1).graphTies.slice(1).flat(),['trace-ross','trace-corbin-west','return-munger','return-mckinney'])
+}
+if(slug==='akard'){
  assert(segments[0].graphTies[0].includes('trace-blakeney'))
  assert(segments[1].graphTies[0].includes('return-canton'))
  assert(segments.at(-1).graphTies[4].includes('trace-ross'))

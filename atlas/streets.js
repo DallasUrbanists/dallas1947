@@ -190,7 +190,8 @@ const streetPages=(()=>{
     <h1>${esc(r.name)}</h1></div></div>
    <div class="rdProgress"><div class="rdSheet">${draftMap(r)}
    <div class="rdBody"><h2>${esc(r.extent)}</h2><p>${esc(r.story)}</p>
-   <h3>What remains uncertain</h3><p>${esc(r.limits)}</p></div></div>
+   <h3>What remains uncertain</h3><p>${esc(r.limits)}</p>
+   ${r.directory?`<p><a href="${esc(r.directory.url)}" target="_blank" rel="noopener">${esc(r.directory.label)}</a></p>`:''}</div></div>
    ${r.rows.length?`<div class="rdRead"><h2>Mapped sections</h2>
    <p>Downtown widths come from the model. Beyond Young and Pacific we use the middle of the available modern widths or an adjoining estimate. A section may span several blocks.</p>
    <dl>${r.rows.map(s=>`<dt>${esc(s.block)}</dt><dd>${s.provisionalFt} ft</dd>`).join('')}</dl></div>`:''}</div>`
