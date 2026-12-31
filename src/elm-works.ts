@@ -162,7 +162,18 @@ function* buildElmWorksLandmark(name,entries,level,study=false){
   trimTop(w,t,grey)
  }
  function hite(w,j,b,t){
-  if(j!==2){strip(w,b,t,clay);return}
+  if(j!==2){
+   strip(w,b,t,clay)
+   // F010/F011. The exposed west wall starts above the roof of 1600 Elm.
+   if(j===3){
+    const x=5.19,y=(b+t)/2
+    rect(x,y,.035,9.93,t-b-.16,pale)
+    rect(x,y,.064,9.6,t-b-.42,oxide)
+    m.title("GRANT'S",x,y+.22,.097,8.74,1.31,pale,{"'":'304122'})
+    if(mid)rect(x,y-.82,.097,7.34,.085,pale)
+   }
+   return
+  }
   times(2,i=>retail(i*w/2,w/2,3.93,creamStone,i?.44:.56,.98))
   strip(w,3.93,5.05,putty)
   ledge(w/2,w-.16,4.48,.97,.21,cream)
