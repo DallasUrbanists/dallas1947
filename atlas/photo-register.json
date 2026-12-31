@@ -205,12 +205,16 @@
     },
     {
       "id": "elm-f028",
-      "status": "claimed",
+      "status": "reconstructed",
       "priority": 10,
-      "claim": {
-        "owner": "elm-a43702fa-760a-4fb0-a51a-0bdd7e994e27",
-        "until": "2026-12-31T23:44:01.080Z"
-      }
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f028.md",
+          "base": "d2e06d3d7cb2895cef2a51ae0780a5847cff60c8",
+          "scope": "Weather display bands and dial on A9S-P01 and rounded Haverty’s sign on A9S-P03. Four links. Lighting, forecast and nearby café positions unresolved. Original held."
+        }
+      ]
     },
     {
       "id": "elm-f029",
