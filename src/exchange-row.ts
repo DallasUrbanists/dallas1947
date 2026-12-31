@@ -278,6 +278,7 @@ function* buildExchangeRowLandmark(name,entries,level,study=false){
  // The marquee returns, blade and tower each need an independent drawing plane.
  function palace(w,j,id,h){
   const finish='e8dac4',red='662432',letters='ffe8a6',roof='854634'
+  m.illuminate(letters,'fff0c7','fc9963')
   if(id==='P16'){
    if(j===2){
     const n=7,span=w/n
@@ -458,7 +459,7 @@ function* buildExchangeRowLandmark(name,entries,level,study=false){
      face(pos(a,5.713,.056),pos(b,5.713,.056),pos(b,u,.056),pos(a,v,.056),red)
      face(pos(a,5.713,-.093),pos(b,5.713,-.093),pos(b,u,-.093),pos(a,v,-.093),bronze)
      face(pos(a,v,.056),pos(b,u,.056),pos(b,u,-.093),pos(a,v,-.093),bronze)
-     line(a,v,b,u,.104,.123,gold)
+     line(a,v,b,u,.104,.123,'fc9963')
      if(mid)line(a,v-.058,b,u-.058,.133,.037,letters)
     }
     for(const [k,v,r,g] of [[.371,6.053,.202,-f],[.676,5.97,.174,f],[.825,5.89,.09,-f]])if(mid)scroll(x+f*x*k,v,.124,r,g,gold)
@@ -488,7 +489,7 @@ function* buildExchangeRowLandmark(name,entries,level,study=false){
    segment([c+f*2.47,5.747,2.468],[c+f*.162,7.008,2.468],.046,.046,bronze)
   }
   trim(c,7.27,4.056,.513,1.249,4.068,bronze,1,true)
-  const profile=[[7.862,1.226],[8.096,1.247],[9.38,1.232],[13.81,1.193],[14.863,1.185],[15.24,1.23],[15.603,1.464],[15.925,1.633],[16.314,1.588],[16.621,1.441],[16.852,1.065],[17.032,.964],[17.085,.794],[17.339,.572],[17.473,.302],[17.91,.023]]
+  const profile=[[7.862,1.294],[8.096,1.31],[9.38,1.265],[13.81,1.152],[14.863,1.139],[15.24,1.23],[15.603,1.464],[15.925,1.633],[16.314,1.588],[16.621,1.441],[16.852,1.065],[17.032,.964],[17.085,.794],[17.339,.572],[17.473,.302],[17.91,.023]]
   for(let k=1;k<profile.length;k++){
    const [a,b]=profile[k-1],[v,r]=profile[k]
    for(const f of [-1,1]){
@@ -509,7 +510,7 @@ function* buildExchangeRowLandmark(name,entries,level,study=false){
     for(const s of [-1,1]){
       for(let k=1;k<profile.length;k++){
         const [a,b]=profile[k-1],[v,r]=profile[k]
-        line(x+s*b,a,x+s*r,v,.024,.124,gold)
+        line(x+s*b,a,x+s*r,v,.024,.124,'fc9963')
         line(x+s*b*.964,a,x+s*r*.964,v,.066,.048,letters)
         if(mid&&a<17.452)times(Math.ceil((v-a)*4),j=>{
          const t=(j+.5)/Math.ceil((v-a)*4)

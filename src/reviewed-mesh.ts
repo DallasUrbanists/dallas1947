@@ -14,7 +14,7 @@ function reviewedMesh(name,level,mesh){
  let dst=0,at=0,tag=0
  for(let i=0;i<count;i++){
   if(runs[at]===i){tag=runs[at+1];at+=2}
-  if(tag===255)continue
+  if(tag===255||mesh.eastOffice&&i>=mesh.eastOffice[0]&&i<mesh.eastOffice[1])continue
   for(let j=0;j<9;j++){
    points[dst*9+j]=p[i*9+j]
    colors[dst*9+j]=c[i*9+j]

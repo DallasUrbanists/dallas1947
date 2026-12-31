@@ -162,11 +162,11 @@ const prioritySites=[
   g.detail=level
   yield* districtSurvey(g,[zone],level>0,owns)
   projectBatch(g)
-  return {p:Float32Array.from(g.p),c:Float32Array.from(g.c),uv:Float32Array.from(g.uv),surveyMetres:true}
+  return {eastOffice:g.eastOffice,p:Float32Array.from(g.p),c:Float32Array.from(g.c),uv:Float32Array.from(g.uv),surveyMetres:true}
  }
  function* build(level){
   const mesh=yield* raw(level)
-  return reviewedMesh(name,level,mesh)
+  return commerceRoofStudy(name,level,entries,reviewedMesh(name,level,mesh))
  }
  return {name,edges,build,margin,bounds:[Math.min(...X),Math.max(...X),Math.min(...Z),Math.max(...Z)]}
 })

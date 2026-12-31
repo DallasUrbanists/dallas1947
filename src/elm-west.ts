@@ -160,6 +160,7 @@ function* buildElmWestLandmark(name,entries,level,study=false){
   const x=w/2
   if(!queen){
    // Broad Capitol arch with a dished soffit, three nested openings, and rising script line.
+   m.illuminate(lamp,'f7432b','5fddff')
    const R=4.472,Y=4.166
    vestibule(w,Y,8.944,1.69)
    for(const f of [-1,1]){
@@ -183,7 +184,7 @@ function* buildElmWestLandmark(name,entries,level,study=false){
     face(pos(...A),pos(...B),pos(...at(i+1,-1.68)),pos(...at(i,-1.68)),putty,.86)
     face(pos(...at(i,-1.68)),pos(...at(i+1,-1.68)),pos(x,Y,-1.68),null,buff)
    })
-   for(const f of [0,1,2])loop(x,Y,.177-f*.043,R+.304-f*.15,R+.304-f*.15,.106,f===1?ruby:lamp,0,PI,N,.19)
+   for(const f of [0,1,2])loop(x,Y,.177-f*.043,R+.304-f*.15,R+.304-f*.15,.106,f===1?'f7432b':f===2?'5fddff':lamp,0,PI,N,.19)
    for(const q of [-1,0,1]){
     const u=x+q*2.48
     rect(u,4.757,-1.63,2.142,1.182,bronze)
@@ -193,8 +194,8 @@ function* buildElmWestLandmark(name,entries,level,study=false){
    }
    for(const q of [-1,1])line(x+q*6.793,9.944,x,10.556,.128,.086,lamp)
    for(const [i,c] of Array.from('CAPITOL').entries()){
-    const u=(i-3)*1.066,v=9.473-.092*u*u
-    m.title(c,x+u,v,.154,1.013,1.227,lamp)
+    const u=(i-3)*1.066,v=9.737-.088*u*u
+    m.title(c,x+u,v,.154,1.037,1.391,lamp)
    }
    course(w,11.164,.264,.303,buff)
    course(w,11.679,.55,.256,putty)

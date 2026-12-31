@@ -109,6 +109,7 @@ assert.equal(ids.enterSpinner.hidden,true)
 assert.equal(ids.enterArrow.hidden,false)
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
+if(process.argv.includes('--elm')){require('./elm-frontages.cjs')(state);process.exit(0)}
 if(process.argv.includes('--movement')){require('./movement.cjs')(state,ids,listeners,ms=>frame(t+=ms));process.exit(0)}
 if(process.argv.includes('--live')){require('./simulation.cjs')(state,ids,listeners,ms=>frame(t+=ms));process.exit(0)}
 if(process.argv.includes('--crowd')){require('./crowd.cjs')(state,listeners);process.exit(0)}
@@ -481,6 +482,40 @@ assert(state(`(()=>{
      const n=p.length/9
      if(!surveyMetres||![p,c,uv].every(a=>a.every(Number.isFinite))||p.length!==c.length||uv.length*3!==p.length*2||
         !Number.isInteger(n)||n<100||n>[11000,42000,84000][i]||n<=(counts[i-1]||0))throw Error(site.name+' invalid mesh '+i+' '+n)
+     // Baker sight line: test the geometry itself at every streaming tier.
+     if(['One','Bonnet','Southland','Sanger','Fidelity','Whitmore','RioGrande','TexasBank'].includes(site.name)){
+      let top=0,dark=0,lit=0
+      for(let j=0;j<p.length;j+=3){
+       const x=p[j],y=p[j+1],z=p[j+2]
+       top=Math.max(top,y)
+       if(site.name==='One'&&x>481&&x<482&&z>-32&&z< -13&&y>10&&y<69&&uv[j*2/3]===-3){
+        if(uv[j*2/3+1]===0)dark++
+        if(uv[j*2/3+1]>=2)lit++
+       }
+      }
+      // Mid and High retain the 128 mm barrel-roof ribs above the ridge.
+      if(site.name==='One'&&(!dark||!lit||Math.abs(top-(i===0?87.173:87.301))>.01))throw Error('Santa Fe shaft lighting or crown '+[dark,lit,top])
+      if(site.name==='Sanger'&&top<47)throw Error('Missing roof tanks')
+      if(site.name==='Southland'&&Math.abs(top-34.912)>.01)throw Error('Lost Southland setback')
+      if(site.name==='Bonnet'){
+       const parcel=SECTIONS.D4K.find(r=>r.id==='D4K-P01')
+       if(parcel.holes.length!==2)throw Error('Blue Bonnet survey changed')
+       for(const hole of parcel.holes){
+        const ring=hole.map(([x,z])=>metres({x,z}))
+        const X=ring.map(a=>a.x),Z=ring.map(a=>a.z)
+        // Test nine vertical rays inside each court. Ignore lower infill.
+        for(const fx of [.1,.5,.9])for(const fz of [.1,.5,.9]){
+         const x=mix(Math.min(...X),Math.max(...X),fx),z=mix(Math.min(...Z),Math.max(...Z),fz)
+         for(let j=0;j<p.length;j+=9){
+          if(Math.max(p[j+1],p[j+4],p[j+7])<parcel.h-.01)continue
+          const cross=(a,b)=>(p[j+a]-x)*(p[j+b+2]-z)-(p[j+b]-x)*(p[j+a+2]-z)
+          const a=cross(0,3),b=cross(3,6),c=cross(6,0)
+          if(Math.abs(a+b+c)>1e-6&&(Math.min(a,b,c)>=0||Math.max(a,b,c)<=0))throw Error('Covered Blue Bonnet court at '+[x,z])
+         }
+        }
+       }
+      }
+     }
      if(['Capitol', 'Queen', 'Construction', 'Crowdus', 'County'].includes(site.name)){
       if(n>[9000,37000,120000][i])throw Error('Landmark budget '+site.name+' '+n)
       for(let j=0;j<p.length;j+=9){

@@ -1,0 +1,322 @@
+// One appearance list drives the photo, the building page and search.
+function createPhotoPages({views,sites},buildings){
+ const byKey=new Map(buildings.map(b=>[b.key,b]))
+ const path=k=>k.startsWith('@')?'photos/site-'+k.slice(1):'buildings/'+k
+ const subject=k=>k.startsWith('@')?sites['site-'+k.slice(1)]:byKey.get(k)
+ const name=k=>subject(k).name
+ const entries=[...views]
+ // Reuse credited photographs already embedded in the Atlas.
+ for(const [source,caption,src] of byKey.get('Kirby').photos){
+  if(!src||!src.startsWith('data:')&&!src.startsWith('/assets/image-'))continue
+  const detail=source.includes('detail_01')
+  entries.push({id:detail?'kirby-entrance':'kirby-crown',source,original:src,
+   title:detail?'The Kirby entrance':'The Kirby crown',date:detail?'May 9, 2011':'October 2009',
+   place:'Main Street',credit:caption,light:'Day',seen:[['Kirby',50,48,detail?'Carved entrance surround':'Upper masonry']],
+   look:detail?'Look for the carved stone around the entrance.':'Compare the ribs and roofline with the architectural illustration.',
+   caveat:'This later photograph documents surviving detail. There is no aligned street view yet.'})
+ }
+ const index=new Map(), reverse=new Map()
+ for(const v of entries){
+  v.route='photos/'+v.id
+  v.terms=[v.title,v.place,v.date,v.credit,v.id,v.ref,v.kind,v.look,v.caveat,...v.seen.flatMap(([key])=>[name(key),subject(key).address,subject(key).alias])]
+  index.set(v.id,v)
+  for(const [key] of v.seen){
+   if(!reverse.has(key))reverse.set(key,[])
+   reverse.get(key).push(v)
+  }
+ }
+
+ let observer
+ function footprint(site){
+  const points=site.rings.flat(),x=points.map(p=>p[0]),y=points.map(p=>p[1])
+  const left=Math.min(...x),top=Math.max(...y)
+  const w=(Math.max(...x)-left)*93684,h=(top-Math.min(...y))*110906
+  const scale=70/Math.max(w,h)
+  const d=site.rings.map(r=>'M'+r.map(([a,b])=>[50+((a-left)*93684-w/2)*scale,50+((top-b)*110906-h/2)*scale].join(',')).join('L')+'Z').join('')
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#407463" stroke="#133f36" stroke-width="2" d="'+d+'"/></svg>'
+ }
+ function register(add,img){
+  for(const v of entries)add(v.route,v.title,'photos',v.date+' · '+v.place,v.terms,art(v)?img(art(v)):()=>slip(v))
+  for(const [id,s] of Object.entries(sites))add('photos/'+id,s.name,'photos',s.address,[s.key],()=>footprint(s))
+ }
+
+ const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':'Source record'
+ const art=v=>v.preview||v.original||v.thumb
+ const slip=v=>`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
+ const card=(v,origin='')=>`<a class="phCard" href="#${v.route}" data-entity="${v.route}" data-ph-from="${origin}">
+  <span class="phPrint">${art(v)?`<img loading="lazy" alt="" src="${art(v)}">`:slip(v)}<b>${label(v)}</b></span>
+  <span class="phMeta">${esc(v.date)} · ${v.seen.length?v.seen.length+(v.seen.length===1?' building':' buildings'):'No building links'}</span>
+  <strong>${esc(v.title)}</strong><span>${esc(v.place)}</span></a>`
+ const grid=(list,key)=>`<div class="phGrid">${list.map(v=>card(v,key)).join('')}</div>`
+ function attach(b,gallery){
+  const list=reverse.get(b.key)
+  if(!list)return
+  gallery.previousElementSibling.insertAdjacentHTML('beforebegin',`<section class="phRelated" aria-label="Photographs of ${esc(b.name)}">
+   <div class="phLine"><h2>Photographs (${list.length})</h2><a href="#photos" data-ph-filter="${b.key}">See all in Photographs →</a></div>${grid(list,b.key)}</section>`)
+  // Do not display the same picture twice in the reference section.
+  const refs=[...gallery.children]
+  refs.forEach((node,i)=>{if(list.some(v=>v.source===b.photos[i][0]))node.hidden=true})
+  if(refs.every(node=>node.hidden))gallery.previousElementSibling.hidden=gallery.hidden=true
+ }
+ const el=()=>$('#photos')
+ let current='',state={},filters={},comingFrom='',filterBy=''
+ const capture=()=>({current,filters:{...filters},state:{...state}})
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('.phCard,.phRelated a,#photos a[href^="#"]')
+  if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  comingFrom=a.dataset.phFrom||''
+  filterBy=a.dataset.phFilter||''
+  navigateAtlas(a.hash.slice(1))
+ })
+ function listPage(root){
+  const select=(id,label,choices)=>`<label>${label}<select data-choice="${id}"><option value="">All</option>${choices.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select></label>`
+  const decade=v=>{
+   const year=v.date.match(/\d{4}/)?.[0]
+   return year?Math.floor(Number(year)/10)*10+'s':'Uncertain'
+  }
+  const decades=[...new Set(entries.map(decade))].sort()
+  const options=[...reverse.keys()].map(k=>[k,name(k)]).sort((a,b)=>a[1].localeCompare(b[1]))
+  root.innerHTML=`<div class="phLine"><h1>Photographs</h1><small class="phMeta">${views[0].original?'Private review · Dallas':'Dallas · Picture collection'}</small></div>
+   <p>Explore Dallas across the years. ${entries.filter(v=>v.model).length} views include a reconstruction of March 2, 1947. Building links can identify an earlier or later use of the same site.</p>
+   <div class="phTools"><label>Search<input type="search" data-choice="q" placeholder="Street, photographer or year"></label>
+   ${select('building','Building',options)}${select('decade','Decade',decades.map(d=>[d,d]))}
+   ${select('light','Light',[['Day','Day'],['Night','Night'],['Other','Indoor or unknown']])}${select('type','View',[['pair','Reconstruction'],['single','Without reconstruction'],['better','Larger copy'],['unplaced','No building links']])}
+   <button data-clear>Reset</button></div>
+   <p class="phMeta" role="status" id="phCount"></p><div id="phList"></div>`
+  const fields=root.querySelectorAll('[data-choice]')
+  function update(){
+   const words=normalize(filters.q||'').split(' ').filter(Boolean)
+   const filtered=entries.filter(v=>(!filters.building||v.seen.some(a=>a[0]===filters.building))&&
+    (!filters.decade||filters.decade===decade(v))&&(!filters.light||filters.light===v.light)&&
+    (!filters.type||({pair:!!v.model,single:!v.model,better:v.upgrade,unplaced:!v.seen.length})[filters.type])&&words.every(w=>normalize(v.terms.join(' ')).includes(w)))
+   $('#phCount').textContent=filtered.length+' of '+entries.length+' records'
+   $('#phList').innerHTML=filtered.length?grid(filtered,filters.building):'<p>No views match these filters. Try another decade or reset the search.</p>'
+  }
+  for(const f of fields){
+   const key=f.dataset.choice
+   f.value=filters[key]||''
+   f.oninput=()=>{filters[key]=f.value;update()}
+  }
+  $('[data-clear]').onclick=()=>{filters={};for(const f of fields)f.value='';update()}
+  update()
+ }
+ function site(root,id){
+  const b=sites[id],key='@'+id.slice(5)
+  root.innerHTML=`<a href="#photos">← Photographs</a><h1>${esc(b.name)}</h1><p>${esc(b.address)} · Survey ${b.key}</p><p>This location has a surveyed footprint. Its full architectural entry is still in development.</p>
+    <button data-locate>Show on World Map</button><h2>Photographs</h2>${grid(reverse.get(key),key)}`
+  $('[data-locate]').onclick=e=>website.world.showSubject(path(key),e.currentTarget)
+ }
+ function view(root,v){
+  const sourceOnly=!v.original&&!v.model
+  const paired=!!(v.original&&v.model)
+  const modes=paired?[['pair','Side by side'],['wipe','Slider'],['photo','Photo'],['model','Model']]:[]
+  state.mode??=paired?(matchMedia('(max-width:650px)').matches?'photo':'pair'):v.original?'photo':sourceOnly?'source':'model'
+  state.zoom??=1;state.dx??=0;state.dy??=0;state.cut??=50;state.pins??=false
+  const pin=(row,i)=>`<button class="phPin" data-point="${i}" aria-label="${i+1}. ${esc(name(row[0]))}" style="left:${row[1]}%;top:${row[2]}%">${i+1}</button>`
+const tip=([key,x,y,hint],i)=>`<aside hidden class="phTip" aria-label="${esc(name(key))}">
+    <span>${i+1}</span>${website.card(path(key))}
+    <button data-close-tip="${i}" aria-label="Close ${esc(name(key))}">×</button>
+    </aside>`
+
+  function pane(kind,src,title){
+   return !src?'':`<figure class="phPane ph-${kind}">
+     <figcaption>${title}</figcaption><div class="phFrame"><div class="phMove">
+      <img alt="${esc(title+' · '+v.title+' · '+v.place)}" draggable="false" src="${src}">
+      ${kind==='photo'?v.seen.map(pin).join(''):''}</div></div></figure>`
+  }
+  const position=entries.indexOf(v)
+  const next=entries[(position+1)%entries.length],prev=entries[(position+entries.length-1)%entries.length]
+  root.innerHTML=`<article class="phView mainCard" data-entity="${v.route}">
+    <div class="phLine"><a href="#photos">← Photographs</a><nav><a href="#${prev.route}" aria-label="Previous photograph">← Prev</a> &nbsp; ${position+1} / ${entries.length} &nbsp; <a href="#${next.route}" aria-label="Next photograph">Next →</a></nav></div>
+    <h1>${esc(v.title)}</h1><p class="phMeta">${esc(v.place)} · ${esc(v.date)}${v.model?' · Approximate view':''}</p>
+    <div class="phBar" ${sourceOnly?'hidden':''}><div>${modes.map(([id,text])=>`<button data-ph-mode="${id}">${text}</button>`).join('')}</div>
+    <div>${v.original&&v.seen.length?'<button data-pins>Markers</button>':''}<button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="0" aria-label="Reset view">100%</button><button data-zoom="1" aria-label="Zoom in">+</button></div></div>
+    <div class="phStage" ${sourceOnly?'hidden':''} tabindex="0" aria-label="Image viewer. Use plus or minus to zoom and arrow keys to pan.">
+     ${pane('photo',v.original,'Photograph · '+esc(v.date))}${pane('model',v.model,'Model · March 2, 1947')}
+     <div class="phPopups">${v.original?v.seen.map(tip).join(''):''}</div>
+    </div>
+    <label class="phCut" hidden>Photo<input type="range" min="0" max="100" aria-label="Percentage of photograph visible">Model</label>
+    <p class="phHint" role="status"></p>
+    <div class="phInfo"><div><h2>${v.model?'What to compare':'Look closer'}</h2><p>${esc(v.look)}</p><p>${esc(v.caveat)}</p>
+    ${v.detail?`<details><summary>Streetcar 433 · Detail of the same photograph</summary><img alt="Paul’s Shoes and Grant’s beside the streetcar" loading="lazy" src="${v.detail}"></details>`:''}
+     ${v.related?`<p><a href="#photos/${v.related}">Related view · ${esc(index.get(v.related).title)}</a></p>`:''}
+    ${v.ref?`<p class="phMeta">${v.id.slice(4).toUpperCase()} · ${v.ref} · ${esc(v.kind)}${v.original?' · '+esc(v.dimensions)+' px':''}${v.original&&v.upgrade?' · Larger copy':''}</p>`:''}
+    <p class="phCredit">${esc(v.credit)}<br><a target="_blank" rel="noopener noreferrer" href="${esc(v.source)}">Open archival source ↗</a>${v.evidence?` · <a target="_blank" rel="noopener noreferrer" href="${esc(v.evidence)}">Additional evidence</a>`:''}</p>
+    ${v.rights?`<details><summary>Image rights and reuse</summary><p>${esc(v.rights)} <a href="${esc(v.policy)}" target="_blank" rel="noopener noreferrer">Review terms</a></p></details>`:''}</div>
+    <section><h2>Buildings in this photograph</h2><p>${!v.seen.length?'No building marker has been assigned to this item.':v.original?'Hover over a marker to preview a building. Select it to keep the card open.':'Open the source to see the historical image.'}</p>
+    ${v.seen.map(([k,x,y,text],i)=>`<div class="phRow" data-spot="${i}">
+     ${v.original?`<button data-point="${i}" aria-label="Locate ${esc(name(k))}">${i+1}</button>`:''}
+     ${website.card(path(k))}
+     <button data-map-key="${k}" aria-label="Show ${esc(name(k))} on World Map">Map</button></div>`).join('')}
+    </section></div></article>`
+  const stage=$('.phStage'),cut=$('.phCut'),slider=cut.querySelector('input')
+  slider.value=state.cut
+// Floating cards stay at reading size regardless of the photograph zoom.
+  state.pinned??=[]
+  const pins=[...root.querySelectorAll('.phPin')]
+  const tips=[...root.querySelectorAll('.phTip')]
+  const layer=$('.phPopups')
+  let hover=null
+  function layout(){
+   if(!tips.length)return
+   const visible=state.pins&&!['model','wipe'].includes(state.mode)
+   const base=stage.getBoundingClientRect()
+   const frame=$('.ph-photo .phFrame').getBoundingClientRect()
+   const occupied=[]
+   const gap=5
+   const intersects=(a,b)=>a.x<b.x+b.w+gap&&a.x+a.w+gap>b.x&&a.y<b.y+b.h+gap&&a.y+a.h+gap>b.y
+   const anchors=pins.map(pin=>{
+    const r=pin.getBoundingClientRect()
+    const x=r.left+r.width/2,y=r.top+r.height/2
+    if(x<frame.left||y<frame.top||x>frame.right||y>frame.bottom)return null
+    const point={x:x-base.left-stage.clientLeft,y:y-base.top-stage.clientTop}
+    occupied.push({x:point.x-17,y:point.y-17,w:34,h:34})
+    return point
+   })
+   for(const [i,tip] of tips.entries()){
+    const locked=state.pinned.includes(i)
+    tip.hidden=!visible||(!locked&&i!==hover)
+    tip.classList.toggle('locked',locked)
+    pins[i].setAttribute('aria-pressed',locked)
+    if(tip.hidden)continue
+    tip.classList.remove('docked')
+    const {offsetWidth:w,offsetHeight:h}=tip
+    const point=anchors[i]
+    let best,score=Infinity
+    if(point){
+     const {x,y}=point
+     const bound=(t,max)=>Math.max(0,Math.min(max,t))
+     const candidates=[[x-w/2,y-h-23],[x-w/2,y+23],[x+23,y-h/2],[x-w-23,y-h/2]]
+     for(let u=0;u+h<=stage.clientHeight;u+=h+gap)
+      for(let l=0;l+w<=stage.clientWidth;l+=w+gap)candidates.push([l,u])
+     for(const [l,u] of candidates){
+      const box={x:bound(l,stage.clientWidth-w),y:bound(u,stage.clientHeight-h),w,h}
+      if(occupied.some(b=>intersects(b,box)))continue
+      const cost=Math.hypot(box.x+w/2-x,box.y+h/2-y)
+      if(cost<score){best=box;score=cost}
+     }
+    }
+    if(best){
+     occupied.push(best)
+     tip.style.left=best.x+'px';tip.style.top=best.y+'px'
+    }else tip.classList.add('docked')
+   }
+   layer.classList.toggle('hasDock',tips.some(t=>!t.hidden&&t.classList.contains('docked')))
+  }
+  for(const [i,p] of pins.entries()){
+   p.onpointerenter=e=>{if(e.pointerType!=='touch'){hover=i;layout()}}
+   p.onfocus=()=>{hover=i;layout()}
+   p.onpointerleave=p.onblur=()=>{if(hover===i){hover=null;layout()}}
+  }
+  if(tips.length){
+   observer=new ResizeObserver(layout)
+   observer.observe(stage)
+   observer.observe($('.ph-photo .phFrame'))
+  }
+
+  function draw(){
+   const {mode,zoom,dx,dy,cut:percent,pins,spot}=state
+   stage.dataset.view=mode
+   stage.dataset.zoomed=String(zoom>1)
+   if(v.ratio)stage.style.setProperty('--ratio',v.ratio)
+   stage.style.setProperty('--cut',percent+'%')
+   stage.style.setProperty('--scale',zoom)
+   cut.hidden=mode!=='wipe'
+   for(const img of root.querySelectorAll('.phMove'))img.style.transform=`translate(${dx}%,${dy}%) scale(${zoom})`
+   for(const btn of root.querySelectorAll('[data-ph-mode]'))btn.setAttribute('aria-pressed',btn.dataset.phMode===mode)
+   for(const btn of root.querySelectorAll('[data-point]')){
+    if(btn.classList.contains('phPin'))btn.hidden=!pins||mode==='wipe'
+    btn.setAttribute('aria-pressed',+btn.dataset.point===spot)
+   }
+   for(const r of root.querySelectorAll('[data-spot]'))r.classList.toggle('phActive',+r.dataset.spot===spot)
+   layout()
+   if(v.original&&v.seen.length)$('[data-pins]').setAttribute('aria-pressed',pins&&!['wipe','model'].includes(mode))
+   $('[data-zoom="0"]').textContent=Math.round(zoom*100)+'%'
+   $('.phHint').textContent=mode==='wipe'?'Approximate alignment · Move the slider to compare silhouettes.':spot!=null&&pins&&mode!=='model'?name(v.seen[spot][0])+' · '+v.seen[spot][3]:zoom>1?'Drag the image or use arrow keys to pan.':sourceOnly?'Open the archival source below to view this item.':!v.seen.length?'Zoom for detail.':v.original?'Zoom for detail. Select Markers to identify buildings.':'Model preview · Follow the source link for the photograph.'
+  }
+  function move(dx,dy,z){
+   state.zoom=Math.max(1,Math.min(4,z))
+   const limit=(state.zoom-1)*50,bound=n=>Math.min(limit,Math.max(-limit,n))
+   state.dx=bound(dx);state.dy=bound(dy);draw()
+  }
+  function reveal(){
+   if(['model','wipe'].includes(state.mode))state.mode='photo'
+   state.pins=true
+  }
+  root.onclick=e=>{
+   const b=e.target.closest('button')
+   if(!b)return
+   const d=b.dataset
+   if(d.closeTip!=null){
+    const i=+d.closeTip
+    state.pinned=state.pinned.filter(n=>n!==i)
+    pins[i].focus({preventScroll:true});hover=null
+    if(state.spot===i)state.spot=state.pinned.at(-1)
+    return draw()
+   }
+   if(d.mapKey)return website.world.showSubject(path(d.mapKey),b)
+   if(d.phMode)state.mode=d.phMode
+   if(d.zoom!=null)return move(state.dx,state.dy,+d.zoom===0?1:state.zoom+.5*Number(d.zoom))
+   if(d.pins!=null){
+    if(state.pins&&!['model','wipe'].includes(state.mode))state.pins=false
+    else reveal()
+   }
+   if(d.point!=null){
+    const i=+d.point
+    if(b.classList.contains('phPin')){
+     hover=null
+     const locked=state.pinned.includes(i)
+     state.pinned=locked?state.pinned.filter(n=>n!==i):[...state.pinned,i]
+     state.spot=state.pinned.at(-1)
+     return draw()
+    }
+    reveal();state.spot=i
+    const [,x,y]=v.seen[state.spot]
+    move((50-x)*state.zoom,(50-y)*state.zoom,state.zoom)
+    if(!b.classList.contains('phPin'))stage.scrollIntoView({block:'center'})
+   }
+   draw()
+  }
+  slider.oninput=()=>{state.cut=+slider.value;draw()}
+  stage.onkeydown=e=>{
+   const step={ArrowLeft:[6,0],ArrowRight:[-6,0],ArrowUp:[0,6],ArrowDown:[0,-6],'+':[0,0,.5],'-':[0,0,-.5]}[e.key]
+   if(Array.isArray(step)){e.preventDefault();move(state.dx+step[0],state.dy+step[1],state.zoom+(step[2]||0))}
+  }
+  let drag
+  stage.onpointerdown=e=>{
+   const frame=e.target.closest('.phFrame')
+   if(!frame||e.target.closest('button')||state.zoom===1)return
+   stage.setPointerCapture(e.pointerId)
+   drag={x:e.clientX,y:e.clientY,dx:state.dx,dy:state.dy,w:frame.clientWidth,h:frame.clientHeight}
+  }
+  stage.onpointermove=e=>{
+   if(drag)move(drag.dx+100*(e.clientX-drag.x)/drag.w,drag.dy+100*(e.clientY-drag.y)/drag.h,state.zoom)
+  }
+  stage.onlostpointercapture=()=>drag=null
+  for(const image of stage.querySelectorAll('img'))image.onerror=()=>{
+   if(image.closest('.phFrame'))image.closest('.phFrame').textContent='Image unavailable. See the archival source below.'
+  }
+  draw()
+ }
+ function show(tab,id){
+  const root=el()
+  observer?.disconnect();observer=null
+  root.onclick=null
+  if(tab!=='photos'){root.replaceChildren();current='';state={};return}
+  const saved=history.state?.photoState
+  current=id||'index'
+  state=saved?.current===current?{...saved.state}:{}
+  filters=filterBy?{building:filterBy}:saved?.filters||filters
+  if(Object.hasOwn(sites,id))site(root,id)
+  else if(index.has(id)){
+   const v=index.get(id)
+   const spot=v.seen.findIndex(([key])=>key===comingFrom)
+   if(spot>=0&&v.original)Object.assign(state,{spot,pins:true})
+   view(root,v)
+  }else listPage(root)
+  comingFrom=filterBy=''
+  window.scrollTo(0,0)
+ }
+ return {register,attach,show,capture}
+}

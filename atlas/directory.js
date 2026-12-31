@@ -106,6 +106,7 @@ function showBuildings(tab,key){
   gallery.append(item)
  }
  if(!b.photos.length)gallery.previousElementSibling.hidden=gallery.hidden=true
+ photoPages.attach(b,gallery)
  let mapScale=1
  function mapMode(mode){
   const target=$('.location')

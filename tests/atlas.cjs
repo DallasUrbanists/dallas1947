@@ -17,7 +17,8 @@ module.exports=async function testAtlas(game){
  assert(!('photos' in data))
  assert.match(game,/<button class="outline" id="chooseExperience">[^]*?<\/button><button class="outline" id="atlas"[^>]*>Atlas [^]*?id="titleSettings"[^>]*>Settings /)
  assert.equal((game.match(/id="atlas"/g)||[]).length,1)
- assert.match(page,/<section id="photos"[^>]*>\s*<h1>Photo catalog<\/h1>\s*<p>Open a building’s entry to see its photographs and captions\.<\/p>\s*<\/section>/)
+ assert(page.includes('id="photos" hidden aria-label="Photographs"'))
+ assert(page.includes('function createPhotoPages('))
  assert(!/data-photo=|id="picture"/.test(page))
  const records=JSON.parse(script.split('const buildings=[').at(-1).split(';\n')[0].replace(/^/,'['))
  assert.equal(records.length,133)
@@ -240,5 +241,5 @@ module.exports=async function testAtlas(game){
   assert.match(info.innerHTML,/Meet next car to Waco/)
   assert.match(info.innerHTML,/Meet next car to Dallas/)
  }
- console.log('Atlas passed · website shell, twelve layers, split transit, photo placeholder, search, desktop and phone')
+ console.log('Atlas passed · website shell, twelve layers, split transit, photograph gallery, search, desktop and phone')
 }

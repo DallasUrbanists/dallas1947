@@ -1,0 +1,144 @@
+// Exercise the actual photo renderer using the same lightweight DOM approach as atlas.cjs.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const read=f=>fs.readFileSync(f,'utf8')
+const html=read(process.argv[2]||'dist/atlas/index.html')
+const get=(name,page=html)=>JSON.parse(page.split('\nconst '+name+'=')[1].split(';\n')[0])
+const {sites,views}=get('photoData'),buildings=get('buildings')
+const privateReview=!!process.argv[2]
+const web=get('photoData',read('atlas/index.html'))
+const catalog=JSON.parse(read('atlas/photographs.json'))
+const count=catalog.length+2
+const models=Object.keys(JSON.parse(read('atlas/comparisons/cameras.json')).views)
+assert.deepEqual(views.map(v=>v.id),catalog.map(v=>v.id))
+assert(views.length>=105&&models.length>=7)
+assert.deepEqual(views.filter(v=>v.model).map(v=>v.id).sort(),models.sort())
+assert(views.filter(v=>v.upgrade).length>=23)
+assert(!views.some(v=>v.id==='elm-f040'))
+for(const v of views){
+ const b=web.views.find(p=>p.id===v.id)
+ assert(b&&!b.original&&!b.detail&&!b.preview&&(!v.model||b.model.startsWith('/assets/')))
+ assert.equal(!!v.original,privateReview)
+ if(!v.model)continue
+ for(const key of ['model','thumb'])assert.equal(v[key].split(',')[1],fs.readFileSync('.'+b[key]).toString('base64'))
+}
+if(privateReview)assert(views.find(p=>p.id==='elm-f010').detail)
+for(const phone of [false,true]){
+ const nodes=new Map(),routes=new Map(),handlers={},history={},noop=()=>{}
+ const fields=['q','building','decade','light','type'].map(choice=>({dataset:{choice}}))
+ function $(k){
+  if(!nodes.has(k))nodes.set(k,{style:{setProperty(a,b){this[a]=b}},dataset:{},innerHTML:'',
+   setAttribute:noop,scrollIntoView:noop,replaceChildren:noop,querySelector:x=>$(k+x),
+   querySelectorAll:x=>x==='[data-choice]'?fields:[]})
+  return nodes.get(k)
+ }
+ let route,located
+ const env={$,esc:s=>String(s),document:{addEventListener(k,fn){handlers[k]=fn}},history,
+  window:{scrollTo:noop},matchMedia:()=>({matches:phone}),normalize:s=>s.toLowerCase(),
+  navigateAtlas:r=>route=r,website:{card:k=>'<a class="webCard" href="#'+k+'"></a>',world:{showSubject:k=>located=k}}}
+ const create=vm.runInNewContext(read('atlas/photographs.js')+'\ncreatePhotoPages',env)
+ const pages=create({sites,views},buildings)
+ pages.register((key,name)=>{assert(!routes.has(key));routes.set(key,name)},()=>noop)
+ const root=$('#photos')
+ const click=dataset=>root.onclick({target:{closest:()=>({dataset,classList:{contains:()=>false}})}})
+ const follow=(hash,dataset={})=>handlers.click({target:{closest:()=>({hash:'#'+hash,dataset})},preventDefault:noop})
+ pages.show('photos')
+ assert(root.innerHTML.includes(models.length+' views include'))
+ assert.equal($('#phCount').textContent,count+' of '+count+' records')
+ fields[1].value='Palace';fields[1].oninput()
+ assert.equal($('#phCount').textContent,views.filter(v=>v.seen.some(([k])=>k==='Palace')).length+' of '+count+' records')
+ fields[3].value='Night';fields[3].oninput()
+ assert.equal($('#phCount').textContent,views.filter(v=>v.light==='Night'&&v.seen.some(([k])=>k==='Palace')).length+' of '+count+' records')
+ $('[data-clear]').onclick()
+ for(const [filter,total] of [['pair',models.length],['unplaced',catalog.filter(v=>!v.seen.length).length],['better',catalog.filter(v=>v.upgrade).length],['single',count-models.length]]){
+  fields[4].value=filter;fields[4].oninput()
+  assert.equal($('#phCount').textContent,total+' of '+count+' records')
+ }
+ $('[data-clear]').onclick()
+ assert(!root.innerHTML.includes('NaNs')&&!root.innerHTML.includes('src="undefined"'))
+ const reverse=new Map()
+ for(const b of buildings){
+  let out=''
+  pages.attach(b,{children:[],previousElementSibling:{insertAdjacentHTML:(where,h)=>out=h}})
+  reverse.set(b.key,out)
+ }
+ let pairs=0
+ for(const v of views){
+  assert(routes.has('photos/'+v.id))
+  pages.show('photos',v.id)
+  assert(root.innerHTML.includes(v.source)&&root.innerHTML.includes(v.ref))
+  assert.equal(pages.capture().state.mode,privateReview?(phone||!v.model?'photo':'pair'):v.model?'model':'source')
+  for(const [i,[key]] of v.seen.entries()){
+   const href=key.startsWith('@')?'photos/site-'+key.slice(1):'buildings/'+key
+   assert(root.innerHTML.includes('href="#'+href+'"'))
+   if(key.startsWith('@')){
+    assert(routes.has(href))
+    pages.show('photos',href.slice(7))
+    assert(root.innerHTML.includes('href="#photos/'+v.id+'"'))
+    pages.show('photos',v.id)
+   }else assert(reverse.get(key).includes('href="#photos/'+v.id+'"'))
+   if(privateReview){click({point:String(i)});assert.equal(pages.capture().state.spot,i)}
+   click({mapKey:key});assert.equal(located,href)
+   pairs++
+  }
+  if(privateReview&&v.model){
+   click({phMode:'wipe'})
+   const slider=$('.phCutinput')
+   slider.value='65';slider.oninput()
+   assert.equal($('.phStage').style['--cut'],'65%')
+   click({zoom:'1'});assert.equal(pages.capture().state.zoom,1.5)
+  }
+ }
+ assert.equal(pairs,catalog.reduce((total,v)=>total+v.seen.length,0))
+ follow('photos/elm-f007',{phFrom:'Palace'})
+ assert.equal(route,'photos/elm-f007')
+ pages.show('photos','elm-f007')
+ if(privateReview)assert.equal(pages.capture().state.spot,2)
+ click({zoom:'1'})
+ history.state={photoState:pages.capture()}
+ follow('buildings/Titche');assert.equal(route,'buildings/Titche')
+ pages.show('buildings','Titche')
+ pages.show('photos','elm-f007')
+ assert.equal(pages.capture().state.zoom,1.5)
+ assert(reverse.get('Titche').includes('#photos/elm-f007'))
+ console.log(phone?'phone':'desktop',privateReview?'review':'release',pairs,'two-way pairs, archive filters, map targets, Palace / night view / Titche / Back passed')
+// Exercise the real small card template and two independent sticky markers.
+ const site=read('atlas/website.js')
+ const card=site.slice(site.indexOf(' function card(k,'),site.indexOf(' const list=ids=>'))
+ env.website.card=vm.runInNewContext(card+'\ncard',{entries:new Map([...routes,...buildings.map(b=>['buildings/'+b.key,b.name])].map(([k,title])=>[k,{title,image:()=>'<svg></svg>'}])),name:k=>k,esc:s=>s,cards:{media:(key,size)=>'<img class="'+size+'">'}})
+ const markers=views.find(v=>v.id==='elm-f007').seen.map(([,x,y],i)=>({
+  classList:{contains:k=>k==='phPin'},dataset:{point:String(i)},setAttribute:noop,focus:noop,
+  getBoundingClientRect:()=>({left:x*3,top:y*4,width:30,height:30})
+ }))
+ function classes(){
+  const set=new Set()
+  return {toggle:(k,on)=>on?set.add(k):set.delete(k),remove:k=>set.delete(k),add:k=>set.add(k),contains:k=>set.has(k)}
+ }
+ const tips=markers.map(()=>({classList:classes(),style:{},offsetWidth:202,offsetHeight:64}))
+ const width=phone?340:900
+ for(const k of ['.phStage','.ph-photo .phFrame'])Object.assign($(k),{clientWidth:width,clientHeight:470,clientTop:0,clientLeft:0,getBoundingClientRect:()=>({left:0,top:0,right:width,bottom:470})})
+ $('.phPopups').classList=classes()
+ env.ResizeObserver=class{observe(){} disconnect(){}}
+ root.querySelectorAll=s=>s==='.phPin'||s==='[data-point]'?markers:s==='.phTip'?tips:[]
+ history.state=null
+ const pilot=views.find(v=>v.id==='elm-f007')
+ const savedOriginal=pilot.original
+ pilot.original||='local-test'
+ pages.show('photos',pilot.id)
+ assert.equal((root.innerHTML.match(/class="webCard/g)||[]).length,markers.length*2)
+ assert(root.innerHTML.includes('<img class="small">'))
+ const hit=i=>root.onclick({target:{closest:()=>markers[i]}})
+ const hover=i=>markers[i].onpointerenter({pointerType:'mouse'})
+ click({pins:''})
+ hover(1);assert(!tips[1].hidden);markers[1].onpointerleave();assert(tips[1].hidden)
+ hover(1);hit(1);markers[1].onpointerleave();hit(2)
+ assert(!tips[1].hidden&&!tips[2].hidden)
+ assert(tips[1].classList.contains('locked'))
+ click({closeTip:'1'});assert(tips[1].hidden&&!tips[2].hidden)
+ hit(2);assert(tips[2].hidden)
+ hit(0);hit(3);click({pins:''});assert(tips.every(t=>t.hidden))
+ click({pins:''});assert(!tips[0].hidden&&!tips[3].hidden)
+ click({zoom:'1'});assert(!tips[0].hidden&&!tips[3].hidden)
+ pilot.original=savedOriginal
+ console.log('Small thumbnails, hover, two pins, individual release, marker toggle and zoom passed')
+
+}

@@ -543,8 +543,8 @@ function* buildMainHotelsLandmark(name,entries,level,study=false){
   const long=j===3,front=j===2,wallColor='c4ad89',corn='985e41'
   if(j===0||j===1){
    strip(w,.12,4.811,clay)
-   for(let k=0;k<7;k++)windowRow(w,4.811+k*3.841,8.652+k*3.841,j?11:7,brick,.493)
-   trimTop(w,t,brick)
+   for(let k=0;k<7;k++)windowRow(w,4.811+k*3.841,8.652+k*3.841,j?11:7,'a47c5c',.435)
+   trimTop(w,t,wallColor)
    return
   }
   const widths=long?[1,1,1,.68,1,1,.68,1,1,.68,1,1,.68,1,1,.68,1,1,.68,1,1,1]:[1,1,.68,1,1,.68,1,1]

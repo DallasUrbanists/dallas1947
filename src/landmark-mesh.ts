@@ -5,6 +5,9 @@ function landmarkMesh(level,sections,include,budget,skipRoof=[]){
    rose='86594c',grape='4a2927',brick='673c31',mortar='8a6050',iron='382f2c',bronze='4e594d',
    patina='57796e',slate='53616a',gold='d3a766',shade='29252a',glass='3b4851',night='232c33'
  const {sin,cos,PI,sqrt}=Math
+ // Per-mesh palette. Keep emissive detail on the existing day/night material.
+ const lamps=new Set()
+ function illuminate(...colors){for(const color of colors)lamps.add(color)}
  const cache=new Map(), parts=[], rings={}
  let size=budget*9,n=0
  let p=new Float32Array(size),c=new Float32Array(size),uv=new Float32Array(size/3*2)
@@ -28,7 +31,8 @@ function landmarkMesh(level,sections,include,budget,skipRoof=[]){
  const pos=(x,y,d)=>[a+x*u+d*v,y,b+x*v-d*u]
  function face(A,B,C,D,col,k=1,tex=-1){
   if(tex===-1){
-   if(col===bronze||col===gold)tex=-5
+   if(lamps.has(col))tex=-7.25
+   else if(col===bronze||col===gold)tex=-5
    if(col===stone||col===pale||col===sand)tex=-6
    if(col===glass)tex=-3
   }
@@ -118,7 +122,7 @@ function landmarkMesh(level,sections,include,budget,skipRoof=[]){
   }
  }
  function finish(){return {p:p.slice(0,n),c:c.slice(0,n),uv:uv.slice(0,n/3*2),parts,surveyMetres:true}}
- return {windowState,hi,mid,stone,pale,edge,sand,deep,red,rose,grape,brick,mortar,iron,bronze,patina,slate,gold,shade,glass,night,sin,cos,PI,sqrt,mark,rings,wall,pos,face,rect,trim,line,loop,lathe,bulb,course,shell,blank,title,finish}
+ return {illuminate,windowState,hi,mid,stone,pale,edge,sand,deep,red,rose,grape,brick,mortar,iron,bronze,patina,slate,gold,shade,glass,night,sin,cos,PI,sqrt,mark,rings,wall,pos,face,rect,trim,line,loop,lathe,bulb,course,shell,blank,title,finish}
 }
 
 // Close-range masonry in facade coordinates. The same tools work on the

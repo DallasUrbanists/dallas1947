@@ -1,0 +1,608 @@
+{
+  "version": 1,
+  "target": "1947-03-02",
+  "photos": [
+    {
+      "id": "elm-f001",
+      "status": "reconstructed",
+      "priority": 20,
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/elm-frontages.md",
+          "study": "Elm 01–03",
+          "scope": "Palace marquee and blade"
+        }
+      ]
+    },
+    {
+      "id": "elm-f002",
+      "status": "reconstructed",
+      "priority": 20,
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/elm-frontages.md",
+          "study": "Elm 01–03",
+          "scope": "Hall’s and neighboring frontage"
+        }
+      ]
+    },
+    {
+      "id": "elm-f003",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f004",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f005",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f006",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f007",
+      "status": "awaiting",
+      "priority": 10
+    },
+    {
+      "id": "elm-f008",
+      "status": "reconstructed",
+      "priority": 20,
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/elm-frontages.md",
+          "study": "Elm 01–03",
+          "scope": "Titche wall and projecting sign"
+        }
+      ]
+    },
+    {
+      "id": "elm-f009",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f010",
+      "status": "awaiting",
+      "priority": 10
+    },
+    {
+      "id": "elm-f011",
+      "status": "reference",
+      "priority": 20,
+      "reason": "Detail of elm-f010, review with the parent"
+    },
+    {
+      "id": "elm-f012",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f013",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f014",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f015",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f016",
+      "status": "awaiting",
+      "priority": 10
+    },
+    {
+      "id": "elm-f017",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f018",
+      "status": "reconstructed",
+      "priority": 20,
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/elm-frontages.md",
+          "study": "Elm 01–03",
+          "scope": "Wedge weather dial, Haverty’s and Volk"
+        }
+      ]
+    },
+    {
+      "id": "elm-f019",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f020",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f021",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f022",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f023",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f024",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f025",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f026",
+      "status": "awaiting",
+      "priority": 10
+    },
+    {
+      "id": "elm-f027",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f028",
+      "status": "awaiting",
+      "priority": 10
+    },
+    {
+      "id": "elm-f029",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f030",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f031",
+      "status": "reconstructed",
+      "priority": 20,
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/elm-frontages.md",
+          "study": "Elm 01–03",
+          "scope": "Capitol and Rialto shared frontage"
+        }
+      ]
+    },
+    {
+      "id": "elm-f032",
+      "status": "reconstructed",
+      "priority": 30,
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/elm-frontages.md",
+          "study": "Elm 01–03",
+          "scope": "Capitol arch and theater sequence"
+        }
+      ]
+    },
+    {
+      "id": "elm-f033",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f034",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f035",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f036",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f037",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f038",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f039",
+      "status": "reference",
+      "priority": 30,
+      "reason": "Printed advertising without building geometry"
+    },
+    {
+      "id": "elm-f041",
+      "status": "reference",
+      "priority": 30,
+      "reason": "Printed advertising without building geometry"
+    },
+    {
+      "id": "elm-f042",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f043",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f044",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f045",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f046",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f047",
+      "status": "reference",
+      "priority": 30,
+      "reason": "Printed advertising without building geometry"
+    },
+    {
+      "id": "elm-f048",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f049",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f050",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f051",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f052",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f053",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f054",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f055",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f056",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f057",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f058",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f059",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f060",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f061",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f062",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f063",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f064",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f065",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f066",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f067",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f068",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f069",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f070",
+      "status": "reference",
+      "priority": 20,
+      "reason": "Probable duplicate of elm-f057, compare before independent use"
+    },
+    {
+      "id": "elm-f071",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f072",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f073",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f074",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f075",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f076",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f077",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f078",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f079",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f080",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f081",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f082",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f083",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f084",
+      "status": "awaiting",
+      "priority": 10
+    },
+    {
+      "id": "elm-f085",
+      "status": "awaiting",
+      "priority": 10
+    },
+    {
+      "id": "elm-f086",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f087",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f088",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f089",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f090",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f091",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f092",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f093",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f094",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f095",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f096",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f097",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f098",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f099",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f100",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "elm-f101",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f102",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f103",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f104",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f105",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "elm-f106",
+      "status": "awaiting",
+      "priority": 30
+    },
+    {
+      "id": "kirby-entrance",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "kirby-crown",
+      "status": "awaiting",
+      "priority": 20
+    },
+    {
+      "id": "baker-rooftop",
+      "status": "reconstructed",
+      "priority": 20,
+      "source": "docs/commerce-roofs.md",
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/commerce-roofs.md",
+          "study": "Commerce rooftops 01",
+          "scope": "Santa Fe Terminal, Southland, Blue Bonnet and neighboring roofs"
+        }
+      ]
+    }
+  ]
+}

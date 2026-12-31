@@ -320,7 +320,8 @@ function titcheFace(g,level,j,n,start){
   if(west)for(let s of [-1,1])titcheDisplay(g,s*6.061,level,1,-s*.491)
   g.origin=o
  }
- if(!edge&&!west&&n>3){
+ // Elm has a separate two-faced cabinet. Keep the Main Street sign.
+ if(!edge&&j===0&&n>3){
   const x=j===0?-w/2+1.71:w/2-1.71
   for(let y of [10.75,17.87])g.block(x,y,-.153,.253,.165,.35,ink)
   blade(g,x,14.28,"TITCHE'S",wine)
