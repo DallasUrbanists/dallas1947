@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ akard:['trace-akard-south','return-akard','trace-akard'],
  harwood:['restore-03321637737523','trace-harwood-south','trace-harwood'],
  record:['record-south-young','return-record']
 }
@@ -61,8 +62,21 @@ const unmatched=Object.fromEntries([['pavement',city.pavement,'sb_id'],['ways',o
  const used=new Set(segments.flatMap(s=>s.comparison[key]))
  return [key,rows.map(r=>r[field]).filter(id=>!used.has(id))]
 }))
+const expected={record:[],harwood:[4497.57],akard:[65.63]}
+assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
+for(const [index,s] of segments.entries()){
+ assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
+ if(index&&s.grid&&segments[index-1].grid){
+  const common=s.ties.filter(id=>segments[index-1].ties.includes(id))
+  assert.equal(common.length,gaps.some(g=>g.to===s.from)?0:1)
+ }
+}
+if(slug==='akard'){
+ assert(segments.find(s=>s.id==='dt-akard-jackson-commerce').ties.includes('IN-027'))
+ assert(segments.find(s=>s.id==='dt-akardn-commerce-main').ties.includes('IN-028'))
+}
 const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}
 fs.writeFileSync('reports/'+slug+'-draft.json',JSON.stringify(result,null,2)+'\n')
-console.table(segments.map(s=>[s.id,s.stationFt.join('Ã¢â‚¬â€œ'),s.comparison.pavement.join(),s.ties.join()]))
+console.table(segments.map(s=>[s.id,s.stationFt.join('-'),s.comparison.pavement.join(),s.ties.join()]))
 console.log(gaps)

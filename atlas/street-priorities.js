@@ -2,10 +2,10 @@ function mountStreetPriorities(root){
  const rows=streetPriorities.streets
  const groups=['Ranked streets','Landmarks','Streetcars','Other transit','Map only','Appendix']
  const ranked=rows.filter(r=>r.rank).sort((a,b)=>a.rank-b.rank)
- const next=ranked.filter(r=>r.status==='available').slice(0,3)
+ const next=['in-progress','available'].flatMap(status=>ranked.filter(r=>r.status===status)).slice(0,3)
  const count=state=>ranked.filter(r=>r.status===state).length
  root.innerHTML=`<small>Dallas · March 1947</small><h1>Street reconstruction priorities</h1>
- <p><strong>${count('complete')} of ${ranked.length} complete</strong> · ${count('available')} available</p>
+ <p><strong>${count('complete')} of ${ranked.length} complete</strong> · ${count('in-progress')} in progress · ${count('available')} available</p>
  <p>Next up &nbsp; <b>${next.map(r=>esc(r.street)).join(' · ')||'No available streets'}</b></p>
  <details><summary>How the ranking works</summary>
  <p>Each published landmark counts once per street in its address. Downtown Jefferson counts toward Record. Ties go to more streetcar lines, then more other services, then more distinct cross streets and finally alphabetical order.</p>

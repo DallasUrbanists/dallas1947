@@ -1,4 +1,10 @@
 {
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [],
+    "cbd": []
+  },
   "target": "1947-03-02",
   "status": "in-progress",
   "direction": "south to north",

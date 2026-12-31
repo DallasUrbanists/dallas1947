@@ -1,0 +1,713 @@
+{
+  "review": [
+    {
+      "id": "estimate-f461052e27519b",
+      "name": "N AKARD ST",
+      "ends": [
+        [
+          -795,
+          -3354
+        ],
+        [
+          -1181,
+          -3856
+        ]
+      ]
+    },
+    {
+      "id": "estimate-26b56882abb91c",
+      "name": "S AKARD ST",
+      "ends": [
+        [
+          398,
+          114
+        ],
+        [
+          489,
+          446
+        ]
+      ]
+    },
+    {
+      "id": "estimate-ce3e2c1f3c76b8",
+      "name": "S AKARD ST",
+      "ends": [
+        [
+          435,
+          460
+        ],
+        [
+          706.73,
+          932.64
+        ]
+      ]
+    },
+    {
+      "id": "estimate-d168d5da7a4f26",
+      "name": "S AKARD ST",
+      "ends": [
+        [
+          1993,
+          2373
+        ],
+        [
+          2412,
+          2866
+        ]
+      ]
+    },
+    {
+      "id": "estimate-5484439de99b45",
+      "name": "S AKARD ST",
+      "ends": [
+        [
+          2518,
+          3008
+        ],
+        [
+          3117,
+          3716
+        ]
+      ]
+    }
+  ],
+  "unmatched": {
+    "pavement": [
+      45347,
+      34050,
+      33991,
+      85199,
+      33893,
+      65486,
+      65485,
+      33144,
+      33369,
+      44618,
+      47189,
+      47184,
+      46677,
+      47350,
+      68634,
+      57924,
+      111282,
+      68579
+    ],
+    "ways": [
+      1575788540,
+      1417743307,
+      25848039,
+      1417743311,
+      1417743310,
+      599520876,
+      599520868,
+      896923988,
+      1031936169,
+      90307341,
+      561013328,
+      9996223
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "trace-akard-south",
+      "sheets": "D290 · sheet 14",
+      "note": "The diagonal continues through Cadiz and St. Louis independent of the later highway lanes. The southern end needs additional grading evidence.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "return-akard",
+      "sheets": "D290 · sheet 14",
+      "note": "Young to Canton, retaining the bend beside block 23.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-akard-young-wood",
+      "sheets": [
+        "51",
+        "52"
+      ],
+      "note": "Young to Wood. Survey F4E, F5W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-akard-wood-jackson",
+      "sheets": [
+        "7",
+        "52"
+      ],
+      "note": "Wood to Jackson. Survey E4E, E5W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-akard-jackson-commerce",
+      "sheets": [
+        "7",
+        "8"
+      ],
+      "note": "Jackson to Commerce. Survey D4E, D5W. The two legs of Akard meet Commerce at separate points.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-akardn-commerce-main",
+      "sheets": [
+        "7",
+        "8"
+      ],
+      "note": "Commerce to Main. Survey C8, C9. The two legs of Akard meet Commerce at separate points.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-akardn-main-elm",
+      "sheets": [
+        "4",
+        "8"
+      ],
+      "note": "Main to Elm. Survey B7E, B8W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-akardn-elm-pacific",
+      "sheets": [
+        "4",
+        "9"
+      ],
+      "note": "Elm to Pacific. Survey A7, A8.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "trace-akard",
+      "sheets": "D290 · sheet 8",
+      "note": "The street turns at Ross. The printed path north of Munger traverses the later freeway site.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "trace-akard-south",
+      "from": "trace-akard-south-start",
+      "to": "trace-akard-south-end",
+      "trace": [
+        [
+          1993,
+          2373
+        ],
+        [
+          1939,
+          2310
+        ],
+        [
+          1779,
+          2130
+        ],
+        [
+          1546,
+          1858
+        ],
+        [
+          1310,
+          1590
+        ],
+        [
+          1125,
+          1370
+        ],
+        [
+          898,
+          1136
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        0,
+        1652.52
+      ],
+      "comparison": {
+        "pavement": [
+          33562,
+          33320,
+          32860,
+          33439,
+          32765,
+          33224,
+          32095,
+          32855,
+          33099,
+          42110,
+          42112,
+          42109,
+          42111
+        ],
+        "ways": [
+          599521216,
+          419042075,
+          419042079,
+          419042068,
+          1468184010,
+          419042082,
+          25848038,
+          1137894678,
+          1137894677,
+          1137894676,
+          90961552
+        ],
+        "cbd": [
+          "1001.01",
+          "1001.02"
+        ]
+      }
+    },
+    {
+      "id": "return-akard",
+      "from": "return-akard-start",
+      "to": "return-akard-end",
+      "trace": [
+        [
+          898,
+          1136
+        ],
+        [
+          775,
+          969
+        ],
+        [
+          519.075,
+          604.728
+        ],
+        [
+          435,
+          460
+        ],
+        [
+          404,
+          350
+        ],
+        [
+          343.57,
+          128.672
+        ],
+        [
+          328.386,
+          73.646
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        1652.52,
+        2873.29
+      ],
+      "comparison": {
+        "pavement": [
+          67460,
+          67459,
+          48117,
+          48395,
+          47811,
+          63405
+        ],
+        "ways": [
+          90961553,
+          599521303,
+          9972377,
+          1416433996,
+          599521296,
+          1416433997,
+          1065417808
+        ],
+        "cbd": [
+          "1001.03",
+          "1001.04",
+          "1001.05"
+        ]
+      }
+    },
+    {
+      "id": "dt-akard-young-wood",
+      "from": "dt-akard-young-wood-start",
+      "to": "dt-akard-young-wood-end",
+      "trace": [
+        [
+          328.386,
+          73.646
+        ],
+        [
+          218.196,
+          -310.995
+        ]
+      ],
+      "ties": [
+        "IN-176",
+        "IN-191"
+      ],
+      "grid": [
+        {
+          "key": "V/8/-3",
+          "name": "Akard",
+          "cl": 5.4864,
+          "cr": 5.4864,
+          "pl": 7.62,
+          "pr": 7.62,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        2873.29,
+        3273.4
+      ],
+      "comparison": {
+        "pavement": [
+          59467
+        ],
+        "ways": [
+          834532390
+        ],
+        "cbd": [
+          "1001.05"
+        ]
+      }
+    },
+    {
+      "id": "dt-akard-wood-jackson",
+      "from": "dt-akard-wood-jackson-start",
+      "to": "dt-akard-wood-jackson-end",
+      "trace": [
+        [
+          218.196,
+          -310.995
+        ],
+        [
+          153.466,
+          -541.649
+        ]
+      ],
+      "ties": [
+        "IN-062",
+        "IN-176"
+      ],
+      "grid": [
+        {
+          "key": "V/8/-2",
+          "name": "Akard",
+          "cl": 6.4008,
+          "cr": 6.4008,
+          "pl": 9.144,
+          "pr": 9.144,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        3273.4,
+        3512.96
+      ],
+      "comparison": {
+        "pavement": [
+          47594
+        ],
+        "ways": [
+          322124919
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-akard-jackson-commerce",
+      "from": "dt-akard-jackson-commerce-start",
+      "to": "dt-akard-jackson-commerce-end",
+      "trace": [
+        [
+          153.466,
+          -541.649
+        ],
+        [
+          89.412,
+          -796.464
+        ]
+      ],
+      "ties": [
+        "IN-027",
+        "IN-062"
+      ],
+      "grid": [
+        {
+          "key": "V/8/-1",
+          "name": "Akard",
+          "cl": 6.5532,
+          "cr": 6.2484,
+          "pl": 9.144,
+          "pr": 9.144,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        3512.96,
+        3775.71
+      ],
+      "comparison": {
+        "pavement": [
+          86945,
+          47384
+        ],
+        "ways": [
+          322124919
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-akardn-commerce-main",
+      "from": "dt-akardn-commerce-main-start",
+      "to": "dt-akardn-commerce-main-end",
+      "trace": [
+        [
+          153.128,
+          -812.183
+        ],
+        [
+          85.139,
+          -1082.643
+        ]
+      ],
+      "ties": [
+        "IN-011",
+        "IN-028"
+      ],
+      "grid": [
+        {
+          "key": "V/8/0",
+          "name": "Akard",
+          "cl": 5.4864,
+          "cr": 5.4864,
+          "pl": 7.62,
+          "pr": 7.62,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        3775.71,
+        4054.58
+      ],
+      "comparison": {
+        "pavement": [
+          108715
+        ],
+        "ways": [
+          9972379
+        ],
+        "cbd": [
+          "1001.08"
+        ]
+      }
+    },
+    {
+      "id": "dt-akardn-main-elm",
+      "from": "dt-akardn-main-elm-start",
+      "to": "dt-akardn-main-elm-end",
+      "trace": [
+        [
+          85.139,
+          -1082.643
+        ],
+        [
+          16.382,
+          -1356.233
+        ]
+      ],
+      "ties": [
+        "IN-011",
+        "IN-046"
+      ],
+      "grid": [
+        {
+          "key": "V/8/1",
+          "name": "Akard",
+          "cl": 5.6388,
+          "cr": 5.334,
+          "pl": 7.62,
+          "pr": 7.62,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        4054.58,
+        4336.68
+      ],
+      "comparison": {
+        "pavement": [
+          108560
+        ],
+        "ways": [
+          419790110
+        ],
+        "cbd": [
+          "1001.09"
+        ]
+      }
+    },
+    {
+      "id": "dt-akardn-elm-pacific",
+      "from": "dt-akardn-elm-pacific-start",
+      "to": "dt-akardn-elm-pacific-end",
+      "trace": [
+        [
+          16.382,
+          -1356.233
+        ],
+        [
+          -47.61,
+          -1624.293
+        ]
+      ],
+      "ties": [
+        "IN-046",
+        "IN-207"
+      ],
+      "grid": [
+        {
+          "key": "V/8/2",
+          "name": "Akard",
+          "cl": 5.4864,
+          "cr": 5.4864,
+          "pl": 7.62,
+          "pr": 7.62,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        4336.68,
+        4612.27
+      ],
+      "comparison": {
+        "pavement": [
+          47843
+        ],
+        "ways": [
+          419790114,
+          765151193,
+          765151195,
+          765151196
+        ],
+        "cbd": [
+          "1001.10"
+        ]
+      }
+    },
+    {
+      "id": "trace-akard",
+      "from": "trace-akard-start",
+      "to": "trace-akard-end",
+      "trace": [
+        [
+          -47.61,
+          -1624.293
+        ],
+        [
+          -125,
+          -1909
+        ],
+        [
+          -199,
+          -2201
+        ],
+        [
+          -289,
+          -2584
+        ],
+        [
+          -362,
+          -2866
+        ],
+        [
+          -795,
+          -3354
+        ],
+        [
+          -1110,
+          -3555
+        ],
+        [
+          -1208.733,
+          -3743.272
+        ],
+        [
+          -1357,
+          -4026
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        4612.27,
+        7451.18
+      ],
+      "comparison": {
+        "pavement": [
+          47783,
+          47737,
+          47731,
+          47689,
+          47122,
+          47528,
+          47516,
+          47226,
+          47508,
+          46663,
+          46863,
+          47236,
+          47362
+        ],
+        "ways": [
+          765151196,
+          9996228,
+          1034410319,
+          1034410318,
+          1034410317,
+          1034410315,
+          1034410314,
+          1029598032,
+          1034390807,
+          90307414,
+          569001438,
+          25856795,
+          25856794,
+          91331041
+        ],
+        "cbd": [
+          "1001.11",
+          "1001.12",
+          "1001.13",
+          "1001.14",
+          "1001.15",
+          "1001.16"
+        ]
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "dt-akard-jackson-commerce-end",
+      "to": "dt-akardn-commerce-main-start",
+      "ft": 65.63
+    }
+  ]
+}

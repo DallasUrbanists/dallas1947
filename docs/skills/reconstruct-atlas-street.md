@@ -113,3 +113,7 @@ Run `node tools/street-draft.mjs record atlas/drafts` after preflight. Compare r
 ### Disconnected controls
 
 Check `review` and `unmatched` in the draft before extending a street. Search directional names as well as the bare name. Harwood has seven directional estimates and a separate D301/8 trace. The 4,498 ft separation is a straight distance between controls, not a measured street length or a documented closure. Inspect the bridge and extension leads on ordinance index pages 11 and 13. Exclude modern construction way 1156105480 as evidence of historical access.
+
+### Offset junction checks
+
+Use `node tools/street-draft.mjs akard` to check IN-027 and IN-028 independently. The two Commerce ties must remain distinct and the next station must equal the previous end. Inspect the 1943 Baker Hotel sidewalk franchise on ordinance index page 77 before inferring clear walk widths. Resolve the five directional estimates separately. Repeat draft generation with record and harwood after changing shared logic.
