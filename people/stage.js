@@ -1,9 +1,10 @@
 const el=id=>document.getElementById(id),canvas=el('sheet'),ctx=canvas.getContext('2d')
 let W,H,unit,ground,angle=0,clip='idle',time=0,focus=-1,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,dirty=true,back
-const names=['Original player','Reproportioned','Tailored suit','Skirt suit']
+const names=['Original player','Adjusted player','Tailored suit','Skirt suit','Tailored suit','Skirt suit']
+const lineup=()=>({all:[0,1,2,3,4,5],men:[2,4],women:[3,5],new:[4,5],compare:[2,4,3,5]})[el('lineup').value]||[0,1,2,3,4,5]
 const labels=names.map((name,i)=>{
  const n=document.createElement('button')
- n.innerHTML='<b>'+['A · Current','B · Modified','C · New','D · New'][i]+'</b>'+name+'<span></span>'
+ n.innerHTML='<b>'+['A · Current','B · Modified','C · Original','D · Original','E · MakeHuman','F · MakeHuman'][i]+'</b>'+name+'<span></span>'
  n.onclick=()=>{focus=focus===i?-1:i;refresh()}
  el('labels').append(n);return n
 })
@@ -14,8 +15,8 @@ function seat(height){
  for(let j=0;j<5;j++)a.block(0,height-.018,j*.088-.175,.51,.036,.081,'865332')
  return a
 }
-const benches=[.624,.624,.463,.438].map(seat)
-let pixels,depth
+const benches=[.624,.624,.463,.438,.463,.438].map(seat)
+let pixels,depth,detail=false
 // Orthographic depth buffer keeps scale fixed across the row, including on software-only browsers.
 function draw(mesh,cx,yaw=0,off=0,haze=0,shadow=false){
  const {p,c}=mesh,s=sin(yaw),co=cos(yaw)
@@ -46,8 +47,12 @@ function draw(mesh,cx,yaw=0,off=0,haze=0,shadow=false){
 function background(){
  const d=Math.min(2,devicePixelRatio*1.35,1900/canvas.clientWidth)
  W=canvas.width=Math.round(canvas.clientWidth*d);H=canvas.height=Math.round(canvas.clientHeight*d)
- unit=Math.min(H/2.32,W/(focus<0?4.63:1.52))*el('zoom').value/100
+ unit=Math.min(H/2.32,W/(focus<0?Math.max(2.4,lineup().length*1.09):1.52))*el('zoom').value/100
  ground=H*.5+unit*(clip==='sit'?.91:.974)+(unit-H/2.32>0?Math.max(0,unit-H/2.32)*(clip==='sit'?.43:.59):0)
+ if(detail){
+  unit=Math.min(H/.95,W/((focus>=0?1:lineup().length)*.84))
+  ground=H*.5+unit*(clip==='sit'?1.025:1.39)
+ }
  const mode=el('scene').value
  const grad=ctx.createLinearGradient(0,0,0,H)
  grad.addColorStop(0,'#e6dfce');grad.addColorStop(.77,'#f6f1e7');grad.addColorStop(1,'#d2cabb')
@@ -77,8 +82,8 @@ function frame(){
  pixels=new Uint32Array(img.data.buffer);depth.fill(-100)
  const models=figures(clip,time),yaw=angle*PI/180
  models.forEach((m,i)=>{
-  if(focus>=0&&focus!==i)return
-  const x=W*(focus>=0?.5:.5+(i-1.5)*(innerWidth<=860?.25:.215))
+  if(!lineup().includes(i)||focus>=0&&focus!==i)return
+  const x=W*(focus>=0?.5:.5+((lineup().indexOf(i)+.5)/lineup().length-.5)*(innerWidth<=860?1:.92))
   draw(m,x,yaw,0,0,true)
   if(clip==='sit')draw(benches[i],x,yaw)
   draw(m,x,yaw)
@@ -88,6 +93,10 @@ function frame(){
 }
 function refresh(){
  dirty=true
+ labels.forEach((n,i)=>{n.hidden=!lineup().includes(i);n.style.order=lineup().indexOf(i)})
+ el('labels').setAttribute('data-six',lineup().length===6?'yes':'no')
+ el('detail').setAttribute('aria-pressed',String(detail))
+ el('labels').style.gridTemplateColumns='repeat('+lineup().length+',1fr)'
  for(const b of document.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',String(b.dataset.v===clip||Number(b.dataset.v)===angle))
  labels.forEach((n,i)=>n.setAttribute('aria-pressed',String(focus===i)))
  el('help').textContent=clip==='sit'?'Seats fitted to each pose · Feet on floor':'Drag to turn · Select a name to isolate'
@@ -103,8 +112,11 @@ for(const b of el('poses').children)b.onclick=()=>{clip=b.dataset.v;time=0;refre
 for(const b of el('views').children)b.onclick=()=>{angle=+b.dataset.v;refresh()}
 el('play').onclick=()=>{run=!run;refresh()}
 el('time').oninput=e=>{run=false;time=+e.target.value*suit.clips[clip].duration/1000;refresh()}
-el('zoom').oninput=el('scene').onchange=refresh
-el('reset').onclick=()=>{angle=0;focus=-1;el('zoom').value=100;refresh()}
+el('scene').onchange=refresh
+el('zoom').oninput=()=>{detail=false;refresh()}
+el('detail').onclick=()=>{detail=!detail;el('zoom').value=100;refresh()}
+el('lineup').onchange=()=>{focus=-1;el('zoom').value=100;refresh()}
+el('reset').onclick=()=>{angle=0;focus=-1;detail=false;el('zoom').value=100;refresh()}
 let drag
 canvas.onpointerdown=e=>{drag=[e.clientX,angle];canvas.setPointerCapture(e.pointerId)}
 canvas.onpointermove=e=>{if(drag){angle=mod(drag[1]+(e.clientX-drag[0])*.55,360);frame()}}

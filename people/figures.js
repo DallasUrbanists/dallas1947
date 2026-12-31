@@ -29,7 +29,7 @@ function baseline(clip,t,adjust){
  for(let i=1;i<p.length;i+=3)p[i]-=floor
  return {p,c:b.c}
 }
-function tailor(female,clip,t){
+function tailor(female,clip,t,mh=false){
  const seated=clip==='sit',J=bones(clip,t),b=new Batch()
  const skin=female?'b87651':'da9b70',shade=female?'925334':'b96d47',hair=female?'352221':'422b23'
  const wool=female?'1b6867':'34465a',dark=female?'114846':'1e2a3c',light=female?'358681':'526780'
@@ -88,6 +88,85 @@ function tailor(female,clip,t){
    const k=(j+1)%20,l=rows[i-1],r=rows[i];tri(dark,l[j],l[k],r[j]);tri(dark,r[j],l[k],r[k])
   }
  }
+ if(mh){
+  const model=MH[+female],{eye,crown,shoulder,elbow}=model
+  const palette=[skin,wool,white].map(rgb)
+  const idle=clip==='idle'?.006*sin(t*PI/2):0
+  function pivot(a,o,r){
+   const dy=a[1]-o[1],dz=a[2]-o[2]
+   return [a[0],o[1]+dy*cos(r)-dz*sin(r),o[2]+dy*sin(r)+dz*cos(r)]
+  }
+  function torso(x,y,z){
+   return body(x,y+idle*clamp(y*2,0,1),z)
+  }
+  const positions=model.points.map(([x,y,z,arm,fore])=>{
+   const side=Math.sign(x)
+   if(fore>.9 && y<elbow[1]-.25){
+    const relax=clamp((elbow[1]-.25-y)/.12,0,1)
+    x=mix(x,side*(elbow[0]+.016),.5*relax)
+    z=mix(z,elbow[2]+.048,.4*relax)
+   }
+   const p=[x,y,z]
+   const a=seated?-.30:stride*side*.37
+   const r=pivot(p,elbow,seated?-.79:-.04-Math.abs(stride)*.11)
+   const q=lerp(p,pivot(lerp(p,r,fore),shoulder,a),arm)
+   if(arm<.2&&y>shoulder[1]+.015&&y<shoulder[1]+.107&&Math.abs(x)<.12){
+    const cut=clamp((y-shoulder[1]-.015)/.05,0,1)
+    q[0]*=1-.15*cut
+   }
+   if(arm<.1&&y<.06)q[0]*=.96
+   if(seated){
+    q[0]-=side*fore*.092
+    if(y<.035&&arm<.2)q[1]=Math.max(y,.002)
+   }
+   return torso(...q)
+  })
+  for(const [i,j,k,c] of model.faces){
+   for(const idx of [i,j,k]){b.p.push(...positions[idx]);b.c.push(...palette[c])}
+  }
+  point=torso
+  const sy=shoulder[1],w=female?.157:.177
+  // A continuous coat skirt covers the waist and matches the reference trousers.
+  loft(wool,[[seated?0:-.083,w+.018,.147,.016],[.04,w+.011,.151,.015],[.155,w-.008,.128,.023],[.245,w-.005,.122,.026]],18)
+  if(female)loft(dark,[[.13,.158,.141,.023],[.16,.154,.138,.023]],18)
+  for(const s of [-1,1]){
+   const top=[s*.07,sy+.058,.1],corner=[s*.128,sy-.015,.143]
+   const fold=[s*.073,sy-.113,.179],tip=[0,.206,.172]
+   tri(light,top,corner,fold);tri(light,top,fold,tip)
+   tri(light,fold,[s*.115,sy-.089,.156],tip)
+   const shirt=[[0,sy+.058,.134],[s*.07,sy+.048,.118],[s*.068,sy-.053,.173],[0,sy-.053,.18]]
+   tri(white,shirt[0],shirt[1],shirt[2]);tri(white,shirt[0],shirt[2],shirt[3])
+   tri(white,shirt[2],shirt[3],[0,.226,.183])
+   tri('e3d3b4',shirt[1],[0,sy+.034,.146],[s*.047,sy-.048,.182])
+  }
+  loft(wool,[[sy+.024,.144,.101,.012],[sy+.065,.109,.095,.012],[sy+.094,.073,.084,.012],[sy+.091,.053,.071,.012]],20)
+  loft(white,[[sy+.025,.088,.104,.017],[sy+.06,.085,.099,.017],[sy+.09,.078,.09,.019]],16)
+  if(!female)loft(accent,[[.228,.003,.004,.186],[.3,.021,.008,.188],[sy-.046,.012,.008,.184],[sy-.017,.022,.012,.169],[sy+.023,.014,.011,.149]],8)
+  for(const y of [.023,.099,.172])oval(female?accent:dark,0,y,.166-.06*y,.008,.008,.005,6)
+  const [ex,ey,ez]=eye
+  for(const s of [-1,1]){
+   oval('f1dfc7',ex*s,ey,ez+.003,.012,.005,.011,8)
+   oval(hair,ex*s,ey,ez+.014,.005,.004,.003,8)
+   oval(hair,ex*s,ey+.016,ez+.01,.02,.003,.004,8)
+  }
+  const hz=ez-.08
+  oval(hair,0,ey+.012,hz-.045,.085,.093,.07)
+  for(const s of [-1,1])oval(hair,s*.071,ey+.023,hz,.015,.062,.059)
+  if(female){
+   for(const s of [-1,1])oval(hair,s*.073,ey+.014,hz+.018,.021,.069,.059)
+   oval(hair,0,ey-.049,hz-.061,.093,.056,.056)
+   oval(hair,-.029,ey+.071,hz+.047,.066,.047,.055)
+   oval(hair,.05,ey+.058,hz+.047,.048,.044,.049)
+   loft('873835',[[crown-.054,.108,.12,hz],[crown-.026,.119,.127,hz,-.013],[crown+.012,.091,.096,hz,-.023],[crown+.029,0,0,hz,-.024]],18)
+   oval(accent,-.1,crown-.016,hz+.057,.018,.012,.016)
+  }else{
+   const y=ey+.05
+   loft('685044',[[y,0,0,hz],[y,.144,.165,hz+.009],[y+.008,.145,.166,hz+.009],[y+.014,.101,.118,hz],[y+.092,.088,.104,hz],[y+.104,.06,.076,hz],[y+.093,0,0,hz]],20)
+   loft('382f2e',[[y+.013,.102,.119,hz],[y+.04,.098,.116,hz]],20)
+  }
+  if(female)for(let i=0;i<b.p.length;i++)b.p[i]*=.946
+  return b
+ }
  const sy=female?.51:.555,neck=sy+.064
  const S=female?.184:.211
  const trunk=(x,y,z)=>body(x,y*sy/.555,z)
@@ -144,4 +223,4 @@ function tailor(female,clip,t){
  for(let i=0;i<b.p.length;i++)b.p[i]*=scale
  return b
 }
-function figures(clip,t){return [baseline(clip,t,false),baseline(clip,t,true),tailor(false,clip,t),tailor(true,clip,t)]}
+function figures(clip,t){return [baseline(clip,t,false),baseline(clip,t,true),tailor(false,clip,t),tailor(true,clip,t),tailor(false,clip,t,true),tailor(true,clip,t,true)]}
