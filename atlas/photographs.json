@@ -712,7 +712,8 @@
     "ref": "ELM010",
     "dimensions": "1000 × 667",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f028"
   },
   {
     "id": "elm-f019",
@@ -1134,23 +1135,35 @@
     "id": "elm-f028",
     "title": "The weather sign at Live Oak",
     "date": "January 7, 1953",
-    "credit": "Squire Haskins Photography · UTA Libraries Special Collections · AR447-12-27 [B2731-6]",
-    "place": "Elm, Ervay and Live Oak",
-    "look": "The Coca-Cola display marks the narrow end of the wedge. Haverty’s vertical sign is farther along Elm. Look for the narrow storefront and the fork in the street.",
-    "caveat": "A small archival preview limits detail. The dial and lighting are estimates. The reconstruction omits later advertising.",
+    "credit": "Squire Haskins Photography Inc. · UTA Libraries Special Collections · AR447-12-27 [B2731-6] · 10007332",
+    "place": "Elm looking east across Ervay toward the Live Oak fork",
+    "look": "Follow Elm to the right of the weather dial. A curve tops the Haverty’s sign. Farther east, the Tower and Majestic signs almost touch. On the left, look for Walgreen and the clock above the Maxwell House advertisement.",
+    "caveat": "The 1953 print and the earlier view both postdate March 1947. The bands and cap are estimates. The dial shows no forecast. The coffee advertisement alone cannot locate the Mayflower entrance. Lee Optical and the high billboard are omitted. The distant theatres appear lower in the model.",
     "light": "Night",
     "seen": [
       [
         "@wedge",
         52,
-        54,
-        "Display on the wedge at the fork"
+        49,
+        "Striped lights beside the dial above Coca-Cola"
       ],
       [
         "@haverty",
-        75,
-        53,
-        "Vertical lettering to the right"
+        75.25,
+        52.9,
+        "Haverty’s letters beneath a curved cap beside the furniture sign"
+      ],
+      [
+        "Petroleum",
+        86.25,
+        58,
+        "Shorter Tower Theatre sign beyond Haverty’s"
+      ],
+      [
+        "Majestic",
+        89.25,
+        56,
+        "Tall Majestic sign with a bright round top at the right"
       ]
     ],
     "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/3945/",
@@ -1160,7 +1173,9 @@
     "ref": "ELM052",
     "dimensions": "400 × 312",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f018",
+    "evidence": "https://flashbackdallas.com/2015/12/14/ervay-live-oak-and-elm-just-another-wednesday-night-1953/"
   },
   {
     "id": "elm-f029",
