@@ -95,6 +95,14 @@ async function run(){
   const photos=await p.locator('.bgrid [data-role=photo]').count()
   assert(photos>0&&photos<133)
   await p.selectOption('.pictureTools select','map')
+  const locators=p.locator('.bgrid .buildingLocator')
+  assert.equal(await locators.count(),133)
+  assert.equal(await p.locator('.bgrid .buildingLocator:not(:has(text))').count(),0)
+  assert.equal(await p.locator('.bgrid .buildingLocator:has(path[fill="#be3929"])').count(),132)
+  assert.equal(await p.locator('.bgrid .buildingLocator circle[fill="#be3929"]').count(),1)
+  const adolphus=p.locator('[data-pictures="buildings/Adolphus"] .buildingLocator')
+  assert.match(await adolphus.first().textContent(),/Commerce/)
+  assert.match(await adolphus.first().textContent(),/Main/)
   await visit('streets/RD-001')
   const item=p.locator('.rdPlace').first()
   assert.equal(await item.locator('.pictures').getAttribute('data-role'),'map')
@@ -149,6 +157,8 @@ async function run(){
   }
   assert.notEqual(await thumb.getAttribute('data-role'),before)
   assert(await light.isHidden())
+  // Start a separate tap after the gallery's 320 ms swipe suppression window.
+  await p.waitForTimeout(350)
   for(const type of ['touchStart','touchEnd'])await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchStart'?[{x:rectPhone.x+50,y:rectPhone.y+50}]:[]})
   await light.waitFor()
   await p.keyboard.press('Escape')
