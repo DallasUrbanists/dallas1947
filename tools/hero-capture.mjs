@@ -12,7 +12,7 @@ if(process.argv[2]){
  })
  for(const [i,data] of files)fs.writeFileSync('model/heroes/'+i+'.webp',data)
 }else{
- let html=fs.readFileSync('index.html','utf8')
+ let html=fs.readFileSync('dist/index.html','utf8')
  const bootAt=html.lastIndexOf('boot().catch(')
  if(bootAt<0)throw Error('Missing game startup')
  html=html.slice(0,bootAt).replace('renderSize(innerWidth,innerHeight,window.devicePixelRatio)','renderSize(1920,1080,1)')

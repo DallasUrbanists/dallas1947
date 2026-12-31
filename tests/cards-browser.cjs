@@ -1,14 +1,15 @@
 // Offline integration test of the shipping website, including real View Transitions.
 const {chromium}=require('playwright')
 const fs=require('node:fs'),assert=require('node:assert/strict')
-const url=require('node:url').pathToFileURL('atlas/index.html').href+'#'
+const preview=process.argv.includes('--pages')?'http://127.0.0.1:19477/':null
+const url=preview?preview+'atlas/#':require('node:url').pathToFileURL('dist/atlas/index.html').href+'#'
 async function run(){
  const chrome='C:/Program Files/Google/Chrome/Application/chrome.exe'
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||(fs.existsSync(chrome)?chrome:undefined),args:['--enable-unsafe-swiftshader']})
  const errors=[]
  try{
   const p=await browser.newPage({viewport:{width:1280,height:820},reducedMotion:'no-preference'})
-  await p.route(/^https?:/,r=>r.abort())
+  await p.route(/^https?:/,r=>preview&&r.request().url().startsWith(preview)?r.continue():r.abort())
   p.on('pageerror',e=>errors.push(e.message))
   p.setDefaultTimeout(9000)
   const visit=async key=>{await p.goto(url+key);await p.waitForURL(url+key)}

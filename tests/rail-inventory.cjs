@@ -8,7 +8,7 @@ function read(html,key){
 const atlas=fs.readFileSync('atlas/index.html','utf8')
 const reg=read(atlas,'railRegister'),[bridge]=read(atlas,'bridgeRegister')
 const game=file=>read(fs.readFileSync(file,'utf8'),'RAIL')
-const rail=game('index.html'),lines=reg.lines,parts=lines.flatMap(r=>r.parts)
+const rail=game('dist/index.html'),lines=reg.lines,parts=lines.flatMap(r=>r.parts)
 const {railScope}=require('../atlas/rail-audit.mjs')
 const spur=railScope(reg,'RR-001-P001')
 assert.equal(spur.selection.length,1)

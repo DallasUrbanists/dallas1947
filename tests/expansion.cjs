@@ -3,7 +3,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const read=p=>fs.readFileSync(p,'utf8')
 const city=JSON.parse(read('atlas/index.html').split('const city=')[1].split(/;\r?\n/)[0])
-const through=JSON.parse(read('index.html').split('const THROUGH=')[1].split(';\n')[0])
+const through=JSON.parse(read('dist/index.html').split('const THROUGH=')[1].split(';\n')[0])
 const full=new Map(through.filter(r=>!r.inbound).map(r=>[r.line,r.stops.length]))
 const fragments=require('../transport/local/services.json').branches.filter(r=>!full.has(r.line))
 const DALLAS_RINGS=require('../roadmap/display.json').outline

@@ -4,9 +4,9 @@ const {chromium}=require('playwright')
 const fs=require('node:fs')
 const {pathToFileURL}=require('node:url')
 const assert=require('node:assert/strict')
-const atlas=pathToFileURL('atlas/index.html').href
+const atlas=pathToFileURL('dist/atlas/index.html').href
 async function inspectEveryRecord(page){
- const {streetRegister:r}=JSON.parse(fs.readFileSync('atlas/index.html','utf8').split('const city=')[1].split(';\n')[0])
+ const {streetRegister:r}=JSON.parse(fs.readFileSync('dist/atlas/index.html','utf8').split('const city=')[1].split(';\n')[0])
  const views=[...r.streets.flatMap(road=>road.segments.map(s=>[road.id+'/'+s.id.slice(-4),s.block?.stations.length||0])),
   ...[...Object.values(r.junctions),...r.streets.filter(o=>o.type==='Alley')].map(o=>[o.id,0])]
  for(const [path,count] of views){
@@ -197,7 +197,7 @@ async function check(){
   const game=await browser.newPage()
   game.setDefaultTimeout(20000)
   await game.route(/^https?:/,r=>r.abort())
-  await game.goto(pathToFileURL('index.html').href+'#atlas/streets/RD-001/S003',{waitUntil:'domcontentloaded'})
+  await game.goto(pathToFileURL('dist/index.html').href+'#atlas/streets/RD-001/S003',{waitUntil:'domcontentloaded'})
   const frame=game.frameLocator('#atlasFrame')
   await frame.locator('.rdRead').waitFor()
   assert.match(await frame.locator('.rdRead').innerText(),/Market – Austin/)
