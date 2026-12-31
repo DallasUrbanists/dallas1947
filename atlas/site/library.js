@@ -19,7 +19,7 @@ const essays={
  'guide/read':[
  ['Find a place','Search by name at the top of the page or open the index. Look under Physical world for a railroad, a street or a station. Look under Plans & systems for the routes that serve them. The line above a heading traces the way back through the index.'],
  ['Read a card','Small cards lead to entries. In a catalogue, choose a name to open its entry or a picture to see it enlarged. The dots show other views. Use Pictures above the catalogue to choose a view for all entries.',[union]],
- ['Follow the map',preview?'Choose Map here for a look at the neighborhood. Float the World Map to keep it beside you as you turn the pages. Compare 1947 with 2026 by moving the divider.':'Choose World Map in the index. Search the map for a street, building, stop or route. Use Back to return to your reading.'],
+ ['Follow the map',preview?'Choose Map here for a look at the neighborhood. Float the World Map to keep it beside you as you turn the pages. Compare 1947 with 2026 by moving the divider.':'Choose World Map in the index to search Dallas. On an entry, choose Map here to see the neighborhood, or Float map to keep it beside you as you read. Drag the title bar to move the map and a corner to resize it. Pop out opens a separate window. Pop in brings it back. Choose Split and move the divider to compare 1947 with '+new Date().getFullYear()+'. Use Layers to show or hide features in both views.'],
  ['A closer look','Switch on Audit mode '+(preview?'above':'at the foot of the index')+' to uncover hidden insights from the future.']
  ],
  'guide/audit':[

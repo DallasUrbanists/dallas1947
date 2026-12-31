@@ -83,7 +83,7 @@ function createAtlasWebsite(){
    <button type="button" aria-label="Search the Atlas" aria-controls="webQuery" aria-expanded="false" title="Search the Atlas (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
    <input id="webQuery" type="search" aria-label="Search the Atlas" placeholder="Search the Atlas" autocomplete="off" hidden>
   </form>`
- content.insertAdjacentHTML('beforebegin',`<aside id="webIndex"><div>Atlas index<button aria-label="Close index">&laquo;</button></div><nav aria-label="Atlas index"></nav>
+ content.insertAdjacentHTML('beforebegin',`<aside id="webIndex"><div><button aria-label="Close index">&laquo;</button></div><nav aria-label="Atlas index"></nav>
   <section id="webSettings" aria-label="Atlas preferences">
    <button id="visitor" aria-expanded="false" aria-controls="visitorMenu"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Visitor</button>
    <section id="visitorMenu" aria-label="Visitor preferences" hidden>
@@ -91,7 +91,7 @@ function createAtlasWebsite(){
     <label class="auditSwitch"><span>Reduced motion</span><input id="webMotion" type="checkbox" role="switch" aria-label="Reduced motion" aria-describedby="motionHint"><small role="tooltip" id="motionHint">Skip animations and start yard movements paused. Your device’s reduced motion setting always takes priority.</small></label>
    </section>
   </section>
-  <span id="webResize" role="separator" aria-label="Resize Atlas index" aria-orientation="vertical" tabindex="0" aria-valuemin="238"></span></aside>`)
+ </aside><span id="webResize" role="separator" aria-label="Resize Atlas index" aria-orientation="vertical" tabindex="0" aria-valuemin="238"></span>`)
  $('#webSettings').append($('#auditTools'))
  $('main>nav').hidden=true
  $('main>nav').insertAdjacentHTML('afterend','<div id="webLine"><nav aria-label="Breadcrumb"></nav></div><section id="webPage" hidden></section>')
@@ -177,6 +177,8 @@ function createAtlasWebsite(){
  function showIndex(open,persist=false){
   if(!open)userMenu(false)
   root.classList.toggle('webFold',!open)
+  index.inert=!open
+  grip.hidden=!open
   toggle.setAttribute('aria-expanded',open)
   if(!compact.matches&&persist)save('folded',!open)
  }
@@ -186,14 +188,21 @@ function createAtlasWebsite(){
  toggle.onclick=()=>showIndex(root.classList.contains('webFold'),true)
  $('#webIndex button').onclick=()=>{showIndex(false,true);toggle.focus()}
  let current='',address=''
+ function collapseBranch(k){
+  if(!expanded.has(k))return false
+  const nested=branches(k).filter(child=>branches(child).length)
+  return !nested.length||nested.some(child=>expanded.has(child))
+ }
  function drawTree(reveal){
   const parents=trail(current)
   if(reveal)for(const p of parents)expanded.add(p)
   function row(k){
    const kids=k==='home'?[]:branches(k),open=expanded.has(k)
    const control=kids.length?`<button aria-label="Toggle ${esc(name(k))}" aria-expanded="${open}" data-branch="${k}">${open?'⌄':'›'}</button>`:'<span></span>'
+   const action=collapseBranch(k)?'Collapse all':'Expand all'
+   const bulk=kids.length?`<button data-all="${k}" aria-label="${action} under ${esc(name(k))}">${action}</button>`:''
    const tab=k==='world-map'?'game-map':cats.includes(k)?k:''
-   return `<li><div>${control}<a href="#${k}"${tab?' data-tab="'+tab+'"':''}${current===k?' aria-current="page"':''}>${esc(name(k))}</a></div>${open&&kids.length?'<ul>'+kids.map(row).join('')+'</ul>':''}</li>`
+   return `<li><div>${control}<a href="#${k}"${tab?' data-tab="'+tab+'"':''}${current===k?' aria-current="page"':''}>${esc(name(k))}</a>${bulk}</div>${open&&kids.length?'<ul>'+kids.map(row).join('')+'</ul>':''}</li>`
   }
   tree.innerHTML='<ul>'+['home',...branches('home')].map(row).join('')+'</ul>'
   shade()
@@ -205,11 +214,16 @@ function createAtlasWebsite(){
   }
  }
  tree.onclick=e=>{
-  const key=e.target.dataset.branch
+  const {branch,all}=e.target.dataset,key=branch||all
   if(!key)return
-  if(expanded.has(key))expanded.delete(key);else expanded.add(key)
+  const close=all?collapseBranch(key):expanded.has(key)
+  function update(k){
+   if(close)expanded.delete(k);else expanded.add(k)
+   if(all)for(const child of branches(k))if(branches(child).length)update(child)
+  }
+  update(key)
   save('tree',[...expanded]);drawTree(false)
-  tree.querySelector('[data-branch="'+key+'"]').focus({preventScroll:true})
+  tree.querySelector('[data-'+(all?'all':'branch')+'="'+key+'"]').focus({preventScroll:true})
  }
  function card(k,large=false){
   const o=entries.get(k)
@@ -249,7 +263,9 @@ function createAtlasWebsite(){
   }
   return ''
  }
+ const world=createWorldMap(entries,card)
  function begin(route){
+  world.before(keyOf(route))
   if(route==='home'&&location.hash==='#coverage'&&!atlasAudit.on)history.replaceState({},'','#home')
   address=route;current=keyOf(route)
   userMenu(false)
@@ -269,6 +285,7 @@ function createAtlasWebsite(){
  function finish(route,restore){
   const y=window.scrollY
   cards.mount(current,restore)
+  world.after(current)
   if(!restore&&current.startsWith('streets/'))window.scrollTo(0,y)
   document.title=(current==='home'?'Atlas':name(current))+' · Dallas 1947'
   const part=route.split(':')[1]
@@ -371,7 +388,7 @@ function createAtlasWebsite(){
  })
  $('#webSearch').onsubmit=e=>{e.preventDefault();search.blur();navigateAtlas('search:q='+encodeURIComponent(search.value.trim()))}
  document.addEventListener('keydown',e=>{
-  if(document.querySelector('dialog[open]'))return
+  if(document.querySelector('dialog[open]')||e.target.closest('#worldPanel'))return
   if(e.key==='Escape'&&!menu.hidden){e.preventDefault();userMenu(false);visitor.focus();return}
   if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')){
    e.preventDefault();focusSearch()
@@ -381,5 +398,5 @@ function createAtlasWebsite(){
   }else if(e.key==='Escape'&&e.target===search){e.preventDefault();search.value='';search.blur();searchButton.focus()}
   else if(e.key==='Escape'&&paper&&!e.target.closest('input,select')){e.preventDefault();navigateAtlas('routes')}
  },true)
- return {resolve,begin,finish,remember,auditChanged,cards,move}
+ return {resolve,begin,finish,remember,auditChanged,cards,move,world}
 }

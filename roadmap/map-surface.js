@@ -107,19 +107,24 @@
   }
   // Batch narrow corridors at city scale. At street scale use individually
   // selectable SVG paths with names, shoulders and per-feature review states.
+  const ink=typeof world==='object'&&world?.ink
+  const detail=!ink||scale*ink.feet>=2**ink.detail
+  const localRoads=!ink||scale*ink.feet>=2**ink.local
   const overview=scale<.044
   if(overview&&visible.street&&visible.network&&!focus){
    const transform='translate('+(W/2-cx*scale)+' '+(H/2-cy*scale)+') scale('+scale+')'
    for(const batch of batches.values()){
     if(batch.archive!==references()||!batch.d)continue
-    const w=Math.max(.95,batch.width*scale),ink=progress?batch.status:'#fffdf6'
+    if(!localRoads&&batch.width<48)continue
+    const w=Math.max(.95,batch.width*scale),stroke=progress?batch.status:ink?.street||'#fffdf6'
     const p='<path vector-effect="non-scaling-stroke" transform="'+transform+'" opacity="'+(batch.context ? .58:1)+'" d="'+batch.d+'"'
     cases.push(p+' stroke-width="'+(w+(scale<.011 ? .72:1.05))+'"/>')
-    roads.push(p+' stroke="'+ink+'" stroke-width="'+w+'"/>')
+    roads.push(p+' stroke="'+stroke+'" stroke-width="'+w+'"/>')
    }
   }
   for(const f of features){
    if(f.id==='R11-051')continue
+   if((!detail&&f.type==='building')||(!localRoads&&f.type==='street'&&f.width<48))continue
    if(f.network&&(!visible.network||overview&&!active(f)))continue
    if(f.part&&!visible.parts||f.recovered&&!visible.recovered||!visible[f.type]||f.type==='building'&&scale<.056||focus&&f.regional)continue
    const [x,y,x2,y2]=f.box
@@ -130,17 +135,17 @@
    const shapes=paths.map(r=>r.map(screen)),building=f.type==='building',wet=f.type==='water'
    if(f.shape){
     const pts=shapes[0],p=f.county&&f.shape==='line'?pts[Math.floor(pts.length/2)]:screen(f.center),d=shapes.map(path).join(''),polygon=f.shape==='polygon',rail=f.type==='rail',wet=f.type==='water'
-    const color=progress&&!f.county?status(f):rail?(f.id.startsWith('geo-tram-')?'#8b684b':'#625549'):wet?'#6399a7':f.type==='crossing'?'#724d38':'#659068'
+    const color=progress&&!f.county?status(f):ink&&['rail','water','park'].includes(f.type)?ink[f.type]:rail?(f.id.startsWith('geo-tram-')?'#8b684b':'#625549'):wet?'#6399a7':f.type==='crossing'?'#724d38':'#659068'
     if(f.shape==='point'){
      if(scale<.021&&!active(f))continue
      rails.push('<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(active(f)?7:4)+'" fill="'+color+'" stroke="#fffdf5" stroke-width="1.5"'+tag(f)+'/>' )
     }else if(polygon){
-     grounds.push('<path d="'+d+'Z" fill-rule="evenodd" fill="'+color+'" fill-opacity="'+(wet ? .76:.40)+'" stroke="'+color+'" stroke-width="'+(f.county ? .6:1.4)+'"'+tag(f)+'/>')
+     grounds.push('<path d="'+d+'Z" fill-rule="evenodd" fill="'+color+'" fill-opacity="'+(ink?1:wet ? .76:.40)+'" stroke="'+color+'" stroke-width="'+(f.county ? .6:1.4)+'"'+tag(f)+'/>')
     }else{
      const weight=rail?(overview?1.8:2.5):f.channel?Math.max(3,Math.min(90,f.channel*scale)):Math.max(.8,Math.min(3,scale*32))
      const stroke='<path d="'+d+'" stroke="'+color+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+weight+'"'+tag(f)+'/>'
      ;(rail?rails:water).push(stroke)
-     if(rail)rails.push('<path d="'+d+'" stroke="#f6efe1" stroke-width="1" stroke-dasharray="4 6" pointer-events="none"/>')
+     if(rail&&detail)rails.push('<path d="'+d+'" stroke="#f6efe1" stroke-width="1" stroke-dasharray="4 6" pointer-events="none"/>')
      if(!f.county||!overview||rail||f.channel)hits.push('<path d="'+d+'" stroke-width="9"'+tag(f)+'/>')
     }
     if(active(f))highlight.push('<path d="'+d+(polygon?'Z':'')+'" stroke="#102f29" stroke-width="3" stroke-dasharray="4 3"/>')
@@ -149,7 +154,7 @@
    }
    const d=shapes.map(pts=>path(pts)+(building?'Z':'')).join('')
    const line='<path d="'+d+'"'+(f.context?' opacity=".58"':'')
-   const color=progress?status(f):wet?'#6097a1':building?(f.label?'#b5b3a0':'#c9c4b2'):'#fffdf6'
+   const color=progress?status(f):ink?wet?ink.water:building?ink.building:ink.street:wet?'#6097a1':building?(f.label?'#b5b3a0':'#c9c4b2'):'#fffdf6'
    if(building){
     fills.push(line+tag(f)+' fill-rule="evenodd" '+(f.shelter?'fill-opacity=".52" stroke-dasharray="3 2" ':'')+'fill="'+color+'" stroke="#f6f1e4" stroke-width=".85"/>')
     if(visible.labels&&!focus&&f.label&&scale>.28)candidates.push({f,p:screen(f.center),size:(x2-x)*(y2-y)})
@@ -168,7 +173,7 @@
     if(!wet)cases.push(line+' stroke-width="'+(weight+(scale>.1?1.8:.8))+'"/>')
     ;(wet?water:roads).push(line+tag(f)+' stroke="'+color+'" stroke-width="'+weight+'"'+(f.kind==='former'?' stroke-dasharray="5 5"':'')+'/>')
     if(weight<9)hits.push(line+tag(f)+' stroke-width="9"/>')
-    if(visible.labels&&f.label&&(!focus||scale>.35)){
+    if(detail&&visible.labels&&f.label&&(!focus||scale>.35)){
      const pts=shapes[0],first=pts[0],last=pts.at(-1)
      const len=Math.hypot(first[0]-last[0],first[1]-last[1])
      if(len>f.label.length*7+22)candidates.push({f,pts: first[0]>last[0]?pts.slice().reverse():pts,len,wet})

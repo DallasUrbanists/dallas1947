@@ -60,7 +60,7 @@ const streetPages=(()=>{
  }
  // Junction 'at' uses the game grid. Use the surveyed street endpoints
  // here so that the mark and the street card share the same projection.
- function thumbnail(o){
+ function locationOf(o){
   const street=data.find(r=>r.id===o.road)
   let points=o.path,area=false
   if(street){
@@ -71,6 +71,10 @@ const streetPages=(()=>{
    points=sides.flatMap((s,i)=>i?[...s.points].reverse():s.points)
    area=true
   }
+  return {points,area,street}
+ }
+ function thumbnail(o){
+  const {points,area,street}=locationOf(o)
   if(!points.length)return ''
   const xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
   const x=(Math.min(...xs)+Math.max(...xs))/2,y=(Math.min(...ys)+Math.max(...ys))/2
@@ -352,5 +356,15 @@ const streetPages=(()=>{
    directory($('#streets'))
   }
  }
- return {before,show,preview,auditChanged,get detail(){return route.startsWith('streets/')},get returnLink(){return returnLink}}
+ function mapPaths(id,block){
+  const road=data.find(r=>r.id===id)
+  if(road)return road.rows.filter(s=>!block||short(s.id)===block).map(s=>s.points).filter(p=>p.length)
+  const record=city.streetRegister.junctions[id]||city.streetRegister.access.find(o=>o.id===id)
+  if(!record)return []
+  const {points,area}=locationOf(record)
+  if(!points.length)return []
+  // An area-only alley has no surveyed alignment. Mark its vicinity.
+  return area?[[points[Math.floor(points.length/2)]]]:[points]
+ }
+ return {before,show,preview,mapPaths,auditChanged,get detail(){return route.startsWith('streets/')},get returnLink(){return returnLink}}
 })()

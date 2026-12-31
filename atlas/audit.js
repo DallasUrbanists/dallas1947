@@ -27,7 +27,7 @@ function mapSources(){
  const year=new Date().getFullYear()
  return {title:'World Map',context:'Dallas · March 2, 1947',kind:'Map sources',
   basis:'The streets, buildings and transit lines come from the Atlas registers. Downtown block measurements draw on Sanborn sheets (D08). The 1962 street study (D288, p. 26) informs width estimates.',
-  history:'Route maps compare 1947 with '+year+'. The comparison uses live OpenFreeMap tiles. Individual features can have different survey dates.',
+  history:'The World Map and route maps compare 1947 with '+year+'. The comparison uses live OpenFreeMap tiles. Individual features can have different survey dates.',
   why:'The two views share a camera. The width of a line on screen depends on zoom. Pins can mark the center of a footprint rather than its entrance.',
   open:'Coverage varies by district. A blank area does not establish that a feature was absent. There is no single positional tolerance for the whole city. Select a street and inspect its block measurements for local differences in feet.',
   links:{'https://openfreemap.org/':'OpenFreeMap','https://www.openstreetmap.org/copyright':'OpenStreetMap contributors'}}
@@ -124,6 +124,7 @@ function createAtlasAudit(){
    const path=paper.path
    paper.path=null;paper.notes=on
    paperRoute(path,true)
+   website?.world.after('routes/'+paper.id)
    paper.face.querySelector('[data-audit-switch]')?.focus({preventScroll:true})
   }
   if(anchor?.isConnected)window.scrollBy(0,anchor.getBoundingClientRect().top-top)

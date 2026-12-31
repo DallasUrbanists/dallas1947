@@ -1,8 +1,20 @@
 # The Atlas as a website
 
-Stages 1 through 3 implementation and migration plan · December 30, 2026
+Stages 1 through 4 implementation and migration plan · December 30, 2026
 
 [Open the Atlas](../atlas/index.html) · [Website browser checks](../tests/website-browser.cjs) · [Design preview](../reports/atlas-website.html)
+
+## Stage 4 · World Map
+
+Start on [Main Street](../atlas/index.html#streets/RD-001). Choose **Map here** for a map below the entry card. Choose **Float map** to keep the same map open as you read other entries. Drag the title bar or any corner. On a phone the floating view fills the screen. **Pop out** moves the map into a separate browser window. **Pop in** or closing that window brings it back. If a pop-up is blocked, the original map remains usable.
+
+For a comparison, float a map of Main Street, open another entry and choose **Map here**. Closing that temporary view restores the pinned location, year, divider, layers and selection. An explicit **Float map** on the new entry refocuses the pinned map. Select a registered feature to follow its small card back to its entry. The [World Map](../atlas/index.html#world-map) in the index opens the full page. Old map bookmarks still work.
+
+**Split** compares the Atlas survey with live OpenFreeMap tiles. Drag the divider or focus it and use the arrow keys, Home and End. The year shown is the year of viewing. Survey dates and coverage vary by feature. The Atlas uses its local survey grid and a common center and zoom for the tile projection. Expect larger discrepancies away from Dallas. Layers with only 1947 data, including transit services, remain on that side. A location marker stays visible across both. The 1947 drawing works offline.
+
+The index scrolls vertically to the right edge. Hover or focus a branch for **Collapse all** or **Expand all**. Each action applies to that branch and its descendants. The chevron changes just the one branch. Reduced motion skips the drawer transition.
+
+Run `node tests/world-browser.cjs` after building with Playwright available. Add `--online` for the live comparison and two registration screenshots. The offline check deliberately blocks network requests.
 
 ## Stage 3 · Cards and visitor preferences
 

@@ -2,10 +2,10 @@
 /* Compact navigation with a full-height, north-up drawing. */
 main>nav{gap:clamp(12px,2vw,27px)}
 main>nav button{flex-shrink:0}
-main:has(#game-map:not([hidden])),main:has(#photos:not([hidden])){width:100%}
-main:has(#game-map:not([hidden]))>:is(.hero,.geobar,#directory,footer),
+main:has(#game-map:not([hidden],.away)),main:has(#photos:not([hidden])){width:100%}
+main:has(#game-map:not([hidden],.away))>:is(.hero,.geobar,#directory,footer),
 main:has(#photos:not([hidden]))>:is(.hero,.geobar,#directory,footer){display:none}
-main:has(#game-map:not([hidden]))>nav,main:has(#photos:not([hidden]))>nav{padding:0 4.5%;border-top:0}
+main:has(#game-map:not([hidden],.away))>nav,main:has(#photos:not([hidden]))>nav{padding:0 4.5%;border-top:0}
 #game-map{margin:0;isolation:isolate;position:relative;overflow:hidden;flex:1;min-height:340px;background:#eae5d6;--margin:18px;color:#133c34;font:15px/1.4 "Segoe UI",Arial,sans-serif}
 #gmCanvas{width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}
 #gmCanvas:active{cursor:grabbing}
@@ -99,8 +99,8 @@ main:has(#game-map:not([hidden]))>nav,main:has(#photos:not([hidden]))>nav{paddin
 @media(max-width:780px){#game-map:has(#gmInfo:not([hidden])) #gmKey{display:none}}
 @media(min-width:581px) and (max-width:719px){main>nav[aria-label="Roadmap views"]{gap:6px;padding:0 2%}}
 /* Let the actual header and wrapping navigation determine the viewport. */
-body:has(#game-map:not([hidden])){display:flex;flex-direction:column;height:100dvh}
-main:has(#game-map:not([hidden])){display:flex;flex:1;flex-direction:column;margin:0;min-height:0}
+body:has(#game-map:not([hidden],.away)){display:flex;flex-direction:column;height:100dvh}
+main:has(#game-map:not([hidden],.away)){display:flex;flex:1;flex-direction:column;margin:0;min-height:0}
 .gmGhost{position:absolute;inset:0;width:100%;height:100%;background:#eae5d6;pointer-events:none}
 .gmGhost text{paint-order:stroke;stroke-linejoin:round;font-weight:600}
 #gmLayers .gmFocus{display:flex;align-items:center;gap:8px;margin-top:4px;min-height:44px}
