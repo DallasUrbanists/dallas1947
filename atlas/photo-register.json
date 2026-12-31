@@ -521,8 +521,12 @@
     },
     {
       "id": "elm-f085",
-      "status": "awaiting",
-      "priority": 10
+      "status": "claimed",
+      "priority": 10,
+      "claim": {
+        "owner": "commerce-a85c7b6d-b56f-4a60-b06b-818d397bf9d2",
+        "until": "2027-01-01T01:45:29.615Z"
+      }
     },
     {
       "id": "elm-f086",
