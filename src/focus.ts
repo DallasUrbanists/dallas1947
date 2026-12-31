@@ -17,7 +17,7 @@ function focusAfterRefresh(id,call){
  }
 }
 function boardKeys(e){
- if(!e.target?.closest||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return false
+ if(e.defaultPrevented||e.isComposing||!e.target?.closest||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return false
  const section=e.target.closest('details.placeBoard')
  if(!section?.open)return false
  const title=section.querySelector('summary')

@@ -14,7 +14,7 @@ module.exports=state=>{
    return boardKeys({target,key,preventDefault(){prevented++},...options})?focused:'native'
   }
   const values=[key(title,'ArrowDown'),key(first,'ArrowUp'),key(title,'ArrowDown',{altKey:true}),
-    key(first,'Escape'),section.open,key(title,'ArrowDown'),prevented]
+    key(first,'Escape',{isComposing:true}),key(first,'Escape'),section.open,key(title,'ArrowDown'),prevented]
   focusAfterRefresh('changeTrip0','chosen')
   values.push(focused)
   focusAfterRefresh('changeTrip0','departed')
@@ -22,7 +22,7 @@ module.exports=state=>{
   contents.querySelectorAll=previous
   return values
  })()`)
- assert.deepEqual(Array.from(board),['changeTrip0','changeTitle','native','changeTitle',false,'native',3,'changeTrip1','changeTitle'])
+ assert.deepEqual(Array.from(board),['changeTrip0','changeTitle','native','native','changeTitle',false,'native',3,'changeTrip1','changeTitle'])
  console.log('Transfer disclosure keyboard controls, reordered departure and expired focus passed')
  const result=state(`(()=>{
   let focused='',prevented=0

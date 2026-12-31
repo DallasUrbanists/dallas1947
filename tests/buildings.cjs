@@ -13,6 +13,17 @@ function bounds(m){
 }
 for(const b of buildings){
  const m=kit.build(b.key,2),street=kit.surroundings(b,buildings)
+ const yaw=kit.blockYaw(b),ratio=360/267
+ const frame=kit.buildingFrame(m.p,yaw,kit.blockPitch,ratio)
+ const camera=kit.buildingCamera(frame,yaw,kit.blockPitch,ratio)
+ assert(frame.distance>0&&camera.eye.every(Number.isFinite),b.name)
+ const rays=kit.sightlines(camera,m.p)
+ assert(rays.length>0,b.name)
+ assert(!street.some(o=>o.structure===b.key),b.name)
+ assert(street.filter(o=>!o.structure).length>=9,b.name)
+ assert(street.every(o=>o.c[0]===o.c[1]&&o.c[0]===o.c[2]&&o.uv[0]===-1),b.name)
+ const png=Buffer.from(b.plate,'base64')
+ assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[360,267])
  const tiers=[kit.build(b.key,0),kit.build(b.key,1),m]
  for(const part of [...tiers,...street]){
   assert(part.p.length&&part.p.length%9===0&&part.p.every(Number.isFinite),b.name)
@@ -25,4 +36,9 @@ for(const b of buildings){
   assert(b.key==='Union'||pts.some(({x,z})=>x>l-3&&x<r+3&&z>t-3&&z<d+3),b.name)
  }
 }
+const obstacle={structure:'neighbor',lo:[-1,0,2],hi:[1,6,4]}
+assert(kit.blocksView(obstacle,[0,3,0],[[0,0,8]]))
+assert(kit.blocksView(obstacle,[0,3,3],[]))
+assert(!kit.blocksView(obstacle,[0,3,0],[[0,0,1]]))
+assert(!kit.blocksView(obstacle,[3,3,0],[[0,0,8]]))
 console.log('Checked',buildings.length,'buildings across all three tiers and block meshes')

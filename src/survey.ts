@@ -429,7 +429,7 @@ function streetFace(g,r,w,lo,hi,publicSide,close,hash){
  if(front&&f==='plaza'&&j===0)blade(g,-w*.34,16,'PLAZA','365b52')
  if(r.fe&&!publicSide&&w>4&&h>7&&first&&close)escapeLadder(g,0,h)
 }
-function* districtSurvey(g,zones,close,only=null){
+function* districtSurvey(g,zones,close,only=null,parcel=null){
  for(const zone of zones){
   if(zone==='D5C'||zone==='D6W'){
    const cx=zone==='D5C'?837:928
@@ -469,7 +469,7 @@ function* districtSurvey(g,zones,close,only=null){
    // Keep the two potential foreground buildings independent of the rest
    // of this block, without changing any surveyed vertices or collisions.
    const part=r.id==='C2-P11'?'adjoining':r.id==='C2-P06'?'north':null
-   const g=part&&close?((mainBatch.cutaways??={})[part]??=new Batch()):mainBatch
+   const g=parcel?parcel(r):part&&close?((mainBatch.cutaways??={})[part]??=new Batch()):mainBatch
    g.set()
    if(only&&(r.id==='F4Ca-I07'||sixFacade(g,r)))continue
    if(westernDetail(g,r,close))continue

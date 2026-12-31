@@ -142,7 +142,7 @@ function refreshLivePanel(now){
  const v=riding
  if(panel==='passenger'&&(mode!=='local'||!v)){resume();return}
  if(panel==='passenger'){
-  const signature=[v.key,v.stop,v.open,v.turning,canStepOff(),v.exitIn<=v.left,rideTarget?.i].join('/')
+  const signature=[v.key,v.stop,v.open,v.turning,canStepOff(),v.exitIn<=v.left,rideTarget?.i,pendingChange()?.p.key].join('/')
   if(!opened&&signature===rideSignature&&!changed){
    if(!v.turning&&!(v.exitIn<=v.left))hudText('rideStatus',(v.open?'Doors open · ':'In ')+waitText(Math.max(0,v.left)))
    return

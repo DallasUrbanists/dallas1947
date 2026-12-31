@@ -9,6 +9,23 @@ module.exports=(state,ids)=>{
   placeChoice=placeIndex().find(p=>p.name==='Fair Park')
   show('location')
  })()`)
+ const grid=state(`(()=>{
+  const all=[...rideLines().values()].flat()
+  let probes=0,checks=0
+  for(let i=0;i<all.length;i+=Math.max(1,Math.floor(all.length/50))){
+   const [x,y]=all[i].call.point
+   for(const point of [[x,y],[x-1320,y],[x,y+1320.01]]){
+    const expected=all.filter(({call})=>feetApart(point,call.point)<=1320)
+     .sort((a,b)=>a.line.order-b.line.order||a.call.i-b.call.i)
+    const found=nearbyRideCalls(point).flatMap(([,calls])=>calls)
+    if(expected.length!==found.length||expected.some(({call},j)=>call!==found[j]))throw Error('Stop grid mismatch')
+    probes++; checks+=found.length
+   }
+  }
+  return {probes,checks,total:all.length}
+ })()`)
+ assert(grid.probes&&grid.checks)
+ console.log('Stop grid vs full scan including quarter-mile edges',grid)
  let count=0
  for(const day of [0,1,2,3]){
   setup(day)
@@ -48,6 +65,10 @@ module.exports=(state,ids)=>{
   if(leg.next){
    assert.match(ids.contents.innerHTML,/Change at/)
    assert(state('pendingChange()===rideTarget.change'))
+   state('refreshLivePanel(0);mapDestination=null;liveSecond=-1;refreshLivePanel(1)')
+   assert.doesNotMatch(ids.contents.innerHTML,/Change at/)
+   state('mapDestination=rideTarget.change.place;liveSecond=-1;refreshLivePanel(2)')
+   assert.match(ids.contents.innerHTML,/Change at/)
   }
   state('resume()')
   for(let t=state('rideTarget.eta')+1;t>0;t-=20)state('advanceSimulation('+Math.min(t,20)+')')

@@ -9,7 +9,8 @@ let rideIndex=null
 function rideLines(){
  if(rideIndex)return rideIndex
  // Single-platform services have no second Dallas stop.
- rideIndex=gamePlans().filter(p=>!p.rows).map(p=>{
+ rideIndex=new Map()
+ gamePlans().filter(p=>!p.rows).forEach((p,order)=>{
   const r=operatingLine(p.key),calls=[]
   for(let i=0;i<p.points.length;i++){
    const q=r.stops[i],last=i===r.stops.length-1
@@ -19,9 +20,29 @@ function rideLines(){
    const exit=r.crossings?.find(c=>c.exit&&c.s>=q.s)
    calls.push({i,point,board:!last,s:q.s,limit:exit?.s??Infinity})
   }
-  return {p,r,calls}
+  const line={p,r,calls,order}
+  for(const call of calls){
+   const key=call.point.map(rideCell).join('/')
+   if(!rideIndex.has(key))rideIndex.set(key,[])
+   rideIndex.get(key).push({line,call})
+  }
  })
  return rideIndex
+}
+// Keep only immutable stop coordinates in the grid. Eligibility, walking
+// time, calendars and departure choices are recomputed for each search.
+const rideCell=n=>Math.floor(n/1320)
+function nearbyRideCalls(point){
+ const groups=new Map(),grid=rideLines(),[x,y]=point.map(rideCell)
+ for(let i=x-1;i<=x+1;i++)for(let j=y-1;j<=y+1;j++){
+  for(const {line,call} of grid.get(i+'/'+j)||[]){
+   if(feetApart(point,call.point)>1320)continue
+   if(!groups.has(line))groups.set(line,[])
+   groups.get(line).push(call)
+  }
+ }
+ for(const calls of groups.values())calls.sort((a,b)=>a.i-b.i)
+ return [...groups].sort(([a],[b])=>a.order-b.order)
 }
 function scheduledLeg(line,a,b,earliest,until){
  if(!a.board||b.i<=a.i||b.s>=a.limit)return null
@@ -54,12 +75,12 @@ function directRides(from,place,transfer=false){
   plans.set(id,plan)
  }
  const cell=n=>Math.floor(n/660)
- for(const line of rideLines()){
-  const starts=line.calls.filter(a=>a.board&&feetApart(from,a.point)<=1320)
+ for(const [line,starts] of nearbyRideCalls(from)){
   for(const a of starts){
+   if(!a.board)continue
    const before=feetApart(from,a.point),earliest=sec+walkSeconds(before)+15
    for(const b of line.calls){
-    const after=feetApart(b.point,place.center)
+    const after=transfer?0:feetApart(b.point,place.center)
     if(!transfer&&after>1320)continue
     const first=scheduledLeg(line,a,b,earliest,sec+3600)
     if(!first)continue
@@ -70,9 +91,7 @@ function directRides(from,place,transfer=false){
    }
   }
  }
- if(transfer)for(const line of rideLines()){
-  const ends=line.calls.filter(b=>feetApart(b.point,place.center)<=1320)
-  if(!ends.length)continue
+ if(transfer&&cells.size)for(const [line,ends] of nearbyRideCalls(place.center)){
   for(const a of line.calls){
    if(!a.board||a.i>=ends.at(-1).i)continue
    const [x,y]=a.point.map(cell)
@@ -132,7 +151,7 @@ function directBoard(transfer=false){
  const links=directRides(directOrigin,placePoint(),transfer)
  const focused=document.activeElement
  const active=focused?.id?.startsWith(prefix+'Trip')?focused.getAttribute?.('data-call'):null
- const callId=a=>[a.p.key,a.stop,a.off,a.leaveAt,a.next?.p.key,a.next?.leaveAt].join('/')
+ const callId=a=>[a.p.key,a.stop,a.off,a.leaveAt,a.next?.p.key,a.next?.stop,a.next?.off,a.next?.leaveAt].join('/')
  list.innerHTML=links.length?'<small>Next hour · Straight-line walks'+(transfer?' · Up to 660 ft to change':' · Up to ¼ mile each way')+'</small>'+
   links.map((a,i)=>'<button class="serviceRow rideOption" id="'+prefix+'Trip'+i+'" data-call="'+callId(a)+
    '" aria-label="'+rideDescription(a)+'">'+rideOption(a)+'</button>').join(''):
