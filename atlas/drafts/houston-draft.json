@@ -1,0 +1,815 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      115874,
+      115873,
+      115875,
+      68270,
+      67383,
+      104757,
+      115872,
+      67379,
+      115870,
+      115871,
+      67382,
+      67381,
+      104756,
+      67380,
+      115877,
+      115876,
+      115878,
+      115879,
+      115880,
+      62263,
+      84763,
+      84764,
+      59071,
+      59754,
+      59753,
+      46762,
+      84053,
+      58998,
+      84044,
+      58997,
+      59070,
+      107199,
+      107198
+    ],
+    "ways": [
+      656043232,
+      90307297,
+      1099341125,
+      452949689,
+      1099341124,
+      1099341123,
+      419521943,
+      1099341121,
+      1099341126,
+      1099341120,
+      1099341127,
+      1053239463,
+      1099341119,
+      1099341128,
+      895227341,
+      1099341129,
+      1099341130,
+      1519149791,
+      1416647857,
+      599521269,
+      857173883,
+      419521942,
+      1167378051,
+      1485625924,
+      599521246,
+      1354010823,
+      90307308,
+      1031952557,
+      1031920074,
+      1034379638,
+      1034379640,
+      1031920075,
+      477217828,
+      1034379639,
+      477217829
+    ],
+    "cbd": [
+      "1031.01"
+    ]
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "dt-houston-young-wood",
+      "sheets": [
+        "47"
+      ],
+      "note": "Young to Wood. Survey F1.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-houston-wood-jackson",
+      "sheets": [
+        "47"
+      ],
+      "note": "Wood to Jackson. Survey E1.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-houston-jackson-commerce",
+      "sheets": [
+        "1"
+      ],
+      "note": "Jackson to Commerce. Survey D1.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-houston-commerce-main",
+      "sheets": [
+        "1"
+      ],
+      "note": "Commerce to Main. Survey C1.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-houston-main-elm",
+      "sheets": [
+        "1"
+      ],
+      "note": "Main to Elm. Survey B1.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-houston-elm-pacific",
+      "sheets": [
+        "1"
+      ],
+      "note": "Elm to Pacific. Survey A1.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "return-houston",
+      "sheets": "D290 · sheet 8",
+      "note": "From Pacific north to McKinney. Rail lines to the west are not streets.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "dt-houston-young-wood",
+      "from": "dt-houston-young-wood-start",
+      "to": "dt-houston-young-wood-end",
+      "trace": [
+        [
+          -2199.207,
+          634.981
+        ],
+        [
+          -2267.165,
+          364.556
+        ]
+      ],
+      "ties": [
+        "IN-168",
+        "IN-183"
+      ],
+      "grid": [
+        {
+          "key": "V/-1/-3",
+          "name": "Houston",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.192,
+          "pr": 12.192,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        0,
+        278.83
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 112506,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 419791240,
+            "type": "secondary"
+          },
+          {
+            "id": 1148933091,
+            "type": "secondary"
+          },
+          {
+            "id": 599487826,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          112506
+        ],
+        "ways": [
+          419791240,
+          1148933091,
+          599487826
+        ],
+        "cbd": [
+          "1031.02"
+        ]
+      }
+    },
+    {
+      "id": "dt-houston-wood-jackson",
+      "from": "dt-houston-wood-jackson-start",
+      "to": "dt-houston-wood-jackson-end",
+      "trace": [
+        [
+          -2267.165,
+          364.556
+        ],
+        [
+          -2331.988,
+          93.295
+        ]
+      ],
+      "ties": [
+        "IN-054",
+        "IN-168"
+      ],
+      "grid": [
+        {
+          "key": "V/-1/-2",
+          "name": "Houston",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.192,
+          "pr": 12.192,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        278.83,
+        557.73
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 112505,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 112504,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 599487826,
+            "type": "secondary"
+          },
+          {
+            "id": 1003419439,
+            "type": "secondary"
+          },
+          {
+            "id": 797849740,
+            "type": "secondary"
+          },
+          {
+            "id": 866161380,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          112505,
+          112504
+        ],
+        "ways": [
+          599487826,
+          1003419439,
+          797849740,
+          866161380
+        ],
+        "cbd": [
+          "1031.02",
+          "1031.03"
+        ]
+      }
+    },
+    {
+      "id": "dt-houston-jackson-commerce",
+      "from": "dt-houston-jackson-commerce-start",
+      "to": "dt-houston-jackson-commerce-end",
+      "trace": [
+        [
+          -2331.988,
+          93.295
+        ],
+        [
+          -2399.976,
+          -177.129
+        ]
+      ],
+      "ties": [
+        "IN-017",
+        "IN-054"
+      ],
+      "grid": [
+        {
+          "key": "V/-1/-1",
+          "name": "Houston",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.192,
+          "pr": 12.192,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        557.73,
+        836.57
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 112503,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 90307330,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          112503
+        ],
+        "ways": [
+          90307330
+        ],
+        "cbd": [
+          "1031.04"
+        ]
+      }
+    },
+    {
+      "id": "dt-houston-commerce-main",
+      "from": "dt-houston-commerce-main-start",
+      "to": "dt-houston-commerce-main-end",
+      "trace": [
+        [
+          -2399.976,
+          -177.129
+        ],
+        [
+          -2475.126,
+          -449.155
+        ]
+      ],
+      "ties": [
+        "IN-001",
+        "IN-017"
+      ],
+      "grid": [
+        {
+          "key": "V/-1/0",
+          "name": "Houston",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.192,
+          "pr": 12.192,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        836.57,
+        1118.79
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 112502,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 9953813,
+            "type": "secondary"
+          },
+          {
+            "id": 1194230708,
+            "type": "secondary"
+          },
+          {
+            "id": 1194230707,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          112502
+        ],
+        "ways": [
+          9953813,
+          1194230708,
+          1194230707
+        ],
+        "cbd": [
+          "1031.05"
+        ]
+      }
+    },
+    {
+      "id": "dt-houston-main-elm",
+      "from": "dt-houston-main-elm-start",
+      "to": "dt-houston-main-elm-end",
+      "trace": [
+        [
+          -2475.126,
+          -449.155
+        ],
+        [
+          -2546.281,
+          -718.779
+        ]
+      ],
+      "ties": [
+        "IN-001",
+        "IN-036"
+      ],
+      "grid": [
+        {
+          "key": "V/-1/1",
+          "name": "Houston",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.192,
+          "pr": 12.192,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1118.79,
+        1397.64
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 111370,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 10009095,
+            "type": "secondary"
+          },
+          {
+            "id": 1194285367,
+            "type": "secondary"
+          },
+          {
+            "id": 1194285366,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          111370
+        ],
+        "ways": [
+          10009095,
+          1194285367,
+          1194285366
+        ],
+        "cbd": [
+          "1031.06"
+        ]
+      }
+    },
+    {
+      "id": "dt-houston-elm-pacific",
+      "from": "dt-houston-elm-pacific-start",
+      "to": "dt-houston-elm-pacific-end",
+      "trace": [
+        [
+          -2546.281,
+          -718.779
+        ],
+        [
+          -2615.068,
+          -992.405
+        ]
+      ],
+      "ties": [
+        "IN-036",
+        "IN-199"
+      ],
+      "grid": [
+        {
+          "key": "V/-1/2",
+          "name": "Houston",
+          "cl": 7.9248,
+          "cr": 7.9248,
+          "pl": 12.192,
+          "pr": 12.192,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1397.64,
+        1679.78
+      ],
+      "section": {
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 47968,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 59543,
+            "year": 2023,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 30818052,
+            "type": "secondary"
+          },
+          {
+            "id": 90307420,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47968,
+          59543
+        ],
+        "ways": [
+          30818052,
+          90307420
+        ],
+        "cbd": [
+          "1031.07"
+        ]
+      }
+    },
+    {
+      "id": "return-houston",
+      "from": "return-houston-start",
+      "to": "return-houston-end",
+      "trace": [
+        [
+          -2615.068,
+          -992.405
+        ],
+        [
+          -2697,
+          -1265
+        ],
+        [
+          -2817,
+          -2053
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        1679.78,
+        2761.51
+      ],
+      "basis": "Adjoining Elm–Pacific model. Modern directional widths do not establish a full historical section.",
+      "section": {
+        "block": "Pacific to McKinney",
+        "provisionalFt": 52,
+        "readings": [
+          {
+            "id": 67370,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 59074,
+            "year": 2023,
+            "widthFt": 21
+          },
+          {
+            "id": 67779,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 104752,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 67780,
+            "year": 2020,
+            "widthFt": 21
+          },
+          {
+            "id": 104753,
+            "year": 2023,
+            "widthFt": 21
+          },
+          {
+            "id": 118161,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 104755,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 115868,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 118162,
+            "year": 2020,
+            "widthFt": 21
+          },
+          {
+            "id": 68264,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 104754,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 67385,
+            "year": 2020,
+            "widthFt": 21
+          },
+          {
+            "id": 107197,
+            "year": 2020,
+            "widthFt": 21
+          },
+          {
+            "id": 68265,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 115869,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 67384,
+            "year": 2020,
+            "widthFt": 21
+          },
+          {
+            "id": 68269,
+            "year": 2020,
+            "widthFt": 21
+          },
+          {
+            "id": 68288,
+            "year": 2020,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 1042821291,
+            "type": "secondary"
+          },
+          {
+            "id": 444157254,
+            "type": "secondary"
+          },
+          {
+            "id": 10009098,
+            "type": "secondary"
+          },
+          {
+            "id": 90307420,
+            "type": "secondary"
+          },
+          {
+            "id": 765355596,
+            "type": "secondary"
+          },
+          {
+            "id": 1408526918,
+            "type": "secondary"
+          },
+          {
+            "id": 1031911085,
+            "type": "secondary"
+          },
+          {
+            "id": 1408526919,
+            "type": "secondary"
+          },
+          {
+            "id": 1053239465,
+            "type": "secondary"
+          },
+          {
+            "id": 421602448,
+            "type": "secondary"
+          },
+          {
+            "id": 1034416402,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          67370,
+          59074,
+          67779,
+          104752,
+          67780,
+          104753,
+          118161,
+          104755,
+          115868,
+          118162,
+          68264,
+          104754,
+          67385,
+          107197,
+          68265,
+          115869,
+          67384,
+          68269,
+          68288
+        ],
+        "ways": [
+          1042821291,
+          444157254,
+          10009098,
+          90307420,
+          765355596,
+          1408526918,
+          1031911085,
+          1408526919,
+          1053239465,
+          421602448,
+          1034416402
+        ],
+        "cbd": [
+          "1031.07",
+          "1031.08",
+          "1031.09"
+        ]
+      },
+      "graphTies": [
+        [
+          "dt-houston-elm-pacific",
+          "dt-pacific-houston-record"
+        ],
+        [
+          "trace-ross"
+        ],
+        [
+          "return-mckinney"
+        ]
+      ]
+    }
+  ],
+  "gaps": []
+}

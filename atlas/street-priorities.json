@@ -291,7 +291,7 @@
       "rank": 5,
       "group": 1,
       "street": "Houston",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "501 Elm · Kingman-Texas warehouse (501–507 Elm, 200–206 N Houston)",
         "Criminal Courts and Jail (501 Main, 100–106 N Houston)",
@@ -335,7 +335,20 @@
       "unconfirmed": [
         31
       ],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "houston",
+      "note": "Trace Young to Mill Creek on postwar plans. Check the surface road against the Oak Cliff Viaduct assessment on ordinance index p. 47. Verify the McKinney junction and the 52 ft estimate north of Pacific.",
+      "visitor": {
+        "slug": "houston",
+        "name": "Houston Street",
+        "type": "Street",
+        "story": "Houston passed Union Terminal and the courthouse. The 1944–45 directory places the north end at McKinney, reached here by way of Ross.",
+        "limits": "The directory describes South Houston reaching Mill Creek. The map stops at Young until the surface route can be distinguished from the viaduct. The width north of Pacific follows the adjoining block.",
+        "directory": {
+          "label": "Dallas City Directory, 1944–45, p. 1313",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3090/"
+        }
+      }
     },
     {
       "rank": 6,

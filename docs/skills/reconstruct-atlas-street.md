@@ -167,3 +167,7 @@ Use jobStatus for scheduling alone. Set it to complete for a finished, checked a
 ### Review pavement spillover at Wood
 
 Compare each repeated Dallas ID to both endpoint names. On Lamar keep 61014 on Wood–Jackson only. Check the zone south of Young against D01 before interpreting modern paired roads as a 1947 crossing. Keep Lamar Street Court separate.
+
+### Separate full widths from divided roads
+
+Do not transfer one modern carriageway width to the full 1947 Houston section. Keep 47968 and 59543 south of Pacific. Compare the surface street to the viaduct independently and retain the inherited width as a model estimate only.

@@ -75,6 +75,7 @@ if(slug==='akard'){
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const approaches={
+ 'return-houston':['Pacific to McKinney',52],
  'trace-lamar-south':['Freight yard approach to Young',60],
  'return-lamar':['Pacific to Viaduct approach',54],
  'akard-47350':['McKinney to Cedar Springs',55],
@@ -92,6 +93,10 @@ const approaches={
 }
 for(const s of segments){
  const m=modern[s.id]
+ if(s.id==='return-houston')m.segments=m.segments.filter(id=>![47968,59543].includes(id))
+ if(s.id==='dt-houston-elm-pacific')assert.deepEqual([...m.segments].sort(),[47968,59543])
+ if(s.id==='dt-houston-wood-jackson')m.segments=m.segments.filter(id=>id!==112506)
+ if(s.id==='dt-houston-young-wood')assert.deepEqual(m.segments,[112506])
  // Projection at Wood spills across the corner. Check the Dallas endpoints.
  if(s.id==='dt-lamar-young-wood')m.segments=m.segments.filter(id=>id!==61014)
  if(s.id==='dt-lamar-wood-jackson')assert.deepEqual(m.segments,[61014])
@@ -112,9 +117,9 @@ for(const s of segments){
   const [block,width]=approaches[s.id]||[]
   const positive=pavement.map(p=>p.width_ft).filter(w=>w>0).sort((a,b)=>a-b)
   if(block){
-   const fallback=s.id==='record-south-young'
+   const fallback=s.id==='record-south-young'||s.id==='return-houston'
    assert.equal(width,fallback?52:positive[Math.floor(positive.length/2)],s.id)
-   s.basis=fallback?'Adjoining Young–Wood grid width. Study edge only.':'Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.'
+   s.basis=s.id==='return-houston'?'Adjoining Elm–Pacific model. Modern directional widths do not establish a full historical section.':fallback?'Adjoining Young–Wood grid width. Study edge only.':'Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.'
   }
   const {cl,cr}=s.grid?.[0]||{}
   s.section={
