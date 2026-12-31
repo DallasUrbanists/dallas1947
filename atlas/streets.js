@@ -18,6 +18,13 @@ const streetPages=(()=>{
  }
  function prepare(street,index){
   const r={...street,color:colors[index%colors.length]}
+  r.simple=!!r.area&&!Object.keys(r.intersections).length
+  if(r.simple){
+   r.rows=r.segments.map(s=>({...s,points:s.path,pieces:[],lines:[]}))
+   r.extent=r.area
+   r.terms=text([r.id,r.name,r.type,r.area,r.district,...r.aliases,...r.blocks||[],...r.rows.map(s=>s.id)].join(' '))
+   return r
+  }
   r.rows=r.segments.map(s=>{
    const pts=s.unresolved?[]:city.objects[s.object].paths[0]
    const cross=[s.from,s.to].map(k=>text(r.intersections[k].split(' (')[0]))
@@ -62,7 +69,7 @@ const streetPages=(()=>{
  // here so that the mark and the street card share the same projection.
  function locationOf(o){
   const street=data.find(r=>r.id===o.road)
-  let points=o.path,area=false
+  let points=o.rows?.flatMap(s=>s.points),area=false
   if(street){
    const row=street.rows.find(s=>s.points.length&&(s.from===o.id||s.to===o.id))
    points=row?[row.from===o.id?row.points[0]:row.points.at(-1)]:[]
@@ -115,7 +122,7 @@ const streetPages=(()=>{
    ${background(x,y,w,h)}${body}${marks}${labels}${hits}</svg>`
  }
  const filters=[
-  ['type','Road type',['Street','Unknown'],(r,s)=>[r.type]],
+  ['type','Road type',['Street','Avenue','Boulevard','Lane','Alley','Service road','Unknown'],r=>[r.type]],
   ['review','Existence',['Inferred','Probable','Disputed','Verified','Unknown'],(r,s)=>[s.existence]],
   ['build','Build',['Built','Not built','Unknown'],(r,s)=>s.pieces.map(p=>p.built?'Built':'Not built')],
   ['missing','Missing evidence',['Surface','Legal width','No gaps'],()=>['Surface','Legal width']],
@@ -131,14 +138,14 @@ const streetPages=(()=>{
  function match(r,s){
   return filters.every(([id,,,get])=>{
    if(!values[id]||(!atlasAudit.on&&(reviewOnly.has(id)||values[id]==='Unknown')))return true
-   const list=get(r,s)
+   const list=r.simple&&id!=='type'&&id!=='missing'?[]:get(r,s)
    return (list.length?list:[null]).some(v=>text(v||'Unknown')===text(values[id]))
   })
  }
  function searchRows(r){
   const q=text(query).replace(/\bto\b/g,'').replace(/ +/g,' ').trim()
   if(!q||[r.id,r.name,r.district,...r.aliases,...r.catalogRanges.map(o=>o.id),...r.sections.flatMap(o=>[o.id,o.name])].some(v=>text(v)===q))return r.rows
-  if(/^(rd|in) \d+/.test(q)){
+  if(/^(rd|in|al|sr) \d+/.test(q)){
    return r.rows.filter(s=>[s.id,s.from,s.to,...s.faces.map(f=>f.id)].some(k=>text(k)===q))
   }
   const words=q.split(' ').filter(w=>w!=='street')
@@ -149,13 +156,13 @@ const streetPages=(()=>{
   return targets.length?targets:words.every(w=>r.terms.includes(w))?r.rows:[]
  }
  function directory(root){
-  const heading={streets:'Streets',junctions:'Intersections',access:'Alleys & service roads'}[kind]
+  const heading={streets:'Streets',junctions:'Intersections'}[kind]
   document.title=heading+' · Dallas 1947'
   root.innerHTML=`<div class="rdHeading"><div><h1>${esc(heading)}</h1></div><span role="status" id="rdCount"></span></div>
-   <div class="biKinds">${[['streets','Streets'],['junctions','Intersections'],['access','Alleys & service roads']].map(([k,v])=>`<button data-kind="${k}" aria-pressed="${kind===k}">${v}</button>`).join('')}</div>
+   <div class="biKinds">${[['streets','Streets'],['junctions','Intersections']].map(([k,v])=>`<button data-kind="${k}" aria-pressed="${kind===k}">${v}</button>`).join('')}</div>
    <div class="rdTools" ${kind==='streets'?'':'hidden'}>${filters.slice(0,3).map(select).join('')}<button id="rdMore" aria-expanded="${expanded}" aria-controls="rdExtra">More filters</button><button id="rdReset">Clear filters</button></div>
    <div class="rdTools" id="rdExtra" ${kind==='streets'&&expanded?'':'hidden'}>${filters.slice(3).map(select).join('')}</div>
-   <div id="rdCards"></div><div id="rdCatalogNotes" ${kind==='streets'?'':'hidden'}>${evidenceLink({title:'Street directory',kind:'Catalog extent',basis:'The directory covers only the mapped portions of Main, Commerce, Elm and Jackson. Widths describe the game model.',open:'Historical curb positions and paving materials remain open questions.'},'About these records')}</div>`
+   <div id="rdCards"></div><div id="rdCatalogNotes" ${kind==='streets'?'':'hidden'}>${evidenceLink({title:'Street directory',kind:'Catalog extent',basis:'Street cards cover registered blocks, traced runs and streets known only by their surrounding blocks. Widths describe the game model.',open:'Historical curb positions and paving materials remain open questions.'},'About these records')}</div>`
   function select([id,title,options]){
    if(!atlasAudit.on){
     if(reviewOnly.has(id))return ''
@@ -168,7 +175,7 @@ const streetPages=(()=>{
    targets=[]
    const cards=[]
    const q=text(query)
-   const k=/^(?:al|sr) [0-9]/.test(q)||/\balley\b/.test(q)?'access':/^in [0-9]/.test(q)?'junctions':/^rd [0-9]/.test(q)?'streets':kind
+   const k=/^in [0-9]/.test(q)?'junctions':/^(?:rd|al|sr) [0-9]|\balley\b|\bservice road\b/.test(q)?'streets':kind
    for(const button of $$('.biKinds button'))button.setAttribute('aria-pressed',button.dataset.kind===k)
    $('.rdTools').hidden=k!=='streets'
    $('#rdExtra').hidden=k!=='streets'||!expanded
@@ -180,11 +187,18 @@ const streetPages=(()=>{
      if(words.every(w=>terms.includes(w))){targets.push('streets/'+row.id);cards.push(blockInspector.card(row,thumbnail(row)))}
     }
     $('#rdCards').innerHTML=cards.join('')||'<p>No matching records.</p>'
-    $('#rdCount').textContent=cards.length+' of '+rows.length+' '+(k==='junctions'?'intersections':'access records')
+    $('#rdCount').textContent=cards.length+' of '+rows.length+' '+'intersections'
     return
    }
-   const exact=data.filter(r=>[r.id,r.name,...r.aliases].some(v=>text(v)===text(query)))
+   const exact=data.filter(r=>(!values.type||values.type===r.type)&&[r.id,r.name,...r.aliases].some(v=>text(v)===text(query)))
    for(const r of exact.length?exact:data){
+    if(r.simple){
+     if(!match(r)||!q.split(' ').every(w=>w==='street'||r.terms.includes(w)))continue
+     const segment=r.rows.find(s=>text(s.id)===q)
+     targets.push(path(r,segment))
+     cards.push(blockInspector.card(r,thumbnail(r),path(r,segment)))
+     continue
+    }
     const matches=searchRows(r).filter(s=>match(r,s))
     if(!matches.length)continue
     const t=matches.length!==r.rows.length?matches[0]:null
@@ -205,7 +219,7 @@ const streetPages=(()=>{
   }
   $('.biKinds').onclick=e=>{
    const k=e.target.closest('[data-kind]')?.dataset.kind
-   if(k&&website&&kind!==k)return navigateAtlas({streets:'streets',junctions:'intersections',access:'alleys'}[k])
+   if(k&&website&&kind!==k)return navigateAtlas({streets:'streets',junctions:'intersections'}[k])
    if(k){kind=k;query='';directoryY=0;directory(root)}
   }
   root.onchange=e=>{values[e.target.dataset.filter]=e.target.value;render()}
@@ -215,7 +229,7 @@ const streetPages=(()=>{
    e.currentTarget.setAttribute('aria-expanded',expanded)
   }
   $('#rdReset').onclick=()=>{query='';values={};directory(root);searchInput.focus()}
-  searchMode('Search streets',kind==='access'?'Alley, bounding street or ID':kind==='junctions'?'Intersection or ID':'Street, intersection, address or ID',query,()=>{
+  searchMode('Search streets',kind==='junctions'?'Intersection or ID':'Street, intersection, address or ID',query,()=>{
    query=searchInput.value;render();window.scrollTo(0,0)
   },()=>{if(targets.length)navigateAtlas(targets[0])})
   render()
@@ -302,11 +316,11 @@ const streetPages=(()=>{
  function preview(id,code,close=false){
   prepareData()
   const r=data.find(row=>row.id===id)
-  if(r){
+  if(r&&!r.simple){
    const segment=code?r.rows.find(s=>short(s.id)===code):close?r.rows[0]:null
    return '<div class="rdMap">'+chart(r,segment,!!segment,true)+'</div>'
   }
-  const o=city.streetRegister.junctions[id]||city.streetRegister.access.find(o=>o.id===id)
+  const o=city.streetRegister.junctions[id]||r
   if(!o)return ''
   const art=thumbnail(o)
   return close?art.replace(/viewBox="([^"]+)"/,(_,box)=>{
@@ -335,10 +349,10 @@ const streetPages=(()=>{
    if(t)requestAnimationFrame(()=>$('#rdRows [aria-pressed=true]')?.focus({preventScroll:true}))
   }
   if(!id)return directory(root)
-  const record=city.streetRegister.junctions[id]||city.streetRegister.access.find(o=>o.id===id)
-  if(record&&!code){
-   if(!query)kind=record.area?'access':'junctions'
-   return blockInspector.record(root,record,data)
+  const record=city.streetRegister.junctions[id]||(r?.simple?r:null)
+  if(record&&(!code||s)){
+   if(!query)kind=record.area?'streets':'junctions'
+   return blockInspector.record(root,record,data,s)
   }
   if(!r||code&&!s){
    root.innerHTML='<h1>Street record unavailable</h1><button data-go="streets">← All streets</button>'
@@ -357,14 +371,20 @@ const streetPages=(()=>{
   }
  }
  function mapPaths(id,block){
+  prepareData()
   const road=data.find(r=>r.id===id)
-  if(road)return road.rows.filter(s=>!block||short(s.id)===block).map(s=>s.points).filter(p=>p.length)
-  const record=city.streetRegister.junctions[id]||city.streetRegister.access.find(o=>o.id===id)
+  if(road?.rows.length)return road.rows.filter(s=>!block||short(s.id)===block).map(s=>s.points).filter(p=>p.length)
+  const record=city.streetRegister.junctions[id]||road
   if(!record)return []
   const {points,area}=locationOf(record)
   if(!points.length)return []
   // An area-only alley has no surveyed alignment. Mark its vicinity.
-  return area?[[points[Math.floor(points.length/2)]]]:[points]
+  if(!area)return [points]
+  const center=[0,1].map(i=>{
+   const axis=points.map(p=>p[i])
+   return (Math.min(...axis)+Math.max(...axis))/2
+  })
+  return [[center]]
  }
  return {before,show,preview,mapPaths,auditChanged,get detail(){return route.startsWith('streets/')},get returnLink(){return returnLink}}
 })()

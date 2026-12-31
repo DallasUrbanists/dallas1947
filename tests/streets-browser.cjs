@@ -7,8 +7,8 @@ const assert=require('node:assert/strict')
 const atlas=pathToFileURL('atlas/index.html').href
 async function inspectEveryRecord(page){
  const {streetRegister:r}=JSON.parse(fs.readFileSync('atlas/index.html','utf8').split('const city=')[1].split(';\n')[0])
- const views=[...r.streets.flatMap(road=>road.segments.map(s=>[road.id+'/'+s.id.slice(-4),s.block.stations.length])),
-  ...[...Object.values(r.junctions),...r.access].map(o=>[o.id,0])]
+ const views=[...r.streets.flatMap(road=>road.segments.map(s=>[road.id+'/'+s.id.slice(-4),s.block?.stations.length||0])),
+  ...[...Object.values(r.junctions),...r.streets.filter(o=>o.type==='Alley')].map(o=>[o.id,0])]
  for(const [path,count] of views){
   await page.goto(atlas+'#streets/'+path)
   await page.waitForFunction(key=>document.querySelector('#streets').innerText.includes(key),path.replace('/','-'))
@@ -48,11 +48,11 @@ async function check(){
    await p.route(/^https?:/,r=>r.abort())
    await p.goto(atlas+'#streets')
    await p.waitForSelector('.rdCard')
-   assert.equal(await p.locator('.rdCard').count(),4)
+   assert.equal(await p.locator('.rdCard').count(),9)
    assert(await p.locator('#streets h1').evaluate(h=>h.getBoundingClientRect().top>document.querySelector('nav').getBoundingClientRect().bottom-1))
    assert.equal(await p.locator('#streets .rdHeading .overline').count(),0)
    if(!await p.locator('#auditTools input').isChecked())await toggleAudit(p)
-   assert.deepEqual(await p.locator('[data-filter="type"] option').allTextContents(),['All','Street','Unknown'])
+   assert.deepEqual(await p.locator('[data-filter="type"] option').allTextContents(),['All','Street','Avenue','Boulevard','Lane','Alley','Service road','Unknown'])
    assert.match(await p.locator('.rdStats span:last-child').first().innerText(),/Segments/)
    await p.screenshot({path:'reports/streets-'+width+'.png'})
    const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
@@ -166,10 +166,13 @@ async function check(){
    await p.screenshot({path:'reports/junctions-'+width+'.png'})
    await search('Austin')
    assert.equal(await p.locator('.rdCard').count(),4)
-   await p.click('[data-kind="access"]')
+   await p.click('[data-kind="streets"]')
+   await p.selectOption('[data-filter="type"]','Alley')
    assert.equal(await p.locator('.rdCard .rdMap svg').count(),5)
    assert.equal(await p.locator('.rdCard .rdMap text').count(),3)
    await p.screenshot({path:'reports/access-'+width+'.png'})
+   await search('Main')
+   assert.equal(await p.locator('.rdCard').count(),3)
    await search('Murphy')
    assert.equal(await p.locator('.rdCard').count(),1)
    await p.click('[data-go="streets/AL-003"]')

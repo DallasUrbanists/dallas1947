@@ -22,7 +22,8 @@ async function run(){
    const compact=width<=900
    if(compact){
     await p.click('#webToggle')
-    assert.equal(await p.locator('#webIndex [data-tab]:visible').count(),12)
+    assert.equal(await p.locator('#webIndex [data-tab]:visible').count(),11)
+    assert.equal(await p.locator('#webIndex a[href="#alleys"]').count(),0)
     await p.keyboard.press('Escape')
     assert.equal(await p.getAttribute('#webToggle','aria-expanded'),'false')
    }

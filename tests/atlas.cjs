@@ -181,10 +181,10 @@ module.exports=async function testAtlas(game){
   tabs[2].onclick()
   bInput.value='';bInput.oninput()
   tabs[4].onclick()
-  assert.equal(select('#rdCount').textContent,'4 of 4 streets')
+  assert.equal(select('#rdCount').textContent,'9 of 9 streets')
   for(const [term,target] of [['708 Main','RD-001/S003'],['RD-002-S011','RD-002/S011'],['Elm Street','RD-003']]){
    search.value=term;search.oninput()
-   assert.equal(select('#rdCount').textContent,'1 of 4 streets',term)
+   assert.equal(select('#rdCount').textContent,'1 of 9 streets',term)
    assert(select('#rdCards').innerHTML.includes('data-go="streets/'+target+'"'))
   }
   select('#rdRows').querySelector=()=>null

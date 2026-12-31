@@ -84,7 +84,7 @@ Set the scene with one illustrated plate, the date, an invitation and **Open Wor
 | --- | --- | --- |
 | Home | Guided walk, subject directory | |
 | World Map | Full-page workspace | Year, layers and selected feature are view state |
-| Physical world | Buildings, Streets, Intersections, Alleys & service roads, Bridges, Railroads, Stations, Yards, Terrain | Streets › Main Street › Houston – Record |
+| Physical world | Buildings, Streets, Intersections, Bridges, Railroads, Stations, Yards, Terrain | Streets › Main Street › Houston – Record |
 | Plans & systems | Routes | Routes › Sunbeam |
 | Photographs | Picture collection | Photographs › Kirby Building |
 | Reader’s guide | How to read the Atlas, Reading the evidence, How Dallas fits together, Glossary | Expandable contents and links to sections |

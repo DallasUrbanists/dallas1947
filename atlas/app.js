@@ -1352,7 +1352,7 @@ function renderPage(route,requested){
  if(tab==='bridges'){if(paper)dismissPaper();return bridgePages.show(key)}
  if(tab==='streets'){
   if(paper)dismissPaper()
-  return streetPages.show(route,website&&{intersections:'junctions',alleys:'access',streets:'streets'}[requested])
+  return streetPages.show(route,website&&{intersections:'junctions',streets:'streets'}[requested])
  }
  if(paper&&key===paper.id&&tab==='routes')return paperRoute(route)
  if(paper){
@@ -1396,7 +1396,7 @@ function setNavigation({game,playing,parentPanel,travel}){
 }
 const filePreview=!embedded&&window.parent&&window.parent!==window
 let previewTab='routes'
-const validRoute=s=>/^(?:coverage|game-map|routes(?:\/[a-z0-9-]+){0,6}|stations(?:\/ST-\d+(?:\/T\d+)?)?|yards(?:\/YD-\d+(?:\/T\d+)?)?|railroads(?:\/RR-[0-9]+(?:\/[MSPCXYLT][0-9]+)?)?|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
+const validRoute=s=>/^(?:coverage|game-map|routes(?:\/[a-z0-9-]+){0,6}|stations(?:\/ST-\d+(?:\/T\d+)?)?|yards(?:\/YD-\d+(?:\/T\d+)?)?|railroads(?:\/RR-[0-9]+(?:\/[MSPCXYLT][0-9]+)?)?|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:(?:RD|AL|SR)-[0-9]+(?:\/S[0-9]+)?|IN-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
 const readTab=()=>filePreview?previewTab:website?website.resolve(location.hash.slice(1)):validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
  window.addEventListener('message',e=>{

@@ -62,8 +62,9 @@ for(const r of rail.lines){
   {'Source register':r.sources.join(', ')},null,{Sections:segments,Services:ids(r.services),...(r.id==='RR-003'?{Connections:[bridge,station,yard]}:{})})
  r.parts.forEach((p,i)=>entry(segments[i],p.from+' – '+p.to,p.role,[p.path],{From:p.from,To:p.to},{Evidence:p.evidence},null,{Railroad:['railroads/'+r.id]}))
 }
-const {streets,junctions,access}=city.streetRegister
+const {streets,junctions}=city.streetRegister
 for(const road of streets){
+ if(road.area)continue
  const full='streets/'+road.id
  const links=[],paths=[]
  for(const seg of road.segments){
@@ -93,11 +94,12 @@ for(const j of Object.values(junctions)){
  entry('intersections/'+j.id,j.name,'Intersection',[[pt]],{Approaches:j.approaches.join(' · ')},{Record:j.id},null,
  {Blocks:links,Buildings:j.corners.map(c=>'buildings/'+c.key)})
 }
-for(const a of access){
+for(const a of streets.filter(r=>r.area)){
+ const paths=a.segments.map(s=>s.path)
  const blocks=(a.blocks||[]).map(id=>'streets/'+id.replace('-S','/S'))
- const id='alleys/'+a.id
- const alley=entry(id,a.name,a.path?a.kind:a.area,a.path?[a.path]:blocks.flatMap(k=>items[k]?.paths||[]),{},{Source:a.ref},null,{Blocks:blocks})
- alley.context=!a.path
+ const id='streets/'+a.id
+ const alley=entry(id,a.name,a.area,paths.length?paths:blocks.flatMap(k=>items[k]?.paths||[]),{},{Source:a.ref},null,{Blocks:blocks})
+ alley.context=!paths.length
  for(const k of blocks)if(items[k])(items[k].links.Alleys??=[]).push(id)
 }
 for(const b of bridges)entry('bridges/'+b.id,b.name,b.area,[[b.center]],{Structure:b.type},

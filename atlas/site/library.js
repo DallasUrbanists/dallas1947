@@ -1,8 +1,8 @@
 // Shared by the standalone Atlas and design preview.
 function atlasLibrary({preview=false}={}){
-const titles={coverage:'Inventory coverage',home:'Atlas', 'world-map':'World Map',physical:'Physical world',systems:'Plans & systems',buildings:'Buildings',stations:'Stations',yards:'Yards',terrain:'Terrain',streets:'Streets',intersections:'Intersections',alleys:'Alleys & service roads',bridges:'Bridges',railroads:'Railroads',routes:'Routes',photos:'Photographs',guide:'Reader’s guide','guide/read':'How to read the Atlas','guide/audit':'Reading the evidence','guide/system':'How Dallas fits together','guide/words':'Glossary',search:'Search',project:'Project website',play:'The game'}
+const titles={coverage:'Inventory coverage',home:'Atlas', 'world-map':'World Map',physical:'Physical world',systems:'Plans & systems',buildings:'Buildings',stations:'Stations',yards:'Yards',terrain:'Terrain',streets:'Streets',intersections:'Intersections',bridges:'Bridges',railroads:'Railroads',routes:'Routes',photos:'Photographs',guide:'Reader’s guide','guide/read':'How to read the Atlas','guide/audit':'Reading the evidence','guide/system':'How Dallas fits together','guide/words':'Glossary',search:'Search',project:'Project website',play:'The game'}
 const groups={
- physical:['buildings','streets','intersections','alleys','bridges','railroads','stations','yards','terrain'],
+ physical:['buildings','streets','intersections','bridges','railroads','stations','yards','terrain'],
  systems:['routes'],
  guide:['guide/read','guide/audit','guide/system','guide/words']
 }

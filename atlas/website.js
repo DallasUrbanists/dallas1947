@@ -8,7 +8,7 @@ function createAtlasWebsite(){
  function save(k,v){try{localStorage.setItem('atlas.site.'+k,JSON.stringify(v))}catch{}}
  const expanded=new Set(read('tree',['physical','systems']))
  const compact=matchMedia('(max-width:900px)')
- const aliases={'game-map':'world-map',map:'world-map',places:'physical',ways:'physical',transport:'systems'}
+ const aliases={alleys:'streets','game-map':'world-map',map:'world-map',places:'physical',ways:'physical',transport:'systems'}
  function add(key,title,parent,subtitle='',terms=[],image){
   if(entries.has(key))throw Error('Duplicate Atlas address '+key)
   if(parent&&!entries.has(parent))throw Error('Missing Atlas parent '+parent)
@@ -24,18 +24,17 @@ function createAtlasWebsite(){
   add(k,titles[k],'home')
   for(const c of groups[k]||[])add(c,titles[c],k)
  }
- const {streets,junctions,access}=city.streetRegister
+ const {streets,junctions}=city.streetRegister
  for(const r of streets){
   const key='streets/'+r.id
-  const extent=r.intersections[r.segments[0].from]+' to '+r.intersections[r.segments.at(-1).to]
-  add(key,r.name,'streets',extent,r.aliases,()=>streetPages.preview(r.id))
+  const extent=r.area||r.intersections[r.segments[0].from]+' to '+r.intersections[r.segments.at(-1).to]
+  add(key,r.name,'streets',extent,[r.type,r.district,...r.aliases],()=>streetPages.preview(r.id))
   for(const s of r.segments){
-   const title=r.intersections[s.from]+' – '+r.intersections[s.to]
+   const title=s.path?'Segment '+s.id.split('-').at(-1):r.intersections[s.from]+' – '+r.intersections[s.to]
    add(key+'/'+s.id.split('-').at(-1),title,key,r.name,[s.id])
   }
  }
  for(const j of Object.values(junctions))add('streets/'+j.id,j.name,'intersections',j.id)
- for(const a of access)add('streets/'+a.id,a.name,'alleys',a.id,[a.area])
  const img=src=>()=>`<img alt="" loading="lazy" src="${src}">`
  for(const b of buildings)add('buildings/'+b.key,b.name,'buildings',b.address,[b.alias,b.displayYears],img('data:image/png;base64,'+b.plate))
  for(const b of bridgeRegister)add('bridges/'+b.id,b.name,'bridges',b.area,b.aliases||[],b.valley?null:()=>bridgePages.plan(b))
@@ -53,7 +52,10 @@ function createAtlasWebsite(){
  for(const r of city.routes)add('routes/'+pamphletId(r),r.name,'routes',r.mode,[r.from,r.to,...r.calls.map(c=>c.name)],img(linesCatalog.plates[linesCatalog.localImages[r.line]]))
  for(const r of linesCatalog.services)add('routes/'+pamphletId(r),r.name,'routes',r.group,[...r.points,...r.companies.map(c=>linesCatalog.carriers[c])],img(linesCatalog.plates[r.image]))
  const cards=createAtlasCards(entries,read,save)
- const name=k=>entries.get(k)?.title||titles[k]||k
+ const name=k=>{
+  const entry=entries.get(k)
+  return entry?.title==='Unnamed alley'?entry.title+' · '+entry.subtitle:entry?.title||titles[k]||k
+ }
  function resolve(hash){
   const k=Object.hasOwn(aliases,hash)?aliases[hash]:hash.replace(/^(?:intersections|alleys)\//,'streets/')
   if(k==='coverage'&&!atlasAudit.on)return 'home'
@@ -317,7 +319,7 @@ function createAtlasWebsite(){
   $('#webLine').hidden=current==='home'||current==='world-map'
   panel.innerHTML=article()
   panel.hidden=!panel.innerHTML
-  if(['intersections','alleys'].includes(route))return 'streets'
+  if(route==='intersections')return 'streets'
   return route==='world-map'?'game-map':route
  }
  function finish(route,restore){
@@ -346,7 +348,7 @@ function createAtlasWebsite(){
    return
   }
   drawTree(false)
-  if(current==='streets'||current==='intersections'||current==='alleys')cards.mount(current,false)
+  if(current==='streets'||current==='intersections')cards.mount(current,false)
   if(!panel.hidden)panel.innerHTML=article()
  }
  const focusables=()=>[...content.querySelectorAll('a,button,input,select,summary,[tabindex]')].filter(el=>el.getClientRects().length)

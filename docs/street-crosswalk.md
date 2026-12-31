@@ -2,7 +2,7 @@
 
 March 2, 1947 · Phase 09 · Register version 1
 
-These are bounded audits of downtown survey coverage. The endpoints do not assert historical street termini. Geometry remains in the survey and game sources. All directions follow the fixed west-to-east reference. F1 is north and F2 is south.
+These are bounded audits of downtown survey coverage. The endpoints do not assert historical street termini. Geometry remains in the survey and game sources. For surveyed blocks, directions follow the fixed west-to-east reference. F1 is north and F2 is south.
 
 **Main Street, Market to Austin, both sides** — RD-001-S003, IN-003 to IN-004. Select RD-001-S003-F1 or RD-001-S003-F2 for a single face. See the [usage guide](street-register.md) for queries and validation rules.
 
@@ -14,6 +14,11 @@ These are bounded audits of downtown survey coverage. The endpoints do not asser
 | Commerce Street | RD-002 | None | 18 | 19 | 14 |
 | Elm Street | RD-003 | None | 17 | 18 | 14 |
 | Jackson Street | RD-004 | None | 15 | 16 | 14 |
+| Clover Alley | AL-001 | None | 1 | 0 | 0 |
+| Taylor Alley | AL-002 | None | 1 | 0 | 0 |
+| Unnamed alley | AL-003 | None | 0 | 0 | 0 |
+| Unnamed alley | AL-004 | None | 0 | 0 | 0 |
+| Unnamed alley | AL-005 | None | 0 | 0 | 0 |
 
 The complete game grid has 246 pieces, including 43 synthetic perimeter links and 194 active interior pieces. The remaining 9 are inactive interior slots. Reviewed but missing: none. Disputed alignments: H/12/-2, V/12/-3.
 
@@ -122,6 +127,36 @@ A shared grid piece cannot be modified in isolation. Check all associated segmen
 | RD-004-S013 | IN-066 Prather | IN-067 St. Paul | dt-jackson-prather-stpaul | H/10/-1 | 11 | Probable |
 | RD-004-S014 | IN-067 St. Paul | IN-068 Harwood | dt-jackson-stpaul-harwood | H/11/-1 | 11 | Probable |
 | RD-004-S015 | IN-068 Harwood | IN-069 Pearl | dt-jackson-harwood-pearl | H/12/-1 | 15 | Probable |
+
+## Clover Alley · AL-001
+
+Between Commerce and Canton · Deep Ellum street plans. Continuations beyond the study remain unresolved.
+
+AL-001-S001 · trace-canton-east
+
+## Taylor Alley · AL-002
+
+Deep Ellum · south of Taylor · Sanborn · 23 and 24
+
+AL-002-S001 · Taylor Alley
+
+## Unnamed alley · AL-003
+
+Main and Elm · Murphy to Field · Behind 1209 Main · Sanborn sheet 4
+
+Linked blocks · RD-001-S008, RD-003-S008
+
+## Unnamed alley · AL-004
+
+Commerce and Main · Lamar to Poydras · By 908 Main · Sanborn sheet 3
+
+Linked blocks · RD-001-S005, RD-002-S005
+
+## Unnamed alley · AL-005
+
+Main and Elm · Akard to Stone · A. Harris annexes · National Register 96001015, pp. 6–7
+
+Linked blocks · RD-001-S011, RD-003-S011
 
 ## Unassigned same-name features
 

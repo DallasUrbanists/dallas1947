@@ -6,7 +6,7 @@ Open [the Atlas](../atlas/index.html) directly to start at Home. The [website an
 
 Choose the search icon in the header or press `/` to find entries across subjects. Search inside a catalogue to narrow that collection. Try `RD-004-S006`, `Greyhound` or `Sunbeam`. Open [Reading the evidence](../atlas/index.html#guide/audit) directly or switch on Audit mode to reveal it in the index. Audit mode sits beside **Visitor** at the foot of the index. Open Visitor for Dark theme and Reduced motion. Drag the right edge to adjust the index width. Choose a catalogue picture to enlarge it or the card body to open an entry. With Audit on, Coverage opens a page from the index.
 
-The [World Map](../atlas/index.html#world-map) also accepts `#game-map` and `#map`. Intersection and alley catalogues have separate addresses. Existing `#streets/IN-…`, `#streets/AL-…` and `#streets/SR-…` records remain valid. Browser history retains each entry’s scroll offset and restores focus to the corresponding control on return.
+The [World Map](../atlas/index.html#world-map) also accepts `#game-map` and `#map`. Intersections have a separate catalog. Alleys and public service roads appear under Streets. The former #alleys bookmark opens Streets. Existing `#streets/IN-…`, `#streets/AL-…` and `#streets/SR-…` records remain valid. Browser history retains each entry’s scroll offset and restores focus to the corresponding control on return.
 
 ## In the game
 

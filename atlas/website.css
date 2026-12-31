@@ -1,5 +1,7 @@
 /* Standalone shell only. The game owns the layout of its embedded frame. */
-.atlasSite{scroll-padding-top:calc(var(--webTop) + 8px);--webTop:62px;--webSide:238px;--tint:#e5ebdf;--bar:#103f36}
+/* Keep content clear of the sticky header without scrolling the page when its controls receive focus. */
+.atlasSite main :where([id],:focus){scroll-margin-top:calc(var(--webTop) + 8px)}
+.atlasSite{--webTop:62px;--webSide:238px;--tint:#e5ebdf;--bar:#103f36}
 .atlasSite[data-theme=dark]{color-scheme:dark;--cream:#1b1c1f;--card:#26282c;--ink:#f5f0e6;--muted:#c1c3c8;--line:#474a50;--brick:#f2aa82;--tint:#383b41;--green:#9dd9bc;--blue:#97cde9;--bar:#151619}
 .atlasSite[data-theme=dark] :is(#rdRows button[aria-pressed=true],.rrParts [aria-pressed=true],.utYard .utRows article:has([aria-pressed=true]),.atScope,.switches,.gallery .external,.bi thead th,#biDraw){background:var(--tint)}
 .atlasSite[data-theme=dark] :is(#atlasEvidence a,.brTools button){color:var(--green)}

@@ -1,9 +1,4 @@
 {
-  "access": [
-    {"id":"AL-003","area":"Main and Elm · Murphy to Field","ref":"Behind 1209 Main · Sanborn sheet 4","blocks":["RD-001-S008","RD-003-S008"]},
-    {"id":"AL-004","area":"Commerce and Main · Lamar to Poydras","ref":"By 908 Main · Sanborn sheet 3","blocks":["RD-001-S005","RD-002-S005"]},
-    {"id":"AL-005","area":"Main and Elm · Akard to Stone","ref":"A. Harris annexes · National Register 96001015, pp. 6–7","blocks":["RD-001-S011","RD-003-S011"]}
-  ],
   "frontages": [
     {"face":"RD-002-S004-F2","building":"Greyhound","driveways":["Covered coach drive · Greyhound terminal · exact opening unknown"]}
   ],

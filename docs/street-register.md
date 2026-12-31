@@ -1,6 +1,6 @@
-# Auditing a downtown street
+# Auditing a street
 
-[Open the street crosswalk](street-crosswalk.md) for the complete block list and discrepancy queue. The four cards cover the downtown survey extents of **Main, Commerce, Elm and Jackson**. The register powers the Streets tab and local queries. See [Phase 09](atlas-coverage.md) for the coverage report and review workflow.
+[Open the street crosswalk](street-crosswalk.md) for the complete block list and discrepancy queue. Four cards cover the downtown survey extents of **Main, Commerce, Elm and Jackson**. Five more cover alleys. Use the street ID for an unnamed alley. Its linked blocks establish the vicinity and remain outside its audit scope. A traced run has a segment ID even if it lacks surveyed junctions or block faces. Public service roads follow the same convention. Private drives belong to the serving frontage. The register powers the Streets tab and local queries. See [Phase 09](atlas-coverage.md) for the coverage report and review workflow.
 
 ## Find the scope of a correction
 
@@ -13,6 +13,8 @@ node atlas/street-audit.mjs RD-001-S003-F1
 node atlas/street-audit.mjs Commerce Murphy Field south
 node atlas/street-audit.mjs RD-003-DT
 node atlas/street-audit.mjs IN-003
+node atlas/street-audit.mjs AL-004
+node atlas/street-audit.mjs AL-001-S001
 ```
 
 The first two commands select the same block. **RD-001-S003** runs west to east from Market (IN-003) to Austin (IN-004). It references the complete survey `dt-main-market-austin` on D08 sheet 2 and grid piece `H/1/1`. North is F1 and south is F2, regardless of the order of the endpoints supplied. Both faces are in scope by default. A junction query shows incident pilot segments and adjoining cross-street survey IDs. The adjoining approaches are dependencies to check, not an instruction to move the entire cross street.
