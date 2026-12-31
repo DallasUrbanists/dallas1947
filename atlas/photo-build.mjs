@@ -5,14 +5,19 @@ const json=name=>JSON.parse(fs.readFileSync(file(name),'utf8'))
 // Never take a path to a private collection in the shipping build.
 export function photoCollection(buildings,survey){
  const sites={}
+ const notes={
+  halls:'The number 1918 sits above the vertical name. The directories and the 1948 premiere support this location. The panel dimensions are estimates.',
+  wales:'Wales occupied 1914 Elm in the 1944–45 directory. In the 1948 premiere view its sign peeks out behind Hall’s. The model estimates the projection and omits the smaller lettering.',
+  haverty:'The 1944–45 listing covers 1713–1801 Elm. The survey continues to 1803, so the model stops the furniture frontage short of the last bay.'
+ }
  for(const [id,key,name] of [['wedge','A9S-P01','Live Oak wedge'],['haverty','A9S-P03','Haverty’s'],['halls','B10-P08',"Hall's"],
-  ['schulte','B7E-P04','Schulte Cigars corner'],['finance','A7-P06','Community Finance vicinity'],
+  ['wales','B10-P06','Wales'],['schulte','B7E-P04','Schulte Cigars corner'],['finance','A7-P06','Community Finance vicinity'],
   ['mirror','A8-P07','Mirror Theatre site'],['green','B8W-P07','W. A. Green site'],
   ['pauls','B8E-P01','Paul’s Shoes at Stone'],['fields','B8W-P05','Fields Millinery site'],['leelands','B8W-P06','Leelands site'],
   ['thomas','B8W-P04','Thomas Confectionery and Marjdon site'],['dundee','A8-P10','Dundee and Planters site'],
   ['dunton','A8-P11','Dunton’s Cafeteria site'],['collapse','A7-P12','1409 Elm'],['whittle','B5-P14','Whittle Music vicinity']]){
   const {rings,address}=survey.find(s=>s.id===key)
-  sites['site-'+id]={name,key,rings,address}
+  sites['site-'+id]={name,key,rings,address,note:notes[id]}
  }
  const allowed=new Set([...buildings.map(b=>b.key),...Object.keys(sites).map(s=>'@'+s.slice(5))])
  const cameras=json('comparisons/cameras.json').views

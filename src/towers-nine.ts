@@ -748,8 +748,20 @@ function* buildPetroleum(level){
  for(let y of [5.53,10.413,14.522])trim(X,y,.7,.505,.159,.72,lead)
  trim(X,10.194,2.513,.582,9.899,2.118,ruby,1,true)
  trim(X,15.238,2.293,.442,.309,1.755,brass,1,true)
+ // F026 and the 1948 premiere. The tall stroke curls toward the
+ // building. Keep it on the same physical end when the panel reverses.
+ const tube='ffe7a4'
+ m.illuminate(tube)
  for(let s=0;s<2;s++){
   let w=s?wall(front[1],back[1]):wall(back[0],front[0])
+  const end=s?w:0
+  loop(end,15.323,.119,.872,.872,.096,tube,s?PI/2:0,s?PI:PI/2,hi?16:8)
+  for(let i=0;i<(mid?3:1);i++){
+   const edge=s?.08+i*.117:w-.08-i*.117
+   rect(edge,10.302,.128,.056,9.632,tube)
+   rect(w/2,15.099-i*.146,.131,w,.06,tube)
+  }
+  for(let j=0;j<4;j++)rect(w/2,12.88-j*1.739,.114,1.434,.062,tube)
   if(mid){
    frame(w/2,10.183,.027,w-.056,9.712,.098,.105,brass)
    if(hi)for(let x of [.133,w-.133])for(let k=0;k<37;k++)loop(x,5.557+k*.254,.159,.041,.041,0,'ffe29d',0,2*PI,6)

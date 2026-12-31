@@ -996,69 +996,71 @@
     "id": "elm-f026",
     "title": "Elm looking west past Hall’s",
     "date": "1953-01-07",
-    "place": "Elm Street",
-    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "place": "Elm looking west from near Harwood toward St. Paul",
+    "credit": "Squire Haskins Photography Inc. · UTA Libraries Special Collections · AR447-12-27 [B2731-8] · 10007333",
     "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/3946/",
     "ratio": 1.2698412698412698,
     "light": "Night",
     "seen": [
       [
         "@halls",
-        19,
-        44,
-        "Address 1918 and Hall’s sign"
+        19.25,
+        31.4,
+        "1918 across the head of the Hall’s sign"
       ],
       [
         "Titche",
-        32,
-        40,
-        "Store blade"
+        32.5,
+        27,
+        "TITCHE across the top of the long vertical GOETTINGER sign"
       ],
       [
         "Volk",
-        36,
-        49,
-        "Smaller blade behind Titche"
+        35.8,
+        47.6,
+        "Smaller VOLK letters beside the Titche sign"
       ],
       [
         "Palace",
-        60,
-        58,
-        "Distant PALACE sign"
+        60.5,
+        56,
+        "Distant PALACE letters to the left of Haverty’s"
       ],
       [
         "@haverty",
-        65,
-        56,
-        "Haverty’s sign"
+        64.5,
+        56.8,
+        "Vertical HAVERTY lettering beside the narrower furniture sign"
       ],
       [
         "Petroleum",
         74,
-        38,
-        "Tower blade"
+        36,
+        "TOWER between horizontal strips, with a curved light above"
       ],
       [
         "Majestic",
         90,
-        20,
-        "Cropped Majestic lettering"
+        15,
+        "End of MAJESTIC at the right edge above the marquee"
       ],
       [
-        "Melba",
-        80,
-        53,
-        "Short blade between the theaters, probable"
+        "@wales",
+        23.5,
+        53.65,
+        "Partial WALES behind Hall’s, identified with the 1948 view and directory"
       ]
     ],
-    "look": "Look past the large Hall’s and Titche signs. The more distant theater lights are easy to confuse in this exposure.",
-    "caveat": "UTA also names Sanger, Fakes and Rialto. Their exact locations in the image need a larger print.",
+    "look": "Find 1918 above Hall’s, then look behind the lower letters for Wales. Across Elm, a curved light caps the Tower blade. Compare its horizontal bars with the narrower Haverty’s letters farther west.",
+    "caveat": "The photograph is six years later than the model. The 1948 premiere helps separate the signs. The short projection near the Majestic may be Melba, but glare hides the lettering. Sanger, Fakes and Rialto are named by UTA without clear outlines here. The undated F027 print is closely related.",
     "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
     "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
     "ref": "ELM050",
     "dimensions": "400 × 315",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f027",
+    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3525/"
   },
   {
     "id": "elm-f027",
