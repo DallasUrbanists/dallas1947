@@ -130,14 +130,18 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "note": "D301/8 and D290/14 support the Hickory approach via Grand. Check the 1,105 ft separation at City Park, bridge access and both outer limits. The directional estimate misses by 4.24 ft.",
+      "note": "1944–45 p. 1298 supports McKinney to Cedar Springs. Verify onward to Welborn, south beyond Lawrence and the 1,105 ft Hickory gap. Estimate overlaps park trace by 4.24 ft.",
       "draft": "harwood",
       "visitor": {
         "name": "Harwood Street",
         "type": "Street",
-        "story": "From Metropolitan, Harwood ran past Park Row and bent at Grand before reaching Hickory. Farther north, the line beside City Park leads through downtown to McKinney.",
-        "limits": "The map leaves a gap between Hickory and City Park. Their mapped points are about 1,105 feet apart. The bridge approach and both outer limits still need confirmation.",
-        "slug": "harwood"
+        "story": "From Metropolitan, Harwood ran past Park Row and Grand to Hickory. The northern stretch passes City Park and City Hall. The 1944–45 directory carries Harwood across McKinney to Cedar Springs. We use the modern street as a guide for that last block.",
+        "limits": "The directory continues north to Welborn and describes South Harwood extending beyond Lawrence. We still need to place both ends in 1947. The map leaves about 1,105 feet between Hickory and City Park while we check the bridge approach.",
+        "slug": "harwood",
+        "directory": {
+          "label": "Dallas City Directory, 1944–45, p. 1298",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3075/"
+        }
       }
     },
     {

@@ -27,7 +27,10 @@ function add(id){
  if(g.nodes[nodes[0]][1]<g.nodes[nodes.at(-1)][1])nodes.reverse()
  const trace=nodes.map(n=>g.nodes[n])
  const survey=surveys.find(o=>o.id===id)
- const row=id==='sd-harwood'?{
+ const row=id==='estimate-ab983e90e2ed16'?{
+  sheets:'1944–45 directory p. 1298 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3075/',
+  note:'McKinney then Cedar Springs before Moody. Estimated alignment between shared graph nodes using the modern corridor. Exact 1947 line and access unknown.'
+ }:id==='sd-harwood'?{
   sheets:'D301/8 ED 329 and 346, D290/14, D444/D457',
   note:'roadmap/gis/south_dallas.py RUNS and TIES. Hickory through Grand to Park Row. Graph generalizes the line south of Corinth. Crossing rights unknown.'
  }:survey||input.names.find(o=>o.id===id)
@@ -49,6 +52,7 @@ function add(id){
 runs[slug].slice(0,-1).forEach(add)
 surveys.forEach(o=>add(o.id))
 add(runs[slug].at(-1))
+if(slug==='harwood')add('estimate-ab983e90e2ed16')
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const approaches={
@@ -59,6 +63,7 @@ const approaches={
  'sd-harwood':['Park Row to Hickory',40],
  'trace-harwood-south':['City Park to Young',50],
  'trace-harwood':['Pacific to McKinney',44],
+ 'estimate-ab983e90e2ed16':['McKinney to Cedar Springs',44],
  'record-south-young':['South study edge to Young',52],
  'return-record':['Pacific to McKinney',33],
 }
@@ -88,7 +93,7 @@ for(const s of segments){
  assert(m.end>m.start)
 }
 // Directional estimates may overlap the surveyed route. Keep them outside station totals.
-const review=input.names.filter(o=>o.name.toLowerCase().match(new RegExp('^[ns] '+slug+' st$'))).map(o=>{
+const review=input.names.filter(o=>!segments.some(s=>s.id===o.id)&&o.name.toLowerCase().match(new RegExp('^[ns] '+slug+' st$'))).map(o=>{
  const links=g.links[o.id]
  return {id:o.id,name:o.name,ends:[g.nodes[links[0][0]],g.nodes[links.at(-1)[1]]]}
 })
@@ -130,6 +135,13 @@ for(const s of segments.filter(s=>!s.grid)){
   if(g.nodes[nodes[0]]!==s.trace[0])nodes.reverse()
   s.graphTies=nodes.map(node=>Object.keys(g.links).filter(k=>k!==s.id&&g.links[k].some(([a,b])=>a===node||b===node)))
  }
+if(slug==='harwood'){
+ const end=segments.at(-1)
+ assert(end.graphTies[0].includes('trace-mckinney-north'))
+ assert(end.graphTies.at(-1).includes('estimate-2d58056f35a86b'))
+ const park=segments.find(s=>s.id==='trace-harwood-south')
+ assert(park.graphTies.slice(0,2).every(t=>t.includes('estimate-3fec83fec166e4')))
+}
 if(slug==='record'){
  assert.deepEqual(segments.at(-1).graphTies.slice(1).flat(),['trace-ross','trace-corbin-west','return-munger','return-mckinney'])
 }

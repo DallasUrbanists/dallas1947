@@ -124,7 +124,7 @@ Regenerate the draft before linking its slug in the priority row. Inspect the si
 
 ### Directional estimates
 
-Check both nearest ends in review. Harwood estimates ab983e90e2ed16 and c6ccea1a0e31bf touch the outer controls exactly. The 3fec83fec166e4 approach misses by 4.24 ft. Do not snap it or add its length without a period tie. Follow modern Gano, Beaumont, Hickory, Corinth, Coombs and Sanger towards Park Row. The [Harwood nomination, p. 7](https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Harwood%20Landmark%20Nomination%20Form.pdf#page=7) supports the historical corridor but its 1873 directory bounds are too early for the target.
+Check both nearest ends in review. Harwood estimates ab983e90e2ed16 and c6ccea1a0e31bf touch the outer controls exactly. Compare adjacent vertices before declaring a miss. The 3fec83fec166e4 approach overlaps the park trace for 4.24 ft. After matching printed order to graph ties and Dallas 46896, McKinney to Cedar Springs enters the model as a proxy. Exclude selected estimates from review and verify the remaining six. Do not snap it or add its length without a period tie. Follow modern Gano, Beaumont, Hickory, Corinth, Coombs and Sanger towards Park Row. The [Harwood nomination, p. 7](https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Harwood%20Landmark%20Nomination%20Form.pdf#page=7) supports the historical corridor but its 1873 directory bounds are too early for the target.
 
 ### Undated inspections
 

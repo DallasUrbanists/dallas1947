@@ -15,12 +15,12 @@
       ],
       "nearest": [
         {
-          "end": "trace-harwood-end",
-          "ft": 1314.66
+          "end": "estimate-ab983e90e2ed16-end",
+          "ft": 984.9
         },
         {
-          "end": "trace-harwood-end",
-          "ft": 3080.88
+          "end": "estimate-ab983e90e2ed16-end",
+          "ft": 2760.25
         }
       ]
     },
@@ -39,36 +39,12 @@
       ],
       "nearest": [
         {
-          "end": "trace-harwood-end",
-          "ft": 712.93
+          "end": "estimate-ab983e90e2ed16-end",
+          "ft": 368.68
         },
         {
-          "end": "trace-harwood-end",
-          "ft": 1316.51
-        }
-      ]
-    },
-    {
-      "id": "estimate-ab983e90e2ed16",
-      "name": "N HARWOOD ST",
-      "ends": [
-        [
-          -1156,
-          -4778
-        ],
-        [
-          -1591,
-          -4795
-        ]
-      ],
-      "nearest": [
-        {
-          "end": "trace-harwood-end",
-          "ft": 0
-        },
-        {
-          "end": "trace-harwood-end",
-          "ft": 435.33
+          "end": "estimate-ab983e90e2ed16-end",
+          "ft": 982.71
         }
       ]
     },
@@ -186,7 +162,6 @@
       87017,
       44747,
       108732,
-      46896,
       46897,
       46808,
       46980,
@@ -202,8 +177,6 @@
       9950736,
       1419969153,
       1089903089,
-      866947449,
-      1476710718,
       10007097,
       25856799,
       1598888451,
@@ -294,6 +267,12 @@
       "id": "trace-harwood",
       "sheets": "D290 · sheet 8",
       "note": "Cross street running through the later freeway footprint. The trace stops at the McKinney junction on the outer side.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "estimate-ab983e90e2ed16",
+      "sheets": "1944–45 directory p. 1298 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3075/",
+      "note": "McKinney then Cedar Springs before Moody. Estimated alignment between shared graph nodes using the modern corridor. Exact 1947 line and access unknown.",
       "measured1947WidthFt": null
     }
   ],
@@ -468,7 +447,39 @@
           419786376
         ],
         "cbd": []
-      }
+      },
+      "graphTies": [
+        [
+          "estimate-4d561ac4c169b0",
+          "estimate-c6ccea1a0e31bf",
+          "restore-f8ed5024f4e89e"
+        ],
+        [
+          "restore-e2d91e835fc62b"
+        ],
+        [
+          "restore-9d2529fa3e8c9a"
+        ],
+        [
+          "restore-6db75a0213d067"
+        ],
+        [
+          "restore-7ef6fc05ee2bde"
+        ],
+        [
+          "restore-a92accc4582b94"
+        ],
+        [
+          "restore-6187ab5359797e"
+        ],
+        [
+          "sd-south-boulevard"
+        ],
+        [
+          "restore-6ce2391e3d9f11",
+          "sd-harwood"
+        ]
+      ]
     },
     {
       "id": "sd-harwood",
@@ -655,7 +666,36 @@
           1311381415
         ],
         "cbd": []
-      }
+      },
+      "graphTies": [
+        [
+          "restore-03321637737523",
+          "restore-6ce2391e3d9f11"
+        ],
+        [
+          "sd-grand"
+        ],
+        [
+          "sd-clarence"
+        ],
+        [
+          "sd-coombs"
+        ],
+        [
+          "estimate-5f467db98ca7c8"
+        ],
+        [
+          "estimate-be7dfe8d78fa8a",
+          "sd-corinth"
+        ],
+        [
+          "estimate-53562bf8ccb160"
+        ],
+        [
+          "estimate-3fec83fec166e4",
+          "sd-hickory"
+        ]
+      ]
     },
     {
       "id": "trace-harwood-south",
@@ -908,7 +948,41 @@
           "1027.05",
           "1027.06"
         ]
-      }
+      },
+      "graphTies": [
+        [
+          "estimate-3fec83fec166e4"
+        ],
+        [
+          "estimate-3fec83fec166e4"
+        ],
+        [
+          "R14-056"
+        ],
+        [
+          "trace-saint-louis"
+        ],
+        [
+          "estimate-1583b2561924b9"
+        ],
+        [
+          "trace-marilla-east"
+        ],
+        [
+          "trace-cadiz"
+        ],
+        [
+          "trace-canton-park"
+        ],
+        [
+          "R14-005"
+        ],
+        [
+          "dt-harwood-young-wood",
+          "dt-young-harwood-pearl",
+          "dt-young-parkavenue-harwood"
+        ]
+      ]
     },
     {
       "id": "dt-harwood-young-wood",
@@ -1549,7 +1623,100 @@
           "1027.18",
           "1027.19"
         ]
-      }
+      },
+      "graphTies": [
+        [
+          "dt-harwood-elm-pacific",
+          "dt-pacific-harwood-olive",
+          "dt-pacific-stpaul-harwood"
+        ],
+        [
+          "trace-live-oak"
+        ],
+        [
+          "trace-bryan"
+        ],
+        [
+          "trace-federal"
+        ],
+        [
+          "trace-jacinto"
+        ],
+        [
+          "trace-ross"
+        ],
+        [
+          "restore-676a068f9101e9"
+        ],
+        [
+          "R8-087"
+        ],
+        [
+          "estimate-ab983e90e2ed16",
+          "trace-mckinney-north"
+        ]
+      ]
+    },
+    {
+      "id": "estimate-ab983e90e2ed16",
+      "from": "estimate-ab983e90e2ed16-start",
+      "to": "estimate-ab983e90e2ed16-end",
+      "trace": [
+        [
+          -1156,
+          -4778
+        ],
+        [
+          -1591,
+          -4795
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        15140.19,
+        15575.52
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "McKinney to Cedar Springs",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46896,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 866947449,
+            "type": "tertiary"
+          },
+          {
+            "id": 1476710718,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46896
+        ],
+        "ways": [
+          866947449,
+          1476710718
+        ],
+        "cbd": []
+      },
+      "graphTies": [
+        [
+          "trace-harwood",
+          "trace-mckinney-north"
+        ],
+        [
+          "estimate-2d58056f35a86b"
+        ]
+      ]
     }
   ],
   "gaps": [
