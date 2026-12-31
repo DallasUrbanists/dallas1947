@@ -400,7 +400,7 @@
       "rank": 7,
       "group": 1,
       "street": "Austin",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "Graybar Electric (800–806 Wood / 400–406 Austin)",
         "Morten-Davis and Donovan (800–804 Jackson / 300–306 Austin)",
@@ -431,7 +431,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "austin",
+      "note": "Compare D08 sheet 87 with terminal clearance plans and a 1947 guide to reconcile Alma (1934–35) with Hennings (1961). Match the two detached estimates beyond the 1,479 ft separation before extending. Check Ross alignment on a period plat and Main–Elm loading rights in the ordinance index pp. 119, 161. Dallas dates three 50 ft sections to 1947 without a month.",
+      "visitor": {
+        "slug": "austin",
+        "name": "Austin Street",
+        "type": "Street",
+        "story": "At Jackson, Perkins Dry Goods faced the Morten-Davis and Donovan buildings across Austin. South of Young the street led between freight terminals. Directories on either side of 1947 put its north end at Ross.",
+        "limits": "The line from Pacific to Ross continues the angle of the previous block. Both outer widths are estimates. An underground passage appears on a rail map, but we cannot tell what could pass through it. The street continued farther south.",
+        "directory": {
+          "label": "Dallas City Directory, 1961, p. 35",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2195/"
+        }
+      }
     },
     {
       "rank": 8,

@@ -175,3 +175,7 @@ Do not transfer one modern carriageway width to the full 1947 Houston section. K
 ### Verify missing modern names
 
 Poydras requires both Dallas and OSM spatial searches with Lamar and Griffin as controls. Keep context out of named matches. Compare the [One Main Place nomination](https://dallas.gov/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Resources%20Page/One%20Main%20Place%20National%20Register%20Nomination%20Report.pdf), General Setting and map 5, with the 1941 heading. Do not extrapolate abandonment beyond the documented block. Review preflight if any named way returns.
+
+### Check missing modern blocks independently
+
+For Austin compare Dallas 119622 (unknown width), the absent Main–Elm pavement and private way 626820287 separately. Check each outer control against adjoining graph vertices and a second directory. A construction year of 1947 does not establish a March width. Keep projected ties outside the shared graph.

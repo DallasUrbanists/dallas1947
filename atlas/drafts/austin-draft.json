@@ -1,0 +1,599 @@
+{
+  "review": [
+    {
+      "id": "estimate-bed3a4bc5332a1",
+      "name": "S AUSTIN ST",
+      "ends": [
+        [
+          -117,
+          2873
+        ],
+        [
+          1025,
+          3843
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "trace-austin-start",
+          "ft": 1478.61
+        },
+        {
+          "end": "trace-austin-start",
+          "ft": 2964.99
+        }
+      ]
+    },
+    {
+      "id": "estimate-02e403083a8ca4",
+      "name": "S AUSTIN ST",
+      "ends": [
+        [
+          1700,
+          4407
+        ],
+        [
+          2318,
+          4955
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "trace-austin-start",
+          "ft": 3841.4
+        },
+        {
+          "end": "trace-austin-start",
+          "ft": 4666.66
+        }
+      ]
+    }
+  ],
+  "unmatched": {
+    "pavement": [
+      105748,
+      63925,
+      63927,
+      34189,
+      33216,
+      85215,
+      85216,
+      85217
+    ],
+    "ways": [
+      1417743320,
+      1184651689,
+      626820287,
+      441530546,
+      1535113797,
+      1417912633,
+      1417912634,
+      1417912636,
+      1417912635
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "trace-austin",
+      "sheets": "D290 · sheet 14",
+      "note": "The old road separates the two long terminal blocks. D08 sheet 87 shows an underground passage. No operating clearance is assigned here.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-austin-young-wood",
+      "sheets": [
+        "48"
+      ],
+      "note": "Young to Wood. Survey F3E, F3W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-austin-wood-jackson",
+      "sheets": [
+        "48"
+      ],
+      "note": "Wood to Jackson. Survey E3E, E3W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-austin-jackson-commerce",
+      "sheets": [
+        "2"
+      ],
+      "note": "Jackson to Commerce. Survey D3E, D3W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-austin-commerce-main",
+      "sheets": [
+        "2"
+      ],
+      "note": "Commerce to Main. Survey C3E, C3W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-austin-main-elm",
+      "sheets": [
+        "2"
+      ],
+      "note": "Main to Elm. Survey B3E, B3W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-austin-elm-pacific",
+      "sheets": [
+        "2"
+      ],
+      "note": "Elm to Pacific. Survey A3E, A3W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "austin-ross",
+      "sheets": "1934�35 p. 1645 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1651/ and 1961 p. 35 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2195/",
+      "note": "Both north headings reach Ross. Extend Elm�Pacific tangent to trace-ross between (-2130,-1415) and (-1676,-1565). Ordinance index p. 3 supports the pairing. Exact line and rail access unknown.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "trace-austin",
+      "from": "trace-austin-start",
+      "to": "trace-austin-end",
+      "trace": [
+        [
+          -1055,
+          1730
+        ],
+        [
+          -1060.867,
+          1706.866
+        ],
+        [
+          -1384.79,
+          430.234
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        0,
+        1340.95
+      ],
+      "basis": "Adjacent surveyed grid model width. No measured rail or Ross section.",
+      "section": {
+        "block": "Rail approach to Young",
+        "provisionalFt": 48,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      },
+      "graphTies": [
+        [],
+        [
+          "R14-026"
+        ],
+        [
+          "dt-austin-young-wood",
+          "dt-young-austin-lamar",
+          "dt-young-market-austin"
+        ]
+      ]
+    },
+    {
+      "id": "dt-austin-young-wood",
+      "from": "dt-austin-young-wood-start",
+      "to": "dt-austin-young-wood-end",
+      "trace": [
+        [
+          -1384.79,
+          430.234
+        ],
+        [
+          -1449.582,
+          158.973
+        ]
+      ],
+      "ties": [
+        "IN-171",
+        "IN-186"
+      ],
+      "grid": [
+        {
+          "key": "V/2/-3",
+          "name": "Austin",
+          "cl": 7.3152,
+          "cr": 7.3152,
+          "pl": 11.8872,
+          "pr": 12.4968,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1340.95,
+        1619.84
+      ],
+      "section": {
+        "provisionalFt": 48,
+        "readings": [
+          {
+            "id": 119622,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          119622
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-austin-wood-jackson",
+      "from": "dt-austin-wood-jackson-start",
+      "to": "dt-austin-wood-jackson-end",
+      "trace": [
+        [
+          -1449.582,
+          158.973
+        ],
+        [
+          -1517.57,
+          -111.452
+        ]
+      ],
+      "ties": [
+        "IN-057",
+        "IN-171"
+      ],
+      "grid": [
+        {
+          "key": "V/2/-2",
+          "name": "Austin",
+          "cl": 7.3152,
+          "cr": 7.3152,
+          "pl": 11.8872,
+          "pr": 12.4968,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1619.84,
+        1898.68
+      ],
+      "section": {
+        "provisionalFt": 48,
+        "readings": [
+          {
+            "id": 48103,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 814082529,
+            "type": "unclassified"
+          },
+          {
+            "id": 814082527,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48103
+        ],
+        "ways": [
+          814082529,
+          814082527
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-austin-jackson-commerce",
+      "from": "dt-austin-jackson-commerce-start",
+      "to": "dt-austin-jackson-commerce-end",
+      "trace": [
+        [
+          -1517.57,
+          -111.452
+        ],
+        [
+          -1588.725,
+          -381.112
+        ]
+      ],
+      "ties": [
+        "IN-020",
+        "IN-057"
+      ],
+      "grid": [
+        {
+          "key": "V/2/-1",
+          "name": "Austin",
+          "cl": 7.3152,
+          "cr": 7.3152,
+          "pl": 11.8872,
+          "pr": 12.4968,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        1898.68,
+        2177.57
+      ],
+      "section": {
+        "provisionalFt": 48,
+        "readings": [
+          {
+            "id": 47429,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1422463856,
+            "type": "unclassified"
+          },
+          {
+            "id": 814082525,
+            "type": "unclassified"
+          },
+          {
+            "id": 1161224049,
+            "type": "unclassified"
+          },
+          {
+            "id": 814082523,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47429
+        ],
+        "ways": [
+          1422463856,
+          814082525,
+          1161224049,
+          814082523
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-austin-commerce-main",
+      "from": "dt-austin-commerce-main-start",
+      "to": "dt-austin-commerce-main-end",
+      "trace": [
+        [
+          -1588.725,
+          -381.112
+        ],
+        [
+          -1656.713,
+          -651.536
+        ]
+      ],
+      "ties": [
+        "IN-004",
+        "IN-020"
+      ],
+      "grid": [
+        {
+          "key": "V/2/0",
+          "name": "Austin",
+          "cl": 7.3152,
+          "cr": 7.3152,
+          "pl": 12.192,
+          "pr": 12.192,
+          "parkL": "transit",
+          "parkR": "transit",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        2177.57,
+        2456.41
+      ],
+      "section": {
+        "provisionalFt": 48,
+        "readings": [
+          {
+            "id": 48024,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 814082523,
+            "type": "unclassified"
+          },
+          {
+            "id": 10008200,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48024
+        ],
+        "ways": [
+          814082523,
+          10008200
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-austin-main-elm",
+      "from": "dt-austin-main-elm-start",
+      "to": "dt-austin-main-elm-end",
+      "trace": [
+        [
+          -1656.713,
+          -651.536
+        ],
+        [
+          -1728.267,
+          -922.761
+        ]
+      ],
+      "ties": [
+        "IN-004",
+        "IN-039"
+      ],
+      "grid": [
+        {
+          "key": "V/2/1",
+          "name": "Austin",
+          "cl": 7.4676,
+          "cr": 7.1628,
+          "pl": 12.4968,
+          "pr": 11.8872,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        2456.41,
+        2736.92
+      ],
+      "section": {
+        "provisionalFt": 48,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-austin-elm-pacific",
+      "from": "dt-austin-elm-pacific-start",
+      "to": "dt-austin-elm-pacific-end",
+      "trace": [
+        [
+          -1728.267,
+          -922.761
+        ],
+        [
+          -1798.653,
+          -1189.256
+        ]
+      ],
+      "ties": [
+        "IN-039",
+        "IN-202"
+      ],
+      "grid": [
+        {
+          "key": "V/2/2",
+          "name": "Austin",
+          "cl": 7.3152,
+          "cr": 7.3152,
+          "pl": 12.192,
+          "pr": 12.192,
+          "parkL": "parallel",
+          "parkR": "parallel",
+          "lanes": 4,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        2736.92,
+        3012.55
+      ],
+      "section": {
+        "provisionalFt": 48,
+        "readings": [
+          {
+            "id": 59220,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 28015950,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59220
+        ],
+        "ways": [
+          28015950
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "austin-ross",
+      "from": "austin-ross-start",
+      "to": "austin-ross-end",
+      "trace": [
+        [
+          -1798.653,
+          -1189.256
+        ],
+        [
+          -1880.084,
+          -1497.571
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        3012.55,
+        3331.44
+      ],
+      "basis": "Adjacent surveyed grid model width. No measured rail or Ross section.",
+      "section": {
+        "block": "Pacific to Ross",
+        "provisionalFt": 48,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

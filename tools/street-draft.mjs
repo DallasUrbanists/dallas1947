@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ austin:["trace-austin",null],
  lamar:['trace-lamar-south','return-lamar'],
  houston:['return-houston'],
  poydras:['return-poydras',null],
@@ -72,9 +73,17 @@ if(slug==='akard'){
  segments.push({id,from:id+'-start',to:id+'-end',trace,ties:[]})
  history.push({id,sheets:akardSource,note:'Printed sequence from McKinney to Cedar Springs. Dallas 47350 with first point pinned within five feet to D290. Historical curb and grade unknown.',measured1947WidthFt:null})
 }
+if(slug==='austin'){
+ const id='austin-ross',start=segments.at(-1).trace.at(-1)
+ assert.deepEqual(start,[-1798.653,-1189.256])
+ segments.push({id,from:id+'-start',to:id+'-end',trace:[start,[-1880.084,-1497.571]],ties:[]})
+ history.push({id,sheets:'1934–35 p. 1645 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1651/ and 1961 p. 35 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2195/',note:'Both north headings reach Ross. Extend Elm–Pacific tangent to trace-ross between (-2130,-1415) and (-1676,-1565). Ordinance index p. 3 supports the pairing. Exact line and rail access unknown.',measured1947WidthFt:null})
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const approaches={
+ 'trace-austin':['Rail approach to Young',48],
+ 'austin-ross':['Pacific to Ross',48],
  'return-poydras':['Rail approach to Young',32],
  'return-houston':['Pacific to McKinney',52],
  'trace-lamar-south':['Freight yard approach to Young',60],
@@ -118,9 +127,14 @@ for(const s of segments){
   const [block,width]=approaches[s.id]||[]
   const positive=pavement.map(p=>p.width_ft).filter(w=>w>0).sort((a,b)=>a-b)
   if(block){
+   if(slug==='austin'){
+    assert.equal(width,48)
+    s.basis='Adjacent surveyed grid model width. No measured rail or Ross section.'
+   }else{
    const fallback=['record-south-young','return-houston','return-poydras'].includes(s.id)
    assert.equal(width,fallback?(s.id==='return-poydras'?32:52):positive[Math.floor(positive.length/2)],s.id)
    s.basis=s.id==='return-houston'?'Adjoining Elmâ€“Pacific model. Modern directional widths do not establish a full historical section.':fallback?'Adjoining Youngâ€“Wood grid width. Study edge only.':'Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.'
+  }
   }
   const {cl,cr}=s.grid?.[0]||{}
   s.section={
@@ -158,7 +172,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -172,7 +186,7 @@ if(slug==='harwood'){
  for(const [x,y] of [[6094,3485],[6271,3729],[6644,4189]])
   assert(path.some(([u,v])=>u===x&&v===y),'Review South Dallas tie')
 }
-for(const s of segments.filter(s=>!s.grid&&s.id!=='akard-47350')){
+for(const s of segments.filter(s=>!s.grid&&!['akard-47350','austin-ross'].includes(s.id))){
   const links=g.links[s.id]
   const nodes=[links[0][0],...links.slice(0,s.trace.length-1).map(e=>e[1])]
   if(g.nodes[nodes[0]]!==s.trace[0])nodes.reverse()
@@ -207,6 +221,12 @@ if(slug==='poydras'){
  assert.equal(segments[1].section.provisionalFt,32)
  history.find(h=>h.id==='dt-poydras-main-elm').later='One Main Place nomination, General Setting and Map 5. Later abandonment. https://dallas.gov/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Resources%20Page/One%20Main%20Place%20National%20Register%20Nomination%20Report.pdf'
  history.at(-1).conflict='Survey A4 and A5 support the Elmâ€“Pacific trace. The 1941 directory p. 1301 stops at Elm. Retain alignment provisionally, access unconfirmed.'
+}
+// Pin gaps in modern coverage independently of the historical line.
+if(slug==='austin'){
+ assert.deepEqual(segments[5].comparison.pavement,[])
+ assert.deepEqual(segments[1].section.readings.map(r=>r.widthFt),[null])
+ assert(unmatched.ways.includes(626820287))
 }
 const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}

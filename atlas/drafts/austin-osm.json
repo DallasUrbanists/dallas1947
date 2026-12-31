@@ -1,0 +1,21 @@
+{"timestamp_osm_base": "2026-12-31T21:43:33Z", "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.", "license": "https://www.openstreetmap.org/copyright",
+"ways":[
+{"way":1417743320,"geometry":[[-96.7931417,32.7646724],[-96.7922748,32.7639932]],"tags":{"highway":"unclassified","name":"South Austin Street","surface":"asphalt"}},
+{"way":1184651689,"geometry":[[-96.7932171,32.7647215],[-96.7931417,32.7646724]],"tags":{"highway":"unclassified","name":"South Austin Street"}},
+{"way":626820287,"geometry":[[-96.7942062,32.765449],[-96.7932171,32.7647215]],"tags":{"access":"private","highway":"unclassified","name":"South Austin Street"}},
+{"way":441530546,"geometry":[[-96.794271,32.7654941],[-96.7942062,32.765449]],"tags":{"highway":"unclassified","name":"South Austin Street"}},
+{"way":1535113797,"geometry":[[-96.7980001,32.7681372],[-96.7977769,32.7679764],[-96.7968888,32.7673366],[-96.7964766,32.7670498]],"tags":{"highway":"unclassified","name":"South Austin Street","sidewalk":"no","surface":"concrete"}},
+{"way":1417912633,"geometry":[[-96.7988054,32.7687174],[-96.7986688,32.768619],[-96.7980001,32.7681372]],"tags":{"highway":"unclassified","name":"South Austin Street","sidewalk:left":"yes","sidewalk:right":"no","surface":"concrete"}},
+{"way":1417912634,"geometry":[[-96.7993556,32.7691138],[-96.7988054,32.7687174]],"tags":{"highway":"unclassified","name":"South Austin Street","sidewalk:left":"no","sidewalk:right":"yes","surface":"concrete"}},
+{"way":1417912636,"geometry":[[-96.7994393,32.7704885],[-96.7995572,32.7703603],[-96.8001832,32.7697087],[-96.8000874,32.7696409],[-96.7996638,32.7693359],[-96.7995982,32.7692886]],"tags":{"highway":"unclassified","name":"South Austin Street","sidewalk:left":"separate","sidewalk:right":"yes","surface":"concrete"}},
+{"way":1417912635,"geometry":[[-96.7995982,32.7692886],[-96.7995199,32.7692314],[-96.7993556,32.7691138]],"tags":{"highway":"unclassified","name":"South Austin Street","sidewalk":"both","surface":"concrete"}},
+{"way":814082529,"geometry":[[-96.8046954,32.7778167],[-96.8046155,32.7775414],[-96.8045905,32.7774576],[-96.8045285,32.7772494],[-96.8045074,32.7771573]],"tags":{"highway":"unclassified","name":"South Austin Street","parking:left":"yes","parking:left:orientation":"parallel","parking:right":"no","sidewalk:both":"separate","surface":"asphalt"}},
+{"way":814082527,"geometry":[[-96.8047322,32.7779056],[-96.8046954,32.7778167]],"tags":{"highway":"unclassified","name":"South Austin Street","sidewalk:both":"separate","surface":"asphalt"}},
+{"way":1422463856,"geometry":[[-96.8047613,32.7779858],[-96.8047322,32.7779056]],"tags":{"highway":"unclassified","name":"South Austin Street","sidewalk:both":"separate","surface":"asphalt"}},
+{"way":814082525,"geometry":[[-96.8049361,32.7785705],[-96.8047613,32.7779858]],"tags":{"highway":"unclassified","name":"South Austin Street","parking:left":"yes","parking:left:orientation":"diagonal","sidewalk:both":"separate","surface":"asphalt"}},
+{"way":1161224049,"geometry":[[-96.8049472,32.7786073],[-96.8049361,32.7785705]],"tags":{"highway":"unclassified","name":"South Austin Street","sidewalk:both":"separate","surface":"asphalt"}},
+{"way":814082523,"geometry":[[-96.8049882,32.7787345],[-96.8049577,32.7786423],[-96.8049472,32.7786073]],"tags":{"highway":"unclassified","name":"South Austin Street","sidewalk:both":"separate","surface":"asphalt"}},
+{"way":10008200,"geometry":[[-96.8051894,32.779394],[-96.8051603,32.7792981],[-96.8051332,32.7792082],[-96.8051161,32.7791504],[-96.8050537,32.778948],[-96.8049882,32.7787345]],"tags":{"highway":"unclassified","name":"South Austin Street","parking:right":"yes","parking:right:orientation":"parallel","sidewalk:both":"separate","surface":"asphalt"}},
+{"way":28015950,"geometry":[[-96.8054246,32.7801357],[-96.8054524,32.780226],[-96.8055638,32.7805839],[-96.8056,32.7807005],[-96.8056184,32.7807596]],"tags":{"cycleway:both":"no","highway":"unclassified","lanes":"2","name":"North Austin Street","smoothness":"good","surface":"asphalt"}}
+]
+}
