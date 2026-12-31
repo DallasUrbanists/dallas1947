@@ -12,7 +12,7 @@ async function run(){
   p.setDefaultTimeout(7000)
   p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
   await p.route(/^https?:/,r=>r.abort())
-  const url=pathToFileURL('atlas/index.html').href+'#railroads'
+  const url=pathToFileURL('dist/atlas/index.html').href+'#railroads'
   const fit=async w=>{
    await p.setViewportSize({width:w,height:860})
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('main>nav').scrollWidth<=document.querySelector('main>nav').clientWidth+1),'nav overflow '+w)
@@ -64,7 +64,7 @@ async function run(){
   await p.click('[data-link="railroads/RR-003"]')
   await fit(390)
   await p.screenshot({path:'reports/rr-phone.png'})
-  const reg=JSON.parse(fs.readFileSync('atlas/index.html','utf8').split('const railRegister=')[1].split(';\n')[0])
+  const reg=JSON.parse(fs.readFileSync('dist/atlas/index.html','utf8').split('const railRegister=')[1].split(';\n')[0])
   for(const r of reg.lines)for(const part of r.parts){
    await p.goto(url+'/'+r.id+'/'+part.suffix)
    await p.waitForFunction(id=>document.querySelector('.rrParts button[aria-pressed=true]')?.dataset.rr===id,'railroads/'+r.id+'/'+part.suffix)
@@ -84,7 +84,7 @@ async function run(){
   game.on('pageerror',e=>errors.push(e.message))
   game.setDefaultTimeout(30000)
   await game.route(/^https?:/,r=>r.abort())
-  await game.goto(pathToFileURL('index.html').href+'#atlas/railroads/RR-001/P001',{waitUntil:'domcontentloaded'})
+  await game.goto(pathToFileURL('dist/index.html').href+'#atlas/railroads/RR-001/P001',{waitUntil:'domcontentloaded'})
   const frame=game.frameLocator('#atlasFrame')
   await frame.locator('.rrParts [data-rr="railroads/RR-001/M001"]').click()
   await game.waitForURL(url=>url.hash==='#atlas/railroads/RR-001/M001')

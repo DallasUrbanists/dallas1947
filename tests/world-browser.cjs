@@ -1,7 +1,7 @@
 // Run with --online for the live vector source and registration check.
 const {chromium}=require('playwright')
 const fs=require('node:fs'),assert=require('node:assert/strict')
-const url=require('node:url').pathToFileURL('atlas/index.html').href+'#'
+const url=require('node:url').pathToFileURL('dist/atlas/index.html').href+'#'
 const online=process.argv.includes('--online')
 // A side street casing drawn after the major road fill leaves a cap across the junction.
 const source=fs.readFileSync('atlas/world.js','utf8')

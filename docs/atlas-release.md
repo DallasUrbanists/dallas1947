@@ -1,10 +1,10 @@
 # Dallas 1947 website release
 
-The three-host package is separate from the legacy game distribution. The existing GitHub Pages root still exposes the original game. A local build or a branch merge alone cannot protect that distribution. Do not point a static host at the repository, dist, the release directory or the Play folder.
+The three-host package is separate from the legacy game distribution. The existing [GitHub Pages distribution](loading-pages.md) serves the optimized game publicly. A local build or a branch merge alone cannot protect that distribution. Do not point a static host at the repository, dist, the release directory or the Play folder.
 
 ## Build and check
 
-Use Node 24 and a matching pair of generated index.html and atlas/index.html. A clean checkout includes both. Run npm run build to regenerate them when changing source. The site packager checks that the game embeds this exact Atlas and writes only under dist/sites.
+Use Node 24 and run `npm run build` first, including on a clean checkout. The offline pair is `dist/index.html` and `dist/atlas/index.html`. The site packager checks that the game embeds this exact Atlas and writes only under dist/sites.
 
 - npm run sites:preview builds and runs the three loopback hosts. Open http://project.localhost:4710 in Chrome. Use the temporary invitation printed in the terminal. A restart resets it. Use a separate browser profile for testing offline copies.
 - npm run test:sites builds a preview and starts its own servers. Stop the interactive preview first. The test needs Playwright and Chrome. Set CHROME_PATH for a different installation. It checks both public hosts, anonymous GET and HEAD requests, old links, back navigation, sign-in, offline launch, returning from the Atlas and sign-out.

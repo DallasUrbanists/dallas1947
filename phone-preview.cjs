@@ -1,7 +1,7 @@
 // USB-only review of the exact standalone game. No LAN listener or file browsing.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path')
 const {execFileSync}=require('node:child_process')
-const page=fs.readFileSync(path.join(__dirname,'index.html'))
+const page=fs.readFileSync(path.join(__dirname,'dist','index.html'))
 const local=process.argv.includes('--local')
 const adb=(...args)=>execFileSync('adb',['-d',...args],{timeout:30000,encoding:'utf8',windowsHide:true}).trim()
 const server=http.createServer((req,res)=>{

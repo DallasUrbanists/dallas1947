@@ -63,7 +63,7 @@ Scores measure tracked scope. A check earns research credit with confirmed or pr
 ### Updating progress
 
 - `npm run roadmap:sync` rebuilds the standalone game and roadmap, then checks both. The same synchronization runs in a normal game build. No server, network connection or private file is required.
-- `npm run roadmap:check` verifies the committed pages without rebuilding them. It also exercises missing citations, invalid survey joins and changes to a height, a street, a show time and a presence assessment. Run `npm test` for the full build and runtime tests.
+- After `npm run build`, `npm run roadmap:check` verifies the generated pages. It also exercises missing citations, invalid survey joins and changes to a height, a street, a show time and a presence assessment. Run `npm test` for the full build and runtime tests.
 - `roadmap/build.mjs` fingerprints the inputs and gathers the public survey, actual model sections, streets, transport data, calendar and implementation checks. The browser and validator use one scoring function. The build record lists counts and the input fingerprint. A new build picks up implementation changes. Historical judgments still need review.
 - For a new survey, reconcile `roadmap/survey.json`, the game model and guide by primary ID and block. During the private integration only, `npm run roadmap:sync -- --manifest path/to/manifest.json` validates all primary IDs before importing just their unqualified D08 height readings in feet. A numerical agreement with a revised sheet cannot establish the March 1947 height. Keep the manifest outside the repository.
 - Review new research before updating the registered confidence fields, the comparisons in `roadmap/streets.mjs`, `roadmap/transport.mjs` or `roadmap/city-life.mjs`, and the public titles, dates and links in `roadmap/sources.json`. Preserve stable check keys. Update milestone and release labels in `roadmap/data.js` and `roadmap/app.js` with each release. Publish only reviewed public derivatives and both rebuilt HTML files.
@@ -76,7 +76,7 @@ Requires Node.js 24 or later. No dependencies need to be installed for the build
 node build.mjs
 ```
 
-The build produces the standalone `index.html` at the repository root (and `dist/index.html` as an offline copy). GitHub Pages serves the root on `main`.
+Run `npm run build` with Node 24. GitHub Pages serves the optimized `index.html`, `atlas/index.html` and hashed `assets/` from the root of `main`. Commit generated entry points and their new assets together. Keep prior assets for cached tabs. Use `npm run preview:web` for local HTTP testing. For a single-file copy, open `dist/index.html` or `dist/atlas/index.html` after building. See [delivery and release checks](docs/loading-pages.md).
 
 The initial migration uses Building Sync 005, based on Transportation 01 with the complete survey v26, from December 26, 2026. Historical evidence and illustrative assumptions are distinguished in the game. Exact 1947 road/curb geometry, local service frequency and timing are not implied where the available evidence is incomplete.
 

@@ -22,7 +22,9 @@ for(const b of buildings){
  assert(!street.some(o=>o.structure===b.key),b.name)
  assert(street.filter(o=>!o.structure).length>=9,b.name)
  assert(street.every(o=>o.c[0]===o.c[1]&&o.c[0]===o.c[2]&&o.uv[0]===-1),b.name)
- const png=Buffer.from(b.plate,'base64')
+ assert.match(b.plate,/^\/assets\/portrait-[a-f0-9]{20}\.png$/,b.name)
+ const png=fs.readFileSync(b.plate.slice(1))
+ assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a',b.name)
  assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[360,267])
  const tiers=[kit.build(b.key,0),kit.build(b.key,1),m]
  for(const part of [...tiers,...street]){
