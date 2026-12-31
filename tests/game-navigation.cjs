@@ -38,6 +38,7 @@ module.exports=function checkMap(state,ids,listeners){
  staticLayer.insertAdjacentHTML=noop
  Object.assign(canvas,{firstElementChild:staticLayer,lastElementChild:movingLayer,
   querySelector:q=>q==='[data-live-symbols]'?movingLayer:null,insertAdjacentHTML:noop})
+ env.window.matchMedia=env.matchMedia
  env.document.body.classList.contains=()=>false
  vm.createContext(env)
  vm.runInContext(state('ATLAS_PAGE').split('<script>')[1].split('</script>')[0],env)

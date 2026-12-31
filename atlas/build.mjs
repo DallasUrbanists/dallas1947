@@ -80,7 +80,7 @@ export function walkingCast(people){
   rgb:hex=>[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255)
  })
  return [0,1,2,3,1,0,3].map((id,i)=>{
-  const {p,c}=actor(id,i%5).pose('walk',.17*i+.08)
+  const {p,c}=actor(id,i%5,1).pose('walk',.17*i+.08)
   const dir=i%2?1:-1,faces=[]
   for(let k=0;k<p.length;k+=9){
    const points=[k,k+3,k+6].map(j=>[dir*p[j],p[j+1],dir*p[j+2]])
@@ -91,13 +91,19 @@ export function walkingCast(people){
   return faces
  })
 }
+// The original caption is retained in the fourth field for Photo evidence.
+// Keep author credits, dates and license text on the public plate.
+const galleryCaptions=JSON.parse(read('photo-captions.json'))
 export function buildAtlas(model,files,people,receive=()=>{}){
  const source=modelSource(files),records=JSON.parse(read('buildings.json'))
  const survey=JSON.parse(read('../roadmap/survey.json')).buildings
  const photos=JSON.parse(read('../roadmap/photos.json'))
  const stories=JSON.parse(read('building-stories.json'))
  for(const b of records){
-  b.story=stories[b.key]||b.about
+  if(!stories[b.key])throw Error('Missing 1947 description for '+b.key)
+  b.story=stories[b.key]
+  // Keep the complete chronology for the evidence drawer.
+  b.displayYears=(b.years||'').replace(/(?: · )?demolished.*/i,'').replace(/–(\d{4})$/, (range,end)=>Number(end)>1947?'':range)
   const set=new Set(b.sites)
   const footprints=survey.filter(f=>set.has(f.id))
   b.footprints=footprints.map(({id,sheet,confidence})=>({id,sheet,confidence}))
@@ -112,6 +118,10 @@ export function buildAtlas(model,files,people,receive=()=>{}){
    const src=p.license?'data:image/jpeg;base64,'+read('../roadmap/'+p.id+'.b64').trim():''
    b.photos.unshift([p.url,[p.title,p.date,p.credit,p.license?'CC '+p.license.toUpperCase():''].filter(Boolean).join(' · '),src])
    b.refs[p.url]=p.subject+' · '+p.credit
+  }
+  for(const photo of b.photos){
+   const caption=galleryCaptions[photo[1]]
+   if(caption){photo[3]=photo[1];photo[1]=caption}
   }
  }
  const skyline=portraits(source,records)
@@ -155,8 +165,8 @@ export function buildAtlas(model,files,people,receive=()=>{}){
  const reach=vm.runInNewContext(read('../src/valley.ts')+';valleyModel')(valley)
  const visits=Object.fromEntries(Object.entries({deck:[0,11.45],bank:[-43,40],below:[43,0],west:[-239,22],east:[570,22]}).map(([k,p])=>[k,atlasFeet(reach.point(...p))]))
  const progress=coverage({city,inventory,union,crossings,valley,records,services})
- const code=source+'\n'+read('../src/valley.ts')+'\nconst trinity=valleyModel('+JSON.stringify({...valley,center:atlasFeet(reach.origin),visits})+');\n'+'\nconst bridgeRegister='+JSON.stringify(crossings)+';\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+'const linesCatalog='+routes+';\n'+read('paper.js')+'\n'+read('routes.js')+'\n'+read('thumbnails.js')+'\n'+read('audit.js')+'\n'+read('block-inspector.js')+'\n'+read('streets.js')+'\n'+read('bridge-view.js')+'\n'+read('terrain.js')+'\n'+read('bridges.js')+'\nconst railRegister='+JSON.stringify(inventory).replaceAll('<','\\u003c')+';\n'+read('railroads.js')+'\nconst unionRegister='+JSON.stringify(union).replaceAll('<','\\u003c')+';\n'+read('terminal-view.js')+'\n'+read('facilities.js')+'\nconst atlasCoverage='+JSON.stringify(progress).replaceAll('<','\\u003c')+';\n'+read('progress.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js')).replace('/*:play-guide*/',()=>read('../src/service-list.ts')+'\n'+read('play-map.js'))
- const styles=shared('style.css')+shared('game-map.css')+read('style.css')+read('directory.css')+read('routes.css')+read('paper.css')+read('streets.css')+read('block-inspector.css')+read('audit.css')+read('bridges.css')+read('terrain.css')+read('railroads.css')+read('facilities.css')+read('progress.css')+read('play-map.css')
+ const code=source+'\n'+read('../src/valley.ts')+'\nconst trinity=valleyModel('+JSON.stringify({...valley,center:atlasFeet(reach.origin),visits})+');\n'+'\nconst bridgeRegister='+JSON.stringify(crossings)+';\nconst buildings='+directory+';\n'+read('viewer.js')+'\n'+read('directory.js')+'\nconst city='+payload+';\n'+shared('map-layout.js')+'\n'+'const linesCatalog='+routes+';\n'+read('paper.js')+'\n'+read('routes.js')+'\n'+read('thumbnails.js')+'\n'+read('audit.js')+'\n'+read('block-inspector.js')+'\n'+read('streets.js')+'\n'+read('bridge-view.js')+'\n'+read('terrain.js')+'\n'+read('bridges.js')+'\nconst railRegister='+JSON.stringify(inventory).replaceAll('<','\\u003c')+';\n'+read('railroads.js')+'\nconst unionRegister='+JSON.stringify(union).replaceAll('<','\\u003c')+';\n'+read('terminal-view.js')+'\n'+read('facilities.js')+'\nconst atlasCoverage='+JSON.stringify(progress).replaceAll('<','\\u003c')+';\n'+read('progress.js')+'\n'+read('site/library.js')+'\n'+read('cards.js')+'\n'+read('world.js')+'\n'+read('website.js')+'\n'+read('app.js').replace('/*:surface*/',()=>shared('map-surface.js')).replace('/*:play-guide*/',()=>read('../src/service-list.ts')+'\n'+read('play-map.js'))
+ const styles=shared('style.css')+shared('game-map.css')+read('style.css')+read('directory.css')+read('routes.css')+read('paper.css')+read('streets.css')+read('block-inspector.css')+read('audit.css')+read('bridges.css')+read('terrain.css')+read('railroads.css')+read('facilities.css')+read('progress.css')+read('play-map.css')+read('website.css')+read('cards.css')+read('world.css')
  const html=read('template.html').replace('<!--:styles-->',()=>styles).replace('/*:code*/',()=>code)
  fs.writeFileSync(here('index.html'),html)
  return html

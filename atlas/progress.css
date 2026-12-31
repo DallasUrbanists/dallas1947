@@ -49,15 +49,15 @@ body:not(.playMap) #auditTools{gap:8px}
  body:not(.playMap) #atBrowse{max-width:85px;gap:2px}
  body:not(.playMap) #auditTools .auditSwitch{padding:0;gap:3px}
 }
-#atProgress{color:var(--ink);background:var(--cream);padding:0;border:1px solid var(--line);border-radius:15px;width:min(920px,96vw);max-width:96vw;max-height:90dvh;overscroll-behavior:contain}
-#atProgress::backdrop{background:#0a29286e}
-body:has(#atProgress[open]){overflow:hidden}
-.atTop,.atFilters{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.atTop{position:sticky;top:0;z-index:1;background:var(--card);border-bottom:1px solid var(--line);padding:14px 4%}
-.atTop h2,#atProgress h3{font:normal 30px Georgia,serif;letter-spacing:-.025em;margin:0}
-.atBody{padding:20px 4% 32px;font-size:15px;line-height:1.5}
-.atTop button,.atFilters select,.atScope button{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:7px 10px;color:var(--green);font-weight:600}
+#atProgress{width:min(1120px,93%);margin:18px auto 56px;color:var(--ink)}
+#atTitle{font:normal clamp(38px,4.5vw,54px)/1.1 Georgia,serif;letter-spacing:-.035em}
+#atProgress a{color:var(--green);text-decoration:none}
+#atProgress a:hover{text-decoration:underline}
+.atFilters{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.atBody{padding:20px 0 32px;font-size:15px;line-height:1.5}
+.atFilters select,.atScope :is(a,button){border:1px solid var(--line);border-radius:6px;background:var(--card);padding:7px 10px;color:var(--green);font-weight:600}
 #atProgress button:hover{text-decoration:underline}
+.atScope div{display:flex;flex-wrap:wrap;gap:8px}
 .atScope{padding:16px 20px;background:#e5ebdb;border-radius:10px}
 #atProgress h3,#atProgress h3 button{font:normal 23px Georgia,serif;color:var(--green);margin:0 0 5px}
 #atProgress .atQueue summary{font-weight:600;color:var(--green);margin-top:12px}
@@ -80,12 +80,12 @@ body:has(#atProgress[open]){overflow:hidden}
 .atNumbers small{display:none}
 .atFlag{color:var(--brick);font-weight:bold}
 .atNotes{padding-bottom:10px}
-@media(max-width:760px){
+@media(max-width:1080px){
  .atLegend{display:none}
  .atRows summary,.atNumbers small{display:block}
  .atRows summary b{width:auto}
  .atNumbers{width:100%;grid-template-columns:repeat(4,1fr);row-gap:6px;margin-top:6px}
  .atNumbers small{font-size:11px;color:var(--muted)}
  .atRows section{padding:12px}
- .atTop h2{font-size:24px}
+ .atScope div{display:flex;gap:6px;flex-wrap:wrap}
 }

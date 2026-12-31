@@ -14,6 +14,7 @@ function startingGameTime(){
  return lastMinute>=0?lastMinute*60:dallasTime()
 }
 function rememberGameTime(){
+ if(crowdActive)return
  if(mode==='intro')return
  const minute=Math.floor(sec/60)
  if(minute===lastMinute||!Number.isInteger(minute)||minute<0||minute>=1440)return

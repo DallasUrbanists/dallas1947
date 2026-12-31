@@ -1,6 +1,6 @@
 # Atlas Phase 09 · Inventory coverage
 
-Open [Jackson Street](../atlas/index.html#streets/RD-004). Turn on **Audit mode** and choose **Coverage**. Filter the inventory, then open a measurement row for its evidence distribution, outstanding checks and disputed or missing records. Escape closes the report without changing the current page. Map results show each block’s cross streets. Search for `RD-004-S006` and choose **Inspect block** to open the Poydras–Kendall record. The grouped header keeps all ten destinations. Narrow displays keep Map and Streets visible and put the others in the adjacent menu.
+Open [Jackson Street](../atlas/index.html#streets/RD-004). Turn on **Audit mode** at the foot of the index and choose **Coverage** below World Map. Filter the inventory, then open a measurement row for its evidence distribution, outstanding checks and disputed or missing records. Use Back to return to the previous page. The report retains filters and open rows until you disable Audit or reload. Map results show each block’s cross streets. Search for `RD-004-S006` and choose **Inspect block** to open the Poydras–Kendall record.
 
 ## Jackson Street review
 

@@ -202,7 +202,7 @@ function chooseOrbit(anchor,yaw,pitch,d,safe,project,space,old=null,assist='bala
 function avatarFor(base){
  const p=metres(base),ground=terminalDistrict(base)?.237:beyondSurvey(base)?.038:curb(base)<7.7?.013:.155+Math.max(0,courthouseFoot(base),municipalFoot(base),ferrisRise(base),porchRise(base),elmLanding(base))
  const y=relief.active?ground*relief.trimWeight(p)+surfaceRise(base,p):ground
- return {...p,y,yaw:mode==='bench'?bench.yaw:avatarYaw,clip:mode==='bench'?'sit':walking?'walk':'idle',reference:base}
+ return {...p,y,yaw:mode==='bench'?bench.yaw:avatarYaw,clip:mode==='bench'?'sit':walking?(keys.has('shift')||touchRunSpeed()>3?'run':'walk'):'idle',reference:base}
 }
 // Freeze the rendered view, including any street corner correction. Keep the
 // follow target at a constant height so the walking cycle cannot move the lens.

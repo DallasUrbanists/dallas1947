@@ -1,5 +1,8 @@
 // Each selection has a stable, shareable route. Only the extent changes
 // when the reader isolates a component or returns to the whole line.
+function railEndpoint(label){
+ return label.replace(/ · (?:mapped (?:end|limit)|map edge)$/,'').replace(/^Western map edge$/,'West side').replace(/^Northwest map edge$/,'Northwest side')
+}
 const railPages=(()=>{
  const {lines,services,citations,revision}=railRegister
  const paths=r=>r.parts.map(t=>t.path)
@@ -76,6 +79,7 @@ const railPages=(()=>{
   }
   if(r.id==='RR-014')links['https://txrrhistory.com/towers/118/118.htm']='Dallas Belt · towers and approach tracks'
   if(r.id==='RR-001')links['https://www.historictrains.org/collection/w7dy64bey8hg1irzk4h1e7kdirr1a5']='Santa Fe · Paris Branch history'
+  const list=p?[p]:r.parts
   return {title:p?p.id+' · '+r.name:r.name,kind:'Inferred',context:revision+' · reviewed December 30, 2026',
    basis:(p?.underground?'The landmark survey describes the tunnel below four freight buildings. A single line through their mapped centers represents the corridor. No tunnel track count is assumed.':
     r.id==='RR-023'?'The private viaduct follows the streetcar survey. Eight local destination signs and the Waco interurban share the interior controls. The Colorado rail approach overlays the south end.':
@@ -86,6 +90,13 @@ const railPages=(()=>{
    why:(p?.range||r.source+' ['+r.first+'–'+r.last+']')+' · Atlas feet. '+(r.id==='RR-003'?'Alignment is the mean of the eight parallel leads. The station and yard limits are provisional. ':
     'Alignment follows the principal line. Track mileage adds individually traced components, excluding the unresolved warehouse spur. ')+
     'Train paths and their opposite-direction offsets do not add mileage. A map crossing alone provides no switch or grade information.',
+   inventory:[list.map(t=>t.id).join(' · '),(p||r).from+' → '+(p||r).to,
+    p?p.construction+' · '+p.evidence:list.filter(t=>!t.gap).length+' of '+list.length+' traced tracks included in mileage',
+    'Historical track numbers unresolved.',
+    p&&'Outside this selection · '+(r.parts.filter(q=>q!==p).map(q=>q.suffix).join(', ')||'no other tracks on this line'),
+    r.operators.length?'Passenger operators · '+join(r.operators):'',
+    p?.bridge?'Level deck · edge clearance margin '+(p.margin/.3048).toFixed(2)+' ft · open overhead':'Grade and clearance require a local survey.'
+   ].filter(Boolean).join('\n'),
    open:r.issues,links}
  }
  function stats(r){
@@ -111,7 +122,7 @@ const railPages=(()=>{
    $('#rrCount').textContent=matches.length+' of '+lines.length+' railroads'
    $('#rrCards').innerHTML=matches.map(r=>`<article class="rdCard" style="--accent:${ink(r)}">${mapArt(r,null,true)}
     <div class="rdBody"><div class="overline">${r.id} · ${r.type}</div><h2>${link(r.id,r.name)}</h2>
-    <p>${esc(r.from)} → ${esc(r.to)}</p>${stats(r)}<strong>View railroad →</strong></div></article>`).join('')||'<p>No matching railroads.</p>'
+    <p>${esc(railEndpoint(r.from))} → ${esc(railEndpoint(r.to))}</p>${stats(r)}<strong>View railroad →</strong></div></article>`).join('')||'<p>No matching railroads.</p>'
   }
   searchMode('Search railroads','Search railroads',query,filter,()=>{
    if(!matches.length)return
@@ -150,30 +161,21 @@ const railPages=(()=>{
    <div class="rdHeading"><div><div class="overline">${p?.id||r.id} · ${r.type}</div><h1>${esc(r.name)}</h1></div>
     <div class="rdLines">${evidenceLink(evidence(r,p))}<button id="rrMap">View on map</button></div></div>
    <div class="rrGrid"><section class="rdSheet">${mapArt(r,p,false)}
-    <div class="rdStrip"><b>${p?.id||r.id}</b><span>${esc((p||r).from)} → ${esc((p||r).to)}</span></div></section>
+    <div class="rdStrip"><b>${p?.id||r.id}</b><span>${esc(railEndpoint((p||r).from))} → ${esc(railEndpoint((p||r).to))}</span></div></section>
     <aside class="rdRead"><h2>Track inventory</h2>
      <div class="rrParts">${go('railroads/'+r.id,'Whole line','aria-pressed="'+!p+'"')}
-     ${r.parts.map(t=>`<button aria-pressed="${t===p}" data-rr="railroads/${scope(r,t)}"><b>${t.suffix}</b> ${t.role}<small>${esc(t.from)} → ${esc(t.to)}</small></button>`).join('')}</div>
+     ${r.parts.map(t=>`<button aria-pressed="${t===p}" data-rr="railroads/${scope(r,t)}"><b>${t.suffix}</b> ${t.role}<small>${esc(railEndpoint(t.from))} → ${esc(railEndpoint(t.to))}</small></button>`).join('')}</div>
     </aside>
     <section class="rdRead rrDetails">
      <h2>${p?p.role+' · '+p.suffix:'Line overview'}</h2>
-     ${p?`<p>${fmt(p.feet)} · ${esc(p.from)} → ${esc(p.to)}</p>`:stats(r)}
+     ${p?`<p>${fmt(p.feet)} · ${esc(railEndpoint(p.from))} → ${esc(railEndpoint(p.to))}</p>`:stats(r)}
      ${r.owner?`<p><b>Railroad</b> · ${esc(r.owner)}</p>`:''}
      ${r.history.length?`<p><b>Also known as</b> · ${esc(r.history.join(' · '))}</p>`:''}
      ${related.length?`<h3>${r.parent?'Parent line':'Branches'}</h3><div class="rdLines">${related.map(o=>link(o.id,o.name)).join('')}</div>`:''}
      ${r.id==='RR-003'||r.id==='RR-004'?`<div class="rdLines">${go('stations/ST-001','Union Terminal station ↗')}${go('yards/YD-001','Equipment yard ↗')}${go('buildings/Union','Terminal building ↗')}</div>`:''}
-     ${events.length?`<h3>Along the ${p?'track':'line'}</h3><small>Distances from ${esc((p||r).from)}${!p&&r.parts.some(t=>t.kind==='P'||t.kind==='C'&&r.type!=='Connector')?'. Separate tracks start at zero.':''}</small><ol class="rrEvents">${events.map(e=>`<li><small>${p?'':e.part.suffix+' · '}${fmt(e.at)}</small><span>${evLink(e)}<small>${e.kind}</small></span></li>`).join('')}</ol>`:''}
+     ${events.length?`<h3>Along the ${p?'track':'line'}</h3><small>Distances from ${esc(railEndpoint((p||r).from))}${!p&&r.parts.some(t=>t.kind==='P'||t.kind==='C'&&r.type!=='Connector')?'. Separate tracks start at zero.':''}</small><ol class="rrEvents">${events.map(e=>`<li><small>${p?'':e.part.suffix+' · '}${fmt(e.at)}</small><span>${evLink(e)}<small>${e.kind}</small></span></li>`).join('')}</ol>`:''}
      <h3>${ids.length} passenger ${ids.length===1?'service':'services'}</h3>
      <div class="rdLines">${ids.map(id=>`<button class="serviceLink" data-rr="routes/${id}">${serviceThumb(id)}<span>${esc(byService(id).name)} ↗</span></button>`).join('')}</div>
-     <div class="auditOnly rrAudit"><h3>Audit scope</h3>
-      <p>${list.map(t=>t.id).join(' · ')}</p>
-      <p>${esc(p?.range||r.source+' ['+r.first+'–'+r.last+']')} · ${revision}</p>
-      <p>${r.editorial?'Editorial name · ':''}${p?p.construction+' · '+p.evidence:list.filter(t=>!t.gap).length+' of '+list.length+' traced tracks included in mileage'} · Historical track numbers unresolved</p>
-      ${p?`<p>Outside this selection · ${r.parts.filter(q=>q!==p).map(q=>q.suffix).join(', ')||'no other tracks on this line'}</p>`:''}
-      ${r.operators.length?`<p>Passenger operators · ${esc(join(r.operators))}</p>`:''}
-      ${p?.bridge?`<p>Level deck · edge clearance margin ${(p.margin/.3048).toFixed(2)} ft · open overhead</p>`:'<p>Grade and clearance require a local survey.</p>'}
-      <p>${esc(r.issues)}</p>${evidenceLink(evidence(r,p),'Review evidence')}
-     </div>
     </section></div>`
   $('#rrMap').onclick=()=>{
    const route=scope(r,p),points=list.flatMap(t=>t.path)
@@ -195,6 +197,6 @@ const railPages=(()=>{
   else detail(root,r,p)
   if(!id||previous!==id)window.scrollTo(0,0)
  }
- return {show,pending:null,forPaper,terms:f=>atMap(f).map(aliases).join(' '),
+ return {show,preview:(r,t)=>mapArt(r,t,true),pending:null,forPaper,terms:f=>atMap(f).map(aliases).join(' '),
   forFeature:(f,button)=>atMap(f).map(r=>button('data-rail="'+r.id+'"',esc(r.name)+' ↗')).join('')}
 })()

@@ -1,3 +1,4 @@
+const toggleAudit=require('./atlas-preferences.cjs')
 // Offline integration checks. Use a separate browser context for the game.
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
@@ -57,7 +58,7 @@ async function run(){
   assert.equal(await p.getAttribute('[data-cut]','aria-pressed'),'false')
   assert(await p.isDisabled('[data-cut]'))
   await p.locator('.brModel').screenshot({path:'reports/BR-001-rail.png'})
-  await p.click('#auditTools input')
+  await toggleAudit(p)
   for(const {value,label} of await p.locator('#brSelect option').evaluateAll(els=>els.map(o=>({value:o.value,label:o.label})))){
    await p.selectOption('#brSelect',value)
    assert.equal(await canvas.getAttribute('data-selection'),value)
@@ -80,7 +81,7 @@ async function run(){
   await p.fill('#gmSearch','')
   await p.click('[data-link="terrain/TR-001"]')
   await p.waitForSelector('#terrain canvas[data-triangles]')
-  await p.click('#auditTools input')
+  await toggleAudit(p)
   assert.doesNotMatch(await p.innerText('#terrain'),/inferred|unknown|estimate/i)
   await p.screenshot({path:'reports/TR-001.png'})
   for(const width of [320,360,390,480,500,525,640,768,840,970,1000,1200]){
@@ -88,7 +89,7 @@ async function run(){
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'terrain overflow '+width)
    if(width===390)await p.screenshot({path:'reports/TR-phone.png',fullPage:true})
   }
-  await p.click('#auditTools input')
+  await toggleAudit(p)
   await p.click('#terrain .claimBadge')
   assert.match(await p.innerText('#atlasEvidence'),/HAER/)
   await p.keyboard.press('Escape')

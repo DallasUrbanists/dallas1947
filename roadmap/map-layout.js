@@ -86,10 +86,10 @@ function streetTaper(pts,start,end,run){
  return [point(0,start),point(Math.min(run,d),end),point(Math.min(run,d),-end),point(0,-start)]
 }
 
-function mapTerritory(){
+function mapTerritory(find=$){
  const path=rings=>rings.map(flat=>'M'+flat.join(' ')+'Z').join('')
  const edge=path(cityDisplay.outline),tracts=path(cityDisplay.unnamed)
- const territory=$('#gmTerritory'),towns=$('#gmTowns'),tint=$('#gmTint')
+ const territory=find('#gmTerritory'),towns=find('#gmTowns'),tint=find('#gmTint')
  let previous=null
  // Keep the inverse fill unbounded, even when the view pans off the atlas.
  // Only rebuild the compound path on a very distant pan.
@@ -97,9 +97,9 @@ function mapTerritory(){
   const radius=Math.max(w,h)/s
   if(!previous||Math.max(Math.abs(x-previous.x),Math.abs(y-previous.y))+radius>previous.range){
    const range=Math.max(200000,4*radius,Math.abs(x)+100000,Math.abs(y)+100000)
-   $('#gmUnnamed').setAttribute('d',tracts)
+   find('#gmUnnamed').setAttribute('d',tracts)
    tint.setAttribute('d','M'+(x-range)+' '+(y-range)+'h'+2*range+'v'+2*range+'h-'+2*range+'Z'+edge)
-   $('#gmOutline').setAttribute('d',edge)
+   find('#gmOutline').setAttribute('d',edge)
    previous={x,y,range}
   }
   territory.setAttribute('transform',transform)

@@ -605,11 +605,19 @@ function mountPaperMap(p){
 const layoutTerminals=(...args)=>gameCallouts(...args)
 function openMap(inset=null,$=s=>document.querySelector(s)){
  function gameCallouts(ends,...rest){
+  if(world){
+   // Prefer isolated termini. A cluster should not turn into a row of displaced badges.
+   const gap=Math.min(70,34+1.5/scale)
+   const isolated=ends.filter(a=>!ends.some(b=>a!==b&&Math.hypot(a.p[0]-b.p[0],a.p[1]-b.p[1])<gap))
+   const badges=layoutTerminals(isolated,...rest)
+   return badges.filter(a=>!badges.some(b=>a!==b&&Math.hypot(a.a-b.a,a.b-b.b)<gap))
+  }
   const route=selected?.type==='route'?selected:selected?.parent
   return layoutTerminals(!inset&&route&&guide.active?ends.filter(end=>end.f===route):ends,...rest)
  }
 
  const root=inset?.root||$('#game-map'),canvas=$('#gmCanvas'),key=$('#gmKey'),info=$('#gmInfo')
+ let world=null
  const input=$('#gmSearch'),tip=$('#gmTip'),menu=$('#gmLayers')
  const visible=Object.fromEntries(Object.keys(groups).map(k=>[k,k!=='focus'&&k!=='offset']))
  const items=[],index=new Map(),platforms=new Map()
@@ -669,7 +677,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  let lastZoom
  const runs=inset?paperRuns(allRoutes,inset.active,inset.other):null
  if(inset)Object.assign(visible,{markers:false,route:false,network:true,recovered:true,parts:true})
- const reference=inset?{placeNames(){}}:mapTerritory()
+ const reference=inset?{placeNames(){}}:mapTerritory(s=>$(s))
  const phaseStreetPaths=f=>f.paths,references=()=>false,status=()=>'',routeDashed=()=>false,stopSuffix=()=>''
  const tipName=f=>f.name
  function initializeView(){[cx,cy,scale]=scene?[...scene.center,W<620?.72:.95]:inset?fit(runs.map(r=>r.route)):home()}
@@ -678,6 +686,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   $('#gmTowns').removeAttribute?.('transform')
   paintedView=null
   reference.territoryView(cx,cy,scale,W,H,'translate('+(W/2-cx*scale)+' '+(H/2-cy*scale)+') scale('+scale+')',visible.limits,visible.shade,false)
+  if(world){world.route=null;world.boundary(visible.explorable)}
   return ''
  }
  function drawOverlays(out){
@@ -946,7 +955,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     interactive:false,attributionControl:false,trackResize:false,fadeDuration:0
    })
    comparison.on('idle',()=>{if(split)message.textContent=''})
-   comparison.on('error',()=>{if(split)message.textContent='Some modern map details are unavailable.'})
+   comparison.on('error',()=>{if(split)message.textContent='Some '+new Date().getFullYear()+' map details are unavailable.'})
   }catch{
    displayYear(false)
    message.textContent='Split view unavailable. Try switching years.'
@@ -969,7 +978,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   todayOn=today
   root.classList.toggle('today',today)
   years.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(split?1:today?2:0))))
-  if(message)message.textContent=(split&&!comparison)||(today&&!ready)?'Loading modern map...':''
+  if(message)message.textContent=(split&&!comparison)||(today&&!ready)?'Loading '+new Date().getFullYear()+' map...':''
   if(styleReady)syncLandscape()
   if((today||split)&&!modern&&!loading)attempted=false
   prepareComparison()
@@ -980,7 +989,9 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   attempted=true
   loading=true
   try{
-   const [,style]=await Promise.all([loadMapLibre(),landscapeStyle()])
+   const [,source]=await Promise.all([loadMapLibre(),landscapeStyle()])
+   const reader=inset&&document.documentElement?.classList.contains('atlasSite')
+   const style=reader?worldStyle(source):source
    if(disposed||(!inset&&playNavigation)){attempted=false;return}
    if(inset){
     for(const layer of style.layers){
@@ -994,7 +1005,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     fullStyle=structuredClone(style)
    }
    layers=style.layers.map(layer=>{
-    const group=landscapeGroup(layer.id)
+    const group=reader&&layer.id==='streams'?'water':landscapeGroup(layer.id)
     const original=layer.layout?.visibility||'visible'
     if(!todayOn&&(!group||!visible[group]))layer.layout={...layer.layout,visibility:'none'}
     return {id:layer.id,group,original}
@@ -1010,7 +1021,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    modern.on('error',()=>{
     if(disposed||modern!==instance)return
     root.classList.remove('landscape')
-    if(message&&todayOn)message.textContent='Some modern map details are unavailable.'
+    if(message&&todayOn)message.textContent='Some '+new Date().getFullYear()+' map details are unavailable.'
    })
    modern.on('idle',()=>{
     if(disposed||modern!==instance||!modern.isStyleLoaded())return
@@ -1024,7 +1035,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    if(disposed)return
    if(todayOn||split){
     displayYear(false)
-    message.textContent='Modern map unavailable. Check your connection and retry.'
+    message.textContent=new Date().getFullYear()+' map unavailable. Check your connection and retry.'
    }
   }finally{loading=false}
  }
@@ -1048,6 +1059,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     output.textContent=number+unit
    }
    if(zoom.value!==value)zoom.value=value
+  }
+  if(world){
+   world.paint({cx,cy,scale,z,selected,visible,screen,path,route:world.route})
+   return
   }
   if(!modern)startLandscape()
   if(modern){
@@ -1103,6 +1118,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   }
   if(f)pick(f,false);else clear()
  }
+ // The shared camera reads this media query at the start of each flight.
+ const matchMedia=typeof window!=='undefined'&&typeof window.matchMedia==='function'?query=>
+  query==='(prefers-reduced-motion: reduce)'&&document.documentElement?.classList.contains('lessMotion')
+   ?{matches:true}:window.matchMedia(query):undefined
  /*:surface*/
  if(inset){
 
@@ -1192,6 +1211,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     '<div class="departures">'+board.starts.map(t=>'<span>'+time(t+offset)+'</span>').join('')+'</div></details>'
  }
  function describe(f){
+  if(world){
+   const card=world.describe(f)
+   if(card)return card
+  }
   if(f.facility)return '<strong>'+esc(f.facility.id)+'</strong><h2>'+esc(f.name)+'</h2>'+button('data-facility="'+f.target+'"','Open '+(f.facility.tab==='yards'?'yard':'station'))
   if(f.railScope)return '<strong>Railroad</strong><h2>'+esc(f.name)+'</h2>'+button('data-rail="'+f.railScope+'"','Inspect track')+waypoint(f)
   if(f.bridge)return '<strong>'+(f.bridge.valley?'Road bridge':'Railroad bridge')+'</strong><h2>'+esc(f.name)+'</h2>'+button('data-bridge="'+f.bridge.id+'"','Inspect crossing')+waypoint(f)
@@ -1223,7 +1246,8 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  }
  function resetMapSearch(){
   mapQuery=''
-  if(!root.hidden){
+  if(world)world.resetSearch()
+  if(!root.hidden&&(!world||world.full)){
    input.value=''
    $('#atlasSearch span').textContent=''
   }
@@ -1252,16 +1276,20 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   }
   fade();selected=f;resetMapSearch();tip.hidden=true
   panel((guide.active&&guide.nested?button('data-action="back" class="tripBack"','‹ Back'):'')+describe(f))
-  if(f.type==='route')move(fit([f],true),530)
+  if(world&&f.atlasKey){
+   const view=fit([f],true)
+   move(target(f.center,Math.min(view[2],f.type==='place' ? .25:1.5),viewport(true)),420)
+  }
+  else if(f.type==='route')move(fit([f],true),530)
   else if(f.parent)move(target(f.center,Math.max(1.35,scale),viewport(true)),490)
   else if(fly||guide.active){
    const view=fit([f],true)
    move(target(f.center,f.bridge ? .65:Math.min(view[2],f.area ? .09:f.type==='place'&&!guide.active ? .04:1.1),guide.active?guide.available():viewport(true)))
   }else queue()
  }
- function search(){
+ function search(value){
   guide.reset()
-  mapQuery=input.value
+  mapQuery=typeof value==='string'?value:input.value
   const q=normalize(mapQuery)
   if(!q)return clear()
   if(selected)fade()
@@ -1285,7 +1313,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   visible.parts=visible.building
   focus=visible.focus
   key.hidden=!focus
-  for(const el of $$('[data-show]'))el.checked=visible[el.dataset.show]
+  for(const el of world?menu.querySelectorAll('[data-show]'):$$('[data-show]'))el.checked=visible[el.dataset.show]
   queue()
  }
  $('#gmChoices').innerHTML=Object.entries(groups).map(([k,label])=>
@@ -1299,7 +1327,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  key.innerHTML=allRoutes.filter(r=>r.line).map(r=>button('data-go="'+r.n+'" style="background:'+r.color+'" aria-label="'+esc(r.name)+'" title="'+esc(r.name)+'"',r.line)).join('')
  menu.onchange=e=>{
   const k=e.target.dataset.show
-  if(!Object.hasOwn(groups,k))return
+  if(!Object.hasOwn(groups,k)&&!(world&&k==='explorable'))return
   fade()
   visible[k]=e.target.checked
   if(k==='focus'&&visible.focus)visible.route=true
@@ -1360,9 +1388,11 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   }
   if(gm==='layers'){
    const open=menu.hidden
-   clear();menu.hidden=!open;control('layers').setAttribute('aria-expanded',open);return
+   if(world)info.hidden=open||!selected
+   else clear()
+   menu.hidden=!open;control('layers').setAttribute('aria-expanded',open);return
   }
-  if(gm==='close'){const layer=!menu.hidden;clear();(layer?control('layers'):canvas).focus()}
+  if(gm==='close'){const layer=!menu.hidden;if(world&&layer){closeMenu();info.hidden=!selected}else clear();(layer?control('layers'):canvas).focus()}
   if(gm==='in'||gm==='out')zoom(gm==='in'?1.5:1/1.5)
   if(gm==='home'||gm==='outlook'){clear();move(gm==='home'?home():fit(features),540)}
  })
@@ -1390,7 +1420,28 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(guide.active&&e.key==='Escape'&&guide.nested){e.preventDefault();guide.back();return}
   basicKey(e)
  }
- return {journeyView,resize,guide,search,submit,setScene,pulse,showRail:f=>pick(f),showBridge:id=>pick(items.find(t=>t.bridge?.id===id)),get onboard(){return scene?.vehicles?.some(v=>v.current)},get canVisit(){return scene?.canVisit},selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
+ // All four reader hosts move the same interactive surface, including its
+ // event handlers. Only a temporary inline inspection borrows a pinned camera.
+ function connect(reader){
+  world=reader
+  $=s=>root.querySelector(s)||document.querySelector(s)
+  visible.explorable=false
+  visible.shade=false
+  sync()
+  return {
+   pick,
+   capture:()=>({camera:flight?.to||[cx,cy,scale],selected,visible:{...visible},day,returnBoard}),
+   restore(state){
+    clear()
+    Object.assign(visible,state.visible)
+    day=state.day;returnBoard=state.returnBoard
+    selected=state.selected
+    if(selected)panel(describe(selected))
+    sync();move(state.camera,0)
+   }
+  }
+ }
+ return {journeyView,resize,connect,routes:allRoutes,guide,search,submit,setScene,pulse,showRail:f=>pick(f),showBridge:id=>pick(items.find(t=>t.bridge?.id===id)),get onboard(){return scene?.vehicles?.some(v=>v.current)},get canVisit(){return scene?.canVisit},selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
 }
 
 let mapQuery=''
@@ -1417,22 +1468,32 @@ function searchMode(label,placeholder,value,update,submit){
   searchInput.blur()
  }
 }
-function page(route){
+const atlasTabs=$$('[data-tab]')
+function page(route,restore=false){
+ if(!website)return renderPage(route,route)
+ website.move(route,restore,()=>{
+  const target=website.begin(route)
+  renderPage(target,route)
+  website.finish(route,restore)
+ })
+}
+function renderPage(route,requested){
  atlasAudit.dismiss()
  closeAtlasMenu()
- if($('#atProgress').open)$('#atProgress').close()
+ $('#atProgress').hidden=true
  streetPages.before(route)
  bridgePages.dispose()
  facilityPages.before(route)
  terrainPages.dispose()
  const [tab,key]=(playNavigation?'game-map':route).split('/')
- for(const b of $$('[data-tab]')){
+ for(const b of atlasTabs){
   const active=b.dataset.tab===tab
   b.setAttribute('aria-pressed',active)
   if(active){
    $('#atStreets').setAttribute('aria-pressed',tab==='streets')
    $('#atBrowse').textContent=['game-map','streets'].includes(tab)?'Browse':(b.textContent||tab).trim()
   }
+  if(website&&b.dataset.tab==='game-map')continue
   $(b.dataset.tab==='buildings'?'#buildingDirectory':'#'+b.dataset.tab).hidden=!active
  }
  searchBox.hidden=true
@@ -1442,23 +1503,29 @@ function page(route){
  if(tab==='railroads'){if(paper)dismissPaper();return railPages.show(route)}
  if(tab==='terrain'){if(paper)dismissPaper();return terrainPages.show(key)}
  if(tab==='bridges'){if(paper)dismissPaper();return bridgePages.show(key)}
- if(tab==='streets'){if(paper)dismissPaper();return streetPages.show(route)}
+ if(tab==='streets'){
+  if(paper)dismissPaper()
+  return streetPages.show(route,website&&{intersections:'junctions',streets:'streets'}[requested])
+ }
  if(paper&&key===paper.id&&tab==='routes')return paperRoute(route)
- if(paper){dismissPaper();if(route==='routes')return}
+ if(paper){
+  dismissPaper()
+  if(route==='routes'&&!website){
+   searchBox.hidden=false
+   return
+  }
+ }
+ if(tab==='coverage'&&atlasAudit.on)showAtlasProgress()
  if(tab==='routes'){
   if(!key||!book.length)showRoutes()
   const record=book.find(r=>pamphletId(r)===key)
-  if(record){openPaper(record,$('[data-paper="'+key+'"]'),route);return}
+  if(record){if(website)searchBox.hidden=true;openPaper(record,$('[data-paper="'+key+'"]'),route);return}
  }
  if(tab==='game-map'){
-  searchMode('Search the game map','Street, building, stop or route',mapQuery,map.search,map.submit)
+  searchMode('Search the World Map','Street, building, stop or route',mapQuery,map.search,map.submit)
   map.resize()
   if(playNavigation){paperMap=null;pendingLine=null;map.guide.enter(route);return}
-  if(facilityPages.pending){map.showRail(facilityPages.pending);facilityPages.pending=null}
-  if(railPages.pending){map.showRail(railPages.pending);railPages.pending=null}
-  if(bridgePages.pending){map.showBridge(bridgePages.pending);bridgePages.pending=null}
-  if(paperMap){map.journeyView(paperMap);paperMap=null}
-  if(pendingLine){map.selectLine(pendingLine);pendingLine=null}
+  applyMapRequest()
  }
  window.scrollTo(0,0)
 }
@@ -1495,8 +1562,8 @@ function setNavigation({game,playing,parentPanel,travel,canWindow,floating,compa
 }
 const filePreview=!embedded&&window.parent&&window.parent!==window
 let previewTab='routes'
-const validRoute=s=>/^(?:game-map|routes(?:\/[a-z0-9-]+){0,6}|stations(?:\/ST-\d+(?:\/T\d+)?)?|yards(?:\/YD-\d+(?:\/T\d+)?)?|railroads(?:\/RR-[0-9]+(?:\/[MSPCXYLT][0-9]+)?)?|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:RD-[0-9]+(?:\/S[0-9]+)?|(?:IN|AL|SR)-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
-const readTab=()=>filePreview?previewTab:validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
+const validRoute=s=>/^(?:coverage|game-map|routes(?:\/[a-z0-9-]+){0,6}|stations(?:\/ST-\d+(?:\/T\d+)?)?|yards(?:\/YD-\d+(?:\/T\d+)?)?|railroads(?:\/RR-[0-9]+(?:\/[MSPCXYLT][0-9]+)?)?|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:(?:RD|AL|SR)-[0-9]+(?:\/S[0-9]+)?|IN-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
+const readTab=()=>filePreview?previewTab:website?website.resolve(location.hash.slice(1)):validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
  const control=command=>window.parent.postMessage({type:'game-time',command},'*')
  // Navigation keys always belong to the map. Walking keys are shared only
@@ -1546,12 +1613,13 @@ if(embedded){
    map.setScene(e.data.scene,e.data.day,e.data.travel)
   }
   if(e.source===window.parent&&typeof e.data==='string'&&e.data.startsWith('atlas:view:')&&validRoute(e.data.slice(11))){
-   page(e.data.slice(11))
+   const requested=e.data.slice(11)
+   page(requested==='coverage'&&!atlasAudit.on?'game-map':requested)
    if(playNavigation)requestAnimationFrame(()=>window.parent.postMessage('game-map:shown','*'))
   }
  })
  window.parent.postMessage('atlas:ready','*')
-}else window.addEventListener('hashchange',()=>page(readTab()))
+}else window.addEventListener('hashchange',()=>page(readTab(),true))
 function closeAtlasMenu(){
  $('#atBrowse').setAttribute('aria-expanded','false')
 }
@@ -1567,13 +1635,27 @@ document.addEventListener('keydown',e=>{
  }
 })
 for(const b of $$('[data-tab]'))b.onclick=()=>{closeAtlasMenu();navigateAtlas(b.dataset.tab)}
+function applyMapRequest(){
+ if(facilityPages.pending){map.showRail(facilityPages.pending);facilityPages.pending=null}
+ if(railPages.pending){map.showRail(railPages.pending);railPages.pending=null}
+ if(bridgePages.pending){map.showBridge(bridgePages.pending);bridgePages.pending=null}
+ if(paperMap){map.journeyView(paperMap);paperMap=null}
+ if(pendingLine){map.selectLine(pendingLine);pendingLine=null}
+}
 function navigateAtlas(tab){
+ if(website&&tab==='game-map'&&(facilityPages.pending||railPages.pending||bridgePages.pending||paperMap||pendingLine)){
+  website.world.pin()
+  return applyMapRequest()
+ }
  if(tab==='routes'&&paper&&streetPages.returnLink)tab=streetPages.returnLink
  if(embedded)return window.parent.postMessage('atlas:'+tab,'*')
- if(tab===readTab())return
+ if(tab===readTab()||website&&website.resolve(tab)===readTab())return
  if(filePreview)previewTab=tab
- else history.pushState(null,'','#'+tab)
- page(tab)
+ else {
+  website?.remember()
+  history.pushState(null,'','#'+tab)
+ }
+ page(website?website.resolve(tab):tab)
 }
 function leave(){
  if(filePreview)return navigateAtlas('routes')
@@ -1582,7 +1664,7 @@ function leave(){
 }
 $('#back').onclick=e=>{e.preventDefault();if(playNavigation)window.parent.postMessage('play:resume','*');else leave()}
 document.addEventListener('keydown',e=>{
- if(atlasAudit.open||$('#atProgress').open)return
+ if(atlasAudit.open)return
  if(playNavigation&&e.key.toLowerCase()==='n'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')&&!$('#playClock').hidden){
   e.preventDefault()
   if(map.onboard)window.parent.postMessage('play:journey','*')
@@ -1593,15 +1675,17 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();leave();return
  }
  if(e.key!=='Escape'||e.defaultPrevented)return
- if(paper||$('#photoZoom')?.open)return
+ if(e.defaultPrevented||e.target.closest('#worldPanel')||paper||$('#photoZoom')?.open||website?.cards.box.open)return
  for(const tab of ['stations','yards'])if(readTab().startsWith(tab+'/')){e.preventDefault();return navigateAtlas(readTab().split('/').slice(0,-1).join('/'))}
  if(!$('#railroads').hidden&&readTab().startsWith('railroads/')){e.preventDefault();return navigateAtlas('railroads')}
  if(!$('#terrain').hidden&&readTab().startsWith('terrain/')){e.preventDefault();return navigateAtlas('terrain')}
  if(!$('#bridges').hidden&&readTab().startsWith('bridges/')){e.preventDefault();return navigateAtlas('bridges')}
  if(!$('#streets').hidden&&streetPages.detail){e.preventDefault();return navigateAtlas('streets')}
- e.preventDefault();leave()
+ if(!website){e.preventDefault();leave()}
 })
 const atlasAudit=createAtlasAudit()
-$('#atReport').onclick=openAtlasProgress
+if(embedded||filePreview)$('#atReport').onclick=()=>navigateAtlas('coverage')
+const website=!embedded&&!filePreview&&document.documentElement?createAtlasWebsite():null
+if(website)$('#gmLayers').insertAdjacentHTML('beforeend',evidenceLink(mapSources(),'Map sources'))
 page(readTab())
 if(filePreview)$('#back').hidden=true

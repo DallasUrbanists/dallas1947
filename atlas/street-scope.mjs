@@ -53,7 +53,7 @@ export function resolveStreet(register,query,{from,to,side='both',district}={}){
  }
  for(const s of selected){
   s.faces=s.faces.filter(f=>(!face||f.id===face.id)&&(key(side)==='both'||key(side)===f.side))
-  if(!s.faces.length)throw Error('Invalid block face: '+side)
+  if(!s.faces.length&&key(side)!=='both')throw Error('Invalid block face: '+side)
  }
  const runs=[]
  for(const s of selected){
@@ -61,7 +61,7 @@ export function resolveStreet(register,query,{from,to,side='both',district}={}){
   if(!prior||prior.to!==s.from||prior.unresolved||s.unresolved)runs.push([])
   runs.at(-1).push(s)
  }
- const intersections=Object.fromEntries(selected.flatMap(s=>[s.from,s.to]).map(id=>[id,street.intersections[id]]))
- return {street:street.id,name:street.name,section:section?.id,junction,reference:street.reference,
+ const intersections=Object.fromEntries(selected.flatMap(s=>[s.from,s.to]).filter(Boolean).map(id=>[id,street.intersections[id]]))
+ return {street:street.id,name:street.name,type:street.type,area:street.area,blocks:street.blocks,ref:street.ref,publicAccess:street.publicAccess,section:section?.id,junction,reference:street.reference,
   intersections,runs,gaps:(street.gaps||[]).filter(g=>intersections[g.from]&&intersections[g.to])}
 }

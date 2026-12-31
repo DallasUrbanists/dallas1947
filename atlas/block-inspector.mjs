@@ -17,24 +17,6 @@ function adapters(grid){
   mix:(a,b,t)=>a+(b-a)*t,clamp:(x,l,h)=>Math.min(h,Math.max(l,x))})
 }
 
-function accessRecords(details,blocks){
- const plans=json('roadmap/plan-buildings'),clover=plans.updates['trace-canton-east']
- const [name,path,area]=plans.extras.find(([name])=>name==='Taylor Alley')
- const rows=[
-  {id:'AL-001',name:clover.name,path:clover.points,area:clover.location,ref:'Deep Ellum street plans'},
-  {id:'AL-002',name,path,area:'Deep Ellum · '+area.split(', ')[1],ref:'Sanborn · 23 and 24'},
-  ...details.access
- ]
- const ids=new Set()
- for(const o of rows){
-  if(ids.has(o.id)||o.blocks?.some(id=>!blocks[id])||!o.area||!o.ref||
-    (o.kind==='Service road'?!/^SR-\d+$/.test(o.id)||!o.name||o.publicAccess!==true:!/^AL-\d+$/.test(o.id)))
-   throw Error('Invalid access record '+o.id)
-  ids.add(o.id)
- }
- return rows.map(o=>({kind:'Alley',name:'Unnamed alley',publicAccess:null,...o}))
-}
-
 export function inspectBlocks({grid,observations,network},register,review){
  const {metres,relief,surveyFeet,atlasFeet,lampSites,motorJunctions}=adapters(grid)
  const lamps=lampSites.filter(p=>!p.axis).map(p=>({...metres(p),sign:Math.abs(p.d)===10.6}))
@@ -100,7 +82,7 @@ export function inspectBlocks({grid,observations,network},register,review){
   return {id:face.id,side:face.side,cells,sites:sitesOnFace.sort((a,b)=>a.interval[0]-b.interval[0])}
  }
  for(const road of register.streets){
-  const rows=road.segments.filter(s=>!s.unresolved)
+  const rows=road.segments.filter(s=>s.survey&&!s.unresolved)
   const uses=new Map()
   for(const s of rows){
    const o=obs.get(s.survey)
@@ -203,5 +185,5 @@ export function inspectBlocks({grid,observations,network},register,review){
   if(!face?.sites.some(t=>t.key===d.building))throw Error('Missing frontage '+d.face)
   face.access={building:d.building,driveways:d.driveways,loading:d.loading}
  }
- return {blocks,junctions,access:accessRecords(details,blocks)}
+ return {blocks,junctions}
 }

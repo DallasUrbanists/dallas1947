@@ -242,8 +242,9 @@ function direct(field,sheet){
  rendererReady(gl.getParameter(gl.MAX_TEXTURE_SIZE),false)
  const depth=cityDepth(false,gl.getExtension('EXT_frag_depth'))
  const fragment=depth+(normals?'#extension GL_OES_standard_derivatives : enable\n#define CITY_NORMALS\n':'')+fs
+ const ext=gl.getExtension('ANGLE_instanced_arrays')
  const program=gl.createProgram()
- for(let [t,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fragment]] as any){
+ for(let [t,source] of [[gl.VERTEX_SHADER,ext?walkVertex(vs):vs],[gl.FRAGMENT_SHADER,fragment]] as any){
   let shader=gl.createShader(t);gl.shaderSource(shader,source);gl.compileShader(shader)
   if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader))
   gl.attachShader(program,shader)
@@ -270,6 +271,7 @@ function direct(field,sheet){
  gl.uniform1f(opacity,1)
  let reveal=[0,0,0,0],noReveal=[0,0,0,0]
  return {
+  pedestrians:ext?pedestrianStream(gl,ext,program,pu,ru):null,
   resize(w,h){cvs.width=w;cvs.height=h;gl.viewport(0,0,w,h)},
   start(e,l,s,o){reveal=o;gl.uniform4fv(shift,playShift);gl.uniform4fv(au,rideFrame?.axis??noReveal);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4fv(eu,e);gl.uniform4fv(lu,l);lightKeys.forEach((k,i)=>gl.uniform4fv(su[i],s[k]))},
   create(b,fadeable=false){
@@ -570,12 +572,14 @@ function graphics(useBabylon){
    }
    drawHotel(eye)
    const pcc=rideFrame?.v.key==='pcc'
+   if(!crowdActive){
    const tramPlace=vehiclePlacement(train,tr,models[2])
    if(pcc)occupied.draw(models[2],tramPlace)
    else draws[2](tramPlace,!seatedView())
    for(let s of [-1,1])for(let e of [-1,1])for(let j of [-1,1]){
      let p=world(tr,s*1.204,5.697*e+j*(.286+(s===1?train.door:0)*.538))
      draws[3]([p.x,tramPlace[1],p.z,tr.yaw],!pcc&&!seatedView(),pcc?cabinOpacity(s>0?'right':'left'):1)
+   }
    }
    for(let p of cars)if(dist(cam,p)<128){if(p.key>4)moving('auto'+p.key,p);else draws[4+p.key](vehiclePlacement(p,poseM(p),models[4+p.key]),!seatedView())}
    if(Math.hypot(eye.x-792,eye.z-44)<districtView()+140){
@@ -609,7 +613,7 @@ function graphics(useBabylon){
     }
     signals.get(aspect)([0,0,0,0],!seatedView())
    }
-   const g=new Batch();drawLocalPoles(g,nearby,train)
+   const g=new Batch();if(!crowdActive)drawLocalPoles(g,nearby,train)
    const id=g.p.length
    if(id){
      if(!wires.has(id)){
@@ -618,7 +622,8 @@ function graphics(useBabylon){
      }
      const [b,f]=wires.get(id);b.p.set(g.p);b.dirty=true;f([0,0,0,0],!seatedView())
    }
-   drawCast(t,playShift[1]?{...cam,zoom:visibleZoom}:cam,train,persons,submit)
+   drawCast(t,playShift[1]?{...cam,zoom:visibleZoom}:cam,train,persons,submit,r.pedestrians,eye)
+   r.pedestrians?.flush()
    if(served)draws[9](placement([18.062,1.196,19.315,0]))
    r.end()
  }

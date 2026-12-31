@@ -26,7 +26,7 @@ if(name){
 }else{
  const lines=['# Street register · downtown coverage','',
   'March 2, 1947 · Phase 09 · Register version '+register.version,'',
-  'These are bounded audits of downtown survey coverage. The endpoints do not assert historical street termini. Geometry remains in the survey and game sources. All directions follow the fixed west-to-east reference. F1 is north and F2 is south.','',
+  'These are bounded audits of downtown survey coverage. The endpoints do not assert historical street termini. Geometry remains in the survey and game sources. For surveyed blocks, directions follow the fixed west-to-east reference. F1 is north and F2 is south.','',
   '**Main Street, Market to Austin, both sides** — RD-001-S003, IN-003 to IN-004. Select RD-001-S003-F1 or RD-001-S003-F2 for a single face. See the [usage guide](street-register.md) for queries and validation rules.','',
   '## Coverage','',
   '| Street | Street ID | Named sections | Segments | Junctions | Grid pieces |',
@@ -45,6 +45,10 @@ if(name){
   'A shared grid piece cannot be modified in isolation. Check all associated segments before editing. Multiple-piece matches are source associations, not exact curb positions.','')
  for(const o of issues)lines.push('- **'+o.id+'** — '+o.reason)
  for(const s of register.streets){
+  if(s.area){
+   lines.push('','## '+s.name+' · '+s.id,'',s.area+' · '+s.ref,'',s.segments.map(t=>t.id+' · '+t.source).join(', ')||'Linked blocks · '+s.blocks.join(', '))
+   continue
+  }
   lines.push('','## '+s.name,'','| Segment | From | To | Survey | Grid | D08 sheets | Survey evidence |',
    '|---|---|---|---|---|---|---|')
   for(const o of s.segments){

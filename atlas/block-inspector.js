@@ -195,19 +195,21 @@ const blockInspector=(()=>{
  function connections(r,s){
   const rows=s?[s]:r.rows
   const ids=[...new Set(rows.flatMap(t=>[t.from,t.to]))]
-  const access=city.streetRegister.access.filter(o=>rows.some(t=>o.blocks?.includes(t.id)))
+  const access=city.streetRegister.streets.filter(o=>rows.some(t=>o.blocks?.includes(t.id)))
   const link=(id,label)=>`<button data-go="streets/${id}">${esc(label)} ↗</button>`
   return `<h3>${ids.length} intersections</h3>
    <div class="rdLines" role="group" aria-label="Connecting intersections">${ids.map(id=>link(id,r.intersections[id])).join('')}</div>
    ${access.length?`<h3>Alleys &amp; service roads</h3>
     <div class="rdLines" role="group" aria-label="Alleys and service roads">${access.map(o=>link(o.id,o.name+' · '+areaName(o))).join('')}</div>`:''}`
  }
- function card(o,thumbnail){
+ function card(o,thumbnail,target='streets/'+o.id){
   return `<article class="rdCard" style="--accent:var(--green)">${thumbnail}<div class="rdBody"><div class="overline auditOnly">${o.id}</div>
-    <h2><button data-go="streets/${o.id}">${esc(o.name)}</button></h2>
-    <p>${o.area?esc(areaName(o)):o.approaches.length+' approaches'}</p><strong>${o.area?'View access record':'Inspect intersection'} →</strong></div></article>`
+    <h2><button data-go="${target}">${esc(o.name)}</button></h2>
+    <p>${o.area?esc(areaName(o)):o.approaches.length+' approaches'}</p><strong>${o.area?'View street':'Inspect intersection'} →</strong></div></article>`
  }
- function record(root,o,data){
+ function record(root,o,data,segment){
+  const paths=(segment?[segment]:o.rows||[]).map(s=>s.points)
+  const distance=paths.reduce((sum,p)=>sum+p.slice(1).reduce((n,[x,y],i)=>n+Math.hypot(x-p[i][0],y-p[i][1]),0),0)
   const link=id=>{
    const r=data.find(r=>r.id===id.slice(0,6)),s=r.rows.find(t=>t.id===id)
    return `<button data-go="${blockLink(id)}">${esc(r.name)} · ${esc(r.intersections[s.from])} – ${esc(r.intersections[s.to])} ↗</button>`
@@ -215,14 +217,16 @@ const blockInspector=(()=>{
   document.title=o.name+' · Streets · Dallas 1947'
   root.innerHTML=`<button class="rdBack" data-go="streets">← All streets</button>
    <h1>${esc(o.name)}</h1><p><span class="auditOnly">${o.id} · </span>${esc(areaName(o)||'Intersection')}</p>
-   ${evidenceLink({title:o.name,context:o.id,kind:o.area?'Access record':'Intersection record',
+   ${evidenceLink({title:o.name,context:o.id,kind:o.area?'Street record':'Intersection record',
     basis:o.area?o.area+' · '+o.ref:'Sidewalk geometry and traffic controls describe the game.',
     related:o.corners?.map(t=>t.side+' · '+(t.site||'No footprint')+' · '+t.face).join(', '),
-    open:o.area?(!o.path?'The exact route is unknown. ':'')+(o.publicAccess===true?'':'Public access in 1947 is unknown. ')+'Width and paving are unknown.':
+    open:o.area?(!paths.length?'The exact route is unknown. ':'')+(o.publicAccess===true?'':'Public access in 1947 is unknown. ')+'Width and paving are unknown.':
      (o.limit==null?'Limits unresolved in the shared street model. ':'')+'Historical junction details remain unknown.'})}
    <div class="rdSplit biRecord"><section class="rdRead bi">
-   ${o.area?`<h2>${esc(o.kind)}</h2>
-    <p>${o.path?'Mapped run · '+ft(o.path.slice(1).reduce((n,[x,y],i)=>n+Math.hypot(x-o.path[i][0],y-o.path[i][1]),0)):''}</p>
+   ${o.area?`<h2>${esc(o.type)}</h2>
+    ${paths.length?`<p>Mapped length · ${ft(distance)}</p>`:''}
+    ${segment?`<p>${esc(segment.id)}</p><button data-go="streets/${o.id}">Street overview ↗</button>`:
+     o.rows.map(s=>`<button data-go="streets/${o.id}/${s.id.split('-').at(-1)}">Segment ${s.id.split('-').at(-1)} ↗</button>`).join('')}
     ${o.publicAccess===true?'<p>Public access</p>':''}`:
     `<h2>Connected approaches</h2>${o.approaches.map(v=>`<p>${esc(v)}</p>`).join('')}
     ${o.limit==null?'':'<h3>Junction surface</h3><p>'+ft(o.limit)+' each way along the street from the junction centre.</p>'}

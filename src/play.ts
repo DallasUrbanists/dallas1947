@@ -63,6 +63,10 @@ function notify(msg,kind='status'){
 }
 function travelNotice(msg){notify(msg,'travel')}
 function refresh(activeFrame=false){
+ if(crowdActive){
+  train=transit(sec);services=[];regional=[];travelers=[]
+  roadFrame();return
+ }
  train=transit(sec);services=localTraffic(sec,activeDay).concat(electricTraffic(sec,activeDay),coachTraffic(sec,activeDay))
  regional=MILESTONE>=4?regionalActors(sec,activeDay):[]
  if(relief.active)assignVehicleLevels([train,...services,...regional])
@@ -98,6 +102,7 @@ const mainAkardStart={x:690.72,z:96.806,yaw:1.7166,pitch:.2006}
 const positionKey='dallas1947.position.v1'
 let nextPositionSave=0
 function savePosition(){
+ if(crowdActive)return
  if(blink)return
  if(mode==='intro'||trial||mapOnly)return
  const p={...surfaceTag(player),x:player.x,z:player.z,yaw:indoorRig?.yaw??player.yaw,
@@ -512,7 +517,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  if($('gameLoading').open)return
  if(panel==='atlas'&&!splitMap)return // The full map owns Escape and its own focus.
  let k=e.key.toLowerCase()
- if(e.isComposing||e.defaultPrevented||timeShortcut(e,k))return
+ if(e.isComposing||e.defaultPrevented||crowdKey(e)||timeShortcut(e,k))return
  if(splitMap&&panel==='atlas'){
   if(e.ctrlKey||e.altKey||e.metaKey)return
   if(k==='escape'||k==='m'){e.preventDefault();if(!e.repeat)closeAtlas();return}
@@ -685,6 +690,7 @@ function tick(now){
      slowFor=Math.max(0,slowFor+(delta>0.1?delta:-delta*2))
      if(slowFor>6){slowWarned=true;notify('3D is running slowly. Try a shorter draw distance in Settings.')}
     }
+    if(crowdActive&&!simulation.paused){roadClock+=Math.min(delta,.25);advanceWave(Math.min(delta,.25))}
     advanceSimulation(delta)
     let dt=Math.min(delta,.16)
     if(!sceneInput())dt=0
@@ -707,7 +713,7 @@ function tick(now){
    if(panel)refreshLivePanel(now)
    else livePage=''
    if(!simulation.paused)soundFrame(cam)
-   if(!panel)recordFrame(delta,now)
+   if(!panel){recordFrame(delta,now);if(crowdActive)waveReport(delta)}
   }
  }
  requestAnimationFrame(tick)
@@ -745,6 +751,7 @@ async function boot(){
  $('enterSpinner').hidden=true;$('enterArrow').hidden=false
  $('enter').disabled=false
  requestAnimationFrame(tick)
+ // REVIEW_LAUNCH
  if(pendingGameLaunch){
    const launch=pendingGameLaunch
    pendingGameLaunch=null

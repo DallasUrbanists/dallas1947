@@ -190,7 +190,7 @@ function uiPage(which){
  }else if(which==='confirm-home'){
    const saved=readPosition()
    out.innerHTML=uiSub(saved&&saved.day===activeDay&&saved.sec===sec?'You can continue this exploration from the title screen.':'Your current position could not be saved on this device.')+'<button class="primary" id="confirmHome">Return to title</button><button class="uiQuiet" id="cancelHome">Cancel</button>'
-   uiBind('confirmHome',()=>{saveSession();disableMotion();autoTried=false;viewing=false;riding=null;mode='intro';restartTitle();updateTitleAction();sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',uiBack)
+   uiBind('confirmHome',()=>{saveSession();if(crowdActive)crowdStop();disableMotion();autoTried=false;viewing=false;riding=null;mode='intro';restartTitle();updateTitleAction();sec=originTime+3;refresh();resume();$('hud').hidden=true;$('intro').hidden=false;releaseLook();$('enter').focus()});uiBind('cancelHome',uiBack)
  }
 }
 const uiNewPages=['nearby','location','passenger','timetable','controls','hud-settings','neighborhoods','platforms','railroads','coaches','buses','streetcars','graphics','game-menu','experience','transit','interurbans','journeys','settings','input-choice','confirm-home']

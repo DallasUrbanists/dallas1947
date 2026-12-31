@@ -1,3 +1,4 @@
+const toggleAudit=require('./atlas-preferences.cjs')
 // Run after build with Playwright and Chrome. Exercise both entry points offline.
 const assert=require('node:assert/strict'),fs=require('node:fs'),{chromium}=require('playwright')
 const {pathToFileURL}=require('node:url')
@@ -27,7 +28,7 @@ async function run(){
   const rows=p.locator('.ut:visible .utRows article')
   await visit('stations','#stations .rdCard')
   await p.fill('#gmSearch','Sunbeam')
-  await p.click('#stations .rdCard button')
+  await p.click('#stations .rdCard h2 button')
   assert.equal(await rows.count(),43)
   assert.equal(await rows.locator('.utName img[src^="data:image/"]').count(),43)
   await rows.first().locator('img').evaluate(img=>img.decode())
@@ -80,11 +81,11 @@ async function run(){
   await p.selectOption('#yards .utFilters select:last-child','Clear')
   assert.equal(await rows.count(),11)
   assert.equal(await p.locator('.utReplay option').count(),11)
-  await p.click('#auditTools input')
+  await toggleAudit(p)
   await p.click('#yards .rdHeading .claimBadge')
   assert.match(await p.innerText('#atlasEvidence'),/freight tracks/)
   await p.keyboard.press('Escape')
-  await p.click('#auditTools input')
+  await toggleAudit(p)
   await p.click('#yards [data-facility="buildings/Union"]')
   await p.click('#buildingDirectory [data-union-station]')
   await p.click('#stations [data-ut-map]')
@@ -118,8 +119,8 @@ async function run(){
    row.querySelector('.rdLines button').dataset.facility]))
   assert.equal(new Set(returns.map(([route])=>route)).size,43)
   for(const [route,track] of returns){
-   await visit(route,'.paperDialog[open] .utLinks [data-facility="'+track+'"]')
-   await p.click('.paperDialog[open] .utLinks [data-facility="'+track+'"]')
+   await visit(route,'.paperDialog .utLinks [data-facility="'+track+'"]')
+   await p.click('.paperDialog .utLinks [data-facility="'+track+'"]')
    await p.waitForSelector('#stations .utPick [data-facility="'+track+'"][aria-pressed=true]')
   }
   await p.close()

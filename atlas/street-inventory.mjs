@@ -21,7 +21,7 @@ export function streetInputs(){
   ...map('restored').concat(outlying).map(([name],i)=>({id:network.restored[i],name})),
   ...network.joins,...network.approaches
  ]
- return {manifest:json('atlas/street-register'),grid:json('transport/streets/street'),
+ return {plans:map('plan-buildings'),manifest:json('atlas/street-register'),grid:json('transport/streets/street'),
   observations:map('downtown'),network,names,edits:map('street-edits'),joins:map('street-joins'),
   outlyingSourceRows:outlying.length,repairs:map('street-repairs')}
 }
@@ -84,7 +84,7 @@ export function compileStreets(input=streetInputs()){
  if(surveys.size!==observations.length)throw Error('Duplicate survey ID')
  const reviewed=reviewGrid(grid,observations)
  const register=structuredClone(manifest)
- sorted(register.streets)
+ register.streets.sort((a,b)=>Number(!!a.area)-Number(!!b.area)||a.id.localeCompare(b.id,'en'))
  const ids=new Set(),assigned=new Set(),owners=new Map(),nodeIDs=new Map(),idNodes=new Map()
  function reserve(id){
   if(!id||ids.has(id))throw Error('Duplicate or empty inventory ID: '+id)
@@ -101,6 +101,25 @@ export function compileStreets(input=streetInputs()){
  const issue=(id,reason)=>issues.push({id,reason})
  for(const street of register.streets){
   reserve(street.id)
+  if(street.type==='Service road'&&(!street.name||street.publicAccess!==true||!/^SR-\d+$/.test(street.id)))
+   throw Error('Service road needs a public identity: '+street.id)
+  if(street.type==='Alley'&&!/^AL-\d+$/.test(street.id))throw Error('Invalid alley ID: '+street.id)
+  // A street can be documented before its junctions and block faces are surveyed.
+  street.aliases??=[]
+  street.sections??=[]
+  street.intersections??={}
+  street.catalogRanges??=[]
+  if(street.area&&!Object.keys(street.intersections).length){
+   if(!street.ref||(!street.segments.length&&!street.blocks?.length))throw Error('Missing street location: '+street.id)
+   for(const s of street.segments){
+    reserve(s.id)
+    const path=s.path||input.plans.updates[s.source]?.points||input.plans.extras.find(([name])=>name===s.source)?.[1]
+    if(!s.id.startsWith(street.id+'-S')||!path||path.length<2||!path.every(p=>p.length===2&&p.every(Number.isFinite)))
+     throw Error('Invalid street trace: '+s.id)
+    Object.assign(s,{path,faces:[],grid:[]})
+   }
+   continue
+  }
   const {intersections,segments}=street
   for(const id in intersections)reserve(id)
   for(const s of [...street.sections,...street.catalogRanges||[]])reserve(s.id)
@@ -149,6 +168,8 @@ export function compileStreets(input=streetInputs()){
    if(s.grid.length>1)issue(s.id,'Multiple grid pieces: '+s.grid.join(', '))
   }
  }
+ const blockIDs=new Set(register.streets.flatMap(r=>r.segments.filter(s=>s.survey).map(s=>s.id)))
+ for(const r of register.streets)for(const id of r.blocks||[])if(!blockIDs.has(id))throw Error('Invalid linked block '+id)
  for(const h of register.history){
   reserve(h.id)
   if(!h.successors.length||h.successors.some(id=>!ids.has(id)))throw Error('Invalid successor: '+h.id)
@@ -195,9 +216,10 @@ export function projectStreets(sites){
    alignment:checks.alignment.evidence,dimensions:checks.paving.evidence}
  }
  const inspection=inspectBlocks(input,register,gridReview)
- return {version:register.version,junctions:inspection.junctions,access:inspection.access,streets:register.streets.map(street=>({
-  ...street,district:'Downtown',type:'Street',
-  segments:street.segments.map(({id,from,to,faces,survey,unresolved,vertices,grid,sheets,sharedWith,evidence})=>{
+ return {version:register.version,junctions:inspection.junctions,streets:register.streets.map(street=>({
+  ...street,district:street.district||'Downtown',
+  segments:street.segments.map(({id,from,to,faces,survey,unresolved,vertices,grid,sheets,sharedWith,evidence,path})=>{
+   if(path)return {id,path,faces,pieces:[]}
    const object=sites.get(survey)
    if(unresolved||object===undefined)return {id,from,to,faces,unresolved:true}
    return {id,from,to,faces,object:String(object),vertices,plates:sheets,existence:evidence,

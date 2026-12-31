@@ -111,6 +111,7 @@ assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
 if(process.argv.includes('--movement')){require('./movement.cjs')(state,ids,listeners,ms=>frame(t+=ms));process.exit(0)}
 if(process.argv.includes('--live')){require('./simulation.cjs')(state,ids,listeners,ms=>frame(t+=ms));process.exit(0)}
+if(process.argv.includes('--crowd')){require('./crowd.cjs')(state,listeners);process.exit(0)}
 if(process.argv.includes('--elevation')){require('./elevation.cjs')(state);process.exit(0)}
 if(process.argv.includes('--union')){require('./union.cjs')(state);process.exit(0)}
 if(process.argv.includes('--terrain')){require('./trinity.cjs')(state);process.exit(0)}
