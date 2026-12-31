@@ -83,7 +83,7 @@ function passengerPage(){
   '<button class="chip" id="rideSeat">'+(satDown?'Stand up':'Sit by the window')+'</button>'+
   '<button class="chip" id="rideMap">Route map</button>'+
   '<button class="chip" id="rideSchedule">Timetable</button></div>'+
-  rideControls()+(next?'<ol class="nextCalls">'+next+'</ol>':'')+
+  transferNote()+rideControls()+(next?'<ol class="nextCalls">'+next+'</ol>':'')+
   (mate?'<p class="serviceSummary">Continues as '+transitEsc(mate.code+' '+mate.to)+'</p>':'')+
   connectionList(links,target?.name||name)+'</div>'
  bindRideControls()

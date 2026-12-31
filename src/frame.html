@@ -1109,7 +1109,7 @@ body:is([data-pair=window],[data-pair=side],[data-pair=stack]):not([data-expande
 #sheet #dialog .directSummary{margin:12px 0;padding:10px 12px;border-left:4px solid #215848;background:#e5edd9;color:#123f35;overflow-wrap:anywhere;font:600 16px/1.3 system-ui}
 #sheet #dialog .directSummary small{color:#364b3f;font-size:14px}
 #sheet #dialog .directSummary #directStatus{font-weight:650}
-#sheet #dialog #directResults time{text-align:right;white-space:nowrap}
+#sheet #dialog :is(#directResults,#changeResults) time{text-align:right;white-space:nowrap}
 #sheet #dialog #servicePin:disabled{background:#e3dac5;color:#524738;opacity:1}
 #sheet #dialog .placeBoard{border-top:1px solid var(--px-rule);margin-top:12px}
 #sheet #dialog .placeBoard summary{min-height:44px;padding:13px 2px;cursor:pointer;font:600 15px system-ui;color:var(--px-green)}

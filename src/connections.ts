@@ -86,9 +86,13 @@ function stepDown(){
  const v=riding
  if(!v)return
  const r=operatingLine(v.route),j=Math.min(v.stop,r.stops.length-1),q=v.platform||r.stops[j]
- if(v.electricRail&&!q.localCall){if(leaveElectric(r))notify('Interurban Terminal  ·  Dallas');return}
+ const change=v.open&&rideTarget?.i===j?pendingChange():null
+ if(v.electricRail&&!q.localCall){
+  if(leaveElectric(r)){notify('Interurban Terminal  ·  Dallas');finishChange(change)}
+  return
+ }
  if(q.inside===false){streetcarLanding({returns:r.stops.filter(s=>s.inside)});return}
- placePassenger(q.surface||!v.surface?q:{...q,surface:v.surface});travelNotice(q.name)
+ placePassenger(q.surface||!v.surface?q:{...q,surface:v.surface});travelNotice(q.name);finishChange(change)
 }
 function syncRider(){
  if(mode!=='local'){riding=null;return}

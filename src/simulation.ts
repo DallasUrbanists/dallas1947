@@ -118,7 +118,8 @@ function refreshLivePanel(now){
  if(panel==='location'){
   hudText('placeDistance',placeDirection())
   if(changed&&$('placeBoard')?.open)placeBoard()
-  if(mode==='foot'&&$('directBoard')?.open&&(changed||!directOrigin||feetApart(directOrigin,atlasFeet(passengerFix()))>=100))directBoard()
+  if(mode==='foot'&&($('directBoard')?.open||$('changeBoard')?.open)&&
+   (changed||!directOrigin||feetApart(directOrigin,atlasFeet(passengerFix()))>=100))directBoard(!!$('changeBoard')?.open)
  }
  if(panel==='lines'){
   updateLineClock()

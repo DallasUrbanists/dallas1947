@@ -1,5 +1,5 @@
 // Player Experience 01. Navigation owns the trail, never the simulation clock.
-const uiTrail:{page:string,focus:string,scroll:number,mapParent?:string,browse?:typeof transitBrowse,choice?:typeof transitChoice,place?:typeof placeChoice,board?:boolean,direct?:boolean,query?:string,restoreMap?:boolean,expanded?:boolean}[]=[]
+const uiTrail:{page:string,focus:string,scroll:number,mapParent?:string,browse?:typeof transitBrowse,choice?:typeof transitChoice,place?:typeof placeChoice,board?:boolean,direct?:boolean,change?:boolean,query?:string,restoreMap?:boolean,expanded?:boolean}[]=[]
 let uiReturning=false
 function uiRemember(next:string){
  if(!panel||panel===next||uiReturning||panel==='atlas')return
@@ -11,6 +11,7 @@ function currentPageState(){
  const browse=directory?{...transitBrowse,scroll:$('serviceList').scrollTop||0}:undefined
  return {page:panel,focus:document.activeElement?.id||'',scroll:$('dialog').scrollTop||0,
   place:panel==='location'?placeChoice:null,board:panel==='location'&&!!$('placeBoard')?.open,
+  change:panel==='location'&&mode==='foot'&&!!$('changeBoard')?.open,
   direct:panel==='location'&&mode==='foot'&&!!$('directBoard')?.open,
   query:panel==='neighborhoods'?placesQuery:undefined,browse,choice:panel==='timetable'?transitChoice:undefined}
 }
@@ -23,7 +24,7 @@ function restorePage(parent:typeof uiTrail[number]){
  if(parent.browse)transitBrowse=parent.browse
  if(parent.choice){transitChoice=parent.choice;miniSelection=parent.choice.p.key}
  if(parent.query!=null)placesQuery=parent.query
- if(parent.place){placeChoice=parent.place;returnBoardOpen=!!parent.board;returnDirectOpen=!!parent.direct}
+ if(parent.place){placeChoice=parent.place;returnBoardOpen=!!parent.board;returnDirectOpen=parent.change?'change':parent.direct?'direct':''}
  if(parent.page==='atlas'){
   panel=parent.mapParent||''
   if(panel){uiReturning=true;try{show(panel)}finally{uiReturning=false}}
