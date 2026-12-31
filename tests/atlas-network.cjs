@@ -13,8 +13,8 @@ assert.match(html,/\.paperMap\s*>\s*\.todayMap\s*\{[^}]*position:\s*absolute;[^}
 assert(html.includes('>Split</button>'))
 assert(html.includes('role="slider"'))
 assert(html.includes('#game-map{background-color:#f8f4f0}'))
-const code=read('atlas/audit.js')+'\n'+read('atlas/paper.js')+'\n'+read('roadmap/map-layout.js')+'\n'+read('atlas/app.js').split('const map=openMap()')[0]
- .replace('/*:play-guide*/',()=>read('src/service-list.ts')+'\n'+read('atlas/play-map.js'))
+const code=read('atlas/audit.js')+'\n'+read('shared/schedules.js')+'\n'+read('atlas/paper.js')+'\n'+read('roadmap/map-layout.js')+'\n'+read('shared/map.js').split('const map=openMap()')[0]
+ .replace('/*:play-guide*/','const guide={active:false,reset(){},refit(){}}')
  .replace('/*:surface*/',()=>read('roadmap/map-surface.js')).replace('return {journeyView,resize','return {testView(x,y,s){cx=x;cy=y;scale=s;draw()},atlasLineStyle,cornerCandidates,sameCorner,transitPoints,transitStyle,testLayers(map,list,today){modern=map;layers=list;todayOn=today;syncLandscape();modern=null;todayOn=false},landscapeGroup,paperRuns,paperOverlay,draw,visible,allRoutes,pick,canvas,menu,chooser,info,clear,journeyView,resize')+'\nopenMap()'
 const setup=(city,linesCatalog,width,code,compare)=>{
 const nodes={},embedded=false
@@ -22,6 +22,7 @@ const el=()=>({getBoundingClientRect:()=>({left:0,right:0,top:0,bottom:0}),datas
 const document={createElement:el,querySelectorAll:()=>[],querySelector:q=>nodes[q]??=el()}
 const ResizeObserver=class{observe(){}},matchMedia=()=>({matches:true}),requestAnimationFrame=()=>1
 const performance={now:()=>0}
+const scope=document,playNavigation=false,shell=document.body
 return eval(code)
 }
 // Compare all visible segments against the uncropped, continuous curve used
@@ -212,7 +213,7 @@ for(const width of [390,1366]){
 
 // Exercise the same control bindings at narrow and wide map sizes.
 for (const width of [320,1000]) {
- const src=read('atlas/app.js')
+ const src=read('shared/map.js')
  const controls=src.slice(src.indexOf('  years[2].textContent='),src.indexOf("  const legend=root.querySelector('.paperLegend')",src.indexOf('  years[2].textContent=')))
  let state,position
  const years=[{},{},{}], divider={setAttribute(){},hasPointerCapture:id=>id===1}

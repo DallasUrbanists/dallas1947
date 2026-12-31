@@ -13,7 +13,7 @@ Private review, December 30, 2026. This build continues [Player Experience 03](p
 ## Implementation and limits
 
 - `src/game-map.ts` supplies the embedded map with the simulation's service keys, pairing, per-day starts, stop times and eligible boarding positions. The game validates trip, day, platform and action before starting travel. Local, interurban, coach and railroad actions reuse the existing simulation. No new saved fields.
-- `atlas/play-map.js` and `atlas/play-map.css` use the existing geographic index, camera and layers. Stop, service and live marker selection lead to the game timetable. The history keeps the previous search, filter, map framing, focus and scroll position. Cartographic offsets remain optional and separate from physical platforms. The standalone Atlas and internal Roadmap keep their respective interfaces.
+- `src/map-guide.js` and `src/map-guide.css` use the existing geographic index, camera and layers. Stop, service and live marker selection lead to the game timetable. The history keeps the previous search, filter, map framing, focus and scroll position. Cartographic offsets remain optional and separate from physical platforms. The standalone Atlas and internal Roadmap keep their respective interfaces.
 - Nearby uses straight-line distance to the closest eligible platform for each direction. It lists up to 20 services within a mile or the closest five when none qualify. Times are scheduled. The map does not compute walking paths, predict delays or plan transfers. Eligibility and historical uncertainty follow the existing simulation and [Expansion 11 review](expansion-11.md).
 
 ## Verification

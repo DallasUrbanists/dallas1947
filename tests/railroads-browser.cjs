@@ -15,7 +15,7 @@ async function run(){
   const url=pathToFileURL('dist/atlas/index.html').href+'#railroads'
   const fit=async w=>{
    await p.setViewportSize({width:w,height:860})
-   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('main>nav').scrollWidth<=document.querySelector('main>nav').clientWidth+1),'nav overflow '+w)
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('#webIndex nav').scrollWidth<=document.querySelector('#webIndex nav').clientWidth+1),'nav overflow '+w)
   }
   await p.goto(url)
   await p.waitForSelector('#rrCards article')
@@ -85,13 +85,15 @@ async function run(){
   game.setDefaultTimeout(30000)
   await game.route(/^https?:/,r=>r.abort())
   await game.goto(pathToFileURL('dist/index.html').href+'#atlas/railroads/RR-001/P001',{waitUntil:'domcontentloaded'})
-  const frame=game.frameLocator('#atlasFrame')
+  await game.waitForURL(url=>url.pathname.endsWith('/atlas/index.html'))
+  assert.equal(game.frames().length,1)
+  const frame=game
   await frame.locator('.rrParts [data-rr="railroads/RR-001/M001"]').click()
-  await game.waitForURL(url=>url.hash==='#atlas/railroads/RR-001/M001')
+  await game.waitForURL(url=>url.hash==='#railroads/RR-001/M001')
   await game.goBack()
   await frame.locator('.rrEvents [data-rr="buildings/Four"]').waitFor()
   assert.deepEqual(errors,[])
-  console.log('Embedded railroad history passed')
+  console.log('Independent railroad history passed')
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

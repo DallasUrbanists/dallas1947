@@ -6,7 +6,7 @@ function showBuildings(tab,key){
  document.title='Atlas · Dallas 1947'
  if(tab!=='buildings')return
  const b=buildings.find(b=>b.key===key)
- const href=k=>(embedded?esc(document.baseURI.split('#')[0])+'#atlas/':'#')+'buildings'+(k?'/'+k:'')
+ const href=k=>'#'+'buildings'+(k?'/'+k:'')
  const plate=b=>'<img alt="" width="240" height="178" src="data:image/png;base64,'+b.plate+'">'
  root.onclick=e=>{
   if(e.target.closest('[data-union-station]'))return navigateAtlas('stations/ST-001')
@@ -49,7 +49,7 @@ function showBuildings(tab,key){
  const link=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>'
  const gps=b.pin.slice().reverse().map(v=>v.toFixed(6)).join(',')
  const google='https://www.google.com/maps?q='+gps+'&z=18'
- root.innerHTML='<a class="crumb" data-record="" href="'+(streetPages.returnLink?(embedded?'#atlas/':'#')+streetPages.returnLink:href(''))+'">← '+(streetPages.returnLink?'Back to street':'All buildings')+'</a>'+
+ root.innerHTML='<a class="crumb" data-record="" href="'+(streetPages.returnLink?'#'+streetPages.returnLink:href(''))+'">← '+(streetPages.returnLink?'Back to street':'All buildings')+'</a>'+
  '<h1>'+esc(b.name)+' <span>'+esc((b.displayYears||'').replace(/^c\. /,''))+'</span></h1><div class="baddress">'+esc(b.address)+'</div>'+(b.key==='Union'?'<div class="rdLines"><button data-union-station>Station &amp; platforms ↗</button></div>':'')+evidenceLink(buildingEvidence(b))+'<p class="story">'+esc(b.story)+'</p>'+
  '<div class="widgets"><section class="buildingModel"><div class="tools">'+controls('Lighting',[['day','Day'],['night','Night']])+controls('Setting',[['solo','Isolated'],['block','On block']],'block')+'</div>'+
  '<div class="stage"><canvas tabindex="0" aria-label="3D view of '+esc(b.name)+'. Use arrows to orbit and plus or minus to zoom." aria-describedby="modelHint"></canvas>'+

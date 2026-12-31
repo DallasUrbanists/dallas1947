@@ -11,11 +11,11 @@ December 30, 2026. Local continuation of [03](player-experience-2-03.md) at `edb
 
 ## Integration
 
-`src/windows.ts` keeps the map frame mounted across layout changes. Split uses the lower 54% of the usable height in portrait and the side opposite the movement control in landscape. It needs 310 × 550 usable CSS pixels for the stacked view or 540 × 300 for side by side. The full map remains available below those limits. The existing window takes priority where there is room. `src/ui.ts`, `src/frame.html` and `src/play.ts` frame the exposed street, keep it drawing and hide unrelated controls.
+`src/windows.ts` keeps the map component mounted across layout changes. Split uses the lower 54% of the usable height in portrait and the side opposite the movement control in landscape. It needs 310 × 550 usable CSS pixels for the stacked view or 540 × 300 for side by side. The full map remains available below those limits. The existing window takes priority where there is room. `src/ui.ts`, `src/frame.html` and `src/play.ts` frame the exposed street, keep it drawing and hide unrelated controls.
 
-`src/controls.ts` accepts only walking keys from the open game map frame through the existing gameplay input path. Focus changes, blur, pause and closing the map can release movement. `src/expansion.ts` and `src/simulation.ts` send the look direction and destination with the player and vehicles. Changes while paused can refresh the display without advancing time.
+`src/controls.ts` accepts only walking keys from the open game map through the existing gameplay input path. Focus changes, blur, pause and closing the map can release movement. `src/expansion.ts` and `src/simulation.ts` send the look direction and destination with the player and vehicles. Changes while paused can refresh the display without advancing time.
 
-`atlas/app.js` redraws just the live symbols when the map camera is stationary. Following can move the view once drift reaches a pixel. The shared map surface signals navigation and captures the vehicle selected at pointer down so an intervening update cannot silently pick a different service. Nearby listings refresh after movement or a minute change. Standalone Atlas and Roadmap retain separate entry points. No additional copy of the geography or transit inventory was introduced.
+`shared/map.js` redraws just the live symbols when the map camera is stationary. Following can move the view once drift reaches a pixel. The shared map surface signals navigation and captures the vehicle selected at pointer down so an intervening update cannot silently pick a different service. Nearby listings refresh after movement or a minute change. Standalone Atlas and Roadmap retain separate entry points. No additional copy of the geography or transit inventory was introduced.
 
 ## Verification
 

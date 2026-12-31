@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
 module.exports=state=>{
  const cards=require('../atlas/services.json').services.filter(r=>r.group==='Railroad')
- const {corridor,returnLine,briBoard}=vm.runInNewContext(fs.readFileSync('atlas/paper.js','utf8')+';({corridor,returnLine,briBoard})')
+ const {corridor,returnLine,briBoard}=vm.runInNewContext(fs.readFileSync('shared/schedules.js','utf8')+'\n'+fs.readFileSync('atlas/paper.js','utf8')+';({corridor,returnLine,briBoard})')
  const lines=state('railRoutes')
  assert.equal(cards.length,22)
  assert.equal(lines.length,43)

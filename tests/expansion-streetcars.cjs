@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const read=f=>fs.readFileSync(f,'utf8')
 module.exports=(state,road=false)=>{
  const city=JSON.parse(read('atlas/index.html').split('const city=')[1].split(/;\r?\n/)[0])
- const {book,returnLine,localBoard}=vm.runInNewContext(read('atlas/paper.js')+
+ const {book,returnLine,localBoard}=vm.runInNewContext(read('shared/schedules.js')+'\n'+read('atlas/paper.js')+
   '\nbook=city.routes.map(r=>({...r,points:[r.from,r.to]})).map(passengerLine);({book,returnLine,localBoard})',{city})
  const routes=state(road?'roadLines':'streetcars')
  assert.equal(routes.length,road?30:22)

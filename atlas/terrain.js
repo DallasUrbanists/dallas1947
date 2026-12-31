@@ -163,14 +163,6 @@ const terrainPages=(()=>{
   for(const b of buttons)b.onclick=()=>select(b.dataset.range)
   slider.oninput=()=>render(false)
   $('#trMap').onclick=()=>{bridgePages.pending=v.bridge;navigateAtlas('game-map')}
-  if(embedded&&map.canVisit){
-   const visits=$('#trVisits')
-   visits.innerHTML='<strong>Walk here</strong>'+Object.entries({deck:'On the viaduct',below:'Under the arches',bank:'Riverbank',west:'West levee',east:'East levee'}).map(([k,t])=>`<button data-visit="${k}">${t}</button>`).join('')
-   for(const b of visits.querySelectorAll('button'))b.onclick=()=>{
-    const k=b.dataset.visit
-    window.parent.postMessage({type:'walk-here',point:{surface:k==='deck'?v.deck:'ground',center:v.visits[k],name:b.textContent}},'*')
-   }
-  }
   select(o.range)
  }
  return {show,card,dispose,records,figure}

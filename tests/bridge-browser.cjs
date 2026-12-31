@@ -153,30 +153,16 @@ async function run(){
    await game.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
    await game.screenshot({path:'reports/'+(name.startsWith('tr-')?'BR-002-'+name.slice(3):'BR-001-'+name)+'.png'})
   }
-  await game.keyboard.press('r')
-  const frame=game.frameLocator('#atlasFrame')
-  await frame.locator('[data-tab="bridges"]').click()
-  await frame.locator('[data-link="bridges/BR-001"]').click()
-  await frame.locator('#brSelect').selectOption('T3')
-  assert.equal(await frame.locator('.brModel canvas').getAttribute('data-selection'),'T3')
-  await frame.locator('.brVisit').click()
-  await game.waitForFunction(()=>!document.querySelector('#atlasDialog').open)
-  await game.keyboard.press('r')
-  await frame.locator('[data-tab="bridges"]').click()
-  await frame.locator('[data-link="bridges/BR-001"]').click()
-  await frame.locator('#brSelect').selectOption('RD-003')
-  await frame.locator('.brVisit').click()
-  await game.waitForFunction(()=>!document.querySelector('#atlasDialog').open)
-  assert.deepEqual(errors,[])
-  for(const place of ['bank','below','deck','west','east']){
-   await game.keyboard.press('r')
-   await frame.locator('[data-tab="terrain"]').click()
-   await frame.locator('#terrain [data-link="terrain/TR-001"]').click()
-   await frame.locator('#terrain [data-visit="'+place+'"]').click()
-   await game.waitForFunction(()=>!document.querySelector('#atlasDialog').open)
+  for(const [name,arrival] of [['Triple Underpass','Track 3'],['Triple Underpass','Elm'],...['Riverbank','Below the viaduct','Viaduct deck','West levee','East levee'].map(place=>['Houston Street Viaduct',place])]){
+   await game.keyboard.press('m')
+   const map=game.locator('#mapHost')
+   await map.locator('#gmSearch').fill(name)
+   await map.locator('#gmInfo [data-go]').filter({hasText:name}).first().click()
+   await map.locator('#gmInfo [data-arrival]').filter({hasText:arrival}).first().click()
+   await game.locator('#mapDialog').waitFor({state:'hidden'})
   }
   assert.deepEqual(errors,[])
-  console.log('Nine inspection views, terrain profiles and embedded visits passed')
+  console.log('Nine inspection views, terrain profiles and native map visits passed')
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

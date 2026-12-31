@@ -212,7 +212,7 @@ function playFieldOffset(rect,width,height){
 function measurePlayfield(){
  const rect=livePanel()&&$('dialog').getBoundingClientRect?.()
  if(splitMap){
-  const b=atlasDialog.getBoundingClientRect?.()
+  const b=mapDialog.getBoundingClientRect?.()
   playOffset=b?playFieldOffset(b,innerWidth,innerHeight):[0,0]
  }else if(windowMap&&mapPlace){
   const m=mapPlace
@@ -262,12 +262,12 @@ function livePanel(which=panel){
  return (playPanels.has(which)||pairedPanel(which)||shuttleJourneyOpen(which))&&mode!=='intro'&&!mapOnly&&!viewing&&!trial&&!blink
 }
 function sceneInput(){
- return !blink&&(!panel||livePanel()||panel==='atlas'&&(splitMap||mapWalk.size>0))
+ return !blink&&(!panel||livePanel()||panel==='game-map'&&(splitMap||mapWalk.size>0))
 }
 function uiBeforePanel(which:string){
  uiRemember(which)
- if(compactPair()&&!pairedPanel(which))closeAtlas()
- if(!pairedPanel(which)&&which!=='atlas'&&which!=='passenger'&&!shuttleJourneyOpen(which)&&!uiReturning)travelTabs.clear()
+ if(compactPair()&&!pairedPanel(which))closeGameMap()
+ if(!pairedPanel(which)&&which!=='game-map'&&which!=='passenger'&&!shuttleJourneyOpen(which)&&!uiReturning)travelTabs.clear()
  resetTouch()
  if(!panel){saveSession();resetDialogMotion();uiFocus=document.activeElement}
  disposeMap()

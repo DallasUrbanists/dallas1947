@@ -24,6 +24,14 @@ function once(text,token,next){
  if(!token||text.indexOf(token)<0||text.indexOf(token)!==text.lastIndexOf(token))throw Error('Recheck packaging hook '+token.slice(0,55))
  return text.replace(token,()=>next)
 }
+const gameBuild=!process.argv.includes('--atlas-only'),atlasBuild=!process.argv.includes('--game-only')
+function manifest(name,extra={}){
+ const release={id:hash(JSON.stringify(files)),...extra,files}
+ fs.writeFileSync('dist/'+name+'-release.json',JSON.stringify(release,null,2)+'\n')
+ return release
+}
+let gameRelease
+if(gameBuild){
 const standalone=read('dist/index.html'),frame=read('src/frame.html')
 const between=(start,end)=>{
  const i=standalone.indexOf(start),j=standalone.indexOf(end,i+start.length)
@@ -36,16 +44,12 @@ const deck=JSON.parse(between('id="titleData">','</script>')).map(({name,data})=
 })
 const title=stripTypeScriptTypes(read('src/title.ts'))
 let game=between('<script type="module">','</script>')
-const atlas=read('dist/atlas/index.html')
 const end=game.indexOf(';\nconst ELEVATION_DATA=')
-if(!game.startsWith('const ATLAS_PAGE=')||end<0||JSON.parse(game.slice(17,end))!==atlas)throw Error('Rebuild matching Atlas first')
-const map=splitAtlas(atlas,asset)
-const mapUrl=asset('map','html',map)
+if(!game.startsWith('function createGameMap(')||end<0)throw Error('Rebuild the game map')
+const mapUrl=asset('map','js','export '+game.slice(0,end))
 game=game.slice(end)
-game=once(game,'if(!atlasFrame.srcdoc)atlasFrame.srcdoc=ATLAS_PAGE','attachMap()')
+game=once(game,'if(!gameMap&&mapHost.attachShadow)gameMap=createGameMap(mapHost,onGameAction)','if(!gameMap)return attachMap()')
 game=once(game,'\n beginSession()','\n beginSession();warmMap()')
-game=once(game,"atlasDialog.setAttribute('aria-busy',String(!!gamePage))",
- "atlasDialog.setAttribute('aria-busy',String(!!gamePage&&mapAttached))")
 game=once(read('delivery/map.js'),'/* map URL */',JSON.stringify(mapUrl))+game
 game=once(game,title,'const {restartTitle,titleFrame}=window.dallasReel')
 // A large photograph can still appear anywhere else in the shuffled deck.
@@ -98,7 +102,18 @@ let shell=once(frame,'/*HEROES*/',JSON.stringify(deck).replaceAll('<','\\u003c')
 shell=once(shell,'<script type="module">/*GAME*/</script>','<script>'+early+'</script><template id="gameModules">'+links+'</template><script>'+boot+'</script>')
 shell=once(shell,'</head>',preload+'</head>')
 // Immutable assets first, mutable entry points last. Publish only manifest members.
-write('atlas/index.html',map)
+write('index.html',shell)
+gameRelease={standalone:hash(standalone),coreFiles,mapUrl}
+manifest('game',gameRelease)
+console.log('Core gzip including HTML',files['index.html'].gzip+coreFiles.reduce((n,s)=>n+files[s.slice(1)].gzip,0),'map gzip',files[mapUrl.slice(1)].gzip)
+}
+if(atlasBuild){
+ const prior=new Set(Object.keys(files))
+ write('atlas/index.html',splitAtlas(read('dist/atlas/index.html'),asset))
+ const resources=Object.fromEntries(Object.entries(files).filter(([k])=>!prior.has(k)))
+ fs.writeFileSync('dist/atlas-release.json',JSON.stringify({id:hash(JSON.stringify(resources)),files:resources},null,2)+'\n')
+}
+if(gameBuild&&atlasBuild){
 write('project/index.html',fs.readFileSync('project/index.html'))
 write('roadmap/index.html',fs.readFileSync('roadmap/index.html'))
 for(const name of fs.readdirSync('dist/roadmap/tiles').sort()){
@@ -107,9 +122,8 @@ for(const name of fs.readdirSync('dist/roadmap/tiles').sort()){
 write('.nojekyll','')
 write('CNAME',read('CNAME'))
 write('_headers','/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n')
-write('index.html',shell)
-const release={id:hash(JSON.stringify(files)),standalone:hash(standalone),coreFiles,mapUrl,files}
-fs.writeFileSync('dist/web-release.json',JSON.stringify(release,null,2)+'\n')
+ manifest('web',gameRelease)
+}
 // Pages serves the main branch root. Copy dependencies before either entry
 // and leave previous content-addressed files intact for open tabs.
 function pagesFile(path){
@@ -120,7 +134,5 @@ function pagesFile(path){
 }
 fs.mkdirSync('assets',{recursive:true})
 for(const path of Object.keys(files))if(path.startsWith('assets/'))pagesFile(path)
-pagesFile('atlas/index.html')
-pagesFile('index.html')
-console.log('web release',release.id,'files',Object.keys(files).length)
-console.log('Core gzip including HTML',files['index.html'].gzip+coreFiles.reduce((n,s)=>n+files[s.slice(1)].gzip,0),'map gzip',files[mapUrl.slice(1)].gzip)
+if(atlasBuild)pagesFile('atlas/index.html')
+if(gameBuild)pagesFile('index.html')

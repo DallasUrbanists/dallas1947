@@ -141,10 +141,7 @@ const bridgePages=(()=>{
      field('Travel',t.track%2?'To terminal':'From terminal')+field('Track centres',feet(b.rail.spacing/Math.hypot(1,b.rail.slope)))+field('Deck edge margin',feet(t.margin))+field('Overhead','Open sky')
     const margins=s?Object.entries(s.checks).filter(([,v])=>v!=null).map(([k,v])=>field(({walk:'Walking envelope',roof:'Vehicle roof',overhead:'Overhead equipment',lateral:'Support margin'})[k],feet(v))).join(''):field('Between trains',feet(b.rail.spacing/Math.hypot(1,b.rail.slope)-3.5))
     $('#brDetail').innerHTML=`<div class="brPick"><h2>${s?s.name+' Street':'Track '+t.track}</h2>${evidenceLink(claim,'Clearances')}</div>
-     <dl>${rows}</dl>${t?go('railroads/RR-003/L'+String(t.track).padStart(3,'0'),'Inspect lead '+t.track):''}<div class="auditOnly"><h3>Clearance margins</h3><dl>${margins}</dl></div>
-     ${embedded&&map.canVisit?'<button class="brVisit">Walk here · '+(s?'Below':'Above')+'</button>':''}`
-    const visit=$('#bridges .brVisit')
-    if(visit)visit.onclick=()=>window.parent.postMessage({type:'walk-here',point:{surface:s?'ground':b.upper,center:(s||t).visit,name:b.name}},'*')
+     <dl>${rows}</dl>${t?go('railroads/RR-003/L'+String(t.track).padStart(3,'0'),'Inspect lead '+t.track):''}<div class="auditOnly"><h3>Clearance margins</h3><dl>${margins}</dl></div>`
    }
    pick.onchange=render
    for(const diagram of [$('#brPlan'),$('#brSection')])diagram.onclick=e=>{

@@ -185,17 +185,17 @@ function rideSummary(){
 }
 function openRidePanel(){
  if(!runKey()||blink||crossing)return
- if(atlasDialog.open&&!windowMap){
-  const mapParent=atlasParent,focus=atlasReturn
-  closeAtlas()
-  uiTrail.push({page:'atlas',focus,mapParent,scroll:0})
+ if(mapDialog.open&&!windowMap){
+  const mapParent=mapParentPanel,focus=mapReturnFocus
+  closeGameMap()
+  uiTrail.push({page:'game-map',focus,mapParent,scroll:0})
   uiReturning=true
   try{currentJourney()}finally{uiReturning=false}
  }else currentJourney()
 }
 function leaveFromRide(key,stop){
  if(!key||key!==runKey()||stop===false||atRideStop()!==stop||blink||crossing)return
- if(atlasDialog.open){atlasFromMenu=false;closeAtlas()}
+ if(mapDialog.open){mapFromMenu=false;closeGameMap()}
  if(panel)resume()
  exitButton.onclick()
  paintRide()
@@ -205,9 +205,9 @@ function paintRide(){
  if((rideTarget&&rideTarget.key!==key)||(rideBoost&&rideBoost.key!==key))cancelReminder()
  if(!key&&ridePaint==='off')return
  const a=rideSummary(),active=!!a
- const showMap=active&&!!gamePage&&atlasDialog.open&&!(windowMap&&pairedPanel(panel))
+ const showMap=active&&!!gamePage&&mapDialog.open&&!(windowMap&&pairedPanel(panel))
  const journeyPage=panel==='passenger'||panel==='lines'&&aboard()
- const showPanel=active&&!!panel&&panel!=='atlas'&&(!journeyPage||$('dialog').scrollTop>165)
+ const showPanel=active&&!!panel&&panel!=='game-map'&&(!journeyPage||$('dialog').scrollTop>165)
  const showHud=active&&!panel&&!windowMap&&(!!rideTarget||mode==='coach'||!hudOn('infoBox'))
  const message=a?.urgent?a.name+(a.open?' · Doors open':' · Approaching'):''
  if(message!==rideMessage){rideMessage=message;wakeHud()}

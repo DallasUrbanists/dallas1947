@@ -216,18 +216,29 @@ function createAtlasCards(entries,read,save){
  document.addEventListener('pointerdown',()=>{swiped=null},true)
  document.addEventListener('touchstart',e=>{
   const node=e.target.closest('.pictures:not(.small)')
-  start=node&&e.touches.length===1?{node,x:e.touches[0].clientX,y:e.touches[0].clientY}:null
+  start=node&&e.touches.length===1?{node,at:e.timeStamp,x:e.touches[0].clientX,y:e.touches[0].clientY}:null
  },{passive:true})
  document.addEventListener('touchend',e=>{
   if(!start)return
-  const {node,x,y}=start,touch=e.changedTouches[0]
+  const {node,x,y,at}=start,touch=e.changedTouches[0]
   start=null
   const dx=touch.clientX-x
-  if(Math.abs(dx)<42||Math.abs(dx)<=Math.abs(touch.clientY-y))return
+  const dy=touch.clientY-y
+  // Some touch browsers consume the first click after a horizontal fling.
+  // Dispatch a single short, stationary tap and suppress its synthetic click.
+  const picture=e.target.closest('button.enlarge')
+  if(picture&&e.cancelable&&!e.touches.length&&e.timeStamp-at<450&&Math.hypot(dx,dy)<9){
+   e.preventDefault()
+   swiped=null
+   picture.click()
+   return
+  }
+  if(Math.abs(dx)<42||Math.abs(dx)<=Math.abs(dy))return
   swiped=node
   setTimeout(()=>swiped=null,320)
   choose(node.dataset.pictures,dx<0?1:-1)
- },{passive:true})
+ },{passive:false})
+ document.addEventListener('touchcancel',()=>{start=null},{passive:true})
  document.addEventListener('click',e=>{
   const node=e.target.closest('.pictures:not(.small)')
   if(!node||e.target.closest('a'))return

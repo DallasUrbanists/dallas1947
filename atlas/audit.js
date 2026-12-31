@@ -138,7 +138,7 @@ function createAtlasAudit(){
  document.addEventListener('change',e=>{
   if(e.target.matches('[data-audit-switch]'))set(e.target.checked)
  })
- $('#auditTools').innerHTML=auditSwitch(on)+(embedded||filePreview?'<button id="atReport" class="auditOnly">Coverage</button>':'')
+ $('#auditTools').innerHTML=auditSwitch(on)
  sync()
  return {get on(){return on},get open(){return !!drawer.open},show,dismiss,set}
 }

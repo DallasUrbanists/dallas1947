@@ -1,7 +1,7 @@
 // Local-only, opt-in timing overlay for the packaged game. No output HTML.
 // node tests/map-timing.cjs, then enter the game at Main & Akard and open M.
 const fs=require('node:fs'),http=require('node:http')
-const {execFileSync}=require('node:child_process')
+// For /before, save an earlier game build as reports/before-map.html.
 function timing(){
  const report=document.createElement('pre')
  report.style='position:fixed;left:6px;bottom:6px;max-width:95%;color:#fff;background:#082f32ef;padding:10px;font:13px monospace;z-index:99999;pointer-events:none;white-space:pre-wrap'
@@ -40,15 +40,13 @@ function timing(){
  requestAnimationFrame(sample)
 }
 const src=fs.readFileSync('dist/index.html','utf8')
-const match=/const ATLAS_PAGE=(.*);\n/.exec(src)
-const start='function openMap(inset=null,$=s=>document.querySelector(s)){'
+const start='function openMap(inset=null,$=s=>scope.querySelector(s)){'
 const server=http.createServer((req,res)=>{
  if(!['/before','/after'].includes(req.url)){res.writeHead(404);return res.end()}
  try{
-  const atlas=req.url==='/before'?execFileSync('git',['show','8d1a139:atlas/index.html'],{encoding:'utf8',maxBuffer:128*1024*1024}):JSON.parse(match[1])
-  if(!atlas.includes(start))throw Error('Map entry point changed')
-  const instrumented=atlas.replace(start,()=>start+'\n if(!inset)('+timing.toString()+')()\n')
-  const html=src.slice(0,match.index)+'const ATLAS_PAGE='+JSON.stringify(instrumented).replaceAll('<','\\u003c')+';\n'+src.slice(match.index+match[0].length)
+  const original=req.url==='/before'?fs.readFileSync('reports/before-map.html','utf8'):src
+  if(!original.includes(start))throw Error('Map entry point changed')
+  const html=original.replace(start,()=>start+'\n if(!inset)('+timing.toString()+')()\n')
   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'})
   res.end(html)
  }catch(err){console.error(err.message);res.writeHead(500);res.end('Missing comparison build')}

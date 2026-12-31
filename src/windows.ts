@@ -12,19 +12,19 @@ function splitLayout(){
 function paintSplit(layout){
  splitMap=!!layout
  document.body?.setAttribute('data-split',layout)
- atlasDialog.setAttribute('data-split',layout)
+ mapDialog.setAttribute('data-split',layout)
  $('sheet').inert=splitMap
- $('hud').inert=cvs.inert=!splitMap&&!!atlasParent&&!livePanel(atlasParent)
+ $('hud').inert=cvs.inert=!splitMap&&!!mapParentPanel&&!livePanel(mapParentPanel)
  measurePlayfield()
 }
 function switchSplit(on){
  const layout=on?splitLayout():''
- if(!atlasDialog.open||gamePage!=='game-map'||windowMap||!!layout===splitMap)return
+ if(!mapDialog.open||gamePage!=='game-map'||windowMap||!!layout===splitMap)return
  clearMapWalk();keys.clear();resetTouch();walking=false
- atlasDialog.close()
+ mapDialog.close()
  paintSplit(layout)
- if(splitMap){atlasDialog.show();cvs.focus({preventScroll:true})}
- else{atlasDialog.showModal();atlasFrame.focus()}
+ if(splitMap){mapDialog.show();cvs.focus({preventScroll:true})}
+ else{mapDialog.showModal();focusMap()}
  windowNotice()
 }
 let edgeMode=''
@@ -75,12 +75,12 @@ function fitWindow(rect,bounds){
  return {x:clamp(rect.x,bounds.x,bounds.x+bounds.w-w),y:clamp(rect.y,bounds.y,bounds.y+bounds.h-h),w,h}
 }
 function windowRect(isMap){
- const box=isMap?$('atlasDialog'):$('dialog')
+ const box=isMap?$('mapDialog'):$('dialog')
  const b=box.getBoundingClientRect?.()
  return b&&{x:b.left,y:b.top,w:b.width,h:b.height}
 }
 function positionWindow(isMap,requested){
- const box=isMap?$('atlasDialog'):$('dialog'),area=workArea()
+ const box=isMap?$('mapDialog'):$('dialog'),area=workArea()
  const r=fitWindow(requested,area)
  box.style.setProperty?.('--window-x',r.x+'px')
  box.style.setProperty?.('--window-y',r.y+'px')
@@ -107,8 +107,8 @@ function compactHeader(){
  button.setAttribute('aria-label',button.title)
  document.body?.setAttribute('data-expanded',String(panelExpanded))
  if(windowMap){
-  const covered=atlasDialog.inert
-  atlasDialog.inert=panelExpanded
+  const covered=mapDialog.inert
+  mapDialog.inert=panelExpanded
   if(covered&&!panelExpanded)sendMapPulse(performance.now(),true)
  }
 }
@@ -169,20 +169,20 @@ function paintPair(){
 }
 function syncCompanion(action=''){
  if(!gamePage)return
- if(!windowMap){atlasFrame.contentWindow?.postMessage?.({type:'service-view',page:''},'*');return}
+ if(!windowMap){sendMap({type:'service-view',page:''});return}
  const choice=panel==='timetable'?transitChoice:null
  const place=panel==='location'?placePoint():null
  const page=place?'location':panel==='neighborhoods'?'places':choice?'timetable':panel==='nearby'?'nearby':pairedPanel(panel)?'routes':''
- atlasFrame.contentWindow?.postMessage?.({type:'service-view',page,place,key:choice?.p.key,stop:choice?.stop,action},'*')
+ sendMap({type:'service-view',page,place,key:choice?.p.key,stop:choice?.stop,action})
 }
 function toggleCompanionMap(id){
  if(panelExpanded)sizePanel(false)
- if(windowMap){closeAtlas();return}
+ if(windowMap){closeGameMap();return}
  const c=panel==='timetable'?transitChoice:null
  const request=panel==='location'?{view:'place',point:placePoint()}:panel==='neighborhoods'?{view:'places'}:
   c?{key:c.p.key,stop:c.stop,day:c.day,trip:c.trip}:panel==='nearby'?{view:'nearby'}:
   {view:'routes',filter:transitBrowse.group,query:transitBrowse.query}
- openAtlas(id,'game-map',request)
+ openGameMap(id,'game-map',request)
  if(companionLayout()){mapWindowMode(true);paintRide()}
 }
 function bindCompanionTools(){
@@ -235,37 +235,36 @@ function layoutMap(){
  positionWindow(true,rect)
 }
 function windowNotice(){
- if(!gamePage||!atlasDialog.open)return
- atlasFrame.contentWindow?.postMessage?.({type:'map-window',companion:!!companionLayout(),floating:windowMap,split:splitMap,compact:!!splitLayout(),available:windowRoom()&&!mapOnly,parentPanel:!!atlasParent},'*')
+ if(!gamePage||!mapDialog.open)return
+ sendMap({type:'map-window',companion:!!companionLayout(),floating:windowMap,split:splitMap,compact:!!splitLayout(),available:windowRoom()&&!mapOnly,parentPanel:!!mapParentPanel})
 }
 function raiseWindow(map){
- $('atlasDialog').setAttribute('data-front',String(map))
+ $('mapDialog').setAttribute('data-front',String(map))
 }
 function mapWindowMode(floating,fromMap=false){
- if(!gamePage||!atlasDialog.open||floating===windowMap||floating&&mapOnly)return
+ if(!gamePage||!mapDialog.open||floating===windowMap||floating&&mapOnly)return
  if(panelExpanded)sizePanel(false)
- if(floating&&!windowRoom()&&!(companionLayout()&&(fromMap||pairedPanel(atlasParent))))return
+ if(floating&&!windowRoom()&&!(companionLayout()&&(fromMap||pairedPanel(mapParentPanel))))return
  windowDrag=null
  clearMapWalk();keys.clear();resetTouch();walking=false
- // Reuse the same iframe. Switching between the top layer and a modeless
- // dialog must not reload the map, reset its pan or clear an open timetable.
- atlasDialog.close()
+ // Leave the map mounted so its pan and open timetable survive dialog changes.
+ mapDialog.close()
  windowMap=floating
- atlasDialog.setAttribute('data-window',String(floating))
+ mapDialog.setAttribute('data-window',String(floating))
  $('mapBar').hidden=$('mapCorner').hidden=!floating
  if(floating){
-  panel=atlasParent
-  atlasDialog.show()
+  panel=mapParentPanel
+  mapDialog.show()
   if(!fromMap)layoutMap()
   raiseWindow(true)
   if(panel){$('dialog').setAttribute('aria-modal','false');$('close').focus({preventScroll:true});raiseWindow(true)}
   else cvs.focus()
  }else{
-  atlasParent=panel;atlasFromMenu=!!panel
-  panel='atlas'
+  mapParentPanel=panel;mapFromMenu=!!panel
+  panel='game-map'
   releaseLook(true)
-  atlasDialog.showModal()
-  atlasFrame.focus()
+  mapDialog.showModal()
+  focusMap()
  }
  paintPair();bindCompanionTools();windowNotice();syncCompanion();measurePlayfield()
 }
@@ -323,11 +322,11 @@ function windowKey(e,k){
  }
  if(k==='m'&&livePanel()&&windowRoom()&&!focus?.matches?.('input,select,textarea,[contenteditable]')){
   e.preventDefault()
-  if(!e.repeat){if(windowMap)closeAtlas();else{openAtlas('close','game-map');mapWindowMode(true)}}
+  if(!e.repeat){if(windowMap)closeGameMap();else{openGameMap('close','game-map');mapWindowMode(true)}}
   return true
  }
- if(windowMap&&k==='escape'&&(!panel||atlasDialog.contains?.(focus))){
-  e.preventDefault();closeAtlas();return true
+ if(windowMap&&k==='escape'&&(!panel||mapDialog.contains?.(focus))){
+  e.preventDefault();closeGameMap();return true
  }
  if(!focus||!['mapCorner','mapDock','panelDock','mapSize'].includes(focus.id)||!k.startsWith('arrow'))return false
  const isMap=focus.id!=='panelDock'
@@ -355,7 +354,7 @@ function initWindows(){
  $('mapCorner').onclick=e=>{if(!e.detail)$('mapSize').onclick()}
  for(const name of ['focusin','pointerdown']){
   $('dialog').addEventListener?.(name,()=>raiseWindow(false),true)
-  atlasDialog.addEventListener?.(name,()=>raiseWindow(true),true)
+  mapDialog.addEventListener?.(name,()=>raiseWindow(true),true)
  }
  addEventListener('resize',()=>{windowDrag=null;layoutWindows()})
  addEventListener('blur',()=>{windowDrag=null})

@@ -1,4 +1,4 @@
-// Pair the packaged game with its actual iframe script and a minimal DOM.
+// Pair the packaged game with its native map component and a minimal DOM.
 // Only browser checks exercise layout, native focus and user gestures.
 const assert=require('node:assert/strict'),vm=require('node:vm')
 module.exports=function checkMap(state,ids,listeners){
@@ -13,14 +13,14 @@ module.exports=function checkMap(state,ids,listeners){
   return nodes.get(k)
  }
  const tabs=['game-map','photos','buildings','routes'].map(tab=>({dataset:{tab},setAttribute:noop}))
- const send=data=>listeners.message({source:ids.atlasFrame.contentWindow,data})
+ const send=data=>state('onGameAction')(data)
  const events={}
  const dispatch=(event,key,editing=false,flags={})=>{
-  const data={key,target:{closest:()=>editing?{}:null},preventDefault(){this.defaultPrevented=true},...flags}
+  const data={key,stopPropagation:noop,target:{closest:()=>editing?{}:null},preventDefault(){this.defaultPrevented=true},...flags}
   for(const fn of events[event]||[])fn(data)
  }
  let last
- const parent={postMessage(data){last=data}}
+ const receive=data=>{last=data}
  let motion=false,now=0,next=0
  const pending=new Map()
  const advance=t=>{
@@ -31,7 +31,7 @@ module.exports=function checkMap(state,ids,listeners){
  }
  const env={document:{body:select('body'),createElement:tag=>select('new-'+tag),querySelector:select,
   querySelectorAll:s=>s==='[data-tab]'?tabs:[],addEventListener:(k,f)=>(events[k]??=[]).push(f)},location:{hash:''},
-  window:{frameElement:{id:'atlasFrame'},parent,scrollTo:noop,addEventListener(k,f){this[k]=f}},
+  window:{scrollTo:noop,addEventListener(k,f){this[k]=f}},
   ResizeObserver:class{observe(){}},performance:{now:()=>now},requestAnimationFrame:f=>{pending.set(++next,f);return next},
   cancelAnimationFrame:id=>pending.delete(id),matchMedia:()=>({matches:!motion}),console}
  const canvas=select('#gmCanvas'),staticLayer=select('drawing'),movingLayer=select('live')
@@ -41,14 +41,16 @@ module.exports=function checkMap(state,ids,listeners){
  env.window.matchMedia=env.matchMedia
  env.document.body.classList.contains=()=>false
  vm.createContext(env)
- vm.runInContext(state('ATLAS_PAGE').split('<script>')[1].split('</script>')[0],env)
+ select('.playMap').classList.contains=()=>false
+ const makeMap=vm.runInContext('('+state('createGameMap.toString()').replace('return {update,focus:', 'return {map,update,focus:')+')',env)
+ const component=makeMap({attachShadow:()=>env.document},receive)
  const root=select('#game-map'),info=select('#gmInfo')
- const post=data=>env.window.message({source:parent,data})
- ids.atlasDialog.show=ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
- ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
+ const post=component.update
+ ids.mapDialog.show=ids.mapDialog.showModal=()=>{ids.mapDialog.open=true}
+ ids.mapDialog.close=()=>{ids.mapDialog.open=false}
  let compactFallback=false
- ids.atlasFrame.contentWindow={postMessage:msg=>post(compactFallback&&msg?.travel?{...msg,travel:{...msg.travel,companion:false}}:compactFallback&&msg?.type==='map-window'?{...msg,companion:false}:msg)}
- const map=vm.runInContext('map',env)
+ state('view=>gameMap=view')({focus:noop,update:msg=>post(compactFallback&&msg?.travel?{...msg,travel:{...msg.travel,companion:false}}:compactFallback&&msg?.type==='map-window'?{...msg,companion:false}:msg)})
+ const map=component.map
  const click=dataset=>root.onclick({target:{closest:()=>({dataset})}})
  const plans=state('gamePlans()')
  assert.equal(new Set(plans.map(p=>p.key)).size,143)
@@ -62,7 +64,7 @@ module.exports=function checkMap(state,ids,listeners){
  ids.miniCanvas.getContext=()=>ctx
  ids.miniToggle.onclick()
  assert(!ids.miniMap.hidden)
- assert(!ids.atlasFrame.srcdoc,'Mini-map must not load the Atlas')
+ assert(!ids.mapHost.shadowRoot,'Mini-map must not load the Atlas')
  const cached=state('miniBase')
  state('miniFrame=0;player.yaw+=.1;updateMiniMap();player.yaw-=.1')
  assert.equal(state('miniBase'),cached)
@@ -127,12 +129,12 @@ module.exports=function checkMap(state,ids,listeners){
  state('innerWidth=390;innerHeight=844;layoutWindows()')
  assert(!ids.panelSize.hidden)
  ids.panelSize.onclick()
- assert(state('panelExpanded&&atlasDialog.inert&&windowMap'))
+ assert(state('panelExpanded&&mapDialog.inert&&windowMap'))
  assert.equal(ids.panelSize['aria-expanded'],'true')
  ids.placeMap.onclick()
- assert(state('!panelExpanded&&!atlasDialog.inert&&windowMap'))
+ assert(state('!panelExpanded&&!mapDialog.inert&&windowMap'))
  ids.placeMap.onclick()
- assert(state("!atlasDialog.open&&panel==='location'"))
+ assert(state("!mapDialog.open&&panel==='location'"))
  ids.back.onclick()
  assert.equal(ids.searchCity.value,'Skillerns')
  ids.searchCity.value='';ids.searchCity.oninput()
@@ -145,7 +147,7 @@ module.exports=function checkMap(state,ids,listeners){
  ids.placesMap.onclick()
  ids.panelSize.onclick()
  state('innerWidth=1280;innerHeight=720;layoutWindows()')
- assert(state('!panelExpanded&&!atlasDialog.inert&&windowMap'))
+ assert(state('!panelExpanded&&!mapDialog.inert&&windowMap'))
  assert(ids.panelSize.hidden)
  assert.equal(snapshot(),before)
  console.log('2.0 09 · Live Places, 22 previews, linked departures, compact sizing, rotation and return to search passed')
@@ -187,7 +189,7 @@ module.exports=function checkMap(state,ids,listeners){
   assert(state("windowMap&&panel==='timetable'&&transitChoice.p.id==='drt-6'&&transitChoice.trip===1&&transitChoice.stop===2"))
  }
  ids.serviceMap.onclick()
- assert(state("!atlasDialog.open&&panel==='timetable'"))
+ assert(state("!mapDialog.open&&panel==='timetable'"))
  for(let i=0;i<3;i++){
   ids.browseNearby.onclick()
   assert.equal(state('panel'),'nearby')
@@ -218,7 +220,7 @@ module.exports=function checkMap(state,ids,listeners){
  assert.equal(ids.serviceSearch.value,'Belmont')
  state('innerWidth=390;innerHeight=844;layoutWindows()')
  ids.close.onclick()
- assert(state("atlasDialog.open&&!windowMap&&panel==='atlas'"))
+ assert(state("mapDialog.open&&!windowMap&&panel==='game-map'"))
  send('play:resume')
  assert.equal(snapshot(),before)
  state('innerWidth=1280;innerHeight=720;layoutWindows()')
@@ -246,9 +248,9 @@ module.exports=function checkMap(state,ids,listeners){
  console.log('Player follow, manual pan, zoom and directory retention passed')
  assert(!select('#playWindow').hidden)
  select('#playWindow').onclick();send(last)
- assert(state("windowMap&&panel===''&&atlasDialog.open"))
+ assert(state("windowMap&&panel===''&&mapDialog.open"))
  assert(select('#playWindow').hidden)
- ids.atlasDialog.getBoundingClientRect=()=>{
+ ids.mapDialog.getBoundingClientRect=()=>{
   const {x:left,y:top,w:width,h:height}=state('mapPlace')
   return {left,top,width,height}
  }
@@ -264,27 +266,27 @@ module.exports=function checkMap(state,ids,listeners){
  ids.cameraBtn.onclick()
  assert(state("panel==='camera'&&windowMap"))
  ids.mapExpand.onclick()
- assert(state("panel==='atlas'&&!windowMap&&atlasParent==='camera'"))
+ assert(state("panel==='game-map'&&!windowMap&&mapParentPanel==='camera'"))
  assert(!select('#playWindow').hidden)
  select('#playWindow').onclick();send(last)
  ids.close.onclick()
  assert(state("windowMap&&!panel"))
  state("innerWidth=390;innerHeight=844;layoutWindows()")
- assert(state("!windowMap&&panel==='atlas'"))
+ assert(state("!windowMap&&panel==='game-map'"))
  // Small screens now offer Split in place of Window.
  assert(!select('#playWindow').hidden)
  assert.equal(select('#playWindow').textContent,'Split')
  select('#playWindow').onclick();send(last)
- assert(state("splitMap&&sceneInput()&&panel==='atlas'"))
- assert.equal(ids.atlasDialog['data-split'],'bottom')
+ assert(state("splitMap&&sceneInput()&&panel==='game-map'"))
+ assert.equal(ids.mapDialog['data-split'],'bottom')
  assert.equal(select('#playWindow').textContent,'Full')
  state('innerWidth=844;innerHeight=390;layoutWindows()')
- assert.equal(ids.atlasDialog['data-split'],'left')
+ assert.equal(ids.mapDialog['data-split'],'left')
  state("uiPrefs.moveSide='left';layoutWindows()")
- assert.equal(ids.atlasDialog['data-split'],'right')
+ assert.equal(ids.mapDialog['data-split'],'right')
  state("delete uiPrefs.moveSide")
  select('#playWindow').onclick();send(last)
- assert(state("!splitMap&&panel==='atlas'"))
+ assert(state("!splitMap&&panel==='game-map'"))
  state("innerWidth=280;innerHeight=340;layoutWindows()")
  assert(select('#playWindow').hidden)
  state("innerWidth=1280;innerHeight=720;layoutWindows()")
@@ -373,7 +375,7 @@ module.exports=function checkMap(state,ids,listeners){
  const valid={type:'game-trip',key:plans[0].key,stop:plans[0].first,day:3,trip:0,ride:false}
  for(const bad of [{stop:-1},{day:4},{trip:99999},{key:999},{stop:0},{ride:true}]){
   send({...valid,...bad})
-  assert(ids.atlasDialog.open)
+  assert(ids.mapDialog.open)
  }
  send('play:resume')
  assert.equal(snapshot(),before)
@@ -395,7 +397,7 @@ module.exports=function checkMap(state,ids,listeners){
  assert.equal(ids.miniName.textContent,pinned)
  assert.match(ids.miniDistance.textContent,/ft|mi|Here/)
  ids.miniMap.onclick()
- assert(ids.atlasDialog.open)
+ assert(ids.mapDialog.open)
  assert.equal(state('mapRequest.key'),state('transitChoice.p.key'))
  assert.equal(state('mapRequest.view'),'mini')
  assert.equal(select('#gmPin').hidden,false)
@@ -435,7 +437,7 @@ module.exports=function checkMap(state,ids,listeners){
   assert.equal(state('panel'),'')
   assert.equal(state('mode'),'foot')
   assert.equal(state('activeDay'),3)
-  assert.equal(ids.atlasDialog.open,false)
+  assert.equal(ids.mapDialog.open,false)
   if(p.kind==='local'){
    assert.equal(state('openCar()?.route'),p.key)
    state('joinCar(openCar());crossing=null')
@@ -448,7 +450,7 @@ module.exports=function checkMap(state,ids,listeners){
    ids.rideMap.onclick()
    assert(state("windowMap&&panel==='timetable'&&transitChoice.p.key===riding.route"))
    assert(info.hidden)
-   assert.equal(select('#routes').hidden,true)
+   assert(!nodes.has('#routes'),'Game has no Atlas directory')
    assert.equal(ids.panelTrip.hidden,false)
    assert.equal(ids.mapTrip.hidden,true)
    const current=state('transitChoice'),depth=state('uiTrail.length')
@@ -457,7 +459,7 @@ module.exports=function checkMap(state,ids,listeners){
    ids.panelTripOpen.onclick()
    assert(state("panel==='passenger'&&!windowMap"))
    ids.back.onclick()
-   assert(state("panel==='timetable'&&windowMap&&panelExpanded&&atlasDialog.inert"))
+   assert(state("panel==='timetable'&&windowMap&&panelExpanded&&mapDialog.inert"))
    assert.equal(state('transitChoice'),current)
    assert.equal(state('uiTrail.length'),depth)
    ids.panelSize.onclick()
@@ -467,7 +469,7 @@ module.exports=function checkMap(state,ids,listeners){
    send(last)
    assert.equal(state('panel'),'passenger')
    ids.back.onclick()
-   assert(ids.atlasDialog.open)
+   assert(ids.mapDialog.open)
    send('play:resume')
    assert.equal(state('panel'),'timetable')
    ids.close.onclick()

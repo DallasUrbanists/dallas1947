@@ -1,85 +1,62 @@
 <!doctype html>
-<html lang="en">
+<html class="atlasSite" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Atlas · Dallas 1947</title>
+<script data-preferences>
+// Apply the saved layout before the first paint, while the city data loads.
+const atlasLayout=(()=>{
+ const root=document.documentElement,compact=matchMedia('(max-width:900px)')
+ function read(key,fallback){
+  try{return JSON.parse(localStorage.getItem('atlas.site.'+key))??fallback}catch{return fallback}
+ }
+ function resize(width){
+  const max=compact.matches?Math.min(innerWidth-16,460):Math.min(innerWidth-620,480)
+  const size=Math.max(238,Math.min(max,Math.round(width)))
+  root.style.setProperty('--webSide',size+'px')
+  return {size,max}
+ }
+ const width=Number(read('width',264))||264
+ root.dataset.theme=read('theme','light')
+ root.classList.toggle('webFold',compact.matches||read('folded',false))
+ resize(width)
+ return {read,compact,width,resize}
+})()
+</script>
 <style><!--:styles--></style>
 </head>
 <body>
-<header>
- <div class="wrap top">
-  <div class="wordmark"><svg width="37" height="37" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
-   <path d="M7 8Q21 3 35 8V28Q35 33 31 33H11Q7 33 7 28Z M7 20H35M7 10H35M16 10V20M26 10V20M14 33L8 40M28 33L34 40M10 37H32M16 6L13 2H29L26 6"/>
-   <circle cx="21" cy="26.5" r="3.2"/><path d="M10 26H14M28 26H32"/></svg>Dallas <i>1947</i></div>
-  <span class="stamp">Atlas</span>
-  <button id="playBack" hidden>‹ Back</button><strong id="playTitle" hidden>Map</strong><div id="playTime" hidden><button id="mapSlower" aria-label="Slower">−</button><button id="playClock" hidden></button><button id="mapFaster" aria-label="Faster">+</button></div>
-  <button id="playWindow" hidden>Window</button><a class="return" id="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Back to game</a>
- </div>
-</header>
-<main>
- <nav aria-label="Atlas">
-  <button id="closePair" aria-label="Close map" title="Close map" hidden>×</button>
-  <button data-play="nearby" hidden>Nearby</button><button data-play="routes" hidden>Routes</button><button data-play="places" hidden>Places</button>
-  <button aria-pressed="true" data-tab="game-map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M17 6l-3 8-8 4 4-9z"/></svg>Map</button>
-  <button id="atStreets">Streets</button>
-  <button id="atBrowse" aria-expanded="false" aria-controls="atGroups">Browse</button>
-  <div id="atGroups">
-   <div class="atGroup" role="group" aria-label="Places"><span>Places</span>
-    <button aria-pressed="false" data-tab="buildings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V8h5v13m0-18h10v18M12 7h1m2 0h1m-4 4h1m2 0h1m-4 4h1m2 0h1"/></svg>Buildings</button>
-    <button aria-pressed="false" data-tab="terrain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16 8 6l4 6 3-5 7 9M2 20q4-2 10 0t10 0M6 12h5"/></svg>Terrain</button>
-   </div>
-   <div class="atGroup" role="group" aria-label="Infrastructure"><span>Infrastructure</span>
-    <button aria-pressed="false" data-tab="streets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 21M16 3l5 18M12 4v2m0 4v3m0 4v4"/></svg>Streets</button>
-    <button aria-pressed="false" data-tab="railroads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 2-5 20M15 2l5 20M7 5h10M6 9h12M4 14h16M2 20h20"/></svg>Railroads</button>
-    <button aria-pressed="false" data-tab="bridges"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h20M4 10V6m4 4V6m4 4V6m4 4V6m4 4V6M2 6h20M3 19v-9m18 9v-9M3 18a9 6 0 0 1 18 0"/></svg>Bridges</button>
-   </div>
-   <div class="atGroup" role="group" aria-label="Transportation"><span>Transportation</span>
-    <button aria-pressed="false" data-tab="stations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9 12 3 22 9ZM5 10v10m14-10v10M2 21h20M9 20v-7h6v7"/></svg>Stations</button>
-    <button aria-pressed="false" data-tab="yards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V3m0 14L15 5V2M3 21 21 3M9 21 21 9m-6 12 6-6"/></svg>Yards</button>
-    <button aria-pressed="false" data-tab="routes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 12h16M12 3v9M8 19l-3 3m11-3 3 3M8 15v1m8-1v1"/></svg>Routes</button>
-   </div>
-   <button aria-pressed="false" data-tab="photos"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 17 6-6 6 6 3-3 4 4"/><circle cx="16" cy="9" r="1.5"/></svg>Photos</button>
-  </div>
-  <div id="atlasSearch" role="search">
-   <button type="button" aria-controls="gmSearch" aria-label="Search the World Map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span></span></button>
-   <input id="gmSearch" type="search" aria-label="Search the World Map" placeholder="Street, building, stop or route" autocomplete="off">
-  </div>
-  <div id="auditTools"></div>
+<header><button id="webToggle" aria-controls="webIndex" aria-label="Toggle Atlas index">☰</button>
+  <a href="#project" class="webBrand" aria-label="Dallas 1947"><span>✯</span><span> Dallas <i>1947</i></span></a>
+  <nav aria-label="Dallas 1947"><a href="#project">Project</a><a href="#home" class="webActive">Atlas</a><a href="../">Play ↗</a></nav>
+  <form role="search" id="webSearch">
+   <button type="button" aria-label="Search the Atlas" aria-controls="webQuery" aria-expanded="false" title="Search the Atlas (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+   <input id="webQuery" type="search" aria-label="Search the Atlas" placeholder="Search the Atlas" autocomplete="off" hidden>
+  </form></header>
+<aside id="webIndex"><div><button aria-label="Close index">&laquo;</button></div><nav aria-label="Atlas index">
+  <ul>
+   <li><div><span></span><a href="#home">Home</a></div></li>
+   <li><div><span></span><a href="#world-map">World Map</a></div></li>
+   <li><div><span></span><a href="#physical">Physical world</a></div></li>
+   <li><div><span></span><a href="#systems">Plans &amp; systems</a></div></li>
+   <li><div><span></span><a href="#photos">Photographs</a></div></li>
+   <li><div><span></span><a href="#guide">Reader’s guide</a></div></li>
+  </ul>
  </nav>
+  <section id="webSettings" aria-label="Atlas preferences">
+   <button id="visitor" aria-expanded="false" aria-controls="visitorMenu"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Visitor</button>
+   <section id="visitorMenu" aria-label="Visitor preferences" hidden>
+    <label class="auditSwitch"><span>Dark theme</span><input id="webTheme" type="checkbox" role="switch" aria-label="Dark theme" aria-describedby="themeHint"><small role="tooltip" id="themeHint">Use darker pages and panels. Map colors stay the same.</small></label>
+    <label class="auditSwitch"><span>Reduced motion</span><input id="webMotion" type="checkbox" role="switch" aria-label="Reduced motion" aria-describedby="motionHint"><small role="tooltip" id="motionHint">Skip animations and start yard movements paused. Your device’s reduced motion setting always takes priority.</small></label>
+   </section>
+   <div id="auditTools"></div>
+  </section>
+ </aside><span id="webResize" role="separator" aria-label="Resize Atlas index" aria-orientation="vertical" tabindex="0" aria-valuemin="238"></span>
+<main>
+ <div id="webLine"><nav aria-label="Breadcrumb"></nav><!--:search--></div><section id="webPage" hidden></section>
  <section id="atProgress" aria-labelledby="atTitle" hidden></section>
- <section id="game-map" aria-label="World Map of Dallas, March 2, 1947">
-  <div class="todayMap" aria-hidden="true"></div><span class="mapCredit"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &middot; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span>
-  <svg id="gmCanvas" role="group" tabindex="0" aria-label="World Map. Arrow keys to pan, plus or minus to zoom. Search for individual features."></svg>
-  <svg id="gmVeil" aria-hidden="true" fill="none">
-   <g id="gmTerritory">
-    <path id="gmTint" fill-rule="evenodd"/>
-    <path id="gmUnnamed" fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
-    <path id="gmOutline" class="gmLimits" vector-effect="non-scaling-stroke"/>
-   </g>
-   <g id="gmTowns"></g>
-  </svg>
-  <div class="gmTools">
-   <button class="gmCard" id="gmLocate" data-gm="locate" hidden aria-label="Center on player" title="Center on player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 21 12 17 3 21Z"/></svg>Locate me</button>
-   <button class="gmCard" id="gmPin" data-gm="pin" hidden>Destination</button>
-   <button class="gmCard" data-gm="layers" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Layers</button>
-  </div>
-  <div id="gmLayers" class="gmCard gmPop" hidden>
-   <button data-gm="close" class="gmClose" aria-label="Close panel">×</button>
-   <h2>Map layers</h2>
-   <div id="gmLegend" hidden><span>◆</span> Player &amp; heading<br><b>●</b> Vehicle &amp; direction<br><em></em> Explorable area · March 1947 Dallas city limits<button data-gm="limits">Show Dallas city limits</button></div>
-   <div id="gmChoices"></div>
-  </div>
-  <div id="gmInfo" class="gmCard gmPop" hidden aria-live="polite"></div>
-  <div id="gmKey" class="gmCard" hidden></div>
-  <div class="gmZoom gmCard">
-   <button data-gm="home" aria-label="Center Downtown" title="Center Downtown"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg></button>
-   <button data-gm="outlook" title="Show all geography" aria-label="Show all geography"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
-   <button data-gm="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button data-gm="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-  </div>
-  <div id="gmBar"><div class="gmCard cityDate" id="gmNow">Dallas <i>·</i> March 2, 1947</div><span id="gmScale"></span></div>
-  <div id="gmTip" hidden></div>
- </section>
+<!--:map-->
  <section id="buildingDirectory" hidden aria-label="Buildings"></section>
  <section id="streets" hidden aria-label="Streets"></section>
  <section id="terrain" hidden aria-label="Terrain"></section>

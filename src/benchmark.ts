@@ -74,7 +74,7 @@ function graphicsPage(){
 }
 function startHotel(){
  if(trial||mapOnly||!draw||panel!=='graphics')return
- if(windowMap)closeAtlas()
+ if(windowMap)closeGameMap()
  keys.clear();resetTouch();walking=false
  resetDialogMotion()
  const effects=['shadows','materials','sky'].filter(k=>uiPrefs[k]!==false)

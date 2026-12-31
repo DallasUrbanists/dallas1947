@@ -16,7 +16,7 @@ async function check(){
   page.setDefaultTimeout(25000)
   await page.goto(pathToFileURL('reports/Phase03-crossing.html').href)
   await page.getByRole('button',{name:'Underpass',exact:true}).click()
-  const map=page.frameLocator('#atlasFrame')
+  const map=page.locator('#mapHost')
   for(const level of ['deck','ground']){
    await page.keyboard.press('m')
    const polygon=map.locator('polygon').filter({hasText:'Upper roadway'})
@@ -24,7 +24,7 @@ async function check(){
    await polygon.click()
    const choice=map.locator('[data-gm="visit"][data-surface="'+level+'"]')
    await choice.click()
-   await page.locator('#atlasDialog').waitFor({state:'hidden'})
+   await page.locator('#mapDialog').waitFor({state:'hidden'})
    await page.waitForFunction(id=>JSON.parse(localStorage.getItem('dallas1947.test-crossing.position.v1'))?.level===id,level)
    console.log('Map arrival and save passed on',level)
   }

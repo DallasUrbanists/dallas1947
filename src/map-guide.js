@@ -22,7 +22,7 @@ const guide=(()=>{
  }
  function remember(){
   if(info.hidden)return
-  stack.push({html:info.innerHTML,scroll:info.scrollTop,focusIndex:[...info.querySelectorAll('button,select')].indexOf(document.activeElement),
+  stack.push({html:info.innerHTML,scroll:info.scrollTop,focusIndex:[...info.querySelectorAll('button,select')].indexOf(scope.activeElement),
    tab,filter,searchText,ticket,selected,focusedStop,query:mapQuery,view:flight?.to||[cx,cy,scale]})
   if(stack.length>16)stack.shift()
  }
@@ -76,7 +76,7 @@ const guide=(()=>{
   const content=list.map(({p,i,d})=>link(p,i,away(d)+' · '+(p.station||p.names[i]))).join('')
   if(!live)return render(heading+'<div id="gmNearbyRows">'+content+'</div>')
   const area=info.querySelector('#gmNearbyRows')
-  if(!area||area.contains?.(document.activeElement))return
+  if(!area||area.contains?.(scope.activeElement))return
   const top=info.scrollTop
   area.innerHTML=content
   info.scrollTop=top
@@ -105,12 +105,12 @@ const guide=(()=>{
   e.target.setAttribute('value',searchText)
   info.querySelector('[data-service-results]').innerHTML=serviceResults()
  }
- // Companion mode draws geography only. The parent owns the directory,
+ // Companion mode draws geography only. The game panel owns the directory,
  // schedule, service day and travel actions, even after a viewport change.
  let pairedPage=''
  function browse(page,p=null,stop=null){
   if(!data?.companion)return false
-  window.parent.postMessage({type:'browse-service',page,key:p?.key,stop},'*')
+  onGameAction({type:'browse-service',page,key:p?.key,stop})
   return true
  }
  function companion(msg){
@@ -119,7 +119,7 @@ const guide=(()=>{
   const previous=pairedPage
   pairedPage=page
   $('#closePair').hidden=!page
-  document.body.classList.toggle('pairedMap',!!page)
+  shell.classList.toggle('pairedMap',!!page)
   if(!page){
    if(previous){tab='';if(ticket?.d==null)ticket=null;nav();queue()}
    return
@@ -199,7 +199,7 @@ const guide=(()=>{
   const j=starts[trip]!=null?trip:next(p,stop,d)?.j??0
   const mate=plans.get(p.mate)||match(p.id,!p.reverse)
   if(ticket?.p!==p)focusedStop=false
-  if(ticket?.p!==p)window.parent.postMessage({type:'game-service',key:p.key},'*')
+  if(ticket?.p!==p)onGameAction({type:'game-service',key:p.key})
   ticket={p,stop,d,j}
   const change=selected!==r
   selected=r;tip.hidden=true;resetMapSearch()
@@ -217,7 +217,7 @@ const guide=(()=>{
   const branch=p.id==='drt-22'&&!p.reverse&&match('drt-23')
   render('<strong>'+esc(r.mode)+'</strong><h2>'+esc(heading)+'</h2>'+
    (r.address&&p.kind!=='local'?'<p>'+esc(r.address)+'</p>':'')+
-   '<p class="tripDirection">'+summary+'</p><div class="tripOptions">'+direction+action('fit','Fit route','tripText')+'</div>'+(branch?action('branch','23 · Lakewood ›','tripText'):'')+
+   '<p class="tripDirection">'+summary+'</p><div class="tripOptions">'+direction+action('fit','Fit route','tripText')+action('atlas','View in Atlas ↗','tripText')+'</div>'+(branch?action('branch','23 · Lakewood ›','tripText'):'')+
    (board.length>1?field('stop',arrival?'Arrival stop':'Board at',board,stop):'<p class="tripStation">'+esc(p.station||p.names[stop])+'</p>')+
    '<div class="tripFields">'+field('day','Service day',dayRows,d)+(times.length?field('trip',arrival?'Arrival':'Departure',times,j):'')+'</div>'+
    (times.length?(('<p id="gmEarlier"'+(d===originDay&&when<gameClock?'':' hidden')+'>Earlier than game time</p>')+
@@ -266,10 +266,11 @@ const guide=(()=>{
   if(stop!=null&&p.points[stop])focusStop(stop)
  }
  function handle(b){
+  if(b.dataset.action==='atlas'&&ticket){navigateAtlas('routes/'+ticket.p.id);return true}
   const a=b.dataset.action
   if(a==='back'){back();return true}
   if(['departures','places','neighborhoods'].includes(a)){
-   window.parent.postMessage('play:'+a,'*');return true
+   onGameAction('play:'+a);return true
   }
   if(b.dataset.place!=null){
    const {name,center}=data.places[+b.dataset.place]
@@ -286,7 +287,7 @@ const guide=(()=>{
    const center=p.points[stop],name=p.station||p.names[stop]
    pin={name,center,box:[...center,...center],type:'place',paths:[[center]]}
    $('#gmPin').hidden=false
-   window.parent.postMessage({type:'destination',point:{name,center}},'*')
+   onGameAction({type:'destination',point:{name,center}})
    focusStop(stop)
    b.textContent='Destination set'
    return true
@@ -298,7 +299,7 @@ const guide=(()=>{
   }
   if(b.dataset.call!=null){showTrip(p,+b.dataset.call,d,j,'stop');return true}
   if(a==='meet'||a==='ride'){
-   window.parent.postMessage({type:'game-trip',key:p.key,stop,day:d,trip:j,ride:a==='ride'},'*')
+   onGameAction({type:'game-trip',key:p.key,stop,day:d,trip:j,ride:a==='ride'})
    return true
   }
   return false
@@ -327,7 +328,7 @@ const guide=(()=>{
  }
  function configure(travel){
   if(pairedPage){
-   pairedPage='';$('#closePair').hidden=true;document.body.classList.toggle('pairedMap',false)
+   pairedPage='';$('#closePair').hidden=true;shell.classList.toggle('pairedMap',false)
   }
   data=travel;entry=data?.request
   if(entry?.view==='restore'){nav();return}

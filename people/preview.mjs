@@ -27,7 +27,7 @@ const packed=source.replace(/\/\*CAST_BEGIN\*\/.*?\/\*CAST_END\*\//s,()=>JSON.st
  })
 }
 const cast=PEOPLE`)
-const encoded=gzipSync('const ATLAS_PAGE="";\n'+packed,{level:6}).toString('base64')
+const encoded=gzipSync(packed,{level:6}).toString('base64')
 if(!source.includes('waveMeter'))throw Error('Build the game first')
 const loader=`<script type="module">
 document.getElementById('atlas').disabled=true

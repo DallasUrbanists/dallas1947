@@ -87,7 +87,7 @@ function placePage(){
   (playing?'<details class="placeBoard" id="placeBoard"><summary id="placeBoardTitle">Departures near this place</summary><div class="navList" id="placeDepartures"></div></details>':'')+'</div>'
  const go=fn=>uiLaunch(()=>{
   if(mode==='intro')start()
-  if(windowMap)closeAtlas()
+  if(windowMap)closeGameMap()
   riding=null;viewing=false;crossing=null;bench=null;storeRoute=null
   fn();if(panel)resume()
  })
@@ -114,7 +114,7 @@ function placePage(){
   board.ontoggle=()=>{if(board.open&&panel==='location')placeBoard()}
   if(uiReturning&&returnBoardOpen){board.open=true;placeBoard()}
  }
- if(!playing)$('placeMap').onclick=()=>openAtlas('placeMap','game-map',{view:'place',point:pin})
+ if(!playing)$('placeMap').onclick=()=>openGameMap('placeMap','game-map',{view:'place',point:pin})
  if(subject)$('placeHistory').innerHTML='<details><summary>History</summary>'+locationNotes(subject)+'</details>'
 }
 

@@ -34,7 +34,7 @@ function timeCommand(command,fromWalk=false){
   simulation.rate=command==='normal'?1:rates[clamp(i+(command==='faster'?1:-1),0,rates.length-1)]
  }
  wakeHud();paintSimulation()
- if(panel==='atlas'||windowMap)sendMapPulse(performance.now(),true)
+ if(panel==='game-map'||windowMap)sendMapPulse(performance.now(),true)
 }
 function timeShortcut(e,k){
  const cmd=({z:'pause','[':'slower',']':'faster'})[k]
@@ -96,17 +96,17 @@ function advanceSimulation(delta){
 }
 let lastMapYaw=0,lastMapPin=null
 function sendMapPulse(now,force=false){
- if(!gamePage||!atlasDialog.open||mode==='intro'||(!force&&(now<nextMapPulse||windowMap&&panelExpanded)))return
+ if(!gamePage||!mapDialog.open||mode==='intro'||(!force&&(now<nextMapPulse||windowMap&&panelExpanded)))return
  paintRide()
  nextMapPulse=now+250
  if(!force&&simulation.paused&&lastMapYaw===player.yaw&&lastMapPin===mapDestination)return
  lastMapYaw=player.yaw;lastMapPin=mapDestination
  const warning=mode==='local'&&riding?.exitIn<=43?'Leaving Dallas · '+Math.ceil(riding.exitIn)+' sec':''
- atlasFrame.contentWindow?.postMessage({type:'game-live',scene:atlasScene(true),seconds:sec,
-  day:activeDay,paused:simulation.paused,rate:simulation.rate,warning},'*')
+ sendMap({type:'game-live',scene:atlasScene(true),seconds:sec,
+  day:activeDay,paused:simulation.paused,rate:simulation.rate,warning})
 }
 function refreshLivePanel(now){
- if(panel==='atlas'){sendMapPulse(now);livePage=panel;return}
+ if(panel==='game-map'){sendMapPulse(now);livePage=panel;return}
  const second=Math.floor(sec)
  const opened=livePage!==panel
  const minute=Math.floor(sec/60),changed=liveMinute!==minute

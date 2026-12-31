@@ -229,7 +229,7 @@ export function renderRoadmap(data=inventory(),onModel){
    'const basemapImages = '+json(data.basemapImages)+';\n'+
    modelScripts.map(readText).join('\n')}
  if(onModel){
-  // Build player data before any UI scripts run. The projection in atlas/build.mjs
+  // Build player data before any UI scripts run. The projection in shared/world.mjs
   // selects only display fields, never the internal review or the GIS inventory.
   onModel(vm.runInNewContext(parts.code+`
     const game=assembleGameMap()

@@ -8,8 +8,8 @@ const page=read('atlas/index.html')
 const extract=name=>JSON.parse(page.split('const '+name+'=')[1].split(';\n')[0])
 const city=extract('city'),linesCatalog=extract('linesCatalog'),rail=extract('railRegister')
 const buildings=extract('buildings'),terminal=extract('unionRegister'),bridges=extract('bridgeRegister')
-const app=read('atlas/app.js')
-const api=vm.runInNewContext(read('atlas/paper.js')+'\n'+app.split('const map=openMap()')[0]+
+const app=read('shared/map.js')
+const api=vm.runInNewContext(read('shared/schedules.js')+'\n'+read('atlas/paper.js')+'\n'+app.split('const map=openMap()')[0]+
  '\n;({pamphletId,routes:atlasNetwork(city,linesCatalog.services,null,false)})',{city,linesCatalog})
 const items={},images={...linesCatalog.plates}
 function entry(id,title,sub,paths,facts,notes,art,links={}){

@@ -35,7 +35,7 @@ function miniScale(){return uiPrefs.miniZoom==='close'?.32:uiPrefs.miniZoom==='w
 function miniKey(){return mode==='local'&&riding?riding.route:aboard()?-1:mode==='coach'?-2:miniSelection}
 function expandMini(){
  if(panel||windowMap||blink||!uiPrefs.miniEnabled)return
- openAtlas('miniMap','game-map',{view:'mini',key:miniKey(),scale:miniScale()})
+ openGameMap('miniMap','game-map',{view:'mini',key:miniKey(),scale:miniScale()})
 }
 
 // Try the requested corner first. Slide clear of the actual controls before

@@ -2,8 +2,8 @@
 // and browser Back/scroll behavior are checked separately in the review tab.
 const assert=require('node:assert/strict')
 module.exports=function directory(state,ids){
- ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
- ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
+ ids.mapDialog.showModal=()=>{ids.mapDialog.open=true}
+ ids.mapDialog.close=()=>{ids.mapDialog.open=false}
  state("gameReady=true;show('transit')")
  assert.equal(ids.serviceCount.textContent,'81 services')
  const search=(q,group='')=>{
@@ -36,7 +36,7 @@ module.exports=function directory(state,ids){
  ids.serviceMap.onclick()
  assert.equal(state('gamePage'),'game-map')
  assert.deepEqual({...state('mapRequest')},{key:state('transitChoice.p.key'),stop:2,day:1,trip:1})
- state('closeAtlas()')
+ state('closeGameMap()')
  ids.back.onclick()
  assert.equal(ids.serviceSearch.value,'1 Belmont')
  assert.equal(ids.serviceCount.textContent,'1 service')

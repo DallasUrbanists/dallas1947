@@ -1,5 +1,5 @@
 // The map reads the same stop order, stop eligibility and departures as the
-// simulation. The parent alone resolves a trip into an actual game action.
+// simulation. Only the simulation can turn a selection into a game action.
 let mapPlans=null
 function gamePlans(){
  if(mapPlans)return mapPlans
@@ -45,7 +45,7 @@ function gameTrip(data){
  if(!plan?.points[stop]||plan.starts[day]?.[trip]==null||ride&&!plan.rows)return
  const r=operatingLine(key)
  if(!r||r.index!==key)return
- closeAtlas()
+ closeGameMap()
  uiLaunch(()=>{
   if(mode==='intro')start()
   if(plan.rows){meetCoach(r,day,trip,ride);return}

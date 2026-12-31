@@ -2,7 +2,7 @@
 
 ## Inspect the pilot
 
-Open [Main between Market and Austin](../atlas/index.html#streets/RD-001/S003). The same block is available [inside the game](../index.html#atlas/streets/RD-001/S003). The other two test blocks are [Commerce](../atlas/index.html#streets/RD-002/S003) and [Elm](../atlas/index.html#streets/RD-003/S003).
+Open [Main between Market and Austin](../atlas/index.html#streets/RD-001/S003). The other two test blocks are [Commerce](../atlas/index.html#streets/RD-002/S003) and [Elm](../atlas/index.html#streets/RD-003/S003).
 
 Move **Section along block** with the arrow keys or click the plan or profile. The selected distance is measured eastward from the west junction centre. The plan highlights the nearby frontage, the section follows the active model piece and the profile marks its local elevation. The diagrams are schematic. Use the survey map above the inspector for orientation. Heights are local model feet. A flat profile carries no historical elevation claim.
 

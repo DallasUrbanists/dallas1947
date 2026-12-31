@@ -2,7 +2,7 @@
 const uiTrail:{page:string,focus:string,call?:string,scroll:number,mapParent?:string,browse?:typeof transitBrowse,choice?:typeof transitChoice,place?:typeof placeChoice,board?:boolean,direct?:boolean,change?:boolean,query?:string,restoreMap?:boolean,expanded?:boolean}[]=[]
 let uiReturning=false
 function uiRemember(next:string){
- if(!panel||panel===next||uiReturning||panel==='atlas')return
+ if(!panel||panel===next||uiReturning||panel==='game-map')return
  const restoreMap=compactPair()&&(next==='passenger'||shuttleJourneyOpen(next))
  uiTrail.push({...currentPageState(),restoreMap,expanded:restoreMap&&panelExpanded})
 }
@@ -25,11 +25,11 @@ function restorePage(parent:typeof uiTrail[number]){
  if(parent.choice){transitChoice=parent.choice;miniSelection=parent.choice.p.key}
  if(parent.query!=null)placesQuery=parent.query
  if(parent.place){placeChoice=parent.place;returnBoardOpen=!!parent.board;returnDirectOpen=parent.change?'change':parent.direct?'direct':''}
- if(parent.page==='atlas'){
+ if(parent.page==='game-map'){
   panel=parent.mapParent||''
   if(panel){uiReturning=true;try{show(panel)}finally{uiReturning=false}}
   else $('sheet').hidden=true
-  openAtlas(parent.focus,'game-map',{view:'restore'});return
+  openGameMap(parent.focus,'game-map',{view:'restore'});return
  }
  uiReturning=true
  try{
@@ -130,7 +130,7 @@ function navigationPage(which){
  let intro=''
  if(which==='game-menu'){
   intro='<div class="pausePlace"><span>'+uiIcon('pin')+'</span><b id="pauseLocation"></b></div>'
-  row('menuMap','Map','map',()=>openAtlas('menuMap'))
+  row('menuMap','Map','map',()=>openGameMap('menuMap'))
   const plan=activeWalk()
   if(plan)row('menuWalk','To '+transitEsc(plan.place.name),'tram',()=>{if(activeWalk()===plan)previewDirect(plan)},
    transitEsc(plan.p.code+' · '+plan.pin.name+' · '+transitClock(plan.departure)))

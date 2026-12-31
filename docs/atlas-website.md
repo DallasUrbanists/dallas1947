@@ -1,14 +1,20 @@
 # The Atlas as a website
 
-Stages 1 through 5 implementation and migration plan · December 30, 2026
+Stages 1 through 6 implementation and migration plan · December 31, 2026
 
 [Open the Atlas](../atlas/index.html) · [Website browser checks](../tests/website-browser.cjs) · [Design preview](../reports/atlas-website.html)
+
+## Stage 6 · Independent applications
+
+[Implementation steps](#stage-6-implementation-steps) · [Build and release](atlas-release.md) · [Isolation checks](../tests/site-isolation.cjs)
+
+The title screen opens the Atlas website. During play, **M** opens the native map. **R** pauses the game and opens the Atlas in a separate tab. **View in Atlas** opens the relevant record. The player resumes the clock explicitly upon returning. The offline game includes its own map and timetable controls.
 
 ## Stage 5 · Separate deployments
 
 [Release and rollback guide](atlas-release.md) · [Three-host browser checks](../tests/sites.cjs)
 
-Run `npm run sites:preview` to try the three hosts locally. Project includes a public roadmap, a link to the Sunbeam and invitation instructions. The hosted Atlas accepts direct paths and legacy fragments. Play checks each download, keeps the in-game Atlas and map in the paused session and offers an optional offline copy. The file-based Atlas and legacy game build retain their original navigation.
+Run `npm run sites:preview` to try the three hosts locally. Project includes a public roadmap, a link to the Sunbeam and invitation instructions. The hosted Atlas accepts direct paths and legacy fragments. Play checks each download and offers an optional offline copy with its own map. The public Atlas runs independently.
 
 The package prepares the redirects for deployment. Production DNS, GitHub Pages, public download history and invitation distribution are separate launch tasks.
 
@@ -32,7 +38,7 @@ Choose a picture in [Routes](../atlas/index.html#routes) to enlarge it. Change v
 
 [Union Terminal](../atlas/index.html#stations/ST-001) has 43 call occurrences. The service owns the picture. The call owns its time, direction and track. Open a second call for the same service, then use Back. The website restores the board filters, position and focus on that occurrence. The small cards on [Main Street](../atlas/index.html#streets/RD-001) also follow the picture choices in their catalogues.
 
-[Card rendering](../atlas/cards.js) uses the shared entry registry. [Website navigation](../atlas/website.js) matches the original occurrence and transfers the picture and title through the browser’s View Transition API. Without support, or when the site or device requests reduced motion, the destination appears immediately. The embedded game preserves its own compact navigation and timetable overlay.
+[Card rendering](../atlas/cards.js) uses the shared entry registry. [Website navigation](../atlas/website.js) matches the original occurrence and transfers the picture and title through the browser’s View Transition API. Without support, or when the site or device requests reduced motion, the destination appears immediately. The game owns its own compact navigation and timetables.
 
 Run `node tests/cards-browser.cjs` after a build with Chrome and Playwright available. It checks saved preferences, search and gallery interactions, bulk changes, repeated calls, Back, focus, reduced motion and a phone swipe. Run `node tests/website-browser.cjs` for the full navigation checks.
 
@@ -42,7 +48,7 @@ Choose the magnifying glass or press `/` to search the Atlas. An empty field fol
 
 Open [Ferris Plaza](../atlas/index.html#buildings/Ferris) and compare the building date with **Historical context** in the evidence drawer. All 133 buildings have separate descriptions for March 1947. Railroads, the station and the yard keep their audit boundaries in the drawer. For map provenance, choose **Layers** and **Map sources**. [Reading the evidence](../atlas/index.html#guide/audit) is always readable by direct link.
 
-With Audit on, choose **Coverage** in the index. Follow an outstanding item and use Back to return to the same filters and open rows. Switching Audit off clears the report and its navigation entry. If Coverage is open, the Atlas returns to Home. The game frame keeps its compact navigation and uses the same report page.
+With Audit on, choose **Coverage** in the index. Follow an outstanding item and use Back to return to the same filters and open rows. Switching Audit off clears the report and its navigation entry. If Coverage is open, the Atlas returns to Home.
 
 See the [audit checks](../tests/audit-browser.cjs) and [coverage checks](../tests/coverage-browser.cjs) for desktop and phone examples.
 
@@ -191,6 +197,19 @@ Each page is a linear article with expandable contents, linkable headings and em
 | 3. Cards | Start with Routes, Union Terminal calls and Main Street buildings. Migrate gallery roles, shared transitions, keyboard focus and bulk selection. | Keep existing timetables, inspection views, 3D models and diagrams usable. Test repeated calls, touch, reduced motion and reload. |
 | 4. Map | Integrate the shared map session into the existing renderer. Add the four hosts, shared style rules and map-to-entry cards. | Verify coordinate registration, layers and zoom in both years, offline fallback, pop-in, blocked windows and small screens. |
 | 5. Separate deployments | Prepare public Atlas and Project builds, isolate the game PWA, test closed beta access and publish redirects. | Test anonymous Atlas links, gated game downloads and authorized offline play. Preserve old /atlas/ fragments and the game return path. |
+| 6. Independent applications | Replace the game’s embedded Atlas with a native game map. Share world data and rendering code. | Build and exercise each application with the other website unavailable. |
+
+## Stage 6 implementation steps
+
+The game and Atlas are peers. Each owns its document, interface, navigation, startup, updates and offline policy. Cross-site actions are ordinary links. Neither application mounts, caches or boots the other.
+
+1. **Trace dependencies.** The standalone game used to serialize the entire reader. Hosted play downloaded it into a frame. The frame interpreted game messages for live position, walking, service selection, time, window management and boarding. The Atlas shipped both navigation systems and replaced the old one during startup.
+2. **Extract shared sources.** Compile world geometry, transit schedules and registration from common data. Share map drawing, layout, search and projection. Keep articles, evidence, galleries and comparison controls in the Atlas. Keep player state, input and trip actions in the game.
+3. **Mount the game map.** Preserve full, split, floating and companion views. Use a local component with scoped styles, live scene updates and direct callbacks. Keep map controls usable offline.
+4. **Remove the frame protocol.** From the title, Atlas navigates to the reader. During play, R and View in Atlas pause play and open a separate tab. Preserve the game session, support old bookmarks and handle offline or blocked navigation.
+5. **Render the website shell immediately.** Deliver the global header and sidebar in the original HTML. Initialize the tree and current article in place. Retire the former tab bar.
+6. **Separate delivery.** Build either target from shared sources. Give each its own runtime assets and cache lifecycle. Keep the game PWA and beta gate confined to Play. Retain a combined local build for convenience.
+7. **Verify isolation.** Deny all requests to the other application in each direction. Exercise startup, navigation, map operations, pause and return, offline play and direct Atlas links. Inspect generated files for frames, bundled pages and unintended cross-site fetches.
 
 For launch, prefer canonical paths such as `/stations/ST-001` and `/streets/RD-001/S001`. Keep the current hash reader as a compatibility adapter. Convert old fragments in the browser before redirecting. Keep attribution, photo permissions, public export checks, the original regression suite and rollback builds in the release checklist.
 

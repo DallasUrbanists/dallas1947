@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 module.exports=state=>{
  const routes=state('coachRoutes')
  const cards=require('../atlas/services.json').services.filter(r=>['coach','bus'].includes(r.plate))
- const {corridor,returnLine}=vm.runInNewContext(fs.readFileSync('atlas/paper.js','utf8')+';({corridor,returnLine})')
+ const {corridor,returnLine}=vm.runInNewContext(fs.readFileSync('shared/schedules.js','utf8')+'\n'+fs.readFileSync('atlas/paper.js','utf8')+';({corridor,returnLine})')
  assert.equal(cards.length,22)
  assert.equal(routes.length,44)
  assert.equal(new Set(routes.map(r=>r.op)).size,7)

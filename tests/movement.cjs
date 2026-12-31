@@ -136,12 +136,11 @@ module.exports=(state,ids,listeners,step)=>{
  console.log('Walk resume, dead zone, D-pad, orientation-specific clearances, reset, drag bounds and cancellation passed')
  console.log('Live controls passed: held walking, camera, step distances, pace bounds and reset, native focus, pause, pad, pinch, D-pad, blur and modal isolation')
  state("resume();player={...mainAkardStart}")
- ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
- ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
- ids.atlasFrame.contentWindow={postMessage:noop}
+ ids.mapDialog.showModal=()=>{ids.mapDialog.open=true}
+ ids.mapDialog.close=()=>{ids.mapDialog.open=false}
  ids.mapBtn.onclick()
- const mapPress=(key,down)=>listeners.message({source:ids.atlasFrame.contentWindow,data:{type:'map-walk',key,down}})
- assert(state("panel==='atlas'&&!simulation.paused&&!uiPrefs.walkResume"))
+ const mapPress=(key,down)=>state('onGameAction')({type:'map-walk',key,down})
+ assert(state("panel==='game-map'&&!simulation.paused&&!uiPrefs.walkResume"))
  const origin=position()
  mapPress('w',true);step(80)
  assert(Math.abs(displacement(origin)-1.88*.08)<.001)
@@ -150,7 +149,7 @@ module.exports=(state,ids,listeners,step)=>{
  step(80);assert.equal(displacement(stopped),0)
  mapPress('shift',true);mapPress('w',true);step(80)
  assert(Math.abs(displacement(stopped)-4.9*.08)<.001)
- state("closeAtlas()")
+ state("closeGameMap()")
  const closed=position()
  step(80);assert.equal(displacement(closed),0)
  assert(state('!mapWalk.size&&!keys.size'))

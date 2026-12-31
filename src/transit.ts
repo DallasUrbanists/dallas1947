@@ -122,6 +122,7 @@ function timetablePage(focus=''){
   (!direct&&mode!=='intro'?'<button class="chip" id="servicePin">Set destination</button>':'')+
   (mode==='intro'?'<button class="chip" id="serviceMap">View on map</button>':'')+
   (mode!=='intro'?'<button class="chip" id="fitService" hidden>Fit route</button><button class="chip" id="centerService" hidden>Show stop</button>':'')+
+  (mode!=='intro'?'<button class="chip" id="serviceAtlas">View in Atlas ↗</button>':'')+
   (p.rows?'<button class="chip" id="serviceRide">'+(p.incoming?'Ride into Dallas':'Ride to city limit')+'</button>':'')+
   (p.kind==='rail'&&p.incoming&&p.outgoing?'<button class="chip" id="serviceExit">Ride to city limit</button>':'')+'</div>'+
   '<h4 class="groupHead">Stop times'+(at(p.names.length-1)>=172800?' · +1 next day, +2 two days later':at(p.names.length-1)>=86400?' · +1 next day':'')+'</h4>'+
@@ -143,7 +144,8 @@ function timetablePage(focus=''){
   if(direct)paintWalk(direct)
   else if(mode!=='intro')bindDestination('servicePin',{name:p.station||p.names[stop],center:p.points[stop]})
   $('serviceMeet').onclick=()=>gameTrip({...request,ride:false})
-  if(mode==='intro')$('serviceMap').onclick=()=>openAtlas('serviceMap','game-map',request)
+  if(mode==='intro')$('serviceMap').onclick=()=>openGameMap('serviceMap','game-map',request)
+  if(mode!=='intro')$('serviceAtlas').onclick=()=>browseAtlas('routes/'+p.id)
   if(p.rows)$('serviceRide').onclick=()=>gameTrip({...request,ride:true})
   if(p.kind==='rail'&&p.incoming&&p.outgoing)$('serviceExit').onclick=()=>uiLaunch(()=>meetCoach(operatingLine(p.key),day,trip,'exit'))
   stops.forEach((s,i)=>{if(s)$('callStop'+i).onclick=()=>reset(p,i,day,trip,'callStop'+i)})

@@ -4,7 +4,17 @@ The three-host package is separate from the legacy game distribution. The existi
 
 ## Build and check
 
-Use Node 24 and run `npm run build` first, including on a clean checkout. The offline pair is `dist/index.html` and `dist/atlas/index.html`. The site packager checks that the game embeds this exact Atlas and writes only under dist/sites.
+Use Node 24 and run `npm run build` first, including on a clean checkout. The offline pair is `dist/index.html` and `dist/atlas/index.html`. Both files work independently. The site packager rejects embedded applications and writes only under dist/sites.
+
+| Target | Build | Stage static files | Package for dedicated hosts |
+| --- | --- | --- | --- |
+| Game | `npm run build:game` | `npm run stage:game` | `node deploy/build.mjs --game-only` |
+| Atlas | `npm run build:atlas` | `npm run stage:atlas` | `node deploy/build.mjs --atlas-only` |
+| Combined | `npm run build` | `npm run stage:web` | `npm run sites:build` |
+
+The static game and Atlas manifests in `dist/game-release.json` and `dist/atlas-release.json` enumerate the files to deploy at the current host. Each staging command checks content hashes before copying into `dist/releases/<id>`. Keep earlier immutable assets for in-flight tabs. Only a combined build updates the combined manifest. The dedicated-host packages keep the service worker and offline cache on Play. The public package also includes the brochure and the legacy redirect.
+
+After building both, run `npm run test:isolation` with Playwright and Chrome. It serves each site from its own manifest and denies requests outside that set. Run `npm run test:sites` for authenticated browser checks.
 
 - npm run sites:preview builds and runs the three loopback hosts. Open http://project.localhost:4710 in Chrome. Use the temporary invitation printed in the terminal. A restart resets it. Use a separate browser profile for testing offline copies.
 - npm run test:sites builds a preview and starts its own servers. Stop the interactive preview first. The test needs Playwright and Chrome. Set CHROME_PATH for a different installation. It checks both public hosts, anonymous GET and HEAD requests, old links, back navigation, sign-in, offline launch, returning from the Atlas and sign-out.
@@ -22,7 +32,7 @@ Run npm run sites:serve from the release working directory behind an HTTPS rever
 | atlas.dallas1947.com | 4711 | Public reader with deep links |
 | play.dallas1947.com | 4712 | Session check, game, manifest and offline worker |
 
-The old /atlas/ and /atlas/index.html addresses use a browser redirect so that the server never has to see the fragment. Try /atlas/#streets/RD-001/S003 and /#atlas/stations/ST-001. Old /roadmap/ goes to the brochure roadmap. On Play, #atlas/... stays in the paused game. The embedded reader and game map use their original parent messaging.
+The old /atlas/ and /atlas/index.html addresses use a browser redirect so that the server never has to see the fragment. Try /atlas/#streets/RD-001/S003 and /#atlas/stations/ST-001. Old /roadmap/ goes to the brochure roadmap. Play forwards #atlas/... bookmarks to the public Atlas. During play, R pauses the simulation and opens a new tab. The native map uses direct callbacks and remains available offline.
 
 ## Invitations and offline access
 

@@ -1,5 +1,4 @@
-// Keep a single Atlas payload for both interfaces. Only image references differ
-// from the standalone edition. Never externalize linked (unlicensed) material.
+// Externalize only licensed Atlas images for the public website.
 export function splitAtlas(input,asset){
  const png=s=>asset('portrait','png',Buffer.from(s,'base64'))
  const image=s=>{

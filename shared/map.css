@@ -1,16 +1,3 @@
-.playMap #auditTools,.playMap>header .wordmark,.playMap>header .stamp,.playMap main>nav [data-tab],.playMap #back svg{display:none}
-.playMap>header .top{gap:12px;height:54px}
-.playMap #playTitle{font:bold 22px Georgia,serif}
-.playMap #playBack,.playMap #back{font:600 14px system-ui;min-height:44px;display:flex;align-items:center;color:#ffe2a8}
-.playMap main>nav{justify-content:flex-start;gap:16px;position:relative}
-.playMap main>nav button[data-play]{min-height:44px;font-size:14px}
-@media(max-width:540px){
- .playMap main>nav{gap:clamp(6px,3vw,12px)}
- .playMap main>nav button[data-play]{font-size:clamp(11px,3.4vw,14px)}
- .playMap main>nav:has(#gmSearch:focus) button[data-play]{visibility:hidden}
- .playMap #atlasSearch:not(:focus-within){max-width:40px}
- .playMap #atlasSearch:not(:focus-within) span{display:none!important}
-}
 #gmLocate[hidden],#gmPin[hidden],#gmLegend[hidden]{display:none}
 #gmLocate{color:#fff;background:#164965}
 #gmLocate:hover{background:#11364b}
@@ -25,9 +12,6 @@
 #gmInfo button[data-gm="set"]{color:#963d27}
 @media(max-width:840px){#game-map:has(#gmLocate:not([hidden])) #gmInfo{top:60px}}
 @media(max-width:420px){#game-map .gmTools button{font-size:12px;padding-inline:8px}#gmLocate svg{display:none}}
-/* The Atlas shares the game's paper, ink, brass and serif wordmark. */
-main>nav[aria-label="Atlas"]{justify-content:flex-start;gap:26px}
-main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
 #game-map{min-height:0}
 #gmLayers{top:calc(var(--margin) + 54px);max-height:calc(100% - 2 * var(--margin) - 54px);z-index:5}
 #gmLayers h2{font:24px Georgia,serif;margin:0 0 9px}
@@ -58,7 +42,6 @@ main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
 @media(max-width:550px){
  .stamp{display:block;font-size:10px;padding-left:9px}
  .top{gap:10px}
- main>nav[aria-label="Atlas"] button{height:44px}
  .gmTools [data-gm="layers"]{padding:0 12px}
  #gmLayers{width:min(270px,100% - 20px)}
  #gmChoices label{min-height:42px}
@@ -69,8 +52,6 @@ main>nav[aria-label="Atlas"] button[data-tab] svg{display:block}
  #gmLayers:not([hidden]),#gmInfo:not([hidden]),#photos:not([hidden]){animation:atlas-open .18s ease-out}
  @keyframes atlas-open{from{opacity:0;transform:translateY(-4px)}}
 }
-/* Keep the same search field in the tab strip as the catalog scrolls. */
-main>nav[aria-label="Atlas"]{position:sticky;top:0;z-index:10;background:var(--cream)}
 .gmTools{justify-content:flex-end}
 @media(min-width:551px){#gmInfo{top:var(--margin)}}
 #atlasSearch{display:flex;align-items:center;flex:0 1 360px;min-width:0;margin-left:auto;border:1px solid #b2ae95;border-radius:8px;background:var(--card)}
@@ -80,15 +61,12 @@ main>nav[aria-label="Atlas"]{position:sticky;top:0;z-index:10;background:var(--c
 #atlasSearch span{display:none}
 #gmSearch{min-width:0;min-height:40px;width:100%;padding:0 10px 0 0;border:none;background:transparent;outline:none;font-size:16px}
 @media(max-width:800px){
- main>nav[aria-label="Atlas"]{gap:clamp(8px,2vw,16px)}
  #atlasSearch{flex:0 1 auto;min-width:40px;max-width:32%;border-color:transparent;background:transparent}
  #atlasSearch:not(:has(input:focus)) button{min-width:40px;width:100%;gap:5px;padding-inline:5px}
  #atlasSearch:not(:has(input:focus)) span:not(:empty){display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px}
  #gmSearch:not(:focus){position:absolute;opacity:0;pointer-events:none;width:1px;min-height:1px;padding:0}
  #atlasSearch:has(input:focus){position:absolute;inset:0;max-width:none;background:var(--card);border-color:var(--green)}
- main>nav:has(#gmSearch:focus) button[data-tab]{visibility:hidden}
 }
 @media(max-width:360px){
- main>nav[aria-label="Atlas"] button[data-tab]{font-size:12px}
  #atlasSearch:not(:has(input:focus)) button{padding:0;gap:2px}
 }

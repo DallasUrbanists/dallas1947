@@ -3,11 +3,12 @@ const vm=require('node:vm')
 const assert=require('node:assert/strict')
 module.exports=async function testAtlas(game){
  const page=fs.readFileSync('dist/atlas/index.html','utf8')
- assert.equal(JSON.parse(game.match(/const ATLAS_PAGE=(.*);\n/)[1]),page)
+ assert(!/ATLAS_PAGE|atlasFrame|createAtlasWebsite|<iframe/.test(game))
+ assert(!/createGameMap|window.parent.postMessage|data-play=/.test(page))
  assert(!game.includes('const ROADMAP_PAGE='))
  assert.equal(fs.readFileSync('dist/roadmap/index.html','utf8'),fs.readFileSync('roadmap/index.html','utf8'))
  assert.equal(fs.readFileSync('dist/web/atlas/index.html','utf8'),fs.readFileSync('atlas/index.html','utf8'))
- assert.deepEqual([...page.matchAll(/<button [^>]*data-tab="([^"]+)"/g)].map(m=>m[1]),['game-map','buildings','terrain','streets','railroads','bridges','stations','yards','routes','photos'])
+ assert(page.includes('<aside id="webIndex">')&&!page.includes('id="atGroups"'))
  const script=page.split('<script>')[1].split('</script>')[0]
  const data=JSON.parse(script.split('const city=')[1].split(';\n')[0])
  const audit=/\b(roadmap|research|provisional|unverified|verified|trial|evidence|estimated?|assumed|D\d{2,}|GIS|progress|phase 0|source|audit|coverage|placeholder)\b/i
@@ -58,7 +59,7 @@ module.exports=async function testAtlas(game){
   function select(k){
    if(!els.has(k))els.set(k,{dataset:{},clientWidth:width,clientHeight:height,offsetHeight:150,
     hidden:['#buildingDirectory','#gmLayers','#gmInfo','#gmTip','#gmKey','#photos'].includes(k),innerHTML:'',style:{},lastChild:{},setAttribute(a,v){this[a]=v},addEventListener(a,f){this['on'+a]=f},
-    insertBefore:noop,replaceChildren:noop,focus:noop,hasAttribute:()=>false,querySelectorAll:()=>[],getBoundingClientRect:()=>({left:0,top:0,width,height}),
+    insertAdjacentHTML:noop,insertBefore:noop,replaceChildren:noop,focus:noop,hasAttribute:()=>false,querySelectorAll:()=>[],getBoundingClientRect:()=>({left:0,top:0,width,height}),
     showModal(){this.open=true},close(){this.open=false}})
    return els.get(k)
   }
@@ -67,7 +68,18 @@ module.exports=async function testAtlas(game){
    location:{hash:''},history:{pushState(a,b,h){env.location.hash=h}},window:{scrollTo:noop,addEventListener(k,f){this[k]=f}},ResizeObserver:class{observe(){}},
    requestAnimationFrame:f=>pending.push(f),matchMedia:()=>({matches:true}),console}
   vm.createContext(env)
-  vm.runInContext(script,env,{filename:'atlas.js'})
+  // Exercise the specialist renderers without browser layout or transitions.
+  const media=vm.runInContext(`key=>{
+   const r=book.find(x=>'routes/'+pamphletId(x)===key)
+   return r?'<img src="'+linesCatalog.plates[r.image]+'">':''
+  }`,env)
+  env.site={
+   resolve:key=>key||'game-map',move:(route,restore,draw)=>draw(),
+   begin(key){select('#game-map').hidden=key!=='game-map';return key},
+   finish:noop,remember:noop,cards:{media},world:{pin:noop}
+  }
+  for(const item of tabs)item.onclick=()=>vm.runInContext('navigateAtlas("'+item.dataset.tab+'")',env)
+  vm.runInContext(script.replace('const website=createAtlasWebsite()','const website=site'),env,{filename:'atlas.js'})
   const canvas=select('#gmCanvas'),root=select('#game-map'),info=select('#gmInfo'),menu=select('#gmLayers')
   function flush(){
    while(pending.length)pending.shift()(0)
@@ -100,7 +112,7 @@ module.exports=async function testAtlas(game){
   click({gm:'outlook'});click({gm:'home'});click({gm:'in'})
   const search=select('#gmSearch')
   assert.equal((page.match(/id="gmSearch"/g)||[]).length,1)
-  assert.match(page,/<nav aria-label="Atlas">[^]*?id="gmSearch"[^]*?<\/nav>/)
+  assert(page.includes('id="webLine"')&&page.includes('id="gmSearch"'))
   assert.equal(search['aria-label'],'Search the World Map')
   for(const term of ['Adolphus','Route 13','White Rock Lake','Commerce & Market','Kirby']){
    search.value=term;search.oninput();flush()
@@ -204,7 +216,8 @@ module.exports=async function testAtlas(game){
   env.location.hash='';env.window.hashchange();assert(!root.hidden)
   env.location.hash='#photos';env.window.hashchange();assert(root.hidden)
   tabs[0].onclick();flush();assert(!root.hidden)
-  // Embedded overlays use a fixed vehicle pose, independent of the lane fan.
+  // Inject a player scene into the shared renderer to check marker stability.
+  vm.runInContext('map.guide.configure=()=>{}',env)
   select('#gmNow').classList={toggle:noop}
   canvas.insertAdjacentHTML=(_,s)=>canvas.innerHTML+=s
   vm.runInContext("map.setScene({date:'Typical day',clock:'1 PM',center:[0,0],angle:12,edge:[[0,0],[0,30],[30,0]],vehicles:[{name:'Sunset',line:'10',current:true,center:[12,12],angle:45}],stops:[]},0)",env)
@@ -227,5 +240,5 @@ module.exports=async function testAtlas(game){
   assert.match(info.innerHTML,/Meet next car to Waco/)
   assert.match(info.innerHTML,/Meet next car to Dallas/)
  }
- console.log('Atlas passed · ten tabs, twelve layers, split transit, photo placeholder, search, desktop and phone')
+ console.log('Atlas passed · website shell, twelve layers, split transit, photo placeholder, search, desktop and phone')
 }

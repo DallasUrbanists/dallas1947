@@ -3,7 +3,7 @@ const source=fs.readFileSync('atlas/index.html','utf8')
 const city=JSON.parse(source.split('const city=')[1].split(';\n')[0])
 const linesCatalog=require('../atlas/services.json')
 const stats={boards:0,journeys:0,visits:0,companies:{},groups:{},claims:{}}
-vm.runInNewContext(fs.readFileSync('atlas/audit.js','utf8')+'\n'+fs.readFileSync('atlas/paper.js','utf8')+'\n'+fs.readFileSync('atlas/routes.js','utf8')+`
+vm.runInNewContext(fs.readFileSync('atlas/audit.js','utf8')+'\n'+fs.readFileSync('shared/schedules.js','utf8')+'\n'+fs.readFileSync('atlas/paper.js','utf8')+'\n'+fs.readFileSync('atlas/routes.js','utf8')+`
 assert.equal(settleHour([0,470,940],462,210),470)
 assert.equal(settleHour([0,470,940],730,210),730)
 assert.equal(settleHour([0,470,940],940,740),940)
@@ -66,14 +66,6 @@ for(const r of book)for(let day=0;day<3;day++){
   const plain=paper.face.firstChild.innerHTML
   if(a.plate==='interurban'){
    assert(!plain.includes('data-action="electric"'))
-   embedded=true
-   playableLines=[{line:'1',through:true}]
-   paintPaper()
-   const controls=paper.face.firstChild.innerHTML
-   assert(controls.includes('data-action="electric"'))
-   assert(controls.includes(back?'Meet arrival':'Meet car'))
-   assert.equal(controls.split('id="rideTrip"')[1].split('</select>')[0].split('<option ').length-1,16)
-   embedded=false;playableLines=[]
   }
   assert.match(plain,/data-close><svg.*<[/]svg>View all routes.*data-atlas-route>View on map<svg.*<[/]div><header/)
   assert.equal(plain.split('data-atlas-route').length,2)
@@ -86,24 +78,6 @@ for(const r of book)for(let day=0;day<3;day++){
   assert(plain.includes('Central Time')&&plain.includes('To board, '))
   for(const name of [a.points[0],a.points.at(-1)])assert(plain.includes('<strong>'+esc(name)+'</strong>'))
   assert.equal(plain.includes('id="rideWay"'),!!paper.reverse)
-  if(!a.line&&(['coach','bus'].includes(a.plate)||a.group==='Railroad')){
-   embedded=true;playableLines=[{line:'1'}]
-   const picker=boardingSelector(a)
-   assert(picker.includes('data-action="coach"'))
-   if(a.group==='Railroad'){
-    assert(picker.includes(board.names.at(-1)==='Dallas'?'Meet arrival':'Meet train'))
-    assert(!/NaN|undefined/.test(picker))
-   }
-   assert.equal(picker.split('<option ').length-1,board.starts.length)
-   embedded=false;playableLines=[]
-  }
-  if(a.line){
-   playableLines=[{line:a.line,stop:a.points[0],through:true,inbound:!!(a.inbound||a.viaLakewood)}]
-   const control=boardingSelector(a)
-   assert(control.includes('Meet '+(+a.line>=19?'bus ':'car ')+a.line))
-   assert.equal(control.split('<option ').length-1,board.starts.length)
-   playableLines=[]
-  }
   if(a.line&&paper.reverse&&paper.reverse.line!=r.line)assert(plain.includes('one way from')&&plain.includes(esc((back?r:paper.reverse).name)+'</button>'))
   if(paper.reverse&&(!a.line||paper.reverse.line==r.line))assert(plain.includes('both ways between'))
   assert(plain.includes('selected>'+paperDays[day].split(',')[0]+' schedule'))

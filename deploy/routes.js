@@ -1,4 +1,4 @@
-// Only the hosted reader has path-based history. The PWA owns its iframe's history.
+// The hosted Atlas owns its canonical paths and browser history.
 function atlasPath(key){
  if(!key||key==='home')return '/'
  if(key.startsWith('search:q='))return '/search?'+key.slice(7)

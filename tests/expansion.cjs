@@ -25,7 +25,7 @@ assert.equal(String(chunks({x:1003,z:560},50)),'1')
 assert.equal(String(chunks({x:13000,z:300},150)),'')
 const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
 const {book,returnLine,boardFor,schedulesFor,routes,pamphletId,briCorridor}=vm.runInNewContext(
- read('atlas/paper.js')+'\n'+read('atlas/app.js').split('const map=openMap()')[0]+
+ read('shared/schedules.js')+'\n'+read('atlas/paper.js')+'\n'+read('shared/map.js').split('const map=openMap()')[0]+
  '\nbook=city.routes.map(r=>({...r,plate:r.mode,points:[r.from,r.to],companies:["drt"],group:"Local"})).map(passengerLine).concat(linesCatalog.services);'+
  '({book,returnLine,boardFor,schedulesFor,briCorridor,routes:atlasNetwork(city,linesCatalog.services),pamphletId})',{city,linesCatalog})
 assert.equal(book.length,81)

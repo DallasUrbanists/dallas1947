@@ -4,7 +4,7 @@ Reviewed December 30, 2026 for March 2, 1947. The release baseline is `1e66a46`.
 
 ## Choose a scope
 
-Open [Railroads](../atlas/index.html#railroads) in the local Atlas. Select a line, then a component. **View on map** transfers the exact selection. Turn on Audit mode for source ranges, limits, dependencies, research questions and the evidence drawer. In the game, prefix the same fragment with `#atlas/` in place of `#`.
+Open [Railroads](../atlas/index.html#railroads) in the local Atlas. Select a line, then a component. **View on map** transfers the exact selection. Turn on Audit mode for source ranges, limits, dependencies, research questions and the evidence drawer. Legacy `#atlas/` bookmarks in Play open the corresponding Atlas entry.
 
 After `npm run build`, run `npm run railroads` to list the inventory or supply an ID, complete name or alias. For example, `npm run railroads -- RR-005-M001` returns the endpoints, included and excluded IDs, nearby junctions, approach dependencies, source IDs and linked services. An ambiguous request such as `Irving junction` fails with candidate IDs. Scope follows ownership of the geometry. A change to a turnout calls for retesting both adjoining lines, even if only one record is edited.
 

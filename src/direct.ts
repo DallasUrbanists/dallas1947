@@ -215,7 +215,7 @@ function paintWalk(plan){
    if(!directValid(plan)){paintWalk(plan);return}
    startWalk(plan)
   }
-  if(windowMap)closeAtlas()
+  if(windowMap)closeGameMap()
   updateDestination();resume()
   if(walkPlan)travelNotice(plan.p.code+' · '+plan.pin.name+' · '+transitClock(plan.departure))
  }

@@ -1,13 +1,11 @@
-// The standalone reader wraps the existing catalogues and inspectors.
-// Game frames retain their parent-owned navigation and history.
+// The Atlas owns its navigation, history and reader preferences.
 function createAtlasWebsite(){
  const {titles,groups,directory,descriptions,union,sun,triple,main,cats,essays,essay}=atlasLibrary()
  const root=document.documentElement
  const entries=new Map(),children=new Map()
- const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('atlas.site.'+k))??d}catch{return d}}
+ const {read,compact}=atlasLayout
  function save(k,v){try{localStorage.setItem('atlas.site.'+k,JSON.stringify(v))}catch{}}
  const expanded=new Set(read('tree',['physical','systems']))
- const compact=matchMedia('(max-width:900px)')
  const aliases={alleys:'streets','game-map':'world-map',map:'world-map',places:'physical',ways:'physical',transport:'systems'}
  function add(key,title,parent,subtitle='',terms=[],image){
   if(entries.has(key))throw Error('Duplicate Atlas address '+key)
@@ -78,26 +76,6 @@ function createAtlasWebsite(){
  // Keep the catalogue search and its state separate from site-wide search.
  root.classList.add('atlasSite')
  const header=$('body>header'),content=$('main')
- header.innerHTML=`<button id="webToggle" aria-controls="webIndex" aria-label="Toggle Atlas index">☰</button>
-  <a href="#project" class="webBrand" aria-label="Dallas 1947"><span>✯</span><span> Dallas <i>1947</i></span></a>
-  <nav aria-label="Dallas 1947"><a href="#project">Project</a><a href="#home">Atlas</a><a href="../">Play ↗</a></nav>
-  <form role="search" id="webSearch">
-   <button type="button" aria-label="Search the Atlas" aria-controls="webQuery" aria-expanded="false" title="Search the Atlas (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
-   <input id="webQuery" type="search" aria-label="Search the Atlas" placeholder="Search the Atlas" autocomplete="off" hidden>
-  </form>`
- content.insertAdjacentHTML('beforebegin',`<aside id="webIndex"><div><button aria-label="Close index">&laquo;</button></div><nav aria-label="Atlas index"></nav>
-  <section id="webSettings" aria-label="Atlas preferences">
-   <button id="visitor" aria-expanded="false" aria-controls="visitorMenu"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Visitor</button>
-   <section id="visitorMenu" aria-label="Visitor preferences" hidden>
-    <label class="auditSwitch"><span>Dark theme</span><input id="webTheme" type="checkbox" role="switch" aria-label="Dark theme" aria-describedby="themeHint"><small role="tooltip" id="themeHint">Use darker pages and panels. Map colors stay the same.</small></label>
-    <label class="auditSwitch"><span>Reduced motion</span><input id="webMotion" type="checkbox" role="switch" aria-label="Reduced motion" aria-describedby="motionHint"><small role="tooltip" id="motionHint">Skip animations and start yard movements paused. Your device’s reduced motion setting always takes priority.</small></label>
-   </section>
-  </section>
- </aside><span id="webResize" role="separator" aria-label="Resize Atlas index" aria-orientation="vertical" tabindex="0" aria-valuemin="238"></span>`)
- $('#webSettings').append($('#auditTools'))
- $('main>nav').hidden=true
- $('main>nav').insertAdjacentHTML('afterend','<div id="webLine"><nav aria-label="Breadcrumb"></nav></div><section id="webPage" hidden></section>')
- $('#webLine').append(searchBox)
  // The original Pages host serves the brochure alongside the legacy game.
  if(location.hostname==='dallas1947.com'){
   for(const a of header.querySelectorAll('a[href="#project"]'))a.href='/project/'
@@ -153,11 +131,9 @@ function createAtlasWebsite(){
  }
  applyMotion()
  const index=$('#webIndex'),grip=$('#webResize')
- let width=Number(read('width',264))||264
+ let width=atlasLayout.width
  function resize(next){
-  const max=compact.matches?Math.min(innerWidth-16,460):Math.min(innerWidth-620,480)
-  const size=Math.max(238,Math.min(max,Math.round(next)))
-  root.style.setProperty('--webSide',size+'px')
+  const {size,max}=atlasLayout.resize(next)
   grip.setAttribute('aria-valuenow',size)
   grip.setAttribute('aria-valuemax',max)
   return size

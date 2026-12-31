@@ -13,7 +13,7 @@ December 30, 2026. Local continuation of [02](player-experience-2-02.md) at `fa5
 
 `src/windows.ts` manages the game sheet and one companion map, with session-only window placement. It clamps bounds to the available screen and avoids placing a new map over the panel when space permits. The minimum window layout is 860 × 540 CSS pixels with at least 800 × 490 usable inside the margins. Below that threshold the map expands in place and panels revert to their compact layouts. The map and menu use the same live game clock and camera framing. Moving a panel or changing map size does not write a new camera preference.
 
-The map keeps the original iframe when switching between a modal dialog and a nonmodal window. Small control messages handle window mode independently of the map data, selection and simulation pulses. The standalone Atlas does not expose these game controls. No duplicate transit directory or scene renderer was added. Independent settings windows, a mini-map and a new POV are outside this prototype.
+The game keeps its native map mounted when switching between a modal dialog and a nonmodal window. Local callbacks handle window mode independently of the map data, selection and simulation updates. The standalone Atlas does not expose these game controls. No duplicate transit directory or scene renderer was added. Independent settings windows, a mini-map and a new POV are outside this prototype.
 
 ## Validation
 

@@ -379,7 +379,7 @@ function eyeCamera(){
 }
 function camera(dt=0){return playerCamera(eyeCamera(),dt)}
 function resume(recapture=false){
- if(mode==='intro'&&windowMap)closeAtlas()
+ if(mode==='intro'&&windowMap)closeGameMap()
  if(!livePanel())keys.clear()
  const expand=compactPair()
  uiClearPanel();paintPair();syncCompanion();drag=null;last=performance.now()
@@ -466,7 +466,7 @@ for(const [id,cmd] of [['hudPause','pause'],['simPause','pause'],['simSlower','s
  $(id).onclick=()=>timeCommand(cmd)
 }
 $('when').onclick=()=>show('time')
-$('waypoint').onclick=()=>openAtlas('waypoint','game-map',{view:'pin'})
+$('waypoint').onclick=()=>openGameMap('waypoint','game-map',{view:'pin'})
 $('sight').onclick=()=>{
  const which=hudSight()
  if(!panel&&which&&!$('sight').hidden){toggleView(which);cvs.focus()}
@@ -493,7 +493,7 @@ $('chooseExperience').onclick=()=>show('experience')
 $('titleSettings').onclick=()=>show('settings')
 $('gameLoading').oncancel=e=>e.preventDefault()
 $('about').onclick=()=>show('about')
-$('mapBtn').onclick=()=>openAtlas()
+$('mapBtn').onclick=()=>openGameMap()
 $('miniToggle').onclick=toggleMini
 $('miniMap').onclick=expandMini
 $('menuBtn').onclick=()=>show('game-menu')
@@ -515,12 +515,12 @@ $('back').onclick=uiBack
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(blink){e.preventDefault();return}
  if($('gameLoading').open)return
- if(panel==='atlas'&&!splitMap)return // The full map owns Escape and its own focus.
+ if(panel==='game-map'&&!splitMap)return // The full map owns Escape and its own focus.
  let k=e.key.toLowerCase()
  if(e.isComposing||e.defaultPrevented||crowdKey(e)||timeShortcut(e,k))return
- if(splitMap&&panel==='atlas'){
+ if(splitMap&&panel==='game-map'){
   if(e.ctrlKey||e.altKey||e.metaKey)return
-  if(k==='escape'||k==='m'){e.preventDefault();if(!e.repeat)closeAtlas();return}
+  if(k==='escape'||k==='m'){e.preventDefault();if(!e.repeat)closeGameMap();return}
   if(['w','a','s','d','shift'].includes(k)||k.startsWith('arrow')){
    if(k!=='shift')e.preventDefault()
    if(!e.repeat)acceptPlayKey(k)
@@ -579,7 +579,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
    if(k==='g'&&!crossing)toggleView()
    if(k==='e'&&!crossing)interact()
    if(k==='x')exitButton.onclick()
-   if(k==='m')openAtlas()
+   if(k==='m')openGameMap()
    if(k==='n'){
     if(runKey())currentJourney()
     else show('nearby')
@@ -648,9 +648,9 @@ let mapOnly=false,slowFor=0,slowWarned=false
 let gameReady=false,pendingGameLaunch:(()=>void)|null=null
 function recoverGraphics(){
  if(mapOnly)return
- // A graphics failure must not discard an Atlas already open at startup.
- if(windowMap||splitMap)closeAtlas()
- const readingAtlas=panel==='atlas'
+ // A graphics failure must not discard a map already open at startup.
+ if(windowMap||splitMap)closeGameMap()
+ const readingMap=panel==='game-map'
  mapOnly=true
  pendingGameLaunch=null
  if($('gameLoading').open)$('gameLoading').close()
@@ -665,7 +665,7 @@ function recoverGraphics(){
 $('enter').onclick=()=>show('places')
  $('chooseExperience').textContent='Retry 3D'
  $('chooseExperience').onclick=()=>location.reload()
- if(readingAtlas){panel='atlas';atlasFromMenu=false;atlasFrame.focus()}
+ if(readingMap){panel='game-map';mapFromMenu=false;focusMap()}
  else $('enter').focus()
 }
 function tick(now){
@@ -674,7 +674,7 @@ function tick(now){
  const repaint=pausedRedraw&&!document.hidden
  if(repaint)pausedRedraw=false
  if(blink&&!document.hidden){
-  if(panel==='atlas'||windowMap){atlasFromMenu=false;closeAtlas()}
+  if(panel==='game-map'||windowMap){mapFromMenu=false;closeGameMap()}
   if(panel)resume()
   advanceBlink(now)
   sceneCamera=camera(.016)
@@ -704,11 +704,11 @@ function tick(now){
   sceneCamera=cam
   // A compact pair or enlarged sheet covers the playfield. Keep movement,
   // camera, clock, alarms and passenger updates live behind it.
-  const sceneVisible=splitMap||panel!=='atlas'&&!panelExpanded&&!pairCoversScene
+  const sceneVisible=splitMap||panel!=='game-map'&&!panelExpanded&&!pairCoversScene
   if(sceneVisible||repaint)draw(sec,cam,train,travelers,traffic)
   if(mode!=='intro'){
    if(sceneVisible)updateHud(cam)
-   else if(panel!=='atlas'){electricNotice();paintSimulation();paintRide()}
+   else if(panel!=='game-map'){electricNotice();paintSimulation();paintRide()}
    if(windowMap)sendMapPulse(now)
    if(panel)refreshLivePanel(now)
    else livePage=''

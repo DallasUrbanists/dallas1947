@@ -9,9 +9,9 @@ module.exports=(state,ids,listeners,step)=>{
  }
  state("gameReady=true;activeDay=3;start(36000);player={...mainAkardStart}")
  const posts=[]
- ids.atlasDialog.show=ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
- ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
- ids.atlasFrame.contentWindow={postMessage:v=>posts.push(v)}
+ ids.mapDialog.show=ids.mapDialog.showModal=()=>{ids.mapDialog.open=true}
+ ids.mapDialog.close=()=>{ids.mapDialog.open=false}
+ state('view=>gameMap=view')({focus(){},update:v=>posts.push(v)})
  // Intercept the real tick's renderer boundary while exercising live windows.
  const previousSize=state('[innerWidth,innerHeight]')
  state("globalThis.originalDraw=draw;globalThis.drawCount=0;draw=()=>drawCount++;innerWidth=390;innerHeight=844;show('neighborhoods');layoutWindows()")
@@ -90,7 +90,7 @@ module.exports=(state,ids,listeners,step)=>{
  assert.equal(state('mode'),'local')
  ids.rideMap.onclick()
  assert(state("windowMap&&panel==='timetable'&&transitChoice.p.key===riding.route"))
- const send=command=>listeners.message({source:ids.atlasFrame.contentWindow,data:{type:'game-time',command}})
+ const send=command=>state('onGameAction')({type:'game-time',command})
  const fix=state("JSON.stringify(passengerFix())")
  run(500,16)
  assert.notEqual(state("JSON.stringify(passengerFix())"),fix)
@@ -99,7 +99,7 @@ module.exports=(state,ids,listeners,step)=>{
  assert(posts.at(-1).scene.vehicles.some(v=>v.current))
  send('pause')
  run(500,0)
- ids.atlasDialog.oncancel({preventDefault(){}})
+ ids.mapDialog.oncancel({preventDefault(){}})
  run(500,0)
  ids.close.onclick()
  run(500,0)
@@ -122,7 +122,7 @@ module.exports=(state,ids,listeners,step)=>{
   step(44000)
   assert(state("blink&&mode==='local'"))
   step(100)
-  assert(!ids.atlasDialog.open)
+  assert(!ids.mapDialog.open)
   for(const dt of [160,20,70,90,120,400])step(dt)
   assert(state("!blink&&mode==='foot'&&openPoint(player)"))
  }

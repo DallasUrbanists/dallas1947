@@ -1,0 +1,32 @@
+ <section id="game-map" aria-label="World Map of Dallas, March 2, 1947">
+  <div class="todayMap" aria-hidden="true"></div><span class="mapCredit"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &middot; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span>
+  <svg id="gmCanvas" role="group" tabindex="0" aria-label="World Map. Arrow keys to pan, plus or minus to zoom. Search for individual features."></svg>
+  <svg id="gmVeil" aria-hidden="true" fill="none">
+   <g id="gmTerritory">
+    <path id="gmTint" fill-rule="evenodd"/>
+    <path id="gmUnnamed" fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+    <path id="gmOutline" class="gmLimits" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g id="gmTowns"></g>
+  </svg>
+  <div class="gmTools">
+   <button class="gmCard" id="gmLocate" data-gm="locate" hidden aria-label="Center on player" title="Center on player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 21 12 17 3 21Z"/></svg>Locate me</button>
+   <button class="gmCard" id="gmPin" data-gm="pin" hidden>Destination</button>
+   <button class="gmCard" data-gm="layers" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Layers</button>
+  </div>
+  <div id="gmLayers" class="gmCard gmPop" hidden>
+   <button data-gm="close" class="gmClose" aria-label="Close panel">×</button>
+   <h2>Map layers</h2>
+   <div id="gmLegend" hidden><span>◆</span> Player &amp; heading<br><b>●</b> Vehicle &amp; direction<br><em></em> Explorable area · March 1947 Dallas city limits<button data-gm="limits">Show Dallas city limits</button></div>
+   <div id="gmChoices"></div>
+  </div>
+  <div id="gmInfo" class="gmCard gmPop" hidden aria-live="polite"></div>
+  <div id="gmKey" class="gmCard" hidden></div>
+  <div class="gmZoom gmCard">
+   <button data-gm="home" aria-label="Center Downtown" title="Center Downtown"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg></button>
+   <button data-gm="outlook" title="Show all geography" aria-label="Show all geography"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
+   <button data-gm="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button data-gm="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  </div>
+  <div id="gmBar"><div class="gmCard cityDate" id="gmNow">Dallas <i>·</i> March 2, 1947</div><span id="gmScale"></span></div>
+  <div id="gmTip" hidden></div>
+ </section>

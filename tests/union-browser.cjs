@@ -23,7 +23,7 @@ async function run(){
   }
   const fit=async w=>{
    await p.setViewportSize({width:w,height:868})
-   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('main>nav').scrollWidth<=document.querySelector('main>nav').clientWidth+1),'width '+w)
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('#webIndex nav').scrollWidth<=document.querySelector('#webIndex nav').clientWidth+1),'width '+w)
   }
   const rows=p.locator('.ut:visible .utRows article')
   await visit('stations','#stations .rdCard')
@@ -128,14 +128,16 @@ async function run(){
   const game=await page(1200,860)
   game.setDefaultTimeout(35000)
   await game.goto(pathToFileURL('dist/index.html').href+'#atlas/stations/ST-001/T008',{waitUntil:'domcontentloaded'})
-  const frame=game.frameLocator('#atlasFrame')
+  await game.waitForURL(url=>url.pathname.endsWith('/atlas/index.html'))
+  assert.equal(game.frames().length,1)
+  const frame=game
   await frame.locator('#stations [data-facility="yards/YD-001/T008"]').click()
-  await game.waitForURL(u=>u.hash==='#atlas/yards/YD-001/T008')
+  await game.waitForURL(u=>u.hash==='#yards/YD-001/T008')
   await game.goBack()
-  await frame.locator('#stations .utRows article').filter({hasText:'Sunbeam'}).locator('[data-meet]').click()
-  await game.waitForFunction(()=>!document.querySelector('#atlasDialog').open)
+  await frame.locator('#stations .utRows article').filter({hasText:'Sunbeam'}).first().waitFor()
+  assert.equal(await game.locator('[data-meet]').count(),0)
   assert.deepEqual(errors,[])
-  console.log('Embedded history and platform launch passed')
+  console.log('Station bookmark, history and reader-only controls passed')
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

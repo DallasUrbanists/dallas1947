@@ -105,7 +105,7 @@ export function coverage({city,inventory,union,crossings,valley,records,services
  const buildings=group('Buildings','buildings','One record per directory entry. Background footprints and unassigned outbuildings are excluded.')
  buildings('buildings','Illustrated models',records.map(b=>claim(b.key,state(b.plate&&b.pin),undefined,b.name)),hash([records.map(b=>[b.key,b.plate]),file('tests/buildings.cjs')]),records.map(b=>b.key))
  const service=group('Routes','routes','Tests cover published schedules. Local lines and regional timetables count once per service. Return trips and operating days do not create extra records.')
- service('routes','Timetables',routes,hash([city.routes,services,file('atlas/paper.js'),file('tests/paper.cjs')]),routes.map(r=>r.id))
+ service('routes','Timetables',routes,hash([city.routes,services,file('shared/schedules.js'),file('atlas/paper.js'),file('tests/paper.cjs')]),routes.map(r=>r.id))
  const survey=groups.flatMap(g=>g.rows).find(r=>r.key==='survey').counts
  const discovery={observed:survey.identified,assigned:survey.modeled,
   outside:audit.baseline.mappedOutsideDowntownSurvey,candidates:audit.queue.candidates.length,pending:audit.queue.pendingJoins.length}

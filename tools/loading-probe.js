@@ -33,13 +33,12 @@
    mark('play-request',launch)
    requestAnimationFrame(()=>requestAnimationFrame(()=>mark('play-after-click',start()-seen['play-request'])))
   }
-  if(id('atlasDialog')?.getAttribute('aria-busy')==='true'&&!requested)requested=start()
+  if(id('mapDialog')?.getAttribute('aria-busy')==='true'&&!requested)requested=start()
+  if(requested&&id('mapDialog')?.getAttribute('aria-busy')==='false'){
+   mark('map-after-request',start()-requested);watch.disconnect()
+  }
  })
  watch.observe(document,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','hidden','aria-busy']})
- addEventListener('message',e=>{
-  if(e.source!==id('atlasFrame')?.contentWindow||e.data!=='game-map:shown'||!requested)return
-  mark('map-after-request',start()-requested);watch.disconnect()
- })
  if(PerformanceObserver.supportedEntryTypes.includes('paint'))
   new PerformanceObserver(l=>l.getEntries().forEach(p=>mark(p.name,p.startTime))).observe({type:'paint',buffered:true})
 }

@@ -58,7 +58,7 @@ function trackJourney(){
   '<button id="rideMap" class="chip">Map</button></div>'+rideControls()+connectionList(links,'Union Terminal')+'</div>'
  if(state.open)$('rideLeave').onclick=()=>leaveFromRide('track1',0)
  $('rideSeat').onclick=()=>{if(mode==='coach'){resume();rideTrain()}}
- $('rideMap').onclick=()=>openAtlas('rideMap','game-map')
+ $('rideMap').onclick=()=>openGameMap('rideMap','game-map')
  bindRideControls();bindConnections(links)
 }
 function passengerPage(){
@@ -93,7 +93,7 @@ function passengerPage(){
  }
  $('rideSeat').onclick=()=>{if(v.key===riding?.key){resume();changeSeat()}}
  $('rideMap').onclick=()=>{
-  if(!companionLayout())return openAtlas('rideMap','game-map',{view:'journey',key:p.key,day,trip,stop:i})
+  if(!companionLayout())return openGameMap('rideMap','game-map',{view:'journey',key:p.key,day,trip,stop:i})
   selectTransit(p,i,day,trip);show('timetable')
   if(!windowMap)toggleCompanionMap('serviceMap')
   else syncCompanion('fit')

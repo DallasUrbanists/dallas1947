@@ -147,7 +147,7 @@ const facilityPages=(()=>{
     return `<article data-call="${calls.indexOf(c)}"><div class="utTop"><strong>${ops?clock(s)+' – '+clock(s+c.move.end-c.move.start):time(s)}</strong><span>${kind(c)}</span></div>
      <div class="utName"><button data-facility="routes/${c.id}/${serviceDays[d]}/${c.back?'return':'out'}">${serviceThumb(c.id)}<span>${esc(c.name)} ↗<small>${esc(route)}</small></span></button></div>
      <div class="rdLines">${go(uri(station,tracks[c.track-1]),'Track '+c.track+' · Platform '+tracks[c.track-1].platform)}
-     ${ops?link(c.move.arm)+`<button data-preview="${calls.indexOf(c)}">Preview</button><button data-trace="${c.move.arm}">Trace move</button>`:embedded&&c.outgoing!==null?`<button data-meet="${calls.indexOf(c)}">Meet train</button>`:''}</div></article>`
+     ${ops?link(c.move.arm)+`<button data-preview="${calls.indexOf(c)}">Preview</button><button data-trace="${c.move.arm}">Trace move</button>`:''}</div></article>`
    }).join('')||'<p>No matching movements.</p>'
    if(ops)replay.update(rows,clock)
   }
@@ -162,10 +162,6 @@ const facilityPages=(()=>{
     facilityPages.pending=feature(f,tracks[connections[arm].track-1],arm)
     return navigateAtlas('game-map')
    }
-   const b=e.target.closest('[data-meet]')
-   if(!b)return
-   const c=calls[b.dataset.meet]
-   window.parent.postMessage({type:'coach',id:c.id,day:+day.value,trip:0,back:c.back},'*')
   }
   board()
  }

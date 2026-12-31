@@ -2,22 +2,22 @@
 // physical browser. Focus geometry and animation are covered in manual review.
 const assert=require('node:assert/strict')
 module.exports=(state,ids)=>{
- ids.atlasDialog.show=ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
- ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
+ ids.mapDialog.show=ids.mapDialog.showModal=()=>{ids.mapDialog.open=true}
+ ids.mapDialog.close=()=>{ids.mapDialog.open=false}
  const same=()=>state('JSON.stringify([player,mode,activeDay,sec,cameraSettings.mode,uiProfile,uiPrefs])')
  state("gameReady=true;start(36000);activeDay=0;refresh()")
  const routes=state('gamePlans().filter(p=>!p.reverse)')
  const points=state('placeIndex()')
  const check=()=>{
-  assert.doesNotMatch(ids.contents.innerHTML,/NaN|undefined|Infinity|[Rr]oadmap|[Aa]tlas|Player Interface|D22 ·/)
+  assert.doesNotMatch(ids.contents.innerHTML.replaceAll('serviceAtlas','').replaceAll('View in Atlas ↗',''),/NaN|undefined|Infinity|[Rr]oadmap|[Aa]tlas|Player Interface|D22 ·/)
   const idsUsed=Array.from(ids.contents.innerHTML.matchAll(/ id="([^"]+)"/g),m=>m[1])
   assert.equal(new Set(idsUsed).size,idsUsed.length)
  }
  const openMap=()=>{
   assert.equal(state("gamePage"),'game-map')
-  assert.equal(ids.atlasFrame.title,'Map and transit')
-  assert.equal(ids.atlasDialog.open,true)
-  state('closeAtlas()')
+  assert(!ids.mapHost.shadowRoot,'Mock environment does not instantiate a browser component')
+  assert.equal(ids.mapDialog.open,true)
+  state('closeGameMap()')
  }
  for(const profile of ['touch','desktop']){
   state("uiSetProfile('"+profile+"');show('game-menu')")
