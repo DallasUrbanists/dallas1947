@@ -1,0 +1,118 @@
+{
+  "street": "RD-006",
+  "target": "1947-03-02",
+  "events": [
+    {
+      "id": "young-guide",
+      "date": "1944–45",
+      "title": "Street guide",
+      "note": "Young runs from Houston to Commerce. Beyond Pearl, the directory lists the 2100 block to Preston and the 2200 block at Olive & Myers. The two lost blocks use approximate lines. The tie at Hawkins is approximate.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3273/",
+      "locator": "p. 1500, York through Zang",
+      "confidence": "high for addresses, low for the final tie",
+      "lo": 1,
+      "hi": 16
+    },
+    {
+      "id": "young-map",
+      "date": "Through 1950",
+      "title": "Fire insurance maps",
+      "note": "Follow the sheet sequence across downtown. The compilation includes changes after 1947.",
+      "url": "https://www.loc.gov/item/sanborn08492_013/",
+      "locator": "Sheets 47–49, 51, 52, 60 and 15",
+      "confidence": "medium",
+      "lo": 1,
+      "hi": 14
+    },
+    {
+      "id": "young-press",
+      "date": "1949",
+      "title": "Houston",
+      "note": "The Dallas Morning News opened at 508 Young in 1949. Exclude its finished frontage in March 1947.",
+      "url": "https://preservationdallas.org/location/the-dallas-morning-news-building-508-young-street-downtown",
+      "locator": "Opening date",
+      "confidence": "high",
+      "lo": 1,
+      "hi": 1,
+      "block": "S001"
+    },
+    {
+      "id": "young-austin",
+      "date": "1957",
+      "title": "Austin",
+      "note": "The city indexed partial abandonments at Young and Austin in blocks 36 and 51. Retain the earlier crossing.",
+      "url": "https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=125",
+      "locator": "May 20, item ending 22",
+      "confidence": "medium",
+      "lo": 3,
+      "hi": 4
+    },
+    {
+      "id": "young-tunnel",
+      "date": "1943",
+      "title": "Poydras",
+      "note": "The Santa Fe tunnel franchise includes Young. Keep the freight crossing below street level. The exact portal remains open.",
+      "url": "https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=77",
+      "locator": "April 7, 3414",
+      "confidence": "medium",
+      "lo": 6,
+      "hi": 6,
+      "block": "S006"
+    },
+    {
+      "id": "young-median",
+      "date": "Modern comparison",
+      "title": "Marilla",
+      "note": "Dallas lists separate 30 ft carriageways through the civic center. Retain the single 42 ft section past Marilla.",
+      "url": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/ArcGIS/rest/services/PavementCondition/FeatureServer/1",
+      "locator": "Griffin to Ervay, including 59466 and 48295",
+      "confidence": "low for period width",
+      "lo": 6,
+      "hi": 10,
+      "block": "S007"
+    },
+    {
+      "id": "young-bend",
+      "date": "1956",
+      "title": "Harwood",
+      "note": "The index records realignment at Harwood. Keep the earlier hook by Park Avenue. Sheet 15 also suggests Cabell, while the directory carries Young across Harwood.",
+      "url": "https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=118",
+      "locator": "Young and Harwood alignment entry",
+      "confidence": "low for shape",
+      "lo": 13,
+      "hi": 14,
+      "block": "S013"
+    },
+    {
+      "id": "young-after",
+      "date": "1955",
+      "title": "Preston",
+      "note": "The later guide lists Pearl, 2108 Young, Central Expressway and 2220 Young. Preserve the earlier Preston name. The closure date remains open.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1673/",
+      "locator": "pp. 1678–79, Young to Yucca",
+      "confidence": "medium",
+      "lo": 15,
+      "hi": 16,
+      "block": "S015"
+    },
+    {
+      "id": "young-tie",
+      "date": "2013",
+      "title": "Commerce",
+      "note": "Project the diagonal to the Preston corridor, then to Commerce near Hawkins. The land description supports the Preston name only. No present Young pavement continues here.",
+      "url": "https://citysecretary2.dallascityhall.com/resolutions/2013/05-22-13/13-0907.PDF#page=20",
+      "locator": "Exhibit A",
+      "confidence": "low",
+      "lo": 15,
+      "hi": 16,
+      "block": "S016"
+    }
+  ],
+  "gaps": {
+    "curbSurvey": null,
+    "trafficOrder": null,
+    "grade": null,
+    "fixturePositions": null,
+    "search": "Dallas ordinance index, street guides and registered sheets. Seek dated paving profiles, traffic orders and photographs."
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "street": "RD-007",
+  "target": "1947-03-02",
+  "events": [
+    {
+      "id": "pacific-guide",
+      "date": "1944–45",
+      "title": "North Pacific",
+      "note": "From Houston, follow Pacific past Pearl and Good toward Main. The directory lists the crossings east of Good, but the roadway beside the railway is approximate. A 72 ft mismatch at Hawkins is excluded. Both South Pacific listings are separate.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1393/",
+      "locator": "p. 1399, North Pacific continuation through Packard",
+      "confidence": "high for names, low east of Good",
+      "lo": 1,
+      "hi": 24
+    },
+    {
+      "id": "pacific-west",
+      "date": "1944–45",
+      "title": "Houston",
+      "note": "The heading refers to the Trinity. The first warehouse addresses are in the 500 block before Record. Start at Houston pending a plan showing a public river approach.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1391/",
+      "locator": "p. 1397, North Pacific heading and warehouse listings",
+      "confidence": "medium",
+      "lo": 1,
+      "hi": 2,
+      "block": "S001"
+    },
+    {
+      "id": "pacific-rail",
+      "date": "1921–23",
+      "title": "Freight tracks",
+      "note": "The Texas & Pacific tracks were removed from the downtown avenue before 1947. Keep the eastern rail corridor separate.",
+      "url": "https://www.dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Resources%20Page/Dallas%20NR%202006%20FINAL.pdf#page=49",
+      "locator": "Downtown Dallas district nomination, discussion of Kessler improvements",
+      "confidence": "high",
+      "lo": 1,
+      "hi": 13
+    },
+    {
+      "id": "pacific-map",
+      "date": "Through 1950",
+      "title": "Fire insurance maps",
+      "note": "Use the registered grid and eastern sheet controls. Later corrections may affect alignment.",
+      "url": "https://www.loc.gov/item/sanborn08492_013/",
+      "locator": "Sheets 1–4, 9, 10, 12, 8 and 14",
+      "confidence": "medium",
+      "lo": 1,
+      "hi": 17
+    },
+    {
+      "id": "pacific-mall",
+      "date": "1996 onward",
+      "title": "Transit mall",
+      "note": "The modern mall includes stations, footways and short access lanes. A pavement record alone cannot show through motor access. Retain the earlier street section.",
+      "url": "https://www.dart.org/guide/transit-and-use/rail/rail-station-detail/akard-station",
+      "locator": "Akard station between Field and Akard, checked against Dallas CBD operations",
+      "confidence": "high for modern use",
+      "lo": 1,
+      "hi": 9,
+      "block": "S008"
+    },
+    {
+      "id": "pacific-griffin",
+      "date": "1966",
+      "title": "Griffin",
+      "note": "The city later renamed the Elm–Pacific stretch Griffin Place. Use Griffin in the earlier grid. The zero width at Dallas junction 59595 supplies no measurement.",
+      "url": "https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=195",
+      "locator": "Griffin street name entry",
+      "confidence": "medium",
+      "lo": 6,
+      "hi": 7,
+      "block": "S006"
+    },
+    {
+      "id": "pacific-loading",
+      "date": "1944",
+      "title": "Loading docks",
+      "note": "The ordinance index records loading facilities on Pacific. The listings do not establish a continuous parking lane or exact offsets.",
+      "url": "https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=79",
+      "locator": "Merrick & Tucker and Roberts and Montgomery",
+      "confidence": "low for block placement",
+      "lo": 9,
+      "hi": 11
+    },
+    {
+      "id": "pacific-pearl",
+      "date": "1956",
+      "title": "Preston",
+      "note": "The guide still lists Preston, Central and Hawkins. Omit freeway structures and ramps. The highway-era paving is only a width analogue.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1717/",
+      "locator": "p. 308, Pacific continuation",
+      "confidence": "medium",
+      "lo": 14,
+      "hi": 17,
+      "block": "S014"
+    },
+    {
+      "id": "pacific-hawkins",
+      "date": "Sheet 8 and modern GIS",
+      "title": "Hawkins",
+      "note": "The southern sheet tie and the northern road line are 71.57 ft apart. Preserve both positions. A connecting turn along Hawkins has yet to be confirmed.",
+      "url": "https://www.loc.gov/item/sanborn08492_013/",
+      "locator": "Sheet 8, east of Central",
+      "confidence": "low",
+      "lo": 16,
+      "hi": 17,
+      "block": "S017"
+    },
+    {
+      "id": "pacific-east",
+      "date": "1944–45 and 1956",
+      "title": "Good",
+      "note": "Beyond Good the two guides support the street sequence. The line follows the approximate northern edge of the rail corridor. Street width, public passage, track crossings and grade remain open.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1717/",
+      "locator": "p. 308, Cantegral through Main",
+      "confidence": "low",
+      "lo": 18,
+      "hi": 24,
+      "block": "S018"
+    },
+    {
+      "id": "pacific-main",
+      "date": "1944–45",
+      "title": "Main",
+      "note": "The guide finishes North Pacific at Main and begins South Pacific at 3614 Main. Use a point within the 3600 block. The precise junction and the College crossing need a plat.",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1393/",
+      "locator": "p. 1399, College and Main, then South Pacific",
+      "confidence": "low",
+      "lo": 23,
+      "hi": 24,
+      "block": "S024"
+    },
+    {
+      "id": "pacific-south",
+      "date": "1925 index",
+      "title": "South Pacific",
+      "note": "The index records a change of name east of Main. Later guides still separate the south address series and the Collins–Spring namesake.",
+      "url": "https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=43",
+      "locator": "South Pacific east of Main",
+      "confidence": "medium",
+      "lo": 24,
+      "hi": 24
+    }
+  ],
+  "gaps": {
+    "curbSurvey": null,
+    "trafficOrder": null,
+    "grade": null,
+    "fixturePositions": null,
+    "search": "Dallas ordinance index, street guides and registered sheets. Seek dated paving profiles, traffic orders and photographs."
+  }
+}

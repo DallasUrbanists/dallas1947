@@ -1,0 +1,1140 @@
+{
+  "street": "RD-007",
+  "target": "1947-03-02",
+  "units": "Feet east along the registered line. North offsets first. Local datum for profiles.",
+  "profiles": {
+    "grid52": {
+      "width": 52,
+      "lanes": 4,
+      "flow": "Both ways · direction rules open",
+      "basis": "Registered downtown sections and sheet controls",
+      "confidence": "Low for dimensions and traffic",
+      "note": "Use the local grid section. Exact 1947 curbs and lane rules remain open.",
+      "alternative": "Replace the proxy when dated engineering plans locate the curbs and travel lanes."
+    },
+    "east": {
+      "width": 44,
+      "lanes": 4,
+      "walks": [
+        8,
+        8
+      ],
+      "flow": "Both ways · direction rules open",
+      "basis": "Dallas 31230 near Good for paving, 8 ft walks and four lanes by analogy",
+      "confidence": "Low for dimensions and traffic",
+      "note": "Approximate alignment and section east of Pearl.",
+      "alternative": "Replace the proxy when dated engineering plans locate the curbs and travel lanes."
+    }
+  },
+  "decisions": {
+    "RD-007-S001": {
+      "profile": "grid52",
+      "claims": [
+        "pacific-guide",
+        "pacific-west",
+        "pacific-rail",
+        "pacific-map",
+        "pacific-mall"
+      ],
+      "note": "The heading refers to the Trinity. The first warehouse addresses are in the 500 block before Record. Start at Houston pending a plan showing a public river approach. The Texas & Pacific tracks were removed from the downtown avenue before 1947. Keep the eastern rail corridor separate. The modern mall includes stations, footways and short access lanes. A pavement record alone cannot show through motor access. Retain the earlier street section.",
+      "geometry": "dt-pacific-houston-record",
+      "controls": [
+        [
+          -2615.07,
+          -992.4
+        ],
+        [
+          -2343.85,
+          -1057.21
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 280.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        47957,
+        87052,
+        59075
+      ],
+      "ways": [
+        1306964681,
+        1306964683,
+        1306964680,
+        1306964682,
+        618577563,
+        618577565
+      ],
+      "cbd": [
+        "1049.01"
+      ]
+    },
+    "RD-007-S002": {
+      "profile": "grid52",
+      "claims": [
+        "pacific-guide",
+        "pacific-west",
+        "pacific-rail",
+        "pacific-map",
+        "pacific-mall"
+      ],
+      "note": "The heading refers to the Trinity. The first warehouse addresses are in the 500 block before Record. Start at Houston pending a plan showing a public river approach. The Texas & Pacific tracks were removed from the downtown avenue before 1947. Keep the eastern rail corridor separate. The modern mall includes stations, footways and short access lanes. A pavement record alone cannot show through motor access. Retain the earlier street section.",
+      "geometry": "dt-pacific-record-market",
+      "controls": [
+        [
+          -2343.85,
+          -1057.21
+        ],
+        [
+          -2072.64,
+          -1122.05
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 280.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        87053,
+        47945
+      ],
+      "ways": [
+        1366645524,
+        1366645523,
+        1442505560,
+        1306964681,
+        1421918142,
+        1306964683
+      ],
+      "cbd": [
+        "1049.02"
+      ]
+    },
+    "RD-007-S003": {
+      "profile": "grid52",
+      "claims": [
+        "pacific-guide",
+        "pacific-rail",
+        "pacific-map",
+        "pacific-mall"
+      ],
+      "note": "The Texas & Pacific tracks were removed from the downtown avenue before 1947. Keep the eastern rail corridor separate. The modern mall includes stations, footways and short access lanes. A pavement record alone cannot show through motor access. Retain the earlier street section.",
+      "geometry": "dt-pacific-market-austin",
+      "controls": [
+        [
+          -2072.64,
+          -1122.05
+        ],
+        [
+          -1798.65,
+          -1189.26
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 280.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        47551
+      ],
+      "ways": [
+        9999295,
+        202261266,
+        1366645525,
+        1366645522
+      ],
+      "cbd": [
+        "1049.03"
+      ]
+    },
+    "RD-007-S004": {
+      "profile": "grid52",
+      "claims": [
+        "pacific-guide",
+        "pacific-rail",
+        "pacific-map",
+        "pacific-mall"
+      ],
+      "note": "The Texas & Pacific tracks were removed from the downtown avenue before 1947. Keep the eastern rail corridor separate. The modern mall includes stations, footways and short access lanes. A pavement record alone cannot show through motor access. Retain the earlier street section.",
+      "geometry": "dt-pacific-austin-lamar",
+      "controls": [
+        [
+          -1798.65,
+          -1189.26
+        ],
+        [
+          -1515.08,
+          -1258.79
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 283.79,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        47421
+      ],
+      "ways": [
+        1366677661,
+        9999295,
+        202261266
+      ],
+      "cbd": [
+        "1049.04"
+      ]
+    },
+    "RD-007-S005": {
+      "profile": "grid52",
+      "claims": [
+        "pacific-guide",
+        "pacific-rail",
+        "pacific-map",
+        "pacific-mall"
+      ],
+      "note": "The Texas & Pacific tracks were removed from the downtown avenue before 1947. Keep the eastern rail corridor separate. The modern mall includes stations, footways and short access lanes. A pavement record alone cannot show through motor access. Retain the earlier street section.",
+      "geometry": "dt-pacific-lamar-poydras",
+      "controls": [
+        [
+          -1515.08,
+          -1258.79
+        ],
+        [
+          -1257.23,
+          -1323.01
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 262.47,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        87095,
+        47939
+      ],
+      "ways": [
+        1366677662,
+        1037060915,
+        1442561752,
+        1366677661,
+        1421927178
+      ],
+      "cbd": [
+        "1049.05"
+      ]
+    },
+    "RD-007-S006": {
+      "profile": "grid52",
+      "claims": [
+        "pacific-guide",
+        "pacific-rail",
+        "pacific-map",
+        "pacific-mall",
+        "pacific-griffin"
+      ],
+      "note": "The Texas & Pacific tracks were removed from the downtown avenue before 1947. Keep the eastern rail corridor separate. The modern mall includes stations, footways and short access lanes. A pavement record alone cannot show through motor access. Retain the earlier street section. The city later renamed the Elm–Pacific stretch Griffin Place. Use Griffin in the earlier grid. The zero width at Dallas junction 59595 supplies no measurement.",
+      "geometry": "dt-pacific-poydras-griffin",
+      "controls": [
+        [
+          -1257.23,
+          -1323.01
+        ],
+        [
+          -900.72,
+          -1411.83
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 287.07,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        },
+        {
+          "from": 287.07,
+          "to": 404.9,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        47373,
+        83078,
+        59595,
+        87095
+      ],
+      "ways": [
+        926653136,
+        1052678424,
+        765145975,
+        103372530,
+        1366677662,
+        1037060915
+      ],
+      "cbd": [
+        "1049.06",
+        "1049.05"
+      ]
+    },
+    "RD-007-S007": {
+      "profile": "grid52",
+      "claims": [
+        "pacific-guide",
+        "pacific-rail",
+        "pacific-map",
+        "pacific-mall",
+        "pacific-griffin"
+      ],
+      "note": "The Texas & Pacific tracks were removed from the downtown avenue before 1947. Keep the eastern rail corridor separate. The modern mall includes stations, footways and short access lanes. A pavement record alone cannot show through motor access. Retain the earlier street section. The city later renamed the Elm–Pacific stretch Griffin Place. Use Griffin in the earlier grid. The zero width at Dallas junction 59595 supplies no measurement.",
+      "geometry": "dt-pacific-griffin-field",
+      "controls": [
+        [
+          -900.72,
+          -1411.83
+        ],
+        [
+          -502.81,
+          -1510.95
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 131.51,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        },
+        {
+          "from": 131.51,
+          "to": 390.7,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        83054,
+        47441,
+        104794,
+        105697,
+        105696,
+        47373,
+        83078
+      ],
+      "ways": [
+        202261270,
+        926653133,
+        926653136,
+        1052678424
+      ],
+      "cbd": [
+        "1049.06"
+      ]
+    },
+    "RD-007-S008": {
+      "profile": "grid52",
+      "claims": [
+        "pacific-guide",
+        "pacific-rail",
+        "pacific-map",
+        "pacific-mall"
+      ],
+      "note": "The Texas & Pacific tracks were removed from the downtown avenue before 1947. Keep the eastern rail corridor separate. The modern mall includes stations, footways and short access lanes. A pavement record alone cannot show through motor access. Retain the earlier street section.",
+      "geometry": "dt-pacific-field-akardn",
+      "controls": [
+        [
+          -502.81,
+          -1510.95
+        ],
+        [
+          -47.61,
+          -1624.29
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 416.67,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        85572,
+        47700
+      ],
+      "ways": [
+        765150354,
+        1215139045,
+        103372529,
+        673863913
+      ],
+      "cbd": [
+        "1049.07"
+      ]
+    },
+    "RD-007-S009": {
+      "profile": "grid52",
+      "claims": [
+        "pacific-guide",
+        "pacific-rail",
+        "pacific-map",
+        "pacific-mall",
+        "pacific-loading"
+      ],
+      "note": "The Texas & Pacific tracks were removed from the downtown avenue before 1947. Keep the eastern rail corridor separate. The modern mall includes stations, footways and short access lanes. A pavement record alone cannot show through motor access. Retain the earlier street section. The ordinance index records loading facilities on Pacific. The listings do not establish a continuous parking lane or exact offsets.",
+      "geometry": "dt-pacific-akardn-ervay",
+      "controls": [
+        [
+          -47.61,
+          -1624.29
+        ],
+        [
+          687.32,
+          -1809.03
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 351.05,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        },
+        {
+          "from": 351.05,
+          "to": 790.68,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        87097,
+        47776,
+        47782
+      ],
+      "ways": [
+        1040799554,
+        202261269,
+        765151194
+      ],
+      "cbd": [
+        "1049.09",
+        "1049.08"
+      ]
+    },
+    "RD-007-S010": {
+      "profile": "grid52",
+      "claims": [
+        "pacific-guide",
+        "pacific-rail",
+        "pacific-map",
+        "pacific-loading"
+      ],
+      "note": "The Texas & Pacific tracks were removed from the downtown avenue before 1947. Keep the eastern rail corridor separate. The ordinance index records loading facilities on Pacific. The listings do not establish a continuous parking lane or exact offsets.",
+      "geometry": "dt-pacific-ervay-stpaul",
+      "controls": [
+        [
+          687.32,
+          -1809.03
+        ],
+        [
+          1129.59,
+          -1920.15
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 469.16,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        31764,
+        86603,
+        32153
+      ],
+      "ways": [
+        91329816,
+        1431391289,
+        202261267
+      ],
+      "cbd": [
+        "1049.11",
+        "1049.10"
+      ]
+    },
+    "RD-007-S011": {
+      "profile": "grid52",
+      "claims": [
+        "pacific-guide",
+        "pacific-rail",
+        "pacific-map",
+        "pacific-loading"
+      ],
+      "note": "The Texas & Pacific tracks were removed from the downtown avenue before 1947. Keep the eastern rail corridor separate. The ordinance index records loading facilities on Pacific. The listings do not establish a continuous parking lane or exact offsets.",
+      "geometry": "dt-pacific-stpaul-harwood",
+      "controls": [
+        [
+          1129.59,
+          -1920.15
+        ],
+        [
+          1600.47,
+          -2038.48
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 475.72,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        31764
+      ],
+      "ways": [
+        91329816
+      ],
+      "cbd": [
+        "1049.11"
+      ]
+    },
+    "RD-007-S012": {
+      "profile": "grid52",
+      "claims": [
+        "pacific-guide",
+        "pacific-rail",
+        "pacific-map"
+      ],
+      "note": "The Texas & Pacific tracks were removed from the downtown avenue before 1947. Keep the eastern rail corridor separate.",
+      "geometry": "dt-pacific-harwood-olive",
+      "controls": [
+        [
+          1600.47,
+          -2038.48
+        ],
+        [
+          1898.76,
+          -2116.75
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 258.87,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        31980,
+        42432
+      ],
+      "ways": [
+        91329817,
+        613143282
+      ],
+      "cbd": [
+        "1049.12"
+      ]
+    },
+    "RD-007-S013": {
+      "profile": "grid52",
+      "claims": [
+        "pacific-guide",
+        "pacific-rail",
+        "pacific-map"
+      ],
+      "note": "The Texas & Pacific tracks were removed from the downtown avenue before 1947. Keep the eastern rail corridor separate.",
+      "geometry": "dt-pacific-olive-pearln",
+      "controls": [
+        [
+          1898.76,
+          -2116.75
+        ],
+        [
+          2212.92,
+          -2199.16
+        ]
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 272.63,
+          "curbs": [
+            26,
+            26
+          ],
+          "walks": [
+            14,
+            14
+          ],
+          "lanes": 4,
+          "use": [
+            "parallel",
+            "parallel"
+          ]
+        }
+      ],
+      "pavement": [
+        109738
+      ],
+      "ways": [
+        599487805
+      ],
+      "cbd": [
+        "1049.13"
+      ]
+    },
+    "RD-007-S014": {
+      "profile": "east",
+      "claims": [
+        "pacific-guide",
+        "pacific-map",
+        "pacific-pearl"
+      ],
+      "note": "The guide still lists Preston, Central and Hawkins. Omit freeway structures and ramps. The highway-era paving is only a width analogue.",
+      "geometry": 2486,
+      "controls": [
+        [
+          2212.916,
+          -2199.163
+        ],
+        [
+          2486,
+          -2279
+        ]
+      ],
+      "pavement": [
+        109739
+      ],
+      "ways": [
+        590144607,
+        1436842639
+      ],
+      "cbd": [
+        "1049.14"
+      ]
+    },
+    "RD-007-S015": {
+      "profile": "east",
+      "claims": [
+        "pacific-guide",
+        "pacific-map",
+        "pacific-pearl"
+      ],
+      "note": "The guide still lists Preston, Central and Hawkins. Omit freeway structures and ramps. The highway-era paving is only a width analogue.",
+      "geometry": 2989,
+      "controls": [
+        [
+          2486,
+          -2279
+        ],
+        [
+          2698,
+          -2340
+        ],
+        [
+          2989,
+          -2443
+        ]
+      ],
+      "pavement": [
+        116034,
+        31730,
+        41892,
+        41890,
+        41891,
+        109737
+      ],
+      "ways": [
+        441530386,
+        1036826423,
+        1036826424,
+        599937551,
+        618894643,
+        1012713086
+      ],
+      "cbd": [
+        "1049.15",
+        "1049.14"
+      ]
+    },
+    "RD-007-S016": {
+      "profile": "east",
+      "claims": [
+        "pacific-guide",
+        "pacific-map",
+        "pacific-pearl",
+        "pacific-hawkins"
+      ],
+      "note": "The guide still lists Preston, Central and Hawkins. Omit freeway structures and ramps. The highway-era paving is only a width analogue. The southern sheet tie and the northern road line are 71.57 ft apart. Preserve both positions. A connecting turn along Hawkins has yet to be confirmed.",
+      "geometry": 3245,
+      "controls": [
+        [
+          2989,
+          -2443
+        ],
+        [
+          3245,
+          -2530
+        ]
+      ],
+      "pavement": [
+        31946
+      ],
+      "ways": [
+        441530386
+      ],
+      "cbd": []
+    },
+    "RD-007-S017": {
+      "profile": "east",
+      "claims": [
+        "pacific-guide",
+        "pacific-map",
+        "pacific-pearl",
+        "pacific-hawkins"
+      ],
+      "note": "The guide still lists Preston, Central and Hawkins. Omit freeway structures and ramps. The highway-era paving is only a width analogue. The southern sheet tie and the northern road line are 71.57 ft apart. Preserve both positions. A connecting turn along Hawkins has yet to be confirmed.",
+      "geometry": 3658.971,
+      "controls": [
+        [
+          3174,
+          -2539
+        ],
+        [
+          3308,
+          -2618
+        ],
+        [
+          3617,
+          -2799
+        ],
+        [
+          3658.971,
+          -2824.182
+        ]
+      ],
+      "pavement": [
+        44588,
+        31230,
+        118053
+      ],
+      "ways": [
+        601405786,
+        441530162,
+        441530386
+      ],
+      "cbd": []
+    },
+    "RD-007-S018": {
+      "profile": "east",
+      "claims": [
+        "pacific-guide",
+        "pacific-east"
+      ],
+      "note": "Beyond Good the two guides support the street sequence. The line follows the approximate northern edge of the rail corridor. Street width, public passage, track crossings and grade remain open.",
+      "geometry": 4200,
+      "controls": [
+        [
+          3658.971,
+          -2824.182
+        ],
+        [
+          3702,
+          -2850
+        ],
+        [
+          4200,
+          -2955
+        ]
+      ],
+      "pavement": [],
+      "ways": [],
+      "cbd": []
+    },
+    "RD-007-S019": {
+      "profile": "east",
+      "claims": [
+        "pacific-guide",
+        "pacific-east"
+      ],
+      "note": "Beyond Good the two guides support the street sequence. The line follows the approximate northern edge of the rail corridor. Street width, public passage, track crossings and grade remain open.",
+      "geometry": 4840,
+      "controls": [
+        [
+          4200,
+          -2955
+        ],
+        [
+          4840,
+          -3160
+        ]
+      ],
+      "pavement": [],
+      "ways": [],
+      "cbd": []
+    },
+    "RD-007-S020": {
+      "profile": "east",
+      "claims": [
+        "pacific-guide",
+        "pacific-east"
+      ],
+      "note": "Beyond Good the two guides support the street sequence. The line follows the approximate northern edge of the rail corridor. Street width, public passage, track crossings and grade remain open.",
+      "geometry": 5130,
+      "controls": [
+        [
+          4840,
+          -3160
+        ],
+        [
+          5130,
+          -3292
+        ]
+      ],
+      "pavement": [],
+      "ways": [],
+      "cbd": []
+    },
+    "RD-007-S021": {
+      "profile": "east",
+      "claims": [
+        "pacific-guide",
+        "pacific-east"
+      ],
+      "note": "Beyond Good the two guides support the street sequence. The line follows the approximate northern edge of the rail corridor. Street width, public passage, track crossings and grade remain open.",
+      "geometry": 5580,
+      "controls": [
+        [
+          5130,
+          -3292
+        ],
+        [
+          5580,
+          -3400
+        ]
+      ],
+      "pavement": [],
+      "ways": [],
+      "cbd": []
+    },
+    "RD-007-S022": {
+      "profile": "east",
+      "claims": [
+        "pacific-guide",
+        "pacific-east"
+      ],
+      "note": "Beyond Good the two guides support the street sequence. The line follows the approximate northern edge of the rail corridor. Street width, public passage, track crossings and grade remain open.",
+      "geometry": 5840,
+      "controls": [
+        [
+          5580,
+          -3400
+        ],
+        [
+          5840,
+          -3480
+        ]
+      ],
+      "pavement": [],
+      "ways": [],
+      "cbd": []
+    },
+    "RD-007-S023": {
+      "profile": "east",
+      "claims": [
+        "pacific-guide",
+        "pacific-east",
+        "pacific-main"
+      ],
+      "note": "Beyond Good the two guides support the street sequence. The line follows the approximate northern edge of the rail corridor. Street width, public passage, track crossings and grade remain open. The guide finishes North Pacific at Main and begins South Pacific at 3614 Main. Use a point within the 3600 block. The precise junction and the College crossing need a plat.",
+      "geometry": 7292,
+      "controls": [
+        [
+          5840,
+          -3480
+        ],
+        [
+          6209,
+          -3550
+        ],
+        [
+          6522,
+          -3558
+        ],
+        [
+          6855,
+          -3516
+        ],
+        [
+          7292,
+          -3389
+        ]
+      ],
+      "pavement": [],
+      "ways": [],
+      "cbd": []
+    },
+    "RD-007-S024": {
+      "profile": "east",
+      "claims": [
+        "pacific-guide",
+        "pacific-east",
+        "pacific-main",
+        "pacific-south"
+      ],
+      "note": "Beyond Good the two guides support the street sequence. The line follows the approximate northern edge of the rail corridor. Street width, public passage, track crossings and grade remain open. The guide finishes North Pacific at Main and begins South Pacific at 3614 Main. Use a point within the 3600 block. The precise junction and the College crossing need a plat. The index records a change of name east of Main. Later guides still separate the south address series and the Collins–Spring namesake.",
+      "geometry": 7736,
+      "controls": [
+        [
+          7292,
+          -3389
+        ],
+        [
+          7510,
+          -3300
+        ],
+        [
+          7736,
+          -2955
+        ]
+      ],
+      "pavement": [],
+      "ways": [],
+      "cbd": []
+    }
+  },
+  "unmatched": {
+    "city": [
+      48803,
+      48781,
+      301385,
+      73097,
+      529492,
+      76589,
+      529493
+    ],
+    "pavement": [
+      68490,
+      68798,
+      83135,
+      42505,
+      44057
+    ],
+    "ways": [
+      9999290,
+      10012503
+    ],
+    "cbd": [],
+    "plan": [],
+    "lights": [],
+    "signs": [],
+    "walks": [
+      54648
+    ],
+    "missing": [
+      25144,
+      25143,
+      25166,
+      25165,
+      24417
+    ],
+    "ramps": [
+      37672
+    ],
+    "signals": [],
+    "terrain": []
+  },
+  "exclusions": "Five South Pacific pavement records, seven roads and two OSM ways belong beyond Main or in Silver Addition. Keep associated walks and ramps in the extract. Exclude the Hawkins transfer. The Good junction belongs to S017 only."
+}

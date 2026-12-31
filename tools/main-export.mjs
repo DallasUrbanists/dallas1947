@@ -6,7 +6,7 @@ const read=p=>fs.readFileSync(p,'utf8')
 const html=read('dist/atlas/index.html')
 const {objects,streetRegister}=JSON.parse(html.split('const city=')[1].split(';\n')[0])
 const slug=process.argv[2]==='--street'?process.argv[3]:'main'
-assert.ok(['main','elm','commerce','jackson','wood'].includes(slug))
+assert.ok(['main','elm','commerce','jackson','wood','young','pacific'].includes(slug))
 const main=streetRegister.streets.find(o=>o.aliases[0].toLowerCase()===slug)
 const title=main.aliases[0]
 const catalog=JSON.parse(read('atlas/street-register.json')).streets.find(r=>r.id===main.id)
@@ -79,12 +79,12 @@ for(const [i,s] of run.entries()){
  const properties={id,...s.claims?{run:runs.indexOf(run)+1,north_curb_ft:p.curbs[0],south_curb_ft:p.curbs[1],north_face:s.faces[0].id,south_face:s.faces[1].id,flow:s.flow,claims:s.claims.join(' / '),gap_before:main.gaps?.find(g=>g.to===s.from)?.reason||''}:{},from:main.intersections[s.from],to:main.intersections[s.to],start_ft:m.start,end_ft:m.end,
   path_ft:b.alignment.surveyLength,bearing_deg:b.alignment.bearing,section_ft:b.alignment.span,
   pavement_ft:p.curbs[0]+p.curbs[1],north_walk_ft:p.walks[0],south_walk_ft:p.walks[1],lanes:p.lanes,
-  ...['commerce','jackson','wood'].includes(slug)?{sections:parts.length,change_at_section_ft:parts.slice(1).map(t=>t.from).join(' / '),
+  ...['commerce','jackson','wood','young','pacific'].includes(slug)?{sections:parts.length,change_at_section_ft:parts.slice(1).map(t=>t.from).join(' / '),
    final_north_curb_ft:last.curbs[0],final_south_curb_ft:last.curbs[1],final_north_walk_ft:last.walks[0],final_south_walk_ft:last.walks[1]}:{},
-  ...['jackson','wood'].includes(slug)?{north_curb_use:p.use[0]??"No reading",south_curb_use:p.use[1]??"No reading",city_operations:m.operations.map(o=>o.operation).join(' / '),osm_highways:m.access.map(o=>o.kind).join(' / ')}:{},
-  ...slug==='wood'?{alignment_status:s.pieces[0].alignment,modern_match:m.segments.length?'Nearby pavement':'No surviving roadway match',north_sites:b.faces[0].sites.length,south_sites:b.faces[1].sites.length}:{},
+  ...['jackson','wood','young','pacific'].includes(slug)?{north_curb_use:p.use[0]??"No reading",south_curb_use:p.use[1]??"No reading",city_operations:m.operations.map(o=>o.operation).join(' / '),osm_highways:m.access.map(o=>o.kind).join(' / ')}:{},
+  ...['wood','young','pacific'].includes(slug)?{alignment_status:s.pieces[0].alignment,modern_match:m.segments.length?'Nearby pavement':'No surviving roadway match',north_sites:b.faces[0].sites.length,south_sites:b.faces[1].sites.length}:{},
   low_local_ft:Math.min(...b.stations.map(a=>a.y)),high_local_ft:Math.max(...b.stations.map(a=>a.y)),
-  basis:s.basis||'Downtown grid, D08 plates '+s.plates.join(' / ')+' and D288 p. 26',
+  basis:s.basis||'Downtown grid, D08 plates '+s.plates.join(' / ')+(['young','pacific'].includes(slug)?'':' and D288 p. 26'),
   scope:s.reconstruction?'Atlas reconstruction':'Existing downtown grid',
   note:s.note||'Dimensions inferred from a later pattern. Exact 1947 curbs open.',
   city_inspection_years:m.inspections.join(' / '),city_widths_ft:m.widths.join(' / '),
@@ -178,6 +178,6 @@ const notes=read('docs/'+slug+'-street.md')
 save('Read me.md',notes)
 const csv=[Object.keys(rows[0]),...rows.map(Object.values)].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
 save(title+' 1947.csv','\ufeff'+csv+'\r\n')
-save(title+' Street Atlas.html',html.replace('<script>',"<script>if(!location.hash)location.hash='streets/"+main.id+"';\n"))
+save(main.name+' Atlas.html',html.replace('<script>',"<script>if(!location.hash)location.hash='streets/"+main.id+"';\n"))
 fs.writeFileSync(output+'/edition-files.json',JSON.stringify(files,null,2)+'\n')
 console.log(main.name,rows.length,rows.at(-1).end_ft,'ft',strips.length,'pavement and walk polygons')

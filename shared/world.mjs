@@ -36,7 +36,10 @@ export function playerData(model,records=[]){
  // The base map clips streets to transit corridors. Append explicitly
  // registered non-transit blocks without renumbering existing map objects.
  const registered=new Set(JSON.parse(read('../atlas/street-register.json')).streets.flatMap(r=>r.segments.map(s=>s.survey)))
- for(const f of features){
+ // Keep the original Jackson append positions before later grid additions.
+ const pending=features.filter(f=>registered.has(f.id)&&!sites.has(f.id))
+ pending.sort((a,b)=>Number(b.id.startsWith('dt-jackson-'))-Number(a.id.startsWith('dt-jackson-')))
+ for(const f of pending){
   if(f.type!=='street'||sites.has(f.id)||!registered.has(f.id)||!f.paths[0]?.length)continue
   const id=String(objects.length),name=title(f.name)
   sites.set(f.id,objects.length)

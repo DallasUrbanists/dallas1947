@@ -63,7 +63,8 @@ export function compareStreet(road,observations,surveyFeet,city,osm){
  let path=[],offset=0
  const runs=[]
  const ranges=road.segments.map(s=>{
-  const pts=s.trace||obs.get(s.survey)?.points.map(surveyFeet).sort((p,q)=>p[0]-q[0])
+  const pts=s.trace||obs.get(s.survey)?.points.map(surveyFeet)
+  if(pts&&s.vertices?.[0]&&!s.trace)pts.reverse()
   if(!pts)return null
   if(!path.length||road.gaps?.some(g=>g.to===s.from)){
    offset+=length(path)
@@ -94,6 +95,18 @@ export function compareStreet(road,observations,surveyFeet,city,osm){
   const overlap=rows=>rows.filter(({lo,hi})=>
    Math.min(hi,end)-Math.max(lo,start)>Math.min(15,(hi-lo)*.5)).map(o=>o.row)
   const sections=overlap(pav),osmRows=overlap(ways)
+  // The junction polygon has both endpoints on Good. Keep it on the approach.
+  if(s.id==='RD-007-S018'){
+   const i=sections.findIndex(p=>p.sb_id===44588)
+   if(i>=0)sections.splice(i,1)
+  }
+  // Pearl moved. The westbound turn ends at Pearl, short of the lost 2100 block.
+  if(s.id==='RD-006-S015'){
+   for(const [rows,key,id] of [[sections,'sb_id',110122],[osmRows,'way',49857878]]){
+    const i=rows.findIndex(o=>o[key]===id)
+    if(i>=0)rows.splice(i,1)
+   }
+  }
   // The two modern Carroll leads continue beyond the 1947 Columbia tie.
   if(road.id==='RD-001'&&s.to==='IN-089')for(const p of city.pavement.filter(p=>[31059,63883,31058].includes(p.sb_id)))
    if(!sections.includes(p))sections.push(p)
@@ -113,12 +126,12 @@ export function compareStreet(road,observations,surveyFeet,city,osm){
    speeds:unique(city.city.filter(r=>sections.some(p=>p.Dalroads_ID===r.SEGMENT_ID)).map(r=>r.SPEED)),
    cbdWidths:unique(overlap(plan).map(p=>p.EX_PAV)),proposals:unique(overlap(plan).map(p=>p.PR_PAV))
   }:{}
-  if(['RD-002','RD-004','RD-005'].includes(road.id)){
+  if(['RD-002','RD-004','RD-005','RD-006','RD-007'].includes(road.id)){
    detail.planSections=overlap(plans).map(p=>({id:p.UNIQUEID,text:p.DESCRIPTION}))
    detail.signalIDs=points.signals.filter(o=>o.at>=start-70&&o.at<=end+70&&o.d<130).map(o=>o.id)
    detail.terrainTies=nearby('terrain').map(o=>o.OBJECTID+'@'+o.geometry)
   }
-  if(['RD-004','RD-005'].includes(road.id)){
+  if(['RD-004','RD-005','RD-006','RD-007'].includes(road.id)){
    detail.operations=overlap(plan).map(o=>({id:o.CBD_ID,operation:o.OPERAT,ordinance:o.ORDNC_NO}))
    detail.access=osmRows.map(o=>({id:o.way,kind:o.tags.highway,oneway:o.tags.oneway||null,bicycle:o.tags.bicycle||null}))
   }
@@ -131,7 +144,7 @@ export function compareStreet(road,observations,surveyFeet,city,osm){
    sections:sections.map(p=>({id:p.sb_id,block:p.Block,length:p.length_ft,width:p.width_ft||null,flow:p.travel_dir,
     year:p.insp_year,condition:p.blend_cond,material:p.pave_type})),
    segments:sections.map(p=>p.sb_id),construction:unique(sections.map(p=>p.cons_year)),
-   inspections:unique(sections.map(p=>p.insp_year)),divided:['RD-004','RD-005'].includes(road.id)?false:road.id==='RD-003'?sections.some(p=>p.width_ft===20&&p.Block===3700):sections.some(p=>/Bound/.test(p.travel_dir))}
+   inspections:unique(sections.map(p=>p.insp_year)),divided:road.id==='RD-007'?sections.some(p=>[83078,105696,104794].includes(p.sb_id)):road.id==='RD-006'?sections.some(p=>[22,30].includes(p.width_ft)):['RD-004','RD-005'].includes(road.id)?false:road.id==='RD-003'?sections.some(p=>p.width_ft===20&&p.Block===3700):sections.some(p=>/Bound/.test(p.travel_dir))}
  }
  return results
 }
@@ -166,7 +179,7 @@ function mainBlock(s,modern,junctions,road,choice){
   if(j.reconstruction&&dist(j.at,ties[i])>.01)throw Error('Moved junction '+id)
   j.links.push(s.id)
   j.approaches.push((i?'West':'East')+' · '+road.aliases[0])
-  if(j.reconstruction&&!j.approaches.includes(road.intersections[id]))j.approaches.push(road.intersections[id])
+  if(j.reconstruction&&!road.sharedJunctions?.[id]&&!j.approaches.includes(road.intersections[id]))j.approaches.push(road.intersections[id])
  }
  return {block,basis:source,note,pieces:[{built:false,paving:width+' ft',walks:walks.join(' / ')+' ft',
   lanes:block.parts[0].lanes,curbs:[],alignment:'Inferred',dimensions:'Inferred'}]}
@@ -186,7 +199,7 @@ export function attachStreet(cityMap,main,observations,surveyFeet,reference={cit
  road.intersections=main.intersections
  road.district=main.district
  road.referenceDate=reference.city.retrieved
- road.currentPaths=reference.city.pavement.map(p=>p.geometry)
+ road.currentPaths=reference.city.pavement.filter(p=>main.id!=="RD-007"||p.name==="PACIFIC AVE").map(p=>p.geometry)
  if(main.id==='RD-004')road.pedestrianPaths=reference.osm.ways.filter(o=>o.tags.highway==='pedestrian').map(o=>o.geometry)
  if(main.id==='RD-003')road.currentPaths.push(...reference.osm.ways.filter(o=>o.way===9991197).map(o=>o.geometry))
  road.segments=main.segments.map(s=>{

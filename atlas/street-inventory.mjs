@@ -1,3 +1,5 @@
+import {registeredStreet} from './registered-street.mjs'
+const editions=new Map([['RD-006',registeredStreet('young')],['RD-007',registeredStreet('pacific')]])
 import {woodReference} from './wood-street.mjs'
 import {mainTraces,attachStreet} from './main-street.mjs'
 import {elmTraces,elmReference} from './elm-street.mjs'
@@ -63,8 +65,8 @@ function surveyRange(o,graph){
 
 function sourceQueue({manifest,network,names,edits,joins,repairs},pilotIDs){
  const {links}=network.graph
- const pilotNames=new Set(manifest.streets.map(r=>r.name.replace(/ Street$/,'').toLowerCase()))
- const candidates=sorted(names.filter(o=>pilotNames.has(o.name.toLowerCase().replace(/^(west|east|w|e) /,'').replace(/ st(reet)?$/,'')))
+ const pilotNames=new Set(manifest.streets.map(r=>r.name.replace(/ (Street|Avenue)$/,'').toLowerCase()))
+ const candidates=sorted(names.filter(o=>pilotNames.has(o.name.toLowerCase().replace(/^(west|east|w|e) /,'').replace(/ (st(reet)?|ave(nue)?)$/,'')))
   .map(({id,name})=>({id,name,edges:links[id]?.length||0,
    state:edits.retire[id]?'retired':links[id]?'check continuity and historical identity':'check absence from graph'})))
  const relevant=new Set([...pilotIDs,...candidates.map(o=>o.id)])
@@ -129,12 +131,13 @@ export function compileStreets(input=streetInputs()){
   if(street.id==='RD-002')commerceTraces(input,street)
   if(street.id==='RD-003')elmTraces(input,street)
   if(street.id==='RD-004')jacksonTraces(input,street)
+  editions.get(street.id)?.validate(input,street)
   if(street.id==='RD-005')woodReference.validate(input,street)
   const {intersections,segments}=street
   for(const id in intersections){
    const owner=street.sharedJunctions?.[id]
    if(!owner)reserve(id)
-   else if(junctions[id]?.street!==owner||junctions[id].label!==intersections[id])throw Error('Unknown shared junction '+id)
+   else if(junctions[id]?.street!==owner||junctions[id].label!==intersections[id]&&!(street.id==='RD-006'&&id==='IN-147'&&junctions[id].label==='Hawkins'&&intersections[id]==='Commerce at Hawkins'))throw Error('Unknown shared junction '+id)
   }
   for(const s of [...street.sections,...street.catalogRanges||[]])reserve(s.id)
   for(const [i,s] of segments.entries()){
@@ -157,7 +160,7 @@ export function compileStreets(input=streetInputs()){
    assigned.add(s.survey)
    const o=surveys.get(s.survey)
    const range=o&&surveyRange(o,network.graph)
-   if(!range||o.name+' Street'!==street.name||o.segments.join()!==s.grid.join()){
+   if(!range||o.name+' '+street.type!==street.name||o.segments.join()!==s.grid.join()){
     s.unresolved=true
     issue(s.id,'Missing or changed survey, graph extent, street name or grid assignment')
    }else{
@@ -200,7 +203,7 @@ export function compileStreets(input=streetInputs()){
   s.sharedWith=[...new Set(s.grid.flatMap(id=>owners.get(id)))].filter(id=>id!==s.id).sort()
  }
  const pilotNames=new Set(register.streets.map(r=>r.name))
- for(const o of observations)if(pilotNames.has(o.name+' Street')&&!assigned.has(o.id))issue(o.id,'Unassigned survey')
+ for(const o of observations)if((pilotNames.has(o.name+' Street')||pilotNames.has(o.name+' Avenue'))&&!assigned.has(o.id))issue(o.id,'Unassigned survey')
  const missing=[],disputed=[],unmatched=[]
  for(const id of Object.keys(reviewed).sort()){
   const r=reviewed[id]
@@ -263,8 +266,20 @@ export function projectStreets(sites){
 export function extendStreets(city){
  const input=streetInputs()
  const {register}=compileStreets(input)
+ // Young is appended to the native map after Jackson. In Atlas place it
+ // after the original extensions to preserve existing map object IDs.
+ const young=city.streetRegister.streets.find(r=>r.id==='RD-006').segments
+ const base=city.objects.length-young.length
+ const pending=new Map(young.map(s=>[s,city.objects[Number(s.object)]]))
+ if([...pending.values()].some(o=>!o||Number(o.id)<base||o.name!=='Young'||city.tapers[o.id]))
+  throw Error('Review appended Young objects')
+ city.objects.splice(base)
  // Keep already published Atlas object positions stable when adding roads.
- for(const [id,reference] of [['RD-001',undefined],['RD-003',elmReference],['RD-002',commerceReference],['RD-004',jacksonReference],['RD-005',woodReference]]){
+ for(const [id,reference] of [['RD-001',undefined],['RD-003',elmReference],['RD-002',commerceReference],['RD-004',jacksonReference],['RD-005',woodReference],...editions]){
+  if(id==='RD-006')for(const [s,o] of pending){
+   s.object=o.id=String(city.objects.length)
+   city.objects.push(o)
+  }
   const road=register.streets.find(r=>r.id===id)
   attachStreet(city,road,input.observations,surveyFeet,reference)
  }

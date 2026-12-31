@@ -2,7 +2,7 @@
 
 March 2, 1947 · Phase 09 · Register version 1
 
-Main, Commerce, Elm and Jackson extend beyond the downtown grid. See [Main Street](main-street.md), [Commerce Street](commerce-street.md), [Elm Street](elm-street.md) and [Jackson Street](jackson-street.md) for sources and assumptions. The [Wood Street assessment](wood-street.md) explains the conflicting endpoint accounts. The endpoints do not assert historical street termini. Geometry remains in the survey and game sources. For surveyed blocks, directions follow the fixed west-to-east reference. F1 is north and F2 is south.
+Main, Commerce, Elm and Jackson extend beyond the downtown grid. See [Main Street](main-street.md), [Commerce Street](commerce-street.md), [Elm Street](elm-street.md) and [Jackson Street](jackson-street.md) for sources and assumptions. The [Wood Street assessment](wood-street.md) explains the conflicting endpoint accounts. See [Young Street](young-street.md) for the lost Preston block. [Pacific Avenue](pacific-street.md) separates the Hawkins ties and the South Pacific listings. The endpoints do not assert historical street termini. Geometry remains in the survey and game sources. For surveyed blocks, directions follow the fixed west-to-east reference. F1 is north and F2 is south.
 
 **Main Street, Market to Austin, both sides** — RD-001-S003, IN-003 to IN-004. Select RD-001-S003-F1 or RD-001-S003-F2 for a single face. See the [usage guide](street-register.md) for queries and validation rules.
 
@@ -15,6 +15,8 @@ Main, Commerce, Elm and Jackson extend beyond the downtown grid. See [Main Stree
 | Elm Street | RD-003 | None | 40 | 42 | 14 |
 | Jackson Street | RD-004 | None | 16 | 18 | 14 |
 | Wood Street | RD-005 | None | 14 | 15 | 14 |
+| Young Street | RD-006 | None | 16 | 17 | 14 |
+| Pacific Avenue | RD-007 | None | 24 | 26 | 14 |
 | Clover Alley | AL-001 | None | 1 | 0 | 0 |
 | Taylor Alley | AL-002 | None | 1 | 0 | 0 |
 | Unnamed alley | AL-003 | None | 0 | 0 | 0 |
@@ -32,10 +34,14 @@ A shared grid piece cannot be modified in isolation. Check all associated segmen
 - **H/10/-1** — Shared grid piece: RD-004-S012, RD-004-S013
 - **H/10/0** — Shared grid piece: RD-002-S015, RD-002-S016
 - **H/11/-2** — Shared grid piece: RD-005-S012, RD-005-S013
+- **H/11/-3** — Shared grid piece: RD-006-S012, RD-006-S013
 - **H/12/-2** — Disputed alignment
 - **H/12/2** — Shared grid piece: RD-003-S015, RD-003-S016, RD-003-S017
+- **H/12/3** — Shared grid piece: RD-007-S012, RD-007-S013
 - **H/4/-2** — Shared grid piece: RD-005-S006, RD-005-S007
 - **H/5/2** — Shared grid piece: RD-003-S006, RD-003-S007
+- **H/5/3** — Shared grid piece: RD-007-S006, RD-007-S007
+- **H/6/-3** — Shared grid piece: RD-006-S006, RD-006-S007
 - **H/6/0** — Shared grid piece: RD-002-S008, RD-002-S009
 - **H/7/0** — Shared grid piece: RD-002-S010, RD-002-S011
 - **H/7/1** — Shared grid piece: RD-001-S009, RD-001-S010
@@ -47,6 +53,10 @@ A shared grid piece cannot be modified in isolation. Check all associated segmen
 - **RD-003-S006** — Multiple grid pieces: H/4/2, H/5/2
 - **RD-004-S006** — Multiple grid pieces: H/4/-1, H/5/-1
 - **RD-005-S007** — Multiple grid pieces: H/4/-2, H/5/-2, H/6/-2
+- **RD-006-S006** — Multiple grid pieces: H/4/-3, H/5/-3, H/6/-3
+- **RD-007-S006** — Multiple grid pieces: H/4/3, H/5/3
+- **RD-007-S007** — Multiple grid pieces: H/5/3, H/6/3
+- **RD-007-S009** — Multiple grid pieces: H/8/3, H/9/3
 
 ## Main Street
 
@@ -253,6 +263,58 @@ The east leg begins about 40 ft north along Pearl. The transfer is outside Jacks
 | RD-005-S013 | IN-180 Park Avenue | IN-181 Harwood | dt-wood-parkavenue-harwood | H/11/-2 | 11, 15 | Probable |
 | RD-005-S014 | IN-181 Harwood | IN-182 Pearl | dt-wood-harwood-pearl | H/12/-2 | 15 | Probable |
 
+## Young Street
+
+| Segment | From | To | Survey | Grid | D08 sheets | Survey evidence |
+|---|---|---|---|---|---|---|
+| RD-006-S001 | IN-183 Houston | IN-184 Record | dt-young-houston-record | H/-1/-3 | 47 | Probable |
+| RD-006-S002 | IN-184 Record | IN-185 Market | dt-young-record-market | H/0/-3 | 48 | Probable |
+| RD-006-S003 | IN-185 Market | IN-186 Austin | dt-young-market-austin | H/1/-3 | 48 | Probable |
+| RD-006-S004 | IN-186 Austin | IN-187 Lamar | dt-young-austin-lamar | H/2/-3 | 48 | Probable |
+| RD-006-S005 | IN-187 Lamar | IN-188 Poydras | dt-young-lamar-poydras | H/3/-3 | 49 | Probable |
+| RD-006-S006 | IN-188 Poydras | IN-189 Marilla | dt-young-poydras-marilla | H/4/-3, H/5/-3, H/6/-3 | 49, 51 | Probable |
+| RD-006-S007 | IN-189 Marilla | IN-190 Field | dt-young-marilla-field | H/6/-3 | 49, 51 | Probable |
+| RD-006-S008 | IN-190 Field | IN-191 Akard | dt-young-field-akard | H/7/-3 | 51 | Probable |
+| RD-006-S009 | IN-191 Akard | IN-192 Browder | dt-young-akard-browder | H/8/-3 | 52 | Probable |
+| RD-006-S010 | IN-192 Browder | IN-193 Ervay | dt-young-browder-ervay | H/9/-3 | 52 | Probable |
+| RD-006-S011 | IN-193 Ervay | IN-194 St. Paul | dt-young-ervay-stpaul | H/10/-3 | 60 | Probable |
+| RD-006-S012 | IN-194 St. Paul | IN-195 Park Avenue | dt-young-stpaul-parkavenue | H/11/-3 | 60 | Probable |
+| RD-006-S013 | IN-195 Park Avenue | IN-196 Harwood | dt-young-parkavenue-harwood | H/11/-3 | 15 | Probable |
+| RD-006-S014 | IN-196 Harwood | IN-197 Pearl | dt-young-harwood-pearl | H/12/-3 | 15 | Probable |
+| RD-006-S015 | IN-197 Pearl | IN-198 Preston | east |  |  | Inferred |
+| RD-006-S016 | IN-198 Preston | IN-147 Commerce at Hawkins | east |  |  | Inferred |
+
+## Pacific Avenue
+
+The two Hawkins controls differ by 72 ft. A street connection or registration error is possible. The transfer is outside Pacific stationing.
+
+| Segment | From | To | Survey | Grid | D08 sheets | Survey evidence |
+|---|---|---|---|---|---|---|
+| RD-007-S001 | IN-199 Houston | IN-200 Record | dt-pacific-houston-record | H/-1/3 | 1 | Probable |
+| RD-007-S002 | IN-200 Record | IN-201 Market | dt-pacific-record-market | H/0/3 | 2 | Probable |
+| RD-007-S003 | IN-201 Market | IN-202 Austin | dt-pacific-market-austin | H/1/3 | 2 | Probable |
+| RD-007-S004 | IN-202 Austin | IN-203 Lamar | dt-pacific-austin-lamar | H/2/3 | 2 | Probable |
+| RD-007-S005 | IN-203 Lamar | IN-204 Poydras | dt-pacific-lamar-poydras | H/3/3 | 3 | Probable |
+| RD-007-S006 | IN-204 Poydras | IN-205 Griffin | dt-pacific-poydras-griffin | H/4/3, H/5/3 | 3 | Probable |
+| RD-007-S007 | IN-205 Griffin | IN-206 Field | dt-pacific-griffin-field | H/5/3, H/6/3 | 4 | Probable |
+| RD-007-S008 | IN-206 Field | IN-207 Akard | dt-pacific-field-akardn | H/7/3 | 4 | Probable |
+| RD-007-S009 | IN-207 Akard | IN-208 Ervay | dt-pacific-akardn-ervay | H/8/3, H/9/3 | 9 | Probable |
+| RD-007-S010 | IN-208 Ervay | IN-209 St. Paul | dt-pacific-ervay-stpaul | H/10/3 | 10 | Probable |
+| RD-007-S011 | IN-209 St. Paul | IN-210 Harwood | dt-pacific-stpaul-harwood | H/11/3 | 10 | Probable |
+| RD-007-S012 | IN-210 Harwood | IN-211 Olive | dt-pacific-harwood-olive | H/12/3 | 12 | Probable |
+| RD-007-S013 | IN-211 Olive | IN-212 Pearl | dt-pacific-olive-pearln | H/12/3 | 12 | Probable |
+| RD-007-S014 | IN-212 Pearl | IN-213 Preston | east |  |  | Inferred |
+| RD-007-S015 | IN-213 Preston | IN-214 Central | east |  |  | Inferred |
+| RD-007-S016 | IN-214 Central | IN-215 Hawkins (south leg) | east |  |  | Inferred |
+| RD-007-S017 | IN-224 Hawkins (north leg) | IN-216 Good | east |  |  | Inferred |
+| RD-007-S018 | IN-216 Good | IN-217 Cantegral | east |  |  | Inferred |
+| RD-007-S019 | IN-217 Cantegral | IN-218 Crowdus | east |  |  | Inferred |
+| RD-007-S020 | IN-218 Crowdus | IN-219 Junius | east |  |  | Inferred |
+| RD-007-S021 | IN-219 Junius | IN-220 Walton | east |  |  | Inferred |
+| RD-007-S022 | IN-220 Walton | IN-221 Worth | east |  |  | Inferred |
+| RD-007-S023 | IN-221 Worth | IN-222 College | east |  |  | Inferred |
+| RD-007-S024 | IN-222 College | IN-223 Main | east |  |  | Inferred |
+
 ## Clover Alley · AL-001
 
 Between Commerce and Canton · Deep Ellum street plans. Continuations beyond the study remain unresolved.
@@ -300,7 +362,10 @@ Check continuity and period names before extending a card. Graph presence does n
 | car-commerce-4 | Commerce | 1 | See Commerce controls and exclusions |
 | car-junius-1 | Main | 2 | Main reconstruction control |
 | estimate-079f9b69562f24 | COMMERCE ST | 4 | See Commerce controls and exclusions |
+| estimate-1650e612be6fe0 | YOUNG ST | 7 | check continuity and historical identity |
 | estimate-2436f8afacc1e6 | MAIN ST | 5 | Main reconstruction control |
+| estimate-27081e144f6958 | YOUNG ST | 2 | check continuity and historical identity |
+| estimate-578ce4515fc075 | PACIFIC AVE | 2 | check continuity and historical identity |
 | estimate-5c72ef783534a3 | COMMERCE ST | 1 | See Commerce controls and exclusions |
 | estimate-604df11e2ed544 | MAIN ST | 2 | Main reconstruction control |
 | estimate-691e3c22a3fcb8 | JACKSON ST | 3 | Jackson east leg between Pearl and Preston |
@@ -315,6 +380,7 @@ Check continuity and period names before extending a card. Graph presence does n
 | estimate-d70db77fcec541 | W COMMERCE ST | 1 | See Commerce controls and exclusions |
 | estimate-f2c480be8a07c4 | ELM ST | 6 | Elm reconstruction control |
 | estimate-f8d6a7525809d9 | MAIN ST | 1 | check continuity and historical identity |
+| join-61c79965cac69b | Young St | 1 | check continuity and historical identity |
 | R11-051 | Commerce | 3 | See Commerce controls and exclusions |
 | return-commerce | Commerce | 5 | See Commerce controls and exclusions |
 | return-elm | Elm | 3 | Elm reconstruction control |
@@ -322,6 +388,7 @@ Check continuity and period names before extending a card. Graph presence does n
 | trace-commerce-east | Commerce | 8 | See Commerce controls and exclusions |
 | trace-elm-east | Elm | 6 | Elm reconstruction control |
 | trace-main-east | Main | 7 | Main reconstruction control |
+| trace-pacific-east | Pacific | 2 | check continuity and historical identity |
 
 ## Network exceptions
 

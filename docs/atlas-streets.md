@@ -1,5 +1,7 @@
 # Streets · Dallas Atlas
 
+[Young Street](young-street.md) follows RD-006 from Houston to Commerce through Preston. [Pacific Avenue](pacific-street.md) follows RD-007 from Houston to Main with separate ties at Hawkins. Use the -DT suffix to end either selection at Pearl.
+
 [Main Street](../atlas/index.html#streets/RD-001) now follows 35 sections from the Commerce fork to Columbia. See the [reconstruction and modern comparison](main-street.md). Only the original 15 downtown blocks use the game grid.
 
 [Elm Street](../atlas/index.html#streets/RD-003) follows 40 sections from the same fork to Collett. The [Elm notes](elm-street.md) explain the old spur, the offset at Carroll, and which dimensions are approximate. Select Modern Elm to compare the two alignments.
@@ -8,7 +10,7 @@
 
 [Jackson Street](../atlas/index.html#streets/RD-004) follows 16 blocks from Houston to Preston with a short transfer at Pearl. Turn on Modern Jackson to compare the pedestrian stretch at Akard. See the [Jackson notes](jackson-street.md) for the east leg and the difference between street access and pavement inventory.
 
-Open [Streets](../atlas/index.html#streets). Try [Main Street, Market to Austin](../atlas/index.html#streets/RD-001/S003). The game uses the grid subset of the street register. The directory covers mapped portions of Main, Commerce, Elm, Jackson and Wood plus five alleys. Use Road type to narrow the catalog. Clover and Taylor each have a traced segment. Three unnamed alleys identify their surrounding blocks. Their bounds describe catalog coverage. None has a named section assigned. A street can extend across districts without splitting its card. Reserve sections for documented subdivisions such as East and West.
+Open [Streets](../atlas/index.html#streets). Try [Main Street, Market to Austin](../atlas/index.html#streets/RD-001/S003). The game uses the grid subset of the street register. The directory covers mapped portions of Main, Commerce, Elm, Jackson, Wood, Young and Pacific plus five alleys. Use Road type to narrow the catalog. Clover and Taylor each have a traced segment. Three unnamed alleys identify their surrounding blocks. Their bounds describe catalog coverage. None has a named section assigned. A street can extend across districts without splitting its card. Reserve sections for documented subdivisions such as East and West.
 
 [Wood Street](../atlas/index.html#streets/RD-005) runs from Houston to Pearl. An August 1946 one-way ordinance supports the last block, whose exact bend remains disputed. Modern Wood shows the Griffin offset and stops at Harwood Park. The [Wood notes](wood-street.md) explain the competing limits.
 

@@ -192,14 +192,14 @@ module.exports=async function testAtlas(game){
   tabs[2].onclick()
   bInput.value='';bInput.oninput()
   tabs[4].onclick()
-  assert.equal(select('#rdCount').textContent,'10 of 10 streets')
+  assert.equal(select('#rdCount').textContent,'12 of 12 streets')
   for(const [term,target] of [['708 Main','RD-001/S003'],['RD-002-S011','RD-002/S011'],['Elm Street','RD-003']]){
    search.value=term;search.oninput()
-   assert.equal(select('#rdCount').textContent,'1 of 10 streets',term)
+   assert.equal(select('#rdCount').textContent,'1 of 12 streets',term)
    assert(select('#rdCards').innerHTML.includes('data-go="streets/'+target+'"'))
   }
   select('#rdRows').querySelector=()=>null
-  for(const [id,count] of [['001',35],['002',71],['003',40],['004',16],['005',14]]){
+  for(const [id,count] of [['001',35],['002',71],['003',40],['004',16],['005',14],['006',16],['007',24]]){
    env.location.hash='#streets/RD-'+id+'/S003'
    env.window.hashchange()
    assert.equal((select('#streets').innerHTML.match(/aria-pressed="(?:true|false)"/g)||[]).length,count)

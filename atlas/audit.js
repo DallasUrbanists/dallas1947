@@ -53,14 +53,14 @@ function streetEvidence(r,s){
  const title=s?r.name+' · '+r.intersections[s.from]+' – '+r.intersections[s.to]:r.name
  if(s?.reconstruction)return {title,context:s.id,kind:'Inferred',scope:'Reconstructed section',
   basis:s.basis,why:s.note,open:'Crossing names may be location aids. Exact curbs, lane markings and property lines remain open.'}
- if(!s&&r.currentPaths)return {title,context:r.id,kind:'Street record',basis:r.id==='RD-005'?'Wood runs from Houston to Pearl. An August 1946 one-way entry supports the final block beyond Harwood.':r.id==='RD-004'?'Jackson runs from Houston to Pearl on the grid. The 2100 block resumes at a separate Pearl tie and ends near Preston.':'The mapped extent includes the downtown grid from Houston to Pearl. The approach through Dealey Plaza and the blocks east of Pearl use reconstructed sections.',
+ if(!s&&r.currentPaths)return {title,context:r.id,kind:'Street record',basis:r.id==='RD-007'?pacificHistory[0].note:r.id==='RD-006'?youngHistory[0].note:r.id==='RD-005'?'Wood runs from Houston to Pearl. An August 1946 one-way entry supports the final block beyond Harwood.':r.id==='RD-004'?'Jackson runs from Houston to Pearl on the grid. The 2100 block resumes at a separate Pearl tie and ends near Preston.':'The mapped extent includes the downtown grid from Houston to Pearl. The approach through Dealey Plaza and the blocks east of Pearl use reconstructed sections.',
   why:'Compare each block with the Dallas inventories. Modern records cannot verify the 1947 dimensions.'}
  return {title,context:s?s.id:r.id,kind:s?s.existence:'Street record',scope:s?'Street existence':'',
   basis:s?'Sanborn D08 · Sheet '+s.plates.join(', ')+'. Street existence is '+s.existence.toLowerCase()+'.':
    'The street overview covers the mapped extent. Alignment and widths are inferred.',
   why:s?'Alignment · '+s.pieces[0].alignment+'. Widths · '+s.pieces[0].dimensions+'. '+
    (s.sharedWith?.length?'Shared model runs are divided in proportion to survey length. ':'')+
-   'The width estimates use the later D288 street study, page 26.':'Street dimensions describe the game. The directory covers mapped portions of Main, Commerce, Elm, Jackson and Wood.',
+   'The width estimates use the later D288 street study, page 26.':'Street dimensions describe the game. The directory covers mapped portions of Main, Commerce, Elm, Jackson, Wood, Young and Pacific.',
   open:(s?.id==='RD-005-S014'?'Check ordinance 3890 for travel direction and the overlapping fronts at Harwood against sheet 15. ':['RD-004-S006','RD-004-S007'].includes(s?.id)?'Review Kendall with both adjacent blocks. The model and survey divide the Poydras–Field span at different points. ':'')+'The exact 1947 curb lines, legal right-of-way and paving materials remain open.'}
 }
 

@@ -26,7 +26,7 @@ if(name){
 }else{
  const lines=['# Street register · Atlas coverage','',
   'March 2, 1947 · Phase 09 · Register version '+register.version,'',
-  'Main, Commerce, Elm and Jackson extend beyond the downtown grid. See [Main Street](main-street.md), [Commerce Street](commerce-street.md), [Elm Street](elm-street.md) and [Jackson Street](jackson-street.md) for sources and assumptions. The [Wood Street assessment](wood-street.md) explains the conflicting endpoint accounts. The endpoints do not assert historical street termini. Geometry remains in the survey and game sources. For surveyed blocks, directions follow the fixed west-to-east reference. F1 is north and F2 is south.','',
+  'Main, Commerce, Elm and Jackson extend beyond the downtown grid. See [Main Street](main-street.md), [Commerce Street](commerce-street.md), [Elm Street](elm-street.md) and [Jackson Street](jackson-street.md) for sources and assumptions. The [Wood Street assessment](wood-street.md) explains the conflicting endpoint accounts. See [Young Street](young-street.md) for the lost Preston block. [Pacific Avenue](pacific-street.md) separates the Hawkins ties and the South Pacific listings. The endpoints do not assert historical street termini. Geometry remains in the survey and game sources. For surveyed blocks, directions follow the fixed west-to-east reference. F1 is north and F2 is south.','',
   '**Main Street, Market to Austin, both sides** — RD-001-S003, IN-003 to IN-004. Select RD-001-S003-F1 or RD-001-S003-F2 for a single face. See the [usage guide](street-register.md) for queries and validation rules.','',
   '## Coverage','',
   '| Street | Street ID | Named sections | Segments | Junctions | Grid pieces |',
