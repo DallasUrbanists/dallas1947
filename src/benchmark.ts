@@ -74,12 +74,14 @@ function graphicsPage(){
 }
 function startHotel(){
  if(trial||mapOnly||!draw||panel!=='graphics')return
+ if(windowMap)closeAtlas()
+ keys.clear();resetTouch();walking=false
  resetDialogMotion()
  const effects=['shadows','materials','sky'].filter(k=>uiPrefs[k]!==false)
  trial={index:0,start:null,prev:null,times:[],rows:[],samples:[],
   label:gradeTitle(gradeName())+' · Hotel '+landmarkNames[landmarkBudget()]+' · '+cvs.width+' × '+cvs.height+' · '+engineName+' · '+(effects.join(', ')||'effects off')}
  $('intro').hidden=true;$('hud').hidden=true
- $('sheet').setAttribute('data-running','true')
+ $('sheet').setAttribute('data-running','true');layoutPanel()
  $('contents').innerHTML='<div class="gfxProgress"><div><strong id="hotelView" role="status">Preparing the Adolphus</strong><progress id="hotelProgress" aria-label="Benchmark progress" max="4" value="0"></progress></div><button class="chip" id="stopHotel">Cancel</button></div>'
  uiBind('stopHotel',()=>endHotel('Benchmark canceled.'))
  $('stopHotel').focus()
@@ -90,7 +92,7 @@ function endHotel(message){
  $('sheet').setAttribute('data-running','false')
  $('intro').hidden=mode!=='intro';$('hud').hidden=mode==='intro'
  if(mapOnly)return
- graphicsPage();$('runHotel').focus()
+ layoutPanel();measurePlayfield();graphicsPage();$('runHotel').focus()
  if(sceneCamera)draw(sec,sceneCamera,train,travelers,traffic)
  measureDialog()
 }

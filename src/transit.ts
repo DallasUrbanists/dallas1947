@@ -22,21 +22,14 @@ let transitBrowse={group:'',query:'',scroll:0},transitChoice=null
 function transitPage(group=''){
  if(!uiReturning)transitBrowse={group,query:'',scroll:0}
  const state=transitBrowse,playing=mode!=='intro'
- const current=mode==='local'||aboard()
- $('contents').innerHTML='<div class="serviceBook">'+(playing?'<div class="serviceTools">'+
-  '<button class="chip" id="tour">'+(current?'Current journey':'Nearby departures')+'</button>'+
-  '<button class="chip" id="terminalBoard">Stations &amp; terminals</button>'+
-  '<button class="chip" id="routeMap">Route map</button></div>':'')+
+ $('contents').innerHTML='<div class="serviceBook">'+travelBar('routeMap')+
   '<div class="serviceFields"><label>Find a service<input id="serviceSearch" type="search" aria-controls="serviceList" enterkeyhint="search" placeholder="Line, place or company" autocomplete="off"></label>'+
   '<label>Service type<select id="serviceGroup"><option value="">All services</option>'+
   Object.entries(transitKinds).map(([k,name])=>'<option value="'+k+'">'+transitEsc(name)+'</option>').join('')+'</select></label></div>'+
   '<div class="serviceCount"><span role="status" id="serviceCount"></span><button id="clearService">Clear filters</button></div>'+
-  '<div id="serviceList"></div></div>'
- if(playing){
-  $('tour').onclick=current?currentJourney:()=>uiTrail.at(-1)?.page==='nearby'?uiBack():show('nearby')
-  $('routeMap').onclick=()=>openAtlas('routeMap','game-map',{view:'routes',filter:state.group,query:state.query})
-  $('terminalBoard').onclick=()=>show('departures')
- }
+  '<div id="serviceList"></div>'+
+  (playing?'<div class="serviceTools"><button class="chip" id="terminalBoard">Stations &amp; terminals</button></div>':'')+'</div>'
+ if(playing)$('terminalBoard').onclick=()=>show('departures')
  const input=$('serviceSearch'),select=$('serviceGroup'),list=$('serviceList')
  input.value=state.query;select.value=state.group
  function paint(){
@@ -76,6 +69,7 @@ function selectTransit(p,stop,day,trip=null){
  const now=mode==='intro'?startingGameTime():sec
  const starts=p.starts[day]
  const next=starts.findIndex((_,j)=>transitAt(p,day,j,stop)>=now)
+ miniSelection=p.key
  transitChoice={p,stop,day,trip:starts[trip]!=null?trip:Math.max(0,next)}
 }
 function transitSummary(p,stop,d,j){
@@ -106,23 +100,28 @@ function timetablePage(focus=''){
  const branch=p.id==='drt-22'&&!p.reverse?gamePlans().find(q=>q.id==='drt-23'&&!q.reverse):null
  const earlier=when!=null&&day===activeDay&&when<(mode==='intro'?startingGameTime():sec)
  const title=transitEsc(p.label)
+ const direct=transitChoice.direct
+ const meetLabel=direct||runKey()?(arrival?'Jump to arrival':p.kind==='rail'?'Jump to platform':'Jump to stop'):
+  arrival?'Meet arrival':p.kind==='rail'?'Meet at platform':'Meet at stop'
  const other=mate&&(mate.kind==='local'?mate.code+' '+mate.to:'To '+mate.to)
  const calls=when==null?'':p.names.map((name,i)=>{
   const label='<time>'+transitClock(at(i))+'</time><span>'+transitEsc(name)+'</span>'
   return p.points[i]?'<button id="callStop'+i+'" aria-pressed="'+(i===stop)+'">'+label+'</button>':'<div>'+label+'</div>'
  }).join('')
  const scroll=$('dialog').scrollTop||0
- $('contents').innerHTML='<div class="serviceBook"><div class="serviceHeading">'+serviceBadge(p)+'<div><h3>'+title+'</h3><small>'+transitEsc(p.company)+'</small></div></div>'+
+ $('contents').innerHTML='<div class="serviceBook">'+travelBar('serviceMap')+'<div class="serviceHeading">'+serviceBadge(p)+'<div><h3>'+title+'</h3><small>'+transitEsc(p.company)+'</small></div></div>'+
   '<div class="serviceWay"><strong>'+transitEsc(p.names[0])+' → '+transitEsc(p.names.at(-1))+'</strong>'+
   (mate?'<button id="reverseService" class="chip">⇄ '+transitEsc(other)+'</button>':'')+
   (branch?'<button class="chip" id="serviceBranch">23 Lakewood</button>':'')+'</div>'+
-  (stops.filter(Boolean).length>1?field('serviceStop',arrival?'Arrival stop':'Board at',stops,stop):'<div class="serviceStation">'+transitEsc(p.station||p.names[stop])+'</div>')+
+  (stops.filter(Boolean).length>1?field('serviceStop',arrival?'Arrival stop':runKey()?'Stop':'Board at',stops,stop):'<div class="serviceStation">'+transitEsc(p.station||p.names[stop])+'</div>')+
   '<div class="serviceFields">'+field('serviceDay','Service day',dayLabel,day)+
   (times.length?field('serviceTrip',arrival?'Arrival':'Departure',times.map(transitClock),trip):'')+'</div>'+
-  (times.length?'<div class="serviceSummary">'+(earlier?'<b>Earlier than game time · </b>':'')+transitEsc(transitSummary(p,stop,day,trip))+'</div>'+
-  '<div class="serviceActions"><button class="primary" id="serviceMeet">'+(arrival?'Meet arrival':p.kind==='rail'?'Meet at platform':'Meet at stop')+' · '+transitClock(when)+'</button>'+
-  (mode!=='intro'?'<button class="chip" id="servicePin">Set destination</button>':'')+
-  '<button class="chip" id="serviceMap">View on map</button>'+
+  (times.length?(direct?directSummary(direct):'<div class="serviceSummary">'+'<b id="tripEarlier"'+(earlier?'':' hidden')+'>Earlier than game time · </b>'+transitEsc(transitSummary(p,stop,day,trip))+'</div>')+
+  stopShortcut()+'<div class="serviceActions">'+(direct?'<button class="primary" id="servicePin"></button>':'')+
+  '<button class="'+(direct?'chip':'primary')+'" id="serviceMeet">'+meetLabel+' · '+transitClock(when)+'</button>'+
+  (!direct&&mode!=='intro'?'<button class="chip" id="servicePin">Set destination</button>':'')+
+  (mode==='intro'?'<button class="chip" id="serviceMap">View on map</button>':'')+
+  (mode!=='intro'?'<button class="chip" id="fitService" hidden>Fit route</button><button class="chip" id="centerService" hidden>Show stop</button>':'')+
   (p.rows?'<button class="chip" id="serviceRide">'+(p.incoming?'Ride into Dallas':'Ride to city limit')+'</button>':'')+
   (p.kind==='rail'&&p.incoming&&p.outgoing?'<button class="chip" id="serviceExit">Ride to city limit</button>':'')+'</div>'+
   '<h4 class="groupHead">Stop times'+(at(p.names.length-1)>=172800?' · +1 next day, +2 two days later':at(p.names.length-1)>=86400?' · +1 next day':'')+'</h4>'+
@@ -141,16 +140,19 @@ function timetablePage(focus=''){
  if(times.length){
   $('serviceTrip').onchange=()=>reset(p,stop,day,+$('serviceTrip').value,'serviceTrip')
   const request={key:p.key,day,stop,trip}
-  if(mode!=='intro')bindDestination('servicePin',{name:p.station||p.names[stop],center:p.points[stop]})
+  if(direct)paintWalk(direct)
+  else if(mode!=='intro')bindDestination('servicePin',{name:p.station||p.names[stop],center:p.points[stop]})
   $('serviceMeet').onclick=()=>gameTrip({...request,ride:false})
-  $('serviceMap').onclick=()=>openAtlas('serviceMap','game-map',request)
+  if(mode==='intro')$('serviceMap').onclick=()=>openAtlas('serviceMap','game-map',request)
   if(p.rows)$('serviceRide').onclick=()=>gameTrip({...request,ride:true})
   if(p.kind==='rail'&&p.incoming&&p.outgoing)$('serviceExit').onclick=()=>uiLaunch(()=>meetCoach(operatingLine(p.key),day,trip,'exit'))
   stops.forEach((s,i)=>{if(s)$('callStop'+i).onclick=()=>reset(p,i,day,trip,'callStop'+i)})
   const list=$('serviceTimes')
   list.scrollTop=Math.max(0,$('callStop'+stop).offsetTop-list.clientHeight/3)
  }
+ bindCompanionTools();paintStopShortcut(true)
  if(focus){
+  syncCompanion(focus==='serviceStop'||focus.startsWith('callStop')?'stop':'')
   $('dialog').scrollTop=scroll
   $(focus)?.focus({preventScroll:true})
   $(focus)?.scrollIntoView?.({block:'nearest'})

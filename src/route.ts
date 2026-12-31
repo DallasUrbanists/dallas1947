@@ -98,7 +98,7 @@ function shuttleCard(i){
   const wait=waitUntilOpen(i,dir)
   actions+='<button class="chip tripRide" id="take'+dir+'">Ride to '+destination(dir)+'<small>'+(wait?'Load '+clock(mod(sec+wait,86400),false):'Board now')+'</small></button>'
  }
- out.innerHTML='<div class="placeSummary"><div><h3>'+stops[i]+'</h3><p>'+countdown(i)+' · '+playerDistance(dist(metres(camera()),metres(q)))+' away</p></div><div class="mapActions">'+actions+'</div></div>'+
+ out.innerHTML='<div class="placeSummary"><div><h3>'+stops[i]+'</h3><p id="shuttleDue">'+countdown(i)+' · '+playerDistance(dist(metres(camera()),metres(q)))+' away</p></div><div class="mapActions">'+actions+'</div></div>'+
    '<details><summary>Stop and route notes</summary><p>'+stopNotes[i]+'</p><p>Line 16 Seventh was a Dallas streetcar route. A 1946 photograph shows car 620 turning from Commerce onto Record. The approach, stops, timing and return trip are reconstructed for play.</p></details>'
  $('land').onclick=()=>{leave(i);resume();notify(stops[i])}
  for(const dir of [1,-1])if(i+dir>=0&&i+dir<=LAST)$('take'+dir).onclick=()=>{

@@ -19,12 +19,13 @@ function touchStick(id:string){
   const d=Math.hypot(x,y),extent=Math.min(d,radius)
   const dead=(uiPrefs.dead||12)/100
   const gain=clamp((extent/radius-dead)/(1-dead),0,1)/Math.max(1,d)
+  if(gain>0)walkingIntent()
   stick.x=x*gain;stick.y=y*gain
   const scale=extent/Math.max(1,d)
   knob.style.transform='translate('+x*scale+'px,'+y*scale+'px)'
  }
  pad.onpointerdown=e=>{
-  if(uiPrefs.buttons||uiProfile!=='touch'||panel||mode==='intro'||viewing||pad.hidden||stick.pointer!==null||e.button!==0)return
+  if(uiPrefs.buttons||uiProfile!=='touch'||!sceneInput()||mode==='intro'||viewing||pad.hidden||stick.pointer!==null||e.button!==0)return
   e.preventDefault()
   pad.setPointerCapture(e.pointerId)
   stick.pointer=e.pointerId
@@ -48,8 +49,8 @@ function bindDirections(pad,stick,title){
  box.innerHTML=directions.map(([name,x,y,symbol])=>'<button id="'+pad+name+'" aria-label="'+title+' '+(title==='Move'&&y?(y<0?'forward':'backward'):name)+'">'+symbol+'</button>').join('')
  for(const [name,x,y] of directions){
   const el=$(pad+name)
-  const allowed=()=>uiPrefs.buttons&&uiProfile==='touch'&&!panel&&!viewing&&!crossing&&mode!=='intro'&&!$(pad).hidden
-  const engage=()=>{stick.x=x;stick.y=y;elapsed=remaining=0}
+  const allowed=()=>uiPrefs.buttons&&uiProfile==='touch'&&sceneInput()&&!viewing&&!crossing&&mode!=='intro'&&!$(pad).hidden
+  const engage=()=>{walkingIntent();stick.x=x;stick.y=y;elapsed=remaining=0}
   el.onpointerdown=e=>{
    if(!allowed()||held!==null||e.button!==0)return
    e.stopPropagation();el.setPointerCapture(e.pointerId);held=e.pointerId;engage()
@@ -73,11 +74,23 @@ function resetTouch(){
  walkPad.reset();clearCameraTouches()
  resetSensorFrame()
 }
+// Store tenths of a mile per hour. Preserve exact original rates at the defaults.
+const stride={walk:{min:10,max:60,normal:42,meters:1.88},run:{min:50,max:180,normal:110,meters:4.9}}
+function pace(key:'walk'|'run'){
+ const value=uiPrefs[key+'Pace'],spec=stride[key]
+ const n=Number.isInteger(value)?clamp(value,spec.min,spec.max):spec.normal
+ return key==='run'?Math.max(n,pace('walk')+1):n
+}
+function footSpeed(key:'walk'|'run'){
+ const n=pace(key)
+ return n===stride[key].normal?stride[key].meters:n*.044704
+}
 function touchRunSpeed(){
- if(uiProfile==='touch'&&uiPrefs.run)return 4.9
- if(uiProfile==='touch'&&uiPrefs.buttons)return 1.88
+ if(uiProfile==='touch'&&uiPrefs.run)return footSpeed('run')
+ const walk=footSpeed('walk')
+ if(uiProfile==='touch'&&uiPrefs.buttons)return walk
  const strength=Math.hypot(walkPad.x,walkPad.y)
- return mix(1.88,4.9,clamp((strength-.78)/.22,0,1))
+ return mix(walk,footSpeed('run'),clamp((strength-.78)/.22,0,1))
 }
 // Auto-start on touch only. Never request gated permission without a gesture.
 let autoTried=false,autoStarted=false
@@ -143,11 +156,11 @@ function sensorFrame(now:number){
  const dt=lastSample===null?0:(now-lastSample)/1000
  lastSample=now
  if(motionState==='waiting'){motionState='active';if(!autoStarted)motionChoice(true);paintMotion()}
- return dt>0&&dt<.2&&!panel&&!document.hidden&&!viewing&&!crossing&&mode!=='intro'?dt:0
+ return dt>0&&dt<.2&&sceneInput()&&!document.hidden&&!viewing&&!crossing&&mode!=='intro'?dt:0
 }
 function applyMotion(dt:number){
  if(motionState!=='active')return
- if(panel||document.hidden||viewing||crossing||mode==='intro'){pendingYaw=pendingPitch=0;return}
+ if(!sceneInput()||document.hidden||viewing||crossing||mode==='intro'){pendingYaw=pendingPitch=0;return}
  if(lastSample!==null&&performance.now()-lastSample>1800){disableMotion('Motion signal lost. Drag the scene to look.');return}
  const blend=1-Math.exp(-dt*28)
  const yaw=pendingYaw*blend,pitch=pendingPitch*blend

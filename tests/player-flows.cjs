@@ -2,7 +2,7 @@
 // physical browser. Focus geometry and animation are covered in manual review.
 const assert=require('node:assert/strict')
 module.exports=(state,ids)=>{
- ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
+ ids.atlasDialog.show=ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
  ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
  const same=()=>state('JSON.stringify([player,mode,activeDay,sec,cameraSettings.mode,uiProfile,uiPrefs])')
  state("gameReady=true;start(36000);activeDay=0;refresh()")

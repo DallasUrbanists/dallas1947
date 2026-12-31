@@ -58,7 +58,7 @@ function openCar(){
   if(v.mainline&&(at>3.25||local(v,player).x<1.8||island(player)!==island(stopSpot(v))))continue
   if(at>4.55&&(door>2.4||local(v,player).x<=0))continue
   if(operatingLine(v.route).stops[v.stop].inside===false)continue
-  const rank=at-(v.route===chosenLine&&v.stop===chosenStop?5:0)
+  const rank=at-(plannedBoard(v)?12:v.route===chosenLine&&v.stop===chosenStop?5:0)
   if(rank<d){d=rank;near=v}
  }
  return near
@@ -80,14 +80,19 @@ function joinCar(v){
    crossing={from:before,points:[before,{...world(v,v.width*.5+1.35,v.door),y:rise+1.65},{...q,y:rise+1.98},{...world(v,.43,v.door),y:into.y},into],into,start:performance.now()}
  }
  travelNotice('Aboard '+v.line+' · '+(v.mainline||v.coach?r.name:r.destination))
+ boardWalk()
 }
 function stepDown(){
  const v=riding
  if(!v)return
  const r=operatingLine(v.route),j=Math.min(v.stop,r.stops.length-1),q=v.platform||r.stops[j]
- if(v.electricRail&&!q.localCall){if(leaveElectric(r))notify('Interurban Terminal  ·  Dallas');return}
+ const change=v.open&&rideTarget?.i===j?pendingChange():null
+ if(v.electricRail&&!q.localCall){
+  if(leaveElectric(r)){notify('Interurban Terminal  ·  Dallas');finishChange(change)}
+  return
+ }
  if(q.inside===false){streetcarLanding({returns:r.stops.filter(s=>s.inside)});return}
- placePassenger(q.surface||!v.surface?q:{...q,surface:v.surface});travelNotice(q.name)
+ placePassenger(q.surface||!v.surface?q:{...q,surface:v.surface});travelNotice(q.name);finishChange(change)
 }
 function syncRider(){
  if(mode!=='local'){riding=null;return}
@@ -118,6 +123,7 @@ function connectionHud(){
 }
 function changeClock(dt){
  let t=sec+dt
+ travelMidnights+=Math.floor(t/86400)
  if(t>=86400&&activeDay!==3){
   if(activeDay===2){activeDay=3;notify('Weekend complete · continuing in '+dayLabel[3])}
   else activeDay++
@@ -126,6 +132,7 @@ function changeClock(dt){
 }
 // The illustrative shuttle shares a picker with the local route fragments.
 // It retains its own schedule, directions and boarding semantics.
+let updateLineClock=()=>{}
 function dispatchView(i=chosenLine,j=chosenStop,viewport=null){
  const shuttle=i===-1,r=shuttle?null:localRoutes[i]
  if(r&&!r.path){
@@ -136,10 +143,11 @@ function dispatchView(i=chosenLine,j=chosenStop,viewport=null){
  const lines=mapServices()
  const points=shuttle?platforms.map((p,k)=>({...rail(p.s),name:stops[k]})):r.stops
  const current=shuttle?[train]:services.filter(v=>v.route===i)
- $('contents').innerHTML='<button id="allStreetcars" class="chip">All streetcars</button> <button id="allBuses" class="chip">Buses &amp; trolley coaches</button><div class="tripFields"><label>Line<select id="chooseLine">'+
+ $('contents').innerHTML=(aboard()?'<div id="shuttleJourney"></div>':'')+'<button id="allStreetcars" class="chip">All streetcars</button> <button id="allBuses" class="chip">Buses &amp; trolley coaches</button><div class="tripFields"><label>Line<select id="chooseLine">'+
    lines.map(l=>'<option value="'+l.id+'"'+(l.id===i?' selected':'')+'>'+l.line+' · '+l.name+'</option>').join('')+'</select></label>'+
    '<label>Stop<select id="chooseStop">'+points.map((p,k)=>'<option value="'+k+'"'+(k===j?' selected':'')+'>'+(k+1)+' · '+p.name+'</option>').join('')+'</select></label></div>'+
    mapMarkup()+'<div class="transitKey"><span>Selected line</span><span>Other lines</span>Choose a line on the map or above.</div><div id="tripCard" aria-live="polite"></div><div class="mapCaption"><span><i></i>You</span><span>'+dayLabel[activeDay]+' · '+clock(sec,false)+'</span></div>'
+ if(aboard())renderShuttleControls()
  $('allStreetcars').onclick=()=>show('streetcars')
  $('allBuses').onclick=()=>show('buses')
  const focus=mountCityMap(points,k=>pick(k),{lines,routeId:i,selected:j,cars:current,viewport,onLine:selectService})
@@ -147,6 +155,25 @@ function dispatchView(i=chosenLine,j=chosenStop,viewport=null){
   $('chooseStop').value=String(k)
   if(!preserve)focus(k)
   if(shuttle)shuttleCard(k);else{setLine(i,k);localTripCard(i,k)}
+  updateLineClock=()=>{
+   if(shuttle){
+    hudText('shuttleDue',countdown(k)+' · '+playerDistance(dist(metres(camera()),metres(platforms[k])))+' away')
+    for(const d of [1,-1]){
+     const label=$('take'+d)?.querySelector?.('small')
+     if(label){
+      const wait=waitUntilOpen(k,d)
+      label.textContent=wait?'Load '+clock(mod(sec+wait,86400),false):'Board now'
+     }
+    }
+   }else if(k<r.stops.length-1&&r.stops[k].inside!==false){
+    const next=localNext(sec,activeDay,i,k)
+    hudText('localDue',typeLabel[r.kind]+' · '+(next?next.wait?'Due in '+waitText(next.wait):'Boarding':'No service'))
+    if($('goCar')){
+     $('goCar').hidden=!next
+     if(next)hudText('goCar','Meet '+typeLabel[r.kind].toLowerCase()+' · '+clock(next.time,false))
+    }
+   }
+  }
  }
  pick(j,!!viewport)
  $('chooseStop').onchange=()=>pick(Number($('chooseStop').value))
@@ -180,7 +207,7 @@ function localTripCard(i,j){
  nearby.sort((a,b)=>a.d-b.d)
  const links=nearby.slice(0,4).map(({d,other},k)=>'<button class="chip" id="link'+k+'">'+other.line+' '+other.destination+' · '+playerDistance(d)+'</button>').join('')
  const last=j===r.stops.length-1
- $('tripCard').innerHTML='<div class="placeSummary"><div><h3>'+q.name+'</h3><p>'+typeLabel[r.kind]+' · '+(last?'Alight only':next?next.wait?'Due in '+waitText(next.wait):'Boarding':'No service')+'</p></div>'+
+ $('tripCard').innerHTML='<div class="placeSummary"><div><h3>'+q.name+'</h3><p id="localDue">'+typeLabel[r.kind]+' · '+(last?'Alight only':next?next.wait?'Due in '+waitText(next.wait):'Boarding':'No service')+'</p></div>'+
   '<div class="mapActions"><button class="chip" id="goSide">Visit stop</button>'+
   (!last&&next?'<button class="primary" id="goCar">Meet '+typeLabel[r.kind].toLowerCase()+' · '+clock(next.time,false)+'</button>':'')+'</div></div>'+
   (links?'<details><summary>Nearby connections</summary><div class="selectors">'+links+'</div></details>':'')+

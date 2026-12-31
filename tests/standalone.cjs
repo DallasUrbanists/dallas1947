@@ -109,6 +109,8 @@ assert.equal(ids.enterSpinner.hidden,true)
 assert.equal(ids.enterArrow.hidden,false)
 assert.equal(typeof frame,'function','Boot must schedule the first frame')
 const state=expr=>vm.runInContext(expr,env)
+if(process.argv.includes('--movement')){require('./movement.cjs')(state,ids,listeners,ms=>frame(t+=ms));process.exit(0)}
+if(process.argv.includes('--live')){require('./simulation.cjs')(state,ids,listeners,ms=>frame(t+=ms));process.exit(0)}
 if(process.argv.includes('--crowd')){require('./crowd.cjs')(state,listeners);process.exit(0)}
 if(process.argv.includes('--elevation')){require('./elevation.cjs')(state);process.exit(0)}
 if(process.argv.includes('--union')){require('./union.cjs')(state);process.exit(0)}
@@ -1384,7 +1386,7 @@ function visit(i,special=false){
 }
 assert.match(html,/href="https:\/\/dallasurbanists\.org\/"[^>]*>A Dallas Urbanists project<\/a><span aria-hidden="true">·<\/span><button id="about">About Dallas 1947/)
 assert.doesNotMatch(html,/id="navRoute"|id="captureLook"|id="menuGuide"|next boarding window/)
-assert.match(html,/id="close">Resume/)
+assert.match(html,/id="close">Close/)
 function header(name){
  assert.equal(ids.panelTitle.textContent,name)
  assert.equal(ids.dialog['aria-label'],name)
@@ -1394,9 +1396,9 @@ function header(name){
 assert.match(html,/id="back" hidden>‹  Back</)
 assert.doesNotMatch(html,/← Back|class="dialogBrand"/)
 // An Atlas visit preserves the title or menu beneath the native dialog.
-ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
+ids.atlasDialog.show=ids.atlasDialog.showModal=()=>{ids.atlasDialog.open=true}
 ids.atlasDialog.close=()=>{ids.atlasDialog.open=false}
-ids.atlasFrame.contentWindow={}
+ids.atlasFrame.contentWindow={postMessage:noop}
 ids.atlas.onclick()
 assert.equal(state('panel'),'atlas')
 assert.equal(ids.atlasFrame.srcdoc,fs.readFileSync('atlas/index.html','utf8'))
@@ -1483,7 +1485,7 @@ assert.equal(ids.picker.valueAsNumber,16*3600000)
 ids.day0.onclick();loadButton('Load day');ids.go.onclick()
 assert.equal(state('mode'),'foot');assert.equal(state('sec'),16*3600);assert.equal(state('activeDay'),0)
 state('sec+=32.5');press('t');loadButton('Choose a date/time',true)
-assert.equal(ids.close.textContent,'Resume')
+assert.equal(ids.close.textContent,'Close')
 ids.day3.onclick();loadButton('Load day');ids.go.onclick()
 assert.equal(state('sec'),16*3600+32.5);assert.equal(state('activeDay'),3)
 console.log('Verified title preview, discard, saved minute, active day, presets, invalid input and all three load actions')
@@ -1576,7 +1578,9 @@ assert.equal(document.pointerLockElement,ids.view)
 assert(tones>=10&&changes>10)
 press('p');frame(t+=1030);assert.match(ids.stats.textContent,/fps/);press('p');assert(ids.stats.hidden)
 press('v');assert(masterGain.value===0);press('v');assert(masterGain.value>0)
-press('m');assert.equal(document.pointerLockElement,null);assert(masterGain.value===0)
+press('m');assert.equal(document.pointerLockElement,null);assert(masterGain.value>0)
+state("timeCommand('pause')");assert.equal(masterGain.value,0)
+state("timeCommand('pause')");assert(masterGain.value>0)
 ids.atlasDialog.oncancel({preventDefault:noop});assert.equal(document.pointerLockElement,null);assert(masterGain.value>0)
 press('l');assert.equal(document.pointerLockElement,ids.view)
 press('l');assert.equal(document.pointerLockElement,null)
@@ -1611,7 +1615,15 @@ assert.equal(ids.hud['data-context'],'walk')
 press('b');visit(84);frame(t+=16)
 assert.match(ids.where.textContent,/Commerce/)
 
-ids.chooseExperience.onclick();ids.outsideCity.onclick();ids.stpaul.onclick();frame(t+=15)
+// During play a walking shortcut now previews the place before leaving.
+function visitCorner(id){
+ const before=state('JSON.stringify([player,mode,sec])')
+ ids.menuBtn.onclick();ids.menuPlaces.onclick();ids[id].onclick()
+ assert.equal(state('panel'),'location')
+ assert.equal(state('JSON.stringify([player,mode,sec])'),before)
+ ids.placeVisit.onclick()
+}
+visitCorner('stpaul');frame(t+=15)
 assert.match(ids.route.textContent,/Titche/)
 press('b');assert.match(ids.placeResults.innerHTML,/Ferris Plaza/);assert.match(ids.placeResults.innerHTML,/Hotel Southland/)
 assert.match(ids.placeResults.innerHTML,/First Presbyterian/);assert.match(ids.placeResults.innerHTML,/Interurban yard/);assert.match(ids.placeResults.innerHTML,/Cokesbury/)
@@ -1620,7 +1632,7 @@ ids.findPlace.value='republic';ids.findPlace.oninput();assert.match(ids.placeRes
 ids.result23.onclick();assert.match(ids.placeCard.innerHTML,/Field guide/);ids.visitPlace.onclick();frame(t+=25);assert.equal(ids.sheet.hidden,true)
 press('b');visit(19);frame(t+=25)
 press('b');visit(0);frame(t+=25);assert.match(ids.route.textContent,/Titche/)
-ids.chooseExperience.onclick();ids.outsideCity.onclick();ids.ervay.onclick();frame(t+=15)
+visitCorner('ervay');frame(t+=15)
 assert.match(ids.where.textContent,/Ervay/)
 press('c');frame(t+=25);assert.match(ids.where.textContent,/Mercantile/)
 press('e');frame(t+=25);assert.match(ids.where.textContent,/Ervay/)
@@ -1634,7 +1646,7 @@ press('c');frame(t+=20);assert.match(ids.hint.textContent,/clock/)
 assert(dialUpload)
 assert.deepEqual(Array.from(dialUpload),Array.from(state('(()=>{let m=mercMovement();m.seek(sec);return m.b.p})()')))
 console.log('Mercantile close view matches live simulation seconds')
-ids.chooseExperience.onclick();ids.outsideCity.onclick();ids.akard.onclick();frame(t+=20)
+visitCorner('akard');frame(t+=20)
 assert.equal(ids.sight.hidden,false)
 assert.equal(ids.sightLabel.textContent,'View Pegasus')
 ids.sight.onclick();frame(t+=16);assert.match(ids.where.textContent,/Flying/)
@@ -1838,12 +1850,14 @@ console.log('Verified direct and shared line selection at desktop and phone map 
 selectLine(2);ids.marker0.onclick();ids.goCar.onclick();frame(t+=12);assert.equal(ids.sheet.hidden,true)
 press('n');header('Nearby departures')
 {
+ state("timeCommand('pause')")
  const beforeResize=state("JSON.stringify([sec,player,activeDay,panel])")
  listeners.resize({})
  assert(state('pausedRedraw'))
  frame(t+=16)
  assert(!state('pausedRedraw'))
  assert.equal(state("JSON.stringify([sec,player,activeDay,panel])"),beforeResize)
+ state("timeCommand('pause')")
 }
 ids.nearMap.onclick();assert.equal(state('mapRequest.view'),'nearby');mapMessage('play:departures');header('Stations & terminals');assert.match(ids.contents.innerHTML,/Union Terminal/)
 ids.navPlaces.onclick();assert.equal(state('panel'),'places')
@@ -1938,7 +1952,7 @@ press('t');ids.picker.valueAsNumber=61320000;ids.go.onclick();assert.equal(state
 let measuredHeight=460,visibleHeight=null,reduced=false
 const transitions=[]
 env.window.matchMedia=q=>({matches:reduced&&q.includes('reduced-motion')})
-ids.dialog.getBoundingClientRect=()=>({height:visibleHeight??measuredHeight})
+ids.dialog.getBoundingClientRect=()=>({height:visibleHeight??measuredHeight,width:404,top:12,left:12,right:416})
 ids.dialog.animate=(frames,options)=>{
  const motion={frames,options,cancel(){this.cancelled=true;visibleHeight=null}}
  transitions.push(motion)
@@ -2073,8 +2087,10 @@ assert.equal(run('cameraSettings.mode'),'first')
  assert(run('zoomView!==null'))
  reduced=true
  run('changeCameraDistance('+distance+')')
- press('k');scroll(-100);assert.equal(run('cameraSettings.fov'),110)
- assert.equal(ids.cameraFov.value,'110')
+ // Scene wheel input now works beside Camera, but stays blocked behind Help.
+ press('h');scroll(-100);assert.equal(run('cameraSettings.fov'),110)
+ ids.close.onclick();press('k');scroll(-100);assert.equal(run('cameraSettings.fov'),106)
+ assert.equal(ids.cameraFov.value,'106')
 }
 ids.cameraFov.value='100';ids.cameraFov.oninput();ids.close.onclick()
 for(let i=0;i<6;i++)frame(t+=100)

@@ -1,0 +1,48 @@
+Player Experience 2.0 — 14 · Node 24 · grouped checks
+
+node build.mjs
+HM08 0 9425 4783
+HM08 1 9593 4860
+HM08 2 9465 4810
+HM08 3 9737 4933
+HM08 4 9799 5108
+HM08 5 9617 4839
+Built 85628269 characters, 30 Blender primitives
+(node:22484) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+node tests/standalone.cjs --places
+2.0 12 · 20 Skillman from Sixth & Starr to Elm & Akard, automatic reminder and Downtown pin passed
+2.0 12 · Direct rides { options: 264, overnight: 19, directions: 47 } · four calendars, stop order, city exits, walking, Back, cancellation, missed trip, real scheduled boarding and alighting passed
+2.0 13 · Oak Cliff to Fair Park 16 choices across four days · boarded 20 then 12 with transfer pin, reminders and final alighting
+Player Experience 08 · 211 place coordinates, combined search, history, pin, windows, Ruth, soda and landmark sheets passed.
+
+node tests/standalone.cjs --map-nav
+Map follow midpoint, pause cancellation and reduced motion passed
+2.0 09 · Live Places, 22 previews, linked departures, compact sizing, rotation and return to search passed
+2.0 10 · Shared travel controls restore a ticket and place board across map and panel changes with bounded history
+2.0 08 · Single transit panel, 143 map selections, stop and trip sync, filters, compact rotation, invalid requests and map return passed
+Player follow, manual pan, zoom and directory retention passed
+Map window, independent camera panel, corner resize, size presets, compact fallback and selection preservation passed
+Map walking, editor isolation, key release, source and key checks passed
+2.0 06 · Mini-map isolation, 143 direction bounds, heading, layout, cached crop, pin, follow and return passed
+Player Experience 11 · In-world departures, stop selection, HUD pin, map synchronization and clearing passed
+2.0 11 · Linked place departures, journey return, compact map restoration and expansion passed
+Mini-map ride markers passed for local service, Seventh and Denison, plus Union Terminal track geometry
+Player Experience 04 · 81 map routes, 143 directions, 572 nonempty day boards, 13944 scheduled trips, pinning, history, guarded launch and ride restoration passed
+
+node tests/standalone.cjs --keys
+Transfer disclosure keyboard controls, reordered departure and expired focus passed
+Player Experience 09 · search focus, arrow keys, Home, End, native Tab, composition and modifiers passed
+
+node tests/standalone.cjs --flows
+Player Experience 10 · Touch and desktop · 81 service and 211 place cards each. Map return, clock, position, preferences, unique IDs and navigation passed.
+
+node tests/standalone.cjs --live
+2.0 10 · Covered 3D draws skipped for three live ticks. Clock advanced 0.9s, drawing resumed on reveal
+Denison passed · 16× approach, warning while in Settings, paused countdown, crossing with map open and safe landing on all four days
+2.0 11 · Trip-specific reminder, stale click guard, pinned destination, place proximity, cancellation and ride continuity passed
+Current journey · left, right and bottom projection, nonmodal input on Belmont, Seventh and Track 1, live timetable passed
+2.0 07 · Scheduled coach and passenger railroad inbound alerts passed
+2.0 07 · Belmont reminders, transfer walking allowance, menu and map alerts, pause, safe alighting, missed stop, departure, cancellation, Seventh, Track 1 and Denison passed
+Live clock passed · seven rates, settings, manual pause, walking, draft time, midnight, moving streetcar, stale door, live map, boundary speed guard

@@ -15,14 +15,51 @@ assert(html.includes('role="slider"'))
 assert(html.includes('#game-map{background-color:#f8f4f0}'))
 const code=read('atlas/audit.js')+'\n'+read('atlas/paper.js')+'\n'+read('roadmap/map-layout.js')+'\n'+read('atlas/app.js').split('const map=openMap()')[0]
  .replace('/*:play-guide*/',()=>read('src/service-list.ts')+'\n'+read('atlas/play-map.js'))
- .replace('/*:surface*/',()=>read('roadmap/map-surface.js')).replace('return {journeyView,resize','return {atlasLineStyle,cornerCandidates,sameCorner,transitPoints,transitStyle,testLayers(map,list,today){modern=map;layers=list;todayOn=today;syncLandscape();modern=null;todayOn=false},landscapeGroup,paperRuns,paperOverlay,draw,visible,allRoutes,pick,canvas,menu,chooser,info,clear,journeyView,resize')+'\nopenMap()'
-const setup=(city,linesCatalog,width,code)=>{
-const nodes={}
+ .replace('/*:surface*/',()=>read('roadmap/map-surface.js')).replace('return {journeyView,resize','return {testView(x,y,s){cx=x;cy=y;scale=s;draw()},atlasLineStyle,cornerCandidates,sameCorner,transitPoints,transitStyle,testLayers(map,list,today){modern=map;layers=list;todayOn=today;syncLandscape();modern=null;todayOn=false},landscapeGroup,paperRuns,paperOverlay,draw,visible,allRoutes,pick,canvas,menu,chooser,info,clear,journeyView,resize')+'\nopenMap()'
+const setup=(city,linesCatalog,width,code,compare)=>{
+const nodes={},embedded=false
 const el=()=>({getBoundingClientRect:()=>({left:0,right:0,top:0,bottom:0}),dataset:{},style:{},setAttribute(){},addEventListener(){},insertBefore(){},clientWidth:width,clientHeight:780,offsetHeight:180})
 const document={createElement:el,querySelectorAll:()=>[],querySelector:q=>nodes[q]??=el()}
 const ResizeObserver=class{observe(){}},matchMedia=()=>({matches:true}),requestAnimationFrame=()=>1
 const performance={now:()=>0}
 return eval(code)
+}
+// Compare all visible segments against the uncropped, continuous curve used
+// by Atlas 88. Skip only the extra padding outside the selection tolerance.
+function curveParity(city,lines){
+ let checked=0,cacheHits=0
+ function compare(f,runs,style,curves,dx,dy,w,h,round){
+  if(dx||dy)cacheHits++
+  const full=round([runs[0][0],...runs.map(r=>r[1])],style)
+  function segments(chains,x,y){
+   const result=[]
+   for(const pts of chains)for(let i=1;i<pts.length;i++){
+    const [a,b]=pts[i-1],[c,d]=pts[i]
+    if(Math.max(a,c)+x < -8||Math.min(a,c)+x>w+8||Math.max(b,d)+y < -8||Math.min(b,d)+y>h+8)continue
+    // Repeated midpoints at half-segment ties have no length or bearing.
+    if(Math.hypot(c-a,d-b)>1e-7)result.push(a+x,b+y,c+x,d+y)
+   }
+   return result
+  }
+  const expected=segments([full],0,0),actual=segments(curves,dx,dy)
+  assert.equal(actual.length,expected.length,f.name)
+  assert(actual.every((v,i)=>Math.abs(v-expected[i])<1e-5),f.name+' displaced curve')
+  checked+=actual.length/4
+ }
+ const probe=code.replace('const {curves,dx,dy}=windowPath',
+  'const {curves,dx,dy}=windowPath;compare(f,runs,style,curves,dx,dy,W,H,transitPoints)')
+ const m=setup(city,lines,390,probe,compare)
+ m.resize()
+ for(const zoom of [12,14.5,16,18.25,20]){
+  const scale=512*2**zoom/(360*307400)
+  for(const offset of [false,true]){
+   m.visible.offset=offset
+   m.testView(-410,-1120,scale)
+   m.testView(-410+64/scale,-1120-25/scale,scale)
+  }
+ }
+ assert(cacheHits>0&&checked>0)
+ console.log('Clipped curves matched Atlas 88 with offsets off/on and fractional zoom',{checked,cacheHits})
 }
 const verify=(m,width)=>{
  const ok=(v,msg)=>{if(!v)throw Error(msg)}
@@ -52,7 +89,9 @@ const verify=(m,width)=>{
  }
  Object.assign(m.transitStyle,{smooth:.65,thickness:6.5,radius:8})
  const tuned=check()
- for(const route of m.allRoutes)ok(tuned.includes('data-feature="'+route.n+'" stroke="'+route.color+'" stroke-width="6.5"')||new RegExp('data-feature="'+route.n+'" stroke="[^"]+" stroke-width="6.5"').test(tuned),'width '+route.name)
+ const visibleRoutes=m.allRoutes.filter(route=>off.includes('data-feature="'+route.n+'" stroke='))
+ ok(visibleRoutes.length>0&&visibleRoutes.length<81,'offscreen routes culled')
+ for(const route of visibleRoutes)ok(tuned.includes('data-feature="'+route.n+'" stroke="'+route.color+'" stroke-width="6.5"')||new RegExp('data-feature="'+route.n+'" stroke="[^"]+" stroke-width="6.5"').test(tuned),'width '+route.name)
  for(const key of Object.keys(m.transitStyle))delete m.transitStyle[key]
  const toggle=(show,checked)=>m.menu.onchange({target:{dataset:{show},checked}})
  toggle('offset',true);ok(check()!==off,'fan')
@@ -74,11 +113,25 @@ const verify=(m,width)=>{
  toggle('route',false);toggle('markers',false)
  const hidden=check()
  ok(m.allRoutes.every(r=>!hidden.includes('data-feature="'+r.n+'"')),'layer')
+ // Exercise every service at a visible zoom and verify its selectable twin.
+ toggle('route',true)
+ Object.assign(m.transitStyle,{thickness:6.5})
+ for(const route of m.allRoutes){
+  const [x,y]=route.paths[Math.floor(route.paths.length/2)][0]
+  m.testView(x,y,.65)
+  const svg=m.canvas.innerHTML
+  const strokes=[...svg.matchAll(new RegExp('<path [^>]*d="([^"]+)" data-feature="'+route.n+'" stroke[^>]*>','g'))]
+  assert.equal(strokes.length,2,route.name)
+  assert.equal(strokes[0][1],strokes[1][1],route.name)
+  assert(strokes[0][0].includes('stroke-width="6.5"'))
+ }
+ delete m.transitStyle.thickness
  return [width,n]
 }
 for(const width of [390,1366]){
  const city=JSON.parse(html.split('const city=')[1].split(';\n')[0])
  const lines=require('../atlas/services.json')
+ if(width===390)curveParity(JSON.parse(JSON.stringify(city)),lines)
  const m=setup(city,lines,width,code)
  // Verify both directions including through services, without altering the
  // original vehicle geometry or replacing deliberately separate streets.

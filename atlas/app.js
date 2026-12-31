@@ -623,7 +623,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  const items=[],index=new Map(),platforms=new Map()
  const {objects:features,places,locators,tapers}=city
  const allRoutes=atlasNetwork(city,linesCatalog.services)
- let scene=null,pin=null,returnBoard=null,meetDay=null
+ let scene=null,pin=null,returnBoard=null,meetDay=null,following=false
  function add(f){
   const pts=f.paths.flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
   f.box=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
@@ -683,6 +683,8 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  function initializeView(){[cx,cy,scale]=scene?[...scene.center,W<620?.72:.95]:inset?fit(runs.map(r=>r.route)):home()}
  function drawBase(){
   if(inset)return ''
+  $('#gmTowns').removeAttribute?.('transform')
+  paintedView=null
   reference.territoryView(cx,cy,scale,W,H,'translate('+(W/2-cx*scale)+' '+(H/2-cy*scale)+') scale('+scale+')',visible.limits,visible.shade,false)
   if(world){world.route=null;world.boundary(visible.explorable)}
   return ''
@@ -697,7 +699,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(!scene?.ways||!visible.street||focus||scale<.032)return
   const d=[]
   for(const [x,z,X,Z,points] of scene.ways){
-   if(x>cx+W/(2*scale)||X<cx-W/(2*scale)||z>cy+H/(2*scale)||Z<cy-H/(2*scale))continue
+   if(x>cx+(W/2+overscan)/scale||X<cx-(W/2+overscan)/scale||z>cy+(H/2+overscan)/scale||Z<cy-(H/2+overscan)/scale)continue
    d.push(path(points.map(screen)))
   }
   if(!d.length)return
@@ -706,15 +708,39 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
  }
  function collectLabels(){}
  function drawTrip(){}
- function paintGameVehicles(){
+ let paintedView=null,displayCenter=null,glide=null,glideFrame=0
+ // During a short move retain the padded street drawing and its hit targets.
+ // Live symbols stay in screen pixels. A settled gesture always refreshes labels.
+ function previewGameView(){
+  const view=paintedView
+  if(!view||view.w!==W||view.h!==H||viewDirty||root.hidden)return false
+  const k=scale/view.scale
+  const x=(view.x-cx)*scale,y=(view.y-cy)*scale
+  const crop=Math.max(0,1-k)
+  if(k>1.45||k<.7||Math.abs(x)+W*crop/2>overscan*k||Math.abs(y)+H*crop/2>overscan*k)return false
+  const matrix='translate('+(x+(1-k)*W/2)+' '+(y+(1-k)*H/2)+') scale('+k+')'
+  view.geo.setAttribute('transform',matrix)
+  $('#gmTowns').setAttribute('transform',matrix)
+  reference.territoryView(cx,cy,scale,W,H,'translate('+(W/2-cx*scale)+' '+(H/2-cy*scale)+') scale('+scale+')',visible.limits,visible.shade,false)
+  if(k!==1)paintScale()
+  paintGameVehicles(view.live)
+  return true
+ }
+ function paintGameVehicles(liveLayer=null){
   if(!scene)return
   const symbols=[]
-  if(scale>=.12)for(const level of scene.levels||[]){
-   const points=level.ring.map(p=>screen(p).join(',')).join(' ')
+  if(!liveLayer&&scale>=.12)for(const level of scene.levels||[]){
+   const ring=level.ring.map(screen)
+   if(ring.every(p=>p[0]<-overscan)||ring.every(p=>p[0]>W+overscan)||ring.every(p=>p[1]<-overscan)||ring.every(p=>p[1]>H+overscan))continue
+   const points=ring.map(point).join(' ')
    symbols.push('<polygon points="'+points+'" fill="#a48149" fill-opacity=".32" stroke="#76542b" stroke-width="1.3" style="cursor:pointer"><title>'+esc(level.label)+'</title></polygon>')
   }
+  if(!liveLayer){
+   if(symbols.length)(canvas.firstElementChild||canvas).insertAdjacentHTML('beforeend',symbols.join(''))
+   symbols.length=0
+  }
   for(const [i,v] of scene.vehicles.entries()){
-   const [x,y]=screen(v.center)
+   const [x,y]=screen(v.current&&displayCenter?displayCenter:v.center)
    if(!near([x,y],25)||(!v.current&&(!visible.markers||scale<.06)))continue
    const label=esc(v.name),angle=v.angle,small=scale<.38
    if(v.current){
@@ -738,23 +764,132 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(pin){
    symbols.push('<g pointer-events="none" transform="translate('+screen(pin.center)+')"><path fill="#ac3f24" stroke="white" stroke-width="2" d="M0 0 Q-12-14-12-21 A12 12 0 1 1 12-21 Q12-14 0 0Z"/><circle cy="-21" r="4" fill="white"/></g>')
   }
-  const [x,y]=screen(scene.center)
-  symbols.push('<g pointer-events="none" transform="translate('+x+' '+y+') rotate('+scene.angle+')">'+
+  const [x,y]=screen(displayCenter||scene.center)
+  if(guide.active&&Number.isFinite(scene.look)){
+   symbols.push('<g pointer-events="none" transform="translate('+x+' '+y+') rotate('+scene.look+')">'+
+    '<path d="M0 0L-26 -42Q0 -56 26 -42Z" fill="#167cb6" opacity=".24"/><path d="M-26 -42Q0 -56 26 -42" stroke="#07557e" stroke-width="2.5" fill="none"/></g>')
+  }
+  symbols.push('<g data-player="" pointer-events="none" transform="translate('+x+' '+y+') rotate('+scene.angle+')">'+
    '<circle r="21" fill="#096292" opacity=".16"/><path d="M0 -17 11 12 0 7 -11 12Z" fill="#055685" stroke="#fff" stroke-width="2.5"/></g>')
-  canvas.insertAdjacentHTML('beforeend',symbols.join(''))
+  if(liveLayer)liveLayer.innerHTML=symbols.join('')
+  else{
+   canvas.insertAdjacentHTML('beforeend','<g data-live-symbols="">'+symbols.join('')+'</g>')
+   if(previewView&&canvas.firstElementChild)paintedView={x:cx,y:cy,w:W,h:H,scale,geo:canvas.firstElementChild,live:canvas.lastElementChild}
+  }
+ }
+ function stopGlide(){
+  if(glideFrame)cancelAnimationFrame(glideFrame)
+  glideFrame=0;glide=displayCenter=null
+ }
+ function interpolateFix(now){
+  glideFrame=0
+  if(!glide||root.hidden||!following||flight||pointers.size){stopGlide();return}
+  const t=clampMap((now-glide.start)/glide.duration,0,1)
+  displayCenter=t===1?null:tramMix(glide.from,scene.center,t)
+  trackPlayer()
+  if(!frame&&!previewGameView())queue()
+  if(t===1)glide=null
+  else glideFrame=requestAnimationFrame(interpolateFix)
+ }
+ function follow(enabled){
+  stopGlide()
+  following=!!enabled
+  const button=$('#gmLocate')
+  button.setAttribute('aria-pressed',String(following))
+  button.setAttribute('aria-label',guide.active?'Follow player':'Center on player')
+  button.title=guide.active?(following?'Stop following':'Center and follow player'):'Center on player'
+  button.lastChild.textContent=guide.active?(following?'Following':'Follow me'):'Locate me'
+ }
+ function followView(s=scale||.8){
+  return target(displayCenter||scene.center,s,info.hidden?viewport(false):guide.available())
+ }
+ function trackPlayer(){
+  if(!following||!scene||flight||!scale||!W||!H||pointers.size)return false
+  const [x,y]=followView()
+  if(Math.hypot(cx-x,cy-y)*scale<.05)return false
+  cx=x;cy=y
+  return true
+ }
+ function livePin(){
+  const b=$('#gmPin')
+  b.hidden=!pin
+  if(!pin)return
+  const dx=pin.center[0]-scene.center[0],dy=scene.center[1]-pin.center[1]
+  const feet=Math.hypot(dx,dy)
+  const direction=['N','NE','E','SE','S','SW','W','NW'][(8+Math.round(Math.atan2(dx,dy)*4/Math.PI))%8]
+  const distance=feet<30?'Here':(feet<2640?Math.round(feet)+' ft':(feet/5280).toFixed(1)+' mi')+' '+direction
+  const label=guide.active?'◆ '+distance:'Destination'
+  if(b.textContent!==label)b.textContent=label
+  b.title=pin.name+' · '+distance
+  b.setAttribute('aria-label','Destination · '+b.title)
  }
  function locate(duration=420){
   clear()
-  move([...scene.center,W<620?.72:.95],duration)
+  follow(guide.active)
+  move([...scene.center,W<620?.72:.95],duration,'follow')
+ }
+ function pulse(msg){
+  if(!scene||!guide.active||!msg.scene)return
+  const from=displayCenter||scene.center
+  const changing=scene.center[0]!==msg.scene.center[0]||scene.center[1]!==msg.scene.center[1]
+  stopGlide()
+  Object.assign(scene,msg.scene)
+  selectedDay=day=msg.day===3?2:msg.day
+  gameClock=msg.seconds
+  guide.refreshClock(msg.day)
+  if(Object.hasOwn(msg.scene,'destination')){
+   const dest=msg.scene.destination
+   if(!dest)pin=null
+   else if(pin?.name!==dest.name||String(pin.center)!==String(dest.center))
+    pin={...dest,type:'place',box:[...dest.center,...dest.center],paths:[[dest.center]]}
+  }
+  livePin()
+  if(changing&&paintedView&&following&&!flight&&!pointers.size&&!msg.paused&&!root.hidden&&
+     !document.body.classList.contains('mapReduced')&&motionOK()){
+   const delta=Math.hypot(from[0]-scene.center[0],from[1]-scene.center[1])*scale
+   if(delta>.1&&delta<Math.min(W,H)*.5){
+    displayCenter=from
+    glide={from,start:performance.now(),duration:240}
+    glideFrame=requestAnimationFrame(interpolateFix)
+   }
+  }
+  const shifted=trackPlayer()
+  const label=msg.paused?'Play':'Pause',time=$('#playClock')
+  time.textContent=(msg.paused?'▶ ':'Ⅱ ')+(msg.warning||scene.clock+' · '+msg.rate+'×')
+  time.setAttribute('aria-label',label+' simulation · '+scene.date+' · '+scene.clock+' · '+msg.rate+'×')
+  time.title=label+' simulation (Z)'
+  $('#mapSlower').disabled=msg.rate===.25
+  $('#mapFaster').disabled=msg.rate===16
+  const car=scene.vehicles.find(v=>v.current)
+  $('#gmNow').classList.toggle('hasVehicle',!!car)
+  if(car)$('#gmNow').innerHTML='<small>'+esc(car.name+' · '+['N','NE','E','SE','S','SW','W','NW'][Math.round(car.angle/45)%8])+'</small>'
+  // Most pulses change only the symbols. Reuse the geographic layers and
+  // the current camera unless we actually need to move the map.
+  if(root.hidden||frame)return
+  const liveLayer=canvas.querySelector('[data-live-symbols]')
+  if(shifted||!liveLayer){if(!previewGameView())queue()}
+  else if(!pointers.size)paintGameVehicles(liveLayer)
  }
  function setScene(data,calendar,travel){
+  stopGlide()
+  paintedView=null
+  previewView=travel&&data?previewGameView:null
+  overscan=previewView?96:0
+  if(playNavigation&&modern){
+   const previous=modern
+   modern=null;attempted=styleReady=ready=false
+   root.classList.remove('landscape')
+   delete host.dataset.ready
+   previous.remove()
+  }
   guide.configure(travel)
   if(travel?.request?.view==='restore')return
   scene=data;day=calendar;meetDay=null;returnBoard=null
   const dest=scene?.destination
   pin=dest?{...dest,type:'place',box:[...dest.center,...dest.center],paths:[[dest.center]]}:null
   $('#gmLocate').hidden=$('#gmLegend').hidden=!scene
-  $('#gmPin').hidden=!scene||!pin
+  follow(guide.active&&scene)
+  livePin()
   const now=$('#gmNow')
   now.classList.toggle('live',!!scene)
   if(!scene){
@@ -857,7 +992,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    const [,source]=await Promise.all([loadMapLibre(),landscapeStyle()])
    const reader=inset&&document.documentElement?.classList.contains('atlasSite')
    const style=reader?worldStyle(source):source
-   if(disposed)return
+   if(disposed||(!inset&&playNavigation)){attempted=false;return}
    if(inset){
     for(const layer of style.layers){
      const place=layer.id==='label_other'
@@ -881,14 +1016,15 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
     interactive:false,attributionControl:false,trackResize:false,fadeDuration:0
    })
    prepareComparison()
-   modern.on('style.load',()=>{styleReady=true;syncLandscape();queue()})
+   const instance=modern
+   modern.on('style.load',()=>{if(modern===instance){styleReady=true;syncLandscape();queue()}})
    modern.on('error',()=>{
-    if(disposed)return
+    if(disposed||modern!==instance)return
     root.classList.remove('landscape')
     if(message&&todayOn)message.textContent='Some '+new Date().getFullYear()+' map details are unavailable.'
    })
    modern.on('idle',()=>{
-    if(disposed||!modern.isStyleLoaded())return
+    if(disposed||modern!==instance||!modern.isStyleLoaded())return
     ready=true
     host.dataset.ready='true'
     root.classList.add('landscape')
@@ -904,6 +1040,9 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   }finally{loading=false}
  }
  function paintVehicles(){
+  // The initial srcdoc can paint before the parent identifies the experience.
+  // Leave modern context and comparison maps to Atlas browsing.
+  if(!inset&&embedded&&(!navigationKnown||playNavigation))return paintGameVehicles()
   const z=atlasZoom(scale)
   if(inset&&z!==lastZoom){
    lastZoom=z
@@ -954,10 +1093,12 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    return name?{name}:null
   }
   return items[e.target.closest('[data-feature]')?.dataset.feature]}
- function tap({f,unit,p}){
+ function tap({f,unit,p,vehicle}){
   if(inset){tip.hidden=!f;if(f)tip.textContent=f.name;return}
   if(scene&&unit!=null){
-   const v=scene.vehicles[+unit],route=allRoutes.find(r=>r.service?pamphletId(r.service)===v.line:r.line&&r.line==(v.viaLakewood?23:v.line))
+   const v=vehicle||scene.vehicles[+unit]
+   if(!v)return
+   const route=allRoutes.find(r=>r.service?pamphletId(r.service)===v.line:r.line&&r.line==(v.viaLakewood?23:v.line))
    if(guide.active&&route){
     const p=guide.match(route.service?pamphletId(route.service):'drt-'+route.line,!!v.inbound)
     if(p)return guide.pickPlan(p)
@@ -1112,6 +1253,10 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   }
  }
  /*:play-guide*/
+ pressedVehicle=i=>scene?.vehicles[i]
+ onMapNavigate=kind=>{
+  if(following&&kind!=='zoom'&&kind!=='follow')follow(false)
+ }
  function clear(){
   guide.reset()
   if(selected)fade()
@@ -1204,7 +1349,15 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    clear();visible.limits=true;sync()
    return move(fit([{box:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}]),500)
   }
-  if(gm==='locate'&&scene)return locate()
+  if(gm==='locate'&&scene){
+   if(!guide.active)return locate()
+   follow(!following)
+   if(following){
+    const to=followView(scale<.12?(W<620?.72:.95):scale)
+    move(to,document.body.classList.contains?.('mapReduced')?0:260,'follow')
+   }else cancelMotion()
+   return
+  }
   if(gm==='pin'&&pin)return pick(pin)
   if(scene?.canVisit&&gm==='visit'&&selected&&inDallas(selected.center)){
    window.parent.postMessage({type:'walk-here',point:{surface:b.dataset.surface,center:selected.center,name:selected.name}},'*')
@@ -1212,7 +1365,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   }
   if(scene&&(gm==='set'||gm==='unset')){
    pin=gm==='set'?selected:null
-   $('#gmPin').hidden=!pin
+   livePin()
    window.parent.postMessage({type:'destination',point:pin&&{name:pin.name,center:pin.center}},'*')
    clear()
    return
@@ -1244,7 +1397,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
   if(gm==='home'||gm==='outlook'){clear();move(gm==='home'?home():fit(features),540)}
  })
  sync()
- new ResizeObserver(()=>{resize();if(!root.hidden)guide.refit()}).observe(canvas)
+ new ResizeObserver(()=>{resize();if(!root.hidden){if(following)trackPlayer();else guide.refit()}}).observe(canvas)
  function journeyView(v){
   day=v.day;meetDay=day
   if(!v.line)return pick(features.find(o=>o.name.startsWith(v.station)))
@@ -1288,7 +1441,7 @@ function openMap(inset=null,$=s=>document.querySelector(s)){
    }
   }
  }
- return {journeyView,resize,connect,routes:allRoutes,guide,search,submit,setScene,showRail:f=>pick(f),showBridge:id=>pick(items.find(t=>t.bridge?.id===id)),get canVisit(){return scene?.canVisit},selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
+ return {journeyView,resize,connect,routes:allRoutes,guide,search,submit,setScene,pulse,showRail:f=>pick(f),showBridge:id=>pick(items.find(t=>t.bridge?.id===id)),get onboard(){return scene?.vehicles?.some(v=>v.current)},get canVisit(){return scene?.canVisit},selectLine:line=>pick(allRoutes.find(r=>(r.service?pamphletId(r.service):String(r.line))===line))}
 }
 
 let mapQuery=''
@@ -1378,16 +1531,29 @@ function renderPage(route,requested){
 }
 // A file preview can also be an inline frame. Only the game owns its history.
 const embedded=window.frameElement?.id==='atlasFrame'
+let navigationKnown=false
 let playNavigation=false
-function setNavigation({game,playing,parentPanel,travel}){
+function mapWindowControl(available,floating,parentPanel,compact,split){
+ const action=$('#playWindow')
+ action.textContent=split?'Full':compact?'Split':'Window'
+ action.title=split?'Full map':compact?'Split map and game':'Open map in a window'
+ document.body.classList.toggle('splitGame',!!split)
+ document.body.classList.toggle('compactGame',!!compact)
+ document.body.classList.toggle('windowedMap',!!floating)
+ if(!floating)document.body.classList.toggle('pairedMap',false)
+ action.hidden=(!available&&!compact)||floating
+ $('#playBack').hidden=!parentPanel||floating||split
+}
+function setNavigation({game,playing,parentPanel,travel,canWindow,floating,compact,split}){
+ navigationKnown=true
  playNavigation=!!game
  document.body.classList.toggle('playMap',playNavigation)
  $('#playTitle').hidden=!game
- $('#playClock').hidden=!game||!playing
+ $('#playTime').hidden=$('#playClock').hidden=!game||!playing
  document.body.classList.toggle('mapReduced',!!travel?.reduced)
- $('#playBack').hidden=!game||!parentPanel
+ mapWindowControl(game&&canWindow,floating,game&&parentPanel,game&&compact,game&&split)
  $('#playBack').onclick=leave
- $('#back').lastChild.textContent=game?(playing?'Resume':'Title screen'):'Back to game'
+ $('#back').lastChild.textContent=game?(playing?'Close':'Title screen'):'Back to game'
  $('main>nav').setAttribute('aria-label',game?'Game navigation':'Atlas')
  for(const b of $$('[data-play]')){
   b.hidden=!game||!playing
@@ -1399,9 +1565,50 @@ let previewTab='routes'
 const validRoute=s=>/^(?:coverage|game-map|routes(?:\/[a-z0-9-]+){0,6}|stations(?:\/ST-\d+(?:\/T\d+)?)?|yards(?:\/YD-\d+(?:\/T\d+)?)?|railroads(?:\/RR-[0-9]+(?:\/[MSPCXYLT][0-9]+)?)?|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:(?:RD|AL|SR)-[0-9]+(?:\/S[0-9]+)?|IN-[0-9]+))?|photos|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(s)
 const readTab=()=>filePreview?previewTab:website?website.resolve(location.hash.slice(1)):validRoute(location.hash.slice(1))?location.hash.slice(1):'game-map'
 if(embedded){
+ const control=command=>window.parent.postMessage({type:'game-time',command},'*')
+ // Navigation keys always belong to the map. Walking keys are shared only
+ // outside native editors. Release on focus transitions even without keyup.
+ const walkingKeys=new Set()
+ const sendWalk=(key,down)=>window.parent.postMessage({type:'map-walk',key,down},'*')
+ const releaseWalk=()=>{
+  if(walkingKeys.size)sendWalk('release',false)
+  walkingKeys.clear()
+ }
+ const editing=e=>e.target?.closest?.('input,select,textarea,[contenteditable]')
+ document.addEventListener('keydown',e=>{
+  if(!playNavigation||$('#game-map').hidden||$('#playClock').hidden||e.defaultPrevented||
+    e.isComposing||e.ctrlKey||e.altKey||e.metaKey||editing(e))return
+  const key=e.key.toLowerCase()
+  if(!['w','a','s','d','shift'].includes(key))return
+  if(key!=='shift')e.preventDefault()
+  if(!e.repeat&&!walkingKeys.has(key)){walkingKeys.add(key);sendWalk(key,true)}
+ })
+ document.addEventListener('keyup',e=>{
+  const key=e.key.toLowerCase()
+  if(walkingKeys.delete(key))sendWalk(key,false)
+ })
+ document.addEventListener('focusin',e=>{if(editing(e))releaseWalk()})
+ document.addEventListener('visibilitychange',releaseWalk)
+ window.addEventListener('blur',releaseWalk)
+ $('#closePair').onclick=()=>window.parent.postMessage('dallas1947:close-atlas','*')
+ $('#playWindow').onclick=()=>window.parent.postMessage('game-map:window','*')
+ $('#playClock').onclick=()=>control('pause')
+ $('#mapSlower').onclick=()=>control('slower')
+ $('#mapFaster').onclick=()=>control('faster')
+ document.addEventListener('keydown',e=>{
+  if(!playNavigation||$('#playClock').hidden||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('input,select,textarea,[contenteditable]'))return
+  const key=({z:'pause','[':'slower',']':'faster'})[e.key.toLowerCase()]
+  if(key){e.preventDefault();if(!e.repeat)control(key)}
+ })
  window.addEventListener('message',e=>{
+  if(e.source===window.parent&&playNavigation&&e.data?.type==='service-view'){map.guide.companion(e.data);return}
+  if(e.source===window.parent&&playNavigation&&e.data?.type==='map-window'){
+   map.guide.allowPair(e.data.companion)
+   mapWindowControl(e.data.available,e.data.floating,e.data.parentPanel,e.data.compact,e.data.split);return
+  }
+  if(e.source===window.parent&&e.data?.type==='game-live'&&playNavigation){map.pulse(e.data);return}
   if(e.source===window.parent&&e.data?.type==='clock'){
-   setNavigation(e.data)
+   releaseWalk();setNavigation(e.data)
    selectedDay=e.data.day;gameClock=e.data.seconds;playableLines=e.data.lines
    map.setScene(e.data.scene,e.data.day,e.data.travel)
   }
@@ -1459,7 +1666,10 @@ $('#back').onclick=e=>{e.preventDefault();if(playNavigation)window.parent.postMe
 document.addEventListener('keydown',e=>{
  if(atlasAudit.open)return
  if(playNavigation&&e.key.toLowerCase()==='n'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')&&!$('#playClock').hidden){
-  e.preventDefault();map.guide.openTab('nearby');return
+  e.preventDefault()
+  if(map.onboard)window.parent.postMessage('play:journey','*')
+  else map.guide.openTab('nearby')
+  return
  }
  if(embedded&&e.key.toLowerCase()==='m'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!paper&&!$('#game-map').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){
   e.preventDefault();leave();return

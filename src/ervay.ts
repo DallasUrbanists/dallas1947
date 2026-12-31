@@ -106,9 +106,10 @@ function windowSet(g,x,w,theme,full){
   g.sign(x,.497,-.033,1.6,.164,'Neiman-Marcus',brass,ebony,'italic 78px Georgia')
  }
 }
+const ervayPose={x:878.79,z:136,yaw:PI-.112,pitch:.488}
 function ervayStart(){
  viewing=false;mode='foot';walking=false;bench=null;crossing=null
- player={x:878.79,z:136,yaw:PI-.112,pitch:.488}
+ player={...ervayPose}
  notify('Ervay Street  ·  Walk south to Main')
 }
 function bankView(){

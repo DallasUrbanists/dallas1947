@@ -1,5 +1,29 @@
 const assert=require('node:assert/strict')
 module.exports=state=>{
+ const board=state(`(()=>{
+  $("contents").innerHTML='<summary id="changeTitle"></summary><button id="changeTrip0"></button><button id="changeTrip1"></button>'
+  let focused='',prevented=0
+  const section={open:true,querySelector:s=>s==='summary'?title:first}
+  function item(id,call=''){
+   return Object.assign($(id),{id,focus(){focused=id},getAttribute:()=>call,closest:()=>section})
+  }
+  const title=item('changeTitle'),first=item('changeTrip0','new'),saved=item('changeTrip1','chosen')
+  const contents=$('contents'),previous=contents.querySelectorAll
+  contents.querySelectorAll=()=>[first,saved]
+  function key(target,key,options={}){
+   return boardKeys({target,key,preventDefault(){prevented++},...options})?focused:'native'
+  }
+  const values=[key(title,'ArrowDown'),key(first,'ArrowUp'),key(title,'ArrowDown',{altKey:true}),
+    key(first,'Escape',{isComposing:true}),key(first,'Escape'),section.open,key(title,'ArrowDown'),prevented]
+  focusAfterRefresh('changeTrip0','chosen')
+  values.push(focused)
+  focusAfterRefresh('changeTrip0','departed')
+  values.push(focused)
+  contents.querySelectorAll=previous
+  return values
+ })()`)
+ assert.deepEqual(Array.from(board),['changeTrip0','changeTitle','native','native','changeTitle',false,'native',3,'changeTrip1','changeTitle'])
+ console.log('Transfer disclosure keyboard controls, reordered departure and expired focus passed')
  const result=state(`(()=>{
   let focused='',prevented=0
   const list=$('serviceList'),input=$('serviceSearch')

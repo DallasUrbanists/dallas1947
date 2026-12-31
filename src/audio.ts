@@ -115,7 +115,7 @@ function enableAudio(){
 function audioPause(pause){
  if(!acoustics)return
  const a=acoustics
- const level=panel==='talk'?.29:pause?0:.57
+ const level=pause||simulation.paused?0:panel==='talk'?.29:.57
  a.master.gain.setTargetAtTime(muted||document.hidden||mode==='intro'?0:level,a.ac.currentTime,.048)
 }
 function toggleAudio(){
@@ -123,7 +123,7 @@ function toggleAudio(){
  if(!muted)enableAudio()
  uiPrefs.muted=muted;uiSave()
  $('speaker')?.setAttribute('aria-checked',String(!muted))
- audioPause(!!panel)
+ audioPause(false)
  if(!panel)notify(muted?'Sound off':'Sound on')
 }
 function chime(){

@@ -33,7 +33,7 @@ function cityStep(p){
  return inside&&openPoint(p)
 }
 
-// A map visit freezes the scene. Derive the fix from the passenger or
+// Derive the live map position from the passenger or
 // pedestrian, never from a third-person orbit or a cartographic offset.
 function passengerFix(){
  if(aboard()||mode==='local'||mode==='coach')return projectedCamera(eyeCamera(),train)
@@ -48,10 +48,13 @@ function updateDestination(){
  const [x,y]=atlasFeet(passengerFix()),[a,b]=mapDestination.center
  const bearing=mod(Math.round(Math.atan2(a-x,y-b)*4/PI),8)
  const distance=Math.hypot(a-x,b-y),dir=['N','NE','E','SE','S','SW','W','NW'][bearing]
- const text='◆ '+mapDestination.name+' · '+playerDistance(distance*.3048)+(distance<30?' · Here':' '+dir)
+ const plan=activeWalk()
+ const range=distance<30?'Here':playerDistance(distance*.3048)+' '+dir
+ const text=plan?'◆ '+plan.p.code+' · '+transitClock(plan.departure)+' · '+range+' · '+mapDestination.name:
+  '◆ '+mapDestination.name+' · '+playerDistance(distance*.3048)+(distance<30?' · Here':' '+dir)
  if(el.textContent!==text)el.textContent=text
 }
-function atlasScene(){
+function atlasScene(live=false){
  if(mode==='intro'||mapOnly)return null
  const fix=passengerFix(),vehicles=[]
  function add(v,name,line='',current=false,reverse=false){
@@ -64,6 +67,8 @@ function atlasScene(){
  add(train,'620 · '+destination(train.dir),'',aboard(),train.dir<0)
  add(consist(sec)[1],'Union Terminal · Track 1','',mode==='coach',trainTime(sec).u>71)
  for(const v of regional)if(['train','interurban','coach'].includes(v.kind))add(v,v.line+' · '+v.dest)
+ const look=mode==='foot'&&!viewing?atlasBearing(player.yaw):null
+ if(live)return {look,destination:mapDestination,center:atlasFeet(fix),angle:atlasBearing(fix.yaw),vehicles,date:dayLabel[activeDay],clock:clock(sec),canVisit:mode==='foot'&&!blink&&!viewing}
  // The walking boundary now coincides with all seven Atlas rings.
  const levels=relief.all.filter(c=>c.thickness).map(c=>({
   id:c.id,label:c.label||c.id,
@@ -72,7 +77,7 @@ function atlasScene(){
  const v=relief.valley
  if(v)levels.push({id:v.deck,label:v.label,ring:v.ring.map(atlasFeet)})
  const surface=surfaceOf(vehicleCameraInfo()?.car||player)
- return {center:atlasFeet(fix),surface,levels,angle:atlasBearing(fix.yaw),vehicles,citywide:true,destination:mapDestination,
+ return {look,center:atlasFeet(fix),surface,levels,angle:atlasBearing(fix.yaw),vehicles,citywide:true,destination:mapDestination,
   canVisit:mode==='foot'&&!blink&&!viewing,ways:environment.mapWays,
   date:dayLabel[activeDay],clock:clock(sec,false),
   stops:localRoutes.flatMap(r=>r.stops.slice(0,-1).flatMap((s,i)=>s.inside===false?[]:[{line:r.line,inbound:!!r.inbound,viaLakewood:r.viaLakewood,destination:r.destination,name:s.name,i,center:atlasFeet(metres(stopSpot(s)))}]))}

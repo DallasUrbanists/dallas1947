@@ -1,6 +1,6 @@
 // One searchable list for both the walking chooser and in-session Places.
 // Keep the original Downtown visit handlers and their surveyed start poses.
-let placesQuery='',placeChoice=null
+let placesQuery='',placeChoice=null,returnBoardOpen=false
 const placeWords=s=>transitWords(s.replace(/[’']/g,''))
 let indexedPlaces=null
 function placeIndex(){
@@ -31,6 +31,7 @@ function bindPlaceSearch(){
   const matches=placeMatch(q)
   results.innerHTML='<div class="serviceCount" role="status">'+matches.length+' place'+(matches.length===1?'':'s')+'</div>'+
    matches.map((p,i)=>uiNav('cityChoice'+i,transitEsc(p.name),'pin',transitEsc(p.note))).join('')
+  if(!matches.length)results.innerHTML+='<p>No matches. Try a street or neighborhood.</p>'
   matches.forEach((p,i)=>$('cityChoice'+i).onclick=()=>{placeChoice=p;show('location')})
  }
  search.oninput=render
@@ -43,28 +44,77 @@ function bindPlaceSearch(){
  }
  render()
 }
+// Browse from the player's current position without changing the active ride.
+function placePoint(){
+ return {name:placeChoice.name,center:placeChoice.center}
+}
+function placeDirection(){
+ const [x,y]=atlasFeet(passengerFix()),[a,b]=placeChoice.center
+ const distance=Math.hypot(a-x,b-y)
+ if(distance<30)return 'Here'
+ const bearing=mod(Math.round(Math.atan2(a-x,y-b)*4/PI),8)
+ return playerDistance(distance*.3048)+' · '+['N','NE','E','SE','S','SW','W','NW'][bearing]
+}
+function placeBoard(){
+ const list=$('placeDepartures')
+ if(!list)return
+ const links=nearbyTransfers(null,placeChoice.center,sec,1320,4)
+ const active=document.activeElement,call=focusedCall()
+ const focused=active?.id?.startsWith('placeTrip')?active.id:''
+ list.innerHTML=links.length?'<small>Within ¼ mile · Next hour</small>'+links.map(({q,stop,when,distance,d,j},i)=>
+  '<button class="serviceRow" id="placeTrip'+i+'" data-call="place/'+[q.key,stop,d,j].join('/')+'">'+serviceBadge(q)+'<span><b>'+transitEsc(q.label)+'</b><small>'+
+  transitEsc(q.station||q.names[stop])+' · '+playerDistance(distance*.3048)+'</small></span><time>'+transitClock(when)+'</time></button>'
+ ).join(''):'<p>No departures within ¼ mile in the next hour.</p>'
+ links.forEach(({q,stop,d,j},i)=>$('placeTrip'+i).onclick=()=>{
+  selectTransit(q,stop,d,j);show('timetable')
+ })
+ if(focused)focusAfterRefresh(focused,call)
+}
 function placePage(){
- const p=placeChoice,playing=mode!=='intro',pin={name:p.name,center:p.center}
+ const p=placeChoice,playing=mode!=='intro',pin=placePoint()
  const extra=({2:['View the clock',()=>toggleView('bank')],3:['Browse the windows',()=>visitNeiman(true)],6:['View Pegasus',()=>toggleView('horse')]})[p.i]
  const subject=({0:'titche',3:'main',6:'landmarks',7:'landmarks'})[p.i]||(p.name==='Skillern’s'?'history':'')
- const [x,y]=playing?atlasFeet(passengerFix()):[0,0]
- const distance=playing?playerDistance(Math.hypot(x-p.center[0],y-p.center[1])*.3048):''
- $('contents').innerHTML='<div class="serviceBook placeIntro"><h3>'+transitEsc(p.name)+'</h3><p>'+transitEsc(p.note)+'</p>'+
-  (playing?'<div class="serviceSummary">'+distance+' away</div>':'')+
-  '<div class="serviceActions"><button class="primary" id="placeVisit">Visit now</button>'+
+ $('contents').innerHTML='<div class="serviceBook placeIntro">'+travelBar('placeMap')+'<h3>'+transitEsc(p.name)+'</h3><p>'+transitEsc(p.note)+'</p>'+
+  (playing?'<div id="placeDistance" class="serviceSummary">'+placeDirection()+'</div>'+stopShortcut():'')+
+  '<div class="serviceActions"><button class="primary" id="placeVisit">'+(runKey()?'Leave ride &amp; visit':'Visit now')+'</button>'+
   (playing?'<button class="chip" id="placePin">Set destination</button>':'')+
-  '<button class="chip" id="placeMap">View on map</button></div>'+
+  (playing?'':'<button class="chip" id="placeMap">View on map</button>')+
+  (playing?'<button class="chip" id="placeCenter" hidden>Center on place</button>':'')+'</div>'+
+  (mode==='foot'?'<details class="placeBoard" id="directBoard"><summary id="directTitle">Direct rides here</summary><div class="navList" id="directResults"></div></details>'+
+   '<details class="placeBoard" id="changeBoard"><summary id="changeTitle">Rides with one transfer</summary><div class="navList" id="changeResults"></div></details>':'')+
   (extra?uiNav('placeSpecial',extra[0],'compass'):'')+
-  (subject?'<div class="placeHistory" id="placeHistory"></div>':'')+'</div>'
+  (subject?'<div class="placeHistory" id="placeHistory"></div>':'')+
+  (playing?'<details class="placeBoard" id="placeBoard"><summary id="placeBoardTitle">Departures near this place</summary><div class="navList" id="placeDepartures"></div></details>':'')+'</div>'
  const go=fn=>uiLaunch(()=>{
   if(mode==='intro')start()
+  if(windowMap)closeAtlas()
   riding=null;viewing=false;crossing=null;bench=null;storeRoute=null
   fn();if(panel)resume()
  })
  $('placeVisit').onclick=()=>go(p.visit)
  if(extra)$('placeSpecial').onclick=()=>go(()=>{p.visit();extra[1]()})
- if(playing)bindDestination('placePin',pin)
- $('placeMap').onclick=()=>openAtlas('placeMap','game-map',{view:'place',point:pin})
+ if(playing){
+  bindDestination('placePin',pin)
+  paintStopShortcut(true)
+  if(mode==='foot'){
+   for(const prefix of ['direct','change']){
+    const rides=$(prefix+'Board'),transfer=prefix==='change'
+    let restored=uiReturning&&returnDirectOpen===prefix
+    if(restored){rides.open=true;directBoard(transfer)}
+    rides.ontoggle=()=>{
+     if(!restored&&rides.open&&panel==='location'&&rides===$(prefix+'Board')){
+      $(transfer?'directBoard':'changeBoard').open=false
+      directBoard(transfer)
+     }
+     restored=false
+    }
+   }
+  }
+  const board=$('placeBoard')
+  board.ontoggle=()=>{if(board.open&&panel==='location')placeBoard()}
+  if(uiReturning&&returnBoardOpen){board.open=true;placeBoard()}
+ }
+ if(!playing)$('placeMap').onclick=()=>openAtlas('placeMap','game-map',{view:'place',point:pin})
  if(subject)$('placeHistory').innerHTML='<details><summary>History</summary>'+locationNotes(subject)+'</details>'
 }
 

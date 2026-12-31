@@ -59,10 +59,10 @@ document.addEventListener('pointerlockerror',()=>{
  if(mouseLookAllowed()&&!suspended&&wantsLook&&!panel&&mode!=='intro'&&!capturing){fallbackLook=true;paintLook()}
 })
 // Keep the Atlas above the game. A visit from the menu returns to
-// that same menu, preserving its focus and the existing pause.
+// that same menu, preserving its focus and the clock state.
 const atlasDialog=$('atlasDialog') as HTMLDialogElement
 const atlasFrame=$('atlasFrame') as HTMLIFrameElement
-let atlasOpenedAt=0,atlasFromMenu=false,atlasParent='',gamePage='',mapOrigin=''
+let atlasFromMenu=false,atlasParent='',gamePage='',mapOrigin=''
 // The top window owns all in-game entries, including tabs in the srcdoc frame.
 function atlasTab(){
  if(typeof location!=='undefined'&&/^#atlas\/(?:stations(?:\/ST-\d+(?:\/T\d+)?)?|yards(?:\/YD-\d+(?:\/T\d+)?)?)$/.test(location.hash))return location.hash.slice(7)
@@ -77,14 +77,41 @@ function atlasTab(){
  return location.hash==='#atlas/photos'?'photos':
   ['#atlas','#atlas/game-map'].includes(location.hash)?'game-map':''
 }
+// Only the embedded gameplay map can forward walking. A keyup from the
+// frame must never cancel a newer keypress that belongs to the scene.
+const mapWalk=new Set<string>()
+function clearMapWalk(){
+ for(const key of mapWalk)keys.delete(key)
+ mapWalk.clear()
+ if(panel==='atlas'&&!splitMap)walking=false
+}
+function mapWalkInput(data){
+ const {key,down}=data
+ if(key==='release'){clearMapWalk();return}
+ if(!['w','a','s','d','shift'].includes(key)||typeof down!=='boolean')return
+ if(!down){
+  if(mapWalk.delete(key))keys.delete(key)
+  if(!mapWalk.size&&panel==='atlas'&&!splitMap)walking=false
+  return
+ }
+ if(gamePage!=='game-map'||blink||trial||mode==='intro'||viewing||crossing||
+    (panel!=='atlas'&&!sceneInput())||mapWalk.has(key))return
+ mapWalk.add(key)
+ acceptPlayKey(key)
+}
 let mapRequest=null
 function syncAtlas(refreshScene=true){
  if(!atlasDialog.open)return
- if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',game:!!gamePage,travel:gamePage?{plans:gamePlans(),places:mapPlaces(),day:activeDay,request:mapRequest,reduced:reduced()}:null,parentPanel:!!atlasParent,playing:mode!=='intro',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,through:r.through,inbound:!!r.inbound,stop:r.stops[r.first??0].name,offset:r.stops[r.first??0].departure}))},'*')
+ if(refreshScene&&typeof localRoutes!=='undefined')atlasFrame.contentWindow?.postMessage?.({type:'clock',game:!!gamePage,canWindow:!!gamePage&&!mapOnly&&windowRoom(),floating:windowMap,split:splitMap,compact:!!gamePage&&!!splitLayout(),travel:gamePage?{companion:!!companionLayout(),plans:gamePlans(),places:mapPlaces(),day:activeDay,request:mapRequest,reduced:reduced()}:null,parentPanel:!!atlasParent,playing:mode!=='intro',scene:atlasScene(),day:activeDay<3?activeDay:2,seconds:mode==='intro'?startingGameTime():sec,lines:localRoutes.map(r=>({line:r.line,through:r.through,inbound:!!r.inbound,stop:r.stops[r.first??0].name,offset:r.stops[r.first??0].departure}))},'*')
  atlasFrame.contentWindow?.postMessage?.('atlas:view:'+(gamePage||atlasTab()||'game-map'),'*')
 }
 let atlasReturn=''
 function openAtlas(origin='',route='',request=null){
+ if(panelExpanded)sizePanel(false)
+ if(windowMap){
+  if(!route&&origin!=='atlas'){closeAtlas();return}
+  closeAtlas()
+ }
  mapRequest=request
  if(panel&&panel!=='game-menu'&&!route)return
  atlasParent=panel
@@ -96,25 +123,41 @@ function openAtlas(origin='',route='',request=null){
  if(!gamePage&&!atlasTab()&&typeof history!=='undefined')history.pushState(null,'','#atlas')
  atlasFromMenu=!!panel
  if(!atlasFromMenu)uiBeforePanel('atlas')
- atlasOpenedAt=performance.now()
+ else resetTouch()
+ walking=false
  panel='atlas'
  keys.clear()
  releaseLook(true)
- audioPause(true)
+ audioPause(false)
+ nextMapPulse=0
  if(!atlasFrame.srcdoc)atlasFrame.srcdoc=ATLAS_PAGE
  atlasDialog.setAttribute('aria-busy',String(!!gamePage))
  atlasDialog.showModal()
+ paintRide()
  atlasFrame.focus()
  syncAtlas()
 }
 function closeAtlas(){
  if(!atlasDialog.open)return
  if(atlasTab())history.pushState(null,'',location.pathname+location.search)
- const elapsed=performance.now()-atlasOpenedAt
- if(crossing)crossing.start+=elapsed
- if(noticeEnd)noticeEnd+=elapsed
  const returning=!!gamePage
+ clearMapWalk()
+ if(splitMap){keys.clear();resetTouch();walking=false;paintSplit('')}
  atlasDialog.close()
+ if(windowMap){
+  atlasDialog.inert=false
+  windowMap=false;windowDrag=null;gamePage=''
+  paintPair();bindCompanionTools()
+  atlasDialog.setAttribute('data-window','false')
+  $('mapBar').hidden=$('mapCorner').hidden=true
+  if(panel){
+   $('dialog').setAttribute('aria-modal',String(!livePanel()))
+   updatePinAction()
+   $('close').focus({preventScroll:true})
+  }else cvs.focus()
+  measurePlayfield()
+  return
+ }
  gamePage=''
  if(returning&&!reduced())$('mapReturn')?.animate?.([{opacity:.3},{opacity:0}],{duration:180,easing:'ease-out'})
  if(atlasFromMenu){panel=atlasParent;updatePinAction();$(atlasReturn)?.focus?.({preventScroll:true});return}
@@ -125,11 +168,26 @@ $('atlas').onclick=()=>openAtlas('atlas')
 atlasDialog.oncancel=e=>{e.preventDefault();closeAtlas()}
 addEventListener('message',(e:MessageEvent)=>{
  if(e.source!==atlasFrame.contentWindow||!atlasDialog.open)return
- if(gamePage&&e.data==='game-map:shown'){atlasDialog.setAttribute('aria-busy','false');return}
+ if(gamePage&&e.data?.type==='map-walk'){mapWalkInput(e.data);return}
+ if(gamePage&&e.data==='game-map:window'){
+  if(splitMap||!windowRoom())switchSplit(!splitMap)
+  else mapWindowMode(true)
+  return
+ }
+ if(gamePage&&e.data?.type==='game-time'&&['pause','slower','faster','normal'].includes(e.data.command)){
+  timeCommand(e.data.command);return
+ }
+ if(gamePage&&e.data?.type==='browse-service')return browseFromMap(e.data)
+ if(gamePage&&e.data==='game-map:shown'){syncCompanion();sendMapPulse(performance.now(),true);atlasDialog.setAttribute('aria-busy','false');return}
+ if(gamePage&&e.data==='play:journey'){openRidePanel();return}
+ if(gamePage&&e.data?.type==='game-service'){
+  if(gamePlans().some(p=>p.key===e.data.key))miniSelection=e.data.key
+  return
+ }
  if(gamePage&&e.data?.type==='game-trip')return gameTrip(e.data)
  if(gamePage&&e.data==='play:resume'){atlasFromMenu=false;closeAtlas();return}
  if(gamePage&&mode!=='intro'&&['play:places','play:neighborhoods','play:transit','play:departures'].includes(e.data)){
-  const mapParent=atlasParent,focus=atlasReturn
+  const mapParent=windowMap?panel:atlasParent,focus=atlasReturn
   closeAtlas()
   uiTrail.push({page:'atlas',focus,mapParent,scroll:0})
   uiReturning=true
@@ -154,7 +212,7 @@ addEventListener('message',(e:MessageEvent)=>{
   const p=e.data.point
   if(p===null||typeof p?.name==='string'&&p.name.length<=200&&Array.isArray(p.center)&&p.center.length===2&&p.center.every(Number.isFinite)){
    mapDestination=p
-   updateDestination()
+   updateDestination();updatePinAction()
   }
   return
  }
@@ -217,6 +275,8 @@ addEventListener('message',(e:MessageEvent)=>{
  if(typeof e.data!=='string'||!/^atlas:(coverage|routes(?:\/[a-z0-9-]+){0,6}|stations(?:\/ST-\d+(?:\/T\d+)?)?|yards(?:\/YD-\d+(?:\/T\d+)?)?|railroads(?:\/RR-[0-9]+(?:\/[MSPCXYLT][0-9]+)?)?|terrain(?:\/TR-[0-9]+)?|bridges(?:\/BR-[0-9]+)?|streets(?:\/(?:(?:RD|AL|SR)-[0-9]+(?:\/S[0-9]+)?|IN-[0-9]+))?|photos|game-map|buildings(?:\/[a-zA-Z0-9-]+)?)$/.test(e.data))return
  const tab=e.data.slice(6)
  if(gamePage&&(tab.startsWith('bridges/')||tab.startsWith('railroads/')||tab.startsWith('stations/')||tab.startsWith('yards/'))){
+  if(splitMap)switchSplit(false)
+  if(windowMap)mapWindowMode(false)
   gamePage=''
   atlasDialog.setAttribute('aria-label','Dallas 1947 Atlas')
   atlasFrame.title='Dallas 1947 Atlas'
@@ -253,6 +313,7 @@ function soundAndLookOnClose(recapture=false){
  if(mode!=='intro'&&recapture&&wantsLook&&uiProfile==='desktop')tryLook()
  audioPause(false)
 }
+initWindows()
 muted=uiPrefs.muted===true
 uiSetProfile(uiPrefs.profile==='touch'||uiPrefs.profile==='desktop'?uiPrefs.profile:uiDetect()==='touch'?'touch':'desktop')
 // Preserve direct research bookmarks without exposing the editor in the game.

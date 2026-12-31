@@ -168,6 +168,7 @@ function exploreDallas(){
  avatarYaw=restored?saved.facing:1.5*PI
 }
 function start(time=startingGameTime()){
+ resetSimulation()
  seventhTour=false;riding=null
  uiClearPanel();uiFocus=null;
  viewing=false;crossing=null;bench=null;served=false;walking=false;$('notify').hidden=true;noticeEnd=0
@@ -294,7 +295,8 @@ function move(dt){
   turnPlayer(turn*dt*1.87*sensitivity(),tilt*dt*1.1*sensitivity()*vertical())
  }
  let f=clamp(axis('w','s')-walkPad.y,-1,1),s=clamp(axis('d','a')+walkPad.x,-1,1)
- const speed=keys.has('shift')?4.9:touchRunSpeed()
+ if(simulation.paused)return
+ const speed=keys.has('shift')?footSpeed('run'):touchRunSpeed()
  walkKeys.tick(dt)
  walking=false
  if(storeRoute){
@@ -377,8 +379,12 @@ function eyeCamera(){
 }
 function camera(dt=0){return playerCamera(eyeCamera(),dt)}
 function resume(recapture=false){
- uiClearPanel();keys.clear();drag=null;last=performance.now()
+ if(mode==='intro'&&windowMap)closeAtlas()
+ if(!livePanel())keys.clear()
+ const expand=compactPair()
+ uiClearPanel();paintPair();syncCompanion();drag=null;last=performance.now()
  rememberGameTime();syncIndoorCamera();uiRestoreFocus();soundAndLookOnClose(recapture)
+ if(expand)mapWindowMode(false)
 }
 function jump(t,i=-1){
  if(mode==='local')stepDown()
@@ -405,9 +411,11 @@ function show(which){
  const shuttle=which==='shuttle',search=which==='guide'
  if(shuttle)which='lines'
  if(search)which='places'
- uiBeforePanel(which);keys.clear();crossing=null;panel=which
+ uiBeforePanel(which)
+ if(!livePanel(which)){keys.clear();walking=false}
+ crossing=null;panel=which
  releaseLook(true)
- audioPause(true)
+ audioPause(false)
  $('sheet').className=which==='camera'?(mode==='intro'?'cameraSheet':'cameraSheet liveCamera'):which==='talk'?'conversation':uiMapPages.includes(which)?'atlas':''
  $('sheet').hidden=false
  const out=$('contents')
@@ -454,6 +462,9 @@ function show(which){
 }
 
 const exitButton=$('exit')
+for(const [id,cmd] of [['hudPause','pause'],['simPause','pause'],['simSlower','slower'],['simRate','normal'],['simFaster','faster']]){
+ $(id).onclick=()=>timeCommand(cmd)
+}
 $('when').onclick=()=>show('time')
 $('waypoint').onclick=()=>openAtlas('waypoint','game-map',{view:'pin'})
 $('sight').onclick=()=>{
@@ -464,10 +475,14 @@ $('cameraBtn').onclick=()=>show('camera')
 $('fullBtn').onclick=toggleFullscreen;syncFullscreen()
 $('lookBtn').onclick=()=>{flipLook();cvs.focus()}
 $('journey').onclick=currentJourney
+$('dialog').addEventListener?.('scroll',()=>{
+ if(panel==='passenger'||panel==='lines')paintRide()
+},{passive:true})
 $('windowPrev').onclick=()=>browseWindows(-1)
 $('windowNext').onclick=()=>browseWindows(1)
 exitButton.onclick=()=>{
  if(panel||blink||crossing||!canStepOff())return
+ cancelReminder()
  if(mode==='local')stepDown()
  else if(mode==='coach')atTerminal()
  else exitRide()
@@ -479,6 +494,8 @@ $('titleSettings').onclick=()=>show('settings')
 $('gameLoading').oncancel=e=>e.preventDefault()
 $('about').onclick=()=>show('about')
 $('mapBtn').onclick=()=>openAtlas()
+$('miniToggle').onclick=toggleMini
+$('miniMap').onclick=expandMini
 $('menuBtn').onclick=()=>show('game-menu')
 // A departure can replace Board with a different action while a finger is down.
 let pressedCommand='',pressedCar=''
@@ -497,14 +514,43 @@ $('close').onclick=()=>resume()
 $('back').onclick=uiBack
 addEventListener('keydown',(e:KeyboardEvent)=>{
  if(blink){e.preventDefault();return}
- if(panel==='atlas'||$('gameLoading').open)return // Escape belongs to the native dialog.
+ if($('gameLoading').open)return
+ if(panel==='atlas'&&!splitMap)return // The full map owns Escape and its own focus.
  let k=e.key.toLowerCase()
- if(e.defaultPrevented||crowdKey(e))return
+ if(e.isComposing||e.defaultPrevented||crowdKey(e)||timeShortcut(e,k))return
+ if(splitMap&&panel==='atlas'){
+  if(e.ctrlKey||e.altKey||e.metaKey)return
+  if(k==='escape'||k==='m'){e.preventDefault();if(!e.repeat)closeAtlas();return}
+  if(['w','a','s','d','shift'].includes(k)||k.startsWith('arrow')){
+   if(k!=='shift')e.preventDefault()
+   if(!e.repeat)acceptPlayKey(k)
+  }
+  return
+ }
+ if(windowKey(e,k)||panel&&boardKeys(e))return
  if(k==='escape'&&trial){endHotel('Benchmark canceled.');return}
  if(k==='escape'){if(panel&&dismissMapChoices())return
  if(panel==='places'&&!$('placeResults').hidden){$('placeResults').hidden=true;$('browsePlaces').setAttribute('aria-expanded','false');$('findPlace').focus();return}
  if(panel)uiBack();else if(mode!=='intro'){if(capturing||fallbackLook)releaseLook();else show('game-menu')}return}
  if(panel&&(uiTrap(e)||listKeys(e)))return
+ if(livePanel()&&!e.isComposing&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
+  const focus=document.activeElement
+  const editing=focus?.matches?.('input:not([type=range]),select,textarea,[contenteditable]')
+  // N should behave the same whether focus is in the map or its panel.
+  if(k==='n'&&!editing&&runKey()){
+   if(e.repeat)return
+   if(pairedPanel(panel)){e.preventDefault();openRidePanel();return}
+   if((panel==='passenger'||shuttleJourneyOpen(panel))&&pairedPanel(uiTrail.at(-1)?.page)){
+    e.preventDefault();uiBack();return
+   }
+  }
+  const arrow=k.startsWith('arrow')
+  if(!editing&&(['w','a','s','d','shift'].includes(k)||arrow&&!focus?.matches?.('input'))){
+   if(k!=='shift')e.preventDefault()
+   if(!e.repeat)acceptPlayKey(k)
+   return
+  }
+ }
  if(panel&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!document.activeElement?.matches?.('input,select,textarea,[contenteditable]')&&
     ({time:'t',help:'h',transit:'n',nearby:'n',passenger:'n',timetable:'n',interurbans:'n',lines:'n',streetcars:'n',buses:'n',railroads:'n',coaches:'n'}[panel]===k)){resume();return}
  if(k==='tab'&&!panel&&mode!=='intro'&&(capturing||fallbackLook)){e.preventDefault();show('game-menu');return}
@@ -515,7 +561,8 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  // Restored HUD focus must retain native activation without swallowing camera arrows.
  if(document.activeElement?.matches?.('button,input,select,a[href]')&&['enter',' '].includes(k))return
  if(document.activeElement?.matches?.('input,select')&&k.startsWith('arrow'))return
- if(e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.altKey||e.metaKey||e.ctrlKey||document.activeElement?.matches?.('input:not([type=range]),select,textarea,[contenteditable]'))return
+ if(k==='i'&&!e.repeat){e.preventDefault();toggleMini();return}
  if(k==='k'&&!e.repeat){e.preventDefault();show('camera');return}
  if(k==='q'&&!e.repeat){e.preventDefault();toggleCamera();return}
  if(k==='j'&&!e.repeat){e.preventDefault();cycleVehicleCamera();return}
@@ -526,7 +573,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
  if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift','e','n','m','h','t','x','g','c','b'].includes(k)){
    e.preventDefault()
    if(e.repeat)return
-   keys.add(k)
+   acceptPlayKey(k)
    if(viewing==='windows'&&(k==='arrowright'||k==='arrowleft'))browseWindows(k==='arrowright'?1:-1)
    if(k==='c'&&!crossing)toggleView('bank')
    if(k==='g'&&!crossing)toggleView()
@@ -534,7 +581,7 @@ addEventListener('keydown',(e:KeyboardEvent)=>{
    if(k==='x')exitButton.onclick()
    if(k==='m')openAtlas()
    if(k==='n'){
-    if(aboard()||mode==='local')currentJourney()
+    if(runKey())currentJourney()
     else show('nearby')
    }
    if(k==='b')show('guide')
@@ -546,14 +593,15 @@ addEventListener('keyup',(e:KeyboardEvent)=>keys.delete(e.key.toLowerCase()))
 addEventListener('blur',()=>{keys.clear();clearCameraTouches()})
 function saveSession(){rememberGameTime();savePosition()}
 addEventListener('pagehide',saveSession)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSession();clearCameraTouches();keys.clear();last=performance.now();audioPause(document.hidden||!!panel)})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSession();clearCameraTouches();keys.clear();last=performance.now();audioPause(document.hidden)})
 let drag=null
 function look(dx,dy){
- if(viewing||mode==='intro'||panel||crossing)return
+ if(viewing||mode==='intro'||!sceneInput()||crossing)return
  manualLookAt=performance.now();turnPlayer(dx*.004*sensitivity(),-dy*.003*sensitivity()*vertical())
 }
 cvs.onpointerdown=e=>{
- if(document.pointerLockElement||panel||mode==='intro'||(e.pointerType==='mouse'&&e.button>0))return
+ if(document.pointerLockElement||!sceneInput()||mode==='intro'||(e.pointerType==='mouse'&&e.button>0))return
+ if(livePanel()&&e.pointerType==='mouse')cvs.focus({preventScroll:true})
  if(cameraTouchDown(e))return
  if(drag)return
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:0};cvs.setPointerCapture(e.pointerId)
@@ -573,11 +621,11 @@ cvs.onpointerup=e=>{
 }
 // Pointer lock bypasses drag setup. Handle the gesture independently of drag.
 cvs.ondblclick=e=>{
- if(e.button===0&&(!e.pointerType||e.pointerType==='mouse'))flipLook()
+ if(!panel&&e.button===0&&(!e.pointerType||e.pointerType==='mouse'))flipLook()
 }
 cvs.onpointercancel=cvs.onlostpointercapture=e=>{cameraTouchEnd(e);if(drag?.id===e.pointerId)drag=null}
 cvs.onwheel=e=>{
- if(panel||!thirdAvailable()||e.ctrlKey||e.metaKey||!e.deltaY)return
+ if(!sceneInput()||!thirdAvailable()||e.ctrlKey||e.metaKey||!e.deltaY)return
  e.preventDefault()
  const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?500:1)
  zoomPerspective(delta)
@@ -601,6 +649,7 @@ let gameReady=false,pendingGameLaunch:(()=>void)|null=null
 function recoverGraphics(){
  if(mapOnly)return
  // A graphics failure must not discard an Atlas already open at startup.
+ if(windowMap||splitMap)closeAtlas()
  const readingAtlas=panel==='atlas'
  mapOnly=true
  pendingGameLaunch=null
@@ -613,7 +662,7 @@ function recoverGraphics(){
  $('load').textContent='3D graphics are unavailable. Explore the map, field guide and timetables here, or reload to retry WebGL.'
  $('enter').disabled=false
  $('enter').textContent='Browse city map'
- $('enter').onclick=()=>show('places')
+$('enter').onclick=()=>show('places')
  $('chooseExperience').textContent='Retry 3D'
  $('chooseExperience').onclick=()=>location.reload()
  if(readingAtlas){panel='atlas';atlasFromMenu=false;atlasFrame.focus()}
@@ -625,6 +674,8 @@ function tick(now){
  const repaint=pausedRedraw&&!document.hidden
  if(repaint)pausedRedraw=false
  if(blink&&!document.hidden){
+  if(panel==='atlas'||windowMap){atlasFromMenu=false;closeAtlas()}
+  if(panel)resume()
   advanceBlink(now)
   sceneCamera=camera(.016)
   draw(sec,sceneCamera,train,travelers,traffic)
@@ -633,29 +684,37 @@ function tick(now){
  else if(mode==='intro'&&!panel&&!document.hidden&&titleFrame(now)){
   requestAnimationFrame(tick);return
  }
- else if((!panel||panel==='camera')&&!document.hidden){
-  if(mode!=='intro'&&!panel){
+ else if(!document.hidden&&(mode!=='intro'||!panel||panel==='camera')){
+  if(mode!=='intro'){
     if(!slowWarned&&delta>0&&delta<1){
      slowFor=Math.max(0,slowFor+(delta>0.1?delta:-delta*2))
-     if(slowFor>6){slowWarned=true;notify('3D is running slowly. Open Map to explore without moving.')}
+     if(slowFor>6){slowWarned=true;notify('3D is running slowly. Try a shorter draw distance in Settings.')}
     }
-    changeClock(delta)
-    rememberGameTime()
-    if(crowdActive){roadClock+=Math.min(delta,.25);advanceWave(Math.min(delta,.25))}
-    refresh(true)
-    if(seventhTour)updateSeventhTour()
+    if(crowdActive&&!simulation.paused){roadClock+=Math.min(delta,.25);advanceWave(Math.min(delta,.25))}
+    advanceSimulation(delta)
     let dt=Math.min(delta,.16)
-    if(blink)dt=0
-    applyMotion(dt)
-    while(dt>0&&!crossing){move(Math.min(.025,dt));dt-=.025}
+    if(!sceneInput())dt=0
+    if(dt)applyMotion(dt)
+    // Keep collision probes within the original 4.9 m/s sprint interval.
+    const step=Math.min(.025,.1225/footSpeed('run'))
+    while(dt>0&&!crossing){move(Math.min(step,dt));dt-=step}
   }
-  if(mode!=='intro'&&!panel&&now>=nextPositionSave){savePosition();nextPositionSave=now+1000}
+  if(mode!=='intro'&&now>=nextPositionSave){savePosition();nextPositionSave=now+1000}
   const cam=blendZoomView(interpolate(camera(Math.min(delta,.16)),now),Math.min(delta,.16))
   sceneCamera=cam
-  draw(sec,cam,train,travelers,traffic)
-  if(mode!=='intro'&&!panel){updateHud(cam);soundFrame(cam);recordFrame(delta,now);if(crowdActive)waveReport(delta)}
- }else if(repaint&&sceneCamera&&mode!=='intro'){
-  draw(sec,sceneCamera,train,travelers,traffic)
+  // A compact pair or enlarged sheet covers the playfield. Keep movement,
+  // camera, clock, alarms and passenger updates live behind it.
+  const sceneVisible=splitMap||panel!=='atlas'&&!panelExpanded&&!pairCoversScene
+  if(sceneVisible||repaint)draw(sec,cam,train,travelers,traffic)
+  if(mode!=='intro'){
+   if(sceneVisible)updateHud(cam)
+   else if(panel!=='atlas'){electricNotice();paintSimulation();paintRide()}
+   if(windowMap)sendMapPulse(now)
+   if(panel)refreshLivePanel(now)
+   else livePage=''
+   if(!simulation.paused)soundFrame(cam)
+   if(!panel){recordFrame(delta,now);if(crowdActive)waveReport(delta)}
+  }
  }
  requestAnimationFrame(tick)
 }

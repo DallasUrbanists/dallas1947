@@ -18,7 +18,7 @@ function uiDetect():UIProfile|'uncertain'{
 const moveSide=()=>uiPrefs.moveSide==='left'?'left':'right'
 const lookSide=()=>moveSide()==='left'?'right':'left'
 
-// Preferences change input rates only. World distances and speed limits stay fixed.
+// Player preferences never change vehicle speeds or world distances.
 const reduced=()=>uiPrefs.reduced??uiMedia('(prefers-reduced-motion: reduce)')
 const sensitivity=()=>Number(uiPrefs.gain||100)/100
 const vertical=()=>uiPrefs.invert?-1:1
@@ -39,7 +39,7 @@ for(const event of ['pointerdown','pointermove','pointerup','pointercancel','key
  document.addEventListener(event,wakeHud,true)
 function updateHudIdle(){
  if(!uiPrefs.idleHide||hudIdle)return
- if(panel||mode==='intro'||keys.size||drag||touchPoints.size||walkPad.pointer!=null||walkPad.x||walkPad.y){wakeHud();return}
+ if(rideTarget&&rideTarget.stage!=='riding'||simulation.paused||simulation.rate!==1||panel||mode==='intro'||keys.size||drag||touchPoints.size||walkPad.pointer!=null||walkPad.x||walkPad.y){wakeHud();return}
  if(performance.now()-lastHudInput>=2000){
   hudIdle=true;$('hud').setAttribute('data-idle','true')
  }
@@ -47,6 +47,7 @@ function updateHudIdle(){
 function applyHudPrefs(){
  wakeHud()
  const hud=$('hud')
+ $('miniToggle').setAttribute('aria-pressed',String(!!uiPrefs.miniEnabled))
  hud.setAttribute('data-labels',String(hudOn('labels')))
  hud.setAttribute('data-info',String(hudOn('infoBox')))
  const alpha=clamp(Number(uiPrefs.hudOpacity)||100,10,100)
@@ -88,6 +89,8 @@ for(const name of ['fullscreenchange','webkitfullscreenchange'])document.addEven
 for(const name of ['fullscreenerror','webkitfullscreenerror'])document.addEventListener(name,()=>syncFullscreen('Fullscreen was blocked by your browser.'))
 
 function layoutSticks(){
+ $('sheet').setAttribute('data-move',moveSide())
+ if(panel)measurePlayfield()
  $('walkPad').setAttribute('data-side',moveSide())
  $('gyroBtn').setAttribute('data-side',lookSide())
  for(const side of ['left','right'])$('move-'+side)?.setAttribute('aria-pressed',String(moveSide()===side))
@@ -95,11 +98,11 @@ function layoutSticks(){
 function uiSetProfile(p:UIProfile,remember=false){
  resetTouch()
  uiProfile=p
+ if(document.body)document.body.dataset.input=p
  layoutSticks()
  if(p!=='touch'){disableMotion();autoTried=false}
  else if(mode!=='intro')autoMotion()
  if(remember){uiPrefs.profile=p;uiSave()}
- if(document.body)document.body.dataset.input=p
  keys.clear();drag=null
  if(p==='touch'&&(capturing||fallbackLook))releaseLook(false)
  applyComfort()
@@ -199,9 +202,44 @@ let dialogHeight=0,dialogMotion:Animation|null=null
 function resetDialogMotion(){
  dialogMotion?.cancel();dialogMotion=null;dialogHeight=0
 }
+// Offset the projection into the uncovered rectangle, without changing the
+// player's heading, lens preferences, follow distance or backing buffer.
+let playOffset=[0,0],playShift=[0,0,0,0],lastProjection=0
+function playFieldOffset(rect,width,height){
+ if(rect.width>=width*.8)return [0,clamp(1-rect.top/height,0,.7)]
+ return [rect.left+(rect.width||0)/2<width/2?rect.right/width:rect.left/width-1,0]
+}
+function measurePlayfield(){
+ const rect=livePanel()&&$('dialog').getBoundingClientRect?.()
+ if(splitMap){
+  const b=atlasDialog.getBoundingClientRect?.()
+  playOffset=b?playFieldOffset(b,innerWidth,innerHeight):[0,0]
+ }else if(windowMap&&mapPlace){
+  const m=mapPlace
+  let left=0,right=innerWidth
+  for(const b of [rect,{left:m.x,right:m.x+m.w}])if(b){
+   if(b.left+b.right<innerWidth)left=Math.max(left,b.right)
+   else right=Math.min(right,b.left)
+  }
+  playOffset=[right>left?(left+right)/innerWidth-1:0,0]
+ }else playOffset=rect?playFieldOffset(rect,innerWidth,innerHeight):[0,0]
+}
+function framePlayfield(benchmark){
+ const now=performance.now(),instant=benchmark||mode==='intro'||reduced()
+ const amount=instant?1:1-Math.exp(-Math.max(0,now-lastProjection)/65)
+ lastProjection=now
+ for(let i=0;i<2;i++){
+  const target=!benchmark&&(livePanel()||windowMap||splitMap)?playOffset[i]:0
+  playShift[i]=Math.abs(playShift[i]-target)<.001?target:mix(playShift[i],target,amount)
+ }
+}
+addEventListener('resize',measurePlayfield)
 function measureDialog(){
  const box=$('dialog')
  if($('sheet').hidden||!box.getBoundingClientRect)return
+ measurePlayfield()
+ const top=$('panelBar').offsetHeight
+ if(top)box.style.setProperty?.('--ride-top',top+'px')
  const from=dialogMotion?box.getBoundingClientRect().height:dialogHeight
  dialogMotion?.cancel();dialogMotion=null
  const to=box.getBoundingClientRect().height
@@ -213,34 +251,59 @@ function measureDialog(){
 }
 if(typeof ResizeObserver!=='undefined'){
  const observer=new ResizeObserver(measureDialog)
+ new ResizeObserver(()=>{if(panelPlace)layoutPanel();measurePlayfield()}).observe(document.getElementById('dialog'))
  observer.observe(document.getElementById('dialogBody'))
+}
+// Keep input ownership explicit. Only these nonmodal panels share the playfield.
+const playPanels=new Set(['game-menu','settings','camera','controls','graphics','hud-settings','passenger'])
+// The Seventh car shares its journey page with the on-foot line picker.
+const shuttleJourneyOpen=which=>which==='lines'&&aboard()
+function livePanel(which=panel){
+ return (playPanels.has(which)||pairedPanel(which)||shuttleJourneyOpen(which))&&mode!=='intro'&&!mapOnly&&!viewing&&!trial&&!blink
+}
+function sceneInput(){
+ return !blink&&(!panel||livePanel()||panel==='atlas'&&(splitMap||mapWalk.size>0))
 }
 function uiBeforePanel(which:string){
  uiRemember(which)
+ if(compactPair()&&!pairedPanel(which))closeAtlas()
+ if(!pairedPanel(which)&&which!=='atlas'&&which!=='passenger'&&!shuttleJourneyOpen(which)&&!uiReturning)travelTabs.clear()
  resetTouch()
  if(!panel){saveSession();resetDialogMotion();uiFocus=document.activeElement}
  disposeMap()
  if(which!=='input-choice')uiPending=null
 }
 function uiAfterPanel(which){
- $('intro').inert=true;$('hud').inert=true;cvs.inert=true
+ const live=livePanel(which)
+ $('intro').inert=true;$('hud').inert=!live;cvs.inert=!live
+ $('sheet').setAttribute('data-live',String(live))
+ $('hud').setAttribute('data-live',String(live))
+ $('dialog').setAttribute('aria-modal',String(!live&&!windowMap))
  $('sheet').setAttribute('data-view',which)
- const travel=mode!=='intro'&&['nearby','passenger','transit','streetcars','interurbans','railroads','coaches','buses','location','timetable','neighborhoods'].includes(which)
- $('sheet').setAttribute('data-travel',String(travel))
- const name=which==='neighborhoods'&&mode!=='intro'?'Places':screenNames[which]||'Visitor information'
+ $('sheet').setAttribute('data-travel','false')
+ const name=shuttleJourneyOpen(which)?'Current journey':which==='neighborhoods'&&mode!=='intro'?'Places':screenNames[which]||'Visitor information'
  $('panelTitle').textContent=name
- $('close').textContent=mode==='intro'?'Title screen':'Resume'
+ $('close').textContent=mode==='intro'?'Title screen':'Close'
+ $('simBar').hidden=mode==='intro'||mapOnly
+ ridePaint='';paintRide()
+ paintSimulation()
  $('dialog').setAttribute('aria-label',name)
  $('back').textContent='‹  Back'
  $('back').hidden=!uiTrail.length;$('uiTabs').hidden=!uiMapPages.includes(which)
  for(const [id,p] of uiMapTabs)$(id).setAttribute('aria-pressed',String(which===p))
+ paintPair();layoutPanel();if(windowMap)layoutMap()
+ bindCompanionTools();syncCompanion()
+ raiseWindow(false)
  $('dialog').scrollTop=0;$('close').focus({preventScroll:true});measureDialog()
 }
 function openGameMenu(){show('game-menu')}
 function uiClearPanel(){
+ travelTabs.clear()
  uiTrail.length=0
+ windowDrag=null
  resetTouch()
- disposeMap();resetDialogMotion();panel='';uiPending=null;$('sheet').hidden=true;$('intro').inert=false;$('hud').inert=false;cvs.inert=false
+ $('hud').setAttribute('data-live','false')
+ disposeMap();resetDialogMotion();panel='';uiPending=null;$('sheet').hidden=true;compactHeader();$('intro').inert=false;$('hud').inert=false;cvs.inert=false
 }
 function uiRestoreFocus(){
  if(mode==='intro'){if(uiFocus&&uiFocus.isConnected!==false)uiFocus.focus();else $('enter').focus()}
@@ -249,7 +312,7 @@ function uiRestoreFocus(){
  uiFocus=null
 }
 function uiTrap(e:KeyboardEvent){
- if(!panel||e.key!=='Tab')return false
+ if(!panel||e.key!=='Tab'||!panelExpanded&&(windowMap||livePanel()))return false
  const nodes=[...($('dialog').querySelectorAll?.('button:not([disabled]),a[href],summary,input:not([disabled]),select:not([disabled]),[tabindex="0"]')||[])].filter((x:any)=>x.getClientRects?.().length&&!x.closest('[hidden]')) as HTMLElement[]
  if(!nodes.length)return false
  const a=document.activeElement,first=nodes[0],last=nodes.at(-1)

@@ -1,4 +1,15 @@
-/* Only the embedded, paused game uses this chrome. */
+/* Only the embedded game uses this chrome. */
+.playMap #playTime:not([hidden]){display:flex;align-items:center}
+.playMap #playTime button{display:block;min-width:44px;height:44px;padding:0 4px;background:none;border:0;color:#ffdf9f;font:600 19px/1.15 system-ui;cursor:pointer}
+.playMap #playTime #playClock{font-size:13px;font-variant-numeric:tabular-nums;min-width:130px}
+.playMap #playTime button:hover{background:#285447}
+.playMap #playTime button:disabled{opacity:.6}
+@media(max-width:450px){
+ .playMap:has(#playTime:not([hidden])) header .top{width:calc(100% - 8px);gap:2px}
+ .playMap:has(#playTime:not([hidden])) #playTitle{display:none}
+ .playMap #playTime #playClock{min-width:88px;font-size:12px}
+ .playMap #playTime{flex:1;justify-content:center}
+}
 .playMap #playClock{color:#ffdf9f;font-weight:600;font-variant-numeric:tabular-nums;font-size:13px}
 .playMap .top{width:calc(100% - 40px)}
 .playMap #playTitle{font-size:25px}
@@ -82,7 +93,7 @@
 }
 @media(max-width:370px){
  .playMap main>nav button[data-play]{font-size:13px;padding:0 8px}
- .playMap:has(#playBack:not([hidden])) #playClock{display:none}
+ .playMap:has(#playTime:not([hidden])) #playTitle{display:none}
  .playMap #gmInfo .tripFields{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-height:500px) and (min-width:551px){
@@ -90,4 +101,64 @@
  .playMap #game-map #gmInfo{top:10px;max-height:calc(100% - 20px);width:min(330px,48%)}
  .playMap #game-map:has(#gmInfo:not([hidden])) #gmScale{visibility:hidden}
  .playMap #gmLayers{max-height:calc(100% - 68px)}
+}
+
+.playMap #playWindow:not([hidden]){min-height:44px;padding:0 14px;color:#fff4da;background:#ffffff12;border:1px solid #ffffff66;border-radius:6px;font:600 14px "Segoe UI",sans-serif;cursor:pointer}
+.playMap #playWindow:hover{background:#ffffff29}
+.playMap:has(#playWindow:not([hidden])) #playTime{margin-right:auto}
+
+.playMap.windowedMap #playTitle{display:none}
+.playMap.windowedMap #game-map .gmZoom{bottom:46px}
+
+/* Follow stays distinct from free panning, including in a compact game map. */
+.playMap #gmLocate[aria-pressed=true]{background:#165646;color:white;border-color:#103e35}
+.playMap #gmLocate[aria-pressed=false]{background:#fffaf0;color:#164965;border-color:#b9ae91}
+.playMap #gmLocate[aria-pressed=false]:hover{background:#f1ecda}
+.playMap #gmPin{font-variant-numeric:tabular-nums;white-space:nowrap}
+.playMap.compactGame #playTitle{display:none}
+.playMap.compactGame #playWindow{padding:0 8px;min-width:44px}
+.playMap.compactGame>header .top{gap:4px;width:calc(100% - 14px)}
+.playMap.compactGame #playTime{margin:auto;min-width:0}
+.playMap.compactGame #playClock{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:480px){
+ .playMap.compactGame>header .top{gap:1px;width:calc(100% - 6px)}
+ .playMap.compactGame #playWindow{font-size:13px;padding-inline:5px}
+ .playMap.compactGame :is(#back,#playBack){font-size:13px;padding-inline:3px;min-width:44px}
+ .playMap.compactGame #playTime #playClock{font-size:11px;padding:0;min-width:72px}
+ .playMap.compactGame #playTime{flex:1;justify-content:center}
+ .playMap #game-map .gmTools button{min-height:44px}
+}
+@media(max-height:400px){
+ .playMap #game-map .gmZoom{display:grid;grid-template-columns:44px 44px}
+ .playMap #game-map .gmTools button{min-height:44px}
+ .playMap #game-map:has(#gmLayers:not([hidden])) .gmZoom{visibility:hidden}
+ .playMap #gmBar{max-width:calc(100% - 120px)}
+}
+@media(max-height:400px) and (max-width:550px){
+ .playMap #game-map #gmInfo,.playMap #game-map #gmLayers{top:6px;max-height:calc(100% - 12px);width:calc(100% - 16px);left:8px;right:auto;z-index:6}
+ .playMap #game-map:has(:is(#gmInfo,#gmLayers):not([hidden])) :is(.gmTools,.gmZoom,#gmBar){visibility:hidden}
+}
+/* Paired transit uses the parent clock and journey bar. */
+.playMap.windowedMap.pairedMap>header{display:none}
+.playMap.windowedMap.pairedMap main>nav{min-height:46px;padding:1px 6px}
+.playMap.windowedMap.pairedMap #game-map .gmZoom{bottom:12px}
+.playMap #closePair:not([hidden]){
+ display:flex;order:5;align-items:center;justify-content:center;flex:0 0 44px;height:44px;padding:0;
+ font:24px/1 system-ui;border:0;background:transparent;color:#15463c;border-radius:5px
+}
+.playMap #closePair:hover{background:#e4e6d6}
+.playMap #closePair::after{display:none}
+@media(max-width:400px){
+ .playMap.windowedMap.pairedMap main>nav{gap:2px;padding-inline:3px}
+ .playMap.windowedMap.pairedMap main>nav button[data-play]{padding-inline:7px}
+ .playMap main>nav:has(#gmSearch:focus) #closePair{visibility:hidden}
+}
+
+/* Keep the game search target large even when the label collapses. */
+.playMap main>nav #atlasSearch{min-width:46px;min-height:46px}
+.playMap main>nav #atlasSearch button{flex:none;min-width:44px;min-height:44px}
+.playMap main>nav #gmSearch{min-height:44px;font-size:16px}
+.playMap main>nav #atlasSearch button:focus-visible{outline:3px solid #93401e;outline-offset:-3px}
+@media(max-width:540px){
+ .playMap main>nav #atlasSearch:not(:focus-within){max-width:46px}
 }
