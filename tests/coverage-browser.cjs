@@ -45,10 +45,10 @@ async function run(){
    await p.fill('#streetPriorities input','Ferris Plaza')
    await p.click('.spRows summary')
    assert.match(await p.innerText('.spRows'),/Record/)
-   if(inventory.find(r=>r.street==='Record').draft){
+   if(inventory.find(r=>r.street==='Record'&&!r.roadId)?.draft){
     assert.equal(await p.locator('.spSection').count(),6)
     for(const name of ['Harwood','Akard']){
-     if(!inventory.find(r=>r.street===name).draft)continue
+     if(!inventory.find(r=>r.street===name&&!r.roadId)?.draft)continue
      await p.fill('#streetPriorities input',name)
      const card=p.locator('.spRows details').filter({has:p.locator('summary strong',{hasText:name})}).first()
      await card.locator('summary').click()

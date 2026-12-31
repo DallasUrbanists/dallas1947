@@ -90,11 +90,20 @@ export function buildAtlas({trinity,city,records,through,coaches,terrain,api,rai
  const photosData=JSON.stringify(photoCollection(records,survey)).replaceAll('<','\\u003c')
  function priorityInventory(){
   const inventory=JSON.parse(read('street-priorities.json'))
+  const slugs=new Set()
   for(const row of inventory.streets){
-   if(!row.draft || row.roadId)continue
+   if(row.visitor){
+    if(slugs.has(row.visitor.slug))throw Error('Duplicate visitor street '+row.street)
+    slugs.add(row.visitor.slug)
+   }
+   if(row.roadId)continue
+   if(['in-progress','blocked'].includes(row.status)&&!(/^[a-z0-9-]+$/.test(row.visitor?.slug||'')&&row.visitor.story&&row.visitor.limits&&row.visitor.name&&row.visitor.type))
+    throw Error('Missing visitor progress for '+row.street)
+   if(!row.draft)continue
    const draft=JSON.parse(read('drafts/'+row.draft+'-draft.json'))
    row.sections=draft.segments.filter(s=>s.section).map(s=>({
-    block:s.id.split('-').slice(-2).map(n=>n[0].toUpperCase()+n.slice(1)).join(' to '),
+    block:s.section.block||s.id.split('-').slice(-2).map(n=>n[0].toUpperCase()+n.slice(1)).join(' to '),
+    points:s.trace,
     ...s.section
    }))
   }

@@ -147,6 +147,7 @@ const streetPages=(()=>{
  function match(r,s){
   return filters.every(([id,,,get])=>{
    if(!values[id]||(!atlasAudit.on&&(reviewOnly.has(id)||values[id]==='Unknown')))return true
+   if(r.slug&&!['type','paving'].includes(id))return false
    const list=r.simple&&id!=='type'&&id!=='missing'?[]:get(r,s)
    return (list.length?list:[null]).some(v=>text(v||'Unknown')===text(values[id]))
   })
@@ -163,6 +164,35 @@ const streetPages=(()=>{
    return words.every(w=>terms.includes(w))
   })
   return targets.length?targets:words.every(w=>r.terms.includes(w))?r.rows:[]
+ }
+ // Keep partial streets out of registered coverage and game routing.
+ let progress
+ function drafts(){
+  return progress??=streetPriorities.streets.filter(r=>r.visitor&&!r.roadId).map(r=>{
+   const rows=(r.sections||[]).map(s=>{
+    const [from,to]=s.block.split(' to ')
+    return {...s,from,to,pieces:[{paving:s.provisionalFt+' ft'}]}
+   })
+   const extent=rows.length?rows[0].from+' to '+rows.at(-1).to+' · '+rows.length+(rows.length===1?' block':' blocks'):'Route under study'
+   const intersections=Object.fromEntries(rows.flatMap(s=>[s.from,s.to]).map(n=>[n,n]))
+   return {...r.visitor,street:r.street,id:'progress-'+r.visitor.slug,rows,extent,intersections,color:'#176951'}
+  })
+ }
+ function draftMap(r,close=false){
+  if(!r.rows.length)return ''
+  return '<div class="rdMap">'+chart(r,close?r.rows[0]:null,close,true)+'</div>'
+ }
+ function progressPage(root,r){
+  document.title=r.name+' · Streets · Dallas 1947'
+  root.innerHTML=`<button class="rdBack" data-go="streets">← All streets</button>
+   <div class="rdHeading"><div><div class="overline">In progress · March 2, 1947</div>
+    <h1>${esc(r.name)}</h1></div></div>
+   <div class="rdProgress"><div class="rdSheet">${draftMap(r)}
+   <div class="rdBody"><h2>${esc(r.extent)}</h2><p>${esc(r.story)}</p>
+   <h3>What remains uncertain</h3><p>${esc(r.limits)}</p></div></div>
+   ${r.rows.length?`<div class="rdRead"><h2>Block by block</h2>
+   <p>These pavement widths are estimates for the 1947 model. The map shows only the blocks listed here.</p>
+   <dl>${r.rows.map(s=>`<dt>${esc(s.block)}</dt><dd>${s.provisionalFt} ft</dd>`).join('')}</dl></div>`:''}</div>`
  }
  function directory(root){
   const heading={streets:'Streets',junctions:'Intersections'}[kind]
@@ -199,8 +229,10 @@ const streetPages=(()=>{
     $('#rdCount').textContent=cards.length+' of '+rows.length+' '+'intersections'
     return
    }
+   const pending=drafts()
+   const named=pending.filter(r=>[r.name,r.street].some(n=>text(n)===q))
    const exact=data.filter(r=>(!values.type||values.type===r.type)&&[r.id,r.name,...r.aliases].some(v=>text(v)===text(query)))
-   for(const r of exact.length?exact:data){
+   for(const r of named.length?[]:exact.length?exact:data){
     if(r.simple){
      if(!match(r)||!q.split(' ').every(w=>w==='street'||r.terms.includes(w)))continue
      const segment=r.rows.find(s=>text(s.id)===q)
@@ -222,8 +254,17 @@ const streetPages=(()=>{
      <div class="rdReview auditOnly"><b>Street existence by segment</b>${n} probable · ${r.rows.filter(s=>s.existence==='Inferred').length} inferred · ${r.rows.filter(s=>!s.existence).length} unknown</div>
      <strong>${t?esc(endpoint(r,t)):'View street'} →</strong></div></article>`)
    }
+   for(const r of named.length?named:exact.length?[]:pending){
+    if(!q.split(' ').every(w=>text(r.name+' '+r.extent).includes(w)))continue
+    if(r.rows.length?!r.rows.some(s=>match(r,s)):!match({...r,simple:true}))continue
+    targets.push(path(r))
+    cards.push(`<article class="rdCard" style="--accent:var(--green)">${draftMap(r)}
+      <div class="rdBody"><div class="overline">In progress</div>
+      <h2><button data-go="${path(r)}">${esc(r.name)}</button></h2>
+      <p>${esc(r.extent)}</p><p>${esc(r.story)}</p><strong>Explore progress →</strong></div></article>`)
+   }
    $('#rdCards').innerHTML=cards.join('')||'<p>No matching streets. Try a cross street or clear the filters.</p>'
-   $('#rdCount').textContent=cards.length+' of '+data.length+' streets'
+   $('#rdCount').textContent=cards.length+' of '+(data.length+pending.length)+' streets'
    $('#rdReset').hidden=!(query||Object.values(values).some(Boolean))
   }
   $('.biKinds').onclick=e=>{
@@ -326,6 +367,8 @@ const streetPages=(()=>{
  }
  function preview(id,code,close=false){
   prepareData()
+  const draft=drafts().find(d=>d.id===id)
+  if(draft)return draftMap(draft,close)
   const r=data.find(row=>row.id===id)
   if(r&&!r.simple){
    const segment=code?r.rows.find(s=>short(s.id)===code):close?r.rows[0]:null
@@ -360,6 +403,8 @@ const streetPages=(()=>{
    if(t)requestAnimationFrame(()=>$('#rdRows [aria-pressed=true]')?.focus({preventScroll:true}))
   }
   if(!id)return directory(root)
+  const draft=drafts().find(d=>d.id===id)
+  if(draft)return progressPage(root,draft)
   const record=city.streetRegister.junctions[id]||(r?.simple?r:null)
   if(record&&(!code||s)){
    if(!query)kind=record.area?'streets':'junctions'
@@ -383,7 +428,7 @@ const streetPages=(()=>{
  }
  function mapPaths(id,block){
   prepareData()
-  const road=data.find(r=>r.id===id)
+  const road=data.find(r=>r.id===id)||drafts().find(r=>r.id===id)
   if(road?.rows.length)return road.rows.filter(s=>!block||short(s.id)===block).map(s=>s.points).filter(p=>p.length)
   const record=city.streetRegister.junctions[id]||road
   if(!record)return []
@@ -397,5 +442,5 @@ const streetPages=(()=>{
   })
   return [[center]]
  }
- return {before,show,preview,mapPaths,auditChanged,get detail(){return route.startsWith('streets/')},get returnLink(){return returnLink}}
+ return {drafts,before,show,preview,mapPaths,auditChanged,get detail(){return route.startsWith('streets/')},get returnLink(){return returnLink}}
 })()
