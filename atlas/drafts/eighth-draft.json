@@ -1,0 +1,3362 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      35278,
+      85195,
+      44106,
+      35272,
+      58847,
+      84444,
+      58846,
+      108357,
+      119959,
+      119964,
+      119963,
+      119958,
+      60566,
+      119957,
+      60565,
+      119956,
+      49688,
+      50370,
+      61380,
+      91083,
+      50374,
+      91084,
+      96074,
+      50367,
+      96073,
+      50366,
+      96075,
+      96081,
+      50380,
+      50382,
+      50384
+    ],
+    "ways": [
+      1433945511,
+      9982032,
+      9982027,
+      9951604,
+      9951605
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Frances east toward Forest Avenue Road",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "eighth-lillian",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Use Frances as the far side of the 3400 block for 3418. Do not extend to Gilpin on the 1953 paving or assume the Cliffdale and Marlborough pieces on the 1950 map were open in 1947. Check the Rosemont shift on the plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-westmoreland",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Use Frances as the far side of the 3400 block for 3418. Do not extend to Gilpin on the 1953 paving or assume the Cliffdale and Marlborough pieces on the 1950 map were open in 1947. Check the Rosemont shift on the plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-jester",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Use Frances as the far side of the 3400 block for 3418. Do not extend to Gilpin on the 1953 paving or assume the Cliffdale and Marlborough pieces on the 1950 map were open in 1947. Check the Rosemont shift on the plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-barnett",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Use Frances as the far side of the 3400 block for 3418. Do not extend to Gilpin on the 1953 paving or assume the Cliffdale and Marlborough pieces on the 1950 map were open in 1947. Check the Rosemont shift on the plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-ravinia",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Use Frances as the far side of the 3400 block for 3418. Do not extend to Gilpin on the 1953 paving or assume the Cliffdale and Marlborough pieces on the 1950 map were open in 1947. Check the Rosemont shift on the plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-rosemont-south",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Use Frances as the far side of the 3400 block for 3418. Do not extend to Gilpin on the 1953 paving or assume the Cliffdale and Marlborough pieces on the 1950 map were open in 1947. Check the Rosemont shift on the plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-montclair",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-windomere",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-edgefield",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-clinton",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-winnetka",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-willomet",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-polk",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-tyler",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-vernon",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-van-buren",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-llewellyn",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-adams",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-bishop",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-madison",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-zang",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-beckley",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-crawford",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-patton",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-denver",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-lake-cliff",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-starr",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-lansing",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-marsalis",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-lancaster",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-ewing",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-jefferson",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-eads",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Use transit link-2 across the later freeway between the Jefferson draft and Eads. Check D301 and a pre-freeway aerial for local approaches. Reject express lane branches.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-cliff",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-anthony",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-denley",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-oak-cliff-cemetery",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-moore",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-hutchins",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Treat the 1973 bend and later rail station area as proxies. Link-10 heads toward Corinth but misses the saved crossing. Confirm the turn on a track sheet. Use the 1800 and 1900 extension listings and district 442 for the approach only. Exclude the later fork to Eleventh.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-monaghan-vicinity",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Treat the 1973 bend and later rail station area as proxies. Link-10 heads toward Corinth but misses the saved crossing. Confirm the turn on a track sheet. Use the 1800 and 1900 extension listings and district 442 for the approach only. Exclude the later fork to Eleventh.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-corinth",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Treat the 1973 bend and later rail station area as proxies. Link-10 heads toward Corinth but misses the saved crossing. Confirm the turn on a track sheet. Use the 1800 and 1900 extension listings and district 442 for the approach only. Exclude the later fork to Eleventh.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-santa-fe",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Treat the 1973 bend and later rail station area as proxies. Link-10 heads toward Corinth but misses the saved crossing. Confirm the turn on a track sheet. Use the 1800 and 1900 extension listings and district 442 for the approach only. Exclude the later fork to Eleventh.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-parkway",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Treat the 1973 bend and later rail station area as proxies. Link-10 heads toward Corinth but misses the saved crossing. Confirm the turn on a track sheet. Use the 1800 and 1900 extension listings and district 442 for the approach only. Exclude the later fork to Eleventh.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "eighth-rockefeller-approach",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.",
+      "note": "Treat the 1973 bend and later rail station area as proxies. Link-10 heads toward Corinth but misses the saved crossing. Confirm the turn on a track sheet. Use the 1800 and 1900 extension listings and district 442 for the approach only. Exclude the later fork to Eleventh.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "eighth-lillian",
+      "from": "eighth-lillian-start",
+      "to": "eighth-lillian-end",
+      "trace": [
+        [
+          -23700.945,
+          10752.097
+        ],
+        [
+          -23488.282,
+          10752.278
+        ],
+        [
+          -23266.581,
+          10752.097
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        0,
+        434.36
+      ],
+      "section": {
+        "block": "Frances to Lillian",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 96080,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 61383,
+            "year": 2025,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 1354288785,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          96080,
+          61383
+        ],
+        "ways": [
+          1354288785
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-westmoreland",
+      "from": "eighth-westmoreland-start",
+      "to": "eighth-westmoreland-end",
+      "trace": [
+        [
+          -23266.581,
+          10752.097
+        ],
+        [
+          -23051.858,
+          10753.043
+        ],
+        [
+          -22858.128,
+          10753.516
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        434.36,
+        842.82
+      ],
+      "section": {
+        "block": "Lillian to Westmoreland",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 96079,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 61382,
+            "year": 2025,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 1354288785,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          96079,
+          61382
+        ],
+        "ways": [
+          1354288785
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-jester",
+      "from": "eighth-jester-start",
+      "to": "eighth-jester-end",
+      "trace": [
+        [
+          -22858.128,
+          10753.516
+        ],
+        [
+          -22824.195,
+          10754.025
+        ],
+        [
+          -22789.278,
+          10753.843
+        ],
+        [
+          -22625.424,
+          10754.134
+        ],
+        [
+          -22418.292,
+          10754.134
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        842.82,
+        1282.66
+      ],
+      "section": {
+        "block": "Westmoreland to Jester",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50373,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 50372,
+            "year": 2025,
+            "widthFt": 25
+          },
+          {
+            "id": 96078,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 9951608,
+            "type": "residential"
+          },
+          {
+            "id": 1354288785,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50373,
+          50372,
+          96078
+        ],
+        "ways": [
+          9951608,
+          1354288785
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-barnett",
+      "from": "eighth-barnett-start",
+      "to": "eighth-barnett-end",
+      "trace": [
+        [
+          -22418.292,
+          10754.134
+        ],
+        [
+          -22217.984,
+          10754.425
+        ],
+        [
+          -22007.656,
+          10754.753
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        1282.66,
+        1693.3
+      ],
+      "section": {
+        "block": "Jester to Barnett",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 96077,
+            "year": 2025,
+            "widthFt": 25
+          },
+          {
+            "id": 50276,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 9951608,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          96077,
+          50276
+        ],
+        "ways": [
+          9951608
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-ravinia",
+      "from": "eighth-ravinia-start",
+      "to": "eighth-ravinia-end",
+      "trace": [
+        [
+          -22007.656,
+          10754.753
+        ],
+        [
+          -21800.279,
+          10754.425
+        ],
+        [
+          -21560.782,
+          10754.716
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        1693.3,
+        2140.17
+      ],
+      "section": {
+        "block": "Barnett to Ravinia",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 96076,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 50364,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9951608,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          96076,
+          50364
+        ],
+        "ways": [
+          9951608
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-rosemont-south",
+      "from": "eighth-rosemont-south-start",
+      "to": "eighth-rosemont-south-end",
+      "trace": [
+        [
+          -15127.784,
+          10871.735
+        ],
+        [
+          -15105.469,
+          10871.663
+        ],
+        [
+          -15081.495,
+          10871.663
+        ],
+        [
+          -14994.511,
+          10873.118
+        ],
+        [
+          -14751.05,
+          10872.026
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        2140.17,
+        2516.92
+      ],
+      "section": {
+        "block": "Waverly to Rosemont south",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50279,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9951614,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50279
+        ],
+        "ways": [
+          9951614
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-montclair",
+      "from": "eighth-montclair-start",
+      "to": "eighth-montclair-end",
+      "trace": [
+        [
+          -14748.191,
+          10713.017
+        ],
+        [
+          -14558.303,
+          10714.073
+        ],
+        [
+          -14363.773,
+          10714.8
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        2516.92,
+        2901.34
+      ],
+      "section": {
+        "block": "Rosemont north to Montclair",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 91082,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 61354,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1553769799,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91082,
+          61354
+        ],
+        "ways": [
+          1553769799
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-windomere",
+      "from": "eighth-windomere-start",
+      "to": "eighth-windomere-end",
+      "trace": [
+        [
+          -14363.773,
+          10714.8
+        ],
+        [
+          -14173.639,
+          10716.62
+        ],
+        [
+          -13985.441,
+          10716.656
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        2901.34,
+        3279.68
+      ],
+      "section": {
+        "block": "Montclair to Windomere",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 91081,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 49656,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1553769799,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91081,
+          49656
+        ],
+        "ways": [
+          1553769799
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-edgefield",
+      "from": "eighth-edgefield-start",
+      "to": "eighth-edgefield-end",
+      "trace": [
+        [
+          -13985.441,
+          10716.656
+        ],
+        [
+          -13797.151,
+          10715.528
+        ],
+        [
+          -13610.337,
+          10715.856
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        3279.68,
+        3654.79
+      ],
+      "section": {
+        "block": "Windomere to Edgefield",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 91080,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50351,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657072,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91080,
+          50351
+        ],
+        "ways": [
+          505657072
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-clinton",
+      "from": "eighth-clinton-start",
+      "to": "eighth-clinton-end",
+      "trace": [
+        [
+          -13610.337,
+          10715.856
+        ],
+        [
+          -13604.005,
+          10715.892
+        ],
+        [
+          -13417.252,
+          10717.529
+        ],
+        [
+          -13227.394,
+          10718.403
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        3654.79,
+        4037.74
+      ],
+      "section": {
+        "block": "Edgefield to Clinton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 91079,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50356,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657072,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91079,
+          50356
+        ],
+        "ways": [
+          505657072
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-winnetka",
+      "from": "eighth-winnetka-start",
+      "to": "eighth-winnetka-end",
+      "trace": [
+        [
+          -13227.394,
+          10718.403
+        ],
+        [
+          -13129.038,
+          10718.73
+        ],
+        [
+          -13033.08,
+          10720.586
+        ],
+        [
+          -12851.429,
+          10724.043
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        4037.74,
+        4413.76
+      ],
+      "section": {
+        "block": "Clinton to Winnetka",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50355,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 91078,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657072,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50355,
+          91078
+        ],
+        "ways": [
+          505657072
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-willomet",
+      "from": "eighth-willomet-start",
+      "to": "eighth-willomet-end",
+      "trace": [
+        [
+          -12851.429,
+          10724.043
+        ],
+        [
+          -12659.45,
+          10724.479
+        ],
+        [
+          -12469.838,
+          10723.824
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        4413.76,
+        4795.35
+      ],
+      "section": {
+        "block": "Winnetka to Willomet",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50348,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 91077,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657072,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50348,
+          91077
+        ],
+        "ways": [
+          505657072
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-polk",
+      "from": "eighth-polk-start",
+      "to": "eighth-polk-end",
+      "trace": [
+        [
+          -12469.838,
+          10723.824
+        ],
+        [
+          -12178.92,
+          10729.719
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        4795.35,
+        5086.33
+      ],
+      "section": {
+        "block": "Willomet to Polk",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50346,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657072,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50346
+        ],
+        "ways": [
+          505657072
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-tyler",
+      "from": "eighth-tyler-start",
+      "to": "eighth-tyler-end",
+      "trace": [
+        [
+          -12178.92,
+          10729.719
+        ],
+        [
+          -12057.328,
+          10728.882
+        ],
+        [
+          -11615.003,
+          10731.538
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        5086.33,
+        5650.26
+      ],
+      "section": {
+        "block": "Polk to Tyler",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50345,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657072,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50345
+        ],
+        "ways": [
+          505657072
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-vernon",
+      "from": "eighth-vernon-start",
+      "to": "eighth-vernon-end",
+      "trace": [
+        [
+          -11615.003,
+          10731.538
+        ],
+        [
+          -11053.36,
+          10737.506
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        5650.26,
+        6211.93
+      ],
+      "section": {
+        "block": "Tyler to Vernon",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50342,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657072,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50342
+        ],
+        "ways": [
+          505657072
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-van-buren",
+      "from": "eighth-van-buren-start",
+      "to": "eighth-van-buren-end",
+      "trace": [
+        [
+          -11053.36,
+          10737.506
+        ],
+        [
+          -10888.029,
+          10734.995
+        ],
+        [
+          -10717.228,
+          10736.086
+        ],
+        [
+          -10492.977,
+          10737.033
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        6211.93,
+        6772.34
+      ],
+      "section": {
+        "block": "Vernon to Van Buren",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50338,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657072,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50338
+        ],
+        "ways": [
+          505657072
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-llewellyn",
+      "from": "eighth-llewellyn-start",
+      "to": "eighth-llewellyn-end",
+      "trace": [
+        [
+          -10492.977,
+          10737.033
+        ],
+        [
+          -10285.108,
+          10738.488
+        ],
+        [
+          -9933.485,
+          10741.217
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        6772.34,
+        7331.85
+      ],
+      "section": {
+        "block": "Van Buren to Llewellyn",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50334,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657072,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50334
+        ],
+        "ways": [
+          505657072
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-adams",
+      "from": "eighth-adams-start",
+      "to": "eighth-adams-end",
+      "trace": [
+        [
+          -9933.485,
+          10741.217
+        ],
+        [
+          -9356.228,
+          10742.418
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        7331.85,
+        7909.11
+      ],
+      "section": {
+        "block": "Llewellyn to Adams",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50333,
+            "year": 2023,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505657072,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50333
+        ],
+        "ways": [
+          505657072
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-bishop",
+      "from": "eighth-bishop-start",
+      "to": "eighth-bishop-end",
+      "trace": [
+        [
+          -9356.228,
+          10742.418
+        ],
+        [
+          -8770.15,
+          10743.8
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        7909.11,
+        8495.19
+      ],
+      "section": {
+        "block": "Adams to Bishop",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50083,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1553769762,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50083
+        ],
+        "ways": [
+          1553769762
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-madison",
+      "from": "eighth-madison-start",
+      "to": "eighth-madison-end",
+      "trace": [
+        [
+          -8770.15,
+          10743.8
+        ],
+        [
+          -8208.938,
+          10748.858
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        8495.19,
+        9056.42
+      ],
+      "section": {
+        "block": "Bishop to Madison",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50079,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1553769762,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50079
+        ],
+        "ways": [
+          1553769762
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-zang",
+      "from": "eighth-zang-start",
+      "to": "eighth-zang-end",
+      "trace": [
+        [
+          -8208.938,
+          10748.858
+        ],
+        [
+          -7650.368,
+          10752.169
+        ],
+        [
+          -7597.379,
+          10752.679
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        9056.42,
+        9667.99
+      ],
+      "section": {
+        "block": "Madison to Zang",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50080,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50076,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 505657060,
+            "type": "residential"
+          },
+          {
+            "id": 1553769762,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50080,
+          50076
+        ],
+        "ways": [
+          505657060,
+          1553769762
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-beckley",
+      "from": "eighth-beckley-start",
+      "to": "eighth-beckley-end",
+      "trace": [
+        [
+          -7597.379,
+          10752.679
+        ],
+        [
+          -7090.108,
+          10754.061
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        9667.99,
+        10175.26
+      ],
+      "section": {
+        "block": "Zang to Beckley",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50074,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9951621,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50074
+        ],
+        "ways": [
+          9951621
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-crawford",
+      "from": "eighth-crawford-start",
+      "to": "eighth-crawford-end",
+      "trace": [
+        [
+          -7090.108,
+          10754.061
+        ],
+        [
+          -7064.567,
+          10744.601
+        ],
+        [
+          -7037.427,
+          10732.411
+        ],
+        [
+          -6697.422,
+          10525.773
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        10175.26,
+        10630.13
+      ],
+      "section": {
+        "block": "Beckley to Crawford",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50266,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1082015558,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50266
+        ],
+        "ways": [
+          1082015558
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-patton",
+      "from": "eighth-patton-start",
+      "to": "eighth-patton-end",
+      "trace": [
+        [
+          -6697.422,
+          10525.773
+        ],
+        [
+          -6409.977,
+          10344.713
+        ],
+        [
+          -6274.922,
+          10244.614
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        10630.13,
+        11137.95
+      ],
+      "section": {
+        "block": "Crawford to Patton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50055,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 49977,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9982031,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50055,
+          49977
+        ],
+        "ways": [
+          9982031
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-denver",
+      "from": "eighth-denver-start",
+      "to": "eighth-denver-end",
+      "trace": [
+        [
+          -6274.922,
+          10244.614
+        ],
+        [
+          -6253.253,
+          10237.082
+        ],
+        [
+          -6228.695,
+          10227.367
+        ],
+        [
+          -6201.555,
+          10214.304
+        ],
+        [
+          -6178.595,
+          10201.205
+        ],
+        [
+          -5914.264,
+          10045.253
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        11137.95,
+        11550.76
+      ],
+      "section": {
+        "block": "Patton to Denver",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49770,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 9982025,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49770
+        ],
+        "ways": [
+          9982025
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-lake-cliff",
+      "from": "eighth-lake-cliff-start",
+      "to": "eighth-lake-cliff-end",
+      "trace": [
+        [
+          -5914.264,
+          10045.253
+        ],
+        [
+          -5693.239,
+          9909.604
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        11550.76,
+        11810.09
+      ],
+      "section": {
+        "block": "Denver to Lake Cliff",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 58566,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 9982025,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          58566
+        ],
+        "ways": [
+          9982025
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-starr",
+      "from": "eighth-starr-start",
+      "to": "eighth-starr-end",
+      "trace": [
+        [
+          -5693.239,
+          9909.604
+        ],
+        [
+          -5540.419,
+          9816.782
+        ],
+        [
+          -5462.595,
+          9766.969
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        11810.09,
+        12081.29
+      ],
+      "section": {
+        "block": "Lake Cliff to Starr",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49879,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 49829,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 9982025,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49879,
+          49829
+        ],
+        "ways": [
+          9982025
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-lansing",
+      "from": "eighth-lansing-start",
+      "to": "eighth-lansing-end",
+      "trace": [
+        [
+          -5462.595,
+          9766.969
+        ],
+        [
+          -5254.572,
+          9642.018
+        ],
+        [
+          -5229.184,
+          9628.555
+        ],
+        [
+          -5203.857,
+          9618.912
+        ],
+        [
+          -5171.492,
+          9610.762
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        12081.29,
+        12413.17
+      ],
+      "section": {
+        "block": "Starr to Lansing",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49818,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 9982025,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49818
+        ],
+        "ways": [
+          9982025
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-marsalis",
+      "from": "eighth-marsalis-start",
+      "to": "eighth-marsalis-end",
+      "trace": [
+        [
+          -5171.492,
+          9610.762
+        ],
+        [
+          -5134.301,
+          9603.011
+        ],
+        [
+          -5110.727,
+          9600.028
+        ],
+        [
+          -5094.651,
+          9599.591
+        ],
+        [
+          -5077.101,
+          9599.082
+        ],
+        [
+          -4871.845,
+          9597.808
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        12413.17,
+        12713.82
+      ],
+      "section": {
+        "block": "Lansing to Marsalis",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49592,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 197635289,
+            "type": "secondary"
+          },
+          {
+            "id": 9982025,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49592
+        ],
+        "ways": [
+          197635289,
+          9982025
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-lancaster",
+      "from": "eighth-lancaster-start",
+      "to": "eighth-lancaster-end",
+      "trace": [
+        [
+          -4871.845,
+          9597.808
+        ],
+        [
+          -4642.522,
+          9595.297
+        ],
+        [
+          -4413.475,
+          9594.315
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        12713.82,
+        13172.21
+      ],
+      "section": {
+        "block": "Marsalis to Lancaster",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 87985,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 49409,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 197635289,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          87985,
+          49409
+        ],
+        "ways": [
+          197635289
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-ewing",
+      "from": "eighth-ewing-start",
+      "to": "eighth-ewing-end",
+      "trace": [
+        [
+          -4413.475,
+          9594.315
+        ],
+        [
+          -4194.295,
+          9594.461
+        ],
+        [
+          -3967.923,
+          9594.861
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        13172.21,
+        13617.76
+      ],
+      "section": {
+        "block": "Lancaster to Ewing",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 87984,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 49804,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1413076861,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          87984,
+          49804
+        ],
+        "ways": [
+          1413076861
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-jefferson",
+      "from": "eighth-jefferson-start",
+      "to": "eighth-jefferson-end",
+      "trace": [
+        [
+          -3967.923,
+          9594.861
+        ],
+        [
+          -3666.696,
+          9597
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-jeff-2",
+          "estimate-9f8031b9f9ea2d"
+        ]
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        13617.76,
+        13918.99
+      ],
+      "section": {
+        "block": "Ewing to Jefferson",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 59559,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 681805616,
+            "type": "secondary"
+          },
+          {
+            "id": 599487814,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59559
+        ],
+        "ways": [
+          681805616,
+          599487814
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-eads",
+      "from": "eighth-eads-start",
+      "to": "eighth-eads-end",
+      "trace": [
+        [
+          -3666.696,
+          9597
+        ],
+        [
+          -3109,
+          9595
+        ],
+        [
+          -3005,
+          9587
+        ],
+        [
+          -2959,
+          9579
+        ],
+        [
+          -2852,
+          9580
+        ],
+        [
+          -2833.941,
+          9577.432
+        ],
+        [
+          -2806.094,
+          9591.55
+        ],
+        [
+          -2733.464,
+          9592.205
+        ],
+        [
+          -2632.004,
+          9593.187
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-jeff-2",
+          "estimate-9f8031b9f9ea2d"
+        ],
+        [
+          "estimate-9f8031b9f9ea2d"
+        ],
+        [],
+        [],
+        [
+          "estimate-ca761c5df42a2d"
+        ],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        13918.99,
+        14958.26
+      ],
+      "section": {
+        "block": "Jefferson to Eads",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 62372,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 49802,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 49686,
+            "year": 2020,
+            "widthFt": 44
+          },
+          {
+            "id": 49684,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1416297618,
+            "type": "secondary"
+          },
+          {
+            "id": 90703743,
+            "type": "secondary"
+          },
+          {
+            "id": 39771819,
+            "type": "secondary"
+          },
+          {
+            "id": 39771810,
+            "type": "secondary"
+          },
+          {
+            "id": 1596809298,
+            "type": "secondary"
+          },
+          {
+            "id": 1595461669,
+            "type": "secondary"
+          },
+          {
+            "id": 197635291,
+            "type": "secondary"
+          },
+          {
+            "id": 681805611,
+            "type": "secondary"
+          },
+          {
+            "id": 599487813,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62372,
+          49802,
+          49686,
+          49684
+        ],
+        "ways": [
+          1416297618,
+          90703743,
+          39771819,
+          39771810,
+          1596809298,
+          1595461669,
+          197635291,
+          681805611,
+          599487813
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-cliff",
+      "from": "eighth-cliff-start",
+      "to": "eighth-cliff-end",
+      "trace": [
+        [
+          -2632.004,
+          9593.187
+        ],
+        [
+          -2189.003,
+          9592.714
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        14958.26,
+        15401.26
+      ],
+      "section": {
+        "block": "Eads to Cliff",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49630,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1416297617,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49630
+        ],
+        "ways": [
+          1416297617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-anthony",
+      "from": "eighth-anthony-start",
+      "to": "eighth-anthony-end",
+      "trace": [
+        [
+          -2189.003,
+          9592.714
+        ],
+        [
+          -1965.397,
+          9592.132
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        15401.26,
+        15624.86
+      ],
+      "section": {
+        "block": "Cliff to Anthony",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49629,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1416297617,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49629
+        ],
+        "ways": [
+          1416297617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-denley",
+      "from": "eighth-denley-start",
+      "to": "eighth-denley-end",
+      "trace": [
+        [
+          -1965.397,
+          9592.132
+        ],
+        [
+          -1769.976,
+          9591.477
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        15624.86,
+        15820.29
+      ],
+      "section": {
+        "block": "Anthony to Denley",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 58578,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1416297617,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          58578
+        ],
+        "ways": [
+          1416297617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-oak-cliff-cemetery",
+      "from": "eighth-oak-cliff-cemetery-start",
+      "to": "eighth-oak-cliff-cemetery-end",
+      "trace": [
+        [
+          -1769.976,
+          9591.477
+        ],
+        [
+          -1635.382,
+          9590.749
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        15820.29,
+        15954.88
+      ],
+      "section": {
+        "block": "Denley to Oak Cliff Cemetery",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 105946,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 857432395,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          105946
+        ],
+        "ways": [
+          857432395
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-moore",
+      "from": "eighth-moore-start",
+      "to": "eighth-moore-end",
+      "trace": [
+        [
+          -1635.382,
+          9590.749
+        ],
+        [
+          -1481.332,
+          9589.949
+        ],
+        [
+          -1390.015,
+          9589.185
+        ],
+        [
+          -1367.547,
+          9589.548
+        ],
+        [
+          -1351.871,
+          9591.295
+        ],
+        [
+          -1333.245,
+          9596.062
+        ],
+        [
+          -1317.6,
+          9601.556
+        ],
+        [
+          -1306.013,
+          9608.287
+        ],
+        [
+          -1298.452,
+          9614.109
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        15954.88,
+        16297.25
+      ],
+      "section": {
+        "block": "Oak Cliff Cemetery to Moore",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49696,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 857432395,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49696
+        ],
+        "ways": [
+          857432395
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-hutchins",
+      "from": "eighth-hutchins-start",
+      "to": "eighth-hutchins-end",
+      "trace": [
+        [
+          -1298.452,
+          9614.109
+        ],
+        [
+          -1281.393,
+          9627.572
+        ],
+        [
+          -1258.402,
+          9647.949
+        ],
+        [
+          -1241.805,
+          9660.538
+        ],
+        [
+          -1231.877,
+          9668.835
+        ],
+        [
+          -1212.636,
+          9681.897
+        ],
+        [
+          -1185.957,
+          9698.781
+        ],
+        [
+          -1158.51,
+          9714.209
+        ],
+        [
+          -1124.362,
+          9731.965
+        ],
+        [
+          -1082.806,
+          9752.851
+        ],
+        [
+          -1046.415,
+          9770.68
+        ],
+        [
+          -982.176,
+          9798.88
+        ],
+        [
+          -825.145,
+          9860.264
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        16297.25,
+        16834.07
+      ],
+      "section": {
+        "block": "Moore to Hutchins",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 103522,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 48575,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 49643,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1442075723,
+            "type": "secondary"
+          },
+          {
+            "id": 1429397587,
+            "type": "secondary"
+          },
+          {
+            "id": 852598669,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          103522,
+          48575,
+          49643
+        ],
+        "ways": [
+          1442075723,
+          1429397587,
+          852598669
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-monaghan-vicinity",
+      "from": "eighth-monaghan-vicinity-start",
+      "to": "eighth-monaghan-vicinity-end",
+      "trace": [
+        [
+          -825.145,
+          9860.264
+        ],
+        [
+          -756.91,
+          9886.826
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        16834.07,
+        16907.29
+      ],
+      "section": {
+        "block": "Hutchins to Monaghan vicinity",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49826,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 852598668,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49826
+        ],
+        "ways": [
+          852598668
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-corinth",
+      "from": "eighth-corinth-start",
+      "to": "eighth-corinth-end",
+      "trace": [
+        [
+          -756.91,
+          9886.826
+        ],
+        [
+          -377.441,
+          10034.846
+        ],
+        [
+          -365.792,
+          10039.322
+        ],
+        [
+          -247.765,
+          10084.514
+        ],
+        [
+          -206.056,
+          10102.088
+        ],
+        [
+          -163.978,
+          10121.009
+        ],
+        [
+          -126.756,
+          10139.748
+        ],
+        [
+          -87.137,
+          10160.38
+        ],
+        [
+          31.505,
+          10227.258
+        ],
+        [
+          137.084,
+          10287.478
+        ],
+        [
+          220.932,
+          10337.072
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        16907.29,
+        17986.36
+      ],
+      "section": {
+        "block": "Monaghan vicinity to Corinth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 85198,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 49628,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 600897527,
+            "type": "secondary"
+          },
+          {
+            "id": 450284849,
+            "type": "secondary"
+          },
+          {
+            "id": 852598668,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          85198,
+          49628
+        ],
+        "ways": [
+          600897527,
+          450284849,
+          852598668
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-santa-fe",
+      "from": "eighth-santa-fe-start",
+      "to": "eighth-santa-fe-end",
+      "trace": [
+        [
+          220.932,
+          10337.072
+        ],
+        [
+          262.026,
+          10343.549
+        ],
+        [
+          537.146,
+          10495.39
+        ],
+        [
+          552.023,
+          10503.613
+        ],
+        [
+          631.599,
+          10545.312
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        17986.36,
+        18449.04
+      ],
+      "section": {
+        "block": "Corinth to Santa Fe",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50012,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 84443,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 1079460876,
+            "type": "tertiary"
+          },
+          {
+            "id": 421602460,
+            "type": "tertiary"
+          },
+          {
+            "id": 600897494,
+            "type": "tertiary"
+          },
+          {
+            "id": 1148674829,
+            "type": "tertiary"
+          },
+          {
+            "id": 600897527,
+            "type": "secondary"
+          },
+          {
+            "id": 601227063,
+            "type": "tertiary"
+          },
+          {
+            "id": 450284849,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50012,
+          84443
+        ],
+        "ways": [
+          1079460876,
+          421602460,
+          600897494,
+          1148674829,
+          600897527,
+          601227063,
+          450284849
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-parkway",
+      "from": "eighth-parkway-start",
+      "to": "eighth-parkway-end",
+      "trace": [
+        [
+          631.599,
+          10545.312
+        ],
+        [
+          697.251,
+          10583.118
+        ],
+        [
+          738.161,
+          10602.621
+        ],
+        [
+          839.775,
+          10659.638
+        ],
+        [
+          881.853,
+          10694.533
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        18449.04,
+        18741.3
+      ],
+      "section": {
+        "block": "Santa Fe to Parkway",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49942,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 35167,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 9982029,
+            "type": "tertiary"
+          },
+          {
+            "id": 421602462,
+            "type": "tertiary"
+          },
+          {
+            "id": 421602460,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49942,
+          35167
+        ],
+        "ways": [
+          9982029,
+          421602462,
+          421602460
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "eighth-rockefeller-approach",
+      "from": "eighth-rockefeller-approach-start",
+      "to": "eighth-rockefeller-approach-end",
+      "trace": [
+        [
+          881.853,
+          10694.533
+        ],
+        [
+          1005.228,
+          10754.68
+        ],
+        [
+          1068.975,
+          10787.282
+        ],
+        [
+          1103.738,
+          10805.403
+        ],
+        [
+          1123.378,
+          10818.575
+        ],
+        [
+          1151.625,
+          10841.826
+        ],
+        [
+          1176.367,
+          10865.586
+        ],
+        [
+          1194.194,
+          10883.415
+        ],
+        [
+          1203.661,
+          10895.787
+        ],
+        [
+          1221.796,
+          10918.819
+        ],
+        [
+          1238.823,
+          10944.763
+        ],
+        [
+          1254.191,
+          10976.092
+        ],
+        [
+          1263.289,
+          10996.359
+        ],
+        [
+          1271.865,
+          11018.409
+        ],
+        [
+          1278.412,
+          11039.55
+        ],
+        [
+          1285.174,
+          11067.786
+        ],
+        [
+          1289.692,
+          11096.677
+        ],
+        [
+          1293.411,
+          11136.884
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.",
+      "stationFt": [
+        18741.3,
+        19386.59
+      ],
+      "section": {
+        "block": "Parkway to Rockefeller approach",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 103795,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 103796,
+            "year": 2017,
+            "widthFt": 44
+          },
+          {
+            "id": 35608,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 26475916,
+            "type": "tertiary"
+          },
+          {
+            "id": 26475915,
+            "type": "tertiary"
+          },
+          {
+            "id": 9982029,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          103795,
+          103796,
+          35608
+        ],
+        "ways": [
+          26475916,
+          26475915,
+          9982029
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "eighth-ravinia-end",
+      "to": "eighth-rosemont-south-start",
+      "ft": 6434.06,
+      "kind": "separate runs",
+      "source": "1937 scan 1572, 1944–45 scan 4794 and 1950 city districts 472 and 468",
+      "reason": "Both guides mark Waverly to Ravinia unopened. Later short sections at Cliffdale and Marlborough cannot prove when those pieces opened. Check both ends on 1945 and 1948 aerials."
+    },
+    {
+      "from": "eighth-rosemont-south-end",
+      "to": "eighth-montclair-start",
+      "ft": 159.03,
+      "kind": "offset",
+      "source": "Dallas 50279 and 91082, 1950 city districts 467–468",
+      "reason": "The two approaches shift along Rosemont. Check the plat before adding the turn."
+    }
+  ]
+}

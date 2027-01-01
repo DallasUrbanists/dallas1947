@@ -3,6 +3,9 @@ import assert from 'node:assert/strict'
 // Reviewed World Map spellings only. Never strip arbitrary suffixes (Bryan
 // Parkway and Bryan Street, for example, are different alignments).
 const spellings={
+ eighth:['Eighth','East Eighth','West Eighth','W 8th St','E 8th St'],
+ burlington:['Burlington','Burlington Blvd'],
+ brooklyn:['Brooklyn','E Brooklyn Ave','W Brooklyn Ave'],
  throckmorton:['Throckmorton','Throckmorton St'],
  columbia:['Columbia','Columbia Ave'],
  bishop:['Bishop','N Bishop Ave','S Bishop Ave'],

@@ -2190,7 +2190,7 @@
       "rank": 46,
       "group": 2,
       "street": "Brooklyn",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         10,
@@ -2211,13 +2211,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "brooklyn",
+      "note": "Check the Tyler and Llewellyn gaps on the Oak Cliff Sanborn sheets and 1945 and 1948 aerials. Compare both turns at Rosemont and Edgefield and Hampton against track plans. Check 353 and Ravinia on subdivision plats and the D301/11 bend against Beckley lots. Separate 1948 paving from earlier street widths.",
+      "visitor": {
+        "slug": "brooklyn",
+        "name": "Brooklyn Avenue",
+        "type": "Avenue",
+        "story": "Streetcars turned off Marlborough onto Brooklyn and ran west to Superior. The avenue went farther, past Pierce to Ravinia. Going east, the house numbers counted down to Beckley and began again on the other side. Beyond Rockwood and Cumberland, a grocery stood near Storey and the listings continued to 353.",
+        "limits": "The drawing follows the later streets with an older bend restored at Beckley. Look for shifts along Rosemont and Edgefield. The guides mention Tyler but leave long stretches without house numbers. The gaps near Tyler and between Llewellyn and Adams mark places where the route a traveler could take is still uncertain. The last bend east of Storey is only a guide to the last houses.",
+        "directory": {
+          "label": "1941 guide to East and West Brooklyn",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/"
+        }
+      }
     },
     {
       "rank": 47,
       "group": 2,
       "street": "Burlington",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         11,
@@ -2238,13 +2251,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "burlington",
+      "note": "Check the Bishop heading against the Tyler and Buckalew reverse listings and the dedication in ordinance index p.37. Locate both Chalmers corners and the last lot near Ravinia on a 1945 aerial and the 1957 paving plans. Compare 1949 plans with track sheets at Polk, Edgefield and Waverly before assigning lanes or widths.",
+      "visitor": {
+        "slug": "burlington",
+        "name": "Burlington Boulevard",
+        "type": "Boulevard",
+        "story": "From Tyler, streetcars followed Burlington past Polk, Winnetka, Edgefield and Montclair to Waverly. At Clinton, a shopper could stop at a grocery at 1303. Beyond the streetcar turn the boulevard continued west past Hampton and Pierce toward Ravinia.",
+        "limits": "The 1930 guide starts at Tyler. A later heading puts the start east of Bishop, yet the first houses listed are in the 900 block near Tyler. The map starts there and shows the two corners at Chalmers separately. It follows one side of the divided road near Winnetka. The present paving there dates from after 1947.",
+        "directory": {
+          "label": "1941 Burlington Boulevard listings",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/"
+        }
+      }
     },
     {
       "rank": 48,
       "group": 2,
       "street": "Eighth",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         5,
@@ -2264,7 +2290,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "eighth",
+      "note": "Compare 3418 and both sides of the Ravinia–Waverly break with 1945 and 1948 aerials and the 1952 paving roll. Check the Rosemont offset and Patton bend on plats. Test Jefferson to Eads and the Moore turn on track sheets. Register the 1950 district 442 blocks to the Rock Island and river surveys before tracing the extension past Rockefeller to Avenues J and K and beyond Forest Avenue Road. Check ordinance index pp.22 and 41 for widths.",
+      "visitor": {
+        "slug": "eighth",
+        "name": "Eighth Street",
+        "type": "Street",
+        "story": "Beckley divided East and West Eighth. Going east from Beckley, you would pass Crawford and Patton before reaching the shops near Eads. The Eighth Street Grocery stood at 1127. Beyond Cliff, the guide lists Harllee School at 1216 and Oak Cliff Cemetery at 1300. Farther east, it names Avenues J and K and Forest Avenue Road.",
+        "limits": "West Eighth was not a through route. The 1944–45 guide says it stopped between Waverly and Ravinia. The 1950 map shows pieces inside that gap, but their opening dates are unclear. The drawing also leaves the turn on Rosemont visible. Frances bounds the last listed western block. East of Corinth, the line follows a later road toward Rockefeller. The old extension beyond it still needs locating.",
+        "directory": {
+          "label": "1944–45 East and West Eighth listings",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/"
+        }
+      }
     },
     {
       "rank": 49,
