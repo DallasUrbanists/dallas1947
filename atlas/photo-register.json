@@ -502,8 +502,12 @@
     },
     {
       "id": "elm-f046",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "palace-campaign-3ddf25f1-c857-4570-99e5-dd4f712bb9c3",
+        "until": "2027-01-02T00:46:06.622Z"
+      }
     },
     {
       "id": "elm-f047",
