@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ murphy:[null],
  browder:['estimate-255bcee2af7936','estimate-af0f32eba18d28','trace-browder-cedars','trace-browder-south','return-browder',null],
  olive:['trace-olive'],
  market:['return-market'],
@@ -28,7 +29,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -262,7 +263,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -374,6 +375,18 @@ if(slug==='browder'){
  history[0].note+=' Santa Fe listing places the end between Gould and McKee. Dallas 51791 does not reach the tie. See https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=203 .'
  history[2].note+=' Exclude 33070 toward Corsicana (1962) and 33714 and 87885 at McKee. No proof of continuous access.'
  history[4].note+=' Modern secondary ways east of the study line do not replace the Marilla control. Check City Hall acquisition plans and index p. 230.'
+}
+if(slug==='murphy'){
+ const [south,north]=segments
+ assert.deepEqual(south.ties.sort(),['IN-008','IN-024'])
+ assert.deepEqual(north.ties.sort(),['IN-008','IN-043'])
+ assert.deepEqual(south.section.readings.map(p=>[p.id,p.widthFt]),[[87049,null],[84806,null]])
+ assert.deepEqual(south.section.access,[{id:9977929,type:'service'}])
+ assert.equal(osm.ways.find(w=>w.way===9977929).tags.motor_vehicle,'destination')
+ assert.deepEqual(north.comparison,{pavement:[],ways:[],cbd:[]})
+ const guide=' 1944-45 directory p. 1386 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1380/ lists separate North and South headings before Murray.'
+ history[0].note+=guide+' WPA guide https://digital.library.unt.edu/ark:/67531/metadc28336/m1/373/ places Santa Fe at the head of Murphy. Modern Murphy Drive is a driveway. Check Murphy Plaza action https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=223 .'
+ history[1].note+=guide+' Whittle side entrance at 111. Check vacation plat against the redevelopment described in https://flashbackdallas.com/2016/02/08/main-murphy-ca-1907/ . No modern street match.'
 }
 // Check each section before copying a visitor draft, including one-block streets.
 for(const s of segments){

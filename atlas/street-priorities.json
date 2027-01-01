@@ -790,7 +790,7 @@
       "rank": 15,
       "group": 1,
       "street": "Murphy",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "Former City National Bank (1201–1207 Main / 100, 110 N Murphy)"
       ],
@@ -808,7 +808,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "murphy",
+      "note": "Directory and WPA guide support both ends. Check 1947 Sanborn and traffic orders for entrances, directions and curb lines, then confirm Main–Elm vacation date against bank redevelopment plats and the separate south action (index p. 223). Register both faces and verify exports before promotion.",
+      "visitor": {
+        "slug": "murphy",
+        "name": "Murphy Street",
+        "type": "Street",
+        "story": "Main divided Murphy into two short blocks. The 1944–45 directory lists a side entrance to the Whittle Building at 111 North Murphy and a waffle shop south of Main. At Commerce the Santa Fe Building stood at the head of the street.",
+        "limits": "The map ends at Elm and Commerce. Only the southern block has a modern street match. Its driveway rules cannot tell us how cars moved in 1947. Both blocks use an estimated width of 36 feet. The exact curbs and entrances still need checking.",
+        "directory": {
+          "label": "Dallas City Directory, 1944–45, p. 1386",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1380/"
+        }
+      }
     },
     {
       "rank": 16,

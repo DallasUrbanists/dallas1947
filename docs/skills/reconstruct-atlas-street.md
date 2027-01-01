@@ -207,3 +207,7 @@ Check both ties even when grid is empty. Olive has IN-051 and IN-211 but no inde
 ### Read the destination street in reverse
 
 Search the cross street entry for the side and neighboring intersections. Santa Fe places Browder between Gould and McKee. Keep that finding even when modern geometry stops short. Check spillover from both sides of each break and test the pedestrian approach independently.
+
+### Check suffix changes before accepting an empty name search
+
+Compare the spatial names with the named query. Murphy Drive is way 9977929, a destination driveway between Commerce and Main. Refresh the cache key when adding a suffix. Test both unknown Dallas widths and the empty northern block separately. Keep crosswalks out of the roadway match.
