@@ -3,13 +3,7 @@
   "unmatched": {
     "pavement": [
       60859,
-      109296,
-      109295,
-      46598,
       89106,
-      46486,
-      46210,
-      45696,
       60861,
       60862,
       21132,
@@ -24,14 +18,6 @@
       20949
     ],
     "ways": [
-      1055035650,
-      866633403,
-      1067810741,
-      1055035651,
-      419780873,
-      223883757,
-      223883756,
-      223883753,
       1136604628,
       90307329,
       90307426,
@@ -114,45 +100,57 @@
       "measured1947WidthFt": null
     },
     {
+      "id": "cedarsprings-gillespie",
+      "sheets": "Dallas ordinance index pp.60,62 and 1941 listing at 3015. Route 25, estimate-51182823db73f5 and link-18. Compare route 8 p48-cedar, plan 291.02 and signals 1313 and 1311.",
+      "note": "Use the road estimate over the creek. The 1978 divided approaches locate the bend only. Check the bridge plans for deck position, curb lines and grade.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-turtle-creek-at-bowen",
+      "sheets": "Dallas ordinance index pp.60,62 and 1941 listing at 3015. Route 25, estimate-51182823db73f5 and link-18. Compare route 8 p48-cedar, plan 291.02 and signals 1313 and 1311.",
+      "note": "Use the shared Turtle Creek approach on plan 291.02 between the two signals, ending at the Bowen draft tie. Reject the diagonal route 25 shortcut to Hood. Verify the 1947 alignment and naming on bridge and parkway plans.",
+      "measured1947WidthFt": null
+    },
+    {
       "id": "cedarsprings-sale",
       "sheets": "Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.",
-      "note": "Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.",
+      "note": "Follow the Bowen tie and p48-cedar. Compare the creek approach past 3015 with bridge sheets. Check both sides of the turn at Throckmorton against track plans.",
       "measured1947WidthFt": null
     },
     {
       "id": "cedarsprings-hood",
       "sheets": "Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.",
-      "note": "Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.",
+      "note": "Follow the Bowen tie and p48-cedar. Compare the creek approach past 3015 with bridge sheets. Check both sides of the turn at Throckmorton against track plans.",
       "measured1947WidthFt": null
     },
     {
       "id": "cedarsprings-welborn",
       "sheets": "Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.",
-      "note": "Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.",
+      "note": "Follow the Bowen tie and p48-cedar. Compare the creek approach past 3015 with bridge sheets. Check both sides of the turn at Throckmorton against track plans.",
       "measured1947WidthFt": null
     },
     {
       "id": "cedarsprings-oak-lawn",
       "sheets": "Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.",
-      "note": "Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.",
+      "note": "Follow the Bowen tie and p48-cedar. Compare the creek approach past 3015 with bridge sheets. Check both sides of the turn at Throckmorton against track plans.",
       "measured1947WidthFt": null
     },
     {
       "id": "cedarsprings-reagan",
       "sheets": "Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.",
-      "note": "Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.",
+      "note": "Follow the Bowen tie and p48-cedar. Compare the creek approach past 3015 with bridge sheets. Check both sides of the turn at Throckmorton against track plans.",
       "measured1947WidthFt": null
     },
     {
       "id": "cedarsprings-throckmorton",
       "sheets": "Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.",
-      "note": "Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.",
+      "note": "Follow the Bowen tie and p48-cedar. Compare the creek approach past 3015 with bridge sheets. Check both sides of the turn at Throckmorton against track plans.",
       "measured1947WidthFt": null
     },
     {
       "id": "cedarsprings-knight",
       "sheets": "Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.",
-      "note": "Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.",
+      "note": "Follow the Bowen tie and p48-cedar. Compare the creek approach past 3015 with bridge sheets. Check both sides of the turn at Throckmorton against track plans.",
       "measured1947WidthFt": null
     },
     {
@@ -1189,15 +1187,7 @@
             "type": "secondary"
           },
           {
-            "id": 9964385,
-            "type": "secondary"
-          },
-          {
             "id": 1034406875,
-            "type": "secondary"
-          },
-          {
-            "id": 1034406877,
             "type": "secondary"
           }
         ]
@@ -1211,9 +1201,295 @@
           1050019689,
           1050019690,
           419536222,
+          1034406875
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-gillespie",
+      "from": "cedarsprings-gillespie-start",
+      "to": "cedarsprings-gillespie-end",
+      "trace": [
+        [
+          -1824,
+          -8700
+        ],
+        [
+          -1888,
+          -8779
+        ],
+        [
+          -1899,
+          -8820
+        ],
+        [
+          -1905,
+          -8845
+        ],
+        [
+          -1911,
+          -8868
+        ],
+        [
+          -1913,
+          -8887
+        ],
+        [
+          -1913,
+          -8906
+        ],
+        [
+          -1910,
+          -8930
+        ],
+        [
+          -1905,
+          -8950
+        ],
+        [
+          -1899,
+          -8969
+        ],
+        [
+          -1892,
+          -8988
+        ],
+        [
+          -1880,
+          -9014
+        ],
+        [
+          -1869,
+          -9039
+        ],
+        [
+          -1862.66,
+          -9053.97
+        ],
+        [
+          -1858,
+          -9065
+        ],
+        [
+          -1840,
+          -9115
+        ],
+        [
+          -1825,
+          -9162
+        ],
+        [
+          -1811,
+          -9208
+        ],
+        [
+          -1804,
+          -9240
+        ],
+        [
+          -1798,
+          -9277
+        ],
+        [
+          -1782,
+          -9387
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "estimate-51182823db73f5"
+        ]
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        4442.35,
+        5175.17
+      ],
+      "section": {
+        "block": "Woodrow to Gillespie",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46598,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 46210,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 46486,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45696,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 109295,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 109296,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 866633403,
+            "type": "secondary"
+          },
+          {
+            "id": 1055035651,
+            "type": "secondary"
+          },
+          {
+            "id": 419780873,
+            "type": "secondary"
+          },
+          {
+            "id": 223883757,
+            "type": "secondary"
+          },
+          {
+            "id": 223883756,
+            "type": "secondary"
+          },
+          {
+            "id": 9964385,
+            "type": "secondary"
+          },
+          {
+            "id": 223883753,
+            "type": "secondary"
+          },
+          {
+            "id": 1034406877,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46598,
+          46210,
+          46486,
+          45696,
+          109295,
+          109296
+        ],
+        "ways": [
+          866633403,
+          1055035651,
+          419780873,
+          223883757,
+          223883756,
           9964385,
-          1034406875,
+          223883753,
           1034406877
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-turtle-creek-at-bowen",
+      "from": "cedarsprings-turtle-creek-at-bowen-start",
+      "to": "cedarsprings-turtle-creek-at-bowen-end",
+      "trace": [
+        [
+          -1782,
+          -9387
+        ],
+        [
+          -1743,
+          -9498
+        ],
+        [
+          -1706,
+          -9655
+        ],
+        [
+          -1588,
+          -9835
+        ],
+        [
+          -1335,
+          -10142
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-51182823db73f5"
+        ],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        5175.17,
+        6067.17
+      ],
+      "section": {
+        "block": "Gillespie to Turtle Creek at Bowen",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1055035650,
+            "type": "secondary"
+          },
+          {
+            "id": 866633403,
+            "type": "secondary"
+          },
+          {
+            "id": 1067810741,
+            "type": "secondary"
+          },
+          {
+            "id": 419780873,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1055035650,
+          866633403,
+          1067810741,
+          419780873
         ],
         "cbd": []
       }
@@ -1251,8 +1527,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        4442.35,
-        5128.31
+        6067.17,
+        6753.13
       ],
       "section": {
         "block": "Turtle Creek at Bowen to Sale",
@@ -1319,8 +1595,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        5128.31,
-        5426.19
+        6753.13,
+        7051.01
       ],
       "section": {
         "block": "Sale to Hood",
@@ -1378,8 +1654,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        5426.19,
-        5978.09
+        7051.01,
+        7602.91
       ],
       "section": {
         "block": "Hood to Welborn",
@@ -1438,8 +1714,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        5978.09,
-        6329.68
+        7602.91,
+        7954.5
       ],
       "section": {
         "block": "Welborn to Oak Lawn",
@@ -1496,8 +1772,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        6329.68,
-        6917.15
+        7954.5,
+        8541.97
       ],
       "section": {
         "block": "Oak Lawn to Reagan",
@@ -1570,8 +1846,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        6917.15,
-        7328.98
+        8541.97,
+        8953.8
       ],
       "section": {
         "block": "Reagan to Throckmorton",
@@ -1632,8 +1908,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        7328.98,
-        7833.96
+        8953.8,
+        9458.78
       ],
       "section": {
         "block": "Throckmorton to Knight",
@@ -1688,8 +1964,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        7833.96,
-        8249.98
+        9458.78,
+        9874.79
       ],
       "section": {
         "block": "Knight to Douglas",
@@ -1770,8 +2046,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        8249.98,
-        8947.04
+        9874.79,
+        10571.86
       ],
       "section": {
         "block": "Douglas to Wycliff",
@@ -1843,8 +2119,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        8947.04,
-        9497.94
+        10571.86,
+        11122.76
       ],
       "section": {
         "block": "Wycliff to Herschel",
@@ -1900,8 +2176,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        9497.94,
-        9970.38
+        11122.76,
+        11595.2
       ],
       "section": {
         "block": "Herschel to Prescott",
@@ -1966,8 +2242,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        9970.38,
-        10154.15
+        11595.2,
+        11778.96
       ],
       "section": {
         "block": "Prescott to Lucas",
@@ -2029,8 +2305,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        10154.15,
-        10378.74
+        11778.96,
+        12003.56
       ],
       "section": {
         "block": "Lucas to Chimes",
@@ -2080,8 +2356,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        10378.74,
-        10480.11
+        12003.56,
+        12104.93
       ],
       "section": {
         "block": "Chimes to Hawthorne",
@@ -2131,8 +2407,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        10480.11,
-        10844.14
+        12104.93,
+        12468.96
       ],
       "section": {
         "block": "Hawthorne to Raleigh",
@@ -2187,8 +2463,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        10844.14,
-        11231.5
+        12468.96,
+        12856.32
       ],
       "section": {
         "block": "Raleigh to Kings",
@@ -2278,8 +2554,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        11231.5,
-        11755.36
+        12856.32,
+        13380.18
       ],
       "section": {
         "block": "Kings to 4700 bend",
@@ -2380,8 +2656,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        11755.36,
-        12341.07
+        13380.18,
+        13965.89
       ],
       "section": {
         "block": "4700 bend to Mahanna Springs",
@@ -2502,8 +2778,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        12341.07,
-        12975.67
+        13965.89,
+        14600.49
       ],
       "section": {
         "block": "Mahanna Springs to 5100 bend",
@@ -2590,8 +2866,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        12975.67,
-        13321.35
+        14600.49,
+        14946.17
       ],
       "section": {
         "block": "5100 bend to Crestview",
@@ -2681,8 +2957,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        13321.35,
-        13696.81
+        14946.17,
+        15321.63
       ],
       "section": {
         "block": "Crestview to 5200 bend",
@@ -2747,8 +3023,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        13696.81,
-        14135.77
+        15321.63,
+        15760.59
       ],
       "section": {
         "block": "5200 bend to Hudnall",
@@ -2833,8 +3109,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        14135.77,
-        14677.4
+        15760.59,
+        16302.22
       ],
       "section": {
         "block": "Hudnall to 5400 bend",
@@ -2889,8 +3165,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        14677.4,
-        15028.82
+        16302.22,
+        16653.64
       ],
       "section": {
         "block": "5400 bend to 5500 bend",
@@ -2956,8 +3232,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        15028.82,
-        15357.17
+        16653.64,
+        16981.98
       ],
       "section": {
         "block": "5500 bend to Cherrywood",
@@ -3018,8 +3294,8 @@
       ],
       "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
       "stationFt": [
-        15357.17,
-        15683.66
+        16981.98,
+        17308.48
       ],
       "section": {
         "block": "Cherrywood to Inwood",
@@ -3060,11 +3336,5 @@
       }
     }
   ],
-  "gaps": [
-    {
-      "from": "cedarsprings-woodrow-end",
-      "to": "cedarsprings-sale-start",
-      "ft": 1522.66
-    }
-  ]
+  "gaps": []
 }

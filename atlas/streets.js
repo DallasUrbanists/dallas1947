@@ -173,7 +173,9 @@ const streetPages=(()=>{
     const [from,to]=s.block.split(' to ')
     return {...s,from,to,pieces:[{paving:s.provisionalFt+' ft'}]}
    })
-   const split=rows.some((s,i)=>i&&rows[i-1].to!==s.from)
+   // Offsets can have the same cross street on both ends (Akard at
+   // Commerce). Capitalization changes alone do not interrupt a path.
+   const split=rows.some((s,i)=>i&&s.points[0].some((v,k)=>v!==rows[i-1].points.at(-1)[k]))
    const extent=rows.length?(split?'Separate stretches':rows[0].from+' to '+rows.at(-1).to)+' · '+rows.length+(rows.length===1?' section':' sections'):'Route under study'
    const intersections=Object.fromEntries(rows.flatMap(s=>[s.from,s.to]).map(n=>[n,n]))
    return {...r.visitor,street:r.street,id:'progress-'+r.visitor.slug,rows,extent,intersections,color:'#176951'}

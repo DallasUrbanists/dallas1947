@@ -25,6 +25,15 @@ async function check(){
     const card=p.locator('.rdCard')
     assert.equal(await card.count(),1,v.name)
     assert.match(await card.innerText(),/in progress/i)
+    if(draft){
+     const data=require('../atlas/drafts/'+draft+'-draft.json')
+     const paths=await card.locator('svg path[stroke="#176951"]').evaluateAll(paths=>paths.map(path=>
+      [path.getPointAtLength(0),path.getPointAtLength(path.getTotalLength())].map(p=>[p.x,p.y])))
+     assert.equal(paths.length,data.segments.filter(s=>s.section).length,v.name)
+     const breaks=paths.filter(([start],i)=>i&&Math.hypot(start[0]-paths[i-1][1][0],start[1]-paths[i-1][1][1])>.01)
+     assert.equal(breaks.length,data.gaps.length,v.name+' thumbnail gaps')
+     assert.equal((await card.innerText()).includes('Separate stretches'),breaks.length>0,v.name+' extent')
+    }
     await card.locator('h2 button').click()
     await p.waitForURL(atlas+'#'+key)
     await p.waitForSelector('.rdProgress')

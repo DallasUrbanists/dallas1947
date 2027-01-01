@@ -49,30 +49,6 @@
       ]
     },
     {
-      "id": "estimate-3fec83fec166e4",
-      "name": "S HARWOOD ST",
-      "ends": [
-        [
-          3927,
-          1182
-        ],
-        [
-          4863,
-          1777
-        ]
-      ],
-      "nearest": [
-        {
-          "end": "trace-harwood-south-start",
-          "ft": 4.24
-        },
-        {
-          "end": "sd-harwood-end",
-          "ft": 0
-        }
-      ]
-    },
-    {
       "id": "estimate-d8cbc32cf2fd66",
       "name": "S HARWOOD ST",
       "ends": [
@@ -157,11 +133,6 @@
       64323,
       104816,
       64322,
-      33269,
-      33186,
-      87017,
-      44747,
-      108732,
       46897,
       46808,
       46980,
@@ -175,8 +146,6 @@
       9950734,
       9950733,
       9950736,
-      1419969153,
-      1089903089,
       10007097,
       25856799,
       1598888451,
@@ -202,6 +171,12 @@
       "id": "sd-harwood",
       "sheets": "D301/8 ED 329 and 346, D290/14, D444/D457",
       "note": "roadmap/gis/south_dallas.py RUNS and TIES. Hickory through Grand to Park Row. Graph generalizes the line south of Corinth. Crossing rights unknown.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "estimate-3fec83fec166e4",
+      "sheets": "1944–45 directory p. 1298 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3075/ . D301/8, D290/14 and Dallas ordinance index pp.11,13. Compare S Harwood St on the World Map.",
+      "note": "Use the graph estimate from Hickory via Beaumont and Gano to the shared City Park vertex. Omit the last 4.24 ft already mapped. Dallas 1952 and 1955 pavement is a proxy. Check bridge plans and a period aerial for the crossing, grade and access on both sides.",
       "measured1947WidthFt": null
     },
     {
@@ -698,6 +673,121 @@
       ]
     },
     {
+      "id": "estimate-3fec83fec166e4",
+      "from": "estimate-3fec83fec166e4-start",
+      "to": "estimate-3fec83fec166e4-end",
+      "trace": [
+        [
+          4863,
+          1777
+        ],
+        [
+          4592,
+          1612
+        ],
+        [
+          4493,
+          1552
+        ],
+        [
+          3930,
+          1185
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        7139.82,
+        8244.92
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Hickory to City Park",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 33269,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 33186,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 87017,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 44747,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 108732,
+            "year": 2025,
+            "widthFt": 48
+          },
+          {
+            "id": 108731,
+            "year": 2025,
+            "widthFt": 48
+          }
+        ],
+        "access": [
+          {
+            "id": 1311381415,
+            "type": "secondary"
+          },
+          {
+            "id": 1419969153,
+            "type": "secondary"
+          },
+          {
+            "id": 1089903089,
+            "type": "secondary"
+          },
+          {
+            "id": 1089903090,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33269,
+          33186,
+          87017,
+          44747,
+          108732,
+          108731
+        ],
+        "ways": [
+          1311381415,
+          1419969153,
+          1089903089,
+          1089903090
+        ],
+        "cbd": []
+      },
+      "graphTies": [
+        [
+          "sd-harwood",
+          "sd-hickory"
+        ],
+        [
+          "estimate-bb9bbcdb59e6f0"
+        ],
+        [
+          "estimate-8caa0aae095615"
+        ],
+        [
+          "trace-harwood-south"
+        ]
+      ]
+    },
+    {
       "id": "trace-harwood-south",
       "from": "trace-harwood-south-start",
       "to": "trace-harwood-south-end",
@@ -745,19 +835,14 @@
       ],
       "ties": [],
       "stationFt": [
-        7139.82,
-        9656.11
+        8244.92,
+        10761.21
       ],
       "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
       "section": {
         "block": "City Park to Young",
         "provisionalFt": 50,
         "readings": [
-          {
-            "id": 108731,
-            "year": 2025,
-            "widthFt": 48
-          },
           {
             "id": 32412,
             "year": 2020,
@@ -905,7 +990,6 @@
       },
       "comparison": {
         "pavement": [
-          108731,
           32412,
           32909,
           32985,
@@ -1017,8 +1101,8 @@
         }
       ],
       "stationFt": [
-        9656.11,
-        9904.78
+        10761.21,
+        11009.87
       ],
       "section": {
         "provisionalFt": 42,
@@ -1086,8 +1170,8 @@
         }
       ],
       "stationFt": [
-        9904.78,
-        10147.46
+        11009.87,
+        11252.55
       ],
       "section": {
         "provisionalFt": 42,
@@ -1155,8 +1239,8 @@
         }
       ],
       "stationFt": [
-        10147.46,
-        10415.99
+        11252.55,
+        11521.09
       ],
       "section": {
         "provisionalFt": 40,
@@ -1229,8 +1313,8 @@
         }
       ],
       "stationFt": [
-        10415.99,
-        10694.66
+        11521.09,
+        11799.75
       ],
       "section": {
         "provisionalFt": 42,
@@ -1298,8 +1382,8 @@
         }
       ],
       "stationFt": [
-        10694.66,
-        10971.8
+        11799.75,
+        12076.89
       ],
       "section": {
         "provisionalFt": 42,
@@ -1362,8 +1446,8 @@
         }
       ],
       "stationFt": [
-        10971.8,
-        11250.63
+        12076.89,
+        12355.73
       ],
       "section": {
         "provisionalFt": 42,
@@ -1469,8 +1553,8 @@
       ],
       "ties": [],
       "stationFt": [
-        11250.63,
-        15140.19
+        12355.73,
+        16245.28
       ],
       "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
       "section": {
@@ -1673,8 +1757,8 @@
       ],
       "ties": [],
       "stationFt": [
-        15140.19,
-        15575.52
+        16245.28,
+        16680.61
       ],
       "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
       "section": {
@@ -1719,11 +1803,5 @@
       ]
     }
   ],
-  "gaps": [
-    {
-      "from": "sd-harwood-end",
-      "to": "trace-harwood-south-start",
-      "ft": 1104.97
-    }
-  ]
+  "gaps": []
 }

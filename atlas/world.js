@@ -130,6 +130,9 @@ function worldComparison(root,bar){
 }
 
 function createWorldMap(entries,card){
+ // Keep directional and abbreviated source names searchable.
+ for(const f of city.objects)if(f.streetAlias)
+  f.terms+=' '+f.streetAlias.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
  const root=$('#game-map'),home=root.parentNode,deck=document.createElement('div')
  deck.id='worldPanel'
  root.before(deck)

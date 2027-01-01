@@ -1,0 +1,40 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const {pathToFileURL}=require('node:url')
+const atlas=process.argv[2]||pathToFileURL('dist/atlas/index.html').href
+async function check(){
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'})
+ try{
+  for(const width of [1366,390]){
+   const p=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'})
+   const errors=[]
+   p.on('pageerror',e=>errors.push(e.message))
+   p.setDefaultTimeout(12000)
+   await p.goto(atlas+'#world-map')
+   await p.waitForSelector('#gmCanvas')
+   assert(!await p.isChecked('#auditTools input'))
+   for(const [term,name] of [['Cedar Springs Rd','Cedar Springs Road'],['S Harwood St','Harwood Street'],['Cole Ave','Cole Avenue'],['Bryan Pkwy','Bryan Pkwy']]){
+    const input=p.locator('#gmSearch')
+    if(!await input.isVisible())await p.click('#atlasSearch button')
+    await input.fill(term)
+    const matches=p.locator('#gmInfo [data-go]').filter({hasText:name})
+    await matches.first().waitFor()
+    await matches.first().click()
+    await p.waitForSelector('#gmInfo h2')
+    assert.equal(await p.innerText('#gmInfo h2'),name)
+    console.log(width,term,name)
+   }
+   for(const slug of ['cedarsprings','harwood']){
+    await p.goto(atlas+'#streets/progress-'+slug)
+    await p.waitForSelector('.rdProgress svg')
+    const paths=await p.locator('.rdProgress svg path[stroke="#176951"]').evaluateAll(paths=>paths.map(p=>[p.getPointAtLength(0),p.getPointAtLength(p.getTotalLength())].map(q=>[q.x,q.y])))
+    assert(paths.length>1)
+    for(let i=1;i<paths.length;i++)assert.deepEqual(paths[i-1][1],paths[i][0],slug+' gap '+i)
+    console.log(width,slug,paths.length,'connected paths')
+   }
+   assert.deepEqual(errors,[])
+   await p.close()
+  }
+ }finally{await browser.close()}
+}
+check().catch(error=>{console.error(error);process.exitCode=1})

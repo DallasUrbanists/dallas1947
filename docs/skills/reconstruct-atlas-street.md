@@ -112,7 +112,7 @@ Run `node tools/street-draft.mjs record atlas/drafts` after preflight. Compare r
 
 ### Disconnected controls
 
-Check `review` and `unmatched` in the draft before extending a street. Search directional names as well as the bare name. Harwood has seven directional estimates and a separate D301/8 trace. The current 1,105 ft separation measures straight-line distance between controls. Street length and crossing access remain unknown. Inspect the bridge and extension leads on ordinance index pages 11 and 13. Exclude modern construction way 1156105480 as evidence of historical access.
+Check `review` and `unmatched` in the draft before extending a street. Search directional names as well as the bare name. Harwood has seven directional estimates and a separate D301/8 trace. Use the trimmed South Harwood graph estimate between Hickory and City Park. Crossing access and the bridge alignment remain uncertain. Inspect the bridge and extension leads on ordinance index pages 11 and 13. Exclude modern construction way 1156105480 as evidence of historical access.
 
 ### Offset junction checks
 
@@ -124,11 +124,20 @@ Regenerate the draft before linking its slug in the priority row. Inspect the si
 
 ### Directional estimates
 
-Check both nearest ends in review. Harwood estimates ab983e90e2ed16 and c6ccea1a0e31bf touch the outer controls exactly. Compare adjacent vertices before declaring a miss. The 3fec83fec166e4 approach overlaps the park trace for 4.24 ft. After matching printed order to graph ties and Dallas 46896, McKinney to Cedar Springs enters the model as a proxy. Exclude selected estimates from review and verify the remaining six. Do not snap it or add its length without a period tie. Follow modern Gano, Beaumont, Hickory, Corinth, Coombs and Sanger towards Park Row. The [Harwood nomination, p. 7](https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Harwood%20Landmark%20Nomination%20Form.pdf#page=7) supports the historical corridor but its 1873 directory bounds are too early for the target.
+Check both nearest ends in review. Harwood estimates ab983e90e2ed16 and c6ccea1a0e31bf touch the outer controls exactly. Compare adjacent vertices before declaring a miss. The 3fec83fec166e4 approach overlaps the park trace for 4.24 ft. After matching printed order to graph ties and Dallas 46896, McKinney to Cedar Springs enters the model as a proxy. Exclude selected estimates from review and verify the remaining five. Trim only the overlapping chord at City Park. Follow modern Gano, Beaumont, Hickory, Corinth, Coombs and Sanger towards Park Row. The [Harwood nomination, p. 7](https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Harwood%20Landmark%20Nomination%20Form.pdf#page=7) supports the historical corridor but its 1873 directory bounds are too early for the target.
 
 ### Undated inspections
 
 Check 86945 and 47384 south of Commerce as undated, width unknown. Way 322124919 is pedestrian. Do not carry the 22 ft inspection of 108715 across the offset. Compare the southern estimate d168d5da7a4f26 with the grade survey before extending. Check the [1944–45 directory, p. 1163](https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2940/) against postwar Payne and Highland entries. Run coverage-browser at both widths to catch raw nulls.
+
+## Reconcile the World Map and the thumbnail before committing
+
+See the [continuity review](../atlas-street-continuity.md) for worked examples and the reasons behind retained breaks.
+
+1. Run the entire corridor through the World Map search. Compare bare names, abbreviations, directional forms, ordinal numbers and names used by adjacent routes. Inspect both the named network and transit fits in roadmap/fleet.js. The name index alone misses transit links. Compare the shapes and endpoints of adjoining objects, including interior vertices and clipped estimates. Check for forks, doubled approaches and joins that skip a junction.
+2. Trace each thumbnail break in both directions. Consult the period evidence, adjacent drafts, plan paths and rejected records. On Cedar Springs, estimate-51182823db73f5 carries the bend. Route 25 supplies evidence for a crossing but its link-18 diagonal bypasses Bowen. Follow plan 291.02 provisionally to the route 8 tie. Record the proxy, rejected alternative, station limits and next source. On Cole the transit turn belongs to Lemmon. A route alone cannot establish continuous pavement. Preserve documented breaks and distinguish separate streets such as Bryan Parkway.
+3. Review aliases explicitly in atlas/map-streets.mjs. Keep raw source names searchable, use the visitor name across confirmed pieces and preserve game and service geometry. Derive separate stretches from endpoint coordinates. Label offsets in visitor limits even when both tips name the same cross street. Regenerate all affected drafts with tools/street-draft.mjs and compare station totals, approach IDs, history, access, gaps and neighboring ties.
+4. After building, run node tests/street-continuity.mjs across all drafts and node tests/street-continuity-browser.cjs at both widths. Add tests for any new exception. Inspect the actual selected title and path on both sides of each repair, search the former spelling and compare the directory thumbnail and direct page. Repeat both visitor browser tests against the live Atlas URL after publication.
 
 ## Visitor drafts and completion
 
@@ -146,7 +155,7 @@ Run the draft check before copying a new approach. Inspect positive widths and r
 
 ### Check graph IDs beyond the name index
 
-Search graph links and street-edits.json for retained IDs before accepting a gap. The sd-harwood run in [South Dallas](../../roadmap/gis/south_dallas.py) supersedes the earlier 4,498 ft separation. Lock all three surveyed ties. Leave the 1,105 ft Hickory to City Park gap out of station totals.
+Search graph links and street-edits.json for retained IDs before accepting a gap. The sd-harwood run in [South Dallas](../../roadmap/gis/south_dallas.py) supersedes the earlier 4,498 ft separation. Lock all three surveyed ties. Check estimate-3fec83fec166e4 at Hickory and City Park and include only the non-overlapping path in station totals.
 
 ### Direction changes and junction order
 
@@ -286,7 +295,7 @@ Compare names in the spatial tiles to the named response. Way 9992431 belongs to
 
 ### Check contour vertices and pavement seams
 
-At Cedar Springs compare both chords at vertex 372590. Count the identical crossing once and retain Beacon’s two close crossings. Use pavementRun to check every shared endpoint before dropping a repeated vertex. Reverse complete paths for descending blocks. Start a new run at a gap, as at Turtle Creek, and test both adjacent drafts.
+At Cedar Springs compare both chords at vertex 372590. Count the identical crossing once and retain Beacon’s two close crossings. Use pavementRun to check every shared endpoint before dropping a repeated vertex. Reverse complete paths for descending blocks. Check the World Map and both adjacent drafts before declaring a gap. The missing pavement at Turtle Creek has a separate parkway tie.
 
 ### Check the numbering reset at a shared crossing
 

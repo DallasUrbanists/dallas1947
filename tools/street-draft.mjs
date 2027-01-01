@@ -44,7 +44,7 @@ const runs={
  houston:['return-houston'],
  poydras:['return-poydras',null],
  akard:['trace-akard-south','return-akard','trace-akard'],
- harwood:['restore-03321637737523','sd-harwood','trace-harwood-south','trace-harwood'],
+ harwood:['restore-03321637737523','sd-harwood','estimate-3fec83fec166e4','trace-harwood-south','trace-harwood'],
  record:['record-south-young','return-record']
 }
 assert(Object.hasOwn(runs,slug))
@@ -112,6 +112,11 @@ function add(id){
  const nodes=[edges[0][0],...edges.map(e=>e[1])]
  if(g.nodes[nodes[0]][1]<g.nodes[nodes.at(-1)][1])nodes.reverse()
  const trace=nodes.map(n=>g.nodes[n])
+ if(id==='estimate-3fec83fec166e4'){
+  // The last 4.24 ft are already on the City Park trace.
+  assert.deepEqual(trace.slice(-2),[[3930,1185],[3927,1182]])
+  trace.pop()
+ }
  const survey=surveys.find(o=>o.id===id)
  const row=slug==='parkavenue'&&id.startsWith('estimate-')?{
   sheets:parkGuide,
@@ -126,6 +131,9 @@ function add(id){
  }:id==='estimate-ab983e90e2ed16'?{
   sheets:'1944–45 directory p. 1298 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3075/',
   note:'McKinney then Cedar Springs before Moody. Estimated alignment between shared graph nodes using the modern corridor. Exact 1947 line and access unknown.'
+ }:id==='estimate-3fec83fec166e4'?{
+  sheets:'1944–45 directory p. 1298 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3075/ . D301/8, D290/14 and Dallas ordinance index pp.11,13. Compare S Harwood St on the World Map.',
+  note:'Use the graph estimate from Hickory via Beaumont and Gano to the shared City Park vertex. Omit the last 4.24 ft already mapped. Dallas 1952 and 1955 pavement is a proxy. Check bridge plans and a period aerial for the crossing, grade and access on both sides.'
  }:id==='sd-harwood'?{
   sheets:'D301/8 ED 329 and 346, D290/14, D444/D457',
   note:'roadmap/gis/south_dallas.py RUNS and TIES. Hickory through Grand to Park Row. Graph generalizes the line south of Corinth. Crossing rights unknown.'
@@ -668,7 +676,22 @@ if(slug==='cedarsprings'){
  to('Routh and Cole',[-1684,-7939],[46688,89108,108277,108278],[[-1713,-7657]])
  to('Carlisle',[-1745,-8402],[108279,46570,108280,46545],[[-1682,-8013]])
  to('Woodrow',[-1824,-8700],[46524,46651])
- const upper=chain('Turtle Creek at Bowen',[-1335,-10142],'Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.','Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.')
+ // Route 25 crosses the creek but its straight link-18 misses Bowen.
+ // Retain the approach bend, then use the shared road as a location proxy.
+ const approach=input.network.roads[input.network.ids.indexOf('estimate-51182823db73f5')][5]
+ const bend=approach.findIndex(([x,y])=>x===-1888&&y===-8779)
+ assert(bend>0)
+ const creek='Dallas ordinance index pp.60,62 and 1941 listing at 3015. Route 25, estimate-51182823db73f5 and link-18. Compare route 8 p48-cedar, plan 291.02 and signals 1313 and 1311.'
+ const across=chain('Woodrow',[-1824,-8700],creek,'Use the road estimate over the creek. The 1978 divided approaches locate the bend only. Check the bridge plans for deck position, curb lines and grade.')
+ across('Gillespie',[-1782,-9387],[46598,46210,46486,45696,109295,109296],approach.slice(bend,-1))
+ const parkway=city.plan.find(p=>p.UNIQUEID===291.02).geometry.map(p=>Array.from(feet(p),Math.round))
+ const shared=parkway.filter(([,y])=>y<=-9498&&y>=-9835)
+ assert.deepEqual(shared,[[-1743,-9498],[-1706,-9655],[-1588,-9835]])
+ const signal=id=>feet(city.signals.find(p=>p.id===id).geometry)
+ assert(distance(shared[0],signal(1313))<10&&distance([-1335,-10142],signal(1311))<35)
+ assert.deepEqual(approach.at(-1),[-1782,-9387])
+ across('Turtle Creek at Bowen',[-1335,-10142],[],shared,'Use the shared Turtle Creek approach on plan 291.02 between the two signals, ending at the Bowen draft tie. Reject the diagonal route 25 shortcut to Hood. Verify the 1947 alignment and naming on bridge and parkway plans.')
+ const upper=chain('Turtle Creek at Bowen',[-1335,-10142],'Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.','Follow the Bowen tie and p48-cedar. Compare the creek approach past 3015 with bridge sheets. Check both sides of the turn at Throckmorton against track plans.')
  upper('Sale',[-1841,-10605],[46052,46341,118893],[[-1371,-10171],[-1632,-10412]])
  upper('Hood',[-2059,-10808],[45692])
  upper('Welborn',[-2463,-11184],[46277,46027],[[-2153,-10896]])
@@ -680,7 +703,7 @@ if(slug==='cedarsprings'){
  'Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .',
  'Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.')
  for(const s of segments)s.basis='44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.'
- checkVertex('bowen','cedar-springs-at-turtle-creek',segments[11].trace[0])
+ checkVertex('bowen','cedar-springs-at-turtle-creek',segments.find(s=>s.id==='cedarsprings-sale').trace[0])
  checkVertex('olive','cedar',segments[2].trace.at(-1))
  checkVertex('pearl','cedar',segments[3].trace.at(-1))
 }
@@ -871,6 +894,7 @@ if(slug==='cole'){
  upper('Atwater',[4141,-18263],[9832],[],tip)
  upper('Harvard fork',[4168,-18326],[9753],[],tip)
  for(const s of segments)s.basis='44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.'
+ gaps[0].reason='The transit line turns along Lemmon between Cole approaches. Exclude that shared turn from Cole stationing.'
  checkVertex('bowen','cole',segments[4].trace.at(-1))
  checkVertex('haskell','cole',segments[10].trace.at(-1))
  const used=segments.flatMap(s=>s.ids)
@@ -933,6 +957,7 @@ const approaches={
  'trace-akard':['Pacific to McKinney',44],
  'restore-03321637737523':['Metropolitan to Park Row',30],
  'sd-harwood':['Park Row to Hickory',40],
+ 'estimate-3fec83fec166e4':['Hickory to City Park',40],
  'trace-harwood-south':['City Park to Young',50],
  'trace-harwood':['Pacific to McKinney',44],
  'estimate-ab983e90e2ed16':['McKinney to Cedar Springs',44],
@@ -1049,9 +1074,9 @@ for(const candidate of review){
 if(slug==='harwood'){
  const meeting=review.find(r=>r.id==='estimate-c6ccea1a0e31bf')
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
- assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
+ assert(!review.some(r=>r.id==='estimate-3fec83fec166e4'))
 }
-const expected={seventh:[8539.37],myrtle:[234.76,45.23],lindsley:[],colonial:[298.21,217.59],colorado:[],cedarsprings:[1522.66],cole:[239.71],matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={seventh:[8539.37],myrtle:[234.76,45.23],lindsley:[],colonial:[298.21,217.59],colorado:[],cedarsprings:[],cole:[239.71],matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -1067,7 +1092,8 @@ if(slug==='harwood'){
 }
 for(const s of segments.filter(s=>!direction&&slug!=='parry'&&!s.grid&&!parkProxy[s.id]&&!paulControls[s.id]&&!['olive-cedar','pearl-cedar','akard-47350','austin-ross','ervay-gano'].includes(s.id))){
   const links=g.links[s.id]
-  const nodes=[links[0][0],...links.slice(0,s.trace.length-1).map(e=>e[1])]
+  const edges=s.id==='estimate-3fec83fec166e4'?links.slice(1):links
+  const nodes=[edges[0][0],...edges.slice(0,s.trace.length-1).map(e=>e[1])]
   if(g.nodes[nodes[0]]!==s.trace[0])nodes.reverse()
   s.graphTies=nodes.map(node=>Object.keys(g.links).filter(k=>k!==s.id&&g.links[k].some(([a,b])=>a===node||b===node)))
  }

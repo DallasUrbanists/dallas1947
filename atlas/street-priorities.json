@@ -131,13 +131,13 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "note": "1944–45 p. 1298 supports McKinney to Cedar Springs. Verify onward to Welborn, south beyond Lawrence and the 1,105 ft Hickory gap. Estimate overlaps park trace by 4.24 ft.",
+      "note": "12 sections. Hickory to City Park follows the South Harwood estimate trimmed at the park tie. Verify the bridge and both faces on plans and aerials. Compare directory headings and plats north to Welborn and south beyond Lawrence.",
       "draft": "harwood",
       "visitor": {
         "name": "Harwood Street",
         "type": "Street",
         "story": "From Metropolitan, Harwood ran past Park Row and Grand to Hickory. The northern stretch passes City Park and City Hall. The 1944–45 directory carries Harwood across McKinney to Cedar Springs. We use the modern street as a guide for that last block.",
-        "limits": "The directory continues north to Welborn and describes South Harwood extending beyond Lawrence. We still need to place both ends in 1947. The map leaves about 1,105 feet between Hickory and City Park while we check the bridge approach.",
+        "limits": "The line from Hickory to City Park follows the estimated bridge approach. Later paving may have changed its course. The directory continues north to Welborn and south beyond Lawrence. We still need to place both ends in 1947.",
         "slug": "harwood",
         "directory": {
           "label": "Dallas City Directory, 1944–45, p. 1298",
@@ -612,7 +612,7 @@
         "name": "Pearl Street",
         "type": "Street",
         "story": "Pearl met Elm at two corners about 98 feet apart. North of Pacific the street angled past Live Oak and Ross toward McKinney. South of Elm it passed Purvin-Hexter at Commerce and the Odd Fellows building at Young.",
-        "limits": "The map stops at Young and Cedar Springs. A widening plan named Corinth and Maple, but the proposal alone cannot show what was built. Records also mention Pearl farther south at Marilla and Taylor. The line beyond McKinney follows one modern roadway. Its bends, the street widths and turns across Elm remain uncertain.",
+        "limits": "The map stops at Young and Cedar Springs. A widening plan named Corinth and Maple, but the proposal alone cannot show what was built. Records also mention Pearl farther south at Marilla and Taylor. The line beyond McKinney follows one modern roadway. The approaches at Elm are about 98 feet apart. We still need to verify the turn, the bends beyond McKinney and the street widths.",
         "directory": {
           "label": "The Kessler City Plan for Dallas, p. 12",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth207135/m1/16/"
@@ -1643,7 +1643,7 @@
         "name": "Cole Avenue",
         "type": "Avenue",
         "story": "City records describe Cole from Cedar Springs to Bowen and from Lemmon to Knox. Streetcars turned onto Cole at Bowen and passed Hall on the way to Lemmon. Farther north they ran beside Cole Park. The directory lists a home at 4810 Cole, beyond Knox.",
-        "limits": "At Lemmon the approaches fall about 240 feet apart. The map leaves the turn open. At the north end it stops where the road divides near Harvard. The dates of the two branches, the corner at Cedar Springs and the widths beside the park still need checking.",
+        "limits": "The two parts of Cole meet Lemmon about 240 feet apart. Streetcars used Lemmon to make the turn. We count that stretch separately from Cole. The exact track curve, the two branches near Harvard, the Cedar Springs corner and the widths beside Cole Park still need checking.",
         "directory": {
           "label": "1944–45 directory for Cole Avenue",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/"
@@ -1685,14 +1685,14 @@
         32
       ],
       "jobStatus": "complete",
-      "note": "37 sections. Check River to Wesley on the 1926 abandonment plat, Olive to Routh on acquisition drawings, the 1,523 ft Woodrow to Bowen gap on bridge sheets, Lucas and Mahanna on aerials and Inwood to Mockingbird on airport plans. Compare both faces and track widths with D35 and assessment plats.",
+      "note": "39 sections. The Woodrow to Bowen crossing is provisional. Check the bridge and shared parkway on bridge sheets and 1947 aerials. Check River to Wesley on the abandonment plat, Olive to Routh on acquisition drawings, Lucas and Mahanna on aerials and Inwood to Mockingbird on airport plans. Compare both faces and track widths with D35 and assessment plats.",
       "draft": "cedarsprings",
       "visitor": {
         "slug": "cedarsprings",
         "name": "Cedar Springs Road",
         "type": "Road",
         "story": "From Akard the road passed Harwood and Pearl before turning toward Turtle Creek. A 1941 directory lists a business at 3015 Cedar Springs. Across the creek, streetcars ran from Bowen past Oak Lawn to Throckmorton. Homes continued well beyond the turn, including one at 5223.",
-        "limits": "The map breaks at Turtle Creek. Later road building changed both approaches, and the address alone cannot locate the crossing. Akard and Inwood mark the limits of this trace. The old River crossing and the route toward Love Field still need checking.",
+        "limits": "The line from Woodrow across Turtle Creek to Bowen is an estimate. The bus route supports a crossing, but later road work changed the approaches. We still need to locate the old bridge and check the road beyond Akard and Inwood.",
         "directory": {
           "label": "1941 directory at 3015 Cedar Springs",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1657/"
