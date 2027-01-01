@@ -2149,7 +2149,7 @@
       "rank": 45,
       "group": 2,
       "street": "Throckmorton",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         7,
@@ -2171,7 +2171,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "throckmorton",
+      "note": "Compare the Rock Island right of way and the 2400 block with a 1947 aerial and the 1955 paving plans. Check both faces at Cedar Springs and the Prescott turn on route 8 track sheets. Verify Hawthorne against the city-limit plat and ordinance index pp.40 and 59.",
+      "visitor": {
+        "slug": "throckmorton",
+        "name": "Throckmorton Street",
+        "type": "Street",
+        "story": "The street guide starts Throckmorton by the railroad and follows it to Hawthorne. Between Sylvester and Maple it lists houses on both sides, up to number 2435. Today the pavement ends short of Maple. Farther north the streetcar came in at Cedar Springs and turned at Prescott, one block before the end of the street.",
+        "limits": "The line across the missing part of the 2400 block is an estimate. Harry Hines marks the southwest edge of the drawing. The exact railway boundary, the curve at Cedar Springs and the widths along the tracks are still uncertain.",
+        "directory": {
+          "label": "1944–45 guide from the railway through Maple",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/"
+        }
+      }
     },
     {
       "rank": 46,

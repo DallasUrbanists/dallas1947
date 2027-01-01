@@ -1,0 +1,1480 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      58086
+    ],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Railway vicinity northeast to Hawthorne",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "throckmorton-sylvester",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Approximate the railway end using later 2300 frontage. Exclude median 58086, Maison and Entrada as evidence of older intersections. Verify the Rock Island boundary on the railway plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-maple",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Restore the missing approach between listings 2402–2435 and 2503. The surviving 1955 pavement stops short. Check the inferred chord on an aerial before assuming vehicle access.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-fairmount",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Use the corridor of estimate-43ba0232069f56. Check both faces and the Dickason split against paving sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-brown",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Use the corridor of estimate-43ba0232069f56. Check both faces and the Dickason split against paving sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-congress",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Use the corridor of estimate-43ba0232069f56. Check both faces and the Dickason split against paving sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-dickason",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Use the corridor of estimate-43ba0232069f56. Check both faces and the Dickason split against paving sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-cedar",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Use the shared turn. Reject the modern flare on 46107 and 45910 pending the track plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-roswell",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Follow route 8 to Prescott. Check the 1964 rebuilding and the zero width at Lemmon separately. Interpolate Newton and Herschel from the later crossings.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-hall",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Follow route 8 to Prescott. Check the 1964 rebuilding and the zero width at Lemmon separately. Interpolate Newton and Herschel from the later crossings.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-rawlins",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Follow route 8 to Prescott. Check the 1964 rebuilding and the zero width at Lemmon separately. Interpolate Newton and Herschel from the later crossings.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-lemmon",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Follow route 8 to Prescott. Check the 1964 rebuilding and the zero width at Lemmon separately. Interpolate Newton and Herschel from the later crossings.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-bowser",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Follow route 8 to Prescott. Check the 1964 rebuilding and the zero width at Lemmon separately. Interpolate Newton and Herschel from the later crossings.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-holland",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Follow route 8 to Prescott. Check the 1964 rebuilding and the zero width at Lemmon separately. Interpolate Newton and Herschel from the later crossings.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-gilbert",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Follow route 8 to Prescott. Check the 1964 rebuilding and the zero width at Lemmon separately. Interpolate Newton and Herschel from the later crossings.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-irving",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Follow route 8 to Prescott. Check the 1964 rebuilding and the zero width at Lemmon separately. Interpolate Newton and Herschel from the later crossings.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-avondale",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Follow route 8 to Prescott. Check the 1964 rebuilding and the zero width at Lemmon separately. Interpolate Newton and Herschel from the later crossings.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-newton",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Follow route 8 to Prescott. Check the 1964 rebuilding and the zero width at Lemmon separately. Interpolate Newton and Herschel from the later crossings.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-wycliff",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Follow route 8 to Prescott. Check the 1964 rebuilding and the zero width at Lemmon separately. Interpolate Newton and Herschel from the later crossings.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-herschel",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Follow route 8 to Prescott. Check the 1964 rebuilding and the zero width at Lemmon separately. Interpolate Newton and Herschel from the later crossings.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-prescott",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Follow route 8 to Prescott. Check the 1964 rebuilding and the zero width at Lemmon separately. Interpolate Newton and Herschel from the later crossings.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "throckmorton-hawthorne",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2215/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/ . Sylvester reverse scan 3233. Dallas ordinance index pp.27,40,59,111,175. D35 and route 8 p48-throck.",
+      "note": "Follow the directory beyond the turn, using the last two city segments only to place the block. Verify the end on the Hawthorne plat.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "throckmorton-sylvester",
+      "from": "throckmorton-sylvester-start",
+      "to": "throckmorton-sylvester-end",
+      "trace": [
+        [
+          -6269.666,
+          -9555.6
+        ],
+        [
+          -6068.252,
+          -9756.853
+        ],
+        [
+          -5980.531,
+          -9844.509
+        ],
+        [
+          -5956.034,
+          -9868.997
+        ],
+        [
+          -5935.041,
+          -9889.955
+        ],
+        [
+          -5838.56,
+          -9986.343
+        ],
+        [
+          -5762.642,
+          -10062.209
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        0,
+        716.75
+      ],
+      "section": {
+        "block": "Harry Hines vicinity to Sylvester",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 90245,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 46455,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 116551,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 116552,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9966991,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90245,
+          46455,
+          116551,
+          116552
+        ],
+        "ways": [
+          9966991
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-maple",
+      "from": "throckmorton-maple-start",
+      "to": "throckmorton-maple-end",
+      "trace": [
+        [
+          -5762.642,
+          -10062.209
+        ],
+        [
+          -5521.946,
+          -10308.218
+        ],
+        [
+          -5218.949,
+          -10537.525
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        716.75,
+        1440.91
+      ],
+      "section": {
+        "block": "Sylvester to Maple",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 46362,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9966991,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46362
+        ],
+        "ways": [
+          9966991
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-fairmount",
+      "from": "throckmorton-fairmount-start",
+      "to": "throckmorton-fairmount-end",
+      "trace": [
+        [
+          -5218.949,
+          -10537.525
+        ],
+        [
+          -5072.276,
+          -10678.996
+        ],
+        [
+          -4939.802,
+          -10806.822
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        1440.91,
+        1828.78
+      ],
+      "section": {
+        "block": "Maple to Fairmount",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 46265,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 90246,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1441505799,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46265,
+          90246
+        ],
+        "ways": [
+          1441505799
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-brown",
+      "from": "throckmorton-brown-start",
+      "to": "throckmorton-brown-end",
+      "trace": [
+        [
+          -4939.802,
+          -10806.822
+        ],
+        [
+          -4755.662,
+          -10982.059
+        ],
+        [
+          -4579.82,
+          -11151.002
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        1828.78,
+        2326.82
+      ],
+      "section": {
+        "block": "Fairmount to Brown",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 45882,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 91242603,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45882
+        ],
+        "ways": [
+          91242603
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-congress",
+      "from": "throckmorton-congress-start",
+      "to": "throckmorton-congress-end",
+      "trace": [
+        [
+          -4579.82,
+          -11151.002
+        ],
+        [
+          -4234.007,
+          -11482.592
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2326.82,
+        2805.92
+      ],
+      "section": {
+        "block": "Brown to Congress",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 46228,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 91242603,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46228
+        ],
+        "ways": [
+          91242603
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-dickason",
+      "from": "throckmorton-dickason-start",
+      "to": "throckmorton-dickason-end",
+      "trace": [
+        [
+          -4234.007,
+          -11482.592
+        ],
+        [
+          -3976.929,
+          -11726.599
+        ],
+        [
+          -3865.971,
+          -11831.902
+        ],
+        [
+          -3771.488,
+          -11921.449
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2805.92,
+        3443.51
+      ],
+      "section": {
+        "block": "Congress to Dickason",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 45814,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 86643,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 46124,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 754085951,
+            "type": "residential"
+          },
+          {
+            "id": 91242653,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45814,
+          86643,
+          46124
+        ],
+        "ways": [
+          754085951,
+          91242653
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-cedar",
+      "from": "throckmorton-cedar-start",
+      "to": "throckmorton-cedar-end",
+      "trace": [
+        [
+          -3771.488,
+          -11921.449
+        ],
+        [
+          -3452,
+          -12104
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3443.51,
+        3811.48
+      ],
+      "section": {
+        "block": "Dickason to Cedar Springs",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 46107,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 91242358,
+            "type": "residential"
+          },
+          {
+            "id": 754085951,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46107
+        ],
+        "ways": [
+          91242358,
+          754085951
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-roswell",
+      "from": "throckmorton-roswell-start",
+      "to": "throckmorton-roswell-end",
+      "trace": [
+        [
+          -3452,
+          -12104
+        ],
+        [
+          -3260,
+          -12296
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3811.48,
+        4083
+      ],
+      "section": {
+        "block": "Cedar Springs to Roswell",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 45910,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 90247,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 91242358,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45910,
+          90247
+        ],
+        "ways": [
+          91242358
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-hall",
+      "from": "throckmorton-hall-start",
+      "to": "throckmorton-hall-end",
+      "trace": [
+        [
+          -3260,
+          -12296
+        ],
+        [
+          -3190,
+          -12366
+        ],
+        [
+          -3090,
+          -12465
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        4083,
+        4322.72
+      ],
+      "section": {
+        "block": "Roswell to Hall",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 90248,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 45731,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 116553,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 91242358,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90248,
+          45731,
+          116553
+        ],
+        "ways": [
+          91242358
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-rawlins",
+      "from": "throckmorton-rawlins-start",
+      "to": "throckmorton-rawlins-end",
+      "trace": [
+        [
+          -3090,
+          -12465
+        ],
+        [
+          -2970,
+          -12635
+        ],
+        [
+          -2782,
+          -12826
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [
+          "estimate-8d6fda856fe25e",
+          "estimate-d20422437f5869"
+        ]
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        4322.72,
+        4798.8
+      ],
+      "section": {
+        "block": "Hall to Rawlins",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 45770,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 90249,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 91242358,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45770,
+          90249
+        ],
+        "ways": [
+          91242358
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-lemmon",
+      "from": "throckmorton-lemmon-start",
+      "to": "throckmorton-lemmon-end",
+      "trace": [
+        [
+          -2782,
+          -12826
+        ],
+        [
+          -2460,
+          -13138
+        ],
+        [
+          -2431,
+          -13169
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-8d6fda856fe25e",
+          "estimate-d20422437f5869"
+        ],
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        4798.8,
+        5289.61
+      ],
+      "section": {
+        "block": "Rawlins to Lemmon",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 45928,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 90250,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 45724,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 709771971,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45928,
+          90250,
+          45724
+        ],
+        "ways": [
+          709771971
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-bowser",
+      "from": "throckmorton-bowser-start",
+      "to": "throckmorton-bowser-end",
+      "trace": [
+        [
+          -2431,
+          -13169
+        ],
+        [
+          -2298,
+          -13299
+        ],
+        [
+          -2153,
+          -13438
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        5289.61,
+        5676.46
+      ],
+      "section": {
+        "block": "Lemmon to Bowser",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 90251,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 45719,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 709771971,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90251,
+          45719
+        ],
+        "ways": [
+          709771971
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-holland",
+      "from": "throckmorton-holland-start",
+      "to": "throckmorton-holland-end",
+      "trace": [
+        [
+          -2153,
+          -13438
+        ],
+        [
+          -2008,
+          -13581
+        ],
+        [
+          -1863,
+          -13720
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        5676.46,
+        6080.97
+      ],
+      "section": {
+        "block": "Bowser to Holland",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 90252,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 45748,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 709771971,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90252,
+          45748
+        ],
+        "ways": [
+          709771971
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-gilbert",
+      "from": "throckmorton-gilbert-start",
+      "to": "throckmorton-gilbert-end",
+      "trace": [
+        [
+          -1863,
+          -13720
+        ],
+        [
+          -1724,
+          -13856
+        ],
+        [
+          -1707,
+          -13874
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        6080.97,
+        6300.2
+      ],
+      "section": {
+        "block": "Holland to Gilbert",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 90253,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 45752,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 709771971,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90253,
+          45752
+        ],
+        "ways": [
+          709771971
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-irving",
+      "from": "throckmorton-irving-start",
+      "to": "throckmorton-irving-end",
+      "trace": [
+        [
+          -1707,
+          -13874
+        ],
+        [
+          -1470,
+          -14108
+        ],
+        [
+          -1456,
+          -14132
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        6300.2,
+        6661.04
+      ],
+      "section": {
+        "block": "Gilbert to Irving",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 45635,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1554056611,
+            "type": "residential"
+          },
+          {
+            "id": 709771971,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45635
+        ],
+        "ways": [
+          1554056611,
+          709771971
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-avondale",
+      "from": "throckmorton-avondale-start",
+      "to": "throckmorton-avondale-end",
+      "trace": [
+        [
+          -1456,
+          -14132
+        ],
+        [
+          -1457,
+          -14479
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        6661.04,
+        7008.04
+      ],
+      "section": {
+        "block": "Irving to Avondale",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 116554,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 45623,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9966989,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          116554,
+          45623
+        ],
+        "ways": [
+          9966989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-newton",
+      "from": "throckmorton-newton-start",
+      "to": "throckmorton-newton-end",
+      "trace": [
+        [
+          -1457,
+          -14479
+        ],
+        [
+          -1455,
+          -14697
+        ],
+        [
+          -1457.051,
+          -14917.039
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        7008.04,
+        7446.1
+      ],
+      "section": {
+        "block": "Avondale to Newton",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 90254,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 21553,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9966989,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90254,
+          21553
+        ],
+        "ways": [
+          9966989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-wycliff",
+      "from": "throckmorton-wycliff-start",
+      "to": "throckmorton-wycliff-end",
+      "trace": [
+        [
+          -1457.051,
+          -14917.039
+        ],
+        [
+          -1454,
+          -15316
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-048c143660d79e",
+          "estimate-5442fa5d23a916"
+        ]
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        7446.1,
+        7845.07
+      ],
+      "section": {
+        "block": "Newton to Wycliff",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 21498,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 90255,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9966989,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21498,
+          90255
+        ],
+        "ways": [
+          9966989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-herschel",
+      "from": "throckmorton-herschel-start",
+      "to": "throckmorton-herschel-end",
+      "trace": [
+        [
+          -1454,
+          -15316
+        ],
+        [
+          -1451,
+          -15504
+        ],
+        [
+          -1452,
+          -15540
+        ],
+        [
+          -1453.362,
+          -15682.465
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-048c143660d79e",
+          "estimate-5442fa5d23a916"
+        ],
+        [],
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        7845.07,
+        8211.58
+      ],
+      "section": {
+        "block": "Wycliff to Herschel",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 90256,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 21509,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1043389860,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90256,
+          21509
+        ],
+        "ways": [
+          1043389860
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-prescott",
+      "from": "throckmorton-prescott-start",
+      "to": "throckmorton-prescott-end",
+      "trace": [
+        [
+          -1453.362,
+          -15682.465
+        ],
+        [
+          -1449,
+          -16042
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-048c143660d79e",
+          "estimate-7d881e1484a103"
+        ]
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        8211.58,
+        8571.14
+      ],
+      "section": {
+        "block": "Herschel to Prescott",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 21459,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 90257,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1043389860,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21459,
+          90257
+        ],
+        "ways": [
+          1043389860
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "throckmorton-hawthorne",
+      "from": "throckmorton-hawthorne-start",
+      "to": "throckmorton-hawthorne-end",
+      "trace": [
+        [
+          -1449,
+          -16042
+        ],
+        [
+          -1450.135,
+          -16227.025
+        ],
+        [
+          -1449.674,
+          -16408.011
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-048c143660d79e",
+          "estimate-7d881e1484a103"
+        ],
+        [],
+        []
+      ],
+      "basis": "32 ft working estimate from route 8 in fleet.js, extended as an analogy beyond the tracks. Curb lines, grade, walks, track spacing and traffic rules unknown.",
+      "stationFt": [
+        8571.14,
+        8937.16
+      ],
+      "section": {
+        "block": "Prescott to Hawthorne",
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 21433,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 90258,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1043389860,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21433,
+          90258
+        ],
+        "ways": [
+          1043389860
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

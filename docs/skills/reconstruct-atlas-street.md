@@ -353,3 +353,7 @@ On Bishop compare car-seven-6 with the Davis corners and the shared Seventh cont
 ### Tie a draft to a registered end
 
 Use checkRegisteredEnd to compare the actual last vertex of the owning section with the draft. Columbia meets Main at IN-089 before the Carroll leads. Keep the matched draft and registered IDs separate. Compare the last printed house past Fulton with both sides of the spatial gap and recheck the suffix against context even when a later segment survives.
+
+### Measure the lost approach separately
+
+Throckmorton reaches Maple after 2435 in the 1944–45 directory. Keep the surviving part of 46362 and test the missing 379.99 ft with checkStreetSeam before drawing it. Compare both printed faces to an aerial before confirming access. Use the same endpoint assertion for a registered street and a neighboring draft. Check Prescott and Hawthorne separately so the transit turn does not shorten the road.
