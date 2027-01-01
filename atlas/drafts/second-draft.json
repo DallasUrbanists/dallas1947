@@ -1,0 +1,2163 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      45486,
+      45487,
+      45485,
+      64338,
+      41223,
+      41541,
+      41540,
+      82898,
+      83685,
+      82906,
+      82823,
+      34703,
+      41539,
+      41536,
+      41535,
+      84591,
+      45483,
+      101405,
+      101403,
+      42522,
+      68540
+    ],
+    "ways": [
+      425473718,
+      9958948,
+      1352770899,
+      1352770898,
+      514361283,
+      514361286,
+      514361284,
+      514361285,
+      427316984,
+      425473721,
+      932861048,
+      932861047,
+      425473719,
+      427316983,
+      559128414,
+      425473720,
+      1324891412,
+      559128410,
+      1324891413,
+      1324891410,
+      1324891411
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "northwest to southeast",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "second-main",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use the registered approach and later Dallas line as guides. Check both faces and crossings on the pre-freeway plat. No 1957 construction inferred for 1947.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-commerce",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use the registered approach and later Dallas line as guides. Check both faces and crossings on the pre-freeway plat. No 1957 construction inferred for 1947.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-canton",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use the registered approach and later Dallas line as guides. Check both faces and crossings on the pre-freeway plat. No 1957 construction inferred for 1947.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-hickory",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use the registered approach and later Dallas line as guides. Check both faces and crossings on the pre-freeway plat. No 1957 construction inferred for 1947.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-third",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use the registered approach and later Dallas line as guides. Check both faces and crossings on the pre-freeway plat. No 1957 construction inferred for 1947.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-oak-lane",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use the registered approach and later Dallas line as guides. Check both faces and crossings on the pre-freeway plat. No 1957 construction inferred for 1947.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-ash",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use the registered approach and later Dallas line as guides. Check both faces and crossings on the pre-freeway plat. No 1957 construction inferred for 1947.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-parry",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Fair-second-west ends about 106 ft from the car turn. Test this short connector on a park entrance plat. Exclude modern access road legs.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-grand",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use car-second-3 through the missing modern approach. Check park gate access.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-forest",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use the route 13 turn at Forest. Verify both street fronts before the park expansion.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-pennsylvania",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use the registered approach and later Dallas line as guides. Check both faces and crossings on the pre-freeway plat. No 1957 construction inferred for 1947.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-fitzhugh",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-carl",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-hamilton",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-metropolitan",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-penelope",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-jamaica",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-frank",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-caswell",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-scyene-approach",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-trunk",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-reed",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-carpenter",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-bertrand",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-york",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-hatcher",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "second-dixon-approach",
+      "sheets": "1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.",
+      "note": "Rural delivery continues beyond the car terminal. Approximate Dixon on one 1970 alignment only. Locate 5111 and the earlier county road on highway plans before extending to Bruton.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "second-main",
+      "from": "second-main-start",
+      "to": "second-main-end",
+      "trace": [
+        [
+          7227,
+          -3104
+        ],
+        [
+          7290,
+          -2847
+        ]
+      ],
+      "ties": [
+        "IN-098",
+        "IN-082"
+      ],
+      "graphTies": [
+        [
+          "estimate-62bc4c95d23729",
+          "estimate-d35998dc828bc3",
+          "trace-elm-east"
+        ],
+        [
+          "estimate-604df11e2ed544",
+          "estimate-62bc4c95d23729",
+          "trace-main-east"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        0,
+        264.61
+      ],
+      "section": {
+        "block": "Elm to Main",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31592,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9986453,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31592
+        ],
+        "ways": [
+          9986453
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-commerce",
+      "from": "second-commerce-start",
+      "to": "second-commerce-end",
+      "trace": [
+        [
+          7290,
+          -2847
+        ],
+        [
+          7350,
+          -2559
+        ]
+      ],
+      "ties": [
+        "IN-082",
+        "IN-158"
+      ],
+      "graphTies": [
+        [
+          "estimate-604df11e2ed544",
+          "estimate-62bc4c95d23729",
+          "trace-main-east"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        264.61,
+        558.79
+      ],
+      "section": {
+        "block": "Main to Commerce",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-canton",
+      "from": "second-canton-start",
+      "to": "second-canton-end",
+      "trace": [
+        [
+          7350,
+          -2559
+        ],
+        [
+          7783,
+          -2317
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-40ae0b9e42e384",
+          "estimate-e7f9df118f1ed0"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        558.79,
+        1054.83
+      ],
+      "section": {
+        "block": "Commerce to Canton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31940,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 31956,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 1034492956,
+            "type": "secondary"
+          },
+          {
+            "id": 444196319,
+            "type": "secondary"
+          },
+          {
+            "id": 1106554613,
+            "type": "secondary"
+          },
+          {
+            "id": 1032492304,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31940,
+          31956
+        ],
+        "ways": [
+          1034492956,
+          444196319,
+          1106554613,
+          1032492304
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-hickory",
+      "from": "second-hickory-start",
+      "to": "second-hickory-end",
+      "trace": [
+        [
+          7783,
+          -2317
+        ],
+        [
+          8016,
+          -2074
+        ],
+        [
+          8283,
+          -1797
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-40ae0b9e42e384",
+          "estimate-e7f9df118f1ed0"
+        ],
+        [],
+        [
+          "estimate-40ae0b9e42e384",
+          "estimate-c776ccb7c40b41"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        1054.83,
+        1776.22
+      ],
+      "section": {
+        "block": "Canton to Hickory",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 87261,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 32150,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 441530543,
+            "type": "secondary"
+          },
+          {
+            "id": 1046443967,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          87261,
+          32150
+        ],
+        "ways": [
+          441530543,
+          1046443967
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-third",
+      "from": "second-third-start",
+      "to": "second-third-end",
+      "trace": [
+        [
+          8283,
+          -1797
+        ],
+        [
+          8603,
+          -1478
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-40ae0b9e42e384",
+          "estimate-c776ccb7c40b41"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        1776.22,
+        2228.06
+      ],
+      "section": {
+        "block": "Hickory to Third",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 32244,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 10009809,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32244
+        ],
+        "ways": [
+          10009809
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-oak-lane",
+      "from": "second-oak-lane-start",
+      "to": "second-oak-lane-end",
+      "trace": [
+        [
+          8603,
+          -1478
+        ],
+        [
+          9111,
+          -1317
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-40ae0b9e42e384",
+          "estimate-55ac19197fbb9a",
+          "fair-second-west"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        2228.06,
+        2760.96
+      ],
+      "section": {
+        "block": "Third to Oak Lane",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 32135,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 31865,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 31370,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 32286,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1031920009,
+            "type": "secondary"
+          },
+          {
+            "id": 1390484556,
+            "type": "secondary"
+          },
+          {
+            "id": 1351898726,
+            "type": "secondary"
+          },
+          {
+            "id": 1390484557,
+            "type": "secondary"
+          },
+          {
+            "id": 10009809,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32135,
+          31865,
+          31370,
+          32286
+        ],
+        "ways": [
+          1031920009,
+          1390484556,
+          1351898726,
+          1390484557,
+          10009809
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-ash",
+      "from": "second-ash-start",
+      "to": "second-ash-end",
+      "trace": [
+        [
+          9111,
+          -1317
+        ],
+        [
+          9539,
+          -1185
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-40ae0b9e42e384",
+          "estimate-55ac19197fbb9a",
+          "fair-second-west"
+        ],
+        [
+          "fair-ash",
+          "fair-second-west"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        2760.96,
+        3208.86
+      ],
+      "section": {
+        "block": "Oak Lane to Ash",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 68317,
+            "year": 2025,
+            "widthFt": 55
+          }
+        ],
+        "access": [
+          {
+            "id": 90703237,
+            "type": "primary"
+          },
+          {
+            "id": 1379274271,
+            "type": "secondary"
+          },
+          {
+            "id": 1031920008,
+            "type": "secondary"
+          },
+          {
+            "id": 1031920010,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          68317
+        ],
+        "ways": [
+          90703237,
+          1379274271,
+          1031920008,
+          1031920010
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-parry",
+      "from": "second-parry-start",
+      "to": "second-parry-end",
+      "trace": [
+        [
+          9539,
+          -1185
+        ],
+        [
+          10023,
+          -1037
+        ],
+        [
+          10071,
+          -1131
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "fair-ash",
+          "fair-second-west"
+        ],
+        [
+          "estimate-f449b58df8ae85",
+          "fair-second-west"
+        ],
+        [
+          "car-second-3",
+          "estimate-f449b58df8ae85"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        3208.86,
+        3820.52
+      ],
+      "section": {
+        "block": "Ash to Parry",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 68781,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1066424848,
+            "type": "secondary"
+          },
+          {
+            "id": 90703234,
+            "type": "secondary"
+          },
+          {
+            "id": 1379274268,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          68781
+        ],
+        "ways": [
+          1066424848,
+          90703234,
+          1379274268
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-grand",
+      "from": "second-grand-start",
+      "to": "second-grand-end",
+      "trace": [
+        [
+          10071,
+          -1131
+        ],
+        [
+          10431,
+          -698
+        ],
+        [
+          10883,
+          -239
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-second-3",
+          "estimate-f449b58df8ae85"
+        ],
+        [],
+        [
+          "car-second-3",
+          "fair-grand",
+          "fair-second"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        3820.52,
+        5027.82
+      ],
+      "section": {
+        "block": "Parry to Grand",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 67590,
+            "year": 2008,
+            "widthFt": 43
+          },
+          {
+            "id": 68230,
+            "year": 2008,
+            "widthFt": 46
+          }
+        ],
+        "access": [
+          {
+            "id": 1528879419,
+            "type": "unclassified"
+          },
+          {
+            "id": 1410953503,
+            "type": "unclassified"
+          },
+          {
+            "id": 1066424848,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          67590,
+          68230
+        ],
+        "ways": [
+          1528879419,
+          1410953503,
+          1066424848
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-forest",
+      "from": "second-forest-start",
+      "to": "second-forest-end",
+      "trace": [
+        [
+          10883,
+          -239
+        ],
+        [
+          11164,
+          82
+        ],
+        [
+          11468,
+          391
+        ],
+        [
+          11846,
+          775
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-second-3",
+          "fair-grand",
+          "fair-second"
+        ],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        5027.82,
+        6426.74
+      ],
+      "section": {
+        "block": "Grand to Forest",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 68229,
+            "year": 2008,
+            "widthFt": 32
+          },
+          {
+            "id": 96284,
+            "year": 2008,
+            "widthFt": 32
+          },
+          {
+            "id": 96285,
+            "year": 2008,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 1528879419,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          68229,
+          96284,
+          96285
+        ],
+        "ways": [
+          1528879419
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-pennsylvania",
+      "from": "second-pennsylvania-start",
+      "to": "second-pennsylvania-end",
+      "trace": [
+        [
+          11846,
+          775
+        ],
+        [
+          12357,
+          1294
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-second-5",
+          "fair-second"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        6426.74,
+        7155.09
+      ],
+      "section": {
+        "block": "Forest to Pennsylvania",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 68232,
+            "year": 2008,
+            "widthFt": 37
+          },
+          {
+            "id": 67596,
+            "year": 2008,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 10009802,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          68232,
+          67596
+        ],
+        "ways": [
+          10009802
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-fitzhugh",
+      "from": "second-fitzhugh-start",
+      "to": "second-fitzhugh-end",
+      "trace": [
+        [
+          12357,
+          1294
+        ],
+        [
+          13035,
+          1993
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-second-5",
+          "fair-second"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        7155.09,
+        8128.88
+      ],
+      "section": {
+        "block": "Pennsylvania to Fitzhugh",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 32598,
+            "year": 2008,
+            "widthFt": 19
+          },
+          {
+            "id": 103020,
+            "year": 2008,
+            "widthFt": 19
+          },
+          {
+            "id": 103021,
+            "year": 2008,
+            "widthFt": 19
+          }
+        ],
+        "access": [
+          {
+            "id": 626257025,
+            "type": "unclassified"
+          },
+          {
+            "id": 626257022,
+            "type": "unclassified"
+          },
+          {
+            "id": 626257024,
+            "type": "unclassified"
+          },
+          {
+            "id": 626257023,
+            "type": "unclassified"
+          },
+          {
+            "id": 10009802,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32598,
+          103020,
+          103021
+        ],
+        "ways": [
+          626257025,
+          626257022,
+          626257024,
+          626257023,
+          10009802
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-carl",
+      "from": "second-carl-start",
+      "to": "second-carl-end",
+      "trace": [
+        [
+          13035,
+          1993
+        ],
+        [
+          13074,
+          2048
+        ],
+        [
+          13110,
+          2083
+        ],
+        [
+          13330,
+          2308
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [
+          "estimate-664dc8c33fcd5f"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        8128.88,
+        8561.2
+      ],
+      "section": {
+        "block": "Fitzhugh to Carl",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33293,
+            "year": null,
+            "widthFt": 44
+          },
+          {
+            "id": 68407,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 68408,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33394,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599487763,
+            "type": "tertiary"
+          },
+          {
+            "id": 1144096952,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33293,
+          68407,
+          68408,
+          33394
+        ],
+        "ways": [
+          599487763,
+          1144096952
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-hamilton",
+      "from": "second-hamilton-start",
+      "to": "second-hamilton-end",
+      "trace": [
+        [
+          13330,
+          2308
+        ],
+        [
+          13534,
+          2514
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        8561.2,
+        8851.12
+      ],
+      "section": {
+        "block": "Carl to Hamilton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33000,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33315,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599487763,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33000,
+          33315
+        ],
+        "ways": [
+          599487763
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-metropolitan",
+      "from": "second-metropolitan-start",
+      "to": "second-metropolitan-end",
+      "trace": [
+        [
+          13534,
+          2514
+        ],
+        [
+          13735,
+          2716
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-fa7559928fc25d"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        8851.12,
+        9136.08
+      ],
+      "section": {
+        "block": "Hamilton to Metropolitan",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33529,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33538,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599487763,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33529,
+          33538
+        ],
+        "ways": [
+          599487763
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-penelope",
+      "from": "second-penelope-start",
+      "to": "second-penelope-end",
+      "trace": [
+        [
+          13735,
+          2716
+        ],
+        [
+          13899,
+          2884
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-fa7559928fc25d"
+        ],
+        [
+          "estimate-5c5ba756382159"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        9136.08,
+        9370.86
+      ],
+      "section": {
+        "block": "Metropolitan to Penelope",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33525,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599487763,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33525
+        ],
+        "ways": [
+          599487763
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-jamaica",
+      "from": "second-jamaica-start",
+      "to": "second-jamaica-end",
+      "trace": [
+        [
+          13899,
+          2884
+        ],
+        [
+          14139,
+          3127
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-5c5ba756382159"
+        ],
+        [
+          "car-second-5",
+          "estimate-3f4d862ff4ad47"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        9370.86,
+        9712.4
+      ],
+      "section": {
+        "block": "Penelope to Jamaica",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33356,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33666,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599487763,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33356,
+          33666
+        ],
+        "ways": [
+          599487763
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-frank",
+      "from": "second-frank-start",
+      "to": "second-frank-end",
+      "trace": [
+        [
+          14139,
+          3127
+        ],
+        [
+          14339,
+          3333
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-second-5",
+          "estimate-3f4d862ff4ad47"
+        ],
+        [
+          "car-second-5",
+          "estimate-d05ed5a4bb706e"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        9712.4,
+        9999.52
+      ],
+      "section": {
+        "block": "Jamaica to Frank",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33145,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33746,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1413080903,
+            "type": "tertiary"
+          },
+          {
+            "id": 599487763,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33145,
+          33746
+        ],
+        "ways": [
+          1413080903,
+          599487763
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-caswell",
+      "from": "second-caswell-start",
+      "to": "second-caswell-end",
+      "trace": [
+        [
+          14339,
+          3333
+        ],
+        [
+          14454,
+          3448
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-second-5",
+          "estimate-d05ed5a4bb706e"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        9999.52,
+        10162.15
+      ],
+      "section": {
+        "block": "Frank to Caswell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33573,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1413080903,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33573
+        ],
+        "ways": [
+          1413080903
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-scyene-approach",
+      "from": "second-scyene-approach-start",
+      "to": "second-scyene-approach-end",
+      "trace": [
+        [
+          14454,
+          3448
+        ],
+        [
+          14644,
+          3647
+        ],
+        [
+          14927,
+          3940
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-second-5",
+          "estimate-5547519e67bd8d"
+        ],
+        [
+          "car-second-7",
+          "estimate-5547519e67bd8d"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        10162.15,
+        10844.64
+      ],
+      "section": {
+        "block": "Caswell to Scyene approach",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33401,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 104172,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 44631,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33423,
+            "year": 2020,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 568223070,
+            "type": "secondary"
+          },
+          {
+            "id": 1413080903,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33401,
+          104172,
+          44631,
+          33423
+        ],
+        "ways": [
+          568223070,
+          1413080903
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-trunk",
+      "from": "second-trunk-start",
+      "to": "second-trunk-end",
+      "trace": [
+        [
+          14927,
+          3940
+        ],
+        [
+          14943,
+          3974
+        ],
+        [
+          15027,
+          4064
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-second-7",
+          "estimate-5547519e67bd8d"
+        ],
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        10844.64,
+        11005.33
+      ],
+      "section": {
+        "block": "Scyene approach to Trunk",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33835,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 101401,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 568223084,
+            "type": "secondary"
+          },
+          {
+            "id": 144383665,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33835,
+          101401
+        ],
+        "ways": [
+          568223084,
+          144383665
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-reed",
+      "from": "second-reed-start",
+      "to": "second-reed-end",
+      "trace": [
+        [
+          15027,
+          4064
+        ],
+        [
+          15111,
+          4129
+        ],
+        [
+          15260,
+          4283
+        ],
+        [
+          15572,
+          4605
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        11005.33,
+        11774.19
+      ],
+      "section": {
+        "block": "Trunk to Reed",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 101402,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 33326,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 33732,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 34183,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 90607014,
+            "type": "secondary"
+          },
+          {
+            "id": 568223077,
+            "type": "secondary"
+          },
+          {
+            "id": 568223084,
+            "type": "secondary"
+          },
+          {
+            "id": 144383665,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          101402,
+          33326,
+          33732,
+          34183
+        ],
+        "ways": [
+          90607014,
+          568223077,
+          568223084,
+          144383665
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-carpenter",
+      "from": "second-carpenter-start",
+      "to": "second-carpenter-end",
+      "trace": [
+        [
+          15572,
+          4605
+        ],
+        [
+          15740.689,
+          4774.138
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-second-7",
+          "estimate-6d6e71089c5882"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        11774.19,
+        12013.07
+      ],
+      "section": {
+        "block": "Reed to Carpenter",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34034,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 90607014,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34034
+        ],
+        "ways": [
+          90607014
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-bertrand",
+      "from": "second-bertrand-start",
+      "to": "second-bertrand-end",
+      "trace": [
+        [
+          15740.689,
+          4774.138
+        ],
+        [
+          15996.924,
+          5036.812
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-second-7",
+          "estimate-6d6e71089c5882"
+        ],
+        [
+          "car-second-7",
+          "estimate-acfe9bf8c69abe"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        12013.07,
+        12380.02
+      ],
+      "section": {
+        "block": "Carpenter to Bertrand",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34251,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 34075,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 90607014,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34251,
+          34075
+        ],
+        "ways": [
+          90607014
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-york",
+      "from": "second-york-start",
+      "to": "second-york-end",
+      "trace": [
+        [
+          15996.924,
+          5036.812
+        ],
+        [
+          16263,
+          5319
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-second-7",
+          "estimate-acfe9bf8c69abe"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        12380.02,
+        12767.87
+      ],
+      "section": {
+        "block": "Bertrand to York",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33711,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 34344,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 34362,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 90607014,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33711,
+          34344,
+          34362
+        ],
+        "ways": [
+          90607014
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-hatcher",
+      "from": "second-hatcher-start",
+      "to": "second-hatcher-end",
+      "trace": [
+        [
+          16263,
+          5319
+        ],
+        [
+          16301,
+          5345
+        ],
+        [
+          16422,
+          5457
+        ],
+        [
+          16638,
+          5694
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [
+          "car-second-7"
+        ]
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        12767.87,
+        13299.45
+      ],
+      "section": {
+        "block": "York to Hatcher",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 64122,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 64123,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 109213,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 1144096935,
+            "type": "secondary"
+          },
+          {
+            "id": 559128421,
+            "type": "secondary"
+          },
+          {
+            "id": 1049351211,
+            "type": "secondary"
+          },
+          {
+            "id": 1049351209,
+            "type": "secondary"
+          },
+          {
+            "id": 559128427,
+            "type": "secondary"
+          },
+          {
+            "id": 90607014,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64122,
+          64123,
+          109213
+        ],
+        "ways": [
+          1144096935,
+          559128421,
+          1049351211,
+          1049351209,
+          559128427,
+          90607014
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "second-dixon-approach",
+      "from": "second-dixon-approach-start",
+      "to": "second-dixon-approach-end",
+      "trace": [
+        [
+          16638,
+          5694
+        ],
+        [
+          16831,
+          5896
+        ],
+        [
+          17278,
+          6353
+        ],
+        [
+          17618,
+          6699
+        ],
+        [
+          17911,
+          6938
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-second-7"
+        ],
+        [],
+        [
+          "estimate-aa610a0fd93ba8",
+          "estimate-c57a1f882d7a05"
+        ],
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.",
+      "stationFt": [
+        13299.45,
+        15081.3
+      ],
+      "section": {
+        "block": "Hatcher to Dixon approach",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 108230,
+            "year": 2025,
+            "widthFt": 63
+          },
+          {
+            "id": 108231,
+            "year": 2025,
+            "widthFt": 67
+          },
+          {
+            "id": 108232,
+            "year": 2025,
+            "widthFt": 67
+          },
+          {
+            "id": 108233,
+            "year": 2025,
+            "widthFt": 69
+          },
+          {
+            "id": 108235,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 108234,
+            "year": 2025,
+            "widthFt": 68
+          },
+          {
+            "id": 41222,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 599487759,
+            "type": "secondary"
+          },
+          {
+            "id": 599487760,
+            "type": "secondary"
+          },
+          {
+            "id": 90607048,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          108230,
+          108231,
+          108232,
+          108233,
+          108235,
+          108234,
+          41222
+        ],
+        "ways": [
+          599487759,
+          599487760,
+          90607048
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

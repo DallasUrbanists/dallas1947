@@ -259,3 +259,7 @@ Compare the stop, fitted vertex and adjoining trace. At McKinney the Bowen fit i
 ### Inspect multipart plans before joining paths
 
 Haskell plan 135.01 includes a detached fragment at Lemmon. Keep it in otherPaths with the parent ID, measure it independently and prevent a diagonal connector. Check the displacement to each adjacent draft even when both models name the same crossing.
+
+### Check the road beyond a transit terminal
+
+Compare the last stop in both directions with the next directory heading and rural delivery addresses. At Second, Hatcher ends the car run but Dixon still has frontage. Keep a separate source for the extension and test the final approach independently of the track geometry.

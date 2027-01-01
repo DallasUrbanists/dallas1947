@@ -1368,7 +1368,7 @@
       "rank": 28,
       "group": 2,
       "street": "Second",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         10,
@@ -1395,7 +1395,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "second",
+      "note": "Check Race and Main to Commerce on 1947 block plats. Compare the 106 ft Parry offset, Forest gate, Scyene and Hatcher tracks with D560 and park plans. Locate 5111 past Dixon on county highway sheets and bracket the Bruton naming boundary with postwar directories.",
+      "visitor": {
+        "slug": "second",
+        "name": "Second Avenue",
+        "type": "Avenue",
+        "story": "North Second ran from Elm to Main on a block once called Race. South of Main the avenue passed Fair Park. The streetcar ended at Hatcher, but the avenue continued into a rural delivery district. A packing company was listed beyond Dixon.",
+        "limits": "The map stops near Dixon. The road beyond it and the short turn at the park entrance need checking. Later highway construction changed the approaches. The widths are estimates.",
+        "directory": {
+          "label": "1944–45 directory at Dixon and North Second",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/"
+        }
+      }
     },
     {
       "rank": 29,

@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ second:[null],
  haskell:[null],
  bowen:[null],
  forest:[null],
@@ -41,7 +42,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['second','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -453,6 +454,29 @@ if(slug==='haskell'){
  assert.equal(fragment.length,1)
  assert(distance(...fragment[0].map(p=>feet(p)))<1)
 }
+if(slug==='second'){
+ direction='northwest to southeast'
+ const src='1938 pp.1968–69 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1962/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1436/ (1944–45). North block formerly Race. Exclude Cement, Eagle Point and Hawes Park namesakes. Compare stops 10 and 12 and D560.'
+ const to=chain('Elm',[7227,-3104],src,'Use the registered approach and later Dallas line as guides. Check both faces and crossings on the pre-freeway plat. No 1957 construction inferred for 1947.')
+ to('Main',[7290,-2847],[31592],[],undefined,['IN-098','IN-082'])
+ to('Commerce',[7350,-2559],[],[],undefined,['IN-082','IN-158'])
+ to('Canton',[7783,-2317],[31940,31956])
+ to('Hickory',[8283,-1797],[87261,32150],[[8016,-2074]])
+ to('Third',[8603,-1478],[32244])
+ to('Oak Lane',[9111,-1317],[32135,31865,31370,32286])
+ to('Ash',[9539,-1185],[68317])
+ to('Parry',[10071,-1131],[68781],[[10023,-1037]],'Fair-second-west ends about 106 ft from the car turn. Test this short connector on a park entrance plat. Exclude modern access road legs.')
+ to('Grand',[10883,-239],[67590,68230],[[10431,-698]],'Use car-second-3 through the missing modern approach. Check park gate access.')
+ to('Forest',[11846,775],[68229,96284,96285],[[11164,82],[11468,391]],'Use the route 13 turn at Forest. Verify both street fronts before the park expansion.')
+ to('Pennsylvania',[12357,1294],[68232,67596])
+ const track='Use p47-second and p47-hatcher, with stop pairs bracketing crossings. Verify both faces on track sheets. Later divided lanes do not give period widths.'
+ for(const [n,x,y,ids,via] of [
+ ['Fitzhugh',13035,1993,[32598,103020,103021]],['Carl',13330,2308,[33293,68407,68408,33394],[[13074,2048],[13110,2083]]],['Hamilton',13534,2514,[33000,33315]],['Metropolitan',13735,2716,[33529,33538]],['Penelope',13899,2884,[33525]],['Jamaica',14139,3127,[33356,33666]],['Frank',14339,3333,[33145,33746]],['Caswell',14454,3448,[33573]],['Scyene approach',14927,3940,[33401,104172,44631,33423],[[14644,3647]]],['Trunk',15027,4064,[33835,101401],[[14943,3974]]],['Reed',15572,4605,[101402,33326,33732,34183],[[15111,4129],[15260,4283]]],['Carpenter',15740.689,4774.138,[34034]],['Bertrand',15996.924,5036.812,[34251,34075]],['York',16263,5319,[33711,34344,34362]],['Hatcher',16638,5694,[64122,64123,109213],[[16301,5345],[16422,5457]]]
+ ])to(n,[x,y],ids,via,track)
+ to('Dixon approach',[17911,6938],[108230,108231,108232,108233,108235,108234,41222],[[16831,5896],[17278,6353],[17618,6699]],'Rural delivery continues beyond the car terminal. Approximate Dixon on one 1970 alignment only. Locate 5111 and the earlier county road on highway plans before extending to Bruton.')
+ checkDraftTie('forest','Trunk to Second',[11846,775],segments[9].trace.at(-1),1)
+ for(const s of segments)s.basis='44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.'
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const localSignal=name=>name.split('-').some(part=>part.trim().toLowerCase()===slug)
@@ -627,7 +651,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
