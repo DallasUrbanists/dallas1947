@@ -827,7 +827,7 @@
       "rank": 16,
       "group": 1,
       "street": "Kendall",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "Blue Bonnet Hotel (1300–02 Commerce, 200–214 Kendall, 1301–03 Jackson)"
       ],
@@ -844,7 +844,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "kendall",
+      "note": "Check the 1947 fire insurance sheet and postwar directory for access south of Jackson, then compare volume 1-A pp. 494�495 with vacation plats. Resolve the Jackson game offset, both curbs and hotel doors before registration and export.",
+      "visitor": {
+        "slug": "kendall",
+        "name": "Kendall Street",
+        "type": "Street",
+        "story": "The Blue Bonnet Hotel had addresses on three streets. Its Kendall frontage ran from 200 to 214, between Commerce and Jackson. The 1938 directory puts a short Kendall here, separate from streets renamed Thibet and Lucas Drive.",
+        "limits": "An 1880 city record mentions an extension to Wood. Later maps stop at Jackson, where the rail tunnel ran separately. The map uses an estimated 21-foot roadway. No modern road carries the name here, and the closing date is uncertain.",
+        "directory": {
+          "label": "Dallas City Directory, 1938, Kendall entries",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1806/"
+        }
+      }
     },
     {
       "rank": 17,

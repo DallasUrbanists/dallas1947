@@ -1,0 +1,73 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "dt-kendall-jackson-commerce",
+      "sheets": [
+        "3",
+        "7"
+      ],
+      "note": "Jackson to Commerce. Survey D4C, D4K. Kendall stops at the north side of Jackson. The rail tunnel is separate. Dallas directory 1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1806/ separates the Thibet and Lucas Drive changes. Compare 1934�35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1798/ . The 1880 Jackson to Wood entry https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=8 vol. 1-A pp. 494�495 cannot show an open extension in 1947. Use mapped Jackson tie over displaced game junction. Blue Bonnet Hotel on east face. Check plats for closure and entrances.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "dt-kendall-jackson-commerce",
+      "from": "dt-kendall-jackson-commerce-start",
+      "to": "dt-kendall-jackson-commerce-end",
+      "trace": [
+        [
+          -323.529,
+          -420.773
+        ],
+        [
+          -388.352,
+          -678.717
+        ]
+      ],
+      "ties": [
+        "IN-025",
+        "IN-060"
+      ],
+      "grid": [
+        {
+          "key": "V/6/-1",
+          "name": "Kendall",
+          "cl": 3.2766,
+          "cr": 3.1242,
+          "pl": 4.572,
+          "pr": 4.572,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        0,
+        265.96
+      ],
+      "section": {
+        "provisionalFt": 21,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

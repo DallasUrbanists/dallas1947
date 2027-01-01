@@ -211,3 +211,7 @@ Search the cross street entry for the side and neighboring intersections. Santa 
 ### Check suffix changes before accepting an empty name search
 
 Compare the spatial names with the named query. Murphy Drive is way 9977929, a destination driveway between Commerce and Main. Refresh the cache key when adding a suffix. Test both unknown Dallas widths and the empty northern block separately. Keep crosswalks out of the roadway match.
+
+### Check an earlier extension against later endpoints
+
+Kendall has an 1880 extension entry but the directory and survey stop at Jackson. Check the opposite face for a separate level. For a missing road require both bounding streets in each spatial source and test the named query separately.

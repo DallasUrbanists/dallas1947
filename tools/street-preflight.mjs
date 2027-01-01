@@ -50,12 +50,12 @@ if(slug==='martin'&&!roadID){
   surroundings.push(...rows)
  }
  result.contextOnly=surroundings.length
-}else if(slug==='poydras'&&!roadID){
+}else if(['kendall','poydras'].includes(slug)&&!roadID){
  // A lost street requires two populated area searches, not just empty name searches.
- assert.equal(pavement.length+city.length+ways.length,0,'Review new named Poydras matches')
+ assert.equal(pavement.length+city.length+ways.length,0,'Review new named matches for '+slug)
  for(const rows of [current.context,current.contextWays]){
-  for(const name of ['LAMAR','GRIFFIN'])assert(rows.some(r=>r.name?.toUpperCase().includes(name)))
-  assert(!rows.some(r=>/poydras/i.test(r.name)))
+  for(const name of slug==='poydras'?['LAMAR','GRIFFIN']:['JACKSON','COMMERCE'])assert(rows.some(r=>r.name?.toUpperCase().includes(name)))
+  assert(!rows.some(r=>r.name?.toLowerCase().includes(slug)))
   surroundings.push(...rows)
  }
  result.contextOnly=surroundings.length
