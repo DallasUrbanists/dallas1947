@@ -474,8 +474,12 @@
     },
     {
       "id": "elm-f044",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "palace-lobby-562596a5-9673-4b61-8f5a-6a2807c78ef7",
+        "until": "2027-01-01T22:42:33.891Z"
+      }
     },
     {
       "id": "elm-f045",
