@@ -166,8 +166,12 @@
     },
     {
       "id": "elm-f015",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "fox-elm-0c9acfea-c7d9-41cf-ac56-7e92908deb56",
+        "until": "2027-01-01T08:45:04.891Z"
+      }
     },
     {
       "id": "elm-f016",
