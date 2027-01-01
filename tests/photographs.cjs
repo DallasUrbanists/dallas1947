@@ -42,6 +42,15 @@ assert.deepEqual(stair.seen.map(p=>p.slice(0,3)),[['Majestic',66.4,70.1]])
 assert(!stair.model&&!stair.thumb)
 assert.match(stair.credit,/Rogers Photo/)
 assert.match(stair.caveat,/1946–47/)
+const premiere=views.find(v=>v.id==='elm-f006')
+const premiereCamera=JSON.parse(read('atlas/comparisons/cameras.json')).views[premiere.id]
+assert(premiere.model&&premiere.thumb&&premiere.ratio===1000/892&&premiereCamera.w/premiereCamera.h===premiere.ratio)
+assert(premiereCamera.hour===20&&premiereCamera.yaw>0)
+assert.equal(premiere.date,'1965')
+assert.equal(premiere.light,'Night')
+assert.equal(premiere.related,bill.id)
+assert.match(premiere.caveat,/1948/)
+assert.deepEqual(premiere.seen.map(p=>p.slice(0,3)),[['Majestic',46.3,49.4]])
 const turn=views.find(v=>v.id==='elm-f085')
 const recordCamera=JSON.parse(read('atlas/comparisons/cameras.json')).views[turn.id]
 assert(turn.model&&turn.thumb&&turn.ratio===1000/545&&recordCamera.w/recordCamera.h===turn.ratio)
@@ -148,6 +157,12 @@ for(const phone of [false,true]){
   }
  }
  assert.equal(pairs,catalog.reduce((total,v)=>total+v.seen.length,0))
+ assert(reverse.get('Majestic').includes('#photos/elm-f006'))
+ follow('photos/elm-f006',{phFrom:'Majestic'})
+ pages.show('photos','elm-f006')
+ assert(root.innerHTML.includes('href="#photos/elm-f004"')&&root.innerHTML.includes(premiere.evidence))
+ follow('buildings/Majestic')
+ pages.show('buildings','Majestic')
  assert(reverse.get('Majestic').includes('#photos/elm-f005'))
  if(!privateReview)assert(reverse.get('Majestic').includes('Stair diagram'))
  follow('photos/elm-f005',{phFrom:'Majestic'})

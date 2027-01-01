@@ -70,12 +70,17 @@
     },
     {
       "id": "elm-f006",
-      "status": "claimed",
+      "status": "reviewed",
       "priority": 20,
-      "claim": {
-        "owner": "majestic-marquee-6c5fe73d-507d-4d6a-bd61-033333a76f62",
-        "until": "2027-01-01T05:50:02.082Z"
-      }
+      "reason": "The 1965 view shows the 1948 enclosure. Earlier photographs support the existing exposed canopy. The crowd and display obscure the entrance, leaving no defensible new March 1947 geometry.",
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f006.md",
+          "base": "b39fde3c11913a119302b3053aa403137dab9152",
+          "scope": "Majestic Theatre, 1921–23 Elm. Separate later marquee from earlier canopy, correct attribution, reframe night comparison and connect F004."
+        }
+      ]
     },
     {
       "id": "elm-f007",

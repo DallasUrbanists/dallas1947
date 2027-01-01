@@ -23,3 +23,5 @@ The pilot camera settings in atlas/comparisons/cameras.json originated on bf7c98
 The refreshed images include the Elm and rooftop integration. The weather dial, lighting and sign dimensions remain estimates. Later programs, lighting and crowd events do not document the model date. The streetcar view shows a different vehicle. Check each exposure against the full archive copy before refining its camera.
 
 [F005](photogrammetry-f005.md) shows a lobby with no surveyed camera tie. Its public card uses an original stair diagram. It stays in the source-only group and contributes no model preview. The private marker uses the full print.
+
+[F006](photogrammetry-f006.md) looks east along the Majestic canopy at night. The comparison retains the earlier curve and frames the far return. The 1965 premiere sign belongs to the later enclosure. See F004 for the exposed canopy from the other direction.
