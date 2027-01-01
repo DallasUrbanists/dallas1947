@@ -43,7 +43,7 @@ function createPhotoPages({views,sites},buildings){
   }
  }
 
- const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':'Source record'
+ const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':v.id==='elm-f042'?'Counter diagram':'Source record'
  const art=v=>v.preview||v.original||v.thumb
  // F005. A schematic of visible relationships only. No survey or model coordinates.
  function lobbyStair(small=false){
@@ -99,7 +99,36 @@ function createPhotoPages({views,sites},buildings){
    </g>`}
   </svg>`
  }
- const slip=v=>v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
+ // F042. The tray, bin and drawer belong to the machine. They do not locate a room.
+ function popcorn(small=false){
+  const kernels=Array.from({length:6},(_,row)=>Array.from({length:11},(_,i)=>{
+   const x=110+18*i+row*4,y=149+row*8+Math.round(5*Math.sin(i+row)-18*Math.sin(i*.32))
+   return `<circle cx="${x}" cy="${y}" r="10" fill="${(row+i)%3?'#ffe5a2':'#f1c270'}"/>`
+  }).join('')).join('')
+  return `<svg class="phStair" viewBox="0 0 480 310" ${small?'aria-hidden="true"':'role="img" aria-label="Counter diagram. A raised tray stands behind a bin of popcorn. A drawer opens below the striped edge on the right."'}>
+   <rect width="480" height="310" fill="#f3eddf"/>
+   <g stroke="#173e37" stroke-width="3" stroke-linejoin="round">
+    <path fill="#91b1a2" d="M84 128L157 88H382V199L309 246H84Z"/>
+    <path fill="#34695d" d="M309 184L382 128V199L309 246Z"/>
+    <path fill="#d2ded2" d="M84 128L157 88H382L309 184H84Z"/>
+    <path fill="#173e37" d="M103 135L167 101H344L292 171H103Z"/>
+    <path fill="#d2ded2" d="M129 90L161 62H290V80L258 108H129Z"/>
+    <path fill="#548779" d="M129 90L161 62H290L258 90Z"/>
+    <path fill="#fff0ce" d="M331 181L367 155L429 168V194L391 221L331 209Z"/>
+    <path fill="#bf733e" d="M331 181L367 155L429 168L391 195Z"/>
+    <path fill="none" d="M331 181L391 195V221"/>
+   </g>
+   ${kernels}
+   <path fill="#22584f" stroke="#173e37" stroke-width="3" d="M84 180H309L382 88V130L309 199H84Z"/>
+   <path stroke="#ffefca" stroke-width="3" d="M316 177L375 105M316 185L375 114M316 193L375 123"/>
+   ${small?'':`<g fill="#173e37" font-family="system-ui,sans-serif" font-size="18" font-weight="600">
+    <text x="126" y="34">Raised tray</text><text x="22" y="284">Popcorn bin</text><text x="320" y="284">Open drawer</text>
+    <path stroke="#173e37" stroke-width="2" fill="none" d="M186 40V69M93 263L167 215V161M380 263V231L369 208"/>
+    <circle cx="186" cy="69" r="4"/><circle cx="167" cy="161" r="4"/><circle cx="369" cy="208" r="4"/>
+   </g>`}
+  </svg>`
+ }
+ const slip=v=>v.id==='elm-f042'?popcorn(true):v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
  const card=(v,origin='')=>`<a class="phCard" href="#${v.route}" data-entity="${v.route}" data-ph-from="${origin}">
   <span class="phPrint">${art(v)?`<img loading="lazy" alt="" src="${art(v)}">`:slip(v)}<b>${label(v)}</b></span>
   <span class="phMeta">${esc(v.date)} · ${v.seen.length?v.seen.length+(v.seen.length===1?' building':' buildings'):'No building links'}</span>
@@ -197,6 +226,7 @@ const tip=([key,x,y,hint],i)=>`<aside hidden class="phTip" aria-label="${esc(nam
     <p class="phHint" role="status"></p>
     ${v.id==='elm-f005'?`<figure class="phStairStudy">${lobbyStair()}<figcaption>Reading the 1920s stair · Diagram only. The step count and dimensions are illustrative.</figcaption></figure>`:''}
     ${v.id==='elm-f036'?`<figure class="phStairStudy">${auditorium()}<figcaption>Facing the audience · The dots show where people sit. The spacing, colors and number of seats are illustrative.</figcaption></figure>`:''}
+    ${v.id==='elm-f042'?`<figure class="phStairStudy">${popcorn()}<figcaption>Counter diagram · The tray, bin and drawer show how the counter worked. The colors and proportions are illustrative. Its position in the theater is unknown.</figcaption></figure>`:''}
     <div class="phInfo"><div><h2>${v.model?'What to compare':'Look closer'}</h2><p>${esc(v.look)}</p><p>${esc(v.caveat)}</p>
     ${v.detail?`<details><summary>Streetcar 433 · Detail of the same photograph</summary><img alt="Paul’s Shoes and Grant’s beside the streetcar" loading="lazy" src="${v.detail}"></details>`:''}
      ${v.related?`<p><a href="#photos/${v.related}">Related view · ${esc(index.get(v.related).title)}</a></p>`:''}

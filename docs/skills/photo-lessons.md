@@ -74,3 +74,7 @@ Check whether the venue kept its walls but changed its seating or decoration. In
 ### F037 · Test visibility behind the front wall
 
 A frame can cover a recessed detail while a jamb hides every changed pixel. Project the old and new meshes in the same survey frame, compare the nearest surface, then run a frontal positive control. [F037](../photogrammetry-f037.md) changed depth at over 49,000 samples per tier head-on and zero in ten overlapping oblique views. Check color and texture changes separately when depth alone cannot distinguish the edits. Preserve the original render hash for each unchanged group.
+
+### F042 · Separate a business date from an installation date
+
+A caption about sales dates the activity only. In [F042](../photogrammetry-f042.md), six points belong to one machine, including a movable drawer. None ties it to the floor pattern in F044, which predates the lobby expansion. Before fitting a camera, classify each point as fixed to the room, fixed to the fixture or movable. Check the photo tests for a private marker on the tray, a public diagram and no model pair while the room tie remains missing.
