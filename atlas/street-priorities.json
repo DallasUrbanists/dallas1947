@@ -1560,7 +1560,7 @@
       "rank": 32,
       "group": 2,
       "street": "Matilda",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         1,
@@ -1589,7 +1589,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "matilda",
+      "visitor": {
+        "slug": "matilda",
+        "name": "Matilda Street",
+        "type": "Street",
+        "story": "The Belmont car turned north from Bryan Street, crossed Bryan Parkway and ran up Matilda to Mockingbird. Between Ross and Oram the road curved east. The city directory records an Elliott crossing here, a name you won’t find on the modern line.",
+        "limits": "The map ends at the streetcar terminal. A later directory lists homes farther north, but the date of the bridge and the connection toward Lovers Lane still need checking. Today’s crossing names help locate the bend. Its exact shape and the track positions are estimates.",
+        "directory": {
+          "label": "1944–45 directory for Matilda Street",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/"
+        }
+      },
+      "note": "35 sections from Bryan to Mockingbird. Match Elliott to the curve and confirm terminal, Denison tracks and south limit on rail plats. Check 4617 and the break before Sandhurst in the 1947 directory and bridge opening files. Compare both faces before accepting 1954 or 1971 dimensions."
     },
     {
       "rank": 33,

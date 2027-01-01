@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ matilda:[null],
  bryan:[null],
  beacon:[null],
  edgefield:[null],
@@ -45,7 +46,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -594,6 +595,38 @@ if(slug==='bryan'){
  checkVertex('haskell','bryan',[5757,-7263])
  assert.deepEqual(segments.at(-3).trace.at(-1),JSON.parse(fs.readFileSync('atlas/drafts/beacon-draft.json')).segments[0].trace[0])
 }
+
+function checkRoadCoverage(){
+ const roads=new Set(city.city.map(r=>r.SEGMENT_ID))
+ assert.deepEqual(city.pavement.filter(p=>!roads.has(p.Dalroads_ID)).map(p=>p.sb_id),[],'Check query bounds and bridge names')
+}
+if(slug==='matilda'){
+ direction='north from Bryan to Mockingbird'
+ checkRoadCoverage()
+ const source='1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.'
+ const path=input.network.roads[input.network.ids.indexOf('estimate-01b89a0858aed7')][5]
+ const to=chain('Bryan',path[0],source,'Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.')
+ for(const [name,y,...ids] of [
+ ['Bryan Parkway',-11049,29383,92406],['Lindell',-11396,29672,92407],['Hudson',-11812,92408,29206],['Ross',-12205,29442],['Lewis',-12573,29253],
+ ['La Vista',-12774,29033],['La Vista Court',-12882,28803],['Hoskins',-12988,29097],['Oram',-13196,29086],['Prospect',-13537,28629,92409],
+ ['Richmond',-13985,28620,92410],['Belmont',-14468,92411,28928,111974],['Goliad',-14940,92412,10526],['Palo Pinto',-15373,92413,10555],
+ ['Velasco',-15782,92414,10243],['Llano',-16164,92415,10364],['Vickery',-16500,10050,92416],['Goodwin',-16832,10108,92417],
+ ['Vanderbilt',-17207,92418,10103],['Marquita',-17625,9649,92419],['Monticello',-17976,9905,92420],['Mercedes',-18325,9457,92421],['Morningside',-18677,9530,92422]
+ ]){
+  const start=segments.at(-1)?.trace.at(-1)??path[0]
+  to(name,path.find(p=>p[1]===y),ids,path.filter(p=>p[1]<start[1]&&p[1]>y))
+ }
+ checkVertex('bryan','matilda',path[0],3)
+ checkVertex('bryan','matilda-on-bryan-parkway',segments[0].trace.at(-1))
+ const north='Use Dallas crossing positions along car-belmont-9. Retain the short links between offset approaches. Check the 1954 bend and terminal on track plans. Exclude the bridge beyond Mockingbird, the 1966 northern pair and Lovers service road pending opening records.'
+ for(const [name,...ids] of [
+ ['McCommas',9238,92423],['Martel',9678,92424],['Penrose south',9390,92425],['Penrose north',12529],['Kenwood south',92427,8880,92426],['Kenwood north',13604],
+ ['Ellsworth south',9200,92428,92429],['Ellsworth north',9293],['Anita',9287,92430,92431],['Winton',92432,9255],['Mockingbird south',8923],['Mockingbird terminal',10794]
+ ])to(name,name==='Mockingbird terminal'?[9851,-21482]:proxy(ids.at(-1)).at(-1),ids,name==='McCommas'?[path.at(-1)]:[],north)
+ for(const s of segments)s.basis='44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.'
+ assert.equal(city.city.filter(p=>p.name==='MATILDA BRG').length,5)
+ assert.equal(city.pavement.find(p=>p.sb_id===10794).width_ft,0)
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const localSignal=name=>name.split('-').some(part=>part.trim().toLowerCase()===slug)
@@ -768,7 +801,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)

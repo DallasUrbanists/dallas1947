@@ -275,3 +275,7 @@ On Beacon two intersections of contour 572152 round to the same seven-place coor
 ### Verify parallel streets at each crossing
 
 Check the street suffix on both sides of a turn. Bryan Street and Bryan Parkway have separate Matilda ties about 381 ft apart. Use checkVertex to test both against the neighboring draft. Keep the distance between separate runs out of station totals.
+
+### Audit the spatial query against named roads
+
+Run checkRoadCoverage before accepting the street. Matilda lost 65 road matches at the original boundary. Expand both named envelopes and search MATILDA BRG, then refresh both road cache keys. Compare the terminal with the bridge records before extending streetcar service.

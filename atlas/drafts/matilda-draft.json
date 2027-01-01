@@ -1,0 +1,2518 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      7852,
+      95361,
+      8210,
+      7902,
+      88267,
+      7575,
+      8219,
+      27047,
+      27048,
+      88265,
+      8489,
+      88266,
+      8982,
+      88270,
+      9052,
+      88269,
+      115771,
+      115772,
+      88268,
+      8740,
+      27049,
+      8494,
+      103168,
+      7916,
+      103167,
+      103166
+    ],
+    "ways": [
+      130520327,
+      91242483,
+      91242601,
+      441530201,
+      601405771,
+      1419052218,
+      9983612,
+      9983615,
+      441530200
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "north from Bryan to Mockingbird",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "matilda-bryan-parkway",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-lindell",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-hudson",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-ross",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-lewis",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-la-vista",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-la-vista-court",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-hoskins",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-oram",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-prospect",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-richmond",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-belmont",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-goliad",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-palo-pinto",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-velasco",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-llano",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-vickery",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-goodwin",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-vanderbilt",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-marquita",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-monticello",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-mercedes",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-morningside",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Follow 01b89a0858aed7. Bound both Bryan crossings separately. Check the Elliott name and Lewis to Oram curve on trolley plans before adopting 1971 pavement or later street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-mccommas",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Use Dallas crossing positions along car-belmont-9. Retain the short links between offset approaches. Check the 1954 bend and terminal on track plans. Exclude the bridge beyond Mockingbird, the 1966 northern pair and Lovers service road pending opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-martel",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Use Dallas crossing positions along car-belmont-9. Retain the short links between offset approaches. Check the 1954 bend and terminal on track plans. Exclude the bridge beyond Mockingbird, the 1966 northern pair and Lovers service road pending opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-penrose-south",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Use Dallas crossing positions along car-belmont-9. Retain the short links between offset approaches. Check the 1954 bend and terminal on track plans. Exclude the bridge beyond Mockingbird, the 1966 northern pair and Lovers service road pending opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-penrose-north",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Use Dallas crossing positions along car-belmont-9. Retain the short links between offset approaches. Check the 1954 bend and terminal on track plans. Exclude the bridge beyond Mockingbird, the 1966 northern pair and Lovers service road pending opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-kenwood-south",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Use Dallas crossing positions along car-belmont-9. Retain the short links between offset approaches. Check the 1954 bend and terminal on track plans. Exclude the bridge beyond Mockingbird, the 1966 northern pair and Lovers service road pending opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-kenwood-north",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Use Dallas crossing positions along car-belmont-9. Retain the short links between offset approaches. Check the 1954 bend and terminal on track plans. Exclude the bridge beyond Mockingbird, the 1966 northern pair and Lovers service road pending opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-ellsworth-south",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Use Dallas crossing positions along car-belmont-9. Retain the short links between offset approaches. Check the 1954 bend and terminal on track plans. Exclude the bridge beyond Mockingbird, the 1966 northern pair and Lovers service road pending opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-ellsworth-north",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Use Dallas crossing positions along car-belmont-9. Retain the short links between offset approaches. Check the 1954 bend and terminal on track plans. Exclude the bridge beyond Mockingbird, the 1966 northern pair and Lovers service road pending opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-anita",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Use Dallas crossing positions along car-belmont-9. Retain the short links between offset approaches. Check the 1954 bend and terminal on track plans. Exclude the bridge beyond Mockingbird, the 1966 northern pair and Lovers service road pending opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-winton",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Use Dallas crossing positions along car-belmont-9. Retain the short links between offset approaches. Check the 1954 bend and terminal on track plans. Exclude the bridge beyond Mockingbird, the 1966 northern pair and Lovers service road pending opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-mockingbird-south",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Use Dallas crossing positions along car-belmont-9. Retain the short links between offset approaches. Check the 1954 bend and terminal on track plans. Exclude the bridge beyond Mockingbird, the 1966 northern pair and Lovers service road pending opening records.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "matilda-mockingbird-terminal",
+      "sheets": "1944–45 Elliott https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/ and Prospect /3190/. Trolley index p.51 and D35, D560, routes 1 and 6. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1013/ at 4617. Check north and south headings, both faces and the Denison alignment on rail plats.",
+      "note": "Use Dallas crossing positions along car-belmont-9. Retain the short links between offset approaches. Check the 1954 bend and terminal on track plans. Exclude the bridge beyond Mockingbird, the 1966 northern pair and Lovers service road pending opening records.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "matilda-bryan-parkway",
+      "from": "matilda-bryan-parkway-start",
+      "to": "matilda-bryan-parkway-end",
+      "trace": [
+        [
+          9612,
+          -10666
+        ],
+        [
+          9612,
+          -10870
+        ],
+        [
+          9612,
+          -11049
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-belmont-7",
+          "estimate-01b89a0858aed7",
+          "join-9044c6f6f688e9"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-bbcea10b8ed4ca"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        0,
+        383
+      ],
+      "section": {
+        "block": "Bryan to Bryan Parkway",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29383,
+            "year": 2025,
+            "widthFt": 23
+          },
+          {
+            "id": 92406,
+            "year": 2025,
+            "widthFt": 23
+          }
+        ],
+        "access": [
+          {
+            "id": 563000194,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29383,
+          92406
+        ],
+        "ways": [
+          563000194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-lindell",
+      "from": "matilda-lindell-start",
+      "to": "matilda-lindell-end",
+      "trace": [
+        [
+          9612,
+          -11049
+        ],
+        [
+          9610,
+          -11221
+        ],
+        [
+          9611,
+          -11396
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-bbcea10b8ed4ca"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-63d2b9c7a689ba"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        383,
+        730.01
+      ],
+      "section": {
+        "block": "Bryan Parkway to Lindell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29672,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 92407,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 563000194,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29672,
+          92407
+        ],
+        "ways": [
+          563000194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-hudson",
+      "from": "matilda-hudson-start",
+      "to": "matilda-hudson-end",
+      "trace": [
+        [
+          9611,
+          -11396
+        ],
+        [
+          9611,
+          -11578
+        ],
+        [
+          9608,
+          -11812
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-63d2b9c7a689ba"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-585c4017b7127f"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        730.01,
+        1146.03
+      ],
+      "section": {
+        "block": "Lindell to Hudson",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 92408,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 29206,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 563000194,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92408,
+          29206
+        ],
+        "ways": [
+          563000194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-ross",
+      "from": "matilda-ross-start",
+      "to": "matilda-ross-end",
+      "trace": [
+        [
+          9608,
+          -11812
+        ],
+        [
+          9606.5,
+          -12008.5
+        ],
+        [
+          9605,
+          -12205
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-585c4017b7127f"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-ea1dc9f1c08a00"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        1146.03,
+        1539.05
+      ],
+      "section": {
+        "block": "Hudson to Ross",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29442,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 563000194,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29442
+        ],
+        "ways": [
+          563000194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-lewis",
+      "from": "matilda-lewis-start",
+      "to": "matilda-lewis-end",
+      "trace": [
+        [
+          9605,
+          -12205
+        ],
+        [
+          9604.5,
+          -12389
+        ],
+        [
+          9604,
+          -12573
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-ea1dc9f1c08a00"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-77ec1feba1786e"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        1539.05,
+        1907.05
+      ],
+      "section": {
+        "block": "Ross to Lewis",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29253,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1098881274,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29253
+        ],
+        "ways": [
+          1098881274
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-la-vista",
+      "from": "matilda-la-vista-start",
+      "to": "matilda-la-vista-end",
+      "trace": [
+        [
+          9604,
+          -12573
+        ],
+        [
+          9602,
+          -12631
+        ],
+        [
+          9605,
+          -12668
+        ],
+        [
+          9606,
+          -12703
+        ],
+        [
+          9610,
+          -12733
+        ],
+        [
+          9617,
+          -12774
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-77ec1feba1786e"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-acff0a63e02d30"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        1907.05,
+        2109.08
+      ],
+      "section": {
+        "block": "Lewis to La Vista",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29033,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1442312783,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29033
+        ],
+        "ways": [
+          1442312783
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-la-vista-court",
+      "from": "matilda-la-vista-court-start",
+      "to": "matilda-la-vista-court-end",
+      "trace": [
+        [
+          9617,
+          -12774
+        ],
+        [
+          9629,
+          -12811
+        ],
+        [
+          9641,
+          -12844
+        ],
+        [
+          9657,
+          -12882
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-acff0a63e02d30"
+        ],
+        [],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-61e61299d0c3be"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        2109.08,
+        2224.32
+      ],
+      "section": {
+        "block": "La Vista to La Vista Court",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 28803,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1442312783,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28803
+        ],
+        "ways": [
+          1442312783
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-hoskins",
+      "from": "matilda-hoskins-start",
+      "to": "matilda-hoskins-end",
+      "trace": [
+        [
+          9657,
+          -12882
+        ],
+        [
+          9702,
+          -12988
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-61e61299d0c3be"
+        ],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-b3e96cfbd0de98"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        2224.32,
+        2339.47
+      ],
+      "section": {
+        "block": "La Vista Court to Hoskins",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29097,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1442312783,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29097
+        ],
+        "ways": [
+          1442312783
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-oram",
+      "from": "matilda-oram-start",
+      "to": "matilda-oram-end",
+      "trace": [
+        [
+          9702,
+          -12988
+        ],
+        [
+          9737,
+          -13071
+        ],
+        [
+          9749,
+          -13103
+        ],
+        [
+          9755,
+          -13126
+        ],
+        [
+          9759,
+          -13152
+        ],
+        [
+          9759,
+          -13196
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-b3e96cfbd0de98"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-0b63b2abd4aa92"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        2339.47,
+        2557.8
+      ],
+      "section": {
+        "block": "Hoskins to Oram",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29086,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1442312783,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29086
+        ],
+        "ways": [
+          1442312783
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-prospect",
+      "from": "matilda-prospect-start",
+      "to": "matilda-prospect-end",
+      "trace": [
+        [
+          9759,
+          -13196
+        ],
+        [
+          9760,
+          -13365
+        ],
+        [
+          9762,
+          -13537
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-0b63b2abd4aa92"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-d09057599c4cf2"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        2557.8,
+        2898.82
+      ],
+      "section": {
+        "block": "Oram to Prospect",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 28629,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92409,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1442312783,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28629,
+          92409
+        ],
+        "ways": [
+          1442312783
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-richmond",
+      "from": "matilda-richmond-start",
+      "to": "matilda-richmond-end",
+      "trace": [
+        [
+          9762,
+          -13537
+        ],
+        [
+          9763,
+          -13756
+        ],
+        [
+          9763,
+          -13985
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-d09057599c4cf2"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-8b38fb601bf6e1"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        2898.82,
+        3346.82
+      ],
+      "section": {
+        "block": "Prospect to Richmond",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 28620,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92410,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1442312783,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28620,
+          92410
+        ],
+        "ways": [
+          1442312783
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-belmont",
+      "from": "matilda-belmont-start",
+      "to": "matilda-belmont-end",
+      "trace": [
+        [
+          9763,
+          -13985
+        ],
+        [
+          9764,
+          -14215
+        ],
+        [
+          9765,
+          -14380
+        ],
+        [
+          9765,
+          -14468
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-8b38fb601bf6e1"
+        ],
+        [],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-c8e1e54795d4b5"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        3346.82,
+        3829.83
+      ],
+      "section": {
+        "block": "Richmond to Belmont",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 92411,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 28928,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 111974,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1442312784,
+            "type": "tertiary"
+          },
+          {
+            "id": 1442312783,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92411,
+          28928,
+          111974
+        ],
+        "ways": [
+          1442312784,
+          1442312783
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-goliad",
+      "from": "matilda-goliad-start",
+      "to": "matilda-goliad-end",
+      "trace": [
+        [
+          9765,
+          -14468
+        ],
+        [
+          9765,
+          -14719
+        ],
+        [
+          9767,
+          -14940
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-c8e1e54795d4b5"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-e4c0940eed82c0"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        3829.83,
+        4301.83
+      ],
+      "section": {
+        "block": "Belmont to Goliad",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 92412,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 10526,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92412,
+          10526
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-palo-pinto",
+      "from": "matilda-palo-pinto-start",
+      "to": "matilda-palo-pinto-end",
+      "trace": [
+        [
+          9767,
+          -14940
+        ],
+        [
+          9773,
+          -15160
+        ],
+        [
+          9771,
+          -15373
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-e4c0940eed82c0"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-914fb2b476502e"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        4301.83,
+        4734.93
+      ],
+      "section": {
+        "block": "Goliad to Palo Pinto",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 92413,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 10555,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92413,
+          10555
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-velasco",
+      "from": "matilda-velasco-start",
+      "to": "matilda-velasco-end",
+      "trace": [
+        [
+          9771,
+          -15373
+        ],
+        [
+          9773,
+          -15584
+        ],
+        [
+          9773,
+          -15782
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-914fb2b476502e"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-aa1401152c2d7e"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        4734.93,
+        5143.94
+      ],
+      "section": {
+        "block": "Palo Pinto to Velasco",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 92414,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 10243,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92414,
+          10243
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-llano",
+      "from": "matilda-llano-start",
+      "to": "matilda-llano-end",
+      "trace": [
+        [
+          9773,
+          -15782
+        ],
+        [
+          9775,
+          -15979
+        ],
+        [
+          9778,
+          -16164
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-aa1401152c2d7e"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-bad11d0351cb54"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        5143.94,
+        5525.97
+      ],
+      "section": {
+        "block": "Velasco to Llano",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 92415,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 10364,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92415,
+          10364
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-vickery",
+      "from": "matilda-vickery-start",
+      "to": "matilda-vickery-end",
+      "trace": [
+        [
+          9778,
+          -16164
+        ],
+        [
+          9779,
+          -16336
+        ],
+        [
+          9780,
+          -16500
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-bad11d0351cb54"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-432d0cbf85eb3a"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        5525.97,
+        5861.98
+      ],
+      "section": {
+        "block": "Llano to Vickery",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 10050,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92416,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10050,
+          92416
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-goodwin",
+      "from": "matilda-goodwin-start",
+      "to": "matilda-goodwin-end",
+      "trace": [
+        [
+          9780,
+          -16500
+        ],
+        [
+          9781,
+          -16665
+        ],
+        [
+          9783,
+          -16832
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-432d0cbf85eb3a"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-71956f6df35f46"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        5861.98,
+        6193.99
+      ],
+      "section": {
+        "block": "Vickery to Goodwin",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 10108,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92417,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10108,
+          92417
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-vanderbilt",
+      "from": "matilda-vanderbilt-start",
+      "to": "matilda-vanderbilt-end",
+      "trace": [
+        [
+          9783,
+          -16832
+        ],
+        [
+          9782,
+          -17001
+        ],
+        [
+          9780,
+          -17207
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-71956f6df35f46"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-7a9cfe3e9f3a0e"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        6193.99,
+        6569
+      ],
+      "section": {
+        "block": "Goodwin to Vanderbilt",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 92418,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 10103,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92418,
+          10103
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-marquita",
+      "from": "matilda-marquita-start",
+      "to": "matilda-marquita-end",
+      "trace": [
+        [
+          9780,
+          -17207
+        ],
+        [
+          9782,
+          -17413
+        ],
+        [
+          9782,
+          -17625
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-7a9cfe3e9f3a0e"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-056bc7934fbeb5"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        6569,
+        6987.01
+      ],
+      "section": {
+        "block": "Vanderbilt to Marquita",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 9649,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92419,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9649,
+          92419
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-monticello",
+      "from": "matilda-monticello-start",
+      "to": "matilda-monticello-end",
+      "trace": [
+        [
+          9782,
+          -17625
+        ],
+        [
+          9783,
+          -17801
+        ],
+        [
+          9783,
+          -17976
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-056bc7934fbeb5"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-bf0d875b0dbf5b"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        6987.01,
+        7338.02
+      ],
+      "section": {
+        "block": "Marquita to Monticello",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 9905,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92420,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9905,
+          92420
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-mercedes",
+      "from": "matilda-mercedes-start",
+      "to": "matilda-mercedes-end",
+      "trace": [
+        [
+          9783,
+          -17976
+        ],
+        [
+          9783,
+          -18149
+        ],
+        [
+          9784,
+          -18325
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-bf0d875b0dbf5b"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-b7df6a3d436a2e"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        7338.02,
+        7687.02
+      ],
+      "section": {
+        "block": "Monticello to Mercedes",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 9457,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92421,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9457,
+          92421
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-morningside",
+      "from": "matilda-morningside-start",
+      "to": "matilda-morningside-end",
+      "trace": [
+        [
+          9784,
+          -18325
+        ],
+        [
+          9785,
+          -18501
+        ],
+        [
+          9787,
+          -18677
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-b7df6a3d436a2e"
+        ],
+        [],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-a3513e11a9a2b7"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        7687.02,
+        8039.03
+      ],
+      "section": {
+        "block": "Mercedes to Morningside",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 9530,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92422,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9530,
+          92422
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-mccommas",
+      "from": "matilda-mccommas-start",
+      "to": "matilda-mccommas-end",
+      "trace": [
+        [
+          9787,
+          -18677
+        ],
+        [
+          9789,
+          -18850.93
+        ],
+        [
+          9786.382,
+          -19040.173
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-a3513e11a9a2b7"
+        ],
+        [
+          "estimate-01b89a0858aed7"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        8039.03,
+        8402.24
+      ],
+      "section": {
+        "block": "Morningside to McCommas",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 9238,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92423,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9238,
+          92423
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-martel",
+      "from": "matilda-martel-start",
+      "to": "matilda-martel-end",
+      "trace": [
+        [
+          9786.382,
+          -19040.173
+        ],
+        [
+          9787.826,
+          -19562.756
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        8402.24,
+        8924.82
+      ],
+      "section": {
+        "block": "McCommas to Martel",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 9678,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92424,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9678,
+          92424
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-penrose-south",
+      "from": "matilda-penrose-south-start",
+      "to": "matilda-penrose-south-end",
+      "trace": [
+        [
+          9787.826,
+          -19562.756
+        ],
+        [
+          9788.564,
+          -19873.496
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        8924.82,
+        9235.56
+      ],
+      "section": {
+        "block": "Martel to Penrose south",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 9390,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92425,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9390,
+          92425
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-penrose-north",
+      "from": "matilda-penrose-north-start",
+      "to": "matilda-penrose-north-end",
+      "trace": [
+        [
+          9788.564,
+          -19873.496
+        ],
+        [
+          9789.271,
+          -19929.641
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        9235.56,
+        9291.71
+      ],
+      "section": {
+        "block": "Penrose south to Penrose north",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 12529,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          12529
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-kenwood-south",
+      "from": "matilda-kenwood-south-start",
+      "to": "matilda-kenwood-south-end",
+      "trace": [
+        [
+          9789.271,
+          -19929.641
+        ],
+        [
+          9790.9,
+          -20182.163
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        9291.71,
+        9544.24
+      ],
+      "section": {
+        "block": "Penrose north to Kenwood south",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 92427,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 8880,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92426,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92427,
+          8880,
+          92426
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-kenwood-north",
+      "from": "matilda-kenwood-north-start",
+      "to": "matilda-kenwood-north-end",
+      "trace": [
+        [
+          9790.9,
+          -20182.163
+        ],
+        [
+          9790.839,
+          -20244.348
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        9544.24,
+        9606.42
+      ],
+      "section": {
+        "block": "Kenwood south to Kenwood north",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 13604,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          13604
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-ellsworth-south",
+      "from": "matilda-ellsworth-south-start",
+      "to": "matilda-ellsworth-south-end",
+      "trace": [
+        [
+          9790.839,
+          -20244.348
+        ],
+        [
+          9791.791,
+          -20487.846
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        9606.42,
+        9849.92
+      ],
+      "section": {
+        "block": "Kenwood north to Ellsworth south",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 9200,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92428,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92429,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9200,
+          92428,
+          92429
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-ellsworth-north",
+      "from": "matilda-ellsworth-north-start",
+      "to": "matilda-ellsworth-north-end",
+      "trace": [
+        [
+          9791.791,
+          -20487.846
+        ],
+        [
+          9791.791,
+          -20521.321
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        9849.92,
+        9883.4
+      ],
+      "section": {
+        "block": "Ellsworth south to Ellsworth north",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 9293,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9293
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-anita",
+      "from": "matilda-anita-start",
+      "to": "matilda-anita-end",
+      "trace": [
+        [
+          9791.791,
+          -20521.321
+        ],
+        [
+          9793.298,
+          -20794.62
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        9883.4,
+        10156.7
+      ],
+      "section": {
+        "block": "Ellsworth north to Anita",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 9287,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92430,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92431,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9983617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9287,
+          92430,
+          92431
+        ],
+        "ways": [
+          9983617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-winton",
+      "from": "matilda-winton-start",
+      "to": "matilda-winton-end",
+      "trace": [
+        [
+          9793.298,
+          -20794.62
+        ],
+        [
+          9794.373,
+          -21142.002
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        10156.7,
+        10504.09
+      ],
+      "section": {
+        "block": "Anita to Winton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 92432,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 9255,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 441530199,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92432,
+          9255
+        ],
+        "ways": [
+          441530199
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-mockingbird-south",
+      "from": "matilda-mockingbird-south-start",
+      "to": "matilda-mockingbird-south-end",
+      "trace": [
+        [
+          9794.373,
+          -21142.002
+        ],
+        [
+          9800.582,
+          -21435.641
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        10504.09,
+        10797.79
+      ],
+      "section": {
+        "block": "Winton to Mockingbird south",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 8923,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 91242641,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          8923
+        ],
+        "ways": [
+          91242641
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "matilda-mockingbird-terminal",
+      "from": "matilda-mockingbird-terminal-start",
+      "to": "matilda-mockingbird-terminal-end",
+      "trace": [
+        [
+          9800.582,
+          -21435.641
+        ],
+        [
+          9851,
+          -21482
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-belmont-9",
+          "estimate-720e2fe3406f98",
+          "estimate-f1c22e6d22aaa8"
+        ]
+      ],
+      "basis": "44 ft estimate from car-belmont-9. Track location, curb widths, walks, grade and traffic controls unverified.",
+      "stationFt": [
+        10797.79,
+        10866.28
+      ],
+      "section": {
+        "block": "Mockingbird south to Mockingbird terminal",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 10794,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          10794
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}
