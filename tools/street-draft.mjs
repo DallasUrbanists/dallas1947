@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ cedarsprings:[null],
  cole:[null],
  matilda:[null],
  bryan:[null],
@@ -47,7 +48,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','cedarsprings','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -629,6 +630,56 @@ if(slug==='matilda'){
  assert.equal(city.pavement.find(p=>p.sb_id===10794).width_ft,0)
 }
 
+// Keep every interior vertex. Only join Dallas paths that share an endpoint.
+function pavementRun(start,rows,source,note,reverse=false){
+ let last
+ for(const [end,...ids] of rows){
+  const path=[]
+  for(const id of ids){
+   const points=proxy(id)
+   if(reverse)points.reverse()
+   if(last)assert.deepEqual(points[0],last,'Pavement seam at '+id)
+   path.push(...points.slice(path.length?1:0))
+   last=points.at(-1)
+  }
+  reach(end.toLowerCase().replace(/[^a-z0-9]+/g,'-'),start+' to '+end,path,44,source,note,ids)
+  start=end
+ }
+}
+if(slug==='cedarsprings'){
+ direction='Akard northwest toward Inwood'
+ checkRoadCoverage()
+ assert(osm.ways.length&&osm.ways.every(w=>w.tags.name==='Cedar Springs Road'))
+ const source='Dallas ordinance index pp.44,48,49,53,60,62,65,187. Compare 1941 at 3015 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1657/ with later plan 291.02.'
+ const to=chain('Akard',[-1605.599,-4280.142],source,'Use adjacent Akard, Harwood, Olive, Pearl and Cole draft ties. Leave Field and Caroline out pending the 1926 River to Wesley abandonment plat. Check the Olive to Routh acquisition map before using the 1956 and 1961 divided roadway.')
+ to('Ashland',[-1591,-4735],[61078])
+ to('Harwood',[-1591,-4795],[46898])
+ to('Olive',[-1614,-5242],[61075,110678,110679],[[-1599,-4968]])
+ to('Pearl',[-1628.343,-5610.723],[110680,110710])
+ to('Bookhout',[-1654,-6411],[62256,68577,110711,68643,110713,110712],[[-1655,-6134]])
+ to('Maple',[-1687,-6777],[110714,110715,110716],[[-1678,-6673]])
+ to('Howell',[-1700,-6967],[60992])
+ to('Fairmount',[-1732,-7370],[89107,46411,108276,108275],[[-1712,-7114]])
+ to('Routh and Cole',[-1684,-7939],[46688,89108,108277,108278],[[-1713,-7657]])
+ to('Carlisle',[-1745,-8402],[108279,46570,108280,46545],[[-1682,-8013]])
+ to('Woodrow',[-1824,-8700],[46524,46651])
+ const upper=chain('Turtle Creek at Bowen',[-1335,-10142],'Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.','Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.')
+ upper('Sale',[-1841,-10605],[46052,46341,118893],[[-1371,-10171],[-1632,-10412]])
+ upper('Hood',[-2059,-10808],[45692])
+ upper('Welborn',[-2463,-11184],[46277,46027],[[-2153,-10896]])
+ upper('Oak Lawn',[-2719,-11425],[45736])
+ upper('Reagan',[-3150,-11824],[46017,45809],[[-2836,-11541]])
+ upper('Throckmorton',[-3452,-12104],[46126,45827],[[-3262,-11928]])
+ upper('Knight',proxy(45911).at(-1),[45911])
+ pavementRun('Knight',[['Douglas',45985,45774],['Wycliff',45907,110717,45806],['Herschel',114821,45718],['Prescott',45784],['Lucas',45591,45659,45652],['Chimes',45649],['Hawthorne',114822],['Raleigh',45577],['Kings',21556],['4700 bend',110718,21279],['Mahanna Springs',85729,85730],['5100 bend',114823,87587,21508],['Crestview',21285],['5200 bend',21282],['Hudnall',21227],['5400 bend',21382],['5500 bend',21293,91487],['Cherrywood',21326,91488],['Inwood',91489,21181]],
+ 'Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .',
+ 'Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.')
+ for(const s of segments)s.basis='44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.'
+ checkVertex('bowen','cedar-springs-at-turtle-creek',segments[11].trace[0])
+ checkVertex('olive','cedar',segments[2].trace.at(-1))
+ checkVertex('pearl','cedar',segments[3].trace.at(-1))
+}
+
 if(slug==='cole'){
  direction='Cedar Springs toward Harvard'
  checkRoadCoverage()
@@ -843,7 +894,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={cole:[239.71],matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={cedarsprings:[1522.66],cole:[239.71],matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)

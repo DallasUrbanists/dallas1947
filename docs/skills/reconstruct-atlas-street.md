@@ -283,3 +283,7 @@ Run checkRoadCoverage before accepting the street. Matilda lost 65 road matches 
 ### Test the OSM suffix and both fork branches
 
 Compare names in the spatial tiles to the named response. Way 9992431 belongs to Cole Street. Refresh under a new cache key for Cole Avenue and assert the suffix before tracing. At Harvard check both 16 ft arms against the terminal plat, keeping each out of the main line. Retry interrupted reads before saving the cache.
+
+### Check contour vertices and pavement seams
+
+At Cedar Springs compare both chords at vertex 372590. Count the identical crossing once and retain Beacon’s two close crossings. Use pavementRun to check every shared endpoint before dropping a repeated vertex. Reverse complete paths for descending blocks. Start a new run at a gap, as at Turtle Creek, and test both adjacent drafts.

@@ -1655,7 +1655,7 @@
       "rank": 34,
       "group": 2,
       "street": "Cedar Springs",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         7,
@@ -1684,7 +1684,20 @@
       "unconfirmed": [
         32
       ],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "note": "37 sections. Check River to Wesley on the 1926 abandonment plat, Olive to Routh on acquisition drawings, the 1,523 ft Woodrow to Bowen gap on bridge sheets, Lucas and Mahanna on aerials and Inwood to Mockingbird on airport plans. Compare both faces and track widths with D35 and assessment plats.",
+      "draft": "cedarsprings",
+      "visitor": {
+        "slug": "cedarsprings",
+        "name": "Cedar Springs Road",
+        "type": "Road",
+        "story": "From Akard the road passed Harwood and Pearl before turning toward Turtle Creek. A 1941 directory lists a business at 3015 Cedar Springs. Across the creek, streetcars ran from Bowen past Oak Lawn to Throckmorton. Homes continued well beyond the turn, including one at 5223.",
+        "limits": "The map breaks at Turtle Creek. Later road building changed both approaches, and the address alone cannot locate the crossing. Akard and Inwood mark the limits of this trace. The old River crossing and the route toward Love Field still need checking.",
+        "directory": {
+          "label": "1941 directory at 3015 Cedar Springs",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1657/"
+        }
+      }
     },
     {
       "rank": 35,
