@@ -1843,7 +1843,7 @@
       "rank": 38,
       "group": 2,
       "street": "Myrtle",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         1,
@@ -1870,7 +1870,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "note": "29 sections. Locate Clarence on the Grand addition plat. Check both Exline turns and the Lawrence stop on track sheets. Reconcile Hastings, Hunter, Inez and the change to Marne against renaming plats before extending past Marder. Exclude the private Rochester reach.",
+      "draft": "myrtle",
+      "visitor": {
+        "slug": "myrtle",
+        "name": "Myrtle Street",
+        "type": "Street",
+        "story": "From Logan, Myrtle ran past the pipe company and crossed Forest. Streetcars followed Myrtle toward Lawrence, shifting along Exline between two stretches of track. Shops and homes continued past the car stop into the 4900 block.",
+        "limits": "Clarence is placed halfway between Coombs and Grand until a plat locates it. The directory names Inez as the end but lists Hunter after 4905. The map separates two approaches near Hastings. The modern road by Rochester is outside this reconstruction.",
+        "directory": {
+          "label": "1944–45 directory from Logan",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/"
+        }
+      }
     },
     {
       "rank": 39,

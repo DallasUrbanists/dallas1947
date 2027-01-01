@@ -1,0 +1,2021 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      35724,
+      111275
+    ],
+    "ways": [
+      9967742,
+      463495153,
+      9967739
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Logan southeast toward the 4900 block",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "myrtle-coombs",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use 2424 and the 2500 listings to bridge Coombs to Clarence along the block line. Check both faces against a Grand plat. Omit short crosswise 111275. Undated modern zero widths do not measure the earlier road.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-clarence",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Split the missing 2500 and 2600 blocks equally at the printed Clarence crossing. Locate the actual turn on the addition plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-grand",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use 2424 and the 2500 listings to bridge Coombs to Clarence along the block line. Check both faces against a Grand plat. Omit short crosswise 111275. Undated modern zero widths do not measure the earlier road.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-park-row",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use 2424 and the 2500 listings to bridge Coombs to Clarence along the block line. Check both faces against a Grand plat. Omit short crosswise 111275. Undated modern zero widths do not measure the earlier road.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-south-boulevard",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use 2424 and the 2500 listings to bridge Coombs to Clarence along the block line. Check both faces against a Grand plat. Omit short crosswise 111275. Undated modern zero widths do not measure the earlier road.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-forest",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use 2424 and the 2500 listings to bridge Coombs to Clarence along the block line. Check both faces against a Grand plat. Omit short crosswise 111275. Undated modern zero widths do not measure the earlier road.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-peabody",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-pennsylvania",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-birmingham",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-warren",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-lenway",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-tanner",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-burger",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-dathe",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-metropolitan",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-romine",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-hickman",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-eugene",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-lobdell",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-pine",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-exline-north",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-carpenter",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle. Follow p46-myrtle to Lawrence. Zero on 64325. Hatcher now Elsie Faye Heggins, ordinance 29610.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-marburg",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle. Follow p46-myrtle to Lawrence. Zero on 64325. Hatcher now Elsie Faye Heggins, ordinance 29610.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-southland",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle. Follow p46-myrtle to Lawrence. Zero on 64325. Hatcher now Elsie Faye Heggins, ordinance 29610.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-hatcher",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle. Follow p46-myrtle to Lawrence. Zero on 64325. Hatcher now Elsie Faye Heggins, ordinance 29610.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-lawrence",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.",
+      "note": "Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle. Follow p46-myrtle to Lawrence. Zero on 64325. Hatcher now Elsie Faye Heggins, ordinance 29610.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-4800-block-end",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1545/ at 4905 and Hunter.",
+      "note": "Bound 4810 and 4815 with the modern block. Verify Hastings on a plat before joining the offset. No further track inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-council",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1545/ at 4905 and Hunter.",
+      "note": "Check the Inez heading against Hunter after 4905 and the Marne change on renaming plats. Marder is a modern limit only. Exclude Rochester and private way 463495153.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "myrtle-marder-approach",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1545/ at 4905 and Hunter.",
+      "note": "Check the Inez heading against Hunter after 4905 and the Marne change on renaming plats. Marder is a modern limit only. Exclude Rochester and private way 463495153.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "myrtle-coombs",
+      "from": "myrtle-coombs-start",
+      "to": "myrtle-coombs-end",
+      "trace": [
+        [
+          7701.944,
+          1578.482
+        ],
+        [
+          7937.783,
+          1818.669
+        ],
+        [
+          8012.011,
+          1902.467
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "28 ft Logan pavement analogue. Period walks, grade, curbs and access unknown.",
+      "stationFt": [
+        0,
+        448.56
+      ],
+      "section": {
+        "block": "Logan to Coombs",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 33057,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9967733,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33057
+        ],
+        "ways": [
+          9967733
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-clarence",
+      "from": "myrtle-clarence-start",
+      "to": "myrtle-clarence-end",
+      "trace": [
+        [
+          8012.011,
+          1902.467
+        ],
+        [
+          8164.616,
+          2205.0389999999998
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "28 ft Logan pavement analogue. Period walks, grade, curbs and access unknown.",
+      "stationFt": [
+        448.56,
+        787.44
+      ],
+      "section": {
+        "block": "Coombs to Clarence",
+        "provisionalFt": 28,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-grand",
+      "from": "myrtle-grand-start",
+      "to": "myrtle-grand-end",
+      "trace": [
+        [
+          8164.616,
+          2205.0389999999998
+        ],
+        [
+          8317.221,
+          2507.611
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "28 ft Logan pavement analogue. Period walks, grade, curbs and access unknown.",
+      "stationFt": [
+        787.44,
+        1126.32
+      ],
+      "section": {
+        "block": "Clarence to Grand",
+        "provisionalFt": 28,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-park-row",
+      "from": "myrtle-park-row-start",
+      "to": "myrtle-park-row-end",
+      "trace": [
+        [
+          8317.221,
+          2507.611
+        ],
+        [
+          8465,
+          2652
+        ],
+        [
+          8629,
+          2813
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-c582bf84a6e87a"
+        ],
+        [
+          "estimate-9df045223d36bd",
+          "estimate-c582bf84a6e87a"
+        ]
+      ],
+      "basis": "28 ft Logan pavement analogue. Period walks, grade, curbs and access unknown.",
+      "stationFt": [
+        1126.32,
+        1562.74
+      ],
+      "section": {
+        "block": "Grand to Park Row",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 111276,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 111277,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          111276,
+          111277
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-south-boulevard",
+      "from": "myrtle-south-boulevard-start",
+      "to": "myrtle-south-boulevard-end",
+      "trace": [
+        [
+          8629,
+          2813
+        ],
+        [
+          8801,
+          2981
+        ],
+        [
+          8972,
+          3152
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-9df045223d36bd",
+          "estimate-c582bf84a6e87a"
+        ],
+        [],
+        [
+          "estimate-a7e30b06c6f810",
+          "estimate-c582bf84a6e87a"
+        ]
+      ],
+      "basis": "28 ft Logan pavement analogue. Period walks, grade, curbs and access unknown.",
+      "stationFt": [
+        1562.74,
+        2045.01
+      ],
+      "section": {
+        "block": "Park Row to South Boulevard",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 111278,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 111279,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          111278,
+          111279
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-forest",
+      "from": "myrtle-forest-start",
+      "to": "myrtle-forest-end",
+      "trace": [
+        [
+          8972,
+          3152
+        ],
+        [
+          9122,
+          3305
+        ],
+        [
+          9280,
+          3461
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-a7e30b06c6f810",
+          "estimate-c582bf84a6e87a"
+        ],
+        [],
+        [
+          "estimate-4c1d9110bdd367",
+          "estimate-c582bf84a6e87a",
+          "estimate-dfe69c8f83eefc"
+        ]
+      ],
+      "basis": "28 ft Logan pavement analogue. Period walks, grade, curbs and access unknown.",
+      "stationFt": [
+        2045.01,
+        2481.31
+      ],
+      "section": {
+        "block": "South Boulevard to Forest",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 111280,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 111281,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          111280,
+          111281
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-peabody",
+      "from": "myrtle-peabody-start",
+      "to": "myrtle-peabody-end",
+      "trace": [
+        [
+          9280,
+          3461
+        ],
+        [
+          9435,
+          3615
+        ],
+        [
+          9576,
+          3754
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-4c1d9110bdd367",
+          "estimate-c582bf84a6e87a",
+          "estimate-dfe69c8f83eefc"
+        ],
+        [],
+        [
+          "estimate-4c1d9110bdd367",
+          "estimate-daf49536deb97c",
+          "restore-365068a7fa9cb3",
+          "restore-a92accc4582b94"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2481.31,
+        2897.8
+      ],
+      "section": {
+        "block": "Forest to Peabody",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89921,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 33903,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9967737,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89921,
+          33903
+        ],
+        "ways": [
+          9967737
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-pennsylvania",
+      "from": "myrtle-pennsylvania-start",
+      "to": "myrtle-pennsylvania-end",
+      "trace": [
+        [
+          9576,
+          3754
+        ],
+        [
+          9809,
+          3985
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-4c1d9110bdd367",
+          "estimate-daf49536deb97c",
+          "restore-365068a7fa9cb3",
+          "restore-a92accc4582b94"
+        ],
+        [
+          "estimate-34a56457953e85",
+          "restore-365068a7fa9cb3",
+          "restore-7ef6fc05ee2bde"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2897.8,
+        3225.9
+      ],
+      "section": {
+        "block": "Peabody to Pennsylvania",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89923,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 33814,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9967737,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89923,
+          33814
+        ],
+        "ways": [
+          9967737
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-birmingham",
+      "from": "myrtle-birmingham-start",
+      "to": "myrtle-birmingham-end",
+      "trace": [
+        [
+          9809,
+          3985
+        ],
+        [
+          10035,
+          4211
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-34a56457953e85",
+          "restore-365068a7fa9cb3",
+          "restore-7ef6fc05ee2bde"
+        ],
+        [
+          "estimate-a2c1de6f6b22df",
+          "restore-365068a7fa9cb3",
+          "restore-a780b9c3b2129d"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3225.9,
+        3545.51
+      ],
+      "section": {
+        "block": "Pennsylvania to Birmingham",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89924,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 34010,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9967737,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89924,
+          34010
+        ],
+        "ways": [
+          9967737
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-warren",
+      "from": "myrtle-warren-start",
+      "to": "myrtle-warren-end",
+      "trace": [
+        [
+          10035,
+          4211
+        ],
+        [
+          10273,
+          4444
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-a2c1de6f6b22df",
+          "restore-365068a7fa9cb3",
+          "restore-a780b9c3b2129d"
+        ],
+        [
+          "estimate-3ce8374e6e0e2f",
+          "restore-365068a7fa9cb3",
+          "restore-6db75a0213d067"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3545.51,
+        3878.58
+      ],
+      "section": {
+        "block": "Birmingham to Warren",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89926,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 33941,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 90607011,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89926,
+          33941
+        ],
+        "ways": [
+          90607011
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-lenway",
+      "from": "myrtle-lenway-start",
+      "to": "myrtle-lenway-end",
+      "trace": [
+        [
+          10273,
+          4444
+        ],
+        [
+          10488,
+          4610
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-3ce8374e6e0e2f",
+          "restore-365068a7fa9cb3",
+          "restore-6db75a0213d067"
+        ],
+        [
+          "estimate-d0239d8079c389",
+          "estimate-eb6ff7ec9fa982",
+          "restore-365068a7fa9cb3",
+          "restore-9d2529fa3e8c9a"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3878.58,
+        4150.2
+      ],
+      "section": {
+        "block": "Warren to Lenway",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33064,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 90607011,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33064
+        ],
+        "ways": [
+          90607011
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-tanner",
+      "from": "myrtle-tanner-start",
+      "to": "myrtle-tanner-end",
+      "trace": [
+        [
+          10488,
+          4610
+        ],
+        [
+          10705,
+          4773
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-d0239d8079c389",
+          "estimate-eb6ff7ec9fa982",
+          "restore-365068a7fa9cb3",
+          "restore-9d2529fa3e8c9a"
+        ],
+        [
+          "estimate-5e2d8d878db0c8",
+          "estimate-d0239d8079c389"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        4150.2,
+        4421.61
+      ],
+      "section": {
+        "block": "Lenway to Tanner",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33740,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 90607011,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33740
+        ],
+        "ways": [
+          90607011
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-burger",
+      "from": "myrtle-burger-start",
+      "to": "myrtle-burger-end",
+      "trace": [
+        [
+          10705,
+          4773
+        ],
+        [
+          10741,
+          4799
+        ],
+        [
+          10897,
+          4912
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-5e2d8d878db0c8",
+          "estimate-d0239d8079c389"
+        ],
+        [],
+        [
+          "estimate-d0239d8079c389",
+          "estimate-f24637ff1f189f"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        4421.61,
+        4658.64
+      ],
+      "section": {
+        "block": "Tanner to Burger",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34318,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 90607011,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34318
+        ],
+        "ways": [
+          90607011
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-dathe",
+      "from": "myrtle-dathe-start",
+      "to": "myrtle-dathe-end",
+      "trace": [
+        [
+          10897,
+          4912
+        ],
+        [
+          10919,
+          4933
+        ],
+        [
+          11072,
+          5077
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-d0239d8079c389",
+          "estimate-f24637ff1f189f"
+        ],
+        [],
+        [
+          "estimate-b291ad8b8b661e",
+          "estimate-d0239d8079c389"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        4658.64,
+        4899.16
+      ],
+      "section": {
+        "block": "Burger to Dathe",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34274,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 90607011,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34274
+        ],
+        "ways": [
+          90607011
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-metropolitan",
+      "from": "myrtle-metropolitan-start",
+      "to": "myrtle-metropolitan-end",
+      "trace": [
+        [
+          11072,
+          5077
+        ],
+        [
+          11200,
+          5204
+        ],
+        [
+          11333,
+          5335
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-b291ad8b8b661e",
+          "estimate-d0239d8079c389"
+        ],
+        [],
+        [
+          "estimate-4d561ac4c169b0",
+          "estimate-d0239d8079c389"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        4899.16,
+        5266.15
+      ],
+      "section": {
+        "block": "Dathe to Metropolitan",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89927,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 34263,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 90607011,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89927,
+          34263
+        ],
+        "ways": [
+          90607011
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-romine",
+      "from": "myrtle-romine-start",
+      "to": "myrtle-romine-end",
+      "trace": [
+        [
+          11333,
+          5335
+        ],
+        [
+          11552,
+          5522.5
+        ],
+        [
+          11771,
+          5710
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-4d561ac4c169b0",
+          "estimate-d0239d8079c389"
+        ],
+        [],
+        [
+          "estimate-99206ff3284012",
+          "estimate-d0239d8079c389"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        5266.15,
+        5842.76
+      ],
+      "section": {
+        "block": "Metropolitan to Romine",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34433,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90607011,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34433
+        ],
+        "ways": [
+          90607011
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-hickman",
+      "from": "myrtle-hickman-start",
+      "to": "myrtle-hickman-end",
+      "trace": [
+        [
+          11771,
+          5710
+        ],
+        [
+          11930.5,
+          5867.5
+        ],
+        [
+          12090,
+          6025
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-99206ff3284012",
+          "estimate-d0239d8079c389"
+        ],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        5842.76,
+        6291.07
+      ],
+      "section": {
+        "block": "Romine to Hickman",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34440,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90607011,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34440
+        ],
+        "ways": [
+          90607011
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-eugene",
+      "from": "myrtle-eugene-start",
+      "to": "myrtle-eugene-end",
+      "trace": [
+        [
+          12090,
+          6025
+        ],
+        [
+          12239.84,
+          6173.83
+        ],
+        [
+          12386,
+          6319
+        ],
+        [
+          12389.6,
+          6322.72
+        ],
+        [
+          12417,
+          6351
+        ],
+        [
+          12451,
+          6389
+        ],
+        [
+          12476,
+          6425
+        ],
+        [
+          12494,
+          6462
+        ],
+        [
+          12498,
+          6472
+        ],
+        [
+          12508,
+          6495
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        6291.07,
+        6924.64
+      ],
+      "section": {
+        "block": "Hickman to Eugene",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41213,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90607011,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41213
+        ],
+        "ways": [
+          90607011
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-lobdell",
+      "from": "myrtle-lobdell-start",
+      "to": "myrtle-lobdell-end",
+      "trace": [
+        [
+          12508,
+          6495
+        ],
+        [
+          12522,
+          6538
+        ],
+        [
+          12545,
+          6570
+        ],
+        [
+          12566,
+          6596
+        ],
+        [
+          12675,
+          6705
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [
+          "car-myrtle-14",
+          "estimate-d0239d8079c389"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        6924.64,
+        7196.84
+      ],
+      "section": {
+        "block": "Eugene to Lobdell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 42062,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 1417641983,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42062
+        ],
+        "ways": [
+          1417641983
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-pine",
+      "from": "myrtle-pine-start",
+      "to": "myrtle-pine-end",
+      "trace": [
+        [
+          12675,
+          6705
+        ],
+        [
+          12845,
+          6870
+        ],
+        [
+          12867,
+          6886
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-myrtle-14",
+          "estimate-d0239d8079c389"
+        ],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        7196.84,
+        7460.95
+      ],
+      "section": {
+        "block": "Lobdell to Pine",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 68943,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 1417641983,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          68943
+        ],
+        "ways": [
+          1417641983
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-exline-north",
+      "from": "myrtle-exline-north-start",
+      "to": "myrtle-exline-north-end",
+      "trace": [
+        [
+          12867,
+          6886
+        ],
+        [
+          13114,
+          7132
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        7460.95,
+        7809.55
+      ],
+      "section": {
+        "block": "Pine to Exline north",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34747,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1417641983,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34747
+        ],
+        "ways": [
+          1417641983
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-carpenter",
+      "from": "myrtle-carpenter-start",
+      "to": "myrtle-carpenter-end",
+      "trace": [
+        [
+          12949,
+          7299
+        ],
+        [
+          13209,
+          7564
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-eb124c84724b47",
+          "estimate-ed03b82cb219b6"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        7809.55,
+        8180.8
+      ],
+      "section": {
+        "block": "Exline south to Carpenter",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34665,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 532061906,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34665
+        ],
+        "ways": [
+          532061906
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-marburg",
+      "from": "myrtle-marburg-start",
+      "to": "myrtle-marburg-end",
+      "trace": [
+        [
+          13209,
+          7564
+        ],
+        [
+          13448,
+          7804
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-3303873b6e0ed0",
+          "estimate-eb124c84724b47"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        8180.8,
+        8519.5
+      ],
+      "section": {
+        "block": "Carpenter to Marburg",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34582,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 532061906,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34582
+        ],
+        "ways": [
+          532061906
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-southland",
+      "from": "myrtle-southland-start",
+      "to": "myrtle-southland-end",
+      "trace": [
+        [
+          13448,
+          7804
+        ],
+        [
+          13682,
+          8043
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-3303873b6e0ed0",
+          "estimate-eb124c84724b47"
+        ],
+        [
+          "estimate-cd8e059fbe0d78",
+          "estimate-eb124c84724b47"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        8519.5,
+        8853.98
+      ],
+      "section": {
+        "block": "Marburg to Southland",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34949,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 532061906,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34949
+        ],
+        "ways": [
+          532061906
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-hatcher",
+      "from": "myrtle-hatcher-start",
+      "to": "myrtle-hatcher-end",
+      "trace": [
+        [
+          13682,
+          8043
+        ],
+        [
+          13878,
+          8236
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-cd8e059fbe0d78",
+          "estimate-eb124c84724b47"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        8853.98,
+        9129.06
+      ],
+      "section": {
+        "block": "Southland to Hatcher",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 64324,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 532061906,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64324
+        ],
+        "ways": [
+          532061906
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-lawrence",
+      "from": "myrtle-lawrence-start",
+      "to": "myrtle-lawrence-end",
+      "trace": [
+        [
+          13878,
+          8236
+        ],
+        [
+          13935,
+          8310
+        ],
+        [
+          14143,
+          8519
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [
+          "car-myrtle-14",
+          "estimate-52936c426b7d01"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        9129.06,
+        9517.33
+      ],
+      "section": {
+        "block": "Hatcher to Lawrence",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 64325,
+            "year": 2009,
+            "widthFt": null
+          },
+          {
+            "id": 35054,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599487800,
+            "type": "tertiary"
+          },
+          {
+            "id": 1098881265,
+            "type": "tertiary"
+          },
+          {
+            "id": 532061906,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64325,
+          35054
+        ],
+        "ways": [
+          599487800,
+          1098881265,
+          532061906
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-4800-block-end",
+      "from": "myrtle-4800-block-end-start",
+      "to": "myrtle-4800-block-end-end",
+      "trace": [
+        [
+          14143,
+          8519
+        ],
+        [
+          14188.055,
+          8556.791
+        ],
+        [
+          14223.063,
+          8592.522
+        ],
+        [
+          14253.092,
+          8627.417
+        ],
+        [
+          14263.727,
+          8641.608
+        ],
+        [
+          14273.378,
+          8655.617
+        ],
+        [
+          14280.632,
+          8671.372
+        ],
+        [
+          14288.039,
+          8690.73
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-myrtle-14",
+          "estimate-52936c426b7d01"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Modern pavement proxy only. Period grade, access, walks and curbs unknown.",
+      "stationFt": [
+        9517.33,
+        9745.01
+      ],
+      "section": {
+        "block": "Lawrence to 4800 block end",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34461,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 9967741,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34461
+        ],
+        "ways": [
+          9967741
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-council",
+      "from": "myrtle-council-start",
+      "to": "myrtle-council-end",
+      "trace": [
+        [
+          14333.252,
+          8689.492
+        ],
+        [
+          14353.723,
+          8720.967
+        ],
+        [
+          14382.43,
+          8749.821
+        ],
+        [
+          14415.287,
+          8781.55
+        ],
+        [
+          14436.711,
+          8793.194
+        ],
+        [
+          14442.397,
+          8794.649
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Modern pavement proxy only. Period grade, access, walks and curbs unknown.",
+      "stationFt": [
+        9745.01,
+        9899.19
+      ],
+      "section": {
+        "block": "4900 block start to Council",
+        "provisionalFt": 18,
+        "readings": [
+          {
+            "id": 35153,
+            "year": 2025,
+            "widthFt": 18
+          }
+        ],
+        "access": [
+          {
+            "id": 532061907,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          35153
+        ],
+        "ways": [
+          532061907
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "myrtle-marder-approach",
+      "from": "myrtle-marder-approach-start",
+      "to": "myrtle-marder-approach-end",
+      "trace": [
+        [
+          14442.397,
+          8794.649
+        ],
+        [
+          14456.996,
+          8801.49
+        ],
+        [
+          14467.539,
+          8812.733
+        ],
+        [
+          14477.62,
+          8829.871
+        ],
+        [
+          14477.774,
+          8833.983
+        ],
+        [
+          14478.788,
+          8863.784
+        ],
+        [
+          14478.512,
+          8900.097
+        ],
+        [
+          14476.852,
+          8963.301
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Modern pavement proxy only. Period grade, access, walks and curbs unknown.",
+      "stationFt": [
+        9899.19,
+        10084.08
+      ],
+      "section": {
+        "block": "Council to Marder approach",
+        "provisionalFt": 18,
+        "readings": [
+          {
+            "id": 41249,
+            "year": 2025,
+            "widthFt": 18
+          }
+        ],
+        "access": [
+          {
+            "id": 532061907,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41249
+        ],
+        "ways": [
+          532061907
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "myrtle-exline-north-end",
+      "to": "myrtle-carpenter-start",
+      "ft": 234.76,
+      "reason": "Exline carries the offset between the two Myrtle approaches."
+    },
+    {
+      "from": "myrtle-4800-block-end-end",
+      "to": "myrtle-council-start",
+      "ft": 45.23,
+      "reason": "Modern 4800 and 4900 block lines diverge near the Hastings listing. Check the subdivision plat."
+    }
+  ]
+}

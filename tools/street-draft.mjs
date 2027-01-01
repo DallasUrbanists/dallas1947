@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ myrtle:[null],
  lindsley:[null],
  colonial:[null],
  colorado:[null],
@@ -51,7 +52,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','cedarsprings','colorado','colonial','lindsley','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -759,6 +760,50 @@ if(slug==='lindsley'){
  checkTail([29668,107146,109624])
 }
 
+function fittedRun(start,path,rows,source,note){
+ let at=0
+ const to=chain(start,path[0],source,note)
+ for(const [end,i,...ids] of rows){
+  assert(i>at&&i<path.length,'Check vertex order at '+end)
+  to(end,path[i],ids,path.slice(at+1,i))
+  at=i
+ }
+ assert.equal(at,path.length-1,'Unassigned end of '+start)
+}
+if(slug==='myrtle'){
+ direction='Logan southeast toward the 4900 block'
+ checkRoadCoverage()
+ checkNamedWays(/^Myrtle Street$/)
+ const src='1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560.'
+ const path=id=>input.network.roads[input.network.ids.indexOf('estimate-'+id)][5]
+ const north=path('c582bf84a6e87a'),lost=JSON.parse(fs.readFileSync('roadmap/restored.json')),middle=lost.find(r=>r[0]==='Myrtle')[1]
+ checkVertex('forest','myrtle',north.at(-1))
+ assert.deepEqual(middle.at(-1),lost.find(r=>r[0]==='Lenway')[1].at(-1))
+ const to=chain('Logan',proxy(33057)[0],src,'Use 2424 and the 2500 listings to bridge Coombs to Clarence along the block line. Check both faces against a Grand plat. Omit short crosswise 111275. Undated modern zero widths do not measure the earlier road.')
+ to('Coombs',proxy(33057).at(-1),[33057],proxy(33057).slice(1,-1))
+ const grand=proxy(111276)[0]
+ to('Clarence',grand.map((v,i)=>(v+proxy(33057).at(-1)[i])/2),[],[],'Split the missing 2500 and 2600 blocks equally at the printed Clarence crossing. Locate the actual turn on the addition plat.')
+ to('Grand',grand,[])
+ to('Park Row',north[1],[111276,111277],[north[0]])
+ to('South Boulevard',north[3],[111278,111279],[north[2]])
+ to('Forest',north[5],[111280,111281],[north[4]])
+ for(const s of segments){s.width=28;s.basis='28 ft Logan pavement analogue. Period walks, grade, curbs and access unknown.'}
+ const reason='Use the Forest turn, restored Pennsylvania and Lenway ties, and route 1 geometry. Check D153/154 against track sheets and both Exline approaches. Keep the p46-exline transfer outside Myrtle.'
+ to('Peabody',middle[0],[89921,33903],[path('4c1d9110bdd367')[1]],reason)
+ fittedRun('Peabody',middle,[['Pennsylvania',1,89923,33814],['Birmingham',2,89924,34010],['Warren',3,89926,33941],['Lenway',4,33064]],src,reason)
+ fittedRun('Lenway',path('d0239d8079c389'),[['Tanner',1,33740],['Burger',3,34318],['Dathe',5,34274],['Metropolitan',7,89927,34263],['Romine',9,34433],['Hickman',11,34440],['Eugene',20,41213],['Lobdell',24,42062]],src,reason)
+ fittedRun('Lobdell',[[12675,6705],[12845,6870],[12867,6886],[13114,7132]],[['Pine',2,68943],['Exline north',3,34747]],src,reason)
+ fittedRun('Exline south',[[12949,7299],[13209,7564],[13448,7804],[13682,8043],[13878,8236],[13935,8310],[14143,8519]],[['Carpenter',1,34665],['Marburg',2,34582],['Southland',3,34949],['Hatcher',4,64324],['Lawrence',6,64325,35054]],src,reason+' Follow p46-myrtle to Lawrence. Zero on 64325. Hatcher now Elsie Faye Heggins, ordinance 29610.')
+ const end=src+' Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1545/ at 4905 and Hunter.'
+ chain('Lawrence',[14143,8519],end,'Bound 4810 and 4815 with the modern block. Verify Hastings on a plat before joining the offset. No further track inferred.')('4800 block end',proxy(34461).at(-1),[34461],proxy(34461).slice(1,-1))
+ pavementRun('4900 block start',[['Council',35153],['Marder approach',41249]],end,'Check the Inez heading against Hunter after 4905 and the Marne change on renaming plats. Marder is a modern limit only. Exclude Rochester and private way 463495153.')
+ for(const s of segments.slice(-3)){s.width=s.ids.includes(34461)?44:18;s.basis='Modern pavement proxy only. Period grade, access, walks and curbs unknown.'}
+ checkTail([35724,111275])
+ assert.equal(osm.ways.find(w=>w.way===463495153).tags.access,'private')
+ gaps[0].reason='Exline carries the offset between the two Myrtle approaches.'
+ gaps[1].reason='Modern 4800 and 4900 block lines diverge near the Hastings listing. Check the subdivision plat.'
+}
+
 if(slug==='cole'){
  direction='Cedar Springs toward Harvard'
  checkRoadCoverage()
@@ -973,7 +1018,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={lindsley:[],colonial:[298.21,217.59],colorado:[],cedarsprings:[1522.66],cole:[239.71],matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={myrtle:[234.76,45.23],lindsley:[],colonial:[298.21,217.59],colorado:[],cedarsprings:[1522.66],cole:[239.71],matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)

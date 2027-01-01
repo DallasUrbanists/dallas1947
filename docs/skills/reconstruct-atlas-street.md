@@ -299,3 +299,7 @@ At Colonial compare the Lenway tie in both restored lines with the route 2 fit. 
 ### Check the last listed house beyond the terminal
 
 At Lindsley compare 7007 on both sides of 1947. Bound the last block separately from the Monte Vista car stop. Run checkTail with the sorted unused pavement IDs, including 29668, 107146 and 109624. Test the first and last listing across each offset before extending the trace.
+
+### Keep the transfer out of the street length
+
+At Myrtle compare both ends of p46-exline against the fitted runs. Use fittedRun to retain intermediate vertices and reject a missed last point. Check each address range against the street names on the pavement. The first 2700 record begins at Grand, halfway to Park Row lies an alley. Check the heading against the final crossing before joining a later private road.
