@@ -2770,35 +2770,54 @@
   },
   {
     "id": "elm-f085",
-    "title": "Commerce and Record — adjacent control",
-    "date": "1946",
-    "place": "Commerce at Record",
-    "credit": "Paula Bosse · Flashback Dallas",
+    "title": "A streetcar turns onto Record",
+    "date": "May 10, 1946",
+    "place": "Commerce looking east from Record toward Market",
+    "credit": "Richard H. Young · Central Electric Railfans’ Association · reproduced by Paula Bosse, Flashback Dallas",
     "source": "https://flashbackdallas.com/2016/03/18/commerce-record-streets-1946/",
     "ratio": 1.834862385321101,
     "light": "Day",
     "seen": [
       [
+        "Skillern",
+        3.4,
+        44.5,
+        "Shop behind the lamp at the near left corner"
+      ],
+      [
         "Katy",
-        8,
-        23,
-        "Cornice at Commerce and Market"
+        9,
+        18.7,
+        "Pair of windows under a shallow arch on the Market side"
       ],
       [
         "Magnolia",
-        17,
-        26,
-        "Distant Pegasus and tower"
+        16.3,
+        21,
+        "Pegasus above the distant roof to the left of the tracks"
+      ],
+      [
+        "One",
+        28.6,
+        25.8,
+        "Probable Santa Fe terminal tower with a stepped crown beyond the streetcar"
+      ],
+      [
+        "@recordhotel",
+        76.1,
+        39.3,
+        "Travel bureau sign below the Plaza Hotel windows at right"
       ]
     ],
-    "look": "Cornice at Commerce and Market · Distant Pegasus and tower",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "Follow car 620 around the curve. To the left, the Katy Building rises behind a projecting sign. Look for two windows under each arch. On the right, the travel bureau sign hangs above the Record sidewalk.",
+    "caveat": "The hotel and Yonack Liquor shared the corner building. The model simplifies its shop fronts. The hat company lettering spans the view beyond them, but its exact wall remains uncertain. The Santa Fe crown appears higher in the model. The cars and signs show no specific Sunday service or opening hours.",
     "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
     "policy": "https://flashbackdallas.com/2016/03/18/commerce-record-streets-1946/",
     "ref": "ELM140",
     "dimensions": "1000 × 545",
     "upgrade": true,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "evidence": "https://ceramembersblog.wordpress.com/2013/12/02/december-cera-texas-electric-and-the-journey-to-dart/"
   },
   {
     "id": "elm-f086",

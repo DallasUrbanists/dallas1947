@@ -30,7 +30,7 @@ function* buildRailLandmark(name,entries,level,study=false){
   trim(x,t+.055,d,w+.22,.11,d+.01,c)
  }
  // Wall cells stop at jambs. Intrados, head, threshold and glass share an edge.
- function bay(x,w,b,t,a,s,e,color,depth=.16,kind='sash',bars=1){
+ function bay(x,w,b,t,a,s,e,color,depth=.16,kind='sash',bars=1,paired=false){
   const r=Math.min(a,w-.08)/2,l=x-r,h=x+r,z=-depth
   const door=kind==='door',arched=kind==='arch',rise=r*.34,spring=arched?e-rise:e
   if(!mid&&kind==='sash'){
@@ -65,10 +65,14 @@ function* buildRailLandmark(name,entries,level,study=false){
   const reduced=name==='Santa'&&s>14
   if(mid&&!reduced||door||kind==='shop'){
    for(const u of [l+.033,h-.033])rail(u,(s+spring)/2,.066,spring-s)
-   times(bars,i=>rail(l+2*r*(i+1)/(bars+1),(s+spring)/2,.048,spring-s))
+   // F085, Market face only. Two adjoining stiles meet on the axis.
+   // Keep the same two strips and arch extensions for the indexed R3 review.
+   const offset=i=>paired?(i-.5)*.082:r*(2*(i+1)/(bars+1)-1)
+   const stile=paired?.082:.048
+   times(bars,i=>rail(paired?x+offset(i):l+2*r*(i+1)/(bars+1),(s+spring)/2,stile,spring-s))
    if(arched)times(bars,i=>{
-    const v=2*(i+1)/(bars+1)-1,hh=rise*Math.sqrt(1-v*v)
-    rail(x+v*r,spring+hh/2,.048,hh)
+    const v=offset(i)/r,hh=rise*Math.sqrt(1-v*v)
+    rail(x+v*r,spring+hh/2,stile,hh)
    })
    if(!study||name!=='Katy'||s<2)rail(x,door?Math.min(e-.18,s+(name==='Purse'?3.13:2.34)):kind==='shop'?e-.68:(spring+s)/2,2*r,.069)
   }
@@ -125,7 +129,7 @@ function* buildRailLandmark(name,entries,level,study=false){
    }
    times(5,l=>{
     const b=4.4+l*3.49
-    bay(x,p,b,b+3.49,p*.696,b+.192,b+(l===4?3.20:2.68),terra,.27,l===4?'arch':'sash',2)
+    bay(x,p,b,b+3.49,p*.696,b+.192,b+(l===4?3.20:2.68),terra,.27,l===4?'arch':'sash',2,j===3)
     if(mid){
      for(const s of [-1,1])trim(x+s*p*.36,b+1.41,.08,.123,2.58,.1,pale)
      if(l<4){
@@ -134,7 +138,7 @@ function* buildRailLandmark(name,entries,level,study=false){
      }
     }
    })
-   times(2,k=>bay(x+(k-.5)*.5*p,p/2,21.85,t,p*.251,22.17,24.63,terra,.21,'sash',0))
+   times(2,k=>bay(x+(k-.5)*.5*p,p/2,21.85,t,p*(j===3?.294:.251),j===3?22.36:22.17,j===3?24.37:24.63,terra,.21,'sash',0))
    if(mid){
     trim(x,21.37,.211,.274,.68,.26,pale)
     for(const s of [-1,1])trim(x+s*p*.139,23.38,.108,.095,2.51,.14,pale)
