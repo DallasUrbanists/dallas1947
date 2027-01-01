@@ -86,3 +86,7 @@ Before matching a doorway detail to a wide auditorium view, follow the rail past
 ### F044 · Check a floor direction against trim before counting doors
 
 Fit a pencil of lines to the floor bands and reserve the skirting and cornice as independent checks. In [F044](../photogrammetry-f044.md) four bands meet near (172,222) within 3 pixels but the trim misses by 4 and 9 pixels. A useful depth direction still leaves the end of the room unidentified. Require a shared jamb across the threshold before changing street door counts from interior transoms.
+
+### F045 · Check both faces of a proposed connecting door
+
+In [F045](../photogrammetry-f045.md) the door head agrees with the ceiling vanishing point within about 2 pixels. That establishes a direction in one room. Before connecting rooms, check the jamb pair, sill and a fixed neighbor from the other side. F048 crops the near panel and supplies no common threshold. Keep the views linked as a comparison and leave the route unresolved.
