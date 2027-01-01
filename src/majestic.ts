@@ -329,7 +329,7 @@ function* buildMajestic(level,modern=false){
     ribbon(t=>[C+a+(b-a)*t,arc(a+(b-a)*t)+.22-.131*sin(PI*t),D+.043],.019,brass,6)
     panel(a,a+.047,y-.031,arc(a+.047)-.031,.08,D,patina)
     fan(C+a,y+.296,D+.015,.222,.141,5,bronze)
-    loop(C+a,y+.129,D+.031,.039,.039,0,bulb,0,PI*2,7)
+    if(modern)loop(C+a,y+.129,D+.031,.039,.039,0,bulb,0,PI*2,7)
    }
   }
  }
@@ -357,6 +357,18 @@ function* buildMajestic(level,modern=false){
   }
  }
  if(!modern){
+  // F004. The front lamps follow the lower molding over the crest.
+  // Sample the actual tier's chord so bulbs stay on the lip even at Low.
+  const lamps=50
+  for(let i=0;i<lamps;i++){
+   const t=(i+.5)*N/lamps,j=Math.floor(t),a=span*(j/N-.5)
+   const x=C+span*((i+.5)/lamps-.5),y=arc(a)*(1+j-t)+arc(a+span/N)*(t-j)+.083
+   if(!hi)rect(x,y,D+.059,.085,.085,bulb,1,-7.25)
+   else{
+    const rim=k=>pos(x+.045*cos(k*PI/4),y+.045*sin(k*PI/4),D+.059)
+    for(let k=0;k<8;k++)face(rim(k),rim(k+1),pos(x,y,D+.096),null,bulb,1,-7.25)
+   }
+  }
   // Low illuminated bill rails visible in the earlier night views. Film unknown.
   mark('Pre-enclosure attraction boards')
   for(let end of [-1,1]){

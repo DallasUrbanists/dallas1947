@@ -43,8 +43,16 @@
     },
     {
       "id": "elm-f004",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reconstructed",
+      "priority": 20,
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f004.md",
+          "base": "1bc866ae039793ecc3a67a81b46fac81ab2bf7b7",
+          "scope": "Majestic Theatre canopy edge lamps across all tiers and 1929 night comparison. Count, color and operation inferred. Early sign, bill and crowd excluded. Source on hold."
+        }
+      ]
     },
     {
       "id": "elm-f005",
