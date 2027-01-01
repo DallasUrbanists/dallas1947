@@ -1608,7 +1608,7 @@
       "rank": 33,
       "group": 2,
       "street": "Cole",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         3,
@@ -1636,7 +1636,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "cole",
+      "visitor": {
+        "slug": "cole",
+        "name": "Cole Avenue",
+        "type": "Avenue",
+        "story": "City records describe Cole from Cedar Springs to Bowen and from Lemmon to Knox. Streetcars turned onto Cole at Bowen and passed Hall on the way to Lemmon. Farther north they ran beside Cole Park. The directory lists a home at 4810 Cole, beyond Knox.",
+        "limits": "At Lemmon the approaches fall about 240 feet apart. The map leaves the turn open. At the north end it stops where the road divides near Harvard. The dates of the two branches, the corner at Cedar Springs and the widths beside the park still need checking.",
+        "directory": {
+          "label": "1944–45 directory for Cole Avenue",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/"
+        }
+      },
+      "note": "23 sections from Cedar Springs to the Harvard fork. Verify the 240 ft Lemmon transfer with D35 and track sheets, Cedar Springs and Vine on assessment plats, park frontage on D301/4 and both Harvard branches on city limit plans. Compare traffic orders on index pp.100 and 135 before assigning direction."
     },
     {
       "rank": 34,

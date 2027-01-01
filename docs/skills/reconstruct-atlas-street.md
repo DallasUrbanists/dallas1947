@@ -279,3 +279,7 @@ Check the street suffix on both sides of a turn. Bryan Street and Bryan Parkway 
 ### Audit the spatial query against named roads
 
 Run checkRoadCoverage before accepting the street. Matilda lost 65 road matches at the original boundary. Expand both named envelopes and search MATILDA BRG, then refresh both road cache keys. Compare the terminal with the bridge records before extending streetcar service.
+
+### Test the OSM suffix and both fork branches
+
+Compare names in the spatial tiles to the named response. Way 9992431 belongs to Cole Street. Refresh under a new cache key for Cole Avenue and assert the suffix before tracing. At Harvard check both 16 ft arms against the terminal plat, keeping each out of the main line. Retry interrupted reads before saving the cache.

@@ -1,0 +1,1598 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      105902,
+      9626,
+      9627,
+      108282
+    ],
+    "ways": [
+      1065809974
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Cedar Springs toward Harvard",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "cole-vine-south",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Use estimate-b3e4719b472d51 and Dallas proxies to Bowen. Compare the second approach 108282 and both Vine corners on the assessment plat. Plan 198.06 starts at Carlisle, not the historic south limit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-vine-north",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Use estimate-b3e4719b472d51 and Dallas proxies to Bowen. Compare the second approach 108282 and both Vine corners on the assessment plat. Plan 198.06 starts at Carlisle, not the historic south limit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-allen",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Use estimate-b3e4719b472d51 and Dallas proxies to Bowen. Compare the second approach 108282 and both Vine corners on the assessment plat. Plan 198.06 starts at Carlisle, not the historic south limit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-sneed",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Use estimate-b3e4719b472d51 and Dallas proxies to Bowen. Compare the second approach 108282 and both Vine corners on the assessment plat. Plan 198.06 starts at Carlisle, not the historic south limit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-bowen",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Use estimate-b3e4719b472d51 and Dallas proxies to Bowen. Compare the second approach 108282 and both Vine corners on the assessment plat. Plan 198.06 starts at Carlisle, not the historic south limit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-hall",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow routes 3 and 4 via p48-cole, 48d49bccab7d2b and car-park-12. Verify the turn on Lemmon and the two Blackburn approaches with D35 and track plans. Do not transfer later one-way rules.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-lemmon",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow routes 3 and 4 via p48-cole, 48d49bccab7d2b and car-park-12. Verify the turn on Lemmon and the two Blackburn approaches with D35 and track plans. Do not transfer later one-way rules.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-lemmon-east",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow routes 3 and 4 via p48-cole, 48d49bccab7d2b and car-park-12. Verify the turn on Lemmon and the two Blackburn approaches with D35 and track plans. Do not transfer later one-way rules.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-blackburn-south",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow routes 3 and 4 via p48-cole, 48d49bccab7d2b and car-park-12. Verify the turn on Lemmon and the two Blackburn approaches with D35 and track plans. Do not transfer later one-way rules.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-blackburn-north",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow routes 3 and 4 via p48-cole, 48d49bccab7d2b and car-park-12. Verify the turn on Lemmon and the two Blackburn approaches with D35 and track plans. Do not transfer later one-way rules.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-haskell",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Use 6f17899aa5a1b0 for the final approach to the route 9 transfer. Check access through the intersection separately.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-cambrick",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow restore-e514ca8b2db57d alongside Cole Park on D301/4. Keep the Lee overlap out of station totals. Check track spacing, park entrances and the later 1971 widening assumption on paving sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-elizabeth",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow restore-e514ca8b2db57d alongside Cole Park on D301/4. Keep the Lee overlap out of station totals. Check track spacing, park entrances and the later 1971 widening assumption on paving sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-fitzhugh-south",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow restore-e514ca8b2db57d alongside Cole Park on D301/4. Keep the Lee overlap out of station totals. Check track spacing, park entrances and the later 1971 widening assumption on paving sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-fitzhugh-north",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow restore-e514ca8b2db57d alongside Cole Park on D301/4. Keep the Lee overlap out of station totals. Check track spacing, park entrances and the later 1971 widening assumption on paving sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-lee",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow restore-e514ca8b2db57d alongside Cole Park on D301/4. Keep the Lee overlap out of station totals. Check track spacing, park entrances and the later 1971 widening assumption on paving sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-oliver",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow d54b39f5806009 beyond Knox. Use the 4810 address as evidence of frontage only. Check which Harvard fork existed at the city line using annexation and paving plans. Leave both 16 ft branches outside the estimate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-armstrong",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow d54b39f5806009 beyond Knox. Use the 4810 address as evidence of frontage only. Check which Harvard fork existed at the city line using annexation and paving plans. Leave both 16 ft branches outside the estimate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-knox",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow d54b39f5806009 beyond Knox. Use the 4810 address as evidence of frontage only. Check which Harvard fork existed at the city line using annexation and paving plans. Leave both 16 ft branches outside the estimate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-hester",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow d54b39f5806009 beyond Knox. Use the 4810 address as evidence of frontage only. Check which Harvard fork existed at the city line using annexation and paving plans. Leave both 16 ft branches outside the estimate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-monticello",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow d54b39f5806009 beyond Knox. Use the 4810 address as evidence of frontage only. Check which Harvard fork existed at the city line using annexation and paving plans. Leave both 16 ft branches outside the estimate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-atwater",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow d54b39f5806009 beyond Knox. Use the 4810 address as evidence of frontage only. Check which Harvard fork existed at the city line using annexation and paving plans. Leave both 16 ft branches outside the estimate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cole-harvard-fork",
+      "sheets": "Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.",
+      "note": "Follow d54b39f5806009 beyond Knox. Use the 4810 address as evidence of frontage only. Check which Harvard fork existed at the city line using annexation and paving plans. Leave both 16 ft branches outside the estimate.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "cole-vine-south",
+      "from": "cole-vine-south-start",
+      "to": "cole-vine-south-end",
+      "trace": [
+        [
+          -1684,
+          -7939
+        ],
+        [
+          -1654,
+          -7972
+        ],
+        [
+          -1630,
+          -7999
+        ],
+        [
+          -1485,
+          -8106
+        ],
+        [
+          -1288,
+          -8248
+        ],
+        [
+          -1239,
+          -8291
+        ],
+        [
+          -1040,
+          -8494
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-b3e4719b472d51"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          "estimate-b3e4719b472d51"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        0,
+        853.24
+      ],
+      "section": {
+        "block": "Cedar Springs to Vine south",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 108283,
+            "year": 2023,
+            "widthFt": 26
+          },
+          {
+            "id": 46548,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 86453,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9992432,
+            "type": "residential"
+          },
+          {
+            "id": 619569989,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          108283,
+          46548,
+          86453
+        ],
+        "ways": [
+          9992432,
+          619569989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-vine-north",
+      "from": "cole-vine-north-start",
+      "to": "cole-vine-north-end",
+      "trace": [
+        [
+          -1040,
+          -8494
+        ],
+        [
+          -970,
+          -8566
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        853.24,
+        953.65
+      ],
+      "section": {
+        "block": "Vine south to Vine north",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46633,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 866947451,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46633
+        ],
+        "ways": [
+          866947451
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-allen",
+      "from": "cole-allen-start",
+      "to": "cole-allen-end",
+      "trace": [
+        [
+          -970,
+          -8566
+        ],
+        [
+          -809,
+          -8822
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        953.65,
+        1256.07
+      ],
+      "section": {
+        "block": "Vine north to Allen",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46535,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 866947451,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46535
+        ],
+        "ways": [
+          866947451
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-sneed",
+      "from": "cole-sneed-start",
+      "to": "cole-sneed-end",
+      "trace": [
+        [
+          -809,
+          -8822
+        ],
+        [
+          -699,
+          -9021
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        1256.07,
+        1483.45
+      ],
+      "section": {
+        "block": "Allen to Sneed",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46613,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90307417,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46613
+        ],
+        "ways": [
+          90307417
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-bowen",
+      "from": "cole-bowen-start",
+      "to": "cole-bowen-end",
+      "trace": [
+        [
+          -699,
+          -9021
+        ],
+        [
+          -587,
+          -9226
+        ],
+        [
+          -473,
+          -9428
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        1483.45,
+        1949
+      ],
+      "section": {
+        "block": "Sneed to Bowen",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46084,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 86454,
+            "year": 2023,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90307417,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46084,
+          86454
+        ],
+        "ways": [
+          90307417
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-hall",
+      "from": "cole-hall-start",
+      "to": "cole-hall-end",
+      "trace": [
+        [
+          -473,
+          -9428
+        ],
+        [
+          -168,
+          -9990
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        1949,
+        2588.43
+      ],
+      "section": {
+        "block": "Bowen to Hall",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 114880,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 46457,
+            "year": 2023,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90307417,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          114880,
+          46457
+        ],
+        "ways": [
+          90307417
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-lemmon",
+      "from": "cole-lemmon-start",
+      "to": "cole-lemmon-end",
+      "trace": [
+        [
+          -168,
+          -9990
+        ],
+        [
+          156,
+          -10577
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        2588.43,
+        3258.91
+      ],
+      "section": {
+        "block": "Hall to Lemmon",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46359,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 86455,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90307295,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46359,
+          86455
+        ],
+        "ways": [
+          90307295
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-lemmon-east",
+      "from": "cole-lemmon-east-start",
+      "to": "cole-lemmon-east-end",
+      "trace": [
+        [
+          -13,
+          -10747
+        ],
+        [
+          298,
+          -11045
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-park-10",
+          "estimate-48d49bccab7d2b"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        3258.91,
+        3689.64
+      ],
+      "section": {
+        "block": "Lemmon west tie to Lemmon East",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45876,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 755242183,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45876
+        ],
+        "ways": [
+          755242183
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-blackburn-south",
+      "from": "cole-blackburn-south-start",
+      "to": "cole-blackburn-south-end",
+      "trace": [
+        [
+          298,
+          -11045
+        ],
+        [
+          433,
+          -11174
+        ],
+        [
+          686.819,
+          -11423.701
+        ],
+        [
+          905.362,
+          -11638.699
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-park-12",
+          "estimate-48d49bccab7d2b"
+        ],
+        [
+          "R8-055",
+          "car-park-12"
+        ],
+        [
+          "car-park-12",
+          "estimate-a9f9db31829d0f"
+        ]
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        3689.64,
+        4538.98
+      ],
+      "section": {
+        "block": "Lemmon East to Blackburn south",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 118066,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 46230,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 86456,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 118067,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 90307416,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          118066,
+          46230,
+          86456,
+          118067
+        ],
+        "ways": [
+          90307416
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-blackburn-north",
+      "from": "cole-blackburn-north-start",
+      "to": "cole-blackburn-north-end",
+      "trace": [
+        [
+          905.362,
+          -11638.699
+        ],
+        [
+          944,
+          -11673
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-park-12",
+          "estimate-a9f9db31829d0f"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        4538.98,
+        4590.65
+      ],
+      "section": {
+        "block": "Blackburn south to Blackburn north",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 58022,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 910661754,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          58022
+        ],
+        "ways": [
+          910661754
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-haskell",
+      "from": "cole-haskell-start",
+      "to": "cole-haskell-end",
+      "trace": [
+        [
+          944,
+          -11673
+        ],
+        [
+          1199,
+          -11922
+        ],
+        [
+          1250,
+          -11972
+        ],
+        [
+          1296,
+          -12023
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-6f17899aa5a1b0"
+        ],
+        [],
+        [
+          "car-park-12",
+          "estimate-6f17899aa5a1b0",
+          "restore-53ef30470f89bc",
+          "restore-e514ca8b2db57d"
+        ]
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        4590.65,
+        5087.16
+      ],
+      "section": {
+        "block": "Blackburn north to Haskell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41558,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 44876,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 441530143,
+            "type": "tertiary"
+          },
+          {
+            "id": 755242184,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41558,
+          44876
+        ],
+        "ways": [
+          441530143,
+          755242184
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-cambrick",
+      "from": "cole-cambrick-start",
+      "to": "cole-cambrick-end",
+      "trace": [
+        [
+          1296,
+          -12023
+        ],
+        [
+          1593,
+          -12666
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-park-12",
+          "estimate-6f17899aa5a1b0",
+          "restore-53ef30470f89bc",
+          "restore-e514ca8b2db57d"
+        ],
+        [
+          "restore-bb7be610592a5b",
+          "restore-e514ca8b2db57d"
+        ]
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        5087.16,
+        5795.44
+      ],
+      "section": {
+        "block": "Haskell to Cambrick",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29408,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 114881,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 441530144,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29408,
+          114881
+        ],
+        "ways": [
+          441530144
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-elizabeth",
+      "from": "cole-elizabeth-start",
+      "to": "cole-elizabeth-end",
+      "trace": [
+        [
+          1593,
+          -12666
+        ],
+        [
+          1936,
+          -13443
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-bb7be610592a5b",
+          "restore-e514ca8b2db57d"
+        ],
+        [
+          "restore-c6d6834e85343c",
+          "restore-e514ca8b2db57d"
+        ]
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        5795.44,
+        6644.78
+      ],
+      "section": {
+        "block": "Cambrick to Elizabeth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29153,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 91242648,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29153
+        ],
+        "ways": [
+          91242648
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-fitzhugh-south",
+      "from": "cole-fitzhugh-south-start",
+      "to": "cole-fitzhugh-south-end",
+      "trace": [
+        [
+          1936,
+          -13443
+        ],
+        [
+          2264,
+          -14173
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-c6d6834e85343c",
+          "restore-e514ca8b2db57d"
+        ],
+        [
+          "restore-dff0a8ad738b66",
+          "restore-e514ca8b2db57d"
+        ]
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        6644.78,
+        7445.08
+      ],
+      "section": {
+        "block": "Elizabeth to Fitzhugh south",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 28936,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 91242648,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28936
+        ],
+        "ways": [
+          91242648
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-fitzhugh-north",
+      "from": "cole-fitzhugh-north-start",
+      "to": "cole-fitzhugh-north-end",
+      "trace": [
+        [
+          2264,
+          -14173
+        ],
+        [
+          2275,
+          -14214
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-dff0a8ad738b66",
+          "restore-e514ca8b2db57d"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        7445.08,
+        7487.53
+      ],
+      "section": {
+        "block": "Fitzhugh south to Fitzhugh north",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 28849,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 91242648,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28849
+        ],
+        "ways": [
+          91242648
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-lee",
+      "from": "cole-lee-start",
+      "to": "cole-lee-end",
+      "trace": [
+        [
+          2275,
+          -14214
+        ],
+        [
+          2513.295,
+          -14752.882
+        ],
+        [
+          2537,
+          -14808
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-park-14",
+          "restore-e514ca8b2db57d"
+        ],
+        [
+          "car-park-14",
+          "estimate-d54b39f5806009",
+          "restore-e514ca8b2db57d"
+        ]
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        7487.53,
+        8136.75
+      ],
+      "section": {
+        "block": "Fitzhugh north to Lee",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89139,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 10608,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 624134249,
+            "type": "tertiary"
+          },
+          {
+            "id": 1175109208,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89139,
+          10608
+        ],
+        "ways": [
+          624134249,
+          1175109208
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-oliver",
+      "from": "cole-oliver-start",
+      "to": "cole-oliver-end",
+      "trace": [
+        [
+          2537,
+          -14808
+        ],
+        [
+          2803,
+          -15401
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-park-14",
+          "estimate-d54b39f5806009",
+          "restore-e514ca8b2db57d"
+        ],
+        [
+          "estimate-4d9fbcc541bc4f",
+          "estimate-d54b39f5806009"
+        ]
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        8136.75,
+        8786.67
+      ],
+      "section": {
+        "block": "Lee to Oliver",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 13934,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 624134249,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          13934
+        ],
+        "ways": [
+          624134249
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-armstrong",
+      "from": "cole-armstrong-start",
+      "to": "cole-armstrong-end",
+      "trace": [
+        [
+          2803,
+          -15401
+        ],
+        [
+          3071,
+          -15994
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-4d9fbcc541bc4f",
+          "estimate-d54b39f5806009"
+        ],
+        [
+          "estimate-acf69dd2ceb123",
+          "estimate-d54b39f5806009"
+        ]
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        8786.67,
+        9437.42
+      ],
+      "section": {
+        "block": "Oliver to Armstrong",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 10467,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 624134249,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10467
+        ],
+        "ways": [
+          624134249
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-knox",
+      "from": "cole-knox-start",
+      "to": "cole-knox-end",
+      "trace": [
+        [
+          3071,
+          -15994
+        ],
+        [
+          3322,
+          -16560
+        ],
+        [
+          3334,
+          -16592
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-acf69dd2ceb123",
+          "estimate-d54b39f5806009"
+        ],
+        [],
+        [
+          "estimate-1636cf799b3469",
+          "estimate-d54b39f5806009"
+        ]
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        9437.42,
+        10090.76
+      ],
+      "section": {
+        "block": "Armstrong to Knox",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 10323,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1175109210,
+            "type": "tertiary"
+          },
+          {
+            "id": 1175109209,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10323
+        ],
+        "ways": [
+          1175109210,
+          1175109209
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-hester",
+      "from": "cole-hester-start",
+      "to": "cole-hester-end",
+      "trace": [
+        [
+          3334,
+          -16592
+        ],
+        [
+          3392,
+          -16704
+        ],
+        [
+          3569,
+          -17030
+        ],
+        [
+          3693,
+          -17265
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-1636cf799b3469",
+          "estimate-d54b39f5806009"
+        ],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        10090.76,
+        10853.54
+      ],
+      "section": {
+        "block": "Knox to Hester",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 10122,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1161398617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10122
+        ],
+        "ways": [
+          1161398617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-monticello",
+      "from": "cole-monticello-start",
+      "to": "cole-monticello-end",
+      "trace": [
+        [
+          3693,
+          -17265
+        ],
+        [
+          3757,
+          -17408
+        ],
+        [
+          3914,
+          -17760
+        ],
+        [
+          4066,
+          -18099
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        10853.54,
+        11767.16
+      ],
+      "section": {
+        "block": "Hester to Monticello",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 26304,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 12282,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 91242550,
+            "type": "tertiary"
+          },
+          {
+            "id": 1161398617,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          26304,
+          12282
+        ],
+        "ways": [
+          91242550,
+          1161398617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-atwater",
+      "from": "cole-atwater-start",
+      "to": "cole-atwater-end",
+      "trace": [
+        [
+          4066,
+          -18099
+        ],
+        [
+          4141,
+          -18263
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        11767.16,
+        11947.49
+      ],
+      "section": {
+        "block": "Monticello to Atwater",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 9832,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 9992429,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9832
+        ],
+        "ways": [
+          9992429
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cole-harvard-fork",
+      "from": "cole-harvard-fork-start",
+      "to": "cole-harvard-fork-end",
+      "trace": [
+        [
+          4141,
+          -18263
+        ],
+        [
+          4168,
+          -18326
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-d54b39f5806009"
+        ]
+      ],
+      "basis": "44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        11947.49,
+        12016.03
+      ],
+      "section": {
+        "block": "Atwater to Harvard fork",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 9753,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 9992429,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9753
+        ],
+        "ways": [
+          9992429
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "cole-lemmon-end",
+      "to": "cole-lemmon-east-start",
+      "ft": 239.71
+    }
+  ]
+}

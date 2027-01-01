@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ cole:[null],
  matilda:[null],
  bryan:[null],
  beacon:[null],
@@ -46,7 +47,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -627,6 +628,47 @@ if(slug==='matilda'){
  assert.equal(city.city.filter(p=>p.name==='MATILDA BRG').length,5)
  assert.equal(city.pavement.find(p=>p.sb_id===10794).width_ft,0)
 }
+
+if(slug==='cole'){
+ direction='Cedar Springs toward Harvard'
+ checkRoadCoverage()
+ assert(osm.ways.length>0&&osm.ways.every(w=>w.tags.name==='Cole Avenue'),'Reject Cole Street namesake')
+ const source='Dallas ordinance index pp.48,58 for Cedar Springs to Bowen and Lemmon to Knox. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/ at 4810 and /2475/ at 4131. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1538/ at Monticello. Check both faces and traffic orders on pp.100,135.'
+ const to=chain('Cedar Springs',[-1684,-7939],source,'Use estimate-b3e4719b472d51 and Dallas proxies to Bowen. Compare the second approach 108282 and both Vine corners on the assessment plat. Plan 198.06 starts at Carlisle, not the historic south limit.')
+ to('Vine south',[-1040,-8494],[108283,46548,86453],[[-1654,-7972],[-1630,-7999],[-1485,-8106],[-1288,-8248],[-1239,-8291]])
+ to('Vine north',[-970,-8566],[46633])
+ to('Allen',[-809,-8822],[46535])
+ to('Sneed',[-699,-9021],[46613])
+ to('Bowen',[-473,-9428],[46084,86454],[[-587,-9226]])
+ const car='Follow routes 3 and 4 via p48-cole, 48d49bccab7d2b and car-park-12. Verify the turn on Lemmon and the two Blackburn approaches with D35 and track plans. Do not transfer later one-way rules.'
+ to('Hall',[-168,-9990],[114880,46457],[],car)
+ to('Lemmon',[156,-10577],[46359,86455],[],car)
+ const upper=chain('Lemmon west tie',[-13,-10747],source,car)
+ upper('Lemmon East',[298,-11045],[45876])
+ upper('Blackburn south',[905.362,-11638.699],[118066,46230,86456,118067],[[433,-11174],[686.819,-11423.701]])
+ upper('Blackburn north',[944,-11673],[58022])
+ upper('Haskell',[1296,-12023],[41558,44876],[[1199,-11922],[1250,-11972]],'Use 6f17899aa5a1b0 for the final approach to the route 9 transfer. Check access through the intersection separately.')
+ const park='Follow restore-e514ca8b2db57d alongside Cole Park on D301/4. Keep the Lee overlap out of station totals. Check track spacing, park entrances and the later 1971 widening assumption on paving sheets.'
+ upper('Cambrick',[1593,-12666],[29408,114881],[],park)
+ upper('Elizabeth',[1936,-13443],[29153],[],park)
+ upper('Fitzhugh south',[2264,-14173],[28936],[],park)
+ upper('Fitzhugh north',[2275,-14214],[28849],[],park)
+ upper('Lee',[2537,-14808],[89139,10608],[[2513.295,-14752.882]],park)
+ const tip='Follow d54b39f5806009 beyond Knox. Use the 4810 address as evidence of frontage only. Check which Harvard fork existed at the city line using annexation and paving plans. Leave both 16 ft branches outside the estimate.'
+ upper('Oliver',[2803,-15401],[13934],[],tip)
+ upper('Armstrong',[3071,-15994],[10467],[],tip)
+ upper('Knox',[3334,-16592],[10323],[[3322,-16560]],tip)
+ upper('Hester',[3693,-17265],[10122],[[3392,-16704],[3569,-17030]],tip)
+ upper('Monticello',[4066,-18099],[26304,12282],[[3757,-17408],[3914,-17760]],tip)
+ upper('Atwater',[4141,-18263],[9832],[],tip)
+ upper('Harvard fork',[4168,-18326],[9753],[],tip)
+ for(const s of segments)s.basis='44 ft estimate from p48-cole and adjoining graph sections. Curb lines, track spacing, grade, walks and traffic rules uncertain.'
+ checkVertex('bowen','cole',segments[4].trace.at(-1))
+ checkVertex('haskell','cole',segments[10].trace.at(-1))
+ const used=segments.flatMap(s=>s.ids)
+ assert.equal(new Set(used).size,used.length)
+ assert.deepEqual(city.pavement.filter(p=>!used.includes(p.sb_id)).map(p=>p.sb_id).sort(),[105902,108282,9626,9627])
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const localSignal=name=>name.split('-').some(part=>part.trim().toLowerCase()===slug)
@@ -801,7 +843,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={cole:[239.71],matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
