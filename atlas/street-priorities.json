@@ -1004,7 +1004,7 @@
       "rank": 21,
       "group": 2,
       "street": "Parry",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         9,
@@ -1033,7 +1033,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "parry",
+      "note": "Check Fair Park acquisition plats and March 1947 listings from Oakland via Trunk and Third to Second. Compare car plans with IN-165 and Pacific. Check Carroll and Bank offsets on subdivision plats, D301 blocks 29–31 against freeway plans and Graham against postwar listings. Verify both faces, traffic orders and exports.",
+      "visitor": {
+        "slug": "parry",
+        "name": "Parry Avenue",
+        "type": "Avenue",
+        "story": "The 1934–35 directory follows Parry from Oakland to Graham. Between First and Exposition a beauty shop, cafeteria and grocer stood close together. Farther along, the Fair Theatre was at 3711. The map follows the streetcar bend by Commerce and the earlier street through Barry, where the freeway later cut across the neighborhood.",
+        "limits": "The map starts at Second. We still need to establish how much of the older Oakland approach survived changes at Fair Park. Two gaps at Carroll and Bank mark uncertain crossings. The bend at Commerce is approximate. Widths come from the streetcar model and later pavement records. The businesses describe the earlier directory year.",
+        "directory": {
+          "label": "Dallas City Directory, 1934–35, p. 1871",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/"
+        }
+      }
     },
     {
       "rank": 22,

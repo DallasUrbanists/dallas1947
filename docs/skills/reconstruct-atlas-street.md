@@ -231,3 +231,7 @@ Link each corner address to the lot ID before assigning its face. On Prather the
 ### Reconcile suffixes in both query and extract
 
 On Stone check that both PL halves survive the local filter after adding PL to the request. Match both road IDs and compare access with the pedestrian way. For other split roads inspect each approach, dates and zero widths before choosing a model section.
+
+### Review curve vertices before using a graph shortcut
+
+Compare the interior vertices of car-parry-1 with its graph chord. Retain the source bend and check Commerce against the registered end. Check named crossings on both sides of each offset. At Bank and Carroll keep the measured separation outside the station total until a plat resolves the crossing.

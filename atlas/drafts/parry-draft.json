@@ -1,0 +1,1326 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      108662,
+      32545
+    ],
+    "ways": [
+      928249813,
+      928249812,
+      1209426575,
+      56041747,
+      56041748,
+      9987931
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "parry-second",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "Period crossings on one modern carriageway as alignment proxy only. Check Fair Park acquisition plans. Exclude the isolated Jaguar Lane approach and earlier Oakland leg pending park plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parry-first",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "Period crossings on one modern carriageway as alignment proxy only. Check Fair Park acquisition plans. Check the 3600 block shops opposite the park.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parry-commerce",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "Use car-parry-1 vertices with the approximate RD-002 end. Compare Fair Theatre at 3711 and later Commerce guide https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1355/ .",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parry-haskell",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "Via Pacific vicinity. Follow the car curve to the Haskell approach. Check track plan and engine house corner. No modern median inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parry-fletcher",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "Period crossings on one modern carriageway as alignment proxy only. Check Fair Park acquisition plans. Review 4120 ice plant frontage.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parry-peak",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "Period crossings on one modern carriageway as alignment proxy only. Check Fair Park acquisition plans. Do not double count estimate-9ae3cd0d396ec1.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parry-ann",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "Modern 1952 fork. Do not add directional widths. Use the Ann approach.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parry-carroll",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "Check both faces at Lindsley. Later 2006 section only.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parry-bank",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "4508 through 4539 on both sides before Bank. Check offset against plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parry-caldwell",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "1950 pavement via 43196 and 43197. Check offset before joining.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parry-fitzhugh",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "D301 sheets 8 and 9, blocks 29-31 in roadmap/gis/restore.py. Carry the pre-freeway alignment through Barry. Check both faces against acquisition plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parry-barry",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "D301 sheets 8 and 9, blocks 29-31 in roadmap/gis/restore.py. Carry the pre-freeway alignment through Barry. Check both faces against acquisition plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parry-mary",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "D301 sheets 8 and 9, blocks 29-31 in roadmap/gis/restore.py. Carry the pre-freeway alignment through Barry. Check both faces against acquisition plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parry-henderson",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "D301 sheets 8 and 9, blocks 29-31 in roadmap/gis/restore.py. Carry the pre-freeway alignment through Barry. Check both faces against acquisition plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parry-fairview",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "Use the restored Henderson tie. Check the small displacement against the 1940 pavement record.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parry-graham",
+      "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
+      "note": "Heading destination also in 1918 https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1083/ . Verify final parcels and access against the postwar guide.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "parry-second",
+      "from": "parry-second-start",
+      "to": "parry-second-end",
+      "trace": [
+        [
+          10071,
+          -1131
+        ],
+        [
+          10164.159,
+          -1336.517
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-second-3",
+          "estimate-f449b58df8ae85"
+        ],
+        [
+          "estimate-f449b58df8ae85",
+          "fair-first"
+        ]
+      ],
+      "stationFt": [
+        0,
+        225.65
+      ],
+      "section": {
+        "block": "Second to First",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 42521,
+            "year": 2008,
+            "widthFt": 22
+          },
+          {
+            "id": 32288,
+            "year": 2008,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 444157267,
+            "type": "secondary"
+          },
+          {
+            "id": 419197996,
+            "type": "secondary"
+          },
+          {
+            "id": 144383662,
+            "type": "secondary"
+          },
+          {
+            "id": 1066424847,
+            "type": "secondary"
+          }
+        ]
+      },
+      "basis": "Atlas streetcar corridor analogue car-parry-1. Later split widths excluded.",
+      "comparison": {
+        "pavement": [
+          42521,
+          32288
+        ],
+        "ways": [
+          444157267,
+          419197996,
+          144383662,
+          1066424847
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parry-first",
+      "from": "parry-first-start",
+      "to": "parry-first-end",
+      "trace": [
+        [
+          10164.159,
+          -1336.517
+        ],
+        [
+          10211.673,
+          -1471.461
+        ],
+        [
+          10298.358,
+          -1657.763
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-f449b58df8ae85",
+          "fair-first"
+        ],
+        [
+          "R14-139",
+          "estimate-f449b58df8ae85"
+        ],
+        [
+          "car-parry-1",
+          "estimate-f449b58df8ae85",
+          "fair-exposition"
+        ]
+      ],
+      "stationFt": [
+        225.65,
+        574.19
+      ],
+      "section": {
+        "block": "First to Exposition",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45498,
+            "year": 2025,
+            "widthFt": 35
+          },
+          {
+            "id": 45497,
+            "year": 2025,
+            "widthFt": 35
+          },
+          {
+            "id": 88458,
+            "year": 2025,
+            "widthFt": 35
+          }
+        ],
+        "access": [
+          {
+            "id": 1059519935,
+            "type": "secondary"
+          },
+          {
+            "id": 419197992,
+            "type": "secondary"
+          },
+          {
+            "id": 927627458,
+            "type": "secondary"
+          },
+          {
+            "id": 1059519936,
+            "type": "secondary"
+          },
+          {
+            "id": 197635314,
+            "type": "secondary"
+          }
+        ]
+      },
+      "basis": "Atlas streetcar corridor analogue car-parry-1. Later split widths excluded.",
+      "comparison": {
+        "pavement": [
+          45498,
+          45497,
+          88458
+        ],
+        "ways": [
+          1059519935,
+          419197992,
+          927627458,
+          1059519936,
+          197635314
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parry-commerce",
+      "from": "parry-commerce-start",
+      "to": "parry-commerce-end",
+      "trace": [
+        [
+          10298.358,
+          -1657.763
+        ],
+        [
+          10220,
+          -1818
+        ],
+        [
+          10196,
+          -1933
+        ],
+        [
+          10193.16,
+          -1987.77
+        ]
+      ],
+      "ties": [
+        "IN-165"
+      ],
+      "graphTies": [
+        [
+          "car-parry-1",
+          "estimate-f449b58df8ae85",
+          "fair-exposition"
+        ],
+        [],
+        [],
+        [
+          "estimate-079f9b69562f24"
+        ]
+      ],
+      "stationFt": [
+        574.19,
+        924.88
+      ],
+      "section": {
+        "block": "Exposition to Commerce",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44701,
+            "year": 2025,
+            "widthFt": 35
+          },
+          {
+            "id": 44697,
+            "year": 2025,
+            "widthFt": 35
+          }
+        ],
+        "access": [
+          {
+            "id": 90703754,
+            "type": "secondary"
+          },
+          {
+            "id": 928249814,
+            "type": "secondary"
+          },
+          {
+            "id": 9987938,
+            "type": "secondary"
+          }
+        ]
+      },
+      "basis": "Atlas streetcar corridor analogue car-parry-1. Later split widths excluded.",
+      "comparison": {
+        "pavement": [
+          44701,
+          44697
+        ],
+        "ways": [
+          90703754,
+          928249814,
+          9987938
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parry-haskell",
+      "from": "parry-haskell-start",
+      "to": "parry-haskell-end",
+      "trace": [
+        [
+          10193.16,
+          -1987.77
+        ],
+        [
+          10255,
+          -2177
+        ],
+        [
+          10411,
+          -2281
+        ],
+        [
+          10590.952,
+          -2343.037
+        ],
+        [
+          10594,
+          -2347
+        ],
+        [
+          10624,
+          -2379
+        ]
+      ],
+      "ties": [
+        "IN-165"
+      ],
+      "graphTies": [
+        [
+          "estimate-079f9b69562f24"
+        ],
+        [],
+        [],
+        [
+          "car-parry-1",
+          "estimate-d65f7b32b9b7cf"
+        ],
+        [
+          "estimate-d65f7b32b9b7cf",
+          "estimate-f41e5ae5fc2ad3"
+        ],
+        [
+          "car-forney-1",
+          "estimate-d65f7b32b9b7cf"
+        ]
+      ],
+      "stationFt": [
+        924.88,
+        1550.66
+      ],
+      "section": {
+        "block": "Commerce to Haskell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44405,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 44403,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 104002,
+            "year": 2025,
+            "widthFt": 35
+          },
+          {
+            "id": 44687,
+            "year": 2025,
+            "widthFt": 35
+          },
+          {
+            "id": 44639,
+            "year": 2025,
+            "widthFt": 35
+          },
+          {
+            "id": 44640,
+            "year": 2025,
+            "widthFt": 35
+          },
+          {
+            "id": 104001,
+            "year": 2025,
+            "widthFt": 35
+          }
+        ],
+        "access": [
+          {
+            "id": 1067611165,
+            "type": "secondary"
+          },
+          {
+            "id": 1067605916,
+            "type": "secondary"
+          },
+          {
+            "id": 90703754,
+            "type": "secondary"
+          },
+          {
+            "id": 444604879,
+            "type": "secondary"
+          }
+        ]
+      },
+      "basis": "Atlas streetcar corridor analogue car-parry-1. Later split widths excluded.",
+      "comparison": {
+        "pavement": [
+          44405,
+          44403,
+          104002,
+          44687,
+          44639,
+          44640,
+          104001
+        ],
+        "ways": [
+          1067611165,
+          1067605916,
+          90703754,
+          444604879
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parry-fletcher",
+      "from": "parry-fletcher-start",
+      "to": "parry-fletcher-end",
+      "trace": [
+        [
+          10624,
+          -2379
+        ],
+        [
+          10827,
+          -2582
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-forney-1",
+          "estimate-d65f7b32b9b7cf"
+        ],
+        [
+          "estimate-d65f7b32b9b7cf",
+          "estimate-ef87246f0006be"
+        ]
+      ],
+      "stationFt": [
+        1550.66,
+        1837.74
+      ],
+      "section": {
+        "block": "Haskell to Fletcher",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44041,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 44056,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 88459,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 91175805,
+            "type": "secondary"
+          },
+          {
+            "id": 1067605917,
+            "type": "secondary"
+          },
+          {
+            "id": 1067611165,
+            "type": "secondary"
+          },
+          {
+            "id": 1067605916,
+            "type": "secondary"
+          }
+        ]
+      },
+      "basis": "Atlas streetcar corridor analogue car-parry-1. Later split widths excluded.",
+      "comparison": {
+        "pavement": [
+          44041,
+          44056,
+          88459
+        ],
+        "ways": [
+          91175805,
+          1067605917,
+          1067611165,
+          1067605916
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parry-peak",
+      "from": "parry-peak-start",
+      "to": "parry-peak-end",
+      "trace": [
+        [
+          10827,
+          -2582
+        ],
+        [
+          11099,
+          -2849
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-d65f7b32b9b7cf",
+          "estimate-ef87246f0006be"
+        ],
+        [
+          "estimate-aac5b05c5ad39f",
+          "estimate-d65f7b32b9b7cf"
+        ]
+      ],
+      "stationFt": [
+        1837.74,
+        2218.89
+      ],
+      "section": {
+        "block": "Fletcher to Peak",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44582,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 43835,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 44043,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 88460,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 1067611162,
+            "type": "secondary"
+          },
+          {
+            "id": 1067605919,
+            "type": "secondary"
+          },
+          {
+            "id": 1067611163,
+            "type": "secondary"
+          },
+          {
+            "id": 90990672,
+            "type": "secondary"
+          }
+        ]
+      },
+      "basis": "Atlas streetcar corridor analogue car-parry-1. Later split widths excluded.",
+      "comparison": {
+        "pavement": [
+          44582,
+          43835,
+          44043,
+          88460
+        ],
+        "ways": [
+          1067611162,
+          1067605919,
+          1067611163,
+          90990672
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parry-ann",
+      "from": "parry-ann-start",
+      "to": "parry-ann-end",
+      "trace": [
+        [
+          11099,
+          -2849
+        ],
+        [
+          11397,
+          -3088
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-aac5b05c5ad39f",
+          "estimate-d65f7b32b9b7cf"
+        ],
+        [
+          "estimate-7292a7ef8eb8ba",
+          "estimate-d65f7b32b9b7cf"
+        ]
+      ],
+      "stationFt": [
+        2218.89,
+        2600.89
+      ],
+      "section": {
+        "block": "Peak to Ann",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 31091,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 44579,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 44577,
+            "year": 2025,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 9987926,
+            "type": "tertiary"
+          },
+          {
+            "id": 9987924,
+            "type": "tertiary"
+          },
+          {
+            "id": 91177043,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "basis": "Nearby two-way pavement proxy. Not a period measurement.",
+      "comparison": {
+        "pavement": [
+          31091,
+          44579,
+          44577
+        ],
+        "ways": [
+          9987926,
+          9987924,
+          91177043
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parry-carroll",
+      "from": "parry-carroll-start",
+      "to": "parry-carroll-end",
+      "trace": [
+        [
+          11397,
+          -3088
+        ],
+        [
+          11632,
+          -3329
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-7292a7ef8eb8ba",
+          "estimate-d65f7b32b9b7cf"
+        ],
+        [
+          "estimate-85850194f26fa1",
+          "estimate-a799f2fb4209ba",
+          "estimate-d65f7b32b9b7cf"
+        ]
+      ],
+      "stationFt": [
+        2600.89,
+        2937.5
+      ],
+      "section": {
+        "block": "Ann to Carroll",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 31666,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 88461,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9987926,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "basis": "Nearby two-way pavement proxy. Not a period measurement.",
+      "comparison": {
+        "pavement": [
+          31666,
+          88461
+        ],
+        "ways": [
+          9987926
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parry-bank",
+      "from": "parry-bank-start",
+      "to": "parry-bank-end",
+      "trace": [
+        [
+          11701.709,
+          -3258.482
+        ],
+        [
+          11887.11,
+          -3452.131
+        ],
+        [
+          12125.193,
+          -3695.993
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        2937.5,
+        3546.4
+      ],
+      "section": {
+        "block": "Carroll east approach to Bank",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 31647,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 927393791,
+            "type": "residential"
+          },
+          {
+            "id": 9987942,
+            "type": "residential"
+          }
+        ]
+      },
+      "basis": "Nearby two-way pavement proxy. Not a period measurement.",
+      "comparison": {
+        "pavement": [
+          31647
+        ],
+        "ways": [
+          927393791,
+          9987942
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parry-caldwell",
+      "from": "parry-caldwell-start",
+      "to": "parry-caldwell-end",
+      "trace": [
+        [
+          12233.077,
+          -3584.432
+        ],
+        [
+          12433.201,
+          -3781.392
+        ],
+        [
+          12630,
+          -3972
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [
+          "restore-47deea420a5c53",
+          "restore-682c80483f58d0"
+        ]
+      ],
+      "stationFt": [
+        3546.4,
+        4101.17
+      ],
+      "section": {
+        "block": "Bank east approach to Caldwell",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 43197,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 43196,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9987928,
+            "type": "residential"
+          }
+        ]
+      },
+      "basis": "Nearby two-way pavement proxy. Not a period measurement.",
+      "comparison": {
+        "pavement": [
+          43197,
+          43196
+        ],
+        "ways": [
+          9987928
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parry-fitzhugh",
+      "from": "parry-fitzhugh-start",
+      "to": "parry-fitzhugh-end",
+      "trace": [
+        [
+          12630,
+          -3972
+        ],
+        [
+          13059,
+          -4390
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-47deea420a5c53",
+          "restore-682c80483f58d0"
+        ],
+        [
+          "restore-682c80483f58d0",
+          "restore-b98018e5871f38"
+        ]
+      ],
+      "stationFt": [
+        4101.17,
+        4700.14
+      ],
+      "section": {
+        "block": "Caldwell to Fitzhugh",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 31550,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9987928,
+            "type": "residential"
+          }
+        ]
+      },
+      "basis": "Nearby two-way pavement proxy. Not a period measurement.",
+      "comparison": {
+        "pavement": [
+          31550
+        ],
+        "ways": [
+          9987928
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parry-barry",
+      "from": "parry-barry-start",
+      "to": "parry-barry-end",
+      "trace": [
+        [
+          13059,
+          -4390
+        ],
+        [
+          13486.805,
+          -4815.135
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-682c80483f58d0",
+          "restore-b98018e5871f38"
+        ],
+        [
+          "estimate-e360e0480e7b7f",
+          "restore-682c80483f58d0"
+        ]
+      ],
+      "stationFt": [
+        4700.14,
+        5303.26
+      ],
+      "section": {
+        "block": "Fitzhugh to Barry",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 31099,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9987928,
+            "type": "residential"
+          }
+        ]
+      },
+      "basis": "Nearby two-way pavement proxy. Not a period measurement.",
+      "comparison": {
+        "pavement": [
+          31099
+        ],
+        "ways": [
+          9987928
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parry-mary",
+      "from": "parry-mary-start",
+      "to": "parry-mary-end",
+      "trace": [
+        [
+          13486.805,
+          -4815.135
+        ],
+        [
+          13917,
+          -5230
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-e360e0480e7b7f",
+          "restore-682c80483f58d0"
+        ],
+        [
+          "estimate-59a2a7c0806d71",
+          "restore-682c80483f58d0",
+          "restore-ab6e15d4d7bc53"
+        ]
+      ],
+      "stationFt": [
+        5303.26,
+        5900.91
+      ],
+      "section": {
+        "block": "Barry to St Mary",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 44515,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 31076,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9987932,
+            "type": "residential"
+          },
+          {
+            "id": 560976179,
+            "type": "residential"
+          }
+        ]
+      },
+      "basis": "Nearby two-way pavement proxy. Not a period measurement.",
+      "comparison": {
+        "pavement": [
+          44515,
+          31076
+        ],
+        "ways": [
+          9987932,
+          560976179
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parry-henderson",
+      "from": "parry-henderson-start",
+      "to": "parry-henderson-end",
+      "trace": [
+        [
+          13917,
+          -5230
+        ],
+        [
+          14291,
+          -5599
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-59a2a7c0806d71",
+          "restore-682c80483f58d0",
+          "restore-ab6e15d4d7bc53"
+        ],
+        [
+          "restore-502845f2e1f510",
+          "restore-682c80483f58d0"
+        ]
+      ],
+      "stationFt": [
+        5900.91,
+        6426.3
+      ],
+      "section": {
+        "block": "St Mary to Henderson",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 30883,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9987932,
+            "type": "residential"
+          }
+        ]
+      },
+      "basis": "Nearby two-way pavement proxy. Not a period measurement.",
+      "comparison": {
+        "pavement": [
+          30883
+        ],
+        "ways": [
+          9987932
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parry-fairview",
+      "from": "parry-fairview-start",
+      "to": "parry-fairview-end",
+      "trace": [
+        [
+          14291,
+          -5599
+        ],
+        [
+          14393.772,
+          -5661.773
+        ],
+        [
+          14686.996,
+          -5978.918
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-502845f2e1f510",
+          "restore-682c80483f58d0"
+        ],
+        [],
+        []
+      ],
+      "stationFt": [
+        6426.3,
+        6978.65
+      ],
+      "section": {
+        "block": "Henderson to Fairview",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 45499,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9987941,
+            "type": "residential"
+          }
+        ]
+      },
+      "basis": "Nearby two-way pavement proxy. Not a period measurement.",
+      "comparison": {
+        "pavement": [
+          45499
+        ],
+        "ways": [
+          9987941
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parry-graham",
+      "from": "parry-graham-start",
+      "to": "parry-graham-end",
+      "trace": [
+        [
+          14686.996,
+          -5978.918
+        ],
+        [
+          15098.769,
+          -6415.774
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "stationFt": [
+        6978.65,
+        7578.99
+      ],
+      "section": {
+        "block": "Fairview to Graham",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 30899,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9987941,
+            "type": "residential"
+          }
+        ]
+      },
+      "basis": "Nearby two-way pavement proxy. Not a period measurement.",
+      "comparison": {
+        "pavement": [
+          30899
+        ],
+        "ways": [
+          9987941
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "parry-carroll-end",
+      "to": "parry-bank-start",
+      "ft": 99.16,
+      "reason": "Carroll and Lindsley offset. Check crossing plat."
+    },
+    {
+      "from": "parry-bank-end",
+      "to": "parry-caldwell-start",
+      "ft": 155.19,
+      "reason": "Bank offset. Verify both street ends against parcel plans."
+    }
+  ]
+}

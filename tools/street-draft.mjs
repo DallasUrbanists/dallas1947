@@ -10,6 +10,7 @@ const runs={
  kendall:[null],
  prather:[null],
  stone:[null],
+ parry:[null],
  lane:[null],
  parkavenue:['estimate-a2a10ad3333697','park-corinth','estimate-c648c3b3b82fab','park-gano','estimate-7f038957236395','trace-park-south','trace-park',null],
  murphy:[null],
@@ -34,7 +35,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:slug==='parry'?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -166,6 +167,40 @@ if(slug==='olive'){
  segments.push({id,trace,from:id+'-start',to:id+'-end',ties:[]})
  history.push({id,sheets:'1933-34 directory p. 1812 https://texashistory.unt.edu/ark:/67531/metapth806915/m1/1820/',note:'Elm to Cedar Springs, formerly Phelps above Cochran. First chord of estimate-ccf87517ba4cb1 only. Check heading against postwar directory and freeway acquisition plats.',measured1947WidthFt:null})
 }
+if(slug==='parry'){
+ const source='1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/'
+ const path=id=>{const edges=g.links[id];return [g.nodes[edges[0][0]],...edges.map(e=>g.nodes[e[1]])]}
+ const south=path('estimate-f449b58df8ae85'),east=path('estimate-d65f7b32b9b7cf'),north=path('restore-682c80483f58d0')
+ const car=input.names.find(o=>o.id==='car-parry-1')
+ const commerce=g.nodes[1110]
+ assert.deepEqual(commerce,[10193.16,-1987.77])
+ const modernPath=id=>city.pavement.find(p=>p.sb_id===id).geometry.map(p=>feet(p).map(x=>+x.toFixed(3)))
+ const run=(key,block,trace,width,note,ties=[])=>{
+  const id='parry-'+key,from=id+'-start',last=segments.at(-1)
+  if(last){
+   const ft=distance(last.trace.at(-1),trace[0])
+   if(ft)gaps.push({from:last.to,to:from,ft:+ft.toFixed(2)})
+  }
+  segments.push({id,from,to:id+'-end',trace,ties,block,width})
+  history.push({id,sheets:source,note,measured1947WidthFt:null})
+ }
+ const avenue='Period crossings on one modern carriageway as alignment proxy only. Check Fair Park acquisition plans.'
+ run('second','Second to First',south.slice(1,3),44,avenue+' Exclude the isolated Jaguar Lane approach and earlier Oakland leg pending park plans.')
+ run('first','First to Exposition',south.slice(2,5),44,avenue+' Check the 3600 block shops opposite the park.')
+ assert(distance(car.points[0],south[4])<0.01&&distance(car.points.at(-1),east[2])<0.01)
+ run('commerce','Exposition to Commerce',[south[4],...car.points.slice(1,3),commerce],44,'Use car-parry-1 vertices with the approximate RD-002 end. Compare Fair Theatre at 3711 and later Commerce guide https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1355/ .',['IN-165'])
+ run('haskell','Commerce to Haskell',[commerce,...car.points.slice(3,5),...east.slice(2,5)],44,'Via Pacific vicinity. Follow the car curve to the Haskell approach. Check track plan and engine house corner. No modern median inferred.',['IN-165'])
+ run('fletcher','Haskell to Fletcher',east.slice(4,6),44,avenue+' Review 4120 ice plant frontage.')
+ run('peak','Fletcher to Peak',east.slice(5,7),44,avenue+' Do not double count estimate-9ae3cd0d396ec1.')
+ run('ann','Peak to Ann',east.slice(6,8),40,'Modern 1952 fork. Do not add directional widths. Use the Ann approach.')
+ run('carroll','Ann to Carroll',east.slice(7),40,'Check both faces at Lindsley. Later 2006 section only.')
+ run('bank','Carroll east approach to Bank',modernPath(31647),26,'4508 through 4539 on both sides before Bank. Check offset against plat.')
+ run('caldwell','Bank east approach to Caldwell',[...modernPath(43196),north[0]],30,'1950 pavement via 43196 and 43197. Check offset before joining.')
+ for(const [i,key,block] of [[0,'fitzhugh','Caldwell to Fitzhugh'],[1,'barry','Fitzhugh to Barry'],[2,'mary','Barry to St Mary'],[3,'henderson','St Mary to Henderson']])
+  run(key,block,north.slice(i,i+2),i<2?30:28,'D301 sheets 8 and 9, blocks 29-31 in roadmap/gis/restore.py. Carry the pre-freeway alignment through Barry. Check both faces against acquisition plans.')
+ run('fairview','Henderson to Fairview',[north.at(-1),...modernPath(45499).slice(1)],28,'Use the restored Henderson tie. Check the small displacement against the 1940 pavement record.')
+ run('graham','Fairview to Graham',modernPath(30899),28,'Heading destination also in 1918 https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1083/ . Verify final parcels and access against the postwar guide.')
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const localSignal=name=>name.split('-').some(part=>part.trim().toLowerCase()===slug)
@@ -230,6 +265,16 @@ const approaches={
 }
 for(const s of segments){
  const m=modern[s.id]
+ if(slug==='parry'){
+  // Resolve projection spillover at the divided First, Haskell and Fletcher crossings.
+  const exclude={'parry-second':[108662],'parry-haskell':[44056,88459],'parry-fletcher':[44043]}
+  m.segments=m.segments.filter(id=>!exclude[s.id]?.includes(id))
+  if(s.id==='parry-haskell')m.segments.push(44687,44639,44640,104001)
+  s.graphTies=s.trace.map(point=>{
+   const node=g.nodes.findIndex(p=>distance(p,point)<0.01)
+   return node<0?[]:Object.keys(g.links).filter(k=>g.links[k].some(([a,b])=>a===node||b===node))
+  })
+ }
  if(s.id==='park-gano'){
   m.segments=m.segments.filter(id=>id!==82818)
   m.ways=m.ways.filter(id=>id!==450849624)
@@ -260,7 +305,15 @@ for(const s of segments){
   }
  }
  s.stationFt=[m.start,m.end]
- if(s.grid||approaches[s.id]){
+ if(slug==='parry'){
+   s.section={block:s.block,provisionalFt:s.width,readings:m.segments.map(id=>{
+    const p=city.pavement.find(x=>x.sb_id===id)
+    return {id,year:p.insp_year,widthFt:p.width_ft}
+   }),access:m.ways.map(id=>({id,type:osm.ways.find(w=>w.way===id).tags.highway}))}
+   s.basis=s.width===44?'Atlas streetcar corridor analogue car-parry-1. Later split widths excluded.':'Nearby two-way pavement proxy. Not a period measurement.'
+   delete s.block
+   delete s.width
+  }else if(s.grid||approaches[s.id]){
   if(s.grid&&!approaches[s.id])assert.equal(s.grid.length,1)
   const pavement=m.segments.map(id=>city.pavement.find(p=>p.sb_id===id))
   const [block,width]=approaches[s.id]||[]
@@ -317,7 +370,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -331,7 +384,7 @@ if(slug==='harwood'){
  for(const [x,y] of [[6094,3485],[6271,3729],[6644,4189]])
   assert(path.some(([u,v])=>u===x&&v===y),'Review South Dallas tie')
 }
-for(const s of segments.filter(s=>!s.grid&&!parkProxy[s.id]&&!paulControls[s.id]&&!['olive-cedar','pearl-cedar','akard-47350','austin-ross','ervay-gano'].includes(s.id))){
+for(const s of segments.filter(s=>slug!=='parry'&&!s.grid&&!parkProxy[s.id]&&!paulControls[s.id]&&!['olive-cedar','pearl-cedar','akard-47350','austin-ross','ervay-gano'].includes(s.id))){
   const links=g.links[s.id]
   const nodes=[links[0][0],...links.slice(0,s.trace.length-1).map(e=>e[1])]
   if(g.nodes[nodes[0]]!==s.trace[0])nodes.reverse()
@@ -495,6 +548,16 @@ if(slug==='stone'){
  assert(s.section.readings.every(x=>x.widthFt===null))
  s.section.block='Main to Elm'
  history[0].note+=' 1941 directory https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1348/ confirms both ends. B8E-P11 Praetorian at Main opposite B8W. See 1952 photo https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/2799/ for comparison only. Commercial restriction lead in ordinance index p.65, check repeal. Stone Place has two disconnected pavement records. Neither establishes a historical break or width.'
+}
+if(slug==='parry'){
+ assert.deepEqual(city.pavement.filter(p=>[30899,45499,31550,31647,43197,43196].includes(p.sb_id)).map(p=>p.Dalroads_ID),[45830,78213,47032,74367,74366,47330])
+ gaps[0].reason='Carroll and Lindsley offset. Check crossing plat.'
+ gaps[1].reason='Bank offset. Verify both street ends against parcel plans.'
+ const matched=segments.flatMap(s=>s.comparison.pavement)
+ assert.equal(new Set(matched).size,matched.length)
+ assert.deepEqual(unmatched.pavement,[108662,32545])
+ assert.equal(segments.length,16)
+ assert.equal(city.pavement.find(p=>p.sb_id===30899).cons_year,1940)
 }
 const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}
