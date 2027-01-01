@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ abrams:[null],
  beckley:[null],
  gaston:[null],
  viaduct:[null],
@@ -81,7 +82,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1801,6 +1802,31 @@ if(slug==='beckley'){
  for(const s of segments){
   s.width=40
   s.basis='40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.'
+ }
+}
+
+function checkContinuousSpan(first,last,count){
+ checkDraftSpan(first,last,count)
+ checkSingleUse()
+ assert.deepEqual(gaps,[],'Inspect mismatched street ends before treating the route as continuous')
+}
+if(slug==='abrams'){
+ direction='Junius north through Lakewood to Northwest Highway'
+ checkCorridor(['ABRAMS PKWY','ABRAMS RD'],['Abrams Parkway','Abrams Road'])
+ const src='1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.'
+ const note='Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.'
+ pavementRun('Junius',[['La Vista',44285,87780,44277],['Gaston',44273],['Oram',110459],['Prospect',44172,110461]],src,note)
+ const corner=proxy(110461).at(-1),next=proxy(28991)
+ assert(distance(corner,next[0])<45)
+ reach('richmond','Prospect to Richmond',[corner,...next.slice(1)],40,src,'Fit the western Parkway tip to Richmond instead of taking the later bypass. Verify this shift on the right-of-way plan.',[28991])
+ pavementRun('Richmond',[
+ ['Belmont',28778,92903],['Goliad',10382],['Lake Shore',10422],['Velasco',10217,92904,13189,92905],['Llano',13027,91289],
+ ['Vickery',13030,91290,10193],['Vanderbilt',9796,91291,9995,91292,10000],['Marquita',9520,91293,91294,9658],['Monticello',9842,91295,91296],['Mercedes',91297,9589],['McCommas',9699,91298],['Bob O Link',9607,91299,91300,9664,91301],['Ellsworth',8988,91302,9323,91303],['Anita',91304,91305,9291,10852],['Winton',11076,91306,91307],['Mockingbird',8921,8969],['Trammel',8958,84597,8779,8840,8434,8625,8505,117585,8318],['Lovers',8369,91308,91309,8138,91311,91313,7661,8177,91317,7195,7922,91319],['Fisher',7573,7825,7691,7590,91325,7466,91328],['Northwest Highway',7495,7382,7270]
+ ],src,note)
+ checkContinuousSpan('Junius','Northwest Highway',25)
+ for(const s of segments){
+  s.width=40
+  s.basis='40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.'
  }
 }
 

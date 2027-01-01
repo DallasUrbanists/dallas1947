@@ -1,0 +1,3285 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      3053,
+      3068,
+      3239,
+      3054,
+      3739,
+      3258,
+      101421,
+      3340,
+      13055,
+      110468,
+      110469,
+      96311,
+      3378,
+      13399,
+      3745,
+      3768,
+      96306,
+      3650,
+      114532,
+      114531,
+      3655,
+      3550,
+      3906,
+      96308,
+      96309,
+      13529,
+      3056,
+      3671,
+      3066,
+      3638,
+      3607,
+      114534,
+      114533,
+      96307,
+      3592,
+      110465,
+      101420,
+      3525,
+      3748,
+      3286,
+      13056,
+      110466,
+      110467,
+      3342,
+      96312,
+      96310,
+      3380,
+      3894,
+      3010,
+      3731,
+      2854,
+      3038,
+      104883,
+      96305,
+      3772,
+      96304,
+      3955,
+      3923,
+      96303,
+      96299,
+      4075,
+      96298,
+      96302,
+      3961,
+      11693,
+      4072,
+      96300,
+      96301,
+      96297,
+      11692,
+      11196,
+      11691,
+      96296,
+      96295,
+      4453,
+      4450,
+      96293,
+      96291,
+      96294,
+      96292,
+      4237,
+      4463,
+      11904,
+      11903,
+      101419,
+      101418,
+      101417,
+      101416,
+      4762,
+      4774,
+      11902,
+      4770,
+      12616,
+      12617,
+      101411,
+      105855,
+      4425,
+      101412,
+      101410,
+      12618,
+      11537,
+      105854,
+      101413,
+      4555,
+      5008,
+      5208,
+      5375,
+      5907,
+      5330,
+      5406,
+      96289,
+      110464,
+      5736,
+      5725,
+      11539,
+      11536,
+      11883,
+      4850,
+      11555,
+      101415,
+      11882,
+      96290,
+      11876,
+      5715,
+      5007,
+      5210,
+      5409,
+      5377,
+      5332,
+      5735,
+      5730,
+      110463,
+      11880,
+      11881,
+      4852,
+      11554,
+      101414,
+      11552,
+      11538,
+      5770,
+      101409,
+      101408,
+      11115,
+      11113,
+      11114,
+      6129,
+      11112,
+      6379,
+      10807,
+      10806,
+      6918,
+      10805,
+      10809,
+      10811,
+      10808,
+      10810,
+      105853,
+      105852,
+      7017,
+      6899,
+      105851,
+      105850,
+      7077,
+      6970,
+      7232,
+      7223,
+      82603,
+      10777,
+      82616,
+      7295,
+      7283,
+      10775,
+      7325,
+      7008,
+      7453,
+      44269,
+      44270,
+      7482,
+      91327,
+      28693,
+      44176,
+      91326,
+      7441,
+      44275,
+      45055,
+      44168,
+      44276,
+      44970,
+      44969,
+      28985,
+      108236,
+      110460,
+      109214,
+      44284,
+      44300,
+      68566,
+      110462,
+      91324,
+      44304,
+      7528,
+      7694,
+      91323,
+      91322,
+      7829,
+      7848,
+      44297,
+      91321,
+      7920,
+      44291,
+      8922,
+      44302,
+      91320,
+      7196,
+      91318,
+      8176,
+      91316,
+      91315,
+      7663,
+      8361,
+      91314,
+      91312,
+      8211,
+      91310,
+      8436,
+      87779,
+      8842,
+      8371,
+      87778,
+      8321,
+      117584,
+      8447,
+      9041,
+      8781,
+      84598,
+      8960,
+      44189,
+      44308,
+      44311,
+      44309,
+      44332,
+      44328,
+      44183,
+      44333,
+      44335,
+      44337,
+      88981,
+      44341,
+      88980,
+      44185,
+      44199,
+      44338,
+      44340,
+      44205,
+      88979,
+      44202,
+      44354,
+      44928,
+      44927,
+      88978,
+      44353,
+      44035,
+      44033
+    ],
+    "ways": [
+      444604681,
+      1178182643,
+      1178182629,
+      1178182638,
+      1178182637,
+      1178182636,
+      9955490,
+      590054067,
+      590054063,
+      930260983,
+      557649481,
+      930260984,
+      930260985,
+      557649482,
+      600860540,
+      600860531,
+      601383364,
+      194239344,
+      1161827568,
+      1161827571,
+      1161827570,
+      1161827567,
+      1161827572,
+      1161827566,
+      1161827569,
+      153119568,
+      1161827573,
+      1074468064,
+      1161827574,
+      1161827575,
+      600934526,
+      1161827576,
+      600934524,
+      153119589,
+      931313888,
+      573175937,
+      1074114831,
+      1074114828,
+      1068516989,
+      1074114830,
+      1161827565,
+      1068516990,
+      39656885,
+      1030023364,
+      599937481,
+      24267528,
+      1074114826,
+      1049261853,
+      1074114827,
+      1049261850,
+      1049261851,
+      1049261852,
+      557627482,
+      702236566,
+      1307900079,
+      896900153,
+      981507989,
+      1307900081,
+      896900150,
+      573175939,
+      91362514,
+      1068516991,
+      573175936,
+      1050202275,
+      557627486,
+      1050202271,
+      1050202272,
+      1050202274,
+      601383453,
+      1161827564,
+      1307900084,
+      1307900082,
+      1307900080,
+      896900146,
+      896900154,
+      1029551110,
+      49858095,
+      39656884,
+      573175938,
+      1159717260,
+      1074708640,
+      601383452,
+      39656883,
+      599937486,
+      460713609,
+      600934528,
+      1074708641,
+      602845373,
+      602845377,
+      1075014655,
+      441530111,
+      1159717259,
+      1159717261,
+      1159717235,
+      1159717262,
+      1159717234,
+      441530110,
+      91362500,
+      1159717236,
+      601383454,
+      427965805,
+      1159717237,
+      1159717202,
+      1159717216,
+      1159717215,
+      1159717205,
+      601383455,
+      1159717201,
+      1159717206,
+      1159717217,
+      1159717210,
+      1159717218,
+      1159717223,
+      1159717209,
+      1159717222,
+      1159717199,
+      39656874,
+      1159717200,
+      1159717203,
+      1032503950,
+      1159717208,
+      1159717204,
+      1159717207,
+      1074444482,
+      1159717213,
+      1159717212,
+      1159717214,
+      1159717225,
+      1159717219,
+      1159717220,
+      1159717221,
+      1159717224,
+      1159717226,
+      1159717227,
+      427965801,
+      441530112,
+      1014064252,
+      1014064251,
+      1159717264,
+      1014064259,
+      1034420899,
+      1029974154,
+      427965797,
+      1034420900,
+      1034420901,
+      1029974153,
+      1034420902,
+      1159717265,
+      1034420904,
+      1014064256,
+      1029974152,
+      572296771,
+      1034420903,
+      572296769,
+      419743816,
+      1074422957,
+      1074438209,
+      572296768,
+      1074438208,
+      1074422958,
+      601383422,
+      1074438207,
+      572296765,
+      1074422959,
+      1074116225,
+      1074202792,
+      1074202793,
+      714941517,
+      427965792,
+      1074116224,
+      1074116223,
+      714941516,
+      714941518,
+      913716731,
+      587126623,
+      1047132524,
+      1066054525,
+      1066054526,
+      1047132525,
+      1066054527,
+      1047132526,
+      1066054528,
+      1047132527,
+      714941515,
+      1047132528,
+      1066054529,
+      419048311,
+      587126624,
+      1043402547,
+      1043402546,
+      1043402548,
+      1307126857,
+      1307126859,
+      91242540,
+      599521593,
+      1098896442,
+      1307126858,
+      1043402549,
+      1046868581,
+      1307126856,
+      1307126855,
+      1098896439,
+      1057150292,
+      1098896440,
+      1057150293,
+      1057150294,
+      1098896437,
+      1098896438,
+      1098896434,
+      1167565477,
+      1167565476,
+      1167565475,
+      599964614,
+      599964613,
+      1098896435,
+      1167565474,
+      1098896436,
+      1167565473,
+      1053249736,
+      1167565472,
+      9981481,
+      1167565471,
+      1053249734,
+      1053249733,
+      1053249732,
+      1053249731,
+      1167565470,
+      1053249730,
+      1167565469,
+      1238158440,
+      1053249729,
+      1167565468,
+      1053249728,
+      1167565467,
+      1293511931,
+      1167565466,
+      1167565465,
+      91242482,
+      1167565499,
+      1053249727,
+      1238158441,
+      1444701872,
+      1053249725
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Junius north through Lakewood to Northwest Highway",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "abrams-la-vista",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-gaston",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-oram",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-prospect",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-richmond",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Fit the western Parkway tip to Richmond instead of taking the later bypass. Verify this shift on the right-of-way plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-belmont",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-goliad",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-lake-shore",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-velasco",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-llano",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-vickery",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-vanderbilt",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-marquita",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-monticello",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-mercedes",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-mccommas",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-bob-o-link",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-ellsworth",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-anita",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-winton",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-mockingbird",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-trammel",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-lovers",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-fisher",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "abrams-northwest-highway",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2938/ and /2939/. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1303/ and https://dallascityhall.com/departments/city-attorney/Articles/PDF/Article%20281.pdf#page=2 . D35 routes 19,23,30 and ordinance index pp.67–77.",
+      "note": "Use later pavement only to locate both faces. Check the pre-bypass curb plans and MKT crossing against the directory. Do not infer the opening dates of later cross streets.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "abrams-la-vista",
+      "from": "abrams-la-vista-start",
+      "to": "abrams-la-vista-end",
+      "trace": [
+        [
+          14408.525,
+          -12243.033
+        ],
+        [
+          14412.06,
+          -12263.627
+        ],
+        [
+          14418.361,
+          -12290.772
+        ],
+        [
+          14426.352,
+          -12317.37
+        ],
+        [
+          14436.956,
+          -12346.261
+        ],
+        [
+          14450.911,
+          -12376.28
+        ],
+        [
+          14465.08,
+          -12402.769
+        ],
+        [
+          14410.185,
+          -12457.131
+        ],
+        [
+          14411.015,
+          -12505.961
+        ],
+        [
+          14411.538,
+          -12589.032
+        ],
+        [
+          14411.138,
+          -12773.911
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        0,
+        564.5
+      ],
+      "section": {
+        "block": "Junius to La Vista",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 44285,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 87780,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44277,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 91242617,
+            "type": "secondary"
+          },
+          {
+            "id": 543856396,
+            "type": "service"
+          },
+          {
+            "id": 91242438,
+            "type": "secondary"
+          },
+          {
+            "id": 544891016,
+            "type": "service"
+          },
+          {
+            "id": 544891017,
+            "type": "service"
+          },
+          {
+            "id": 1262439456,
+            "type": "service"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44285,
+          87780,
+          44277
+        ],
+        "ways": [
+          91242617,
+          543856396,
+          91242438,
+          544891016,
+          544891017,
+          1262439456
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-gaston",
+      "from": "abrams-gaston-start",
+      "to": "abrams-gaston-end",
+      "trace": [
+        [
+          14411.138,
+          -12773.911
+        ],
+        [
+          14409.786,
+          -13164.047
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        564.5,
+        954.64
+      ],
+      "section": {
+        "block": "La Vista to Gaston",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 44273,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 543856396,
+            "type": "service"
+          },
+          {
+            "id": 1262439456,
+            "type": "service"
+          },
+          {
+            "id": 1262439453,
+            "type": "service"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44273
+        ],
+        "ways": [
+          543856396,
+          1262439456,
+          1262439453
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-oram",
+      "from": "abrams-oram-start",
+      "to": "abrams-oram-end",
+      "trace": [
+        [
+          14409.786,
+          -13164.047
+        ],
+        [
+          14395.34,
+          -13194.648
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        954.64,
+        988.48
+      ],
+      "section": {
+        "block": "Gaston to Oram",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 110459,
+            "year": 2025,
+            "widthFt": 48
+          }
+        ],
+        "access": [
+          {
+            "id": 543856395,
+            "type": "service"
+          },
+          {
+            "id": 544891015,
+            "type": "service"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          110459
+        ],
+        "ways": [
+          543856395,
+          544891015
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-prospect",
+      "from": "abrams-prospect-start",
+      "to": "abrams-prospect-end",
+      "trace": [
+        [
+          14395.34,
+          -13194.648
+        ],
+        [
+          14389.131,
+          -13211.641
+        ],
+        [
+          14384.244,
+          -13519.361
+        ],
+        [
+          14381.539,
+          -13620.88
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        988.48,
+        1415.88
+      ],
+      "section": {
+        "block": "Oram to Prospect",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 44172,
+            "year": 2025,
+            "widthFt": 48
+          },
+          {
+            "id": 110461,
+            "year": 2025,
+            "widthFt": 48
+          }
+        ],
+        "access": [
+          {
+            "id": 1046868582,
+            "type": "secondary"
+          },
+          {
+            "id": 543858946,
+            "type": "service"
+          },
+          {
+            "id": 543856395,
+            "type": "service"
+          },
+          {
+            "id": 9955501,
+            "type": "secondary"
+          },
+          {
+            "id": 544891015,
+            "type": "service"
+          },
+          {
+            "id": 9975596,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44172,
+          110461
+        ],
+        "ways": [
+          1046868582,
+          543858946,
+          543856395,
+          9955501,
+          544891015,
+          9975596
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-richmond",
+      "from": "abrams-richmond-start",
+      "to": "abrams-richmond-end",
+      "trace": [
+        [
+          14381.539,
+          -13620.88
+        ],
+        [
+          14407.634,
+          -13661.087
+        ],
+        [
+          14396.815,
+          -13695.436
+        ],
+        [
+          14390.33,
+          -13723.999
+        ],
+        [
+          14383.783,
+          -13771.811
+        ],
+        [
+          14379.787,
+          -13814.747
+        ],
+        [
+          14379.787,
+          -13855.864
+        ],
+        [
+          14381.631,
+          -13900.619
+        ],
+        [
+          14383.783,
+          -13955.926
+        ],
+        [
+          14388.086,
+          -14001.046
+        ],
+        [
+          14401.456,
+          -14037.505
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        1415.88,
+        1845.92
+      ],
+      "section": {
+        "block": "Prospect to Richmond",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 28991,
+            "year": 2025,
+            "widthFt": 27
+          }
+        ],
+        "access": [
+          {
+            "id": 1046868582,
+            "type": "secondary"
+          },
+          {
+            "id": 599521597,
+            "type": "secondary"
+          },
+          {
+            "id": 9955501,
+            "type": "secondary"
+          },
+          {
+            "id": 1046868583,
+            "type": "secondary"
+          },
+          {
+            "id": 1307126853,
+            "type": "secondary"
+          },
+          {
+            "id": 1307126854,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28991
+        ],
+        "ways": [
+          1046868582,
+          599521597,
+          9955501,
+          1046868583,
+          1307126853,
+          1307126854
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-belmont",
+      "from": "abrams-belmont-start",
+      "to": "abrams-belmont-end",
+      "trace": [
+        [
+          14401.456,
+          -14037.505
+        ],
+        [
+          14404.683,
+          -14190.619
+        ],
+        [
+          14406.251,
+          -14269.287
+        ],
+        [
+          14408.986,
+          -14407.483
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        1845.92,
+        2215.97
+      ],
+      "section": {
+        "block": "Richmond to Belmont",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 28778,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92903,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 828162954,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28778,
+          92903
+        ],
+        "ways": [
+          828162954
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-goliad",
+      "from": "abrams-goliad-start",
+      "to": "abrams-goliad-end",
+      "trace": [
+        [
+          14408.986,
+          -14407.483
+        ],
+        [
+          14409.724,
+          -14756.611
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        2215.97,
+        2565.1
+      ],
+      "section": {
+        "block": "Belmont to Goliad",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 10382,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 828162954,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10382
+        ],
+        "ways": [
+          828162954
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-lake-shore",
+      "from": "abrams-lake-shore-start",
+      "to": "abrams-lake-shore-end",
+      "trace": [
+        [
+          14409.724,
+          -14756.611
+        ],
+        [
+          14413.505,
+          -14817.558
+        ],
+        [
+          14421.312,
+          -14897.681
+        ],
+        [
+          14423.094,
+          -14956.045
+        ],
+        [
+          14422.08,
+          -15103.92
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        2565.1,
+        2912.94
+      ],
+      "section": {
+        "block": "Goliad to Lake Shore",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 10422,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 24263173,
+            "type": "secondary"
+          },
+          {
+            "id": 828162954,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10422
+        ],
+        "ways": [
+          24263173,
+          828162954
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-velasco",
+      "from": "abrams-velasco-start",
+      "to": "abrams-velasco-end",
+      "trace": [
+        [
+          14422.08,
+          -15103.92
+        ],
+        [
+          14422.049,
+          -15283.815
+        ],
+        [
+          14422.019,
+          -15456.978
+        ],
+        [
+          14420.082,
+          -15637.964
+        ],
+        [
+          14418.269,
+          -15808.217
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        2912.94,
+        3617.25
+      ],
+      "section": {
+        "block": "Lake Shore to Velasco",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 10217,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92904,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 13189,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92905,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 24263173,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10217,
+          92904,
+          13189,
+          92905
+        ],
+        "ways": [
+          24263173
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-llano",
+      "from": "abrams-llano-start",
+      "to": "abrams-llano-end",
+      "trace": [
+        [
+          14418.269,
+          -15808.217
+        ],
+        [
+          14417.5,
+          -15980.616
+        ],
+        [
+          14419.283,
+          -16151.123
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        3617.25,
+        3960.17
+      ],
+      "section": {
+        "block": "Velasco to Llano",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 13027,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 91289,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 24263173,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          13027,
+          91289
+        ],
+        "ways": [
+          24263173
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-vickery",
+      "from": "abrams-vickery-start",
+      "to": "abrams-vickery-end",
+      "trace": [
+        [
+          14419.283,
+          -16151.123
+        ],
+        [
+          14417.961,
+          -16305.511
+        ],
+        [
+          14417.869,
+          -16314.207
+        ],
+        [
+          14417.07,
+          -16477.328
+        ],
+        [
+          14416.179,
+          -16504.945
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        3960.17,
+        4314.01
+      ],
+      "section": {
+        "block": "Llano to Vickery",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 13030,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 91290,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 10193,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 24263173,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          13030,
+          91290,
+          10193
+        ],
+        "ways": [
+          24263173
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-vanderbilt",
+      "from": "abrams-vanderbilt-start",
+      "to": "abrams-vanderbilt-end",
+      "trace": [
+        [
+          14416.179,
+          -16504.945
+        ],
+        [
+          14416.578,
+          -16738.51
+        ],
+        [
+          14416.64,
+          -16781.373
+        ],
+        [
+          14416.763,
+          -16905.378
+        ],
+        [
+          14417.07,
+          -17036.697
+        ],
+        [
+          14416.978,
+          -17064.496
+        ],
+        [
+          14416.332,
+          -17217.683
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        4314.01,
+        5026.75
+      ],
+      "section": {
+        "block": "Vickery to Vanderbilt",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 9796,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 91291,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 9995,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 91292,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 10000,
+            "year": 2025,
+            "widthFt": 45
+          }
+        ],
+        "access": [
+          {
+            "id": 24263173,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9796,
+          91291,
+          9995,
+          91292,
+          10000
+        ],
+        "ways": [
+          24263173
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-marquita",
+      "from": "abrams-marquita-start",
+      "to": "abrams-marquita-end",
+      "trace": [
+        [
+          14416.332,
+          -17217.683
+        ],
+        [
+          14415.81,
+          -17289.037
+        ],
+        [
+          14415.134,
+          -17377.675
+        ],
+        [
+          14414.519,
+          -17462.528
+        ],
+        [
+          14414.519,
+          -17533.118
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        5026.75,
+        5342.2
+      ],
+      "section": {
+        "block": "Vanderbilt to Marquita",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 9520,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 91293,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 91294,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 9658,
+            "year": 2025,
+            "widthFt": 45
+          }
+        ],
+        "access": [
+          {
+            "id": 24263173,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9520,
+          91293,
+          91294,
+          9658
+        ],
+        "ways": [
+          24263173
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-monticello",
+      "from": "abrams-monticello-start",
+      "to": "abrams-monticello-end",
+      "trace": [
+        [
+          14414.519,
+          -17533.118
+        ],
+        [
+          14414.212,
+          -17643.66
+        ],
+        [
+          14414.089,
+          -17688.67
+        ],
+        [
+          14413.628,
+          -17843.167
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        5342.2,
+        5652.25
+      ],
+      "section": {
+        "block": "Marquita to Monticello",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 9842,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 91295,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 91296,
+            "year": 2025,
+            "widthFt": 45
+          }
+        ],
+        "access": [
+          {
+            "id": 24263173,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9842,
+          91295,
+          91296
+        ],
+        "ways": [
+          24263173
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-mercedes",
+      "from": "abrams-mercedes-start",
+      "to": "abrams-mercedes-end",
+      "trace": [
+        [
+          14413.628,
+          -17843.167
+        ],
+        [
+          14414.089,
+          -18009.089
+        ],
+        [
+          14412.245,
+          -18248.731
+        ],
+        [
+          14411.906,
+          -18413.998
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        5652.25,
+        6223.09
+      ],
+      "section": {
+        "block": "Monticello to Mercedes",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 91297,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 9589,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 24263173,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91297,
+          9589
+        ],
+        "ways": [
+          24263173
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-mccommas",
+      "from": "abrams-mccommas-start",
+      "to": "abrams-mccommas-end",
+      "trace": [
+        [
+          14411.906,
+          -18413.998
+        ],
+        [
+          14411.138,
+          -18611.031
+        ],
+        [
+          14410.216,
+          -18806.79
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        6223.09,
+        6615.88
+      ],
+      "section": {
+        "block": "Mercedes to McCommas",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 9699,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 91298,
+            "year": 2025,
+            "widthFt": 45
+          }
+        ],
+        "access": [
+          {
+            "id": 24263173,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9699,
+          91298
+        ],
+        "ways": [
+          24263173
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-bob-o-link",
+      "from": "abrams-bob-o-link-start",
+      "to": "abrams-bob-o-link-end",
+      "trace": [
+        [
+          14410.216,
+          -18806.79
+        ],
+        [
+          14409.693,
+          -18986.649
+        ],
+        [
+          14409.202,
+          -19147.768
+        ],
+        [
+          14408.771,
+          -19314.782
+        ],
+        [
+          14408.28,
+          -19500.644
+        ],
+        [
+          14407.603,
+          -19755.823
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        6615.88,
+        7564.92
+      ],
+      "section": {
+        "block": "McCommas to Bob O Link",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 9607,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 91299,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 91300,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 9664,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 91301,
+            "year": 2025,
+            "widthFt": 45
+          }
+        ],
+        "access": [
+          {
+            "id": 24263173,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9607,
+          91299,
+          91300,
+          9664,
+          91301
+        ],
+        "ways": [
+          24263173
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-ellsworth",
+      "from": "abrams-ellsworth-start",
+      "to": "abrams-ellsworth-end",
+      "trace": [
+        [
+          14407.603,
+          -19755.823
+        ],
+        [
+          14406.189,
+          -19960.497
+        ],
+        [
+          14404.991,
+          -20132.168
+        ],
+        [
+          14405.144,
+          -20289.612
+        ],
+        [
+          14405.39,
+          -20444.983
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        7564.92,
+        8254.09
+      ],
+      "section": {
+        "block": "Bob O Link to Ellsworth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 8988,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 91302,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 9323,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 91303,
+            "year": 2025,
+            "widthFt": 45
+          }
+        ],
+        "access": [
+          {
+            "id": 24263173,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          8988,
+          91302,
+          9323,
+          91303
+        ],
+        "ways": [
+          24263173
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-anita",
+      "from": "abrams-anita-start",
+      "to": "abrams-anita-end",
+      "trace": [
+        [
+          14405.39,
+          -20444.983
+        ],
+        [
+          14404.899,
+          -20599.734
+        ],
+        [
+          14404.806,
+          -20625.241
+        ],
+        [
+          14404.407,
+          -20755.687
+        ],
+        [
+          14404.53,
+          -20787.343
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        8254.09,
+        8596.45
+      ],
+      "section": {
+        "block": "Ellsworth to Anita",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 91304,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 91305,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 9291,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 10852,
+            "year": 2025,
+            "widthFt": 45
+          }
+        ],
+        "access": [
+          {
+            "id": 24263173,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91304,
+          91305,
+          9291,
+          10852
+        ],
+        "ways": [
+          24263173
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-winton",
+      "from": "abrams-winton-start",
+      "to": "abrams-winton-end",
+      "trace": [
+        [
+          14404.53,
+          -20787.343
+        ],
+        [
+          14402.532,
+          -20909.856
+        ],
+        [
+          14402.532,
+          -20947.371
+        ],
+        [
+          14402.47,
+          -21065.081
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        8596.45,
+        8874.2
+      ],
+      "section": {
+        "block": "Anita to Winton",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 11076,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 91306,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 91307,
+            "year": 2025,
+            "widthFt": 45
+          }
+        ],
+        "access": [
+          {
+            "id": 24263173,
+            "type": "secondary"
+          },
+          {
+            "id": 1456392094,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          11076,
+          91306,
+          91307
+        ],
+        "ways": [
+          24263173,
+          1456392094
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-mockingbird",
+      "from": "abrams-mockingbird-start",
+      "to": "abrams-mockingbird-end",
+      "trace": [
+        [
+          14402.47,
+          -21065.081
+        ],
+        [
+          14423.432,
+          -21096.628
+        ],
+        [
+          14425.277,
+          -21125.883
+        ],
+        [
+          14427.49,
+          -21400.928
+        ],
+        [
+          14420.113,
+          -21452.997
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        8874.2,
+        9269.04
+      ],
+      "section": {
+        "block": "Winton to Mockingbird",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 8921,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 8969,
+            "year": 2008,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 573158985,
+            "type": "secondary"
+          },
+          {
+            "id": 1042853937,
+            "type": "secondary"
+          },
+          {
+            "id": 1042853938,
+            "type": "secondary"
+          },
+          {
+            "id": 573158982,
+            "type": "secondary"
+          },
+          {
+            "id": 1042910661,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          8921,
+          8969
+        ],
+        "ways": [
+          573158985,
+          1042853937,
+          1042853938,
+          573158982,
+          1042910661
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-trammel",
+      "from": "abrams-trammel-start",
+      "to": "abrams-trammel-end",
+      "trace": [
+        [
+          14420.113,
+          -21452.997
+        ],
+        [
+          14424.508,
+          -21845.789
+        ],
+        [
+          14427.244,
+          -22088.96
+        ],
+        [
+          14423.525,
+          -22415.602
+        ],
+        [
+          14425.123,
+          -22545.793
+        ],
+        [
+          14424.939,
+          -22729.071
+        ],
+        [
+          14429.58,
+          -23348.005
+        ],
+        [
+          14428.75,
+          -23606.531
+        ],
+        [
+          14432.069,
+          -23775.874
+        ],
+        [
+          14432.838,
+          -23848.865
+        ],
+        [
+          14431.639,
+          -23983.823
+        ],
+        [
+          14432.1,
+          -24073.807
+        ],
+        [
+          14432.746,
+          -24157.896
+        ],
+        [
+          14432.869,
+          -24172.159
+        ],
+        [
+          14433.145,
+          -24211.784
+        ],
+        [
+          14434.436,
+          -24320.907
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        9269.04,
+        12137.09
+      ],
+      "section": {
+        "block": "Mockingbird to Trammel",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 8958,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 84597,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 8779,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 8840,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 8434,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 8625,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 8505,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 117585,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 8318,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1053555042,
+            "type": "secondary"
+          },
+          {
+            "id": 601383429,
+            "type": "secondary"
+          },
+          {
+            "id": 1159717247,
+            "type": "secondary"
+          },
+          {
+            "id": 1068131709,
+            "type": "secondary"
+          },
+          {
+            "id": 599937559,
+            "type": "secondary"
+          },
+          {
+            "id": 573158984,
+            "type": "secondary"
+          },
+          {
+            "id": 602908699,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147606,
+            "type": "secondary"
+          },
+          {
+            "id": 601383426,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147607,
+            "type": "secondary"
+          },
+          {
+            "id": 1061413125,
+            "type": "secondary"
+          },
+          {
+            "id": 573158983,
+            "type": "secondary"
+          },
+          {
+            "id": 1159717246,
+            "type": "secondary"
+          },
+          {
+            "id": 599937560,
+            "type": "secondary"
+          },
+          {
+            "id": 1159717245,
+            "type": "secondary"
+          },
+          {
+            "id": 1061406096,
+            "type": "secondary"
+          },
+          {
+            "id": 1061406095,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          8958,
+          84597,
+          8779,
+          8840,
+          8434,
+          8625,
+          8505,
+          117585,
+          8318
+        ],
+        "ways": [
+          1053555042,
+          601383429,
+          1159717247,
+          1068131709,
+          599937559,
+          573158984,
+          602908699,
+          1068147606,
+          601383426,
+          1068147607,
+          1061413125,
+          573158983,
+          1159717246,
+          599937560,
+          1159717245,
+          1061406096,
+          1061406095
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-lovers",
+      "from": "abrams-lovers-start",
+      "to": "abrams-lovers-end",
+      "trace": [
+        [
+          14434.436,
+          -24320.907
+        ],
+        [
+          14435.112,
+          -24536.424
+        ],
+        [
+          14435.604,
+          -24698.635
+        ],
+        [
+          14436.188,
+          -24861.974
+        ],
+        [
+          14436.864,
+          -25056.533
+        ],
+        [
+          14437.387,
+          -25209.647
+        ],
+        [
+          14439.047,
+          -25418.105
+        ],
+        [
+          14440.276,
+          -25576.059
+        ],
+        [
+          14443.934,
+          -26050.32
+        ],
+        [
+          14446.792,
+          -26201.652
+        ],
+        [
+          14447.315,
+          -26350.472
+        ],
+        [
+          14447.776,
+          -26514.794
+        ],
+        [
+          14447.776,
+          -26682.972
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        12137.09,
+        14499.21
+      ],
+      "section": {
+        "block": "Trammel to Lovers",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 8369,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 91308,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 91309,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 8138,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 91311,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 91313,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 7661,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 8177,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 91317,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 7195,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 7922,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 91319,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1053555048,
+            "type": "secondary"
+          },
+          {
+            "id": 1053555046,
+            "type": "secondary"
+          },
+          {
+            "id": 602908696,
+            "type": "secondary"
+          },
+          {
+            "id": 1053555047,
+            "type": "secondary"
+          },
+          {
+            "id": 1053555045,
+            "type": "secondary"
+          },
+          {
+            "id": 1053555044,
+            "type": "secondary"
+          },
+          {
+            "id": 1159717244,
+            "type": "secondary"
+          },
+          {
+            "id": 1053555043,
+            "type": "secondary"
+          },
+          {
+            "id": 1053555042,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147589,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147590,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147592,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147593,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147595,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147597,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147598,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147600,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147601,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147602,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147603,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147604,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147605,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          8369,
+          91308,
+          91309,
+          8138,
+          91311,
+          91313,
+          7661,
+          8177,
+          91317,
+          7195,
+          7922,
+          91319
+        ],
+        "ways": [
+          1053555048,
+          1053555046,
+          602908696,
+          1053555047,
+          1053555045,
+          1053555044,
+          1159717244,
+          1053555043,
+          1053555042,
+          1068147589,
+          1068147590,
+          1068147592,
+          1068147593,
+          1068147595,
+          1068147597,
+          1068147598,
+          1068147600,
+          1068147601,
+          1068147602,
+          1068147603,
+          1068147604,
+          1068147605
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-fisher",
+      "from": "abrams-fisher-start",
+      "to": "abrams-fisher-end",
+      "trace": [
+        [
+          14447.776,
+          -26682.972
+        ],
+        [
+          14447.222,
+          -27015.763
+        ],
+        [
+          14450.204,
+          -27332.362
+        ],
+        [
+          14450.48,
+          -27443.45
+        ],
+        [
+          14452.109,
+          -27621.379
+        ],
+        [
+          14452.355,
+          -27648.196
+        ],
+        [
+          14453.493,
+          -27681.89
+        ],
+        [
+          14455.214,
+          -27702.412
+        ],
+        [
+          14457.396,
+          -27724.317
+        ],
+        [
+          14461.054,
+          -27750.297
+        ],
+        [
+          14467.939,
+          -27779.406
+        ],
+        [
+          14478.573,
+          -27813.973
+        ],
+        [
+          14490.284,
+          -27842.573
+        ],
+        [
+          14505.222,
+          -27872.919
+        ],
+        [
+          14520.098,
+          -27899.772
+        ],
+        [
+          14529.718,
+          -27913.053
+        ],
+        [
+          14552.002,
+          -27941.107
+        ],
+        [
+          14576.253,
+          -27969.489
+        ],
+        [
+          14608.372,
+          -28002.31
+        ],
+        [
+          14639.508,
+          -28033.347
+        ],
+        [
+          14700.612,
+          -28092.475
+        ],
+        [
+          14779.419,
+          -28168.778
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        14499.21,
+        16102.69
+      ],
+      "section": {
+        "block": "Lovers to Fisher",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 7573,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 7825,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 7691,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 7590,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 91325,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 7466,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 91328,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 904973557,
+            "type": "secondary"
+          },
+          {
+            "id": 1070241570,
+            "type": "secondary"
+          },
+          {
+            "id": 419742321,
+            "type": "secondary"
+          },
+          {
+            "id": 1070241568,
+            "type": "secondary"
+          },
+          {
+            "id": 1070241567,
+            "type": "secondary"
+          },
+          {
+            "id": 1070241566,
+            "type": "secondary"
+          },
+          {
+            "id": 1070241565,
+            "type": "secondary"
+          },
+          {
+            "id": 1070241564,
+            "type": "secondary"
+          },
+          {
+            "id": 1070241563,
+            "type": "secondary"
+          },
+          {
+            "id": 1074165415,
+            "type": "secondary"
+          },
+          {
+            "id": 1068147589,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          7573,
+          7825,
+          7691,
+          7590,
+          91325,
+          7466,
+          91328
+        ],
+        "ways": [
+          904973557,
+          1070241570,
+          419742321,
+          1070241568,
+          1070241567,
+          1070241566,
+          1070241565,
+          1070241564,
+          1070241563,
+          1074165415,
+          1068147589
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "abrams-northwest-highway",
+      "from": "abrams-northwest-highway-start",
+      "to": "abrams-northwest-highway-end",
+      "trace": [
+        [
+          14779.419,
+          -28168.778
+        ],
+        [
+          14833.73,
+          -28222.12
+        ],
+        [
+          14986.274,
+          -28368.831
+        ],
+        [
+          15027.799,
+          -28411.148
+        ],
+        [
+          15073.165,
+          -28455.285
+        ],
+        [
+          15200.567,
+          -28576.306
+        ],
+        [
+          15280.973,
+          -28649.916
+        ],
+        [
+          15435.146,
+          -28796.19
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.",
+      "stationFt": [
+        16102.69,
+        17010.29
+      ],
+      "section": {
+        "block": "Fisher to Northwest Highway",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 7495,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 7382,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 7270,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1159717266,
+            "type": "secondary"
+          },
+          {
+            "id": 1047132529,
+            "type": "secondary"
+          },
+          {
+            "id": 1062029618,
+            "type": "secondary"
+          },
+          {
+            "id": 419742320,
+            "type": "secondary"
+          },
+          {
+            "id": 1062029620,
+            "type": "secondary"
+          },
+          {
+            "id": 904973560,
+            "type": "secondary"
+          },
+          {
+            "id": 419048312,
+            "type": "secondary"
+          },
+          {
+            "id": 1037121158,
+            "type": "secondary"
+          },
+          {
+            "id": 1037121157,
+            "type": "secondary"
+          },
+          {
+            "id": 1074165413,
+            "type": "secondary"
+          },
+          {
+            "id": 904973561,
+            "type": "secondary"
+          },
+          {
+            "id": 1074165414,
+            "type": "secondary"
+          },
+          {
+            "id": 1070241569,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          7495,
+          7382,
+          7270
+        ],
+        "ways": [
+          1159717266,
+          1047132529,
+          1062029618,
+          419742320,
+          1062029620,
+          904973560,
+          419048312,
+          1037121158,
+          1037121157,
+          1074165413,
+          904973561,
+          1074165414,
+          1070241569
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

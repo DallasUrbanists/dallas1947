@@ -3049,7 +3049,7 @@
       "rank": 67,
       "group": 3,
       "street": "Abrams",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3077,7 +3077,20 @@
         3,
         4
       ],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "abrams",
+      "note": "Check 6216 Junius, the two Gaston corners and Prospect on the Lakewood Center bypass acquisition plan (Dallas Article 281). Compare the 1944–45 guide 2938–39 with the 1955 Belmont crossing 1303 and county highway maps beyond Mustang Aviation. Check the MKT grade on rail plans, both faces and widths on pre-1950 assessments and route 23 at Vickery against D35. Exclude the modern Columbia extension and eastern bypass. Review the separate Parkway job as a possible overlapping name.",
+      "visitor": {
+        "slug": "abrams",
+        "name": "Abrams Road",
+        "type": "Road",
+        "story": "Start at Junius and follow the old road through Lakewood, along what is now Abrams Parkway. In the 1944–45 guide a bicycle shop at 2009 faced the same stretch as the rationing board at 2024. Farther north the road passed a golf course, crossed the Katy tracks beyond Mockingbird and reached an aviation school at Northwest Highway.",
+        "limits": "The city identifies the parkway as the old road. The bend at Prospect and the railway crossing are estimates. Later paving supplies the shape north of Lakewood. The aviation school marks the last listing we can place, leaving the county road beyond it open. The map uses some later crossing names.",
+        "directory": {
+          "label": "1944–45 street guide, Lakewood to Northwest Highway",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2939/"
+        }
+      }
     },
     {
       "rank": 68,

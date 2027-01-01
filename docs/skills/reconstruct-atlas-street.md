@@ -440,3 +440,7 @@ Run checkConstructionRange on selected pavement after checking excluded forks. O
 ### Review all spatial misses together
 
 Use the full list of omitted way IDs and names across the tiles before changing a suffix query. Beckley View Avenue and Beckley Hills Drive are separate streets. Keep them out of the avenue and road search. Check the address direction at Tenth before joining North and South Beckley.
+
+### Test the old line through a bypass
+
+Call checkContinuousSpan after matching the old road. It checks the outside labels, section count, repeated pavement and every seam together. At Lakewood compare the western Gaston vertex inside the neighboring trace with the later eastern bypass. Keep the Prospect shift under 45 feet. Check the city road query against all pavement IDs even beyond the historical limit.
