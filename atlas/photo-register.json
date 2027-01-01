@@ -30,8 +30,12 @@
     },
     {
       "id": "elm-f003",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "majestic-6dad10cb-cf70-4a96-9bc7-cf66f6f02c1f",
+        "until": "2027-01-01T02:42:58.320Z"
+      }
     },
     {
       "id": "elm-f004",
