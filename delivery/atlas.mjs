@@ -27,6 +27,9 @@ export function splitAtlas(input,asset){
    item.thumb=image(item.thumb)
   }
  })
+ replaceData('streetMaps',({sources})=>{
+  for(const map of sources)map.src=image(map.src)
+ })
  replaceData('linesCatalog',({plates})=>{
   for(const key in plates)plates[key]=image(plates[key])
  })

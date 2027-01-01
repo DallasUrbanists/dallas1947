@@ -27,7 +27,7 @@ async function inspectEveryRecord(page){
    if(/\b(undefined|NaN|Infinity)\b/.test(root.innerHTML))errors.push('invalid value')
    const mode=document.querySelector('#auditTools input')
    mode.click()
-   if(/\b(evidence|model(?:ed)?|unknown|extrapolated|inferred|verified|estimated|probable|disputed|unresolved|uncertain|Sanborn|survey|unconfirmed|historical|unverified)\b|\bRD-00|Δ/i.test(root.innerText))errors.push('audit content visible while off')
+   if(/\b(evidence|model(?:ed)?|unknown|extrapolated|inferred|verified|estimated|probable|disputed|unresolved|uncertain|Sanborn|survey|unconfirmed|historical|unverified)\b|\bRD-00|Δ/i.test(root.innerText.replace(/Sanborn · (?:1921|Revised to 1950|Sheet 335|Volume 1 key)/g,'')))errors.push('audit content visible while off')
    mode.click()
    return errors
   },count)

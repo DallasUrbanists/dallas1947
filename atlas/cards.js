@@ -137,13 +137,31 @@ function createAtlasCards(entries,read,save){
   add(key,'detail',()=>railPages.preview(r,r.parts[0]),r.name+' · '+r.parts[0].role)
   for(const t of r.parts)add(key+'/'+t.suffix,'map',()=>railPages.preview(r,t))
  }
+ const prints=new Map()
+ customElements.define('atlas-street-print',class extends HTMLElement{
+  connectedCallback(){
+   const canvas=document.createElement('canvas')
+   canvas.width=1080;canvas.height=675
+   this.replaceChildren(canvas)
+   prints.get(this.dataset.print).draw(canvas).catch(()=>{this.textContent='Map unavailable'})
+  }
+ })
  for(const k of entries.keys())if(k.startsWith('streets/')){
   const [,id,block]=k.split('/')
   if(id.startsWith('progress-')&&!streetPages.drafts().find(d=>d.id===id)?.rows.length)continue
   add(k,'map',()=>streetPages.preview(id,block))
   if(!block)add(k,'detail',()=>streetPages.preview(id,null,true))
+  for(const layer of streetPages.layers(id,block)){
+   const {audit,source,partial}=layer
+   const role=audit?'modernMap':'print-'+source.id
+   const token=k+'/'+role
+   roles[role]=source.title
+   prints.set(token,layer)
+   const caption=entries.get(k).title+' · '+source.title+(partial?' · Partial coverage':'')+' · '+source.credit
+   add(k,role,()=>'<atlas-street-print data-print="'+token+'"></atlas-street-print>',caption,source.url)
+  }
  }
- function slides(key){return (sets.get(key)||[]).filter(s=>!failed.has(s.id))}
+ function slides(key){return (sets.get(key)||[]).filter(s=>!failed.has(s.id)&&(s.role!=='modernMap'||atlasAudit.on))}
  function active(key,list=slides(key)){return list.find(s=>s.id===picks[key])||list[0]}
  function media(key,size){
   const list=slides(key),slide=active(key,list)
@@ -381,5 +399,9 @@ function createAtlasCards(entries,read,save){
   }
   catalog(root)
  }
- return {media,toolbar,sets,box,mount,timetable}
+ function refreshStreetMaps(){
+  const keys=new Set([...document.querySelectorAll('[data-pictures^="streets/"]')].map(n=>n.dataset.pictures))
+  for(const key of keys)update(key)
+ }
+ return {media,toolbar,sets,box,mount,timetable,refreshStreetMaps}
 }
