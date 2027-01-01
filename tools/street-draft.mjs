@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ tate:[null],
  cantegral:[null],
  brandon:[null],
  tyler:[null],
@@ -69,7 +70,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1344,6 +1345,24 @@ if(slug==='cantegral'){
  checkConstruction(1953,6)
  checkSingleUse()
  checkTail([])
+}
+
+function checkFacingEnds(other,block){
+ const neighbor=JSON.parse(fs.readFileSync('atlas/drafts/'+other+'-draft.json')).segments
+ assert.equal(neighbor[0].section.block,block)
+ assert.deepEqual([...segments.at(-1).trace.at(-1)],neighbor[0].trace[0],'Review the name change at the bend')
+}
+if(slug==='tate'){
+ direction='Waverly west to the Brandon bend at Hollywood'
+ checkRoadNames({'BRANDON ST':40})
+ checkCorridor(['BRANDON ST'],['Brandon Street'])
+ const src='D35, routes 11 and 14, estimate-101a106bc8a349. 1941 p.1199 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1207/ . Dallas ordinance index p.168, 11 Nov 1963, 10034 Tate-Brandon.'
+ pavementRun('Waverly',[['Brighton',52154,93307],['Marlborough',52157,93308],['Oak Cliff',52200,93309],['Montreal',52202,93310],['Hollywood',93311,52204]],src,'Fit the stop sequence to the later Brandon centerline. Exclude the 1969 Montclair approach until confirmed. Check the jog against track plans.')
+ for(const s of segments)s.basis='44 ft working assumption from adjacent p47-brandon. Track clearance, curb lines, walks, grade and access unknown.'
+ checkSharedCorner('marlborough','Emmett to Brandon approach',proxy(93308).at(-1))
+ checkFacingEnds('brandon','Tate bend to Hampton')
+ checkDraftSpan('Waverly','Hollywood',5)
+ checkSingleUse()
 }
 
 if(slug==='seventh'){

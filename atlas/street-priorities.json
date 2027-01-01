@@ -2542,7 +2542,7 @@
       "rank": 55,
       "group": 2,
       "street": "Tate",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         11,
@@ -2561,7 +2561,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "tate",
+      "note": "Read ordinance 10034 and the adjoining plat for the name limits. Check the 1600 and 1700 blocks against the 1945 and 1948 street guides before extending east. Compare the D35 jog and both frontages with Hampton Terrace track and paving plans. Later Brandon pavement dates cannot settle the 1947 profile.",
+      "visitor": {
+        "slug": "tate",
+        "name": "Tate Street",
+        "type": "Street",
+        "story": "Streetcars turned west from Waverly onto Tate. Riders passed Marlborough and Montreal before the tracks bent toward Hampton on Brandon. The 1941 directory places Tate at Hollywood, where the bend begins. In 1963 the city recorded the change from Tate to Brandon.",
+        "limits": "The line follows five blocks of present-day Brandon. The turn at Waverly marks the edge of the streetcar evidence. Tate may have continued east toward Aton and Montclair. The exact curve at Hollywood and the space beside the tracks remain uncertain.",
+        "directory": {
+          "label": "1941 directory at Hollywood Avenue",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1207/"
+        }
+      }
     },
     {
       "rank": 56,

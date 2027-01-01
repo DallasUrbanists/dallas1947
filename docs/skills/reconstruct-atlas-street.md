@@ -392,3 +392,7 @@ Compare each even address with the Dallas left and right ranges before selecting
 ### Verify an endpoint inside a neighboring block
 
 For a tie inside a neighboring draft, test the point on the saved polyline with checkInteriorPoint. Bound the adjustment from the original control separately. Cantegral ends within the Bryan block from Boll to Texas, less than nine feet from the route estimate. A fitted tie says nothing about access at a railroad crossing.
+
+### Check the change of name at a bend
+
+Use checkFacingEnds for the last point of one draft and the first of another. At Hollywood compare the 1941 reverse listing with ordinance 10034 before assigning the modern Brandon records. Check both approaches to the bend even when the later inventory uses one name. For an intersecting street also check which end of the neighboring block owns the tie.

@@ -1,0 +1,402 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      52173,
+      93306,
+      52174,
+      52178,
+      93312,
+      51801,
+      51658,
+      51351,
+      51353,
+      52164,
+      86420,
+      52175,
+      65636,
+      65637,
+      65668,
+      65669,
+      52107,
+      52205,
+      52206,
+      52207,
+      52216,
+      52213,
+      52215,
+      52217,
+      52219,
+      96639,
+      52085,
+      52087,
+      52088,
+      52086
+    ],
+    "ways": [
+      505625651,
+      505625669,
+      1413083847,
+      1413091560,
+      9974061,
+      91208412,
+      9974066,
+      1470114332
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Waverly west to the Brandon bend at Hollywood",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "tate-brighton",
+      "sheets": "D35, routes 11 and 14, estimate-101a106bc8a349. 1941 p.1199 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1207/ . Dallas ordinance index p.168, 11 Nov 1963, 10034 Tate-Brandon.",
+      "note": "Fit the stop sequence to the later Brandon centerline. Exclude the 1969 Montclair approach until confirmed. Check the jog against track plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tate-marlborough",
+      "sheets": "D35, routes 11 and 14, estimate-101a106bc8a349. 1941 p.1199 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1207/ . Dallas ordinance index p.168, 11 Nov 1963, 10034 Tate-Brandon.",
+      "note": "Fit the stop sequence to the later Brandon centerline. Exclude the 1969 Montclair approach until confirmed. Check the jog against track plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tate-oak-cliff",
+      "sheets": "D35, routes 11 and 14, estimate-101a106bc8a349. 1941 p.1199 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1207/ . Dallas ordinance index p.168, 11 Nov 1963, 10034 Tate-Brandon.",
+      "note": "Fit the stop sequence to the later Brandon centerline. Exclude the 1969 Montclair approach until confirmed. Check the jog against track plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tate-montreal",
+      "sheets": "D35, routes 11 and 14, estimate-101a106bc8a349. 1941 p.1199 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1207/ . Dallas ordinance index p.168, 11 Nov 1963, 10034 Tate-Brandon.",
+      "note": "Fit the stop sequence to the later Brandon centerline. Exclude the 1969 Montclair approach until confirmed. Check the jog against track plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tate-hollywood",
+      "sheets": "D35, routes 11 and 14, estimate-101a106bc8a349. 1941 p.1199 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1207/ . Dallas ordinance index p.168, 11 Nov 1963, 10034 Tate-Brandon.",
+      "note": "Fit the stop sequence to the later Brandon centerline. Exclude the 1969 Montclair approach until confirmed. Check the jog against track plans.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "tate-brighton",
+      "from": "tate-brighton-start",
+      "to": "tate-brighton-end",
+      "trace": [
+        [
+          -15206.591,
+          16746.66
+        ],
+        [
+          -15396.172,
+          16745.642
+        ],
+        [
+          -15581.819,
+          16744.878
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft working assumption from adjacent p47-brandon. Track clearance, curb lines, walks, grade and access unknown.",
+      "stationFt": [
+        0,
+        375.23
+      ],
+      "section": {
+        "block": "Waverly to Brighton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 52154,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 93307,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9974056,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52154,
+          93307
+        ],
+        "ways": [
+          9974056
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tate-marlborough",
+      "from": "tate-marlborough-start",
+      "to": "tate-marlborough-end",
+      "trace": [
+        [
+          -15581.819,
+          16744.878
+        ],
+        [
+          -15771.031,
+          16745.278
+        ],
+        [
+          -15956.125,
+          16745.278
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft working assumption from adjacent p47-brandon. Track clearance, curb lines, walks, grade and access unknown.",
+      "stationFt": [
+        375.23,
+        749.54
+      ],
+      "section": {
+        "block": "Brighton to Marlborough",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 52157,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 93308,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 9974056,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52157,
+          93308
+        ],
+        "ways": [
+          9974056
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tate-oak-cliff",
+      "from": "tate-oak-cliff-start",
+      "to": "tate-oak-cliff-end",
+      "trace": [
+        [
+          -15956.125,
+          16745.278
+        ],
+        [
+          -16147.458,
+          16746.369
+        ],
+        [
+          -16361.013,
+          16747.024
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft working assumption from adjacent p47-brandon. Track clearance, curb lines, walks, grade and access unknown.",
+      "stationFt": [
+        749.54,
+        1154.43
+      ],
+      "section": {
+        "block": "Marlborough to Oak Cliff",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 52200,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 93309,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9974056,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52200,
+          93309
+        ],
+        "ways": [
+          9974056
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tate-montreal",
+      "from": "tate-montreal-start",
+      "to": "tate-montreal-end",
+      "trace": [
+        [
+          -16361.013,
+          16747.024
+        ],
+        [
+          -16575.306,
+          16745.642
+        ],
+        [
+          -16761.998,
+          16744.295
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft working assumption from adjacent p47-brandon. Track clearance, curb lines, walks, grade and access unknown.",
+      "stationFt": [
+        1154.43,
+        1555.43
+      ],
+      "section": {
+        "block": "Oak Cliff to Montreal",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 52202,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 93310,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9974056,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52202,
+          93310
+        ],
+        "ways": [
+          9974056
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tate-hollywood",
+      "from": "tate-hollywood-start",
+      "to": "tate-hollywood-end",
+      "trace": [
+        [
+          -16761.998,
+          16744.295
+        ],
+        [
+          -16948.382,
+          16742.294
+        ],
+        [
+          -17097.945,
+          16741.166
+        ],
+        [
+          -17131.078,
+          16732.361
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft working assumption from adjacent p47-brandon. Track clearance, curb lines, walks, grade and access unknown.",
+      "stationFt": [
+        1555.43,
+        1925.67
+      ],
+      "section": {
+        "block": "Montreal to Hollywood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 93311,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 52204,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1433582671,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          93311,
+          52204
+        ],
+        "ways": [
+          1433582671
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}
