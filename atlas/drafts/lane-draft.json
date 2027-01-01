@@ -1,0 +1,78 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "dt-lane-jackson-commerce",
+      "sheets": [
+        "8"
+      ],
+      "note": "Jackson to Commerce. Survey D5C, D5E. Lane ends at Jackson, opposite the interurban terminal. D5C west face, 201 Lane. See https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Dallas%20Power%20and%20Light%20Building%20Ord%2025893.pdf#page=13 and 1915 Jackson listings https://texashistory.unt.edu/ark:/67531/metapth806923/m1/117/ . D5E opposite. Exclude Prather east of Ervay. Jackson J07 closure stops 350 ft west. Plan 1036.01 agrees with the 2025 inspection on pavement only. Walk zeros unknown. Check 1947 guide, traffic orders and terminal plan for curb access.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "dt-lane-jackson-commerce",
+      "from": "dt-lane-jackson-commerce-start",
+      "to": "dt-lane-jackson-commerce-end",
+      "trace": [
+        [
+          713.173,
+          -683.265
+        ],
+        [
+          649.426,
+          -936.916
+        ]
+      ],
+      "ties": [
+        "IN-030",
+        "IN-064"
+      ],
+      "grid": [],
+      "stationFt": [
+        0,
+        261.54
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Jackson to Commerce",
+        "provisionalFt": 34,
+        "readings": [
+          {
+            "id": 61159,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 9988226,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61159
+        ],
+        "ways": [
+          9988226
+        ],
+        "cbd": [
+          "1036.01"
+        ]
+      }
+    }
+  ],
+  "gaps": []
+}

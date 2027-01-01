@@ -1,0 +1,78 @@
+{"source": "City of Dallas", "retrieved": "2027-01-01", "axis": [[-96.7974797, 32.7794778], [-96.7976871, 32.7801749]],
+"city":[
+{"name":"LANE ST","SEGMENT_ID":151643,"L_F_ADD":200,"L_T_ADD":298,"R_F_ADD":201,"R_T_ADD":299,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.7976873,32.7801852],[-96.797474,32.7794841]]}
+],
+"pavement":[
+{"name":"LANE ST","sb_id":61159,"Dalroads_ID":151643,"Block":200,"FromName":"COMMERCE ST","ToName":"JACKSON ST","travel_dir":"Two Way","length_ft":263,"width_ft":34,"pave_type":"Asphalt","insp_year":2025,"cons_year":null,"rehab_year":2026,"rehab_type":"Microsurfacing","blend_pci":51.9,"blend_cond":"D","curb_nw_pct":80,"curb_se_pct":80,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.7976873,32.7801852],[-96.797474,32.7794841]]}
+],
+"cbd":[
+{"name":"LANE","CBD_ID":"1036.01","FROMNAME":"JACKSON","TONAME":"COMMERCE","EX_ROW":"50","EX_PAV":"34","PR_ROW":"50","PR_PAV":"34","OPERAT":"1 lane Southbound; 1 lane Northbound","DIRECTION":"TWO","ORDNC_NO":"# 13262","geometry":[[-96.797474,32.7794841],[-96.7976873,32.7801852]]}
+],
+"plan":[
+
+],
+"lights":[
+
+],
+"signs":[
+
+],
+"ramps":[
+{"name":"LANE ST","ID":32499,"SB_ID":61159,"COLLECTION":1673740800000,"SIDE_OF_RD":"Left","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.7974264,32.779559]},
+{"name":"LANE ST","ID":30195,"SB_ID":61159,"COLLECTION":1673740800000,"SIDE_OF_RD":"Right","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.7976007,32.7801193]}
+],
+"walks":[
+{"name":"LANE ST","ID":45045,"SB_ID":61159,"COLLECTION":1673740800000,"SIDE_OF_RD":"Left","WIDTH":0,"LENGTH_FT":221.05,"OBSTRUCTIO":"Multiple","DEFICIENCY":"None","geometry":[[-96.7975993,32.7801272],[-96.7976006,32.7801223],[-96.7975995,32.7801142],[-96.797599,32.7801095],[-96.7974483,32.7795563],[-96.7974348,32.7795536],[-96.7974226,32.7795531]]},
+{"name":"LANE ST","ID":47289,"SB_ID":61159,"COLLECTION":1673740800000,"SIDE_OF_RD":"Right","WIDTH":0,"LENGTH_FT":213.68,"OBSTRUCTIO":"Multiple","DEFICIENCY":"Damaged","geometry":[[-96.7977436,32.7800957],[-96.7977405,32.7800931],[-96.7975703,32.7795461],[-96.7975696,32.779528]]}
+],
+"missing":[
+
+],
+"signals":[
+{"id":824,"name":"Forest Lane-Skillman","geometry":[-96.7058457,32.9087888]},
+{"id":1002,"name":"Forest Lane-Forest Lane Academy","geometry":[-96.7235542,32.9095651]},
+{"id":1285,"name":"Abrams-Park Lane","geometry":[-96.7426341,32.8680022]},
+{"id":982,"name":"Park Lane-Shady Brook","geometry":[-96.7625928,32.8713464]},
+{"id":1222,"name":"Greenville-Park Lane","geometry":[-96.7648208,32.8717278]},
+{"id":1223,"name":"Caruth Plaza-Park Lane","geometry":[-96.7677434,32.8719379]},
+{"id":630,"name":"Central-Park Lane","geometry":[-96.77025,32.8719393]},
+{"id":1221,"name":"Northpark Center-Park Lane","geometry":[-96.7732821,32.8718617]},
+{"id":169,"name":"Boedeker-Park Lane","geometry":[-96.7764657,32.8718751]},
+{"id":86,"name":"Hillcrest-Park Lane","geometry":[-96.7868129,32.8734757]},
+{"id":182,"name":"Commerce-Lane","geometry":[-96.7976873,32.7801852]},
+{"id":87,"name":"Park Lane-Preston","geometry":[-96.8041487,32.8736961]},
+{"id":923,"name":"Inwood-Park Lane","geometry":[-96.8212229,32.8740507]},
+{"id":1220,"name":"Park Lane-Webb Chapel","geometry":[-96.8647028,32.8751044]}
+],
+"terrain":[
+{"OBJECTID":806486,"Elevation":436,"geometry":[-96.7975383,32.7796746]},
+{"OBJECTID":807992,"Elevation":434,"geometry":[-96.797635,32.7799997]}
+],
+"context":[
+{"SEGMENT_ID":48466,"name":"COMMERCE ST","geometry":[[-96.796101,32.7805218],[-96.795486,32.780652]]},
+{"SEGMENT_ID":48671,"name":"PRATHER ST","geometry":[[-96.796101,32.7805218],[-96.7958984,32.7798074]]},
+{"SEGMENT_ID":48615,"name":"COMMERCE ST","geometry":[[-96.7965643,32.7804242],[-96.796101,32.7805218]]},
+{"SEGMENT_ID":516378,"name":"WOOD ST","geometry":[[-96.7966048,32.7789969],[-96.7959853,32.7791323]]},
+{"SEGMENT_ID":48247,"name":"S ERVAY ST","geometry":[[-96.7966048,32.7789969],[-96.7962386,32.7779876]]},
+{"SEGMENT_ID":48690,"name":"JACKSON ST","geometry":[[-96.7967195,32.7796407],[-96.7963633,32.7797206],[-96.7962288,32.7797503],[-96.7958984,32.7798074]]},
+{"SEGMENT_ID":117255,"name":"S ERVAY ST","geometry":[[-96.7967195,32.7796407],[-96.7966775,32.7793757],[-96.7966545,32.7792457],[-96.7966048,32.7789969]]},
+{"SEGMENT_ID":48448,"name":"COMMERCE ST","geometry":[[-96.7968998,32.7803514],[-96.7965643,32.7804242]]},
+{"SEGMENT_ID":117198,"name":"S ERVAY ST","geometry":[[-96.7968998,32.7803514],[-96.7967455,32.7797737],[-96.7967195,32.7796407]]},
+{"SEGMENT_ID":516377,"name":"WOOD ST","geometry":[[-96.7971089,32.7788838],[-96.7966048,32.7789969]]},
+{"SEGMENT_ID":116730,"name":"S ERVAY ST","geometry":[[-96.7971256,32.7810922],[-96.7968998,32.7803514]]},
+{"SEGMENT_ID":117148,"name":"COMMERCE ST","geometry":[[-96.7974088,32.7802441],[-96.7968998,32.7803514]]},
+{"SEGMENT_ID":516379,"name":"JACKSON ST","geometry":[[-96.797474,32.7794841],[-96.7967195,32.7796407]]},
+{"SEGMENT_ID":117156,"name":"COMMERCE ST","geometry":[[-96.7976873,32.7801852],[-96.7974088,32.7802441]]},
+{"SEGMENT_ID":151643,"name":"LANE ST","geometry":[[-96.7976873,32.7801852],[-96.797474,32.7794841]]},
+{"SEGMENT_ID":501744,"name":"JACKSON ST","geometry":[[-96.7983062,32.7793084],[-96.797474,32.7794841]]},
+{"SEGMENT_ID":510406,"name":"BROWDER ST","geometry":[[-96.7983062,32.7793084],[-96.7981108,32.7786597]]},
+{"SEGMENT_ID":149332,"name":"MAIN ST","geometry":[[-96.7983975,32.7808248],[-96.7971256,32.7810922]]},
+{"SEGMENT_ID":400688,"name":"STONE PL","geometry":[[-96.7983975,32.7808248],[-96.7985142,32.7811873]]},
+{"SEGMENT_ID":400685,"name":"BROWDER ST","geometry":[[-96.7984382,32.7796214],[-96.7983062,32.7793084]]},
+{"SEGMENT_ID":117170,"name":"COMMERCE ST","geometry":[[-96.7985866,32.7799927],[-96.7976873,32.7801852]]},
+{"SEGMENT_ID":117239,"name":"BROWDER ST","geometry":[[-96.7985866,32.7799927],[-96.7984511,32.7796494]]},
+{"SEGMENT_ID":501743,"name":"JACKSON ST","geometry":[[-96.7993095,32.7790807],[-96.7983062,32.7793084]]},
+{"SEGMENT_ID":117185,"name":"COMMERCE ST","geometry":[[-96.7993235,32.7798377],[-96.7985866,32.7799927]]},
+{"SEGMENT_ID":116944,"name":"MAIN ST","geometry":[[-96.7995402,32.7805847],[-96.7995137,32.7805903],[-96.7990715,32.780683],[-96.7983975,32.7808248]]}
+]
+}

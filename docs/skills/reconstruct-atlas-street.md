@@ -215,3 +215,7 @@ Compare the spatial names with the named query. Murphy Drive is way 9977929, a d
 ### Check an earlier extension against later endpoints
 
 Kendall has an 1880 extension entry but the directory and survey stop at Jackson. Check the opposite face for a separate level. For a missing road require both bounding streets in each spatial source and test the named query separately.
+
+### Filter generic signal names by intersection
+
+For Lane only Commerce-Lane survives the intersection check. Keep Forest Lane and Park Lane out. Check both sources for the flanking streets and compare the pavement figure with the separate right-of-way figure before using a proxy.

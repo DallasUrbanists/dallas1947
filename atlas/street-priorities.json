@@ -846,7 +846,7 @@
       "unconfirmed": [],
       "jobStatus": "complete",
       "draft": "kendall",
-      "note": "Check the 1947 fire insurance sheet and postwar directory for access south of Jackson, then compare volume 1-A pp. 494–495 with vacation plats. Resolve the Jackson game offset, both curbs and hotel doors before registration and export.",
+      "note": "Check the 1947 fire insurance sheet and postwar directory for access south of Jackson, then compare volume 1-A pp. 494-495 with vacation plats. Resolve the Jackson game offset, both curbs and hotel doors before registration and export.",
       "visitor": {
         "slug": "kendall",
         "name": "Kendall Street",
@@ -863,7 +863,7 @@
       "rank": 17,
       "group": 1,
       "street": "Lane",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "Continental Supply (1508â€“14 Commerce, 201 Lane)"
       ],
@@ -879,7 +879,20 @@
         "Register"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "lane",
+      "note": "Check 1947 and postwar directories against sheet 8 for doors on D5C and D5E, then terminal plans for the Jackson crossing and traffic orders for direction. Walk zeros are unknown. Verify both faces and exports before registration.",
+      "visitor": {
+        "slug": "lane",
+        "name": "Lane Street",
+        "type": "Street",
+        "story": "At 201 Lane, visitors could find the side of Continental Supply. The building's east wall faced the street. From Commerce the block led south to Jackson, with the interurban terminal across the way. Prather was a separate street east of Ervay.",
+        "limits": "The city lists 34 feet of pavement inside a 50-foot public strip. The map borrows that modern pavement width. The original sidewalk widths, traffic rules and access to the terminal across Jackson are still uncertain.",
+        "directory": {
+          "label": "Dallas City Directory, 1915, Jackson listings",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806923/m1/117/"
+        }
+      }
     },
     {
       "rank": 18,

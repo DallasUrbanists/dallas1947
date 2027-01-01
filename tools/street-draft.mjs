@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
  kendall:[null],
+ lane:[null],
  murphy:[null],
  browder:['estimate-255bcee2af7936','estimate-af0f32eba18d28','trace-browder-cedars','trace-browder-south','return-browder',null],
  olive:['trace-olive'],
@@ -30,7 +31,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='lane'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -118,7 +119,7 @@ if(slug==='austin'){
  const id='austin-ross',start=segments.at(-1).trace.at(-1)
  assert.deepEqual(start,[-1798.653,-1189.256])
  segments.push({id,from:id+'-start',to:id+'-end',trace:[start,[-1880.084,-1497.571]],ties:[]})
- history.push({id,sheets:'1934–35 p. 1645 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1651/ and 1961 p. 35 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2195/',note:'Both north headings reach Ross. Extend Elm–Pacific tangent to trace-ross between (-2130,-1415) and (-1676,-1565). Ordinance index p. 3 supports the pairing. Exact line and rail access unknown.',measured1947WidthFt:null})
+ history.push({id,sheets:'1934-35 p. 1645 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1651/ and 1961 p. 35 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2195/',note:'Both north headings reach Ross. Extend Elm–Pacific tangent to trace-ross between (-2130,-1415) and (-1676,-1565). Ordinance index p. 3 supports the pairing. Exact line and rail access unknown.',measured1947WidthFt:null})
 }
 if(slug==='pearl'){
  const id='pearl-cedar',start=segments.at(-1).trace.at(-1)
@@ -136,7 +137,14 @@ if(slug==='olive'){
 }
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
+const localSignal=name=>name.split('-').some(part=>part.trim().toLowerCase()===slug)
+if(slug==='lane'){
+ for(const rows of [city.context,osm.contextWays]){
+  for(const name of ['JACKSON','COMMERCE','BROWDER','ERVAY'])assert(rows.some(r=>r.name?.toUpperCase().includes(name)))
+ }
+}
 const approaches={
+ 'dt-lane-jackson-commerce':['Jackson to Commerce',34],
  'estimate-255bcee2af7936':['Parker to Beaumont',30],
  'estimate-af0f32eba18d28':['McKee to Blakeney',20],
  'trace-browder-cedars':['Blakeney to Corsicana',28],
@@ -264,7 +272,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -394,7 +402,17 @@ if(slug==='kendall'){
  assert.deepEqual(s.ties,['IN-025','IN-060'])
  assert.equal(s.section.provisionalFt,21)
  assert.deepEqual(s.comparison,{pavement:[],ways:[],cbd:[]})
- history[0].note+=' Dallas directory 1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1806/ separates the Thibet and Lucas Drive changes. Compare 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1798/ . The 1880 Jackson to Wood entry https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=8 vol. 1-A pp. 494–495 cannot show an open extension in 1947. Use mapped Jackson tie over displaced game junction. Blue Bonnet Hotel on east face. Check plats for closure and entrances.'
+ history[0].note+=' Dallas directory 1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1806/ separates the Thibet and Lucas Drive changes. Compare 1934-35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1798/ . The 1880 Jackson to Wood entry https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=8 vol. 1-A pp. 494-495 cannot show an open extension in 1947. Use mapped Jackson tie over displaced game junction. Blue Bonnet Hotel on east face. Check plats for closure and entrances.'
+}
+if(slug==='lane'){
+ const [s]=segments
+ assert.deepEqual(s.ties,['IN-030','IN-064'])
+ assert.deepEqual(s.comparison,{pavement:[61159],ways:[9988226],cbd:['1036.01']})
+ assert.equal(city.cbd[0].EX_PAV,'34')
+ assert.equal(city.cbd[0].EX_ROW,'50')
+ assert.deepEqual(city.walks.map(w=>w.WIDTH),[0,0])
+ assert.deepEqual(city.signals.filter(x=>localSignal(x.name)).map(x=>x.name),['Commerce-Lane'])
+ history[0].note+=' D5C west face, 201 Lane. See https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Dallas%20Power%20and%20Light%20Building%20Ord%2025893.pdf#page=13 and 1915 Jackson listings https://texashistory.unt.edu/ark:/67531/metapth806923/m1/117/ . D5E opposite. Exclude Prather east of Ervay. Jackson J07 closure stops 350 ft west. Plan 1036.01 agrees with the 2025 inspection on pavement only. Walk zeros unknown. Check 1947 guide, traffic orders and terminal plan for curb access.'
 }
 // Check each section before copying a visitor draft, including one-block streets.
 for(const s of segments){
