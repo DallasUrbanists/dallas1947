@@ -82,3 +82,7 @@ A caption about sales dates the activity only. In [F042](../photogrammetry-f042.
 ### F043 · Test an arch against its neighbors
 
 Before matching a doorway detail to a wide auditorium view, follow the rail past the next pair of columns. Check both adjacent bays for a different opening or a corner in both images. In F043 the left shafts span roughly 66, 70 and 111 pixels between pairs. F051 omits the neighbors and F043 crops the arch. Compare the ornament but leave the bay unnumbered. Use straight balcony edges for perspective checks and exclude curved seat rows.
+
+### F044 · Check a floor direction against trim before counting doors
+
+Fit a pencil of lines to the floor bands and reserve the skirting and cornice as independent checks. In [F044](../photogrammetry-f044.md) four bands meet near (172,222) within 3 pixels but the trim misses by 4 and 9 pixels. A useful depth direction still leaves the end of the room unidentified. Require a shared jamb across the threshold before changing street door counts from interior transoms.

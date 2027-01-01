@@ -1776,30 +1776,31 @@
   },
   {
     "id": "elm-f044",
-    "title": "Palace lobby — floor and bay proportions",
-    "date": "1921 opening group",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "Inside the Palace lobby at opening",
+    "date": "1921 · opening view",
+    "place": "Palace Theatre · 1623–1625 Elm Street",
+    "credit": "Cinema Treasures · dallasmovietheaters · photograph 154231 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/14700/photos/154231",
     "ratio": 1.2698412698412698,
     "light": "Other",
     "seen": [
       [
         "Palace",
-        46,
-        50,
-        "Lobby and chandeliers, gallery attribution"
+        59.4,
+        27.8,
+        "The chandelier hangs in front of the ceiling border. Below it, slender queue posts lead toward three glazed panels above the openings."
       ]
     ],
-    "look": "Lobby and chandeliers, gallery attribution",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "Follow the dark bands in the floor toward the far end of the lobby. The posts stand between the bands. On the right, a round medallion sits between two arches. A separate Palace display record describes terrazzo flooring and wall medallions.",
+    "caveat": "The lobby grew during the 1928–29 renovation. The three panels in this opening view cannot be matched to the later Elm entrance. The popcorn close-up shows no shared wall or doorway that would place the counter here in March 1947.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM084",
     "dimensions": "640 × 504",
     "upgrade": false,
     "kind": "Photograph",
-    "related": "elm-f042"
+    "related": "elm-f042",
+    "evidence": "https://mavmatrix.uta.edu/specialcollections_barryburkephotos/2/"
   },
   {
     "id": "elm-f045",
