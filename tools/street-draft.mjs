@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ waverly:[null],
  tate:[null],
  cantegral:[null],
  brandon:[null],
@@ -70,7 +71,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1362,6 +1363,37 @@ if(slug==='tate'){
  checkSharedCorner('marlborough','Emmett to Brandon approach',proxy(93308).at(-1))
  checkFacingEnds('brandon','Tate bend to Hampton')
  checkDraftSpan('Waverly','Hollywood',5)
+ checkSingleUse()
+}
+
+function checkYearSequence(year,ids){
+ const selected=segments.flatMap(s=>s.ids).filter(id=>city.pavement.find(p=>p.sb_id===id)?.cons_year===year)
+ assert.deepEqual(selected,ids,'Check dated records in travel order')
+}
+if(slug==='waverly'){
+ direction='North Waverly south past Tate and Lansford'
+ checkRoadNames({'RUGGED DR':60,'N WAVERLY DR':4,'S WAVERLY DR':36,'WAVERLY AVE':2})
+ checkCorridor(['N WAVERLY DR','RUGGED DR','S WAVERLY DR','WAVERLY AVE'],['North Waverly Drive','Rugged Drive','South Waverly Drive'])
+ const src='1941 p.225 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/ . 1939 at 907 South https://texashistory.unt.edu/ark:/67531/metapth806920/m1/339/ . Ordinance index June 16 1924 and March 3 1948. D35 routes 11 and 14.'
+ const n=proxy(50371).reverse(),e=proxy(90012).reverse(),j=[-15136,11526]
+ assert(Math.abs(distance(n.at(-1),e[0])-44)<2)
+ reach('eighth','North 300 block to Eighth',[...n,e[0]],30,src,'Use the 322 listing and follow the offset along Eighth. Check the lot and north end on the plat.',[50371])
+ reach('jefferson','Eighth to Jefferson',[...e,...proxy(62200).reverse().slice(1,-1),j],30,src,'Fit to Jefferson within four feet. Verify the older intersection before accepting the flare.',[90012,62200])
+ assert(distance(j,proxy(62200)[0])<4)
+ reach('tenth','Jefferson to Tenth',[j,proxy(59582)[0],...proxy(59705)],30,src,'Interpolate between median links across the short unmeasured approach. Check both junctions on a period aerial.',[59582,59705])
+ pavementRun('Tenth',[['Wentworth',95147,59261,59262],['Twelfth',59729,59246],['Brooklyn',65580,65581],['Burlington',65574,65575],['Clarendon',60358,60359],['Nolte',52009],['Emmett',61514],['Tate',60782]],src,'Follow the 1924 assessment to Burlington then the Hampton line to Tate. Check the width transition against track sheets.')
+ checkFacingEnds('tate','Waverly to Brighton')
+ pavementRun('Tate',[['Wright',64789,64790],['Lansford',52323,52343],['South paving limit',52417]],src,'Use the 1948 approach and 1995 link provisionally to reach the 1943 Avenue record. Check both faces on assessment rolls. Stop before the detached Elmwood tip.')
+ for(const [i,s] of segments.entries()){
+  s.width=i<7?30:i<11?44:26
+  s.basis='30 and 26 ft from later residential pavement, 44 ft from p47-waverly on the car line. Curbs, grade, walks, tracks and access unknown.'
+ }
+ checkSharedCorner('jeffersonblvd','Rosemont to Waverly',j)
+ checkSharedCorner('brooklyn','Brighton to Waverly',proxy(65581).at(-1))
+ checkSharedCorner('burlington','Rosemont to Waverly',proxy(65575).at(-1))
+ checkYearSequence(1948,[52009,61514,60782,64789,64790])
+ checkYearSequence(1943,[52417])
+ checkDraftSpan('North 300 block','South paving limit',14)
  checkSingleUse()
 }
 

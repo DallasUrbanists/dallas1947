@@ -396,3 +396,7 @@ For a tie inside a neighboring draft, test the point on the saved polyline with 
 ### Check the change of name at a bend
 
 Use checkFacingEnds for the last point of one draft and the first of another. At Hollywood compare the 1941 reverse listing with ordinance 10034 before assigning the modern Brandon records. Check both approaches to the bend even when the later inventory uses one name. For an intersecting street also check which end of the neighboring block owns the tie.
+
+### Follow the dating evidence through a turn
+
+Call checkFacingEnds at the turn before adding the onward blocks. With checkYearSequence test the selected IDs in travel order. Waverly has five 1948 records around Tate and a 1943 reading beyond the 1995 work at Wright. Inspect both the suffix and the disconnected tips before adding any more of the street.

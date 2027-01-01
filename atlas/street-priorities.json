@@ -2580,7 +2580,7 @@
       "rank": 56,
       "group": 2,
       "street": "Waverly",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         11,
@@ -2599,7 +2599,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "waverly",
+      "note": "Check 322 North and the Eighth jog on the 1945 plat. Read the 1924 Tenth assessment and Jefferson track plans for the missing link and both faces. Test the 1995 Wright block against aerials and 1943 record 52417. Obtain the March 3, 1948 rename ordinance and Elmwood plats to distinguish Waverly Avenue, the detached Drive to Glenfield and Rugged. Do not connect across the gap by name.",
+      "visitor": {
+        "slug": "waverly",
+        "name": "Waverly Drive",
+        "type": "Drive",
+        "story": "The 1941 directory lists homes on both North and South Waverly Drive. Follow the short jog at Eighth, then head south across Jefferson and Brooklyn. Streetcars joined Waverly at Burlington and turned west at Tate. A Dallas paving record dated 1943 places another piece of Waverly beyond Lansford.",
+        "limits": "The northern end and the link from Jefferson to Tenth are estimates. South of Tate the drawing follows later streets to the old paving near Lansford. The road stops short of Elmwood on the modern map. The city recorded a change from Waverly to Rugged Drive in 1948. Which southern blocks carried that name in 1947 remains open.",
+        "directory": {
+          "label": "1941 directory at 322 North and 519 South Waverly",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/"
+        }
+      }
     },
     {
       "rank": 57,

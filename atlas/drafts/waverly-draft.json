@@ -1,0 +1,1070 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      94381,
+      53527,
+      94388,
+      64858,
+      64859,
+      53243,
+      64850,
+      64851,
+      53255,
+      94377,
+      52862,
+      58352,
+      53259,
+      53641,
+      94392,
+      52924,
+      94361,
+      94363,
+      52942,
+      53169,
+      94376,
+      54083,
+      94360,
+      94364,
+      52966,
+      94365,
+      52668,
+      53222,
+      53120,
+      94374,
+      94369,
+      53185,
+      94372,
+      53376,
+      94391,
+      100787,
+      54129,
+      54185,
+      54485,
+      100788,
+      54378,
+      53193,
+      100789,
+      54309,
+      54317,
+      90222,
+      90221,
+      101123,
+      54505,
+      90220,
+      95148,
+      95149,
+      52429,
+      95150,
+      52568,
+      52748,
+      95151,
+      52820,
+      95152,
+      54405,
+      52702,
+      95153,
+      52486,
+      95154,
+      53001,
+      53075,
+      52621,
+      53209,
+      54713,
+      94397,
+      54719,
+      54241,
+      94398,
+      94400,
+      54837,
+      54823,
+      90223,
+      54613
+    ],
+    "ways": [
+      427316970,
+      9978804,
+      9978801,
+      599521445,
+      427316974,
+      427316972,
+      599521439,
+      1305154582,
+      427316973,
+      427316971,
+      465935824,
+      465935823,
+      560706778,
+      9959191,
+      1109212177,
+      1109212209
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "North Waverly south past Tate and Lansford",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "waverly-eighth",
+      "sheets": "1941 p.225 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/ . 1939 at 907 South https://texashistory.unt.edu/ark:/67531/metapth806920/m1/339/ . Ordinance index June 16 1924 and March 3 1948. D35 routes 11 and 14.",
+      "note": "Use the 322 listing and follow the offset along Eighth. Check the lot and north end on the plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "waverly-jefferson",
+      "sheets": "1941 p.225 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/ . 1939 at 907 South https://texashistory.unt.edu/ark:/67531/metapth806920/m1/339/ . Ordinance index June 16 1924 and March 3 1948. D35 routes 11 and 14.",
+      "note": "Fit to Jefferson within four feet. Verify the older intersection before accepting the flare.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "waverly-tenth",
+      "sheets": "1941 p.225 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/ . 1939 at 907 South https://texashistory.unt.edu/ark:/67531/metapth806920/m1/339/ . Ordinance index June 16 1924 and March 3 1948. D35 routes 11 and 14.",
+      "note": "Interpolate between median links across the short unmeasured approach. Check both junctions on a period aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "waverly-wentworth",
+      "sheets": "1941 p.225 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/ . 1939 at 907 South https://texashistory.unt.edu/ark:/67531/metapth806920/m1/339/ . Ordinance index June 16 1924 and March 3 1948. D35 routes 11 and 14.",
+      "note": "Follow the 1924 assessment to Burlington then the Hampton line to Tate. Check the width transition against track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "waverly-twelfth",
+      "sheets": "1941 p.225 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/ . 1939 at 907 South https://texashistory.unt.edu/ark:/67531/metapth806920/m1/339/ . Ordinance index June 16 1924 and March 3 1948. D35 routes 11 and 14.",
+      "note": "Follow the 1924 assessment to Burlington then the Hampton line to Tate. Check the width transition against track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "waverly-brooklyn",
+      "sheets": "1941 p.225 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/ . 1939 at 907 South https://texashistory.unt.edu/ark:/67531/metapth806920/m1/339/ . Ordinance index June 16 1924 and March 3 1948. D35 routes 11 and 14.",
+      "note": "Follow the 1924 assessment to Burlington then the Hampton line to Tate. Check the width transition against track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "waverly-burlington",
+      "sheets": "1941 p.225 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/ . 1939 at 907 South https://texashistory.unt.edu/ark:/67531/metapth806920/m1/339/ . Ordinance index June 16 1924 and March 3 1948. D35 routes 11 and 14.",
+      "note": "Follow the 1924 assessment to Burlington then the Hampton line to Tate. Check the width transition against track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "waverly-clarendon",
+      "sheets": "1941 p.225 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/ . 1939 at 907 South https://texashistory.unt.edu/ark:/67531/metapth806920/m1/339/ . Ordinance index June 16 1924 and March 3 1948. D35 routes 11 and 14.",
+      "note": "Follow the 1924 assessment to Burlington then the Hampton line to Tate. Check the width transition against track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "waverly-nolte",
+      "sheets": "1941 p.225 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/ . 1939 at 907 South https://texashistory.unt.edu/ark:/67531/metapth806920/m1/339/ . Ordinance index June 16 1924 and March 3 1948. D35 routes 11 and 14.",
+      "note": "Follow the 1924 assessment to Burlington then the Hampton line to Tate. Check the width transition against track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "waverly-emmett",
+      "sheets": "1941 p.225 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/ . 1939 at 907 South https://texashistory.unt.edu/ark:/67531/metapth806920/m1/339/ . Ordinance index June 16 1924 and March 3 1948. D35 routes 11 and 14.",
+      "note": "Follow the 1924 assessment to Burlington then the Hampton line to Tate. Check the width transition against track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "waverly-tate",
+      "sheets": "1941 p.225 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/ . 1939 at 907 South https://texashistory.unt.edu/ark:/67531/metapth806920/m1/339/ . Ordinance index June 16 1924 and March 3 1948. D35 routes 11 and 14.",
+      "note": "Follow the 1924 assessment to Burlington then the Hampton line to Tate. Check the width transition against track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "waverly-wright",
+      "sheets": "1941 p.225 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/ . 1939 at 907 South https://texashistory.unt.edu/ark:/67531/metapth806920/m1/339/ . Ordinance index June 16 1924 and March 3 1948. D35 routes 11 and 14.",
+      "note": "Use the 1948 approach and 1995 link provisionally to reach the 1943 Avenue record. Check both faces on assessment rolls. Stop before the detached Elmwood tip.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "waverly-lansford",
+      "sheets": "1941 p.225 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/ . 1939 at 907 South https://texashistory.unt.edu/ark:/67531/metapth806920/m1/339/ . Ordinance index June 16 1924 and March 3 1948. D35 routes 11 and 14.",
+      "note": "Use the 1948 approach and 1995 link provisionally to reach the 1943 Avenue record. Check both faces on assessment rolls. Stop before the detached Elmwood tip.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "waverly-south-paving-limit",
+      "sheets": "1941 p.225 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/233/ . 1939 at 907 South https://texashistory.unt.edu/ark:/67531/metapth806920/m1/339/ . Ordinance index June 16 1924 and March 3 1948. D35 routes 11 and 14.",
+      "note": "Use the 1948 approach and 1995 link provisionally to reach the 1943 Avenue record. Check both faces on assessment rolls. Stop before the detached Elmwood tip.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "waverly-eighth",
+      "from": "waverly-eighth-start",
+      "to": "waverly-eighth-end",
+      "trace": [
+        [
+          -15167.649,
+          10513.583
+        ],
+        [
+          -15171.583,
+          10872.427
+        ],
+        [
+          -15127.784,
+          10871.735
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "30 and 26 ft from later residential pavement, 44 ft from p47-waverly on the car line. Curbs, grade, walks, tracks and access unknown.",
+      "stationFt": [
+        0,
+        402.67
+      ],
+      "section": {
+        "block": "North 300 block to Eighth",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 50371,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10013063,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50371
+        ],
+        "ways": [
+          10013063
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "waverly-jefferson",
+      "from": "waverly-jefferson-start",
+      "to": "waverly-jefferson-end",
+      "trace": [
+        [
+          -15127.784,
+          10871.735
+        ],
+        [
+          -15129.874,
+          11022.193
+        ],
+        [
+          -15133.316,
+          11469.856
+        ],
+        [
+          -15136,
+          11526
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [
+          "estimate-42b972b3b3c064",
+          "estimate-8317df1e3b0371"
+        ]
+      ],
+      "basis": "30 and 26 ft from later residential pavement, 44 ft from p47-waverly on the car line. Curbs, grade, walks, tracks and access unknown.",
+      "stationFt": [
+        402.67,
+        1057.03
+      ],
+      "section": {
+        "block": "Eighth to Jefferson",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 90012,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 62200,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10013062,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90012,
+          62200
+        ],
+        "ways": [
+          10013062
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "waverly-tenth",
+      "from": "waverly-tenth-start",
+      "to": "waverly-tenth-end",
+      "trace": [
+        [
+          -15136,
+          11526
+        ],
+        [
+          -15139.894,
+          11575.377
+        ],
+        [
+          -15137.097,
+          11729.51
+        ],
+        [
+          -15138.326,
+          11789.875
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-42b972b3b3c064",
+          "estimate-8317df1e3b0371"
+        ],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 and 26 ft from later residential pavement, 44 ft from p47-waverly on the car line. Curbs, grade, walks, tracks and access unknown.",
+      "stationFt": [
+        1057.03,
+        1321.09
+      ],
+      "section": {
+        "block": "Jefferson to Tenth",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 59582,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 59705,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 10013062,
+            "type": "residential"
+          },
+          {
+            "id": 1457675684,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59582,
+          59705
+        ],
+        "ways": [
+          10013062,
+          1457675684
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "waverly-wentworth",
+      "from": "waverly-wentworth-start",
+      "to": "waverly-wentworth-end",
+      "trace": [
+        [
+          -15138.326,
+          11789.875
+        ],
+        [
+          -15140.939,
+          11981.778
+        ],
+        [
+          -15143.736,
+          12189.981
+        ],
+        [
+          -15148.316,
+          12528.557
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 and 26 ft from later residential pavement, 44 ft from p47-waverly on the car line. Curbs, grade, walks, tracks and access unknown.",
+      "stationFt": [
+        1321.09,
+        2059.84
+      ],
+      "section": {
+        "block": "Tenth to Wentworth",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 95147,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 59261,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 59262,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1457675684,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          95147,
+          59261,
+          59262
+        ],
+        "ways": [
+          1457675684
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "waverly-twelfth",
+      "from": "waverly-twelfth-start",
+      "to": "waverly-twelfth-end",
+      "trace": [
+        [
+          -15148.316,
+          12528.557
+        ],
+        [
+          -15153.172,
+          12860.62
+        ],
+        [
+          -15158.213,
+          13206.765
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "30 and 26 ft from later residential pavement, 44 ft from p47-waverly on the car line. Curbs, grade, walks, tracks and access unknown.",
+      "stationFt": [
+        2059.84,
+        2738.12
+      ],
+      "section": {
+        "block": "Wentworth to Twelfth",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 59729,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 59246,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1457675684,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59729,
+          59246
+        ],
+        "ways": [
+          1457675684
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "waverly-brooklyn",
+      "from": "waverly-brooklyn-start",
+      "to": "waverly-brooklyn-end",
+      "trace": [
+        [
+          -15158.213,
+          13206.765
+        ],
+        [
+          -15163.346,
+          13582.856
+        ],
+        [
+          -15167.833,
+          13924.052
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "30 and 26 ft from later residential pavement, 44 ft from p47-waverly on the car line. Curbs, grade, walks, tracks and access unknown.",
+      "stationFt": [
+        2738.12,
+        3455.47
+      ],
+      "section": {
+        "block": "Twelfth to Brooklyn",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 65580,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 65581,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9959204,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          65580,
+          65581
+        ],
+        "ways": [
+          9959204
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "waverly-burlington",
+      "from": "waverly-burlington-start",
+      "to": "waverly-burlington-end",
+      "trace": [
+        [
+          -15167.833,
+          13924.052
+        ],
+        [
+          -15167.464,
+          13991.221
+        ],
+        [
+          -15172.689,
+          14323.648
+        ],
+        [
+          -15174.441,
+          14435.064
+        ],
+        [
+          -15178.929,
+          14710.436
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 and 26 ft from later residential pavement, 44 ft from p47-waverly on the car line. Curbs, grade, walks, tracks and access unknown.",
+      "stationFt": [
+        3455.47,
+        4241.95
+      ],
+      "section": {
+        "block": "Brooklyn to Burlington",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 65574,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 65575,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9959204,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          65574,
+          65575
+        ],
+        "ways": [
+          9959204
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "waverly-clarendon",
+      "from": "waverly-clarendon-start",
+      "to": "waverly-clarendon-end",
+      "trace": [
+        [
+          -15178.929,
+          14710.436
+        ],
+        [
+          -15179.851,
+          14860.349
+        ],
+        [
+          -15180.466,
+          14900.01
+        ],
+        [
+          -15184,
+          15111.306
+        ],
+        [
+          -15190.455,
+          15498.604
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 and 26 ft from later residential pavement, 44 ft from p47-waverly on the car line. Curbs, grade, walks, tracks and access unknown.",
+      "stationFt": [
+        4241.95,
+        5030.21
+      ],
+      "section": {
+        "block": "Burlington to Clarendon",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60358,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 60359,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9959204,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60358,
+          60359
+        ],
+        "ways": [
+          9959204
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "waverly-nolte",
+      "from": "waverly-nolte-start",
+      "to": "waverly-nolte-end",
+      "trace": [
+        [
+          -15190.455,
+          15498.604
+        ],
+        [
+          -15195.526,
+          15826.046
+        ],
+        [
+          -15196.141,
+          15935.46
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "30 and 26 ft from later residential pavement, 44 ft from p47-waverly on the car line. Curbs, grade, walks, tracks and access unknown.",
+      "stationFt": [
+        5030.21,
+        5467.11
+      ],
+      "section": {
+        "block": "Clarendon to Nolte",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 52009,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9959204,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52009
+        ],
+        "ways": [
+          9959204
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "waverly-emmett",
+      "from": "waverly-emmett-start",
+      "to": "waverly-emmett-end",
+      "trace": [
+        [
+          -15196.141,
+          15935.46
+        ],
+        [
+          -15201.274,
+          16137.405
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "30 and 26 ft from later residential pavement, 44 ft from p47-waverly on the car line. Curbs, grade, walks, tracks and access unknown.",
+      "stationFt": [
+        5467.11,
+        5669.12
+      ],
+      "section": {
+        "block": "Nolte to Emmett",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61514,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9959204,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61514
+        ],
+        "ways": [
+          9959204
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "waverly-tate",
+      "from": "waverly-tate-start",
+      "to": "waverly-tate-end",
+      "trace": [
+        [
+          -15201.274,
+          16137.405
+        ],
+        [
+          -15206.591,
+          16746.66
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "30 and 26 ft from later residential pavement, 44 ft from p47-waverly on the car line. Curbs, grade, walks, tracks and access unknown.",
+      "stationFt": [
+        5669.12,
+        6278.4
+      ],
+      "section": {
+        "block": "Emmett to Tate",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60782,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9959204,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60782
+        ],
+        "ways": [
+          9959204
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "waverly-wright",
+      "from": "waverly-wright-start",
+      "to": "waverly-wright-end",
+      "trace": [
+        [
+          -15206.591,
+          16746.66
+        ],
+        [
+          -15210.772,
+          17116.638
+        ],
+        [
+          -15214.306,
+          17429.853
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "30 and 26 ft from later residential pavement, 44 ft from p47-waverly on the car line. Curbs, grade, walks, tracks and access unknown.",
+      "stationFt": [
+        6278.4,
+        6961.63
+      ],
+      "section": {
+        "block": "Tate to Wright",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 64789,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 64790,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9959204,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64789,
+          64790
+        ],
+        "ways": [
+          9959204
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "waverly-lansford",
+      "from": "waverly-lansford-start",
+      "to": "waverly-lansford-end",
+      "trace": [
+        [
+          -15214.306,
+          17429.853
+        ],
+        [
+          -15212.554,
+          17510.704
+        ],
+        [
+          -15215.812,
+          17584.969
+        ],
+        [
+          -15217.872,
+          17761.734
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 and 26 ft from later residential pavement, 44 ft from p47-waverly on the car line. Curbs, grade, walks, tracks and access unknown.",
+      "stationFt": [
+        6961.63,
+        7293.62
+      ],
+      "section": {
+        "block": "Wright to Lansford",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 52323,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 52343,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9959204,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52323,
+          52343
+        ],
+        "ways": [
+          9959204
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "waverly-south-paving-limit",
+      "from": "waverly-south-paving-limit-start",
+      "to": "waverly-south-paving-limit-end",
+      "trace": [
+        [
+          -15217.872,
+          17761.734
+        ],
+        [
+          -15280.42,
+          17920.961
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "30 and 26 ft from later residential pavement, 44 ft from p47-waverly on the car line. Curbs, grade, walks, tracks and access unknown.",
+      "stationFt": [
+        7293.62,
+        7464.69
+      ],
+      "section": {
+        "block": "Lansford to South paving limit",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 52417,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          52417
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}
