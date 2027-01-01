@@ -2190,7 +2190,7 @@
       "rank": 46,
       "group": 2,
       "street": "Brooklyn",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         10,
@@ -2211,7 +2211,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "brooklyn",
+      "note": "Check the Tyler and Llewellyn gaps on the Oak Cliff Sanborn sheets and 1945 and 1948 aerials. Compare both turns at Rosemont and Edgefield and Hampton against track plans. Check 353 and Ravinia on subdivision plats and the D301/11 bend against Beckley lots. Separate 1948 paving from earlier street widths.",
+      "visitor": {
+        "slug": "brooklyn",
+        "name": "Brooklyn Avenue",
+        "type": "Avenue",
+        "story": "Streetcars turned off Marlborough onto Brooklyn and ran west to Superior. The avenue went farther, past Pierce to Ravinia. Going east, the house numbers counted down to Beckley and began again on the other side. Beyond Rockwood and Cumberland, a grocery stood near Storey and the listings continued to 353.",
+        "limits": "The drawing follows the later streets with an older bend restored at Beckley. Look for shifts along Rosemont and Edgefield. The guides mention Tyler but leave long stretches without house numbers. The gaps near Tyler and between Llewellyn and Adams mark places where the route a traveler could take is still uncertain. The last bend east of Storey is only a guide to the last houses.",
+        "directory": {
+          "label": "1941 guide to East and West Brooklyn",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/"
+        }
+      }
     },
     {
       "rank": 47,

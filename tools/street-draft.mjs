@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ brooklyn:[null],
  throckmorton:[null],
  columbia:[null],
  bishop:[null],
@@ -60,7 +61,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1053,6 +1054,32 @@ if(slug==='throckmorton'){
  checkConstruction(1964,15)
  checkConstruction(1955,5)
  checkTail([58086])
+}
+
+function checkUnknownWidths(ids){
+ assert.deepEqual(city.pavement.filter(p=>!p.width_ft).map(p=>p.sb_id).sort((a,b)=>a-b),ids,'Review unknown widths including connectors')
+}
+if(slug==='brooklyn'){
+ direction='Ravinia east across Beckley to the 300 block'
+ checkCorridor(['E BROOKLYN AVE','W BROOKLYN AVE'],['East Brooklyn Avenue','West Brooklyn Avenue'])
+ const src='1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.'
+ const west='Trace both faces by later pavement. Stop 12 at Superior is not the Ravinia limit. Keep the Hampton and Oak Cliff median paths for alignment only. Check the track turns before using 1967–2000 widths.'
+ pavementRun('Ravinia',[['Pierce',51129],['Superior',51000],['Chalmers',50963],['Franklin',51327],['Hampton',51152,96104],['Hollywood',59274,96103,59273],['Montreal',96102,51234],['Oak Cliff',96101,51232],['Marlborough',50801,96100,50799],['Brighton',96099,50304],['Waverly',50857,96098],['Rosemont north',96097,50951]],src,west,true)
+ pavementRun('Rosemont south',[['Montclair',96096,51507],['Windomere',96095,51505],['Edgefield south',96094,51348]],src,'Test the staggered crossings against plats. Do not join diagonally across private frontage.',true)
+ pavementRun('Edgefield north',[['Clinton',96093,50302],['Winnetka',96092,50303],['Willomet',96091,50301],['Polk',51391],['Buckalew',87145,51392]],src,'Use the Edgefield draft corner. Check the later service lane and the telephone garage at 1002 on an aerial before extending across Tyler.',true)
+ const middle='The 1942–43 listing reaches 745 near Vernon. Check both sides of the 1948 paving on assessment plans. No through link assumed across unlisted lots.'
+ pavementRun('Vernon',[['Van Buren',51012],['Llewellyn',51009]],src,middle,true)
+ pavementRun('Adams',[['Bishop',51160],['Madison',51159],['Zang',51154,51153]],src,middle,true)
+ const east='Follow the D301/11 bend at the numbering reset. Keep the later dead end separate from the older approach. Locate 353 by lot before accepting the Havendon limit.'
+ reach('beckley','Zang to Beckley',[proxy(51153)[0],[-7076,13900]],44,src,east,[])
+ reach('rockwood','Beckley to Rockwood',[[-7076,13900],proxy(58843).at(-1)],44,src,east,[58843])
+ pavementRun('Rockwood',[['Cumberland',90686,51377],['Storey',90687,51374],['Havendon approach',90688,51209]],src,east)
+ checkDraftTie('bishop','Pembroke east to Brooklyn',[...proxy(51160)[0]],proxy(51160)[0],0)
+ checkDraftTie('edgefield','Twelfth to Brooklyn',[...proxy(96093).at(-1)],proxy(96093).at(-1),0)
+ for(const s of segments)s.basis='44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.'
+ checkUnknownWidths([50801,51153,59274])
+ checkSingleUse()
+ checkTail([])
 }
 
 if(slug==='seventh'){

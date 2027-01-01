@@ -357,3 +357,7 @@ Use checkRegisteredEnd to compare the actual last vertex of the owning section w
 ### Measure the lost approach separately
 
 Throckmorton reaches Maple after 2435 in the 1944–45 directory. Keep the surviving part of 46362 and test the missing 379.99 ft with checkStreetSeam before drawing it. Compare both printed faces to an aerial before confirming access. Use the same endpoint assertion for a registered street and a neighboring draft. Check Prescott and Hawthorne separately so the transit turn does not shorten the road.
+
+### Distinguish median links from street widths
+
+Use checkUnknownWidths on the complete pavement extract before accepting a run. Brooklyn has three unknown connectors at Hampton, Oak Cliff and Zang. Keep each bend in the path while leaving its width unknown. Check any gap between numbered houses separately against the directory, earlier plats and later paving dates.

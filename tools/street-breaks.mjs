@@ -3,6 +3,12 @@ import assert from 'node:assert/strict'
 // Review in travel order. A gap measures the separation of the saved controls,
 // never mileage on the street. See docs/atlas-street-continuity.md for the plates.
 const reviewed={
+ brooklyn:[
+  ['brooklyn-rosemont-north','brooklyn-montclair',216.49,'offset','1955 scan 1317 and Dallas 50951 and 96096','The two Brooklyn corners lie apart along Rosemont. Check the 2001 rebuilding against the subdivision plat.'],
+  ['brooklyn-edgefield-south','brooklyn-clinton',224.84,'offset','1955 scan 1317, Edgefield draft and Dallas 51348 and 96093','The southern end of this shift leads toward Montclair. Verify the turn along Edgefield on a track map.'],
+  ['brooklyn-buckalew','brooklyn-van-buren',839.93,'unresolved','1942–43 scan 1070, ordinance index p.184 and Dallas 51392 and 51012','Tyler appears between Vernon and Polk but a crossing name alone cannot establish a road across the intervening lots. Check a prewar aerial.'],
+  ['brooklyn-llewellyn','brooklyn-bishop',593.99,'unresolved','1933–34 scan 1622, 1942–43 scan 1070 and Dallas 51009 and 51160','An earlier guide warns of an unopened section. Check the lots on either side of the jump to the 600 block against Sanborn before joining the two runs.']
+ ],
  bishop:[
   ['bishop-pembroke-west','bishop-brooklyn',234.27,'offset','1941 directory scan 1086 and 1956 scan 2859, Dallas 117834 and 94526','Between Brooklyn and Delaware the street shifts west at Pembroke. Verify both corners on the subdivision plat.'],
   ['bishop-davis-west','bishop-neely',125.28,'offset','1942�43 directory scan 1062, Dallas 49940 and 85699, car-seven-6 and plan 32.02','The transit chord from Seventh skips the west corner. Leave the Davis turn outside the road length pending a track plan.']

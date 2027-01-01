@@ -1,0 +1,2048 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Ravinia east across Beckley to the 300 block",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "brooklyn-pierce",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Trace both faces by later pavement. Stop 12 at Superior is not the Ravinia limit. Keep the Hampton and Oak Cliff median paths for alignment only. Check the track turns before using 1967–2000 widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-superior",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Trace both faces by later pavement. Stop 12 at Superior is not the Ravinia limit. Keep the Hampton and Oak Cliff median paths for alignment only. Check the track turns before using 1967–2000 widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-chalmers",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Trace both faces by later pavement. Stop 12 at Superior is not the Ravinia limit. Keep the Hampton and Oak Cliff median paths for alignment only. Check the track turns before using 1967–2000 widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-franklin",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Trace both faces by later pavement. Stop 12 at Superior is not the Ravinia limit. Keep the Hampton and Oak Cliff median paths for alignment only. Check the track turns before using 1967–2000 widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-hampton",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Trace both faces by later pavement. Stop 12 at Superior is not the Ravinia limit. Keep the Hampton and Oak Cliff median paths for alignment only. Check the track turns before using 1967–2000 widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-hollywood",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Trace both faces by later pavement. Stop 12 at Superior is not the Ravinia limit. Keep the Hampton and Oak Cliff median paths for alignment only. Check the track turns before using 1967–2000 widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-montreal",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Trace both faces by later pavement. Stop 12 at Superior is not the Ravinia limit. Keep the Hampton and Oak Cliff median paths for alignment only. Check the track turns before using 1967–2000 widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-oak-cliff",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Trace both faces by later pavement. Stop 12 at Superior is not the Ravinia limit. Keep the Hampton and Oak Cliff median paths for alignment only. Check the track turns before using 1967–2000 widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-marlborough",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Trace both faces by later pavement. Stop 12 at Superior is not the Ravinia limit. Keep the Hampton and Oak Cliff median paths for alignment only. Check the track turns before using 1967–2000 widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-brighton",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Trace both faces by later pavement. Stop 12 at Superior is not the Ravinia limit. Keep the Hampton and Oak Cliff median paths for alignment only. Check the track turns before using 1967–2000 widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-waverly",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Trace both faces by later pavement. Stop 12 at Superior is not the Ravinia limit. Keep the Hampton and Oak Cliff median paths for alignment only. Check the track turns before using 1967–2000 widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-rosemont-north",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Trace both faces by later pavement. Stop 12 at Superior is not the Ravinia limit. Keep the Hampton and Oak Cliff median paths for alignment only. Check the track turns before using 1967–2000 widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-montclair",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Test the staggered crossings against plats. Do not join diagonally across private frontage.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-windomere",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Test the staggered crossings against plats. Do not join diagonally across private frontage.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-edgefield-south",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Test the staggered crossings against plats. Do not join diagonally across private frontage.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-clinton",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Use the Edgefield draft corner. Check the later service lane and the telephone garage at 1002 on an aerial before extending across Tyler.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-winnetka",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Use the Edgefield draft corner. Check the later service lane and the telephone garage at 1002 on an aerial before extending across Tyler.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-willomet",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Use the Edgefield draft corner. Check the later service lane and the telephone garage at 1002 on an aerial before extending across Tyler.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-polk",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Use the Edgefield draft corner. Check the later service lane and the telephone garage at 1002 on an aerial before extending across Tyler.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-buckalew",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Use the Edgefield draft corner. Check the later service lane and the telephone garage at 1002 on an aerial before extending across Tyler.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-van-buren",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "The 1942–43 listing reaches 745 near Vernon. Check both sides of the 1948 paving on assessment plans. No through link assumed across unlisted lots.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-llewellyn",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "The 1942–43 listing reaches 745 near Vernon. Check both sides of the 1948 paving on assessment plans. No through link assumed across unlisted lots.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-bishop",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "The 1942–43 listing reaches 745 near Vernon. Check both sides of the 1948 paving on assessment plans. No through link assumed across unlisted lots.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-madison",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "The 1942–43 listing reaches 745 near Vernon. Check both sides of the 1948 paving on assessment plans. No through link assumed across unlisted lots.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-zang",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "The 1942–43 listing reaches 745 near Vernon. Check both sides of the 1948 paving on assessment plans. No through link assumed across unlisted lots.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-beckley",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Follow the D301/11 bend at the numbering reset. Keep the later dead end separate from the older approach. Locate 353 by lot before accepting the Havendon limit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-rockwood",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Follow the D301/11 bend at the numbering reset. Keep the later dead end separate from the older approach. Locate 353 by lot before accepting the Havendon limit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-cumberland",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Follow the D301/11 bend at the numbering reset. Keep the later dead end separate from the older approach. Locate 353 by lot before accepting the Havendon limit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-storey",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Follow the D301/11 bend at the numbering reset. Keep the later dead end separate from the older approach. Locate 353 by lot before accepting the Havendon limit.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brooklyn-havendon-approach",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1092/ and 1942–43 scan 806914/1070 compared with 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1317/ . Routes 10 and 12, D301/11 blocks 50–56.",
+      "note": "Follow the D301/11 bend at the numbering reset. Keep the later dead end separate from the older approach. Locate 353 by lot before accepting the Havendon limit.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "brooklyn-pierce",
+      "from": "brooklyn-pierce-start",
+      "to": "brooklyn-pierce-end",
+      "trace": [
+        [
+          -21242.878,
+          13981.906
+        ],
+        [
+          -20770.769,
+          13983.071
+        ],
+        [
+          -20387.458,
+          13980.815
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        0,
+        855.43
+      ],
+      "section": {
+        "block": "Ravinia to Pierce",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51129,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 505625658,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51129
+        ],
+        "ways": [
+          505625658
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-superior",
+      "from": "brooklyn-superior-start",
+      "to": "brooklyn-superior-end",
+      "trace": [
+        [
+          -20387.458,
+          13980.815
+        ],
+        [
+          -19586.042,
+          13977.685
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        855.43,
+        1656.85
+      ],
+      "section": {
+        "block": "Pierce to Superior",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51000,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 505625658,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51000
+        ],
+        "ways": [
+          505625658
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-chalmers",
+      "from": "brooklyn-chalmers-start",
+      "to": "brooklyn-chalmers-end",
+      "trace": [
+        [
+          -19586.042,
+          13977.685
+        ],
+        [
+          -18887.315,
+          13973.246
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        1656.85,
+        2355.59
+      ],
+      "section": {
+        "block": "Superior to Chalmers",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50963,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 505625658,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50963
+        ],
+        "ways": [
+          505625658
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-franklin",
+      "from": "brooklyn-franklin-start",
+      "to": "brooklyn-franklin-end",
+      "trace": [
+        [
+          -18887.315,
+          13973.246
+        ],
+        [
+          -18238.166,
+          13973.829
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        2355.59,
+        3004.74
+      ],
+      "section": {
+        "block": "Chalmers to Franklin",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51327,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 505625658,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51327
+        ],
+        "ways": [
+          505625658
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-hampton",
+      "from": "brooklyn-hampton-start",
+      "to": "brooklyn-hampton-end",
+      "trace": [
+        [
+          -18238.166,
+          13973.829
+        ],
+        [
+          -18173.251,
+          13972.664
+        ],
+        [
+          -17658.573,
+          13970.845
+        ],
+        [
+          -17532.432,
+          13970.408
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        3004.74,
+        3710.49
+      ],
+      "section": {
+        "block": "Franklin to Hampton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51152,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 96104,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 505625658,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51152,
+          96104
+        ],
+        "ways": [
+          505625658
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-hollywood",
+      "from": "brooklyn-hollywood-start",
+      "to": "brooklyn-hollywood-end",
+      "trace": [
+        [
+          -17532.432,
+          13970.408
+        ],
+        [
+          -17487.711,
+          13928.928
+        ],
+        [
+          -17282.024,
+          13929.255
+        ],
+        [
+          -17094.349,
+          13928.273
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        3710.49,
+        4164.85
+      ],
+      "section": {
+        "block": "Hampton to Hollywood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 59274,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 96103,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 59273,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1433582673,
+            "type": "residential"
+          },
+          {
+            "id": 9977973,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59274,
+          96103,
+          59273
+        ],
+        "ways": [
+          1433582673,
+          9977973
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-montreal",
+      "from": "brooklyn-montreal-start",
+      "to": "brooklyn-montreal-end",
+      "trace": [
+        [
+          -17094.349,
+          13928.273
+        ],
+        [
+          -16905.413,
+          13927.8
+        ],
+        [
+          -16719.52,
+          13927.581
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        4164.85,
+        4539.68
+      ],
+      "section": {
+        "block": "Hollywood to Montreal",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 96102,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 51234,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1433582673,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          96102,
+          51234
+        ],
+        "ways": [
+          1433582673
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-oak-cliff",
+      "from": "brooklyn-oak-cliff-start",
+      "to": "brooklyn-oak-cliff-end",
+      "trace": [
+        [
+          -16719.52,
+          13927.581
+        ],
+        [
+          -16532.552,
+          13927.108
+        ],
+        [
+          -16345.891,
+          13926.854
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        4539.68,
+        4913.31
+      ],
+      "section": {
+        "block": "Montreal to Oak Cliff",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 96101,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 51232,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9977986,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          96101,
+          51232
+        ],
+        "ways": [
+          9977986
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-marlborough",
+      "from": "brooklyn-marlborough-start",
+      "to": "brooklyn-marlborough-end",
+      "trace": [
+        [
+          -16345.891,
+          13926.854
+        ],
+        [
+          -16289.644,
+          13927.399
+        ],
+        [
+          -16108.699,
+          13925.143
+        ],
+        [
+          -15917.182,
+          13925.908
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        4913.31,
+        5342.04
+      ],
+      "section": {
+        "block": "Oak Cliff to Marlborough",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50801,
+            "year": 2015,
+            "widthFt": null
+          },
+          {
+            "id": 96100,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50799,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9977986,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50801,
+          96100,
+          50799
+        ],
+        "ways": [
+          9977986
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-brighton",
+      "from": "brooklyn-brighton-start",
+      "to": "brooklyn-brighton-end",
+      "trace": [
+        [
+          -15917.182,
+          13925.908
+        ],
+        [
+          -15730.06,
+          13926.344
+        ],
+        [
+          -15543.614,
+          13925.071
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        5342.04,
+        5715.61
+      ],
+      "section": {
+        "block": "Marlborough to Brighton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 96099,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 50304,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9977986,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          96099,
+          50304
+        ],
+        "ways": [
+          9977986
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-waverly",
+      "from": "brooklyn-waverly-start",
+      "to": "brooklyn-waverly-end",
+      "trace": [
+        [
+          -15543.614,
+          13925.071
+        ],
+        [
+          -15352.281,
+          13925.18
+        ],
+        [
+          -15349.453,
+          13925.18
+        ],
+        [
+          -15167.833,
+          13924.052
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        5715.61,
+        6091.39
+      ],
+      "section": {
+        "block": "Brighton to Waverly",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50857,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 96098,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9977986,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50857,
+          96098
+        ],
+        "ways": [
+          9977986
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-rosemont-north",
+      "from": "brooklyn-rosemont-north-start",
+      "to": "brooklyn-rosemont-north-end",
+      "trace": [
+        [
+          -15167.833,
+          13924.052
+        ],
+        [
+          -14981.233,
+          13926.672
+        ],
+        [
+          -14793.005,
+          13926.672
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        6091.39,
+        6466.24
+      ],
+      "section": {
+        "block": "Waverly to Rosemont north",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 96097,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 50951,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9977986,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          96097,
+          50951
+        ],
+        "ways": [
+          9977986
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-montclair",
+      "from": "brooklyn-montclair-start",
+      "to": "brooklyn-montclair-end",
+      "trace": [
+        [
+          -14796.294,
+          14143.135
+        ],
+        [
+          -14607.235,
+          14144.299
+        ],
+        [
+          -14419.406,
+          14145.354
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        6466.24,
+        6843.14
+      ],
+      "section": {
+        "block": "Rosemont south to Montclair",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 96096,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 51507,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 9977983,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          96096,
+          51507
+        ],
+        "ways": [
+          9977983
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-windomere",
+      "from": "brooklyn-windomere-start",
+      "to": "brooklyn-windomere-end",
+      "trace": [
+        [
+          -14419.406,
+          14145.354
+        ],
+        [
+          -14232.407,
+          14148.447
+        ],
+        [
+          -14034.804,
+          14151.649
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        6843.14,
+        7227.79
+      ],
+      "section": {
+        "block": "Montclair to Windomere",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 96095,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 51505,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9977983,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          96095,
+          51505
+        ],
+        "ways": [
+          9977983
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-edgefield-south",
+      "from": "brooklyn-edgefield-south-start",
+      "to": "brooklyn-edgefield-south-end",
+      "trace": [
+        [
+          -14034.804,
+          14151.649
+        ],
+        [
+          -13852.569,
+          14154.051
+        ],
+        [
+          -13657.64,
+          14156.598
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        7227.79,
+        7604.99
+      ],
+      "section": {
+        "block": "Windomere to Edgefield south",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 96094,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 51348,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9977983,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          96094,
+          51348
+        ],
+        "ways": [
+          9977983
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-clinton",
+      "from": "brooklyn-clinton-start",
+      "to": "brooklyn-clinton-end",
+      "trace": [
+        [
+          -13653.152,
+          13931.802
+        ],
+        [
+          -13645.468,
+          13931.802
+        ],
+        [
+          -13456.41,
+          13931.875
+        ],
+        [
+          -13275.926,
+          13932.166
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        7604.99,
+        7982.21
+      ],
+      "section": {
+        "block": "Edgefield north to Clinton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 96093,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 50302,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9977987,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          96093,
+          50302
+        ],
+        "ways": [
+          9977987
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-winnetka",
+      "from": "brooklyn-winnetka-start",
+      "to": "brooklyn-winnetka-end",
+      "trace": [
+        [
+          -13275.926,
+          13932.166
+        ],
+        [
+          -13081.551,
+          13935.295
+        ],
+        [
+          -13025.826,
+          13936.023
+        ],
+        [
+          -12894.644,
+          13936.605
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        7982.21,
+        8363.52
+      ],
+      "section": {
+        "block": "Clinton to Winnetka",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 96092,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 50303,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9977987,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          96092,
+          50303
+        ],
+        "ways": [
+          9977987
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-willomet",
+      "from": "brooklyn-willomet-start",
+      "to": "brooklyn-willomet-end",
+      "trace": [
+        [
+          -12894.644,
+          13936.605
+        ],
+        [
+          -12706.722,
+          13938.279
+        ],
+        [
+          -12513.422,
+          13934.64
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        8363.52,
+        8744.79
+      ],
+      "section": {
+        "block": "Winnetka to Willomet",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 96091,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 50301,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9977987,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          96091,
+          50301
+        ],
+        "ways": [
+          9977987
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-polk",
+      "from": "brooklyn-polk-start",
+      "to": "brooklyn-polk-end",
+      "trace": [
+        [
+          -12513.422,
+          13934.64
+        ],
+        [
+          -12367.548,
+          13939.989
+        ],
+        [
+          -12341.945,
+          13946.248
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        8744.79,
+        8917.12
+      ],
+      "section": {
+        "block": "Willomet to Polk",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51391,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9977987,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51391
+        ],
+        "ways": [
+          9977987
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-buckalew",
+      "from": "brooklyn-buckalew-start",
+      "to": "brooklyn-buckalew-end",
+      "trace": [
+        [
+          -12341.945,
+          13946.248
+        ],
+        [
+          -12317.633,
+          13952.47
+        ],
+        [
+          -12173.971,
+          13954.835
+        ],
+        [
+          -11998.929,
+          13953.816
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        8917.12,
+        9260.94
+      ],
+      "section": {
+        "block": "Polk to Buckalew",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 87145,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 51392,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9977987,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          87145,
+          51392
+        ],
+        "ways": [
+          9977987
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-van-buren",
+      "from": "brooklyn-van-buren-start",
+      "to": "brooklyn-van-buren-end",
+      "trace": [
+        [
+          -11159,
+          13953.816
+        ],
+        [
+          -10537.268,
+          13953.67
+        ],
+        [
+          -10509.39,
+          13956.145
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        9260.94,
+        9910.66
+      ],
+      "section": {
+        "block": "Vernon to Van Buren",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51012,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9977976,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51012
+        ],
+        "ways": [
+          9977976
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-llewellyn",
+      "from": "brooklyn-llewellyn-start",
+      "to": "brooklyn-llewellyn-end",
+      "trace": [
+        [
+          -10509.39,
+          13956.145
+        ],
+        [
+          -10466.021,
+          13956.399
+        ],
+        [
+          -9946.487,
+          13959.165
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        9910.66,
+        10473.57
+      ],
+      "section": {
+        "block": "Van Buren to Llewellyn",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51009,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9977976,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51009
+        ],
+        "ways": [
+          9977976
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-bishop",
+      "from": "brooklyn-bishop-start",
+      "to": "brooklyn-bishop-end",
+      "trace": [
+        [
+          -9352.509,
+          13955.854
+        ],
+        [
+          -8998.49,
+          13957.964
+        ],
+        [
+          -8758.87,
+          13960.948
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        10473.57,
+        11067.23
+      ],
+      "section": {
+        "block": "Adams to Bishop",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51160,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9977981,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51160
+        ],
+        "ways": [
+          9977981
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-madison",
+      "from": "brooklyn-madison-start",
+      "to": "brooklyn-madison-end",
+      "trace": [
+        [
+          -8758.87,
+          13960.948
+        ],
+        [
+          -8542.671,
+          13965.241
+        ],
+        [
+          -8200.547,
+          13964.259
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        11067.23,
+        11625.6
+      ],
+      "section": {
+        "block": "Bishop to Madison",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51159,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9977981,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51159
+        ],
+        "ways": [
+          9977981
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-zang",
+      "from": "brooklyn-zang-start",
+      "to": "brooklyn-zang-end",
+      "trace": [
+        [
+          -8200.547,
+          13964.259
+        ],
+        [
+          -7635.369,
+          13965.423
+        ],
+        [
+          -7587.943,
+          13961.348
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        11625.6,
+        12238.38
+      ],
+      "section": {
+        "block": "Madison to Zang",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51154,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 51153,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 1553769755,
+            "type": "residential"
+          },
+          {
+            "id": 9977981,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51154,
+          51153
+        ],
+        "ways": [
+          1553769755,
+          9977981
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-beckley",
+      "from": "brooklyn-beckley-start",
+      "to": "brooklyn-beckley-end",
+      "trace": [
+        [
+          -7587.943,
+          13961.348
+        ],
+        [
+          -7076,
+          13900
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        12238.38,
+        12753.99
+      ],
+      "section": {
+        "block": "Zang to Beckley",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 9977979,
+            "type": "service"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          9977979
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-rockwood",
+      "from": "brooklyn-rockwood-start",
+      "to": "brooklyn-rockwood-end",
+      "trace": [
+        [
+          -7076,
+          13900
+        ],
+        [
+          -6696.961,
+          13882.535
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        12753.99,
+        13133.43
+      ],
+      "section": {
+        "block": "Beckley to Rockwood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 58843,
+            "year": 2025,
+            "widthFt": 18
+          }
+        ],
+        "access": [
+          {
+            "id": 10001085,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          58843
+        ],
+        "ways": [
+          10001085
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-cumberland",
+      "from": "brooklyn-cumberland-start",
+      "to": "brooklyn-cumberland-end",
+      "trace": [
+        [
+          -6696.961,
+          13882.535
+        ],
+        [
+          -6516.909,
+          13883.554
+        ],
+        [
+          -6334.889,
+          13883.808
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        13133.43,
+        13495.5
+      ],
+      "section": {
+        "block": "Rockwood to Cumberland",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90686,
+            "year": 2025,
+            "widthFt": 18
+          },
+          {
+            "id": 51377,
+            "year": 2025,
+            "widthFt": 18
+          }
+        ],
+        "access": [
+          {
+            "id": 10001085,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90686,
+          51377
+        ],
+        "ways": [
+          10001085
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-storey",
+      "from": "brooklyn-storey-start",
+      "to": "brooklyn-storey-end",
+      "trace": [
+        [
+          -6334.889,
+          13883.808
+        ],
+        [
+          -6149.242,
+          13883.918
+        ],
+        [
+          -5966.792,
+          13883.881
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        13495.5,
+        13863.6
+      ],
+      "section": {
+        "block": "Cumberland to Storey",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90687,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 51374,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 10001085,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90687,
+          51374
+        ],
+        "ways": [
+          10001085
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brooklyn-havendon-approach",
+      "from": "brooklyn-havendon-approach-start",
+      "to": "brooklyn-havendon-approach-end",
+      "trace": [
+        [
+          -5966.792,
+          13883.881
+        ],
+        [
+          -5784.803,
+          13883.263
+        ],
+        [
+          -5687.922,
+          13883.335
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from West Brooklyn estimate-73e0f017ccec57. Width, walks, grade, track and access remain unverified.",
+      "stationFt": [
+        13863.6,
+        14142.47
+      ],
+      "section": {
+        "block": "Storey to Havendon approach",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90688,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 51209,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 10001085,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90688,
+          51209
+        ],
+        "ways": [
+          10001085
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "brooklyn-rosemont-north-end",
+      "to": "brooklyn-montclair-start",
+      "ft": 216.49,
+      "kind": "offset",
+      "source": "1955 scan 1317 and Dallas 50951 and 96096",
+      "reason": "The two Brooklyn corners lie apart along Rosemont. Check the 2001 rebuilding against the subdivision plat."
+    },
+    {
+      "from": "brooklyn-edgefield-south-end",
+      "to": "brooklyn-clinton-start",
+      "ft": 224.84,
+      "kind": "offset",
+      "source": "1955 scan 1317, Edgefield draft and Dallas 51348 and 96093",
+      "reason": "The southern end of this shift leads toward Montclair. Verify the turn along Edgefield on a track map."
+    },
+    {
+      "from": "brooklyn-buckalew-end",
+      "to": "brooklyn-van-buren-start",
+      "ft": 839.93,
+      "kind": "unresolved",
+      "source": "1942–43 scan 1070, ordinance index p.184 and Dallas 51392 and 51012",
+      "reason": "Tyler appears between Vernon and Polk but a crossing name alone cannot establish a road across the intervening lots. Check a prewar aerial."
+    },
+    {
+      "from": "brooklyn-llewellyn-end",
+      "to": "brooklyn-bishop-start",
+      "ft": 593.99,
+      "kind": "unresolved",
+      "source": "1933–34 scan 1622, 1942–43 scan 1070 and Dallas 51009 and 51160",
+      "reason": "An earlier guide warns of an unopened section. Check the lots on either side of the jump to the 600 block against Sanborn before joining the two runs."
+    }
+  ]
+}
