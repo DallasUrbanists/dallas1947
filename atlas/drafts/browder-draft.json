@@ -22,32 +22,32 @@
     },
     {
       "id": "browder-mckee",
-      "sheets": "D290/14 blocks 33 and 38. D301/8 fold. Dallas 33714 and 87885 (1955).",
-      "note": "Follow the mapped opening using the shared pavement vertex. Fit the last chord to the McKee tie. The later south approach ends 29 ft away. Check the local jog on a parcel plan.",
+      "sheets": "Sanborn 1950 vol. 1 sheet 80. D290/14 blocks 33 and 38. D301/8 fold. Dallas 33714 and 87885 (1955).",
+      "note": "Follow the mapped opening using the shared pavement vertex. Stop at the south approach opposite 1701. The 1600 and 1700 faces shift within McKee. The exact 1947 offset is unknown.",
       "measured1947WidthFt": null
     },
     {
       "id": "estimate-af0f32eba18d28",
       "sheets": "1918 directory p. 993 https://texashistory.unt.edu/ark:/67531/metapth806922/m1/989/ and 1944-45 p. 1440 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3213/",
-      "note": "Estimated line via Belleview and Gano. McKee offset and road access require Sanborn confirmation.",
+      "note": "Estimated line via Belleview and Gano. Sanborn 1950 sheet 80 shows the McKee jog. Check turning access.",
       "measured1947WidthFt": null
     },
     {
       "id": "trace-browder-cedars",
       "sheets": "D290 · sheet 14",
-      "note": "The old opening begins at Corsicana. Its street name south of Cadiz requires confirmation. Count pavement 33070 only on the adjoining Cadiz reach.",
+      "note": "Continue to Corsicana. Sanborn 1950 sheet 72 identifies Browder on both sides of the crossing. Count pavement 33070 only on the adjoining Cadiz reach.",
       "measured1947WidthFt": null
     },
     {
       "id": "browder-cadiz",
-      "sheets": "D290/14 and D301/8 blocks 46 and 49. Graph estimate-e31ecbce4e34f7. Dallas 33070 (1962).",
-      "note": "Extend the Cadiz stub to the Corsicana control along the mapped opening. The freeway cut postdates the target. Confirm the street name and access on both faces.",
+      "sheets": "Sanborn 1950 vol. 1 sheet 72. D290/14 and D301/8 blocks 46 and 49. Graph estimate-e31ecbce4e34f7. Dallas 33070 (1962).",
+      "note": "Extend the Cadiz stub to the Corsicana control along the mapped opening. The freeway cut postdates the target. The 900 block has Browder addresses on both faces. Check access in March 1947.",
       "measured1947WidthFt": null
     },
     {
       "id": "trace-browder-south",
       "sheets": "D290 · sheet 14",
-      "note": "The short connection retains the earlier block separation. A continuous link from Cadiz south to Corsicana is not clear on the later print.",
+      "note": "Sanborn 1950 sheets 59 and 72 place Browder on both sides of Cadiz. Check period access across the junction.",
       "measured1947WidthFt": null
     },
     {
@@ -214,8 +214,8 @@
           3026.045
         ],
         [
-          3097,
-          2931
+          3113.456,
+          2906.734
         ]
       ],
       "ties": [],
@@ -225,15 +225,12 @@
           "join-1ba54e8c282e66"
         ],
         [],
-        [
-          "estimate-af0f32eba18d28",
-          "estimate-c26df49dfabf3d"
-        ]
+        []
       ],
       "basis": "Adjoining block analogue. No measured period width or access determination.",
       "stationFt": [
         1455.18,
-        1791.21
+        1793.78
       ],
       "section": {
         "block": "Beaumont to McKee",
@@ -292,8 +289,8 @@
       ],
       "ties": [],
       "stationFt": [
-        1791.21,
-        2962.28
+        1793.78,
+        2964.85
       ],
       "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
       "section": {
@@ -408,8 +405,8 @@
       ],
       "ties": [],
       "stationFt": [
-        2962.28,
-        3979.36
+        2964.85,
+        3981.93
       ],
       "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
       "section": {
@@ -495,8 +492,8 @@
       ],
       "basis": "Adjoining block analogue. No measured period width or access determination.",
       "stationFt": [
-        3979.36,
-        4280.86
+        3981.93,
+        4283.43
       ],
       "section": {
         "block": "Corsicana to Cadiz",
@@ -541,8 +538,8 @@
       ],
       "ties": [],
       "stationFt": [
-        4280.86,
-        4612.5
+        4283.43,
+        4615.07
       ],
       "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
       "section": {
@@ -610,8 +607,8 @@
       ],
       "ties": [],
       "stationFt": [
-        4612.5,
-        5645.36
+        4615.07,
+        5647.93
       ],
       "basis": "Adjacent Cadiz to Canton proxy. Later City Hall site. No period measurement.",
       "section": {
@@ -679,8 +676,8 @@
         }
       ],
       "stationFt": [
-        5645.36,
-        6049.7
+        5647.93,
+        6052.27
       ],
       "section": {
         "provisionalFt": 32,
@@ -726,8 +723,8 @@
         }
       ],
       "stationFt": [
-        6049.7,
-        6286.7
+        6052.27,
+        6289.27
       ],
       "section": {
         "provisionalFt": 32,
@@ -788,8 +785,8 @@
         }
       ],
       "stationFt": [
-        6286.7,
-        6549.16
+        6289.27,
+        6551.73
       ],
       "section": {
         "provisionalFt": 32,
@@ -824,5 +821,14 @@
       }
     }
   ],
-  "gaps": []
+  "gaps": [
+    {
+      "from": "browder-mckee-end",
+      "to": "estimate-af0f32eba18d28-start",
+      "ft": 29.32,
+      "kind": "offset",
+      "source": "Sanborn 1950 vol. 1 sheet 80, Dallas 87885 and McKee centerline",
+      "reason": "The two 40 ft approaches shift within the McKee crossing. Keep the short turn on McKee outside Browder."
+    }
+  ]
 }

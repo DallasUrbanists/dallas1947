@@ -175,7 +175,7 @@
     },
     {
       "id": "myrtle-4800-block-end",
-      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1545/ at 4905 and Hunter. D290/15 and D301/9 blocks 35 and 36.",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1545/ at 4905 and Hunter. Sanborn 1950 vol. 4 sheet 499D, D290/15 and D301/9 blocks 35 and 36.",
       "note": "4810 and 4815 precede the Hastings side street, then 4901–4905 to Hunter. Fit one corner between the later split ends. Omit the 1972 flare. No further track inferred.",
       "measured1947WidthFt": null
     },
@@ -1995,7 +1995,7 @@
       "to": "myrtle-carpenter-start",
       "ft": 234.76,
       "kind": "offset",
-      "source": "D301/9 blocks 15 and 23, p46-exline",
+      "source": "Sanborn 1950 vol. 4 sheet 497, D301/9 blocks 15 and 23, p46-exline",
       "reason": "The streetcar turns along Exline between the two Myrtle approaches."
     }
   ]

@@ -129,7 +129,7 @@
     },
     {
       "id": "edgefield-belleau",
-      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35. D290/11 and D301/7 at block 50.",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35. Sanborn 1950 vol. 5 key, D290/11 and D301/7 at block 50.",
       "note": "One earlier junction at Kessler. Use the north control and fit the southwest bend into 61313. The directory places the Coombs Creek bridge north of Kessler. Exact bridge position, curve and grade uncertain.",
       "measured1947WidthFt": null
     },
@@ -2146,7 +2146,7 @@
       "to": "edgefield-clinton-start",
       "ft": 374.65,
       "kind": "offset",
-      "source": "D290/11 blocks 43 and 50, D301/7 blocks 48 and 50",
+      "source": "Sanborn 1950 vol. 5 key and sheet 581, D290/11 blocks 43 and 50, D301/7 blocks 48 and 50",
       "reason": "Edgefield changes sides of the block along Fort Worth Avenue. Check the two corners on the highway plat."
     }
   ]

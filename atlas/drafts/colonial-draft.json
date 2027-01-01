@@ -158,7 +158,7 @@
     },
     {
       "id": "colonial-hawn",
-      "sheets": "Dallas ordinance index pp.42,117,212. Directory 1944â€“45 at 5118 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2855/ and 1955 at 5314 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/43/ . D290/15 beyond Emery, D301/8–9 seam. Heading https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2998/ .",
+      "sheets": "Dallas ordinance index pp.42,117,212. Directory 1944â€“45 at 5118 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2855/ and 1955 at 5314 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/43/ . Sanborn 1950 vol. 4 sheet 499B shows Colonial through Starks to Faye. D290/15 beyond Emery, D301/8–9 seam. Heading https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2998/ .",
       "note": "Interpolate only between the two service road cuts along the mapped avenue beyond Emery. Both surviving tangents agree. No freeway, track or grade inferred. Verify the crossing on a 1947 aerial.",
       "measured1947WidthFt": null
     },
@@ -1691,7 +1691,7 @@
       "to": "colonial-5100-block-north-start",
       "ft": 298.21,
       "kind": "offset",
-      "source": "D290/15 blocks 41–42, Dallas 35597 and 65830",
+      "source": "Sanborn 1950 vol. 4 sheet 499B, D290/15 blocks 41–42, Dallas 35597 and 65830",
       "reason": "The continuation shifts along Emery. Keep the streetcar terminal separate from the southern street."
     }
   ]

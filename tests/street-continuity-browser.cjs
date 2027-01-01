@@ -31,8 +31,10 @@ async function check(){
     await p.waitForSelector('.rdProgress svg')
     const paths=await p.locator('.rdProgress svg path[stroke="#176951"]').evaluateAll(paths=>paths.map(p=>[p.getPointAtLength(0),p.getPointAtLength(p.getTotalLength())].map(q=>[q.x,q.y])))
     assert(paths.length>1)
-    for(let i=1;i<paths.length;i++)assert.deepEqual(paths[i-1][1],paths[i][0],slug+' gap '+i)
-    console.log(width,slug,paths.length,'connected paths')
+    const breaks=paths.flatMap(([a],i)=>i&&Math.hypot(a[0]-paths[i-1][1][0],a[1]-paths[i-1][1][1])>.01?[i]:[])
+    // Browder shifts on McKee after the restored Beaumont block.
+    assert.deepEqual(breaks,slug==='browder'?[2]:[],slug+' reviewed turns')
+    console.log(width,slug,paths.length,'paths, breaks at',breaks)
    }
    assert.deepEqual(errors,[])
    await p.close()

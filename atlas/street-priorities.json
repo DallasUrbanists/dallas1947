@@ -565,7 +565,7 @@
         "name": "St. Paul Street",
         "type": "Street",
         "story": "Film exchanges clustered near Wood, a few blocks south of Titche-Goettinger at Elm. Farther south, the 1941 directory says the street did not open through from Pocahontas to Gano. The stretch from Corinth toward Santa Fe once went by Sealy.",
-        "limits": "City Park lay between Pocahontas and Gano. We have no date for a reopening. Between Beaumont and Corinth the maps show blocks across the line, and the directory jumps from 1718 to the 2100 block. The map stops at Kelly and McKinney. The outer widths and the Pocahontas corner are estimates.",
+        "limits": "City Park lay between Pocahontas and Gano. We have no date for a reopening. The 1950 insurance map shows buildings and lots across the line between Beaumont and Corinth. The directory jumps from 1718 to the 2100 block. The map stops at Kelly and McKinney. The outer widths and the Pocahontas corner are estimates.",
         "directory": {
           "label": "Dallas City Directory, 1941, p. 1323",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/"
@@ -773,13 +773,13 @@
       "unconfirmed": [],
       "jobStatus": "complete",
       "draft": "browder",
-      "note": "Check the Santa Fe end against the Sears abandonment plat (ordinance index p. 203). Check the McKee bend and the name and access between Corsicana and Cadiz on Sanborn sheets. Verify City Hall and Commerce access against p. 230 and traffic orders.",
+      "note": "Check the Santa Fe end against the Sears abandonment plat (ordinance index p. 203). Sanborn sheets 72 and 80 show the 900 block and McKee jog. Confirm the exact 1947 corners and access. Verify City Hall and Commerce access against p. 230 and traffic orders.",
       "visitor": {
         "slug": "browder",
         "name": "Browder Street",
         "type": "Street",
         "story": "Browder ran south from Commerce past the Interurban Building and through what became the City Hall site. The 1944–45 guide places its far end on Santa Fe Avenue between Gould and McKee. The map stops at Parker, short of that end.",
-        "limits": "The maps show a road between Beaumont and McKee and an opening between Corsicana and Cadiz. We follow both. The exact turn at McKee, the name of the opening and traffic access in 1947 remain uncertain. Today’s pedestrian block near Commerce tells us little about traffic in 1947.",
+        "limits": "The 1950 insurance map shows Browder between Beaumont and McKee, where the next block begins about 30 feet to one side. Browder addresses also line both sides between Corsicana and Cadiz. Traffic rules in 1947 remain uncertain. Today’s pedestrian block near Commerce tells us little about traffic in 1947.",
         "directory": {
           "label": "Dallas City Directory, 1944–45, p. 1440",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3213/"
@@ -916,13 +916,13 @@
       "unconfirmed": [],
       "jobStatus": "complete",
       "draft": "parkavenue",
-      "note": "Check Santa Fe valuation maps beyond Kelly. Verify the Corinth jog, the fitted Eakin bend and the Canton and Marilla triangle on park plats and 1947 aerials. Verify Wood access and both faces on sheets 15 and 60.",
+      "note": "Check Santa Fe valuation maps beyond Kelly. Sanborn sheets 60–62, 81 and 94 show the two offsets and the park edge. Verify the fitted Eakin bend on park plats and 1947 aerials. Verify Wood access and both faces on sheets 15 and 60.",
       "visitor": {
         "slug": "parkavenue",
         "name": "Park Avenue",
         "type": "Avenue",
         "story": "Park Avenue began at Wood, one block west of Harwood. Trezevant and Cochran stood at Young. Farther south the 1939 directory puts a film distributor at 508 and a power company department across the street. Both the 1939 and 1955 guides point toward the Santa Fe railway.",
-        "limits": "Between Gano and St. Louis the line follows the edge of City Park past Eakin and Pocahontas. The bend is approximate. Park meets Corinth at two different corners. At the Canton and Marilla triangle we still need to identify which turn belonged to Park. The map stops at Kelly, short of the railway. Widths are estimates.",
+        "limits": "Between Gano and St. Louis the line follows the edge of City Park past Eakin and Pocahontas. The bend is approximate. Park meets Corinth at two different corners. At Canton and Marilla, the two parts of Park face different sides of a triangle. The exact turn is uncertain. The map stops at Kelly, short of the railway. Widths are estimates.",
         "directory": {
           "label": "Dallas City Directory, 1939, Park Avenue",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/"
@@ -1786,7 +1786,7 @@
         "name": "Colonial Avenue",
         "type": "Avenue",
         "story": "Colonial ran from Grand past Park Row and Forest. Near Lenway the old street crossed ground now occupied by the freeway. Streetcars followed Colonial toward Emery. A directory entry at 5118 shows that addresses continued beyond the streetcar stop.",
-        "limits": "Colonial shifted about 300 feet along Emery. Beyond that turn we estimate the short stretch where the expressway runs today. A later directory lists 5314 Colonial, but the exact end near Haven in 1947 remains uncertain.",
+        "limits": "Colonial shifted about 300 feet along Emery. The 1950 insurance map shows Colonial continuing through Starks toward Faye. The line under today’s expressway is an estimate. A later directory lists 5314 Colonial, but the exact end near Haven in 1947 remains uncertain.",
         "directory": {
           "label": "1944–45 directory at 5118 Colonial",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2855/"

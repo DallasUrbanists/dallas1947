@@ -72,7 +72,7 @@ for(const row of rows){
 // A changed gap inventory must not silently erase a recovered run. Check
 // the actual published section order, ties and intermediate control points.
 for(const [slug,start,end,ties] of [
- ['browder','Parker','Blakeney',[[3354,3145],[3236.678,3026.045],[3097,2931]]],
+ ['browder','Parker','McKee',[[3354,3145],[3236.678,3026.045],[3113.456,2906.734]]],
  ['browder','Blakeney','Canton',[[1595,1340],[1523,1277],[1381,1128]]],
  ['parkavenue','Beaumont','Cadiz',[[3991.836,1586.778],[3560,1322],[3073,925],[2803,663]]],
  ['edgefield','Clinton','Colorado',[[-13229.761,5455.353],[-13287,5584],[-13442.394,5701.143]]],

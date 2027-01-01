@@ -77,7 +77,7 @@
     {
       "id": "parry-caldwell",
       "sheets": "1934-35 directory p.1871 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/",
-      "note": "1950 pavement via 43196 and 43197. Check offset before joining.",
+      "note": "1950 pavement via 43196 and 43197. Sanborn 1950 sheet 369 shows the transfer along Bank. Verify exact corners on the plat.",
       "measured1947WidthFt": null
     },
     {
@@ -1315,7 +1315,7 @@
       "to": "parry-bank-start",
       "ft": 99.16,
       "kind": "offset",
-      "source": "D290/8, D301/8 block 34, Dallas 31647",
+      "source": "Sanborn 1950 vol. 3 sheets 333–334 and 369, D290/8, D301/8 block 34, Dallas 31647",
       "reason": "At Carroll the western approach continues as Lindsley. Parry takes the south side of the wedge."
     },
     {
@@ -1323,7 +1323,7 @@
       "to": "parry-caldwell-start",
       "ft": 155.19,
       "kind": "offset",
-      "source": "D290/8, D301/8 blocks 33 and 34, Dallas 31647 and 43196",
+      "source": "Sanborn 1950 vol. 3 sheet 369, D290/8, D301/8 blocks 33 and 34, Dallas 31647 and 43196",
       "reason": "Parry meets Bank at staggered corners. Verify the turn on a subdivision plat."
     }
   ]

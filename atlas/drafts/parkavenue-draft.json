@@ -23,7 +23,7 @@
     {
       "id": "park-corinth",
       "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/",
-      "note": "Hickory through Lear to the north approach at Corinth. No crossing assumed. Dallas 33052, 88445, 32856 from 1955 construction as a proxy only. Verify grade and corners on 1947 sheets.",
+      "note": "Hickory through Lear to the north approach at Corinth. Sanborn 1950 sheet 94 shows the transfer along Corinth. Dallas 33052, 88445, 32856 from 1955 construction as a proxy only. Verify grade and corners on 1947 sheets.",
       "measured1947WidthFt": null
     },
     {
@@ -40,19 +40,19 @@
     },
     {
       "id": "parkavenue-eakin",
-      "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ D290/14 and D301/8 blocks 56, 72 and 74. Positions fitted from the park edge, approximate across the fold.",
+      "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ Sanborn 1950 vol. 1 sheets 62 and 81. D290/14 and D301/8 blocks 56, 72 and 74. Positions fitted from the park edge, approximate across the fold.",
       "note": "Follow the bend beside the park past the 1500 and 1400 faces. Retain the Gano arm, excluding the modern return 82818. Check the Eakin corner and creek grade.",
       "measured1947WidthFt": null
     },
     {
       "id": "parkavenue-pocahontas",
-      "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ D290/14 and D301/8 blocks 56, 72 and 74. Positions fitted from the park edge, approximate across the fold.",
+      "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ Sanborn 1950 vol. 1 sheets 62 and 81. D290/14 and D301/8 blocks 56, 72 and 74. Positions fitted from the park edge, approximate across the fold.",
       "note": "1324 and the 1300 block lie between Eakin and Pocahontas. Follow the boundary of City Park along block 72. Verify both corner positions.",
       "measured1947WidthFt": null
     },
     {
       "id": "parkavenue-st-louis",
-      "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ D290/14 and D301/8 blocks 56, 72 and 74. Positions fitted from the park edge, approximate across the fold.",
+      "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ Sanborn 1950 vol. 1 sheets 62 and 81. D290/14 and D301/8 blocks 56, 72 and 74. Positions fitted from the park edge, approximate across the fold.",
       "note": "Use the north stub only to guide the line through the 1100 and 1200 blocks. The 1939 listing gives 1116 and 1224. Check access on both sides.",
       "measured1947WidthFt": null
     },
@@ -65,13 +65,13 @@
     {
       "id": "trace-park-south",
       "sheets": "D290 · sheet 14",
-      "note": "The alignment is near modern Park Avenue. The triangle north of Canton and continuation across block 53 are not resolved. 1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ supports the Park name via Canton and Cadiz. The 1937 crossing order differs. CBD 1050.04 reports 30 ft versus 26 on 32205 dated 1957. Keep separate from the other Marilla approach.",
+      "note": "Sanborn 1950 sheet 61 shows 800 Park facing the triangular junction and the rail line on Marilla. 1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ supports the Park name via Canton and Cadiz. The 1937 crossing order differs. CBD 1050.04 reports 30 ft versus 26 on 32205 dated 1957. Keep separate from the other Marilla approach.",
       "measured1947WidthFt": null
     },
     {
       "id": "trace-park",
       "sheets": "D290 · sheet 14",
-      "note": "Stop before the angled junction at Marilla. A public route through block 53 toward City Park is unresolved. 1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ lists power distribution opposite the even-numbered businesses. Check block 53 and park acquisition plans. Exclude modern dead ends and service way 450849624.",
+      "note": "Sanborn 1950 sheet 60 shows 525 Park at Marilla. Keep the turn outside Park stationing. 1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ lists power distribution opposite the even-numbered businesses. Check block 53 and park acquisition plans. Exclude modern dead ends and service way 450849624.",
       "measured1947WidthFt": null
     },
     {
@@ -827,16 +827,16 @@
       "to": "park-corinth-start",
       "ft": 176.79,
       "kind": "offset",
-      "source": "D301/8 blocks 49–52, Dallas Corinth centerline",
-      "reason": "The two Park approaches meet Corinth at separate points. Check pre-1955 corners."
+      "source": "Sanborn 1950 vol. 1 sheet 94, D301/8 blocks 49–52, Dallas Corinth centerline",
+      "reason": "The two Park approaches meet Corinth at separate points. The 1950 sheet shows both corners."
     },
     {
       "from": "trace-park-south-end",
       "to": "trace-park-start",
       "ft": 150.95,
-      "kind": "unresolved",
-      "source": "D290/14, D301/8 triangle 28, 1939 p.1224",
-      "reason": "Canton and Marilla converge. The blocks show a turn but do not establish which leg belonged to Park. Check a parcel plan."
+      "kind": "offset",
+      "source": "Sanborn 1950 vol. 1 sheets 60–61, D290/14, D301/8 triangle 28, 1939 p.1224",
+      "reason": "Park approaches the triangle at 525 and 800. The intervening frontage is on Marilla and Canton. Exact turning path uncertain."
     }
   ]
 }

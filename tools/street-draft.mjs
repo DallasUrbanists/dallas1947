@@ -65,7 +65,7 @@ const paulControls={
 }
 const parkGuide='1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/'
 const parkProxy={
- 'park-corinth':[[33052,88445,32856],[4676,2124],'Hickory through Lear to the north approach at Corinth. No crossing assumed.'],
+ 'park-corinth':[[33052,88445,32856],[4676,2124],'Hickory through Lear to the north approach at Corinth. Sanborn 1950 sheet 94 shows the transfer along Corinth.'],
  'park-gano':[[64210,106379,43701,106378,84254],[4414,1906],'Use Gano arm to Beaumont. Church at Gano https://texashistory.unt.edu/ark:/67531/metapth806915/m1/1958/ and zoning index p. 122. Service way 1410471982 covers only part.']
 }
 function add(id){
@@ -128,7 +128,7 @@ function add(id){
   })[id]
  }:slug==='browder'&&id.startsWith('estimate-')?{
   sheets:'1918 directory p. 993 https://texashistory.unt.edu/ark:/67531/metapth806922/m1/989/ and 1944-45 p. 1440 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3213/',
-  note:id==='estimate-255bcee2af7936'?'Savannah heading and Parker to ATSF lead (ordinance index p. 203). Modern line only to Beaumont. Check Sears plat for rail end.':'Estimated line via Belleview and Gano. McKee offset and road access require Sanborn confirmation.'
+  note:id==='estimate-255bcee2af7936'?'Savannah heading and Parker to ATSF lead (ordinance index p. 203). Modern line only to Beaumont. Check Sears plat for rail end.':'Estimated line via Belleview and Gano. Sanborn 1950 sheet 80 shows the McKee jog. Check turning access.'
  }:id==='estimate-ab983e90e2ed16'?{
   sheets:'1944–45 directory p. 1298 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3075/',
   note:'McKinney then Cedar Springs before Moody. Estimated alignment between shared graph nodes using the modern corridor. Exact 1947 line and access unknown.'
@@ -171,17 +171,17 @@ function addReviewed(id){
   segments.at(-1).basis='Adjoining block analogue. No measured period width or access determination.'
  }
  if(id==='estimate-af0f32eba18d28'){
-  bridge('mckee','Beaumont to McKee',[proxy(33714)[0],[3097,2931]],30,
-   'D290/14 blocks 33 and 38. D301/8 fold. Dallas 33714 and 87885 (1955).',
-   'Follow the mapped opening using the shared pavement vertex. Fit the last chord to the McKee tie. The later south approach ends 29 ft away. Check the local jog on a parcel plan.',[33714,87885])
+  bridge('mckee','Beaumont to McKee',[proxy(33714)[0],proxy(87885)[0]],30,
+   'Sanborn 1950 vol. 1 sheet 80. D290/14 blocks 33 and 38. D301/8 fold. Dallas 33714 and 87885 (1955).',
+   'Follow the mapped opening using the shared pavement vertex. Stop at the south approach opposite 1701. The 1600 and 1700 faces shift within McKee. The exact 1947 offset is unknown.',[33714,87885])
  }
  if(id==='trace-browder-south'){
   bridge('cadiz','Corsicana to Cadiz',[[1523,1277],[1381,1128]],36,
-   'D290/14 and D301/8 blocks 46 and 49. Graph estimate-e31ecbce4e34f7. Dallas 33070 (1962).',
-   'Extend the Cadiz stub to the Corsicana control along the mapped opening. The freeway cut postdates the target. Confirm the street name and access on both faces.',[33070])
+   'Sanborn 1950 vol. 1 sheet 72. D290/14 and D301/8 blocks 46 and 49. Graph estimate-e31ecbce4e34f7. Dallas 33070 (1962).',
+   'Extend the Cadiz stub to the Corsicana control along the mapped opening. The freeway cut postdates the target. The 900 block has Browder addresses on both faces. Check access in March 1947.',[33070])
  }
  if(id==='estimate-7f038957236395'){
-  const source=parkGuide+' D290/14 and D301/8 blocks 56, 72 and 74. Positions fitted from the park edge, approximate across the fold.'
+  const source=parkGuide+' Sanborn 1950 vol. 1 sheets 62 and 81. D290/14 and D301/8 blocks 56, 72 and 74. Positions fitted from the park edge, approximate across the fold.'
   bridge('eakin','Gano to Eakin',[proxy(106377).at(-1),proxy(106377)[0],proxy(32097)[0],[3560,1322]],26,source,
    'Follow the bend beside the park past the 1500 and 1400 faces. Retain the Gano arm, excluding the modern return 82818. Check the Eakin corner and creek grade.',[106377,32097])
   bridge('pocahontas','Eakin to Pocahontas',[[3073,925]],26,source,
@@ -252,7 +252,7 @@ if(slug==='parry'){
  run('ann','Peak to Ann',east.slice(6,8),40,'Modern 1952 fork. Do not add directional widths. Use the Ann approach.')
  run('carroll','Ann to Carroll',east.slice(7),40,'Check both faces at Lindsley. Later 2006 section only.')
  run('bank','Carroll east approach to Bank',modernPath(31647),26,'4508 through 4539 on both sides before Bank. Check offset against plat.')
- run('caldwell','Bank east approach to Caldwell',[...modernPath(43196),north[0]],30,'1950 pavement via 43196 and 43197. Check offset before joining.')
+ run('caldwell','Bank east approach to Caldwell',[...modernPath(43196),north[0]],30,'1950 pavement via 43196 and 43197. Sanborn 1950 sheet 369 shows the transfer along Bank. Verify exact corners on the plat.')
  for(const [i,key,block] of [[0,'fitzhugh','Caldwell to Fitzhugh'],[1,'barry','Fitzhugh to Barry'],[2,'mary','Barry to St Mary'],[3,'henderson','St Mary to Henderson']])
   run(key,block,north.slice(i,i+2),i<2?30:28,'D301 sheets 8 and 9, blocks 29-31 in roadmap/gis/restore.py. Carry the pre-freeway alignment through Barry. Check both faces against acquisition plans.')
  run('fairview','Henderson to Fairview',[north.at(-1),...modernPath(45499).slice(1)],28,'Use the restored Henderson tie. Check the small displacement against the 1940 pavement record.')
@@ -561,7 +561,7 @@ if(slug==='edgefield'){
  checkDraftTie('jeffersonblvd','Clinton to Edgefield',[-13627,12106],segments.find(s=>s.id==='edgefield-jefferson').trace.at(-1),1)
  assert.equal(segments.at(-1).block,'Clarendon to Nolte')
  const fit=history.find(h=>h.id==='edgefield-belleau')
- fit.sheets+=' D290/11 and D301/7 at block 50.'
+ fit.sheets+=' Sanborn 1950 vol. 5 key, D290/11 and D301/7 at block 50.'
  fit.note='One earlier junction at Kessler. Use the north control and fit the southwest bend into 61313. The directory places the Coombs Creek bridge north of Kessler. Exact bridge position, curve and grade uncertain.'
 }
 if(slug==='beacon'){
@@ -578,7 +578,7 @@ if(slug==='beacon'){
  to('Reiger',[13037,-8909],[88323,30127],[],car)
  to('Columbia',[13335,-8603],[42529,42528],[],car)
  const south='Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.'
- const onward=chain('Columbia',[13335,-8603],source+' D290/8 and D301/4, blocks 57 and 72.',
+ const onward=chain('Columbia',[13335,-8603],source+' Sanborn 1950 vol. 3 sheet 395, D290/8 and D301/4, blocks 57 and 72.',
   'Carry the shared Columbia track junction across to East Side. The plates show one crossing. Exclude the 1968 split as a period control. '+south)
  onward('East Side',[13571,-8273],[88545,30077])
  onward('Alton',[13834,-8017],[30338,30296],[[13701,-8141]])
@@ -787,7 +787,7 @@ if(slug==='colonial'){
  const beyond='Dallas ordinance index pp.42,117,212. Directory 1944â€“45 at 5118 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2855/ and 1955 at 5314 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/43/ .'
  pavementRun('Emery south approach',[['5100 block north',65830,65831]],beyond,'Keep the Emery offset outside stationing. Check 5000 and 5100 block faces on the subdivision plat. No rail extension inferred.')
  reach('hawn','5100 block north to 5200 block south',[proxy(65831).at(-1),proxy(35804)[0]],36,
-  beyond+' D290/15 beyond Emery, D301/8–9 seam. Heading https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2998/ .',
+  beyond+' Sanborn 1950 vol. 4 sheet 499B shows Colonial through Starks to Faye. D290/15 beyond Emery, D301/8–9 seam. Heading https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2998/ .',
   'Interpolate only between the two service road cuts along the mapped avenue beyond Emery. Both surviving tangents agree. No freeway, track or grade inferred. Verify the crossing on a 1947 aerial.',[])
  pavementRun('5200 block south',[['Faye',35804],['Haven',35936]],beyond,'Compare a pre-expressway aerial and the city limit survey with the 1955 listing before assigning the 5300 block end.')
  for(const s of segments)s.basis='44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.'
@@ -861,7 +861,7 @@ if(slug==='myrtle'){
  fittedRun('Exline south',[[12949,7299],[13209,7564],[13448,7804],[13682,8043],[13878,8236],[13935,8310],[14143,8519]],[['Carpenter',1,34665],['Marburg',2,34582],['Southland',3,34949],['Hatcher',4,64324],['Lawrence',6,64325,35054]],src,reason+' Follow p46-myrtle to Lawrence. Zero on 64325. Hatcher now Elsie Faye Heggins, ordinance 29610.')
  const end=src+' Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1545/ at 4905 and Hunter.'
  const hastings=[14310,8690]
- chain('Lawrence',[14143,8519],end+' D290/15 and D301/9 blocks 35 and 36.',
+ chain('Lawrence',[14143,8519],end+' Sanborn 1950 vol. 4 sheet 499D, D290/15 and D301/9 blocks 35 and 36.',
   '4810 and 4815 precede the Hastings side street, then 4901–4905 to Hunter. Fit one corner between the later split ends. Omit the 1972 flare. No further track inferred.')('4800 block end',hastings,[34461],proxy(34461).slice(1,4))
  segments.at(-1).block='Lawrence to Hastings'
  chain('Hastings',hastings,end,'Use a single side street junction at Hastings. Follow the turn toward Hunter on D301/9. Council is a modern control.')('Council',proxy(35153).at(-1),[35153],proxy(35153).slice(1,-1))
@@ -1225,7 +1225,8 @@ if(slug==='browder'){
  assert.deepEqual(segments.at(-1).section.access,[{id:10008378,type:'pedestrian'}])
  assert.deepEqual(segments.at(-1).ties.sort(),['IN-029','IN-063'])
  history[0].note+=' Santa Fe listing places the end between Gould and McKee. Dallas 51791 does not reach the tie. See https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=203 .'
- history[3].note+=' Count pavement 33070 only on the adjoining Cadiz reach.'
+ history[3].note='Continue to Corsicana. Sanborn 1950 sheet 72 identifies Browder on both sides of the crossing. Count pavement 33070 only on the adjoining Cadiz reach.'
+ history[5].note='Sanborn 1950 sheets 59 and 72 place Browder on both sides of Cadiz. Check period access across the junction.'
  history[6].note+=' Modern secondary ways east of the study line do not replace the Marilla control. Check City Hall acquisition plans and index p. 230.'
 }
 if(slug==='murphy'){
@@ -1267,8 +1268,8 @@ if(slug==='parkavenue'){
  assert(!city.signals.some(x=>localSignal(x.name.replace(/park ave/i,'parkavenue'))))
  assert.equal(segments[8].section.readings.find(r=>r.id===106813).widthFt,null)
  assert.deepEqual(north.comparison.ways,[618616666])
- history[8].note+=' '+parkGuide+' supports the Park name via Canton and Cadiz. The 1937 crossing order differs. CBD 1050.04 reports 30 ft versus 26 on 32205 dated 1957. Keep separate from the other Marilla approach.'
- history[9].note+=' '+parkGuide+' lists power distribution opposite the even-numbered businesses. Check block 53 and park acquisition plans. Exclude modern dead ends and service way 450849624.'
+ history[8].note='Sanborn 1950 sheet 61 shows 800 Park facing the triangular junction and the rail line on Marilla. '+parkGuide+' supports the Park name via Canton and Cadiz. The 1937 crossing order differs. CBD 1050.04 reports 30 ft versus 26 on 32205 dated 1957. Keep separate from the other Marilla approach.'
+ history[9].note='Sanborn 1950 sheet 60 shows 525 Park at Marilla. Keep the turn outside Park stationing. '+parkGuide+' lists power distribution opposite the even-numbered businesses. Check block 53 and park acquisition plans. Exclude modern dead ends and service way 450849624.'
  history[10].note+=' '+parkGuide+' gives Wood as the start. Trezevant and Cochran at 417-423. Modern 68359 and service way 618616666 stop short of Wood. Extrapolated width only.'
 }
 // Check each section before copying a visitor draft, including one-block streets.
