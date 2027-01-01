@@ -3420,7 +3420,10 @@
     {
       "from": "bryan-swiss-end",
       "to": "bryan-greenville-start",
-      "ft": 1957.02
+      "ft": 1957.02,
+      "kind": "separate runs",
+      "source": "D301/4 blocks 26–28 and Matilda ties",
+      "reason": "Bryan Street and Bryan Parkway run parallel. The endpoints belong to separate streets."
     }
   ]
 }

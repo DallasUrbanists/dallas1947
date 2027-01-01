@@ -1,6 +1,8 @@
+import {reviewedBreaks} from '../tools/street-breaks.mjs'
 // Check the actual Atlas payload after building, including streets that
 // consist of a mixture of transit fits, graph estimates and survey blocks.
 import fs from 'node:fs'
+import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 const html=fs.readFileSync('dist/atlas/index.html','utf8')
 function embedded(name){
@@ -49,6 +51,11 @@ for(const row of rows){
  assert(labels.size<=1,name+' has competing map names: '+[...labels].join(', '))
  const paths=matches.flatMap(f=>f.paths)
  const draft=JSON.parse(fs.readFileSync('atlas/drafts/'+row.draft+'-draft.json'))
+ if(process.argv.includes('--replay')){
+  fs.mkdirSync('reports',{recursive:true})
+  execFileSync(process.execPath,['tools/street-draft.mjs',row.draft],{stdio:['ignore','ignore','inherit']})
+  assert.deepEqual(JSON.parse(fs.readFileSync('reports/'+row.draft+'-draft.json')),draft,name+' draft replay')
+ }
  assert.deepEqual(row.sections.map(s=>s.points),draft.segments.map(s=>s.trace),name+' thumbnail')
  const gaps=[]
  for(let i=1;i<row.sections.length;i++){
@@ -58,8 +65,34 @@ for(const row of rows){
   assert(!connected(paths,a,b),name+' has a World Map path across '+a+' to '+b+' — review the source and reconcile the draft')
  }
  assert.deepEqual(gaps,draft.gaps.map(g=>[g.from,g.to,g.ft]),name+' break inventory')
+ assert.deepEqual(draft.gaps,reviewedBreaks(row.draft,draft.gaps),name+' evidence and decision')
  breaks+=gaps.length
  sections+=row.sections.length
+}
+// A changed gap inventory must not silently erase a recovered run. Check
+// the actual published section order, ties and intermediate control points.
+for(const [slug,start,end,ties] of [
+ ['browder','Parker','Blakeney',[[3354,3145],[3236.678,3026.045],[3097,2931]]],
+ ['browder','Blakeney','Canton',[[1595,1340],[1523,1277],[1381,1128]]],
+ ['parkavenue','Beaumont','Cadiz',[[3991.836,1586.778],[3560,1322],[3073,925],[2803,663]]],
+ ['edgefield','Clinton','Colorado',[[-13229.761,5455.353],[-13287,5584],[-13442.394,5701.143]]],
+ ['beacon','Reiger','East Side',[[13335,-8603]]],
+ ['colonial','Emery south approach','Faye',[[12219.799,11659.721],[12356.391,11829.1]]],
+ ['myrtle','Lawrence','Council',[[14310,8690]]]
+]){
+ const {sections}=rows.find(r=>r.draft===slug)
+ const i=sections.findIndex(s=>s.block.startsWith(start+' to '))
+ const j=sections.findIndex(s=>s.block.endsWith(' to '+end))
+ assert(i>=0&&j>i,slug+' missing reviewed blocks')
+ const run=sections.slice(i,j+1)
+ for(let n=1;n<run.length;n++)assert.deepEqual(run[n-1].points.at(-1),run[n].points[0],slug+' at '+run[n].block)
+ const path=[run[0].points[0],...run.flatMap(s=>s.points.slice(1))]
+ let cursor=0
+ for(const p of ties){
+  const next=path.findIndex((q,k)=>k>=cursor&&distance(p,q)<.01)
+  assert(next>=0,slug+' lost control '+p)
+  cursor=next+1
+ }
 }
 for(const slug of ['cedarsprings','harwood']){
  const row=rows.find(r=>r.draft===slug)

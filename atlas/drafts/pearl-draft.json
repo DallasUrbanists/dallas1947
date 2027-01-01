@@ -1249,7 +1249,9 @@
       "from": "dt-pearl-main-elm-end",
       "to": "dt-pearln-elm-pacific-start",
       "ft": 98.43,
-      "reason": "Offset at Elm. The two corners are distinct. Turning access unknown."
+      "kind": "offset",
+      "source": "Elm IN-052 and IN-053",
+      "reason": "The two Pearl corners on Elm are distinct. Turning access uncertain."
     }
   ]
 }

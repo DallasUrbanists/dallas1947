@@ -1389,7 +1389,10 @@
     {
       "from": "dt-akard-jackson-commerce-end",
       "to": "dt-akardn-commerce-main-start",
-      "ft": 65.63
+      "ft": 65.63,
+      "kind": "offset",
+      "source": "Commerce IN-027 and IN-028",
+      "reason": "Separate Akard corners at Commerce. Turning access uncertain."
     }
   ]
 }

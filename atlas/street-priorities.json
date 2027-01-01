@@ -559,13 +559,13 @@
       "unconfirmed": [],
       "jobStatus": "complete",
       "draft": "stpaul",
-      "note": "Check the 1947 guide and City Park plats for reopening between Pocahontas and Gano. Resolve Beaumont–Corinth and the former Sealy end beyond Kelly with Sanborn sheets and ordinance index p. 152. Compare p. 125 with the 1941 McKinney listings before extending toward Cedar Springs. Verify pre-freeway grades on D290.",
+      "note": "Check the 1947 guide and City Park plats for reopening between Pocahontas and Gano. Check blocks 33 and 48 on D301 sheet 8 between Beaumont and Corinth and the former Sealy end beyond Kelly with Sanborn sheets and ordinance index p. 152. Compare p. 125 with the 1941 McKinney listings before extending toward Cedar Springs. Verify pre-freeway grades on D290.",
       "visitor": {
         "slug": "stpaul",
         "name": "St. Paul Street",
         "type": "Street",
         "story": "Film exchanges clustered near Wood, a few blocks south of Titche-Goettinger at Elm. Farther south, the 1941 directory says the street did not open through from Pocahontas to Gano. The stretch from Corinth toward Santa Fe once went by Sealy.",
-        "limits": "The map leaves the reported closure open as a gap. Another gap between Beaumont and Corinth marks an uncertain route. The directory names Santa Fe but lists Kelly last. The map stops at Kelly and McKinney. The outer widths and the corner at Pocahontas are estimates.",
+        "limits": "City Park lay between Pocahontas and Gano. We have no date for a reopening. Between Beaumont and Corinth the maps show blocks across the line, and the directory jumps from 1718 to the 2100 block. The map stops at Kelly and McKinney. The outer widths and the Pocahontas corner are estimates.",
         "directory": {
           "label": "Dallas City Directory, 1941, p. 1323",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/"
@@ -773,13 +773,13 @@
       "unconfirmed": [],
       "jobStatus": "complete",
       "draft": "browder",
-      "note": "Check the Santa Fe end against the Sears abandonment plat (ordinance index p. 203). Resolve Beaumont–McKee and Corsicana–Cadiz on D290 sheet 14 and Sanborn, including the unnamed opening. Check City Hall and Commerce access against p. 230 and traffic orders.",
+      "note": "Check the Santa Fe end against the Sears abandonment plat (ordinance index p. 203). Check the McKee bend and the name and access between Corsicana and Cadiz on Sanborn sheets. Verify City Hall and Commerce access against p. 230 and traffic orders.",
       "visitor": {
         "slug": "browder",
         "name": "Browder Street",
         "type": "Street",
         "story": "Browder ran south from Commerce past the Interurban Building and through what became the City Hall site. The 1944–45 guide places its far end on Santa Fe Avenue between Gould and McKee. The map stops at Parker, short of that end.",
-        "limits": "The southern line uses later streets as a guide. Gaps at Beaumont to McKee and Corsicana to Cadiz show where the route is uncertain. The opening south of Corsicana may have had another name. Today’s pedestrian block near Commerce tells us little about traffic in 1947.",
+        "limits": "The maps show a road between Beaumont and McKee and an opening between Corsicana and Cadiz. We follow both. The exact turn at McKee, the name of the opening and traffic access in 1947 remain uncertain. Today’s pedestrian block near Commerce tells us little about traffic in 1947.",
         "directory": {
           "label": "Dallas City Directory, 1944–45, p. 1440",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3213/"
@@ -916,13 +916,13 @@
       "unconfirmed": [],
       "jobStatus": "complete",
       "draft": "parkavenue",
-      "note": "Check Santa Fe valuation maps beyond Kelly, both Corinth approaches on pre-1955 plans, City Park plats from Gano to St Louis and the Marilla triangle on sheet 14 against 1947 aerials. Verify Wood access and both faces on sheets 15 and 60. Register and export only after resolving continuity.",
+      "note": "Check Santa Fe valuation maps beyond Kelly. Verify the Corinth jog, the fitted Eakin bend and the Canton and Marilla triangle on park plats and 1947 aerials. Verify Wood access and both faces on sheets 15 and 60.",
       "visitor": {
         "slug": "parkavenue",
         "name": "Park Avenue",
         "type": "Avenue",
         "story": "Park Avenue began at Wood, one block west of Harwood. Trezevant and Cochran stood at Young. Farther south the 1939 directory puts a film distributor at 508 and a power company department across the street. Both the 1939 and 1955 guides point toward the Santa Fe railway.",
-        "limits": "The map stops at Kelly, short of a confirmed railway entrance. It leaves gaps at Corinth, between Gano and St. Louis near City Park, and between Canton and Marilla. The guides disagree on the order of crossings near Marilla. Modern widths of 26 to 30 feet are estimates for 1947. Only a short service road remains north of Young.",
+        "limits": "Between Gano and St. Louis the line follows the edge of City Park past Eakin and Pocahontas. The bend is approximate. Park meets Corinth at two different corners. At the Canton and Marilla triangle we still need to identify which turn belonged to Park. The map stops at Kelly, short of the railway. Widths are estimates.",
         "directory": {
           "label": "Dallas City Directory, 1939, Park Avenue",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/"
@@ -1041,7 +1041,7 @@
         "name": "Parry Avenue",
         "type": "Avenue",
         "story": "The 1934–35 directory follows Parry from Oakland to Graham. Between First and Exposition a beauty shop, cafeteria and grocer stood close together. Farther along, the Fair Theatre was at 3711. The map follows the streetcar bend by Commerce and the earlier street through Barry, where the freeway later cut across the neighborhood.",
-        "limits": "The map starts at Second. We still need to establish how much of the older Oakland approach survived changes at Fair Park. Two gaps at Carroll and Bank mark uncertain crossings. The bend at Commerce is approximate. Widths come from the streetcar model and later pavement records. The businesses describe the earlier directory year.",
+        "limits": "The map starts at Second. We still need to establish how much of the older Oakland approach survived changes at Fair Park. At Carroll, Lindsley branches away. Parry shifts along Carroll and again at Bank. The exact corners are estimates. The bend at Commerce is approximate. Widths come from the streetcar model and later pavement records. The businesses describe the earlier directory year.",
         "directory": {
           "label": "Dallas City Directory, 1934–35, p. 1871",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1877/"
@@ -1444,13 +1444,13 @@
       "unconfirmed": [],
       "jobStatus": "complete",
       "draft": "edgefield",
-      "note": "Compare Stafford and Commerce with route 35 and West Dallas plats. Resolve both offsets on pre-turnpike bridge plans. Check the Green spur and Seventh to Kings Highway against D53 and D608. Date the extension beyond Nolte on Elmwood plats and 1949 paving orders before using Illinois or Kiest.",
+      "note": "Compare Stafford and Commerce with route 35 and West Dallas plats. Check the Fort Worth jog, Coombs Creek bridge and fitted Kessler bend on pre-turnpike plans. Check the Green spur and Seventh to Kings Highway against D53 and D608. Date the extension beyond Nolte on Elmwood plats and 1949 paving orders before using Illinois or Kiest.",
       "visitor": {
         "slug": "edgefield",
         "name": "Edgefield Avenue",
         "type": "Avenue",
         "story": "Tenth Street divided North and South Edgefield. The 1944–45 directory records West Commerce, where a bus turned toward Walmsley. A later guide gives Stafford as the northern end. In Oak Cliff the avenue bent near Kings Highway and crossed Jefferson on its way to Clarendon.",
-        "limits": "The gaps at Fort Worth Avenue and Kessler Parkway mark uncertain connections. The turnpike came later. The directory continues beyond Nolte, where this map stops. The widths are estimates.",
+        "limits": "Edgefield met Fort Worth Avenue at two different corners. At Kessler the earlier map shows one junction. We follow the bend toward Belleau, but the curve and the site of the bridge over Coombs Creek are approximate. The directory continues beyond Nolte, where the map stops. Widths are estimates.",
         "directory": {
           "label": "1944–45 directory for both directions",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/"
@@ -1489,13 +1489,13 @@
       "unconfirmed": [],
       "jobStatus": "complete",
       "draft": "beacon",
-      "note": "Check the Live Oak block and Bryan name on 1947 plats. Date the Junius paving from acceptance records. Resolve the 86 ft Columbia offset on track plans and the Santa Fe grade on railroad sheets. Check Ash and the East Grand fire station against index pp.39,45,199 and date Samuell on highway plans.",
+      "note": "Check the Live Oak block and Bryan name on 1947 plats. Date the Junius paving from acceptance records. Check the shared Columbia corner on track plans and the Santa Fe grade on railroad sheets. Check Ash and the East Grand fire station against index pp.39,45,199 and date Samuell on highway plans.",
       "visitor": {
         "slug": "beacon",
         "name": "Beacon Avenue",
         "type": "Avenue",
         "story": "Columbia divided North and South Beacon Avenue. Buses used the stretch between Bryan Parkway and Gaston. Streetcars turned between Tremont and Columbia, passing Reiger along the way. South Beacon reached East Grand near a fire station. Dallas now calls the road Beacon Street.",
-        "limits": "The map starts at Bryan Parkway. The block toward Live Oak and the southern extension to Samuell need dating. The two approaches at Columbia are about 86 feet apart on the map. The crossing at Santa Fe and the estimated widths need checking.",
+        "limits": "We use one crossing at Columbia, as the earlier maps show. The precise turn, the Santa Fe crossing and the widths need checking. The map starts at Bryan Parkway. We still need dates for the block toward Live Oak and the extension to Samuell.",
         "directory": {
           "label": "1944–45 directory for Beacon Avenue",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/"
@@ -1779,14 +1779,14 @@
       ],
       "unconfirmed": [],
       "jobStatus": "complete",
-      "note": "26 sections. Check Grand and both faces on assessment plats, the park crossing at Lenway and the Emery terminal on D560 and track sheets, the 298 ft offset on subdivision plats, the 218 ft Hawn gap on pre-expressway aerials and Haven on the city limit survey. Check Hatcher width against paving records.",
+      "note": "27 sections. Check Grand and both faces on assessment plats, the park crossing at Lenway and the Emery terminal on D560 and track sheets. Verify the offset on subdivision plats and the estimated crossing on a pre-expressway aerial. Check Haven on the city limit survey and Hatcher width against paving records.",
       "draft": "colonial",
       "visitor": {
         "slug": "colonial",
         "name": "Colonial Avenue",
         "type": "Avenue",
         "story": "Colonial ran from Grand past Park Row and Forest. Near Lenway the old street crossed ground now occupied by the freeway. Streetcars followed Colonial toward Emery. A directory entry at 5118 shows that addresses continued beyond the streetcar stop.",
-        "limits": "The map leaves two gaps south of the stop. We still need to locate the turn at Emery and the crossing where the expressway runs today. A later directory lists 5314 Colonial, but the exact end near Haven in 1947 remains uncertain.",
+        "limits": "Colonial shifted about 300 feet along Emery. Beyond that turn we estimate the short stretch where the expressway runs today. A later directory lists 5314 Colonial, but the exact end near Haven in 1947 remains uncertain.",
         "directory": {
           "label": "1944–45 directory at 5118 Colonial",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2855/"
@@ -1878,7 +1878,7 @@
         "name": "Myrtle Street",
         "type": "Street",
         "story": "From Logan, Myrtle ran past the pipe company and crossed Forest. Streetcars followed Myrtle toward Lawrence, shifting along Exline between two stretches of track. Shops and homes continued past the car stop into the 4900 block.",
-        "limits": "Clarence is placed halfway between Coombs and Grand until a plat locates it. The directory names Inez as the end but lists Hunter after 4905. The map separates two approaches near Hastings. The modern road by Rochester is outside this reconstruction.",
+        "limits": "Clarence is placed halfway between Coombs and Grand until a plat locates it. The map uses one estimated corner at Hastings, where the directory continues into the 4900 block. The guide names Inez as the end but lists Hunter after 4905. The modern road by Rochester is outside this reconstruction.",
         "directory": {
           "label": "1944–45 directory from Logan",
           "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/"

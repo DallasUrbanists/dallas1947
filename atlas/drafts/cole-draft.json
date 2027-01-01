@@ -1593,7 +1593,9 @@
       "from": "cole-lemmon-end",
       "to": "cole-lemmon-east-start",
       "ft": 239.71,
-      "reason": "The transit line turns along Lemmon between Cole approaches. Exclude that shared turn from Cole stationing."
+      "kind": "offset",
+      "source": "D301/4–5 and the Lemmon approach in the transit fit",
+      "reason": "Streetcars turned along Lemmon between the Cole approaches."
     }
   ]
 }

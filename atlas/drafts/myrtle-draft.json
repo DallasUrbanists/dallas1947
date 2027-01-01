@@ -175,14 +175,14 @@
     },
     {
       "id": "myrtle-4800-block-end",
-      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1545/ at 4905 and Hunter.",
-      "note": "Bound 4810 and 4815 with the modern block. Verify Hastings on a plat before joining the offset. No further track inferred.",
+      "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1545/ at 4905 and Hunter. D290/15 and D301/9 blocks 35 and 36.",
+      "note": "4810 and 4815 precede the Hastings side street, then 4901–4905 to Hunter. Fit one corner between the later split ends. Omit the 1972 flare. No further track inferred.",
       "measured1947WidthFt": null
     },
     {
       "id": "myrtle-council",
       "sheets": "1944â€“45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/ and /1380/ Logan to Inez. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1704/ excludes West Dallas. Ordinance index pp.70,96,238. D301/8, D444, D457, D153/154 and D560. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1545/ at 4905 and Hunter.",
-      "note": "Check the Inez heading against Hunter after 4905 and the Marne change on renaming plats. Marder is a modern limit only. Exclude Rochester and private way 463495153.",
+      "note": "Use a single side street junction at Hastings. Follow the turn toward Hunter on D301/9. Council is a modern control.",
       "measured1947WidthFt": null
     },
     {
@@ -1789,20 +1789,8 @@
           8627.417
         ],
         [
-          14263.727,
-          8641.608
-        ],
-        [
-          14273.378,
-          8655.617
-        ],
-        [
-          14280.632,
-          8671.372
-        ],
-        [
-          14288.039,
-          8690.73
+          14310,
+          8690
         ]
       ],
       "ties": [],
@@ -1814,18 +1802,15 @@
         [],
         [],
         [],
-        [],
-        [],
-        [],
         []
       ],
       "basis": "Modern pavement proxy only. Period grade, access, walks and curbs unknown.",
       "stationFt": [
         9517.33,
-        9745.01
+        9756.78
       ],
       "section": {
-        "block": "Lawrence to 4800 block end",
+        "block": "Lawrence to Hastings",
         "provisionalFt": 44,
         "readings": [
           {
@@ -1857,8 +1842,8 @@
       "to": "myrtle-council-end",
       "trace": [
         [
-          14333.252,
-          8689.492
+          14310,
+          8690
         ],
         [
           14353.723,
@@ -1892,11 +1877,11 @@
       ],
       "basis": "Modern pavement proxy only. Period grade, access, walks and curbs unknown.",
       "stationFt": [
-        9745.01,
-        9899.19
+        9756.78,
+        9926.99
       ],
       "section": {
-        "block": "4900 block start to Council",
+        "block": "Hastings to Council",
         "provisionalFt": 18,
         "readings": [
           {
@@ -1973,8 +1958,8 @@
       ],
       "basis": "Modern pavement proxy only. Period grade, access, walks and curbs unknown.",
       "stationFt": [
-        9899.19,
-        10084.08
+        9926.99,
+        10111.88
       ],
       "section": {
         "block": "Council to Marder approach",
@@ -2009,13 +1994,9 @@
       "from": "myrtle-exline-north-end",
       "to": "myrtle-carpenter-start",
       "ft": 234.76,
-      "reason": "Exline carries the offset between the two Myrtle approaches."
-    },
-    {
-      "from": "myrtle-4800-block-end-end",
-      "to": "myrtle-council-start",
-      "ft": 45.23,
-      "reason": "Modern 4800 and 4900 block lines diverge near the Hastings listing. Check the subdivision plat."
+      "kind": "offset",
+      "source": "D301/9 blocks 15 and 23, p46-exline",
+      "reason": "The streetcar turns along Exline between the two Myrtle approaches."
     }
   ]
 }

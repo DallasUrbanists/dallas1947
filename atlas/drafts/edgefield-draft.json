@@ -118,19 +118,19 @@
     {
       "id": "edgefield-clinton",
       "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
-      "note": "Study line only through the 1966 turnpike works. Check the pre-turnpike alignment on bridge sheets before joining either offset. Exclude freeway lanes.",
+      "note": "Study line only through the 1966 turnpike works. Preserve the Fort Worth jog. Check bridge sheets for the Kessler fit. Exclude freeway lanes.",
       "measured1947WidthFt": null
     },
     {
       "id": "edgefield-kessler-north-approach",
       "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
-      "note": "Study line only through the 1966 turnpike works. Check the pre-turnpike alignment on bridge sheets before joining either offset. Exclude freeway lanes.",
+      "note": "Study line only through the 1966 turnpike works. Preserve the Fort Worth jog. Check bridge sheets for the Kessler fit. Exclude freeway lanes.",
       "measured1947WidthFt": null
     },
     {
       "id": "edgefield-belleau",
-      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
-      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. Exclude alternate spur 49501. Tenth divides the directional names.",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35. D290/11 and D301/7 at block 50.",
+      "note": "One earlier junction at Kessler. Use the north control and fit the southwest bend into 61313. The directory places the Coombs Creek bridge north of Kessler. Exact bridge position, curve and grade uncertain.",
       "measured1947WidthFt": null
     },
     {
@@ -711,7 +711,7 @@
         3509.24
       ],
       "section": {
-        "block": "Clinton to Kessler north approach",
+        "block": "Clinton to Kessler",
         "provisionalFt": 36,
         "readings": [
           {
@@ -798,6 +798,22 @@
       "to": "edgefield-belleau-end",
       "trace": [
         [
+          -13229.761,
+          5455.353
+        ],
+        [
+          -13239,
+          5518
+        ],
+        [
+          -13287,
+          5584
+        ],
+        [
+          -13390,
+          5646
+        ],
+        [
           -13442.394,
           5701.143
         ],
@@ -874,15 +890,19 @@
         [],
         [],
         [],
+        [],
+        [],
+        [],
+        [],
         []
       ],
       "basis": "Modern pavement analogue from 61313. Period width, grade, traffic and walks unknown.",
       "stationFt": [
         3509.24,
-        3900.51
+        4241.73
       ],
       "section": {
-        "block": "Kessler south approach to Belleau",
+        "block": "Kessler to Belleau",
         "provisionalFt": 30,
         "readings": [
           {
@@ -994,8 +1014,8 @@
       ],
       "basis": "Modern pavement analogue from 88335. Period width, grade, traffic and walks unknown.",
       "stationFt": [
-        3900.51,
-        4484.54
+        4241.73,
+        4825.76
       ],
       "section": {
         "block": "Belleau to Colorado",
@@ -1051,8 +1071,8 @@
       ],
       "basis": "Modern pavement analogue from 49268. Period width, grade, traffic and walks unknown.",
       "stationFt": [
-        4484.54,
-        5262.72
+        4825.76,
+        5603.94
       ],
       "section": {
         "block": "Colorado to Temple",
@@ -1102,8 +1122,8 @@
       ],
       "basis": "Modern pavement analogue from 49524. Period width, grade, traffic and walks unknown.",
       "stationFt": [
-        5262.72,
-        5965.21
+        5603.94,
+        6306.43
       ],
       "section": {
         "block": "Temple to Stewart",
@@ -1153,8 +1173,8 @@
       ],
       "basis": "Modern pavement analogue from 68587. Period width, grade, traffic and walks unknown.",
       "stationFt": [
-        5965.21,
-        6499.66
+        6306.43,
+        6840.88
       ],
       "section": {
         "block": "Stewart to Green",
@@ -1219,8 +1239,8 @@
       ],
       "basis": "Modern pavement analogue from 68959. Period width, grade, traffic and walks unknown.",
       "stationFt": [
-        6499.66,
-        6961.87
+        6840.88,
+        7303.09
       ],
       "section": {
         "block": "Green to Kings Highway",
@@ -1297,8 +1317,8 @@
       ],
       "basis": "Streetcar estimate from p47-taft. Track spacing and curbs unknown.",
       "stationFt": [
-        6961.87,
-        7172.62
+        7303.09,
+        7513.84
       ],
       "section": {
         "block": "Kings Highway to Taft",
@@ -1379,8 +1399,8 @@
       ],
       "basis": "Streetcar estimate from p47-taft. Track spacing and curbs unknown.",
       "stationFt": [
-        7172.62,
-        7727.64
+        7513.84,
+        8068.86
       ],
       "section": {
         "block": "Taft to Ranier",
@@ -1430,8 +1450,8 @@
       ],
       "basis": "Streetcar estimate from p47-taft. Track spacing and curbs unknown.",
       "stationFt": [
-        7727.64,
-        8228.98
+        8068.86,
+        8570.2
       ],
       "section": {
         "block": "Ranier to Davis",
@@ -1491,8 +1511,8 @@
       ],
       "basis": "Streetcar estimate from p47-taft. Track spacing and curbs unknown.",
       "stationFt": [
-        8228.98,
-        8412.05
+        8570.2,
+        8753.27
       ],
       "section": {
         "block": "Davis to Seventh",
@@ -1542,8 +1562,8 @@
       ],
       "basis": "Modern pavement analogue from 61353. Period width, grade, traffic and walks unknown.",
       "stationFt": [
-        8412.05,
-        8726.46
+        8753.27,
+        9067.68
       ],
       "section": {
         "block": "Seventh to Eighth",
@@ -1598,8 +1618,8 @@
       ],
       "basis": "Modern pavement analogue from 65540. Period width, grade, traffic and walks unknown.",
       "stationFt": [
-        8726.46,
-        9343.79
+        9067.68,
+        9685
       ],
       "section": {
         "block": "Eighth to Ninth",
@@ -1655,8 +1675,8 @@
       ],
       "basis": "Modern pavement analogue from 50659. Period width, grade, traffic and walks unknown.",
       "stationFt": [
-        9343.79,
-        9814.81
+        9685,
+        10156.03
       ],
       "section": {
         "block": "Ninth to Tenth",
@@ -1709,8 +1729,8 @@
       ],
       "basis": "Modern pavement analogue from 60719. Period width, grade, traffic and walks unknown.",
       "stationFt": [
-        9814.81,
-        10116.71
+        10156.03,
+        10457.93
       ],
       "section": {
         "block": "Tenth to Jefferson",
@@ -1768,8 +1788,8 @@
       ],
       "basis": "Modern pavement analogue from 61424. Period width, grade, traffic and walks unknown.",
       "stationFt": [
-        10116.71,
-        10544.02
+        10457.93,
+        10885.24
       ],
       "section": {
         "block": "Jefferson to Wentworth",
@@ -1825,8 +1845,8 @@
       ],
       "basis": "Modern pavement analogue from 61434. Period width, grade, traffic and walks unknown.",
       "stationFt": [
-        10544.02,
-        11232.47
+        10885.24,
+        11573.69
       ],
       "section": {
         "block": "Wentworth to Twelfth",
@@ -1881,8 +1901,8 @@
       ],
       "basis": "Modern pavement analogue from 61435. Period width, grade, traffic and walks unknown.",
       "stationFt": [
-        11232.47,
-        11942.73
+        11573.69,
+        12283.95
       ],
       "section": {
         "block": "Twelfth to Brooklyn",
@@ -1948,8 +1968,8 @@
       ],
       "basis": "Modern pavement analogue from 61103. Period width, grade, traffic and walks unknown.",
       "stationFt": [
-        11942.73,
-        12715.52
+        12283.95,
+        13056.74
       ],
       "section": {
         "block": "Brooklyn to Burlington",
@@ -2021,8 +2041,8 @@
       ],
       "basis": "Modern pavement analogue from 94558. Period width, grade, traffic and walks unknown.",
       "stationFt": [
-        12715.52,
-        13511.69
+        13056.74,
+        13852.91
       ],
       "section": {
         "block": "Burlington to Clarendon",
@@ -2089,8 +2109,8 @@
       ],
       "basis": "Modern pavement analogue from 67810. Period width, grade, traffic and walks unknown.",
       "stationFt": [
-        13511.69,
-        13966.74
+        13852.91,
+        14307.96
       ],
       "section": {
         "block": "Clarendon to Nolte",
@@ -2125,13 +2145,9 @@
       "from": "edgefield-fort-worth-east-approach-end",
       "to": "edgefield-clinton-start",
       "ft": 374.65,
-      "reason": "Fort Worth Avenue offset. Check the two corners on the highway plat."
-    },
-    {
-      "from": "edgefield-kessler-north-approach-end",
-      "to": "edgefield-belleau-start",
-      "ft": 325,
-      "reason": "Kessler Parkway offset. Check the earlier bridge and creek alignment."
+      "kind": "offset",
+      "source": "D290/11 blocks 43 and 50, D301/7 blocks 48 and 50",
+      "reason": "Edgefield changes sides of the block along Fort Worth Avenue. Check the two corners on the highway plat."
     }
   ]
 }

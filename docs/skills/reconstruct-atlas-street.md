@@ -137,7 +137,16 @@ See the [continuity review](../atlas-street-continuity.md) for worked examples a
 1. Run the entire corridor through the World Map search. Compare bare names, abbreviations, directional forms, ordinal numbers and names used by adjacent routes. Inspect both the named network and transit fits in roadmap/fleet.js. The name index alone misses transit links. Compare the shapes and endpoints of adjoining objects, including interior vertices and clipped estimates. Check for forks, doubled approaches and joins that skip a junction.
 2. Trace each thumbnail break in both directions. Consult the period evidence, adjacent drafts, plan paths and rejected records. On Cedar Springs, estimate-51182823db73f5 carries the bend. Route 25 supplies evidence for a crossing but its link-18 diagonal bypasses Bowen. Follow plan 291.02 provisionally to the route 8 tie. Record the proxy, rejected alternative, station limits and next source. On Cole the transit turn belongs to Lemmon. A route alone cannot establish continuous pavement. Preserve documented breaks and distinguish separate streets such as Bryan Parkway.
 3. Review aliases explicitly in atlas/map-streets.mjs. Keep the raw name in the register and search index. Use streetTitle for the full World Map name across confirmed pieces. Preserve game and service geometry. Run node tests/cards-browser.cjs to check compact locator labels at Magnolia and the Adolphus. Derive separate stretches from endpoint coordinates. Label offsets in visitor limits even when both tips name the same cross street. Regenerate all affected drafts with tools/street-draft.mjs and compare station totals, approach IDs, history, access, gaps and neighboring ties.
-4. After building, run node tests/street-continuity.mjs across all drafts and node tests/street-continuity-browser.cjs at both widths. Add tests for any new exception. Inspect the actual selected title and path on both sides of each repair, search the former spelling and compare the directory thumbnail and direct page. Repeat both visitor browser tests against the live Atlas URL after publication.
+4. After building, run `node tests/street-continuity.mjs --replay` across all drafts and node tests/street-continuity-browser.cjs at both widths. Add tests for any new exception. Inspect the actual selected title and path on both sides of each repair, search the former spelling and compare the directory thumbnail and direct page. Repeat both visitor browser tests against the live Atlas URL after publication.
+
+### Decide each break before accepting a draft
+
+1. List adjacent endpoints in drawing order with both block names, stable IDs, coordinates and straight separation. Check which direction each run was traced. Reversing West Seventh changes the distance to the next list entry without changing the street. Never use a distance cutoff for joining.
+2. Read the directory on both sides of the suspected break, including the cross street and addresses beyond a terminal. Compare the block faces, street order and approaches on an earlier and a later map. Check the date of the underlying plan. Inspect the neighboring sheet at a fold. Compare the original sheet with the registered overlay before using a pixel position. A seam, an address jump, or through numbering alone cannot prove a closure or a crossing.
+3. Identify what occupies the ground between the tips. Test a shared cross street, fork, divided approach, rail or freeway cut, intervening block, and independent namesake. Compare both tangent directions and nearby graph vertices. Date the pavement and split geometry separately. Distinguish a reported closure from a probable interruption. For an uncertain turn name the missing evidence and keep it outside stationing.
+4. For a supported repair, insert the missing block or fit the earlier junction **before** comparison and stationing. Use explicit controls and record sources, rejected geometry and remaining uncertainty in history. Keep later pavement as a comparison only. Check for double counting, clipped stubs, reversals, changes to neighbor ties and projected records leaking from adjoining blocks. Add a regression for the recovered sequence and intermediate controls in [the continuity test](../../tests/street-continuity.mjs).
+5. For every remaining break add its two section IDs, distance, classification, locator and explanation to [the review table](../../tools/street-breaks.mjs). The generator checks these in order. A new, removed or moved pair requires fresh review before updating the table. Explain the decision in visitor limits or the story, and update the [individual audit](../atlas-street-continuity.md) when revising a previous decision. A change in draft coverage does not verify historical access or change job eligibility.
+
 
 ## Visitor drafts and completion
 
@@ -231,7 +240,7 @@ For Lane only Commerce-Lane survives the intersection check. Keep Forest Lane an
 
 ### Check both approaches at repeated crossings
 
-On Park Avenue test the two Corinth approaches separately. Keep 82818 and 32923 outside the park gap and exclude 450849624 from the Gano arm. Compare the short surviving service way with the whole Wood block. Check abbreviated AVE estimates as well as Avenue traces.
+On Park Avenue test the two Corinth approaches separately. Use 32923 only as a short guide at St. Louis. Follow the directory and the park edge through Pocahontas and Eakin to Gano. Exclude return 82818 and service way 450849624. Check both legs of the Canton and Marilla triangle. Compare the short surviving service way with the whole Wood block. Check abbreviated AVE estimates as well as Avenue traces.
 
 ### Check the address against the lot
 
@@ -275,7 +284,7 @@ Compare the last stop in both directions with the next directory heading and rur
 
 ### Test opposite address directions and offsets separately
 
-Reverse the north-side pavement paths as whole records when working south through a numbering reset. Check every seam before combining vertices. At Edgefield the Fort Worth and Kessler offsets require separate legs. Do not count a transfer as roadway or carry the turnpike date back to 1947.
+Reverse the north-side pavement paths as whole records when working south through a numbering reset. Check every seam before combining vertices. At Edgefield retain the Fort Worth transfer. D290 sheet 11 shows one Kessler junction, so fit the bend beyond the bridge before using the later Belleau curve. Do not count a transfer as roadway or carry the turnpike date back to 1947.
 
 ### Distinguish close terrain crossings from duplicates
 
@@ -303,7 +312,7 @@ At Beckley reverse the West Colorado paths and follow the East records forward. 
 
 ### Check a lost crossing against a surviving stub
 
-At Colonial compare the Lenway tie in both restored lines with the route 2 fit. Keep 110852 unmatched and test that the park approach has neither pavement nor OSM matches. Check zero readings separately at Hatcher. Compare listings on both sides of a terminal before extrapolating the streetcar line.
+At Colonial compare the Lenway tie in both restored lines with the route 2 fit. Keep 110852 unmatched and test that the park approach has neither pavement nor OSM matches. Check zero readings separately at Hatcher. Compare listings on both sides of a terminal before extrapolating the streetcar line. Beyond Emery verify the road independently of the rail terminal and compare both service-road tangents with D290 sheet 15.
 
 ### Check the last listed house beyond the terminal
 
@@ -311,7 +320,7 @@ At Lindsley compare 7007 on both sides of 1947. Bound the last block separately 
 
 ### Keep the transfer out of the street length
 
-At Myrtle compare both ends of p46-exline against the fitted runs. Use fittedRun to retain intermediate vertices and reject a missed last point. Check each address range against the street names on the pavement. The first 2700 record begins at Grand, halfway to Park Row lies an alley. Check the heading against the final crossing before joining a later private road.
+At Myrtle compare both ends of p46-exline against the fitted runs. Contrast that transfer with Hastings, where a later flare split an earlier side street junction. Use fittedRun to retain intermediate vertices and reject a missed last point. Check each address range against the street names on the pavement. The first 2700 record begins at Grand, halfway to Park Row lies an alley. Check the heading against the final crossing before joining a later private road.
 
 ### Check directional names separately from the spelling
 

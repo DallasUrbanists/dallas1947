@@ -2,10 +2,7 @@
   "review": [],
   "unmatched": {
     "pavement": [
-      82818,
-      106377,
-      32097,
-      32923
+      82818
     ],
     "ways": [
       450849624
@@ -42,9 +39,27 @@
       "measured1947WidthFt": null
     },
     {
+      "id": "parkavenue-eakin",
+      "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ D290/14 and D301/8 blocks 56, 72 and 74. Positions fitted from the park edge, approximate across the fold.",
+      "note": "Follow the bend beside the park past the 1500 and 1400 faces. Retain the Gano arm, excluding the modern return 82818. Check the Eakin corner and creek grade.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parkavenue-pocahontas",
+      "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ D290/14 and D301/8 blocks 56, 72 and 74. Positions fitted from the park edge, approximate across the fold.",
+      "note": "1324 and the 1300 block lie between Eakin and Pocahontas. Follow the boundary of City Park along block 72. Verify both corner positions.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "parkavenue-st-louis",
+      "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ D290/14 and D301/8 blocks 56, 72 and 74. Positions fitted from the park edge, approximate across the fold.",
+      "note": "Use the north stub only to guide the line through the 1100 and 1200 blocks. The 1939 listing gives 1116 and 1224. Check access on both sides.",
+      "measured1947WidthFt": null
+    },
+    {
       "id": "estimate-7f038957236395",
       "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/",
-      "note": "Modern estimate between directory crossings. Via Corsicana to St Louis. CBD 1050.02 lists 30 ft against 26 in pavement. Stop before the park and check park plans.",
+      "note": "Modern estimate between directory crossings. Via Corsicana to St Louis. CBD 1050.02 lists 30 ft against 26 in pavement. Check the park boundary south of St Louis.",
       "measured1947WidthFt": null
     },
     {
@@ -388,6 +403,166 @@
       }
     },
     {
+      "id": "parkavenue-eakin",
+      "from": "parkavenue-eakin-start",
+      "to": "parkavenue-eakin-end",
+      "trace": [
+        [
+          3991.836,
+          1586.778
+        ],
+        [
+          3893.08,
+          1555.668
+        ],
+        [
+          3764.234,
+          1427.078
+        ],
+        [
+          3663.296,
+          1326.396
+        ],
+        [
+          3560,
+          1322
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Adjoining block analogue. No measured period width or access determination.",
+      "stationFt": [
+        2199.73,
+        2731.26
+      ],
+      "section": {
+        "block": "Gano to Eakin",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 106377,
+            "year": 2008,
+            "widthFt": 26
+          },
+          {
+            "id": 32097,
+            "year": 2008,
+            "widthFt": 26
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          106377,
+          32097
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parkavenue-pocahontas",
+      "from": "parkavenue-pocahontas-start",
+      "to": "parkavenue-pocahontas-end",
+      "trace": [
+        [
+          3560,
+          1322
+        ],
+        [
+          3073,
+          925
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Adjoining block analogue. No measured period width or access determination.",
+      "stationFt": [
+        2731.26,
+        3359.58
+      ],
+      "section": {
+        "block": "Eakin to Pocahontas",
+        "provisionalFt": 26,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "parkavenue-st-louis",
+      "from": "parkavenue-st-louis-start",
+      "to": "parkavenue-st-louis-end",
+      "trace": [
+        [
+          3073,
+          925
+        ],
+        [
+          2916.498,
+          779.253
+        ],
+        [
+          2803,
+          663
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [
+          "estimate-7f038957236395",
+          "trace-saint-louis"
+        ]
+      ],
+      "basis": "Adjoining block analogue. No measured period width or access determination.",
+      "stationFt": [
+        3359.58,
+        3735.9
+      ],
+      "section": {
+        "block": "Pocahontas to St Louis",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 32923,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9971887,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32923
+        ],
+        "ways": [
+          9971887
+        ],
+        "cbd": []
+      }
+    },
+    {
       "id": "estimate-7f038957236395",
       "from": "estimate-7f038957236395-start",
       "to": "estimate-7f038957236395-end",
@@ -407,8 +582,8 @@
       ],
       "ties": [],
       "stationFt": [
-        2199.73,
-        2865.13
+        3735.9,
+        4401.3
       ],
       "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
       "section": {
@@ -478,8 +653,8 @@
       ],
       "ties": [],
       "stationFt": [
-        2865.13,
-        3196.78
+        4401.3,
+        4732.95
       ],
       "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
       "section": {
@@ -545,8 +720,8 @@
       ],
       "ties": [],
       "stationFt": [
-        3196.78,
-        3587.24
+        4732.95,
+        5123.41
       ],
       "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
       "section": {
@@ -614,8 +789,8 @@
       ],
       "grid": [],
       "stationFt": [
-        3587.24,
-        3957.04
+        5123.41,
+        5493.21
       ],
       "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
       "section": {
@@ -650,17 +825,18 @@
     {
       "from": "estimate-a2a10ad3333697-end",
       "to": "park-corinth-start",
-      "ft": 176.79
-    },
-    {
-      "from": "park-gano-end",
-      "to": "estimate-7f038957236395-start",
-      "ft": 1505.56
+      "ft": 176.79,
+      "kind": "offset",
+      "source": "D301/8 blocks 49–52, Dallas Corinth centerline",
+      "reason": "The two Park approaches meet Corinth at separate points. Check pre-1955 corners."
     },
     {
       "from": "trace-park-south-end",
       "to": "trace-park-start",
-      "ft": 150.95
+      "ft": 150.95,
+      "kind": "unresolved",
+      "source": "D290/14, D301/8 triangle 28, 1939 p.1224",
+      "reason": "Canton and Marilla converge. The blocks show a turn but do not establish which leg belonged to Park. Check a parcel plan."
     }
   ]
 }

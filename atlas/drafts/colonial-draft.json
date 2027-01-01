@@ -157,15 +157,21 @@
       "measured1947WidthFt": null
     },
     {
+      "id": "colonial-hawn",
+      "sheets": "Dallas ordinance index pp.42,117,212. Directory 1944â€“45 at 5118 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2855/ and 1955 at 5314 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/43/ . D290/15 beyond Emery, D301/8–9 seam. Heading https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2998/ .",
+      "note": "Interpolate only between the two service road cuts along the mapped avenue beyond Emery. Both surviving tangents agree. No freeway, track or grade inferred. Verify the crossing on a 1947 aerial.",
+      "measured1947WidthFt": null
+    },
+    {
       "id": "colonial-faye",
       "sheets": "Dallas ordinance index pp.42,117,212. Directory 1944â€“45 at 5118 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2855/ and 1955 at 5314 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/43/ .",
-      "note": "No crossing assumed through the later Hawn corridor. Compare a pre-expressway aerial and the city limit survey with the 1955 listing before assigning the 5300 block end.",
+      "note": "Compare a pre-expressway aerial and the city limit survey with the 1955 listing before assigning the 5300 block end.",
       "measured1947WidthFt": null
     },
     {
       "id": "colonial-haven",
       "sheets": "Dallas ordinance index pp.42,117,212. Directory 1944â€“45 at 5118 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2855/ and 1955 at 5314 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/43/ .",
-      "note": "No crossing assumed through the later Hawn corridor. Compare a pre-expressway aerial and the city limit survey with the 1955 listing before assigning the 5300 block end.",
+      "note": "Compare a pre-expressway aerial and the city limit survey with the 1955 listing before assigning the 5300 block end.",
       "measured1947WidthFt": null
     }
   ],
@@ -1531,6 +1537,42 @@
       }
     },
     {
+      "id": "colonial-hawn",
+      "from": "colonial-hawn-start",
+      "to": "colonial-hawn-end",
+      "trace": [
+        [
+          12219.799,
+          11659.721
+        ],
+        [
+          12356.391,
+          11829.1
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "36 ft modern two-way pavement proxy only. Period curb lines, grade, walks and access uncertain.",
+      "stationFt": [
+        9260.35,
+        9477.94
+      ],
+      "section": {
+        "block": "5100 block north to 5200 block south",
+        "provisionalFt": 36,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
       "id": "colonial-faye",
       "from": "colonial-faye-start",
       "to": "colonial-faye-end",
@@ -1551,8 +1593,8 @@
       ],
       "basis": "36 ft modern two-way pavement proxy only. Period curb lines, grade, walks and access uncertain.",
       "stationFt": [
-        9260.35,
-        9601.17
+        9477.94,
+        9818.77
       ],
       "section": {
         "block": "5200 block south to Faye",
@@ -1612,8 +1654,8 @@
       ],
       "basis": "36 ft modern two-way pavement proxy only. Period curb lines, grade, walks and access uncertain.",
       "stationFt": [
-        9601.17,
-        10042.23
+        9818.77,
+        10259.82
       ],
       "section": {
         "block": "Faye to Haven",
@@ -1647,12 +1689,10 @@
     {
       "from": "colonial-emery-end",
       "to": "colonial-5100-block-north-start",
-      "ft": 298.21
-    },
-    {
-      "from": "colonial-5100-block-north-end",
-      "to": "colonial-faye-start",
-      "ft": 217.59
+      "ft": 298.21,
+      "kind": "offset",
+      "source": "D290/15 blocks 41–42, Dallas 35597 and 65830",
+      "reason": "The continuation shifts along Emery. Keep the streetcar terminal separate from the southern street."
     }
   ]
 }

@@ -1314,13 +1314,17 @@
       "from": "parry-carroll-end",
       "to": "parry-bank-start",
       "ft": 99.16,
-      "reason": "Carroll and Lindsley offset. Check crossing plat."
+      "kind": "offset",
+      "source": "D290/8, D301/8 block 34, Dallas 31647",
+      "reason": "At Carroll the western approach continues as Lindsley. Parry takes the south side of the wedge."
     },
     {
       "from": "parry-bank-end",
       "to": "parry-caldwell-start",
       "ft": 155.19,
-      "reason": "Bank offset. Verify both street ends against parcel plans."
+      "kind": "offset",
+      "source": "D290/8, D301/8 blocks 33 and 34, Dallas 31647 and 43196",
+      "reason": "Parry meets Bank at staggered corners. Verify the turn on a subdivision plat."
     }
   ]
 }

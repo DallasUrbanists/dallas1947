@@ -63,8 +63,8 @@
       ],
       "nearest": [
         {
-          "end": "beacon-east-side-start",
-          "ft": 0
+          "end": "beacon-columbia-end",
+          "ft": 86
         },
         {
           "end": "beacon-alton-end",
@@ -165,8 +165,7 @@
       88316
     ],
     "ways": [
-      9969434,
-      1167565456
+      9969434
     ],
     "cbd": []
   },
@@ -225,49 +224,49 @@
     },
     {
       "id": "beacon-east-side",
-      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
-      "note": "Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street. D290/8 and D301/4, blocks 57 and 72.",
+      "note": "Carry the shared Columbia track junction across to East Side. The plates show one crossing. Exclude the 1968 split as a period control. Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
       "measured1947WidthFt": null
     },
     {
       "id": "beacon-alton",
-      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
-      "note": "Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street. D290/8 and D301/4, blocks 57 and 72.",
+      "note": "Carry the shared Columbia track junction across to East Side. The plates show one crossing. Exclude the 1968 split as a period control. Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
       "measured1947WidthFt": null
     },
     {
       "id": "beacon-santa-fe",
-      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
-      "note": "Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street. D290/8 and D301/4, blocks 57 and 72.",
+      "note": "Carry the shared Columbia track junction across to East Side. The plates show one crossing. Exclude the 1968 split as a period control. Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
       "measured1947WidthFt": null
     },
     {
       "id": "beacon-ash",
-      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
-      "note": "Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street. D290/8 and D301/4, blocks 57 and 72.",
+      "note": "Carry the shared Columbia track junction across to East Side. The plates show one crossing. Exclude the 1968 split as a period control. Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
       "measured1947WidthFt": null
     },
     {
       "id": "beacon-lindsley",
-      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
-      "note": "Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street. D290/8 and D301/4, blocks 57 and 72.",
+      "note": "Carry the shared Columbia track junction across to East Side. The plates show one crossing. Exclude the 1968 split as a period control. Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
       "measured1947WidthFt": null
     },
     {
       "id": "beacon-gurley",
-      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
-      "note": "Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street. D290/8 and D301/4, blocks 57 and 72.",
+      "note": "Carry the shared Columbia track junction across to East Side. The plates show one crossing. Exclude the 1968 split as a period control. Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
       "measured1947WidthFt": null
     },
     {
       "id": "beacon-philip",
-      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
-      "note": "Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street. D290/8 and D301/4, blocks 57 and 72.",
+      "note": "Carry the shared Columbia track junction across to East Side. The plates show one crossing. Exclude the 1968 split as a period control. Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
       "measured1947WidthFt": null
     },
     {
       "id": "beacon-east-grand",
-      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street. D290/8 and D301/4, blocks 57 and 72.",
       "note": "End at the directory crossing near the fire station (index p.39). Check the 1967 Samuell extension against highway plans before moving the end.",
       "measured1947WidthFt": null
     }
@@ -822,7 +821,7 @@
       "trace": [
         [
           13335,
-          -8517
+          -8603
         ],
         [
           13571,
@@ -832,7 +831,7 @@
       "ties": [],
       "graphTies": [
         [
-          "estimate-597a2f46f55367"
+          "estimate-e9c54ddb424dc4"
         ],
         [
           "estimate-2bf09a97b6a01d",
@@ -842,10 +841,10 @@
       "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
       "stationFt": [
         3564.74,
-        3904.2
+        3970.45
       ],
       "section": {
-        "block": "Columbia south approach to East Side",
+        "block": "Columbia to East Side",
         "provisionalFt": 44,
         "readings": [
           {
@@ -877,7 +876,19 @@
             "type": "tertiary"
           },
           {
+            "id": 1053249726,
+            "type": "tertiary"
+          },
+          {
             "id": 9969432,
+            "type": "tertiary"
+          },
+          {
+            "id": 1167565456,
+            "type": "tertiary"
+          },
+          {
+            "id": 1167565457,
             "type": "tertiary"
           }
         ]
@@ -892,7 +903,10 @@
           1069844376,
           1167565458,
           1069844375,
-          9969432
+          1053249726,
+          9969432,
+          1167565456,
+          1167565457
         ],
         "cbd": []
       }
@@ -930,8 +944,8 @@
       ],
       "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
       "stationFt": [
-        3904.2,
-        4271.31
+        3970.45,
+        4337.55
       ],
       "section": {
         "block": "East Side to Alton",
@@ -1002,8 +1016,8 @@
       ],
       "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
       "stationFt": [
-        4271.31,
-        4527.99
+        4337.55,
+        4594.24
       ],
       "section": {
         "block": "Alton to Santa Fe",
@@ -1088,8 +1102,8 @@
       ],
       "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
       "stationFt": [
-        4527.99,
-        5242.88
+        4594.24,
+        5309.13
       ],
       "section": {
         "block": "Santa Fe to Ash",
@@ -1179,8 +1193,8 @@
       ],
       "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
       "stationFt": [
-        5242.88,
-        5954.7
+        5309.13,
+        6020.95
       ],
       "section": {
         "block": "Ash to Lindsley",
@@ -1242,8 +1256,8 @@
       ],
       "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
       "stationFt": [
-        5954.7,
-        6649.47
+        6020.95,
+        6715.72
       ],
       "section": {
         "block": "Lindsley to Gurley",
@@ -1302,8 +1316,8 @@
       ],
       "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
       "stationFt": [
-        6649.47,
-        6993.85
+        6715.72,
+        7060.09
       ],
       "section": {
         "block": "Gurley to Philip",
@@ -1353,8 +1367,8 @@
       ],
       "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
       "stationFt": [
-        6993.85,
-        7421
+        7060.09,
+        7487.25
       ],
       "section": {
         "block": "Philip to East Grand",
@@ -1390,12 +1404,5 @@
       }
     }
   ],
-  "gaps": [
-    {
-      "from": "beacon-columbia-end",
-      "to": "beacon-east-side-start",
-      "ft": 86,
-      "reason": "Columbia approaches are 86 ft apart in the model. Verify track geometry before connecting them."
-    }
-  ]
+  "gaps": []
 }

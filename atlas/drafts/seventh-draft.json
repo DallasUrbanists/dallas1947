@@ -1860,7 +1860,9 @@
       "from": "seventh-rosemont-end",
       "to": "seventh-denver-start",
       "ft": 8539.37,
-      "reason": "Separate directory runs. No connection inferred from Rosemont to Patton or via Crawford."
+      "kind": "separate runs",
+      "source": "1927 East and 1938 West directory entries, D301 Oak Cliff",
+      "reason": "West Seventh runs from Beckley to Rosemont. East Seventh starts at Patton. The distance between list entries is not a missing block."
     }
   ]
 }
