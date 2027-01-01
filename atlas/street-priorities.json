@@ -1979,7 +1979,7 @@
       "rank": 41,
       "group": 2,
       "street": "Live Oak",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         1,
@@ -2004,7 +2004,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "liveoak",
+      "note": "Check A9N and A9S against the Elm corner and a railroad plan at Hawkins. Compare the Cantegral turn with the December 1946 track plan. Check March paving acceptances for the 26 records dated 1947, and the 1947 guide and aerial from Bryan through Skillman to La Vista. Exclude the Cockrell Hill namesake renamed Barfield.",
+      "visitor": {
+        "slug": "liveoak",
+        "name": "Live Oak Street",
+        "type": "Street",
+        "story": "Live Oak cut diagonally from Elm at Ervay to Pacific at St. Paul. The Belmont car followed it toward Cantegral before turning toward Bryan. A 1941 address list reaches Bryan at the 5400 block. The Atlas places a later transit crossing at Skillman, farther northeast.",
+        "limits": "The first block has disappeared from the modern roadway. The old rail crossing near Hawkins is approximate. City records give 1947 for much of the pavement beyond Haskell without saying which month. The map stops at Skillman. The last curve to La Vista may have come later.",
+        "directory": {
+          "label": "1941 directory through Bryan",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/"
+        }
+      }
     },
     {
       "rank": 42,
