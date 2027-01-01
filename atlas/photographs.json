@@ -218,19 +218,19 @@
   },
   {
     "id": "elm-f006",
-    "title": "Under the Majestic marquee",
+    "title": "The Majestic on the night of the Shenandoah premiere",
     "date": "1965",
-    "credit": "David Preziosi · AIA Dallas",
-    "place": "Majestic Theatre, Elm Street",
-    "look": "Look at the depth of the illuminated enclosure and the rows of bulbs. The city dates the marquee change to 1948. The model shows the earlier canopy.",
-    "caveat": "The 1965 premiere and its signage postdate the reconstruction. Compare the entrance rather than the film title.",
+    "credit": "Photographer unidentified · reproduced by David Preziosi in AIA Dallas, December 2024",
+    "place": "Looking northeast along Elm Street toward the Majestic Theatre",
+    "look": "Start at the curb beside the crowd and follow it to the right. Above it, two rows of arrows point toward each other. The deep sign above the sidewalk announces the world premiere of Shenandoah and an appearance by James Stewart.",
+    "caveat": "The larger marquee enclosed the old canopy in 1948. Compare the straight edge here with the rise over the doors in the 1929 night view and the March 1947 model. The crowd hides most of the entrance. The light pattern and film bill belong to this later view.",
     "light": "Night",
     "seen": [
       [
         "Majestic",
-        44,
-        37,
-        "Lights and marquee over the entrance"
+        46.3,
+        49.4,
+        "A row of glowing arrows runs beneath the premiere bill, above the lights on the underside of the canopy."
       ]
     ],
     "source": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
@@ -240,7 +240,9 @@
     "ref": "ELM001",
     "dimensions": "1000 × 892",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f004",
+    "evidence": "https://dallascityhall.com/government/citysecretary/archives/Pages/Archives_1996-005.aspx"
   },
   {
     "id": "elm-f008",
