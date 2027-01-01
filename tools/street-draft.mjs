@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ tyler:[null],
  tremont:[null],
  marlborough:[null],
  hillcrest:[null],
@@ -66,7 +67,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1245,6 +1246,39 @@ if(slug==='tremont'){
  checkConstruction(1951,5,[113477])
  checkSingleUse()
  checkTail([28637,44305,45128,45477,63321,113477])
+}
+
+function checkDraftSpan(first,last,count){
+ assert.equal(segments.length,count)
+ assert(segments[0].block.startsWith(first+' to '))
+ assert(segments.at(-1).block.endsWith(' to '+last))
+}
+if(slug==='tyler'){
+ direction='Colorado south past Tenth to Clarendon'
+ checkRoadNames({'N TYLER ST':49,'S TYLER ST':59})
+ checkCorridor(['N TYLER ST','S TYLER ST'],['North Tyler Street','South Tyler Street'])
+ const src='1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.'
+ const north='Take the west line as a proxy before 1966 and 1967 work. Verify the Winston and Polk approach on assessment plans.'
+ pavementRun('Colorado',[['Salmon',88382,59608,88381],['Thomasson',59611,88373],['Stewart',88374,59613],['Kidd Springs',59614,88377],['Everts',59617],['Canty',59618]],src,north,true)
+ const mid='Follow the single line through the Tenth numbering change. Check Taft, alleys and both faces before 1971 widening.'
+ reach('polk','Canty to Polk approach',[...proxy(90007).reverse(),proxy(88379).at(-1)],40,src,north,[90007])
+ pavementRun('Polk approach',[['Fouraker',88379,49600,115966],['Davis',49648,90006],['Seventh',50038],['Eighth',111525,95674,50343],['Melba',95672,50096],['Ninth',95671,50245],['Tenth',50159,50547]],src,mid,true)
+ pavementRun('Tenth',[['Sunset',95130,50654]],src,mid)
+ const j=[-11621,12512],south='Use the streetcar alignment estimate-0504fb7b0343ef and west carriageway near Burlington. Check Brooklyn and the later connector against track plans. Do not use median lengths as widths.'
+ reach('jefferson','Sunset to Jefferson',[...proxy(59161).slice(0,-1),j],43,src,mid,[59161])
+ reach('centre','Jefferson to Centre',[j,...proxy(62378).slice(1),...proxy(95131).slice(1),...proxy(51062).slice(1)],40,src,south,[62378,95131,51062])
+ pavementRun('Centre',[['Twelfth',95132,51120,59576],['Page',95133,59577],['Pembroke',51383,62965,119492,61106],['Burlington',62967],['Brooks',62971],['Clarendon',62975]],src,south)
+ checkSharedCorner('seventh','Vernon to Tyler',proxy(50038)[0])
+ checkSharedCorner('eighth','Polk to Tyler',proxy(50343)[0])
+ checkSharedCorner('jeffersonblvd','Vernon to Tyler',j)
+ checkDraftSpan('Colorado','Clarendon',23)
+ checkDraftTie('colorado','Rainbow to Tyler',[...segments[0].trace[0]],proxy(88382).at(-1),0)
+ for(const s of segments){
+  s.width=s.ids.includes(59161)||s.ids.includes(50547)?43:40
+  s.basis='Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.'
+ }
+ checkUnknownWidths([53055,59576,62378])
+ checkSingleUse()
 }
 
 if(slug==='seventh'){

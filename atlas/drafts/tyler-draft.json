@@ -1,0 +1,2344 @@
+{
+  "review": [
+    {
+      "id": "estimate-31ac9455fe27db",
+      "name": "N TYLER ST",
+      "ends": [
+        [
+          -11604,
+          8550
+        ],
+        [
+          -11621,
+          7649
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "tyler-kidd-springs-end",
+          "ft": 4.59
+        },
+        {
+          "end": "tyler-thomasson-end",
+          "ft": 179.38
+        }
+      ]
+    },
+    {
+      "id": "estimate-5d5190107f57b3",
+      "name": "N TYLER ST",
+      "ends": [
+        [
+          -11617,
+          7467
+        ],
+        [
+          -11477.99,
+          7116.4
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "tyler-salmon-end",
+          "ft": 3.33
+        },
+        {
+          "end": "tyler-salmon-start",
+          "ft": 317.23
+        }
+      ]
+    },
+    {
+      "id": "estimate-c17a3349335f3d",
+      "name": "N TYLER ST",
+      "ends": [
+        [
+          -11617,
+          11814
+        ],
+        [
+          -11606,
+          9582
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "tyler-tenth-end",
+          "ft": 2.32
+        },
+        {
+          "end": "tyler-polk-end",
+          "ft": 3.24
+        }
+      ]
+    },
+    {
+      "id": "estimate-b7a102caea2137",
+      "name": "N TYLER ST",
+      "ends": [
+        [
+          -11330,
+          6992
+        ],
+        [
+          -11170,
+          6883
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "tyler-salmon-start",
+          "ft": 124.17
+        },
+        {
+          "end": "tyler-salmon-start",
+          "ft": 69.49
+        }
+      ]
+    },
+    {
+      "id": "estimate-2c70be7232b090",
+      "name": "S TYLER ST",
+      "ends": [
+        [
+          -11799,
+          26852
+        ],
+        [
+          -11822,
+          27672
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "tyler-clarendon-end",
+          "ft": 11468.43
+        },
+        {
+          "end": "tyler-clarendon-end",
+          "ft": 12288.68
+        }
+      ]
+    },
+    {
+      "id": "estimate-f6eec8f1378e9f",
+      "name": "S TYLER ST",
+      "ends": [
+        [
+          -11709.29,
+          19857.5
+        ],
+        [
+          -11711,
+          20838
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "tyler-clarendon-end",
+          "ft": 4473.37
+        },
+        {
+          "end": "tyler-clarendon-end",
+          "ft": 5453.79
+        }
+      ]
+    },
+    {
+      "id": "estimate-0504fb7b0343ef",
+      "name": "S TYLER ST",
+      "ends": [
+        [
+          -11617,
+          11814
+        ],
+        [
+          -11665,
+          16266
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "tyler-tenth-end",
+          "ft": 2.32
+        },
+        {
+          "end": "tyler-clarendon-end",
+          "ft": 881.69
+        }
+      ]
+    },
+    {
+      "id": "estimate-c09893d4373c10",
+      "name": "S TYLER ST",
+      "ends": [
+        [
+          -11492,
+          28548.5
+        ],
+        [
+          -11489,
+          29743.15
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "tyler-clarendon-end",
+          "ft": 13164.65
+        },
+        {
+          "end": "tyler-clarendon-end",
+          "ft": 14359.26
+        }
+      ]
+    },
+    {
+      "id": "join-51871307631f82",
+      "name": "N Tyler St",
+      "ends": [
+        [
+          -11621,
+          7649
+        ],
+        [
+          -11621.116,
+          7629.818
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "tyler-thomasson-end",
+          "ft": 179.38
+        },
+        {
+          "end": "tyler-salmon-end",
+          "ft": 164.81
+        }
+      ]
+    }
+  ],
+  "unmatched": {
+    "pavement": [
+      58725,
+      58729,
+      86648,
+      54667,
+      86649,
+      86650,
+      49272,
+      88376,
+      49393,
+      49436,
+      49534,
+      49780,
+      88375,
+      88372,
+      49457,
+      88380,
+      49808,
+      119475,
+      119485,
+      62976,
+      51566,
+      119484,
+      51662,
+      62966,
+      119483,
+      119479,
+      66348,
+      51556,
+      51831,
+      52015,
+      119486,
+      62977,
+      119488,
+      119487,
+      61099,
+      119493,
+      51585,
+      51558,
+      62978,
+      119482,
+      119480,
+      53055,
+      66333,
+      90121,
+      66337,
+      66332,
+      66336,
+      119477,
+      66343,
+      66342,
+      66345,
+      68190,
+      68192,
+      66344,
+      66346,
+      66347,
+      68189,
+      68191,
+      119489,
+      64838,
+      64839,
+      64841,
+      64840
+    ],
+    "ways": [
+      1161444060,
+      1060530389,
+      1161444070,
+      154257353,
+      10005537,
+      599521522,
+      1304164808,
+      10005534,
+      599521518,
+      1304164809,
+      599521497,
+      1078141303,
+      1304164810,
+      600860376,
+      599521525,
+      10005536
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Colorado south past Tenth to Clarendon",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "tyler-salmon",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Take the west line as a proxy before 1966 and 1967 work. Verify the Winston and Polk approach on assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-thomasson",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Take the west line as a proxy before 1966 and 1967 work. Verify the Winston and Polk approach on assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-stewart",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Take the west line as a proxy before 1966 and 1967 work. Verify the Winston and Polk approach on assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-kidd-springs",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Take the west line as a proxy before 1966 and 1967 work. Verify the Winston and Polk approach on assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-everts",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Take the west line as a proxy before 1966 and 1967 work. Verify the Winston and Polk approach on assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-canty",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Take the west line as a proxy before 1966 and 1967 work. Verify the Winston and Polk approach on assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-polk",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Take the west line as a proxy before 1966 and 1967 work. Verify the Winston and Polk approach on assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-fouraker",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Follow the single line through the Tenth numbering change. Check Taft, alleys and both faces before 1971 widening.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-davis",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Follow the single line through the Tenth numbering change. Check Taft, alleys and both faces before 1971 widening.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-seventh",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Follow the single line through the Tenth numbering change. Check Taft, alleys and both faces before 1971 widening.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-eighth",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Follow the single line through the Tenth numbering change. Check Taft, alleys and both faces before 1971 widening.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-melba",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Follow the single line through the Tenth numbering change. Check Taft, alleys and both faces before 1971 widening.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-ninth",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Follow the single line through the Tenth numbering change. Check Taft, alleys and both faces before 1971 widening.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-tenth",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Follow the single line through the Tenth numbering change. Check Taft, alleys and both faces before 1971 widening.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-sunset",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Follow the single line through the Tenth numbering change. Check Taft, alleys and both faces before 1971 widening.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-jefferson",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Follow the single line through the Tenth numbering change. Check Taft, alleys and both faces before 1971 widening.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-centre",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Use the streetcar alignment estimate-0504fb7b0343ef and west carriageway near Burlington. Check Brooklyn and the later connector against track plans. Do not use median lengths as widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-twelfth",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Use the streetcar alignment estimate-0504fb7b0343ef and west carriageway near Burlington. Check Brooklyn and the later connector against track plans. Do not use median lengths as widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-page",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Use the streetcar alignment estimate-0504fb7b0343ef and west carriageway near Burlington. Check Brooklyn and the later connector against track plans. Do not use median lengths as widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-pembroke",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Use the streetcar alignment estimate-0504fb7b0343ef and west carriageway near Burlington. Check Brooklyn and the later connector against track plans. Do not use median lengths as widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-burlington",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Use the streetcar alignment estimate-0504fb7b0343ef and west carriageway near Burlington. Check Brooklyn and the later connector against track plans. Do not use median lengths as widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-brooks",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Use the streetcar alignment estimate-0504fb7b0343ef and west carriageway near Burlington. Check Brooklyn and the later connector against track plans. Do not use median lengths as widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tyler-clarendon",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/ and Sylvan reverse https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1771/ . Chester https://texashistory.unt.edu/ark:/67531/metapth806913/m1/1973/ . South addresses https://texashistory.unt.edu/ark:/67531/metapth806914/m1/914/ and https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1239/ . Ordinance index pp.33,36,41,50,194. Routes 11 and 14.",
+      "note": "Use the streetcar alignment estimate-0504fb7b0343ef and west carriageway near Burlington. Check Brooklyn and the later connector against track plans. Do not use median lengths as widths.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "tyler-salmon",
+      "from": "tyler-salmon-start",
+      "to": "tyler-salmon-end",
+      "trace": [
+        [
+          -11228.648,
+          6920.272
+        ],
+        [
+          -11332.537,
+          6989.88
+        ],
+        [
+          -11343.54,
+          6997.266
+        ],
+        [
+          -11390.843,
+          7030.815
+        ],
+        [
+          -11414.541,
+          7050.027
+        ],
+        [
+          -11439.376,
+          7070.84
+        ],
+        [
+          -11457.049,
+          7087.978
+        ],
+        [
+          -11478.073,
+          7111.047
+        ],
+        [
+          -11499.158,
+          7135.753
+        ],
+        [
+          -11515.294,
+          7159.441
+        ],
+        [
+          -11532.046,
+          7185.857
+        ],
+        [
+          -11548.274,
+          7214.967
+        ],
+        [
+          -11562.935,
+          7246.841
+        ],
+        [
+          -11575.845,
+          7282.1
+        ],
+        [
+          -11582.484,
+          7301.384
+        ],
+        [
+          -11593.303,
+          7338.571
+        ],
+        [
+          -11601.786,
+          7369.536
+        ],
+        [
+          -11609.409,
+          7403.74
+        ],
+        [
+          -11615.433,
+          7437.652
+        ],
+        [
+          -11619.674,
+          7465.014
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        0,
+        701.82
+      ],
+      "section": {
+        "block": "Colorado to Salmon",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 88382,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 59608,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 88381,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1364435035,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444071,
+            "type": "secondary"
+          },
+          {
+            "id": 154257354,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444043,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88382,
+          59608,
+          88381
+        ],
+        "ways": [
+          1364435035,
+          1161444071,
+          154257354,
+          1161444043
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-thomasson",
+      "from": "tyler-thomasson-start",
+      "to": "tyler-thomasson-end",
+      "trace": [
+        [
+          -11619.674,
+          7465.014
+        ],
+        [
+          -11623.701,
+          7512.572
+        ],
+        [
+          -11623.824,
+          7588.728
+        ],
+        [
+          -11622.963,
+          7646.983
+        ],
+        [
+          -11619.459,
+          7828.37
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        701.82,
+        1065.39
+      ],
+      "section": {
+        "block": "Salmon to Thomasson",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 59611,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 88373,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1161444069,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444068,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444044,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444045,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444042,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59611,
+          88373
+        ],
+        "ways": [
+          1161444069,
+          1161444068,
+          1161444044,
+          1161444045,
+          1161444042
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-stewart",
+      "from": "tyler-stewart-start",
+      "to": "tyler-stewart-end",
+      "trace": [
+        [
+          -11619.459,
+          7828.37
+        ],
+        [
+          -11616.632,
+          8011.176
+        ],
+        [
+          -11615.709,
+          8072.669
+        ],
+        [
+          -11613.281,
+          8194.418
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        1065.39,
+        1431.49
+      ],
+      "section": {
+        "block": "Thomasson to Stewart",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 88374,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 59613,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1161444076,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444074,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444046,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444047,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88374,
+          59613
+        ],
+        "ways": [
+          1161444076,
+          1161444074,
+          1161444046,
+          1161444047
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-kidd-springs",
+      "from": "tyler-kidd-springs-start",
+      "to": "tyler-kidd-springs-end",
+      "trace": [
+        [
+          -11613.281,
+          8194.418
+        ],
+        [
+          -11611.468,
+          8286.621
+        ],
+        [
+          -11609.931,
+          8376.896
+        ],
+        [
+          -11606.458,
+          8553.88
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        1431.49,
+        1791.02
+      ],
+      "section": {
+        "block": "Stewart to Kidd Springs",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 59614,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 88377,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1161444077,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444075,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444073,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444048,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59614,
+          88377
+        ],
+        "ways": [
+          1161444077,
+          1161444075,
+          1161444073,
+          1161444048
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-everts",
+      "from": "tyler-everts-start",
+      "to": "tyler-everts-end",
+      "trace": [
+        [
+          -11606.458,
+          8553.88
+        ],
+        [
+          -11605.382,
+          8637.605
+        ],
+        [
+          -11606.489,
+          8878.229
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        1791.02,
+        2115.38
+      ],
+      "section": {
+        "block": "Kidd Springs to Everts",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 59617,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1161444061,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444062,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444063,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444064,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59617
+        ],
+        "ways": [
+          1161444061,
+          1161444062,
+          1161444063,
+          1161444064
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-canty",
+      "from": "tyler-canty-start",
+      "to": "tyler-canty-end",
+      "trace": [
+        [
+          -11606.489,
+          8878.229
+        ],
+        [
+          -11608.179,
+          9126.094
+        ],
+        [
+          -11608.671,
+          9176.744
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        2115.38,
+        2413.9
+      ],
+      "section": {
+        "block": "Everts to Canty",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 59618,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1161444065,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444066,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444072,
+            "type": "secondary"
+          },
+          {
+            "id": 1161444067,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59618
+        ],
+        "ways": [
+          1161444065,
+          1161444066,
+          1161444072,
+          1161444067
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-polk",
+      "from": "tyler-polk-start",
+      "to": "tyler-polk-end",
+      "trace": [
+        [
+          -11608.671,
+          9176.744
+        ],
+        [
+          -11609.624,
+          9192.499
+        ],
+        [
+          -11613.251,
+          9217.46
+        ],
+        [
+          -11615.156,
+          9270.148
+        ],
+        [
+          -11619.183,
+          9289.36
+        ],
+        [
+          -11625.176,
+          9314.103
+        ],
+        [
+          -11635.073,
+          9333.169
+        ],
+        [
+          -11608.271,
+          9579.688
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        2413.9,
+        2822.17
+      ],
+      "section": {
+        "block": "Canty to Polk approach",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 90007,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1304254055,
+            "type": "secondary"
+          },
+          {
+            "id": 317545099,
+            "type": "secondary"
+          },
+          {
+            "id": 1074100028,
+            "type": "secondary"
+          },
+          {
+            "id": 1074100031,
+            "type": "secondary"
+          },
+          {
+            "id": 1074100027,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90007
+        ],
+        "ways": [
+          1304254055,
+          317545099,
+          1074100028,
+          1074100031,
+          1074100027
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-fouraker",
+      "from": "tyler-fouraker-start",
+      "to": "tyler-fouraker-end",
+      "trace": [
+        [
+          -11608.271,
+          9579.688
+        ],
+        [
+          -11606.151,
+          9603.957
+        ],
+        [
+          -11604.183,
+          9662.867
+        ],
+        [
+          -11609.224,
+          9778.249
+        ],
+        [
+          -11610.392,
+          9906.657
+        ],
+        [
+          -11611.068,
+          9981.94
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        2822.17,
+        3224.67
+      ],
+      "section": {
+        "block": "Polk approach to Fouraker",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 88379,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 49600,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 115966,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1553769777,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88379,
+          49600,
+          115966
+        ],
+        "ways": [
+          1553769777
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-davis",
+      "from": "tyler-davis-start",
+      "to": "tyler-davis-end",
+      "trace": [
+        [
+          -11611.068,
+          9981.94
+        ],
+        [
+          -11610.699,
+          10162.817
+        ],
+        [
+          -11611.775,
+          10226.93
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        3224.67,
+        3469.67
+      ],
+      "section": {
+        "block": "Fouraker to Davis",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49648,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 90006,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1553769777,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49648,
+          90006
+        ],
+        "ways": [
+          1553769777
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-seventh",
+      "from": "tyler-seventh-start",
+      "to": "tyler-seventh-end",
+      "trace": [
+        [
+          -11611.775,
+          10226.93
+        ],
+        [
+          -11612.113,
+          10411.665
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        3469.67,
+        3654.4
+      ],
+      "section": {
+        "block": "Davis to Seventh",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 50038,
+            "year": 2025,
+            "widthFt": 43
+          }
+        ],
+        "access": [
+          {
+            "id": 626827526,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50038
+        ],
+        "ways": [
+          626827526
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-eighth",
+      "from": "tyler-eighth-start",
+      "to": "tyler-eighth-end",
+      "trace": [
+        [
+          -11612.113,
+          10411.665
+        ],
+        [
+          -11612.636,
+          10477.269
+        ],
+        [
+          -11613.435,
+          10573.475
+        ],
+        [
+          -11615.003,
+          10731.538
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        3654.4,
+        3974.29
+      ],
+      "section": {
+        "block": "Seventh to Eighth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 111525,
+            "year": 2025,
+            "widthFt": 43
+          },
+          {
+            "id": 95674,
+            "year": 2025,
+            "widthFt": 43
+          },
+          {
+            "id": 50343,
+            "year": 2025,
+            "widthFt": 43
+          }
+        ],
+        "access": [
+          {
+            "id": 626827526,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          111525,
+          95674,
+          50343
+        ],
+        "ways": [
+          626827526
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-melba",
+      "from": "tyler-melba-start",
+      "to": "tyler-melba-end",
+      "trace": [
+        [
+          -11615.003,
+          10731.538
+        ],
+        [
+          -11614.88,
+          10886.072
+        ],
+        [
+          -11614.757,
+          11041.951
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        3974.29,
+        4284.7
+      ],
+      "section": {
+        "block": "Eighth to Melba",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 95672,
+            "year": 2025,
+            "widthFt": 43
+          },
+          {
+            "id": 50096,
+            "year": 2025,
+            "widthFt": 43
+          }
+        ],
+        "access": [
+          {
+            "id": 626827526,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          95672,
+          50096
+        ],
+        "ways": [
+          626827526
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-ninth",
+      "from": "tyler-ninth-start",
+      "to": "tyler-ninth-end",
+      "trace": [
+        [
+          -11614.757,
+          11041.951
+        ],
+        [
+          -11616.232,
+          11188.589
+        ],
+        [
+          -11617.8,
+          11343.814
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        4284.7,
+        4586.58
+      ],
+      "section": {
+        "block": "Melba to Ninth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 95671,
+            "year": 2025,
+            "widthFt": 43
+          },
+          {
+            "id": 50245,
+            "year": 2025,
+            "widthFt": 43
+          }
+        ],
+        "access": [
+          {
+            "id": 626827526,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          95671,
+          50245
+        ],
+        "ways": [
+          626827526
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-tenth",
+      "from": "tyler-tenth-start",
+      "to": "tyler-tenth-end",
+      "trace": [
+        [
+          -11617.8,
+          11343.814
+        ],
+        [
+          -11619.06,
+          11582.691
+        ],
+        [
+          -11618.937,
+          11812.726
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        4586.58,
+        5055.49
+      ],
+      "section": {
+        "block": "Ninth to Tenth",
+        "provisionalFt": 43,
+        "readings": [
+          {
+            "id": 50159,
+            "year": 2025,
+            "widthFt": 43
+          },
+          {
+            "id": 50547,
+            "year": 2025,
+            "widthFt": 43
+          }
+        ],
+        "access": [
+          {
+            "id": 626827526,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50159,
+          50547
+        ],
+        "ways": [
+          626827526
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-sunset",
+      "from": "tyler-sunset-start",
+      "to": "tyler-sunset-end",
+      "trace": [
+        [
+          -11618.937,
+          11812.726
+        ],
+        [
+          -11620.258,
+          11984.798
+        ],
+        [
+          -11619.121,
+          12152.03
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        5055.49,
+        5394.81
+      ],
+      "section": {
+        "block": "Tenth to Sunset",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 95130,
+            "year": 2025,
+            "widthFt": 43
+          },
+          {
+            "id": 50654,
+            "year": 2025,
+            "widthFt": 43
+          }
+        ],
+        "access": [
+          {
+            "id": 600897532,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          95130,
+          50654
+        ],
+        "ways": [
+          600897532
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-jefferson",
+      "from": "tyler-jefferson-start",
+      "to": "tyler-jefferson-end",
+      "trace": [
+        [
+          -11619.121,
+          12152.03
+        ],
+        [
+          -11621,
+          12512
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-0504fb7b0343ef",
+          "estimate-8317df1e3b0371"
+        ]
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        5394.81,
+        5754.78
+      ],
+      "section": {
+        "block": "Sunset to Jefferson",
+        "provisionalFt": 43,
+        "readings": [
+          {
+            "id": 59161,
+            "year": 2025,
+            "widthFt": 43
+          }
+        ],
+        "access": [
+          {
+            "id": 600897532,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59161
+        ],
+        "ways": [
+          600897532
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-centre",
+      "from": "tyler-centre-start",
+      "to": "tyler-centre-end",
+      "trace": [
+        [
+          -11621,
+          12512
+        ],
+        [
+          -11622.871,
+          12535.289
+        ],
+        [
+          -11624.777,
+          12691.46
+        ],
+        [
+          -11624.592,
+          12838.716
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0504fb7b0343ef",
+          "estimate-8317df1e3b0371"
+        ],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        5754.78,
+        6081.58
+      ],
+      "section": {
+        "block": "Jefferson to Centre",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 62378,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 95131,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 51062,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 622698734,
+            "type": "secondary"
+          },
+          {
+            "id": 505620801,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62378,
+          95131,
+          51062
+        ],
+        "ways": [
+          622698734,
+          505620801
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-twelfth",
+      "from": "tyler-twelfth-start",
+      "to": "tyler-twelfth-end",
+      "trace": [
+        [
+          -11624.592,
+          12838.716
+        ],
+        [
+          -11624.008,
+          13013.043
+        ],
+        [
+          -11629.356,
+          13201.234
+        ],
+        [
+          -11629.018,
+          13248.973
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        6081.58,
+        6491.92
+      ],
+      "section": {
+        "block": "Centre to Twelfth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 95132,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 51120,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 59576,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 505620801,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          95132,
+          51120,
+          59576
+        ],
+        "ways": [
+          505620801
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-page",
+      "from": "tyler-page-start",
+      "to": "tyler-page-end",
+      "trace": [
+        [
+          -11629.018,
+          13248.973
+        ],
+        [
+          -11628.649,
+          13399.068
+        ],
+        [
+          -11632.491,
+          13603.596
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        6491.92,
+        6846.58
+      ],
+      "section": {
+        "block": "Twelfth to Page",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 95133,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 59577,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1074100025,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          95133,
+          59577
+        ],
+        "ways": [
+          1074100025
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-pembroke",
+      "from": "tyler-pembroke-start",
+      "to": "tyler-pembroke-end",
+      "trace": [
+        [
+          -11632.491,
+          13603.596
+        ],
+        [
+          -11634.766,
+          13839.562
+        ],
+        [
+          -11641.682,
+          13846.876
+        ],
+        [
+          -11644.571,
+          13856.591
+        ],
+        [
+          -11648.966,
+          13867.434
+        ],
+        [
+          -11656.281,
+          13877.623
+        ],
+        [
+          -11663.996,
+          13885.7
+        ],
+        [
+          -11673.924,
+          13892.505
+        ],
+        [
+          -11690.798,
+          13901.492
+        ],
+        [
+          -11707.488,
+          13911.462
+        ],
+        [
+          -11715.664,
+          13917.83
+        ],
+        [
+          -11721.227,
+          13924.852
+        ],
+        [
+          -11726.391,
+          13932.639
+        ],
+        [
+          -11729.403,
+          13948.867
+        ],
+        [
+          -11727.098,
+          13963.058
+        ],
+        [
+          -11723.133,
+          13974.629
+        ],
+        [
+          -11712.682,
+          13996.934
+        ],
+        [
+          -11692.734,
+          14047.038
+        ],
+        [
+          -11677.52,
+          14092.921
+        ],
+        [
+          -11664.887,
+          14140.115
+        ],
+        [
+          -11659.017,
+          14167.477
+        ],
+        [
+          -11652.193,
+          14203.027
+        ],
+        [
+          -11644.571,
+          14258.043
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        6846.58,
+        7556.03
+      ],
+      "section": {
+        "block": "Page to Pembroke",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 51383,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 62965,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 119492,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61106,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1149487586,
+            "type": "secondary"
+          },
+          {
+            "id": 1074100025,
+            "type": "secondary"
+          },
+          {
+            "id": 1146130733,
+            "type": "secondary"
+          },
+          {
+            "id": 1146130734,
+            "type": "secondary"
+          },
+          {
+            "id": 1069958891,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51383,
+          62965,
+          119492,
+          61106
+        ],
+        "ways": [
+          1149487586,
+          1074100025,
+          1146130733,
+          1146130734,
+          1069958891
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-burlington",
+      "from": "tyler-burlington-start",
+      "to": "tyler-burlington-end",
+      "trace": [
+        [
+          -11644.571,
+          14258.043
+        ],
+        [
+          -11642.604,
+          14303.49
+        ],
+        [
+          -11641.927,
+          14734.779
+        ],
+        [
+          -11641.098,
+          14772.948
+        ],
+        [
+          -11639.592,
+          14820.651
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        7556.03,
+        8118.71
+      ],
+      "section": {
+        "block": "Pembroke to Burlington",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 62967,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1069958890,
+            "type": "secondary"
+          },
+          {
+            "id": 1149487585,
+            "type": "secondary"
+          },
+          {
+            "id": 1078141298,
+            "type": "secondary"
+          },
+          {
+            "id": 1078141295,
+            "type": "secondary"
+          },
+          {
+            "id": 1078141294,
+            "type": "secondary"
+          },
+          {
+            "id": 1069958891,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62967
+        ],
+        "ways": [
+          1069958890,
+          1149487585,
+          1078141298,
+          1078141295,
+          1078141294,
+          1069958891
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-brooks",
+      "from": "tyler-brooks-start",
+      "to": "tyler-brooks-end",
+      "trace": [
+        [
+          -11639.592,
+          14820.651
+        ],
+        [
+          -11637.594,
+          14874.794
+        ],
+        [
+          -11636.887,
+          14908.27
+        ],
+        [
+          -11636.303,
+          14966.706
+        ],
+        [
+          -11637.655,
+          15092.968
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        8118.71,
+        8391.08
+      ],
+      "section": {
+        "block": "Burlington to Brooks",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 62971,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1304164807,
+            "type": "secondary"
+          },
+          {
+            "id": 1304164806,
+            "type": "secondary"
+          },
+          {
+            "id": 1078141299,
+            "type": "secondary"
+          },
+          {
+            "id": 1078141298,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62971
+        ],
+        "ways": [
+          1304164807,
+          1304164806,
+          1078141299,
+          1078141298
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tyler-clarendon",
+      "from": "tyler-clarendon-start",
+      "to": "tyler-clarendon-end",
+      "trace": [
+        [
+          -11637.655,
+          15092.968
+        ],
+        [
+          -11638.977,
+          15256.125
+        ],
+        [
+          -11639.499,
+          15384.678
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.",
+      "stationFt": [
+        8391.08,
+        8682.8
+      ],
+      "section": {
+        "block": "Brooks to Clarendon",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 62975,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1304164806,
+            "type": "secondary"
+          },
+          {
+            "id": 1078141300,
+            "type": "secondary"
+          },
+          {
+            "id": 1078141301,
+            "type": "secondary"
+          },
+          {
+            "id": 10005531,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62975
+        ],
+        "ways": [
+          1304164806,
+          1078141300,
+          1078141301,
+          10005531
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

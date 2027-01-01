@@ -2426,7 +2426,7 @@
       "rank": 52,
       "group": 2,
       "street": "Tyler",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         11,
@@ -2446,7 +2446,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "tyler",
+      "note": "Compare the 1941 guide continuation with the 1947 and 1955 South Tyler listings, including 2327. Locate Chester and the Vernon fork on prewar plats and aerials before joining the Illinois, Kiest or Pentagon pieces. Check the Polk split and Brooklyn tie against the Davis to Colorado assessment and track plans for routes 11 and 14. Confirm both faces and traffic on paving sheets.",
+      "visitor": {
+        "slug": "tyler",
+        "name": "Tyler Street",
+        "type": "Street",
+        "story": "The 1941 guide calls this Tyler Avenue. West Tenth divided the north and south addresses. From Colorado the street ran past Davis and Seventh to the shops near Jefferson. Streetcars turned here and followed South Tyler past Centre and Twelfth to Burlington. Tyler continued beyond the turn.",
+        "limits": "The map follows one side of today's divided road as a guide to the old line. It stops near Clarendon. An early paving entry names Chester, but its exact corner and the distance Tyler continued south still need checking. Later listings far to the south cannot settle that question.",
+        "directory": {
+          "label": "1941 directory for North Tyler Avenue",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/"
+        }
+      }
     },
     {
       "rank": 53,
