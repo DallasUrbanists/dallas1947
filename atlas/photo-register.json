@@ -415,8 +415,12 @@
     },
     {
       "id": "elm-f037",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "capitol-0614f618-5cec-4baf-90e8-57d48c87ac95",
+        "until": "2027-01-01T19:41:39.570Z"
+      }
     },
     {
       "id": "elm-f038",
