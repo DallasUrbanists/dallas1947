@@ -1,0 +1,2989 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      26923,
+      1309,
+      26058,
+      26057,
+      106010,
+      26922,
+      1310,
+      106664,
+      1321,
+      115339,
+      115338,
+      1538,
+      1583,
+      1562,
+      115337,
+      1894,
+      106004,
+      1861,
+      102234,
+      1927,
+      1885,
+      106662,
+      1541,
+      1477,
+      1587,
+      115336,
+      1896,
+      106005,
+      1862,
+      1929,
+      1883,
+      1320,
+      1917,
+      106661,
+      1465,
+      1319,
+      1818,
+      1532,
+      106006,
+      1527,
+      1276,
+      1257,
+      27066,
+      1281,
+      1274,
+      1354,
+      106007,
+      83546,
+      1433,
+      1185,
+      1448,
+      1494,
+      1220,
+      1612,
+      1503,
+      1459,
+      84289,
+      2371,
+      2387,
+      27064,
+      1356,
+      83583,
+      1277,
+      1432,
+      1187,
+      1450,
+      1496,
+      1504,
+      84288,
+      1458,
+      27436,
+      1812,
+      2374,
+      2354,
+      2404,
+      102219,
+      27438,
+      1366,
+      102218,
+      1827,
+      1365,
+      2333,
+      2253,
+      27437,
+      2325,
+      1349,
+      2410,
+      106663,
+      27439,
+      2378,
+      2320,
+      1348,
+      2285,
+      2402,
+      102217,
+      2305,
+      27063,
+      102200,
+      2243,
+      2381,
+      1760,
+      1778,
+      106008,
+      1768,
+      102215,
+      102216,
+      2242,
+      2297,
+      27067,
+      2399,
+      2338,
+      1762,
+      1642,
+      1779,
+      1648,
+      106009,
+      102235,
+      13445,
+      1770,
+      102214,
+      102213,
+      2456,
+      2416,
+      1621,
+      1647,
+      13446,
+      102212,
+      102211,
+      2448,
+      2463,
+      2954,
+      102209,
+      2714,
+      11851,
+      83326,
+      102210,
+      11852,
+      2545,
+      2540,
+      102207,
+      2500,
+      2509,
+      100133,
+      2524,
+      103880,
+      102205,
+      2489,
+      111651,
+      2759,
+      100131,
+      2807,
+      2898,
+      108388,
+      2943,
+      2838,
+      111649,
+      3076,
+      2867,
+      107811,
+      107810,
+      13836,
+      107809,
+      108390,
+      102202,
+      13775,
+      3104,
+      3115,
+      2464,
+      102201,
+      105549,
+      111647,
+      111645,
+      102208,
+      2717,
+      83331,
+      11850,
+      3174,
+      1908,
+      120487,
+      102204,
+      11849,
+      2505,
+      2547,
+      2542,
+      102206,
+      103879,
+      2525,
+      2513,
+      100134,
+      2488,
+      111650,
+      3157,
+      3206,
+      2757,
+      2007,
+      100132,
+      111660,
+      11846,
+      13449,
+      3284,
+      107814,
+      2855,
+      107813,
+      13171,
+      108387,
+      2941,
+      107812,
+      2907,
+      108389,
+      3238,
+      97535,
+      111640,
+      3407,
+      3103,
+      2215,
+      3401,
+      111656,
+      11848,
+      2891,
+      111648,
+      2120,
+      11845,
+      11847,
+      3586,
+      111638,
+      111654,
+      3604,
+      106002,
+      111653,
+      105548,
+      111646,
+      3464,
+      2187,
+      111643,
+      2201,
+      3759,
+      3839,
+      3095,
+      1944,
+      3959,
+      3158,
+      3773,
+      4017,
+      102233,
+      3204,
+      2047,
+      111659,
+      2100,
+      3283,
+      3409,
+      3330,
+      3400,
+      111658,
+      97534,
+      3588,
+      111642,
+      2119,
+      97536,
+      111655,
+      111639,
+      97533,
+      106003,
+      3605,
+      111652,
+      3465,
+      2195,
+      2136,
+      3697,
+      3837,
+      102221,
+      3960,
+      102232,
+      3870,
+      3771,
+      2158,
+      2296,
+      6432,
+      2246,
+      103099,
+      5520,
+      108396,
+      6350,
+      12783,
+      108391,
+      5426,
+      108394,
+      5780,
+      6390,
+      102231,
+      5979,
+      5519,
+      88144,
+      2248,
+      102229,
+      102225,
+      5445,
+      5226,
+      2223,
+      5443,
+      11475,
+      94615,
+      6288,
+      102227,
+      5842,
+      2240,
+      5259,
+      2170,
+      102223,
+      88142,
+      5075,
+      5809,
+      4828,
+      88140,
+      97509,
+      4869,
+      5943,
+      6179,
+      94614,
+      102220,
+      97511,
+      2157,
+      11664,
+      4998,
+      97515,
+      11716,
+      4947,
+      97513,
+      6097,
+      4911,
+      97517,
+      97520,
+      4835,
+      97521,
+      108392,
+      108393,
+      108395,
+      94616,
+      5464,
+      5565,
+      5427,
+      5765,
+      12782,
+      6356,
+      6392,
+      88143,
+      94617,
+      88134,
+      103100,
+      6433,
+      2212,
+      5701,
+      102230,
+      5417,
+      2217,
+      88141,
+      102224,
+      5978,
+      102222,
+      102228,
+      94618,
+      2238,
+      2225,
+      5224,
+      102226,
+      5788,
+      6289,
+      94619,
+      88135,
+      5260,
+      2172,
+      88146,
+      5844,
+      97507,
+      5817,
+      5079,
+      97508,
+      5127,
+      88139,
+      97510,
+      88136,
+      4967,
+      5721,
+      97512,
+      88145,
+      5951,
+      5000,
+      6060,
+      97516,
+      88138,
+      4984,
+      6181,
+      88137,
+      97514,
+      6096,
+      4914,
+      97518,
+      4789,
+      97519,
+      4670,
+      97522,
+      4039,
+      4674,
+      4614,
+      4769,
+      97532,
+      4058,
+      102203,
+      4717,
+      4714,
+      97523,
+      4718,
+      4563,
+      4245,
+      97524,
+      106001,
+      97525,
+      4489,
+      4427,
+      97527,
+      106000,
+      4381,
+      97526,
+      97529,
+      4488,
+      97528,
+      4223,
+      4317,
+      4385,
+      3939,
+      97530,
+      3990,
+      4315,
+      3938,
+      97531
+    ],
+    "ways": [
+      1168587504,
+      1168587502,
+      1168587503,
+      444196316,
+      444196317,
+      1009969918,
+      1168587475,
+      1168587495,
+      1009969919,
+      930559543,
+      1168587493,
+      418547445,
+      1009969922,
+      1338534150,
+      1338534153,
+      1168587469,
+      1168587492,
+      930559547,
+      1168587489,
+      1595219350,
+      1338534152,
+      1338534151,
+      1009969921,
+      1009969920,
+      1009969925,
+      1009969924,
+      1595219352,
+      1168587470,
+      1009969916,
+      1009969923,
+      1168587496,
+      1595219351,
+      1043452526,
+      1009969926,
+      1168587468,
+      1009969917,
+      1168587471,
+      418538455,
+      1009969927,
+      1168587500,
+      1168587474,
+      1168587488,
+      1168587473,
+      1552702145,
+      557898717,
+      1029986240,
+      419513774,
+      1168587505,
+      1168587466,
+      1168587490,
+      1168587487,
+      1168587467,
+      1168587506,
+      1168587464,
+      1168587465,
+      1168587463,
+      1168587462,
+      1168587472,
+      930559550,
+      1168587460,
+      1168587461,
+      1009966215,
+      1009966216,
+      419513775,
+      1059561844,
+      1552702146,
+      419513777,
+      1009966213,
+      1168604822,
+      557898715,
+      1009966214,
+      1168587491,
+      1009966210,
+      1168587494,
+      557898718,
+      1168587501,
+      9983139,
+      1009966211,
+      15180225,
+      15180264,
+      1068895122,
+      1168587499,
+      557898716,
+      1009966212,
+      1009966209,
+      1009966206,
+      1009966217,
+      933345005,
+      1009966218,
+      933345002,
+      1009966207,
+      1009966219,
+      1009966226,
+      1168587498,
+      1067826769,
+      9983173,
+      1168587497,
+      1001683856,
+      1009966221,
+      9983166,
+      764130066,
+      1009966222,
+      1009966220,
+      1009966208,
+      1009969915,
+      764130067,
+      1009966225,
+      1168587477,
+      1001683857,
+      1009966223,
+      1168587484,
+      1168587485,
+      764130071,
+      1168587479,
+      1168587478,
+      1009966224,
+      1009969914,
+      9978455,
+      1168587486,
+      764130070,
+      1009966230,
+      1009966227,
+      1168587483,
+      1168587482,
+      1168587480,
+      1168587481,
+      9983155,
+      1009966229,
+      1009966228,
+      1009966232,
+      1009966233,
+      1009966231,
+      1009939274,
+      1009966234,
+      1009939276,
+      1009939271,
+      571653972,
+      1298024502,
+      573179095,
+      419772794,
+      1009939264,
+      1009939263,
+      571648596,
+      1009939270,
+      1009939265,
+      419772793,
+      573179096,
+      1009939269,
+      571653968,
+      1009939260,
+      1009939281,
+      1009939259,
+      1009939283,
+      1067826761,
+      1009939284,
+      571657833,
+      91242333,
+      450035775,
+      9983172,
+      450035774,
+      571658569,
+      9978454,
+      1064811218,
+      571657834,
+      1009939258,
+      1076562249,
+      1076562250,
+      1009939257,
+      571648592,
+      1009939273,
+      1009939277,
+      1009939275,
+      1042961824,
+      1009939266,
+      1009939262,
+      1009939261,
+      1009939272,
+      573179092,
+      9983167,
+      1042936108,
+      1009939278,
+      590388619,
+      1009969930,
+      573179091,
+      1298024500,
+      1009939285,
+      1009969931,
+      1009939282,
+      1009969932,
+      1009969933,
+      571648591,
+      1009966169,
+      1009939286,
+      418538456,
+      1009939288,
+      1009966172,
+      1009939287,
+      427316890,
+      450035939,
+      1009939289,
+      1009966173,
+      450035777,
+      450035776,
+      1009939290,
+      1009939292,
+      427316892,
+      1042943460,
+      573177723,
+      1042943269,
+      91242460,
+      1009939291,
+      896906683,
+      1198435506,
+      1009966175,
+      571665913,
+      571657835,
+      1036840425,
+      1009966176,
+      1009966179,
+      419772450,
+      1009966180,
+      1009966184,
+      9978462,
+      1009966183,
+      573177286,
+      418547385,
+      1009969929,
+      573177287,
+      1009969928,
+      1009966205,
+      1009969934,
+      1009966171,
+      1009966170,
+      590388620,
+      1198435505,
+      418547392,
+      571665911,
+      827987333,
+      1009966174,
+      1174949045,
+      1009966178,
+      1009966177,
+      1009966182,
+      1009966181,
+      1009966186,
+      896906682,
+      1009966185,
+      1174949046,
+      1174949047,
+      91242412,
+      1009966202,
+      9983168,
+      418547373,
+      1009966201,
+      418547380,
+      1159750319,
+      1159750259,
+      1009966194,
+      1159750320,
+      1009966190,
+      1159750262,
+      1076280334,
+      601191560,
+      1009966189,
+      1009966193,
+      9978471,
+      1159750263,
+      1159750255,
+      1159750254,
+      1159750258,
+      1009966197,
+      1159750257,
+      1159750322,
+      1009966198,
+      1159750326,
+      1159750265,
+      1076841253,
+      1159750327,
+      1159750256,
+      1159750325,
+      1159750356,
+      1159750266,
+      1159750294,
+      1159750295,
+      1159750321,
+      1159750330,
+      1159750270,
+      1159750269,
+      1159750355,
+      1159750291,
+      1159750274,
+      1159750290,
+      1159750273,
+      1159750336,
+      1009966203,
+      1159750286,
+      1159750335,
+      1159750285,
+      1159750287,
+      1159750339,
+      1159750342,
+      1159750284,
+      1159750281,
+      91242459,
+      1159750352,
+      1159750278,
+      1159750280,
+      1159750277,
+      1159750346,
+      418547396,
+      1159750345,
+      1159750351,
+      590740686,
+      1159750317,
+      1159750297,
+      1159750318,
+      1009966188,
+      419230856,
+      1009966204,
+      418538458,
+      601191597,
+      1159750260,
+      1009966195,
+      1009966192,
+      419230857,
+      1009966187,
+      1094575116,
+      1094575113,
+      1159750264,
+      1159750261,
+      1009966191,
+      1159750296,
+      1009966196,
+      1159750293,
+      1094575115,
+      1159750267,
+      1159750324,
+      1159750292,
+      1009966200,
+      427316893,
+      1009966199,
+      9978465,
+      1159750328,
+      1159750323,
+      1159750329,
+      1159750333,
+      1159750289,
+      1159750268,
+      1159750288,
+      1159750283,
+      1159750282,
+      1159750271,
+      1159750334,
+      1159750337,
+      1094575099,
+      1159750279,
+      1159750276,
+      1159750275,
+      1159750338,
+      1159750272,
+      1159750340,
+      1159750341,
+      1159750343,
+      1159750344,
+      1159750347,
+      1159750348,
+      1159750353,
+      1159750350,
+      1159750349,
+      1159750364,
+      1527662522,
+      1159750363,
+      1159750354,
+      1527662520,
+      427316896,
+      1159750366,
+      1527662521,
+      427316894,
+      9983170,
+      758175988,
+      1159750367,
+      1159750250,
+      1159750251,
+      427316895
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Abbott north to Northwest Highway",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "hillcrest-harvard",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 71893. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-dartmouth",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 39032. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-princeton",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 39102. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-beverly",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 38848. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-cornell",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 37662. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-st-johns",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 38322. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-drexel",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 38130. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-mockingbird",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 38101. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-potomac",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 37985 and 37451. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-normandy",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 37682. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-shenandoah",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 36266. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-6000-block",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 37260. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-granada",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 37054. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-asbury",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 36930. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-dyer",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 35692. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-mcfarlin",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 35695. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-university",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 36402 and 36313. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-haynie",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 36072. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-daniel",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 34823 and 35396. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-rosedale",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 35835. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-milton",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 35406. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-rankin",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 34992. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-westminster",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 35154. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-lovers",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 34643. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-amherst",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 34770. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-stanford",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 34573. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-purdue",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 34031. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-hanover",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 33971. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-bryn-mawr",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 33612. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-southwestern",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 33524. Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-greenbrier",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 32415. Use later blocks to bound the highway approach. Check aerials before dating side streets or accepting the divided fork. Exclude the parallel arm and Road north of the city line pending county evidence.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-caruth",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 32853. Use later blocks to bound the highway approach. Check aerials before dating side streets or accepting the divided fork. Exclude the parallel arm and Road north of the city line pending county evidence.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-colgate",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 32527. Use later blocks to bound the highway approach. Check aerials before dating side streets or accepting the divided fork. Exclude the parallel arm and Road north of the city line pending county evidence.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-marquette",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 31146. Use later blocks to bound the highway approach. Check aerials before dating side streets or accepting the divided fork. Exclude the parallel arm and Road north of the city line pending county evidence.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-centenary",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 32196. Use later blocks to bound the highway approach. Check aerials before dating side streets or accepting the divided fork. Exclude the parallel arm and Road north of the city line pending county evidence.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-wentwood",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 31916. Use later blocks to bound the highway approach. Check aerials before dating side streets or accepting the divided fork. Exclude the parallel arm and Road north of the city line pending county evidence.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-villanova",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 31675. Use later blocks to bound the highway approach. Check aerials before dating side streets or accepting the divided fork. Exclude the parallel arm and Road north of the city line pending county evidence.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hillcrest-northwest-highway",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.",
+      "note": "Dallas road 31216. Use later blocks to bound the highway approach. Check aerials before dating side streets or accepting the divided fork. Exclude the parallel arm and Road north of the city line pending county evidence.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "hillcrest-harvard",
+      "from": "hillcrest-harvard-start",
+      "to": "hillcrest-harvard-end",
+      "trace": [
+        [
+          3881.093,
+          -18609.939
+        ],
+        [
+          3881.37,
+          -18733.362
+        ],
+        [
+          3887.825,
+          -18751.81
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        0,
+        142.97
+      ],
+      "section": {
+        "block": "Abbott to Harvard",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 9978456,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          9978456
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-dartmouth",
+      "from": "hillcrest-dartmouth-start",
+      "to": "hillcrest-dartmouth-end",
+      "trace": [
+        [
+          3887.825,
+          -18751.81
+        ],
+        [
+          3892.435,
+          -18762.508
+        ],
+        [
+          3892.435,
+          -18784.376
+        ],
+        [
+          3893.203,
+          -19121.715
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        142.97,
+        513.82
+      ],
+      "section": {
+        "block": "Harvard to Dartmouth",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1447945097,
+            "type": "tertiary"
+          },
+          {
+            "id": 1447928783,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1447945097,
+          1447928783
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-princeton",
+      "from": "hillcrest-princeton-start",
+      "to": "hillcrest-princeton-end",
+      "trace": [
+        [
+          3893.203,
+          -19121.715
+        ],
+        [
+          3891.206,
+          -19488.637
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        513.82,
+        880.75
+      ],
+      "section": {
+        "block": "Dartmouth to Princeton",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1447938717,
+            "type": "tertiary"
+          },
+          {
+            "id": 1447945095,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1447938717,
+          1447945095
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-beverly",
+      "from": "hillcrest-beverly-start",
+      "to": "hillcrest-beverly-end",
+      "trace": [
+        [
+          3891.206,
+          -19488.637
+        ],
+        [
+          3895.355,
+          -19917.379
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        880.75,
+        1309.51
+      ],
+      "section": {
+        "block": "Princeton to Beverly",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1447928785,
+            "type": "tertiary"
+          },
+          {
+            "id": 1447938715,
+            "type": "tertiary"
+          },
+          {
+            "id": 1447938718,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1447928785,
+          1447938715,
+          1447938718
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-cornell",
+      "from": "hillcrest-cornell-start",
+      "to": "hillcrest-cornell-end",
+      "trace": [
+        [
+          3895.355,
+          -19917.379
+        ],
+        [
+          3896.277,
+          -20339.207
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        1309.51,
+        1731.34
+      ],
+      "section": {
+        "block": "Beverly to Cornell",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1447941959,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1447941959
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-st-johns",
+      "from": "hillcrest-st-johns-start",
+      "to": "hillcrest-st-johns-end",
+      "trace": [
+        [
+          3896.277,
+          -20339.207
+        ],
+        [
+          3896.892,
+          -20708.894
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        1731.34,
+        2101.03
+      ],
+      "section": {
+        "block": "Cornell to St Johns",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1447950687,
+            "type": "tertiary"
+          },
+          {
+            "id": 1447950686,
+            "type": "tertiary"
+          },
+          {
+            "id": 1447941961,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1447950687,
+          1447950686,
+          1447941961
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-drexel",
+      "from": "hillcrest-drexel-start",
+      "to": "hillcrest-drexel-end",
+      "trace": [
+        [
+          3896.892,
+          -20708.894
+        ],
+        [
+          3896.892,
+          -21081.164
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        2101.03,
+        2473.3
+      ],
+      "section": {
+        "block": "St Johns to Drexel",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 569338402,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          569338402
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-mockingbird",
+      "from": "hillcrest-mockingbird-start",
+      "to": "hillcrest-mockingbird-end",
+      "trace": [
+        [
+          3896.892,
+          -21081.164
+        ],
+        [
+          3890.929,
+          -21458.746
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        2473.3,
+        2850.93
+      ],
+      "section": {
+        "block": "Drexel to Mockingbird",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1441846629,
+            "type": "tertiary"
+          },
+          {
+            "id": 1441846630,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1441846629,
+          1441846630
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-potomac",
+      "from": "hillcrest-potomac-start",
+      "to": "hillcrest-potomac-end",
+      "trace": [
+        [
+          3890.929,
+          -21458.746
+        ],
+        [
+          3893.173,
+          -21662.074
+        ],
+        [
+          3893.603,
+          -21853.54
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        2850.93,
+        3245.74
+      ],
+      "section": {
+        "block": "Mockingbird to Potomac",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1178598484,
+            "type": "tertiary"
+          },
+          {
+            "id": 1178598485,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1178598484,
+          1178598485
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-normandy",
+      "from": "hillcrest-normandy-start",
+      "to": "hillcrest-normandy-end",
+      "trace": [
+        [
+          3893.603,
+          -21853.54
+        ],
+        [
+          3900.918,
+          -22232.505
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        3245.74,
+        3624.77
+      ],
+      "section": {
+        "block": "Potomac to Normandy",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1178598490,
+            "type": "tertiary"
+          },
+          {
+            "id": 601191593,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1178598490,
+          601191593
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-shenandoah",
+      "from": "hillcrest-shenandoah-start",
+      "to": "hillcrest-shenandoah-end",
+      "trace": [
+        [
+          3900.918,
+          -22232.505
+        ],
+        [
+          3902.547,
+          -22608.05
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        3624.77,
+        4000.32
+      ],
+      "section": {
+        "block": "Normandy to Shenandoah",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1178598489,
+            "type": "tertiary"
+          },
+          {
+            "id": 1178598488,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1178598489,
+          1178598488
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-6000-block",
+      "from": "hillcrest-6000-block-start",
+      "to": "hillcrest-6000-block-end",
+      "trace": [
+        [
+          3902.547,
+          -22608.05
+        ],
+        [
+          3902.516,
+          -22949.974
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        4000.32,
+        4342.25
+      ],
+      "section": {
+        "block": "Shenandoah to 6000 block",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1178598486,
+            "type": "tertiary"
+          },
+          {
+            "id": 1178598489,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1178598486,
+          1178598489
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-granada",
+      "from": "hillcrest-granada-start",
+      "to": "hillcrest-granada-end",
+      "trace": [
+        [
+          3902.516,
+          -22949.974
+        ],
+        [
+          3913.889,
+          -23339.782
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        4342.25,
+        4732.22
+      ],
+      "section": {
+        "block": "6000 block to Granada",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1364941007,
+            "type": "tertiary"
+          },
+          {
+            "id": 1364941008,
+            "type": "tertiary"
+          },
+          {
+            "id": 1144953563,
+            "type": "tertiary"
+          },
+          {
+            "id": 1178598487,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1364941007,
+          1364941008,
+          1144953563,
+          1178598487
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-asbury",
+      "from": "hillcrest-asbury-start",
+      "to": "hillcrest-asbury-end",
+      "trace": [
+        [
+          3913.889,
+          -23339.782
+        ],
+        [
+          3919.022,
+          -23747.929
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        4732.22,
+        5140.4
+      ],
+      "section": {
+        "block": "Granada to Asbury",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 569338397,
+            "type": "tertiary"
+          },
+          {
+            "id": 1178598526,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          569338397,
+          1178598526
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-dyer",
+      "from": "hillcrest-dyer-start",
+      "to": "hillcrest-dyer-end",
+      "trace": [
+        [
+          3919.022,
+          -23747.929
+        ],
+        [
+          3920.559,
+          -23872.335
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        5140.4,
+        5264.81
+      ],
+      "section": {
+        "block": "Asbury to Dyer",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 569338397,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          569338397
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-mcfarlin",
+      "from": "hillcrest-mcfarlin-start",
+      "to": "hillcrest-mcfarlin-end",
+      "trace": [
+        [
+          3920.559,
+          -23872.335
+        ],
+        [
+          3919.514,
+          -24104.007
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        5264.81,
+        5496.49
+      ],
+      "section": {
+        "block": "Dyer to McFarlin",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 569338397,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          569338397
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-university",
+      "from": "hillcrest-university-start",
+      "to": "hillcrest-university-end",
+      "trace": [
+        [
+          3919.514,
+          -24104.007
+        ],
+        [
+          3919.114,
+          -24130.861
+        ],
+        [
+          3924.308,
+          -24622.478
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        5496.49,
+        6014.99
+      ],
+      "section": {
+        "block": "McFarlin to University",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 569338397,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          569338397
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-haynie",
+      "from": "hillcrest-haynie-start",
+      "to": "hillcrest-haynie-end",
+      "trace": [
+        [
+          3924.308,
+          -24622.478
+        ],
+        [
+          3923.171,
+          -24929.835
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        6014.99,
+        6322.35
+      ],
+      "section": {
+        "block": "University to Haynie",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1178598524,
+            "type": "tertiary"
+          },
+          {
+            "id": 1178598525,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1178598524,
+          1178598525
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-daniel",
+      "from": "hillcrest-daniel-start",
+      "to": "hillcrest-daniel-end",
+      "trace": [
+        [
+          3923.171,
+          -24929.835
+        ],
+        [
+          3927.167,
+          -25003.19
+        ],
+        [
+          3934.39,
+          -25059.662
+        ],
+        [
+          3943.303,
+          -25100.269
+        ],
+        [
+          3953.662,
+          -25144.406
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        6322.35,
+        6539.65
+      ],
+      "section": {
+        "block": "Haynie to Daniel",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1144953555,
+            "type": "tertiary"
+          },
+          {
+            "id": 980888915,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1144953555,
+          980888915
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-rosedale",
+      "from": "hillcrest-rosedale-start",
+      "to": "hillcrest-rosedale-end",
+      "trace": [
+        [
+          3953.662,
+          -25144.406
+        ],
+        [
+          3966.11,
+          -25189.707
+        ],
+        [
+          3970.536,
+          -25216.597
+        ],
+        [
+          3972.626,
+          -25229.951
+        ],
+        [
+          3974.193,
+          -25252.911
+        ],
+        [
+          3974.163,
+          -25288.387
+        ],
+        [
+          3970.198,
+          -25470.247
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        6539.65,
+        6867.8
+      ],
+      "section": {
+        "block": "Daniel to Rosedale",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 980888916,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          980888916
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-milton",
+      "from": "hillcrest-milton-start",
+      "to": "hillcrest-milton-end",
+      "trace": [
+        [
+          3970.198,
+          -25470.247
+        ],
+        [
+          3967.063,
+          -25792.413
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        6867.8,
+        7189.98
+      ],
+      "section": {
+        "block": "Rosedale to Milton",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 980888916,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          980888916
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-rankin",
+      "from": "hillcrest-rankin-start",
+      "to": "hillcrest-rankin-end",
+      "trace": [
+        [
+          3967.063,
+          -25792.413
+        ],
+        [
+          3964.819,
+          -26107.92
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        7189.98,
+        7505.49
+      ],
+      "section": {
+        "block": "Milton to Rankin",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 980888916,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          980888916
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-westminster",
+      "from": "hillcrest-westminster-start",
+      "to": "hillcrest-westminster-end",
+      "trace": [
+        [
+          3964.819,
+          -26107.92
+        ],
+        [
+          3959.409,
+          -26431.469
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        7505.49,
+        7829.09
+      ],
+      "section": {
+        "block": "Rankin to Westminster",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 980888916,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          980888916
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-lovers",
+      "from": "hillcrest-lovers-start",
+      "to": "hillcrest-lovers-end",
+      "trace": [
+        [
+          3959.409,
+          -26431.469
+        ],
+        [
+          3958.057,
+          -26761.822
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        7829.09,
+        8159.44
+      ],
+      "section": {
+        "block": "Westminster to Lovers",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1178598529,
+            "type": "tertiary"
+          },
+          {
+            "id": 980888916,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1178598529,
+          980888916
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-amherst",
+      "from": "hillcrest-amherst-start",
+      "to": "hillcrest-amherst-end",
+      "trace": [
+        [
+          3958.057,
+          -26761.822
+        ],
+        [
+          3952.985,
+          -27096.65
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        8159.44,
+        8494.31
+      ],
+      "section": {
+        "block": "Lovers to Amherst",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 827985345,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          827985345
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-stanford",
+      "from": "hillcrest-stanford-start",
+      "to": "hillcrest-stanford-end",
+      "trace": [
+        [
+          3952.985,
+          -27096.65
+        ],
+        [
+          3949.666,
+          -27437.227
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        8494.31,
+        8834.9
+      ],
+      "section": {
+        "block": "Amherst to Stanford",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 827985345,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          827985345
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-purdue",
+      "from": "hillcrest-purdue-start",
+      "to": "hillcrest-purdue-end",
+      "trace": [
+        [
+          3949.666,
+          -27437.227
+        ],
+        [
+          3945.824,
+          -27775.695
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        8834.9,
+        9173.39
+      ],
+      "section": {
+        "block": "Stanford to Purdue",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 827985345,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          827985345
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-hanover",
+      "from": "hillcrest-hanover-start",
+      "to": "hillcrest-hanover-end",
+      "trace": [
+        [
+          3945.824,
+          -27775.695
+        ],
+        [
+          3941.582,
+          -28140.251
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        9173.39,
+        9537.97
+      ],
+      "section": {
+        "block": "Purdue to Hanover",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 827985345,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          827985345
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-bryn-mawr",
+      "from": "hillcrest-bryn-mawr-start",
+      "to": "hillcrest-bryn-mawr-end",
+      "trace": [
+        [
+          3941.582,
+          -28140.251
+        ],
+        [
+          3936.603,
+          -28524.819
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        9537.97,
+        9922.57
+      ],
+      "section": {
+        "block": "Hanover to Bryn Mawr",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 827985345,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          827985345
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-southwestern",
+      "from": "hillcrest-southwestern-start",
+      "to": "hillcrest-southwestern-end",
+      "trace": [
+        [
+          3936.603,
+          -28524.819
+        ],
+        [
+          3931.132,
+          -28908.879
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        9922.57,
+        10306.67
+      ],
+      "section": {
+        "block": "Bryn Mawr to Southwestern",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 827985345,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          827985345
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-greenbrier",
+      "from": "hillcrest-greenbrier-start",
+      "to": "hillcrest-greenbrier-end",
+      "trace": [
+        [
+          3931.132,
+          -28908.879
+        ],
+        [
+          3930.609,
+          -28938.607
+        ],
+        [
+          3931.286,
+          -28963.24
+        ],
+        [
+          3934.175,
+          -29009.196
+        ],
+        [
+          3938.816,
+          -29067.669
+        ],
+        [
+          3944.594,
+          -29128.216
+        ],
+        [
+          3957.657,
+          -29199.388
+        ],
+        [
+          3965.526,
+          -29234.356
+        ],
+        [
+          3979.48,
+          -29293.266
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        10306.67,
+        10695.31
+      ],
+      "section": {
+        "block": "Southwestern to Greenbrier",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 427316889,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          427316889
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-caruth",
+      "from": "hillcrest-caruth-start",
+      "to": "hillcrest-caruth-end",
+      "trace": [
+        [
+          3979.48,
+          -29293.266
+        ],
+        [
+          3993.649,
+          -29347.263
+        ],
+        [
+          4003.485,
+          -29392.091
+        ],
+        [
+          4009.694,
+          -29423.638
+        ],
+        [
+          4015.749,
+          -29459.952
+        ],
+        [
+          4021.343,
+          -29501.251
+        ],
+        [
+          4025.953,
+          -29544.223
+        ],
+        [
+          4029.58,
+          -29585.413
+        ],
+        [
+          4032.008,
+          -29654.474
+        ],
+        [
+          4030.994,
+          -29706.943
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        10695.31,
+        11113.83
+      ],
+      "section": {
+        "block": "Greenbrier to Caruth",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 427316891,
+            "type": "tertiary"
+          },
+          {
+            "id": 827985344,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          427316891,
+          827985344
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-colgate",
+      "from": "hillcrest-colgate-start",
+      "to": "hillcrest-colgate-end",
+      "trace": [
+        [
+          4030.994,
+          -29706.943
+        ],
+        [
+          4027.06,
+          -30116.837
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        11113.83,
+        11523.74
+      ],
+      "section": {
+        "block": "Caruth to Colgate",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 427316891,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          427316891
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-marquette",
+      "from": "hillcrest-marquette-start",
+      "to": "hillcrest-marquette-end",
+      "trace": [
+        [
+          4027.06,
+          -30116.837
+        ],
+        [
+          4029.98,
+          -30141.034
+        ],
+        [
+          4026.015,
+          -30481.248
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        11523.74,
+        11888.35
+      ],
+      "section": {
+        "block": "Colgate to Marquette",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 427316891,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          427316891
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-centenary",
+      "from": "hillcrest-centenary-start",
+      "to": "hillcrest-centenary-end",
+      "trace": [
+        [
+          4026.015,
+          -30481.248
+        ],
+        [
+          4022.295,
+          -30845.513
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        11888.35,
+        12252.64
+      ],
+      "section": {
+        "block": "Marquette to Centenary",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 427316891,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          427316891
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-wentwood",
+      "from": "hillcrest-wentwood-start",
+      "to": "hillcrest-wentwood-end",
+      "trace": [
+        [
+          4022.295,
+          -30845.513
+        ],
+        [
+          4018.361,
+          -31210.615
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        12252.64,
+        12617.76
+      ],
+      "section": {
+        "block": "Centenary to Wentwood",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 427316891,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          427316891
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-villanova",
+      "from": "hillcrest-villanova-start",
+      "to": "hillcrest-villanova-end",
+      "trace": [
+        [
+          4018.361,
+          -31210.615
+        ],
+        [
+          4013.874,
+          -31576.044
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        12617.76,
+        12983.21
+      ],
+      "section": {
+        "block": "Wentwood to Villanova",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 427316891,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          427316891
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hillcrest-northwest-highway",
+      "from": "hillcrest-northwest-highway-start",
+      "to": "hillcrest-northwest-highway-end",
+      "trace": [
+        [
+          4013.874,
+          -31576.044
+        ],
+        [
+          4003.208,
+          -31596.712
+        ],
+        [
+          4000.165,
+          -31671.122
+        ],
+        [
+          3997.153,
+          -31714.167
+        ],
+        [
+          3992.143,
+          -31755.393
+        ],
+        [
+          3988.639,
+          -31789.633
+        ],
+        [
+          3987.564,
+          -31847.597
+        ],
+        [
+          3986.211,
+          -31944.967
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.",
+      "stationFt": [
+        12983.21,
+        13355.4
+      ],
+      "section": {
+        "block": "Villanova to Northwest Highway",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 315350078,
+            "type": "tertiary"
+          },
+          {
+            "id": 1159750252,
+            "type": "tertiary"
+          },
+          {
+            "id": 573166371,
+            "type": "tertiary"
+          },
+          {
+            "id": 573166372,
+            "type": "tertiary"
+          },
+          {
+            "id": 315350079,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          315350078,
+          1159750252,
+          573166371,
+          573166372,
+          315350079
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

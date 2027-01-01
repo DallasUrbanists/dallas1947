@@ -369,3 +369,6 @@ Pass a sorted exclusion list to checkConstruction for a divided road. Burlington
 ### Verify the saved corner on both streets
 
 Use checkSharedCorner before stationing to require one matching local section end and the named neighboring draft end. Eighth meets Edgefield, Bishop, Jefferson and Corinth. Check each side of a divided crossing against the chosen point. A nearby Dallas reading alone does not show that the selected trace reaches it.
+### Compare municipalities before matching pavement
+
+Count road names by suffix across both road layers with checkRoadNames. Compare those counts with checkCorridor before matching widths. On Hillcrest the 43 Avenue records in the Park Cities have no Dallas pavement counterparts. Keep the 434 Road records separate, even where the last block meets the highway.

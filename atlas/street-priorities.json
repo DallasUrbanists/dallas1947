@@ -2309,7 +2309,7 @@
       "rank": 49,
       "group": 2,
       "street": "Hillcrest",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         3,
@@ -2329,7 +2329,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "hillcrest",
+      "note": "Compare Abbott and the Beverly to Asbury tracks with Highland Park plats and route 3 and 4 track sheets. Check Southwestern to Northwest and the Villanova split on 1945 and 1948 aerials. Trace the separate Road beyond Northwest on Dallas County road orders and compare the Royal assessment on ordinance index p.126. Modern Dallas pavement covers the Road only.",
+      "visitor": {
+        "slug": "hillcrest",
+        "name": "Hillcrest Avenue",
+        "type": "Avenue",
+        "story": "From Abbott, Hillcrest ran north through Highland Park. The streetcars passed Beverly and St. Johns before crossing Mockingbird. Asbury was six streets north of Mockingbird. The 1930 guide took Hillcrest to Southwestern Boulevard. By 1944 the memorial park gave Hillcrest Road as a landmark on Northwest Highway.",
+        "limits": "The drawing follows the avenue to the highway. The last blocks use the later street line, including one side of the fork near Villanova. The 1955 guide lists a separate continuation north past Royal and Forest. How far a traveler could go that way in March 1947 remains open.",
+        "directory": {
+          "label": "1955 guide to Hillcrest and Hillcrest Road",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/"
+        }
+      }
     },
     {
       "rank": 50,

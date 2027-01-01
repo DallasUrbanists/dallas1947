@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ hillcrest:[null],
  eighth:[null],
  burlington:[null],
  brooklyn:[null],
@@ -63,7 +64,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1141,6 +1142,35 @@ if(slug==='eighth'){
  checkConstruction(1940,5)
  checkConstruction(1973,20,[49688,60565,60566])
  checkTail([35272,35278,44106,49688,50366,50367,50370,50374,50380,50382,50384,58846,58847,60565,60566,61380,84444,85195,91083,91084,96073,96074,96075,96081,108357,119956,119957,119958,119959,119963,119964])
+}
+
+function checkRoadNames(expected){
+ const counts={}
+ for(const r of city.city)counts[r.name]=(counts[r.name]||0)+1
+ assert.deepEqual(counts,expected,'Check municipal boundaries and suffixes on both road layers')
+}
+if(slug==='hillcrest'){
+ direction='Abbott north to Northwest Highway'
+ checkRoadNames({'HILLCREST AVE':43,'HILLCREST RD':434})
+ checkCorridor(['HILLCREST RD'],['Hillcrest Avenue','Hillcrest Road'])
+ const src='1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2247/ through Southwestern. Asbury in 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1072/ and 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3519/ at Northwest. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/ . Routes 3 and 4.'
+ const avenue=city.city.filter(r=>r.name==='HILLCREST AVE'&&![31426,350743].includes(r.SEGMENT_ID)).sort((a,b)=>a.geometry[0][1]-b.geometry[0][1])
+ let start='Abbott',i=0
+ for(const end of ['Harvard','Dartmouth','Princeton','Beverly','Cornell','St Johns','Drexel','Mockingbird','Potomac','Normandy','Shenandoah','6000 block','Granada','Asbury','Dyer','McFarlin','University','Haynie','Daniel','Rosedale','Milton','Rankin','Westminster','Lovers','Amherst','Stanford','Purdue','Hanover','Bryn Mawr','Southwestern','Greenbrier','Caruth','Colgate','Marquette','Centenary','Wentwood','Villanova','Northwest Highway']){
+  const roads=avenue.slice(i,i+(['Potomac','University','Daniel'].includes(end)?2:1))
+  const path=[]
+  for(const r of roads){
+   const line=r.geometry.map(p=>feet(p).map(x=>+x.toFixed(3)))
+   if(path.length)assert.deepEqual(line[0],path.at(-1))
+   path.push(...line.slice(path.length?1:0))
+   i++
+  }
+  reach(end.toLowerCase().replaceAll(' ','-'),start+' to '+end,path,44,src,'Dallas road '+roads.map(r=>r.SEGMENT_ID).join(' and ')+'. '+(i<=33?'Check both faces against Park Cities plats and track plans. Streetcar stops do not define the ends.':'Use later blocks to bound the highway approach. Check aerials before dating side streets or accepting the divided fork. Exclude the parallel arm and Road north of the city line pending county evidence.'),[])
+  start=end
+ }
+ assert.equal(i,avenue.length)
+ assert(city.pavement.every(p=>p.geometry[0][1]>32.8653))
+ for(const s of segments)s.basis='44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.'
 }
 
 if(slug==='seventh'){
