@@ -323,8 +323,12 @@
     },
     {
       "id": "elm-f030",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "melba-a68a3476-8d7d-49c9-b10c-1c6ca9942295",
+        "until": "2027-01-01T14:12:20.433Z"
+      }
     },
     {
       "id": "elm-f031",
