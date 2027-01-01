@@ -898,7 +898,7 @@
       "rank": 18,
       "group": 1,
       "street": "Park Avenue",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "Trezevant and Cochran (1821, 1823 Young / 417, 419, 421, 423 Park)"
       ],
@@ -914,7 +914,20 @@
         "Register"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "parkavenue",
+      "note": "Check Santa Fe valuation maps beyond Kelly, both Corinth approaches on pre-1955 plans, City Park plats from Gano to St Louis and the Marilla triangle on sheet 14 against 1947 aerials. Verify Wood access and both faces on sheets 15 and 60. Register and export only after resolving continuity.",
+      "visitor": {
+        "slug": "parkavenue",
+        "name": "Park Avenue",
+        "type": "Avenue",
+        "story": "Park Avenue began at Wood, one block west of Harwood. Trezevant and Cochran stood at Young. Farther south the 1939 directory puts a film distributor at 508 and a power company department across the street. Both the 1939 and 1955 guides point toward the Santa Fe railway.",
+        "limits": "The map stops at Kelly, short of a confirmed railway entrance. It leaves gaps at Corinth, between Gano and St. Louis near City Park, and between Canton and Marilla. The guides disagree on the order of crossings near Marilla. Modern widths of 26 to 30 feet are estimates for 1947. Only a short service road remains north of Young.",
+        "directory": {
+          "label": "Dallas City Directory, 1939, Park Avenue",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/"
+        }
+      }
     },
     {
       "rank": 19,

@@ -8,12 +8,12 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 parser=argparse.ArgumentParser()
-parser.add_argument('--street', default='main', choices=['main','elm','commerce','jackson','wood','young','pacific','record','harwood','akard','austin','ervay','stpaul','lamar','houston','poydras','pearl','martin','market','murphy','browder','kendall','lane','olive'])
+parser.add_argument('--street', default='main', choices=['main','elm','commerce','jackson','wood','young','pacific','record','harwood','akard','austin','ervay','stpaul','lamar','houston','poydras','pearl','martin','market','murphy','browder','kendall','lane','parkavenue','olive'])
 parser.add_argument('cache', nargs='?')
 parser.add_argument('--reuse',action='store_true', help='Reuse cached responses except the road query')
 args=parser.parse_args()
 slug=args.street
-name='ST PAUL' if slug=='stpaul' else slug.upper()
+name='PARK' if slug=='parkavenue' else 'ST PAUL' if slug=='stpaul' else slug.upper()
 cache=Path(args.cache or f'reports/{slug}-raw')
 out=Path('atlas' if slug=='main' else f'reports/{slug}-review')
 out.mkdir(exist_ok=True, parents=True)
@@ -42,7 +42,7 @@ if slug=='wood':
           [-96.80227,32.77765],[-96.80164,32.77793],[-96.80034,32.77820],
           [-96.79811,32.77867],[-96.79502,32.77934],[-96.79345,32.77965],
           [-96.79273,32.77987],[-96.79184,32.78045],[-96.79065,32.78125]]
-suffix=' AVE' if slug=='pacific' else ' ST'
+suffix=' AVE' if slug in ('pacific','parkavenue') else ' ST'
 if slug=='young':
     axis=[[-96.806955,32.775855],[-96.802608,32.776778],[-96.800493,32.777029],[-96.793737,32.77855],[-96.791583,32.780076],[-96.79055,32.78082]]
 if slug=='pacific':
@@ -78,7 +78,9 @@ if slug=='kendall':
     axis=[[-96.8008526,32.7787564],[-96.8010635,32.7794653]]
 if slug=='lane':
     axis=[[-96.7974797,32.7794778],[-96.7976871,32.7801749]]
-corridors={'lane':'-96.799,32.779,-96.796,32.781','kendall':'-96.802,32.778,-96.8,32.78','murphy':'-96.804,32.778,-96.8,32.782','browder':'-96.8,32.765,-96.782,32.781','olive':'-96.813,32.78,-96.79,32.796','market':'-96.81,32.771,-96.801,32.787','martin':'-96.804,32.778,-96.801,32.781','pearl':'-96.807,32.768,-96.779,32.798','stpaul':'-96.806,32.766,-96.78,32.792','ervay':'-96.803,32.757,-96.773,32.788','austin':'-96.807,32.762,-96.791,32.784','lamar':'-96.810,32.772,-96.801,32.786','houston':'-96.811,32.771,-96.805,32.785','poydras':'-96.805,32.772,-96.801,32.783','akard':'-96.802,32.774,-96.794,32.783','harwood':'-96.806,32.785,-96.792,32.797','record':'-96.810,32.771,-96.803,32.786'}
+if slug=='parkavenue':
+    axis=[[-96.784,32.769],[-96.792,32.777],[-96.7937373,32.7785499],[-96.7940304,32.7795356]]
+corridors={'parkavenue':'-96.796,32.767,-96.781,32.781','lane':'-96.799,32.779,-96.796,32.781','kendall':'-96.802,32.778,-96.8,32.78','murphy':'-96.804,32.778,-96.8,32.782','browder':'-96.8,32.765,-96.782,32.781','olive':'-96.813,32.78,-96.79,32.796','market':'-96.81,32.771,-96.801,32.787','martin':'-96.804,32.778,-96.801,32.781','pearl':'-96.807,32.768,-96.779,32.798','stpaul':'-96.806,32.766,-96.78,32.792','ervay':'-96.803,32.757,-96.773,32.788','austin':'-96.807,32.762,-96.791,32.784','lamar':'-96.810,32.772,-96.801,32.786','houston':'-96.811,32.771,-96.805,32.785','poydras':'-96.805,32.772,-96.801,32.783','akard':'-96.802,32.774,-96.794,32.783','harwood':'-96.806,32.785,-96.792,32.797','record':'-96.810,32.771,-96.803,32.786'}
 queries={}
 def get(name,url,params):
     path=cache/(name+'.json')
@@ -103,7 +105,7 @@ def records(key,service,layer,field,value,columns):
         params.update(where=f"UPPER({field}) LIKE '%{name}%'")
         if service is None:
             params.update(geometry='-96.92,32.74,-96.74,32.82',geometryType='esriGeometryEnvelope',inSR=4326)
-    if slug in ('wood','young','pacific','record','harwood','akard','austin','ervay','stpaul','lamar','houston','poydras','pearl','martin','market','murphy','browder','kendall','lane','olive'):
+    if slug in ('wood','young','pacific','record','harwood','akard','austin','ervay','stpaul','lamar','houston','poydras','pearl','martin','market','murphy','browder','kendall','lane','parkavenue','olive'):
         # Avoid matching Harwood, Woodall Rodgers and every Woodcrest.
         values=','.join("'"+prefix+value+"'" for prefix in ("","W ","E ","WEST ","EAST ","N ","S "))
         params.update(where=f"UPPER({field}) IN ({values})")
@@ -121,7 +123,7 @@ def records(key,service,layer,field,value,columns):
     for row in get(key+slug,url+'/query',params)['features']:
         a,g=row['attributes'],row['geometry']
         if service is None and a['CITY_L']!='DALLAS': continue
-        if slug in ('commerce','jackson','wood','young','pacific','record','harwood','akard','austin','ervay','stpaul','lamar','houston','poydras','pearl','martin','market','murphy','browder','kendall','lane','olive'):
+        if slug in ('commerce','jackson','wood','young','pacific','record','harwood','akard','austin','ervay','stpaul','lamar','houston','poydras','pearl','martin','market','murphy','browder','kendall','lane','parkavenue','olive'):
             if a[field].upper() not in (value,'W '+value,'WEST '+value,'E '+value,'EAST '+value,'N '+value,'S '+value): continue
         elif a[field].upper()!=value and not (service is None and slug=='elm' and a['NAME']=='ELM' and a['TYPE']=='ST'): continue
         if 'paths' in g:
@@ -129,7 +131,7 @@ def records(key,service,layer,field,value,columns):
             geom=list(map(point,g['paths'][0]))
         else:
             geom=point([g['x'],g['y']])
-        result.append({**({'name':a[field]} if slug in ('commerce','jackson','wood','young','pacific','record','harwood','akard','austin','ervay','stpaul','lamar','houston','poydras','pearl','martin','market','murphy','browder','kendall','lane','olive') or (service is None and slug=='elm') else {}),**{k:a[k] for k in columns.split()},'geometry':geom})
+        result.append({**({'name':a[field]} if slug in ('commerce','jackson','wood','young','pacific','record','harwood','akard','austin','ervay','stpaul','lamar','houston','poydras','pearl','martin','market','murphy','browder','kendall','lane','parkavenue','olive') or (service is None and slug=='elm') else {}),**{k:a[k] for k in columns.split()},'geometry':geom})
     return result
 
 data={'city':records('road',None,2,'FULLSTREETNAME',name+suffix,'SEGMENT_ID L_F_ADD L_T_ADD R_F_ADD R_T_ADD ONE_WAY SPEED F_ZLEV T_ZLEV'),
@@ -168,7 +170,7 @@ if slug=='harwood':
     axis=[[-96.7688,32.758],[-96.77715,32.76522],[-96.78701,32.77434],
           [-96.7928762,32.7791696],[-96.7934489,32.7796523],[-96.7945929,32.7832023],
           [-96.796,32.787],[-96.80356,32.79073]]
-contours=get('contour-'+slug if slug in ('commerce','jackson','wood','young','pacific','record','harwood','akard','austin','ervay','stpaul','lamar','houston','poydras','pearl','martin','market','murphy','browder','kendall','lane','olive') else 'contour',arc+'Contours/FeatureServer/0/query',dict(geometry=json.dumps({'paths':[axis]}),
+contours=get('contour-'+slug if slug in ('commerce','jackson','wood','young','pacific','record','harwood','akard','austin','ervay','stpaul','lamar','houston','poydras','pearl','martin','market','murphy','browder','kendall','lane','parkavenue','olive') else 'contour',arc+'Contours/FeatureServer/0/query',dict(geometry=json.dumps({'paths':[axis]}),
     geometryType='esriGeometryPolyline',inSR=4326,outSR=4326,geometryPrecision=7,outFields='OBJECTID,Elevation',f='json'))
 def crossings():
     west,east=min(p[0] for p in axis),max(p[0] for p in axis)
@@ -189,8 +191,8 @@ if slug=='jackson':
     osm_query='[out:json][timeout:60];way["name"~"^(West |East )?Jackson Street$"]["highway"](32.74,-96.92,32.82,-96.74);out geom;'
 if slug=='wood':
     osm_query='[out:json][timeout:60];way["name"~"^(West |East |North |South )?Wood Street$"]["highway"](32.74,-96.92,32.82,-96.74);out geom;'
-if slug in ('young','pacific','record','harwood','akard','austin','ervay','stpaul','lamar','houston','poydras','pearl','martin','market','murphy','browder','kendall','lane','olive'):
-    street='Murphy (Street|Drive)' if slug=='murphy' else 'Pacific Avenue' if slug=='pacific' else '(St[.]?|Saint) Paul Street' if slug=='stpaul' else slug.title()+' Street'
+if slug in ('young','pacific','record','harwood','akard','austin','ervay','stpaul','lamar','houston','poydras','pearl','martin','market','murphy','browder','kendall','lane','parkavenue','olive'):
+    street='Park Avenue' if slug=='parkavenue' else 'Murphy (Street|Drive)' if slug=='murphy' else 'Pacific Avenue' if slug=='pacific' else '(St[.]?|Saint) Paul Street' if slug=='stpaul' else slug.title()+' Street'
     osm_query=f'[out:json][timeout:60];way["name"~"^(West |East |North |South )?{street}$"]["highway"](32.74,-96.92,32.82,-96.72);out geom;'
 osm=get('osm-street-drive' if slug=='murphy' else 'osm','https://overpass-api.de/api/interpreter',
         {'data':osm_query})
@@ -239,11 +241,12 @@ if slug=='pacific':
     for area,box in [('rail','32.7850,-96.7879,32.7882,-96.7740'),('west','32.7795,-96.8130,32.7811,-96.8080')]:
         get('context-'+area,'https://overpass-api.de/api/interpreter',
             {'data':f'[out:json][timeout:60];way["highway"]({box});out geom;'})
-if slug in ('poydras','martin','kendall','lane','murphy','browder'):
+if slug in ('poydras','martin','kendall','lane','parkavenue','murphy','browder'):
     box='32.778,-96.804,32.781,-96.801' if slug=='martin' else '32.772,-96.805,32.783,-96.801'
     if slug=='browder': box='32.765,-96.8,32.781,-96.782'
     if slug=='kendall': box='32.778,-96.802,32.78,-96.8'
     if slug=='lane': box='32.779,-96.799,32.781,-96.796'
+    if slug=='parkavenue': box='32.767,-96.796,32.781,-96.781'
     if slug=='murphy': box='32.778,-96.804,32.782,-96.8'
     # Preserve spatial evidence separately. Nearby streets are not named matches.
     area=get('area-osm','https://overpass-api.de/api/interpreter',

@@ -1,0 +1,666 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      82818,
+      106377,
+      32097,
+      32923
+    ],
+    "ways": [
+      450849624
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "estimate-a2a10ad3333697",
+      "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/",
+      "note": "Modern estimate between directory crossings. Via Richardson to Kelly. No extension to the Santa Fe tracks without a plat. Exclude Maple Lawn.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "park-corinth",
+      "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/",
+      "note": "Hickory through Lear to the north approach at Corinth. No crossing assumed. Dallas 33052, 88445, 32856 from 1955 construction as a proxy only. Verify grade and corners on 1947 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "estimate-c648c3b3b82fab",
+      "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/",
+      "note": "Modern estimate between directory crossings. Beaumont to Hickory. Check both 1800 block faces against 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1717/ .",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "park-gano",
+      "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/",
+      "note": "Use Gano arm to Beaumont. Church at Gano https://texashistory.unt.edu/ark:/67531/metapth806915/m1/1958/ and zoning index p. 122. Service way 1410471982 covers only part. Dallas 64210, 106379, 43701, 106378, 84254 from 1955 construction as a proxy only. Verify grade and corners on 1947 sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "estimate-7f038957236395",
+      "sheets": "1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/",
+      "note": "Modern estimate between directory crossings. Via Corsicana to St Louis. CBD 1050.02 lists 30 ft against 26 in pavement. Stop before the park and check park plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "trace-park-south",
+      "sheets": "D290 · sheet 14",
+      "note": "The alignment is near modern Park Avenue. The triangle north of Canton and continuation across block 53 are not resolved. 1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ supports the Park name via Canton and Cadiz. The 1937 crossing order differs. CBD 1050.04 reports 30 ft versus 26 on 32205 dated 1957. Keep separate from the other Marilla approach.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "trace-park",
+      "sheets": "D290 · sheet 14",
+      "note": "Stop before the angled junction at Marilla. A public route through block 53 toward City Park is unresolved. 1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ lists power distribution opposite the even-numbered businesses. Check block 53 and park acquisition plans. Exclude modern dead ends and service way 450849624.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-parkavenue-young-wood",
+      "sheets": [
+        "15",
+        "60"
+      ],
+      "note": "Young to Wood. Survey F7W, F7E. Park Avenue separates keys 109 and 117. 1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/ gives Wood as the start. Trezevant and Cochran at 417-423. Modern 68359 and service way 618616666 stop short of Wood. Extrapolated width only.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "estimate-a2a10ad3333697",
+      "from": "estimate-a2a10ad3333697-start",
+      "to": "estimate-a2a10ad3333697-end",
+      "trace": [
+        [
+          5616,
+          3115
+        ],
+        [
+          5528.942,
+          3044.496
+        ],
+        [
+          5316,
+          2872
+        ],
+        [
+          5035,
+          2649
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        0,
+        744.8
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Kelly to Corinth south approach",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 33615,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 88447,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 33339,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 88446,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9971894,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33615,
+          88447,
+          33339,
+          88446
+        ],
+        "ways": [
+          9971894
+        ],
+        "cbd": []
+      },
+      "graphTies": [
+        [
+          "estimate-dd11579f079e2e"
+        ],
+        [
+          "R14-069"
+        ],
+        [
+          "estimate-5f467db98ca7c8"
+        ],
+        [
+          "estimate-be7dfe8d78fa8a"
+        ]
+      ]
+    },
+    {
+      "id": "park-corinth",
+      "trace": [
+        [
+          5117.243,
+          2492.51
+        ],
+        [
+          5090.471,
+          2476.209
+        ],
+        [
+          5067.88,
+          2459.508
+        ],
+        [
+          4957.845,
+          2365.667
+        ],
+        [
+          4932.364,
+          2344.49
+        ],
+        [
+          4676,
+          2124
+        ]
+      ],
+      "from": "park-corinth-start",
+      "to": "park-corinth-end",
+      "ties": [],
+      "stationFt": [
+        744.8,
+        1320.13
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Corinth north approach to Hickory",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 33052,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 88445,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 32856,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1417912653,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33052,
+          88445,
+          32856
+        ],
+        "ways": [
+          1417912653
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "estimate-c648c3b3b82fab",
+      "from": "estimate-c648c3b3b82fab-start",
+      "to": "estimate-c648c3b3b82fab-end",
+      "trace": [
+        [
+          4676,
+          2124
+        ],
+        [
+          4414,
+          1906
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        1320.13,
+        1660.96
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Hickory to Beaumont",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 64211,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9971889,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64211
+        ],
+        "ways": [
+          9971889
+        ],
+        "cbd": []
+      },
+      "graphTies": [
+        [
+          "estimate-c64c5ad7896d2c"
+        ],
+        [
+          "estimate-8a3dd764fdde3e"
+        ]
+      ]
+    },
+    {
+      "id": "park-gano",
+      "trace": [
+        [
+          4414,
+          1906
+        ],
+        [
+          4325.416,
+          1835.625
+        ],
+        [
+          4271.658,
+          1796.837
+        ],
+        [
+          4120.344,
+          1706.599
+        ],
+        [
+          4033.975,
+          1655.112
+        ],
+        [
+          4016.917,
+          1639.138
+        ],
+        [
+          4001.026,
+          1619.453
+        ],
+        [
+          3991.836,
+          1586.778
+        ]
+      ],
+      "from": "park-gano-start",
+      "to": "park-gano-end",
+      "ties": [],
+      "stationFt": [
+        1660.96,
+        2199.73
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Beaumont to Gano",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 64210,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 106379,
+            "year": 2018,
+            "widthFt": 30
+          },
+          {
+            "id": 43701,
+            "year": 2006,
+            "widthFt": 30
+          },
+          {
+            "id": 106378,
+            "year": 2006,
+            "widthFt": 30
+          },
+          {
+            "id": 84254,
+            "year": 2006,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1417912654,
+            "type": "residential"
+          },
+          {
+            "id": 1410471982,
+            "type": "service"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64210,
+          106379,
+          43701,
+          106378,
+          84254
+        ],
+        "ways": [
+          1417912654,
+          1410471982
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "estimate-7f038957236395",
+      "from": "estimate-7f038957236395-start",
+      "to": "estimate-7f038957236395-end",
+      "trace": [
+        [
+          2803,
+          663
+        ],
+        [
+          2562,
+          424
+        ],
+        [
+          2333,
+          192
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        2199.73,
+        2865.13
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "St Louis to Cadiz",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 32807,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 32507,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9971887,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32807,
+          32507
+        ],
+        "ways": [
+          9971887
+        ],
+        "cbd": [
+          "1050.02"
+        ]
+      },
+      "graphTies": [
+        [
+          "trace-saint-louis"
+        ],
+        [
+          "trace-corsicana"
+        ],
+        [
+          "trace-cadiz",
+          "trace-park-south"
+        ]
+      ]
+    },
+    {
+      "id": "trace-park-south",
+      "from": "trace-park-south-start",
+      "to": "trace-park-south-end",
+      "trace": [
+        [
+          2333,
+          192
+        ],
+        [
+          2131.002,
+          -14.351
+        ],
+        [
+          2101,
+          -45
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        2865.13,
+        3196.78
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Cadiz to Canton",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 32205,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 106813,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 1502448280,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32205,
+          106813
+        ],
+        "ways": [
+          1502448280
+        ],
+        "cbd": [
+          "1050.04"
+        ]
+      },
+      "graphTies": [
+        [
+          "estimate-7f038957236395",
+          "trace-cadiz"
+        ],
+        [
+          "trace-marilla-east"
+        ],
+        [
+          "trace-canton-park"
+        ]
+      ]
+    },
+    {
+      "id": "trace-park",
+      "from": "trace-park-start",
+      "to": "trace-park-end",
+      "trace": [
+        [
+          1970,
+          30
+        ],
+        [
+          1863.445,
+          -345.635
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        3196.78,
+        3587.24
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Marilla to Young",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 88448,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 32373,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9971891,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88448,
+          32373
+        ],
+        "ways": [
+          9971891
+        ],
+        "cbd": [
+          "1050.05"
+        ]
+      },
+      "graphTies": [
+        [
+          "trace-marilla-east"
+        ],
+        [
+          "dt-parkavenue-young-wood",
+          "dt-young-parkavenue-harwood",
+          "dt-young-stpaul-parkavenue"
+        ]
+      ]
+    },
+    {
+      "id": "dt-parkavenue-young-wood",
+      "from": "dt-parkavenue-young-wood-start",
+      "to": "dt-parkavenue-young-wood-end",
+      "trace": [
+        [
+          1863.445,
+          -345.635
+        ],
+        [
+          1773.357,
+          -704.297
+        ]
+      ],
+      "ties": [
+        "IN-180",
+        "IN-195"
+      ],
+      "grid": [],
+      "stationFt": [
+        3587.24,
+        3957.04
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Young to Wood",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 68359,
+            "year": null,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 618616666,
+            "type": "service"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          68359
+        ],
+        "ways": [
+          618616666
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "estimate-a2a10ad3333697-end",
+      "to": "park-corinth-start",
+      "ft": 176.79
+    },
+    {
+      "from": "park-gano-end",
+      "to": "estimate-7f038957236395-start",
+      "ft": 1505.56
+    },
+    {
+      "from": "trace-park-south-end",
+      "to": "trace-park-start",
+      "ft": 150.95
+    }
+  ]
+}

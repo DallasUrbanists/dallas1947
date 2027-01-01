@@ -219,3 +219,7 @@ Kendall has an 1880 extension entry but the directory and survey stop at Jackson
 ### Filter generic signal names by intersection
 
 For Lane only Commerce-Lane survives the intersection check. Keep Forest Lane and Park Lane out. Check both sources for the flanking streets and compare the pavement figure with the separate right-of-way figure before using a proxy.
+
+### Check both approaches at repeated crossings
+
+On Park Avenue test the two Corinth approaches separately. Keep 82818 and 32923 outside the park gap and exclude 450849624 from the Gano arm. Compare the short surviving service way with the whole Wood block. Check abbreviated AVE estimates as well as Avenue traces.

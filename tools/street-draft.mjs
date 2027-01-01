@@ -9,6 +9,7 @@ const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
  kendall:[null],
  lane:[null],
+ parkavenue:['estimate-a2a10ad3333697','park-corinth','estimate-c648c3b3b82fab','park-gano','estimate-7f038957236395','trace-park-south','trace-park',null],
  murphy:[null],
  browder:['estimate-255bcee2af7936','estimate-af0f32eba18d28','trace-browder-cedars','trace-browder-south','return-browder',null],
  olive:['trace-olive'],
@@ -31,7 +32,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='lane'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -40,7 +41,28 @@ const paulControls={
  'paul-gano':[[3863,1869],[3758,1764],'Dallas 104039 to the Gano control. No continuation through the park assumed.'],
  'paul-park':[[2706.914,1228.284],[2515,1012],'Project the Corsicana–St. Louis leg to its intersection with the final Pocahontas chord on D290 sheet 14. Exact corner uncertain.']
 }
+const parkGuide='1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/'
+const parkProxy={
+ 'park-corinth':[[33052,88445,32856],[4676,2124],'Hickory through Lear to the north approach at Corinth. No crossing assumed.'],
+ 'park-gano':[[64210,106379,43701,106378,84254],[4414,1906],'Use Gano arm to Beaumont. Church at Gano https://texashistory.unt.edu/ark:/67531/metapth806915/m1/1958/ and zoning index p. 122. Service way 1410471982 covers only part.']
+}
 function add(id){
+ if(parkProxy[id]){
+  const [ids,end,note]=parkProxy[id],trace=[]
+  for(const key of ids){
+   const path=city.pavement.find(p=>p.sb_id===key).geometry.map(p=>feet(p).map(n=>+n.toFixed(3))).reverse()
+   if(trace.length){assert(distance(trace.at(-1),path[0])<1);path.shift()}
+   trace.push(...path)
+  }
+  const tie=id==='park-gano'?0:trace.length-1
+  assert(distance(trace[tie],end)<5)
+  trace[tie]=end
+  const last=segments.at(-1),ft=distance(last.trace.at(-1),trace[0])
+  if(ft)gaps.push({from:last.to,to:id+'-start',ft:+ft.toFixed(2)})
+  segments.push({id,trace,from:id+'-start',to:id+'-end',ties:[]})
+  history.push({id,sheets:parkGuide,note:note+' Dallas '+ids.join(', ')+' from 1955 construction as a proxy only. Verify grade and corners on 1947 sheets.',measured1947WidthFt:null})
+  return
+ }
  if(paulControls[id]){
   const [a,b,note]=paulControls[id]
   const last=segments.at(-1),ft=distance(last.trace.at(-1),a)
@@ -70,7 +92,14 @@ function add(id){
  if(g.nodes[nodes[0]][1]<g.nodes[nodes.at(-1)][1])nodes.reverse()
  const trace=nodes.map(n=>g.nodes[n])
  const survey=surveys.find(o=>o.id===id)
- const row=slug==='browder'&&id.startsWith('estimate-')?{
+ const row=slug==='parkavenue'&&id.startsWith('estimate-')?{
+  sheets:parkGuide,
+  note:'Modern estimate between directory crossings. '+({
+   'estimate-a2a10ad3333697':'Via Richardson to Kelly. No extension to the Santa Fe tracks without a plat. Exclude Maple Lawn.',
+   'estimate-c648c3b3b82fab':'Beaumont to Hickory. Check both 1800 block faces against 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1717/ .',
+   'estimate-7f038957236395':'Via Corsicana to St Louis. CBD 1050.02 lists 30 ft against 26 in pavement. Stop before the park and check park plans.'
+  })[id]
+ }:slug==='browder'&&id.startsWith('estimate-')?{
   sheets:'1918 directory p. 993 https://texashistory.unt.edu/ark:/67531/metapth806922/m1/989/ and 1944-45 p. 1440 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3213/',
   note:id==='estimate-255bcee2af7936'?'Savannah heading and Parker to ATSF lead (ordinance index p. 203). Modern line only to Beaumont. Check Sears plat for rail end.':'Estimated line via Belleview and Gano. McKee offset and road access require Sanborn confirmation.'
  }:id==='estimate-ab983e90e2ed16'?{
@@ -119,7 +148,7 @@ if(slug==='austin'){
  const id='austin-ross',start=segments.at(-1).trace.at(-1)
  assert.deepEqual(start,[-1798.653,-1189.256])
  segments.push({id,from:id+'-start',to:id+'-end',trace:[start,[-1880.084,-1497.571]],ties:[]})
- history.push({id,sheets:'1934-35 p. 1645 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1651/ and 1961 p. 35 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2195/',note:'Both north headings reach Ross. Extend Elm–Pacific tangent to trace-ross between (-2130,-1415) and (-1676,-1565). Ordinance index p. 3 supports the pairing. Exact line and rail access unknown.',measured1947WidthFt:null})
+ history.push({id,sheets:'1934–35 p. 1645 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1651/ and 1961 p. 35 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2195/',note:'Both north headings reach Ross. Extend Elm–Pacific tangent to trace-ross between (-2130,-1415) and (-1676,-1565). Ordinance index p. 3 supports the pairing. Exact line and rail access unknown.',measured1947WidthFt:null})
 }
 if(slug==='pearl'){
  const id='pearl-cedar',start=segments.at(-1).trace.at(-1)
@@ -144,6 +173,14 @@ if(slug==='lane'){
  }
 }
 const approaches={
+ 'estimate-a2a10ad3333697':['Kelly to Corinth south approach',26],
+ 'park-corinth':['Corinth north approach to Hickory',30],
+ 'estimate-c648c3b3b82fab':['Hickory to Beaumont',30],
+ 'park-gano':['Beaumont to Gano',30],
+ 'estimate-7f038957236395':['St Louis to Cadiz',26],
+ 'trace-park-south':['Cadiz to Canton',26],
+ 'trace-park':['Marilla to Young',26],
+ 'dt-parkavenue-young-wood':['Young to Wood',30],
  'dt-lane-jackson-commerce':['Jackson to Commerce',34],
  'estimate-255bcee2af7936':['Parker to Beaumont',30],
  'estimate-af0f32eba18d28':['McKee to Blakeney',20],
@@ -190,6 +227,11 @@ const approaches={
 }
 for(const s of segments){
  const m=modern[s.id]
+ if(s.id==='park-gano'){
+  m.segments=m.segments.filter(id=>id!==82818)
+  m.ways=m.ways.filter(id=>id!==450849624)
+ }
+ if(s.id==='estimate-7f038957236395')m.segments=m.segments.filter(id=>id!==32923)
  // Reject pavement projecting from the other side of an unverified break.
  if(slug==='browder')m.segments=m.segments.filter(id=>![87885,33070].includes(id))
  if(s.id==='pearl-cedar'){
@@ -272,7 +314,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -286,7 +328,7 @@ if(slug==='harwood'){
  for(const [x,y] of [[6094,3485],[6271,3729],[6644,4189]])
   assert(path.some(([u,v])=>u===x&&v===y),'Review South Dallas tie')
 }
-for(const s of segments.filter(s=>!s.grid&&!paulControls[s.id]&&!['olive-cedar','pearl-cedar','akard-47350','austin-ross','ervay-gano'].includes(s.id))){
+for(const s of segments.filter(s=>!s.grid&&!parkProxy[s.id]&&!paulControls[s.id]&&!['olive-cedar','pearl-cedar','akard-47350','austin-ross','ervay-gano'].includes(s.id))){
   const links=g.links[s.id]
   const nodes=[links[0][0],...links.slice(0,s.trace.length-1).map(e=>e[1])]
   if(g.nodes[nodes[0]]!==s.trace[0])nodes.reverse()
@@ -413,6 +455,20 @@ if(slug==='lane'){
  assert.deepEqual(city.walks.map(w=>w.WIDTH),[0,0])
  assert.deepEqual(city.signals.filter(x=>localSignal(x.name)).map(x=>x.name),['Commerce-Lane'])
  history[0].note+=' D5C west face, 201 Lane. See https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Dallas%20Power%20and%20Light%20Building%20Ord%2025893.pdf#page=13 and 1915 Jackson listings https://texashistory.unt.edu/ark:/67531/metapth806923/m1/117/ . D5E opposite. Exclude Prather east of Ervay. Jackson J07 closure stops 350 ft west. Plan 1036.01 agrees with the 2025 inspection on pavement only. Walk zeros unknown. Check 1947 guide, traffic orders and terminal plan for curb access.'
+}
+if(slug==='parkavenue'){
+ const north=segments.at(-1)
+ assert.deepEqual(north.ties,['IN-180','IN-195'])
+ assert.deepEqual(unmatched,{pavement:[82818,106377,32097,32923],ways:[450849624],cbd:[]})
+ for(const rows of [city.context,osm.contextWays]){
+  for(const name of ['KELLY','CORINTH','GANO','CANTON','MARILLA','PARK AV'])assert(rows.some(r=>r.name?.toUpperCase().includes(name)))
+ }
+ assert(!city.signals.some(x=>localSignal(x.name.replace(/park ave/i,'parkavenue'))))
+ assert.equal(segments[5].section.readings.find(r=>r.id===106813).widthFt,null)
+ assert.deepEqual(north.comparison.ways,[618616666])
+ history[5].note+=' '+parkGuide+' supports the Park name via Canton and Cadiz. The 1937 crossing order differs. CBD 1050.04 reports 30 ft versus 26 on 32205 dated 1957. Keep separate from the other Marilla approach.'
+ history[6].note+=' '+parkGuide+' lists power distribution opposite the even-numbered businesses. Check block 53 and park acquisition plans. Exclude modern dead ends and service way 450849624.'
+ history[7].note+=' '+parkGuide+' gives Wood as the start. Trezevant and Cochran at 417-423. Modern 68359 and service way 618616666 stop short of Wood. Extrapolated width only.'
 }
 // Check each section before copying a visitor draft, including one-block streets.
 for(const s of segments){
