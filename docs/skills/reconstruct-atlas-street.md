@@ -227,3 +227,7 @@ On Park Avenue test the two Corinth approaches separately. Keep 82818 and 32923 
 ### Check the address against the lot
 
 Link each corner address to the lot ID before assigning its face. On Prather the Jackson address and 215 refer to one site. Test the named pavement against its road ID and the two surveyed ties. A side address alone does not place a door.
+
+### Reconcile suffixes in both query and extract
+
+On Stone check that both PL halves survive the local filter after adding PL to the request. Match both road IDs and compare access with the pedestrian way. For other split roads inspect each approach, dates and zero widths before choosing a model section.

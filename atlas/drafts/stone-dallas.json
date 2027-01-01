@@ -1,0 +1,80 @@
+{"source": "City of Dallas", "retrieved": "2027-01-01", "axis": [[-96.7983636, 32.7808215], [-96.7985861, 32.7815693]],
+"city":[
+{"name":"STONE PL","SEGMENT_ID":400688,"L_F_ADD":101,"L_T_ADD":149,"R_F_ADD":100,"R_T_ADD":148,"ONE_WAY":"B","SPEED":1,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.7983975,32.7808248],[-96.7985142,32.7811873]]},
+{"name":"STONE PL","SEGMENT_ID":153492,"L_F_ADD":151,"L_T_ADD":199,"R_F_ADD":150,"R_T_ADD":198,"ONE_WAY":"B","SPEED":1,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.798527,32.7812224],[-96.7986392,32.7815667]]}
+],
+"pavement":[
+{"name":"STONE PL","sb_id":87081,"Dalroads_ID":400688,"Block":100,"FromName":"MAIN ST","ToName":"EOP","travel_dir":"Two Way","length_ft":137,"width_ft":0,"pave_type":"Unknown","insp_year":null,"cons_year":null,"rehab_year":null,"rehab_type":null,"blend_pci":null,"blend_cond":null,"curb_nw_pct":null,"curb_se_pct":null,"swlk_nw_pct":null,"swlk_se_pct":null,"geometry":[[-96.7983975,32.7808248],[-96.7985142,32.7811873]]},
+{"name":"STONE PL","sb_id":62144,"Dalroads_ID":153492,"Block":100,"FromName":"EOP","ToName":"ELM ST","travel_dir":"Two Way","length_ft":130,"width_ft":0,"pave_type":"Asphalt","insp_year":null,"cons_year":null,"rehab_year":null,"rehab_type":null,"blend_pci":null,"blend_cond":null,"curb_nw_pct":null,"curb_se_pct":null,"swlk_nw_pct":null,"swlk_se_pct":null,"geometry":[[-96.798527,32.7812224],[-96.7986392,32.7815667]]}
+],
+"cbd":[
+
+],
+"plan":[
+
+],
+"lights":[
+{"name":"STONE PL","OBJECTID":12586098,"PoleType":"PRIV","LightType":"PRIV","PoleLength":null,"geometry":[-96.7983558,32.7809574]},
+{"name":"STONE PL","OBJECTID":12586099,"PoleType":"PRIV","LightType":"PRIV","PoleLength":null,"geometry":[-96.7983832,32.781025]},
+{"name":"STONE PL","OBJECTID":12586100,"PoleType":"PRIV","LightType":"PRIV","PoleLength":null,"geometry":[-96.7984058,32.7810868]},
+{"name":"STONE PL","OBJECTID":12586111,"PoleType":"PRIV","LightType":"PRIV","PoleLength":null,"geometry":[-96.7984098,32.7809482]},
+{"name":"STONE PL","OBJECTID":12586110,"PoleType":"PRIV","LightType":"PRIV","PoleLength":null,"geometry":[-96.7984349,32.7810156]},
+{"name":"STONE PL","OBJECTID":12586101,"PoleType":"PRIV","LightType":"PRIV","PoleLength":null,"geometry":[-96.7984486,32.7812375]},
+{"name":"STONE PL","OBJECTID":12586109,"PoleType":"PRIV","LightType":"PRIV","PoleLength":null,"geometry":[-96.7984523,32.7810762]},
+{"name":"STONE PL","OBJECTID":12586102,"PoleType":"PRIV","LightType":"PRIV","PoleLength":null,"geometry":[-96.7984724,32.7813194]},
+{"name":"STONE PL","OBJECTID":12586108,"PoleType":"PRIV","LightType":"PRIV","PoleLength":null,"geometry":[-96.7984896,32.7812284]},
+{"name":"STONE PL","OBJECTID":12586103,"PoleType":"PRIV","LightType":"PRIV","PoleLength":null,"geometry":[-96.7984947,32.7813897]},
+{"name":"STONE PL","OBJECTID":12586107,"PoleType":"PRIV","LightType":"PRIV","PoleLength":null,"geometry":[-96.7985142,32.7813099]},
+{"name":"STONE PL","OBJECTID":12586104,"PoleType":"PRIV","LightType":"PRIV","PoleLength":null,"geometry":[-96.7985253,32.7814731]},
+{"name":"STONE PL","OBJECTID":12586106,"PoleType":"PRIV","LightType":"PRIV","PoleLength":null,"geometry":[-96.798534,32.7813839]},
+{"name":"STONE PL","OBJECTID":12586105,"PoleType":"PRIV","LightType":"PRIV","PoleLength":null,"geometry":[-96.7985585,32.7814664]}
+],
+"signs":[
+
+],
+"ramps":[
+
+],
+"walks":[
+
+],
+"missing":[
+
+],
+"signals":[
+{"id":1121,"name":"Buckner-Stonehurst","geometry":[-96.6828973,32.7414844]},
+{"id":1470,"name":"Great Trinity Forest-Stoneport","geometry":[-96.7141027,32.7126953]},
+{"id":175,"name":"Parry-Peak/Stonewall","geometry":[-96.7636424,32.7853919]},
+{"id":183,"name":"Elm-Stone Place","geometry":[-96.7986392,32.7815667]},
+{"id":584,"name":"Frankford-Stonehollow","geometry":[-96.8179774,32.9991676]}
+],
+"terrain":[
+{"OBJECTID":806486,"Elevation":436,"geometry":[-96.7984442,32.7810925]},
+{"OBJECTID":806014,"Elevation":438,"geometry":[-96.7984871,32.7812365]},
+{"OBJECTID":796188,"Elevation":440,"geometry":[-96.7985431,32.7814247]}
+],
+"context":[
+{"SEGMENT_ID":400200,"name":"MAIN ST","geometry":[[-96.7971256,32.7810922],[-96.7965068,32.7812233]]},
+{"SEGMENT_ID":116730,"name":"S ERVAY ST","geometry":[[-96.7971256,32.7810922],[-96.7968998,32.7803514]]},
+{"SEGMENT_ID":117011,"name":"N ERVAY ST","geometry":[[-96.7971256,32.7810922],[-96.7973405,32.7818463]]},
+{"SEGMENT_ID":400199,"name":"ELM ST","geometry":[[-96.7973405,32.7818463],[-96.7970743,32.7819051],[-96.7968592,32.7819495]]},
+{"SEGMENT_ID":116865,"name":"N ERVAY ST","geometry":[[-96.7973405,32.7818463],[-96.79754,32.7825029],[-96.7975794,32.7825622]]},
+{"SEGMENT_ID":117148,"name":"COMMERCE ST","geometry":[[-96.7974088,32.7802441],[-96.7968998,32.7803514]]},
+{"SEGMENT_ID":117156,"name":"COMMERCE ST","geometry":[[-96.7976873,32.7801852],[-96.7974088,32.7802441]]},
+{"SEGMENT_ID":151643,"name":"LANE ST","geometry":[[-96.7976873,32.7801852],[-96.797474,32.7794841]]},
+{"SEGMENT_ID":149332,"name":"MAIN ST","geometry":[[-96.7983975,32.7808248],[-96.7971256,32.7810922]]},
+{"SEGMENT_ID":400688,"name":"STONE PL","geometry":[[-96.7983975,32.7808248],[-96.7985142,32.7811873]]},
+{"SEGMENT_ID":153492,"name":"STONE PL","geometry":[[-96.798527,32.7812224],[-96.7986392,32.7815667]]},
+{"SEGMENT_ID":117170,"name":"COMMERCE ST","geometry":[[-96.7985866,32.7799927],[-96.7976873,32.7801852]]},
+{"SEGMENT_ID":117239,"name":"BROWDER ST","geometry":[[-96.7985866,32.7799927],[-96.7984511,32.7796494]]},
+{"SEGMENT_ID":116951,"name":"ELM ST","geometry":[[-96.7986392,32.7815667],[-96.7973405,32.7818463]]},
+{"SEGMENT_ID":117185,"name":"COMMERCE ST","geometry":[[-96.7993235,32.7798377],[-96.7985866,32.7799927]]},
+{"SEGMENT_ID":427874,"name":"S AKARD ST","geometry":[[-96.7995402,32.7805847],[-96.7993235,32.7798377]]},
+{"SEGMENT_ID":116944,"name":"MAIN ST","geometry":[[-96.7995402,32.7805847],[-96.7995137,32.7805903],[-96.7990715,32.780683],[-96.7983975,32.7808248]]},
+{"SEGMENT_ID":427873,"name":"N AKARD ST","geometry":[[-96.7995402,32.7805847],[-96.7997573,32.7813333]]},
+{"SEGMENT_ID":116980,"name":"ELM ST","geometry":[[-96.7997573,32.7813333],[-96.7997304,32.7813388],[-96.7992784,32.7814317],[-96.7986392,32.7815667]]},
+{"SEGMENT_ID":116981,"name":"N AKARD ST","geometry":[[-96.7997573,32.7813333],[-96.7999883,32.7820631]]},
+{"SEGMENT_ID":116933,"name":"MAIN ST","geometry":[[-96.8002521,32.7804364],[-96.7995402,32.7805847]]},
+{"SEGMENT_ID":501178,"name":"ELM ST","geometry":[[-96.8004803,32.7811803],[-96.7997573,32.7813333]]}
+]
+}

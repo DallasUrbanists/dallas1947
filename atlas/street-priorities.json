@@ -968,7 +968,7 @@
       "rank": 20,
       "group": 1,
       "street": "Stone",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "Praetorian Building (1601, 1601½, 1603 Main / (102), 104, 106 Stone)"
       ],
@@ -985,7 +985,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "stone",
+      "note": "Check ordinance index p. 65 against the operative order and amendments through March 1947. Compare sheet 8, postwar guide and dated photos for both approaches, B8E-P11 doors and B8W annex access. Verify the mall conversion date and exports.",
+      "visitor": {
+        "slug": "stone",
+        "name": "Stone Street",
+        "type": "Street",
+        "story": "One block east of Akard, Stone ran north from Main to Elm. The Praetorian Building stood on the east side at Main. Its long side faced Stone, with addresses including 104 and 106. A city index mentions a restriction to commercial traffic.",
+        "limits": "Today the walkway is called Stone Place. Both city pavement records lack usable widths, so the map uses the block model. We still need to check whether the commercial traffic rule applied in March 1947 and where vehicles could enter.",
+        "directory": {
+          "label": "Dallas City Directory, 1941, Stone listing",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1348/"
+        }
+      }
     },
     {
       "rank": 21,

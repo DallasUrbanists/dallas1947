@@ -1,0 +1,94 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "dt-stone-main-elm",
+      "sheets": [
+        "8"
+      ],
+      "note": "Main to Elm. Survey B8E, B8W. Stone ends at Main, north of block 77. 1941 directory https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1348/ confirms both ends. B8E-P11 Praetorian at Main opposite B8W. See 1952 photo https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/2799/ for comparison only. Commercial restriction lead in ordinance index p.65, check repeal. Stone Place has two disconnected pavement records. Neither establishes a historical break or width.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "dt-stone-main-elm",
+      "from": "dt-stone-main-elm-start",
+      "to": "dt-stone-main-elm-end",
+      "trace": [
+        [
+          441.495,
+          -1172.191
+        ],
+        [
+          373.107,
+          -1444.289
+        ]
+      ],
+      "ties": [
+        "IN-012",
+        "IN-047"
+      ],
+      "grid": [
+        {
+          "key": "V/9/1",
+          "name": "Stone",
+          "cl": 4.2672,
+          "cr": 4.2672,
+          "pl": 6.096,
+          "pr": 6.096,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        0,
+        280.56
+      ],
+      "section": {
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 87081,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 62144,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 9957226,
+            "type": "pedestrian"
+          }
+        ],
+        "block": "Main to Elm"
+      },
+      "comparison": {
+        "pavement": [
+          87081,
+          62144
+        ],
+        "ways": [
+          9957226
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}
