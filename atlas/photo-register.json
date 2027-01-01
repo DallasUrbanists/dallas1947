@@ -43,8 +43,12 @@
     },
     {
       "id": "elm-f004",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "majestic-night-230c386c-791c-456d-8d61-bdb95395c6fa",
+        "until": "2027-01-01T03:46:56.816Z"
+      }
     },
     {
       "id": "elm-f005",
