@@ -15,8 +15,13 @@ function embedded(name){
 const city=embedded('city')
 const roads=city.objects.filter(x=>x.type==='street').map(f=>({...f,name:f.streetTitle||f.name}))
 const rows=embedded('streetPriorities').streets.filter(r=>r.draft)
+if(rows.some(r=>r.draft==='preston')){
+ assert(roads.some(f=>f.name==='Preston Rd'))
+ assert(roads.some(f=>f.name==='Preston Street'))
+}
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
-const key=s=>s.toLowerCase().replaceAll('.','').replace(/^(north|south|east|west|[nsew]) /,'')
+// The 1942–43 directory lists the downtown street and Preston Road separately.
+const key=s=>/^Preston (Rd|Road)$/i.test(s)?'preston road':s.toLowerCase().replaceAll('.','').replace(/^(north|south|east|west|[nsew]) /,'')
  .replace(/ (street|st|ave|avenue|road|rd|boulevard|blvd)$/,'').replace(/^2nd$/,'second').replace(/^7th$/,'seventh')
 // A single street may run across multiple map objects. Walk their actual
 // chords in both directions and include interior vertices as possible ties.

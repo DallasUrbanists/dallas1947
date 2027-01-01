@@ -3138,7 +3138,7 @@
       "rank": 69,
       "group": 3,
       "street": "Preston",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3161,7 +3161,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "preston",
+      "note": "Check the 1942–43 guide scan 1291 against the 1955 Young listing 1673 and the 2013 land record. Locate Cora and the north end on assessment sheets (index pp.54,57). Check Cadiz, St Louis, Paris, Gibson, Gano and the final South Central tie past 1716 with Sanborn and pre-expressway acquisition plans (pp.25,31,46). Check the short Jackson block and both faces on paving plans. Exclude Preston Court, Preston Road, later divided lanes and ramps.",
+      "visitor": {
+        "slug": "preston",
+        "name": "Preston Street",
+        "type": "Street",
+        "story": "This was the downtown street, separate from Preston Road. Main divided its north and south addresses. In the 1942–43 guide a feed store had a side entrance at 401 South Preston. Beyond Canton, produce dealers shared the street with a truckers’ café. North of Pacific the guide listed drug and storage businesses.",
+        "limits": "The map follows six known crossing locations from Young to Pacific. Beyond Taylor it estimates a line to Beaumont through a district later cut by the freeway. The guide names South Central as the destination but its listings stop at Beaumont. North of Pacific the line to Live Oak is projected. The turns, intervening corners and road widths remain uncertain.",
+        "directory": {
+          "label": "1942–43 guide, North and South Preston and the separate road",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/"
+        }
+      }
     },
     {
       "rank": 70,

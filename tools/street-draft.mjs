@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ preston:[null],
  hawkins:[null],
  abrams:[null],
  beckley:[null],
@@ -83,7 +84,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1867,6 +1868,40 @@ if(slug==='hawkins'){
  for(const s of segments){
   s.width=30
   s.basis='30 ft proxy from 1951 pavement near Swiss. Neither the ten-foot stub nor the later freeway is a period cross section. Walks, grade, access and parking unknown.'
+ }
+}
+
+function checkProjectedEnd(other,block,a,b){
+ const host=JSON.parse(fs.readFileSync('atlas/drafts/'+other+'-draft.json')).segments.find(s=>s.section.block===block)
+ const p=segments.at(-1).trace.at(-1)
+ checkInteriorPoint(host.trace,p)
+ assert(distance(a,b)>0&&distance(b,p)>0)
+ assert(Math.abs(distance(a,b)+distance(b,p)-distance(a,p))<1e-6,'Check projected end in travel order')
+}
+if(slug==='preston'){
+ direction='Beaumont northwest to Live Oak'
+ checkCorridor(['N CESAR CHAVEZ BLVD','S CESAR CHAVEZ BLVD'],['North César Chávez Boulevard','South César Chávez Boulevard'])
+ const src='1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1291/ . 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1673/ . https://citysecretary2.dallascityhall.com/resolutions/2013/05-22-13/13-0907.PDF#page=20 . D290/14, D301/8, D35 and ordinance index pp.25,31,46,54,57.'
+ const start=[4808,1313]
+ assert(input.network.roads.some(r=>r[0]==='BEAUMONT ST'&&distance(r[5].at(-1),start)<1))
+ const to=chain('Beaumont',start,src,'Use the registered crossing sequence. Later Dallas widths describe individual carriageways only. Check both faces with pre-expressway plans.')
+ to('Gano vicinity',[4540,982],[],[],'Project Gano from 3758,1764 at the local diagonal to the Taylor–Beaumont chord. Check the last house at 1716 and the South Central junction on a property plat.')
+ to('Taylor',proxy(44712).at(-1),[],[],'Estimate the lost run across Gibson, Paris and St Louis from address order. Leave their stations unknown. Check the expressway takings. Exclude ramps and the Preston Court branch.')
+ to('Marilla',proxy(44712)[0],[44712])
+ to('Canton',proxy(67666)[0],[43693,83248,107239,43690,45059,67666],[proxy(43690)[0]],'Use the later west arm for direction. Check the Cadiz intersection and street market frontage before setting a station.')
+ to('Young',[2861.273,-1199.81],[68007,107237])
+ to('Jackson',[2732,-1384],[88552,68009])
+ to('Commerce',[2697,-1450],[44807])
+ to('Main',[2622,-1718],[116184,116185])
+ to('Elm',[2557,-1980],[115853,115852])
+ to('Pacific',[2486,-2279],[115854])
+ to('Live Oak',[2296.547929542576,-3076.8333671376017],[],[],'Project trace-preston-north to the saved Live Oak line. The heading and assessment index support the reach. Check Cora and any offset on a rail plat.')
+ checkContinuousSpan('Beaumont','Live Oak',11)
+ checkRegisteredSequence([['RD-006','IN-198',4],['RD-004','IN-167',5],['RD-002','IN-146',6],['RD-001','IN-071',7],['RD-003','IN-090',8],['RD-007','IN-213',9]])
+ checkProjectedEnd('liveoak','Pearl to Hawkins',[2557,-1980],[2486,-2279])
+ for(const s of segments){
+  s.width=36
+  s.basis='36 ft provisional width borrowed from the adjoining Jackson block. Exclude modern one-way readings and freeway structures. Grade, walks, curb access and parking unknown.'
  }
 }
 

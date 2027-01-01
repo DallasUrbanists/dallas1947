@@ -448,3 +448,7 @@ Call checkContinuousSpan after matching the old road. It checks the outside labe
 ### Match each side of a divided crossing to its owner
 
 Use checkRegisteredSequence with the road ID, intersection ID and zero-based draft section. The optional fourth value selects a starting vertex. At Pacific, Hawkins ends at IN-215 and resumes from IN-224. Check the continuous run before the break with checkContinuousSpan. Compare the full list of ties afterward. Do not count the space between the controls as roadway.
+
+### Verify a projected terminus on another draft
+
+Use checkProjectedEnd where the directory supplies a destination but the final crossing is missing. It requires the endpoint to lie inside a host segment and beyond the last two controls in travel order. On Preston project Elm–Pacific to Live Oak and verify both names separately on the World Map. Preston Road has its own directory heading.
