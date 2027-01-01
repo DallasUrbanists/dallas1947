@@ -330,11 +330,44 @@ function foxNeighbors(g,w,h,corner,close){
   }
  }
 }
+// F033, after the Mirror fire. Two recesses under one lintel. The photo
+// cannot establish the route through the lot. Retain the solid survey hull.
+function elmShopPair(g,w,h,close){
+ const tile='485053',joint='94948b',band='e7d4b2',head=2.56
+ const pier=(x,width)=>{
+  g.front(x,1.34,0,width,2.44,tile)
+  if(!close)return
+  // Four squares across a jamb after the Elm metric transform.
+  for(let i=-1;i<=1;i++)g.front(x+i*width/4,1.34,-.009,.008,2.44,joint)
+  for(let j=1;j<20;j++)g.front(x,.12+j*.122,-.013,width,.011,joint)
+ }
+ g.front(0,(h+head)/2,0,w,h-head,tile)
+ g.front(0,head+.105,-.018,w,.21,band)
+ g.front(0,h-.08,-.026,w,.16,band)
+ pier(0,.372)
+ for(const s of [-1,1]){
+  const spanX=s<0?1.29:.84,a=s*.186,b=s*(.186+spanX),d=s<0?.83:.46
+  pier(b+s*.186,.372)
+  for(const x of [a,b])g.quad([[x,.12,0],[x,.12,d],[x,head,d],[x,head,0]],s<0?'624c40':'443e36',x===a?.72:.87)
+  g.tile((a+b)/2,d/2,spanX,d,.13,'8a7e6a')
+  g.tile((a+b)/2,d/2,spanX,d,head,'433930')
+  g.front((a+b)/2,1.34,d,spanX,2.44,'242529')
+  const edge=spanX+.558,span=w/2-edge,mid=s*(edge+span/2)
+  g.front(mid,1.34,0,span,2.44,tile)
+  g.front(mid,1.53,-.017,span-.25,2.06,band)
+  g.front(mid,1.61,-.037,span-.37,1.9,'394958')
+  if(close){
+   g.front(mid,.61,-.062,span-.21,.064,band)
+   for(const i of [-1,1])g.front(mid+i*(span-.37)/6,1.61,-.051,.029,1.9,'443e36')
+  }
+ }
+}
 function streetFace(g,r,w,lo,hi,publicSide,close,hash){
  let f=r.f,j=mod(Math.round(g.origin.yaw/(PI/2)),4),h=r.h
  if(r.id==='B1-P04')return recordsWall(g,w,hi,j,publicSide,g.detail)
  if(f==='titche'&&titcheWall(g,r,w,lo,hi,publicSide,j,g.detail))return
  const front=publicSide&&lo<.2,west=f==='western',civic=f==='municipal',ash=f==='ashlar'
+ if(front&&r.id==='A8-P07')return elmShopPair(g,w,h,close)
  if(front&&j===0&&(r.id==='A7-P12'||r.id==='A7-P14'))return foxNeighbors(g,w,h,r.id==='A7-P14',close)
  let col=stoneByStyle[f]||periodBrick[hash%8]
  if(west&&j<2)col='a16d54'

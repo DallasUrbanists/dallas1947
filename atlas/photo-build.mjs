@@ -7,7 +7,7 @@ export function photoCollection(buildings,survey){
  const sites={}
  const notes={
   earlydunton:'The 1924 directory places Dunton’s Cafeteria at 1505–07 Elm, just east of the Queen. Compare the later address at 1609–11 before placing the sign on a wartime map. Only the earlier site is indicated here.',
-  mirror:'The Jefferson Theatre blade rises just beyond Dunton’s in the early streetcar photograph. The 1915 directory places the Jefferson at 1517 Elm. The Mirror later used this address. The pin marks the entrance vicinity.',
+  mirror:'The Jefferson Theatre blade rises just beyond Dunton’s in the early streetcar photograph. The 1915 directory places the Jefferson at 1517 Elm. The Mirror later used this address. After the August 1941 fire, shops replaced the theater between Telenews and the Capitol. In 1944–45 Nelson’s Gift Shop occupied 1517-A and Kitty’s Photo Studio occupied 1519. A family photograph shows a tiled pier beneath a pale band. Compare the two recessed openings with the illustrated storefront in the Telenews postcard. One pin marks the shared survey footprint. The March 1947 occupants and the path to rear parking remain uncertain.',
   green:'The early advertisement faces west. This pin follows the shop address of 1516–18 Elm. The later store in the Wilson annex stood farther east.',
   jacket:'The Dallas Jacket Co. sign appears west of the Palace in both the 1942 and 1946 views. The 1944–45 directory gives 1619 Elm. The survey groups this storefront with 1617. The upstairs beauty shop sign does not establish the entrance or lease.',
   cabell:'Between Dallas Jacket and the Palace, the partly hidden sign matches Cabell’s branch 8 at 1621 Elm in the 1944–45 directory. The 1946 view shows the awning. The relative height of the shops and the location of the party wall need further evidence.',
@@ -24,7 +24,7 @@ export function photoCollection(buildings,survey){
  }
  for(const [id,key,name] of [['recordhotel','D2-P01','Plaza Hotel and Yonack Liquor site'],['gentry','B8W-P01','Gentry’s studio site'],['wedge','A9S-P01','Live Oak wedge'],['haverty','A9S-P03','Haverty’s'],['halls','B10-P08',"Hall's"],
   ['majestichotel','B10-P09','Majestic Hotel site, probable'],['wales','B10-P06','Wales'],['schulte','B7E-P04','Schulte Cigars corner'],['finance','A7-P06','Community Finance vicinity'],
-  ['mirror','A8-P07','Mirror Theatre site'],['green','B8W-P07','W. A. Green site'],
+  ['mirror','A8-P07','Mirror Theatre site and Elm Street shops'],['green','B8W-P07','W. A. Green site'],
   ['pauls','B8E-P01','Paul’s Shoes at Stone'],['fields','B8W-P05','Fields Millinery site'],['leelands','B8W-P06','Leelands site'],
   ['thomas','B8W-P04','Thomas Confectionery and Marjdon site'],['dundee','A8-P10','Dundee and Planters site'],
   ['jacket','A8-P13','Dallas Jacket Co. at 1619 Elm'],['cabell','A8-P14','Cabell’s at 1621 Elm'],

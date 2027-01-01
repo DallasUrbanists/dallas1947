@@ -2,7 +2,7 @@
 
 The Elm inventory contains 105 files from 90 source records plus two existing Kirby photos. F040 was an exact duplicate and stays retired. F011 is a searchable detail of F010. The shop row in F074 continues in F075. These are adjacent photographs, not independent support for a date. F057 and F070 may reproduce one exposure.
 
-Twenty-two Elm records have matched models. The model date remains March 2, 1947. A link can indicate an earlier or later use of a site. The evidence cue explains what is visible. F030 has disputed dating and F080 distinguishes a historic event from the date assigned to the copy. F087 is a provisional address supported by a later directory. Open the source and evidence links before using any of these to modify a facade.
+The views in atlas/comparisons/cameras.json list the Elm records with matched models. The model date remains March 2, 1947. A link can indicate an earlier or later use of a site. The evidence cue explains what is visible. F030 has disputed dating and F080 distinguishes a historic event from the date assigned to the copy. F087 is a provisional address supported by a later directory. Open the source and evidence links before using any of these to modify a facade.
 
 ## Building and photo navigation
 
@@ -12,13 +12,13 @@ The Palace → Theatre Row at night → Titche-Goettinger walk uses #buildings/P
 
 ## Reproduction and checks
 
-Run node build.mjs and node tests/photographs.cjs. The release build uses source records, never the 105 research images or their thumbnails. Twenty-two views have model previews and two previously licensed Kirby images remain available. Keep reproduction approval separate from identification.
+Run node build.mjs and node tests/photographs.cjs. The release build uses source records, never the 105 research images or their thumbnails. Each registered camera provides a model preview. Two previously licensed Kirby images remain available. Keep reproduction approval separate from identification.
 
 For a private review, extract the references folder from Elm_Evidence_01.zip. Extract the replacement files from Atlas_Copies_05.zip into that folder. Add the verified F030.jpeg replacement to the same folder and keep its original PNG. The additional LOC frame has a different crop and does not replace the F008 comparison. Optional small JPEGs go in thumbs/Fnnn.jpg under the same folder. Run node tools/photographs-review.mjs INPUT_DIRECTORY OUTPUT_DIRECTORY with private directories outside the checkout. The helper validates all 105 hashes, preferring replacements, and writes a new self-contained HTML file. Run node tests/photographs.cjs PATH_TO_REVIEW_HTML. Never copy that file into the website tree.
 
 ## Render record
 
-The pilot camera settings in atlas/comparisons/cameras.json originated on bf7c98d. [F007](photogrammetry-f007.md) revises the Theatre Row estimate and documents the limits of the registration. The twenty-two current views use the same integrated March 2 game at High. The renderGameSha256 field identifies that standalone game. The offline recorder captured draws and uniforms from the game harness, rendered for [F004](photogrammetry-f004.md) and [F003](photogrammetry-f003.md) with Mesa GLES (llvmpipe) and the generated sign atlas. The capture uses the recorded aspect, lens and shift instead of the gameplay HUD projection. These are approximations. The original framing is preserved in each comparison and both panes share the pan and zoom settings. The slider is for qualitative comparison only.
+The pilot camera settings in atlas/comparisons/cameras.json originated on bf7c98d. [F007](photogrammetry-f007.md) revises the Theatre Row estimate and documents the limits of the registration. All current views use the same integrated March 2 game at High. The renderGameSha256 field identifies that standalone game. The offline recorder captured draws and uniforms from the game harness, rendered for [F004](photogrammetry-f004.md) and [F003](photogrammetry-f003.md) with Mesa GLES (llvmpipe) and the generated sign atlas. The capture uses the recorded aspect, lens and shift instead of the gameplay HUD projection. These are approximations. The original framing is preserved in each comparison and both panes share the pan and zoom settings. The slider is for qualitative comparison only.
 
 The refreshed images include the Elm and rooftop integration. The weather dial, lighting and sign dimensions remain estimates. Later programs, lighting and crowd events do not document the model date. The streetcar view shows a different vehicle. Check each exposure against the full archive copy before refining its camera.
 
@@ -43,3 +43,5 @@ The refreshed images include the Elm and rooftop integration. The weather dial, 
 [F029](photogrammetry-f029.md) compares the Palace entrance in 1926 with the later sign and upper windows. The shop window at 1627 Elm helps date the view. It does not locate the party walls.
 
 [F030](photogrammetry-f030.md) uses the sixth month of the original Dallas engagement to distinguish it from a shorter return. The 1948 view provides an independent scale check for the front name. The print stays private.
+
+[F033](photogrammetry-f033.md) compares the tiled shopfront with F022 between Telenews and the Capitol. The 1944–45 directory and the family account give different tenants. Follow the shared Mirror site for the earlier theater.

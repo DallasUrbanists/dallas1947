@@ -70,6 +70,20 @@ module.exports=state=>{
      ![p,c,uv].every(a=>a.every(Number.isFinite)))throw Error('Elm attribute mismatch')
   for(let i=0;i<3;i++){
    uiPrefs.quality=['low','medium','high'][i]
+   // F033. Measure both returns normal to the surveyed Elm edge.
+   {
+    const shop=SECTIONS.A8.find(r=>r.id==='A8-P07'),g=new Batch()
+    const [x,z,u,v,lo,hi,street]=shop.edges[0],w=trimEdge(g,x,z,u,v)
+    streetFace(g,shop,w,lo,hi,street,i>0,hashLot(shop.id))
+    const back=[new Set(),new Set()]
+    for(let k=0;k<g.p.length;k+=3){
+     const dx=g.p[k]-(x+u)/2,dz=g.p[k+2]-(z+v)/2
+     const depth=(dz*(u-x)-dx*(v-z))/w,along=(dx*(u-x)+dz*(v-z))/w
+     if(depth<-.07||depth>.84)throw Error('F033 shop envelope')
+     if(Math.abs(depth-(along<0?.83:.46))<.001)back[Number(along>0)].add(along.toFixed(3))
+    }
+    if(back.map(s=>[...s].sort().join(',')).join('/')!=='-0.186,-1.476/0.186,1.026')throw Error('F033 unequal shop recesses')
+   }
    // F015. Use the actual public edges. The survey starts the polygon
    // on a party wall, whereas the Fox generator starts at Elm.
    const fox=finishAdolphus(prioritySites.find(s=>s.name==='Cinema').build(i))
