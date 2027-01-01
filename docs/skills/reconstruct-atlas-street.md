@@ -345,3 +345,7 @@ Run checkConstruction for a year that could change the interpretation. Live Oak 
 ### Pin both ends of a lost streetcar approach
 
 Use fleetTie on a two-point transit fit. Verify its line numbers and width, match the start to the final graph vertex and compare the other end to the adjacent street draft with checkDraftTie. On State distinguish the short service stub at Hall from the separate curved drive near Haskell. A fitted track endpoint does not confirm public roadway access.
+
+### Separate turns from transit shortcuts
+
+On Bishop compare car-seven-6 with the Davis corners and the shared Seventh control. Check the two Pembroke tips independently. After choosing one arm at each fork run checkSingleUse before checkTail. Together they catch a repeated pavement record even when the full set of matched IDs looks right. Test the thumbnail at both turns.

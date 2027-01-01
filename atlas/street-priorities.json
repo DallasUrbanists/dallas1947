@@ -2066,7 +2066,7 @@
       "rank": 43,
       "group": 2,
       "street": "Bishop",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         2,
@@ -2088,7 +2088,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "bishop",
+      "note": "Check the city-limit plat at 1045 South Bishop and the Pembroke and Davis corners on 1947 aerials and track sheets. Compare paving plans at Colorado and both faces with ordinance index pp. 24–25. West Bishop became West Colorado. Exclude Bishop Boulevard.",
+      "visitor": {
+        "slug": "bishop",
+        "name": "Bishop Avenue",
+        "type": "Avenue",
+        "story": "Tenth Street divides North and South Bishop. Heading north from Jefferson, you would pass the shops at Seventh, turn along Davis and follow the broad streetcar avenue past Neely and Canty to the nurses’ home near Colorado. South of Pembroke the house numbers continue on a line farther west, past Delaware and Yarmouth.",
+        "limits": "The map leaves room for turns on Pembroke and Davis. The streetcar may have crossed Davis on a different curve. The last houses in the guide are in the 1000 block. Clarendon marks the edge of this drawing. The exact city limit and the fork at Colorado still need checking.",
+        "directory": {
+          "label": "1941 guide to North and South Bishop",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/"
+        }
+      }
     },
     {
       "rank": 44,

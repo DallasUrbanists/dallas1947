@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ bishop:[null],
  state:[null],
  liveoak:[null],
  corinth:[null],
@@ -57,7 +58,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -959,6 +960,28 @@ if(slug==='state'){
  assert.equal(link.width,44)
  for(const [year,count] of [[1951,1],[1958,2],[1991,3],[1999,4],[2002,3]])checkConstruction(year,count)
  checkTail([])
+}
+
+function checkSingleUse(){
+ const ids=segments.flatMap(s=>s.ids??[])
+ assert.equal(new Set(ids).size,ids.length,'Review pavement counted on more than one block')
+}
+if(slug==='bishop'){
+ direction='Clarendon north to Colorado'
+ checkCorridor(['N BISHOP AVE','S BISHOP AVE'],['North Bishop Avenue','South Bishop Avenue'])
+ const src='1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.'
+ const south='Use later pavement with estimates 5608c3f56c8f90 and ce75484e290990 to bound the Pembroke shift. Check the city line beyond 1045. Do not infer curbs from the 1967 work or zeros at Twelfth and Jefferson.'
+ pavementRun('Clarendon',[['Suffolk',51940],['Yarmouth',51492],['Delaware',51767],['Pembroke west',51332,117834]],src,south,true)
+ pavementRun('Pembroke east',[['Brooklyn',94526,51508],['Page',94524,51157],['Twelfth',51313,94520,50914],['Centre',50792,94510],['Jefferson',94503,51051,62216],['Sunset',59166,50575],['Tenth',94497,50641]],src,south,true)
+ pavementRun('Tenth',[['Ninth',50625,95503],['Melba',50406,95504],['Eighth',50450,95505],['Seventh',50077,95506],['Davis west',49940]],src,'Follow the shop fronts. Reject car-seven-6 as road geometry until a track sheet resolves the diagonal. Check the 2001 paving separately.')
+ pavementRun('Davis east',[['Neely',85699,49919],['Canty',49837],['Sixth',49785],['Fifth',49483],['Neches',49554],['Mathey',49370],['Wickford',117958],['Colorado',107179,49071,88327]],src,'Take the west arm near Davis per estimate-e924edc5f9c140 and car-seven-4 at Colorado. Exclude the other arms and check 1957 changes against plans 32.01–02. A 100 ft right of way does not measure the pavement.')
+ for(const [other,block,id] of [['colorado','Haines to Bishop',88327],['seventh','Madison to Bishop',95506],['jeffersonblvd','Madison to Bishop',59166]]){
+  const point=[...proxy(id).at(-1)]
+  checkDraftTie(other,block,point,point,0)
+ }
+ for(const s of segments)s.basis='44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.'
+ checkSingleUse()
+ checkTail([85700,85701,88328])
 }
 
 if(slug==='seventh'){

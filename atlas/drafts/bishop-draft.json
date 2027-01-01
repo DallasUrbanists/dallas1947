@@ -1,0 +1,1733 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      88328,
+      85700,
+      85701
+    ],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Clarendon north to Colorado",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "bishop-suffolk",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Use later pavement with estimates 5608c3f56c8f90 and ce75484e290990 to bound the Pembroke shift. Check the city line beyond 1045. Do not infer curbs from the 1967 work or zeros at Twelfth and Jefferson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-yarmouth",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Use later pavement with estimates 5608c3f56c8f90 and ce75484e290990 to bound the Pembroke shift. Check the city line beyond 1045. Do not infer curbs from the 1967 work or zeros at Twelfth and Jefferson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-delaware",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Use later pavement with estimates 5608c3f56c8f90 and ce75484e290990 to bound the Pembroke shift. Check the city line beyond 1045. Do not infer curbs from the 1967 work or zeros at Twelfth and Jefferson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-pembroke-west",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Use later pavement with estimates 5608c3f56c8f90 and ce75484e290990 to bound the Pembroke shift. Check the city line beyond 1045. Do not infer curbs from the 1967 work or zeros at Twelfth and Jefferson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-brooklyn",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Use later pavement with estimates 5608c3f56c8f90 and ce75484e290990 to bound the Pembroke shift. Check the city line beyond 1045. Do not infer curbs from the 1967 work or zeros at Twelfth and Jefferson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-page",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Use later pavement with estimates 5608c3f56c8f90 and ce75484e290990 to bound the Pembroke shift. Check the city line beyond 1045. Do not infer curbs from the 1967 work or zeros at Twelfth and Jefferson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-twelfth",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Use later pavement with estimates 5608c3f56c8f90 and ce75484e290990 to bound the Pembroke shift. Check the city line beyond 1045. Do not infer curbs from the 1967 work or zeros at Twelfth and Jefferson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-centre",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Use later pavement with estimates 5608c3f56c8f90 and ce75484e290990 to bound the Pembroke shift. Check the city line beyond 1045. Do not infer curbs from the 1967 work or zeros at Twelfth and Jefferson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-jefferson",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Use later pavement with estimates 5608c3f56c8f90 and ce75484e290990 to bound the Pembroke shift. Check the city line beyond 1045. Do not infer curbs from the 1967 work or zeros at Twelfth and Jefferson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-sunset",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Use later pavement with estimates 5608c3f56c8f90 and ce75484e290990 to bound the Pembroke shift. Check the city line beyond 1045. Do not infer curbs from the 1967 work or zeros at Twelfth and Jefferson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-tenth",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Use later pavement with estimates 5608c3f56c8f90 and ce75484e290990 to bound the Pembroke shift. Check the city line beyond 1045. Do not infer curbs from the 1967 work or zeros at Twelfth and Jefferson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-ninth",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Follow the shop fronts. Reject car-seven-6 as road geometry until a track sheet resolves the diagonal. Check the 2001 paving separately.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-melba",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Follow the shop fronts. Reject car-seven-6 as road geometry until a track sheet resolves the diagonal. Check the 2001 paving separately.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-eighth",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Follow the shop fronts. Reject car-seven-6 as road geometry until a track sheet resolves the diagonal. Check the 2001 paving separately.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-seventh",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Follow the shop fronts. Reject car-seven-6 as road geometry until a track sheet resolves the diagonal. Check the 2001 paving separately.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-davis-west",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Follow the shop fronts. Reject car-seven-6 as road geometry until a track sheet resolves the diagonal. Check the 2001 paving separately.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-neely",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Take the west arm near Davis per estimate-e924edc5f9c140 and car-seven-4 at Colorado. Exclude the other arms and check 1957 changes against plans 32.01–02. A 100 ft right of way does not measure the pavement.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-canty",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Take the west arm near Davis per estimate-e924edc5f9c140 and car-seven-4 at Colorado. Exclude the other arms and check 1957 changes against plans 32.01–02. A 100 ft right of way does not measure the pavement.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-sixth",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Take the west arm near Davis per estimate-e924edc5f9c140 and car-seven-4 at Colorado. Exclude the other arms and check 1957 changes against plans 32.01–02. A 100 ft right of way does not measure the pavement.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-fifth",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Take the west arm near Davis per estimate-e924edc5f9c140 and car-seven-4 at Colorado. Exclude the other arms and check 1957 changes against plans 32.01–02. A 100 ft right of way does not measure the pavement.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-neches",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Take the west arm near Davis per estimate-e924edc5f9c140 and car-seven-4 at Colorado. Exclude the other arms and check 1957 changes against plans 32.01–02. A 100 ft right of way does not measure the pavement.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-mathey",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Take the west arm near Davis per estimate-e924edc5f9c140 and car-seven-4 at Colorado. Exclude the other arms and check 1957 changes against plans 32.01–02. A 100 ft right of way does not measure the pavement.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-wickford",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Take the west arm near Davis per estimate-e924edc5f9c140 and car-seven-4 at Colorado. Exclude the other arms and check 1957 changes against plans 32.01–02. A 100 ft right of way does not measure the pavement.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bishop-colorado",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/ and 1942–43 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/1062/ compared with 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2859/ . Dallas Bishop Davis Land Use Study (2009), Bishop Avenue. Ordinance index pp.24–25, 211, 219.",
+      "note": "Take the west arm near Davis per estimate-e924edc5f9c140 and car-seven-4 at Colorado. Exclude the other arms and check 1957 changes against plans 32.01–02. A 100 ft right of way does not measure the pavement.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "bishop-suffolk",
+      "from": "bishop-suffolk-start",
+      "to": "bishop-suffolk-end",
+      "trace": [
+        [
+          -8997.352,
+          15682.611
+        ],
+        [
+          -9000.303,
+          15288.472
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        0,
+        394.15
+      ],
+      "section": {
+        "block": "Clarendon to Suffolk",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51940,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9971715,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51940
+        ],
+        "ways": [
+          9971715
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-yarmouth",
+      "from": "bishop-yarmouth-start",
+      "to": "bishop-yarmouth-end",
+      "trace": [
+        [
+          -9000.303,
+          15288.472
+        ],
+        [
+          -9000.61,
+          14935.778
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        394.15,
+        746.84
+      ],
+      "section": {
+        "block": "Suffolk to Yarmouth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51492,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9971715,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51492
+        ],
+        "ways": [
+          9971715
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-delaware",
+      "from": "bishop-delaware-start",
+      "to": "bishop-delaware-end",
+      "trace": [
+        [
+          -9000.61,
+          14935.778
+        ],
+        [
+          -8995.201,
+          14585.776
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        746.84,
+        1096.89
+      ],
+      "section": {
+        "block": "Yarmouth to Delaware",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51767,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9971715,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51767
+        ],
+        "ways": [
+          9971715
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-pembroke-west",
+      "from": "bishop-pembroke-west-start",
+      "to": "bishop-pembroke-west-end",
+      "trace": [
+        [
+          -8995.201,
+          14585.776
+        ],
+        [
+          -8996.768,
+          14435.573
+        ],
+        [
+          -8996.522,
+          14412.468
+        ],
+        [
+          -8994.801,
+          14234.137
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        1096.89,
+        1448.54
+      ],
+      "section": {
+        "block": "Delaware to Pembroke west",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51332,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 117834,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9971715,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51332,
+          117834
+        ],
+        "ways": [
+          9971715
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-brooklyn",
+      "from": "bishop-brooklyn-start",
+      "to": "bishop-brooklyn-end",
+      "trace": [
+        [
+          -8760.714,
+          14243.452
+        ],
+        [
+          -8759.915,
+          14134.329
+        ],
+        [
+          -8758.87,
+          13960.948
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        1448.54,
+        1731.05
+      ],
+      "section": {
+        "block": "Pembroke east to Brooklyn",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 94526,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 51508,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9971712,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          94526,
+          51508
+        ],
+        "ways": [
+          9971712
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-page",
+      "from": "bishop-page-start",
+      "to": "bishop-page-end",
+      "trace": [
+        [
+          -8758.87,
+          13960.948
+        ],
+        [
+          -8758.225,
+          13793.279
+        ],
+        [
+          -8757.487,
+          13621.607
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        1731.05,
+        2070.4
+      ],
+      "section": {
+        "block": "Brooklyn to Page",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 94524,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 51157,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9971712,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          94524,
+          51157
+        ],
+        "ways": [
+          9971712
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-twelfth",
+      "from": "bishop-twelfth-start",
+      "to": "bishop-twelfth-end",
+      "trace": [
+        [
+          -8757.487,
+          13621.607
+        ],
+        [
+          -8760.745,
+          13416.606
+        ],
+        [
+          -8762.927,
+          13260.763
+        ],
+        [
+          -8762.435,
+          13213.024
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        2070.4,
+        2479.03
+      ],
+      "section": {
+        "block": "Page to Twelfth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51313,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 94520,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50914,
+            "year": 2008,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 1076515948,
+            "type": "residential"
+          },
+          {
+            "id": 1503800541,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51313,
+          94520,
+          50914
+        ],
+        "ways": [
+          1076515948,
+          1503800541
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-centre",
+      "from": "bishop-centre-start",
+      "to": "bishop-centre-end",
+      "trace": [
+        [
+          -8762.435,
+          13213.024
+        ],
+        [
+          -8762.958,
+          12998.452
+        ],
+        [
+          -8763.296,
+          12852.106
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        2479.03,
+        2839.94
+      ],
+      "section": {
+        "block": "Twelfth to Centre",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50792,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 94510,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1075127911,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50792,
+          94510
+        ],
+        "ways": [
+          1075127911
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-jefferson",
+      "from": "bishop-jefferson-start",
+      "to": "bishop-jefferson-end",
+      "trace": [
+        [
+          -8763.296,
+          12852.106
+        ],
+        [
+          -8763.726,
+          12707.87
+        ],
+        [
+          -8764.31,
+          12553.373
+        ],
+        [
+          -8764.464,
+          12520.989
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        2839.94,
+        3171.06
+      ],
+      "section": {
+        "block": "Centre to Jefferson",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 94503,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 51051,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 62216,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 1075127911,
+            "type": "residential"
+          },
+          {
+            "id": 622698730,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          94503,
+          51051,
+          62216
+        ],
+        "ways": [
+          1075127911,
+          622698730
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-sunset",
+      "from": "bishop-sunset-start",
+      "to": "bishop-sunset-end",
+      "trace": [
+        [
+          -8764.464,
+          12520.989
+        ],
+        [
+          -8765.109,
+          12340.221
+        ],
+        [
+          -8762.343,
+          12166.476
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        3171.06,
+        3525.6
+      ],
+      "section": {
+        "block": "Jefferson to Sunset",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 59166,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 50575,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 622698731,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59166,
+          50575
+        ],
+        "ways": [
+          622698731
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-tenth",
+      "from": "bishop-tenth-start",
+      "to": "bishop-tenth-end",
+      "trace": [
+        [
+          -8762.343,
+          12166.476
+        ],
+        [
+          -8764.679,
+          11998.115
+        ],
+        [
+          -8767.23,
+          11829.864
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        3525.6,
+        3862.25
+      ],
+      "section": {
+        "block": "Sunset to Tenth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 94497,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 50641,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 622698731,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          94497,
+          50641
+        ],
+        "ways": [
+          622698731
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-ninth",
+      "from": "bishop-ninth-start",
+      "to": "bishop-ninth-end",
+      "trace": [
+        [
+          -8767.23,
+          11829.864
+        ],
+        [
+          -8766.954,
+          11592.479
+        ],
+        [
+          -8766.8,
+          11357.568
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        3862.25,
+        4334.54
+      ],
+      "section": {
+        "block": "Tenth to Ninth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50625,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 95503,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1432170154,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50625,
+          95503
+        ],
+        "ways": [
+          1432170154
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-melba",
+      "from": "bishop-melba-start",
+      "to": "bishop-melba-end",
+      "trace": [
+        [
+          -8766.8,
+          11357.568
+        ],
+        [
+          -8767.261,
+          11201.833
+        ],
+        [
+          -8767.538,
+          11051.048
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        4334.54,
+        4641.06
+      ],
+      "section": {
+        "block": "Ninth to Melba",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50406,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 95504,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1432170154,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50406,
+          95504
+        ],
+        "ways": [
+          1432170154
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-eighth",
+      "from": "bishop-eighth-start",
+      "to": "bishop-eighth-end",
+      "trace": [
+        [
+          -8767.538,
+          11051.048
+        ],
+        [
+          -8768.951,
+          10899.243
+        ],
+        [
+          -8770.15,
+          10743.8
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        4641.06,
+        4948.32
+      ],
+      "section": {
+        "block": "Melba to Eighth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50450,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 95505,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9960224,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50450,
+          95505
+        ],
+        "ways": [
+          9960224
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-seventh",
+      "from": "bishop-seventh-start",
+      "to": "bishop-seventh-end",
+      "trace": [
+        [
+          -8770.15,
+          10743.8
+        ],
+        [
+          -8770.642,
+          10581.626
+        ],
+        [
+          -8771.072,
+          10418.323
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        4948.32,
+        5273.8
+      ],
+      "section": {
+        "block": "Eighth to Seventh",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50077,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 95506,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9960224,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50077,
+          95506
+        ],
+        "ways": [
+          9960224
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-davis-west",
+      "from": "bishop-davis-west-start",
+      "to": "bishop-davis-west-end",
+      "trace": [
+        [
+          -8771.072,
+          10418.323
+        ],
+        [
+          -8769.413,
+          10242.504
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        5273.8,
+        5449.63
+      ],
+      "section": {
+        "block": "Seventh to Davis west",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49940,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1553769761,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49940
+        ],
+        "ways": [
+          1553769761
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-neely",
+      "from": "bishop-neely-start",
+      "to": "bishop-neely-end",
+      "trace": [
+        [
+          -8644.132,
+          10242.358
+        ],
+        [
+          -8660.821,
+          10213.031
+        ],
+        [
+          -8659.1,
+          9968.441
+        ],
+        [
+          -8658.024,
+          9810.96
+        ],
+        [
+          -8640.659,
+          9786.217
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        5449.63,
+        5915.68
+      ],
+      "section": {
+        "block": "Davis east to Neely",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 85699,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 49919,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 1469424894,
+            "type": "tertiary"
+          },
+          {
+            "id": 1031914574,
+            "type": "tertiary"
+          },
+          {
+            "id": 9960230,
+            "type": "tertiary"
+          },
+          {
+            "id": 197635299,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          85699,
+          49919
+        ],
+        "ways": [
+          1469424894,
+          1031914574,
+          9960230,
+          197635299
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-canty",
+      "from": "bishop-canty-start",
+      "to": "bishop-canty-end",
+      "trace": [
+        [
+          -8640.659,
+          9786.217
+        ],
+        [
+          -8639.245,
+          9230.741
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        5915.68,
+        6471.16
+      ],
+      "section": {
+        "block": "Neely to Canty",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49837,
+            "year": 2025,
+            "widthFt": 59
+          }
+        ],
+        "access": [
+          {
+            "id": 1432170155,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49837
+        ],
+        "ways": [
+          1432170155
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-sixth",
+      "from": "bishop-sixth-start",
+      "to": "bishop-sixth-end",
+      "trace": [
+        [
+          -8639.245,
+          9230.741
+        ],
+        [
+          -8637.831,
+          8668.534
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        6471.16,
+        7033.37
+      ],
+      "section": {
+        "block": "Canty to Sixth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49785,
+            "year": 2025,
+            "widthFt": 59
+          }
+        ],
+        "access": [
+          {
+            "id": 197635298,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49785
+        ],
+        "ways": [
+          197635298
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-fifth",
+      "from": "bishop-fifth-start",
+      "to": "bishop-fifth-end",
+      "trace": [
+        [
+          -8637.831,
+          8668.534
+        ],
+        [
+          -8633.005,
+          8359.067
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        7033.37,
+        7342.87
+      ],
+      "section": {
+        "block": "Sixth to Fifth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49483,
+            "year": 2025,
+            "widthFt": 59
+          }
+        ],
+        "access": [
+          {
+            "id": 197635298,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49483
+        ],
+        "ways": [
+          197635298
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-neches",
+      "from": "bishop-neches-start",
+      "to": "bishop-neches-end",
+      "trace": [
+        [
+          -8633.005,
+          8359.067
+        ],
+        [
+          -8626.674,
+          7929.597
+        ],
+        [
+          -8626.12,
+          7895.467
+        ],
+        [
+          -8623.477,
+          7860.79
+        ],
+        [
+          -8620.496,
+          7837.721
+        ],
+        [
+          -8614.348,
+          7810.286
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        7342.87,
+        7892.68
+      ],
+      "section": {
+        "block": "Fifth to Neches",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49554,
+            "year": 2025,
+            "widthFt": 59
+          }
+        ],
+        "access": [
+          {
+            "id": 197635298,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49554
+        ],
+        "ways": [
+          197635298
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-mathey",
+      "from": "bishop-mathey-start",
+      "to": "bishop-mathey-end",
+      "trace": [
+        [
+          -8614.348,
+          7810.286
+        ],
+        [
+          -8602.269,
+          7774.19
+        ],
+        [
+          -8591.757,
+          7746.136
+        ],
+        [
+          -8578.11,
+          7712.588
+        ],
+        [
+          -8557.763,
+          7669.579
+        ],
+        [
+          -8445.975,
+          7446.894
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        7892.68,
+        8293.66
+      ],
+      "section": {
+        "block": "Neches to Mathey",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49370,
+            "year": 2025,
+            "widthFt": 59
+          }
+        ],
+        "access": [
+          {
+            "id": 197635298,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49370
+        ],
+        "ways": [
+          197635298
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-wickford",
+      "from": "bishop-wickford-start",
+      "to": "bishop-wickford-end",
+      "trace": [
+        [
+          -8445.975,
+          7446.894
+        ],
+        [
+          -8346.82,
+          7249.461
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        8293.66,
+        8514.6
+      ],
+      "section": {
+        "block": "Mathey to Wickford",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 117958,
+            "year": 2025,
+            "widthFt": 59
+          }
+        ],
+        "access": [
+          {
+            "id": 197635298,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          117958
+        ],
+        "ways": [
+          197635298
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bishop-colorado",
+      "from": "bishop-colorado-start",
+      "to": "bishop-colorado-end",
+      "trace": [
+        [
+          -8346.82,
+          7249.461
+        ],
+        [
+          -8218.988,
+          7005.198
+        ],
+        [
+          -8179.892,
+          6930.497
+        ],
+        [
+          -8165.938,
+          6903.68
+        ],
+        [
+          -8152.69,
+          6883.304
+        ],
+        [
+          -8140.027,
+          6864.092
+        ],
+        [
+          -8126.749,
+          6845.789
+        ],
+        [
+          -8100.715,
+          6814.97
+        ],
+        [
+          -8084.056,
+          6796.267
+        ],
+        [
+          -8033.003,
+          6755.915
+        ],
+        [
+          -7999.255,
+          6734.592
+        ],
+        [
+          -7971.285,
+          6713.124
+        ],
+        [
+          -7957.208,
+          6697.223
+        ],
+        [
+          -7933.172,
+          6667.204
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        8514.6,
+        9240.09
+      ],
+      "section": {
+        "block": "Wickford to Colorado",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 107179,
+            "year": 2025,
+            "widthFt": 59
+          },
+          {
+            "id": 49071,
+            "year": 2025,
+            "widthFt": 59
+          },
+          {
+            "id": 88327,
+            "year": 2025,
+            "widthFt": 59
+          }
+        ],
+        "access": [
+          {
+            "id": 599521565,
+            "type": "tertiary"
+          },
+          {
+            "id": 1161444039,
+            "type": "tertiary"
+          },
+          {
+            "id": 197635298,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          107179,
+          49071,
+          88327
+        ],
+        "ways": [
+          599521565,
+          1161444039,
+          197635298
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "bishop-pembroke-west-end",
+      "to": "bishop-brooklyn-start",
+      "ft": 234.27,
+      "kind": "offset",
+      "source": "1941 directory scan 1086 and 1956 scan 2859, Dallas 117834 and 94526",
+      "reason": "Between Brooklyn and Delaware the street shifts west at Pembroke. Verify both corners on the subdivision plat."
+    },
+    {
+      "from": "bishop-davis-west-end",
+      "to": "bishop-neely-start",
+      "ft": 125.28,
+      "kind": "offset",
+      "source": "1942�43 directory scan 1062, Dallas 49940 and 85699, car-seven-6 and plan 32.02",
+      "reason": "The transit chord from Seventh skips the west corner. Leave the Davis turn outside the road length pending a track plan."
+    }
+  ]
+}
