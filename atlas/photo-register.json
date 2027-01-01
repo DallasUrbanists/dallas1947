@@ -143,8 +143,12 @@
     },
     {
       "id": "elm-f012",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "grant-elm-a845a177-0392-49b3-9ec6-6ae4ce21a522",
+        "until": "2027-01-01T07:45:52.498Z"
+      }
     },
     {
       "id": "elm-f013",
