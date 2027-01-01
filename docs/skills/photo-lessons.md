@@ -42,3 +42,7 @@ At the Palace the west and east ornament differ. Compare the two sides independe
 ### F019 · Check moving objects before counting another exposure
 
 Compare two separated moving objects as well as stationary signs. In F019 and F038 the same two headlamps, open automobile and pedestrians line up after allowing for different borders. Count one exposure, preserve both credits and measure both sets of markers. The Garrick falls at 79.1% across one print and 83.4% across the other. The photo test checks both positions. Match a business to its address at exposure as well as at reconstruction. The early Dunton’s sign belongs to A8-P04, a block from the later A8-P11. [F019 evidence](../photogrammetry-f019.md)
+
+### F020 · Inspect thin supports at the actual skyline distance
+
+A close view can hide missing pixels. On the first full-size render the Mercantile platform floated above two disconnected crossbars. Inspect the distant mesh in the recorded camera as well as a near view. The standalone test now checks both ends of the housing profile, upright positions, distant thickness, stage count and platform at each tier. Keep the physical estimate in the nearer meshes. Use a separate skyline label when the intervening land cover disagrees. [F020 evidence](../photogrammetry-f020.md)

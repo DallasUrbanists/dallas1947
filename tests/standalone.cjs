@@ -1283,6 +1283,22 @@ console.log('Interurban rear walls, open passage, soffit, east facade and four a
    check(p.length===c.length&&uv.length*3===2*p.length&&[p,c,uv].every(a=>a.every(Number.isFinite)),'bad geometry')
    let h=0
    for(let i=1;i<p.length;i+=3)h=Math.max(h,p[i])
+   // F020. Check the actual roof mesh, including the distant silhouette.
+   const uprights=new Set(),stages=new Set()
+   let deck=false,housing=false
+   for(let i=0;i<p.length;i+=3){
+    const x=p[i]-981.2,y=p[i+1],z=p[i+2]-mercZ
+    if(y<119)continue
+    if(Math.abs(y-129.36)<.002&&Math.abs(x+2.58)<.002&&Math.abs(z-4.49)<.002)housing=true
+    if(Math.abs(y-149.26)<.002&&Math.abs(x-1.84)<.002)deck=true
+    if(Math.abs(y-129.6)<.002&&Math.abs(x)<1.5&&Math.abs(z)<1.5){
+     if(!tier)check(Math.abs(Math.abs(x)-1.15)>.28,'thin distant upright')
+     uprights.add((x>0?2:0)+(z>0?1:0))
+    }
+    if(y>135&&y<149&&Math.abs(Math.abs(z)-1.269)<.002)
+     stages.add(Math.round((y-129.6)*3/19.24))
+   }
+   check(uprights.size===4&&stages.size===3&&deck&&housing,'Mercantile rectangular housing and open mast')
    check(Math.abs(h-495*.3048)<.2,'1947 mast height')
    for(const sign of [-1,1])for(let k=-2;k<=2;k++){
     const x=973.735+k*1.612,z=sign===1?71.81:12.14

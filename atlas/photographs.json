@@ -901,35 +901,42 @@
   },
   {
     "id": "elm-f020",
-    "title": "Skyline context",
-    "date": "c. 1945 caption",
-    "place": "Downtown Dallas",
-    "credit": "D Magazine",
+    "title": "The Dallas skyline from the Trinity bottom",
+    "date": "Circa 1945 · copyright August 20, 1945",
+    "place": "Looking southeast across the Trinity bottom toward downtown",
+    "credit": "William Langley · Library of Congress, LC-USZ62-63657 · cropped by D Magazine",
     "source": "https://www.dmagazine.com/publications/d-magazine/2018/march/lost-dallas-history-secrets/page/2/",
     "ratio": 1.4992503748125936,
     "light": "Day",
     "seen": [
       [
         "Merc",
-        37,
-        26,
-        "White stepped bank tower, probable"
+        36.8,
+        22.8,
+        "The white Mercantile tower has a narrow rectangular housing under its open mast."
       ],
       [
         "Magnolia",
-        50,
-        25,
-        "Pegasus on the skyline"
+        50.4,
+        22.3,
+        "Pegasus stands just above the Magnolia roof."
+      ],
+      [
+        "One",
+        68.4,
+        29.2,
+        "The high roof behind the hat is probably Santa Fe Terminal No. 1."
       ]
     ],
-    "look": "White stepped bank tower, probable · Pegasus on the skyline",
-    "caveat": "The rider and cattle are in the floodplain. The smaller skyline silhouettes need a sharper print.",
+    "look": "Start at the two tall stacks. Just to their right, the white Mercantile tower rises in steps to a slender metal frame. Farther right, look for Pegasus against the sky. Compare only the skyline in the upper third.",
+    "caveat": "The date on the print records copyright. The exposure day is unknown. The model uses a raised viewpoint. Houses and trees occupy the foreground in place of pasture. The power station is missing and the roof above the hat is uncertain. The Library of Congress reports no known publication restrictions for its print. This magazine crop remains on hold.",
     "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
     "policy": "https://www.dmagazine.com/publications/d-magazine/2018/march/lost-dallas-history-secrets/page/2/",
     "ref": "ELM018",
     "dimensions": "1000 × 667",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "evidence": "https://www.loc.gov/item/2005688926/"
   },
   {
     "id": "elm-f021",
