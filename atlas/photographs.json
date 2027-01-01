@@ -588,47 +588,109 @@
   },
   {
     "id": "elm-f015",
-    "title": "East on Elm past the Fox",
+    "title": "East on Elm past the Fox and Gus Roos",
     "date": "Attributed 1945",
-    "place": "Elm Street",
-    "credit": "Noah Jeppson collection · via Flashback Dallas",
+    "place": "1400 block of Elm looking east toward Akard",
+    "credit": "Noah Jeppson · Unvisited Dallas · Reproduced by Paula Bosse, Flashback Dallas, June 8, 2015 · Photographer unknown",
     "source": "https://flashbackdallas.com/2015/06/08/wwii-era-elm-street-in-color-1945/",
     "ratio": 1.4992503748125936,
     "light": "Day",
     "seen": [
       [
         "Cinema",
-        38,
-        46,
-        "Fox blade"
+        38.5,
+        41.7,
+        "A small horizontal FOX repeats the vertical name just above the red marquee."
+      ],
+      [
+        "Akard",
+        10.6,
+        20.3,
+        "The pale building at the left edge probably belongs to the east end of the Akard garage group."
+      ],
+      [
+        "@collapse",
+        24.1,
+        54.6,
+        "The Harry’s sign and four narrow upper windows mark 1409 Elm, immediately west of the Fox."
+      ],
+      [
+        "@gusroos",
+        52.5,
+        50,
+        "A blue Gus Roos Co. board projects above the awning at the northwest corner of Akard."
+      ],
+      [
+        "Queen",
+        61.6,
+        45.7,
+        "Across Akard, the dark Queen Moving Pictures board carries three lines of lettering."
       ],
       [
         "Cullum",
-        61,
-        34,
-        "Upper Cullum lettering"
+        60.5,
+        32.3,
+        "The painted CULLUM name rises above the Queen in the distance."
+      ],
+      [
+        "Telenews",
+        66.9,
+        48.6,
+        "The narrow Telenews sign stands beyond the Queen."
+      ],
+      [
+        "Capitol",
+        69.6,
+        43.8,
+        "A diagonal fragment of lettering beside the pale arch probably marks the Capitol."
       ],
       [
         "Rialto",
-        74,
-        52,
-        "Blue blade"
+        74.2,
+        52.3,
+        "The blue vertical RIALTO stands just beyond the arch."
       ],
       [
         "Palace",
-        79,
-        31,
-        "Pale tower"
+        79.5,
+        55.3,
+        "The letters of PALACE run down the dark blade beyond the Rialto."
+      ],
+      [
+        "Bank",
+        70.7,
+        37.9,
+        "The broad brown block behind the theater row is probably the Dallas Athletic Club."
+      ],
+      [
+        "Petroleum",
+        78.9,
+        29.4,
+        "The stepped pale crown above the Palace sign probably belongs to Tower Petroleum farther east."
+      ],
+      [
+        "Majestic",
+        83.7,
+        56.8,
+        "The tiny round-topped silhouette in the distance may be the Majestic. The name is too small to read."
+      ],
+      [
+        "Wilson",
+        95.9,
+        28.6,
+        "The dim W. A. at the right edge probably belongs to the Green advertisement on the Wilson annex."
       ]
     ],
-    "look": "Fox blade · Upper Cullum lettering · Blue blade · Pale tower",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "Find the red Fox marquee and the blue Gus Roos sign. The gap beyond the clothing store is Akard Street. The Queen stands across it. Compare the older view looking back toward the Fox to see the other side of the clothing sign.",
+    "caveat": "The 1945 date comes from the published attribution. The original slide and its date remain unverified. The model estimates the sign dimensions, colors and lighting. The vehicles, movie programs and people belong to the moment of exposure. The distant signs and skyline are less certain.",
     "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
     "policy": "https://flashbackdallas.com/2015/06/08/wwii-era-elm-street-in-color-1945/",
     "ref": "ELM007",
     "dimensions": "1000 × 667",
     "upgrade": true,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f079",
+    "evidence": "https://flashbackdallas.com/2016/07/12/views-of-elm-street-with-cameo-appearances-by-the-fox-theater-1920s-1960s/"
   },
   {
     "id": "elm-f016",
