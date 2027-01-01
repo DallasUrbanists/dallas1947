@@ -384,3 +384,7 @@ For a missing block carried by a streetcar itinerary, read the actual route in t
 ### Check the outer labels as well as the ties
 
 Run checkDraftSpan with the first and last mapped locations and the reviewed section count. Tyler starts at the end of the Colorado block. Use a plain array for the shared point when comparing the projected coordinates with a saved JSON trace. Check the outer labels even if all interior junctions pass.
+
+### Locate a house beyond the last stop
+
+Compare each even address with the Dallas left and right ranges before selecting a side. Where the left range increases, checkAddressBlock tests for a unique nonzero match and compares both road ends with the pavement within five feet. On Brandon, test 2514 on the streetcar line and 2850 beyond Pierce. When no range survives, use a registered crossing or a reverse directory entry and explain why.

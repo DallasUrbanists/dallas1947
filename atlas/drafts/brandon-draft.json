@@ -1,0 +1,517 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      52173,
+      93306,
+      52174,
+      52154,
+      93307,
+      52157,
+      93308,
+      52200,
+      93309,
+      52202,
+      93310,
+      93311,
+      52204,
+      65636,
+      65637,
+      65668,
+      65669,
+      52107,
+      52205,
+      52206,
+      52207,
+      52216,
+      52213,
+      52215,
+      52217,
+      52219,
+      96639,
+      52085,
+      52087,
+      52088,
+      52086
+    ],
+    "ways": [
+      9974056,
+      1413083847,
+      1413091560,
+      9974061,
+      91208412,
+      9974066,
+      1470114332
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Tate bend west past Pierce toward Ravinia",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "brandon-hampton",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/296/ at 2514 and 2850, and https://texashistory.unt.edu/ark:/67531/metapth806925/m1/448/ at 2510. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/187/ and /537/ at 2917. D35, D560, routes 11 and 14. Ordinance index pp.91,92,110.",
+      "note": "Follow p47-brandon from the Hollywood bend. Check the 1951 alignment against track plans. Keep the Hampton connector separate from the profile.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brandon-franklin",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/296/ at 2514 and 2850, and https://texashistory.unt.edu/ark:/67531/metapth806925/m1/448/ at 2510. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/187/ and /537/ at 2917. D35, D560, routes 11 and 14. Ordinance index pp.91,92,110.",
+      "note": "Follow p47-brandon from the Hollywood bend. Check the 1951 alignment against track plans. Keep the Hampton connector separate from the profile.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brandon-chalmers",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/296/ at 2514 and 2850, and https://texashistory.unt.edu/ark:/67531/metapth806925/m1/448/ at 2510. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/187/ and /537/ at 2917. D35, D560, routes 11 and 14. Ordinance index pp.91,92,110.",
+      "note": "Follow p47-brandon from the Hollywood bend. Check the 1951 alignment against track plans. Keep the Hampton connector separate from the profile.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brandon-superior",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/296/ at 2514 and 2850, and https://texashistory.unt.edu/ark:/67531/metapth806925/m1/448/ at 2510. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/187/ and /537/ at 2917. D35, D560, routes 11 and 14. Ordinance index pp.91,92,110.",
+      "note": "Follow p47-brandon from the Hollywood bend. Check the 1951 alignment against track plans. Keep the Hampton connector separate from the profile.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brandon-pierce",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/296/ at 2514 and 2850, and https://texashistory.unt.edu/ark:/67531/metapth806925/m1/448/ at 2510. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/187/ and /537/ at 2917. D35, D560, routes 11 and 14. Ordinance index pp.91,92,110.",
+      "note": "Follow p47-brandon from the Hollywood bend. Check the 1951 alignment against track plans. Keep the Hampton connector separate from the profile.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "brandon-ravinia-approach",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/296/ at 2514 and 2850, and https://texashistory.unt.edu/ark:/67531/metapth806925/m1/448/ at 2510. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/187/ and /537/ at 2917. D35, D560, routes 11 and 14. Ordinance index pp.91,92,110.",
+      "note": "Use the 2800 block only. Verify the Ravinia end and the 2900 block on plats before extending toward Barnett.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "brandon-hampton",
+      "from": "brandon-hampton-start",
+      "to": "brandon-hampton-end",
+      "trace": [
+        [
+          -17131.078,
+          16732.361
+        ],
+        [
+          -17172.173,
+          16717.879
+        ],
+        [
+          -17221.965,
+          16696.047
+        ],
+        [
+          -17346.97,
+          16628.514
+        ],
+        [
+          -17379.304,
+          16609.483
+        ],
+        [
+          -17406.444,
+          16596.312
+        ],
+        [
+          -17439.977,
+          16584.85
+        ],
+        [
+          -17477.199,
+          16576.044
+        ],
+        [
+          -17510.087,
+          16569.349
+        ],
+        [
+          -17530.834,
+          16567.13
+        ],
+        [
+          -17551.949,
+          16567.02
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Working width from p47-brandon. Verify track position, access, grade, walks and curbs.",
+      "stationFt": [
+        0,
+        456.94
+      ],
+      "section": {
+        "block": "Tate bend to Hampton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 52178,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 93312,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1433582671,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52178,
+          93312
+        ],
+        "ways": [
+          1433582671
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brandon-franklin",
+      "from": "brandon-franklin-start",
+      "to": "brandon-franklin-end",
+      "trace": [
+        [
+          -17551.949,
+          16567.02
+        ],
+        [
+          -17596.302,
+          16566.948
+        ],
+        [
+          -18258.145,
+          16566.22
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Working width from p47-brandon. Verify track position, access, grade, walks and curbs.",
+      "stationFt": [
+        456.94,
+        1163.13
+      ],
+      "section": {
+        "block": "Hampton to Franklin",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51801,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 51658,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 505625651,
+            "type": "residential"
+          },
+          {
+            "id": 505625669,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51801,
+          51658
+        ],
+        "ways": [
+          505625651,
+          505625669
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brandon-chalmers",
+      "from": "brandon-chalmers-start",
+      "to": "brandon-chalmers-end",
+      "trace": [
+        [
+          -18258.145,
+          16566.22
+        ],
+        [
+          -18955.765,
+          16569.567
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Working width from p47-brandon. Verify track position, access, grade, walks and curbs.",
+      "stationFt": [
+        1163.13,
+        1860.76
+      ],
+      "section": {
+        "block": "Franklin to Chalmers",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51351,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 505625669,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51351
+        ],
+        "ways": [
+          505625669
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brandon-superior",
+      "from": "brandon-superior-start",
+      "to": "brandon-superior-end",
+      "trace": [
+        [
+          -18955.765,
+          16569.567
+        ],
+        [
+          -19275.145,
+          16569.786
+        ],
+        [
+          -19605.682,
+          16574.48
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Working width from p47-brandon. Verify track position, access, grade, walks and curbs.",
+      "stationFt": [
+        1860.76,
+        2510.71
+      ],
+      "section": {
+        "block": "Chalmers to Superior",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51353,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 505625669,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51353
+        ],
+        "ways": [
+          505625669
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brandon-pierce",
+      "from": "brandon-pierce-start",
+      "to": "brandon-pierce-end",
+      "trace": [
+        [
+          -19605.682,
+          16574.48
+        ],
+        [
+          -19717.992,
+          16572.66
+        ],
+        [
+          -19813.029,
+          16574.662
+        ],
+        [
+          -19866.049,
+          16575.025
+        ],
+        [
+          -19922.665,
+          16576.554
+        ],
+        [
+          -20456.953,
+          16611.412
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Working width from p47-brandon. Verify track position, access, grade, walks and curbs.",
+      "stationFt": [
+        2510.71,
+        3363.18
+      ],
+      "section": {
+        "block": "Superior to Pierce",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 52164,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 505625669,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52164
+        ],
+        "ways": [
+          505625669
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "brandon-ravinia-approach",
+      "from": "brandon-ravinia-approach-start",
+      "to": "brandon-ravinia-approach-end",
+      "trace": [
+        [
+          -20456.953,
+          16611.412
+        ],
+        [
+          -20625.51,
+          16622.764
+        ],
+        [
+          -20749.162,
+          16630.66
+        ],
+        [
+          -20823.236,
+          16635.391
+        ],
+        [
+          -21018.534,
+          16648.017
+        ],
+        [
+          -21223.975,
+          16662.426
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "1951 pavement proxy only. Check curbs, grade, access and walks on both faces.",
+      "stationFt": [
+        3363.18,
+        4131.9
+      ],
+      "section": {
+        "block": "Pierce to Ravinia approach",
+        "provisionalFt": 33,
+        "readings": [
+          {
+            "id": 86420,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 52175,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 505625669,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          86420,
+          52175
+        ],
+        "ways": [
+          505625669
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

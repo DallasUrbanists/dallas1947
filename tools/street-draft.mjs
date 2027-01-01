@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ brandon:[null],
  tyler:[null],
  tremont:[null],
  marlborough:[null],
@@ -67,7 +68,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1278,6 +1279,31 @@ if(slug==='tyler'){
   s.basis='Use the single road at Davis and Sunset as a full width analogue. No divided profile assumed. Period walks, grade, access and curbs unknown.'
  }
  checkUnknownWidths([53055,59576,62378])
+ checkSingleUse()
+}
+
+function checkAddressBlock(number,id){
+ const rows=city.city.filter(r=>r.L_F_ADD>0&&r.L_F_ADD<=number&&number<=r.L_T_ADD)
+ assert.equal(rows.length,1,'Check the address range and side')
+ const line=proxy(id)
+ for(const i of [0,-1])assert(distance(feet(rows[0].geometry.at(i)),line.at(i))<5,'Review road and pavement limits')
+}
+if(slug==='brandon'){
+ direction='Tate bend west past Pierce toward Ravinia'
+ checkRoadNames({'BRANDON ST':40})
+ checkCorridor(['BRANDON ST'],['Brandon Street'])
+ const src='1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/296/ at 2514 and 2850, and https://texashistory.unt.edu/ark:/67531/metapth806925/m1/448/ at 2510. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/187/ and /537/ at 2917. D35, D560, routes 11 and 14. Ordinance index pp.91,92,110.'
+ pavementRun('Tate bend',[['Hampton',52178,93312],['Franklin',51801,51658],['Chalmers',51351],['Superior',51353],['Pierce',52164]],src,'Follow p47-brandon from the Hollywood bend. Check the 1951 alignment against track plans. Keep the Hampton connector separate from the profile.')
+ pavementRun('Pierce',[['Ravinia approach',86420,52175]],src,'Use the 2800 block only. Verify the Ravinia end and the 2900 block on plats before extending toward Barnett.')
+ for(const [i,s] of segments.entries()){
+  s.width=i<5?44:33
+  s.basis=i<5?'Working width from p47-brandon. Verify track position, access, grade, walks and curbs.':'1951 pavement proxy only. Check curbs, grade, access and walks on both faces.'
+ }
+ checkAddressBlock(2850,52175)
+ checkAddressBlock(2514,51351)
+ checkDraftSpan('Tate bend','Ravinia approach',6)
+ checkUnknownWidths([51801,52107,52205])
+ checkConstruction(1951,6)
  checkSingleUse()
 }
 

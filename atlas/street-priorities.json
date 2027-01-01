@@ -2465,7 +2465,7 @@
       "rank": 53,
       "group": 2,
       "street": "Brandon",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         11,
@@ -2484,7 +2484,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "brandon",
+      "note": "Locate the Tate jog and the eastern end on 1945 aerials and track plans for routes 11 and 14. Check 2850 against the Ravinia plat. Read the Keats and Franklin entries on ordinance index pp.91–92 with the 1949 and 1955 paving rolls. Compare Westmoreland offsets, Coombs Creek and the detached Hord stretch on 1948 aerials before adding western sections.",
+      "visitor": {
+        "slug": "brandon",
+        "name": "Brandon Street",
+        "type": "Street",
+        "story": "From the bend at Tate, streetcars followed Brandon across Hampton, Franklin, Chalmers and Superior. The cars turned back at Pierce. The street went farther. A 1941 listing for 2850 Brandon places a home between Pierce and Ravinia on the later address map.",
+        "limits": "The drawing uses Ravinia to mark the far side of that block. The modern map calls the Tate corner Hollywood. Check the old turn there and the streets east toward Marlborough and Montclair. The stretches near Westmoreland, Keats and Hord may have opened at different times.",
+        "directory": {
+          "label": "1941 directory listing for 2850 Brandon",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/296/"
+        }
+      }
     },
     {
       "rank": 54,
