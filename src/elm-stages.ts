@@ -391,13 +391,19 @@ function* buildElmStagesLandmark(name,entries,level,study=false){
   trim(x,3.842,2.795,w-.237,.743,2.848,ruby,1,true)
   for(const y of [3.49,4.198])trim(x,y,2.835,w-.21,.065,2.908,ink,1,true)
   for(const u of [1.099,w-1.099])segment([u,5.169,0],[u,4.227,2.636],.026,.026,iron)
-  blade(x,4.228,4.446,2.95,1.39,'FOX',ink)
-  // Circular face and two short stepped wings over the changeable strip.
-  trim(x,4.518,2.976,1.859,.58,.658,ink,1,true)
-  loop(x,4.59,2.984,.61,.621,0,ink)
-  loop(x,4.59,3.004,.552,.561,.036,gold)
-  m.title('FOX',x,4.598,3.024,1.508,.577,cream,{X:'0066 6006'})
-  if(mid)for(const s of [-1,1])times(3,i=>trim(x+s*(.868-i*.069),4.514+i*.086,2.998,.319,.035,.128,gold))
+  // F015. A short repeat of the name faces along Elm at the foot
+  // of the vertical letters, above the red marquee.
+  blade(x,4.96,3.16,2.95,1.39,'FOX',ink)
+  trim(x,4.61,3.204,.414,.79,1.898,ink,1,true)
+  const left=pos(0,0,0),right=pos(1,0,0)
+  for(const side of [-1,1]){
+   const a=pos(x+side*.207,0,2.255),b=pos(x+side*.207,0,2.255-side)
+   wall([a[0],a[2]],[b[0],b[2]])
+   loop(0,4.61,.017,.46,.49,0,ink)
+   if(mid)for(const k of [-1,1])times(3,i=>rect(k*.827,4.67+i*.082,.033,.162,.027,gold))
+   m.title('FOX',0,4.61,.037,1.67,.485,pale,{X:'0066 6006'})
+   wall([left[0],left[2]],[right[0],right[2]])
+  }
  }
  function college(w,j,b,h,id){
   const corner=id==='C10-P21'

@@ -30,3 +30,7 @@ Check the side wall against a second viewpoint before repeating the street bays.
 ### F012 · Check both faces and render the paint after dark
 
 On a sign with an L-shaped outline, reversing the reading plane also reverses the offset of the stem. Check each letter against the cabinet in wall coordinates. The first render showed PAUL’S beside its housing. The Elm test now checks five levels and the lower panel on both sides. A Low night capture also showed bright stripes on the pale Grant’s panel even though every vertex had the right material. Interpolated tags can drift slightly. Compare with a small tolerance, then check the same view again with nearby lamps still lit. [F012 measurements](../photogrammetry-f012.md)
+
+### F015 · Read each line from its own date
+
+A corner sign can keep the same outline while its wording changes. The opposite view in F079 reads GOOD CLOTHES where F015 reads FINE CLOTHES. Use the earlier view for position and check the later text separately. The first Fox render also showed an old end cap obscuring the repeated name. Inspect the view along the street. Test both sign faces and count glass edges on their own depth plane so trim does not double the opening count. [F015 checks and residuals](../photogrammetry-f015.md)

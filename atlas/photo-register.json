@@ -166,12 +166,16 @@
     },
     {
       "id": "elm-f015",
-      "status": "claimed",
+      "status": "reconstructed",
       "priority": 20,
-      "claim": {
-        "owner": "fox-elm-0c9acfea-c7d9-41cf-ac56-7e92908deb56",
-        "until": "2027-01-01T08:45:04.891Z"
-      }
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "evidence": "docs/photogrammetry-f015.md",
+          "base": "834e2f7ed3288d1fc42bdd95f143f86685e6ca2b",
+          "scope": "F015, attributed 1945. Revised the Fox blade and repeat sign, four openings at 1409 and the Gus Roos corner at 1413 with a projecting board and awning. F079 supplies the opposite approach. Fourteen links. Distant skyline, exact March display and lighting inferred. Both archival copies held."
+        }
+      ]
     },
     {
       "id": "elm-f016",

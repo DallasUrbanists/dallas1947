@@ -10,7 +10,8 @@ export function photoCollection(buildings,survey){
   majestichotel:'Across Elm from the Majestic Theatre, the hotel shared a street number with a clothing store. The 1944–45 directory lists the hotel under 1922 with an unclear suffix. The cropped lettering in the night photograph suggests this site. The entrance, rate and sign placement on March 2 remain uncertain.',
   recordhotel:'The travel bureau sign places the Plaza Hotel at 202–204 Record, next to Yonack Liquor at 200. Sheet 2 groups the addresses on one footprint. The photo locates the businesses in 1946. The exact shop divisions and March 1947 tenants remain uncertain. This is a different hotel from the White Plaza on Main.',
   gentry:'The vertical sign marks L. W. Gentry’s upstairs studio at 1502 Elm, southeast of Akard. The earlier address at 1304 would put the camera on the wrong block. The pin locates the site, with no claim of studio occupancy in 1947.',
-  collapse:'The Empress Theatre sign places an early use here. Later photographs show a cafeteria beside the Fox. The same address does not establish that the building survived unchanged.',
+  gusroos:'The Gus Roos clothing store occupied the northwest corner of Elm and Akard. The 1942–43 and 1944–45 directories call it Roos’ Corner. Two photographs looking in opposite directions show the projecting board. Its precise size and March 1947 appearance remain estimates. The Roos-Freedman building stood on Commerce.',
+  collapse:'The view attributed to 1945 shows Harry’s beside the Fox, with four narrow windows above. The model keeps the shop name open for March 1947. The Empress Theatre sign places an early use here. Later photographs show a cafeteria beside the Fox. The same address does not establish that the building survived unchanged.',
   halls:'The number 1918 sits above the vertical name. The directories and the 1948 premiere support this location. The panel dimensions are estimates.',
   wales:'Wales occupied 1914 Elm in the 1944–45 directory. In the 1948 premiere view its sign peeks out behind Hall’s. The model estimates the projection and omits the smaller lettering.',
   wedge:'The narrow west wall faces Ervay. A 1939 film documents an earlier weather display here. Nearer views suggest bands on either side of the dial. Their spacing and color are estimates. The display stays fixed because the March 2 forecast and lighting sequence are unknown.',
@@ -21,7 +22,7 @@ export function photoCollection(buildings,survey){
   ['mirror','A8-P07','Mirror Theatre site'],['green','B8W-P07','W. A. Green site'],
   ['pauls','B8E-P01','Paul’s Shoes at Stone'],['fields','B8W-P05','Fields Millinery site'],['leelands','B8W-P06','Leelands site'],
   ['thomas','B8W-P04','Thomas Confectionery and Marjdon site'],['dundee','A8-P10','Dundee and Planters site'],
-  ['dunton','A8-P11','Dunton’s Cafeteria site'],['collapse','A7-P12','1409 Elm'],['whittle','B5-P14','Whittle Music vicinity']]){
+  ['dunton','A8-P11','Dunton’s Cafeteria site'],['gusroos','A7-P14','Gus Roos Co. at Akard'],['collapse','A7-P12','1409 Elm'],['whittle','B5-P14','Whittle Music vicinity']]){
   const {rings,address}=survey.find(s=>s.id===key)
   sites['site-'+id]={name,key,rings,address,note:notes[id]}
  }
