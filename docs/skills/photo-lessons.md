@@ -94,3 +94,7 @@ In [F045](../photogrammetry-f045.md) the door head agrees with the ceiling vanis
 ### F046 · Test a marquee alignment at two depths
 
 Fit a horizontal projection using two posts and one edge of a fixed nameplate. Check the far edge, then try the windows behind it. In [F046](../photogrammetry-f046.md) the far edge agrees within a pixel across two campaigns, while all three rear jambs miss by over 90 pixels. Limit the result to the canopy face. When adding a comparison to a photo that already has one, test both destinations on the return page. F029 keeps its link to F017.
+
+### F048 · Check pendant direction and spacing separately
+
+In [F048](../photogrammetry-f048.md) the lamp line passes within two pixels of the ceiling convergence. Withhold the third lamp and test equal spacing using reciprocal distances to that point. The predicted center is about eight pixels too low. Vary the ceiling picks before deciding whether to repeat a fixture. A common direction alone cannot fix the interval or the hanging height.

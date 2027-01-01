@@ -1773,7 +1773,8 @@
     "upgrade": false,
     "kind": "Photograph",
     "related": "elm-f051",
-    "evidence": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/"
+    "evidence": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
+    "companion": "elm-f048"
   },
   {
     "id": "elm-f044",
@@ -1880,30 +1881,32 @@
   },
   {
     "id": "elm-f048",
-    "title": "Palace — colonnade detail",
-    "date": "1921 opening group",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "Under the pendant lights at the Palace",
+    "date": "1921 · opening view",
+    "place": "Palace Theatre · auditorium passage behind 1623–1625 Elm Street",
+    "credit": "Cinema Treasures · dallasmovietheaters · photograph 154223 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/14700/photos/154223",
     "ratio": 0.7734375,
     "light": "Other",
     "seen": [
       [
         "Palace",
-        45,
-        50,
-        "Interior columns, gallery attribution"
+        56.8,
+        46.9,
+        "The nearest pendant hangs between the line of pale columns and the paneled wall. Two smaller lights recede behind it."
       ]
     ],
-    "look": "Interior columns, gallery attribution",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "Look past the first two shafts to the dark rows of seats on the left. In the wider view of the auditorium, pairs of columns flank a low rail. The tight view gives no clear doorway into the lounge.",
+    "caveat": "The caption describes gold at the tops of the columns. AIA Dallas mentions both imitation marble and real marble in the theater. This photograph cannot establish the finish of a particular shaft, the spacing of the lights or what survived the 1928–29 remodeling.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM088",
     "dimensions": "495 × 640",
     "upgrade": false,
     "kind": "Photograph",
-    "related": "elm-f045"
+    "related": "elm-f045",
+    "companion": "elm-f043",
+    "evidence": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/"
   },
   {
     "id": "elm-f049",

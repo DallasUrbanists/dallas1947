@@ -522,12 +522,17 @@
     },
     {
       "id": "elm-f048",
-      "status": "claimed",
+      "status": "blocked",
       "priority": 20,
-      "claim": {
-        "owner": "palace-aisle-8f677662-34f5-4fa4-8efe-22d52e8dbbd9",
-        "until": "2027-01-02T01:53:38.917Z"
-      }
+      "reason": "No unique bay or surveyed point connects the opening passage to the March 1947 interior. Seek a plan after the 1928–29 changes tied to a shell corner, a dated view of the same bay and a finish schedule.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "282b0318d16df6876cf0b18ba828bf66893fc212",
+          "evidence": "docs/photogrammetry-f048.md",
+          "scope": "Compared F048 with F043 and F045. Tested equal pendant spacing against the ceiling convergence. Added an aisle diagram, thumbnail, lamp marker and two-way auditorium comparison. No verified interior placement, camera, material or new model. Photograph private."
+        }
+      ]
     },
     {
       "id": "elm-f049",
