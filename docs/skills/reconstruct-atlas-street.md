@@ -291,3 +291,7 @@ At Cedar Springs compare both chords at vertex 372590. Count the identical cross
 ### Check the numbering reset at a shared crossing
 
 At Beckley reverse the West Colorado paths and follow the East records forward. Test that 49259 and 84624 meet, including the zero width at Beckley. Compare the route at each printed suffix change. Use checkNamedWays after a new query and distinguish a stale suffix from a genuinely empty layer. Compare dates even on rejected records. The freeway approaches carry the same year as older blocks.
+
+### Check a lost crossing against a surviving stub
+
+At Colonial compare the Lenway tie in both restored lines with the route 2 fit. Keep 110852 unmatched and test that the park approach has neither pavement nor OSM matches. Check zero readings separately at Hatcher. Compare listings on both sides of a terminal before extrapolating the streetcar line.

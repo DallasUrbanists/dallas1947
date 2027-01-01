@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ colonial:[null],
  colorado:[null],
  cedarsprings:[null],
  cole:[null],
@@ -49,7 +50,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','cedarsprings','colorado','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','cedarsprings','colorado','colonial','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -700,6 +701,32 @@ if(slug==='colorado'){
  for(const s of segments)s.basis='44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.'
 }
 
+if(slug==='colonial'){
+ direction='Grand southeast toward Haven'
+ checkRoadCoverage()
+ checkNamedWays(/^Colonial Avenue$/)
+ const restored=JSON.parse(fs.readFileSync('roadmap/restored.json'))
+ const points=restored.find(r=>r[0]==='Colonial')[1]
+ assert.deepEqual(points[7],restored.find(r=>r[0]==='Lenway')[1][2])
+ checkVertex('forest','colonial',points[3])
+ const labels=['Grand','Park Row','South Boulevard','Forest','Peabody','Pennsylvania','Park approach','Lenway','Cooper','Metropolitan']
+ const matches=[[89140,89141,44776,44884],[89142,34371],[89143,44885],[89144,34557],[89145,41949,41950],[34407],[],[110853,41379],[34576]]
+ for(let i=1;i<points.length;i++){
+  reach(labels[i].toLowerCase().replaceAll(' ','-'),labels[i-1]+' to '+labels[i],points.slice(i-1,i+1),44,
+   'D301/8 South Dallas, D444 and D457 ties in roadmap/restored.json. Ordinance index pp.29,69,72. Directory 1944â€“45 at 3500 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2169/ .',
+   i===7?'Use the shared Lenway point and route 2 fit across the later freeway. Exclude isolated stub 110852. Check track sheets and the park plat for the curve and crossing grade.':'Use the restored Grand to Metropolitan line. Check Grand and both faces on assessment plats. The modern MLK label replaces Forest. No freeway access inferred.',matches[i-1])
+ }
+ const south='D560 and routes 2 and 16 in roadmap/fleet.js. Ordinance index pp.29,36,42,54,80. Hatcher rename, ordinance 29610 https://citysecretary2.dallascityhall.com/resolutions/2015/01-14-15/15-0136.pdf . Directory 1944â€“45 at 4910 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/708/ .'
+ const to=chain('Metropolitan',points.at(-1),south,'Use Dallas bends after Metropolitan with the route 2 fit to Emery. Compare track spacing and the terminal with D560 and the operating sheet. Hatcher has a zero reading on 43300.')
+ to('Romine',proxy(34911).at(-1),[34911],proxy(34911).slice(1,-1))
+ pavementRun('Romine',[['Driskell',35048],['Hickman',34163],['Eugene',34459],['Poplar',34812],['Pine',34894],['Pear',34973],['Stoneman',91495,35117],['Marburg',35434],['Bannock',35077],['Hatcher',35081],['Herald',43300,35372],['Garden',35255],['Emery',35597]],south,'Follow the streetcar corridor toward the inferred terminal at Emery. Check D560 against the track sheets and both sides of the Hatcher crossing. Zero on 43300 leaves the width open.')
+ const beyond='Dallas ordinance index pp.42,117,212. Directory 1944â€“45 at 5118 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2855/ and 1955 at 5314 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/43/ .'
+ pavementRun('Emery south approach',[['5100 block north',65830,65831]],beyond,'Keep the Emery offset outside stationing. Check 5000 and 5100 block faces on the subdivision plat. No rail extension inferred.')
+ pavementRun('5200 block south',[['Faye',35804],['Haven',35936]],beyond,'No crossing assumed through the later Hawn corridor. Compare a pre-expressway aerial and the city limit survey with the 1955 listing before assigning the 5300 block end.')
+ for(const s of segments)s.basis='44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.'
+ for(const s of segments.slice(-3)){s.width=36;s.basis='36 ft modern two-way pavement proxy only. Period curb lines, grade, walks and access uncertain.'}
+}
+
 if(slug==='cole'){
  direction='Cedar Springs toward Harvard'
  checkRoadCoverage()
@@ -914,7 +941,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={colorado:[],cedarsprings:[1522.66],cole:[239.71],matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={colonial:[298.21,217.59],colorado:[],cedarsprings:[1522.66],cole:[239.71],matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -1131,6 +1158,12 @@ if(slug==='jeffersonblvd'){
 
 if(slug==='bowen')assert.deepEqual(unmatched.pavement,[])
 if(slug==='haskell')assert.deepEqual(segments.flatMap(s=>s.section.readings.filter(r=>r.widthFt===null).map(r=>r.id)),[43675])
+if(slug==='colonial'){
+ assert.deepEqual(unmatched.pavement,[110852])
+ assert.deepEqual(segments[6].comparison.pavement,[])
+ assert.deepEqual(segments[6].comparison.ways,[])
+ assert.equal(segments[20].section.readings.find(r=>r.id===43300)?.widthFt,null)
+}
 const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:direction||'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}
 fs.writeFileSync('reports/'+slug+'-draft.json',JSON.stringify(result,null,2)+'\n')

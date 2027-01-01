@@ -1,0 +1,1658 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      110852
+    ],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Grand southeast toward Haven",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "colonial-park-row",
+      "sheets": "D301/8 South Dallas, D444 and D457 ties in roadmap/restored.json. Ordinance index pp.29,69,72. Directory 1944â€“45 at 3500 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2169/ .",
+      "note": "Use the restored Grand to Metropolitan line. Check Grand and both faces on assessment plats. The modern MLK label replaces Forest. No freeway access inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-south-boulevard",
+      "sheets": "D301/8 South Dallas, D444 and D457 ties in roadmap/restored.json. Ordinance index pp.29,69,72. Directory 1944â€“45 at 3500 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2169/ .",
+      "note": "Use the restored Grand to Metropolitan line. Check Grand and both faces on assessment plats. The modern MLK label replaces Forest. No freeway access inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-forest",
+      "sheets": "D301/8 South Dallas, D444 and D457 ties in roadmap/restored.json. Ordinance index pp.29,69,72. Directory 1944â€“45 at 3500 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2169/ .",
+      "note": "Use the restored Grand to Metropolitan line. Check Grand and both faces on assessment plats. The modern MLK label replaces Forest. No freeway access inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-peabody",
+      "sheets": "D301/8 South Dallas, D444 and D457 ties in roadmap/restored.json. Ordinance index pp.29,69,72. Directory 1944â€“45 at 3500 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2169/ .",
+      "note": "Use the restored Grand to Metropolitan line. Check Grand and both faces on assessment plats. The modern MLK label replaces Forest. No freeway access inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-pennsylvania",
+      "sheets": "D301/8 South Dallas, D444 and D457 ties in roadmap/restored.json. Ordinance index pp.29,69,72. Directory 1944â€“45 at 3500 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2169/ .",
+      "note": "Use the restored Grand to Metropolitan line. Check Grand and both faces on assessment plats. The modern MLK label replaces Forest. No freeway access inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-park-approach",
+      "sheets": "D301/8 South Dallas, D444 and D457 ties in roadmap/restored.json. Ordinance index pp.29,69,72. Directory 1944â€“45 at 3500 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2169/ .",
+      "note": "Use the restored Grand to Metropolitan line. Check Grand and both faces on assessment plats. The modern MLK label replaces Forest. No freeway access inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-lenway",
+      "sheets": "D301/8 South Dallas, D444 and D457 ties in roadmap/restored.json. Ordinance index pp.29,69,72. Directory 1944â€“45 at 3500 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2169/ .",
+      "note": "Use the shared Lenway point and route 2 fit across the later freeway. Exclude isolated stub 110852. Check track sheets and the park plat for the curve and crossing grade.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-cooper",
+      "sheets": "D301/8 South Dallas, D444 and D457 ties in roadmap/restored.json. Ordinance index pp.29,69,72. Directory 1944â€“45 at 3500 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2169/ .",
+      "note": "Use the restored Grand to Metropolitan line. Check Grand and both faces on assessment plats. The modern MLK label replaces Forest. No freeway access inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-metropolitan",
+      "sheets": "D301/8 South Dallas, D444 and D457 ties in roadmap/restored.json. Ordinance index pp.29,69,72. Directory 1944â€“45 at 3500 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2169/ .",
+      "note": "Use the restored Grand to Metropolitan line. Check Grand and both faces on assessment plats. The modern MLK label replaces Forest. No freeway access inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-romine",
+      "sheets": "D560 and routes 2 and 16 in roadmap/fleet.js. Ordinance index pp.29,36,42,54,80. Hatcher rename, ordinance 29610 https://citysecretary2.dallascityhall.com/resolutions/2015/01-14-15/15-0136.pdf . Directory 1944â€“45 at 4910 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/708/ .",
+      "note": "Use Dallas bends after Metropolitan with the route 2 fit to Emery. Compare track spacing and the terminal with D560 and the operating sheet. Hatcher has a zero reading on 43300.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-driskell",
+      "sheets": "D560 and routes 2 and 16 in roadmap/fleet.js. Ordinance index pp.29,36,42,54,80. Hatcher rename, ordinance 29610 https://citysecretary2.dallascityhall.com/resolutions/2015/01-14-15/15-0136.pdf . Directory 1944â€“45 at 4910 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/708/ .",
+      "note": "Follow the streetcar corridor toward the inferred terminal at Emery. Check D560 against the track sheets and both sides of the Hatcher crossing. Zero on 43300 leaves the width open.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-hickman",
+      "sheets": "D560 and routes 2 and 16 in roadmap/fleet.js. Ordinance index pp.29,36,42,54,80. Hatcher rename, ordinance 29610 https://citysecretary2.dallascityhall.com/resolutions/2015/01-14-15/15-0136.pdf . Directory 1944â€“45 at 4910 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/708/ .",
+      "note": "Follow the streetcar corridor toward the inferred terminal at Emery. Check D560 against the track sheets and both sides of the Hatcher crossing. Zero on 43300 leaves the width open.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-eugene",
+      "sheets": "D560 and routes 2 and 16 in roadmap/fleet.js. Ordinance index pp.29,36,42,54,80. Hatcher rename, ordinance 29610 https://citysecretary2.dallascityhall.com/resolutions/2015/01-14-15/15-0136.pdf . Directory 1944â€“45 at 4910 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/708/ .",
+      "note": "Follow the streetcar corridor toward the inferred terminal at Emery. Check D560 against the track sheets and both sides of the Hatcher crossing. Zero on 43300 leaves the width open.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-poplar",
+      "sheets": "D560 and routes 2 and 16 in roadmap/fleet.js. Ordinance index pp.29,36,42,54,80. Hatcher rename, ordinance 29610 https://citysecretary2.dallascityhall.com/resolutions/2015/01-14-15/15-0136.pdf . Directory 1944â€“45 at 4910 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/708/ .",
+      "note": "Follow the streetcar corridor toward the inferred terminal at Emery. Check D560 against the track sheets and both sides of the Hatcher crossing. Zero on 43300 leaves the width open.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-pine",
+      "sheets": "D560 and routes 2 and 16 in roadmap/fleet.js. Ordinance index pp.29,36,42,54,80. Hatcher rename, ordinance 29610 https://citysecretary2.dallascityhall.com/resolutions/2015/01-14-15/15-0136.pdf . Directory 1944â€“45 at 4910 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/708/ .",
+      "note": "Follow the streetcar corridor toward the inferred terminal at Emery. Check D560 against the track sheets and both sides of the Hatcher crossing. Zero on 43300 leaves the width open.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-pear",
+      "sheets": "D560 and routes 2 and 16 in roadmap/fleet.js. Ordinance index pp.29,36,42,54,80. Hatcher rename, ordinance 29610 https://citysecretary2.dallascityhall.com/resolutions/2015/01-14-15/15-0136.pdf . Directory 1944â€“45 at 4910 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/708/ .",
+      "note": "Follow the streetcar corridor toward the inferred terminal at Emery. Check D560 against the track sheets and both sides of the Hatcher crossing. Zero on 43300 leaves the width open.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-stoneman",
+      "sheets": "D560 and routes 2 and 16 in roadmap/fleet.js. Ordinance index pp.29,36,42,54,80. Hatcher rename, ordinance 29610 https://citysecretary2.dallascityhall.com/resolutions/2015/01-14-15/15-0136.pdf . Directory 1944â€“45 at 4910 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/708/ .",
+      "note": "Follow the streetcar corridor toward the inferred terminal at Emery. Check D560 against the track sheets and both sides of the Hatcher crossing. Zero on 43300 leaves the width open.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-marburg",
+      "sheets": "D560 and routes 2 and 16 in roadmap/fleet.js. Ordinance index pp.29,36,42,54,80. Hatcher rename, ordinance 29610 https://citysecretary2.dallascityhall.com/resolutions/2015/01-14-15/15-0136.pdf . Directory 1944â€“45 at 4910 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/708/ .",
+      "note": "Follow the streetcar corridor toward the inferred terminal at Emery. Check D560 against the track sheets and both sides of the Hatcher crossing. Zero on 43300 leaves the width open.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-bannock",
+      "sheets": "D560 and routes 2 and 16 in roadmap/fleet.js. Ordinance index pp.29,36,42,54,80. Hatcher rename, ordinance 29610 https://citysecretary2.dallascityhall.com/resolutions/2015/01-14-15/15-0136.pdf . Directory 1944â€“45 at 4910 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/708/ .",
+      "note": "Follow the streetcar corridor toward the inferred terminal at Emery. Check D560 against the track sheets and both sides of the Hatcher crossing. Zero on 43300 leaves the width open.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-hatcher",
+      "sheets": "D560 and routes 2 and 16 in roadmap/fleet.js. Ordinance index pp.29,36,42,54,80. Hatcher rename, ordinance 29610 https://citysecretary2.dallascityhall.com/resolutions/2015/01-14-15/15-0136.pdf . Directory 1944â€“45 at 4910 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/708/ .",
+      "note": "Follow the streetcar corridor toward the inferred terminal at Emery. Check D560 against the track sheets and both sides of the Hatcher crossing. Zero on 43300 leaves the width open.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-herald",
+      "sheets": "D560 and routes 2 and 16 in roadmap/fleet.js. Ordinance index pp.29,36,42,54,80. Hatcher rename, ordinance 29610 https://citysecretary2.dallascityhall.com/resolutions/2015/01-14-15/15-0136.pdf . Directory 1944â€“45 at 4910 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/708/ .",
+      "note": "Follow the streetcar corridor toward the inferred terminal at Emery. Check D560 against the track sheets and both sides of the Hatcher crossing. Zero on 43300 leaves the width open.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-garden",
+      "sheets": "D560 and routes 2 and 16 in roadmap/fleet.js. Ordinance index pp.29,36,42,54,80. Hatcher rename, ordinance 29610 https://citysecretary2.dallascityhall.com/resolutions/2015/01-14-15/15-0136.pdf . Directory 1944â€“45 at 4910 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/708/ .",
+      "note": "Follow the streetcar corridor toward the inferred terminal at Emery. Check D560 against the track sheets and both sides of the Hatcher crossing. Zero on 43300 leaves the width open.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-emery",
+      "sheets": "D560 and routes 2 and 16 in roadmap/fleet.js. Ordinance index pp.29,36,42,54,80. Hatcher rename, ordinance 29610 https://citysecretary2.dallascityhall.com/resolutions/2015/01-14-15/15-0136.pdf . Directory 1944â€“45 at 4910 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/708/ .",
+      "note": "Follow the streetcar corridor toward the inferred terminal at Emery. Check D560 against the track sheets and both sides of the Hatcher crossing. Zero on 43300 leaves the width open.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-5100-block-north",
+      "sheets": "Dallas ordinance index pp.42,117,212. Directory 1944â€“45 at 5118 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2855/ and 1955 at 5314 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/43/ .",
+      "note": "Keep the Emery offset outside stationing. Check 5000 and 5100 block faces on the subdivision plat. No rail extension inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-faye",
+      "sheets": "Dallas ordinance index pp.42,117,212. Directory 1944â€“45 at 5118 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2855/ and 1955 at 5314 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/43/ .",
+      "note": "No crossing assumed through the later Hawn corridor. Compare a pre-expressway aerial and the city limit survey with the 1955 listing before assigning the 5300 block end.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colonial-haven",
+      "sheets": "Dallas ordinance index pp.42,117,212. Directory 1944â€“45 at 5118 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2855/ and 1955 at 5314 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/43/ .",
+      "note": "No crossing assumed through the later Hawn corridor. Compare a pre-expressway aerial and the city limit survey with the 1955 listing before assigning the 5300 block end.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "colonial-park-row",
+      "from": "colonial-park-row-start",
+      "to": "colonial-park-row-end",
+      "trace": [
+        [
+          6124,
+          4697
+        ],
+        [
+          6452,
+          5026
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-17f0044e0b6481",
+          "sd-grand"
+        ],
+        [
+          "restore-17f0044e0b6481",
+          "restore-6ce2391e3d9f11"
+        ]
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        0,
+        464.57
+      ],
+      "section": {
+        "block": "Grand to Park Row",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89140,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 89141,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 44776,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 44884,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 9978548,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89140,
+          89141,
+          44776,
+          44884
+        ],
+        "ways": [
+          9978548
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-south-boulevard",
+      "from": "colonial-south-boulevard-start",
+      "to": "colonial-south-boulevard-end",
+      "trace": [
+        [
+          6452,
+          5026
+        ],
+        [
+          6785,
+          5363
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-17f0044e0b6481",
+          "restore-6ce2391e3d9f11"
+        ],
+        [
+          "restore-17f0044e0b6481",
+          "sd-south-boulevard"
+        ]
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        464.57,
+        938.34
+      ],
+      "section": {
+        "block": "Park Row to South Boulevard",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89142,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 34371,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 9978548,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89142,
+          34371
+        ],
+        "ways": [
+          9978548
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-forest",
+      "from": "colonial-forest-start",
+      "to": "colonial-forest-end",
+      "trace": [
+        [
+          6785,
+          5363
+        ],
+        [
+          7093,
+          5680
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-17f0044e0b6481",
+          "sd-south-boulevard"
+        ],
+        [
+          "restore-17f0044e0b6481",
+          "restore-6187ab5359797e"
+        ]
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        938.34,
+        1380.33
+      ],
+      "section": {
+        "block": "South Boulevard to Forest",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89143,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 44885,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 626872114,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89143,
+          44885
+        ],
+        "ways": [
+          626872114
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-peabody",
+      "from": "colonial-peabody-start",
+      "to": "colonial-peabody-end",
+      "trace": [
+        [
+          7093,
+          5680
+        ],
+        [
+          7384,
+          5977
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-17f0044e0b6481",
+          "restore-6187ab5359797e"
+        ],
+        [
+          "restore-17f0044e0b6481",
+          "restore-a92accc4582b94"
+        ]
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        1380.33,
+        1796.13
+      ],
+      "section": {
+        "block": "Forest to Peabody",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89144,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 34557,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 176695726,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89144,
+          34557
+        ],
+        "ways": [
+          176695726
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-pennsylvania",
+      "from": "colonial-pennsylvania-start",
+      "to": "colonial-pennsylvania-end",
+      "trace": [
+        [
+          7384,
+          5977
+        ],
+        [
+          7660,
+          6259
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-17f0044e0b6481",
+          "restore-a92accc4582b94"
+        ],
+        [
+          "restore-17f0044e0b6481",
+          "restore-7ef6fc05ee2bde"
+        ]
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        1796.13,
+        2190.72
+      ],
+      "section": {
+        "block": "Peabody to Pennsylvania",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89145,
+            "year": 2023,
+            "widthFt": 36
+          },
+          {
+            "id": 41949,
+            "year": 2023,
+            "widthFt": 36
+          },
+          {
+            "id": 41950,
+            "year": 2023,
+            "widthFt": 36
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          89145,
+          41949,
+          41950
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-park-approach",
+      "from": "colonial-park-approach-start",
+      "to": "colonial-park-approach-end",
+      "trace": [
+        [
+          7660,
+          6259
+        ],
+        [
+          7765,
+          6405
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-17f0044e0b6481",
+          "restore-7ef6fc05ee2bde"
+        ],
+        []
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        2190.72,
+        2370.55
+      ],
+      "section": {
+        "block": "Pennsylvania to Park approach",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34407,
+            "year": 2025,
+            "widthFt": 16
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          34407
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-lenway",
+      "from": "colonial-lenway-start",
+      "to": "colonial-lenway-end",
+      "trace": [
+        [
+          7765,
+          6405
+        ],
+        [
+          8282,
+          6963
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "restore-17f0044e0b6481",
+          "restore-9d2529fa3e8c9a"
+        ]
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        2370.55,
+        3131.24
+      ],
+      "section": {
+        "block": "Park approach to Lenway",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-cooper",
+      "from": "colonial-cooper-start",
+      "to": "colonial-cooper-end",
+      "trace": [
+        [
+          8282,
+          6963
+        ],
+        [
+          8596,
+          7287
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-17f0044e0b6481",
+          "restore-9d2529fa3e8c9a"
+        ],
+        [
+          "restore-17f0044e0b6481",
+          "restore-e2d91e835fc62b"
+        ]
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        3131.24,
+        3582.43
+      ],
+      "section": {
+        "block": "Lenway to Cooper",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 110853,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 41379,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          },
+          {
+            "id": 567498451,
+            "type": "residential"
+          },
+          {
+            "id": 1431604669,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          110853,
+          41379
+        ],
+        "ways": [
+          9978546,
+          567498451,
+          1431604669
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-metropolitan",
+      "from": "colonial-metropolitan-start",
+      "to": "colonial-metropolitan-end",
+      "trace": [
+        [
+          8596,
+          7287
+        ],
+        [
+          8984,
+          7685
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-17f0044e0b6481",
+          "restore-e2d91e835fc62b"
+        ],
+        [
+          "estimate-015b3a37c4f1e8",
+          "restore-17f0044e0b6481",
+          "restore-f8ed5024f4e89e"
+        ]
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        3582.43,
+        4138.26
+      ],
+      "section": {
+        "block": "Cooper to Metropolitan",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34576,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34576
+        ],
+        "ways": [
+          9978546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-romine",
+      "from": "colonial-romine-start",
+      "to": "colonial-romine-end",
+      "trace": [
+        [
+          8984,
+          7685
+        ],
+        [
+          9368.154,
+          8074.888
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-015b3a37c4f1e8",
+          "restore-17f0044e0b6481",
+          "restore-f8ed5024f4e89e"
+        ],
+        []
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        4138.26,
+        4685.61
+      ],
+      "section": {
+        "block": "Metropolitan to Romine",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34911,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34911
+        ],
+        "ways": [
+          9978546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-driskell",
+      "from": "colonial-driskell-start",
+      "to": "colonial-driskell-end",
+      "trace": [
+        [
+          9368.154,
+          8074.888
+        ],
+        [
+          9612.23,
+          8327.592
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        4685.61,
+        5036.94
+      ],
+      "section": {
+        "block": "Romine to Driskell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 35048,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          35048
+        ],
+        "ways": [
+          9978546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-hickman",
+      "from": "colonial-hickman-start",
+      "to": "colonial-hickman-end",
+      "trace": [
+        [
+          9612.23,
+          8327.592
+        ],
+        [
+          9738.095,
+          8458.875
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        5036.94,
+        5218.81
+      ],
+      "section": {
+        "block": "Driskell to Hickman",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34163,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34163
+        ],
+        "ways": [
+          9978546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-eugene",
+      "from": "colonial-eugene-start",
+      "to": "colonial-eugene-end",
+      "trace": [
+        [
+          9738.095,
+          8458.875
+        ],
+        [
+          9847.608,
+          8611.043
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        5218.81,
+        5406.29
+      ],
+      "section": {
+        "block": "Hickman to Eugene",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34459,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34459
+        ],
+        "ways": [
+          9978546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-poplar",
+      "from": "colonial-poplar-start",
+      "to": "colonial-poplar-end",
+      "trace": [
+        [
+          9847.608,
+          8611.043
+        ],
+        [
+          10062.27,
+          8911.159
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        5406.29,
+        5775.27
+      ],
+      "section": {
+        "block": "Eugene to Poplar",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34812,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34812
+        ],
+        "ways": [
+          9978546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-pine",
+      "from": "colonial-pine-start",
+      "to": "colonial-pine-end",
+      "trace": [
+        [
+          10062.27,
+          8911.159
+        ],
+        [
+          10278.961,
+          9209.055
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        5775.27,
+        6143.64
+      ],
+      "section": {
+        "block": "Poplar to Pine",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34894,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34894
+        ],
+        "ways": [
+          9978546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-pear",
+      "from": "colonial-pear-start",
+      "to": "colonial-pear-end",
+      "trace": [
+        [
+          10278.961,
+          9209.055
+        ],
+        [
+          10490.088,
+          9504.186
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        6143.64,
+        6506.52
+      ],
+      "section": {
+        "block": "Pine to Pear",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34973,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34973
+        ],
+        "ways": [
+          9978546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-stoneman",
+      "from": "colonial-stoneman-start",
+      "to": "colonial-stoneman-end",
+      "trace": [
+        [
+          10490.088,
+          9504.186
+        ],
+        [
+          10579.745,
+          9632.121
+        ],
+        [
+          10591.21,
+          9642.6
+        ],
+        [
+          10730.476,
+          9769.261
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        6506.52,
+        6866.52
+      ],
+      "section": {
+        "block": "Pear to Stoneman",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 91495,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 35117,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91495,
+          35117
+        ],
+        "ways": [
+          9978546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-marburg",
+      "from": "colonial-marburg-start",
+      "to": "colonial-marburg-end",
+      "trace": [
+        [
+          10730.476,
+          9769.261
+        ],
+        [
+          11001.108,
+          10008.175
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        6866.52,
+        7227.52
+      ],
+      "section": {
+        "block": "Stoneman to Marburg",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 35434,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          35434
+        ],
+        "ways": [
+          9978546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-bannock",
+      "from": "colonial-bannock-start",
+      "to": "colonial-bannock-end",
+      "trace": [
+        [
+          11001.108,
+          10008.175
+        ],
+        [
+          11273.523,
+          10249.781
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        7227.52,
+        7591.64
+      ],
+      "section": {
+        "block": "Marburg to Bannock",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 35077,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          35077
+        ],
+        "ways": [
+          9978546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-hatcher",
+      "from": "colonial-hatcher-start",
+      "to": "colonial-hatcher-end",
+      "trace": [
+        [
+          11273.523,
+          10249.781
+        ],
+        [
+          11450.625,
+          10406.425
+        ],
+        [
+          11532.261,
+          10490.041
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        7591.64,
+        7944.94
+      ],
+      "section": {
+        "block": "Bannock to Hatcher",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 35081,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          35081
+        ],
+        "ways": [
+          9978546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-herald",
+      "from": "colonial-herald-start",
+      "to": "colonial-herald-end",
+      "trace": [
+        [
+          11532.261,
+          10490.041
+        ],
+        [
+          11564.626,
+          10520.97
+        ],
+        [
+          11748.213,
+          10699.664
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        7944.94,
+        8245.9
+      ],
+      "section": {
+        "block": "Hatcher to Herald",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 43300,
+            "year": 2008,
+            "widthFt": null
+          },
+          {
+            "id": 35372,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43300,
+          35372
+        ],
+        "ways": [
+          9978546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-garden",
+      "from": "colonial-garden-start",
+      "to": "colonial-garden-end",
+      "trace": [
+        [
+          11748.213,
+          10699.664
+        ],
+        [
+          11918.492,
+          10869.843
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        8245.9,
+        8486.64
+      ],
+      "section": {
+        "block": "Herald to Garden",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 35255,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          35255
+        ],
+        "ways": [
+          9978546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-emery",
+      "from": "colonial-emery-start",
+      "to": "colonial-emery-end",
+      "trace": [
+        [
+          11918.492,
+          10869.843
+        ],
+        [
+          12086.066,
+          11033.51
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from the Forest streetcar model. Track, grade, curbs, walks and access remain uncertain.",
+      "stationFt": [
+        8486.64,
+        8720.88
+      ],
+      "section": {
+        "block": "Garden to Emery",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 35597,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9978546,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          35597
+        ],
+        "ways": [
+          9978546
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-5100-block-north",
+      "from": "colonial-5100-block-north-start",
+      "to": "colonial-5100-block-north-end",
+      "trace": [
+        [
+          11875.369,
+          11244.551
+        ],
+        [
+          12112.069,
+          11525.891
+        ],
+        [
+          12144.926,
+          11566.681
+        ],
+        [
+          12219.799,
+          11659.721
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "36 ft modern two-way pavement proxy only. Period curb lines, grade, walks and access uncertain.",
+      "stationFt": [
+        8720.88,
+        9260.35
+      ],
+      "section": {
+        "block": "Emery south approach to 5100 block north",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 65830,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 65831,
+            "year": 2023,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 934871962,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          65830,
+          65831
+        ],
+        "ways": [
+          934871962
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-faye",
+      "from": "colonial-faye-start",
+      "to": "colonial-faye-end",
+      "trace": [
+        [
+          12356.391,
+          11829.1
+        ],
+        [
+          12574.219,
+          12091.228
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "36 ft modern two-way pavement proxy only. Period curb lines, grade, walks and access uncertain.",
+      "stationFt": [
+        9260.35,
+        9601.17
+      ],
+      "section": {
+        "block": "5200 block south to Faye",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 35804,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9978549,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          35804
+        ],
+        "ways": [
+          9978549
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colonial-haven",
+      "from": "colonial-haven-start",
+      "to": "colonial-haven-end",
+      "trace": [
+        [
+          12574.219,
+          12091.228
+        ],
+        [
+          12695.166,
+          12247.326
+        ],
+        [
+          12790.263,
+          12361.507
+        ],
+        [
+          12851.306,
+          12434.28
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "36 ft modern two-way pavement proxy only. Period curb lines, grade, walks and access uncertain.",
+      "stationFt": [
+        9601.17,
+        10042.23
+      ],
+      "section": {
+        "block": "Faye to Haven",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 35936,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9978549,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          35936
+        ],
+        "ways": [
+          9978549
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "colonial-emery-end",
+      "to": "colonial-5100-block-north-start",
+      "ft": 298.21
+    },
+    {
+      "from": "colonial-5100-block-north-end",
+      "to": "colonial-faye-start",
+      "ft": 217.59
+    }
+  ]
+}

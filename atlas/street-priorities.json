@@ -1749,7 +1749,7 @@
       "rank": 36,
       "group": 2,
       "street": "Colonial",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         2,
@@ -1778,7 +1778,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "note": "26 sections. Check Grand and both faces on assessment plats, the park crossing at Lenway and the Emery terminal on D560 and track sheets, the 298 ft offset on subdivision plats, the 218 ft Hawn gap on pre-expressway aerials and Haven on the city limit survey. Check Hatcher width against paving records.",
+      "draft": "colonial",
+      "visitor": {
+        "slug": "colonial",
+        "name": "Colonial Avenue",
+        "type": "Avenue",
+        "story": "Colonial ran from Grand past Park Row and Forest. Near Lenway the old street crossed ground now occupied by the freeway. Streetcars followed Colonial toward Emery. A directory entry at 5118 shows that addresses continued beyond the streetcar stop.",
+        "limits": "The map leaves two gaps south of the stop. We still need to locate the turn at Emery and the crossing where the expressway runs today. A later directory lists 5314 Colonial, but the exact end near Haven in 1947 remains uncertain.",
+        "directory": {
+          "label": "1944–45 directory at 5118 Colonial",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2855/"
+        }
+      }
     },
     {
       "rank": 37,
