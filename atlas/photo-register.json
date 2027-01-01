@@ -56,8 +56,12 @@
     },
     {
       "id": "elm-f005",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "majestic-lobby-e5dac995-a97c-45e8-9dbc-ccf462e4a7de",
+        "until": "2027-01-01T04:44:05.728Z"
+      }
     },
     {
       "id": "elm-f006",
