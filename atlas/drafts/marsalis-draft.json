@@ -1,0 +1,4149 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      61206,
+      54794,
+      95035,
+      95036,
+      62497,
+      95037,
+      55343,
+      95038,
+      95039,
+      54781,
+      95040,
+      95041,
+      55484,
+      95042,
+      55606,
+      95043,
+      55546,
+      95044,
+      48771,
+      55451,
+      95045,
+      95046,
+      55746,
+      55479,
+      60539,
+      50207,
+      60538,
+      50329,
+      49117,
+      120191,
+      120206,
+      49191,
+      62249,
+      62629,
+      62630,
+      62250,
+      49161
+    ],
+    "ways": [
+      1078503452,
+      1159465423,
+      1159465422,
+      153044879,
+      1046512433,
+      444157273
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Houston Street Viaduct south across Tenth to Ledbetter",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "marsalis-zang",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Route 22 approach to the earlier Zang end. Street name and corner uncertain. Check viaduct plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-addison",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-colorado",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-comal",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-sabine",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-fifth",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-sixth",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-seventh",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-eighth",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-ninth",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-tenth",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-jefferson",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-eleventh",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-twelfth",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-clarendon",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Restore the pre-freeway approach between the Twelfth and Clarendon bus stops. Check the Opera alignment on the highway acquisition plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-fifteenth",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-thomas-hill",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-winters",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-genoa",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-edgemont",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-vermont",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-iowa",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-georgia",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-louisiana",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-woodin",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-montana",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-illinois",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-ohio",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-missouri",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-elmore",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-hobson",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-saner",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-brownlee",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-mcvey",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-corning",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-kiest",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-graceland",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-holden",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-overton",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-garza",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-fordham",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-summit-ridge",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-vanette",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-ann-arbor",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-sleeth",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-mentor",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-pentagon",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-five-mile",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-calyx",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marsalis-ledbetter",
+      "sheets": "1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.",
+      "note": "Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "marsalis-zang",
+      "from": "marsalis-zang-start",
+      "to": "marsalis-zang-end",
+      "trace": [
+        [
+          -4454,
+          5299
+        ],
+        [
+          -4603.056,
+          5538.496
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-3c5ec584a27171",
+          "estimate-a02d411ad153bf"
+        ],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        0,
+        282.09
+      ],
+      "section": {
+        "block": "Houston Street Viaduct to Zang",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 48774,
+            "year": 2025,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 9955952,
+            "type": "tertiary"
+          },
+          {
+            "id": 90606999,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48774
+        ],
+        "ways": [
+          9955952,
+          90606999
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-addison",
+      "from": "marsalis-addison-start",
+      "to": "marsalis-addison-end",
+      "trace": [
+        [
+          -4603.056,
+          5538.496
+        ],
+        [
+          -4758.766,
+          5772.424
+        ],
+        [
+          -4896.557,
+          6083.893
+        ],
+        [
+          -4895.327,
+          6289.877
+        ],
+        [
+          -4877.623,
+          6399.8
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        282.09,
+        1221.02
+      ],
+      "section": {
+        "block": "Zang to Addison",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49109,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 48953,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 49192,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 111384,
+            "year": 2025,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 9955952,
+            "type": "tertiary"
+          },
+          {
+            "id": 90606999,
+            "type": "tertiary"
+          },
+          {
+            "id": 1159507147,
+            "type": "tertiary"
+          },
+          {
+            "id": 1159507146,
+            "type": "tertiary"
+          },
+          {
+            "id": 9941477,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49109,
+          48953,
+          49192,
+          111384
+        ],
+        "ways": [
+          9955952,
+          90606999,
+          1159507147,
+          1159507146,
+          9941477
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-colorado",
+      "from": "marsalis-colorado-start",
+      "to": "marsalis-colorado-end",
+      "trace": [
+        [
+          -4877.623,
+          6399.8
+        ],
+        [
+          -4875.717,
+          6845.862
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        1221.02,
+        1667.08
+      ],
+      "section": {
+        "block": "Addison to Colorado",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49261,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1136777921,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49261
+        ],
+        "ways": [
+          1136777921
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-comal",
+      "from": "marsalis-comal-start",
+      "to": "marsalis-comal-end",
+      "trace": [
+        [
+          -4875.717,
+          6845.862
+        ],
+        [
+          -4875.687,
+          7394.206
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        1667.08,
+        2215.43
+      ],
+      "section": {
+        "block": "Colorado to Comal",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49368,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 599487822,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49368
+        ],
+        "ways": [
+          599487822
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-sabine",
+      "from": "marsalis-sabine-start",
+      "to": "marsalis-sabine-end",
+      "trace": [
+        [
+          -4875.687,
+          7394.206
+        ],
+        [
+          -4874.642,
+          7840.632
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        2215.43,
+        2661.86
+      ],
+      "section": {
+        "block": "Comal to Sabine",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49339,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90607012,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49339
+        ],
+        "ways": [
+          90607012
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-fifth",
+      "from": "marsalis-fifth-start",
+      "to": "marsalis-fifth-end",
+      "trace": [
+        [
+          -4874.642,
+          7840.632
+        ],
+        [
+          -4874.273,
+          8286.949
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        2661.86,
+        3108.17
+      ],
+      "section": {
+        "block": "Sabine to Fifth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49529,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90607012,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49529
+        ],
+        "ways": [
+          90607012
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-sixth",
+      "from": "marsalis-sixth-start",
+      "to": "marsalis-sixth-end",
+      "trace": [
+        [
+          -4874.273,
+          8286.949
+        ],
+        [
+          -4873.965,
+          8658.928
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        3108.17,
+        3480.15
+      ],
+      "section": {
+        "block": "Fifth to Sixth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49432,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90607012,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49432
+        ],
+        "ways": [
+          90607012
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-seventh",
+      "from": "marsalis-seventh-start",
+      "to": "marsalis-seventh-end",
+      "trace": [
+        [
+          -4873.965,
+          8658.928
+        ],
+        [
+          -4870,
+          9029
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-7d2ac1c2028145",
+          "estimate-eb8ce433288557"
+        ]
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        3480.15,
+        3850.25
+      ],
+      "section": {
+        "block": "Sixth to Seventh",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49731,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90607012,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49731
+        ],
+        "ways": [
+          90607012
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-eighth",
+      "from": "marsalis-eighth-start",
+      "to": "marsalis-eighth-end",
+      "trace": [
+        [
+          -4870,
+          9029
+        ],
+        [
+          -4871.845,
+          9597.808
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-7d2ac1c2028145",
+          "estimate-eb8ce433288557"
+        ],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        3850.25,
+        4419.06
+      ],
+      "section": {
+        "block": "Seventh to Eighth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49410,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90607012,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49410
+        ],
+        "ways": [
+          90607012
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-ninth",
+      "from": "marsalis-ninth-start",
+      "to": "marsalis-ninth-end",
+      "trace": [
+        [
+          -4871.845,
+          9597.808
+        ],
+        [
+          -4870.216,
+          10168.166
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        4419.06,
+        4989.42
+      ],
+      "section": {
+        "block": "Eighth to Ninth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49710,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 590399822,
+            "type": "tertiary"
+          },
+          {
+            "id": 90607012,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49710
+        ],
+        "ways": [
+          590399822,
+          90607012
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-tenth",
+      "from": "marsalis-tenth-start",
+      "to": "marsalis-tenth-end",
+      "trace": [
+        [
+          -4870.216,
+          10168.166
+        ],
+        [
+          -4868.617,
+          10666.697
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        4989.42,
+        5487.95
+      ],
+      "section": {
+        "block": "Ninth to Tenth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49768,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 590399821,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49768
+        ],
+        "ways": [
+          590399821
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-jefferson",
+      "from": "marsalis-jefferson-start",
+      "to": "marsalis-jefferson-end",
+      "trace": [
+        [
+          -4868.617,
+          10666.697
+        ],
+        [
+          -4866,
+          11020.395
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-jeff-2",
+          "estimate-9eb687a1f150b3"
+        ]
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        5487.95,
+        5841.66
+      ],
+      "section": {
+        "block": "Tenth to Jefferson",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 59381,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 681805598,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59381
+        ],
+        "ways": [
+          681805598
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-eleventh",
+      "from": "marsalis-eleventh-start",
+      "to": "marsalis-eleventh-end",
+      "trace": [
+        [
+          -4866,
+          11020.395
+        ],
+        [
+          -4866.835,
+          11224.611
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-jeff-2",
+          "estimate-9eb687a1f150b3"
+        ],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        5841.66,
+        6045.88
+      ],
+      "section": {
+        "block": "Jefferson to Eleventh",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 62417,
+            "year": 2012,
+            "widthFt": null
+          },
+          {
+            "id": 50439,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 681805598,
+            "type": "tertiary"
+          },
+          {
+            "id": 1122665033,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62417,
+          50439
+        ],
+        "ways": [
+          681805598,
+          1122665033
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-twelfth",
+      "from": "marsalis-twelfth-start",
+      "to": "marsalis-twelfth-end",
+      "trace": [
+        [
+          -4866.835,
+          11224.611
+        ],
+        [
+          -4865.851,
+          11884.08
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        6045.88,
+        6705.35
+      ],
+      "section": {
+        "block": "Eleventh to Twelfth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 50157,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1122665034,
+            "type": "tertiary"
+          },
+          {
+            "id": 153044882,
+            "type": "tertiary"
+          },
+          {
+            "id": 1122665033,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50157
+        ],
+        "ways": [
+          1122665034,
+          153044882,
+          1122665033
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-clarendon",
+      "from": "marsalis-clarendon-start",
+      "to": "marsalis-clarendon-end",
+      "trace": [
+        [
+          -4865.851,
+          11884.08
+        ],
+        [
+          -4864,
+          12556
+        ],
+        [
+          -4863,
+          12789
+        ],
+        [
+          -4838,
+          12938
+        ],
+        [
+          -4660,
+          13226
+        ],
+        [
+          -4366.941,
+          13544.96
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        6705.35,
+        8533.07
+      ],
+      "section": {
+        "block": "Twelfth to Clarendon",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 50494,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 50734,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 50105,
+            "year": 2022,
+            "widthFt": 30
+          },
+          {
+            "id": 62312,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 108733,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 108734,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 108738,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 108737,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 108735,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 108736,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 51029,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 62277,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 108740,
+            "year": 2022,
+            "widthFt": 30
+          },
+          {
+            "id": 108739,
+            "year": 2022,
+            "widthFt": 30
+          },
+          {
+            "id": 112550,
+            "year": 2022,
+            "widthFt": 30
+          },
+          {
+            "id": 112555,
+            "year": 2022,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 450284161,
+            "type": "secondary"
+          },
+          {
+            "id": 1159507149,
+            "type": "secondary"
+          },
+          {
+            "id": 450284160,
+            "type": "secondary"
+          },
+          {
+            "id": 450284164,
+            "type": "secondary"
+          },
+          {
+            "id": 1159507148,
+            "type": "secondary"
+          },
+          {
+            "id": 39771826,
+            "type": "secondary"
+          },
+          {
+            "id": 599521686,
+            "type": "secondary"
+          },
+          {
+            "id": 419056030,
+            "type": "secondary"
+          },
+          {
+            "id": 39771825,
+            "type": "secondary"
+          },
+          {
+            "id": 419056028,
+            "type": "secondary"
+          },
+          {
+            "id": 1122665036,
+            "type": "tertiary"
+          },
+          {
+            "id": 1122665037,
+            "type": "tertiary"
+          },
+          {
+            "id": 450284157,
+            "type": "secondary"
+          },
+          {
+            "id": 599521651,
+            "type": "secondary"
+          },
+          {
+            "id": 419056029,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50494,
+          50734,
+          50105,
+          62312,
+          108733,
+          108734,
+          108738,
+          108737,
+          108735,
+          108736,
+          51029,
+          62277,
+          108740,
+          108739,
+          112550,
+          112555
+        ],
+        "ways": [
+          450284161,
+          1159507149,
+          450284160,
+          450284164,
+          1159507148,
+          39771826,
+          599521686,
+          419056030,
+          39771825,
+          419056028,
+          1122665036,
+          1122665037,
+          450284157,
+          599521651,
+          419056029
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-fifteenth",
+      "from": "marsalis-fifteenth-start",
+      "to": "marsalis-fifteenth-end",
+      "trace": [
+        [
+          -4366.941,
+          13544.96
+        ],
+        [
+          -4108.111,
+          13863.996
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        8533.07,
+        8943.9
+      ],
+      "section": {
+        "block": "Clarendon to Fifteenth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 50978,
+            "year": 2022,
+            "widthFt": 30
+          },
+          {
+            "id": 61245,
+            "year": 2022,
+            "widthFt": 30
+          },
+          {
+            "id": 51187,
+            "year": 2018,
+            "widthFt": 30
+          },
+          {
+            "id": 62278,
+            "year": 2018,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 450284161,
+            "type": "secondary"
+          },
+          {
+            "id": 450284160,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50978,
+          61245,
+          51187,
+          62278
+        ],
+        "ways": [
+          450284161,
+          450284160
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-thomas-hill",
+      "from": "marsalis-thomas-hill-start",
+      "to": "marsalis-thomas-hill-end",
+      "trace": [
+        [
+          -4108.111,
+          13863.996
+        ],
+        [
+          -4067.016,
+          14215.708
+        ],
+        [
+          -4144.933,
+          14636.517
+        ],
+        [
+          -4307.389,
+          15038.806
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        8943.9,
+        10159.81
+      ],
+      "section": {
+        "block": "Fifteenth to Thomas Hill",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 103261,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 103262,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 103259,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 103260,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 51269,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 61246,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 450284161,
+            "type": "secondary"
+          },
+          {
+            "id": 452935796,
+            "type": "secondary"
+          },
+          {
+            "id": 452935795,
+            "type": "secondary"
+          },
+          {
+            "id": 452935702,
+            "type": "secondary"
+          },
+          {
+            "id": 452935703,
+            "type": "secondary"
+          },
+          {
+            "id": 450284160,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          103261,
+          103262,
+          103259,
+          103260,
+          51269,
+          61246
+        ],
+        "ways": [
+          450284161,
+          452935796,
+          452935795,
+          452935702,
+          452935703,
+          450284160
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-winters",
+      "from": "marsalis-winters-start",
+      "to": "marsalis-winters-end",
+      "trace": [
+        [
+          -4307.389,
+          15038.806
+        ],
+        [
+          -4444.412,
+          16173.573
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        10159.81,
+        11302.82
+      ],
+      "section": {
+        "block": "Thomas Hill to Winters",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 103263,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 103264,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 51657,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 61247,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 452935702,
+            "type": "secondary"
+          },
+          {
+            "id": 452935703,
+            "type": "secondary"
+          },
+          {
+            "id": 864917191,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049217,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049206,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          103263,
+          103264,
+          51657,
+          61247
+        ],
+        "ways": [
+          452935702,
+          452935703,
+          864917191,
+          1137049217,
+          1137049206
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-genoa",
+      "from": "marsalis-genoa-start",
+      "to": "marsalis-genoa-end",
+      "trace": [
+        [
+          -4444.412,
+          16173.573
+        ],
+        [
+          -4490.931,
+          16837.664
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        11302.82,
+        11968.54
+      ],
+      "section": {
+        "block": "Winters to Genoa",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 51568,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 58823,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 103265,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049207,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049208,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049214,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049210,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51568,
+          58823,
+          103265
+        ],
+        "ways": [
+          1137049207,
+          1137049208,
+          1137049214,
+          1137049210
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-edgemont",
+      "from": "marsalis-edgemont-start",
+      "to": "marsalis-edgemont-end",
+      "trace": [
+        [
+          -4490.931,
+          16837.664
+        ],
+        [
+          -4484.645,
+          17497.441
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        11968.54,
+        12628.35
+      ],
+      "section": {
+        "block": "Genoa to Edgemont",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52314,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 52315,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049212,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049211,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049213,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049209,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52314,
+          52315
+        ],
+        "ways": [
+          1137049212,
+          1137049211,
+          1137049213,
+          1137049209
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-vermont",
+      "from": "marsalis-vermont-start",
+      "to": "marsalis-vermont-end",
+      "trace": [
+        [
+          -4484.645,
+          17497.441
+        ],
+        [
+          -4493.866,
+          18345.446
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        12628.35,
+        13476.4
+      ],
+      "section": {
+        "block": "Edgemont to Vermont",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52094,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 52096,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 66980,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 66982,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 66981,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 91249,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049215,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049216,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049218,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049179,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049184,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049183,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52094,
+          52096,
+          66980,
+          66982,
+          66981,
+          91249
+        ],
+        "ways": [
+          1137049215,
+          1137049216,
+          1137049218,
+          1137049179,
+          1137049184,
+          1137049183
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-iowa",
+      "from": "marsalis-iowa-start",
+      "to": "marsalis-iowa-end",
+      "trace": [
+        [
+          -4493.866,
+          18345.446
+        ],
+        [
+          -4497.939,
+          18665.666
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        13476.4,
+        13796.65
+      ],
+      "section": {
+        "block": "Vermont to Iowa",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52433,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 52434,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049179,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049182,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049181,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52433,
+          52434
+        ],
+        "ways": [
+          1137049179,
+          1137049182,
+          1137049181
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-georgia",
+      "from": "marsalis-georgia-start",
+      "to": "marsalis-georgia-end",
+      "trace": [
+        [
+          -4497.939,
+          18665.666
+        ],
+        [
+          -4503.594,
+          19116.44
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        13796.65,
+        14247.46
+      ],
+      "section": {
+        "block": "Iowa to Georgia",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52521,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 52522,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049180,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049175,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049178,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049177,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52521,
+          52522
+        ],
+        "ways": [
+          1137049180,
+          1137049175,
+          1137049178,
+          1137049177
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-louisiana",
+      "from": "marsalis-louisiana-start",
+      "to": "marsalis-louisiana-end",
+      "trace": [
+        [
+          -4503.594,
+          19116.44
+        ],
+        [
+          -4508.466,
+          19539.395
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        14247.46,
+        14670.44
+      ],
+      "section": {
+        "block": "Georgia to Louisiana",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52478,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 52479,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049176,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049173,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049172,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049171,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049170,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52478,
+          52479
+        ],
+        "ways": [
+          1137049176,
+          1137049173,
+          1137049172,
+          1137049171,
+          1137049170
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-woodin",
+      "from": "marsalis-woodin-start",
+      "to": "marsalis-woodin-end",
+      "trace": [
+        [
+          -4508.466,
+          19539.395
+        ],
+        [
+          -4532,
+          19953
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-5983cc08e662b2",
+          "estimate-5beb1edceb6662"
+        ]
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        14670.44,
+        15084.72
+      ],
+      "section": {
+        "block": "Louisiana to Woodin",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52141,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 52825,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 102925,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049173,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049174,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049167,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049170,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049169,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52141,
+          52825,
+          102925
+        ],
+        "ways": [
+          1137049173,
+          1137049174,
+          1137049167,
+          1137049170,
+          1137049169
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-montana",
+      "from": "marsalis-montana-start",
+      "to": "marsalis-montana-end",
+      "trace": [
+        [
+          -4532,
+          19953
+        ],
+        [
+          -4519.055,
+          20432.683
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-5983cc08e662b2",
+          "estimate-5beb1edceb6662"
+        ],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        15084.72,
+        15564.57
+      ],
+      "section": {
+        "block": "Woodin to Montana",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 51897,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 51898,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 84808,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 84809,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049168,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049163,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049166,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049165,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51897,
+          51898,
+          84808,
+          84809
+        ],
+        "ways": [
+          1137049168,
+          1137049163,
+          1137049166,
+          1137049165
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-illinois",
+      "from": "marsalis-illinois-start",
+      "to": "marsalis-illinois-end",
+      "trace": [
+        [
+          -4519.055,
+          20432.683
+        ],
+        [
+          -4523.02,
+          20839.03
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        15564.57,
+        15970.94
+      ],
+      "section": {
+        "block": "Montana to Illinois",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52991,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 52993,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049164,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049155,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049162,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049161,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52991,
+          52993
+        ],
+        "ways": [
+          1137049164,
+          1137049155,
+          1137049162,
+          1137049161
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-ohio",
+      "from": "marsalis-ohio-start",
+      "to": "marsalis-ohio-end",
+      "trace": [
+        [
+          -4523.02,
+          20839.03
+        ],
+        [
+          -4528.306,
+          21286.729
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        15970.94,
+        16418.67
+      ],
+      "section": {
+        "block": "Illinois to Ohio",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 61657,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 62248,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 61630,
+            "year": 2016,
+            "widthFt": null
+          },
+          {
+            "id": 62494,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049153,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049156,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049147,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049151,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049150,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049149,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61657,
+          62248,
+          61630,
+          62494
+        ],
+        "ways": [
+          1137049153,
+          1137049156,
+          1137049147,
+          1137049151,
+          1137049150,
+          1137049149
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-missouri",
+      "from": "marsalis-missouri-start",
+      "to": "marsalis-missouri-end",
+      "trace": [
+        [
+          -4528.306,
+          21286.729
+        ],
+        [
+          -4533.424,
+          21735.975
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        16418.67,
+        16867.95
+      ],
+      "section": {
+        "block": "Ohio to Missouri",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 61731,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62247,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049148,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049143,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049146,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049145,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61731,
+          62247
+        ],
+        "ways": [
+          1137049148,
+          1137049143,
+          1137049146,
+          1137049145
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-elmore",
+      "from": "marsalis-elmore-start",
+      "to": "marsalis-elmore-end",
+      "trace": [
+        [
+          -4533.424,
+          21735.975
+        ],
+        [
+          -4535.744,
+          22137.573
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        16867.95,
+        17269.55
+      ],
+      "section": {
+        "block": "Missouri to Elmore",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 61749,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62246,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049144,
+            "type": "secondary"
+          },
+          {
+            "id": 10009972,
+            "type": "secondary"
+          },
+          {
+            "id": 90607009,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61749,
+          62246
+        ],
+        "ways": [
+          1137049144,
+          10009972,
+          90607009
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-hobson",
+      "from": "marsalis-hobson-start",
+      "to": "marsalis-hobson-end",
+      "trace": [
+        [
+          -4535.744,
+          22137.573
+        ],
+        [
+          -4541.999,
+          22786.143
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        17269.55,
+        17918.15
+      ],
+      "section": {
+        "block": "Elmore to Hobson",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 53380,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62245,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 10009972,
+            "type": "secondary"
+          },
+          {
+            "id": 90607009,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53380,
+          62245
+        ],
+        "ways": [
+          10009972,
+          90607009
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-saner",
+      "from": "marsalis-saner-start",
+      "to": "marsalis-saner-end",
+      "trace": [
+        [
+          -4541.999,
+          22786.143
+        ],
+        [
+          -4565,
+          23442
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-5beb1edceb6662",
+          "estimate-7c64bce5f28b32"
+        ]
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        17918.15,
+        18574.41
+      ],
+      "section": {
+        "block": "Hobson to Saner",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 53319,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62244,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 10009972,
+            "type": "secondary"
+          },
+          {
+            "id": 90607009,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049222,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53319,
+          62244
+        ],
+        "ways": [
+          10009972,
+          90607009,
+          1137049222
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-brownlee",
+      "from": "marsalis-brownlee-start",
+      "to": "marsalis-brownlee-end",
+      "trace": [
+        [
+          -4565,
+          23442
+        ],
+        [
+          -4542.184,
+          24094.729
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-5beb1edceb6662",
+          "estimate-7c64bce5f28b32"
+        ],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        18574.41,
+        19227.54
+      ],
+      "section": {
+        "block": "Saner to Brownlee",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52971,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62243,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049220,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049223,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049221,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52971,
+          62243
+        ],
+        "ways": [
+          1137049220,
+          1137049223,
+          1137049221
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-mcvey",
+      "from": "marsalis-mcvey-start",
+      "to": "marsalis-mcvey-end",
+      "trace": [
+        [
+          -4542.184,
+          24094.729
+        ],
+        [
+          -4547.225,
+          24744.81
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        19227.54,
+        19877.64
+      ],
+      "section": {
+        "block": "Brownlee to McVey",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 53405,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62242,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049223,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049221,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53405,
+          62242
+        ],
+        "ways": [
+          1137049223,
+          1137049221
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-corning",
+      "from": "marsalis-corning-start",
+      "to": "marsalis-corning-end",
+      "trace": [
+        [
+          -4547.225,
+          24744.81
+        ],
+        [
+          -4551.158,
+          25494.098
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        19877.64,
+        20626.94
+      ],
+      "section": {
+        "block": "McVey to Corning",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 53538,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61838,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049223,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049221,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53538,
+          61838
+        ],
+        "ways": [
+          1137049223,
+          1137049221
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-kiest",
+      "from": "marsalis-kiest-start",
+      "to": "marsalis-kiest-end",
+      "trace": [
+        [
+          -4551.158,
+          25494.098
+        ],
+        [
+          -4554.693,
+          26048.865
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        20626.94,
+        21181.72
+      ],
+      "section": {
+        "block": "Corning to Kiest",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 53784,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61837,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049223,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049221,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049141,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53784,
+          61837
+        ],
+        "ways": [
+          1137049223,
+          1137049221,
+          1137049141
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-graceland",
+      "from": "marsalis-graceland-start",
+      "to": "marsalis-graceland-end",
+      "trace": [
+        [
+          -4554.693,
+          26048.865
+        ],
+        [
+          -4557.151,
+          26595.372
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        21181.72,
+        21728.23
+      ],
+      "section": {
+        "block": "Kiest to Graceland",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 53912,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62520,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61836,
+            "year": 2008,
+            "widthFt": null
+          },
+          {
+            "id": 53838,
+            "year": 2016,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049226,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049227,
+            "type": "secondary"
+          },
+          {
+            "id": 601227037,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049142,
+            "type": "secondary"
+          },
+          {
+            "id": 601227043,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53912,
+          62520,
+          61836,
+          53838
+        ],
+        "ways": [
+          1137049226,
+          1137049227,
+          601227037,
+          1137049142,
+          601227043
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-holden",
+      "from": "marsalis-holden-start",
+      "to": "marsalis-holden-end",
+      "trace": [
+        [
+          -4557.151,
+          26595.372
+        ],
+        [
+          -4559.073,
+          27145.099
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        21728.23,
+        22277.96
+      ],
+      "section": {
+        "block": "Graceland to Holden",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 54076,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62519,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 601227037,
+            "type": "secondary"
+          },
+          {
+            "id": 601227043,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          54076,
+          62519
+        ],
+        "ways": [
+          601227037,
+          601227043
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-overton",
+      "from": "marsalis-overton-start",
+      "to": "marsalis-overton-end",
+      "trace": [
+        [
+          -4559.073,
+          27145.099
+        ],
+        [
+          -4565.558,
+          27966.706
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        22277.96,
+        23099.59
+      ],
+      "section": {
+        "block": "Holden to Overton",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 61541,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61542,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61540,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62317,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 118745,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 118744,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 601227037,
+            "type": "secondary"
+          },
+          {
+            "id": 601227043,
+            "type": "secondary"
+          },
+          {
+            "id": 1137049224,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61541,
+          61542,
+          61540,
+          62317,
+          118745,
+          118744
+        ],
+        "ways": [
+          601227037,
+          601227043,
+          1137049224
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-garza",
+      "from": "marsalis-garza-start",
+      "to": "marsalis-garza-end",
+      "trace": [
+        [
+          -4565.558,
+          27966.706
+        ],
+        [
+          -4570.538,
+          28752.453
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        23099.59,
+        23885.35
+      ],
+      "section": {
+        "block": "Overton to Garza",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 61835,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62015,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1137049225,
+            "type": "secondary"
+          },
+          {
+            "id": 1053007050,
+            "type": "secondary"
+          },
+          {
+            "id": 601227038,
+            "type": "secondary"
+          },
+          {
+            "id": 1053007049,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61835,
+          62015
+        ],
+        "ways": [
+          1137049225,
+          1053007050,
+          601227038,
+          1053007049
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-fordham",
+      "from": "marsalis-fordham-start",
+      "to": "marsalis-fordham-end",
+      "trace": [
+        [
+          -4570.538,
+          28752.453
+        ],
+        [
+          -4571.429,
+          29020.221
+        ],
+        [
+          -4571.306,
+          29336.783
+        ],
+        [
+          -4574.149,
+          29673.431
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        23885.35,
+        24806.35
+      ],
+      "section": {
+        "block": "Garza to Fordham",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 59814,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61545,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 59812,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61543,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61544,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 59813,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 601227041,
+            "type": "secondary"
+          },
+          {
+            "id": 1053007048,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59814,
+          61545,
+          59812,
+          61543,
+          61544,
+          59813
+        ],
+        "ways": [
+          601227041,
+          1053007048
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-summit-ridge",
+      "from": "marsalis-summit-ridge-start",
+      "to": "marsalis-summit-ridge-end",
+      "trace": [
+        [
+          -4574.149,
+          29673.431
+        ],
+        [
+          -4575.47,
+          30088.802
+        ],
+        [
+          -4577.468,
+          30502.789
+        ],
+        [
+          -4580.204,
+          30867.855
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        24806.35,
+        26000.79
+      ],
+      "section": {
+        "block": "Fordham to Summit Ridge",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 54138,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61834,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62382,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 59815,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 59816,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 95018,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62383,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 95020,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 601227041,
+            "type": "secondary"
+          },
+          {
+            "id": 1053007048,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          54138,
+          61834,
+          62382,
+          59815,
+          59816,
+          95018,
+          62383,
+          95020
+        ],
+        "ways": [
+          601227041,
+          1053007048
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-vanette",
+      "from": "marsalis-vanette-start",
+      "to": "marsalis-vanette-end",
+      "trace": [
+        [
+          -4580.204,
+          30867.855
+        ],
+        [
+          -4582.771,
+          31192.986
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        26000.79,
+        26325.93
+      ],
+      "section": {
+        "block": "Summit Ridge to Vanette",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 53983,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62496,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 95022,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 601227041,
+            "type": "secondary"
+          },
+          {
+            "id": 1053007048,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53983,
+          62496,
+          95022
+        ],
+        "ways": [
+          601227041,
+          1053007048
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-ann-arbor",
+      "from": "marsalis-ann-arbor-start",
+      "to": "marsalis-ann-arbor-end",
+      "trace": [
+        [
+          -4582.771,
+          31192.986
+        ],
+        [
+          -4582.663,
+          31392.62
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        26325.93,
+        26525.56
+      ],
+      "section": {
+        "block": "Vanette to Ann Arbor",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 54868,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62495,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 601227041,
+            "type": "secondary"
+          },
+          {
+            "id": 1442090479,
+            "type": "secondary"
+          },
+          {
+            "id": 1105779617,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          54868,
+          62495
+        ],
+        "ways": [
+          601227041,
+          1442090479,
+          1105779617
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-sleeth",
+      "from": "marsalis-sleeth-start",
+      "to": "marsalis-sleeth-end",
+      "trace": [
+        [
+          -4582.663,
+          31392.62
+        ],
+        [
+          -4538.234,
+          32106.741
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        26525.56,
+        27241.06
+      ],
+      "section": {
+        "block": "Ann Arbor to Sleeth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 62506,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62509,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62507,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62508,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 95026,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1105779614,
+            "type": "secondary"
+          },
+          {
+            "id": 1105779616,
+            "type": "secondary"
+          },
+          {
+            "id": 599521697,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62506,
+          62509,
+          62507,
+          62508,
+          95026
+        ],
+        "ways": [
+          1105779614,
+          1105779616,
+          599521697
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-mentor",
+      "from": "marsalis-mentor-start",
+      "to": "marsalis-mentor-end",
+      "trace": [
+        [
+          -4538.234,
+          32106.741
+        ],
+        [
+          -4519.101,
+          32411.442
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        27241.06,
+        27546.37
+      ],
+      "section": {
+        "block": "Sleeth to Mentor",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 62504,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61688,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 95029,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1105779614,
+            "type": "secondary"
+          },
+          {
+            "id": 599521697,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62504,
+          61688,
+          95029
+        ],
+        "ways": [
+          1105779614,
+          599521697
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-pentagon",
+      "from": "marsalis-pentagon-start",
+      "to": "marsalis-pentagon-end",
+      "trace": [
+        [
+          -4519.101,
+          32411.442
+        ],
+        [
+          -4512.984,
+          32713.194
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        27546.37,
+        27848.18
+      ],
+      "section": {
+        "block": "Mentor to Pentagon",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 62502,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61690,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 109866,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 109865,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 95031,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1105779614,
+            "type": "secondary"
+          },
+          {
+            "id": 599521697,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62502,
+          61690,
+          109866,
+          109865,
+          95031
+        ],
+        "ways": [
+          1105779614,
+          599521697
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-five-mile",
+      "from": "marsalis-five-mile-start",
+      "to": "marsalis-five-mile-end",
+      "trace": [
+        [
+          -4512.984,
+          32713.194
+        ],
+        [
+          -4511.939,
+          33020.151
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        27848.18,
+        28155.14
+      ],
+      "section": {
+        "block": "Pentagon to Five Mile",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 62499,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61694,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 450284163,
+            "type": "secondary"
+          },
+          {
+            "id": 450284158,
+            "type": "secondary"
+          },
+          {
+            "id": 599521720,
+            "type": "secondary"
+          },
+          {
+            "id": 450284162,
+            "type": "secondary"
+          },
+          {
+            "id": 450284159,
+            "type": "secondary"
+          },
+          {
+            "id": 599521697,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62499,
+          61694
+        ],
+        "ways": [
+          450284163,
+          450284158,
+          599521720,
+          450284162,
+          450284159,
+          599521697
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-calyx",
+      "from": "marsalis-calyx-start",
+      "to": "marsalis-calyx-end",
+      "trace": [
+        [
+          -4511.939,
+          33020.151
+        ],
+        [
+          -4513.168,
+          33345.464
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        28155.14,
+        28480.45
+      ],
+      "section": {
+        "block": "Five Mile to Calyx",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 61697,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62498,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 95032,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 450284163,
+            "type": "secondary"
+          },
+          {
+            "id": 450284162,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61697,
+          62498,
+          95032
+        ],
+        "ways": [
+          450284163,
+          450284162
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marsalis-ledbetter",
+      "from": "marsalis-ledbetter-start",
+      "to": "marsalis-ledbetter-end",
+      "trace": [
+        [
+          -4513.168,
+          33345.464
+        ],
+        [
+          -4513.998,
+          34109.216
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.",
+      "stationFt": [
+        28480.45,
+        29244.21
+      ],
+      "section": {
+        "block": "Calyx to Ledbetter",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 109868,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 109867,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 95034,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61205,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62241,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 450284163,
+            "type": "secondary"
+          },
+          {
+            "id": 450284162,
+            "type": "secondary"
+          },
+          {
+            "id": 1078487204,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          109868,
+          109867,
+          95034,
+          61205,
+          62241
+        ],
+        "ways": [
+          450284163,
+          450284162,
+          1078487204
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

@@ -424,3 +424,7 @@ Use checkProxyWidths after choosing a through leg. Forney includes a 14 ft fork 
 ### Bound the distance between named ends
 
 Use checkBreakEnds to check adjacency and straight-line separation together. Fairview has a short freeway cut with a route control and a longer unresolved gap from Beeman to St. Charles. Keep only the latter out of station totals.
+
+### Test the pairing before averaging divided lanes
+
+Use pairedEnd on opposite carriageways only after checking orientation, cross street and level. Reject large longitudinal offsets as well as large separations. At Marsalis the later lanes have uneven splits and different names at Missouri. Treat median records with zero width as locators and check the bus stops independently.

@@ -2830,7 +2830,7 @@
       "rank": 63,
       "group": 3,
       "street": "Marsalis",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -2873,7 +2873,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "marsalis",
+      "note": "Compare the 1918 Zang end and 1934–35 Brazos listings with the 1947 viaduct ramp sheet. Verify the 1947 paving month from acceptance records, the Jefferson offset and Twelfth to Clarendon bend on pre-freeway plans and both faces on assessment maps. Check the Saner turn on D35, bridge grades and open reaches to Ledbetter on county aerials, then test the 1959 Laureland extension against annexation plats. Modern cross streets are locators.",
+      "visitor": {
+        "slug": "marsalis",
+        "name": "Marsalis Avenue",
+        "type": "Avenue",
+        "story": "Tenth Street divided North and South Marsalis. The 1934–35 guide lists a garage at 1025 and laundry buildings beyond Brazos and follows South Marsalis to Ledbetter. The Beckley bus used the avenue between Woodin and Saner. Farther south, the 1956 directory places South Oak Cliff High School at 3601.",
+        "limits": "The map includes the bus approach from the Houston Street Viaduct. An earlier guide ends North Marsalis at Zang. The bend near Clarendon and the road south of Saner are estimates. Several city paving records say 1947 without giving the month. Later divided lanes tell us little about the width in March.",
+        "directory": {
+          "label": "1934–35 guide, North Marsalis and the road to Ledbetter",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/"
+        }
+      }
     },
     {
       "rank": 64,

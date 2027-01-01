@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ marsalis:[null],
  fairview:[null],
  forney:[null],
  exline:[null],
@@ -77,7 +78,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1593,6 +1594,64 @@ if(slug==='fairview'){
  for(const [i,s] of segments.entries()){
   s.width=i<4?24:i<9?44:30
   s.basis='24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.'
+ }
+}
+
+function pairedEnd(left,right){
+ const a=proxy(left).at(-1),b=proxy(right).at(-1)
+ assert(distance(a,b)<70&&Math.abs(a[1]-b[1])<60,'Review staggered lanes '+left+' and '+right)
+ return a.map((v,i)=>+((v+b[i])/2).toFixed(3))
+}
+if(slug==='marsalis'){
+ direction='Houston Street Viaduct south across Tenth to Ledbetter'
+ checkRoadNames({'N MARSALIS AVE':18,'S MARSALIS AVE':169})
+ checkCorridor(['N MARSALIS AVE','S MARSALIS AVE'],['North Marsalis Avenue','South Marsalis Avenue'])
+ const src='1918 north heading https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1070/ . 1934-35 street guide https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1839/ through 1125 North and south heading. 1956 schools https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3505/ . D35 routes 19/20/22/23, stops 30 and 33, ordinance index pp.50,94,185,198,199.'
+ const note='Anchor the viaduct and Saner with route 22. Follow the north grid across Tenth. Fit the bend to Clarendon and average paired later approaches south. Verify both faces and crossings on pre-freeway aerials and assessment plans.'
+ const route=vm.runInNewContext(fs.readFileSync('roadmap/corridors.js','utf8')+';streetItineraries[22].out')
+ const start=[...route.find(([id])=>id==='estimate-3c5ec584a27171')[1]]
+ const to=chain('Houston Street Viaduct',start,src,note)
+ to('Zang',proxy(48774)[0],[48774],[],'Route 22 approach to the earlier Zang end. Street name and corner uncertain. Check viaduct plans.')
+ to('Addison',proxy(49261).at(-1),[49109,48953,49192,111384],[proxy(49109)[0],proxy(48953)[0],proxy(49192)[0]])
+ for(const [name,id] of [['Colorado',49261],['Comal',49368],['Sabine',49339],['Fifth',49529],['Sixth',49432],['Seventh',49731],['Eighth',49410],['Ninth',49710],['Tenth',49768]]){
+  to(name,name==='Seventh'?[-4870,9029]:proxy(id)[0],[id])
+ }
+ to('Jefferson',[-4866,11020.395],[59381])
+ to('Eleventh',proxy(50439).at(-1),[62417,50439])
+ to('Twelfth',proxy(50157).at(-1),[50157])
+ for(const [i,other,block,id] of [[1,'colorado','Blaylock to Marsalis',49261],[6,'seventh','Lansing to Marsalis',49731],[7,'eighth','Lansing to Marsalis',49410],[10,'jeffersonblvd','Lancaster to Marsalis',59381]]){
+  checkDraftTie(other,block,[...segments[i+1].trace.at(-1)],proxy(id).at(i===10?-1:0),13)
+ }
+ to('Clarendon',pairedEnd(112550,112555),[50494,50734,50105,62312,108733,108734,108738,108737,108735,108736,51029,62277,108740,108739,112550,112555],[[-4864,12556],[-4863,12789],[-4838,12938],[-4660,13226]],'Restore the pre-freeway approach between the Twelfth and Clarendon bus stops. Check the Opera alignment on the highway acquisition plan.')
+ const rows=[
+ ['Fifteenth',50978,61245,51187,62278],
+ ['Thomas Hill',103261,103262,103259,103260,51269,61246],
+ ['Winters',103263,103264,51657,61247],['Genoa',51568,58823,103265],['Edgemont',52314,52315],
+ ['Vermont',52094,52096,66980,66982,66981,91249],['Iowa',52433,52434],['Georgia',52521,52522],
+ ['Louisiana',52478,52479],['Woodin',52141,52825,102925],['Montana',51897,51898,84808,84809],
+ ['Illinois',52991,52993],['Ohio',61657,62248,61630,62494],['Missouri',61731,62247],['Elmore',61749,62246],
+ ['Hobson',53380,62245],['Saner',53319,62244],['Brownlee',52971,62243],['McVey',53405,62242],
+ ['Corning',53538,61838],['Kiest',53784,61837],['Graceland',53912,62520,61836,53838],['Holden',54076,62519],
+ ['Overton',61541,61542,61540,62317,118745,118744],['Garza',61835,62015],['Fordham',59814,61545,59812,61543,61544,59813],
+ ['Summit Ridge',54138,61834,62382,59815,59816,95018,62383,95020],['Vanette',53983,62496,95022],
+ ['Ann Arbor',54868,62495],['Sleeth',62506,62509,62507,62508,95026],['Mentor',62504,61688,95029],
+ ['Pentagon',62502,61690,109866,109865,95031],['Five Mile',62499,61694],['Calyx',61697,62498,95032],
+ ['Ledbetter',109868,109867,95034,61205,62241]]
+ const [,woodin,saner]=route.find(([id])=>id==='estimate-5beb1edceb6662')
+ for(const [name,a,b,...ids] of rows){
+  const center=pairedEnd(a,b)
+  const point=name==='Woodin'?[...woodin]:name==='Saner'?[...saner]:center
+  assert(distance(center,point)<30)
+  to(name,point,[a,b,...ids],name==='Fordham'?[pairedEnd(59812,61543),pairedEnd(59813,61544)]:name==='Summit Ridge'?[pairedEnd(62382,59815),pairedEnd(59816,62383)]:name==='Thomas Hill'?[pairedEnd(103259,103260),pairedEnd(51269,61246)]:[])
+ }
+ checkBreakEnds('Tenth','Tenth',0,0)
+ checkProxyWidths(0,60)
+ checkSingleUse()
+ checkDraftSpan('Houston Street Viaduct','Ledbetter',50)
+ checkTail([48771,49117,49161,49191,50207,50329,54781,54794,55343,55451,55479,55484,55546,55606,55746,60538,60539,61206,62249,62250,62497,62629,62630,95035,95036,95037,95038,95039,95040,95041,95042,95043,95044,95045,95046,120191,120206])
+ for(const s of segments){
+  s.width=40
+  s.basis='40 ft working section carried from North Marsalis records dated 1947. Month unknown. Exclude later divided widths, median zeros and ramps. South cross streets locate estimates. Walks, grade and curb use uncertain.'
  }
 }
 
