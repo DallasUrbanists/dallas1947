@@ -80,7 +80,8 @@
     "ref": "ELM001",
     "dimensions": "739 × 1000",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f017"
   },
   {
     "id": "elm-f002",
@@ -739,29 +740,43 @@
   },
   {
     "id": "elm-f017",
-    "title": "Palace blade, tower and neighbors before the 1946 view",
-    "date": "April 1942 caption",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by 50sSNIPES",
+    "title": "The Palace between Dallas Jacket and Straus",
+    "date": "April 1942 by caption",
+    "place": "1623–25 Elm, looking northwest",
+    "credit": "Cinema Treasures · 50sSNIPES uploaded photo 397127 on December 15, 2022 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/14700/photos/397127",
     "ratio": 1.3250517598343685,
     "light": "Day",
     "seen": [
       [
         "Palace",
-        50,
-        43,
-        "Vertical blade and sculpted parapet"
+        46.9,
+        33.1,
+        "The vertical PALACE blade cuts across the tower. Look left for a broad divided window between two narrow ones and right for two round ornaments."
+      ],
+      [
+        "@jacket",
+        18.1,
+        91.5,
+        "The Dallas Jacket Co. sign hangs to the left of the Palace. The directory places the shop at 1619 Elm."
+      ],
+      [
+        "@cabell",
+        27.9,
+        94.5,
+        "Part of the Cabell’s sign shows below the western edge of the marquee. The 1946 view also shows this narrow panel."
       ]
     ],
-    "look": "Vertical blade and sculpted parapet",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "Start at the window above the middle of the west shopfront. A small grille sits directly over it between the pinnacles. The roundels on the other side of the sign have a different shape. Compare the same details in 1946.",
+    "caveat": "The caption supplies the month. Betty Grable and Victor Mature appear on the board, but the March 1947 program is unknown. Straus at 1627 is visible at lower right. The survey excludes the later parcel there. The model leaves that frontage open. The blade and east gable fall differently against the tower in this approximate view.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM009",
     "dimensions": "640 × 483",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f001",
+    "evidence": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/"
   },
   {
     "id": "elm-f018",

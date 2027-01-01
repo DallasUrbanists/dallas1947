@@ -34,3 +34,7 @@ On a sign with an L-shaped outline, reversing the reading plane also reverses th
 ### F015 · Read each line from its own date
 
 A corner sign can keep the same outline while its wording changes. The opposite view in F079 reads GOOD CLOTHES where F015 reads FINE CLOTHES. Use the earlier view for position and check the later text separately. The first Fox render also showed an old end cap obscuring the repeated name. Inspect the view along the street. Test both sign faces and count glass edges on their own depth plane so trim does not double the opening count. [F015 checks and residuals](../photogrammetry-f015.md)
+
+### F017 · Test the unequal bays in their own frame
+
+At the Palace the west and east ornament differ. Compare the two sides independently across dates. Keep the lighting review’s triangle order when widening a sash. Adding bars broke startup. Moving the existing jambs and drawing the new grille in a separate Elm batch preserves the indices. Group glass edges by the actual bay boundaries. Dividing this group into equal thirds put both edges of the wide middle light into its neighbors. The Elm test measures all three widths and counts four distinct pinnacle tips at each detail level. Hold the far gable out of a near-window fit and report the discrepancy. [F017 evidence](../photogrammetry-f017.md)

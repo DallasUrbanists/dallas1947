@@ -192,8 +192,16 @@
     },
     {
       "id": "elm-f017",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reconstructed",
+      "priority": 20,
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "evidence": "docs/photogrammetry-f017.md",
+          "base": "d1b5f77b9c62ea6353b3342a53cdd0e3d5617736",
+          "scope": "F017, captioned April 1942. Compared F001 and directory entries. Refined Palace west sashes, grille, pinnacles and contrasting roundels. Linked Dallas Jacket and Cabell’s. Straus visible but A8-P18 excluded. East gable projects too far right. Bill, precise dimensions and March tenants unconfirmed. Image held."
+        }
+      ]
     },
     {
       "id": "elm-f018",

@@ -171,6 +171,22 @@ module.exports=state=>{
     const m=finishAdolphus(s.build(i))
     let n=0
     for(let k=0;k<m.uv.length;k+=2)if(m.uv[k]===-7.25)n++
+    if(s.name==='Palace'){
+     // F017. Measure glass in the wall plane. Counting frame vertices
+     // would miss a change in width with the same number of sashes.
+     const [a,b]=SECTIONS.A8.find(r=>r.id==='A8-P15').p.map(([x,z])=>metres({x,z}))
+     const w=Math.hypot(b.x-a.x,b.z-a.z),u=(b.x-a.x)/w,v=(b.z-a.z)/w
+     const panes=[[],[],[]],tops=new Set()
+     for(let j=0;j<m.p.length;j+=3){
+      const dx=m.p[j]-a.x,dz=m.p[j+2]-a.z,y=m.p[j+1],x=dx*u+dz*v,d=dx*v-dz*u
+      if(x<0||x>=3*w/8)continue
+      if(Math.abs(y-14.457)<.002&&Math.abs(d)<.002)tops.add(x.toFixed(2))
+      if(m.uv[j/3*2]===-3&&Math.abs(d-(i?-.3:.018))<.002&&y>8.8&&y<11.3)
+       panes[x<.84*w/8?0:x<2.16*w/8?1:2].push(x)
+     }
+     const widths=panes.map(row=>(Math.max(...row)-Math.min(...row)).toFixed(2))
+     if(widths.join()!=='0.86,1.82,0.86'||tops.size!==4)throw Error('Palace west sash or pinnacles '+[i,widths,tops.size])
+    }
     if(s.name==='Melba'){
      crest(m.p,1134.27,181,6.05)
      crest(m.p,1149.60,181,6.05)

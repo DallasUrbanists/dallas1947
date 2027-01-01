@@ -377,25 +377,31 @@ function* buildExchangeRowLandmark(name,entries,level,study=false){
   }
   strip(w,head,5.996,finish)
   const step=w/8
+  // F017 and F001. A wide divided light between singles west of the blade.
+  // Keep the eastern bays separate and the total surveyed frontage fixed.
+  let left=0
   times(8,i=>{
-   const x=step*(i+.5),dark=i===3||i===4
-   if(dark)panel(x,-step/2,step/2,5.996,11.434,0,finish)
-   else{
-    bay(x,step,5.996,7.868,step*.658,6.204,7.535,finish,.29,'sash',1)
-    bay(x,step,7.868,11.434,step*.658,8.819,11.263,finish,.3,'sash',1)
-    ledge(x,step*.732,8.161,1.067,.057,buff)
-    if(mid)times(4,k=>times(4,l=>rect(x+(k-1.5)*.257,8.173+(l-1.5)*.226,.068,.123,.122,deep)))
-   }
+   const span=step*([.84,1.32,.84][i]??1),x=left+span/2
+   left+=span
+   if(i===3||i===4)return panel(x,-span/2,span/2,5.996,11.434,0,finish)
+   const a=i<3?(i===1?1.82:.86):step*.658
+   bay(x,span,5.996,7.868,a,6.204,7.535,finish,.29,'sash',1)
+   bay(x,span,7.868,11.434,a,8.819,11.263,finish,.3,'sash',1)
+   const width=a+.13,cols=4
+   ledge(x,width,8.161,1.067,.057,buff)
+   if(mid)times(cols,k=>times(4,l=>rect(x+(k-(cols-1)/2)*width*.8/cols,8.173+(l-1.5)*.226,.068,.123,.122,deep)))
   })
   strip(w,11.434,h,finish)
   for(const y of [11.812,12.926,h-.096])course(w,y,.124,.122,putty)
-  for(const f of [-1,1])for(const d of [2.47,4.09]){
-   const x=c+f*d
-   loop(x,12.38,.047,.299,.301,0,iron)
-   loop(x,12.38,.087,.354,.356,.069,stone)
-   if(mid)times(6,i=>leaf(x,12.38,.069,i*PI/3,.245,.089,.023,pale))
+  // Keep reviewed face ordering. The west rosettes flank the grille
+  // in elm-lights.ts. The larger east roundels are above the windows.
+  for(const x of [2.55*step,.45*step,c+2.47,c+4.09]){
+   const scale=x<c?.52:1
+   loop(x,12.38,.047,.299*scale,.301*scale,0,iron)
+   loop(x,12.38,.087,.354*scale,.356*scale,.069*scale,stone)
+   if(mid)times(6,i=>leaf(x,12.38,.069,i*PI/3,.245*scale,.089*scale,.023,pale))
   }
-  for(const u of [.451,1.537,w-1.537,w-.451])m.lathe(u,h,0,[[0,.144],[.144,.162],[.187,.086],[.285,.141],[.803,0]],stone)
+  for(const u of [.38,.84*step,2.16*step,3*step-.15])m.lathe(u,h+.243,0,[[0,.144],[.144,.162],[.187,.086],[.285,.141],[.803,0]],stone)
   for(const f of [-1,1]){
    const inner=c+f*1.935,outer=c+f*(c-.014),ridge=-2.316,depth=4.687
    const e=h+.243,T=h+2.047
