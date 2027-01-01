@@ -428,3 +428,7 @@ Use checkBreakEnds to check adjacency and straight-line separation together. Fai
 ### Test the pairing before averaging divided lanes
 
 Use pairedEnd on opposite carriageways only after checking orientation, cross street and level. Reject large longitudinal offsets as well as large separations. At Marsalis the later lanes have uneven splits and different names at Missouri. Treat median records with zero width as locators and check the bus stops independently.
+
+### Compare both approach ties independently
+
+Use checkRouteEnds with independent reference points and a tolerance in survey feet. Route 22 lies within 36 ft of both Dallas viaduct tips. This checks connections only. Compare the full route length with the structure and fill separately before identifying abutments.

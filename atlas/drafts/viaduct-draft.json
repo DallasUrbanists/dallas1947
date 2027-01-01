@@ -1,0 +1,414 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [],
+    "cbd": [
+      "1031.03",
+      "1031.04",
+      "1031.05",
+      "1031.06",
+      "1031.07",
+      "1031.08",
+      "1031.09"
+    ]
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Young southwest over the Trinity to Marsalis",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "viaduct-north-bend",
+      "sheets": "HAER TX-33 sheets 4–5 https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0759/data/tx0759data.pdf . Ordinance index pp.28,47,158. BR-002, D35 routes 20 and 22.",
+      "note": "Use the bus bend from Young. Later freeway crossings below are not turns. Check the 1946 approach plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "viaduct-river-approach",
+      "sheets": "HAER TX-33 sheets 4–5 https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0759/data/tx0759data.pdf . Ordinance index pp.28,47,158. BR-002, D35 routes 20 and 22.",
+      "note": "Preserve the elevated route across Industrial and the old channel. Check span positions on the pier plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "viaduct-marsalis",
+      "sheets": "HAER TX-33 sheets 4–5 https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0759/data/tx0759data.pdf . Ordinance index pp.28,47,158. BR-002, D35 routes 20 and 22.",
+      "note": "Tie to the Marsalis draft. Verify the Zang fork and earth approach on pre-freeway photographs.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "viaduct-north-bend",
+      "from": "viaduct-north-bend-start",
+      "to": "viaduct-north-bend-end",
+      "trace": [
+        [
+          -2199.207311020985,
+          634.9805137798302
+        ],
+        [
+          -2084.449322511586,
+          991.3732248888284
+        ],
+        [
+          -1968.993,
+          1548.281
+        ],
+        [
+          -2408.859,
+          2218.629
+        ],
+        [
+          -2678,
+          2629
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "dt-houston-young-wood",
+          "dt-young-houston-record",
+          "estimate-e59d5a30899e53"
+        ],
+        [],
+        [],
+        [],
+        [
+          "estimate-37cfe18284f9cc",
+          "estimate-e59d5a30899e53"
+        ]
+      ],
+      "basis": "40 ft later pavement proxy within the 56 ft arch deck. Exclude flared ends. Two-way until 1973. Exact walks, grade and lighting uncertain.",
+      "stationFt": [
+        0,
+        2235.7
+      ],
+      "section": {
+        "block": "Young to North bend",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 104033,
+            "year": 2025,
+            "widthFt": 58
+          },
+          {
+            "id": 48321,
+            "year": 2025,
+            "widthFt": 58
+          },
+          {
+            "id": 48307,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 47599,
+            "year": 2017,
+            "widthFt": 40
+          },
+          {
+            "id": 48690,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 62186,
+            "year": 2017,
+            "widthFt": 50
+          },
+          {
+            "id": 59083,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 115355,
+            "year": 2017,
+            "widthFt": 40
+          },
+          {
+            "id": 67795,
+            "year": 2017,
+            "widthFt": 40
+          },
+          {
+            "id": 68289,
+            "year": 2017,
+            "widthFt": 40
+          },
+          {
+            "id": 67364,
+            "year": 2018,
+            "widthFt": 40
+          },
+          {
+            "id": 68706,
+            "year": 2018,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1411239739,
+            "type": "secondary"
+          },
+          {
+            "id": 9960123,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          104033,
+          48321,
+          48307,
+          47599,
+          48690,
+          62186,
+          59083,
+          115355,
+          67795,
+          68289,
+          67364,
+          68706
+        ],
+        "ways": [
+          1411239739,
+          9960123
+        ],
+        "cbd": [
+          "1031.01",
+          "1031.02"
+        ]
+      }
+    },
+    {
+      "id": "viaduct-river-approach",
+      "from": "viaduct-river-approach-start",
+      "to": "viaduct-river-approach-end",
+      "trace": [
+        [
+          -2678,
+          2629
+        ],
+        [
+          -3086.839,
+          3234.722
+        ],
+        [
+          -3442.703,
+          3771.786
+        ],
+        [
+          -3755,
+          4244
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-37cfe18284f9cc",
+          "estimate-e59d5a30899e53"
+        ],
+        [],
+        [],
+        [
+          "estimate-37cfe18284f9cc",
+          "estimate-a02d411ad153bf"
+        ]
+      ],
+      "basis": "40 ft later pavement proxy within the 56 ft arch deck. Exclude flared ends. Two-way until 1973. Exact walks, grade and lighting uncertain.",
+      "stationFt": [
+        2235.7,
+        4176.89
+      ],
+      "section": {
+        "block": "North bend to River approach",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 58790,
+            "year": 2018,
+            "widthFt": 40
+          },
+          {
+            "id": 48131,
+            "year": 2018,
+            "widthFt": 40
+          },
+          {
+            "id": 111672,
+            "year": 2018,
+            "widthFt": 40
+          },
+          {
+            "id": 111673,
+            "year": 2018,
+            "widthFt": 40
+          },
+          {
+            "id": 111671,
+            "year": 2018,
+            "widthFt": 40
+          },
+          {
+            "id": 48805,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 61555,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 59429,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 108399,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 111675,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 111676,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 111677,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 59430,
+            "year": 2023,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9960123,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          58790,
+          48131,
+          111672,
+          111673,
+          111671,
+          48805,
+          61555,
+          59429,
+          108399,
+          111675,
+          111676,
+          111677,
+          59430
+        ],
+        "ways": [
+          9960123
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "viaduct-marsalis",
+      "from": "viaduct-marsalis-start",
+      "to": "viaduct-marsalis-end",
+      "trace": [
+        [
+          -3755,
+          4244
+        ],
+        [
+          -4362.115,
+          5146.322
+        ],
+        [
+          -4454,
+          5299
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-37cfe18284f9cc",
+          "estimate-a02d411ad153bf"
+        ],
+        [],
+        [
+          "estimate-3c5ec584a27171",
+          "estimate-a02d411ad153bf"
+        ]
+      ],
+      "basis": "40 ft later pavement proxy within the 56 ft arch deck. Exclude flared ends. Two-way until 1973. Exact walks, grade and lighting uncertain.",
+      "stationFt": [
+        4176.89,
+        5442.64
+      ],
+      "section": {
+        "block": "River approach to Marsalis",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 111674,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 48902,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 111678,
+            "year": 2023,
+            "widthFt": 40
+          },
+          {
+            "id": 61302,
+            "year": 2023,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9960123,
+            "type": "secondary"
+          },
+          {
+            "id": 25846403,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          111674,
+          48902,
+          111678,
+          61302
+        ],
+        "ways": [
+          9960123,
+          25846403
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

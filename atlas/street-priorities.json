@@ -2892,7 +2892,7 @@
       "rank": 64,
       "group": 3,
       "street": "Houston St Viaduct",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -2913,7 +2913,20 @@
         "Drawn"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "viaduct",
+      "note": "HAER TX-33 sheets 4–5 give about 5,106 ft plus 787 ft of fill. Compare route 22 bends and Young and Marsalis ties to county approach plans and a 1947 aerial, including Zang. Recover grades, both walks, rails and curbs from the 1946 resurfacing sections. Check Industrial clearance on pier sheets and bus turns against D35. Exclude modern ramps and one-way rules.",
+      "visitor": {
+        "slug": "viaduct",
+        "name": "Houston Street Viaduct",
+        "type": "Viaduct",
+        "story": "From Young Street, buses crossed the Trinity floodplain to Marsalis on the Dallas–Oak Cliff Viaduct. The river had moved by 1947. The steel span over its old bed no longer marked the river crossing. Crews strengthened the new channel piers in 1944 and resurfaced the road in 1946. Traffic ran both ways until the Jefferson crossing opened in 1973.",
+        "limits": "The map follows the bus route between streets, including the approaches. The arches carried a 56-foot deck. The 40-foot road shown here is an estimate from later paving records. We still need the curb lines, the location of the earth approach and the split toward Zang. Roads and tracks below did not all meet the deck.",
+        "directory": {
+          "label": "Dallas seen from Oak Cliff in 1937",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth834052/"
+        }
+      }
     },
     {
       "rank": 65,
