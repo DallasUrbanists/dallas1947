@@ -1,0 +1,101 @@
+{"source": "City of Dallas", "retrieved": "2027-01-01", "axis": [[-96.763, 32.752], [-96.752, 32.762]],
+"city":[
+{"name":"EXLINE ST","SEGMENT_ID":72653,"L_F_ADD":2721,"L_T_ADD":2799,"R_F_ADD":2718,"R_T_ADD":2798,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.7571411,32.7580048],[-96.7562245,32.7587948]]},
+{"name":"EXLINE ST","SEGMENT_ID":72652,"L_F_ADD":2701,"L_T_ADD":2719,"R_F_ADD":2700,"R_T_ADD":2716,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.7576795,32.7575466],[-96.7571411,32.7580048]]},
+{"name":"EXLINE ST","SEGMENT_ID":53292,"L_F_ADD":2633,"L_T_ADD":2699,"R_F_ADD":2632,"R_T_ADD":2698,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.7583677,32.7569566],[-96.7576795,32.7575466]]},
+{"name":"EXLINE ST","SEGMENT_ID":74488,"L_F_ADD":2601,"L_T_ADD":2631,"R_F_ADD":2600,"R_T_ADD":2630,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.7592278,32.7562191],[-96.7583677,32.7569566]]},
+{"name":"EXLINE ST","SEGMENT_ID":74487,"L_F_ADD":2501,"L_T_ADD":2599,"R_F_ADD":2500,"R_T_ADD":2598,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.7604727,32.7551577],[-96.7594475,32.7560307],[-96.7592278,32.7562191]]}
+],
+"pavement":[
+{"name":"EXLINE ST","sb_id":42060,"Dalroads_ID":72653,"Block":2700,"FromName":"MYRTLE ST","ToName":"S MALCOLM X BLVD","travel_dir":"Two Way","length_ft":402,"width_ft":26,"pave_type":"Asphalt","insp_year":2025,"cons_year":1959,"rehab_year":2015,"rehab_type":"Slurry Seal","blend_pci":17.7,"blend_cond":"E","curb_nw_pct":90,"curb_se_pct":100,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.7571411,32.7580048],[-96.7562245,32.7587948]]},
+{"name":"EXLINE ST","sb_id":42059,"Dalroads_ID":72652,"Block":2700,"FromName":"MYRTLE ST","ToName":"MYRTLE ST","travel_dir":"Two Way","length_ft":235,"width_ft":26,"pave_type":"Asphalt","insp_year":2025,"cons_year":1959,"rehab_year":2015,"rehab_type":"Slurry Seal","blend_pci":17.7,"blend_cond":"E","curb_nw_pct":90,"curb_se_pct":90,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.7576795,32.7575466],[-96.7571411,32.7580048]]},
+{"name":"EXLINE ST","sb_id":34782,"Dalroads_ID":53292,"Block":2600,"FromName":"ATLANTA ST","ToName":"MYRTLE ST","travel_dir":"Two Way","length_ft":301,"width_ft":26,"pave_type":"Asphalt","insp_year":2025,"cons_year":1959,"rehab_year":1980,"rehab_type":"Panel Replace (51-100%)","blend_pci":30.7,"blend_cond":"E","curb_nw_pct":100,"curb_se_pct":100,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.7583677,32.7569566],[-96.7576795,32.7575466]]},
+{"name":"EXLINE ST","sb_id":42984,"Dalroads_ID":74488,"Block":2600,"FromName":"EXLINE ST","ToName":"ATLANTA ST","travel_dir":"Two Way","length_ft":377,"width_ft":26,"pave_type":"Asphalt","insp_year":2025,"cons_year":1959,"rehab_year":1980,"rehab_type":"Panel Replace (51-100%)","blend_pci":30.7,"blend_cond":"E","curb_nw_pct":100,"curb_se_pct":100,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.7592278,32.7562191],[-96.7583677,32.7569566]]},
+{"name":"EXLINE ST","sb_id":43283,"Dalroads_ID":74487,"Block":2500,"FromName":"CROZIER ST","ToName":"EXLINE ST","travel_dir":"Two Way","length_ft":544,"width_ft":26,"pave_type":"Asphalt","insp_year":2025,"cons_year":1959,"rehab_year":1998,"rehab_type":"Slurry Seal","blend_pci":30.7,"blend_cond":"E","curb_nw_pct":100,"curb_se_pct":100,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.7604727,32.7551577],[-96.7594475,32.7560307],[-96.7592278,32.7562191]]}
+],
+"cbd":[
+
+],
+"plan":[
+
+],
+"lights":[
+
+],
+"signs":[
+{"name":"EXLINE ST","OBJECTID":37476,"SIGN_TEXT":"EXLINE ST","geometry":[-96.7562598,32.758661]},
+{"name":"EXLINE ST","OBJECTID":48419,"SIGN_TEXT":"EXLINE ST","geometry":[-96.7575845,32.7575407]},
+{"name":"EXLINE ST","OBJECTID":46878,"SIGN_TEXT":"EXLINE ST","geometry":[-96.7584706,32.7569584]},
+{"name":"EXLINE ST","OBJECTID":47326,"SIGN_TEXT":"EXLINE ST","geometry":[-96.7604796,32.7552382]}
+],
+"ramps":[
+{"name":"EXLINE ST","ID":42705,"SB_ID":42059,"COLLECTION":1674345600000,"SIDE_OF_RD":"Right","MISSING":"Y","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.757585,32.7575579]},
+{"name":"EXLINE ST","ID":40877,"SB_ID":34782,"COLLECTION":1674345600000,"SIDE_OF_RD":"Right","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.7576898,32.7574733]},
+{"name":"EXLINE ST","ID":39092,"SB_ID":43283,"COLLECTION":1674345600000,"SIDE_OF_RD":"Right","MISSING":"Y","DAMAGED":"N","MIDBLOCK":"N","SHARED":"N","geometry":[-96.7603825,32.7551681]},
+{"name":"EXLINE ST","ID":42920,"SB_ID":43283,"COLLECTION":1674345600000,"SIDE_OF_RD":"Right","MISSING":"Y","DAMAGED":"N","MIDBLOCK":"N","SHARED":"N","geometry":[-96.7603825,32.7551681]},
+{"name":"EXLINE ST","ID":39201,"SB_ID":43283,"COLLECTION":1674345600000,"SIDE_OF_RD":"Left","MISSING":"Y","DAMAGED":"N","MIDBLOCK":"N","SHARED":"N","geometry":[-96.7604647,32.755246]}
+],
+"walks":[
+{"name":"EXLINE ST","ID":51752,"SB_ID":42060,"COLLECTION":1674345600000,"SIDE_OF_RD":"Right","WIDTH":0,"LENGTH_FT":375.24,"OBSTRUCTIO":"Multiple","DEFICIENCY":"Leave-Out & Damaged","geometry":[[-96.757106,32.7579764],[-96.7562663,32.758692],[-96.7562596,32.7586961],[-96.7562521,32.7586987],[-96.7562405,32.7587]]},
+{"name":"EXLINE ST","ID":51786,"SB_ID":42060,"COLLECTION":1674345600000,"SIDE_OF_RD":"Left","WIDTH":5.75,"LENGTH_FT":345.22,"OBSTRUCTIO":"Multiple","DEFICIENCY":"Leave-Out & Damaged","geometry":[[-96.7571417,32.7581025],[-96.7571276,32.758105],[-96.7571169,32.7581102],[-96.757109,32.7581154],[-96.7563714,32.7587383],[-96.7563633,32.7587458],[-96.7563565,32.7587578],[-96.7563525,32.7587706]]},
+{"name":"EXLINE ST","ID":51785,"SB_ID":42059,"COLLECTION":1674345600000,"SIDE_OF_RD":"Right","WIDTH":0,"LENGTH_FT":216.84,"OBSTRUCTIO":"Single","DEFICIENCY":"Damaged","geometry":[[-96.757579,32.7575421],[-96.7575791,32.7575533],[-96.7575763,32.7575659],[-96.7575712,32.7575753],[-96.757106,32.7579764]]},
+{"name":"EXLINE ST","ID":51784,"SB_ID":42059,"COLLECTION":1674345600000,"SIDE_OF_RD":"Left","WIDTH":0,"LENGTH_FT":214.24,"OBSTRUCTIO":"Multiple","DEFICIENCY":"Damaged","geometry":[[-96.7577261,32.7575851],[-96.7573205,32.7579311],[-96.7572595,32.7579866],[-96.7572522,32.7579944],[-96.7572472,32.7580014],[-96.7572455,32.7580092]]},
+{"name":"EXLINE ST","ID":54093,"SB_ID":34782,"COLLECTION":1674345600000,"SIDE_OF_RD":"Right","WIDTH":3.15,"LENGTH_FT":281.76,"OBSTRUCTIO":"Multiple","DEFICIENCY":"Damaged","geometry":[[-96.7583313,32.7569266],[-96.7577046,32.7574653],[-96.7576975,32.7574678],[-96.7576894,32.7574686],[-96.7576827,32.7574681]]},
+{"name":"EXLINE ST","ID":54092,"SB_ID":34782,"COLLECTION":1674345600000,"SIDE_OF_RD":"Left","WIDTH":0,"LENGTH_FT":279.69,"OBSTRUCTIO":"Multiple","DEFICIENCY":"Damaged","geometry":[[-96.7583715,32.7570458],[-96.758361,32.7570471],[-96.7583521,32.7570513],[-96.7583458,32.7570564],[-96.7577263,32.7575849]]},
+{"name":"EXLINE ST","ID":57292,"SB_ID":42984,"COLLECTION":1674345600000,"SIDE_OF_RD":"Right","WIDTH":3.15,"LENGTH_FT":375.07,"OBSTRUCTIO":"Multiple","DEFICIENCY":"Damaged","geometry":[[-96.7591908,32.7561949],[-96.7583313,32.7569266]]},
+{"name":"EXLINE ST","ID":57293,"SB_ID":42984,"COLLECTION":1674345600000,"SIDE_OF_RD":"Left","WIDTH":0,"LENGTH_FT":356.97,"OBSTRUCTIO":"Multiple","DEFICIENCY":"Leave-Out","geometry":[[-96.7592772,32.7562603],[-96.7584839,32.756938],[-96.7584766,32.7569437],[-96.7584707,32.756951],[-96.7584653,32.7569608]]},
+{"name":"EXLINE ST","ID":54722,"SB_ID":43283,"COLLECTION":1674345600000,"SIDE_OF_RD":"Right","WIDTH":3.15,"LENGTH_FT":527.2,"OBSTRUCTIO":"Multiple","DEFICIENCY":"Leave-Out & Damaged","geometry":[[-96.7603766,32.7551578],[-96.7603786,32.7551642],[-96.7603797,32.7551703],[-96.7603792,32.7551754],[-96.7603761,32.7551804],[-96.7594197,32.7559999],[-96.7594197,32.7559999],[-96.7591908,32.7561949]]},
+{"name":"EXLINE ST","ID":54721,"SB_ID":43283,"COLLECTION":1674345600000,"SIDE_OF_RD":"Left","WIDTH":0,"LENGTH_FT":523.1,"OBSTRUCTIO":"Multiple","DEFICIENCY":"Damaged","geometry":[[-96.7604787,32.7552463],[-96.7604759,32.7552458],[-96.7604729,32.7552452],[-96.760471,32.7552454],[-96.7604681,32.7552467],[-96.7604653,32.7552478],[-96.7604624,32.7552497],[-96.7594961,32.7560716],[-96.7592772,32.7562603]]}
+],
+"missing":[
+
+],
+"signals":[
+
+],
+"terrain":[
+{"OBJECTID":896537,"Elevation":412,"geometry":[-96.7526086891,32.7614466463]},
+{"OBJECTID":896669,"Elevation":410,"geometry":[-96.7527380238,32.7613290693]},
+{"OBJECTID":896669,"Elevation":410,"geometry":[-96.752789612,32.7612821709]},
+{"OBJECTID":896669,"Elevation":410,"geometry":[-96.7528217967,32.7612529121]},
+{"OBJECTID":896788,"Elevation":408,"geometry":[-96.7530491455,32.7610462313]},
+{"OBJECTID":895181,"Elevation":406,"geometry":[-96.7531917785,32.760916565]},
+{"OBJECTID":895181,"Elevation":406,"geometry":[-96.7533052291,32.7608134281]},
+{"OBJECTID":895181,"Elevation":406,"geometry":[-96.7533673181,32.7607569836]},
+{"OBJECTID":894477,"Elevation":404,"geometry":[-96.7537923658,32.7603705765]},
+{"OBJECTID":549470,"Elevation":402,"geometry":[-96.7538066893,32.7603575552]},
+{"OBJECTID":526139,"Elevation":400,"geometry":[-96.7538221584,32.7603434924]},
+{"OBJECTID":526140,"Elevation":398,"geometry":[-96.7538386238,32.7603285238]},
+{"OBJECTID":526140,"Elevation":398,"geometry":[-96.7538387286,32.7603284286]},
+{"OBJECTID":526139,"Elevation":400,"geometry":[-96.7538494291,32.7603187008]},
+{"OBJECTID":549470,"Elevation":402,"geometry":[-96.7538601854,32.7603089224]},
+{"OBJECTID":894477,"Elevation":404,"geometry":[-96.7538792448,32.7602915957]},
+{"OBJECTID":895180,"Elevation":406,"geometry":[-96.7542459841,32.7599581963]},
+{"OBJECTID":896787,"Elevation":408,"geometry":[-96.7553634163,32.7589423488]},
+{"OBJECTID":531030,"Elevation":410,"geometry":[-96.7556842381,32.7586506927]},
+{"OBJECTID":531030,"Elevation":410,"geometry":[-96.7557616724,32.7585802978]},
+{"OBJECTID":896668,"Elevation":410,"geometry":[-96.7559318976,32.7584255476]},
+{"OBJECTID":896536,"Elevation":412,"geometry":[-96.7581472042,32.7564116326]},
+{"OBJECTID":896411,"Elevation":414,"geometry":[-96.7586073481,32.7559933199]},
+{"OBJECTID":896411,"Elevation":414,"geometry":[-96.7586375555,32.7559658586]},
+{"OBJECTID":896411,"Elevation":414,"geometry":[-96.7586576613,32.7559475806]},
+{"OBJECTID":896411,"Elevation":414,"geometry":[-96.7588075599,32.7558113092]},
+{"OBJECTID":896411,"Elevation":414,"geometry":[-96.7588277944,32.7557929142]},
+{"OBJECTID":896411,"Elevation":414,"geometry":[-96.7588808494,32.7557446824]},
+{"OBJECTID":538740,"Elevation":414,"geometry":[-96.7589278696,32.7557019367]},
+{"OBJECTID":538740,"Elevation":414,"geometry":[-96.7589515835,32.7556803786]},
+{"OBJECTID":896411,"Elevation":414,"geometry":[-96.758965094,32.7556680964]},
+{"OBJECTID":541818,"Elevation":416,"geometry":[-96.7601701118,32.7545726257]},
+{"OBJECTID":541818,"Elevation":416,"geometry":[-96.7602098831,32.7545364699]},
+{"OBJECTID":896268,"Elevation":416,"geometry":[-96.7615093884,32.7533551014]},
+{"OBJECTID":896268,"Elevation":416,"geometry":[-96.7617267118,32.7531575347]},
+{"OBJECTID":896268,"Elevation":416,"geometry":[-96.7617683729,32.753119661]},
+{"OBJECTID":896268,"Elevation":416,"geometry":[-96.7620052852,32.7529042861]},
+{"OBJECTID":896268,"Elevation":416,"geometry":[-96.7620219909,32.7528890992]},
+{"OBJECTID":896120,"Elevation":418,"geometry":[-96.7622018025,32.7527256341]},
+{"OBJECTID":895950,"Elevation":420,"geometry":[-96.7626208772,32.7523446571]},
+{"OBJECTID":895950,"Elevation":420,"geometry":[-96.7626798992,32.7522910007]},
+{"OBJECTID":895950,"Elevation":420,"geometry":[-96.7627183496,32.7522560458]},
+{"OBJECTID":895950,"Elevation":420,"geometry":[-96.7629555937,32.7520403694]}
+]
+}

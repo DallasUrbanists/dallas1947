@@ -404,3 +404,15 @@ Call checkFacingEnds at the turn before adding the onward blocks. With checkYear
 ### Test the median crossings on the selected arm
 
 On Lancaster use checkMedianLinks to verify which unnumbered connectors belong to the trace. Check the change from Ohio to Corinth on 52652. Retain the links at Kiest and Ledbetter without treating their zero readings as street widths. Check the selected 1966 records at Hobson separately from the opposite arm. Split long contour requests by leg when the service truncates a single response.
+
+### Compare both tips with the chosen line
+
+Use checkApproach to compare a pavement end with a route control and check the selected section against the same control. At Paulus compare 109709 and 109708 with car-junius-19 independently. Keep the divided return out of the trace. Look for a directional prefix in the spatial search when the primary query is empty.
+
+### Compare the spatial way IDs before accepting a suffix
+
+For a distinctive name, apply the Prescott check in main-reference.py to each context tile. A successful query for Prescott Street omitted six Prescott Avenue ways. Check the extra way beyond Oak Lawn separately from the private approach at Rawlins. Preserve the current access tag even when a historical connection looks plausible.
+
+### Compare a streetcar jog with both neighboring ends
+
+Use checkTransfer for a two-point link traveled in reverse relative to the other street. At Exline the first point meets the start of the second Myrtle run and the last point meets the end of the first. Check both against the pavement separately. Count the movement once on Exline and keep the break in Myrtle.

@@ -1,0 +1,267 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Crozier northeast to Oakland",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "exline-atlanta",
+      "sheets": "D35 route 1, p46-exline. Ordinance index p.78. https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1159/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2954/ . Dallas council 97-3695, ordinance 23338, https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Follow the 1959 alignment between directory controls and retain both Myrtle corners from the streetcar fit. Check both faces and the track curves on a pre-paving aerial and track plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "exline-myrtle-south",
+      "sheets": "D35 route 1, p46-exline. Ordinance index p.78. https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1159/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2954/ . Dallas council 97-3695, ordinance 23338, https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Follow the 1959 alignment between directory controls and retain both Myrtle corners from the streetcar fit. Check both faces and the track curves on a pre-paving aerial and track plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "exline-myrtle-north",
+      "sheets": "D35 route 1, p46-exline. Ordinance index p.78. https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1159/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2954/ . Dallas council 97-3695, ordinance 23338, https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Follow the 1959 alignment between directory controls and retain both Myrtle corners from the streetcar fit. Check both faces and the track curves on a pre-paving aerial and track plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "exline-oakland",
+      "sheets": "D35 route 1, p46-exline. Ordinance index p.78. https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1159/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2954/ . Dallas council 97-3695, ordinance 23338, https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99",
+      "note": "Follow the 1959 alignment between directory controls and retain both Myrtle corners from the streetcar fit. Check both faces and the track curves on a pre-paving aerial and track plan.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "exline-atlanta",
+      "from": "exline-atlanta-start",
+      "to": "exline-atlanta-end",
+      "trace": [
+        [
+          12087.726,
+          8165.964
+        ],
+        [
+          12402.833,
+          7848.31
+        ],
+        [
+          12470.361,
+          7779.758
+        ],
+        [
+          12734.723,
+          7511.407
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft working section on the p46-exline car movement and 26 ft later pavement proxy elsewhere. Width transitions, curbs, walks, grade and access uncertain.",
+      "stationFt": [
+        0,
+        920.35
+      ],
+      "section": {
+        "block": "Crozier to Atlanta",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 43283,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 42984,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9990711,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43283,
+          42984
+        ],
+        "ways": [
+          9990711
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "exline-myrtle-south",
+      "from": "exline-myrtle-south-start",
+      "to": "exline-myrtle-south-end",
+      "trace": [
+        [
+          12734.723,
+          7511.407
+        ],
+        [
+          12949,
+          7299
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-eb124c84724b47",
+          "estimate-ed03b82cb219b6"
+        ]
+      ],
+      "basis": "44 ft working section on the p46-exline car movement and 26 ft later pavement proxy elsewhere. Width transitions, curbs, walks, grade and access uncertain.",
+      "stationFt": [
+        920.35,
+        1222.07
+      ],
+      "section": {
+        "block": "Atlanta to Myrtle south",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 34782,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9990711,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34782
+        ],
+        "ways": [
+          9990711
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "exline-myrtle-north",
+      "from": "exline-myrtle-north-start",
+      "to": "exline-myrtle-north-end",
+      "trace": [
+        [
+          12949,
+          7299
+        ],
+        [
+          13114,
+          7132
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-eb124c84724b47",
+          "estimate-ed03b82cb219b6"
+        ],
+        []
+      ],
+      "basis": "44 ft working section on the p46-exline car movement and 26 ft later pavement proxy elsewhere. Width transitions, curbs, walks, grade and access uncertain.",
+      "stationFt": [
+        1222.07,
+        1456.83
+      ],
+      "section": {
+        "block": "Myrtle south to Myrtle north",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 42059,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1431341982,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42059
+        ],
+        "ways": [
+          1431341982
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "exline-oakland",
+      "from": "exline-oakland-start",
+      "to": "exline-oakland-end",
+      "trace": [
+        [
+          13114,
+          7132
+        ],
+        [
+          13393.462,
+          6842.551
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft working section on the p46-exline car movement and 26 ft later pavement proxy elsewhere. Width transitions, curbs, walks, grade and access uncertain.",
+      "stationFt": [
+        1456.83,
+        1859.18
+      ],
+      "section": {
+        "block": "Myrtle north to Oakland",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 42060,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 90607093,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42060
+        ],
+        "ways": [
+          90607093
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

@@ -2654,7 +2654,7 @@
       "rank": 58,
       "group": 2,
       "street": "Paulus",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         3,
@@ -2671,13 +2671,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "paulus",
+      "note": "1941 p.1292 and 1944–45 p.1404 give Victor to Gaston. Resolve 311 and the Victor shift with the block 2780 plat and ordinance index p.64. Check Covington and Reiger against 1951 paving plans and the 1957 guide p.2156 (image). Exclude La Vista until a period plat confirms it. Check the Abrams bend and Gaston terminal on a track plan and aerial.",
+      "visitor": {
+        "slug": "paulus",
+        "name": "Paulus Avenue",
+        "type": "Avenue",
+        "story": "From Victor, Paulus headed northwest to Gaston. Streetcars turned onto Paulus at Tremont, crossed Worth and ran on toward Gaston. The short bend near today’s Abrams Road follows the estimated track line.",
+        "limits": "The city recorded a change at Victor. The map stops there because the 1944–45 guide starts there. By 1957 the guide started North Paulus at Covington. When that stretch opened and where the cars stopped at Gaston remain open questions.",
+        "directory": {
+          "label": "1944–45 directory, Paulus Avenue",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1398/"
+        }
+      }
     },
     {
       "rank": 59,
       "group": 2,
       "street": "Prescott",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         7,
@@ -2694,13 +2707,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "prescott",
+      "note": "Check the St. Louis Southwestern right of way west of Cedar Springs against a 1947 aerial and the 1956 guide p.327. Verify the Rawlins gap and the Gilbert bend with paving plans from ordinance index pp.38 and 41. Compare route 8 track sheets at Douglas and Throckmorton. Keep the separate Prescott Street east of Oak Lawn out pending a period crossing plat.",
+      "visitor": {
+        "slug": "prescott",
+        "name": "Prescott Avenue",
+        "type": "Avenue",
+        "story": "Prescott ran northeast from Cedar Springs past Hall and Lemmon, then bent east beyond Gilbert. A 1941 listing puts a home at 4007. The Oak Lawn streetcar turned from Throckmorton toward Douglas. The avenue continued east to Oak Lawn.",
+        "limits": "The 1956 guide starts at the railroad beyond Cedar Springs. The map stops at Cedar Springs until we can place that earlier approach. Near Rawlins the map joins two ends about 26 feet apart. Part of that approach is private today. Travel there in 1947 and the exact streetcar turnaround remain uncertain.",
+        "directory": {
+          "label": "1956 street guide, Prescott Avenue",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/"
+        }
+      }
     },
     {
       "rank": 60,
       "group": 2,
       "street": "Exline",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         1,
@@ -2715,7 +2741,20 @@
         "Drawn"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "exline",
+      "note": "Crozier to Oakland in 1941 p.1151 and 1956 p.1543. Council ordinance 23338 identifies the renamed end. Compare both approaches and frontage on a pre-1959 aerial and the paving file indexed on p.78. Verify the two Myrtle turns and track clearance with the route 1 engineering plan before registering faces.",
+      "visitor": {
+        "slug": "exline",
+        "name": "Exline Street",
+        "type": "Street",
+        "story": "Exline ran from Crozier to Oakland Avenue, now Malcolm X Boulevard. Atlanta ended at Exline among the houses in the 2600 block. Myrtle met Exline twice. A streetcar following Myrtle used about 235 feet of Exline to get from one corner to the other.",
+        "limits": "The directories agree on the ends. All five city paving records date to 1959. The map uses them to locate the street, but the corners at Myrtle, the track curves and the width of the road before that work still need checking.",
+        "directory": {
+          "label": "1941 street guide, Exline and Atlanta",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1159/"
+        }
+      }
     },
     {
       "rank": 61,
