@@ -282,12 +282,17 @@
     },
     {
       "id": "elm-f027",
-      "status": "claimed",
+      "status": "reference",
       "priority": 20,
-      "claim": {
-        "owner": "elm-d8991ee0-b34d-4940-8122-935742418bb6",
-        "until": "2027-01-01T12:44:11.777Z"
-      }
+      "reason": "Probable second version of F026. Moving vehicle, headlights and parked cars agree after alignment. UTA 20003146 remains undated.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "4a6fc00a53a3ec5238756ee7ecabeb472cfbb012",
+          "evidence": "docs/photogrammetry-f027.md",
+          "scope": "Measured eight locations in the lighter frame. Replaced speculative Melba marker with Wales. Fresh March 2 comparison. No independent support for a geometry change. Hold both archival images."
+        }
+      ]
     },
     {
       "id": "elm-f028",

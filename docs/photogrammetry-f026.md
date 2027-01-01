@@ -27,3 +27,5 @@ Use the full preview. Curbs and overhead wires converge near the center at about
 | Tower hook, held out | .775, .252 | 304, 131 | −6, +52 |
 
 The two taller residuals make this a street sequence comparison. They do not justify scaling either sign or shifting surveyed walls. A pole crosses Hall’s in the model and the modeled Melba blade is more prominent. No survey, transit, door or collision edits.
+
+The [F027 comparison](photogrammetry-f027.md) now measures the matching traffic and the differences in framing. The second record remains undated.
