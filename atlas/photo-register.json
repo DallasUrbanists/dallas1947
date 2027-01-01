@@ -70,8 +70,12 @@
     },
     {
       "id": "elm-f006",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "majestic-marquee-6c5fe73d-507d-4d6a-bd61-033333a76f62",
+        "until": "2027-01-01T05:50:02.082Z"
+      }
     },
     {
       "id": "elm-f007",
