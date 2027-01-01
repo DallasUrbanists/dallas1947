@@ -460,8 +460,12 @@
     },
     {
       "id": "elm-f043",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "palace-hall-743d7841-42b1-47c1-8dc4-2deb0d6ff8f8",
+        "until": "2027-01-01T21:48:59.192Z"
+      }
     },
     {
       "id": "elm-f044",
