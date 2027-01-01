@@ -416,3 +416,7 @@ For a distinctive name, apply the Prescott check in main-reference.py to each co
 ### Compare a streetcar jog with both neighboring ends
 
 Use checkTransfer for a two-point link traveled in reverse relative to the other street. At Exline the first point meets the start of the second Myrtle run and the last point meets the end of the first. Check both against the pavement separately. Count the movement once on Exline and keep the break in Myrtle.
+
+### Check the selected width range
+
+Use checkProxyWidths after choosing a through leg. Forney includes a 14 ft fork and 51 ft approach even after removing a zero-width crossing. Inspect both extremes before choosing a period section.

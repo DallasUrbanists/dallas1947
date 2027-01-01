@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 // Reviewed World Map spellings only. Never strip arbitrary suffixes (Bryan
 // Parkway and Bryan Street, for example, are different alignments).
 const spellings={
+ forney:['Forney','Forney Rd'],
  exline:['Exline'],
  prescott:['Prescott','Prescott Ave'],
  paulus:['Paulus','N Paulus Ave'],
@@ -65,6 +66,15 @@ export function atlasStreetObjects(objects,inventory){
   return hits[0]
  }
  const sections=slug=>inventory.streets.find(r=>r.draft===slug)?.sections
+ // The Forney car label falls on the last Haskell approach to Dolphin.
+ // Show the road east of the terminal without moving the service path.
+ const forney=sections('forney')
+ if(forney){
+  const car=feature('Forney',[18730,-1964],[19113,-1950])
+  assert.deepEqual(forney[0].points[0],car.paths[0].at(-1))
+  car.paths=forney.map(s=>s.points)
+  car.width=24
+ }
  const cedar=sections('cedarsprings')
  if(cedar){
   const trace=block=>cedar.find(s=>s.block===block).points

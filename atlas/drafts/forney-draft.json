@@ -1,0 +1,1520 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      32420,
+      32349,
+      32350,
+      32185,
+      32189,
+      32147,
+      102120,
+      102121,
+      102119,
+      102118,
+      111340,
+      111339,
+      32182,
+      32437,
+      104257,
+      104256,
+      111338,
+      111337,
+      111335,
+      111336,
+      102117,
+      102116,
+      104255,
+      104254,
+      111333,
+      111332,
+      32184,
+      31788,
+      32450,
+      32188,
+      31789,
+      32190,
+      118644,
+      31790,
+      32431,
+      104252,
+      104253,
+      83939,
+      67579,
+      83959,
+      42758,
+      67683,
+      104250,
+      104251,
+      115237,
+      115236,
+      32285,
+      32451,
+      104248,
+      104249,
+      32367,
+      42036,
+      103823,
+      103822,
+      103820,
+      103821,
+      82998,
+      83014,
+      103818,
+      103819,
+      42793,
+      89358,
+      32368,
+      42791,
+      89357,
+      32369,
+      32326,
+      42787,
+      42781,
+      109438,
+      109439,
+      89356,
+      42623,
+      109437,
+      44774,
+      44058,
+      44055
+    ],
+    "ways": [
+      1282421300,
+      1354762500,
+      1282421302,
+      286633049,
+      9937511,
+      279921919,
+      286633064,
+      10012863,
+      1078403676,
+      10012853,
+      1078403678,
+      845571004,
+      772082894,
+      374580161,
+      374580164,
+      374580163,
+      1144096949,
+      374580162,
+      1413300049,
+      836064366,
+      1034736621,
+      599964665,
+      1144096944,
+      1281916778,
+      1281916779,
+      1281916780,
+      1079472915,
+      1079472914,
+      1303646610,
+      286633052,
+      1303646612,
+      1034736620,
+      927628860,
+      927628859,
+      1079698774,
+      1079736364,
+      1079736362,
+      1079736363,
+      1079698776,
+      1079698778,
+      286633056,
+      1079736360,
+      1079736359,
+      1079736358,
+      1079698779,
+      1079736357,
+      927628857,
+      1079736356,
+      1079736354,
+      1079736353,
+      1079698781,
+      1079736352,
+      1109611871
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Dolphin east toward Jim Miller",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "forney-west-fork",
+      "sheets": "D35 routes 11/14 and D560 at Dolphin. Ordinance index pp.47-48,109,145,200. https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2967/ and Dallas Military Parkway study section 3.1 https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Consultant%20reports/Military%20Parkway/07.31.26_Draft_Final_MilitaryPkwyCorridorStudy_V2.pdf#page=23",
+      "note": "Use later bends between directory controls. Modern junction names locate the estimates. Verify the road, both faces and creek bridge on 1940s county plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forney-east-fork",
+      "sheets": "D35 routes 11/14 and D560 at Dolphin. Ordinance index pp.47-48,109,145,200. https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2967/ and Dallas Military Parkway study section 3.1 https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Consultant%20reports/Military%20Parkway/07.31.26_Draft_Final_MilitaryPkwyCorridorStudy_V2.pdf#page=23",
+      "note": "Interpolate along the Military corridor (Dallas 433742, 301123 and 47729). Parkway opened in 1950. Verify preconstruction line and access.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forney-peachtree",
+      "sheets": "D35 routes 11/14 and D560 at Dolphin. Ordinance index pp.47-48,109,145,200. https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2967/ and Dallas Military Parkway study section 3.1 https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Consultant%20reports/Military%20Parkway/07.31.26_Draft_Final_MilitaryPkwyCorridorStudy_V2.pdf#page=23",
+      "note": "Use later bends between directory controls. Modern junction names locate the estimates. Verify the road, both faces and creek bridge on 1940s county plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forney-lawnview",
+      "sheets": "D35 routes 11/14 and D560 at Dolphin. Ordinance index pp.47-48,109,145,200. https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2967/ and Dallas Military Parkway study section 3.1 https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Consultant%20reports/Military%20Parkway/07.31.26_Draft_Final_MilitaryPkwyCorridorStudy_V2.pdf#page=23",
+      "note": "Use later bends between directory controls. Modern junction names locate the estimates. Verify the road, both faces and creek bridge on 1940s county plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forney-churchill",
+      "sheets": "D35 routes 11/14 and D560 at Dolphin. Ordinance index pp.47-48,109,145,200. https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2967/ and Dallas Military Parkway study section 3.1 https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Consultant%20reports/Military%20Parkway/07.31.26_Draft_Final_MilitaryPkwyCorridorStudy_V2.pdf#page=23",
+      "note": "Use later bends between directory controls. Modern junction names locate the estimates. Verify the road, both faces and creek bridge on 1940s county plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forney-cary",
+      "sheets": "D35 routes 11/14 and D560 at Dolphin. Ordinance index pp.47-48,109,145,200. https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2967/ and Dallas Military Parkway study section 3.1 https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Consultant%20reports/Military%20Parkway/07.31.26_Draft_Final_MilitaryPkwyCorridorStudy_V2.pdf#page=23",
+      "note": "Use later bends between directory controls. Modern junction names locate the estimates. Verify the road, both faces and creek bridge on 1940s county plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forney-la-barba",
+      "sheets": "D35 routes 11/14 and D560 at Dolphin. Ordinance index pp.47-48,109,145,200. https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2967/ and Dallas Military Parkway study section 3.1 https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Consultant%20reports/Military%20Parkway/07.31.26_Draft_Final_MilitaryPkwyCorridorStudy_V2.pdf#page=23",
+      "note": "Use later bends between directory controls. Modern junction names locate the estimates. Verify the road, both faces and creek bridge on 1940s county plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forney-grove-hill",
+      "sheets": "D35 routes 11/14 and D560 at Dolphin. Ordinance index pp.47-48,109,145,200. https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2967/ and Dallas Military Parkway study section 3.1 https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Consultant%20reports/Military%20Parkway/07.31.26_Draft_Final_MilitaryPkwyCorridorStudy_V2.pdf#page=23",
+      "note": "Use later bends between directory controls. Modern junction names locate the estimates. Verify the road, both faces and creek bridge on 1940s county plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forney-hunnicut",
+      "sheets": "D35 routes 11/14 and D560 at Dolphin. Ordinance index pp.47-48,109,145,200. https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2967/ and Dallas Military Parkway study section 3.1 https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Consultant%20reports/Military%20Parkway/07.31.26_Draft_Final_MilitaryPkwyCorridorStudy_V2.pdf#page=23",
+      "note": "Use later bends between directory controls. Modern junction names locate the estimates. Verify the road, both faces and creek bridge on 1940s county plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forney-allview",
+      "sheets": "D35 routes 11/14 and D560 at Dolphin. Ordinance index pp.47-48,109,145,200. https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2967/ and Dallas Military Parkway study section 3.1 https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Consultant%20reports/Military%20Parkway/07.31.26_Draft_Final_MilitaryPkwyCorridorStudy_V2.pdf#page=23",
+      "note": "Use later bends between directory controls. Modern junction names locate the estimates. Verify the road, both faces and creek bridge on 1940s county plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forney-ashbrook",
+      "sheets": "D35 routes 11/14 and D560 at Dolphin. Ordinance index pp.47-48,109,145,200. https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2967/ and Dallas Military Parkway study section 3.1 https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Consultant%20reports/Military%20Parkway/07.31.26_Draft_Final_MilitaryPkwyCorridorStudy_V2.pdf#page=23",
+      "note": "Use later bends between directory controls. Modern junction names locate the estimates. Verify the road, both faces and creek bridge on 1940s county plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forney-red-bud",
+      "sheets": "D35 routes 11/14 and D560 at Dolphin. Ordinance index pp.47-48,109,145,200. https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2967/ and Dallas Military Parkway study section 3.1 https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Consultant%20reports/Military%20Parkway/07.31.26_Draft_Final_MilitaryPkwyCorridorStudy_V2.pdf#page=23",
+      "note": "Use later bends between directory controls. Modern junction names locate the estimates. Verify the road, both faces and creek bridge on 1940s county plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forney-jim-miller",
+      "sheets": "D35 routes 11/14 and D560 at Dolphin. Ordinance index pp.47-48,109,145,200. https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2967/ and Dallas Military Parkway study section 3.1 https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Consultant%20reports/Military%20Parkway/07.31.26_Draft_Final_MilitaryPkwyCorridorStudy_V2.pdf#page=23",
+      "note": "Use later bends between directory controls. Modern junction names locate the estimates. Verify the road, both faces and creek bridge on 1940s county plans.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "forney-west-fork",
+      "from": "forney-west-fork-start",
+      "to": "forney-west-fork-end",
+      "trace": [
+        [
+          19113,
+          -1950
+        ],
+        [
+          19598.582,
+          -2245.446
+        ],
+        [
+          19763.513,
+          -2243.882
+        ],
+        [
+          19894.295,
+          -2242.644
+        ],
+        [
+          19934.713,
+          -2247.375
+        ],
+        [
+          19961.638,
+          -2247.884
+        ],
+        [
+          19980.818,
+          -2246.611
+        ],
+        [
+          19999.014,
+          -2241.517
+        ],
+        [
+          20022.773,
+          -2232.129
+        ],
+        [
+          20055.169,
+          -2221.358
+        ],
+        [
+          20066.941,
+          -2216.446
+        ],
+        [
+          20084.091,
+          -2212.444
+        ],
+        [
+          20102.625,
+          -2211.025
+        ],
+        [
+          20138.525,
+          -2210.734
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft working road between later 20 and 28 ft sections. Exclude split lanes, zero width and the broad Jim Miller approach. Curbs, walks, grade and access unknown.",
+      "stationFt": [
+        0,
+        1114.41
+      ],
+      "section": {
+        "block": "Dolphin to West fork",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 44924,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 103817,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 103816,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 44925,
+            "year": 2025,
+            "widthFt": 18
+          }
+        ],
+        "access": [
+          {
+            "id": 10012866,
+            "type": "residential"
+          },
+          {
+            "id": 9938079,
+            "type": "residential"
+          },
+          {
+            "id": 560978724,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44924,
+          103817,
+          103816,
+          44925
+        ],
+        "ways": [
+          10012866,
+          9938079,
+          560978724
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forney-east-fork",
+      "from": "forney-east-fork-start",
+      "to": "forney-east-fork-end",
+      "trace": [
+        [
+          20138.525,
+          -2210.734
+        ],
+        [
+          20734.654330712096,
+          -2183.188976378035
+        ],
+        [
+          21334.010629922752,
+          -2223.2141076114085
+        ],
+        [
+          21733.581496064642,
+          -2219.575459318876
+        ],
+        [
+          22111.637007873367,
+          -2164.995734907615
+        ],
+        [
+          22433.599,
+          -2082.617
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft working road between later 20 and 28 ft sections. Exclude split lanes, zero width and the broad Jim Miller approach. Curbs, walks, grade and access unknown.",
+      "stationFt": [
+        1114.41,
+        3425.76
+      ],
+      "section": {
+        "block": "West fork to East fork",
+        "provisionalFt": 24,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forney-peachtree",
+      "from": "forney-peachtree-start",
+      "to": "forney-peachtree-end",
+      "trace": [
+        [
+          22433.599,
+          -2082.617
+        ],
+        [
+          22466.61,
+          -2088.111
+        ],
+        [
+          22482.439,
+          -2090.549
+        ],
+        [
+          22499.989,
+          -2091.859
+        ],
+        [
+          22655.484,
+          -2093.314
+        ],
+        [
+          22765.151,
+          -2101.247
+        ],
+        [
+          23122.09,
+          -2122.897
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft working road between later 20 and 28 ft sections. Exclude split lanes, zero width and the broad Jim Miller approach. Curbs, walks, grade and access unknown.",
+      "stationFt": [
+        3425.76,
+        4115.89
+      ],
+      "section": {
+        "block": "East fork to Peachtree",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 31731,
+            "year": 2025,
+            "widthFt": 14
+          },
+          {
+            "id": 31948,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 286633069,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31731,
+          31948
+        ],
+        "ways": [
+          286633069
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forney-lawnview",
+      "from": "forney-lawnview-start",
+      "to": "forney-lawnview-end",
+      "trace": [
+        [
+          23122.09,
+          -2122.897
+        ],
+        [
+          23185.192,
+          -2127.154
+        ],
+        [
+          23282.564,
+          -2134.213
+        ],
+        [
+          23388.758,
+          -2148.913
+        ],
+        [
+          23497.625,
+          -2169.653
+        ],
+        [
+          23558.637,
+          -2182.498
+        ],
+        [
+          23608.307,
+          -2193.814
+        ],
+        [
+          23650.2,
+          -2205.276
+        ],
+        [
+          23687.76,
+          -2219.394
+        ],
+        [
+          23728.977,
+          -2238.096
+        ],
+        [
+          23758.699,
+          -2254.506
+        ],
+        [
+          23794.445,
+          -2278.158
+        ],
+        [
+          23828.04,
+          -2302.791
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft working road between later 20 and 28 ft sections. Exclude split lanes, zero width and the broad Jim Miller approach. Curbs, walks, grade and access unknown.",
+      "stationFt": [
+        4115.89,
+        4855.38
+      ],
+      "section": {
+        "block": "Peachtree to Lawnview",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 31684,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 286633069,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31684
+        ],
+        "ways": [
+          286633069
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forney-churchill",
+      "from": "forney-churchill-start",
+      "to": "forney-churchill-end",
+      "trace": [
+        [
+          23828.04,
+          -2302.791
+        ],
+        [
+          24088.314,
+          -2485.961
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "24 ft working road between later 20 and 28 ft sections. Exclude split lanes, zero width and the broad Jim Miller approach. Curbs, walks, grade and access unknown.",
+      "stationFt": [
+        4855.38,
+        5173.65
+      ],
+      "section": {
+        "block": "Lawnview to Churchill",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 31385,
+            "year": 2025,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 286633069,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31385
+        ],
+        "ways": [
+          286633069
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forney-cary",
+      "from": "forney-cary-start",
+      "to": "forney-cary-end",
+      "trace": [
+        [
+          24088.314,
+          -2485.961
+        ],
+        [
+          24357.133,
+          -2671.859
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "24 ft working road between later 20 and 28 ft sections. Exclude split lanes, zero width and the broad Jim Miller approach. Curbs, walks, grade and access unknown.",
+      "stationFt": [
+        5173.65,
+        5500.48
+      ],
+      "section": {
+        "block": "Churchill to Cary",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 31872,
+            "year": 2025,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 286633069,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31872
+        ],
+        "ways": [
+          286633069
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forney-la-barba",
+      "from": "forney-la-barba-start",
+      "to": "forney-la-barba-end",
+      "trace": [
+        [
+          24357.133,
+          -2671.859
+        ],
+        [
+          24441.135,
+          -2729.787
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "24 ft working road between later 20 and 28 ft sections. Exclude split lanes, zero width and the broad Jim Miller approach. Curbs, walks, grade and access unknown.",
+      "stationFt": [
+        5500.48,
+        5602.52
+      ],
+      "section": {
+        "block": "Cary to La Barba",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 31150,
+            "year": 2025,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 286633069,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31150
+        ],
+        "ways": [
+          286633069
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forney-grove-hill",
+      "from": "forney-grove-hill-start",
+      "to": "forney-grove-hill-end",
+      "trace": [
+        [
+          24441.135,
+          -2729.787
+        ],
+        [
+          24552.923,
+          -2806.599
+        ],
+        [
+          24566.078,
+          -2815.04
+        ],
+        [
+          24577.45,
+          -2820.935
+        ],
+        [
+          24591.558,
+          -2826.684
+        ],
+        [
+          24606.373,
+          -2829.049
+        ],
+        [
+          24618.514,
+          -2829.704
+        ],
+        [
+          24635.726,
+          -2826.211
+        ],
+        [
+          24655.582,
+          -2812.566
+        ],
+        [
+          24681.185,
+          -2793.136
+        ],
+        [
+          24747.114,
+          -2738.192
+        ],
+        [
+          25111.277,
+          -2399.434
+        ],
+        [
+          25402.779,
+          -2123.297
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft working road between later 20 and 28 ft sections. Exclude split lanes, zero width and the broad Jim Miller approach. Curbs, walks, grade and access unknown.",
+      "stationFt": [
+        5602.52,
+        6867.5
+      ],
+      "section": {
+        "block": "La Barba to Grove Hill",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 31708,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 31828,
+            "year": 2025,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 286633069,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31708,
+          31828
+        ],
+        "ways": [
+          286633069
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forney-hunnicut",
+      "from": "forney-hunnicut-start",
+      "to": "forney-hunnicut-end",
+      "trace": [
+        [
+          25402.779,
+          -2123.297
+        ],
+        [
+          25494.373,
+          -2033.349
+        ],
+        [
+          25605.761,
+          -1927.21
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft working road between later 20 and 28 ft sections. Exclude split lanes, zero width and the broad Jim Miller approach. Curbs, walks, grade and access unknown.",
+      "stationFt": [
+        6867.5,
+        7149.74
+      ],
+      "section": {
+        "block": "Grove Hill to Hunnicut",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 89352,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 31978,
+            "year": 2025,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 286633069,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89352,
+          31978
+        ],
+        "ways": [
+          286633069
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forney-allview",
+      "from": "forney-allview-start",
+      "to": "forney-allview-end",
+      "trace": [
+        [
+          25605.761,
+          -1927.21
+        ],
+        [
+          25967.127,
+          -1570.513
+        ],
+        [
+          26075.411,
+          -1458.261
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft working road between later 20 and 28 ft sections. Exclude split lanes, zero width and the broad Jim Miller approach. Curbs, walks, grade and access unknown.",
+      "stationFt": [
+        7149.74,
+        7813.46
+      ],
+      "section": {
+        "block": "Hunnicut to Allview",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 89353,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 32161,
+            "year": 2025,
+            "widthFt": 21
+          }
+        ],
+        "access": [
+          {
+            "id": 286633069,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89353,
+          32161
+        ],
+        "ways": [
+          286633069
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forney-ashbrook",
+      "from": "forney-ashbrook-start",
+      "to": "forney-ashbrook-end",
+      "trace": [
+        [
+          26075.411,
+          -1458.261
+        ],
+        [
+          26207.484,
+          -1321.775
+        ],
+        [
+          26314.539,
+          -1211.197
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft working road between later 20 and 28 ft sections. Exclude split lanes, zero width and the broad Jim Miller approach. Curbs, walks, grade and access unknown.",
+      "stationFt": [
+        7813.46,
+        8157.3
+      ],
+      "section": {
+        "block": "Allview to Ashbrook",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 89354,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 32119,
+            "year": 2025,
+            "widthFt": 21
+          }
+        ],
+        "access": [
+          {
+            "id": 286633069,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89354,
+          32119
+        ],
+        "ways": [
+          286633069
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forney-red-bud",
+      "from": "forney-red-bud-start",
+      "to": "forney-red-bud-end",
+      "trace": [
+        [
+          26314.539,
+          -1211.197
+        ],
+        [
+          26392.424,
+          -1133.694
+        ],
+        [
+          26530.122,
+          -994.333
+        ],
+        [
+          26646.213,
+          -880.189
+        ],
+        [
+          26704.151,
+          -823.208
+        ],
+        [
+          26747.858,
+          -789.441
+        ],
+        [
+          26777.088,
+          -772.449
+        ],
+        [
+          26810.683,
+          -757.13
+        ],
+        [
+          26835.733,
+          -748.87
+        ],
+        [
+          26898.066,
+          -735.225
+        ],
+        [
+          26910.975,
+          -732.605
+        ],
+        [
+          27003.46,
+          -728.712
+        ],
+        [
+          27157.756,
+          -735.626
+        ],
+        [
+          27304.982,
+          -733.078
+        ],
+        [
+          27380.932,
+          -728.094
+        ],
+        [
+          27470.651,
+          -718.524
+        ],
+        [
+          27532.4,
+          -708.918
+        ],
+        [
+          27580.379,
+          -701.422
+        ],
+        [
+          27668.285,
+          -686.868
+        ],
+        [
+          27775.831,
+          -664.053
+        ],
+        [
+          27793.873,
+          -660.196
+        ],
+        [
+          27860.294,
+          -645.86
+        ],
+        [
+          27900.866,
+          -636.654
+        ],
+        [
+          27948.353,
+          -625.374
+        ],
+        [
+          27986.22,
+          -615.514
+        ],
+        [
+          28021.198,
+          -606.381
+        ],
+        [
+          28051.227,
+          -596.92
+        ],
+        [
+          28102.28,
+          -580.619
+        ],
+        [
+          28129.943,
+          -572.25
+        ],
+        [
+          28178.106,
+          -554.785
+        ],
+        [
+          28216.311,
+          -540.594
+        ],
+        [
+          28251.043,
+          -526.403
+        ],
+        [
+          28288.542,
+          -510.393
+        ],
+        [
+          28452.304,
+          -443.697
+        ],
+        [
+          28525.395,
+          -412.113
+        ],
+        [
+          28590.31,
+          -383.404
+        ],
+        [
+          28660.173,
+          -352.148
+        ],
+        [
+          28812.133,
+          -283.669
+        ],
+        [
+          28883.164,
+          -253.723
+        ],
+        [
+          28933.51,
+          -234.438
+        ],
+        [
+          28991.479,
+          -213.079
+        ],
+        [
+          29020.771,
+          -202.6
+        ],
+        [
+          29047.911,
+          -194.595
+        ],
+        [
+          29075.604,
+          -188.045
+        ],
+        [
+          29102.836,
+          -181.35
+        ],
+        [
+          29130.161,
+          -176.547
+        ],
+        [
+          29151.184,
+          -174.4
+        ],
+        [
+          29189.82,
+          -171.817
+        ],
+        [
+          29238.813,
+          -170.289
+        ],
+        [
+          29384.38,
+          -168.761
+        ],
+        [
+          29550.602,
+          -167.378
+        ],
+        [
+          29977.835,
+          -164.139
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft working road between later 20 and 28 ft sections. Exclude split lanes, zero width and the broad Jim Miller approach. Curbs, walks, grade and access unknown.",
+      "stationFt": [
+        8157.3,
+        12098.52
+      ],
+      "section": {
+        "block": "Ashbrook to Red Bud",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 89355,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 31864,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 119896,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 104643,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 104644,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 120040,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 104645,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 115235,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 45267,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 45268,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 32481,
+            "year": 2025,
+            "widthFt": 21
+          },
+          {
+            "id": 104646,
+            "year": 2025,
+            "widthFt": 21
+          }
+        ],
+        "access": [
+          {
+            "id": 286633069,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89355,
+          31864,
+          119896,
+          104643,
+          104644,
+          120040,
+          104645,
+          115235,
+          45267,
+          45268,
+          32481,
+          104646
+        ],
+        "ways": [
+          286633069
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forney-jim-miller",
+      "from": "forney-jim-miller-start",
+      "to": "forney-jim-miller-end",
+      "trace": [
+        [
+          29977.835,
+          -164.139
+        ],
+        [
+          30205.744,
+          -160.755
+        ],
+        [
+          30259.102,
+          -159.991
+        ],
+        [
+          30435.159,
+          -169.634
+        ],
+        [
+          30627.629,
+          -166.759
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft working road between later 20 and 28 ft sections. Exclude split lanes, zero width and the broad Jim Miller approach. Curbs, walks, grade and access unknown.",
+      "stationFt": [
+        12098.52,
+        12748.63
+      ],
+      "section": {
+        "block": "Red Bud to Jim Miller",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 83601,
+            "year": 2025,
+            "widthFt": 51
+          },
+          {
+            "id": 42621,
+            "year": 2025,
+            "widthFt": 51
+          }
+        ],
+        "access": [
+          {
+            "id": 1079698783,
+            "type": "secondary"
+          },
+          {
+            "id": 1079698780,
+            "type": "secondary"
+          },
+          {
+            "id": 1109611870,
+            "type": "secondary"
+          },
+          {
+            "id": 1079698782,
+            "type": "secondary"
+          },
+          {
+            "id": 1030035117,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          83601,
+          42621
+        ],
+        "ways": [
+          1079698783,
+          1079698780,
+          1109611870,
+          1079698782,
+          1030035117
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

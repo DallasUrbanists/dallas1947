@@ -2760,7 +2760,7 @@
       "rank": 61,
       "group": 2,
       "street": "Forney",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         11,
@@ -2775,7 +2775,20 @@
         "Drawn"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "forney",
+      "note": "Check Dolphin against D560 and the 1926 name change on ordinance index p.48. Fit both faces and the creek bridge to pre-1950 county plans, especially the shared strip between the two Parkway forks. Trace past Jim Miller toward Buckner and Mesquite on 1940s highway sheets and check abandonment p.200 before extending. Exclude modern divided approaches and later frontage.",
+      "visitor": {
+        "slug": "forney",
+        "name": "Forney Road",
+        "type": "Road",
+        "story": "The Forney car reached Dolphin on South Haskell. The road kept going. The 1956 directory starts Forney Road in the 3400 block and lists homes on both sides of Jim Miller Road. It also records a drive-in grocery at 5226.",
+        "limits": "The map follows the old road as far as Jim Miller. Its line across the later Military Parkway is an estimate. Dallas dates that parkway to 1950. We still need a county map to follow the road farther east and locate the creek crossing before paving.",
+        "directory": {
+          "label": "1956 directory, Forney Road and Jim Miller",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2967/"
+        }
+      }
     },
     {
       "rank": 62,

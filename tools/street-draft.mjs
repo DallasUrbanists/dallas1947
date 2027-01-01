@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ forney:[null],
  exline:[null],
  prescott:[null],
  paulus:[null],
@@ -75,7 +76,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1528,6 +1529,32 @@ if(slug==='exline'){
  for(const s of segments){
   s.width=s.ids.includes(42059)?44:26
   s.basis='44 ft working section on the p46-exline car movement and 26 ft later pavement proxy elsewhere. Width transitions, curbs, walks, grade and access uncertain.'
+ }
+}
+
+function checkProxyWidths(min,max){
+ const widths=segments.flatMap(s=>s.ids.map(id=>city.pavement.find(p=>p.sb_id===id).width_ft))
+ assert.deepEqual([Math.min(...widths),Math.max(...widths)],[min,max],'Recheck proxy widths on selected legs')
+}
+if(slug==='forney'){
+ direction='Dolphin east toward Jim Miller'
+ checkRoadNames({'FORNEY RD':109})
+ checkCorridor(['FORNEY RD'],['Forney Road'])
+ const src='D35 routes 11/14 and D560 at Dolphin. Ordinance index pp.47-48,109,145,200. https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2967/ and Dallas Military Parkway study section 3.1 https://dallascityhall.com/departments/transportation/Documents/Meeting%20presentations/Consultant%20reports/Military%20Parkway/07.31.26_Draft_Final_MilitaryPkwyCorridorStudy_V2.pdf#page=23'
+ const note='Use later bends between directory controls. Modern junction names locate the estimates. Verify the road, both faces and creek bridge on 1940s county plans.'
+ pavementRun('Dolphin',[['West fork',44924,103817,103816,44925]],src,note)
+ const dolphin=[19113,-1950]
+ checkDraftTie('haskell','Silver to Dolphin',dolphin,segments[0].trace[0],400)
+ segments[0].trace[0]=dolphin
+ reach('east-fork','West fork to East fork',[segments[0].trace.at(-1),...[[ -96.73234,32.7836],[-96.73039,32.78371],[-96.72909,32.7837],[-96.72786,32.78355]].map(p=>feet(p)),proxy(31731)[0]],24,src,'Interpolate along the Military corridor (Dallas 433742, 301123 and 47729). Parkway opened in 1950. Verify preconstruction line and access.',[])
+ pavementRun('East fork',[['Peachtree',31731,31948],['Lawnview',31684],['Churchill',31385],['Cary',31872],['La Barba',31150],['Grove Hill',31708,31828],['Hunnicut',89352,31978],['Allview',89353,32161],['Ashbrook',89354,32119],['Red Bud',89355,31864,119896,104643,104644,120040,104645,115235,45267,45268,32481,104646],['Jim Miller',83601,42621]],src,note)
+ checkProxyWidths(14,51)
+ checkDraftSpan('Dolphin','Jim Miller',13)
+ checkSingleUse()
+ checkTail([31788,31789,31790,32147,32182,32184,32185,32188,32189,32190,32285,32326,32349,32350,32367,32368,32369,32420,32431,32437,32450,32451,42036,42623,42758,42781,42787,42791,42793,44055,44058,44774,67579,67683,82998,83014,83939,83959,89356,89357,89358,102116,102117,102118,102119,102120,102121,103818,103819,103820,103821,103822,103823,104248,104249,104250,104251,104252,104253,104254,104255,104256,104257,109437,109438,109439,111332,111333,111335,111336,111337,111338,111339,111340,115236,115237,118644])
+ for(const s of segments){
+  s.width=24
+  s.basis='24 ft working road between later 20 and 28 ft sections. Exclude split lanes, zero width and the broad Jim Miller approach. Curbs, walks, grade and access unknown.'
  }
 }
 
