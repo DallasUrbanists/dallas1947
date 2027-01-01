@@ -10,6 +10,7 @@ const runs={
  kendall:[null],
  prather:[null],
  stone:[null],
+ mckinney:[null],
  exposition:[null],
  parry:[null],
  lane:[null],
@@ -36,7 +37,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['exposition','parry'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['mckinney','exposition','parry'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -234,6 +235,53 @@ if(slug==='exposition'){
  run('ash','Ash Lane to Parry',[ash,parry],'1928 listings on both faces end at the fairgrounds. Check the park dedication on index p.28 before connecting the isolated Pennsylvania to Fitzhugh stretch.',[44698])
  assert.deepEqual(parry,JSON.parse(fs.readFileSync('atlas/drafts/parry-draft.json')).segments[1].trace.at(-1))
 }
+if(slug==='mckinney'){
+ direction='Houston toward Highland Park'
+ const south='D290/8 and D104, D444 in roadmap/gis/trace_recovery.py. 1941 warehouse listing https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1717/ . Dallas ordinance index pp.34,44.'
+ const middle='Dallas ordinance index pp.22,41,48,97 and car-park-4/6/8. Check track curves and both faces against street plans.'
+ const north='1942-43 listing at 4819 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/534/ . D301/4 Cole Park in roadmap/restored.json and roadmap/gis/landscape.py. Ordinance index pp.41,140,201,244. Check terminal lots against the suburban directory.'
+ const path=id=>{const e=g.links[id];return [g.nodes[e[0][0]],...e.map(x=>g.nodes[x[1]])]}
+ const a=path('return-mckinney'),b=path('trace-mckinney-north'),c=path('restore-db3105740926ee').reverse()
+ assert.deepEqual(a.at(-1),b[0])
+ let last=a[0],label='Houston'
+ function to(end,point,ids,width,source,note,via=[]){
+  reach(end.toLowerCase().replaceAll(' ','-'),label+' to '+end,[last,...via,point],width,source,note,ids)
+  segments.at(-1).basis='Provisional '+width+' ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.'
+  last=point
+  label=end
+ }
+ const rail='Follow return-mckinney. Check MKT freight frontage and crossing west of Houston. Exclude Stemmons ramps.'
+ to('Record',a[1],[82630,82631,82402,108538],26,south,rail)
+ to('Lamar',a[2],[67773],26,south,rail)
+ to('Laws',a[3],[47198],36,south,rail)
+ to('Griffin',a[4],[47540],36,south,'Later Griffin approach used for orientation. Check period name.')
+ to('Field',a[6],[105617,47523,47498,47480,115781,62259],36,south,'Follow the diagonal past Magnolia. Exclude Cochran east of the turn.',[a[5]])
+ to('Akard',b[3],[46903,47365],40,south,'Follow the 1945 bend through the later gap at Woodall Rodgers. Check Caroline. Keep the displaced modern one-way approach 1037045505 outside the trace.',b.slice(1,3))
+ for(const [name,i,ids,w] of [['St Paul',5,[47349],40],['Harwood',7,[46672],40],['Olive',9,[46895],44],['Pearl',10,[46581],44]])
+  to(name,b[i],ids,w,south,'Trace north across the pre-freeway grid. Confirm portals on D104.',i===10?[]:[b[i-1]])
+ for(const key of ['record','akard','stpaul','harwood','olive','pearl']){
+  const adjacent=JSON.parse(fs.readFileSync('atlas/drafts/'+key+'-draft.json')).segments.find(x=>x.section.block?.endsWith('to McKinney'))
+  assert.deepEqual(segments.find(x=>x.id==='mckinney-'+(key==='stpaul'?'st-paul':key)).trace.at(-1),adjacent.trace.at(-1))
+ }
+ const outer=(end,ids,w,src,note,point)=>{
+  const line=ids.flatMap(id=>proxy(id).slice(1))
+  const finish=line.pop()
+  if(point)assert(distance(finish,point)<6)
+  to(end,point||finish,ids,w,src,note,line)
+ }
+ const n='Modern proxy between avenue crossings. Check park limits and pre-freeway street names.'
+ for(const [end,ids,w,point] of [
+  ['Maple',[46500,46715],40],['Leonard',[46842],44],['Fairmount',[46799,46794],44],['Routh',[46790],44],['Boll',[46557,46754],44],['Worthington',[46730,46521],44],['Allen',[46388,107419,46725],44,[-316,-8149]],['Oak Grove',[46641,46650],44,[-322,-8436]],['Sneed',[46635],40],['Bowen',[61020],40],['Hall',[46482],36],['Lemmon',[65975,65976],36],['Blackburn',[60671,118065,62527,58780,42166,118063,41559],36,[1243,-11362]],['Haskell',[41350],36]
+ ])outer(end,ids,w,middle,n,point)
+ to('Cambrick',c[1],[83519,29218],36,north,'At Noble take the D301/4 bend toward Cole Park. Exclude overlapping estimate-3a6b7932584e6d.',[proxy(83519).at(-1),c[0]])
+ to('Elizabeth',c[2],[28752],36,north,n)
+ to('Fitzhugh',c[4],[29072,44160],36,north,'Retain both Fitzhugh ties and unknown center width.',[c[3]])
+ to('Lee',c[5],[10575],36,north,'Stop at Lee before the small overlap with estimate-bc6f5bdf809ff3.')
+ for(const [end,ids,w] of [['Oliver',[10552],36],['Armstrong',[10289],36],['Knox',[10300],36],['Hester',[10266],36],['Monticello',[12283,12426],36],['Harvard',[9407],30]])
+  outer(end,ids,w,north,n)
+ assert.equal(city.pavement.find(x=>x.sb_id===13700).width_ft,23)
+ assert.equal(city.city.length,69)
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const localSignal=name=>name.split('-').some(part=>part.trim().toLowerCase()===slug)
@@ -341,7 +389,7 @@ for(const s of segments){
  if(direction){
    if(s.ids)m.segments=s.ids
    delete s.ids
-   s.basis='Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.'
+   s.basis??='Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.'
  }
  if(direction||slug==='parry'){
    s.section={block:s.block,provisionalFt:s.width,readings:m.segments.map(id=>{
@@ -408,7 +456,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -605,6 +653,11 @@ if(direction){
 if(slug==='exposition'){
  assert.deepEqual(unmatched.pavement,[32908,32528,32443,103055,32866,44700])
  assert.equal(segments[0].graphTies[0].includes('estimate-8047884c840383'),true)
+}
+if(slug==='mckinney'){
+ assert.deepEqual(unmatched.pavement,[9448,12281,13758,12280,12255,13700,82617,82403,82641])
+ assert.deepEqual(segments.slice(0,2).map(s=>s.comparison.cbd),[['1044.01'],['1044.02']])
+ assert.deepEqual(segments.flatMap(s=>s.section.readings.filter(r=>r.widthFt===null).map(r=>r.id)),[62259,46500,41559,44160])
 }
 const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:direction||'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}

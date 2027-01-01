@@ -1,0 +1,2664 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      9448,
+      12281,
+      13758,
+      12280,
+      12255,
+      13700,
+      82617,
+      82403,
+      82641
+    ],
+    "ways": [
+      601191584,
+      1320518386,
+      10011975,
+      601191580,
+      1037045505
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Houston toward Highland Park",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "mckinney-record",
+      "sheets": "D290/8 and D104, D444 in roadmap/gis/trace_recovery.py. 1941 warehouse listing https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1717/ . Dallas ordinance index pp.34,44.",
+      "note": "Follow return-mckinney. Check MKT freight frontage and crossing west of Houston. Exclude Stemmons ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-lamar",
+      "sheets": "D290/8 and D104, D444 in roadmap/gis/trace_recovery.py. 1941 warehouse listing https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1717/ . Dallas ordinance index pp.34,44.",
+      "note": "Follow return-mckinney. Check MKT freight frontage and crossing west of Houston. Exclude Stemmons ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-laws",
+      "sheets": "D290/8 and D104, D444 in roadmap/gis/trace_recovery.py. 1941 warehouse listing https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1717/ . Dallas ordinance index pp.34,44.",
+      "note": "Follow return-mckinney. Check MKT freight frontage and crossing west of Houston. Exclude Stemmons ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-griffin",
+      "sheets": "D290/8 and D104, D444 in roadmap/gis/trace_recovery.py. 1941 warehouse listing https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1717/ . Dallas ordinance index pp.34,44.",
+      "note": "Later Griffin approach used for orientation. Check period name.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-field",
+      "sheets": "D290/8 and D104, D444 in roadmap/gis/trace_recovery.py. 1941 warehouse listing https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1717/ . Dallas ordinance index pp.34,44.",
+      "note": "Follow the diagonal past Magnolia. Exclude Cochran east of the turn.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-akard",
+      "sheets": "D290/8 and D104, D444 in roadmap/gis/trace_recovery.py. 1941 warehouse listing https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1717/ . Dallas ordinance index pp.34,44.",
+      "note": "Follow the 1945 bend through the later gap at Woodall Rodgers. Check Caroline. Keep the displaced modern one-way approach 1037045505 outside the trace.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-st-paul",
+      "sheets": "D290/8 and D104, D444 in roadmap/gis/trace_recovery.py. 1941 warehouse listing https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1717/ . Dallas ordinance index pp.34,44.",
+      "note": "Trace north across the pre-freeway grid. Confirm portals on D104.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-harwood",
+      "sheets": "D290/8 and D104, D444 in roadmap/gis/trace_recovery.py. 1941 warehouse listing https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1717/ . Dallas ordinance index pp.34,44.",
+      "note": "Trace north across the pre-freeway grid. Confirm portals on D104.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-olive",
+      "sheets": "D290/8 and D104, D444 in roadmap/gis/trace_recovery.py. 1941 warehouse listing https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1717/ . Dallas ordinance index pp.34,44.",
+      "note": "Trace north across the pre-freeway grid. Confirm portals on D104.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-pearl",
+      "sheets": "D290/8 and D104, D444 in roadmap/gis/trace_recovery.py. 1941 warehouse listing https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1717/ . Dallas ordinance index pp.34,44.",
+      "note": "Trace north across the pre-freeway grid. Confirm portals on D104.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-maple",
+      "sheets": "Dallas ordinance index pp.22,41,48,97 and car-park-4/6/8. Check track curves and both faces against street plans.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-leonard",
+      "sheets": "Dallas ordinance index pp.22,41,48,97 and car-park-4/6/8. Check track curves and both faces against street plans.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-fairmount",
+      "sheets": "Dallas ordinance index pp.22,41,48,97 and car-park-4/6/8. Check track curves and both faces against street plans.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-routh",
+      "sheets": "Dallas ordinance index pp.22,41,48,97 and car-park-4/6/8. Check track curves and both faces against street plans.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-boll",
+      "sheets": "Dallas ordinance index pp.22,41,48,97 and car-park-4/6/8. Check track curves and both faces against street plans.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-worthington",
+      "sheets": "Dallas ordinance index pp.22,41,48,97 and car-park-4/6/8. Check track curves and both faces against street plans.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-allen",
+      "sheets": "Dallas ordinance index pp.22,41,48,97 and car-park-4/6/8. Check track curves and both faces against street plans.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-oak-grove",
+      "sheets": "Dallas ordinance index pp.22,41,48,97 and car-park-4/6/8. Check track curves and both faces against street plans.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-sneed",
+      "sheets": "Dallas ordinance index pp.22,41,48,97 and car-park-4/6/8. Check track curves and both faces against street plans.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-bowen",
+      "sheets": "Dallas ordinance index pp.22,41,48,97 and car-park-4/6/8. Check track curves and both faces against street plans.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-hall",
+      "sheets": "Dallas ordinance index pp.22,41,48,97 and car-park-4/6/8. Check track curves and both faces against street plans.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-lemmon",
+      "sheets": "Dallas ordinance index pp.22,41,48,97 and car-park-4/6/8. Check track curves and both faces against street plans.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-blackburn",
+      "sheets": "Dallas ordinance index pp.22,41,48,97 and car-park-4/6/8. Check track curves and both faces against street plans.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-haskell",
+      "sheets": "Dallas ordinance index pp.22,41,48,97 and car-park-4/6/8. Check track curves and both faces against street plans.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-cambrick",
+      "sheets": "1942-43 listing at 4819 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/534/ . D301/4 Cole Park in roadmap/restored.json and roadmap/gis/landscape.py. Ordinance index pp.41,140,201,244. Check terminal lots against the suburban directory.",
+      "note": "At Noble take the D301/4 bend toward Cole Park. Exclude overlapping estimate-3a6b7932584e6d.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-elizabeth",
+      "sheets": "1942-43 listing at 4819 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/534/ . D301/4 Cole Park in roadmap/restored.json and roadmap/gis/landscape.py. Ordinance index pp.41,140,201,244. Check terminal lots against the suburban directory.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-fitzhugh",
+      "sheets": "1942-43 listing at 4819 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/534/ . D301/4 Cole Park in roadmap/restored.json and roadmap/gis/landscape.py. Ordinance index pp.41,140,201,244. Check terminal lots against the suburban directory.",
+      "note": "Retain both Fitzhugh ties and unknown center width.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-lee",
+      "sheets": "1942-43 listing at 4819 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/534/ . D301/4 Cole Park in roadmap/restored.json and roadmap/gis/landscape.py. Ordinance index pp.41,140,201,244. Check terminal lots against the suburban directory.",
+      "note": "Stop at Lee before the small overlap with estimate-bc6f5bdf809ff3.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-oliver",
+      "sheets": "1942-43 listing at 4819 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/534/ . D301/4 Cole Park in roadmap/restored.json and roadmap/gis/landscape.py. Ordinance index pp.41,140,201,244. Check terminal lots against the suburban directory.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-armstrong",
+      "sheets": "1942-43 listing at 4819 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/534/ . D301/4 Cole Park in roadmap/restored.json and roadmap/gis/landscape.py. Ordinance index pp.41,140,201,244. Check terminal lots against the suburban directory.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-knox",
+      "sheets": "1942-43 listing at 4819 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/534/ . D301/4 Cole Park in roadmap/restored.json and roadmap/gis/landscape.py. Ordinance index pp.41,140,201,244. Check terminal lots against the suburban directory.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-hester",
+      "sheets": "1942-43 listing at 4819 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/534/ . D301/4 Cole Park in roadmap/restored.json and roadmap/gis/landscape.py. Ordinance index pp.41,140,201,244. Check terminal lots against the suburban directory.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-monticello",
+      "sheets": "1942-43 listing at 4819 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/534/ . D301/4 Cole Park in roadmap/restored.json and roadmap/gis/landscape.py. Ordinance index pp.41,140,201,244. Check terminal lots against the suburban directory.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "mckinney-harvard",
+      "sheets": "1942-43 listing at 4819 https://texashistory.unt.edu/ark:/67531/metapth806914/m1/534/ . D301/4 Cole Park in roadmap/restored.json and roadmap/gis/landscape.py. Ordinance index pp.41,140,201,244. Check terminal lots against the suburban directory.",
+      "note": "Modern proxy between avenue crossings. Check park limits and pre-freeway street names.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "mckinney-record",
+      "from": "mckinney-record-start",
+      "to": "mckinney-record-end",
+      "trace": [
+        [
+          -2817,
+          -2053
+        ],
+        [
+          -2603,
+          -2110
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-houston",
+          "return-mckinney"
+        ],
+        [
+          "return-mckinney",
+          "return-record"
+        ]
+      ],
+      "basis": "Provisional 26 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        0,
+        221.46
+      ],
+      "section": {
+        "block": "Houston to Record",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 82630,
+            "year": 2020,
+            "widthFt": 26
+          },
+          {
+            "id": 82631,
+            "year": 2020,
+            "widthFt": 26
+          },
+          {
+            "id": 82402,
+            "year": 2020,
+            "widthFt": 26
+          },
+          {
+            "id": 108538,
+            "year": 2020,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 241991622,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          82630,
+          82631,
+          82402,
+          108538
+        ],
+        "ways": [
+          241991622
+        ],
+        "cbd": [
+          "1044.01"
+        ]
+      }
+    },
+    {
+      "id": "mckinney-lamar",
+      "from": "mckinney-lamar-start",
+      "to": "mckinney-lamar-end",
+      "trace": [
+        [
+          -2603,
+          -2110
+        ],
+        [
+          -2359,
+          -2329
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-mckinney",
+          "return-record"
+        ],
+        [
+          "return-lamar",
+          "return-mckinney"
+        ]
+      ],
+      "basis": "Provisional 26 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        221.46,
+        549.33
+      ],
+      "section": {
+        "block": "Record to Lamar",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 67773,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9964621,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          67773
+        ],
+        "ways": [
+          9964621
+        ],
+        "cbd": [
+          "1044.02"
+        ]
+      }
+    },
+    {
+      "id": "mckinney-laws",
+      "from": "mckinney-laws-start",
+      "to": "mckinney-laws-end",
+      "trace": [
+        [
+          -2359,
+          -2329
+        ],
+        [
+          -2200.04,
+          -2484.547
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-lamar",
+          "return-mckinney"
+        ],
+        [
+          "return-mckinney",
+          "trace-laws"
+        ]
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        549.33,
+        771.73
+      ],
+      "section": {
+        "block": "Lamar to Laws",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 47198,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 441530207,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47198
+        ],
+        "ways": [
+          441530207
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-griffin",
+      "from": "mckinney-griffin-start",
+      "to": "mckinney-griffin-end",
+      "trace": [
+        [
+          -2200.04,
+          -2484.547
+        ],
+        [
+          -2033,
+          -2648
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-mckinney",
+          "trace-laws"
+        ],
+        [
+          "return-mckinney",
+          "trace-griffin-north"
+        ]
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        771.73,
+        1005.44
+      ],
+      "section": {
+        "block": "Laws to Griffin",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 47540,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 241991621,
+            "type": "secondary"
+          },
+          {
+            "id": 1029504910,
+            "type": "secondary"
+          },
+          {
+            "id": 441530207,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47540
+        ],
+        "ways": [
+          241991621,
+          1029504910,
+          441530207
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-field",
+      "from": "mckinney-field-start",
+      "to": "mckinney-field-end",
+      "trace": [
+        [
+          -2033,
+          -2648
+        ],
+        [
+          -1718,
+          -2956
+        ],
+        [
+          -1535,
+          -3135
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-mckinney",
+          "trace-griffin-north"
+        ],
+        [
+          "estimate-ce80f7ccf745d6",
+          "return-mckinney"
+        ],
+        [
+          "return-field",
+          "return-mckinney",
+          "trace-cochran-east",
+          "trace-mckinney-north"
+        ]
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        1005.44,
+        1701.98
+      ],
+      "section": {
+        "block": "Griffin to Field",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 105617,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 47523,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 47498,
+            "year": 2018,
+            "widthFt": 36
+          },
+          {
+            "id": 47480,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 115781,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 62259,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 419038953,
+            "type": "secondary"
+          },
+          {
+            "id": 984364958,
+            "type": "secondary"
+          },
+          {
+            "id": 984364957,
+            "type": "secondary"
+          },
+          {
+            "id": 419038954,
+            "type": "secondary"
+          },
+          {
+            "id": 913433535,
+            "type": "secondary"
+          },
+          {
+            "id": 441530205,
+            "type": "secondary"
+          },
+          {
+            "id": 241991621,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          105617,
+          47523,
+          47498,
+          47480,
+          115781,
+          62259
+        ],
+        "ways": [
+          419038953,
+          984364958,
+          984364957,
+          419038954,
+          913433535,
+          441530205,
+          241991621
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-akard",
+      "from": "mckinney-akard-start",
+      "to": "mckinney-akard-end",
+      "trace": [
+        [
+          -1535,
+          -3135
+        ],
+        [
+          -1526.249,
+          -3166.027
+        ],
+        [
+          -1442.771,
+          -3540.663
+        ],
+        [
+          -1357,
+          -4026
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-field",
+          "return-mckinney",
+          "trace-cochran-east",
+          "trace-mckinney-north"
+        ],
+        [
+          "estimate-cce1b08e3528b5",
+          "trace-mckinney-north"
+        ],
+        [
+          "R8-087",
+          "trace-mckinney-north"
+        ],
+        [
+          "R8-084",
+          "trace-akard",
+          "trace-mckinney-north"
+        ]
+      ],
+      "basis": "Provisional 40 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        1701.98,
+        2610.9
+      ],
+      "section": {
+        "block": "Field to Akard",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46903,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 47365,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 10011973,
+            "type": "tertiary"
+          },
+          {
+            "id": 9977355,
+            "type": "secondary"
+          },
+          {
+            "id": 419038953,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46903,
+          47365
+        ],
+        "ways": [
+          10011973,
+          9977355,
+          419038953
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-st-paul",
+      "from": "mckinney-st-paul-start",
+      "to": "mckinney-st-paul-end",
+      "trace": [
+        [
+          -1357,
+          -4026
+        ],
+        [
+          -1356.803,
+          -4026.741
+        ],
+        [
+          -1293,
+          -4267
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "R8-084",
+          "trace-akard",
+          "trace-mckinney-north"
+        ],
+        [
+          "R8-084",
+          "trace-mckinney-north"
+        ],
+        [
+          "trace-mckinney-north",
+          "trace-paul"
+        ]
+      ],
+      "basis": "Provisional 40 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        2610.9,
+        2860.25
+      ],
+      "section": {
+        "block": "Akard to St Paul",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 47349,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 599564486,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47349
+        ],
+        "ways": [
+          599564486
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-harwood",
+      "from": "mckinney-harwood-start",
+      "to": "mckinney-harwood-end",
+      "trace": [
+        [
+          -1293,
+          -4267
+        ],
+        [
+          -1201.077,
+          -4609.866
+        ],
+        [
+          -1156,
+          -4778
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-mckinney-north",
+          "trace-paul"
+        ],
+        [
+          "R8-082",
+          "trace-mckinney-north"
+        ],
+        [
+          "estimate-ab983e90e2ed16",
+          "trace-harwood",
+          "trace-mckinney-north"
+        ]
+      ],
+      "basis": "Provisional 40 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        2860.25,
+        3389.3
+      ],
+      "section": {
+        "block": "St Paul to Harwood",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46672,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 281968561,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46672
+        ],
+        "ways": [
+          281968561
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-olive",
+      "from": "mckinney-olive-start",
+      "to": "mckinney-olive-end",
+      "trace": [
+        [
+          -1156,
+          -4778
+        ],
+        [
+          -1124.575,
+          -4889.976
+        ],
+        [
+          -1069,
+          -5088
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-ab983e90e2ed16",
+          "trace-harwood",
+          "trace-mckinney-north"
+        ],
+        [
+          "R8-081",
+          "trace-mckinney-north"
+        ],
+        [
+          "estimate-ccf87517ba4cb1",
+          "trace-mckinney-north",
+          "trace-olive"
+        ]
+      ],
+      "basis": "Provisional 44 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        3389.3,
+        3711.28
+      ],
+      "section": {
+        "block": "Harwood to Olive",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46895,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 281968548,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46895
+        ],
+        "ways": [
+          281968548
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-pearl",
+      "from": "mckinney-pearl-start",
+      "to": "mckinney-pearl-end",
+      "trace": [
+        [
+          -1069,
+          -5088
+        ],
+        [
+          -947,
+          -5540
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-ccf87517ba4cb1",
+          "trace-mckinney-north",
+          "trace-olive"
+        ],
+        [
+          "car-park-4",
+          "trace-mckinney-north",
+          "trace-pearl"
+        ]
+      ],
+      "basis": "Provisional 44 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        3711.28,
+        4179.45
+      ],
+      "section": {
+        "block": "Olive to Pearl",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46581,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1549749874,
+            "type": "tertiary"
+          },
+          {
+            "id": 1549749871,
+            "type": "tertiary"
+          },
+          {
+            "id": 1549749875,
+            "type": "tertiary"
+          },
+          {
+            "id": 281968559,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46581
+        ],
+        "ways": [
+          1549749874,
+          1549749871,
+          1549749875,
+          281968559
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-maple",
+      "from": "mckinney-maple-start",
+      "to": "mckinney-maple-end",
+      "trace": [
+        [
+          -947,
+          -5540
+        ],
+        [
+          -935.764,
+          -5589.873
+        ],
+        [
+          -832.491,
+          -5945.078
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-park-4",
+          "trace-mckinney-north",
+          "trace-pearl"
+        ],
+        [],
+        []
+      ],
+      "basis": "Provisional 40 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        4179.45,
+        4600.49
+      ],
+      "section": {
+        "block": "Pearl to Maple",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46500,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 46715,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 934232461,
+            "type": "tertiary"
+          },
+          {
+            "id": 1549749874,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46500,
+          46715
+        ],
+        "ways": [
+          934232461,
+          1549749874
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-leonard",
+      "from": "mckinney-leonard-start",
+      "to": "mckinney-leonard-end",
+      "trace": [
+        [
+          -832.491,
+          -5945.078
+        ],
+        [
+          -769.481,
+          -6171.002
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Provisional 44 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        4600.49,
+        4835.04
+      ],
+      "section": {
+        "block": "Maple to Leonard",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46842,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 281968549,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46842
+        ],
+        "ways": [
+          281968549
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-fairmount",
+      "from": "mckinney-fairmount-start",
+      "to": "mckinney-fairmount-end",
+      "trace": [
+        [
+          -769.481,
+          -6171.002
+        ],
+        [
+          -720.334,
+          -6357.519
+        ],
+        [
+          -702.476,
+          -6420.65
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Provisional 44 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        4835.04,
+        5093.53
+      ],
+      "section": {
+        "block": "Leonard to Fairmount",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46799,
+            "year": 2017,
+            "widthFt": 44
+          },
+          {
+            "id": 46794,
+            "year": 2017,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 281968551,
+            "type": "tertiary"
+          },
+          {
+            "id": 281968549,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46799,
+          46794
+        ],
+        "ways": [
+          281968551,
+          281968549
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-routh",
+      "from": "mckinney-routh-start",
+      "to": "mckinney-routh-end",
+      "trace": [
+        [
+          -702.476,
+          -6420.65
+        ],
+        [
+          -600.125,
+          -6815.115
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Provisional 44 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        5093.53,
+        5501.05
+      ],
+      "section": {
+        "block": "Fairmount to Routh",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46790,
+            "year": 2017,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 281968551,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46790
+        ],
+        "ways": [
+          281968551
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-boll",
+      "from": "mckinney-boll-start",
+      "to": "mckinney-boll-end",
+      "trace": [
+        [
+          -600.125,
+          -6815.115
+        ],
+        [
+          -512.496,
+          -7198.156
+        ],
+        [
+          -491.411,
+          -7293.707
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Provisional 44 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        5501.05,
+        5991.84
+      ],
+      "section": {
+        "block": "Routh to Boll",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46557,
+            "year": 2017,
+            "widthFt": 44
+          },
+          {
+            "id": 46754,
+            "year": 2017,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 281968554,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46557,
+          46754
+        ],
+        "ways": [
+          281968554
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-worthington",
+      "from": "mckinney-worthington-start",
+      "to": "mckinney-worthington-end",
+      "trace": [
+        [
+          -491.411,
+          -7293.707
+        ],
+        [
+          -423.607,
+          -7590.293
+        ],
+        [
+          -406.148,
+          -7676.784
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Provisional 44 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        5991.84,
+        6384.31
+      ],
+      "section": {
+        "block": "Boll to Worthington",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46730,
+            "year": 2017,
+            "widthFt": 44
+          },
+          {
+            "id": 46521,
+            "year": 2017,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 281968554,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46730,
+          46521
+        ],
+        "ways": [
+          281968554
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-allen",
+      "from": "mckinney-allen-start",
+      "to": "mckinney-allen-end",
+      "trace": [
+        [
+          -406.148,
+          -7676.784
+        ],
+        [
+          -372.738,
+          -7853.477
+        ],
+        [
+          -339.021,
+          -8031.698
+        ],
+        [
+          -316,
+          -8149
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [
+          "car-park-6",
+          "estimate-562c513d407e76"
+        ]
+      ],
+      "basis": "Provisional 44 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        6384.31,
+        6865.06
+      ],
+      "section": {
+        "block": "Worthington to Allen",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46388,
+            "year": 2017,
+            "widthFt": 44
+          },
+          {
+            "id": 107419,
+            "year": 2017,
+            "widthFt": 44
+          },
+          {
+            "id": 46725,
+            "year": 2017,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 952902182,
+            "type": "tertiary"
+          },
+          {
+            "id": 281968556,
+            "type": "tertiary"
+          },
+          {
+            "id": 281968554,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46388,
+          107419,
+          46725
+        ],
+        "ways": [
+          952902182,
+          281968556,
+          281968554
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-oak-grove",
+      "from": "mckinney-oak-grove-start",
+      "to": "mckinney-oak-grove-end",
+      "trace": [
+        [
+          -316,
+          -8149
+        ],
+        [
+          -306.901,
+          -8198.129
+        ],
+        [
+          -304.75,
+          -8227.238
+        ],
+        [
+          -304.75,
+          -8301.467
+        ],
+        [
+          -303.643,
+          -8317.404
+        ],
+        [
+          -314.063,
+          -8380.426
+        ],
+        [
+          -322,
+          -8436
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-park-6",
+          "estimate-562c513d407e76"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "car-park-8",
+          "estimate-562c513d407e76"
+        ]
+      ],
+      "basis": "Provisional 44 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        6865.06,
+        7154.43
+      ],
+      "section": {
+        "block": "Allen to Oak Grove",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46641,
+            "year": 2017,
+            "widthFt": 44
+          },
+          {
+            "id": 46650,
+            "year": 2017,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 573238330,
+            "type": "tertiary"
+          },
+          {
+            "id": 915001964,
+            "type": "tertiary"
+          },
+          {
+            "id": 573238331,
+            "type": "tertiary"
+          },
+          {
+            "id": 90307310,
+            "type": "tertiary"
+          },
+          {
+            "id": 10011976,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46641,
+          46650
+        ],
+        "ways": [
+          573238330,
+          915001964,
+          573238331,
+          90307310,
+          10011976
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-sneed",
+      "from": "mckinney-sneed-start",
+      "to": "mckinney-sneed-end",
+      "trace": [
+        [
+          -322,
+          -8436
+        ],
+        [
+          -336.5,
+          -8524.734
+        ],
+        [
+          -367.144,
+          -8738.105
+        ],
+        [
+          -370.832,
+          -8777.038
+        ],
+        [
+          -370.832,
+          -8807.239
+        ],
+        [
+          -367.144,
+          -8825.796
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-park-8",
+          "estimate-562c513d407e76"
+        ],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Provisional 40 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        7154.43,
+        7548.13
+      ],
+      "section": {
+        "block": "Oak Grove to Sneed",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 46635,
+            "year": 2020,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90307317,
+            "type": "tertiary"
+          },
+          {
+            "id": 915047007,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46635
+        ],
+        "ways": [
+          90307317,
+          915047007
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-bowen",
+      "from": "mckinney-bowen-start",
+      "to": "mckinney-bowen-end",
+      "trace": [
+        [
+          -367.144,
+          -8825.796
+        ],
+        [
+          -351.776,
+          -8858.908
+        ],
+        [
+          -135.086,
+          -9242.058
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Provisional 40 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        7548.13,
+        8024.82
+      ],
+      "section": {
+        "block": "Sneed to Bowen",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 61020,
+            "year": 2023,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 915047007,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61020
+        ],
+        "ways": [
+          915047007
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-hall",
+      "from": "mckinney-hall-start",
+      "to": "mckinney-hall-end",
+      "trace": [
+        [
+          -135.086,
+          -9242.058
+        ],
+        [
+          116.46,
+          -9701
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        8024.82,
+        8548.17
+      ],
+      "section": {
+        "block": "Bowen to Hall",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 46482,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 935251831,
+            "type": "tertiary"
+          },
+          {
+            "id": 935251830,
+            "type": "tertiary"
+          },
+          {
+            "id": 599564483,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46482
+        ],
+        "ways": [
+          935251831,
+          935251830,
+          599564483
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-lemmon",
+      "from": "mckinney-lemmon-start",
+      "to": "mckinney-lemmon-end",
+      "trace": [
+        [
+          116.46,
+          -9701
+        ],
+        [
+          281.021,
+          -9995.585
+        ],
+        [
+          441.218,
+          -10282.347
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        8548.17,
+        9214.08
+      ],
+      "section": {
+        "block": "Hall to Lemmon",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 65975,
+            "year": 2023,
+            "widthFt": 36
+          },
+          {
+            "id": 65976,
+            "year": 2023,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 753746986,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          65975,
+          65976
+        ],
+        "ways": [
+          753746986
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-blackburn",
+      "from": "mckinney-blackburn-start",
+      "to": "mckinney-blackburn-end",
+      "trace": [
+        [
+          441.218,
+          -10282.347
+        ],
+        [
+          657.54,
+          -10685.182
+        ],
+        [
+          687.446,
+          -10733.94
+        ],
+        [
+          751.439,
+          -10849.867
+        ],
+        [
+          773.6,
+          -10890.547
+        ],
+        [
+          789.337,
+          -10917
+        ],
+        [
+          803.691,
+          -10937.34
+        ],
+        [
+          818.967,
+          -10953.314
+        ],
+        [
+          834.949,
+          -10968.96
+        ],
+        [
+          867.776,
+          -11001.49
+        ],
+        [
+          880.685,
+          -11014.479
+        ],
+        [
+          914.187,
+          -11047.191
+        ],
+        [
+          986.479,
+          -11117.199
+        ],
+        [
+          1063.012,
+          -11191.973
+        ],
+        [
+          1207.964,
+          -11333.625
+        ],
+        [
+          1231.047,
+          -11355.712
+        ],
+        [
+          1243,
+          -11362
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "estimate-3a6b7932584e6d",
+          "estimate-7a403b38c62fcf"
+        ]
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        9214.08,
+        10574.52
+      ],
+      "section": {
+        "block": "Lemmon to Blackburn",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 60671,
+            "year": 2023,
+            "widthFt": 36
+          },
+          {
+            "id": 118065,
+            "year": 2023,
+            "widthFt": 36
+          },
+          {
+            "id": 62527,
+            "year": 2023,
+            "widthFt": 36
+          },
+          {
+            "id": 58780,
+            "year": 2023,
+            "widthFt": 36
+          },
+          {
+            "id": 42166,
+            "year": 2023,
+            "widthFt": 36
+          },
+          {
+            "id": 118063,
+            "year": 2023,
+            "widthFt": 36
+          },
+          {
+            "id": 41559,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 910661755,
+            "type": "tertiary"
+          },
+          {
+            "id": 90307336,
+            "type": "tertiary"
+          },
+          {
+            "id": 867196632,
+            "type": "tertiary"
+          },
+          {
+            "id": 867196631,
+            "type": "tertiary"
+          },
+          {
+            "id": 753746986,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60671,
+          118065,
+          62527,
+          58780,
+          42166,
+          118063,
+          41559
+        ],
+        "ways": [
+          910661755,
+          90307336,
+          867196632,
+          867196631,
+          753746986
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-haskell",
+      "from": "mckinney-haskell-start",
+      "to": "mckinney-haskell-end",
+      "trace": [
+        [
+          1243,
+          -11362
+        ],
+        [
+          1499.374,
+          -11617.258
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-3a6b7932584e6d",
+          "estimate-7a403b38c62fcf"
+        ],
+        []
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        10574.52,
+        10936.3
+      ],
+      "section": {
+        "block": "Blackburn to Haskell",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 41350,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 601191564,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41350
+        ],
+        "ways": [
+          601191564
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-cambrick",
+      "from": "mckinney-cambrick-start",
+      "to": "mckinney-cambrick-end",
+      "trace": [
+        [
+          1499.374,
+          -11617.258
+        ],
+        [
+          1575.569,
+          -11691.596
+        ],
+        [
+          1683,
+          -11732
+        ],
+        [
+          2008,
+          -12474
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [
+          "restore-53ef30470f89bc",
+          "restore-db3105740926ee"
+        ],
+        [
+          "restore-bb7be610592a5b",
+          "restore-db3105740926ee"
+        ]
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        10936.3,
+        11967.58
+      ],
+      "section": {
+        "block": "Haskell to Cambrick",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 83519,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 29218,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 441530206,
+            "type": "tertiary"
+          },
+          {
+            "id": 441530208,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          83519,
+          29218
+        ],
+        "ways": [
+          441530206,
+          441530208
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-elizabeth",
+      "from": "mckinney-elizabeth-start",
+      "to": "mckinney-elizabeth-end",
+      "trace": [
+        [
+          2008,
+          -12474
+        ],
+        [
+          2357,
+          -13255
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-bb7be610592a5b",
+          "restore-db3105740926ee"
+        ],
+        [
+          "restore-c6d6834e85343c",
+          "restore-db3105740926ee"
+        ]
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        11967.58,
+        12823.01
+      ],
+      "section": {
+        "block": "Cambrick to Elizabeth",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 28752,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 90307344,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28752
+        ],
+        "ways": [
+          90307344
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-fitzhugh",
+      "from": "mckinney-fitzhugh-start",
+      "to": "mckinney-fitzhugh-end",
+      "trace": [
+        [
+          2357,
+          -13255
+        ],
+        [
+          2689.094,
+          -14001.737
+        ],
+        [
+          2707,
+          -14042
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-c6d6834e85343c",
+          "restore-db3105740926ee"
+        ],
+        [
+          "join-a7e7b332f8c5e1",
+          "restore-db3105740926ee"
+        ],
+        [
+          "restore-db3105740926ee",
+          "restore-dff0a8ad738b66"
+        ]
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        12823.01,
+        13684.33
+      ],
+      "section": {
+        "block": "Elizabeth to Fitzhugh",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 29072,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 44160,
+            "year": 2008,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 934176663,
+            "type": "tertiary"
+          },
+          {
+            "id": 90307344,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29072,
+          44160
+        ],
+        "ways": [
+          934176663,
+          90307344
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-lee",
+      "from": "mckinney-lee-start",
+      "to": "mckinney-lee-end",
+      "trace": [
+        [
+          2707,
+          -14042
+        ],
+        [
+          2965,
+          -14615
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-db3105740926ee",
+          "restore-dff0a8ad738b66"
+        ],
+        [
+          "estimate-1c927e1c03e2ac",
+          "estimate-bc6f5bdf809ff3",
+          "restore-db3105740926ee"
+        ]
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        13684.33,
+        14312.73
+      ],
+      "section": {
+        "block": "Fitzhugh to Lee",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 10575,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1106838089,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10575
+        ],
+        "ways": [
+          1106838089
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-oliver",
+      "from": "mckinney-oliver-start",
+      "to": "mckinney-oliver-end",
+      "trace": [
+        [
+          2965,
+          -14615
+        ],
+        [
+          3227.703,
+          -15210.532
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-1c927e1c03e2ac",
+          "estimate-bc6f5bdf809ff3",
+          "restore-db3105740926ee"
+        ],
+        []
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        14312.73,
+        14963.64
+      ],
+      "section": {
+        "block": "Lee to Oliver",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 10552,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1106838089,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10552
+        ],
+        "ways": [
+          1106838089
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-armstrong",
+      "from": "mckinney-armstrong-start",
+      "to": "mckinney-armstrong-end",
+      "trace": [
+        [
+          3227.703,
+          -15210.532
+        ],
+        [
+          3494.094,
+          -15805.415
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        14963.64,
+        15615.44
+      ],
+      "section": {
+        "block": "Oliver to Armstrong",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 10289,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1106838089,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10289
+        ],
+        "ways": [
+          1106838089
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-knox",
+      "from": "mckinney-knox-start",
+      "to": "mckinney-knox-end",
+      "trace": [
+        [
+          3494.094,
+          -15805.415
+        ],
+        [
+          3751.171,
+          -16379.412
+        ],
+        [
+          3759.532,
+          -16404.045
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        15615.44,
+        16270.39
+      ],
+      "section": {
+        "block": "Armstrong to Knox",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 10300,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1106838089,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10300
+        ],
+        "ways": [
+          1106838089
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-hester",
+      "from": "mckinney-hester-start",
+      "to": "mckinney-hester-end",
+      "trace": [
+        [
+          3759.532,
+          -16404.045
+        ],
+        [
+          3770.597,
+          -16432.536
+        ],
+        [
+          4012.767,
+          -16969.091
+        ],
+        [
+          4069.076,
+          -17099.682
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        16270.39,
+        17031.84
+      ],
+      "section": {
+        "block": "Knox to Hester",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 10266,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 91242650,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          10266
+        ],
+        "ways": [
+          91242650
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-monticello",
+      "from": "mckinney-monticello-start",
+      "to": "mckinney-monticello-end",
+      "trace": [
+        [
+          4069.076,
+          -17099.682
+        ],
+        [
+          4173.21,
+          -17323.495
+        ],
+        [
+          4288.041,
+          -17584.386
+        ],
+        [
+          4441.906,
+          -17933.879
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Provisional 36 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        17031.84,
+        17945.6
+      ],
+      "section": {
+        "block": "Hester to Monticello",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 12283,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 12426,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 91242650,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          12283,
+          12426
+        ],
+        "ways": [
+          91242650
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "mckinney-harvard",
+      "from": "mckinney-harvard-start",
+      "to": "mckinney-harvard-end",
+      "trace": [
+        [
+          4441.906,
+          -17933.879
+        ],
+        [
+          4487.673,
+          -18032.813
+        ],
+        [
+          4497.17,
+          -18060.977
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Provisional 30 ft from local positive Dallas pavement or adjacent section. Later circulation and lane counts excluded.",
+      "stationFt": [
+        17945.6,
+        18084.33
+      ],
+      "section": {
+        "block": "Monticello to Harvard",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 9407,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 91242547,
+            "type": "tertiary"
+          },
+          {
+            "id": 601191576,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          9407
+        ],
+        "ways": [
+          91242547,
+          601191576
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

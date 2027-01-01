@@ -1098,7 +1098,7 @@
       "rank": 23,
       "group": 2,
       "street": "McKinney",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         3,
@@ -1136,7 +1136,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "mckinney",
+      "note": "Check MKT valuation maps and prewar and postwar guides west of Houston. Compare D104 and D444 at Field with Cochran and the displaced one-way approach. Check both faces and track plans at Bowen, the D301/4 bend at Noble and the Harvard offset to Webb and McCommas with Highland Park boundary plats.",
+      "visitor": {
+        "slug": "mckinney",
+        "name": "McKinney Avenue",
+        "type": "Avenue",
+        "story": "The 1941 directory lists Morgan Warehouse at Houston and McKinney. From there the avenue crossed Lamar, turned north at Field and passed Cole Park on the way to Knox. A 1945 aerial helps trace the turn where the freeway later changed the streets.",
+        "limits": "The map stops at Houston and Harvard. The railroad approach west of Houston and the turn beyond Harvard toward Webb and McCommas still need checking. The precise split from Cochran is uncertain. Later pavement records give us estimates for the widths.",
+        "directory": {
+          "label": "1941 warehouse listings",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1717/"
+        }
+      }
     },
     {
       "rank": 24,

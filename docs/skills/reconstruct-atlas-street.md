@@ -239,3 +239,7 @@ Compare the interior vertices of car-parry-1 with its graph chord. Retain the so
 ### Check a draft against its neighbor
 
 Test the Parry end of Exposition against the actual vertex in the Parry draft. At a divided crossing compare both pavement IDs and keep the short median link separate. Check every unmatched group against the spatial plot before joining a distant namesake.
+
+### Compare named coverage with the query bounds
+
+Check every missing road ID against the query envelope. McKinney had eleven missing north of 32.82. Expand both named searches and refresh spatial and terrain keys. Test Record, Akard, St Paul, Harwood, Olive and Pearl against the neighboring drafts. Leave displaced one-way approaches in unmatched.
