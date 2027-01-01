@@ -401,8 +401,12 @@
     },
     {
       "id": "elm-f036",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "rialto-interior-772c9867-78c7-469a-b382-7c8d701e572a",
+        "until": "2027-01-01T18:40:33.487Z"
+      }
     },
     {
       "id": "elm-f037",
