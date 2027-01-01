@@ -279,5 +279,13 @@ function elmFrontages(){
   const u=bayWidth*(i+.5+side*.135)
   trim(u,8.954+k*3.516+1.8325,.064,.128,2.195,.425,m.pale,1,true)
  }
+ // F017. Perforated panel over the broad west sash of the Palace.
+ // The grid spacing is illustrative. Keep the R3 mesh indices intact.
+ {
+  const x=frame('A8-P15',0)*1.5/8
+  rect(x,12.38,.034,1.62,.56,'c1aa8e')
+  for(let i=0;i<8;i++)for(let j=0;j<3;j++)
+   rect(x+(i-3.5)*.185,12.38+(j-1)*.153,.052,.094,.082,'756253')
+ }
  return m.finish()
 }
