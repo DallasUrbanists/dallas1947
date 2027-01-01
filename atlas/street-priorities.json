@@ -1889,7 +1889,7 @@
       "rank": 39,
       "group": 2,
       "street": "Seventh",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         2,
@@ -1916,7 +1916,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "note": "27 sections. Compare the Edgefield and Tyler turns on operating sheets. Date the Crawford approach from opening records. Check Lancaster, the freeway cut, Cliff and the Denley end against acquisition plans and the Ewing to Miller paving file, ordinance index p.53. Exclude three distant western ways.",
+      "draft": "seventh",
+      "visitor": {
+        "slug": "seventh",
+        "name": "Seventh Street",
+        "type": "Street",
+        "story": "Oak Cliff had two stretches of Seventh. West Seventh ran from Beckley to Rosemont. The streetcar turned toward Edgefield before the road ended. East Seventh began at Patton and continued past Eads toward Miller Avenue, renamed North Denley Drive.",
+        "limits": "The map leaves the two streets apart. The modern curve from Beckley toward Davis may be later. East of Marsalis, the missing block, the freeway crossing and the last two blocks to Denley are estimates. The position of Cliff is approximate.",
+        "directory": {
+          "label": "1927 directory for both runs",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2196/"
+        }
+      }
     },
     {
       "rank": 40,

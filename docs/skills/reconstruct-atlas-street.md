@@ -303,3 +303,7 @@ At Lindsley compare 7007 on both sides of 1947. Bound the last block separately 
 ### Keep the transfer out of the street length
 
 At Myrtle compare both ends of p46-exline against the fitted runs. Use fittedRun to retain intermediate vertices and reject a missed last point. Check each address range against the street names on the pavement. The first 2700 record begins at Grand, halfway to Park Row lies an alley. Check the heading against the final crossing before joining a later private road.
+
+### Check directional names separately from the spelling
+
+Query both 7th and Seventh. Test the East and West pavement labels on every matched block. Review unmatched ways by position even when their names fit. Three ways west of longitude −96.93 lie outside Oak Cliff. At the old Miller end, check the rename and the last two address ranges before extending to Denley.

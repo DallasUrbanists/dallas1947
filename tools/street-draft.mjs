@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ seventh:[null],
  myrtle:[null],
  lindsley:[null],
  colonial:[null],
@@ -52,7 +53,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -804,6 +805,38 @@ if(slug==='myrtle'){
  gaps[1].reason='Modern 4800 and 4900 block lines diverge near the Hastings listing. Check the subdivision plat.'
 }
 
+if(slug==='seventh'){
+ direction='West from Beckley to Rosemont, then east from Patton to Denley'
+ checkRoadCoverage()
+ checkNamedWays(/^(East|West) (7th|Seventh) Street$/)
+ const west='1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.'
+ pavementRun('Beckley',[['Zang',50028],['Madison',50022,85166,50023],['Bishop',110131,110130],['Adams',49947],['Llewellyn',49949,86353],['Van Buren',49956],['Vernon',50033],['Tyler',50042,110132],['Polk',49653,119495],['Willomet',49651],['Winnetka',91072,49654],['Clinton',91073,49307],['Edgefield',61319,91074],['Windomere',91075,61320],['Montclair',91076,68589],['Rosemont',68591,49855]],west,'Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.')
+ checkVertex('edgefield','seventh',proxy(91074).at(-1))
+ assert(distance(proxy(91074).at(-1),[-13604,10404])<5)
+ for(const [i,width] of [[0,36],[1,36],[2,36],[13,30],[14,30],[15,35]]){
+  segments[i].width=width
+  segments[i].basis='Local Dallas two-way pavement analogue. Period curbs, grade, walks and access uncertain.'
+ }
+ const east='1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2196/ Patton to Miller via Eads and Cliff. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1696/ Miller to North Denley name change. Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2164/ Patton heading. Ordinance index pp.45,46,53,61.'
+ const note='Separate East Seventh from West. Exclude 1975 and 1987 Crawford approach pending opening records. Follow eb8ce433288557 and bridge the missing 600 block by printed order. Check Lancaster and both faces on addition plats.'
+ fittedRun('Patton',input.network.roads[input.network.ids.indexOf('estimate-eb8ce433288557')][5],[['Denver',1,49622],['Lake Cliff',2,49619],['Starr',3,49616],['Lansing',4,48767],['Marsalis',6,58501,58834]],east,note)
+ const to=chain('Marsalis',[-4870,9029],east,note)
+ to('Lancaster',proxy(87983)[0],[])
+ to('Ewing',proxy(49506).at(-1),[87983,49506],[proxy(87983).at(-1)])
+ to('Jefferson',proxy(59459).at(-1),[87982,59459],[proxy(87982).at(-1)])
+ checkVertex('jeffersonblvd','seventh',proxy(59459).at(-1))
+ to('Eads',proxy(49743).at(-1),[48753,49743],[proxy(48753).at(-1),proxy(49743)[0]],'Join the divided Jefferson crossing and the later freeway cut by street order and the two surviving stubs. Check Miller paving and freeway acquisition sheets before fixing grade or access.')
+ const denley=[-1750.8,9025],eads=proxy(49743).at(-1)
+ const line=input.network.roads[input.network.ids.indexOf('estimate-19208849cae7e4')][5]
+ assert(line[14][1]>denley[1]&&line[15][1]<denley[1])
+ const lost='Continue the Eads bearing to North Denley estimate 19208849cae7e4. Halve the distance at Cliff using the 1100 and 1200 listings. Check both lots and the end at Miller on a pre-clearance plat.'
+ to('Cliff',denley.map((v,i)=>(v+eads[i])/2),[],[],lost)
+ to('Denley',denley,[],[],lost)
+ for(const s of segments.slice(16)){s.width=30;s.basis='30 ft East Seventh pavement proxy. Period grade, walks, access and curbs unknown. No streetcar extension inferred.'}
+ checkTail([49981,50027])
+ gaps[0].reason='Separate directory runs. No connection inferred from Rosemont to Patton or via Crawford.'
+}
+
 if(slug==='cole'){
  direction='Cedar Springs toward Harvard'
  checkRoadCoverage()
@@ -1018,7 +1051,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={myrtle:[234.76,45.23],lindsley:[],colonial:[298.21,217.59],colorado:[],cedarsprings:[1522.66],cole:[239.71],matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={seventh:[8539.37],myrtle:[234.76,45.23],lindsley:[],colonial:[298.21,217.59],colorado:[],cedarsprings:[1522.66],cole:[239.71],matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -1233,6 +1266,13 @@ if(slug==='jeffersonblvd'){
  }
 }
 
+if(slug==='seventh'){
+ assert.deepEqual([...unmatched.ways].sort((a,b)=>a-b),[9971489,10002151,10002160])
+ assert(osm.ways.filter(w=>unmatched.ways.includes(w.way)).every(w=>w.geometry.every(p=>p[0]<-96.93)))
+ for(const [i,s] of segments.entries())for(const id of s.comparison.pavement){
+  assert.equal(city.pavement.find(p=>p.sb_id===id).name,i<16?'W 7TH ST':'E 7TH ST')
+ }
+}
 if(slug==='bowen')assert.deepEqual(unmatched.pavement,[])
 if(slug==='haskell')assert.deepEqual(segments.flatMap(s=>s.section.readings.filter(r=>r.widthFt===null).map(r=>r.id)),[43675])
 if(slug==='colonial'){
