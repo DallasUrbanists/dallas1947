@@ -1,0 +1,3426 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      93375,
+      28792,
+      65823,
+      65822,
+      41519,
+      29554,
+      84195,
+      108260,
+      45111,
+      82664
+    ],
+    "ways": [
+      9990792,
+      1215139046
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Pacific to Swiss, then the separate parkway from Henderson to Skillman",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "bryan-ervay",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Follow trace-bryan. Keep the later CBD rail mall, paired access lanes and pedestrian ways out of 1947. Check parking and track access against ordinance index pp.64,75 and engineering sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-st-paul",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Follow trace-bryan. Keep the later CBD rail mall, paired access lanes and pedestrian ways out of 1947. Check parking and track access against ordinance index pp.64,75 and engineering sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-harwood",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Follow trace-bryan. Keep the later CBD rail mall, paired access lanes and pedestrian ways out of 1947. Check parking and track access against ordinance index pp.64,75 and engineering sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-olive",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Follow trace-bryan. Keep the later CBD rail mall, paired access lanes and pedestrian ways out of 1947. Check parking and track access against ordinance index pp.64,75 and engineering sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-pearl",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Follow trace-bryan. Keep the later CBD rail mall, paired access lanes and pedestrian ways out of 1947. Check parking and track access against ordinance index pp.64,75 and engineering sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-crockett",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Follow trace-bryan. Keep the later CBD rail mall, paired access lanes and pedestrian ways out of 1947. Check parking and track access against ordinance index pp.64,75 and engineering sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-leonard",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Follow trace-bryan. Keep the later CBD rail mall, paired access lanes and pedestrian ways out of 1947. Check parking and track access against ordinance index pp.64,75 and engineering sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-hawkins-vicinity",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Follow trace-bryan. Keep the later CBD rail mall, paired access lanes and pedestrian ways out of 1947. Check parking and track access against ordinance index pp.64,75 and engineering sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-boll",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Interpolate across the later freeway between trace-bryan and 8978af786b9da4. Check Central and Cantegral on pre-expressway plats. D35 turn uncertain.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-texas",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-allen",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-liberty",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-hall-vicinity",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-skiles",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-sanborn",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-mccoy",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-villars",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-adair",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-pecos",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-washington",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-st-joseph",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-caddo",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-apple",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-haskell",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-mckell",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-peak",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-burlew",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-carroll",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-holly",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-annex",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-grigsby",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-prairie",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-fitzhugh",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-bennett",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-garrett",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-munger",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-matilda",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 0df64d9dfac590 and the 1956 Dallas line as a proxy to Swiss. Check the Greenville fork and Swiss crossing against 1947 plats. Do not count the short western spur twice.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-dumas",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 0df64d9dfac590 and the 1956 Dallas line as a proxy to Swiss. Check the Greenville fork and Swiss crossing against 1947 plats. Do not count the short western spur twice.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-live-oak",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 0df64d9dfac590 and the 1956 Dallas line as a proxy to Swiss. Check the Greenville fork and Swiss crossing against 1947 plats. Do not count the short western spur twice.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-hubert",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 0df64d9dfac590 and the 1956 Dallas line as a proxy to Swiss. Check the Greenville fork and Swiss crossing against 1947 plats. Do not count the short western spur twice.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-parkmont",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 0df64d9dfac590 and the 1956 Dallas line as a proxy to Swiss. Check the Greenville fork and Swiss crossing against 1947 plats. Do not count the short western spur twice.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-swiss",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Use 0df64d9dfac590 and the 1956 Dallas line as a proxy to Swiss. Check the Greenville fork and Swiss crossing against 1947 plats. Do not count the short western spur twice.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-greenville",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Separate parallel street bbcea10b8ed4ca with routes 20 and 22 at Beacon. Construction year 1947 lacks month. Check paving acceptance and the 6200–6400 extension to La Vista and Oram before extending beyond Skillman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-matilda-on-bryan-parkway",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Separate parallel street bbcea10b8ed4ca with routes 20 and 22 at Beacon. Construction year 1947 lacks month. Check paving acceptance and the 6200–6400 extension to La Vista and Oram before extending beyond Skillman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-hubert-on-bryan-parkway",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Separate parallel street bbcea10b8ed4ca with routes 20 and 22 at Beacon. Construction year 1947 lacks month. Check paving acceptance and the 6200–6400 extension to La Vista and Oram before extending beyond Skillman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-live-oak-on-bryan-parkway",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Separate parallel street bbcea10b8ed4ca with routes 20 and 22 at Beacon. Construction year 1947 lacks month. Check paving acceptance and the 6200–6400 extension to La Vista and Oram before extending beyond Skillman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-beacon",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Separate parallel street bbcea10b8ed4ca with routes 20 and 22 at Beacon. Construction year 1947 lacks month. Check paving acceptance and the 6200–6400 extension to La Vista and Oram before extending beyond Skillman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-glendale",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Separate parallel street bbcea10b8ed4ca with routes 20 and 22 at Beacon. Construction year 1947 lacks month. Check paving acceptance and the 6200–6400 extension to La Vista and Oram before extending beyond Skillman.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bryan-skillman",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.",
+      "note": "Separate parallel street bbcea10b8ed4ca with routes 20 and 22 at Beacon. Construction year 1947 lacks month. Check paving acceptance and the 6200–6400 extension to La Vista and Oram before extending beyond Skillman.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "bryan-ervay",
+      "from": "bryan-ervay-start",
+      "to": "bryan-ervay-end",
+      "trace": [
+        [
+          47,
+          -1648
+        ],
+        [
+          466,
+          -2031
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "dt-pacific-akardn-ervay",
+          "trace-bryan"
+        ],
+        [
+          "trace-bryan",
+          "trace-ervay"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        0,
+        567.67
+      ],
+      "section": {
+        "block": "Pacific to Ervay",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 59214,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 62582,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 1215115269,
+            "type": "footway"
+          },
+          {
+            "id": 1029614404,
+            "type": "footway"
+          },
+          {
+            "id": 1215139048,
+            "type": "footway"
+          },
+          {
+            "id": 202261268,
+            "type": "footway"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59214,
+          62582
+        ],
+        "ways": [
+          1215115269,
+          1029614404,
+          1215139048,
+          202261268
+        ],
+        "cbd": [
+          "1005.01"
+        ]
+      }
+    },
+    {
+      "id": "bryan-st-paul",
+      "from": "bryan-st-paul-start",
+      "to": "bryan-st-paul-end",
+      "trace": [
+        [
+          466,
+          -2031
+        ],
+        [
+          692,
+          -2264
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-bryan",
+          "trace-ervay"
+        ],
+        [
+          "trace-bryan",
+          "trace-paul"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        567.67,
+        892.27
+      ],
+      "section": {
+        "block": "Ervay to St Paul",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 110633,
+            "year": null,
+            "widthFt": 33
+          },
+          {
+            "id": 86964,
+            "year": null,
+            "widthFt": 33
+          },
+          {
+            "id": 110634,
+            "year": null,
+            "widthFt": 33
+          },
+          {
+            "id": 62583,
+            "year": null,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1215115271,
+            "type": "footway"
+          },
+          {
+            "id": 1215115264,
+            "type": "footway"
+          },
+          {
+            "id": 1317301582,
+            "type": "unclassified"
+          },
+          {
+            "id": 1215139047,
+            "type": "footway"
+          },
+          {
+            "id": 1215139048,
+            "type": "footway"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          110633,
+          86964,
+          110634,
+          62583
+        ],
+        "ways": [
+          1215115271,
+          1215115264,
+          1317301582,
+          1215139047,
+          1215139048
+        ],
+        "cbd": [
+          "1005.02"
+        ]
+      }
+    },
+    {
+      "id": "bryan-harwood",
+      "from": "bryan-harwood-start",
+      "to": "bryan-harwood-end",
+      "trace": [
+        [
+          692,
+          -2264
+        ],
+        [
+          984,
+          -2578
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-bryan",
+          "trace-paul"
+        ],
+        [
+          "trace-bryan",
+          "trace-harwood"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        892.27,
+        1321.06
+      ],
+      "section": {
+        "block": "St Paul to Harwood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61154,
+            "year": null,
+            "widthFt": 27
+          },
+          {
+            "id": 86965,
+            "year": null,
+            "widthFt": 27
+          }
+        ],
+        "access": [
+          {
+            "id": 1215115272,
+            "type": "footway"
+          },
+          {
+            "id": 366360997,
+            "type": "path"
+          },
+          {
+            "id": 1215179468,
+            "type": "footway"
+          },
+          {
+            "id": 1215115271,
+            "type": "footway"
+          },
+          {
+            "id": 441530383,
+            "type": "footway"
+          },
+          {
+            "id": 1215115265,
+            "type": "footway"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61154,
+          86965
+        ],
+        "ways": [
+          1215115272,
+          366360997,
+          1215179468,
+          1215115271,
+          441530383,
+          1215115265
+        ],
+        "cbd": [
+          "1005.03"
+        ]
+      }
+    },
+    {
+      "id": "bryan-olive",
+      "from": "bryan-olive-start",
+      "to": "bryan-olive-end",
+      "trace": [
+        [
+          984,
+          -2578
+        ],
+        [
+          1224,
+          -2877
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-bryan",
+          "trace-harwood"
+        ],
+        [
+          "trace-bryan",
+          "trace-olive"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        1321.06,
+        1704.47
+      ],
+      "section": {
+        "block": "Harwood to Olive",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 86966,
+            "year": null,
+            "widthFt": 26
+          },
+          {
+            "id": 43668,
+            "year": 2008,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1215115274,
+            "type": "footway"
+          },
+          {
+            "id": 1215115273,
+            "type": "path"
+          },
+          {
+            "id": 1215159500,
+            "type": "footway"
+          },
+          {
+            "id": 1215115272,
+            "type": "footway"
+          },
+          {
+            "id": 1215179467,
+            "type": "footway"
+          },
+          {
+            "id": 1215179468,
+            "type": "footway"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          86966,
+          43668
+        ],
+        "ways": [
+          1215115274,
+          1215115273,
+          1215159500,
+          1215115272,
+          1215179467,
+          1215179468
+        ],
+        "cbd": [
+          "1005.05",
+          "1005.04"
+        ]
+      }
+    },
+    {
+      "id": "bryan-pearl",
+      "from": "bryan-pearl-start",
+      "to": "bryan-pearl-end",
+      "trace": [
+        [
+          1224,
+          -2877
+        ],
+        [
+          1440,
+          -3035
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-bryan",
+          "trace-olive"
+        ],
+        [
+          "trace-bryan",
+          "trace-pearl"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        1704.47,
+        1972.09
+      ],
+      "section": {
+        "block": "Olive to Pearl",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 82636,
+            "year": 2017,
+            "widthFt": 10
+          },
+          {
+            "id": 110635,
+            "year": 2017,
+            "widthFt": 10
+          }
+        ],
+        "access": [
+          {
+            "id": 1215115276,
+            "type": "footway"
+          },
+          {
+            "id": 72323856,
+            "type": "unclassified"
+          },
+          {
+            "id": 915475795,
+            "type": "unclassified"
+          },
+          {
+            "id": 1215115275,
+            "type": "path"
+          },
+          {
+            "id": 915475794,
+            "type": "unclassified"
+          },
+          {
+            "id": 1215115274,
+            "type": "footway"
+          },
+          {
+            "id": 1443655667,
+            "type": "footway"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          82636,
+          110635
+        ],
+        "ways": [
+          1215115276,
+          72323856,
+          915475795,
+          1215115275,
+          915475794,
+          1215115274,
+          1443655667
+        ],
+        "cbd": [
+          "1005.05"
+        ]
+      }
+    },
+    {
+      "id": "bryan-crockett",
+      "from": "bryan-crockett-start",
+      "to": "bryan-crockett-end",
+      "trace": [
+        [
+          1440,
+          -3035
+        ],
+        [
+          1729,
+          -3363
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-bryan",
+          "trace-pearl"
+        ],
+        [
+          "estimate-d2ba12452217dd",
+          "trace-bryan"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        1972.09,
+        2409.24
+      ],
+      "section": {
+        "block": "Pearl to Crockett",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45112,
+            "year": 2017,
+            "widthFt": 10
+          },
+          {
+            "id": 45182,
+            "year": 2017,
+            "widthFt": 10
+          }
+        ],
+        "access": [
+          {
+            "id": 9997832,
+            "type": "unclassified"
+          },
+          {
+            "id": 1215115276,
+            "type": "footway"
+          },
+          {
+            "id": 1427421596,
+            "type": "unclassified"
+          },
+          {
+            "id": 1427421592,
+            "type": "unclassified"
+          },
+          {
+            "id": 1427421593,
+            "type": "unclassified"
+          },
+          {
+            "id": 72323856,
+            "type": "unclassified"
+          },
+          {
+            "id": 915475795,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45112,
+          45182
+        ],
+        "ways": [
+          9997832,
+          1215115276,
+          1427421596,
+          1427421592,
+          1427421593,
+          72323856,
+          915475795
+        ],
+        "cbd": [
+          "1005.06"
+        ]
+      }
+    },
+    {
+      "id": "bryan-leonard",
+      "from": "bryan-leonard-start",
+      "to": "bryan-leonard-end",
+      "trace": [
+        [
+          1729,
+          -3363
+        ],
+        [
+          1874,
+          -3506
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-d2ba12452217dd",
+          "trace-bryan"
+        ],
+        [
+          "estimate-b116a3b49f2f81",
+          "trace-bryan"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        2409.24,
+        2612.89
+      ],
+      "section": {
+        "block": "Crockett to Leonard",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44573,
+            "year": 2017,
+            "widthFt": 10
+          },
+          {
+            "id": 45183,
+            "year": 2017,
+            "widthFt": 10
+          }
+        ],
+        "access": [
+          {
+            "id": 9997832,
+            "type": "unclassified"
+          },
+          {
+            "id": 72323991,
+            "type": "unclassified"
+          },
+          {
+            "id": 1427421596,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44573,
+          45183
+        ],
+        "ways": [
+          9997832,
+          72323991,
+          1427421596
+        ],
+        "cbd": [
+          "1005.07"
+        ]
+      }
+    },
+    {
+      "id": "bryan-hawkins-vicinity",
+      "from": "bryan-hawkins-vicinity-start",
+      "to": "bryan-hawkins-vicinity-end",
+      "trace": [
+        [
+          1874,
+          -3506
+        ],
+        [
+          2181,
+          -3716
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-b116a3b49f2f81",
+          "trace-bryan"
+        ],
+        [
+          "trace-bryan"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        2612.89,
+        2984.85
+      ],
+      "section": {
+        "block": "Leonard to Hawkins vicinity",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31634,
+            "year": 2025,
+            "widthFt": 10
+          }
+        ],
+        "access": [
+          {
+            "id": 72323991,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31634
+        ],
+        "ways": [
+          72323991
+        ],
+        "cbd": [
+          "1005.09",
+          "1005.08"
+        ]
+      }
+    },
+    {
+      "id": "bryan-boll",
+      "from": "bryan-boll-start",
+      "to": "bryan-boll-end",
+      "trace": [
+        [
+          2181,
+          -3716
+        ],
+        [
+          2649,
+          -4233
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-bryan"
+        ],
+        [
+          "estimate-8978af786b9da4"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        2984.85,
+        3682.21
+      ],
+      "section": {
+        "block": "Hawkins vicinity to Boll",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 72335316,
+            "type": "unclassified"
+          },
+          {
+            "id": 72323991,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          72335316,
+          72323991
+        ],
+        "cbd": [
+          "1005.09"
+        ]
+      }
+    },
+    {
+      "id": "bryan-texas",
+      "from": "bryan-texas-start",
+      "to": "bryan-texas-end",
+      "trace": [
+        [
+          2649,
+          -4233
+        ],
+        [
+          2940,
+          -4498
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-8978af786b9da4"
+        ],
+        [
+          "estimate-3b1fc8924daf2f",
+          "estimate-8978af786b9da4"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        3682.21,
+        4075.79
+      ],
+      "section": {
+        "block": "Boll to Texas",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45428,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 45429,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1462173090,
+            "type": "tertiary"
+          },
+          {
+            "id": 1462173091,
+            "type": "tertiary"
+          },
+          {
+            "id": 1268705175,
+            "type": "tertiary"
+          },
+          {
+            "id": 1483992469,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45428,
+          45429
+        ],
+        "ways": [
+          1462173090,
+          1462173091,
+          1268705175,
+          1483992469
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-allen",
+      "from": "bryan-allen-start",
+      "to": "bryan-allen-end",
+      "trace": [
+        [
+          2940,
+          -4498
+        ],
+        [
+          3156,
+          -4705
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-3b1fc8924daf2f",
+          "estimate-8978af786b9da4"
+        ],
+        [
+          "estimate-49729cd5716aa7",
+          "estimate-8978af786b9da4"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        4075.79,
+        4374.96
+      ],
+      "section": {
+        "block": "Texas to Allen",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44525,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 91319981,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44525
+        ],
+        "ways": [
+          91319981
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-liberty",
+      "from": "bryan-liberty-start",
+      "to": "bryan-liberty-end",
+      "trace": [
+        [
+          3156,
+          -4705
+        ],
+        [
+          3374,
+          -4920
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-49729cd5716aa7",
+          "estimate-8978af786b9da4"
+        ],
+        [
+          "estimate-7110ba840872cb",
+          "estimate-8978af786b9da4"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        4374.96,
+        4681.15
+      ],
+      "section": {
+        "block": "Allen to Liberty",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 43858,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 43856,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 91319981,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43858,
+          43856
+        ],
+        "ways": [
+          91319981
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-hall-vicinity",
+      "from": "bryan-hall-vicinity-start",
+      "to": "bryan-hall-vicinity-end",
+      "trace": [
+        [
+          3374,
+          -4920
+        ],
+        [
+          3714,
+          -5259
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-7110ba840872cb",
+          "estimate-8978af786b9da4"
+        ],
+        [
+          "estimate-8978af786b9da4"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        4681.15,
+        5161.27
+      ],
+      "section": {
+        "block": "Liberty to Hall vicinity",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 64543,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 64615,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 64616,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 64617,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 91319981,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64543,
+          64615,
+          64616,
+          64617
+        ],
+        "ways": [
+          91319981
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-skiles",
+      "from": "bryan-skiles-start",
+      "to": "bryan-skiles-end",
+      "trace": [
+        [
+          3714,
+          -5259
+        ],
+        [
+          3824,
+          -5361
+        ],
+        [
+          3963,
+          -5501
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-8978af786b9da4"
+        ],
+        [
+          "estimate-cb6ec491917648"
+        ],
+        [
+          "estimate-0f681216a3bd95",
+          "estimate-cb6ec491917648"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        5161.27,
+        5508.57
+      ],
+      "section": {
+        "block": "Hall vicinity to Skiles",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31191,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 43661,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1088544050,
+            "type": "tertiary"
+          },
+          {
+            "id": 1483992472,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31191,
+          43661
+        ],
+        "ways": [
+          1088544050,
+          1483992472
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-sanborn",
+      "from": "bryan-sanborn-start",
+      "to": "bryan-sanborn-end",
+      "trace": [
+        [
+          3963,
+          -5501
+        ],
+        [
+          4259,
+          -5796
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0f681216a3bd95",
+          "estimate-cb6ec491917648"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        5508.57,
+        5926.47
+      ],
+      "section": {
+        "block": "Skiles to Sanborn",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 108261,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 30584,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 30984,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1088544050,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          108261,
+          30584,
+          30984
+        ],
+        "ways": [
+          1088544050
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-mccoy",
+      "from": "bryan-mccoy-start",
+      "to": "bryan-mccoy-end",
+      "trace": [
+        [
+          4259,
+          -5796
+        ],
+        [
+          4403,
+          -5938
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-cb6ec491917648",
+          "estimate-f9fb172e3531b0"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        5926.47,
+        6128.71
+      ],
+      "section": {
+        "block": "Sanborn to McCoy",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31052,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1088544050,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31052
+        ],
+        "ways": [
+          1088544050
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-villars",
+      "from": "bryan-villars-start",
+      "to": "bryan-villars-end",
+      "trace": [
+        [
+          4403,
+          -5938
+        ],
+        [
+          4569,
+          -6105
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-cb6ec491917648",
+          "estimate-f9fb172e3531b0"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        6128.71,
+        6364.18
+      ],
+      "section": {
+        "block": "McCoy to Villars",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30928,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1088544050,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30928
+        ],
+        "ways": [
+          1088544050
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-adair",
+      "from": "bryan-adair-start",
+      "to": "bryan-adair-end",
+      "trace": [
+        [
+          4569,
+          -6105
+        ],
+        [
+          4694,
+          -6228
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        6364.18,
+        6539.54
+      ],
+      "section": {
+        "block": "Villars to Adair",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30743,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1088544050,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30743
+        ],
+        "ways": [
+          1088544050
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-pecos",
+      "from": "bryan-pecos-start",
+      "to": "bryan-pecos-end",
+      "trace": [
+        [
+          4694,
+          -6228
+        ],
+        [
+          4863,
+          -6390
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        6539.54,
+        6773.65
+      ],
+      "section": {
+        "block": "Adair to Pecos",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 64939,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 64940,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1554056583,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64939,
+          64940
+        ],
+        "ways": [
+          1554056583
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-washington",
+      "from": "bryan-washington-start",
+      "to": "bryan-washington-end",
+      "trace": [
+        [
+          4863,
+          -6390
+        ],
+        [
+          5025,
+          -6547
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-a4c9f44af4833c",
+          "estimate-cb6ec491917648"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        6773.65,
+        6999.24
+      ],
+      "section": {
+        "block": "Pecos to Washington",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 64947,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 64951,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 64952,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1262590410,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64947,
+          64951,
+          64952
+        ],
+        "ways": [
+          1262590410
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-st-joseph",
+      "from": "bryan-st-joseph-start",
+      "to": "bryan-st-joseph-end",
+      "trace": [
+        [
+          5025,
+          -6547
+        ],
+        [
+          5161,
+          -6680
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-a4c9f44af4833c",
+          "estimate-cb6ec491917648"
+        ],
+        [
+          "estimate-45c2cc26e5d0ac",
+          "estimate-cb6ec491917648"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        6999.24,
+        7189.47
+      ],
+      "section": {
+        "block": "Washington to St Joseph",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30546,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 625082194,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30546
+        ],
+        "ways": [
+          625082194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-caddo",
+      "from": "bryan-caddo-start",
+      "to": "bryan-caddo-end",
+      "trace": [
+        [
+          5161,
+          -6680
+        ],
+        [
+          5287,
+          -6803
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-45c2cc26e5d0ac",
+          "estimate-cb6ec491917648"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        7189.47,
+        7365.55
+      ],
+      "section": {
+        "block": "St Joseph to Caddo",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30206,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 625082194,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30206
+        ],
+        "ways": [
+          625082194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-apple",
+      "from": "bryan-apple-start",
+      "to": "bryan-apple-end",
+      "trace": [
+        [
+          5287,
+          -6803
+        ],
+        [
+          5523,
+          -7036
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-cb6ec491917648",
+          "estimate-ed53e9bb63c1cd"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        7365.55,
+        7697.19
+      ],
+      "section": {
+        "block": "Caddo to Apple",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30715,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 625082194,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30715
+        ],
+        "ways": [
+          625082194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-haskell",
+      "from": "bryan-haskell-start",
+      "to": "bryan-haskell-end",
+      "trace": [
+        [
+          5523,
+          -7036
+        ],
+        [
+          5757,
+          -7263
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-cb6ec491917648",
+          "estimate-ed53e9bb63c1cd"
+        ],
+        [
+          "estimate-0feeb0a4535315",
+          "estimate-cb6ec491917648"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        7697.19,
+        8023.2
+      ],
+      "section": {
+        "block": "Apple to Haskell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30614,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 625082194,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30614
+        ],
+        "ways": [
+          625082194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-mckell",
+      "from": "bryan-mckell-start",
+      "to": "bryan-mckell-end",
+      "trace": [
+        [
+          5757,
+          -7263
+        ],
+        [
+          6010,
+          -7516
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0feeb0a4535315",
+          "estimate-cb6ec491917648"
+        ],
+        [
+          "estimate-4c3e0a66cf92d8",
+          "estimate-cb6ec491917648"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        8023.2,
+        8381
+      ],
+      "section": {
+        "block": "Haskell to McKell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30375,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 625082194,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30375
+        ],
+        "ways": [
+          625082194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-peak",
+      "from": "bryan-peak-start",
+      "to": "bryan-peak-end",
+      "trace": [
+        [
+          6010,
+          -7516
+        ],
+        [
+          6265,
+          -7763
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-4c3e0a66cf92d8",
+          "estimate-cb6ec491917648"
+        ],
+        [
+          "estimate-0732d6689aa5b7",
+          "estimate-cb6ec491917648"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        8381,
+        8736.01
+      ],
+      "section": {
+        "block": "McKell to Peak",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90649,
+            "year": 2025,
+            "widthFt": 46
+          },
+          {
+            "id": 30336,
+            "year": 2025,
+            "widthFt": 46
+          }
+        ],
+        "access": [
+          {
+            "id": 625082194,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90649,
+          30336
+        ],
+        "ways": [
+          625082194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-burlew",
+      "from": "bryan-burlew-start",
+      "to": "bryan-burlew-end",
+      "trace": [
+        [
+          6265,
+          -7763
+        ],
+        [
+          6533,
+          -8025
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0732d6689aa5b7",
+          "estimate-cb6ec491917648"
+        ],
+        [
+          "estimate-85baf2dcc10156",
+          "estimate-cb6ec491917648"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        8736.01,
+        9110.8
+      ],
+      "section": {
+        "block": "Peak to Burlew",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30411,
+            "year": 2025,
+            "widthFt": 46
+          }
+        ],
+        "access": [
+          {
+            "id": 625082194,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30411
+        ],
+        "ways": [
+          625082194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-carroll",
+      "from": "bryan-carroll-start",
+      "to": "bryan-carroll-end",
+      "trace": [
+        [
+          6533,
+          -8025
+        ],
+        [
+          6793,
+          -8280
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-85baf2dcc10156",
+          "estimate-cb6ec491917648"
+        ],
+        [
+          "estimate-8c90e9505fa9a0",
+          "estimate-cb6ec491917648"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        9110.8,
+        9474.98
+      ],
+      "section": {
+        "block": "Burlew to Carroll",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30392,
+            "year": 2025,
+            "widthFt": 46
+          }
+        ],
+        "access": [
+          {
+            "id": 625082194,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30392
+        ],
+        "ways": [
+          625082194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-holly",
+      "from": "bryan-holly-start",
+      "to": "bryan-holly-end",
+      "trace": [
+        [
+          6793,
+          -8280
+        ],
+        [
+          7014,
+          -8499
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-8c90e9505fa9a0",
+          "estimate-cb6ec491917648"
+        ],
+        [
+          "estimate-9fe1f4b2645ea7",
+          "estimate-cb6ec491917648"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        9474.98,
+        9786.11
+      ],
+      "section": {
+        "block": "Carroll to Holly",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30067,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 625082194,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30067
+        ],
+        "ways": [
+          625082194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-annex",
+      "from": "bryan-annex-start",
+      "to": "bryan-annex-end",
+      "trace": [
+        [
+          7014,
+          -8499
+        ],
+        [
+          7224,
+          -8708
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-9fe1f4b2645ea7",
+          "estimate-cb6ec491917648"
+        ],
+        [
+          "estimate-3a58d9a6f23f48",
+          "estimate-cb6ec491917648"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        9786.11,
+        10082.39
+      ],
+      "section": {
+        "block": "Holly to Annex",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30057,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 625082194,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30057
+        ],
+        "ways": [
+          625082194
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-grigsby",
+      "from": "bryan-grigsby-start",
+      "to": "bryan-grigsby-end",
+      "trace": [
+        [
+          7224,
+          -8708
+        ],
+        [
+          7614,
+          -9092
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-3a58d9a6f23f48",
+          "estimate-cb6ec491917648"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        10082.39,
+        10629.71
+      ],
+      "section": {
+        "block": "Annex to Grigsby",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30031,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1056004897,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30031
+        ],
+        "ways": [
+          1056004897
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-prairie",
+      "from": "bryan-prairie-start",
+      "to": "bryan-prairie-end",
+      "trace": [
+        [
+          7614,
+          -9092
+        ],
+        [
+          7840,
+          -9316
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-4bcbf266d3c502",
+          "estimate-cb6ec491917648"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        10629.71,
+        10947.91
+      ],
+      "section": {
+        "block": "Grigsby to Prairie",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30112,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 963683661,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30112
+        ],
+        "ways": [
+          963683661
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-fitzhugh",
+      "from": "bryan-fitzhugh-start",
+      "to": "bryan-fitzhugh-end",
+      "trace": [
+        [
+          7840,
+          -9316
+        ],
+        [
+          8066,
+          -9538
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-4bcbf266d3c502",
+          "estimate-cb6ec491917648"
+        ],
+        [
+          "estimate-b5599c84898cc5",
+          "estimate-cb6ec491917648"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        10947.91,
+        11264.7
+      ],
+      "section": {
+        "block": "Prairie to Fitzhugh",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29726,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 963683661,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29726
+        ],
+        "ways": [
+          963683661
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-bennett",
+      "from": "bryan-bennett-start",
+      "to": "bryan-bennett-end",
+      "trace": [
+        [
+          8066,
+          -9538
+        ],
+        [
+          8415,
+          -9882
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-b5599c84898cc5",
+          "estimate-cb6ec491917648"
+        ],
+        [
+          "estimate-25140f2f50a367",
+          "estimate-cb6ec491917648"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        11264.7,
+        11754.74
+      ],
+      "section": {
+        "block": "Fitzhugh to Bennett",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30013,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 963683661,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30013
+        ],
+        "ways": [
+          963683661
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-garrett",
+      "from": "bryan-garrett-start",
+      "to": "bryan-garrett-end",
+      "trace": [
+        [
+          8415,
+          -9882
+        ],
+        [
+          8782,
+          -10246
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-25140f2f50a367",
+          "estimate-cb6ec491917648"
+        ],
+        [
+          "estimate-ad3ea1e76238a4",
+          "estimate-cb6ec491917648"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        11754.74,
+        12271.64
+      ],
+      "section": {
+        "block": "Bennett to Garrett",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29942,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1421666739,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29942
+        ],
+        "ways": [
+          1421666739
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-munger",
+      "from": "bryan-munger-start",
+      "to": "bryan-munger-end",
+      "trace": [
+        [
+          8782,
+          -10246
+        ],
+        [
+          9125,
+          -10589
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-ad3ea1e76238a4",
+          "estimate-cb6ec491917648"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        12271.64,
+        12756.72
+      ],
+      "section": {
+        "block": "Garrett to Munger",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29776,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1421666739,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29776
+        ],
+        "ways": [
+          1421666739
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-matilda",
+      "from": "bryan-matilda-start",
+      "to": "bryan-matilda-end",
+      "trace": [
+        [
+          9125,
+          -10589
+        ],
+        [
+          9217,
+          -10669
+        ],
+        [
+          9610,
+          -10668
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        12756.72,
+        13271.63
+      ],
+      "section": {
+        "block": "Munger to Matilda",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29694,
+            "year": 2019,
+            "widthFt": 18
+          },
+          {
+            "id": 65500,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 65501,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 65502,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 10014129,
+            "type": "residential"
+          },
+          {
+            "id": 9996919,
+            "type": "residential"
+          },
+          {
+            "id": 9996942,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29694,
+          65500,
+          65501,
+          65502
+        ],
+        "ways": [
+          10014129,
+          9996919,
+          9996942
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-dumas",
+      "from": "bryan-dumas-start",
+      "to": "bryan-dumas-end",
+      "trace": [
+        [
+          9610,
+          -10668
+        ],
+        [
+          9848,
+          -10670
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        13271.63,
+        13509.64
+      ],
+      "section": {
+        "block": "Matilda to Dumas",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41434,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 91242623,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41434
+        ],
+        "ways": [
+          91242623
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-live-oak",
+      "from": "bryan-live-oak-start",
+      "to": "bryan-live-oak-end",
+      "trace": [
+        [
+          9848,
+          -10670
+        ],
+        [
+          9972,
+          -10670
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        13509.64,
+        13633.64
+      ],
+      "section": {
+        "block": "Dumas to Live Oak",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41435,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1082120027,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41435
+        ],
+        "ways": [
+          1082120027
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-hubert",
+      "from": "bryan-hubert-start",
+      "to": "bryan-hubert-end",
+      "trace": [
+        [
+          9972,
+          -10670
+        ],
+        [
+          10106,
+          -10669
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        13633.64,
+        13767.65
+      ],
+      "section": {
+        "block": "Live Oak to Hubert",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29379,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 91242659,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29379
+        ],
+        "ways": [
+          91242659
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-parkmont",
+      "from": "bryan-parkmont-start",
+      "to": "bryan-parkmont-end",
+      "trace": [
+        [
+          10106,
+          -10669
+        ],
+        [
+          10639,
+          -10670
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        13767.65,
+        14300.65
+      ],
+      "section": {
+        "block": "Hubert to Parkmont",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29615,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 89089,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 91242659,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29615,
+          89089
+        ],
+        "ways": [
+          91242659
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-swiss",
+      "from": "bryan-swiss-start",
+      "to": "bryan-swiss-end",
+      "trace": [
+        [
+          10639,
+          -10670
+        ],
+        [
+          10935,
+          -10671
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        14300.65,
+        14596.65
+      ],
+      "section": {
+        "block": "Parkmont to Swiss",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29613,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 91242659,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29613
+        ],
+        "ways": [
+          91242659
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-greenville",
+      "from": "bryan-greenville-start",
+      "to": "bryan-greenville-end",
+      "trace": [
+        [
+          9011,
+          -11029
+        ],
+        [
+          9045,
+          -11041
+        ],
+        [
+          9109,
+          -11047
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-58094bb1e79e23",
+          "estimate-bbcea10b8ed4ca"
+        ],
+        [],
+        [
+          "estimate-a007d0838abda2",
+          "estimate-bbcea10b8ed4ca"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        14596.65,
+        14696.99
+      ],
+      "section": {
+        "block": "Henderson on Bryan Parkway to Greenville",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44317,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          44317
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-matilda-on-bryan-parkway",
+      "from": "bryan-matilda-on-bryan-parkway-start",
+      "to": "bryan-matilda-on-bryan-parkway-end",
+      "trace": [
+        [
+          9109,
+          -11047
+        ],
+        [
+          9612,
+          -11049
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-a007d0838abda2",
+          "estimate-bbcea10b8ed4ca"
+        ],
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-bbcea10b8ed4ca"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        14696.99,
+        15199.99
+      ],
+      "section": {
+        "block": "Greenville to Matilda on Bryan Parkway",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41826,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 41827,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9990794,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41826,
+          41827
+        ],
+        "ways": [
+          9990794
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-hubert-on-bryan-parkway",
+      "from": "bryan-hubert-on-bryan-parkway-start",
+      "to": "bryan-hubert-on-bryan-parkway-end",
+      "trace": [
+        [
+          9612,
+          -11049
+        ],
+        [
+          10112,
+          -11048
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-01b89a0858aed7",
+          "estimate-bbcea10b8ed4ca"
+        ],
+        [
+          "estimate-19d10e6f2fa58c",
+          "estimate-bbcea10b8ed4ca"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        15199.99,
+        15699.99
+      ],
+      "section": {
+        "block": "Matilda on Bryan Parkway to Hubert on Bryan Parkway",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41824,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 41825,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9990794,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41824,
+          41825
+        ],
+        "ways": [
+          9990794
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-live-oak-on-bryan-parkway",
+      "from": "bryan-live-oak-on-bryan-parkway-start",
+      "to": "bryan-live-oak-on-bryan-parkway-end",
+      "trace": [
+        [
+          10112,
+          -11048
+        ],
+        [
+          10300,
+          -11047
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-19d10e6f2fa58c",
+          "estimate-bbcea10b8ed4ca"
+        ],
+        [
+          "estimate-70953cda735843",
+          "estimate-bbcea10b8ed4ca"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        15699.99,
+        15887.99
+      ],
+      "section": {
+        "block": "Hubert on Bryan Parkway to Live Oak on Bryan Parkway",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29670,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9990794,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29670
+        ],
+        "ways": [
+          9990794
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-beacon",
+      "from": "bryan-beacon-start",
+      "to": "bryan-beacon-end",
+      "trace": [
+        [
+          10300,
+          -11047
+        ],
+        [
+          10723,
+          -11046
+        ],
+        [
+          10744,
+          -11054
+        ],
+        [
+          10841,
+          -11150
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-70953cda735843",
+          "estimate-bbcea10b8ed4ca"
+        ],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        15887.99,
+        16469.94
+      ],
+      "section": {
+        "block": "Live Oak on Bryan Parkway to Beacon",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 91460,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 29666,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 589744851,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91460,
+          29666
+        ],
+        "ways": [
+          589744851
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-glendale",
+      "from": "bryan-glendale-start",
+      "to": "bryan-glendale-end",
+      "trace": [
+        [
+          10841,
+          -11150
+        ],
+        [
+          11359,
+          -11658
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-a6fcd652a17d2a",
+          "estimate-bbcea10b8ed4ca"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        16469.94,
+        17195.47
+      ],
+      "section": {
+        "block": "Beacon to Glendale",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44312,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1123555261,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44312
+        ],
+        "ways": [
+          1123555261
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bryan-skillman",
+      "from": "bryan-skillman-start",
+      "to": "bryan-skillman-end",
+      "trace": [
+        [
+          11359,
+          -11658
+        ],
+        [
+          11841,
+          -12134
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-a6fcd652a17d2a",
+          "estimate-bbcea10b8ed4ca"
+        ],
+        [
+          "estimate-bbcea10b8ed4ca"
+        ]
+      ],
+      "basis": "44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.",
+      "stationFt": [
+        17195.47,
+        17872.89
+      ],
+      "section": {
+        "block": "Glendale to Skillman",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29193,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1123555261,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29193
+        ],
+        "ways": [
+          1123555261
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "bryan-swiss-end",
+      "to": "bryan-greenville-start",
+      "ft": 1957.02
+    }
+  ]
+}

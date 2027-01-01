@@ -1,0 +1,3070 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      60859,
+      109296,
+      109295,
+      46598,
+      89106,
+      46486,
+      46210,
+      45696,
+      60861,
+      60862,
+      21132,
+      21263,
+      20991,
+      85716,
+      85717,
+      85718,
+      85719,
+      20891,
+      85720,
+      20949
+    ],
+    "ways": [
+      1055035650,
+      866633403,
+      1067810741,
+      1055035651,
+      419780873,
+      223883757,
+      223883756,
+      223883753,
+      1136604628,
+      90307329,
+      90307426,
+      599564478,
+      969638896,
+      759018935,
+      599564477
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Akard northwest toward Inwood",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "cedarsprings-ashland",
+      "sheets": "Dallas ordinance index pp.44,48,49,53,60,62,65,187. Compare 1941 at 3015 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1657/ with later plan 291.02.",
+      "note": "Use adjacent Akard, Harwood, Olive, Pearl and Cole draft ties. Leave Field and Caroline out pending the 1926 River to Wesley abandonment plat. Check the Olive to Routh acquisition map before using the 1956 and 1961 divided roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-harwood",
+      "sheets": "Dallas ordinance index pp.44,48,49,53,60,62,65,187. Compare 1941 at 3015 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1657/ with later plan 291.02.",
+      "note": "Use adjacent Akard, Harwood, Olive, Pearl and Cole draft ties. Leave Field and Caroline out pending the 1926 River to Wesley abandonment plat. Check the Olive to Routh acquisition map before using the 1956 and 1961 divided roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-olive",
+      "sheets": "Dallas ordinance index pp.44,48,49,53,60,62,65,187. Compare 1941 at 3015 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1657/ with later plan 291.02.",
+      "note": "Use adjacent Akard, Harwood, Olive, Pearl and Cole draft ties. Leave Field and Caroline out pending the 1926 River to Wesley abandonment plat. Check the Olive to Routh acquisition map before using the 1956 and 1961 divided roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-pearl",
+      "sheets": "Dallas ordinance index pp.44,48,49,53,60,62,65,187. Compare 1941 at 3015 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1657/ with later plan 291.02.",
+      "note": "Use adjacent Akard, Harwood, Olive, Pearl and Cole draft ties. Leave Field and Caroline out pending the 1926 River to Wesley abandonment plat. Check the Olive to Routh acquisition map before using the 1956 and 1961 divided roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-bookhout",
+      "sheets": "Dallas ordinance index pp.44,48,49,53,60,62,65,187. Compare 1941 at 3015 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1657/ with later plan 291.02.",
+      "note": "Use adjacent Akard, Harwood, Olive, Pearl and Cole draft ties. Leave Field and Caroline out pending the 1926 River to Wesley abandonment plat. Check the Olive to Routh acquisition map before using the 1956 and 1961 divided roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-maple",
+      "sheets": "Dallas ordinance index pp.44,48,49,53,60,62,65,187. Compare 1941 at 3015 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1657/ with later plan 291.02.",
+      "note": "Use adjacent Akard, Harwood, Olive, Pearl and Cole draft ties. Leave Field and Caroline out pending the 1926 River to Wesley abandonment plat. Check the Olive to Routh acquisition map before using the 1956 and 1961 divided roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-howell",
+      "sheets": "Dallas ordinance index pp.44,48,49,53,60,62,65,187. Compare 1941 at 3015 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1657/ with later plan 291.02.",
+      "note": "Use adjacent Akard, Harwood, Olive, Pearl and Cole draft ties. Leave Field and Caroline out pending the 1926 River to Wesley abandonment plat. Check the Olive to Routh acquisition map before using the 1956 and 1961 divided roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-fairmount",
+      "sheets": "Dallas ordinance index pp.44,48,49,53,60,62,65,187. Compare 1941 at 3015 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1657/ with later plan 291.02.",
+      "note": "Use adjacent Akard, Harwood, Olive, Pearl and Cole draft ties. Leave Field and Caroline out pending the 1926 River to Wesley abandonment plat. Check the Olive to Routh acquisition map before using the 1956 and 1961 divided roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-routh-and-cole",
+      "sheets": "Dallas ordinance index pp.44,48,49,53,60,62,65,187. Compare 1941 at 3015 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1657/ with later plan 291.02.",
+      "note": "Use adjacent Akard, Harwood, Olive, Pearl and Cole draft ties. Leave Field and Caroline out pending the 1926 River to Wesley abandonment plat. Check the Olive to Routh acquisition map before using the 1956 and 1961 divided roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-carlisle",
+      "sheets": "Dallas ordinance index pp.44,48,49,53,60,62,65,187. Compare 1941 at 3015 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1657/ with later plan 291.02.",
+      "note": "Use adjacent Akard, Harwood, Olive, Pearl and Cole draft ties. Leave Field and Caroline out pending the 1926 River to Wesley abandonment plat. Check the Olive to Routh acquisition map before using the 1956 and 1961 divided roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-woodrow",
+      "sheets": "Dallas ordinance index pp.44,48,49,53,60,62,65,187. Compare 1941 at 3015 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1657/ with later plan 291.02.",
+      "note": "Use adjacent Akard, Harwood, Olive, Pearl and Cole draft ties. Leave Field and Caroline out pending the 1926 River to Wesley abandonment plat. Check the Olive to Routh acquisition map before using the 1956 and 1961 divided roadway.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-sale",
+      "sheets": "Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.",
+      "note": "Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-hood",
+      "sheets": "Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.",
+      "note": "Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-welborn",
+      "sheets": "Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.",
+      "note": "Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-oak-lawn",
+      "sheets": "Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.",
+      "note": "Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-reagan",
+      "sheets": "Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.",
+      "note": "Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-throckmorton",
+      "sheets": "Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.",
+      "note": "Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-knight",
+      "sheets": "Routes 7, 8 and 25 priority stops. D35 and p48-cedar in roadmap/fleet.js. Dallas ordinance index pp.27â€“32,60,62,96.",
+      "note": "Follow the Bowen tie and p48-cedar. Keep the creek crossing open until bridge sheets locate the old alignment past 3015. Check both sides of the turn at Throckmorton against track plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-douglas",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-wycliff",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-herschel",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-prescott",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-lucas",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-chimes",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-hawthorne",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-raleigh",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-kings",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-4700-bend",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-mahanna-springs",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-5100-bend",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-crestview",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-5200-bend",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-hudnall",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-5400-bend",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-5500-bend",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-cherrywood",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cedarsprings-inwood",
+      "sheets": "Dallas ordinance index pp.31â€“38,67â€“76. Directory 1944â€“45 at 4314 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2678/ and 1936 at 5223 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1258/ .",
+      "note": "Use 1960 and 1972 pavement as location proxies only. Check MKT grade at Lucas and the Mahanna curves on 1940s aerials. Modern cross street labels locate bends. Compare plan 52.01 with Love Field approach plats before extending beyond Inwood toward Mockingbird.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "cedarsprings-ashland",
+      "from": "cedarsprings-ashland-start",
+      "to": "cedarsprings-ashland-end",
+      "trace": [
+        [
+          -1605.599,
+          -4280.142
+        ],
+        [
+          -1591,
+          -4735
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        0,
+        455.09
+      ],
+      "section": {
+        "block": "Akard to Ashland",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61078,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 90307296,
+            "type": "secondary"
+          },
+          {
+            "id": 419536221,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61078
+        ],
+        "ways": [
+          90307296,
+          419536221
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-harwood",
+      "from": "cedarsprings-harwood-start",
+      "to": "cedarsprings-harwood-end",
+      "trace": [
+        [
+          -1591,
+          -4735
+        ],
+        [
+          -1591,
+          -4795
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-2d58056f35a86b",
+          "estimate-ab983e90e2ed16"
+        ]
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        455.09,
+        515.09
+      ],
+      "section": {
+        "block": "Ashland to Harwood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46898,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 90307296,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46898
+        ],
+        "ways": [
+          90307296
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-olive",
+      "from": "cedarsprings-olive-start",
+      "to": "cedarsprings-olive-end",
+      "trace": [
+        [
+          -1591,
+          -4795
+        ],
+        [
+          -1599,
+          -4968
+        ],
+        [
+          -1614,
+          -5242
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-2d58056f35a86b",
+          "estimate-ab983e90e2ed16"
+        ],
+        [],
+        [
+          "estimate-9c2ea5293200bf",
+          "estimate-ccf87517ba4cb1"
+        ]
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        515.09,
+        962.69
+      ],
+      "section": {
+        "block": "Harwood to Olive",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61075,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 110678,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 110679,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 859247593,
+            "type": "secondary"
+          },
+          {
+            "id": 561013314,
+            "type": "secondary"
+          },
+          {
+            "id": 561013311,
+            "type": "secondary"
+          },
+          {
+            "id": 1189154690,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61075,
+          110678,
+          110679
+        ],
+        "ways": [
+          859247593,
+          561013314,
+          561013311,
+          1189154690
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-pearl",
+      "from": "cedarsprings-pearl-start",
+      "to": "cedarsprings-pearl-end",
+      "trace": [
+        [
+          -1614,
+          -5242
+        ],
+        [
+          -1628.343,
+          -5610.723
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-9c2ea5293200bf",
+          "estimate-ccf87517ba4cb1"
+        ],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        962.69,
+        1331.69
+      ],
+      "section": {
+        "block": "Olive to Pearl",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 110680,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 110710,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 619289850,
+            "type": "secondary"
+          },
+          {
+            "id": 1029524134,
+            "type": "secondary"
+          },
+          {
+            "id": 1115800050,
+            "type": "secondary"
+          },
+          {
+            "id": 561013310,
+            "type": "secondary"
+          },
+          {
+            "id": 1106617375,
+            "type": "secondary"
+          },
+          {
+            "id": 561013318,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          110680,
+          110710
+        ],
+        "ways": [
+          619289850,
+          1029524134,
+          1115800050,
+          561013310,
+          1106617375,
+          561013318
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-bookhout",
+      "from": "cedarsprings-bookhout-start",
+      "to": "cedarsprings-bookhout-end",
+      "trace": [
+        [
+          -1628.343,
+          -5610.723
+        ],
+        [
+          -1655,
+          -6134
+        ],
+        [
+          -1654,
+          -6411
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        1331.69,
+        2132.65
+      ],
+      "section": {
+        "block": "Pearl to Bookhout",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 62256,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 68577,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 110711,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 68643,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 110713,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 110712,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1029524134,
+            "type": "secondary"
+          },
+          {
+            "id": 1115800050,
+            "type": "secondary"
+          },
+          {
+            "id": 419536226,
+            "type": "secondary"
+          },
+          {
+            "id": 934285659,
+            "type": "secondary"
+          },
+          {
+            "id": 441530137,
+            "type": "secondary"
+          },
+          {
+            "id": 561013309,
+            "type": "secondary"
+          },
+          {
+            "id": 934265723,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62256,
+          68577,
+          110711,
+          68643,
+          110713,
+          110712
+        ],
+        "ways": [
+          1029524134,
+          1115800050,
+          419536226,
+          934285659,
+          441530137,
+          561013309,
+          934265723
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-maple",
+      "from": "cedarsprings-maple-start",
+      "to": "cedarsprings-maple-end",
+      "trace": [
+        [
+          -1654,
+          -6411
+        ],
+        [
+          -1678,
+          -6673
+        ],
+        [
+          -1687,
+          -6777
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        2132.65,
+        2500.13
+      ],
+      "section": {
+        "block": "Bookhout to Maple",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 110714,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 110715,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 110716,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 934285660,
+            "type": "secondary"
+          },
+          {
+            "id": 419536216,
+            "type": "secondary"
+          },
+          {
+            "id": 981258708,
+            "type": "secondary"
+          },
+          {
+            "id": 934265723,
+            "type": "secondary"
+          },
+          {
+            "id": 934265722,
+            "type": "secondary"
+          },
+          {
+            "id": 934265721,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          110714,
+          110715,
+          110716
+        ],
+        "ways": [
+          934285660,
+          419536216,
+          981258708,
+          934265723,
+          934265722,
+          934265721
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-howell",
+      "from": "cedarsprings-howell-start",
+      "to": "cedarsprings-howell-end",
+      "trace": [
+        [
+          -1687,
+          -6777
+        ],
+        [
+          -1700,
+          -6967
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        2500.13,
+        2690.58
+      ],
+      "section": {
+        "block": "Maple to Howell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60992,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90307331,
+            "type": "secondary"
+          },
+          {
+            "id": 934265721,
+            "type": "secondary"
+          },
+          {
+            "id": 934265719,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60992
+        ],
+        "ways": [
+          90307331,
+          934265721,
+          934265719
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-fairmount",
+      "from": "cedarsprings-fairmount-start",
+      "to": "cedarsprings-fairmount-end",
+      "trace": [
+        [
+          -1700,
+          -6967
+        ],
+        [
+          -1712,
+          -7114
+        ],
+        [
+          -1732,
+          -7370
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        2690.58,
+        3094.85
+      ],
+      "section": {
+        "block": "Howell to Fairmount",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89107,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 46411,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 108276,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 108275,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 419536220,
+            "type": "secondary"
+          },
+          {
+            "id": 62202530,
+            "type": "secondary"
+          },
+          {
+            "id": 934265719,
+            "type": "secondary"
+          },
+          {
+            "id": 590019730,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89107,
+          46411,
+          108276,
+          108275
+        ],
+        "ways": [
+          419536220,
+          62202530,
+          934265719,
+          590019730
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-routh-and-cole",
+      "from": "cedarsprings-routh-and-cole-start",
+      "to": "cedarsprings-routh-and-cole-end",
+      "trace": [
+        [
+          -1732,
+          -7370
+        ],
+        [
+          -1713,
+          -7657
+        ],
+        [
+          -1684,
+          -7939
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [
+          "estimate-b3e4719b472d51"
+        ]
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        3094.85,
+        3665.96
+      ],
+      "section": {
+        "block": "Fairmount to Routh and Cole",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46688,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 89108,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 108277,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 108278,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 1034391759,
+            "type": "secondary"
+          },
+          {
+            "id": 419536217,
+            "type": "secondary"
+          },
+          {
+            "id": 1034391758,
+            "type": "secondary"
+          },
+          {
+            "id": 922384367,
+            "type": "secondary"
+          },
+          {
+            "id": 1034391757,
+            "type": "secondary"
+          },
+          {
+            "id": 419536215,
+            "type": "secondary"
+          },
+          {
+            "id": 1037069714,
+            "type": "secondary"
+          },
+          {
+            "id": 1037069713,
+            "type": "secondary"
+          },
+          {
+            "id": 619544982,
+            "type": "secondary"
+          },
+          {
+            "id": 590019730,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46688,
+          89108,
+          108277,
+          108278
+        ],
+        "ways": [
+          1034391759,
+          419536217,
+          1034391758,
+          922384367,
+          1034391757,
+          419536215,
+          1037069714,
+          1037069713,
+          619544982,
+          590019730
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-carlisle",
+      "from": "cedarsprings-carlisle-start",
+      "to": "cedarsprings-carlisle-end",
+      "trace": [
+        [
+          -1684,
+          -7939
+        ],
+        [
+          -1682,
+          -8013
+        ],
+        [
+          -1745,
+          -8402
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-b3e4719b472d51"
+        ],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        3665.96,
+        4134.06
+      ],
+      "section": {
+        "block": "Routh and Cole to Carlisle",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 108279,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 46570,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 108280,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 46545,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 419536225,
+            "type": "secondary"
+          },
+          {
+            "id": 419536219,
+            "type": "secondary"
+          },
+          {
+            "id": 561013321,
+            "type": "secondary"
+          },
+          {
+            "id": 419536224,
+            "type": "secondary"
+          },
+          {
+            "id": 419536223,
+            "type": "secondary"
+          },
+          {
+            "id": 419536222,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          108279,
+          46570,
+          108280,
+          46545
+        ],
+        "ways": [
+          419536225,
+          419536219,
+          561013321,
+          419536224,
+          419536223,
+          419536222
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-woodrow",
+      "from": "cedarsprings-woodrow-start",
+      "to": "cedarsprings-woodrow-end",
+      "trace": [
+        [
+          -1745,
+          -8402
+        ],
+        [
+          -1824,
+          -8700
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        4134.06,
+        4442.35
+      ],
+      "section": {
+        "block": "Carlisle to Woodrow",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46524,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 46651,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1050019689,
+            "type": "secondary"
+          },
+          {
+            "id": 1050019690,
+            "type": "secondary"
+          },
+          {
+            "id": 419536222,
+            "type": "secondary"
+          },
+          {
+            "id": 9964385,
+            "type": "secondary"
+          },
+          {
+            "id": 1034406875,
+            "type": "secondary"
+          },
+          {
+            "id": 1034406877,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46524,
+          46651
+        ],
+        "ways": [
+          1050019689,
+          1050019690,
+          419536222,
+          9964385,
+          1034406875,
+          1034406877
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-sale",
+      "from": "cedarsprings-sale-start",
+      "to": "cedarsprings-sale-end",
+      "trace": [
+        [
+          -1335,
+          -10142
+        ],
+        [
+          -1371,
+          -10171
+        ],
+        [
+          -1632,
+          -10412
+        ],
+        [
+          -1841,
+          -10605
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-94c6bd80814702"
+        ],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        4442.35,
+        5128.31
+      ],
+      "section": {
+        "block": "Turtle Creek at Bowen to Sale",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46052,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 46341,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 118893,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1136604630,
+            "type": "secondary"
+          },
+          {
+            "id": 590324429,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46052,
+          46341,
+          118893
+        ],
+        "ways": [
+          1136604630,
+          590324429
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-hood",
+      "from": "cedarsprings-hood-start",
+      "to": "cedarsprings-hood-end",
+      "trace": [
+        [
+          -1841,
+          -10605
+        ],
+        [
+          -2059,
+          -10808
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        5128.31,
+        5426.19
+      ],
+      "section": {
+        "block": "Sale to Hood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45692,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 590324429,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45692
+        ],
+        "ways": [
+          590324429
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-welborn",
+      "from": "cedarsprings-welborn-start",
+      "to": "cedarsprings-welborn-end",
+      "trace": [
+        [
+          -2059,
+          -10808
+        ],
+        [
+          -2153,
+          -10896
+        ],
+        [
+          -2463,
+          -11184
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [
+          "estimate-52057dc795b485",
+          "estimate-a60b7dbc745e5f"
+        ]
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        5426.19,
+        5978.09
+      ],
+      "section": {
+        "block": "Hood to Welborn",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46277,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 46027,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 590324429,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46277,
+          46027
+        ],
+        "ways": [
+          590324429
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-oak-lawn",
+      "from": "cedarsprings-oak-lawn-start",
+      "to": "cedarsprings-oak-lawn-end",
+      "trace": [
+        [
+          -2463,
+          -11184
+        ],
+        [
+          -2719,
+          -11425
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-52057dc795b485",
+          "estimate-a60b7dbc745e5f"
+        ],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        5978.09,
+        6329.68
+      ],
+      "section": {
+        "block": "Welborn to Oak Lawn",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45736,
+            "year": 2025,
+            "widthFt": 55
+          }
+        ],
+        "access": [
+          {
+            "id": 590324429,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45736
+        ],
+        "ways": [
+          590324429
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-reagan",
+      "from": "cedarsprings-reagan-start",
+      "to": "cedarsprings-reagan-end",
+      "trace": [
+        [
+          -2719,
+          -11425
+        ],
+        [
+          -2836,
+          -11541
+        ],
+        [
+          -3150,
+          -11824
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [
+          "estimate-d6f3c6d652f985"
+        ]
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        6329.68,
+        6917.15
+      ],
+      "section": {
+        "block": "Oak Lawn to Reagan",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46017,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 45809,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1046207852,
+            "type": "secondary"
+          },
+          {
+            "id": 1145172452,
+            "type": "secondary"
+          },
+          {
+            "id": 754360952,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46017,
+          45809
+        ],
+        "ways": [
+          1046207852,
+          1145172452,
+          754360952
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-throckmorton",
+      "from": "cedarsprings-throckmorton-start",
+      "to": "cedarsprings-throckmorton-end",
+      "trace": [
+        [
+          -3150,
+          -11824
+        ],
+        [
+          -3262,
+          -11928
+        ],
+        [
+          -3452,
+          -12104
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-d6f3c6d652f985"
+        ],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        6917.15,
+        7328.98
+      ],
+      "section": {
+        "block": "Reagan to Throckmorton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46126,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 45827,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 754360952,
+            "type": "secondary"
+          },
+          {
+            "id": 922065397,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46126,
+          45827
+        ],
+        "ways": [
+          754360952,
+          922065397
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-knight",
+      "from": "cedarsprings-knight-start",
+      "to": "cedarsprings-knight-end",
+      "trace": [
+        [
+          -3452,
+          -12104
+        ],
+        [
+          -3822.295,
+          -12447.343
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        7328.98,
+        7833.96
+      ],
+      "section": {
+        "block": "Throckmorton to Knight",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45911,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 922065397,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45911
+        ],
+        "ways": [
+          922065397
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-douglas",
+      "from": "cedarsprings-douglas-start",
+      "to": "cedarsprings-douglas-end",
+      "trace": [
+        [
+          -3822.295,
+          -12447.343
+        ],
+        [
+          -3895.078,
+          -12515.204
+        ],
+        [
+          -4126.737,
+          -12730.866
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        7833.96,
+        8249.98
+      ],
+      "section": {
+        "block": "Knight to Douglas",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45985,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 45774,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 922065397,
+            "type": "secondary"
+          },
+          {
+            "id": 922065395,
+            "type": "secondary"
+          },
+          {
+            "id": 922065399,
+            "type": "secondary"
+          },
+          {
+            "id": 922065398,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45985,
+          45774
+        ],
+        "ways": [
+          922065397,
+          922065395,
+          922065399,
+          922065398
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-wycliff",
+      "from": "cedarsprings-wycliff-start",
+      "to": "cedarsprings-wycliff-end",
+      "trace": [
+        [
+          -4126.737,
+          -12730.866
+        ],
+        [
+          -4219.007,
+          -12816.265
+        ],
+        [
+          -4297.139,
+          -12890.676
+        ],
+        [
+          -4632.594,
+          -13210.44
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        8249.98,
+        8947.04
+      ],
+      "section": {
+        "block": "Douglas to Wycliff",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45907,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 110717,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 45806,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 419542184,
+            "type": "secondary"
+          },
+          {
+            "id": 754041223,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45907,
+          110717,
+          45806
+        ],
+        "ways": [
+          419542184,
+          754041223
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-herschel",
+      "from": "cedarsprings-herschel-start",
+      "to": "cedarsprings-herschel-end",
+      "trace": [
+        [
+          -4632.594,
+          -13210.44
+        ],
+        [
+          -4802.842,
+          -13370.795
+        ],
+        [
+          -5033.64,
+          -13588.132
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        8947.04,
+        9497.94
+      ],
+      "section": {
+        "block": "Wycliff to Herschel",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 114821,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 45718,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 754041224,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          114821,
+          45718
+        ],
+        "ways": [
+          754041224
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-prescott",
+      "from": "cedarsprings-prescott-start",
+      "to": "cedarsprings-prescott-end",
+      "trace": [
+        [
+          -5033.64,
+          -13588.132
+        ],
+        [
+          -5373.613,
+          -13916.192
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        9497.94,
+        9970.38
+      ],
+      "section": {
+        "block": "Herschel to Prescott",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45784,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 754041224,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45784
+        ],
+        "ways": [
+          754041224
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-lucas",
+      "from": "cedarsprings-lucas-start",
+      "to": "cedarsprings-lucas-end",
+      "trace": [
+        [
+          -5373.613,
+          -13916.192
+        ],
+        [
+          -5413.571,
+          -13955.999
+        ],
+        [
+          -5456.017,
+          -13996.861
+        ],
+        [
+          -5458.015,
+          -13998.899
+        ],
+        [
+          -5505.164,
+          -14044.491
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        9970.38,
+        10154.15
+      ],
+      "section": {
+        "block": "Prescott to Lucas",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45591,
+            "year": 2018,
+            "widthFt": 44
+          },
+          {
+            "id": 45659,
+            "year": 2017,
+            "widthFt": 44
+          },
+          {
+            "id": 45652,
+            "year": 2017,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599564480,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45591,
+          45659,
+          45652
+        ],
+        "ways": [
+          599564480
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-chimes",
+      "from": "cedarsprings-chimes-start",
+      "to": "cedarsprings-chimes-end",
+      "trace": [
+        [
+          -5505.164,
+          -14044.491
+        ],
+        [
+          -5661.858,
+          -14205.392
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        10154.15,
+        10378.74
+      ],
+      "section": {
+        "block": "Lucas to Chimes",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45649,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 715778497,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45649
+        ],
+        "ways": [
+          715778497
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-hawthorne",
+      "from": "cedarsprings-hawthorne-start",
+      "to": "cedarsprings-hawthorne-end",
+      "trace": [
+        [
+          -5661.858,
+          -14205.392
+        ],
+        [
+          -5732.582,
+          -14278.02
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        10378.74,
+        10480.11
+      ],
+      "section": {
+        "block": "Chimes to Hawthorne",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 114822,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 715778497,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          114822
+        ],
+        "ways": [
+          715778497
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-raleigh",
+      "from": "cedarsprings-raleigh-start",
+      "to": "cedarsprings-raleigh-end",
+      "trace": [
+        [
+          -5732.582,
+          -14278.02
+        ],
+        [
+          -5985.971,
+          -14539.384
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        10480.11,
+        10844.14
+      ],
+      "section": {
+        "block": "Hawthorne to Raleigh",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45577,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 715778497,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45577
+        ],
+        "ways": [
+          715778497
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-kings",
+      "from": "cedarsprings-kings-start",
+      "to": "cedarsprings-kings-end",
+      "trace": [
+        [
+          -5985.971,
+          -14539.384
+        ],
+        [
+          -6257.495,
+          -14811.664
+        ],
+        [
+          -6259.462,
+          -14813.701
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        10844.14,
+        11231.5
+      ],
+      "section": {
+        "block": "Raleigh to Kings",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 21556,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1496819387,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21556
+        ],
+        "ways": [
+          1496819387
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-4700-bend",
+      "from": "cedarsprings-4700-bend-start",
+      "to": "cedarsprings-4700-bend-end",
+      "trace": [
+        [
+          -6259.462,
+          -14813.701
+        ],
+        [
+          -6295.085,
+          -14851.07
+        ],
+        [
+          -6361.414,
+          -14919.804
+        ],
+        [
+          -6395.623,
+          -14957.719
+        ],
+        [
+          -6412.344,
+          -14980.606
+        ],
+        [
+          -6432.661,
+          -15009.097
+        ],
+        [
+          -6489.031,
+          -15095.405
+        ],
+        [
+          -6514.726,
+          -15134.157
+        ],
+        [
+          -6555.575,
+          -15191.975
+        ],
+        [
+          -6581.301,
+          -15225.087
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        11231.5,
+        11755.36
+      ],
+      "section": {
+        "block": "Kings to 4700 bend",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 110718,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 21279,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1496819387,
+            "type": "secondary"
+          },
+          {
+            "id": 1496819388,
+            "type": "secondary"
+          },
+          {
+            "id": 1496819389,
+            "type": "secondary"
+          },
+          {
+            "id": 449054133,
+            "type": "secondary"
+          },
+          {
+            "id": 449054132,
+            "type": "secondary"
+          },
+          {
+            "id": 111391191,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          110718,
+          21279
+        ],
+        "ways": [
+          1496819387,
+          1496819388,
+          1496819389,
+          449054133,
+          449054132,
+          111391191
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-mahanna-springs",
+      "from": "cedarsprings-mahanna-springs-start",
+      "to": "cedarsprings-mahanna-springs-end",
+      "trace": [
+        [
+          -6581.301,
+          -15225.087
+        ],
+        [
+          -6785.512,
+          -15487.797
+        ],
+        [
+          -6853.409,
+          -15575.125
+        ],
+        [
+          -6882.393,
+          -15613.44
+        ],
+        [
+          -6909.656,
+          -15643.531
+        ],
+        [
+          -6949.091,
+          -15679.991
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        11755.36,
+        12341.07
+      ],
+      "section": {
+        "block": "4700 bend to Mahanna Springs",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 85729,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 85730,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 111391191,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          85729,
+          85730
+        ],
+        "ways": [
+          111391191
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-5100-bend",
+      "from": "cedarsprings-5100-bend-start",
+      "to": "cedarsprings-5100-bend-end",
+      "trace": [
+        [
+          -6949.091,
+          -15679.991
+        ],
+        [
+          -6981.425,
+          -15706.007
+        ],
+        [
+          -7025.808,
+          -15733.006
+        ],
+        [
+          -7061.432,
+          -15750.653
+        ],
+        [
+          -7081.994,
+          -15760.223
+        ],
+        [
+          -7252.242,
+          -15836.78
+        ],
+        [
+          -7301.451,
+          -15858.867
+        ],
+        [
+          -7345.25,
+          -15877.897
+        ],
+        [
+          -7372.359,
+          -15888.231
+        ],
+        [
+          -7403.403,
+          -15898.637
+        ],
+        [
+          -7413.515,
+          -15901.475
+        ],
+        [
+          -7435,
+          -15907.552
+        ],
+        [
+          -7464.629,
+          -15914.465
+        ],
+        [
+          -7490.816,
+          -15918.868
+        ],
+        [
+          -7529.298,
+          -15923.671
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        12341.07,
+        12975.67
+      ],
+      "section": {
+        "block": "Mahanna Springs to 5100 bend",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 114823,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 87587,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 21508,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 111391191,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          114823,
+          87587,
+          21508
+        ],
+        "ways": [
+          111391191
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-crestview",
+      "from": "cedarsprings-crestview-start",
+      "to": "cedarsprings-crestview-end",
+      "trace": [
+        [
+          -7529.298,
+          -15923.671
+        ],
+        [
+          -7679.445,
+          -15940.19
+        ],
+        [
+          -7761.787,
+          -15949.396
+        ],
+        [
+          -7788.989,
+          -15952.38
+        ],
+        [
+          -7819.018,
+          -15955.873
+        ],
+        [
+          -7844.928,
+          -15960.13
+        ],
+        [
+          -7872.007,
+          -15966.935
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        12975.67,
+        13321.35
+      ],
+      "section": {
+        "block": "5100 bend to Crestview",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 21285,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 111391191,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21285
+        ],
+        "ways": [
+          111391191
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-5200-bend",
+      "from": "cedarsprings-5200-bend-start",
+      "to": "cedarsprings-5200-bend-end",
+      "trace": [
+        [
+          -7872.007,
+          -15966.935
+        ],
+        [
+          -7897.457,
+          -15974.648
+        ],
+        [
+          -7916.575,
+          -15982.508
+        ],
+        [
+          -7930.191,
+          -15988.985
+        ],
+        [
+          -7963.724,
+          -16004.303
+        ],
+        [
+          -7984.041,
+          -16017.257
+        ],
+        [
+          -7990.618,
+          -16021.441
+        ],
+        [
+          -8015.053,
+          -16040.654
+        ],
+        [
+          -8053.474,
+          -16076.749
+        ],
+        [
+          -8166.214,
+          -16191.075
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        13321.35,
+        13696.81
+      ],
+      "section": {
+        "block": "Crestview to 5200 bend",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 21282,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 970118909,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21282
+        ],
+        "ways": [
+          970118909
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-hudnall",
+      "from": "cedarsprings-hudnall-start",
+      "to": "cedarsprings-hudnall-end",
+      "trace": [
+        [
+          -8166.214,
+          -16191.075
+        ],
+        [
+          -8348.203,
+          -16376.101
+        ],
+        [
+          -8386.992,
+          -16412.487
+        ],
+        [
+          -8427.872,
+          -16445.344
+        ],
+        [
+          -8489.252,
+          -16486.315
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        13696.81,
+        14135.77
+      ],
+      "section": {
+        "block": "5200 bend to Hudnall",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 21227,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 970118909,
+            "type": "secondary"
+          },
+          {
+            "id": 1157269321,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21227
+        ],
+        "ways": [
+          970118909,
+          1157269321
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-5400-bend",
+      "from": "cedarsprings-5400-bend-start",
+      "to": "cedarsprings-5400-bend-end",
+      "trace": [
+        [
+          -8489.252,
+          -16486.315
+        ],
+        [
+          -8651.908,
+          -16592.964
+        ],
+        [
+          -8690.851,
+          -16619.126
+        ],
+        [
+          -8770.058,
+          -16677.235
+        ],
+        [
+          -8796.86,
+          -16698.012
+        ],
+        [
+          -8829.686,
+          -16727.594
+        ],
+        [
+          -8864.91,
+          -16761.87
+        ],
+        [
+          -8917.838,
+          -16814.63
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        14135.77,
+        14677.4
+      ],
+      "section": {
+        "block": "Hudnall to 5400 bend",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 21382,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1157269320,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21382
+        ],
+        "ways": [
+          1157269320
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-5500-bend",
+      "from": "cedarsprings-5500-bend-start",
+      "to": "cedarsprings-5500-bend-end",
+      "trace": [
+        [
+          -8917.838,
+          -16814.63
+        ],
+        [
+          -9046.592,
+          -16941.255
+        ],
+        [
+          -9168.43,
+          -17061.003
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        14677.4,
+        15028.82
+      ],
+      "section": {
+        "block": "5400 bend to 5500 bend",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 21293,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 91487,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1157269320,
+            "type": "secondary"
+          },
+          {
+            "id": 970118910,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21293,
+          91487
+        ],
+        "ways": [
+          1157269320,
+          970118910
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-cherrywood",
+      "from": "cedarsprings-cherrywood-start",
+      "to": "cedarsprings-cherrywood-end",
+      "trace": [
+        [
+          -9168.43,
+          -17061.003
+        ],
+        [
+          -9286.826,
+          -17179.478
+        ],
+        [
+          -9400.519,
+          -17293.258
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        15028.82,
+        15357.17
+      ],
+      "section": {
+        "block": "5500 bend to Cherrywood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 21326,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 91488,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 759044190,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21326,
+          91488
+        ],
+        "ways": [
+          759044190
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cedarsprings-inwood",
+      "from": "cedarsprings-inwood-start",
+      "to": "cedarsprings-inwood-end",
+      "trace": [
+        [
+          -9400.519,
+          -17293.258
+        ],
+        [
+          -9522.696,
+          -17414.134
+        ],
+        [
+          -9632.609,
+          -17522.893
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogy to p48-cedar. Both curb lines, grade, walks, tracks and traffic rules remain uncertain.",
+      "stationFt": [
+        15357.17,
+        15683.66
+      ],
+      "section": {
+        "block": "Cherrywood to Inwood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 91489,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 21181,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 759044190,
+            "type": "secondary"
+          },
+          {
+            "id": 1157269313,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91489,
+          21181
+        ],
+        "ways": [
+          759044190,
+          1157269313
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "cedarsprings-woodrow-end",
+      "to": "cedarsprings-sale-start",
+      "ft": 1522.66
+    }
+  ]
+}

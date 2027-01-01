@@ -1,0 +1,3105 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      110994,
+      110995,
+      110971,
+      110983,
+      110970,
+      110972,
+      110974,
+      110973,
+      110969,
+      110968,
+      110976,
+      110982,
+      110977,
+      110981,
+      110978,
+      110980,
+      110975,
+      110979,
+      110991,
+      110993,
+      110992,
+      110990,
+      62125,
+      110988,
+      110986,
+      110984,
+      62343,
+      62344,
+      62345,
+      62346,
+      62347,
+      48794,
+      61311,
+      61310,
+      116648,
+      96105,
+      108812,
+      65693,
+      65694,
+      49228,
+      49210,
+      49221,
+      49222,
+      48791,
+      48795,
+      65691,
+      65692,
+      48245,
+      49104,
+      109314,
+      116645,
+      116647,
+      116649,
+      116646,
+      116643,
+      109315,
+      116650,
+      109319,
+      116651,
+      116652,
+      116644,
+      116653,
+      116654,
+      116655,
+      116656,
+      116658,
+      116657
+    ],
+    "ways": [
+      499549993,
+      9961359,
+      599964570,
+      1351670478,
+      1351670140,
+      499549994,
+      1351670479,
+      499549995,
+      1340032872,
+      599487788,
+      599487787,
+      91211747,
+      91211749,
+      599487781,
+      599487780,
+      91208319,
+      1144959775,
+      153044883,
+      489337705,
+      489337708
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Fort Worth Avenue east through Beckley to Jefferson",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "colorado-anniels",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-hampton",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-oak-cliff",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-mayflower",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-plymouth",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-kessler-parkway",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-kensington",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-montclair",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-lausanne",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-windomere",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-edgefield",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-clinton",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-winnetka",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-turner",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-rainbow",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-tyler",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-sylvan",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-cedar-hill",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-woodlawn",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-haines",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-bishop",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-stemmons",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-beckley",
+      "sheets": "1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.",
+      "note": "Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-englewood",
+      "sheets": "1936 directory p.1533 East Colorado to Zang via Englewood and Plowman. Compare index pp.28,41,56 with routes 2 and 16 in roadmap/fleet.js and the Colorado rail approach at Jefferson.",
+      "note": "Follow the northern strip to Englewood. Beyond Zang use the transit crossings and Dallas records dated 1943. Compare the extension with paving contracts and track plans. The same year appears on freeway approaches, so it cannot date the geometry. Exclude those approaches and check the line toward Eads on pre-freeway plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-zang",
+      "sheets": "1936 directory p.1533 East Colorado to Zang via Englewood and Plowman. Compare index pp.28,41,56 with routes 2 and 16 in roadmap/fleet.js and the Colorado rail approach at Jefferson.",
+      "note": "Follow the northern strip to Englewood. Beyond Zang use the transit crossings and Dallas records dated 1943. Compare the extension with paving contracts and track plans. The same year appears on freeway approaches, so it cannot date the geometry. Exclude those approaches and check the line toward Eads on pre-freeway plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-blaylock",
+      "sheets": "1936 directory p.1533 East Colorado to Zang via Englewood and Plowman. Compare index pp.28,41,56 with routes 2 and 16 in roadmap/fleet.js and the Colorado rail approach at Jefferson.",
+      "note": "Follow the northern strip to Englewood. Beyond Zang use the transit crossings and Dallas records dated 1943. Compare the extension with paving contracts and track plans. The same year appears on freeway approaches, so it cannot date the geometry. Exclude those approaches and check the line toward Eads on pre-freeway plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-marsalis",
+      "sheets": "1936 directory p.1533 East Colorado to Zang via Englewood and Plowman. Compare index pp.28,41,56 with routes 2 and 16 in roadmap/fleet.js and the Colorado rail approach at Jefferson.",
+      "note": "Follow the northern strip to Englewood. Beyond Zang use the transit crossings and Dallas records dated 1943. Compare the extension with paving contracts and track plans. The same year appears on freeway approaches, so it cannot date the geometry. Exclude those approaches and check the line toward Eads on pre-freeway plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-lancaster",
+      "sheets": "1936 directory p.1533 East Colorado to Zang via Englewood and Plowman. Compare index pp.28,41,56 with routes 2 and 16 in roadmap/fleet.js and the Colorado rail approach at Jefferson.",
+      "note": "Follow the northern strip to Englewood. Beyond Zang use the transit crossings and Dallas records dated 1943. Compare the extension with paving contracts and track plans. The same year appears on freeway approaches, so it cannot date the geometry. Exclude those approaches and check the line toward Eads on pre-freeway plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-ewing",
+      "sheets": "1936 directory p.1533 East Colorado to Zang via Englewood and Plowman. Compare index pp.28,41,56 with routes 2 and 16 in roadmap/fleet.js and the Colorado rail approach at Jefferson.",
+      "note": "Follow the northern strip to Englewood. Beyond Zang use the transit crossings and Dallas records dated 1943. Compare the extension with paving contracts and track plans. The same year appears on freeway approaches, so it cannot date the geometry. Exclude those approaches and check the line toward Eads on pre-freeway plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "colorado-jefferson",
+      "sheets": "1936 directory p.1533 East Colorado to Zang via Englewood and Plowman. Compare index pp.28,41,56 with routes 2 and 16 in roadmap/fleet.js and the Colorado rail approach at Jefferson.",
+      "note": "Follow the northern strip to Englewood. Beyond Zang use the transit crossings and Dallas records dated 1943. Compare the extension with paving contracts and track plans. The same year appears on freeway approaches, so it cannot date the geometry. Exclude those approaches and check the line toward Eads on pre-freeway plats.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "colorado-anniels",
+      "from": "colorado-anniels-start",
+      "to": "colorado-anniels-end",
+      "trace": [
+        [
+          -18088.081,
+          5996.31
+        ],
+        [
+          -18058.82,
+          6045.687
+        ],
+        [
+          -17983.886,
+          6170.711
+        ],
+        [
+          -17965.167,
+          6198.838
+        ],
+        [
+          -17943.314,
+          6225.8
+        ],
+        [
+          -17924.442,
+          6246.868
+        ],
+        [
+          -17921.399,
+          6250.288
+        ],
+        [
+          -17910.856,
+          6260.149
+        ],
+        [
+          -17893.214,
+          6276.705
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        0,
+        343.14
+      ],
+      "section": {
+        "block": "Fort Worth Avenue to Anniels",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61312,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 61314,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 99049,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 91208408,
+            "type": "tertiary"
+          },
+          {
+            "id": 1304731496,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61312,
+          61314,
+          99049
+        ],
+        "ways": [
+          91208408,
+          1304731496
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-hampton",
+      "from": "colorado-hampton-start",
+      "to": "colorado-hampton-end",
+      "trace": [
+        [
+          -17893.214,
+          6276.705
+        ],
+        [
+          -17877.446,
+          6288.785
+        ],
+        [
+          -17854.793,
+          6300.356
+        ],
+        [
+          -17835.891,
+          6307.087
+        ],
+        [
+          -17813.515,
+          6315.092
+        ],
+        [
+          -17787.02,
+          6322.333
+        ],
+        [
+          -17759.265,
+          6327.719
+        ],
+        [
+          -17735.783,
+          6329.938
+        ],
+        [
+          -17511.531,
+          6333.104
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        343.14,
+        735.87
+      ],
+      "section": {
+        "block": "Anniels to Hampton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 118194,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 61315,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 91208408,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          118194,
+          61315
+        ],
+        "ways": [
+          91208408
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-oak-cliff",
+      "from": "colorado-oak-cliff-start",
+      "to": "colorado-oak-cliff-end",
+      "trace": [
+        [
+          -17511.531,
+          6333.104
+        ],
+        [
+          -17461.278,
+          6330.411
+        ],
+        [
+          -17415.296,
+          6331.212
+        ],
+        [
+          -16847.66,
+          6325.863
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        735.87,
+        1399.85
+      ],
+      "section": {
+        "block": "Hampton to Oak Cliff",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 108809,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 49226,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 91208346,
+            "type": "tertiary"
+          },
+          {
+            "id": 91208395,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          108809,
+          49226
+        ],
+        "ways": [
+          91208346,
+          91208395
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-mayflower",
+      "from": "colorado-mayflower-start",
+      "to": "colorado-mayflower-end",
+      "trace": [
+        [
+          -16847.66,
+          6325.863
+        ],
+        [
+          -16356.587,
+          6321.169
+        ],
+        [
+          -15921.086,
+          6319.022
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        1399.85,
+        2326.45
+      ],
+      "section": {
+        "block": "Oak Cliff to Mayflower",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49149,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 599487789,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49149
+        ],
+        "ways": [
+          599487789
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-plymouth",
+      "from": "colorado-plymouth-start",
+      "to": "colorado-plymouth-end",
+      "trace": [
+        [
+          -15921.086,
+          6319.022
+        ],
+        [
+          -15647.441,
+          6321.533
+        ],
+        [
+          -15631.182,
+          6322.806
+        ],
+        [
+          -15610.68,
+          6325.681
+        ],
+        [
+          -15580.282,
+          6330.702
+        ],
+        [
+          -15552.251,
+          6337.434
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        2326.45,
+        2696.75
+      ],
+      "section": {
+        "block": "Mayflower to Plymouth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49148,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 103676,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 599487789,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49148,
+          103676
+        ],
+        "ways": [
+          599487789
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-kessler-parkway",
+      "from": "colorado-kessler-parkway-start",
+      "to": "colorado-kessler-parkway-end",
+      "trace": [
+        [
+          -15552.251,
+          6337.434
+        ],
+        [
+          -15539.895,
+          6340.745
+        ],
+        [
+          -15493.268,
+          6363.486
+        ],
+        [
+          -15438.926,
+          6389.466
+        ],
+        [
+          -15409.789,
+          6407.66
+        ],
+        [
+          -15382.218,
+          6426.581
+        ],
+        [
+          -15357.076,
+          6447.503
+        ],
+        [
+          -15331.565,
+          6472.1
+        ],
+        [
+          -15309.22,
+          6496.588
+        ],
+        [
+          -15259.212,
+          6555.389
+        ],
+        [
+          -15223.005,
+          6600.035
+        ],
+        [
+          -15201.858,
+          6622.631
+        ],
+        [
+          -15183.847,
+          6639.005
+        ],
+        [
+          -15164.544,
+          6651.886
+        ],
+        [
+          -15150.344,
+          6660.509
+        ],
+        [
+          -15134.392,
+          6670.297
+        ],
+        [
+          -15099.199,
+          6685.907
+        ],
+        [
+          -15076.393,
+          6694.094
+        ],
+        [
+          -15027.092,
+          6707.302
+        ],
+        [
+          -14978.037,
+          6717.636
+        ],
+        [
+          -14934.914,
+          6725.204
+        ],
+        [
+          -14901.411,
+          6727.97
+        ],
+        [
+          -14872.427,
+          6728.006
+        ],
+        [
+          -14833.515,
+          6722.585
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        2696.75,
+        3548.81
+      ],
+      "section": {
+        "block": "Plymouth to Kessler Parkway",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 103675,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 61189,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 317545101,
+            "type": "tertiary"
+          },
+          {
+            "id": 466401775,
+            "type": "tertiary"
+          },
+          {
+            "id": 466401776,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          103675,
+          61189
+        ],
+        "ways": [
+          317545101,
+          466401775,
+          466401776
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-kensington",
+      "from": "colorado-kensington-start",
+      "to": "colorado-kensington-end",
+      "trace": [
+        [
+          -14833.515,
+          6722.585
+        ],
+        [
+          -14782.432,
+          6716.363
+        ],
+        [
+          -14752.648,
+          6716.399
+        ],
+        [
+          -14715.181,
+          6720.874
+        ],
+        [
+          -14685.951,
+          6728.261
+        ],
+        [
+          -14664.927,
+          6735.065
+        ],
+        [
+          -14640.922,
+          6744.926
+        ],
+        [
+          -14614.796,
+          6758.28
+        ],
+        [
+          -14575.577,
+          6783.641
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        3548.81,
+        3822.03
+      ],
+      "section": {
+        "block": "Kessler Parkway to Kensington",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61191,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 317545101,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61191
+        ],
+        "ways": [
+          317545101
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-montclair",
+      "from": "colorado-montclair-start",
+      "to": "colorado-montclair-end",
+      "trace": [
+        [
+          -14575.577,
+          6783.641
+        ],
+        [
+          -14508.264,
+          6836.765
+        ],
+        [
+          -14477.836,
+          6855.686
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        3822.03,
+        3943.62
+      ],
+      "section": {
+        "block": "Kensington to Montclair",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60622,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 317545101,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60622
+        ],
+        "ways": [
+          317545101
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-lausanne",
+      "from": "colorado-lausanne-start",
+      "to": "colorado-lausanne-end",
+      "trace": [
+        [
+          -14477.836,
+          6855.686
+        ],
+        [
+          -14441.26,
+          6869.659
+        ],
+        [
+          -14419.16,
+          6876.063
+        ],
+        [
+          -14398.167,
+          6881.594
+        ],
+        [
+          -14382.953,
+          6885.596
+        ],
+        [
+          -14361.653,
+          6889.962
+        ],
+        [
+          -14323.786,
+          6891.673
+        ],
+        [
+          -14283.398,
+          6891.782
+        ],
+        [
+          -14250.511,
+          6887.779
+        ],
+        [
+          -14197.859,
+          6880.429
+        ],
+        [
+          -14126.06,
+          6863.801
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        3943.62,
+        4303.25
+      ],
+      "section": {
+        "block": "Montclair to Lausanne",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60623,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 83813,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 317545101,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60623,
+          83813
+        ],
+        "ways": [
+          317545101
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-windomere",
+      "from": "colorado-windomere-start",
+      "to": "colorado-windomere-end",
+      "trace": [
+        [
+          -14126.06,
+          6863.801
+        ],
+        [
+          -14104.083,
+          6856.05
+        ],
+        [
+          -14087.27,
+          6848.045
+        ],
+        [
+          -14073.347,
+          6839.458
+        ],
+        [
+          -14055.397,
+          6828.469
+        ],
+        [
+          -14039.906,
+          6815.88
+        ],
+        [
+          -14021.433,
+          6797.432
+        ],
+        [
+          -14003.637,
+          6778.474
+        ],
+        [
+          -14001.793,
+          6774.981
+        ],
+        [
+          -13974.499,
+          6718.509
+        ],
+        [
+          -13947.82,
+          6678.302
+        ],
+        [
+          -13929.163,
+          6658.617
+        ],
+        [
+          -13903.744,
+          6638.095
+        ],
+        [
+          -13881.676,
+          6626.852
+        ],
+        [
+          -13865.785,
+          6619.72
+        ],
+        [
+          -13839.905,
+          6611.096
+        ],
+        [
+          -13798.995,
+          6603.419
+        ],
+        [
+          -13757.563,
+          6601.236
+        ],
+        [
+          -13649.956,
+          6601.818
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        4303.25,
+        4889.55
+      ],
+      "section": {
+        "block": "Lausanne to Windomere",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49354,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 61193,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 48747,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 88861,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 48793,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 317545101,
+            "type": "tertiary"
+          },
+          {
+            "id": 9979806,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49354,
+          61193,
+          48747,
+          88861,
+          48793
+        ],
+        "ways": [
+          317545101,
+          9979806
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-edgefield",
+      "from": "colorado-edgefield-start",
+      "to": "colorado-edgefield-end",
+      "trace": [
+        [
+          -13649.956,
+          6601.818
+        ],
+        [
+          -13564.662,
+          6602.073
+        ],
+        [
+          -13381.352,
+          6603.091
+        ],
+        [
+          -13186.638,
+          6603.819
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        4889.55,
+        5352.87
+      ],
+      "section": {
+        "block": "Windomere to Edgefield",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 48789,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 49220,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 88858,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 317545101,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48789,
+          49220,
+          88858
+        ],
+        "ways": [
+          317545101
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-clinton",
+      "from": "colorado-clinton-start",
+      "to": "colorado-clinton-end",
+      "trace": [
+        [
+          -13186.638,
+          6603.819
+        ],
+        [
+          -12983.133,
+          6603.965
+        ],
+        [
+          -12895.074,
+          6604.037
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        5352.87,
+        5644.44
+      ],
+      "section": {
+        "block": "Edgefield to Clinton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49218,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 88860,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 599564458,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49218,
+          88860
+        ],
+        "ways": [
+          599564458
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-winnetka",
+      "from": "colorado-winnetka-start",
+      "to": "colorado-winnetka-end",
+      "trace": [
+        [
+          -12895.074,
+          6604.037
+        ],
+        [
+          -12805.509,
+          6603.455
+        ],
+        [
+          -12610.887,
+          6604.474
+        ],
+        [
+          -12515.359,
+          6605.02
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        5644.44,
+        6024.16
+      ],
+      "section": {
+        "block": "Clinton to Winnetka",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49215,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 88859,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 49214,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 599564458,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49215,
+          88859,
+          49214
+        ],
+        "ways": [
+          599564458
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-turner",
+      "from": "colorado-turner-start",
+      "to": "colorado-turner-end",
+      "trace": [
+        [
+          -12515.359,
+          6605.02
+        ],
+        [
+          -12425.302,
+          6605.711
+        ],
+        [
+          -12317.172,
+          6604.656
+        ],
+        [
+          -12251.857,
+          6605.82
+        ],
+        [
+          -12242.483,
+          6605.93
+        ],
+        [
+          -12225.455,
+          6606.512
+        ],
+        [
+          -12212.484,
+          6607.494
+        ],
+        [
+          -12188.909,
+          6609.932
+        ],
+        [
+          -12169.668,
+          6613.462
+        ],
+        [
+          -12152.733,
+          6617.246
+        ],
+        [
+          -12137.795,
+          6621.212
+        ],
+        [
+          -12119.814,
+          6626.888
+        ],
+        [
+          -12104.815,
+          6633.256
+        ],
+        [
+          -12072.296,
+          6650.066
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        6024.16,
+        6474.93
+      ],
+      "section": {
+        "block": "Winnetka to Turner",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49211,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 88857,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 88856,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 49103,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 1454052457,
+            "type": "tertiary"
+          },
+          {
+            "id": 1454052459,
+            "type": "tertiary"
+          },
+          {
+            "id": 599564458,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49211,
+          88857,
+          88856,
+          49103
+        ],
+        "ways": [
+          1454052457,
+          1454052459,
+          599564458
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-rainbow",
+      "from": "colorado-rainbow-start",
+      "to": "colorado-rainbow-end",
+      "trace": [
+        [
+          -12072.296,
+          6650.066
+        ],
+        [
+          -12035.751,
+          6673.645
+        ],
+        [
+          -12013.467,
+          6691.256
+        ],
+        [
+          -11993.673,
+          6708.539
+        ],
+        [
+          -11974.586,
+          6727.315
+        ],
+        [
+          -11928.758,
+          6772.07
+        ],
+        [
+          -11906.259,
+          6793.975
+        ],
+        [
+          -11880.656,
+          6817.08
+        ],
+        [
+          -11861.691,
+          6832.254
+        ],
+        [
+          -11842.112,
+          6845.935
+        ],
+        [
+          -11790.568,
+          6874.244
+        ],
+        [
+          -11747.414,
+          6888.907
+        ],
+        [
+          -11714.742,
+          6895.93
+        ],
+        [
+          -11678.749,
+          6899.205
+        ],
+        [
+          -11636.272,
+          6899.969
+        ],
+        [
+          -11564.165,
+          6901.279
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        6474.93,
+        7066.54
+      ],
+      "section": {
+        "block": "Turner to Rainbow",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49353,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 88855,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 1413127330,
+            "type": "tertiary"
+          },
+          {
+            "id": 1454052458,
+            "type": "tertiary"
+          },
+          {
+            "id": 1454052459,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49353,
+          88855
+        ],
+        "ways": [
+          1413127330,
+          1454052458,
+          1454052459
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-tyler",
+      "from": "colorado-tyler-start",
+      "to": "colorado-tyler-end",
+      "trace": [
+        [
+          -11564.165,
+          6901.279
+        ],
+        [
+          -11370.865,
+          6917.252
+        ],
+        [
+          -11228.648,
+          6920.272
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        7066.54,
+        7402.75
+      ],
+      "section": {
+        "block": "Rainbow to Tyler",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49351,
+            "year": 2025,
+            "widthFt": 29
+          },
+          {
+            "id": 59607,
+            "year": 2025,
+            "widthFt": 29
+          }
+        ],
+        "access": [
+          {
+            "id": 1046421761,
+            "type": "tertiary"
+          },
+          {
+            "id": 559783782,
+            "type": "tertiary"
+          },
+          {
+            "id": 1161444041,
+            "type": "tertiary"
+          },
+          {
+            "id": 1413127330,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49351,
+          59607
+        ],
+        "ways": [
+          1046421761,
+          559783782,
+          1161444041,
+          1413127330
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-sylvan",
+      "from": "colorado-sylvan-start",
+      "to": "colorado-sylvan-end",
+      "trace": [
+        [
+          -11228.648,
+          6920.272
+        ],
+        [
+          -11174.86,
+          6924.057
+        ],
+        [
+          -10992.01,
+          6921.51
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        7402.75,
+        7639.53
+      ],
+      "section": {
+        "block": "Tyler to Sylvan",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 59606,
+            "year": 2009,
+            "widthFt": 29
+          },
+          {
+            "id": 49350,
+            "year": 2025,
+            "widthFt": 29
+          }
+        ],
+        "access": [
+          {
+            "id": 559783785,
+            "type": "tertiary"
+          },
+          {
+            "id": 1060530390,
+            "type": "tertiary"
+          },
+          {
+            "id": 559783780,
+            "type": "tertiary"
+          },
+          {
+            "id": 1046421761,
+            "type": "tertiary"
+          },
+          {
+            "id": 1161444040,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59606,
+          49350
+        ],
+        "ways": [
+          559783785,
+          1060530390,
+          559783780,
+          1046421761,
+          1161444040
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-cedar-hill",
+      "from": "colorado-cedar-hill-start",
+      "to": "colorado-cedar-hill-end",
+      "trace": [
+        [
+          -10992.01,
+          6921.51
+        ],
+        [
+          -10934.011,
+          6922.929
+        ],
+        [
+          -10819.949,
+          6917.361
+        ],
+        [
+          -10727.125,
+          6914.196
+        ],
+        [
+          -10593.853,
+          6897.64
+        ],
+        [
+          -10420.193,
+          6898.004
+        ],
+        [
+          -9755.799,
+          6899.35
+        ],
+        [
+          -9544.057,
+          6899.459
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        7639.53,
+        9088.72
+      ],
+      "section": {
+        "block": "Sylvan to Cedar Hill",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49348,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 88854,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 61194,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 88853,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 9975639,
+            "type": "tertiary"
+          },
+          {
+            "id": 1060530387,
+            "type": "tertiary"
+          },
+          {
+            "id": 1060530388,
+            "type": "tertiary"
+          },
+          {
+            "id": 1364435036,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49348,
+          88854,
+          61194,
+          88853
+        ],
+        "ways": [
+          9975639,
+          1060530387,
+          1060530388,
+          1364435036
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-woodlawn",
+      "from": "colorado-woodlawn-start",
+      "to": "colorado-woodlawn-end",
+      "trace": [
+        [
+          -9544.057,
+          6899.459
+        ],
+        [
+          -9490.699,
+          6898.331
+        ],
+        [
+          -9470.198,
+          6894.693
+        ],
+        [
+          -9463.652,
+          6892.873
+        ],
+        [
+          -9454.953,
+          6889.417
+        ],
+        [
+          -9443.673,
+          6883.522
+        ],
+        [
+          -9428.582,
+          6874.062
+        ],
+        [
+          -9420.129,
+          6867.366
+        ],
+        [
+          -9403.439,
+          6851.648
+        ],
+        [
+          -9344.149,
+          6782.986
+        ],
+        [
+          -9274.685,
+          6705.046
+        ],
+        [
+          -9256.489,
+          6688.017
+        ],
+        [
+          -9243.611,
+          6677.793
+        ],
+        [
+          -9232.7,
+          6670.843
+        ],
+        [
+          -9207.465,
+          6659.272
+        ],
+        [
+          -9178.296,
+          6647.556
+        ],
+        [
+          -9158.041,
+          6641.552
+        ],
+        [
+          -9137.786,
+          6636.458
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        9088.72,
+        9593.94
+      ],
+      "section": {
+        "block": "Cedar Hill to Woodlawn",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 108811,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 107329,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 90328,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 48256,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 9975639,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          108811,
+          107329,
+          90328,
+          48256
+        ],
+        "ways": [
+          9975639
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-haines",
+      "from": "colorado-haines-start",
+      "to": "colorado-haines-end",
+      "trace": [
+        [
+          -9137.786,
+          6636.458
+        ],
+        [
+          -9081.846,
+          6636.603
+        ],
+        [
+          -9072.871,
+          6636.64
+        ],
+        [
+          -8996.369,
+          6636.785
+        ],
+        [
+          -8873.393,
+          6636.858
+        ],
+        [
+          -8689.252,
+          6639.623
+        ],
+        [
+          -8670.257,
+          6639.623
+        ],
+        [
+          -8474.16,
+          6632.164
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        9593.94,
+        10257.73
+      ],
+      "section": {
+        "block": "Woodlawn to Haines",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90326,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 48787,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 90327,
+            "year": 2025,
+            "widthFt": 42
+          },
+          {
+            "id": 49155,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 1432173510,
+            "type": "tertiary"
+          },
+          {
+            "id": 9975639,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90326,
+          48787,
+          90327,
+          49155
+        ],
+        "ways": [
+          1432173510,
+          9975639
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-bishop",
+      "from": "colorado-bishop-start",
+      "to": "colorado-bishop-end",
+      "trace": [
+        [
+          -8474.16,
+          6632.164
+        ],
+        [
+          -8414.532,
+          6632.419
+        ],
+        [
+          -8272.193,
+          6633.11
+        ],
+        [
+          -8231.621,
+          6633.438
+        ],
+        [
+          -8147.342,
+          6634.784
+        ],
+        [
+          -8078.124,
+          6638.277
+        ],
+        [
+          -8043.761,
+          6642.207
+        ],
+        [
+          -8014.623,
+          6647.41
+        ],
+        [
+          -7933.172,
+          6667.204
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        10257.73,
+        10801.88
+      ],
+      "section": {
+        "block": "Haines to Bishop",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49154,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 90325,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 61082,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1432173509,
+            "type": "tertiary"
+          },
+          {
+            "id": 1432173510,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49154,
+          90325,
+          61082
+        ],
+        "ways": [
+          1432173509,
+          1432173510
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-stemmons",
+      "from": "colorado-stemmons-start",
+      "to": "colorado-stemmons-end",
+      "trace": [
+        [
+          -7933.172,
+          6667.204
+        ],
+        [
+          -7837.89,
+          6695.404
+        ],
+        [
+          -7474.25,
+          6749.656
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        10801.88,
+        11268.91
+      ],
+      "section": {
+        "block": "Bishop to Stemmons",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 108810,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 49122,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 599521573,
+            "type": "tertiary"
+          },
+          {
+            "id": 599521569,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          108810,
+          49122
+        ],
+        "ways": [
+          599521573,
+          599521569
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-beckley",
+      "from": "colorado-beckley-start",
+      "to": "colorado-beckley-end",
+      "trace": [
+        [
+          -7474.25,
+          6749.656
+        ],
+        [
+          -7283.624,
+          6778.693
+        ],
+        [
+          -7138.918,
+          6800.415
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        11268.91,
+        11608.06
+      ],
+      "section": {
+        "block": "Stemmons to Beckley",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88852,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 49259,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 599521573,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88852,
+          49259
+        ],
+        "ways": [
+          599521573
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-englewood",
+      "from": "colorado-englewood-start",
+      "to": "colorado-englewood-end",
+      "trace": [
+        [
+          -7138.918,
+          6800.415
+        ],
+        [
+          -7094.934,
+          6807.074
+        ],
+        [
+          -7070.222,
+          6790.809
+        ],
+        [
+          -6913.467,
+          6813.842
+        ],
+        [
+          -6720.567,
+          6841.678
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        11608.06,
+        12035.47
+      ],
+      "section": {
+        "block": "Beckley to Englewood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 84624,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 110985,
+            "year": 2023,
+            "widthFt": 59
+          },
+          {
+            "id": 110987,
+            "year": 2023,
+            "widthFt": 59
+          }
+        ],
+        "access": [
+          {
+            "id": 484821719,
+            "type": "tertiary"
+          },
+          {
+            "id": 484821718,
+            "type": "tertiary"
+          },
+          {
+            "id": 484821717,
+            "type": "tertiary"
+          },
+          {
+            "id": 484821720,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          84624,
+          110985,
+          110987
+        ],
+        "ways": [
+          484821719,
+          484821718,
+          484821717,
+          484821720
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-zang",
+      "from": "colorado-zang-start",
+      "to": "colorado-zang-end",
+      "trace": [
+        [
+          -6720.567,
+          6841.678
+        ],
+        [
+          -6650.457,
+          6855.068
+        ],
+        [
+          -6605.091,
+          6877.082
+        ],
+        [
+          -6483.007,
+          6895.311
+        ],
+        [
+          -6357.449,
+          6914.669
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        12035.47,
+        12407.75
+      ],
+      "section": {
+        "block": "Englewood to Zang",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 110989,
+            "year": 2025,
+            "widthFt": 59
+          },
+          {
+            "id": 61192,
+            "year": 2025,
+            "widthFt": 59
+          },
+          {
+            "id": 87987,
+            "year": 2025,
+            "widthFt": 59
+          }
+        ],
+        "access": [
+          {
+            "id": 484821719,
+            "type": "tertiary"
+          },
+          {
+            "id": 1074489095,
+            "type": "tertiary"
+          },
+          {
+            "id": 484821717,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          110989,
+          61192,
+          87987
+        ],
+        "ways": [
+          484821719,
+          1074489095,
+          484821717
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-blaylock",
+      "from": "colorado-blaylock-start",
+      "to": "colorado-blaylock-end",
+      "trace": [
+        [
+          -6357.449,
+          6914.669
+        ],
+        [
+          -6299.573,
+          6923.22
+        ],
+        [
+          -6202.846,
+          6937.338
+        ],
+        [
+          -6101.662,
+          6950.4
+        ],
+        [
+          -6063.426,
+          6953.384
+        ],
+        [
+          -6014.371,
+          6952.984
+        ],
+        [
+          -5977.273,
+          6950.582
+        ],
+        [
+          -5942.51,
+          6945.779
+        ],
+        [
+          -5756.187,
+          6916.67
+        ],
+        [
+          -5666.868,
+          6898.149
+        ],
+        [
+          -5529.415,
+          6869.659
+        ],
+        [
+          -5474.551,
+          6860.053
+        ],
+        [
+          -5421.593,
+          6853.612
+        ],
+        [
+          -5353.143,
+          6849.792
+        ],
+        [
+          -5266.621,
+          6847.681
+        ],
+        [
+          -5216.859,
+          6848.737
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        12407.75,
+        13559.81
+      ],
+      "section": {
+        "block": "Zang to Blaylock",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 48219,
+            "year": 2008,
+            "widthFt": null
+          },
+          {
+            "id": 108358,
+            "year": 2025,
+            "widthFt": 59
+          },
+          {
+            "id": 108359,
+            "year": 2025,
+            "widthFt": 47
+          },
+          {
+            "id": 103031,
+            "year": 2025,
+            "widthFt": 47
+          }
+        ],
+        "access": [
+          {
+            "id": 9971237,
+            "type": "tertiary"
+          },
+          {
+            "id": 599521582,
+            "type": "tertiary"
+          },
+          {
+            "id": 484821719,
+            "type": "tertiary"
+          },
+          {
+            "id": 1074489093,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48219,
+          108358,
+          108359,
+          103031
+        ],
+        "ways": [
+          9971237,
+          599521582,
+          484821719,
+          1074489093
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-marsalis",
+      "from": "colorado-marsalis-start",
+      "to": "colorado-marsalis-end",
+      "trace": [
+        [
+          -5216.859,
+          6848.737
+        ],
+        [
+          -4875.717,
+          6845.862
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        13559.81,
+        13900.96
+      ],
+      "section": {
+        "block": "Blaylock to Marsalis",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 48748,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1136777920,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48748
+        ],
+        "ways": [
+          1136777920
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-lancaster",
+      "from": "colorado-lancaster-start",
+      "to": "colorado-lancaster-end",
+      "trace": [
+        [
+          -4875.717,
+          6845.862
+        ],
+        [
+          -4693.452,
+          6844.807
+        ],
+        [
+          -4643.905,
+          6844.661
+        ],
+        [
+          -4592.76,
+          6844.407
+        ],
+        [
+          -4419.131,
+          6839.312
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        13900.96,
+        14357.63
+      ],
+      "section": {
+        "block": "Marsalis to Lancaster",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 87988,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 48746,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 590402202,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          87988,
+          48746
+        ],
+        "ways": [
+          590402202
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-ewing",
+      "from": "colorado-ewing-start",
+      "to": "colorado-ewing-end",
+      "trace": [
+        [
+          -4419.131,
+          6839.312
+        ],
+        [
+          -4203.301,
+          6834.837
+        ],
+        [
+          -4133.499,
+          6833.418
+        ],
+        [
+          -4108.48,
+          6834.4
+        ],
+        [
+          -3975.146,
+          6851.393
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        14357.63,
+        14802.77
+      ],
+      "section": {
+        "block": "Lancaster to Ewing",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 87989,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 108360,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 590402202,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          87989,
+          108360
+        ],
+        "ways": [
+          590402202
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "colorado-jefferson",
+      "from": "colorado-jefferson-start",
+      "to": "colorado-jefferson-end",
+      "trace": [
+        [
+          -3975.146,
+          6851.393
+        ],
+        [
+          -3789.837,
+          6853.612
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.",
+      "stationFt": [
+        14802.77,
+        14988.09
+      ],
+      "section": {
+        "block": "Ewing to Jefferson",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 108361,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1136777919,
+            "type": "tertiary"
+          },
+          {
+            "id": 599964569,
+            "type": "tertiary"
+          },
+          {
+            "id": 1385784269,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          108361
+        ],
+        "ways": [
+          1136777919,
+          599964569,
+          1385784269
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

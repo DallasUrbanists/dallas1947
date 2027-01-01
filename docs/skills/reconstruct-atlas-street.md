@@ -271,3 +271,27 @@ Reverse the north-side pavement paths as whole records when working south throug
 ### Distinguish close terrain crossings from duplicates
 
 On Beacon two intersections of contour 572152 round to the same seven-place coordinate. Keep both at higher precision and verify distinct positions in preflight. On plan 22.01 both paths start together and run in opposite directions. Compare both ends before choosing an orientation or drawing any connector.
+
+### Verify parallel streets at each crossing
+
+Check the street suffix on both sides of a turn. Bryan Street and Bryan Parkway have separate Matilda ties about 381 ft apart. Use checkVertex to test both against the neighboring draft. Keep the distance between separate runs out of station totals.
+
+### Audit the spatial query against named roads
+
+Run checkRoadCoverage before accepting the street. Matilda lost 65 road matches at the original boundary. Expand both named envelopes and search MATILDA BRG, then refresh both road cache keys. Compare the terminal with the bridge records before extending streetcar service.
+
+### Test the OSM suffix and both fork branches
+
+Compare names in the spatial tiles to the named response. Way 9992431 belongs to Cole Street. Refresh under a new cache key for Cole Avenue and assert the suffix before tracing. At Harvard check both 16 ft arms against the terminal plat, keeping each out of the main line. Retry interrupted reads before saving the cache.
+
+### Check contour vertices and pavement seams
+
+At Cedar Springs compare both chords at vertex 372590. Count the identical crossing once and retain Beacon’s two close crossings. Use pavementRun to check every shared endpoint before dropping a repeated vertex. Reverse complete paths for descending blocks. Start a new run at a gap, as at Turtle Creek, and test both adjacent drafts.
+
+### Check the numbering reset at a shared crossing
+
+At Beckley reverse the West Colorado paths and follow the East records forward. Test that 49259 and 84624 meet, including the zero width at Beckley. Compare the route at each printed suffix change. Use checkNamedWays after a new query and distinguish a stale suffix from a genuinely empty layer. Compare dates even on rejected records. The freeway approaches carry the same year as older blocks.
+
+### Check a lost crossing against a surviving stub
+
+At Colonial compare the Lenway tie in both restored lines with the route 2 fit. Keep 110852 unmatched and test that the park approach has neither pavement nor OSM matches. Check zero readings separately at Hatcher. Compare listings on both sides of a terminal before extrapolating the streetcar line.

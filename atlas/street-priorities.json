@@ -1506,7 +1506,7 @@
       "rank": 31,
       "group": 2,
       "street": "Bryan",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         1,
@@ -1541,13 +1541,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "bryan",
+      "visitor": {
+        "slug": "bryan",
+        "name": "Bryan Street",
+        "type": "Street",
+        "story": "From Pacific, Bryan ran northeast past the downtown shops toward East Dallas. The Belmont and Myrtle cars used Bryan on their way between downtown and Matilda. At Matilda you could walk about 380 feet north to a different street, Bryan Parkway. Buses followed the parkway from Beacon toward Skillman.",
+        "limits": "The two lines are separate. The crossing near today’s freeway is estimated. The map stops at Swiss on Bryan Street and at Skillman on the parkway. Later addresses farther east need checking for 1947. The modern light rail stops and narrow access lanes came later.",
+        "directory": {
+          "label": "1944–45 directory for Bryan Street",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/"
+        }
+      },
+      "note": "49 sections from Pacific to Swiss and separately Henderson to Skillman. Compare the Cantegral turn and Hall with D35 and track sheets. Check Greenville fork, Swiss and 6200–6400 Parkway against 1947 plats and full directory headings. Check paving acceptance dates and both faces before adopting widths."
     },
     {
       "rank": 32,
       "group": 2,
       "street": "Matilda",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         1,
@@ -1576,13 +1589,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "matilda",
+      "visitor": {
+        "slug": "matilda",
+        "name": "Matilda Street",
+        "type": "Street",
+        "story": "The Belmont car turned north from Bryan Street, crossed Bryan Parkway and ran up Matilda to Mockingbird. Between Ross and Oram the road curved east. The city directory records an Elliott crossing here, a name you won’t find on the modern line.",
+        "limits": "The map ends at the streetcar terminal. A later directory lists homes farther north, but the date of the bridge and the connection toward Lovers Lane still need checking. Today’s crossing names help locate the bend. Its exact shape and the track positions are estimates.",
+        "directory": {
+          "label": "1944–45 directory for Matilda Street",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1248/"
+        }
+      },
+      "note": "35 sections from Bryan to Mockingbird. Match Elliott to the curve and confirm terminal, Denison tracks and south limit on rail plats. Check 4617 and the break before Sandhurst in the 1947 directory and bridge opening files. Compare both faces before accepting 1954 or 1971 dimensions."
     },
     {
       "rank": 33,
       "group": 2,
       "street": "Cole",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         3,
@@ -1610,13 +1636,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "cole",
+      "visitor": {
+        "slug": "cole",
+        "name": "Cole Avenue",
+        "type": "Avenue",
+        "story": "City records describe Cole from Cedar Springs to Bowen and from Lemmon to Knox. Streetcars turned onto Cole at Bowen and passed Hall on the way to Lemmon. Farther north they ran beside Cole Park. The directory lists a home at 4810 Cole, beyond Knox.",
+        "limits": "At Lemmon the approaches fall about 240 feet apart. The map leaves the turn open. At the north end it stops where the road divides near Harvard. The dates of the two branches, the corner at Cedar Springs and the widths beside the park still need checking.",
+        "directory": {
+          "label": "1944–45 directory for Cole Avenue",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/642/"
+        }
+      },
+      "note": "23 sections from Cedar Springs to the Harvard fork. Verify the 240 ft Lemmon transfer with D35 and track sheets, Cedar Springs and Vine on assessment plats, park frontage on D301/4 and both Harvard branches on city limit plans. Compare traffic orders on index pp.100 and 135 before assigning direction."
     },
     {
       "rank": 34,
       "group": 2,
       "street": "Cedar Springs",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         7,
@@ -1645,13 +1684,26 @@
       "unconfirmed": [
         32
       ],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "note": "37 sections. Check River to Wesley on the 1926 abandonment plat, Olive to Routh on acquisition drawings, the 1,523 ft Woodrow to Bowen gap on bridge sheets, Lucas and Mahanna on aerials and Inwood to Mockingbird on airport plans. Compare both faces and track widths with D35 and assessment plats.",
+      "draft": "cedarsprings",
+      "visitor": {
+        "slug": "cedarsprings",
+        "name": "Cedar Springs Road",
+        "type": "Road",
+        "story": "From Akard the road passed Harwood and Pearl before turning toward Turtle Creek. A 1941 directory lists a business at 3015 Cedar Springs. Across the creek, streetcars ran from Bowen past Oak Lawn to Throckmorton. Homes continued well beyond the turn, including one at 5223.",
+        "limits": "The map breaks at Turtle Creek. Later road building changed both approaches, and the address alone cannot locate the crossing. Akard and Inwood mark the limits of this trace. The old River crossing and the route toward Love Field still need checking.",
+        "directory": {
+          "label": "1941 directory at 3015 Cedar Springs",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1657/"
+        }
+      }
     },
     {
       "rank": 35,
       "group": 2,
       "street": "Colorado",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         2,
@@ -1678,13 +1730,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "note": "30 sections. Check 2214 and the Fort Worth to Westmoreland connection on aerials and addition plats. Compare Lausanne and Tyler branches with Kessler plans, the Zang extension with paving contracts, Jefferson to Eads with pre-freeway plats and rail grades and faces with track sheets.",
+      "draft": "colorado",
+      "visitor": {
+        "slug": "colorado",
+        "name": "Colorado Boulevard",
+        "type": "Boulevard",
+        "story": "Beckley divided East and West Colorado. In 1936 the directory added Boulevard west of Tyler and placed the Dallas Lawn Tennis Club at 201 East Colorado. It named Zang as the eastern end. The transit crossings give us a reason to follow the later route past Marsalis and Ewing to Jefferson.",
+        "limits": "The directory points west to Westmoreland, but the listing alone cannot show where the road was open. The map stops at Fort Worth Avenue. At the other end, even freeway approaches carry a 1943 date in city records. The map stops at Jefferson until we can check the route toward Eads.",
+        "directory": {
+          "label": "1936 directory for East and West Colorado",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/"
+        }
+      }
     },
     {
       "rank": 36,
       "group": 2,
       "street": "Colonial",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         2,
@@ -1713,7 +1778,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "note": "26 sections. Check Grand and both faces on assessment plats, the park crossing at Lenway and the Emery terminal on D560 and track sheets, the 298 ft offset on subdivision plats, the 218 ft Hawn gap on pre-expressway aerials and Haven on the city limit survey. Check Hatcher width against paving records.",
+      "draft": "colonial",
+      "visitor": {
+        "slug": "colonial",
+        "name": "Colonial Avenue",
+        "type": "Avenue",
+        "story": "Colonial ran from Grand past Park Row and Forest. Near Lenway the old street crossed ground now occupied by the freeway. Streetcars followed Colonial toward Emery. A directory entry at 5118 shows that addresses continued beyond the streetcar stop.",
+        "limits": "The map leaves two gaps south of the stop. We still need to locate the turn at Emery and the crossing where the expressway runs today. A later directory lists 5314 Colonial, but the exact end near Haven in 1947 remains uncertain.",
+        "directory": {
+          "label": "1944–45 directory at 5118 Colonial",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2855/"
+        }
+      }
     },
     {
       "rank": 37,
