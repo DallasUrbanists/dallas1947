@@ -70,6 +70,31 @@ module.exports=state=>{
      ![p,c,uv].every(a=>a.every(Number.isFinite)))throw Error('Elm attribute mismatch')
   for(let i=0;i<3;i++){
    uiPrefs.quality=['low','medium','high'][i]
+   // F015. Use the actual public edges. The survey starts the polygon
+   // on a party wall, whereas the Fox generator starts at Elm.
+   const fox=finishAdolphus(prioritySites.find(s=>s.name==='Cinema').build(i))
+   const badges=[0,0]
+   for(let k=0;k<fox.p.length;k+=3){
+    const x=fox.p[k]-682.2483,y=fox.p[k+1],z=fox.p[k+2]
+    if(Math.abs(Math.abs(x)-.244)<.001&&y>4.23&&y<4.99&&z>179&&z<181&&fox.uv[k/3*2]===-6)badges[Number(x>0)]++
+   }
+   if(Math.min(...badges)<40)throw Error('Fox repeat missing '+badges)
+   for(const id of ['A7-P12','A7-P14']){
+    const shop=SECTIONS.A7.find(r=>r.id===id),g=new Batch()
+    const [x,z,u,v,lo,hi,street]=shop.edges[0],w=trimEdge(g,x,z,u,v)
+    streetFace(g,shop,w,lo,hi,street,i>0,hashLot(id))
+    const panels=[new Set(),new Set()],sills=new Set()
+    for(let k=0;k<g.p.length;k+=3){
+     const px=g.p[k],py=g.p[k+1],pz=g.p[k+2]
+     if(Math.abs(pz-(z-.061))<.001&&Math.abs(py-(id==='A7-P12'?5.3:5))<.001)sills.add(px.toFixed(3))
+     if(pz<z-2){
+      if(py<4.4||pz<z-4.2||px<u-.45||px>u)throw Error('Roos clearance')
+      if(g.uv[k/3*2]>=0)panels[Number(px>u-.26)].add(py.toFixed(3))
+     }
+    }
+    if(sills.size!==(id==='A7-P12'?8:12))throw Error('Elm opening count '+[id,sills.size])
+    if(panels.some(face=>face.size!==(id==='A7-P14'?6:0)))throw Error('Roos board '+id)
+   }
    const track=[],meshes={}
    const tower=finishAdolphus(buildPetroleum(i))
    litFaces(tower,1120.18,181.5,15.5,16.3)

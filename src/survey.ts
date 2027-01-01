@@ -287,11 +287,55 @@ function storeBays(g,r,w,h,j,close,main,hash,trim){
   }
  }
 }
+// F015, with F079 looking back from Akard. Work in the survey edge
+// frame. The two retail fronts flank the separately modeled Fox.
+function foxNeighbors(g,w,h,corner,close){
+ const plaster='e7d4b2',dark='352e2c',navy='233957'
+ g.front(0,h/2,0,w,h,plaster)
+ const n=corner?6:4,step=(w-.36)/n
+ for(let i=0;i<n;i++){
+  const x=(i-(n-1)/2)*step
+  sash(g,x,6.34,step*(corner?.51:.48),corner?2.68:2.08,close,dark)
+  if(corner){
+   g.front(x,4.99,-.124,step*.69,.19,stone)
+   if(close)g.front(x,4.79,-.13,.115,.28,stone)
+  }else{
+   g.quad([[x-.09,7.91,-.06],[x,7.7,-.06],[x+.09,7.91,-.06],[x,8.12,-.06]],dark)
+  }
+ }
+ g.block(0,h-.18,-.14,w,.26,.32,stone)
+ g.front(0,2.39,-.048,w-.16,4.24,dark)
+ const bays=corner?4:2,bay=(w-.4)/bays
+ for(let i=0;i<bays;i++){
+  const x=(i-(bays-1)/2)*bay
+  g.front(x,2.3,-.094,bay-.085,3.98,glaze)
+  g.front(x,3.32,-.13,bay,.098,dark)
+  if(close)g.front(x,1.81,-.122,.049,2.93,brass)
+ }
+ door(g,corner?w/2-.72:0,1.01,brass)
+ const l=-w/2+.14,r=w/2-(corner?1.31:.14),canvas=corner?'bb7954':'284453'
+ g.quad([[l,3.52,-.18],[r,3.52,-.18],[r,2.86,-1.91],[l,2.86,-1.91]],canvas)
+ g.front((r+l)/2,2.759,-1.91,r-l,.202,canvas)
+ if(!corner)return
+ // The board reads along Elm. Its two faces share the outer frame.
+ const x=w/2-.26
+ for(const y of [4.57,6.23])g.block(x,y,-.39,.12,.1,.79,dark)
+ g.block(x,5.4,-2.36,.17,1.98,3.64,navy)
+ for(const side of [-1,1]){
+  const u=x+side*.111
+  for(const [i,word] of ['GUS ROOS CO.','Kuppenheimer','FINE CLOTHES'].entries()){
+   const y=6.01-i*.61,a=-2.36-side*1.72,b=-2.36+side*1.72
+   g.quad([[u,y-.296,a],[u,y-.296,b],[u,y+.296,b],[u,y+.296,a]],'ffffff',1,
+    letters(word,'e7d4b2',navy,i===1?'italic 68px Georgia':'bold 75px Georgia'))
+  }
+ }
+}
 function streetFace(g,r,w,lo,hi,publicSide,close,hash){
  let f=r.f,j=mod(Math.round(g.origin.yaw/(PI/2)),4),h=r.h
  if(r.id==='B1-P04')return recordsWall(g,w,hi,j,publicSide,g.detail)
  if(f==='titche'&&titcheWall(g,r,w,lo,hi,publicSide,j,g.detail))return
  const front=publicSide&&lo<.2,west=f==='western',civic=f==='municipal',ash=f==='ashlar'
+ if(front&&j===0&&(r.id==='A7-P12'||r.id==='A7-P14'))return foxNeighbors(g,w,h,r.id==='A7-P14',close)
  let col=stoneByStyle[f]||periodBrick[hash%8]
  if(west&&j<2)col='a16d54'
  if(!publicSide&&!civic&&!ash&&hi<35&&f!=='wilson'&&f!=='magnolia')col=['ad795a','a67254','c58e6e','94654e'][hash%4]
