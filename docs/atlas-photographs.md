@@ -2,7 +2,7 @@
 
 The Elm inventory contains 105 files from 90 source records plus two existing Kirby photos. F040 was an exact duplicate and stays retired. F011 is a searchable detail of F010. The shop row in F074 continues in F075. These are adjacent photographs, not independent support for a date. F057 and F070 may reproduce one exposure.
 
-Seventeen Elm records have matched models. The model date remains March 2, 1947. A link can indicate an earlier or later use of a site. The evidence cue explains what is visible. F030 has disputed dating and F080 distinguishes a historic event from the date assigned to the copy. F087 is a provisional address supported by a later directory. Open the source and evidence links before using any of these to modify a facade.
+Eighteen Elm records have matched models. The model date remains March 2, 1947. A link can indicate an earlier or later use of a site. The evidence cue explains what is visible. F030 has disputed dating and F080 distinguishes a historic event from the date assigned to the copy. F087 is a provisional address supported by a later directory. Open the source and evidence links before using any of these to modify a facade.
 
 ## Building and photo navigation
 
@@ -18,7 +18,7 @@ For a private review, extract the references folder from Elm_Evidence_01.zip. Ex
 
 ## Render record
 
-The pilot camera settings in atlas/comparisons/cameras.json originated on bf7c98d. [F007](photogrammetry-f007.md) revises the Theatre Row estimate and documents the limits of the registration. The seventeen current views were captured again on the integrated March 2 game at High. The renderGameSha256 field identifies that standalone game. The offline recorder captured draws and uniforms from the game harness, rendered for [F004](photogrammetry-f004.md) and [F003](photogrammetry-f003.md) with Mesa GLES (llvmpipe) and the generated sign atlas. The capture uses the recorded aspect, lens and shift instead of the gameplay HUD projection. These are approximations. The original framing is preserved in each comparison and both panes share the pan and zoom settings. The slider is for qualitative comparison only.
+The pilot camera settings in atlas/comparisons/cameras.json originated on bf7c98d. [F007](photogrammetry-f007.md) revises the Theatre Row estimate and documents the limits of the registration. The eighteen current views were captured again on the integrated March 2 game at High. The renderGameSha256 field identifies that standalone game. The offline recorder captured draws and uniforms from the game harness, rendered for [F004](photogrammetry-f004.md) and [F003](photogrammetry-f003.md) with Mesa GLES (llvmpipe) and the generated sign atlas. The capture uses the recorded aspect, lens and shift instead of the gameplay HUD projection. These are approximations. The original framing is preserved in each comparison and both panes share the pan and zoom settings. The slider is for qualitative comparison only.
 
 The refreshed images include the Elm and rooftop integration. The weather dial, lighting and sign dimensions remain estimates. Later programs, lighting and crowd events do not document the model date. The streetcar view shows a different vehicle. Check each exposure against the full archive copy before refining its camera.
 
@@ -33,3 +33,5 @@ The refreshed images include the Elm and rooftop integration. The weather dial, 
 [F015](photogrammetry-f015.md) looks east toward Akard. Compare the lower line on the Gus Roos board with F079 looking west. The photo markers use the 1000 × 667 copy. All sixteen comparisons were captured on the revised game.
 
 [F017](photogrammetry-f017.md) pairs the Palace west windows with the April 1942 captioned view. Compare F001 for the adjoining shops and grille. The far gable and eastern frontage disagree with the model.
+
+[F019](photogrammetry-f019.md) looks east at the Queen. F038 is a second print. Compare the three lines and circular ornaments with F015. The Garrick marker identifies the site before the A. Harris annex.

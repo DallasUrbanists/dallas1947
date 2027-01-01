@@ -156,6 +156,21 @@ module.exports=state=>{
    }
    if(rows.join()!=='60,90,120')throw Error('Wilson west sash '+rows)
    paint(annex,889.87,890.1,18,42,150,157)
+   // F019. Check the two end wheels on each face in the surveyed Elm frame.
+   {
+    const q=finishAdolphus(prioritySites.find(s=>s.name==='Queen').build(i)).p
+    const [a,b]=SECTIONS.A8.find(r=>r.id==='A8-P03').p.slice(0,2).map(([x,z])=>metres({x,z}))
+    const dx=b.x-a.x,dz=b.z-a.z,w=Math.hypot(dx,dz),hubs=new Set(),spokes=new Set()
+    for(let k=0;k<q.length;k+=3){
+     const x=q[k]-a.x,z=q[k+2]-a.z,y=q[k+1]-8.434
+     const face=(dx*x+dz*z)/w-w/2,offset=(dz*x-dx*z)/w-2.04
+     if(Math.abs(Math.abs(offset)-1.46)>.27||Math.abs(y)>.27)continue
+     const key=(face>0?2:0)+(offset>0?1:0)
+     if(Math.abs(Math.abs(face)-.15)<.001&&Math.abs(y)<.001)hubs.add(key)
+     if(Math.abs(Math.abs(face)-.155)<.001)spokes.add(key)
+    }
+    if(hubs.size!==4||spokes.size!==(i?4:0))throw Error('Queen sign '+[i,hubs.size,spokes.size])
+   }
    const hite=finishAdolphus(prioritySites.find(s=>s.name==='Hite').build(i))
    paint(hite,828.68,828.8,9.754,12.802,147,157.15)
    // F012. Pale field and dark lettering, measured on separate planes.

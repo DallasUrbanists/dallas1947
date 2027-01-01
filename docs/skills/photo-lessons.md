@@ -38,3 +38,7 @@ A corner sign can keep the same outline while its wording changes. The opposite 
 ### F017 · Test the unequal bays in their own frame
 
 At the Palace the west and east ornament differ. Compare the two sides independently across dates. Keep the lighting review’s triangle order when widening a sash. Adding bars broke startup. Moving the existing jambs and drawing the new grille in a separate Elm batch preserves the indices. Group glass edges by the actual bay boundaries. Dividing this group into equal thirds put both edges of the wide middle light into its neighbors. The Elm test measures all three widths and counts four distinct pinnacle tips at each detail level. Hold the far gable out of a near-window fit and report the discrepancy. [F017 evidence](../photogrammetry-f017.md)
+
+### F019 · Check moving objects before counting another exposure
+
+Compare two separated moving objects as well as stationary signs. In F019 and F038 the same two headlamps, open automobile and pedestrians line up after allowing for different borders. Count one exposure, preserve both credits and measure both sets of markers. The Garrick falls at 79.1% across one print and 83.4% across the other. The photo test checks both positions. Match a business to its address at exposure as well as at reconstruction. The early Dunton’s sign belongs to A8-P04, a block from the later A8-P11. [F019 evidence](../photogrammetry-f019.md)
