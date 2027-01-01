@@ -50,3 +50,7 @@ A close view can hide missing pixels. On the first full-size render the Mercanti
 ### F027 · Check a moving blur against the nearby curb
 
 Different contrast made traffic appear to change between F026 and F027. Fit the storefronts first. Compare the residual shift of the blurred vehicle and central headlights with the shift of stationary cars at the same depth. The three vertical corrections agreed within 0.3 pixels at preview size. Keep separate archival dates, marker positions and camera crops. The photo tests check the reciprocal links, distinct frames and shared subjects. [F027 measurements](../photogrammetry-f027.md)
+
+### F029 · Check a walkway against the windows behind it
+
+Trace each jamb above the railing and compare opening widths within the same row before matching sash counts across decades. In [F029](../photogrammetry-f029.md) the cross braces pass in front of three similarly wide openings. The broad divided center opening in F017 also appears in F001. Align the entrance separately and withhold the upper windows as a check. A good fit at the threshold can hide a different façade above.

@@ -309,8 +309,17 @@
     },
     {
       "id": "elm-f029",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reviewed",
+      "priority": 20,
+      "reason": "The earlier walkway, sash pattern, bill and Lone Star storefront lack support for March 1947. F017 and F001 support the existing Palace front.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "94003bf2e613acd0e37f313a774fb92405b563c5",
+          "evidence": "docs/photogrammetry-f029.md",
+          "scope": "Compared 1926 entrance with 1942 and 1946. Measured one Palace marker and rendered a new street view. Keep the UTA image private. No site pin for 1627 without a period plan."
+        }
+      ]
     },
     {
       "id": "elm-f030",

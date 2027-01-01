@@ -1333,29 +1333,31 @@
   },
   {
     "id": "elm-f029",
-    "title": "Palace",
+    "title": "The Palace next to Lone Star Seed & Floral",
     "date": "March 1926",
-    "place": "Elm Street",
-    "credit": "UTA Special Collections · Barry Burke Collection",
+    "place": "1623–27 Elm, looking northeast across the sidewalk",
+    "credit": "UTA Libraries Special Collections · Barry Burke Photograph Collection · GA64 · 10011589 · photographer unknown",
     "source": "https://mavmatrix.uta.edu/specialcollections_barryburkephotos/3/",
     "ratio": 0.8175,
     "light": "Day",
     "seen": [
       [
         "Palace",
-        49,
-        42,
-        "The Melting Pot on the marquee"
+        44,
+        50.3,
+        "Find the small PALACE letters just below the large banner for The Melting Pot. The ticket booth stands below them in the shadow of the marquee."
       ]
     ],
-    "look": "The Melting Pot on the marquee",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "Above the marquee, a metal walkway crosses three windows of similar width. Compare them with the wide center window in the 1942 view. At far right, the window of Lone Star Seed & Floral advertises chicks.",
+    "caveat": "March 14 was the advertised opening. The day the photographer visited is unknown. By 1946 Straus had a sign at 1627 Elm. The 1947 model shows the later Palace front. Its window heads sit lower in the frame and a pole crosses the entrance. The earlier shop has no confirmed footprint.",
     "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
     "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
     "ref": "ELM053",
     "dimensions": "327 × 400",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f017",
+    "evidence": "https://flashbackdallas.com/2016/11/04/next-door-neighbors-the-palace-theater-and-lone-star-seed-floral-1926/"
   },
   {
     "id": "elm-f030",
