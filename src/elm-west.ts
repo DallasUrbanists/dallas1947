@@ -248,14 +248,22 @@ function* buildElmWestLandmark(name,entries,level,study=false){
    }
    times(16,i=>ribbon(-2.47+4.94*i/16,-2.47+4.94*(i+1)/16,D,D))
    m.title('QUEEN',x,4.317,D+.014,4.84,.679,cream,{Q:'100105165665615010 3356'})
-   const a0=pos(x,0,0),a1=pos(x,0,3.19)
-   for(const y of [7.46,9.34])trim(x,y,2.67,.153,.133,2.77,iron,1,true)
-   trim(x,8.434,3.215,.249,2.288,3.031,enamel,1,true)
-   for(const f of [0,1]){
-    const [A,B]=f?[a0,a1]:[a1,a0]
+   // F019 and wartime F015. Both faces share the centre of the projecting case.
+   const centre=2.04,y0=8.434,a0=pos(x,0,0),a1=pos(x,0,2*centre)
+   for(const y of [y0-.73,y0+.73])trim(x,y,3.58,.153,.133,3.68,iron,1,true)
+   trim(x,y0,3.9,.249,1.86,3.72,enamel,1,true)
+   for(const [A,B] of [[a1,a0],[a0,a1]]){
     wall([A[0],A[2]],[B[0],B[2]])
-    for(const [i,k] of ['QUEEN','MOVING','PICTURES'].entries())m.title(k,1.694,9.075-i*.639,.144,2.604,.436,cream,{Q:'100105165665615010 3356',V:'003660'})
-    for(const y of [7.435,9.454])rect(1.7,y,.148,2.872,.058,gold)
+    for(const [i,k] of ['QUEEN','MOVING','PICTURES'].entries())m.title(k,centre,y0+(1-i)*.53,.144,[1.91,2.08,2.65][i],.402,cream,{Q:'100105165665615010 3356',V:'003660'})
+    for(const y of [y0-.837,y0+.837])rect(centre,y,.148,3.52,.046,gold)
+    for(const u of [centre-1.46,centre+1.46]){
+     loop(u,y0,.148,.315,.315,.039,putty)
+     loop(u,y0,.15,.078,.078,0,cream)
+     if(mid)times(hi?10:6,i=>{
+      const a=i*2*PI/(hi?10:6)
+      line(u+.103*cos(a),y0+.103*sin(a),u+.247*cos(a),y0+.247*sin(a),.155,.035,putty)
+     })
+    }
    }
   }
  }
