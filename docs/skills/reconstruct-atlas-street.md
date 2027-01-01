@@ -349,3 +349,7 @@ Use fleetTie on a two-point transit fit. Verify its line numbers and width, matc
 ### Separate turns from transit shortcuts
 
 On Bishop compare car-seven-6 with the Davis corners and the shared Seventh control. Check the two Pembroke tips independently. After choosing one arm at each fork run checkSingleUse before checkTail. Together they catch a repeated pavement record even when the full set of matched IDs looks right. Test the thumbnail at both turns.
+
+### Tie a draft to a registered end
+
+Use checkRegisteredEnd to compare the actual last vertex of the owning section with the draft. Columbia meets Main at IN-089 before the Carroll leads. Keep the matched draft and registered IDs separate. Compare the last printed house past Fulton with both sides of the spatial gap and recheck the suffix against context even when a later segment survives.

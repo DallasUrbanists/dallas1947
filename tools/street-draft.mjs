@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ columbia:[null],
  bishop:[null],
  state:[null],
  liveoak:[null],
@@ -58,7 +59,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -982,6 +983,37 @@ if(slug==='bishop'){
  for(const s of segments)s.basis='44 ft Bishop streetcar model analogue. Actual widths, walks, grade, tracks and traffic rules remain uncertain.'
  checkSingleUse()
  checkTail([85700,85701,88328])
+}
+
+function checkRegisteredEnd(road,id,point){
+ const owner=compileStreets(input).register.streets.find(r=>r.id===road)
+ const ends=owner.segments.filter(s=>s.to===id)
+ assert.equal(ends.length,1)
+ assert.deepEqual(ends[0].trace.at(-1),point,'Check the shared approach at '+id)
+}
+if(slug==='columbia'){
+ direction='Main northeast past Fulton'
+ checkCorridor(['COLUMBIA AVE'],['Columbia Avenue'])
+ const source='1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.'
+ const path=city.plan.find(p=>p.UNIQUEID===6.04).geometry.map(p=>[...feet(p)].map(Math.round))
+ assert.equal(path.length,18)
+ const [a,b]=JSON.parse(fs.readFileSync('roadmap/streetcar-extensions.json')).roads.find(x=>x.id==='car-junius-3').points
+ checkRegisteredEnd('RD-001','IN-089',a)
+ assert(distance(path[2],b)<50)
+ const beacon=[13335,-8603]
+ checkDraftTie('beacon','Reiger to Columbia',beacon,path.at(-1),50)
+ path.splice(0,3,a,b)
+ path[path.length-1]=beacon
+ fittedRun('Main',path,[['Carroll',1],['Colson',4,30672,110854,41934],['Cisco',5,30794,30801],['Prairie',6,44505,44507],['Fitzhugh',7,30698,30195],['Barry',8,108284,108285,30496,30252],['Collett',9,30643,30526],['Garrett',10,30314,30620],['Munger',11,41704,63362,44473,30476],['St Mary',12,63363,30213,30212],['Henderson',13,30306,30178],['Orient',14,30457,30463],['Augusta',15,30007,30422],['Beacon',16,30339,44384]],source,'Use car-junius-3 for the Main curve and 6.04 between later carriageways to the p48-columbia turn. Check displaced approach labels on track sheets. Main 63883, 31058 and 31059 are nearby modern leads only. Do not add paired widths or assume 2021 Beacon returns.')
+ segments[0].ties=['IN-089']
+ const onward=chain('Beacon',beacon,source,'Follow the 5600 addresses past the car turn. Use later pavement to locate the 5700 frontage only. Check the Fowler boundary before adding 65824 and 65825 or OSM 10014704 near Glasgow.')
+ onward('Fulton',proxy(30028).at(-1),[29497,30028],[...proxy(29497),...proxy(30028).slice(1,-1)])
+ onward('5700 block',proxy(83119).at(-1),[83119])
+ for(const s of segments)s.basis='44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.'
+ checkConstruction(1969,23)
+ checkConstruction(1973,9)
+ checkSingleUse()
+ checkTail([45081,45082,65824,65825])
 }
 
 if(slug==='seventh'){

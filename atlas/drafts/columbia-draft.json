@@ -1,0 +1,1322 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      65825,
+      65824,
+      45081,
+      45082
+    ],
+    "ways": [
+      10014704
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Main northeast past Fulton",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "columbia-carroll",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Use car-junius-3 for the Main curve and 6.04 between later carriageways to the p48-columbia turn. Check displaced approach labels on track sheets. Main 63883, 31058 and 31059 are nearby modern leads only. Do not add paired widths or assume 2021 Beacon returns.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "columbia-colson",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Use car-junius-3 for the Main curve and 6.04 between later carriageways to the p48-columbia turn. Check displaced approach labels on track sheets. Main 63883, 31058 and 31059 are nearby modern leads only. Do not add paired widths or assume 2021 Beacon returns.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "columbia-cisco",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Use car-junius-3 for the Main curve and 6.04 between later carriageways to the p48-columbia turn. Check displaced approach labels on track sheets. Main 63883, 31058 and 31059 are nearby modern leads only. Do not add paired widths or assume 2021 Beacon returns.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "columbia-prairie",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Use car-junius-3 for the Main curve and 6.04 between later carriageways to the p48-columbia turn. Check displaced approach labels on track sheets. Main 63883, 31058 and 31059 are nearby modern leads only. Do not add paired widths or assume 2021 Beacon returns.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "columbia-fitzhugh",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Use car-junius-3 for the Main curve and 6.04 between later carriageways to the p48-columbia turn. Check displaced approach labels on track sheets. Main 63883, 31058 and 31059 are nearby modern leads only. Do not add paired widths or assume 2021 Beacon returns.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "columbia-barry",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Use car-junius-3 for the Main curve and 6.04 between later carriageways to the p48-columbia turn. Check displaced approach labels on track sheets. Main 63883, 31058 and 31059 are nearby modern leads only. Do not add paired widths or assume 2021 Beacon returns.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "columbia-collett",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Use car-junius-3 for the Main curve and 6.04 between later carriageways to the p48-columbia turn. Check displaced approach labels on track sheets. Main 63883, 31058 and 31059 are nearby modern leads only. Do not add paired widths or assume 2021 Beacon returns.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "columbia-garrett",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Use car-junius-3 for the Main curve and 6.04 between later carriageways to the p48-columbia turn. Check displaced approach labels on track sheets. Main 63883, 31058 and 31059 are nearby modern leads only. Do not add paired widths or assume 2021 Beacon returns.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "columbia-munger",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Use car-junius-3 for the Main curve and 6.04 between later carriageways to the p48-columbia turn. Check displaced approach labels on track sheets. Main 63883, 31058 and 31059 are nearby modern leads only. Do not add paired widths or assume 2021 Beacon returns.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "columbia-st-mary",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Use car-junius-3 for the Main curve and 6.04 between later carriageways to the p48-columbia turn. Check displaced approach labels on track sheets. Main 63883, 31058 and 31059 are nearby modern leads only. Do not add paired widths or assume 2021 Beacon returns.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "columbia-henderson",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Use car-junius-3 for the Main curve and 6.04 between later carriageways to the p48-columbia turn. Check displaced approach labels on track sheets. Main 63883, 31058 and 31059 are nearby modern leads only. Do not add paired widths or assume 2021 Beacon returns.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "columbia-orient",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Use car-junius-3 for the Main curve and 6.04 between later carriageways to the p48-columbia turn. Check displaced approach labels on track sheets. Main 63883, 31058 and 31059 are nearby modern leads only. Do not add paired widths or assume 2021 Beacon returns.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "columbia-augusta",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Use car-junius-3 for the Main curve and 6.04 between later carriageways to the p48-columbia turn. Check displaced approach labels on track sheets. Main 63883, 31058 and 31059 are nearby modern leads only. Do not add paired widths or assume 2021 Beacon returns.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "columbia-beacon",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Use car-junius-3 for the Main curve and 6.04 between later carriageways to the p48-columbia turn. Check displaced approach labels on track sheets. Main 63883, 31058 and 31059 are nearby modern leads only. Do not add paired widths or assume 2021 Beacon returns.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "columbia-fulton",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Follow the 5600 addresses past the car turn. Use later pavement to locate the 5700 frontage only. Check the Fowler boundary before adding 65824 and 65825 or OSM 10014704 near Glasgow.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "columbia-5700-block",
+      "sheets": "1924 https://texashistory.unt.edu/ark:/67531/metapth806924/m1/1771/ and 1934–35 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/ . Streetcar Suburbs of Dallas p.67, ordinance index pp.26,40,66,71,234. D290/8, D301/4 and Sanborn 395 at Beacon.",
+      "note": "Follow the 5600 addresses past the car turn. Use later pavement to locate the 5700 frontage only. Check the Fowler boundary before adding 65824 and 65825 or OSM 10014704 near Glasgow.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "columbia-carroll",
+      "from": "columbia-carroll-start",
+      "to": "columbia-carroll-end",
+      "trace": [
+        [
+          9849,
+          -4939
+        ],
+        [
+          9870,
+          -5134
+        ]
+      ],
+      "ties": [
+        "IN-089"
+      ],
+      "graphTies": [
+        [
+          "car-junius-3",
+          "estimate-2436f8afacc1e6"
+        ],
+        [
+          "car-junius-3",
+          "estimate-8a7b4e46d4efc2",
+          "estimate-94eb08441ea3c2",
+          "estimate-c7923a89b0513a"
+        ]
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        0,
+        196.13
+      ],
+      "section": {
+        "block": "Main to Carroll",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1046430547,
+            "type": "secondary"
+          },
+          {
+            "id": 1046430546,
+            "type": "secondary"
+          },
+          {
+            "id": 1046430545,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1046430547,
+          1046430546,
+          1046430545
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "columbia-colson",
+      "from": "columbia-colson-start",
+      "to": "columbia-colson-end",
+      "trace": [
+        [
+          9870,
+          -5134
+        ],
+        [
+          9912,
+          -5198
+        ],
+        [
+          9967,
+          -5273
+        ],
+        [
+          10169,
+          -5456
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-junius-3",
+          "estimate-8a7b4e46d4efc2",
+          "estimate-94eb08441ea3c2",
+          "estimate-c7923a89b0513a"
+        ],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        196.13,
+        638.25
+      ],
+      "section": {
+        "block": "Carroll to Colson",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30672,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 110854,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 41934,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 10014698,
+            "type": "secondary"
+          },
+          {
+            "id": 1046430548,
+            "type": "secondary"
+          },
+          {
+            "id": 1037128911,
+            "type": "secondary"
+          },
+          {
+            "id": 1046430547,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30672,
+          110854,
+          41934
+        ],
+        "ways": [
+          10014698,
+          1046430548,
+          1037128911,
+          1046430547
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "columbia-cisco",
+      "from": "columbia-cisco-start",
+      "to": "columbia-cisco-end",
+      "trace": [
+        [
+          10169,
+          -5456
+        ],
+        [
+          10485,
+          -5776
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        638.25,
+        1087.98
+      ],
+      "section": {
+        "block": "Colson to Cisco",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30794,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 30801,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 1037128909,
+            "type": "secondary"
+          },
+          {
+            "id": 1046430551,
+            "type": "secondary"
+          },
+          {
+            "id": 1037128910,
+            "type": "secondary"
+          },
+          {
+            "id": 1046430550,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30794,
+          30801
+        ],
+        "ways": [
+          1037128909,
+          1046430551,
+          1037128910,
+          1046430550
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "columbia-prairie",
+      "from": "columbia-prairie-start",
+      "to": "columbia-prairie-end",
+      "trace": [
+        [
+          10485,
+          -5776
+        ],
+        [
+          10808,
+          -6080
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        1087.98,
+        1531.54
+      ],
+      "section": {
+        "block": "Cisco to Prairie",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44505,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 44507,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 1037128907,
+            "type": "secondary"
+          },
+          {
+            "id": 1046430554,
+            "type": "secondary"
+          },
+          {
+            "id": 1037128908,
+            "type": "secondary"
+          },
+          {
+            "id": 1046430553,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44505,
+          44507
+        ],
+        "ways": [
+          1037128907,
+          1046430554,
+          1037128908,
+          1046430553
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "columbia-fitzhugh",
+      "from": "columbia-fitzhugh-start",
+      "to": "columbia-fitzhugh-end",
+      "trace": [
+        [
+          10808,
+          -6080
+        ],
+        [
+          11113,
+          -6388
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        1531.54,
+        1965
+      ],
+      "section": {
+        "block": "Prairie to Fitzhugh",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30698,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 30195,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1037128905,
+            "type": "secondary"
+          },
+          {
+            "id": 1046430557,
+            "type": "secondary"
+          },
+          {
+            "id": 1037128906,
+            "type": "secondary"
+          },
+          {
+            "id": 1046430556,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30698,
+          30195
+        ],
+        "ways": [
+          1037128905,
+          1046430557,
+          1037128906,
+          1046430556
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "columbia-barry",
+      "from": "columbia-barry-start",
+      "to": "columbia-barry-end",
+      "trace": [
+        [
+          11113,
+          -6388
+        ],
+        [
+          11497,
+          -6760
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        1965,
+        2499.64
+      ],
+      "section": {
+        "block": "Fitzhugh to Barry",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 108284,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 108285,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 30496,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 30252,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 1037128901,
+            "type": "secondary"
+          },
+          {
+            "id": 1046430559,
+            "type": "secondary"
+          },
+          {
+            "id": 1037128902,
+            "type": "secondary"
+          },
+          {
+            "id": 1037128903,
+            "type": "secondary"
+          },
+          {
+            "id": 1037128904,
+            "type": "secondary"
+          },
+          {
+            "id": 1046430558,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          108284,
+          108285,
+          30496,
+          30252
+        ],
+        "ways": [
+          1037128901,
+          1046430559,
+          1037128902,
+          1037128903,
+          1037128904,
+          1046430558
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "columbia-collett",
+      "from": "columbia-collett-start",
+      "to": "columbia-collett-end",
+      "trace": [
+        [
+          11497,
+          -6760
+        ],
+        [
+          11648,
+          -6903
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        2499.64,
+        2707.61
+      ],
+      "section": {
+        "block": "Barry to Collett",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30643,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 30526,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 1037128901,
+            "type": "secondary"
+          },
+          {
+            "id": 1046430559,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30643,
+          30526
+        ],
+        "ways": [
+          1037128901,
+          1046430559
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "columbia-garrett",
+      "from": "columbia-garrett-start",
+      "to": "columbia-garrett-end",
+      "trace": [
+        [
+          11648,
+          -6903
+        ],
+        [
+          11782,
+          -7036
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        2707.61,
+        2896.41
+      ],
+      "section": {
+        "block": "Collett to Garrett",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30314,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 30620,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 1037128899,
+            "type": "secondary"
+          },
+          {
+            "id": 1046430561,
+            "type": "secondary"
+          },
+          {
+            "id": 1037128900,
+            "type": "secondary"
+          },
+          {
+            "id": 10014703,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30314,
+          30620
+        ],
+        "ways": [
+          1037128899,
+          1046430561,
+          1037128900,
+          10014703
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "columbia-munger",
+      "from": "columbia-munger-start",
+      "to": "columbia-munger-end",
+      "trace": [
+        [
+          11782,
+          -7036
+        ],
+        [
+          11879,
+          -7122
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        2896.41,
+        3026.04
+      ],
+      "section": {
+        "block": "Garrett to Munger",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41704,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 63362,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 44473,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 30476,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 1061624774,
+            "type": "secondary"
+          },
+          {
+            "id": 1037128899,
+            "type": "secondary"
+          },
+          {
+            "id": 1046430561,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41704,
+          63362,
+          44473,
+          30476
+        ],
+        "ways": [
+          1061624774,
+          1037128899,
+          1046430561
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "columbia-st-mary",
+      "from": "columbia-st-mary-start",
+      "to": "columbia-st-mary-end",
+      "trace": [
+        [
+          11879,
+          -7122
+        ],
+        [
+          12082,
+          -7324
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        3026.04,
+        3312.42
+      ],
+      "section": {
+        "block": "Munger to St Mary",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 63363,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 30213,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 30212,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 1037128896,
+            "type": "secondary"
+          },
+          {
+            "id": 1061624777,
+            "type": "secondary"
+          },
+          {
+            "id": 1037128897,
+            "type": "secondary"
+          },
+          {
+            "id": 1061624775,
+            "type": "secondary"
+          },
+          {
+            "id": 1037128898,
+            "type": "secondary"
+          },
+          {
+            "id": 1061624774,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          63363,
+          30213,
+          30212
+        ],
+        "ways": [
+          1037128896,
+          1061624777,
+          1037128897,
+          1061624775,
+          1037128898,
+          1061624774
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "columbia-henderson",
+      "from": "columbia-henderson-start",
+      "to": "columbia-henderson-end",
+      "trace": [
+        [
+          12082,
+          -7324
+        ],
+        [
+          12355,
+          -7595
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        3312.42,
+        3697.09
+      ],
+      "section": {
+        "block": "St Mary to Henderson",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30306,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 30178,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 1037128894,
+            "type": "secondary"
+          },
+          {
+            "id": 1061624780,
+            "type": "secondary"
+          },
+          {
+            "id": 1037128895,
+            "type": "secondary"
+          },
+          {
+            "id": 1061624778,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30306,
+          30178
+        ],
+        "ways": [
+          1037128894,
+          1061624780,
+          1037128895,
+          1061624778
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "columbia-orient",
+      "from": "columbia-orient-start",
+      "to": "columbia-orient-end",
+      "trace": [
+        [
+          12355,
+          -7595
+        ],
+        [
+          12676,
+          -7870
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        3697.09,
+        4119.78
+      ],
+      "section": {
+        "block": "Henderson to Orient",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30457,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 30463,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 1037128892,
+            "type": "secondary"
+          },
+          {
+            "id": 1061624783,
+            "type": "secondary"
+          },
+          {
+            "id": 1037128893,
+            "type": "secondary"
+          },
+          {
+            "id": 1061624781,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30457,
+          30463
+        ],
+        "ways": [
+          1037128892,
+          1061624783,
+          1037128893,
+          1061624781
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "columbia-augusta",
+      "from": "columbia-augusta-start",
+      "to": "columbia-augusta-end",
+      "trace": [
+        [
+          12676,
+          -7870
+        ],
+        [
+          12974,
+          -8169
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        4119.78,
+        4541.92
+      ],
+      "section": {
+        "block": "Orient to Augusta",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30007,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 30422,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 1037128890,
+            "type": "secondary"
+          },
+          {
+            "id": 1061624786,
+            "type": "secondary"
+          },
+          {
+            "id": 1037128891,
+            "type": "secondary"
+          },
+          {
+            "id": 1061624784,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30007,
+          30422
+        ],
+        "ways": [
+          1037128890,
+          1061624786,
+          1037128891,
+          1061624784
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "columbia-beacon",
+      "from": "columbia-beacon-start",
+      "to": "columbia-beacon-end",
+      "trace": [
+        [
+          12974,
+          -8169
+        ],
+        [
+          13335,
+          -8603
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-e9c54ddb424dc4"
+        ]
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        4541.92,
+        5106.44
+      ],
+      "section": {
+        "block": "Augusta to Beacon",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30339,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 44384,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 1037128888,
+            "type": "secondary"
+          },
+          {
+            "id": 1061624787,
+            "type": "secondary"
+          },
+          {
+            "id": 1037128889,
+            "type": "secondary"
+          },
+          {
+            "id": 417315772,
+            "type": "secondary"
+          },
+          {
+            "id": 1061624788,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30339,
+          44384
+        ],
+        "ways": [
+          1037128888,
+          1061624787,
+          1037128889,
+          417315772,
+          1061624788
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "columbia-fulton",
+      "from": "columbia-fulton-start",
+      "to": "columbia-fulton-end",
+      "trace": [
+        [
+          13335,
+          -8603
+        ],
+        [
+          13363.586,
+          -8571.964
+        ],
+        [
+          13394.445,
+          -8595.797
+        ],
+        [
+          13511.427,
+          -8710.378
+        ],
+        [
+          13600.931,
+          -8798.652
+        ],
+        [
+          13615.9,
+          -8818.955
+        ],
+        [
+          13635.294,
+          -8845.809
+        ],
+        [
+          13809.815,
+          -9014.897
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-e9c54ddb424dc4"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        5106.44,
+        5778.43
+      ],
+      "section": {
+        "block": "Beacon to Fulton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29497,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 30028,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 10014699,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29497,
+          30028
+        ],
+        "ways": [
+          10014699
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "columbia-5700-block",
+      "from": "columbia-5700-block-start",
+      "to": "columbia-5700-block-end",
+      "trace": [
+        [
+          13809.815,
+          -9014.897
+        ],
+        [
+          13861.912,
+          -9065.365
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from car-junius-3. Actual paving, walks, traffic rules, rails and grades remain unknown.",
+      "stationFt": [
+        5778.43,
+        5850.96
+      ],
+      "section": {
+        "block": "Fulton to 5700 block",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 83119,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 10014699,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          83119
+        ],
+        "ways": [
+          10014699
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

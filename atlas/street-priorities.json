@@ -2107,7 +2107,7 @@
       "rank": 44,
       "group": 2,
       "street": "Columbia",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         3,
@@ -2130,7 +2130,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "columbia",
+      "note": "Check the 1947 guide and Fowler tract plat for the end beyond Fulton, the gap and the Glasgow approach. Compare 1951 paving orders with prewar aerials. Verify Main and Carroll curves, Beacon turn and both faces on track and widening plans. Plan 6.04 supplies a provisional centerline.",
+      "visitor": {
+        "slug": "columbia",
+        "name": "Columbia Avenue",
+        "type": "Avenue",
+        "story": "At Carroll, the line from Main bends north and then northeast. Follow the streetcar stops past Cisco, Fitzhugh and Collett to the turn at Beacon. The avenue continued past the tracks. The old street guide lists houses beyond Fulton, including number 5709.",
+        "limits": "The map stops just inside the 5700 block. A separate stretch reaches Glasgow today, but the city dates its paving to 1951. Whether it was already open in March 1947 is uncertain. The broad divided roadway west of Beacon also came later.",
+        "directory": {
+          "label": "1934–35 street guide from Columbia Court past Fulton",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/"
+        }
+      }
     },
     {
       "rank": 45,
