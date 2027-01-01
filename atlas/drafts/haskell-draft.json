@@ -1,0 +1,4129 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      112501,
+      45038,
+      44647,
+      43670,
+      45189,
+      44012,
+      44156,
+      44007,
+      109696,
+      109697,
+      109698,
+      29825,
+      42225,
+      30023,
+      30033,
+      42281,
+      83399,
+      29784,
+      29936,
+      41649,
+      104126,
+      104127,
+      104128,
+      41650,
+      104129,
+      109699,
+      109700,
+      29623,
+      29851,
+      29531,
+      29755,
+      29576,
+      29756,
+      29747,
+      29553
+    ],
+    "ways": [
+      26329501,
+      552682862,
+      600897625,
+      26329499,
+      26329502,
+      26329500,
+      54929056
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "northwest to southeast then east",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "haskell-buena-vista",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Use link-24 end beyond modern pavement. Check the railroad edge against the vacation limits before inferring through access.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-travis",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow restore-53ef30470f89bc. Compare MKT abandonment and later Peak connection against index pp.156,185,190. Exclude freeway approaches.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-cole",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow restore-53ef30470f89bc. Compare MKT abandonment and later Peak connection against index pp.156,185,190. Exclude freeway approaches.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-mckinney",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Use the route 9 graph crossing. The draft label lies about 205 ft southwest. Compare D301/4 with a track plan before moving either tie.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-capitol-vicinity",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow restore-53ef30470f89bc. Compare MKT abandonment and later Peak connection against index pp.156,185,190. Exclude freeway approaches.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-state",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Intersect p48-state with the restored diagonal. Recheck State and Capitol naming on index p.34.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-lafayette",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Use route 9 instead of the divided Lemmon turn. Check index p.25 and replot the crossing from the original plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-munger",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow restore-53ef30470f89bc. Compare MKT abandonment and later Peak connection against index pp.156,185,190. Exclude freeway approaches.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-roseland",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-ross",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-san-jacinto",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-bryan",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-live-oak",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-swiss",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-floyd",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-gaston",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-bird",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-junius",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-worth",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-crutcher",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-victor",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-simpson",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-race",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-elm",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-main",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-east-side",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Use estimate-f41e5ae5fc2ad3 from the registered Main tie. Check the old address division.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-willow",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow estimate-f41e5ae5fc2ad3 across later freeway land. Check clearance at the Santa Fe line and the Ash stop on acquisition sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-santa-fe",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow estimate-f41e5ae5fc2ad3 across later freeway land. Check clearance at the Santa Fe line and the Ash stop on acquisition sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-terry",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow estimate-f41e5ae5fc2ad3 across later freeway land. Check clearance at the Santa Fe line and the Ash stop on acquisition sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-ash",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow estimate-f41e5ae5fc2ad3 across later freeway land. Check clearance at the Santa Fe line and the Ash stop on acquisition sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-garland",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow estimate-f41e5ae5fc2ad3 across later freeway land. Check clearance at the Santa Fe line and the Ash stop on acquisition sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-parry",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Use the shared approach vertex in parry-haskell. Its car turn ends 44 ft away. Check the curve and both approaches on the track plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-peak",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-fletcher",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-gurley",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-east-grand",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-bank",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-ring",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-foley",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-fleetwood",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-caldwell",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-fitzhugh",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-helen",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-barry",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-hamilton",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-beeman",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-isbell",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-hobbs",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-boxwood",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-owenwood",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-sapphire",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-silver",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "haskell-dolphin",
+      "sheets": "1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.",
+      "note": "Use car-forney-7 to Dolphin. D560 and plan 135.08 support the crossing. Verify the transition to Forney Road and Military before continuing.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "haskell-buena-vista",
+      "from": "haskell-buena-vista-start",
+      "to": "haskell-buena-vista-end",
+      "trace": [
+        [
+          214,
+          -12513
+        ],
+        [
+          447.939,
+          -12405.561
+        ],
+        [
+          619,
+          -12327
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-53ef30470f89bc"
+        ],
+        [
+          "R8-049",
+          "restore-53ef30470f89bc"
+        ],
+        [
+          "restore-53ef30470f89bc",
+          "restore-98583060d8eba8"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        0,
+        445.67
+      ],
+      "section": {
+        "block": "Oak Lawn approach to Buena Vista",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45991,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 441530315,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45991
+        ],
+        "ways": [
+          441530315
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-travis",
+      "from": "haskell-travis-start",
+      "to": "haskell-travis-end",
+      "trace": [
+        [
+          619,
+          -12327
+        ],
+        [
+          897,
+          -12201
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-53ef30470f89bc",
+          "restore-98583060d8eba8"
+        ],
+        [
+          "restore-53ef30470f89bc",
+          "restore-5b5915e49ee495"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        445.67,
+        750.89
+      ],
+      "section": {
+        "block": "Buena Vista to Travis",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89972,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 45742,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9969604,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89972,
+          45742
+        ],
+        "ways": [
+          9969604
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-cole",
+      "from": "haskell-cole-start",
+      "to": "haskell-cole-end",
+      "trace": [
+        [
+          897,
+          -12201
+        ],
+        [
+          1296,
+          -12023
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-53ef30470f89bc",
+          "restore-5b5915e49ee495"
+        ],
+        [
+          "car-park-12",
+          "estimate-6f17899aa5a1b0",
+          "restore-53ef30470f89bc",
+          "restore-e514ca8b2db57d"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        750.89,
+        1187.79
+      ],
+      "section": {
+        "block": "Travis to Cole",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 64934,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 64933,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 89971,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 64931,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9969604,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64934,
+          64933,
+          89971,
+          64931
+        ],
+        "ways": [
+          9969604
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-mckinney",
+      "from": "haskell-mckinney-start",
+      "to": "haskell-mckinney-end",
+      "trace": [
+        [
+          1296,
+          -12023
+        ],
+        [
+          1648.514,
+          -11757.931
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-park-12",
+          "estimate-6f17899aa5a1b0",
+          "restore-53ef30470f89bc",
+          "restore-e514ca8b2db57d"
+        ],
+        [
+          "estimate-3a6b7932584e6d",
+          "restore-53ef30470f89bc"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        1187.79,
+        1628.85
+      ],
+      "section": {
+        "block": "Cole to McKinney",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 42174,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          42174
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-capitol-vicinity",
+      "from": "haskell-capitol-vicinity-start",
+      "to": "haskell-capitol-vicinity-end",
+      "trace": [
+        [
+          1648.514,
+          -11757.931
+        ],
+        [
+          1683,
+          -11732
+        ],
+        [
+          2356.007,
+          -10857.074
+        ],
+        [
+          3020,
+          -9922
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-3a6b7932584e6d",
+          "restore-53ef30470f89bc"
+        ],
+        [
+          "restore-53ef30470f89bc",
+          "restore-db3105740926ee"
+        ],
+        [
+          "R8-033",
+          "restore-53ef30470f89bc"
+        ],
+        [
+          "restore-39162ceab29026",
+          "restore-53ef30470f89bc"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        1628.85,
+        3922.67
+      ],
+      "section": {
+        "block": "McKinney to Capitol vicinity",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 599937497,
+            "type": "tertiary"
+          },
+          {
+            "id": 90990680,
+            "type": "tertiary"
+          },
+          {
+            "id": 989909592,
+            "type": "tertiary"
+          },
+          {
+            "id": 989909591,
+            "type": "tertiary"
+          },
+          {
+            "id": 1055331417,
+            "type": "tertiary"
+          },
+          {
+            "id": 9969609,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          599937497,
+          90990680,
+          989909592,
+          989909591,
+          1055331417,
+          9969609
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-state",
+      "from": "haskell-state-start",
+      "to": "haskell-state-end",
+      "trace": [
+        [
+          3020,
+          -9922
+        ],
+        [
+          3170.512,
+          -9769.512
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-39162ceab29026",
+          "restore-53ef30470f89bc"
+        ],
+        []
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        3922.67,
+        4136.92
+      ],
+      "section": {
+        "block": "Capitol vicinity to State",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 599937497,
+            "type": "tertiary"
+          },
+          {
+            "id": 599937496,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          599937497,
+          599937496
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-lafayette",
+      "from": "haskell-lafayette-start",
+      "to": "haskell-lafayette-end",
+      "trace": [
+        [
+          3170.512,
+          -9769.512
+        ],
+        [
+          3548.081,
+          -9396.959
+        ],
+        [
+          3983.664,
+          -9016.777
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-f424975562919c",
+          "restore-53ef30470f89bc"
+        ],
+        [
+          "estimate-0c1d796f41eccd",
+          "restore-53ef30470f89bc"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        4136.92,
+        5245.51
+      ],
+      "section": {
+        "block": "State to Lafayette",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30132,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 419760588,
+            "type": "secondary"
+          },
+          {
+            "id": 1052958407,
+            "type": "secondary"
+          },
+          {
+            "id": 9969611,
+            "type": "secondary"
+          },
+          {
+            "id": 599937497,
+            "type": "tertiary"
+          },
+          {
+            "id": 560998236,
+            "type": "secondary"
+          },
+          {
+            "id": 1052958406,
+            "type": "secondary"
+          },
+          {
+            "id": 1059476735,
+            "type": "tertiary"
+          },
+          {
+            "id": 599937496,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30132
+        ],
+        "ways": [
+          419760588,
+          1052958407,
+          9969611,
+          599937497,
+          560998236,
+          1052958406,
+          1059476735,
+          599937496
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-munger",
+      "from": "haskell-munger-start",
+      "to": "haskell-munger-end",
+      "trace": [
+        [
+          3983.664,
+          -9016.777
+        ],
+        [
+          4254.914,
+          -8780.027
+        ],
+        [
+          4334,
+          -8711
+        ],
+        [
+          4392,
+          -8648
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0c1d796f41eccd",
+          "restore-53ef30470f89bc"
+        ],
+        [
+          "join-31beb81d026be3",
+          "restore-53ef30470f89bc"
+        ],
+        [
+          "restore-53ef30470f89bc"
+        ],
+        [
+          "estimate-0feeb0a4535315",
+          "estimate-799ae077a9546b"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        5245.51,
+        5796.16
+      ],
+      "section": {
+        "block": "Lafayette to Munger",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41324,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 41791,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 30226,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 419760588,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41324,
+          41791,
+          30226
+        ],
+        "ways": [
+          419760588
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-roseland",
+      "from": "haskell-roseland-start",
+      "to": "haskell-roseland-end",
+      "trace": [
+        [
+          4392,
+          -8648
+        ],
+        [
+          4630,
+          -8404
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0feeb0a4535315",
+          "estimate-799ae077a9546b"
+        ],
+        [
+          "estimate-0feeb0a4535315",
+          "estimate-42d8c7f909d928"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        5796.16,
+        6137.01
+      ],
+      "section": {
+        "block": "Munger to Roseland",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 67325,
+            "year": 2025,
+            "widthFt": 35
+          },
+          {
+            "id": 92513,
+            "year": 2025,
+            "widthFt": 35
+          },
+          {
+            "id": 67324,
+            "year": 2025,
+            "widthFt": 35
+          }
+        ],
+        "access": [
+          {
+            "id": 419760588,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          67325,
+          92513,
+          67324
+        ],
+        "ways": [
+          419760588
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-ross",
+      "from": "haskell-ross-start",
+      "to": "haskell-ross-end",
+      "trace": [
+        [
+          4630,
+          -8404
+        ],
+        [
+          4920,
+          -8111
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0feeb0a4535315",
+          "estimate-42d8c7f909d928"
+        ],
+        [
+          "estimate-0feeb0a4535315",
+          "estimate-b8e22c7ef42b24"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        6137.01,
+        6549.26
+      ],
+      "section": {
+        "block": "Roseland to Ross",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29880,
+            "year": 2025,
+            "widthFt": 35
+          },
+          {
+            "id": 92512,
+            "year": 2025,
+            "widthFt": 35
+          }
+        ],
+        "access": [
+          {
+            "id": 419760588,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29880,
+          92512
+        ],
+        "ways": [
+          419760588
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-san-jacinto",
+      "from": "haskell-san-jacinto-start",
+      "to": "haskell-san-jacinto-end",
+      "trace": [
+        [
+          4920,
+          -8111
+        ],
+        [
+          5188,
+          -7847
+        ],
+        [
+          5250,
+          -7783
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0feeb0a4535315",
+          "estimate-b8e22c7ef42b24"
+        ],
+        [
+          "estimate-0feeb0a4535315",
+          "estimate-328fe04823cd18"
+        ],
+        [
+          "estimate-0feeb0a4535315",
+          "estimate-b57644830b9fa7"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        6549.26,
+        7014.56
+      ],
+      "section": {
+        "block": "Ross to San Jacinto",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30210,
+            "year": 2025,
+            "widthFt": 35
+          },
+          {
+            "id": 43076,
+            "year": 2025,
+            "widthFt": 35
+          }
+        ],
+        "access": [
+          {
+            "id": 444196318,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30210,
+          43076
+        ],
+        "ways": [
+          444196318
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-bryan",
+      "from": "haskell-bryan-start",
+      "to": "haskell-bryan-end",
+      "trace": [
+        [
+          5250,
+          -7783
+        ],
+        [
+          5757,
+          -7263
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0feeb0a4535315",
+          "estimate-b57644830b9fa7"
+        ],
+        [
+          "estimate-0feeb0a4535315",
+          "estimate-cb6ec491917648"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        7014.56,
+        7740.81
+      ],
+      "section": {
+        "block": "San Jacinto to Bryan",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44879,
+            "year": 2025,
+            "widthFt": 35
+          },
+          {
+            "id": 44081,
+            "year": 2025,
+            "widthFt": 35
+          },
+          {
+            "id": 90877,
+            "year": 2025,
+            "widthFt": 35
+          }
+        ],
+        "access": [
+          {
+            "id": 444196318,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44879,
+          44081,
+          90877
+        ],
+        "ways": [
+          444196318
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-live-oak",
+      "from": "haskell-live-oak-start",
+      "to": "haskell-live-oak-end",
+      "trace": [
+        [
+          5757,
+          -7263
+        ],
+        [
+          5946.21,
+          -7070.71
+        ],
+        [
+          6135,
+          -6879
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0feeb0a4535315",
+          "estimate-cb6ec491917648"
+        ],
+        [
+          "estimate-0feeb0a4535315"
+        ],
+        []
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        7740.81,
+        8279.64
+      ],
+      "section": {
+        "block": "Bryan to Live Oak",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44360,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 444196318,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44360
+        ],
+        "ways": [
+          444196318
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-swiss",
+      "from": "haskell-swiss-start",
+      "to": "haskell-swiss-end",
+      "trace": [
+        [
+          6135,
+          -6879
+        ],
+        [
+          6441,
+          -6568
+        ],
+        [
+          6648,
+          -6359
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-9bc4cbbe76b160"
+        ],
+        [
+          "estimate-9bc4cbbe76b160",
+          "estimate-d2cacd19c16860"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        8279.64,
+        9010.1
+      ],
+      "section": {
+        "block": "Live Oak to Swiss",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44361,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 44001,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 1136846259,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44361,
+          44001
+        ],
+        "ways": [
+          1136846259
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-floyd",
+      "from": "haskell-floyd-start",
+      "to": "haskell-floyd-end",
+      "trace": [
+        [
+          6648,
+          -6359
+        ],
+        [
+          6812,
+          -6193
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-9bc4cbbe76b160",
+          "estimate-d2cacd19c16860"
+        ],
+        [
+          "estimate-9bc4cbbe76b160",
+          "estimate-b85b92ee376dbf"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        9010.1,
+        9243.45
+      ],
+      "section": {
+        "block": "Swiss to Floyd",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30656,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 54929059,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30656
+        ],
+        "ways": [
+          54929059
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-gaston",
+      "from": "haskell-gaston-start",
+      "to": "haskell-gaston-end",
+      "trace": [
+        [
+          6812,
+          -6193
+        ],
+        [
+          6879.45,
+          -6125.006
+        ],
+        [
+          7048,
+          -5929
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-9bc4cbbe76b160",
+          "estimate-b85b92ee376dbf"
+        ],
+        [
+          "estimate-9bc4cbbe76b160",
+          "join-2265f0963e0233"
+        ],
+        [
+          "estimate-08cdd576588364",
+          "estimate-9bc4cbbe76b160"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        9243.45,
+        9597.74
+      ],
+      "section": {
+        "block": "Floyd to Gaston",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30903,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 54929059,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30903
+        ],
+        "ways": [
+          54929059
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-bird",
+      "from": "haskell-bird-start",
+      "to": "haskell-bird-end",
+      "trace": [
+        [
+          7048,
+          -5929
+        ],
+        [
+          7205,
+          -5769
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-08cdd576588364",
+          "estimate-9bc4cbbe76b160"
+        ],
+        [
+          "estimate-9bc4cbbe76b160",
+          "estimate-adbf4977549ebc"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        9597.74,
+        9821.9
+      ],
+      "section": {
+        "block": "Gaston to Bird",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30256,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 54929059,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30256
+        ],
+        "ways": [
+          54929059
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-junius",
+      "from": "haskell-junius-start",
+      "to": "haskell-junius-end",
+      "trace": [
+        [
+          7205,
+          -5769
+        ],
+        [
+          7363,
+          -5607
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-9bc4cbbe76b160",
+          "estimate-adbf4977549ebc"
+        ],
+        [
+          "estimate-66f7331c7ef8ff",
+          "estimate-9bc4cbbe76b160"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        9821.9,
+        10048.19
+      ],
+      "section": {
+        "block": "Bird to Junius",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30583,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 54929059,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30583
+        ],
+        "ways": [
+          54929059
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-worth",
+      "from": "haskell-worth-start",
+      "to": "haskell-worth-end",
+      "trace": [
+        [
+          7363,
+          -5607
+        ],
+        [
+          7679,
+          -5284
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-66f7331c7ef8ff",
+          "estimate-9bc4cbbe76b160"
+        ],
+        [
+          "estimate-4067f343a65d56",
+          "estimate-9bc4cbbe76b160"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        10048.19,
+        10500.06
+      ],
+      "section": {
+        "block": "Junius to Worth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 92511,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 31182,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 54929059,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92511,
+          31182
+        ],
+        "ways": [
+          54929059
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-crutcher",
+      "from": "haskell-crutcher-start",
+      "to": "haskell-crutcher-end",
+      "trace": [
+        [
+          7679,
+          -5284
+        ],
+        [
+          7934.642,
+          -5026.547
+        ],
+        [
+          8000,
+          -4960
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-4067f343a65d56",
+          "estimate-9bc4cbbe76b160"
+        ],
+        [
+          "R8-238",
+          "estimate-9bc4cbbe76b160"
+        ],
+        [
+          "estimate-623c2a21a422e8",
+          "estimate-9bc4cbbe76b160"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        10500.06,
+        10956.15
+      ],
+      "section": {
+        "block": "Worth to Crutcher",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31030,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 30677,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 54929059,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31030,
+          30677
+        ],
+        "ways": [
+          54929059
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-victor",
+      "from": "haskell-victor-start",
+      "to": "haskell-victor-end",
+      "trace": [
+        [
+          8000,
+          -4960
+        ],
+        [
+          8166,
+          -4791
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-623c2a21a422e8",
+          "estimate-9bc4cbbe76b160"
+        ],
+        [
+          "estimate-5a1b47d6635e75",
+          "estimate-9bc4cbbe76b160"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        10956.15,
+        11193.04
+      ],
+      "section": {
+        "block": "Crutcher to Victor",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44076,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 54929059,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44076
+        ],
+        "ways": [
+          54929059
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-simpson",
+      "from": "haskell-simpson-start",
+      "to": "haskell-simpson-end",
+      "trace": [
+        [
+          8166,
+          -4791
+        ],
+        [
+          8318,
+          -4638
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-5a1b47d6635e75",
+          "estimate-9bc4cbbe76b160"
+        ],
+        [
+          "estimate-64c3c989b4a9ee",
+          "estimate-9bc4cbbe76b160"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        11193.04,
+        11408.71
+      ],
+      "section": {
+        "block": "Victor to Simpson",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31269,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 54929059,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31269
+        ],
+        "ways": [
+          54929059
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-race",
+      "from": "haskell-race-start",
+      "to": "haskell-race-end",
+      "trace": [
+        [
+          8318,
+          -4638
+        ],
+        [
+          8490,
+          -4464
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-64c3c989b4a9ee",
+          "estimate-9bc4cbbe76b160"
+        ],
+        []
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        11408.71,
+        11653.37
+      ],
+      "section": {
+        "block": "Simpson to Race",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31101,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 54929059,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31101
+        ],
+        "ways": [
+          54929059
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-elm",
+      "from": "haskell-elm-start",
+      "to": "haskell-elm-end",
+      "trace": [
+        [
+          8490,
+          -4464
+        ],
+        [
+          8668,
+          -4280
+        ]
+      ],
+      "ties": [
+        "IN-102"
+      ],
+      "graphTies": [
+        [],
+        [
+          "estimate-9bc4cbbe76b160",
+          "estimate-b9fbfd89c42a4a"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        11653.37,
+        11909.38
+      ],
+      "section": {
+        "block": "Race to Elm",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31317,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 54929059,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31317
+        ],
+        "ways": [
+          54929059
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-main",
+      "from": "haskell-main-start",
+      "to": "haskell-main-end",
+      "trace": [
+        [
+          8668,
+          -4280
+        ],
+        [
+          8942,
+          -3994
+        ]
+      ],
+      "ties": [
+        "IN-102",
+        "IN-087"
+      ],
+      "graphTies": [
+        [
+          "estimate-9bc4cbbe76b160",
+          "estimate-b9fbfd89c42a4a"
+        ],
+        [
+          "estimate-2436f8afacc1e6",
+          "estimate-9bc4cbbe76b160",
+          "estimate-f41e5ae5fc2ad3"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        11909.38,
+        12305.45
+      ],
+      "section": {
+        "block": "Elm to Main",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 92510,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 31558,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 54929059,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92510,
+          31558
+        ],
+        "ways": [
+          54929059
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-east-side",
+      "from": "haskell-east-side-start",
+      "to": "haskell-east-side-end",
+      "trace": [
+        [
+          8942,
+          -3994
+        ],
+        [
+          9172,
+          -3776
+        ]
+      ],
+      "ties": [
+        "IN-087"
+      ],
+      "graphTies": [
+        [
+          "estimate-2436f8afacc1e6",
+          "estimate-9bc4cbbe76b160",
+          "estimate-f41e5ae5fc2ad3"
+        ],
+        [
+          "estimate-6362335a89320c",
+          "estimate-f41e5ae5fc2ad3"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        12305.45,
+        12622.35
+      ],
+      "section": {
+        "block": "Main to East Side",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88578,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 31285,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 10003828,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88578,
+          31285
+        ],
+        "ways": [
+          10003828
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-willow",
+      "from": "haskell-willow-start",
+      "to": "haskell-willow-end",
+      "trace": [
+        [
+          9172,
+          -3776
+        ],
+        [
+          9405,
+          -3550
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-6362335a89320c",
+          "estimate-f41e5ae5fc2ad3"
+        ],
+        [
+          "estimate-4fb13abda15735",
+          "estimate-f41e5ae5fc2ad3"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        12622.35,
+        12946.95
+      ],
+      "section": {
+        "block": "East Side to Willow",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31007,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 106844,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 10003828,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31007,
+          106844
+        ],
+        "ways": [
+          10003828
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-santa-fe",
+      "from": "haskell-santa-fe-start",
+      "to": "haskell-santa-fe-end",
+      "trace": [
+        [
+          9405,
+          -3550
+        ],
+        [
+          9464,
+          -3489
+        ],
+        [
+          9662,
+          -3287
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-4fb13abda15735",
+          "estimate-f41e5ae5fc2ad3"
+        ],
+        [
+          "estimate-95c05e4cf37bb8",
+          "estimate-f41e5ae5fc2ad3"
+        ],
+        []
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        12946.95,
+        13314.67
+      ],
+      "section": {
+        "block": "Willow to Santa Fe",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31605,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 31643,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 31649,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 10003828,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31605,
+          31643,
+          31649
+        ],
+        "ways": [
+          10003828
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-terry",
+      "from": "haskell-terry-start",
+      "to": "haskell-terry-end",
+      "trace": [
+        [
+          9662,
+          -3287
+        ],
+        [
+          9786,
+          -3164
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-28d5670ea16ff0",
+          "estimate-f41e5ae5fc2ad3"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        13314.67,
+        13489.33
+      ],
+      "section": {
+        "block": "Santa Fe to Terry",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31658,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 10003828,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31658
+        ],
+        "ways": [
+          10003828
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-ash",
+      "from": "haskell-ash-start",
+      "to": "haskell-ash-end",
+      "trace": [
+        [
+          9786,
+          -3164
+        ],
+        [
+          10055,
+          -2893
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-28d5670ea16ff0",
+          "estimate-f41e5ae5fc2ad3"
+        ],
+        [
+          "estimate-cba842d2a67cf9",
+          "estimate-f41e5ae5fc2ad3"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        13489.33,
+        13871.17
+      ],
+      "section": {
+        "block": "Terry to Ash",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31691,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 31152,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1351904123,
+            "type": "secondary"
+          },
+          {
+            "id": 441530553,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31691,
+          31152
+        ],
+        "ways": [
+          1351904123,
+          441530553
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-garland",
+      "from": "haskell-garland-start",
+      "to": "haskell-garland-end",
+      "trace": [
+        [
+          10055,
+          -2893
+        ],
+        [
+          10337,
+          -2605
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-cba842d2a67cf9",
+          "estimate-f41e5ae5fc2ad3"
+        ],
+        [
+          "estimate-846b79e8a16940",
+          "estimate-f41e5ae5fc2ad3"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        13871.17,
+        14274.24
+      ],
+      "section": {
+        "block": "Ash to Garland",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44581,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 43834,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 90703837,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44581,
+          43834
+        ],
+        "ways": [
+          90703837
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-parry",
+      "from": "haskell-parry-start",
+      "to": "haskell-parry-end",
+      "trace": [
+        [
+          10337,
+          -2605
+        ],
+        [
+          10594,
+          -2347
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-846b79e8a16940",
+          "estimate-f41e5ae5fc2ad3"
+        ],
+        [
+          "estimate-d65f7b32b9b7cf",
+          "estimate-f41e5ae5fc2ad3"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        14274.24,
+        14638.4
+      ],
+      "section": {
+        "block": "Garland to Parry",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 43671,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 90703837,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43671
+        ],
+        "ways": [
+          90703837
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-peak",
+      "from": "haskell-peak-start",
+      "to": "haskell-peak-end",
+      "trace": [
+        [
+          10594,
+          -2347
+        ],
+        [
+          10630,
+          -2313
+        ],
+        [
+          10677,
+          -2272
+        ],
+        [
+          10758,
+          -2240
+        ],
+        [
+          11055.33,
+          -2251.27
+        ],
+        [
+          11353,
+          -2270
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-d65f7b32b9b7cf",
+          "estimate-f41e5ae5fc2ad3"
+        ],
+        [
+          "estimate-9ae3cd0d396ec1",
+          "estimate-f41e5ae5fc2ad3"
+        ],
+        [],
+        [
+          "estimate-f41e5ae5fc2ad3"
+        ],
+        [
+          "car-forney-1",
+          "estimate-3e8822bcf964e7"
+        ],
+        [
+          "estimate-3e8822bcf964e7",
+          "estimate-f1796bb0679834"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        14638.4,
+        15433.18
+      ],
+      "section": {
+        "block": "Parry to Peak",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 43675,
+            "year": 2008,
+            "widthFt": null
+          },
+          {
+            "id": 31741,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 31305,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 656051249,
+            "type": "secondary"
+          },
+          {
+            "id": 1069895869,
+            "type": "secondary"
+          },
+          {
+            "id": 90990612,
+            "type": "secondary"
+          },
+          {
+            "id": 90703248,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43675,
+          31741,
+          31305
+        ],
+        "ways": [
+          656051249,
+          1069895869,
+          90990612,
+          90703248
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-fletcher",
+      "from": "haskell-fletcher-start",
+      "to": "haskell-fletcher-end",
+      "trace": [
+        [
+          11353,
+          -2270
+        ],
+        [
+          11595,
+          -2286
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-3e8822bcf964e7",
+          "estimate-f1796bb0679834"
+        ],
+        [
+          "estimate-3e8822bcf964e7",
+          "estimate-ef87246f0006be"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        15433.18,
+        15675.71
+      ],
+      "section": {
+        "block": "Peak to Fletcher",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31728,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 656051249,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31728
+        ],
+        "ways": [
+          656051249
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-gurley",
+      "from": "haskell-gurley-start",
+      "to": "haskell-gurley-end",
+      "trace": [
+        [
+          11595,
+          -2286
+        ],
+        [
+          11874,
+          -2304
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-3e8822bcf964e7",
+          "estimate-ef87246f0006be"
+        ],
+        [
+          "estimate-3e8822bcf964e7",
+          "estimate-7c4679ba1134b3"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        15675.71,
+        15955.29
+      ],
+      "section": {
+        "block": "Fletcher to Gurley",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88576,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 31944,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 656051249,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88576,
+          31944
+        ],
+        "ways": [
+          656051249
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-east-grand",
+      "from": "haskell-east-grand-start",
+      "to": "haskell-east-grand-end",
+      "trace": [
+        [
+          11874,
+          -2304
+        ],
+        [
+          12616,
+          -2286
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-3e8822bcf964e7",
+          "estimate-7c4679ba1134b3"
+        ],
+        []
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        15955.29,
+        16697.51
+      ],
+      "section": {
+        "block": "Gurley to East Grand",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88577,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 44051,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 43669,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 599964685,
+            "type": "secondary"
+          },
+          {
+            "id": 599964684,
+            "type": "secondary"
+          },
+          {
+            "id": 656051249,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88577,
+          44051,
+          43669
+        ],
+        "ways": [
+          599964685,
+          599964684,
+          656051249
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-bank",
+      "from": "haskell-bank-start",
+      "to": "haskell-bank-end",
+      "trace": [
+        [
+          12616,
+          -2286
+        ],
+        [
+          13099.084,
+          -2273.957
+        ],
+        [
+          13256,
+          -2298
+        ],
+        [
+          13339,
+          -2290
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-forney-3",
+          "estimate-3e8822bcf964e7"
+        ],
+        [
+          "car-forney-3",
+          "estimate-d796d8f32525ed"
+        ],
+        [
+          "estimate-10fec8dd9961bc",
+          "estimate-d796d8f32525ed"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        16697.51,
+        17422.87
+      ],
+      "section": {
+        "block": "East Grand to Bank",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45360,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45361,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45364,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45365,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44857,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 915467114,
+            "type": "secondary"
+          },
+          {
+            "id": 915467115,
+            "type": "secondary"
+          },
+          {
+            "id": 1209425857,
+            "type": "secondary"
+          },
+          {
+            "id": 915467116,
+            "type": "secondary"
+          },
+          {
+            "id": 1209425855,
+            "type": "secondary"
+          },
+          {
+            "id": 992377957,
+            "type": "secondary"
+          },
+          {
+            "id": 656051645,
+            "type": "secondary"
+          },
+          {
+            "id": 10003832,
+            "type": "secondary"
+          },
+          {
+            "id": 599964685,
+            "type": "secondary"
+          },
+          {
+            "id": 599964684,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45360,
+          45361,
+          45364,
+          45365,
+          44857
+        ],
+        "ways": [
+          915467114,
+          915467115,
+          1209425857,
+          915467116,
+          1209425855,
+          992377957,
+          656051645,
+          10003832,
+          599964685,
+          599964684
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-ring",
+      "from": "haskell-ring-start",
+      "to": "haskell-ring-end",
+      "trace": [
+        [
+          13339,
+          -2290
+        ],
+        [
+          13641,
+          -2260
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-10fec8dd9961bc",
+          "estimate-d796d8f32525ed"
+        ],
+        []
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        17422.87,
+        17726.36
+      ],
+      "section": {
+        "block": "Bank to Ring",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44053,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 45233,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 45234,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 915467111,
+            "type": "secondary"
+          },
+          {
+            "id": 915467112,
+            "type": "secondary"
+          },
+          {
+            "id": 1209425858,
+            "type": "secondary"
+          },
+          {
+            "id": 1209425857,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44053,
+          45233,
+          45234
+        ],
+        "ways": [
+          915467111,
+          915467112,
+          1209425858,
+          1209425857
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-foley",
+      "from": "haskell-foley-start",
+      "to": "haskell-foley-end",
+      "trace": [
+        [
+          13641,
+          -2260
+        ],
+        [
+          13898,
+          -2235
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        17726.36,
+        17984.57
+      ],
+      "section": {
+        "block": "Ring to Foley",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44401,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 44406,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 915467111,
+            "type": "secondary"
+          },
+          {
+            "id": 1209425859,
+            "type": "secondary"
+          },
+          {
+            "id": 1209425858,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44401,
+          44406
+        ],
+        "ways": [
+          915467111,
+          1209425859,
+          1209425858
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-fleetwood",
+      "from": "haskell-fleetwood-start",
+      "to": "haskell-fleetwood-end",
+      "trace": [
+        [
+          13898,
+          -2235
+        ],
+        [
+          14049.772,
+          -2221.828
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-d796d8f32525ed",
+          "join-6e84c6d8c45eb9"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        17984.57,
+        18136.92
+      ],
+      "section": {
+        "block": "Foley to Fleetwood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31955,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 44408,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 915467111,
+            "type": "secondary"
+          },
+          {
+            "id": 997192458,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31955,
+          44408
+        ],
+        "ways": [
+          915467111,
+          997192458
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-caldwell",
+      "from": "haskell-caldwell-start",
+      "to": "haskell-caldwell-end",
+      "trace": [
+        [
+          14049.772,
+          -2221.828
+        ],
+        [
+          14861,
+          -2143
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-d796d8f32525ed",
+          "join-6e84c6d8c45eb9"
+        ],
+        [
+          "estimate-a028e426973e31",
+          "estimate-d796d8f32525ed"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        18136.92,
+        18951.97
+      ],
+      "section": {
+        "block": "Fleetwood to Caldwell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45231,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 45232,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 44641,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 915467109,
+            "type": "secondary"
+          },
+          {
+            "id": 1209425862,
+            "type": "secondary"
+          },
+          {
+            "id": 915467110,
+            "type": "secondary"
+          },
+          {
+            "id": 997192458,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45231,
+          45232,
+          44641
+        ],
+        "ways": [
+          915467109,
+          1209425862,
+          915467110,
+          997192458
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-fitzhugh",
+      "from": "haskell-fitzhugh-start",
+      "to": "haskell-fitzhugh-end",
+      "trace": [
+        [
+          14861,
+          -2143
+        ],
+        [
+          15206,
+          -2110
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-a028e426973e31",
+          "estimate-d796d8f32525ed"
+        ],
+        [
+          "estimate-a2d12a65d0fc1b",
+          "estimate-d796d8f32525ed"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        18951.97,
+        19298.54
+      ],
+      "section": {
+        "block": "Caldwell to Fitzhugh",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45227,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 45228,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 44643,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 915467106,
+            "type": "secondary"
+          },
+          {
+            "id": 1209425863,
+            "type": "secondary"
+          },
+          {
+            "id": 915467107,
+            "type": "secondary"
+          },
+          {
+            "id": 1209425860,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45227,
+          45228,
+          44643
+        ],
+        "ways": [
+          915467106,
+          1209425863,
+          915467107,
+          1209425860
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-helen",
+      "from": "haskell-helen-start",
+      "to": "haskell-helen-end",
+      "trace": [
+        [
+          15206,
+          -2110
+        ],
+        [
+          16089,
+          -2025
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-a2d12a65d0fc1b",
+          "estimate-d796d8f32525ed"
+        ],
+        [
+          "car-forney-5",
+          "estimate-d796d8f32525ed"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        19298.54,
+        20185.62
+      ],
+      "section": {
+        "block": "Fitzhugh to Helen",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45229,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45230,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44646,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44649,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44654,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1411246251,
+            "type": "secondary"
+          },
+          {
+            "id": 419196625,
+            "type": "secondary"
+          },
+          {
+            "id": 608353851,
+            "type": "secondary"
+          },
+          {
+            "id": 90703211,
+            "type": "secondary"
+          },
+          {
+            "id": 1066430415,
+            "type": "secondary"
+          },
+          {
+            "id": 1066430414,
+            "type": "secondary"
+          },
+          {
+            "id": 915467104,
+            "type": "secondary"
+          },
+          {
+            "id": 1066430413,
+            "type": "secondary"
+          },
+          {
+            "id": 1209425863,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45229,
+          45230,
+          44646,
+          44649,
+          44654
+        ],
+        "ways": [
+          1411246251,
+          419196625,
+          608353851,
+          90703211,
+          1066430415,
+          1066430414,
+          915467104,
+          1066430413,
+          1209425863
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-barry",
+      "from": "haskell-barry-start",
+      "to": "haskell-barry-end",
+      "trace": [
+        [
+          16089,
+          -2025
+        ],
+        [
+          16382,
+          -1993
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-forney-5",
+          "estimate-d796d8f32525ed"
+        ],
+        [
+          "car-forney-5",
+          "estimate-6bb8a90eef6c65",
+          "estimate-90d52583e27e85"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        20185.62,
+        20480.36
+      ],
+      "section": {
+        "block": "Helen to Barry",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44658,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44671,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1411246251,
+            "type": "secondary"
+          },
+          {
+            "id": 608353851,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44658,
+          44671
+        ],
+        "ways": [
+          1411246251,
+          608353851
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-hamilton",
+      "from": "haskell-hamilton-start",
+      "to": "haskell-hamilton-end",
+      "trace": [
+        [
+          16382,
+          -1993
+        ],
+        [
+          16740,
+          -1952
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-forney-5",
+          "estimate-6bb8a90eef6c65",
+          "estimate-90d52583e27e85"
+        ],
+        []
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        20480.36,
+        20840.7
+      ],
+      "section": {
+        "block": "Barry to Hamilton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44666,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44678,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 419196624,
+            "type": "secondary"
+          },
+          {
+            "id": 1194663427,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44666,
+          44678
+        ],
+        "ways": [
+          419196624,
+          1194663427
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-beeman",
+      "from": "haskell-beeman-start",
+      "to": "haskell-beeman-end",
+      "trace": [
+        [
+          16740,
+          -1952
+        ],
+        [
+          17001,
+          -1950
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-6b831d91197b14",
+          "estimate-6bb8a90eef6c65"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        20840.7,
+        21101.71
+      ],
+      "section": {
+        "block": "Hamilton to Beeman",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44670,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44679,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 419196624,
+            "type": "secondary"
+          },
+          {
+            "id": 1066430416,
+            "type": "secondary"
+          },
+          {
+            "id": 1194663427,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44670,
+          44679
+        ],
+        "ways": [
+          419196624,
+          1066430416,
+          1194663427
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-isbell",
+      "from": "haskell-isbell-start",
+      "to": "haskell-isbell-end",
+      "trace": [
+        [
+          17001,
+          -1950
+        ],
+        [
+          17513,
+          -1953
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-6b831d91197b14",
+          "estimate-6bb8a90eef6c65"
+        ],
+        []
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        21101.71,
+        21613.72
+      ],
+      "section": {
+        "block": "Beeman to Isbell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 82729,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 82415,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 419196624,
+            "type": "secondary"
+          },
+          {
+            "id": 419206573,
+            "type": "secondary"
+          },
+          {
+            "id": 1074726335,
+            "type": "secondary"
+          },
+          {
+            "id": 419206569,
+            "type": "secondary"
+          },
+          {
+            "id": 1066430417,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          82729,
+          82415
+        ],
+        "ways": [
+          419196624,
+          419206573,
+          1074726335,
+          419206569,
+          1066430417
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-hobbs",
+      "from": "haskell-hobbs-start",
+      "to": "haskell-hobbs-end",
+      "trace": [
+        [
+          17513,
+          -1953
+        ],
+        [
+          17606,
+          -1953
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-6bb8a90eef6c65",
+          "estimate-d0a17867b5fbc1"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        21613.72,
+        21706.72
+      ],
+      "section": {
+        "block": "Isbell to Hobbs",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 82361,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 82362,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 419196624,
+            "type": "secondary"
+          },
+          {
+            "id": 419206573,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          82361,
+          82362
+        ],
+        "ways": [
+          419196624,
+          419206573
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-boxwood",
+      "from": "haskell-boxwood-start",
+      "to": "haskell-boxwood-end",
+      "trace": [
+        [
+          17606,
+          -1953
+        ],
+        [
+          17783,
+          -1955
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-6bb8a90eef6c65",
+          "estimate-d0a17867b5fbc1"
+        ],
+        []
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        21706.72,
+        21883.73
+      ],
+      "section": {
+        "block": "Hobbs to Boxwood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44663,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44676,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 419196624,
+            "type": "secondary"
+          },
+          {
+            "id": 419206573,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44663,
+          44676
+        ],
+        "ways": [
+          419196624,
+          419206573
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-owenwood",
+      "from": "haskell-owenwood-start",
+      "to": "haskell-owenwood-end",
+      "trace": [
+        [
+          17783,
+          -1955
+        ],
+        [
+          18077,
+          -1957
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-6bb8a90eef6c65",
+          "estimate-fbdfd3858cf041"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        21883.73,
+        22177.74
+      ],
+      "section": {
+        "block": "Boxwood to Owenwood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44661,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44675,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 419196624,
+            "type": "secondary"
+          },
+          {
+            "id": 419206573,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44661,
+          44675
+        ],
+        "ways": [
+          419196624,
+          419206573
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-sapphire",
+      "from": "haskell-sapphire-start",
+      "to": "haskell-sapphire-end",
+      "trace": [
+        [
+          18077,
+          -1957
+        ],
+        [
+          18294,
+          -1958
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-6bb8a90eef6c65",
+          "estimate-fbdfd3858cf041"
+        ],
+        []
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        22177.74,
+        22394.74
+      ],
+      "section": {
+        "block": "Owenwood to Sapphire",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44659,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44673,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 419196624,
+            "type": "secondary"
+          },
+          {
+            "id": 419206573,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44659,
+          44673
+        ],
+        "ways": [
+          419196624,
+          419206573
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-silver",
+      "from": "haskell-silver-start",
+      "to": "haskell-silver-end",
+      "trace": [
+        [
+          18294,
+          -1958
+        ],
+        [
+          18553,
+          -1960
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        22394.74,
+        22653.75
+      ],
+      "section": {
+        "block": "Sapphire to Silver",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44656,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44672,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 419196624,
+            "type": "secondary"
+          },
+          {
+            "id": 419206573,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44656,
+          44672
+        ],
+        "ways": [
+          419196624,
+          419206573
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "haskell-dolphin",
+      "from": "haskell-dolphin-start",
+      "to": "haskell-dolphin-end",
+      "trace": [
+        [
+          18553,
+          -1960
+        ],
+        [
+          18730,
+          -1964
+        ],
+        [
+          19113,
+          -1950
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-forney-7",
+          "estimate-6bb8a90eef6c65"
+        ],
+        [
+          "car-forney-7"
+        ]
+      ],
+      "basis": "44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.",
+      "stationFt": [
+        22653.75,
+        23214.05
+      ],
+      "section": {
+        "block": "Silver to Dolphin",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44655,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44650,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 90092,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44667,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44662,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 419196624,
+            "type": "secondary"
+          },
+          {
+            "id": 419204446,
+            "type": "secondary"
+          },
+          {
+            "id": 419761004,
+            "type": "secondary"
+          },
+          {
+            "id": 419204442,
+            "type": "secondary"
+          },
+          {
+            "id": 419204436,
+            "type": "secondary"
+          },
+          {
+            "id": 419206573,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44655,
+          44650,
+          90092,
+          44667,
+          44662
+        ],
+        "ways": [
+          419196624,
+          419204446,
+          419761004,
+          419204442,
+          419204436,
+          419206573
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

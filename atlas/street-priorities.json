@@ -1309,7 +1309,7 @@
       "rank": 27,
       "group": 2,
       "street": "Haskell",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         9,
@@ -1349,7 +1349,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "haskell",
+      "note": "Check the Oak Lawn approach, MKT vacation and Central crossing against ordinance index pp.156,185,190 and D301/4. Resolve the 205 ft McKinney offset and 44 ft Parry turn on track sheets. Check both faces, State and Capitol, Santa Fe access and Bank legs on 1947 plats. Read the 1926 change on p.48 against D560 and postwar listings at Dolphin before extending onto Forney Road.",
+      "visitor": {
+        "slug": "haskell",
+        "name": "Haskell Avenue",
+        "type": "Avenue",
+        "story": "Main Street divided North and South Haskell. Route 9 stops trace the diagonal through East Dallas past Ross, Swiss and Gaston. Near Parry the avenue turned east toward Owenwood and Dolphin. A 1926 city index records the change from Forney Avenue to Haskell.",
+        "limits": "The map follows a streetcar route across land later taken for expressways. The McKinney crossing differs by about 205 feet between maps. The Parry turn, Bank approaches and street names at both ends need checking. The widths are estimates.",
+        "directory": {
+          "label": "1915 directory before the name change",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/"
+        }
+      }
     },
     {
       "rank": 28,

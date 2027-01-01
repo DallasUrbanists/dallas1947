@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ haskell:[null],
  bowen:[null],
  forest:[null],
  kendall:[null],
@@ -40,7 +41,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['jeffersonblvd','mckinney','exposition','parry','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -412,6 +413,46 @@ if(slug==='bowen'){
  assert(distance(mc,[-357,-8750])>500)
  assert.equal(city.pavement.filter(p=>p.cons_year===1940).length,8)
 }
+if(slug==='haskell'){
+ direction='northwest to southeast then east'
+ const source='1915 directory https://texashistory.unt.edu/ark:/67531/metapth806923/m1/112/ predates Forney name change on ordinance index p.48. Use route 9, 11 and 14 stops for the later alignment. Check both faces and track access in 1947 listings and plans.'
+ const north='Follow restore-53ef30470f89bc. Compare MKT abandonment and later Peak connection against index pp.156,185,190. Exclude freeway approaches.'
+ const to=chain('Oak Lawn approach',[214,-12513],source,north)
+ to('Buena Vista',[619,-12327],[45991],[[447.939,-12405.561]],'Use link-24 end beyond modern pavement. Check the railroad edge against the vacation limits before inferring through access.')
+ to('Travis',[897,-12201],[89972,45742])
+ to('Cole',[1296,-12023],[64934,64933,89971,64931])
+ const mc=[1648.514,-11757.931]
+ to('McKinney',mc,[42174],[],'Use the route 9 graph crossing. The draft label lies about 205 ft southwest. Compare D301/4 with a track plan before moving either tie.')
+ to('Capitol vicinity',[3020,-9922],[],[[1683,-11732],[2356.007,-10857.074]])
+ to('State',[3170.512,-9769.512],[],[],'Intersect p48-state with the restored diagonal. Recheck State and Capitol naming on index p.34.')
+ to('Lafayette',[3983.664,-9016.777],[30132],[[3548.081,-9396.959]],'Use route 9 instead of the divided Lemmon turn. Check index p.25 and replot the crossing from the original plat.')
+ to('Munger',[4392,-8648],[41324,41791,30226],[[4254.914,-8780.027],[4334,-8711]])
+ const central='Reverse estimates 0feeb0a4535315 and 9bc4cbbe76b160. Check route 9 stops and intervening crossings against the East Dallas plats. Keep modern pavement separate.'
+ for(const [n,x,y,ids,via] of [
+ ['Roseland',4630,-8404,[67325,92513,67324]],['Ross',4920,-8111,[29880,92512]],['San Jacinto',5250,-7783,[30210,43076],[[5188,-7847]]],['Bryan',5757,-7263,[44879,44081,90877]],['Live Oak',6135,-6879,[44360],[[5946.21,-7070.71]]],['Swiss',6648,-6359,[44361,44001],[[6441,-6568]]],['Floyd',6812,-6193,[30656]],['Gaston',7048,-5929,[30903],[[6879.45,-6125.006]]],['Bird',7205,-5769,[30256]],['Junius',7363,-5607,[30583]],['Worth',7679,-5284,[92511,31182]],['Crutcher',8000,-4960,[31030,30677],[[7934.642,-5026.547]]],['Victor',8166,-4791,[44076]],['Simpson',8318,-4638,[31269]],['Race',8490,-4464,[31101]]
+ ])to(n,[x,y],ids,via,central)
+ to('Elm',[8668,-4280],[31317],[],central,['IN-102'])
+ to('Main',[8942,-3994],[92510,31558],[],central,['IN-102','IN-087'])
+ to('East Side',[9172,-3776],[88578,31285],[],'Use estimate-f41e5ae5fc2ad3 from the registered Main tie. Check the old address division.',['IN-087'])
+ const south='Follow estimate-f41e5ae5fc2ad3 across later freeway land. Check clearance at the Santa Fe line and the Ash stop on acquisition sheets.'
+ to('Willow',[9405,-3550],[31007,106844],[],south)
+ to('Santa Fe',[9662,-3287],[31605,31643,31649],[[9464,-3489]],south)
+ to('Terry',[9786,-3164],[31658],[],south)
+ to('Ash',[10055,-2893],[31691,31152],[],south)
+ to('Garland',[10337,-2605],[44581,43834],[],south)
+ to('Parry',[10594,-2347],[43671],[],'Use the shared approach vertex in parry-haskell. Its car turn ends 44 ft away. Check the curve and both approaches on the track plan.')
+ const east='Follow routes 11 and 14, estimates 3e8822bcf964e7, d796d8f32525ed and 6bb8a90eef6c65. Check the Forney renaming and the two Bank legs against the operative ordinance and 1947 plat. No modern divided width assumed.'
+ for(const [n,x,y,ids,via] of [
+ ['Peak',11353,-2270,[43675,31741,31305],[[10630,-2313],[10677,-2272],[10758,-2240],[11055.33,-2251.27]]],['Fletcher',11595,-2286,[31728]],['Gurley',11874,-2304,[88576,31944]],['East Grand',12616,-2286,[88577,44051,43669]],['Bank',13339,-2290,[45360,45361,45364,45365,44857],[[13099.084,-2273.957],[13256,-2298]]],['Ring',13641,-2260,[44053,45233,45234]],['Foley',13898,-2235,[44401,44406]],['Fleetwood',14049.772,-2221.828,[31955,44408]],['Caldwell',14861,-2143,[45231,45232,44641]],['Fitzhugh',15206,-2110,[45227,45228,44643]],['Helen',16089,-2025,[45229,45230,44646,44649,44654]],['Barry',16382,-1993,[44658,44671]],['Hamilton',16740,-1952,[44666,44678]],['Beeman',17001,-1950,[44670,44679]],['Isbell',17513,-1953,[82729,82415]],['Hobbs',17606,-1953,[82361,82362]],['Boxwood',17783,-1955,[44663,44676]],['Owenwood',18077,-1957,[44661,44675]],['Sapphire',18294,-1958,[44659,44673]],['Silver',18553,-1960,[44656,44672]]
+ ])to(n,[x,y],ids,via,east)
+ to('Dolphin',[19113,-1950],[44655,44650,90092,44667,44662],[[18730,-1964]],'Use car-forney-7 to Dolphin. D560 and plan 135.08 support the crossing. Verify the transition to Forney Road and Military before continuing.')
+ for(const s of segments)s.basis='44 ft corridor estimate from p47-haskell. Actual pavement, curbs, grade, walks and traffic rules uncertain.'
+ checkDraftTie('parry','Commerce to Haskell',[10624,-2379],segments.find(s=>s.id==='haskell-parry').trace.at(-1),45)
+ checkDraftTie('mckinney','Blackburn to Haskell',[1499.374,-11617.258],mc,206)
+ const fragment=city.plan.find(p=>p.UNIQUEID===135.01).otherPaths
+ assert.equal(fragment.length,1)
+ assert(distance(...fragment[0].map(p=>feet(p)))<1)
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const localSignal=name=>name.split('-').some(part=>part.trim().toLowerCase()===slug)
@@ -586,7 +627,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -802,6 +843,7 @@ if(slug==='jeffersonblvd'){
 }
 
 if(slug==='bowen')assert.deepEqual(unmatched.pavement,[])
+if(slug==='haskell')assert.deepEqual(segments.flatMap(s=>s.section.readings.filter(r=>r.widthFt===null).map(r=>r.id)),[43675])
 const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:direction||'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}
 fs.writeFileSync('reports/'+slug+'-draft.json',JSON.stringify(result,null,2)+'\n')

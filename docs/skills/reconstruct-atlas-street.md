@@ -255,3 +255,7 @@ Include both names in Dallas and OSM. At Lamar compare the ten Forest records wi
 ### Bound a fitted crossing by the adjacent draft
 
 Compare the stop, fitted vertex and adjoining trace. At McKinney the Bowen fit is within three feet of the saved crossing while car-park-9 misses by over 500 feet. Use checkDraftTie to pin the exact saved point and bound the independent fit. Check beyond plan endpoints with the directory.
+
+### Inspect multipart plans before joining paths
+
+Haskell plan 135.01 includes a detached fragment at Lemmon. Keep it in otherPaths with the parent ID, measure it independently and prevent a diagonal connector. Check the displacement to each adjacent draft even when both models name the same crossing.
