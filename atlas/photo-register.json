@@ -218,8 +218,12 @@
     },
     {
       "id": "elm-f019",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "queen-465a7739-78e9-4235-ba13-25358a06d8c1",
+        "until": "2027-01-01T10:44:01.253Z"
+      }
     },
     {
       "id": "elm-f020",
