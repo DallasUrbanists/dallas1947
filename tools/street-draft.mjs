@@ -11,6 +11,7 @@ const runs={
  prather:[null],
  stone:[null],
  mckinney:[null],
+ jeffersonblvd:[null],
  exposition:[null],
  parry:[null],
  lane:[null],
@@ -37,7 +38,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['mckinney','exposition','parry'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['jeffersonblvd','mckinney','exposition','parry'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -282,6 +283,68 @@ if(slug==='mckinney'){
  assert.equal(city.pavement.find(x=>x.sb_id===13700).width_ft,23)
  assert.equal(city.city.length,69)
 }
+if(slug==='jeffersonblvd'){
+ direction='Brazos via Beckley toward Grand Prairie'
+ const guide='1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/'
+ const east=guide+'1638/ and '+guide+'1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.'
+ const west=guide+'1639/ and '+guide+'1640/ . D01, ordinance index pp.44,54,71,77,84,88.'
+ const at=id=>proxy(id).at(-1),start=id=>proxy(id)[0]
+ const path=id=>{const e=g.links[id];return [g.nodes[e[0][0]],...e.map(x=>g.nodes[x[1]])]}
+ const curve=path('car-jeff-2'),w=path('estimate-8317df1e3b0371')
+ let from='Brazos',last=at(49098),src=east
+ function to(end,point,ids,note,via=[]){
+  reach(end.toLowerCase().replaceAll(' ','-'),from+' to '+end,[last,...via,point],44,src,note,ids)
+  segments.at(-1).basis='44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.'
+  last=point
+  from=end
+ }
+ const bend='Approximate north approach from estimate-0056dd1197eb38. Check the early bluff grade on track plans and both faces on fire maps.'
+ to('Colorado',[-3787,6856],[49098,108364,49189,108363,49130,59462],'Stadium at 1500 then Brazos and 1608. Check the laundry lot beyond the crossing. Omit the modern viaduct approach and downtown Record.',[start(49189)])
+ to('Comal',[-3552,7394],[49362,59568,87990],bend+' Check 1401 Comal Apartments.',[[-3691.27,7008.37]])
+ to('Sabine',start(59402),[49269,59402],bend)
+ to('Fifth',[-3417.006,8286.931],[49527,59403],bend)
+ to('Sixth',[-3423,8657],[49576,59420],bend)
+ to('Seventh',start(59557),[59554,59425,59422,59556,49389,59557],bend+' Ignore later Fleming median link as a through lane.')
+ to('Dale',curve[0],[49787,59558],bend,[[-3467.112,9048.299]])
+ const car='Use car-jeff-2 curve before the 1949 and 1959 works. Verify streetcar stops and clearances.'
+ to('Eighth',curve[1],[49801,59560],car)
+ to('Ninth',start(59562),[84777,84776,49876,59562],car)
+ to('Ewing',curve[2],[49755,59154],car)
+ to('Tenth',curve[3],[50191,59155],car)
+ to('Lancaster',start(59159),[59159,50166],car)
+ to('Marsalis',curve[4],[50375,59380,89232,89231],car)
+ const shops='Use the north approach of the later pair near estimate-d392a08bca2e0d. Verify lots on D01 and check loading and parking orders.'
+ to('Denver',curve[5],[50443,59379],shops)
+ to('Patton',[-5576,11470],[50248,59378],shops+' Check the car curve end against Patton.',curve.slice(6))
+ to('Crawford',[-5970,11711],[50453,59174],shops)
+ to('Storey',[-6363,11953],[50489,59173],shops)
+ to('Cumberland',[-6753,12194],[50636,59172],shops)
+ to('Beckley',[-7082,12400],[50827,59171],shops+' East and West meet here. Compare 14 ft difference between estimate and car-jeff-4.',[[-6920.211,12294.649]])
+ src=west
+ const district='D01 roof groups and the printed shop sequence. Use one alignment through the later divided street. Verify both faces and crossings on block plans.'
+ to('Zang',start(62219),[90400,61413,62223,50788,62222],district,[at(90400)])
+ to('Madison',at(62219),[50497,62219],district)
+ to('Bishop',at(62217),[61414,62217],district+' Compare the 200 block drug store with the theater frontage.')
+ to('Adams',w[0],[61415,62215],district)
+ for(const [name,i,ids] of [
+  ['Llewellyn',2,[62213,61416]],['Van Buren',4,[62211,61418]],['Vernon',5,[61419,62381]],['Tyler',6,[62379,61420,90401]],['Polk',7,[90402,61421,62377]],['Willomet',9,[62376,61423,90403]],['Winnetka',11,[61417,61422,90404,90405]],['Clinton',13,[61412,62156,90406,61530]],['Edgefield',14,[60728,62154,90407,90408,62155]],['Windomere',15,[60724,60720,90410,90409]],['Montclair',17,[60714,90411,60716]],['Rosemont',18,[61409,61411,90412,90413]],['Waverly',20,[61407,61406,90414]]
+ ]){
+  const j=w.indexOf(last)
+  to(name,w[i],ids,'Use estimate-8317df1e3b0371. Check the reserved strip from Polk to Marlborough on index p.44 and Rosemont opposite Tenth.',w.slice(j+1,i))
+ }
+ to('Brighton',[-15505,11388],[90416,61405,61404,90415],'Follow car-jeff-8 through the bend.',[...w.slice(21),[-15401.735,11426.515]])
+ to('Marlborough',[-15879.575,11300.009],[61402,90417,61401],'Use car-jeff-10. Do not follow the car turning onto Marlborough.',[[-15770.663,11302.223]])
+ const beyond='1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.'
+ for(const [name,id,ids,via] of [
+  ['Oak Cliff Boulevard',61399,[90419,90418,62116,61399]],['Montreal',90420,[61394,61397,90420]],['Tennant',61392,[90421,86538,86539,61392,62358],[at(86539)]],['Hampton',61384,[61386,62357,90422,61384,61388]],['Paisley',61381,[61381,61387]],['Franklin',61356,[61356,61385]],['Bernice',66241,[66240,66242,66243,66241],[at(66240)]],['Plymouth',83080,[86541,86542,61389,61357,83103,83080],[at(86541)]],['West Ninth',61396,[61396,61393]],['Cavender',61400,[61400,109990]],['Briscoe',61403,[90423,61403,61395]],['Duval',60712,[60712,119510]],['Ravinia',60730,[110170,60726,60721,84204,60730],[[-20978.38,11958.78],[-21170,12072],[-21459,12151]]],['Barnett',50643,[50809,50643]],['Schooldell',50721,[50721,50576],[[-22467.09,12176.93]]],['Westmoreland',50754,[50742,50501,50775,50893,50754],[at(50742)]],['Irwindell',50970,[51097,110171,59667,51092,50110,50970],[at(51092)]],['Palmer',62208,[50299,62208,51285]],['McLean',58026,[62206,58091,58092,58026]]
+ ])to(name,at(id),ids,beyond,via)
+ to('Gilpin',at(50961),[50961],'Boundary records 146275 and 122805 have Dallas on the right only. Compare the Dallas plan endpoint and Cockrell Hill limits.')
+ const way=id=>osm.ways.find(w=>w.way===id).geometry.map(p=>feet(p).map(x=>+x.toFixed(3))).reverse()
+ const outer=[1164234894,1164234889,1164234890,889560423,1164234887,1164234888].flatMap(id=>way(id).slice(1))
+ const phinney=outer.pop()
+ to('Phinney',phinney,[],'1937 lists Andrews, Buckner and Phinney and continues to 4130. OSM guide only through Cockrell Hill. Check county highway and Hensley Field plans toward Grand Prairie. No Dallas pavement carried across the boundary.',outer)
+ assert.deepEqual(city.city.filter(r=>r.CITY_R==='DALLAS').map(r=>r.SEGMENT_ID),[146275,122805])
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const localSignal=name=>name.split('-').some(part=>part.trim().toLowerCase()===slug)
@@ -456,7 +519,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -658,6 +721,17 @@ if(slug==='mckinney'){
  assert.deepEqual(unmatched.pavement,[9448,12281,13758,12280,12255,13700,82617,82403,82641])
  assert.deepEqual(segments.slice(0,2).map(s=>s.comparison.cbd),[['1044.01'],['1044.02']])
  assert.deepEqual(segments.flatMap(s=>s.section.readings.filter(r=>r.widthFt===null).map(r=>r.id)),[62259,46500,41559,44160])
+}
+if(slug==='jeffersonblvd'){
+ assert.equal(segments.length,59)
+ assert.deepEqual(segments.at(-1).comparison.pavement,[])
+ assert.deepEqual(segments.flatMap(s=>s.section.readings.filter(r=>r.widthFt===null).map(r=>r.id)),[59556,61388])
+ assert.equal(unmatched.pavement.length,79)
+ const line=[segments[0].trace[0],...segments.flatMap(s=>s.trace.slice(1))]
+ for(let i=2;i<line.length;i++){
+  const [a,b,c]=line.slice(i-2,i+1)
+  assert((b[0]-a[0])*(c[0]-b[0])+(b[1]-a[1])*(c[1]-b[1])>0,'Review reversal at '+b)
+ }
 }
 const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:direction||'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}

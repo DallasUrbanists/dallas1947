@@ -1155,7 +1155,7 @@
       "rank": 24,
       "group": 2,
       "street": "Jefferson Blvd",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         5,
@@ -1198,7 +1198,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "jeffersonblvd",
+      "note": "Compare 1608 and the stadium with pre-viaduct plats and the 1947 guide. Check former North Jefferson and the Boulevard rename on ordinance index pp. 35 and 71. Verify the Beckley offset, both faces on D01, median and parking on pp. 44, 84 and 88. Follow listings through 4130 past Phinney using county highway sheets, Hensley Field plans and dated annexation records toward Grand Prairie.",
+      "visitor": {
+        "slug": "jeffersonblvd",
+        "name": "Jefferson Boulevard",
+        "type": "Boulevard",
+        "story": "Beckley divided East and West Jefferson. The 1937 guide places Steer Stadium beyond Colorado and a laundry past Brazos. In the other direction, it follows shops in Oak Cliff and homes beyond Westmoreland toward Grand Prairie. The map traces the streetcar curve around the bluff.",
+        "limits": "The map runs from Brazos to Phinney. Listings continue beyond both ends. The route past the airfield and the last approach to the river need more evidence. The map leaves out the modern viaduct. Widths are estimates from the streetcar model. Some crossing positions come from later roads.",
+        "directory": {
+          "label": "1937 directory, page 1639",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/"
+        }
+      }
     },
     {
       "rank": 25,

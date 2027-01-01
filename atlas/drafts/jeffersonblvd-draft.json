@@ -1,0 +1,5204 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      49035,
+      58520,
+      108365,
+      58519,
+      108366,
+      87026,
+      110172,
+      51663,
+      51420,
+      51512,
+      51666,
+      87028,
+      87027,
+      50881,
+      50793,
+      51042,
+      51060,
+      50874,
+      103680,
+      50419,
+      50223,
+      50899,
+      50844,
+      50834,
+      50818,
+      50638,
+      50221,
+      50664,
+      50596,
+      50732,
+      50313,
+      50284,
+      50487,
+      50273,
+      50609,
+      50617,
+      50582,
+      50588,
+      50424,
+      49720,
+      108821,
+      108822,
+      50280,
+      50229,
+      50073,
+      50255,
+      50072,
+      50474,
+      58222,
+      58223,
+      50218,
+      50139,
+      50215,
+      50457,
+      50127,
+      85453,
+      50216,
+      50463,
+      50469,
+      50151,
+      62753,
+      62752,
+      62754,
+      67828,
+      67824,
+      67936,
+      67931,
+      67932,
+      67933,
+      67825,
+      67826,
+      67934,
+      67935,
+      67827,
+      62431,
+      62432,
+      62433,
+      62434,
+      62435
+    ],
+    "ways": [
+      1553769804,
+      1194672230,
+      1553769809,
+      866160199,
+      1164234899,
+      1164234886,
+      1164234885,
+      1156376194,
+      1156376195,
+      1136767642,
+      1156376196,
+      1156376197,
+      1136767622,
+      1136767624,
+      889560420,
+      1136767631,
+      1136777923,
+      1136767620,
+      600561175,
+      1136767621,
+      1353019403,
+      1353019404,
+      1353019922,
+      599487809,
+      1353019923,
+      9964276,
+      600561189,
+      29186727,
+      1074420493,
+      600561188,
+      419772166,
+      29186679,
+      419772165,
+      419772164,
+      29186684,
+      1057568648,
+      29186678,
+      419772167,
+      1030031109,
+      1159687430,
+      91208413,
+      91208300,
+      1141824763,
+      1080523480,
+      456871189,
+      456871188,
+      9964274
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Brazos via Beckley toward Grand Prairie",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "jeffersonblvd-colorado",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Stadium at 1500 then Brazos and 1608. Check the laundry lot beyond the crossing. Omit the modern viaduct approach and downtown Record.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-comal",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Approximate north approach from estimate-0056dd1197eb38. Check the early bluff grade on track plans and both faces on fire maps. Check 1401 Comal Apartments.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-sabine",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Approximate north approach from estimate-0056dd1197eb38. Check the early bluff grade on track plans and both faces on fire maps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-fifth",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Approximate north approach from estimate-0056dd1197eb38. Check the early bluff grade on track plans and both faces on fire maps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-sixth",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Approximate north approach from estimate-0056dd1197eb38. Check the early bluff grade on track plans and both faces on fire maps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-seventh",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Approximate north approach from estimate-0056dd1197eb38. Check the early bluff grade on track plans and both faces on fire maps. Ignore later Fleming median link as a through lane.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-dale",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Approximate north approach from estimate-0056dd1197eb38. Check the early bluff grade on track plans and both faces on fire maps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-eighth",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Use car-jeff-2 curve before the 1949 and 1959 works. Verify streetcar stops and clearances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-ninth",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Use car-jeff-2 curve before the 1949 and 1959 works. Verify streetcar stops and clearances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-ewing",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Use car-jeff-2 curve before the 1949 and 1959 works. Verify streetcar stops and clearances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-tenth",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Use car-jeff-2 curve before the 1949 and 1959 works. Verify streetcar stops and clearances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-lancaster",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Use car-jeff-2 curve before the 1949 and 1959 works. Verify streetcar stops and clearances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-marsalis",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Use car-jeff-2 curve before the 1949 and 1959 works. Verify streetcar stops and clearances.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-denver",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Use the north approach of the later pair near estimate-d392a08bca2e0d. Verify lots on D01 and check loading and parking orders.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-patton",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Use the north approach of the later pair near estimate-d392a08bca2e0d. Verify lots on D01 and check loading and parking orders. Check the car curve end against Patton.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-crawford",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Use the north approach of the later pair near estimate-d392a08bca2e0d. Verify lots on D01 and check loading and parking orders.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-storey",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Use the north approach of the later pair near estimate-d392a08bca2e0d. Verify lots on D01 and check loading and parking orders.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-cumberland",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Use the north approach of the later pair near estimate-d392a08bca2e0d. Verify lots on D01 and check loading and parking orders.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-beckley",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1638/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ . Ordinance index pp.35,41,42,51,71. East includes former North Jefferson.",
+      "note": "Use the north approach of the later pair near estimate-d392a08bca2e0d. Verify lots on D01 and check loading and parking orders. East and West meet here. Compare 14 ft difference between estimate and car-jeff-4.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-zang",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "D01 roof groups and the printed shop sequence. Use one alignment through the later divided street. Verify both faces and crossings on block plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-madison",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "D01 roof groups and the printed shop sequence. Use one alignment through the later divided street. Verify both faces and crossings on block plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-bishop",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "D01 roof groups and the printed shop sequence. Use one alignment through the later divided street. Verify both faces and crossings on block plans. Compare the 200 block drug store with the theater frontage.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-adams",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "D01 roof groups and the printed shop sequence. Use one alignment through the later divided street. Verify both faces and crossings on block plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-llewellyn",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Use estimate-8317df1e3b0371. Check the reserved strip from Polk to Marlborough on index p.44 and Rosemont opposite Tenth.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-van-buren",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Use estimate-8317df1e3b0371. Check the reserved strip from Polk to Marlborough on index p.44 and Rosemont opposite Tenth.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-vernon",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Use estimate-8317df1e3b0371. Check the reserved strip from Polk to Marlborough on index p.44 and Rosemont opposite Tenth.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-tyler",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Use estimate-8317df1e3b0371. Check the reserved strip from Polk to Marlborough on index p.44 and Rosemont opposite Tenth.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-polk",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Use estimate-8317df1e3b0371. Check the reserved strip from Polk to Marlborough on index p.44 and Rosemont opposite Tenth.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-willomet",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Use estimate-8317df1e3b0371. Check the reserved strip from Polk to Marlborough on index p.44 and Rosemont opposite Tenth.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-winnetka",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Use estimate-8317df1e3b0371. Check the reserved strip from Polk to Marlborough on index p.44 and Rosemont opposite Tenth.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-clinton",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Use estimate-8317df1e3b0371. Check the reserved strip from Polk to Marlborough on index p.44 and Rosemont opposite Tenth.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-edgefield",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Use estimate-8317df1e3b0371. Check the reserved strip from Polk to Marlborough on index p.44 and Rosemont opposite Tenth.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-windomere",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Use estimate-8317df1e3b0371. Check the reserved strip from Polk to Marlborough on index p.44 and Rosemont opposite Tenth.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-montclair",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Use estimate-8317df1e3b0371. Check the reserved strip from Polk to Marlborough on index p.44 and Rosemont opposite Tenth.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-rosemont",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Use estimate-8317df1e3b0371. Check the reserved strip from Polk to Marlborough on index p.44 and Rosemont opposite Tenth.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-waverly",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Use estimate-8317df1e3b0371. Check the reserved strip from Polk to Marlborough on index p.44 and Rosemont opposite Tenth.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-brighton",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Follow car-jeff-8 through the bend.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-marlborough",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Use car-jeff-10. Do not follow the car turning onto Marlborough.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-oak-cliff-boulevard",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-montreal",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-tennant",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-hampton",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-paisley",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-franklin",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-bernice",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-plymouth",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-west-ninth",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-cavender",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-briscoe",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-duval",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-ravinia",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-barnett",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-schooldell",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-westmoreland",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-irwindell",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-palmer",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-mclean",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 guide with later pavement proxies. Check cross street names, both faces and bends against acquisition sheets before accepting the 1959 alignment.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-gilpin",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "Boundary records 146275 and 122805 have Dallas on the right only. Compare the Dallas plan endpoint and Cockrell Hill limits.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "jeffersonblvd-phinney",
+      "sheets": "1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1639/ and 1937 directory https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1640/ . D01, ordinance index pp.44,54,71,77,84,88.",
+      "note": "1937 lists Andrews, Buckner and Phinney and continues to 4130. OSM guide only through Cockrell Hill. Check county highway and Hensley Field plans toward Grand Prairie. No Dallas pavement carried across the boundary.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "jeffersonblvd-colorado",
+      "from": "jeffersonblvd-colorado-start",
+      "to": "jeffersonblvd-colorado-end",
+      "trace": [
+        [
+          -4002.163,
+          6050.927
+        ],
+        [
+          -3947.022,
+          6485.126
+        ],
+        [
+          -3787,
+          6856
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [
+          "car-seven-1",
+          "estimate-0056dd1197eb38",
+          "estimate-31c8d5758aae8b"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        0,
+        841.61
+      ],
+      "section": {
+        "block": "Brazos to Colorado",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49098,
+            "year": 2023,
+            "widthFt": 25
+          },
+          {
+            "id": 108364,
+            "year": 2025,
+            "widthFt": 25
+          },
+          {
+            "id": 49189,
+            "year": 2023,
+            "widthFt": 25
+          },
+          {
+            "id": 108363,
+            "year": 2025,
+            "widthFt": 25
+          },
+          {
+            "id": 49130,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 59462,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 599964568,
+            "type": "secondary"
+          },
+          {
+            "id": 90607105,
+            "type": "secondary"
+          },
+          {
+            "id": 90607080,
+            "type": "secondary"
+          },
+          {
+            "id": 39701428,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49098,
+          108364,
+          49189,
+          108363,
+          49130,
+          59462
+        ],
+        "ways": [
+          599964568,
+          90607105,
+          90607080,
+          39701428
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-comal",
+      "from": "jeffersonblvd-comal-start",
+      "to": "jeffersonblvd-comal-end",
+      "trace": [
+        [
+          -3787,
+          6856
+        ],
+        [
+          -3691.27,
+          7008.37
+        ],
+        [
+          -3552,
+          7394
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-seven-1",
+          "estimate-0056dd1197eb38",
+          "estimate-31c8d5758aae8b"
+        ],
+        [
+          "R11-254",
+          "estimate-0056dd1197eb38"
+        ],
+        [
+          "estimate-0056dd1197eb38",
+          "restore-0fd14d213bd424"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        841.61,
+        1431.57
+      ],
+      "section": {
+        "block": "Colorado to Comal",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49362,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 59568,
+            "year": 2025,
+            "widthFt": 25
+          },
+          {
+            "id": 87990,
+            "year": 2025,
+            "widthFt": 25
+          }
+        ],
+        "access": [
+          {
+            "id": 599487816,
+            "type": "secondary"
+          },
+          {
+            "id": 1075522532,
+            "type": "secondary"
+          },
+          {
+            "id": 1340032871,
+            "type": "secondary"
+          },
+          {
+            "id": 599964568,
+            "type": "secondary"
+          },
+          {
+            "id": 1075522530,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49362,
+          59568,
+          87990
+        ],
+        "ways": [
+          599487816,
+          1075522532,
+          1340032871,
+          599964568,
+          1075522530
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-sabine",
+      "from": "jeffersonblvd-sabine-start",
+      "to": "jeffersonblvd-sabine-end",
+      "trace": [
+        [
+          -3552,
+          7394
+        ],
+        [
+          -3460.53,
+          7837.576
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0056dd1197eb38",
+          "restore-0fd14d213bd424"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        1431.57,
+        1884.47
+      ],
+      "section": {
+        "block": "Comal to Sabine",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49269,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 59402,
+            "year": 2025,
+            "widthFt": 16
+          }
+        ],
+        "access": [
+          {
+            "id": 590399347,
+            "type": "secondary"
+          },
+          {
+            "id": 1075522535,
+            "type": "secondary"
+          },
+          {
+            "id": 1075522533,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49269,
+          59402
+        ],
+        "ways": [
+          590399347,
+          1075522535,
+          1075522533
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-fifth",
+      "from": "jeffersonblvd-fifth-start",
+      "to": "jeffersonblvd-fifth-end",
+      "trace": [
+        [
+          -3460.53,
+          7837.576
+        ],
+        [
+          -3417.006,
+          8286.931
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-0056dd1197eb38",
+          "restore-c92b37a765fb4f"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        1884.47,
+        2335.93
+      ],
+      "section": {
+        "block": "Sabine to Fifth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49527,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 59403,
+            "year": 2025,
+            "widthFt": 16
+          }
+        ],
+        "access": [
+          {
+            "id": 1442074709,
+            "type": "secondary"
+          },
+          {
+            "id": 1075522536,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49527,
+          59403
+        ],
+        "ways": [
+          1442074709,
+          1075522536
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-sixth",
+      "from": "jeffersonblvd-sixth-start",
+      "to": "jeffersonblvd-sixth-end",
+      "trace": [
+        [
+          -3417.006,
+          8286.931
+        ],
+        [
+          -3423,
+          8657
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0056dd1197eb38",
+          "restore-c92b37a765fb4f"
+        ],
+        [
+          "estimate-0056dd1197eb38",
+          "restore-1535708ef237a9"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        2335.93,
+        2706.05
+      ],
+      "section": {
+        "block": "Fifth to Sixth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49576,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 59420,
+            "year": 2025,
+            "widthFt": 16
+          }
+        ],
+        "access": [
+          {
+            "id": 1413076859,
+            "type": "secondary"
+          },
+          {
+            "id": 1075522537,
+            "type": "secondary"
+          },
+          {
+            "id": 1413076860,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49576,
+          59420
+        ],
+        "ways": [
+          1413076859,
+          1075522537,
+          1413076860
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-seventh",
+      "from": "jeffersonblvd-seventh-start",
+      "to": "jeffersonblvd-seventh-end",
+      "trace": [
+        [
+          -3423,
+          8657
+        ],
+        [
+          -3464.833,
+          9024.102
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0056dd1197eb38",
+          "restore-1535708ef237a9"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        2706.05,
+        3075.53
+      ],
+      "section": {
+        "block": "Sixth to Seventh",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 59554,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 59425,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 59422,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 59556,
+            "year": 2008,
+            "widthFt": null
+          },
+          {
+            "id": 49389,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 59557,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 1413076858,
+            "type": "secondary"
+          },
+          {
+            "id": 1075522539,
+            "type": "secondary"
+          },
+          {
+            "id": 1075522540,
+            "type": "secondary"
+          },
+          {
+            "id": 1075522541,
+            "type": "secondary"
+          },
+          {
+            "id": 1413076856,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59554,
+          59425,
+          59422,
+          59556,
+          49389,
+          59557
+        ],
+        "ways": [
+          1413076858,
+          1075522539,
+          1075522540,
+          1075522541,
+          1413076856
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-dale",
+      "from": "jeffersonblvd-dale-start",
+      "to": "jeffersonblvd-dale-end",
+      "trace": [
+        [
+          -3464.833,
+          9024.102
+        ],
+        [
+          -3467.112,
+          9048.299
+        ],
+        [
+          -3563,
+          9308
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "R11-236",
+          "estimate-0056dd1197eb38"
+        ],
+        [
+          "car-jeff-2",
+          "estimate-0056dd1197eb38"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        3075.53,
+        3376.67
+      ],
+      "section": {
+        "block": "Seventh to Dale",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49787,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 59558,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 1075522541,
+            "type": "secondary"
+          },
+          {
+            "id": 1075522542,
+            "type": "secondary"
+          },
+          {
+            "id": 1413076856,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49787,
+          59558
+        ],
+        "ways": [
+          1075522541,
+          1075522542,
+          1413076856
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-eighth",
+      "from": "jeffersonblvd-eighth-start",
+      "to": "jeffersonblvd-eighth-end",
+      "trace": [
+        [
+          -3563,
+          9308
+        ],
+        [
+          -3666.696,
+          9597
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-jeff-2",
+          "estimate-0056dd1197eb38"
+        ],
+        [
+          "car-jeff-2",
+          "estimate-9f8031b9f9ea2d"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        3376.67,
+        3683.71
+      ],
+      "section": {
+        "block": "Dale to Eighth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49801,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 59560,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 144390940,
+            "type": "secondary"
+          },
+          {
+            "id": 1413076856,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49801,
+          59560
+        ],
+        "ways": [
+          144390940,
+          1413076856
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-ninth",
+      "from": "jeffersonblvd-ninth-start",
+      "to": "jeffersonblvd-ninth-end",
+      "trace": [
+        [
+          -3666.696,
+          9597
+        ],
+        [
+          -3906.236,
+          10164.346
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-jeff-2",
+          "estimate-9f8031b9f9ea2d"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        3683.71,
+        4299.55
+      ],
+      "section": {
+        "block": "Eighth to Ninth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 84777,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 84776,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 49876,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 59562,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 681805615,
+            "type": "secondary"
+          },
+          {
+            "id": 599487812,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          84777,
+          84776,
+          49876,
+          59562
+        ],
+        "ways": [
+          681805615,
+          599487812
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-ewing",
+      "from": "jeffersonblvd-ewing-start",
+      "to": "jeffersonblvd-ewing-end",
+      "trace": [
+        [
+          -3906.236,
+          10164.346
+        ],
+        [
+          -3966.222,
+          10243.795
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-jeff-2",
+          "estimate-2de6268bdd5429"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        4299.55,
+        4399.1
+      ],
+      "section": {
+        "block": "Ninth to Ewing",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49755,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 59154,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 1413076855,
+            "type": "secondary"
+          },
+          {
+            "id": 1413076854,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49755,
+          59154
+        ],
+        "ways": [
+          1413076855,
+          1413076854
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-tenth",
+      "from": "jeffersonblvd-tenth-start",
+      "to": "jeffersonblvd-tenth-end",
+      "trace": [
+        [
+          -3966.222,
+          10243.795
+        ],
+        [
+          -4313.641,
+          10666
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-jeff-2",
+          "estimate-2de6268bdd5429"
+        ],
+        [
+          "car-jeff-2",
+          "estimate-88fbda0b7ec3d6"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        4399.1,
+        4945.87
+      ],
+      "section": {
+        "block": "Ewing to Tenth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50191,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 59155,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 1076769420,
+            "type": "secondary"
+          },
+          {
+            "id": 1413076854,
+            "type": "secondary"
+          },
+          {
+            "id": 1076769421,
+            "type": "secondary"
+          },
+          {
+            "id": 681805617,
+            "type": "secondary"
+          },
+          {
+            "id": 681805600,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50191,
+          59155
+        ],
+        "ways": [
+          1076769420,
+          1413076854,
+          1076769421,
+          681805617,
+          681805600
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-lancaster",
+      "from": "jeffersonblvd-lancaster-start",
+      "to": "jeffersonblvd-lancaster-end",
+      "trace": [
+        [
+          -4313.641,
+          10666
+        ],
+        [
+          -4414.152,
+          10744.31
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-jeff-2",
+          "estimate-88fbda0b7ec3d6"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        4945.87,
+        5073.29
+      ],
+      "section": {
+        "block": "Tenth to Lancaster",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 59159,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 50166,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 681805617,
+            "type": "secondary"
+          },
+          {
+            "id": 681805600,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59159,
+          50166
+        ],
+        "ways": [
+          681805617,
+          681805600
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-marsalis",
+      "from": "jeffersonblvd-marsalis-start",
+      "to": "jeffersonblvd-marsalis-end",
+      "trace": [
+        [
+          -4414.152,
+          10744.31
+        ],
+        [
+          -4866,
+          11020.395
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-jeff-2",
+          "estimate-9eb687a1f150b3"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        5073.29,
+        5602.81
+      ],
+      "section": {
+        "block": "Lancaster to Marsalis",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50375,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 59380,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 89232,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 89231,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 681805600,
+            "type": "secondary"
+          },
+          {
+            "id": 590399350,
+            "type": "secondary"
+          },
+          {
+            "id": 681805597,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50375,
+          59380,
+          89232,
+          89231
+        ],
+        "ways": [
+          681805600,
+          590399350,
+          681805597
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-denver",
+      "from": "jeffersonblvd-denver-start",
+      "to": "jeffersonblvd-denver-end",
+      "trace": [
+        [
+          -4866,
+          11020.395
+        ],
+        [
+          -5166.204,
+          11213.007
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-jeff-2",
+          "estimate-9eb687a1f150b3"
+        ],
+        [
+          "R11-261",
+          "car-jeff-2"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        5602.81,
+        5959.49
+      ],
+      "section": {
+        "block": "Marsalis to Denver",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50443,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 59379,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 590399350,
+            "type": "secondary"
+          },
+          {
+            "id": 681805597,
+            "type": "secondary"
+          },
+          {
+            "id": 997451894,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50443,
+          59379
+        ],
+        "ways": [
+          590399350,
+          681805597,
+          997451894
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-patton",
+      "from": "jeffersonblvd-patton-start",
+      "to": "jeffersonblvd-patton-end",
+      "trace": [
+        [
+          -5166.204,
+          11213.007
+        ],
+        [
+          -5380.5,
+          11350.5
+        ],
+        [
+          -5576,
+          11470
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "R11-261",
+          "car-jeff-2"
+        ],
+        [
+          "car-jeff-2",
+          "estimate-d392a08bca2e0d"
+        ],
+        [
+          "estimate-a2f7fae41e2004",
+          "estimate-d392a08bca2e0d"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        5959.49,
+        6443.23
+      ],
+      "section": {
+        "block": "Denver to Patton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50248,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 59378,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 590399350,
+            "type": "secondary"
+          },
+          {
+            "id": 997451894,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50248,
+          59378
+        ],
+        "ways": [
+          590399350,
+          997451894
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-crawford",
+      "from": "jeffersonblvd-crawford-start",
+      "to": "jeffersonblvd-crawford-end",
+      "trace": [
+        [
+          -5576,
+          11470
+        ],
+        [
+          -5970,
+          11711
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-a2f7fae41e2004",
+          "estimate-d392a08bca2e0d"
+        ],
+        [
+          "estimate-177741d28bfa62",
+          "estimate-d392a08bca2e0d"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        6443.23,
+        6905.09
+      ],
+      "section": {
+        "block": "Patton to Crawford",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50453,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 59174,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 590399350,
+            "type": "secondary"
+          },
+          {
+            "id": 997451894,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50453,
+          59174
+        ],
+        "ways": [
+          590399350,
+          997451894
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-storey",
+      "from": "jeffersonblvd-storey-start",
+      "to": "jeffersonblvd-storey-end",
+      "trace": [
+        [
+          -5970,
+          11711
+        ],
+        [
+          -6363,
+          11953
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-177741d28bfa62",
+          "estimate-d392a08bca2e0d"
+        ],
+        [
+          "estimate-c2fb51bc6ca455",
+          "estimate-d392a08bca2e0d"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        6905.09,
+        7366.63
+      ],
+      "section": {
+        "block": "Crawford to Storey",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50489,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 59173,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 997451897,
+            "type": "secondary"
+          },
+          {
+            "id": 997451898,
+            "type": "secondary"
+          },
+          {
+            "id": 1072158950,
+            "type": "secondary"
+          },
+          {
+            "id": 1161443966,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50489,
+          59173
+        ],
+        "ways": [
+          997451897,
+          997451898,
+          1072158950,
+          1161443966
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-cumberland",
+      "from": "jeffersonblvd-cumberland-start",
+      "to": "jeffersonblvd-cumberland-end",
+      "trace": [
+        [
+          -6363,
+          11953
+        ],
+        [
+          -6753,
+          12194
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-c2fb51bc6ca455",
+          "estimate-d392a08bca2e0d"
+        ],
+        [
+          "estimate-63c538ca996593",
+          "estimate-d392a08bca2e0d"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        7366.63,
+        7825.08
+      ],
+      "section": {
+        "block": "Storey to Cumberland",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50636,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 59172,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 997451898,
+            "type": "secondary"
+          },
+          {
+            "id": 1161443966,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50636,
+          59172
+        ],
+        "ways": [
+          997451898,
+          1161443966
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-beckley",
+      "from": "jeffersonblvd-beckley-start",
+      "to": "jeffersonblvd-beckley-end",
+      "trace": [
+        [
+          -6753,
+          12194
+        ],
+        [
+          -6920.211,
+          12294.649
+        ],
+        [
+          -7082,
+          12400
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-63c538ca996593",
+          "estimate-d392a08bca2e0d"
+        ],
+        [
+          "car-jeff-4",
+          "estimate-d392a08bca2e0d"
+        ],
+        [
+          "bus-south-11",
+          "car-jeff-4",
+          "estimate-b05d30e34c3ed7",
+          "oak-beckley-south",
+          "oak-jefferson"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        7825.08,
+        8213.31
+      ],
+      "section": {
+        "block": "Cumberland to Beckley",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50827,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 59171,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 997451898,
+            "type": "secondary"
+          },
+          {
+            "id": 9992742,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50827,
+          59171
+        ],
+        "ways": [
+          997451898,
+          9992742
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-zang",
+      "from": "jeffersonblvd-zang-start",
+      "to": "jeffersonblvd-zang-end",
+      "trace": [
+        [
+          -7082,
+          12400
+        ],
+        [
+          -7212.684,
+          12438.865
+        ],
+        [
+          -7641.117,
+          12525.719
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "bus-south-11",
+          "car-jeff-4",
+          "estimate-b05d30e34c3ed7",
+          "oak-beckley-south",
+          "oak-jefferson"
+        ],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        8213.31,
+        8786.8
+      ],
+      "section": {
+        "block": "Beckley to Zang",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90400,
+            "year": 2025,
+            "widthFt": 29
+          },
+          {
+            "id": 61413,
+            "year": 2025,
+            "widthFt": 29
+          },
+          {
+            "id": 62223,
+            "year": 2025,
+            "widthFt": 29
+          },
+          {
+            "id": 50788,
+            "year": 2025,
+            "widthFt": 29
+          },
+          {
+            "id": 62222,
+            "year": 2025,
+            "widthFt": 29
+          }
+        ],
+        "access": [
+          {
+            "id": 90607083,
+            "type": "secondary"
+          },
+          {
+            "id": 590338748,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90400,
+          61413,
+          62223,
+          50788,
+          62222
+        ],
+        "ways": [
+          90607083,
+          590338748
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-madison",
+      "from": "jeffersonblvd-madison-start",
+      "to": "jeffersonblvd-madison-end",
+      "trace": [
+        [
+          -7641.117,
+          12525.719
+        ],
+        [
+          -8205.034,
+          12524.591
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        8786.8,
+        9350.72
+      ],
+      "section": {
+        "block": "Zang to Madison",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50497,
+            "year": 2025,
+            "widthFt": 29
+          },
+          {
+            "id": 62219,
+            "year": 2025,
+            "widthFt": 29
+          }
+        ],
+        "access": [
+          {
+            "id": 90607083,
+            "type": "secondary"
+          },
+          {
+            "id": 590338748,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50497,
+          62219
+        ],
+        "ways": [
+          90607083,
+          590338748
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-bishop",
+      "from": "jeffersonblvd-bishop-start",
+      "to": "jeffersonblvd-bishop-end",
+      "trace": [
+        [
+          -8205.034,
+          12524.591
+        ],
+        [
+          -8764.464,
+          12520.989
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        9350.72,
+        9910.16
+      ],
+      "section": {
+        "block": "Madison to Bishop",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61414,
+            "year": 2025,
+            "widthFt": 29
+          },
+          {
+            "id": 62217,
+            "year": 2025,
+            "widthFt": 29
+          }
+        ],
+        "access": [
+          {
+            "id": 90607083,
+            "type": "secondary"
+          },
+          {
+            "id": 590338748,
+            "type": "secondary"
+          },
+          {
+            "id": 622698726,
+            "type": "secondary"
+          },
+          {
+            "id": 622698728,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61414,
+          62217
+        ],
+        "ways": [
+          90607083,
+          590338748,
+          622698726,
+          622698728
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-adams",
+      "from": "jeffersonblvd-adams-start",
+      "to": "jeffersonblvd-adams-end",
+      "trace": [
+        [
+          -8764.464,
+          12520.989
+        ],
+        [
+          -9347,
+          12524
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-63d2f927086154",
+          "estimate-8317df1e3b0371",
+          "oak-adams-south"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        9910.16,
+        10492.71
+      ],
+      "section": {
+        "block": "Bishop to Adams",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61415,
+            "year": 2025,
+            "widthFt": 29
+          },
+          {
+            "id": 62215,
+            "year": 2025,
+            "widthFt": 29
+          }
+        ],
+        "access": [
+          {
+            "id": 622698727,
+            "type": "secondary"
+          },
+          {
+            "id": 622698723,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61415,
+          62215
+        ],
+        "ways": [
+          622698727,
+          622698723
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-llewellyn",
+      "from": "jeffersonblvd-llewellyn-start",
+      "to": "jeffersonblvd-llewellyn-end",
+      "trace": [
+        [
+          -9347,
+          12524
+        ],
+        [
+          -9510,
+          12524
+        ],
+        [
+          -9940,
+          12521
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-63d2f927086154",
+          "estimate-8317df1e3b0371",
+          "oak-adams-south"
+        ],
+        [
+          "car-jeff-6",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "estimate-37fb2f30347d5b",
+          "estimate-8317df1e3b0371"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        10492.71,
+        11085.72
+      ],
+      "section": {
+        "block": "Adams to Llewellyn",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 62213,
+            "year": 2025,
+            "widthFt": 29
+          },
+          {
+            "id": 61416,
+            "year": 2025,
+            "widthFt": 29
+          }
+        ],
+        "access": [
+          {
+            "id": 622698722,
+            "type": "secondary"
+          },
+          {
+            "id": 622698729,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62213,
+          61416
+        ],
+        "ways": [
+          622698722,
+          622698729
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-van-buren",
+      "from": "jeffersonblvd-van-buren-start",
+      "to": "jeffersonblvd-van-buren-end",
+      "trace": [
+        [
+          -9940,
+          12521
+        ],
+        [
+          -10297.406,
+          12520.729
+        ],
+        [
+          -10500,
+          12519
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-37fb2f30347d5b",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "R11-198",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "estimate-3310df20b9bb6b",
+          "estimate-8317df1e3b0371"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        11085.72,
+        11645.72
+      ],
+      "section": {
+        "block": "Llewellyn to Van Buren",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 62211,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 61418,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 600897528,
+            "type": "secondary"
+          },
+          {
+            "id": 600897529,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62211,
+          61418
+        ],
+        "ways": [
+          600897528,
+          600897529
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-vernon",
+      "from": "jeffersonblvd-vernon-start",
+      "to": "jeffersonblvd-vernon-end",
+      "trace": [
+        [
+          -10500,
+          12519
+        ],
+        [
+          -11060,
+          12514
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-3310df20b9bb6b",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "estimate-51276b72c0f9d6",
+          "estimate-8317df1e3b0371"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        11645.72,
+        12205.75
+      ],
+      "section": {
+        "block": "Van Buren to Vernon",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61419,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 62381,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 590338767,
+            "type": "secondary"
+          },
+          {
+            "id": 590336945,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61419,
+          62381
+        ],
+        "ways": [
+          590338767,
+          590336945
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-tyler",
+      "from": "jeffersonblvd-tyler-start",
+      "to": "jeffersonblvd-tyler-end",
+      "trace": [
+        [
+          -11060,
+          12514
+        ],
+        [
+          -11621,
+          12512
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-51276b72c0f9d6",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "estimate-0504fb7b0343ef",
+          "estimate-8317df1e3b0371"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        12205.75,
+        12766.75
+      ],
+      "section": {
+        "block": "Vernon to Tyler",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 62379,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 61420,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 90401,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 622698739,
+            "type": "secondary"
+          },
+          {
+            "id": 600897534,
+            "type": "secondary"
+          },
+          {
+            "id": 622698738,
+            "type": "secondary"
+          },
+          {
+            "id": 622698733,
+            "type": "secondary"
+          },
+          {
+            "id": 600897533,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62379,
+          61420,
+          90401
+        ],
+        "ways": [
+          622698739,
+          600897534,
+          622698738,
+          622698733,
+          600897533
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-polk",
+      "from": "jeffersonblvd-polk-start",
+      "to": "jeffersonblvd-polk-end",
+      "trace": [
+        [
+          -11621,
+          12512
+        ],
+        [
+          -12177,
+          12510
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0504fb7b0343ef",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "estimate-1ae4621236e038",
+          "estimate-8317df1e3b0371"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        12766.75,
+        13322.75
+      ],
+      "section": {
+        "block": "Tyler to Polk",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90402,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 61421,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 62377,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 622698732,
+            "type": "secondary"
+          },
+          {
+            "id": 622698735,
+            "type": "secondary"
+          },
+          {
+            "id": 622698736,
+            "type": "secondary"
+          },
+          {
+            "id": 90607005,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90402,
+          61421,
+          62377
+        ],
+        "ways": [
+          622698732,
+          622698735,
+          622698736,
+          90607005
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-willomet",
+      "from": "jeffersonblvd-willomet-start",
+      "to": "jeffersonblvd-willomet-end",
+      "trace": [
+        [
+          -12177,
+          12510
+        ],
+        [
+          -12269.112,
+          12504.294
+        ],
+        [
+          -12492,
+          12491
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-1ae4621236e038",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "R11-193",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "estimate-0bf5be9f66c039",
+          "estimate-8317df1e3b0371"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        13322.75,
+        13638.33
+      ],
+      "section": {
+        "block": "Polk to Willomet",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 62376,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 61423,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 90403,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 622698744,
+            "type": "secondary"
+          },
+          {
+            "id": 1161443965,
+            "type": "secondary"
+          },
+          {
+            "id": 622698745,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62376,
+          61423,
+          90403
+        ],
+        "ways": [
+          622698744,
+          1161443965,
+          622698745
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-winnetka",
+      "from": "jeffersonblvd-winnetka-start",
+      "to": "jeffersonblvd-winnetka-end",
+      "trace": [
+        [
+          -12492,
+          12491
+        ],
+        [
+          -12608.379,
+          12471.622
+        ],
+        [
+          -12872,
+          12395
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0bf5be9f66c039",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "R11-192",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "estimate-8317df1e3b0371",
+          "estimate-f28e865a8921f4"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        13638.33,
+        14030.84
+      ],
+      "section": {
+        "block": "Willomet to Winnetka",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61417,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61422,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 90404,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 90405,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 590336957,
+            "type": "secondary"
+          },
+          {
+            "id": 590333703,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61417,
+          61422,
+          90404,
+          90405
+        ],
+        "ways": [
+          590336957,
+          590333703
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-clinton",
+      "from": "jeffersonblvd-clinton-start",
+      "to": "jeffersonblvd-clinton-end",
+      "trace": [
+        [
+          -12872,
+          12395
+        ],
+        [
+          -13010.28,
+          12341.871
+        ],
+        [
+          -13249,
+          12250
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-8317df1e3b0371",
+          "estimate-f28e865a8921f4"
+        ],
+        [
+          "R11-191",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "estimate-52285c5a1c54ba",
+          "estimate-8317df1e3b0371"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        14030.84,
+        14434.76
+      ],
+      "section": {
+        "block": "Winnetka to Clinton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61412,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62156,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 90406,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61530,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 622698743,
+            "type": "secondary"
+          },
+          {
+            "id": 622698742,
+            "type": "secondary"
+          },
+          {
+            "id": 50175193,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61412,
+          62156,
+          90406,
+          61530
+        ],
+        "ways": [
+          622698743,
+          622698742,
+          50175193
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-edgefield",
+      "from": "jeffersonblvd-edgefield-start",
+      "to": "jeffersonblvd-edgefield-end",
+      "trace": [
+        [
+          -13249,
+          12250
+        ],
+        [
+          -13627,
+          12106
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-52285c5a1c54ba",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "estimate-8317df1e3b0371",
+          "estimate-e1ebc1e524e994"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        14434.76,
+        14839.26
+      ],
+      "section": {
+        "block": "Clinton to Edgefield",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60728,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62154,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 90407,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 90408,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62155,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 590333705,
+            "type": "secondary"
+          },
+          {
+            "id": 50175193,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60728,
+          62154,
+          90407,
+          90408,
+          62155
+        ],
+        "ways": [
+          590333705,
+          50175193
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-windomere",
+      "from": "jeffersonblvd-windomere-start",
+      "to": "jeffersonblvd-windomere-end",
+      "trace": [
+        [
+          -13627,
+          12106
+        ],
+        [
+          -14005,
+          11962
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-8317df1e3b0371",
+          "estimate-e1ebc1e524e994"
+        ],
+        [
+          "estimate-8317df1e3b0371",
+          "estimate-8510e3d601c03c"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        14839.26,
+        15243.76
+      ],
+      "section": {
+        "block": "Edgefield to Windomere",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60724,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 60720,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 90410,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 90409,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 590333705,
+            "type": "secondary"
+          },
+          {
+            "id": 50175193,
+            "type": "secondary"
+          },
+          {
+            "id": 90607079,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60724,
+          60720,
+          90410,
+          90409
+        ],
+        "ways": [
+          590333705,
+          50175193,
+          90607079
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-montclair",
+      "from": "jeffersonblvd-montclair-start",
+      "to": "jeffersonblvd-montclair-end",
+      "trace": [
+        [
+          -14005,
+          11962
+        ],
+        [
+          -14216.182,
+          11880.56
+        ],
+        [
+          -14381,
+          11817
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-8317df1e3b0371",
+          "estimate-8510e3d601c03c"
+        ],
+        [
+          "R11-188",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "estimate-536290e2ef482e",
+          "estimate-5e748540016a9c",
+          "estimate-8317df1e3b0371",
+          "estimate-964f496f7039cb"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        15243.76,
+        15646.75
+      ],
+      "section": {
+        "block": "Windomere to Montclair",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60714,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 90411,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 60716,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 90607099,
+            "type": "secondary"
+          },
+          {
+            "id": 90607079,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60714,
+          90411,
+          60716
+        ],
+        "ways": [
+          90607099,
+          90607079
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-rosemont",
+      "from": "jeffersonblvd-rosemont-start",
+      "to": "jeffersonblvd-rosemont-end",
+      "trace": [
+        [
+          -14381,
+          11817
+        ],
+        [
+          -14763,
+          11669
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-536290e2ef482e",
+          "estimate-5e748540016a9c",
+          "estimate-8317df1e3b0371",
+          "estimate-964f496f7039cb"
+        ],
+        [
+          "estimate-3ae5496bee490e",
+          "estimate-8317df1e3b0371"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        15646.75,
+        16056.42
+      ],
+      "section": {
+        "block": "Montclair to Rosemont",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61409,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61411,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 90412,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 90413,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 90607099,
+            "type": "secondary"
+          },
+          {
+            "id": 90607079,
+            "type": "secondary"
+          },
+          {
+            "id": 1556487492,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61409,
+          61411,
+          90412,
+          90413
+        ],
+        "ways": [
+          90607099,
+          90607079,
+          1556487492
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-waverly",
+      "from": "jeffersonblvd-waverly-start",
+      "to": "jeffersonblvd-waverly-end",
+      "trace": [
+        [
+          -14763,
+          11669
+        ],
+        [
+          -14929.134,
+          11605.21
+        ],
+        [
+          -15136,
+          11526
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-3ae5496bee490e",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "R11-186",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "estimate-42b972b3b3c064",
+          "estimate-8317df1e3b0371"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        16056.42,
+        16455.89
+      ],
+      "section": {
+        "block": "Rosemont to Waverly",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61407,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61406,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 90414,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 90607099,
+            "type": "secondary"
+          },
+          {
+            "id": 1556487492,
+            "type": "secondary"
+          },
+          {
+            "id": 1156376215,
+            "type": "secondary"
+          },
+          {
+            "id": 1161443967,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61407,
+          61406,
+          90414
+        ],
+        "ways": [
+          90607099,
+          1556487492,
+          1156376215,
+          1161443967
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-brighton",
+      "from": "jeffersonblvd-brighton-start",
+      "to": "jeffersonblvd-brighton-end",
+      "trace": [
+        [
+          -15136,
+          11526
+        ],
+        [
+          -15292.823,
+          11467.191
+        ],
+        [
+          -15320,
+          11457
+        ],
+        [
+          -15401.735,
+          11426.515
+        ],
+        [
+          -15505,
+          11388
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-42b972b3b3c064",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "R11-185",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "car-jeff-8",
+          "estimate-8317df1e3b0371"
+        ],
+        [
+          "R11-169",
+          "car-jeff-8"
+        ],
+        [
+          "car-jeff-8",
+          "estimate-baf9d64bfe8b7c"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        16455.89,
+        16849.85
+      ],
+      "section": {
+        "block": "Waverly to Brighton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90416,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61405,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61404,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 90415,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1156376215,
+            "type": "secondary"
+          },
+          {
+            "id": 1161443967,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90416,
+          61405,
+          61404,
+          90415
+        ],
+        "ways": [
+          1156376215,
+          1161443967
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-marlborough",
+      "from": "jeffersonblvd-marlborough-start",
+      "to": "jeffersonblvd-marlborough-end",
+      "trace": [
+        [
+          -15505,
+          11388
+        ],
+        [
+          -15770.663,
+          11302.223
+        ],
+        [
+          -15879.575,
+          11300.009
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-jeff-8",
+          "estimate-baf9d64bfe8b7c"
+        ],
+        [
+          "car-jeff-10",
+          "estimate-baf9d64bfe8b7c"
+        ],
+        [
+          "car-jeff-10",
+          "estimate-7c73d7fad695cb"
+        ]
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        16849.85,
+        17237.95
+      ],
+      "section": {
+        "block": "Brighton to Marlborough",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61402,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 90417,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61401,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1156376215,
+            "type": "secondary"
+          },
+          {
+            "id": 1161443967,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61402,
+          90417,
+          61401
+        ],
+        "ways": [
+          1156376215,
+          1161443967
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-oak-cliff-boulevard",
+      "from": "jeffersonblvd-oak-cliff-boulevard-start",
+      "to": "jeffersonblvd-oak-cliff-boulevard-end",
+      "trace": [
+        [
+          -15879.575,
+          11300.009
+        ],
+        [
+          -16280.976,
+          11172.906
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-jeff-10",
+          "estimate-7c73d7fad695cb"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        17237.95,
+        17659
+      ],
+      "section": {
+        "block": "Marlborough to Oak Cliff Boulevard",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90419,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 90418,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 62116,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 61399,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1156376215,
+            "type": "secondary"
+          },
+          {
+            "id": 1156376214,
+            "type": "secondary"
+          },
+          {
+            "id": 1161443967,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90419,
+          90418,
+          62116,
+          61399
+        ],
+        "ways": [
+          1156376215,
+          1156376214,
+          1161443967
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-montreal",
+      "from": "jeffersonblvd-montreal-start",
+      "to": "jeffersonblvd-montreal-end",
+      "trace": [
+        [
+          -16280.976,
+          11172.906
+        ],
+        [
+          -16614.71,
+          11092.055
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        17659,
+        18002.38
+      ],
+      "section": {
+        "block": "Oak Cliff Boulevard to Montreal",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61394,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 61397,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 90420,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1161443968,
+            "type": "secondary"
+          },
+          {
+            "id": 1161443967,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61394,
+          61397,
+          90420
+        ],
+        "ways": [
+          1161443968,
+          1161443967
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-tennant",
+      "from": "jeffersonblvd-tennant-start",
+      "to": "jeffersonblvd-tennant-end",
+      "trace": [
+        [
+          -16614.71,
+          11092.055
+        ],
+        [
+          -16916.048,
+          11018.555
+        ],
+        [
+          -17192.09,
+          10952.368
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        18002.38,
+        18596.42
+      ],
+      "section": {
+        "block": "Montreal to Tennant",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90421,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 86538,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 86539,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 61392,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 62358,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1161443968,
+            "type": "secondary"
+          },
+          {
+            "id": 1161443967,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90421,
+          86538,
+          86539,
+          61392,
+          62358
+        ],
+        "ways": [
+          1161443968,
+          1161443967
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-hampton",
+      "from": "jeffersonblvd-hampton-start",
+      "to": "jeffersonblvd-hampton-end",
+      "trace": [
+        [
+          -17192.09,
+          10952.368
+        ],
+        [
+          -17563.875,
+          10827.489
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        18596.42,
+        18988.62
+      ],
+      "section": {
+        "block": "Tennant to Hampton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61386,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 62357,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 90422,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 61384,
+            "year": 2015,
+            "widthFt": 65
+          },
+          {
+            "id": 61388,
+            "year": 2016,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 1161443968,
+            "type": "secondary"
+          },
+          {
+            "id": 1553769807,
+            "type": "secondary"
+          },
+          {
+            "id": 1483677383,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61386,
+          62357,
+          90422,
+          61384,
+          61388
+        ],
+        "ways": [
+          1161443968,
+          1553769807,
+          1483677383
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-paisley",
+      "from": "jeffersonblvd-paisley-start",
+      "to": "jeffersonblvd-paisley-end",
+      "trace": [
+        [
+          -17563.875,
+          10827.489
+        ],
+        [
+          -17888.88,
+          10751.842
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        18988.62,
+        19322.31
+      ],
+      "section": {
+        "block": "Hampton to Paisley",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61381,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 61387,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1194672229,
+            "type": "secondary"
+          },
+          {
+            "id": 1553769811,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61381,
+          61387
+        ],
+        "ways": [
+          1194672229,
+          1553769811
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-franklin",
+      "from": "jeffersonblvd-franklin-start",
+      "to": "jeffersonblvd-franklin-end",
+      "trace": [
+        [
+          -17888.88,
+          10751.842
+        ],
+        [
+          -18129.913,
+          10718.839
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        19322.31,
+        19565.59
+      ],
+      "section": {
+        "block": "Paisley to Franklin",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61356,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 61385,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1553769811,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61356,
+          61385
+        ],
+        "ways": [
+          1553769811
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-bernice",
+      "from": "jeffersonblvd-bernice-start",
+      "to": "jeffersonblvd-bernice-end",
+      "trace": [
+        [
+          -18129.913,
+          10718.839
+        ],
+        [
+          -18609.398,
+          10707.086
+        ],
+        [
+          -18766.522,
+          10719.458
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        19565.59,
+        20202.83
+      ],
+      "section": {
+        "block": "Franklin to Bernice",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 66240,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 66242,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 66243,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 66241,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1553769811,
+            "type": "secondary"
+          },
+          {
+            "id": 91208352,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          66240,
+          66242,
+          66243,
+          66241
+        ],
+        "ways": [
+          1553769811,
+          91208352
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-plymouth",
+      "from": "jeffersonblvd-plymouth-start",
+      "to": "jeffersonblvd-plymouth-end",
+      "trace": [
+        [
+          -18766.522,
+          10719.458
+        ],
+        [
+          -18965.201,
+          10873.627
+        ],
+        [
+          -19313.319,
+          10836.295
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        20202.83,
+        20804.43
+      ],
+      "section": {
+        "block": "Bernice to Plymouth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 86541,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 86542,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 61389,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 61357,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 83103,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 83080,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90607089,
+            "type": "secondary"
+          },
+          {
+            "id": 91208352,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          86541,
+          86542,
+          61389,
+          61357,
+          83103,
+          83080
+        ],
+        "ways": [
+          90607089,
+          91208352
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-west-ninth",
+      "from": "jeffersonblvd-west-ninth-start",
+      "to": "jeffersonblvd-west-ninth-end",
+      "trace": [
+        [
+          -19313.319,
+          10836.295
+        ],
+        [
+          -19786.042,
+          11167.703
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        20804.43,
+        21381.75
+      ],
+      "section": {
+        "block": "Plymouth to West Ninth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61396,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 61393,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90607089,
+            "type": "secondary"
+          },
+          {
+            "id": 91208352,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61396,
+          61393
+        ],
+        "ways": [
+          90607089,
+          91208352
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-cavender",
+      "from": "jeffersonblvd-cavender-start",
+      "to": "jeffersonblvd-cavender-end",
+      "trace": [
+        [
+          -19786.042,
+          11167.703
+        ],
+        [
+          -19865.926,
+          11211.33
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        21381.75,
+        21472.77
+      ],
+      "section": {
+        "block": "West Ninth to Cavender",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61400,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 109990,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90607089,
+            "type": "secondary"
+          },
+          {
+            "id": 91208352,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61400,
+          109990
+        ],
+        "ways": [
+          90607089,
+          91208352
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-briscoe",
+      "from": "jeffersonblvd-briscoe-start",
+      "to": "jeffersonblvd-briscoe-end",
+      "trace": [
+        [
+          -19865.926,
+          11211.33
+        ],
+        [
+          -20226.216,
+          11412.111
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        21472.77,
+        21885.23
+      ],
+      "section": {
+        "block": "Cavender to Briscoe",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 90423,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 61403,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 61395,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90607089,
+            "type": "secondary"
+          },
+          {
+            "id": 91208352,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90423,
+          61403,
+          61395
+        ],
+        "ways": [
+          90607089,
+          91208352
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-duval",
+      "from": "jeffersonblvd-duval-start",
+      "to": "jeffersonblvd-duval-end",
+      "trace": [
+        [
+          -20226.216,
+          11412.111
+        ],
+        [
+          -20754.203,
+          11774.921
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        21885.23,
+        22525.85
+      ],
+      "section": {
+        "block": "Briscoe to Duval",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60712,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 119510,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90607089,
+            "type": "secondary"
+          },
+          {
+            "id": 91208352,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60712,
+          119510
+        ],
+        "ways": [
+          90607089,
+          91208352
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-ravinia",
+      "from": "jeffersonblvd-ravinia-start",
+      "to": "jeffersonblvd-ravinia-end",
+      "trace": [
+        [
+          -20754.203,
+          11774.921
+        ],
+        [
+          -20978.38,
+          11958.78
+        ],
+        [
+          -21170,
+          12072
+        ],
+        [
+          -21459,
+          12151
+        ],
+        [
+          -21602.215,
+          12152.394
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-3ee78844e18510"
+        ],
+        [
+          "estimate-461a1512d615f8"
+        ],
+        [
+          "estimate-461a1512d615f8"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        22525.85,
+        23481.18
+      ],
+      "section": {
+        "block": "Duval to Ravinia",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 110170,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 60726,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 60721,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 84204,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 60730,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90607089,
+            "type": "secondary"
+          },
+          {
+            "id": 1046443942,
+            "type": "secondary"
+          },
+          {
+            "id": 91208352,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          110170,
+          60726,
+          60721,
+          84204,
+          60730
+        ],
+        "ways": [
+          90607089,
+          1046443942,
+          91208352
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-barnett",
+      "from": "jeffersonblvd-barnett-start",
+      "to": "jeffersonblvd-barnett-end",
+      "trace": [
+        [
+          -21602.215,
+          12152.394
+        ],
+        [
+          -22028.772,
+          12088.827
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        23481.18,
+        23912.44
+      ],
+      "section": {
+        "block": "Ravinia to Barnett",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50809,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50643,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1046443942,
+            "type": "secondary"
+          },
+          {
+            "id": 91208364,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50809,
+          50643
+        ],
+        "ways": [
+          1046443942,
+          91208364
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-schooldell",
+      "from": "jeffersonblvd-schooldell-start",
+      "to": "jeffersonblvd-schooldell-end",
+      "trace": [
+        [
+          -22028.772,
+          12088.827
+        ],
+        [
+          -22467.09,
+          12176.93
+        ],
+        [
+          -22692.736,
+          12271.305
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-454747347422d4"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        23912.44,
+        24604.11
+      ],
+      "section": {
+        "block": "Barnett to Schooldell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50721,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50576,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1046443942,
+            "type": "secondary"
+          },
+          {
+            "id": 91208364,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50721,
+          50576
+        ],
+        "ways": [
+          1046443942,
+          91208364
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-westmoreland",
+      "from": "jeffersonblvd-westmoreland-start",
+      "to": "jeffersonblvd-westmoreland-end",
+      "trace": [
+        [
+          -22692.736,
+          12271.305
+        ],
+        [
+          -22829.635,
+          12494.791
+        ],
+        [
+          -22876.354,
+          12540.274
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        24604.11,
+        24931.4
+      ],
+      "section": {
+        "block": "Schooldell to Westmoreland",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50742,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50501,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50775,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50893,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50754,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1046443942,
+            "type": "secondary"
+          },
+          {
+            "id": 1116459432,
+            "type": "secondary"
+          },
+          {
+            "id": 1116459431,
+            "type": "secondary"
+          },
+          {
+            "id": 91208364,
+            "type": "secondary"
+          },
+          {
+            "id": 1156376206,
+            "type": "secondary"
+          },
+          {
+            "id": 1046443944,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50742,
+          50501,
+          50775,
+          50893,
+          50754
+        ],
+        "ways": [
+          1046443942,
+          1116459432,
+          1116459431,
+          91208364,
+          1156376206,
+          1046443944
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-irwindell",
+      "from": "jeffersonblvd-irwindell-start",
+      "to": "jeffersonblvd-irwindell-end",
+      "trace": [
+        [
+          -22876.354,
+          12540.274
+        ],
+        [
+          -23459.574,
+          13095.604
+        ],
+        [
+          -23716.098,
+          13300.278
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        24931.4,
+        26064.89
+      ],
+      "section": {
+        "block": "Westmoreland to Irwindell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51097,
+            "year": 2025,
+            "widthFt": 18
+          },
+          {
+            "id": 110171,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 59667,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 51092,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50110,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50970,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 1156376206,
+            "type": "secondary"
+          },
+          {
+            "id": 1164234900,
+            "type": "secondary"
+          },
+          {
+            "id": 91208317,
+            "type": "secondary"
+          },
+          {
+            "id": 1156376205,
+            "type": "secondary"
+          },
+          {
+            "id": 599487810,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51097,
+          110171,
+          59667,
+          51092,
+          50110,
+          50970
+        ],
+        "ways": [
+          1156376206,
+          1164234900,
+          91208317,
+          1156376205,
+          599487810
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-palmer",
+      "from": "jeffersonblvd-palmer-start",
+      "to": "jeffersonblvd-palmer-end",
+      "trace": [
+        [
+          -23716.098,
+          13300.278
+        ],
+        [
+          -24056.748,
+          13475.115
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        26064.89,
+        26447.79
+      ],
+      "section": {
+        "block": "Irwindell to Palmer",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50299,
+            "year": 2025,
+            "widthFt": 18
+          },
+          {
+            "id": 62208,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 51285,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1156376204,
+            "type": "secondary"
+          },
+          {
+            "id": 1413085090,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50299,
+          62208,
+          51285
+        ],
+        "ways": [
+          1156376204,
+          1413085090
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-mclean",
+      "from": "jeffersonblvd-mclean-start",
+      "to": "jeffersonblvd-mclean-end",
+      "trace": [
+        [
+          -24056.748,
+          13475.115
+        ],
+        [
+          -24533.375,
+          13523.109
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        26447.79,
+        26926.82
+      ],
+      "section": {
+        "block": "Palmer to McLean",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 62206,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 58091,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 58092,
+            "year": 2025,
+            "widthFt": 16
+          },
+          {
+            "id": 58026,
+            "year": 2025,
+            "widthFt": 18
+          }
+        ],
+        "access": [
+          {
+            "id": 1164234898,
+            "type": "secondary"
+          },
+          {
+            "id": 1413085090,
+            "type": "secondary"
+          },
+          {
+            "id": 1164234897,
+            "type": "secondary"
+          },
+          {
+            "id": 1164234896,
+            "type": "secondary"
+          },
+          {
+            "id": 1164234895,
+            "type": "secondary"
+          },
+          {
+            "id": 1156376203,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62206,
+          58091,
+          58092,
+          58026
+        ],
+        "ways": [
+          1164234898,
+          1413085090,
+          1164234897,
+          1164234896,
+          1164234895,
+          1156376203
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-gilpin",
+      "from": "jeffersonblvd-gilpin-start",
+      "to": "jeffersonblvd-gilpin-end",
+      "trace": [
+        [
+          -24533.375,
+          13523.109
+        ],
+        [
+          -24935.466,
+          13647.187
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        26926.82,
+        27347.62
+      ],
+      "section": {
+        "block": "McLean to Gilpin",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50961,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 1164234895,
+            "type": "secondary"
+          },
+          {
+            "id": 1164234893,
+            "type": "secondary"
+          },
+          {
+            "id": 1164234892,
+            "type": "secondary"
+          },
+          {
+            "id": 1156376203,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50961
+        ],
+        "ways": [
+          1164234895,
+          1164234893,
+          1164234892,
+          1156376203
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "jeffersonblvd-phinney",
+      "from": "jeffersonblvd-phinney-start",
+      "to": "jeffersonblvd-phinney-end",
+      "trace": [
+        [
+          -24935.466,
+          13647.187
+        ],
+        [
+          -25086.657,
+          13777.378
+        ],
+        [
+          -25395.894,
+          13866.561
+        ],
+        [
+          -25514.598,
+          13903.312
+        ],
+        [
+          -25926.156,
+          14029.427
+        ],
+        [
+          -26042.584,
+          14064.722
+        ],
+        [
+          -26365.684,
+          14163.438
+        ],
+        [
+          -26440.649,
+          14184.87
+        ],
+        [
+          -26862.012,
+          14309.494
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar model analogue from car-jeff-2 and car-jeff-8. No period curb measurement. Keep later carriageways separate.",
+      "stationFt": [
+        27347.62,
+        29400.57
+      ],
+      "section": {
+        "block": "Gilpin to Phinney",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1164234892,
+            "type": "secondary"
+          },
+          {
+            "id": 1156376203,
+            "type": "secondary"
+          },
+          {
+            "id": 91208368,
+            "type": "secondary"
+          },
+          {
+            "id": 1164234894,
+            "type": "secondary"
+          },
+          {
+            "id": 1164234889,
+            "type": "secondary"
+          },
+          {
+            "id": 1164234890,
+            "type": "secondary"
+          },
+          {
+            "id": 889560423,
+            "type": "secondary"
+          },
+          {
+            "id": 1164234887,
+            "type": "secondary"
+          },
+          {
+            "id": 1164234888,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1164234892,
+          1156376203,
+          91208368,
+          1164234894,
+          1164234889,
+          1164234890,
+          889560423,
+          1164234887,
+          1164234888
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

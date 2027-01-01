@@ -243,3 +243,7 @@ Test the Parry end of Exposition against the actual vertex in the Parry draft. A
 ### Compare named coverage with the query bounds
 
 Check every missing road ID against the query envelope. McKinney had eleven missing north of 32.82. Expand both named searches and refresh spatial and terrain keys. Test Record, Akard, St Paul, Harwood, Olive and Pearl against the neighboring drafts. Leave displaced one-way approaches in unmatched.
+
+### Review both sides of a city limit
+
+Check CITY_R as well as CITY_L before dropping an unmatched road. At McLean two segments put Dallas on the right and Cockrell Hill on the left. Preserve the cities and stop the pavement comparison at the boundary. Check consecutive chords for a reversal where the Denver streetcar vertex meets the modern tie. Reject malformed terrain points with the source contour ID.
