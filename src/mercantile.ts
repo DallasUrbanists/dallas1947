@@ -404,7 +404,7 @@ function* buildMerc(level,later=false){
   loop(0,Y,mercDepth+.453,.232,.232,0,gold,0,PI*2,18)
  }
  yield
- mark('09   Stepped cap and mast')
+ mark('09   Mechanical housing and mast')
  block(13.63,13.63,top-.17,.41,pale)
  if(later){
   // Comparison only. The game never requests the 1958 weather spire.
@@ -426,50 +426,45 @@ function* buildMerc(level,later=false){
   }
   for(let i=0;i<24;i++)lathe(0,top+20+.596*i,0,[[0,.99],[.116,.99]],'a6a9b2',32)
  }else{
-  for(let [y,w,h] of [[top,11.8,3.4],[top+3.4,9.2,3.1],[top+6.5,6.7,2.41],[top+8.91,4.39,2.16]]){
-   block(w,w,y,h,buff)
-   block(w+.44,w+.44,y+h-.22,.22,pale)
-   if(mid)for(let j=0;j<4;j++){
-    mercPlane(m,j)
-    for(let i=-1;i<=1;i++)rect(i*w*.251,y+.47*h,w/2+.016,w*.114,h*.61,bronze)
-   }
-  }
-  // Tapered four-legged steelwork, working platforms, ladder and obstruction lamp.
-  const root=top+11.07
+  // F020 and Architectural Record, July 1944, p.55. The east service
+  // housing is rectangular. The three open bays end at a wider platform.
+  const x=mercX+2.6,z=mercZ,root=top+11.07
+  blank(x-2.58,z-4.49,5.16,8.98,root-.24,stone,top+.24)
+  blank(x-2.71,z-4.62,5.42,9.24,root,pale,root-.24)
   for(let j=0;j<4;j++){
-   mercPlane(m,j)
-   const q=(i,s)=>pos(s*(1.69-i*.134),root+i*1.657,1.69-i*.134)
-   function bar(i,a,k,b,t,col){
-    face(q(i,a-t),q(i,a+t),q(k,b+t),q(k,b-t),col)
-   }
-   for(let i=0;i<10;i++){
-    if(hi)for(let u of [-1,1]){
-     let d=1.69-i*.134
-     rect(u*d,root+i*1.657,d+.061,.22,.204,metal)
-     for(let k of [-1,1])rect(u*d+.058*k,root+i*1.657,d+.068,.03,.03,stone)
-    }
-    for(let s of [-1,1]){
-     bar(i,s,i+1,s,.071,iron)
-     if(mid||s===1)bar(i,s,i+1,-s,.035,bronze)
-    }
-    rect(0,root+i*1.657,1.694-i*.134,3.38-i*.268,.096,iron)
-   }
-   if(hi&&j===2){
-    for(let s of [-1,1])line(s*.259,root,s*.259,root+16.62,.32,.053,iron)
-    for(let i=0;i<54;i++)rect(0,root+.307*i,.34,.57,.048,iron)
+   const a=j*PI/2
+   wall([x,z],[x+cos(a),z-sin(a)])
+   const d=j%2?2.58:4.49,w=j%2?8.98:5.16
+   for(const side of [-1,1]){
+    const u=side*(w*.5-1.07)
+    rect(u,root-1.61,d+.027,1.81,1.94,night)
+    if(mid)for(let k=0;k<7;k++)rect(u,root-2.42+.27*k,d+.059,1.81,.063,metal)
    }
   }
-  for(let i of [4,8,10]){
-   const w=4.49-.268*i,y=root+1.657*i
-   block(w,w,y,.11,iron)
-   if(mid)for(let j=0;j<4;j++){
-    mercPlane(m,j)
-    for(let k=-2;k<=2;k++)trim(k*w*.239,y+.46,w*.492,.045,.88,.041,bronze)
-    rect(0,y+.88,w*.492,w,.045,bronze)
+  const deck=root+19.24
+  // Keep the long uprights visible when the distant mesh drops below one pixel.
+  const post=mid?.192:.59
+  for(const u of [-1,1])for(const v of [-1,1])
+   blank(x+u*1.15-post/2,z+v*1.15-post/2,post,post,deck,iron,root)
+  for(let k=1;k<=3;k++){
+   const y=root+k*(deck-root)/3
+   for(let j=0;j<4;j++){
+    const a=j*PI/2
+    wall([x,z],[x+cos(a),z-sin(a)])
+    trim(0,y-.145,1.269,2.51,.29,.208,iron,1,true)
+    if(mid)for(const side of [-1,1])
+     line(side*.46,y-.31,side*1.04,y-.96,1.157,hi?.095:.12,bronze)
    }
   }
-  lathe(0,root+16.57,0,[[0,.29],[.54,.29],[.63,.176],[3.97,.12],[4.04,.25],[4.21,.25]],iron,10)
-  lathe(0,root+20.78,0,[[0,.197],[.312,.181],[.414,0]],'fa5130',10)
+  blank(x-1.84,z-1.84,3.68,3.68,deck+.42,iron,deck)
+  for(let j=0;j<4;j++){
+   const a=j*PI/2
+   wall([x,z],[x+cos(a),z-sin(a)])
+   trim(0,deck+1.39,1.84,3.66,.13,.12,iron,1,true)
+   for(let k=-2;k<=2;k++)rect(k*.884,deck+.87,1.79,.093,.93,metal)
+  }
+  lathe(0,deck+.42,0,[[0,.31],[1.11,.31],[1.15,.21]],iron,mid?12:6)
+  lathe(0,deck+1.57,0,[[0,.201],[.25,.196],[.384,0]],'fa5130',mid?12:6)
  }
  return finish()
 }
