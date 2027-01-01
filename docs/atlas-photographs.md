@@ -61,3 +61,5 @@ F043 pairs the Palace main floor with the arch detail in F051. The public seatin
 F044 retains its two-way comparison with F042. The Palace opening lobby uses a schematic and thumbnail in public and marks the chandelier in the full private frame. The [floor direction test](photogrammetry-f044.md) explains why three transoms cannot set the count of exterior doors.
 
 F045 and F048 compare the Palace lounge and colonnade at opening. The lounge marker identifies the vase above the mantel. Its diagram and small card are illustrative. The [doorway check](photogrammetry-f045.md) explains why these two views do not establish a walkable connection.
+
+[F046](photogrammetry-f046.md) compares two 1926 Palace displays. The nameplate survives the change of program. F029 uses a companion link back to F046 so the existing comparison with F017 stays available. The public sketch and thumbnail illustrate the campaign. Only the private photograph carries the plaque marker.

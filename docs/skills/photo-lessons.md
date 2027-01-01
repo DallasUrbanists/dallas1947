@@ -90,3 +90,7 @@ Fit a pencil of lines to the floor bands and reserve the skirting and cornice as
 ### F045 · Check both faces of a proposed connecting door
 
 In [F045](../photogrammetry-f045.md) the door head agrees with the ceiling vanishing point within about 2 pixels. That establishes a direction in one room. Before connecting rooms, check the jamb pair, sill and a fixed neighbor from the other side. F048 crops the near panel and supplies no common threshold. Keep the views linked as a comparison and leave the route unresolved.
+
+### F046 · Test a marquee alignment at two depths
+
+Fit a horizontal projection using two posts and one edge of a fixed nameplate. Check the far edge, then try the windows behind it. In [F046](../photogrammetry-f046.md) the far edge agrees within a pixel across two campaigns, while all three rear jambs miss by over 90 pixels. Limit the result to the canopy face. When adding a comparison to a photo that already has one, test both destinations on the return page. F029 keeps its link to F017.
