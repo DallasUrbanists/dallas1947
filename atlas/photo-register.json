@@ -460,8 +460,17 @@
     },
     {
       "id": "elm-f043",
-      "status": "awaiting",
-      "priority": 20
+      "status": "blocked",
+      "priority": 20,
+      "reason": "The Palace main floor is identified. The opening rows and repeated arches lack a surveyed tie and the 1947 layout is unresolved. Seek a seating plan keyed to the shell and a dated view after the 1928–29 work but before the wider seats around 1952.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "cfafa988aa3159b979235d404a6b42ae455a3192",
+          "evidence": "docs/photogrammetry-f043.md",
+          "scope": "Located the main floor behind the Elm entrance. Measured the doorway and pier positions in ELM083. Added a seating diagram, thumbnail, Palace links and paired arch study with ELM091. No unique bay match, camera or interior model. Original private."
+        }
+      ]
     },
     {
       "id": "elm-f044",

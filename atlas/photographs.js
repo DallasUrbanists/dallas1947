@@ -43,7 +43,7 @@ function createPhotoPages({views,sites},buildings){
   }
  }
 
- const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':v.id==='elm-f042'?'Counter diagram':'Source record'
+ const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':v.id==='elm-f043'?'Seating diagram':v.id==='elm-f042'?'Counter diagram':'Source record'
  const art=v=>v.preview||v.original||v.thumb
  // F005. A schematic of visible relationships only. No survey or model coordinates.
  function lobbyStair(small=false){
@@ -128,7 +128,37 @@ function createPhotoPages({views,sites},buildings){
    </g>`}
   </svg>`
  }
- const slip=v=>v.id==='elm-f042'?popcorn(true):v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
+ // F043. Show the sweep of the seats without assigning a seat count or bay number.
+ function palaceHall(small=false){
+  const rows=Array.from({length:6},(_,i)=>{
+   const x=47+58*i,y=270-3*i
+   const arc='M'+x+' '+y+' Q'+(x+8)+' 199 '+(176+43*i)+' 171'
+   return '<path d="'+arc+'" stroke="#102e33" stroke-width="19"/><path d="'+arc+'" stroke="#c19758" stroke-width="15" stroke-dasharray="3 12"/><path d="'+arc+'" stroke="#f4deb2" stroke-width="12" stroke-dasharray="2 13"/>'
+  }).join('')
+  return `<svg class="phStair" viewBox="0 0 480 310" ${small?'aria-hidden="true"':'role="img" aria-label="Seating diagram. Curving rows sweep from beneath the balcony toward paired columns and an arched bay under the dome."'}>
+   <rect width="480" height="310" fill="#173d40"/>
+   <path fill="#35605c" d="M0 90H480V158L0 129Z"/>
+   <g stroke="#c39f63" fill="none">
+    <path d="M121 0Q163 38 171 87M235 0Q259 33 263 87M343 0L355 87M463 0Q449 45 448 87" stroke-width="8"/>
+    <path d="M120 86H480M120 93H480" stroke-width="3"/>
+    <path d="M371 83a30 30 0 0 1 60 0ZM378 83a23 23 0 0 1 46 0ZM401 83l-16-16m16 16V60m0 23 16-16" stroke-width="2"/>
+   </g>
+   <path d="M0 42L183 85V95L0 115" fill="#102e33" stroke="#dab976" stroke-width="4"/>
+   <path d="M0 123L480 154V310H0" fill="#62817a"/>
+   <path d="M295 145V110H324V147M385 149V107H417V152" fill="#102e33" stroke="#f1d7a7" stroke-width="3"/>
+   ${[171,263,355,448].map((x,i)=>`<path d="M${x-6} 94v${42+i*6}m12 0V94" stroke="#ecd5a8" stroke-width="6"/>`).join('')}
+   <path d="M0 119L480 151" stroke="#173d40" stroke-width="12" stroke-dasharray="3 4"/>
+   <path d="M0 112L480 144" stroke="#edcc8d" stroke-width="3"/>
+   <g fill="none">${rows}</g>
+   ${small?'':`<g fill="#fff2cf" font-family="Georgia,serif" font-size="18">
+    <text x="18" y="31">Balcony</text><path d="M58 39v13" stroke="#fff2cf" stroke-width="2"/>
+    <rect x="179" y="14" width="161" height="32" fill="#102e33"/><text x="191" y="36">Paired columns</text>
+    <path d="M263 46V81" stroke="#fff2cf" stroke-width="2"/>
+    <path d="M0 275H480V310H0" fill="#102e33"/><text x="240" y="298" text-anchor="middle">Main floor · curved rows</text>
+   </g>`}
+  </svg>`
+ }
+ const slip=v=>v.id==='elm-f043'?palaceHall(true):v.id==='elm-f042'?popcorn(true):v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
  const card=(v,origin='')=>`<a class="phCard" href="#${v.route}" data-entity="${v.route}" data-ph-from="${origin}">
   <span class="phPrint">${art(v)?`<img loading="lazy" alt="" src="${art(v)}">`:slip(v)}<b>${label(v)}</b></span>
   <span class="phMeta">${esc(v.date)} · ${v.seen.length?v.seen.length+(v.seen.length===1?' building':' buildings'):'No building links'}</span>
@@ -226,6 +256,7 @@ const tip=([key,x,y,hint],i)=>`<aside hidden class="phTip" aria-label="${esc(nam
     <p class="phHint" role="status"></p>
     ${v.id==='elm-f005'?`<figure class="phStairStudy">${lobbyStair()}<figcaption>Reading the 1920s stair · Diagram only. The step count and dimensions are illustrative.</figcaption></figure>`:''}
     ${v.id==='elm-f036'?`<figure class="phStairStudy">${auditorium()}<figcaption>Facing the audience · The dots show where people sit. The spacing, colors and number of seats are illustrative.</figcaption></figure>`:''}
+    ${v.id==='elm-f043'?`<figure class="phStairStudy">${palaceHall()}<figcaption>Seating diagram · The rows curve away from the balcony toward the far wall. Colors, spacing and the number of seats are illustrative. The 1947 floor plan remains unknown.</figcaption></figure>`:''}
     ${v.id==='elm-f042'?`<figure class="phStairStudy">${popcorn()}<figcaption>Counter diagram · The tray, bin and drawer show how the counter worked. The colors and proportions are illustrative. Its position in the theater is unknown.</figcaption></figure>`:''}
     <div class="phInfo"><div><h2>${v.model?'What to compare':'Look closer'}</h2><p>${esc(v.look)}</p><p>${esc(v.caveat)}</p>
     ${v.detail?`<details><summary>Streetcar 433 · Detail of the same photograph</summary><img alt="Paul’s Shoes and Grant’s beside the streetcar" loading="lazy" src="${v.detail}"></details>`:''}

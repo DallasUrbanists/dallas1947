@@ -1748,29 +1748,31 @@
   },
   {
     "id": "elm-f043",
-    "title": "Palace auditorium — side view",
-    "date": "1921 opening group",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "The curve of the Palace auditorium",
+    "date": "1921 · opening view",
+    "place": "Palace Theatre · main floor behind 1623–1625 Elm Street",
+    "credit": "Cinema Treasures · dallasmovietheaters · photograph 154225 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/14700/photos/154225",
     "ratio": 1.2774451097804391,
     "light": "Other",
     "seen": [
       [
         "Palace",
-        50,
-        51,
-        "Side view of the auditorium, gallery attribution"
+        74.1,
+        48.9,
+        "The top of the narrow doorway sits just beyond a pair of columns. A low rail separates the wall from the curved seating."
       ]
     ],
-    "look": "Side view of the auditorium, gallery attribution",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "Start under the balcony at left. Follow a row of seats as it curves toward the far wall. Paired columns frame bays below the ribs of the dome. At the right edge, compare the half-round ornament above a doorway with the closer view.",
+    "caveat": "The two opening views show a similar arch. The tighter crop cannot tell us which doorway it frames. The Palace changed its lighting in 1928–29 and widened seats around 1952. The exact row spacing and lighting on March 2, 1947 remain unknown.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM083",
     "dimensions": "640 × 501",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f051",
+    "evidence": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/"
   },
   {
     "id": "elm-f044",
@@ -1965,7 +1967,8 @@
     "ref": "ELM091",
     "dimensions": "390 × 574",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f043"
   },
   {
     "id": "elm-f052",

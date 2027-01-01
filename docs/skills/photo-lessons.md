@@ -78,3 +78,7 @@ A frame can cover a recessed detail while a jamb hides every changed pixel. Proj
 ### F042 · Separate a business date from an installation date
 
 A caption about sales dates the activity only. In [F042](../photogrammetry-f042.md), six points belong to one machine, including a movable drawer. None ties it to the floor pattern in F044, which predates the lobby expansion. Before fitting a camera, classify each point as fixed to the room, fixed to the fixture or movable. Check the photo tests for a private marker on the tray, a public diagram and no model pair while the room tie remains missing.
+
+### F043 · Test an arch against its neighbors
+
+Before matching a doorway detail to a wide auditorium view, follow the rail past the next pair of columns. Check both adjacent bays for a different opening or a corner in both images. In F043 the left shafts span roughly 66, 70 and 111 pixels between pairs. F051 omits the neighbors and F043 crops the arch. Compare the ornament but leave the bay unnumbered. Use straight balcony edges for perspective checks and exclude curved seat rows.
