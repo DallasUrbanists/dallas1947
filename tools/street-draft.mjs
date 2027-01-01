@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ paulus:[null],
  lancaster:[null],
  waverly:[null],
  tate:[null],
@@ -72,7 +73,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1426,6 +1427,34 @@ if(slug==='lancaster'){
  checkMedianLinks([40055,52652,53676],[[52652,'E OHIO AVE','S CORINTH ST RD']])
  checkSingleUse()
  checkDraftSpan('Illinois','Arden',29)
+}
+
+function checkApproach(id,at,control,limit){
+ const end=proxy(id).at(at)
+ assert(distance(end,control)<limit,'Review the approach at '+id)
+ assert(segments.some(s=>s.ids.includes(id)&&s.trace.some(p=>distance(p,control)<limit)),'Check the selected trace at '+id)
+}
+if(slug==='paulus'){
+ direction='Victor northwest to Gaston'
+ checkRoadNames({'N PAULUS AVE':14,'S PAULUS AVE':2})
+ checkCorridor(['N PAULUS AVE','S PAULUS AVE'],['North Paulus Avenue'])
+ const src='D35 routes 3 and 4, car-junius-19. Ordinance index pp.31,42,44,54,64. https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1300/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1398/ vs https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2156/'
+ const note='Use the Victor approach facing Tremont. Follow the route fit between the two surviving tips at Abrams instead of the divided turn. Check block 2780 and a track plat before extending.'
+ pavementRun('Victor',[['Tremont',29203,90891],['Worth',29196]],src,note)
+ const route=vm.runInNewContext(fs.readFileSync('roadmap/corridors.js','utf8')+';streetItineraries[3].out')
+ const [id,a,b]=route.at(-2)
+ assert.equal(id,'car-junius-19')
+ reach('junius','Worth to Junius',[...proxy(109709),...proxy(109708)],44,src,note,[109709,109708])
+ pavementRun('Junius',[['Gaston',65973,65974]],src,note)
+ checkApproach(109709,-1,a,4)
+ checkApproach(109708,0,b,4)
+ checkApproach(65974,-1,route.at(-1)[2],4)
+ checkSharedCorner('tremont','Slaughter vicinity to Paulus',proxy(90891).at(-1))
+ checkYearSequence(1969,[29196])
+ checkDraftSpan('Victor','Gaston',4)
+ checkSingleUse()
+ checkTail([29122,29230,29555,29746,44292,44293,83213,83280,90890])
+ for(const s of segments)s.basis='44 ft proxy from car-junius-19. Period curbs, walks, track position, grade and access unknown.'
 }
 
 if(slug==='seventh'){

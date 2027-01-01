@@ -1,0 +1,341 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      29555,
+      83280,
+      29746,
+      83213,
+      29122,
+      90890,
+      44293,
+      44292,
+      29230
+    ],
+    "ways": [
+      9968792,
+      775180650
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Victor northwest to Gaston",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "paulus-tremont",
+      "sheets": "D35 routes 3 and 4, car-junius-19. Ordinance index pp.31,42,44,54,64. https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1300/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1398/ vs https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2156/",
+      "note": "Use the Victor approach facing Tremont. Follow the route fit between the two surviving tips at Abrams instead of the divided turn. Check block 2780 and a track plat before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "paulus-worth",
+      "sheets": "D35 routes 3 and 4, car-junius-19. Ordinance index pp.31,42,44,54,64. https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1300/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1398/ vs https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2156/",
+      "note": "Use the Victor approach facing Tremont. Follow the route fit between the two surviving tips at Abrams instead of the divided turn. Check block 2780 and a track plat before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "paulus-junius",
+      "sheets": "D35 routes 3 and 4, car-junius-19. Ordinance index pp.31,42,44,54,64. https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1300/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1398/ vs https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2156/",
+      "note": "Use the Victor approach facing Tremont. Follow the route fit between the two surviving tips at Abrams instead of the divided turn. Check block 2780 and a track plat before extending.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "paulus-gaston",
+      "sheets": "D35 routes 3 and 4, car-junius-19. Ordinance index pp.31,42,44,54,64. https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1300/ and https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1398/ vs https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2156/",
+      "note": "Use the Victor approach facing Tremont. Follow the route fit between the two surviving tips at Abrams instead of the divided turn. Check block 2780 and a track plat before extending.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "paulus-tremont",
+      "from": "paulus-tremont-start",
+      "to": "paulus-tremont-end",
+      "trace": [
+        [
+          15105.715,
+          -11295.965
+        ],
+        [
+          14960.517,
+          -11437.727
+        ],
+        [
+          14812.83,
+          -11587.166
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft proxy from car-junius-19. Period curbs, walks, track position, grade and access unknown.",
+      "stationFt": [
+        0,
+        413.03
+      ],
+      "section": {
+        "block": "Victor to Tremont",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29203,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 90891,
+            "year": 2025,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 9968791,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29203,
+          90891
+        ],
+        "ways": [
+          9968791
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "paulus-worth",
+      "from": "paulus-worth-start",
+      "to": "paulus-worth-end",
+      "trace": [
+        [
+          14812.83,
+          -11587.166
+        ],
+        [
+          14800.259,
+          -11600.265
+        ],
+        [
+          14549.974,
+          -11847.73
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft proxy from car-junius-19. Period curbs, walks, track position, grade and access unknown.",
+      "stationFt": [
+        413.03,
+        783.15
+      ],
+      "section": {
+        "block": "Tremont to Worth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29196,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9968791,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29196
+        ],
+        "ways": [
+          9968791
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "paulus-junius",
+      "from": "paulus-junius-start",
+      "to": "paulus-junius-end",
+      "trace": [
+        [
+          14549.974,
+          -11847.73
+        ],
+        [
+          14542.105,
+          -11861.739
+        ],
+        [
+          14449.036,
+          -11959.255
+        ],
+        [
+          14403.761,
+          -12050.002
+        ],
+        [
+          14381.508,
+          -12089.409
+        ],
+        [
+          14344.41,
+          -12126.851
+        ],
+        [
+          14340.629,
+          -12150.975
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft proxy from car-junius-19. Period curbs, walks, track position, grade and access unknown.",
+      "stationFt": [
+        783.15,
+        1157.82
+      ],
+      "section": {
+        "block": "Worth to Junius",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 109709,
+            "year": null,
+            "widthFt": 20
+          },
+          {
+            "id": 109708,
+            "year": 2025,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 569258405,
+            "type": "residential"
+          },
+          {
+            "id": 9968794,
+            "type": "tertiary"
+          },
+          {
+            "id": 91242404,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          109709,
+          109708
+        ],
+        "ways": [
+          569258405,
+          9968794,
+          91242404
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "paulus-gaston",
+      "from": "paulus-gaston-start",
+      "to": "paulus-gaston-end",
+      "trace": [
+        [
+          14340.629,
+          -12150.975
+        ],
+        [
+          14023.462,
+          -12474.596
+        ],
+        [
+          13868.552,
+          -12633.751
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft proxy from car-junius-19. Period curbs, walks, track position, grade and access unknown.",
+      "stationFt": [
+        1157.82,
+        1833.04
+      ],
+      "section": {
+        "block": "Junius to Gaston",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 65973,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 65974,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1238158447,
+            "type": "tertiary"
+          },
+          {
+            "id": 9968795,
+            "type": "tertiary"
+          },
+          {
+            "id": 1156376225,
+            "type": "tertiary"
+          },
+          {
+            "id": 1136777922,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          65973,
+          65974
+        ],
+        "ways": [
+          1238158447,
+          9968795,
+          1156376225,
+          1136777922
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

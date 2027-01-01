@@ -2654,7 +2654,7 @@
       "rank": 58,
       "group": 2,
       "street": "Paulus",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         3,
@@ -2671,7 +2671,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "paulus",
+      "note": "1941 p.1292 and 1944–45 p.1404 give Victor to Gaston. Resolve 311 and the Victor shift with the block 2780 plat and ordinance index p.64. Check Covington and Reiger against 1951 paving plans and the 1957 guide p.2156 (image). Exclude La Vista until a period plat confirms it. Check the Abrams bend and Gaston terminal on a track plan and aerial.",
+      "visitor": {
+        "slug": "paulus",
+        "name": "Paulus Avenue",
+        "type": "Avenue",
+        "story": "From Victor, Paulus headed northwest to Gaston. Streetcars turned onto Paulus at Tremont, crossed Worth and ran on toward Gaston. The short bend near today’s Abrams Road follows the estimated track line.",
+        "limits": "The city recorded a change at Victor. The map stops there because the 1944–45 guide starts there. By 1957 the guide started North Paulus at Covington. When that stretch opened and where the cars stopped at Gaston remain open questions.",
+        "directory": {
+          "label": "1944–45 directory, Paulus Avenue",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1398/"
+        }
+      }
     },
     {
       "rank": 59,

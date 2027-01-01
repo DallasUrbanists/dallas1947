@@ -404,3 +404,7 @@ Call checkFacingEnds at the turn before adding the onward blocks. With checkYear
 ### Test the median crossings on the selected arm
 
 On Lancaster use checkMedianLinks to verify which unnumbered connectors belong to the trace. Check the change from Ohio to Corinth on 52652. Retain the links at Kiest and Ledbetter without treating their zero readings as street widths. Check the selected 1966 records at Hobson separately from the opposite arm. Split long contour requests by leg when the service truncates a single response.
+
+### Compare both tips with the chosen line
+
+Use checkApproach to compare a pavement end with a route control and check the selected section against the same control. At Paulus compare 109709 and 109708 with car-junius-19 independently. Keep the divided return out of the trace. Look for a directional prefix in the spatial search when the primary query is empty.
