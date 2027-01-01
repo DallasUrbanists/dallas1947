@@ -231,8 +231,12 @@
     },
     {
       "id": "elm-f020",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "skyline-54decda0-e159-4ffe-ba47-33a1a6389060",
+        "until": "2027-01-01T11:43:11.413Z"
+      }
     },
     {
       "id": "elm-f021",
