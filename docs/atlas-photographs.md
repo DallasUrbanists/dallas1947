@@ -2,7 +2,7 @@
 
 The Elm inventory contains 105 files from 90 source records plus two existing Kirby photos. F040 was an exact duplicate and stays retired. F011 is a searchable detail of F010. The shop row in F074 continues in F075. These are adjacent photographs, not independent support for a date. F057 and F070 may reproduce one exposure.
 
-Twenty Elm records have matched models. The model date remains March 2, 1947. A link can indicate an earlier or later use of a site. The evidence cue explains what is visible. F030 has disputed dating and F080 distinguishes a historic event from the date assigned to the copy. F087 is a provisional address supported by a later directory. Open the source and evidence links before using any of these to modify a facade.
+Twenty-one Elm records have matched models. The model date remains March 2, 1947. A link can indicate an earlier or later use of a site. The evidence cue explains what is visible. F030 has disputed dating and F080 distinguishes a historic event from the date assigned to the copy. F087 is a provisional address supported by a later directory. Open the source and evidence links before using any of these to modify a facade.
 
 ## Building and photo navigation
 
@@ -12,7 +12,7 @@ The Palace → Theatre Row at night → Titche-Goettinger walk uses #buildings/P
 
 ## Reproduction and checks
 
-Run node build.mjs and node tests/photographs.cjs. The release build uses source records, never the 105 research images or their thumbnails. Twenty views have model previews and two previously licensed Kirby images remain available. Keep reproduction approval separate from identification.
+Run node build.mjs and node tests/photographs.cjs. The release build uses source records, never the 105 research images or their thumbnails. Twenty-one views have model previews and two previously licensed Kirby images remain available. Keep reproduction approval separate from identification.
 
 For a private review, extract the references folder from Elm_Evidence_01.zip. Extract the replacement files from Atlas_Copies_05.zip into that folder. The additional LOC frame has a different crop and does not replace the F008 comparison. Optional small JPEGs go in thumbs/Fnnn.jpg under the same folder. Run node tools/photographs-review.mjs INPUT_DIRECTORY OUTPUT_DIRECTORY with private directories outside the checkout. The helper validates all 105 hashes, preferring replacements, and writes a new self-contained HTML file. Run node tests/photographs.cjs PATH_TO_REVIEW_HTML. Never copy that file into the website tree.
 
