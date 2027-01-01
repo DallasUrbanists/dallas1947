@@ -1,0 +1,2938 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      41009,
+      84324,
+      104140,
+      104136,
+      104141,
+      104137,
+      104138,
+      104139,
+      41001,
+      84323,
+      40592,
+      84322,
+      83274,
+      40981,
+      84321,
+      40983,
+      84320,
+      40874,
+      84319,
+      84318,
+      40872,
+      40975,
+      40877,
+      40972,
+      104834,
+      104835,
+      40965,
+      104832,
+      40969,
+      40912,
+      104833,
+      104830,
+      40914,
+      40814,
+      40520,
+      104831,
+      66063,
+      104829,
+      104828,
+      40516,
+      66067,
+      40597,
+      40390,
+      66064,
+      40948,
+      64251,
+      40392,
+      66068,
+      40883,
+      40893,
+      102921,
+      112532,
+      112517,
+      66065,
+      40486,
+      102922,
+      40489,
+      40599,
+      112533,
+      112530,
+      66059,
+      102919,
+      66066,
+      120216,
+      102917,
+      40733,
+      66060,
+      40869,
+      40535,
+      66061,
+      102920,
+      66062,
+      102918,
+      40756,
+      40394,
+      107138,
+      43550,
+      40342,
+      83994,
+      40357,
+      39565,
+      39691,
+      39754,
+      43549,
+      104827,
+      39759,
+      104826,
+      39682,
+      40444,
+      39497,
+      39502,
+      112511,
+      112512,
+      39734,
+      39735,
+      39834,
+      39946,
+      40180,
+      40146,
+      40050,
+      43548,
+      43547,
+      39365,
+      39799,
+      39881,
+      43544,
+      43543,
+      43540,
+      43539,
+      39242,
+      39128,
+      41287,
+      41176,
+      38364,
+      38930,
+      53990,
+      54061,
+      53867,
+      53776,
+      53599,
+      53152,
+      53149,
+      53155,
+      61527,
+      52544,
+      52677,
+      52657,
+      52663,
+      53481,
+      52497,
+      53338,
+      53086,
+      60513,
+      67462,
+      67463,
+      61611,
+      105084,
+      50610,
+      49805,
+      59158,
+      62374,
+      50437,
+      49586,
+      90884,
+      49729,
+      49288,
+      117974,
+      49337,
+      104361,
+      49263,
+      49366,
+      49188
+    ],
+    "ways": [
+      559792193,
+      1047136930,
+      1030353753,
+      1030353752,
+      933365833,
+      1047136929,
+      1030353751,
+      765148679,
+      765148678,
+      1047136927,
+      765148674,
+      765148675,
+      1068720642,
+      933815321,
+      559792190,
+      91175740,
+      39703046,
+      1065802738,
+      1067815397,
+      559792189,
+      10002503,
+      39703059,
+      57020983,
+      427317005,
+      1148041216,
+      1148041215,
+      1107359571,
+      1107359604,
+      427317002,
+      1107359583,
+      1107359602,
+      1107359594,
+      1107359585,
+      1107359572,
+      1107359573,
+      601383571,
+      427317004,
+      1107359593,
+      1107359592,
+      93613187,
+      1107359574,
+      1107359591,
+      427317003,
+      1107359590,
+      1148045727,
+      1107359589,
+      1107359576,
+      1107359575,
+      368699495,
+      1107359582,
+      1107359588,
+      1107359587,
+      1107359581,
+      1107359579,
+      1107359577,
+      864621805,
+      601383568,
+      1107359578,
+      1159022393,
+      1159022392,
+      1159022398,
+      1159022399,
+      1107359586,
+      1159022400,
+      1148045726,
+      1159022385,
+      1159022381,
+      1159022380,
+      1159022387,
+      1148045728,
+      1159022384,
+      1159022382,
+      1159022383,
+      1159022379,
+      1159022378,
+      1159022386,
+      1159022376,
+      93613153,
+      1159022377,
+      1074831384,
+      93613159,
+      505657063,
+      9984101,
+      681805601,
+      1433859836,
+      251633025,
+      505657071,
+      9984100,
+      144390951
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Illinois south on Lancaster Road to Arden",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "lancaster-ohio",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use the west arm near link-11. Check the Denley connection before adding Britton. Exclude Lancaster Avenue at Jefferson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-corinth",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Carry the approach to the Corinth draft inside the divided corridor. Check the angle against a pre-rail reconstruction aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-missouri",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Return to the west proxy south of the turn. Verify stop positions on plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-elmore",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Keep the track terminal near Hobson distinct from the through road. Check access at the interurban and the Saner tract.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-hobson",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Keep the track terminal near Hobson distinct from the through road. Check access at the interurban and the Saner tract.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-saner",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Keep the track terminal near Hobson distinct from the through road. Check access at the interurban and the Saner tract.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-brightside",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-mcvey",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-corning",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-kiest",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-oakley",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-maywood",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-presidio",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-overton",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-marfa",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-hudspeth",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-garza",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-fordham",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-paducah",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-ann-arbor",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-wilson",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-mentor",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-atlas",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-adelaide",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-52nd",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-kingsley",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-ledbetter",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-56th",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lancaster-arden",
+      "sheets": "D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.",
+      "note": "Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "lancaster-ohio",
+      "from": "lancaster-ohio-start",
+      "to": "lancaster-ohio-end",
+      "trace": [
+        [
+          -1613.498,
+          20937.364
+        ],
+        [
+          -1583.837,
+          20971.386
+        ],
+        [
+          -1574.494,
+          20986.377
+        ],
+        [
+          -1546.8,
+          21056.421
+        ],
+        [
+          -1529.434,
+          21104.597
+        ],
+        [
+          -1505.583,
+          21173.695
+        ],
+        [
+          -1490.707,
+          21220.524
+        ],
+        [
+          -1483.975,
+          21250.761
+        ],
+        [
+          -1470.206,
+          21312
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Working width from link-11. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        0,
+        405.31
+      ],
+      "section": {
+        "block": "Illinois to Ohio",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 67464,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 67465,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 90990698,
+            "type": "secondary"
+          },
+          {
+            "id": 26483414,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          67464,
+          67465
+        ],
+        "ways": [
+          90990698,
+          26483414
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-corinth",
+      "from": "lancaster-corinth-start",
+      "to": "lancaster-corinth-end",
+      "trace": [
+        [
+          -1470.206,
+          21312
+        ],
+        [
+          -1463.106,
+          21368.617
+        ],
+        [
+          -1417.708,
+          21404.13
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Working width from link-11. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        405.31,
+        520.01
+      ],
+      "section": {
+        "block": "Ohio to Corinth approach",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 52652,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 90990698,
+            "type": "secondary"
+          },
+          {
+            "id": 419053962,
+            "type": "secondary"
+          },
+          {
+            "id": 26483414,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52652
+        ],
+        "ways": [
+          90990698,
+          419053962,
+          26483414
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-missouri",
+      "from": "lancaster-missouri-start",
+      "to": "lancaster-missouri-end",
+      "trace": [
+        [
+          -1417.708,
+          21404.13
+        ],
+        [
+          -1456.835,
+          21462.64
+        ],
+        [
+          -1455.391,
+          21526.207
+        ],
+        [
+          -1456.159,
+          21594.795
+        ],
+        [
+          -1458.065,
+          21677.829
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Working width from link-11. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        520.01,
+        805.63
+      ],
+      "section": {
+        "block": "Corinth approach to Missouri",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 53165,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 90990698,
+            "type": "secondary"
+          },
+          {
+            "id": 419053958,
+            "type": "secondary"
+          },
+          {
+            "id": 419053962,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53165
+        ],
+        "ways": [
+          90990698,
+          419053958,
+          419053962
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-elmore",
+      "from": "lancaster-elmore-start",
+      "to": "lancaster-elmore-end",
+      "trace": [
+        [
+          -1458.065,
+          21677.829
+        ],
+        [
+          -1464.089,
+          22041.039
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Working width from link-11. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        805.63,
+        1168.89
+      ],
+      "section": {
+        "block": "Missouri to Elmore",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 52676,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 419053958,
+            "type": "secondary"
+          },
+          {
+            "id": 419053962,
+            "type": "secondary"
+          },
+          {
+            "id": 419053957,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52676
+        ],
+        "ways": [
+          419053958,
+          419053962,
+          419053957
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-hobson",
+      "from": "lancaster-hobson-start",
+      "to": "lancaster-hobson-end",
+      "trace": [
+        [
+          -1464.089,
+          22041.039
+        ],
+        [
+          -1467.224,
+          22127.494
+        ],
+        [
+          -1465.718,
+          22191.388
+        ],
+        [
+          -1459.417,
+          22306.26
+        ],
+        [
+          -1457.45,
+          22358.511
+        ],
+        [
+          -1456.897,
+          22401.375
+        ],
+        [
+          -1458.003,
+          22559.328
+        ],
+        [
+          -1460.401,
+          22823.967
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Working width from link-11. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        1168.89,
+        1952.12
+      ],
+      "section": {
+        "block": "Elmore to Hobson",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 53312,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 52664,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 419053953,
+            "type": "secondary"
+          },
+          {
+            "id": 419052730,
+            "type": "secondary"
+          },
+          {
+            "id": 419053959,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53312,
+          52664
+        ],
+        "ways": [
+          419053953,
+          419052730,
+          419053959
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-saner",
+      "from": "lancaster-saner-start",
+      "to": "lancaster-saner-end",
+      "trace": [
+        [
+          -1460.401,
+          22823.967
+        ],
+        [
+          -1460.923,
+          22942.005
+        ],
+        [
+          -1463.474,
+          22994.11
+        ],
+        [
+          -1465.78,
+          23027.986
+        ],
+        [
+          -1469.652,
+          23074.452
+        ],
+        [
+          -1472.234,
+          23109.492
+        ],
+        [
+          -1472.757,
+          23136.782
+        ],
+        [
+          -1472.818,
+          23161.234
+        ],
+        [
+          -1472.88,
+          23185.358
+        ],
+        [
+          -1473.955,
+          23231.168
+        ],
+        [
+          -1474.14,
+          23441.009
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        1952.12,
+        2569.58
+      ],
+      "section": {
+        "block": "Hobson to Saner",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 52875,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 419052730,
+            "type": "secondary"
+          },
+          {
+            "id": 419053959,
+            "type": "secondary"
+          },
+          {
+            "id": 1076832356,
+            "type": "secondary"
+          },
+          {
+            "id": 419053956,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52875
+        ],
+        "ways": [
+          419052730,
+          419053959,
+          1076832356,
+          419053956
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-brightside",
+      "from": "lancaster-brightside-start",
+      "to": "lancaster-brightside-end",
+      "trace": [
+        [
+          -1474.14,
+          23441.009
+        ],
+        [
+          -1476.261,
+          23528.519
+        ],
+        [
+          -1474.14,
+          23571.891
+        ],
+        [
+          -1471.589,
+          23623.16
+        ],
+        [
+          -1467.839,
+          23669.953
+        ],
+        [
+          -1466.794,
+          23684.871
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        2569.58,
+        2813.76
+      ],
+      "section": {
+        "block": "Saner to Brightside",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 53460,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 57020944,
+            "type": "secondary"
+          },
+          {
+            "id": 419052662,
+            "type": "secondary"
+          },
+          {
+            "id": 10002478,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53460
+        ],
+        "ways": [
+          57020944,
+          419052662,
+          10002478
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-mcvey",
+      "from": "lancaster-mcvey-start",
+      "to": "lancaster-mcvey-end",
+      "trace": [
+        [
+          -1466.794,
+          23684.871
+        ],
+        [
+          -1456.62,
+          23741.634
+        ],
+        [
+          -1450.934,
+          23772.708
+        ],
+        [
+          -1444.172,
+          23806.584
+        ],
+        [
+          -1435.228,
+          23844.463
+        ],
+        [
+          -1426.222,
+          23878.375
+        ],
+        [
+          -1416.571,
+          23908.939
+        ],
+        [
+          -1406.367,
+          23938.922
+        ],
+        [
+          -1390.753,
+          23981.967
+        ],
+        [
+          -1376.122,
+          24015.988
+        ],
+        [
+          -1362.014,
+          24047.754
+        ],
+        [
+          -1346.738,
+          24077.263
+        ],
+        [
+          -1330.356,
+          24107.937
+        ],
+        [
+          -1305.337,
+          24153.857
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        2813.76,
+        3313.18
+      ],
+      "section": {
+        "block": "Brightside to McVey",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 53507,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 57020944,
+            "type": "secondary"
+          },
+          {
+            "id": 10002478,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53507
+        ],
+        "ways": [
+          57020944,
+          10002478
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-corning",
+      "from": "lancaster-corning-start",
+      "to": "lancaster-corning-end",
+      "trace": [
+        [
+          -1305.337,
+          24153.857
+        ],
+        [
+          -1221.15,
+          24303.805
+        ],
+        [
+          -1189,
+          24366.099
+        ],
+        [
+          -1152.854,
+          24428.684
+        ],
+        [
+          -1122.302,
+          24480.134
+        ],
+        [
+          -1016.631,
+          24645.111
+        ],
+        [
+          -974.369,
+          24715.191
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        3313.18,
+        3965.11
+      ],
+      "section": {
+        "block": "McVey to Corning",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 61136,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 57020944,
+            "type": "secondary"
+          },
+          {
+            "id": 419052651,
+            "type": "secondary"
+          },
+          {
+            "id": 10002478,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61136
+        ],
+        "ways": [
+          57020944,
+          419052651,
+          10002478
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-kiest",
+      "from": "lancaster-kiest-start",
+      "to": "lancaster-kiest-end",
+      "trace": [
+        [
+          -974.369,
+          24715.191
+        ],
+        [
+          -950.364,
+          24759.328
+        ],
+        [
+          -926.205,
+          24800.008
+        ],
+        [
+          -904.29,
+          24838.76
+        ],
+        [
+          -887.355,
+          24866.923
+        ],
+        [
+          -867.776,
+          24902.145
+        ],
+        [
+          -852.469,
+          24930.708
+        ],
+        [
+          -836.056,
+          24962.837
+        ],
+        [
+          -824.161,
+          24984.851
+        ],
+        [
+          -759.676,
+          25092.555
+        ],
+        [
+          -741.112,
+          25123.738
+        ],
+        [
+          -713.265,
+          25172.787
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        3965.11,
+        4492.07
+      ],
+      "section": {
+        "block": "Corning to Kiest",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 53153,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 53676,
+            "year": 2016,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 600860356,
+            "type": "secondary"
+          },
+          {
+            "id": 419052702,
+            "type": "secondary"
+          },
+          {
+            "id": 600860363,
+            "type": "secondary"
+          },
+          {
+            "id": 419052667,
+            "type": "secondary"
+          },
+          {
+            "id": 419052635,
+            "type": "secondary"
+          },
+          {
+            "id": 1174943822,
+            "type": "secondary"
+          },
+          {
+            "id": 419052640,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53153,
+          53676
+        ],
+        "ways": [
+          600860356,
+          419052702,
+          600860363,
+          419052667,
+          419052635,
+          1174943822,
+          419052640
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-oakley",
+      "from": "lancaster-oakley-start",
+      "to": "lancaster-oakley-end",
+      "trace": [
+        [
+          -713.265,
+          25172.787
+        ],
+        [
+          -515.078,
+          25519.005
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        4492.07,
+        4891
+      ],
+      "section": {
+        "block": "Kiest to Oakley",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 53701,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 419052720,
+            "type": "secondary"
+          },
+          {
+            "id": 419052657,
+            "type": "secondary"
+          },
+          {
+            "id": 419052747,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53701
+        ],
+        "ways": [
+          419052720,
+          419052657,
+          419052747
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-maywood",
+      "from": "lancaster-maywood-start",
+      "to": "lancaster-maywood-end",
+      "trace": [
+        [
+          -515.078,
+          25519.005
+        ],
+        [
+          -318.888,
+          25866.605
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        4891,
+        5290.15
+      ],
+      "section": {
+        "block": "Oakley to Maywood",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 53605,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 419052720,
+            "type": "secondary"
+          },
+          {
+            "id": 419052747,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53605
+        ],
+        "ways": [
+          419052720,
+          419052747
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-presidio",
+      "from": "lancaster-presidio-start",
+      "to": "lancaster-presidio-end",
+      "trace": [
+        [
+          -318.888,
+          25866.605
+        ],
+        [
+          -118.212,
+          26213.987
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        5290.15,
+        5691.33
+      ],
+      "section": {
+        "block": "Maywood to Presidio",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 53873,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 419052720,
+            "type": "secondary"
+          },
+          {
+            "id": 419052747,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53873
+        ],
+        "ways": [
+          419052720,
+          419052747
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-overton",
+      "from": "lancaster-overton-start",
+      "to": "lancaster-overton-end",
+      "trace": [
+        [
+          -118.212,
+          26213.987
+        ],
+        [
+          81.728,
+          26560.568
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        5691.33,
+        6091.45
+      ],
+      "section": {
+        "block": "Presidio to Overton",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 54003,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 419052720,
+            "type": "secondary"
+          },
+          {
+            "id": 419052685,
+            "type": "secondary"
+          },
+          {
+            "id": 419052747,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          54003
+        ],
+        "ways": [
+          419052720,
+          419052685,
+          419052747
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-marfa",
+      "from": "lancaster-marfa-start",
+      "to": "lancaster-marfa-end",
+      "trace": [
+        [
+          81.728,
+          26560.568
+        ],
+        [
+          121.654,
+          26631.012
+        ],
+        [
+          195.943,
+          26752.434
+        ],
+        [
+          281.575,
+          26904.966
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        6091.45,
+        6489.69
+      ],
+      "section": {
+        "block": "Overton to Marfa",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 54101,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 419052646,
+            "type": "secondary"
+          },
+          {
+            "id": 419052680,
+            "type": "secondary"
+          },
+          {
+            "id": 419052629,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          54101
+        ],
+        "ways": [
+          419052646,
+          419052680,
+          419052629
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-hudspeth",
+      "from": "lancaster-hudspeth-start",
+      "to": "lancaster-hudspeth-end",
+      "trace": [
+        [
+          281.575,
+          26904.966
+        ],
+        [
+          474.506,
+          27256.896
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        6489.69,
+        6891.03
+      ],
+      "section": {
+        "block": "Marfa to Hudspeth",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 54086,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 419052646,
+            "type": "secondary"
+          },
+          {
+            "id": 419052629,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          54086
+        ],
+        "ways": [
+          419052646,
+          419052629
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-garza",
+      "from": "lancaster-garza-start",
+      "to": "lancaster-garza-end",
+      "trace": [
+        [
+          474.506,
+          27256.896
+        ],
+        [
+          499.525,
+          27298.231
+        ],
+        [
+          671.279,
+          27599.075
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        6891.03,
+        7285.77
+      ],
+      "section": {
+        "block": "Hudspeth to Garza",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 38937,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 419052646,
+            "type": "secondary"
+          },
+          {
+            "id": 419052629,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          38937
+        ],
+        "ways": [
+          419052646,
+          419052629
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-fordham",
+      "from": "lancaster-fordham-start",
+      "to": "lancaster-fordham-end",
+      "trace": [
+        [
+          671.279,
+          27599.075
+        ],
+        [
+          767.483,
+          27765.397
+        ],
+        [
+          848.043,
+          27903.193
+        ],
+        [
+          941.112,
+          28061.838
+        ],
+        [
+          1002.616,
+          28169.687
+        ],
+        [
+          1102.201,
+          28340.522
+        ],
+        [
+          1198.928,
+          28506.517
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        7285.77,
+        8335.47
+      ],
+      "section": {
+        "block": "Garza to Fordham",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 41175,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 42342,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 42546,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 1010220571,
+            "type": "secondary"
+          },
+          {
+            "id": 1010220570,
+            "type": "secondary"
+          },
+          {
+            "id": 419052646,
+            "type": "secondary"
+          },
+          {
+            "id": 1010220568,
+            "type": "secondary"
+          },
+          {
+            "id": 1010220569,
+            "type": "secondary"
+          },
+          {
+            "id": 419052629,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41175,
+          42342,
+          42546
+        ],
+        "ways": [
+          1010220571,
+          1010220570,
+          419052646,
+          1010220568,
+          1010220569,
+          419052629
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-paducah",
+      "from": "lancaster-paducah-start",
+      "to": "lancaster-paducah-end",
+      "trace": [
+        [
+          1198.928,
+          28506.517
+        ],
+        [
+          1364.596,
+          28797.973
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        8335.47,
+        8670.72
+      ],
+      "section": {
+        "block": "Fordham to Paducah",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 38354,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 1010220571,
+            "type": "secondary"
+          },
+          {
+            "id": 1010220568,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          38354
+        ],
+        "ways": [
+          1010220571,
+          1010220568
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-ann-arbor",
+      "from": "lancaster-ann-arbor-start",
+      "to": "lancaster-ann-arbor-end",
+      "trace": [
+        [
+          1364.596,
+          28797.973
+        ],
+        [
+          1455.145,
+          28971.209
+        ],
+        [
+          1529.035,
+          29120.066
+        ],
+        [
+          1617.156,
+          29281.258
+        ],
+        [
+          1664.643,
+          29373.279
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        8670.72,
+        9319.64
+      ],
+      "section": {
+        "block": "Paducah to Ann Arbor",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 39312,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 1010220571,
+            "type": "secondary"
+          },
+          {
+            "id": 1010220573,
+            "type": "secondary"
+          },
+          {
+            "id": 1010220568,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          39312
+        ],
+        "ways": [
+          1010220571,
+          1010220573,
+          1010220568
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-wilson",
+      "from": "lancaster-wilson-start",
+      "to": "lancaster-wilson-end",
+      "trace": [
+        [
+          1664.643,
+          29373.279
+        ],
+        [
+          1696.271,
+          29445.907
+        ],
+        [
+          1716.218,
+          29494.446
+        ],
+        [
+          1737.795,
+          29551.61
+        ],
+        [
+          1761.524,
+          29620.926
+        ],
+        [
+          1785.959,
+          29702.541
+        ],
+        [
+          1800.19,
+          29754.428
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        9319.64,
+        9724.7
+      ],
+      "section": {
+        "block": "Ann Arbor to Wilson",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 43537,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 1010220575,
+            "type": "secondary"
+          },
+          {
+            "id": 1010220574,
+            "type": "secondary"
+          },
+          {
+            "id": 1010220572,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43537
+        ],
+        "ways": [
+          1010220575,
+          1010220574,
+          1010220572
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-mentor",
+      "from": "lancaster-mentor-start",
+      "to": "lancaster-mentor-end",
+      "trace": [
+        [
+          1800.19,
+          29754.428
+        ],
+        [
+          1835.629,
+          29887.675
+        ],
+        [
+          1850.597,
+          29939.817
+        ],
+        [
+          1867.902,
+          29996.252
+        ],
+        [
+          1883.946,
+          30042.791
+        ],
+        [
+          1907.213,
+          30108.869
+        ],
+        [
+          2003.233,
+          30367.176
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        9724.7,
+        10370.71
+      ],
+      "section": {
+        "block": "Wilson to Mentor",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 109862,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 43538,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 1010220575,
+            "type": "secondary"
+          },
+          {
+            "id": 419050604,
+            "type": "secondary"
+          },
+          {
+            "id": 1010220572,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          109862,
+          43538
+        ],
+        "ways": [
+          1010220575,
+          419050604,
+          1010220572
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-atlas",
+      "from": "lancaster-atlas-start",
+      "to": "lancaster-atlas-end",
+      "trace": [
+        [
+          2003.233,
+          30367.176
+        ],
+        [
+          2153.318,
+          30768.883
+        ],
+        [
+          2331.373,
+          31237.395
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        10370.71,
+        11300.75
+      ],
+      "section": {
+        "block": "Mentor to Atlas",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 43541,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 43542,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 419050605,
+            "type": "secondary"
+          },
+          {
+            "id": 419050607,
+            "type": "secondary"
+          },
+          {
+            "id": 419050601,
+            "type": "secondary"
+          },
+          {
+            "id": 419050598,
+            "type": "secondary"
+          },
+          {
+            "id": 419050599,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43541,
+          43542
+        ],
+        "ways": [
+          419050605,
+          419050607,
+          419050601,
+          419050598,
+          419050599
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-adelaide",
+      "from": "lancaster-adelaide-start",
+      "to": "lancaster-adelaide-end",
+      "trace": [
+        [
+          2331.373,
+          31237.395
+        ],
+        [
+          2421.369,
+          31480.166
+        ],
+        [
+          2449.492,
+          31571.896
+        ],
+        [
+          2467.903,
+          31645.506
+        ],
+        [
+          2490.71,
+          31712.166
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        11300.75,
+        11801.94
+      ],
+      "section": {
+        "block": "Atlas to Adelaide",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 39662,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 419050606,
+            "type": "secondary"
+          },
+          {
+            "id": 419050605,
+            "type": "secondary"
+          },
+          {
+            "id": 419050603,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          39662
+        ],
+        "ways": [
+          419050606,
+          419050605,
+          419050603
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-52nd",
+      "from": "lancaster-52nd-start",
+      "to": "lancaster-52nd-end",
+      "trace": [
+        [
+          2490.71,
+          31712.166
+        ],
+        [
+          2600.1,
+          31997.509
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        11801.94,
+        12107.53
+      ],
+      "section": {
+        "block": "Adelaide to 52nd",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 42580,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 419050606,
+            "type": "secondary"
+          },
+          {
+            "id": 419050600,
+            "type": "secondary"
+          },
+          {
+            "id": 419050603,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42580
+        ],
+        "ways": [
+          419050606,
+          419050600,
+          419050603
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-kingsley",
+      "from": "lancaster-kingsley-start",
+      "to": "lancaster-kingsley-end",
+      "trace": [
+        [
+          2600.1,
+          31997.509
+        ],
+        [
+          2635.6,
+          32090.076
+        ],
+        [
+          2650.292,
+          32123.661
+        ],
+        [
+          2668.181,
+          32160.666
+        ],
+        [
+          2682.565,
+          32191.74
+        ],
+        [
+          2700.269,
+          32232.238
+        ],
+        [
+          2729.1,
+          32304.029
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        12107.53,
+        12440.24
+      ],
+      "section": {
+        "block": "52nd to Kingsley",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 42581,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 1159022390,
+            "type": "secondary"
+          },
+          {
+            "id": 419050597,
+            "type": "secondary"
+          },
+          {
+            "id": 1159022391,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42581
+        ],
+        "ways": [
+          1159022390,
+          419050597,
+          1159022391
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-ledbetter",
+      "from": "lancaster-ledbetter-start",
+      "to": "lancaster-ledbetter-end",
+      "trace": [
+        [
+          2729.1,
+          32304.029
+        ],
+        [
+          2848.387,
+          32623.975
+        ],
+        [
+          2858.899,
+          32656.541
+        ],
+        [
+          2876.173,
+          32713.995
+        ],
+        [
+          2921.447,
+          32893.744
+        ],
+        [
+          2930.238,
+          32926.238
+        ],
+        [
+          3019.526,
+          33222.314
+        ],
+        [
+          3037.845,
+          33279.587
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        12440.24,
+        13464.31
+      ],
+      "section": {
+        "block": "Kingsley to Ledbetter",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 43545,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 43546,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 40055,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 419177052,
+            "type": "primary"
+          },
+          {
+            "id": 419050602,
+            "type": "secondary"
+          },
+          {
+            "id": 600934502,
+            "type": "primary"
+          },
+          {
+            "id": 419050465,
+            "type": "secondary"
+          },
+          {
+            "id": 1413124620,
+            "type": "secondary"
+          },
+          {
+            "id": 419050608,
+            "type": "secondary"
+          },
+          {
+            "id": 1159022390,
+            "type": "secondary"
+          },
+          {
+            "id": 1413124619,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43545,
+          43546,
+          40055
+        ],
+        "ways": [
+          419177052,
+          419050602,
+          600934502,
+          419050465,
+          1413124620,
+          419050608,
+          1159022390,
+          1413124619
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-56th",
+      "from": "lancaster-56th-start",
+      "to": "lancaster-56th-end",
+      "trace": [
+        [
+          3037.845,
+          33279.587
+        ],
+        [
+          3081.89,
+          33406.103
+        ],
+        [
+          3111.212,
+          33481.714
+        ],
+        [
+          3140.996,
+          33542.552
+        ],
+        [
+          3147.666,
+          33556.015
+        ],
+        [
+          3176.681,
+          33603.099
+        ],
+        [
+          3224.598,
+          33677.291
+        ],
+        [
+          3241.104,
+          33698.104
+        ],
+        [
+          3284.626,
+          33753.084
+        ],
+        [
+          3313.211,
+          33788.706
+        ],
+        [
+          3350.402,
+          33833.535
+        ],
+        [
+          3381.722,
+          33877.708
+        ],
+        [
+          3398.781,
+          33906.781
+        ],
+        [
+          3410.337,
+          33927.193
+        ],
+        [
+          3423.185,
+          33949.644
+        ],
+        [
+          3488.715,
+          34083.037
+        ],
+        [
+          3669.69,
+          34451.159
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        13464.31,
+        14802.37
+      ],
+      "section": {
+        "block": "Ledbetter to 56th",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 67532,
+            "year": 2010,
+            "widthFt": 30
+          },
+          {
+            "id": 67533,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 41077,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 41294,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 41295,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 39404,
+            "year": 2008,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1074492394,
+            "type": "primary"
+          },
+          {
+            "id": 1074826790,
+            "type": "primary"
+          },
+          {
+            "id": 1074826788,
+            "type": "primary"
+          },
+          {
+            "id": 1074492396,
+            "type": "primary"
+          },
+          {
+            "id": 600860317,
+            "type": "primary"
+          },
+          {
+            "id": 1074826787,
+            "type": "primary"
+          },
+          {
+            "id": 1074826786,
+            "type": "primary"
+          },
+          {
+            "id": 1074826785,
+            "type": "primary"
+          },
+          {
+            "id": 419177053,
+            "type": "primary"
+          },
+          {
+            "id": 57020949,
+            "type": "primary"
+          },
+          {
+            "id": 935337098,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          67532,
+          67533,
+          41077,
+          41294,
+          41295,
+          39404
+        ],
+        "ways": [
+          1074492394,
+          1074826790,
+          1074826788,
+          1074492396,
+          600860317,
+          1074826787,
+          1074826786,
+          1074826785,
+          419177053,
+          57020949,
+          935337098
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lancaster-arden",
+      "from": "lancaster-arden-start",
+      "to": "lancaster-arden-end",
+      "trace": [
+        [
+          3669.69,
+          34451.159
+        ],
+        [
+          3769.029,
+          34651.903
+        ],
+        [
+          3814.426,
+          34742.978
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.",
+      "stationFt": [
+        14802.37,
+        15128.11
+      ],
+      "section": {
+        "block": "56th to Arden",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 40167,
+            "year": 2008,
+            "widthFt": 30
+          },
+          {
+            "id": 39950,
+            "year": 2008,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1074831385,
+            "type": "primary"
+          },
+          {
+            "id": 93613174,
+            "type": "primary"
+          },
+          {
+            "id": 1159022394,
+            "type": "primary"
+          },
+          {
+            "id": 600860318,
+            "type": "primary"
+          },
+          {
+            "id": 1074831387,
+            "type": "primary"
+          },
+          {
+            "id": 1074826793,
+            "type": "primary"
+          },
+          {
+            "id": 1074826791,
+            "type": "primary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          40167,
+          39950
+        ],
+        "ways": [
+          1074831385,
+          93613174,
+          1159022394,
+          600860318,
+          1074831387,
+          1074826793,
+          1074826791
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

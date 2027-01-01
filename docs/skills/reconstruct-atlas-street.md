@@ -400,3 +400,7 @@ Use checkFacingEnds for the last point of one draft and the first of another. At
 ### Follow the dating evidence through a turn
 
 Call checkFacingEnds at the turn before adding the onward blocks. With checkYearSequence test the selected IDs in travel order. Waverly has five 1948 records around Tate and a 1943 reading beyond the 1995 work at Wright. Inspect both the suffix and the disconnected tips before adding any more of the street.
+
+### Test the median crossings on the selected arm
+
+On Lancaster use checkMedianLinks to verify which unnumbered connectors belong to the trace. Check the change from Ohio to Corinth on 52652. Retain the links at Kiest and Ledbetter without treating their zero readings as street widths. Check the selected 1966 records at Hobson separately from the opposite arm. Split long contour requests by leg when the service truncates a single response.

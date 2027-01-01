@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ lancaster:[null],
  waverly:[null],
  tate:[null],
  cantegral:[null],
@@ -71,7 +72,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1395,6 +1396,36 @@ if(slug==='waverly'){
  checkYearSequence(1943,[52417])
  checkDraftSpan('North 300 block','South paving limit',14)
  checkSingleUse()
+}
+
+function checkMedianLinks(expected,transitions){
+ const used=new Set(segments.flatMap(s=>s.ids))
+ const links=city.pavement.filter(p=>used.has(p.sb_id)&&p.Block==null)
+ assert.deepEqual(links.map(p=>p.sb_id).sort((a,b)=>a-b),expected)
+ assert.deepEqual(links.filter(p=>p.FromName!==p.ToName).map(p=>[p.sb_id,p.FromName,p.ToName]),transitions)
+}
+if(slug==='lancaster'){
+ direction='Illinois south on Lancaster Road to Arden'
+ checkRoadNames({'S LANCASTER RD':174,'LANCASTER RD':6,'N LANCASTER AVE':11,'S LANCASTER AVE':5})
+ checkCorridor(['LANCASTER RD','N LANCASTER AVE','S LANCASTER AVE','S LANCASTER RD'],['North Lancaster Avenue','South Lancaster Avenue','South Lancaster Road'])
+ const src='D35 and D80, routes 5 and 15, estimate-afa128c1f78a36. 1941 p.886 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/894/ at 4222. 1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/ at Arden. Ordinance index pp.61,67,68,70,72,74,116–117.'
+ pavementRun('Illinois',[['Ohio',67464,67465]],src,'Use the west arm near link-11. Check the Denley connection before adding Britton. Exclude Lancaster Avenue at Jefferson.')
+ const c=[-1417.708,21404.13]
+ assert(distance(c,proxy(53165)[1])<47)
+ reach('corinth','Ohio to Corinth approach',[...proxy(52652),c],44,src,'Carry the approach to the Corinth draft inside the divided corridor. Check the angle against a pre-rail reconstruction aerial.',[52652])
+ checkFacingEnds('corinth','Lancaster approach to Illinois')
+ reach('missouri','Corinth approach to Missouri',[c,...proxy(53165).slice(2)],44,src,'Return to the west proxy south of the turn. Verify stop positions on plans.',[53165])
+ pavementRun('Missouri',[['Elmore',52676],['Hobson',53312,52664],['Saner',52875]],src,'Keep the track terminal near Hobson distinct from the through road. Check access at the interurban and the Saner tract.')
+ pavementRun('Saner',[['Brightside',53460],['McVey',53507],['Corning',61136],['Kiest',53153,53676],['Oakley',53701],['Maywood',53605],['Presidio',53873],['Overton',54003],['Marfa',54101],['Hudspeth',54086],['Garza',38937],['Fordham',41175,42342,42546],['Paducah',38354],['Ann Arbor',39312],['Wilson',43537],['Mentor',109862,43538],['Atlas',43541,43542],['Adelaide',39662],['52nd',42580],['Kingsley',42581],['Ledbetter',43545,43546,40055],['56th',67532,67533,41077,41294,41295,39404],['Arden',40167,39950]],src,'Use later intersections as locators along the west carriageway only. Test the entire sweep on county road sheets, especially the Ledbetter station curve. No period median or station assumed.')
+ for(const [i,s] of segments.entries()){
+  s.width=i<5?44:30
+  s.basis=i<5?'Working width from link-11. Verify tracks, walks, grade and access.':'30 ft comparison from the approach to Arden. Period pavement, grade, frontage and access unknown.'
+ }
+ checkYearSequence(1966,[53312,52664])
+ checkYearSequence(1952,[53701])
+ checkMedianLinks([40055,52652,53676],[[52652,'E OHIO AVE','S CORINTH ST RD']])
+ checkSingleUse()
+ checkDraftSpan('Illinois','Arden',29)
 }
 
 if(slug==='seventh'){

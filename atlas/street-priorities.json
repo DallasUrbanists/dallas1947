@@ -2618,7 +2618,7 @@
       "rank": 57,
       "group": 2,
       "street": "Lancaster",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         5,
@@ -2635,7 +2635,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "lancaster",
+      "note": "Check Britton and Denley against Illinois paving plans and the 1945 aerial. Compare the Corinth junction and the Hobson terminal on D35 and track sheets. Locate 4222 and both road edges on interurban and county highway plans before adopting any median or crossing. Follow Arden toward Simpson Stuart and Cedardale on pre-annexation maps. Verify the Avenue name limits separately with the Tenth and Twelfth assessments.",
+      "visitor": {
+        "slug": "lancaster",
+        "name": "Lancaster Road",
+        "type": "Road",
+        "story": "Streetcars on the Trinity Heights line passed Ohio and Elmore on Lancaster Road and turned back near Hobson. The road continued south. A 1941 listing places a variety store at 4222 Lancaster, and the 1944–45 directory places Arden three blocks south of Ledbetter.",
+        "limits": "The map follows one side of the later divided road from Illinois to Arden. Modern stations, medians and turning lanes obscure the earlier roadway. The turn near Corinth and the tracks at Hobson are estimates. The connection north toward Britton and the country road beyond Arden need more evidence. Lancaster Avenue near Jefferson is a separate study.",
+        "directory": {
+          "label": "1944–45 directory at Arden and Lancaster roads",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1236/"
+        }
+      }
     },
     {
       "rank": 58,
