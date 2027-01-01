@@ -1,0 +1,878 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [
+      10013323
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Cedar Springs northeast then east to Oak Lawn",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "prescott-vandelia",
+      "sheets": "Ordinance index pp.38,41,45. 4007 in https://texashistory.unt.edu/ark:/67531/metapth806925/m1/674/ . Railway to Oak Lawn in https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . D35 and route 8 p48-prescott.",
+      "note": "Fit the listed sequence to the later pavement, preserving the bend east of Gilbert. Exclude way 10013323 beyond Oak Lawn and check the railway end on an aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prescott-hall",
+      "sheets": "Ordinance index pp.38,41,45. 4007 in https://texashistory.unt.edu/ark:/67531/metapth806925/m1/674/ . Railway to Oak Lawn in https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . D35 and route 8 p48-prescott.",
+      "note": "Fit the listed sequence to the later pavement, preserving the bend east of Gilbert. Exclude way 10013323 beyond Oak Lawn and check the railway end on an aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prescott-rawlins",
+      "sheets": "Ordinance index pp.38,41,45. 4007 in https://texashistory.unt.edu/ark:/67531/metapth806925/m1/674/ . Railway to Oak Lawn in https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . D35 and route 8 p48-prescott.",
+      "note": "Fit the listed sequence to the later pavement, preserving the bend east of Gilbert. Exclude way 10013323 beyond Oak Lawn and check the railway end on an aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prescott-lemmon",
+      "sheets": "Ordinance index pp.38,41,45. 4007 in https://texashistory.unt.edu/ark:/67531/metapth806925/m1/674/ . Railway to Oak Lawn in https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . D35 and route 8 p48-prescott.",
+      "note": "Interpolate the 25.72 ft interval inside the indexed Lemmon to Cedar Springs reach. Private way 444604883 today. Check the paving plan for historical access.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prescott-bowser",
+      "sheets": "Ordinance index pp.38,41,45. 4007 in https://texashistory.unt.edu/ark:/67531/metapth806925/m1/674/ . Railway to Oak Lawn in https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . D35 and route 8 p48-prescott.",
+      "note": "Fit the listed sequence to the later pavement, preserving the bend east of Gilbert. Exclude way 10013323 beyond Oak Lawn and check the railway end on an aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prescott-holland",
+      "sheets": "Ordinance index pp.38,41,45. 4007 in https://texashistory.unt.edu/ark:/67531/metapth806925/m1/674/ . Railway to Oak Lawn in https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . D35 and route 8 p48-prescott.",
+      "note": "Fit the listed sequence to the later pavement, preserving the bend east of Gilbert. Exclude way 10013323 beyond Oak Lawn and check the railway end on an aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prescott-gilbert",
+      "sheets": "Ordinance index pp.38,41,45. 4007 in https://texashistory.unt.edu/ark:/67531/metapth806925/m1/674/ . Railway to Oak Lawn in https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . D35 and route 8 p48-prescott.",
+      "note": "Fit the listed sequence to the later pavement, preserving the bend east of Gilbert. Exclude way 10013323 beyond Oak Lawn and check the railway end on an aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prescott-bend",
+      "sheets": "Ordinance index pp.38,41,45. 4007 in https://texashistory.unt.edu/ark:/67531/metapth806925/m1/674/ . Railway to Oak Lawn in https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . D35 and route 8 p48-prescott.",
+      "note": "Fit the listed sequence to the later pavement, preserving the bend east of Gilbert. Exclude way 10013323 beyond Oak Lawn and check the railway end on an aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prescott-4000-block",
+      "sheets": "Ordinance index pp.38,41,45. 4007 in https://texashistory.unt.edu/ark:/67531/metapth806925/m1/674/ . Railway to Oak Lawn in https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . D35 and route 8 p48-prescott.",
+      "note": "Fit the listed sequence to the later pavement, preserving the bend east of Gilbert. Exclude way 10013323 beyond Oak Lawn and check the railway end on an aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prescott-douglas",
+      "sheets": "Ordinance index pp.38,41,45. 4007 in https://texashistory.unt.edu/ark:/67531/metapth806925/m1/674/ . Railway to Oak Lawn in https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . D35 and route 8 p48-prescott.",
+      "note": "Fit the listed sequence to the later pavement, preserving the bend east of Gilbert. Exclude way 10013323 beyond Oak Lawn and check the railway end on an aerial.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prescott-throckmorton",
+      "sheets": "Ordinance index pp.38,41,45. 4007 in https://texashistory.unt.edu/ark:/67531/metapth806925/m1/674/ . Railway to Oak Lawn in https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . D35 and route 8 p48-prescott.",
+      "note": "Adopt the shared route 8 turn and check the western limit against a track sheet.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "prescott-oak-lawn",
+      "sheets": "Ordinance index pp.38,41,45. 4007 in https://texashistory.unt.edu/ark:/67531/metapth806925/m1/674/ . Railway to Oak Lawn in https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . D35 and route 8 p48-prescott.",
+      "note": "Fit the listed sequence to the later pavement, preserving the bend east of Gilbert. Exclude way 10013323 beyond Oak Lawn and check the railway end on an aerial.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "prescott-vandelia",
+      "from": "prescott-vandelia-start",
+      "to": "prescott-vandelia-end",
+      "trace": [
+        [
+          -5373.613,
+          -13916.192
+        ],
+        [
+          -5359.014,
+          -14011.234
+        ],
+        [
+          -5355.633,
+          -14032.702
+        ],
+        [
+          -5350.715,
+          -14042.89
+        ],
+        [
+          -5345.521,
+          -14051.295
+        ],
+        [
+          -5266.252,
+          -14128.253
+        ],
+        [
+          -5137.098,
+          -14257.425
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the route 8 model on the car line and positive Dallas widths elsewhere as proxies. Curbs, walks, grade and historical access unknown.",
+      "stationFt": [
+        0,
+        432.23
+      ],
+      "section": {
+        "block": "Cedar Springs to Vandelia",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 45590,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 90114,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1443327683,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45590,
+          90114
+        ],
+        "ways": [
+          1443327683
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prescott-hall",
+      "from": "prescott-hall-start",
+      "to": "prescott-hall-end",
+      "trace": [
+        [
+          -5137.098,
+          -14257.425
+        ],
+        [
+          -5007.484,
+          -14384.159
+        ],
+        [
+          -4869.97,
+          -14515.114
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the route 8 model on the car line and positive Dallas widths elsewhere as proxies. Curbs, walks, grade and historical access unknown.",
+      "stationFt": [
+        432.23,
+        803.4
+      ],
+      "section": {
+        "block": "Vandelia to Hall",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 45514,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 90119,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9950348,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45514,
+          90119
+        ],
+        "ways": [
+          9950348
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prescott-rawlins",
+      "from": "prescott-rawlins-start",
+      "to": "prescott-rawlins-end",
+      "trace": [
+        [
+          -4869.97,
+          -14515.114
+        ],
+        [
+          -4739.617,
+          -14643.922
+        ],
+        [
+          -4605.208,
+          -14777.024
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the route 8 model on the car line and positive Dallas widths elsewhere as proxies. Curbs, walks, grade and historical access unknown.",
+      "stationFt": [
+        803.4,
+        1175.82
+      ],
+      "section": {
+        "block": "Hall to Rawlins",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 21537,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 90120,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9950348,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21537,
+          90120
+        ],
+        "ways": [
+          9950348
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prescott-lemmon",
+      "from": "prescott-lemmon-start",
+      "to": "prescott-lemmon-end",
+      "trace": [
+        [
+          -4605.208,
+          -14777.024
+        ],
+        [
+          -4491.054,
+          -14886.911
+        ],
+        [
+          -4472.52,
+          -14904.74
+        ],
+        [
+          -4327.107,
+          -15049.304
+        ],
+        [
+          -4295.264,
+          -15079.432
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the route 8 model on the car line and positive Dallas widths elsewhere as proxies. Curbs, walks, grade and historical access unknown.",
+      "stationFt": [
+        1175.82,
+        1608.87
+      ],
+      "section": {
+        "block": "Rawlins to Lemmon",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 24221,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 90122,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 23964,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 753751373,
+            "type": "residential"
+          },
+          {
+            "id": 444604883,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          24221,
+          90122,
+          23964
+        ],
+        "ways": [
+          753751373,
+          444604883
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prescott-bowser",
+      "from": "prescott-bowser-start",
+      "to": "prescott-bowser-end",
+      "trace": [
+        [
+          -4295.264,
+          -15079.432
+        ],
+        [
+          -4161.162,
+          -15208.094
+        ],
+        [
+          -4015.38,
+          -15347.964
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the route 8 model on the car line and positive Dallas widths elsewhere as proxies. Curbs, walks, grade and historical access unknown.",
+      "stationFt": [
+        1608.87,
+        1996.74
+      ],
+      "section": {
+        "block": "Lemmon to Bowser",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 23962,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 90124,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 239023340,
+            "type": "residential"
+          },
+          {
+            "id": 1163483866,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          23962,
+          90124
+        ],
+        "ways": [
+          239023340,
+          1163483866
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prescott-holland",
+      "from": "prescott-holland-start",
+      "to": "prescott-holland-end",
+      "trace": [
+        [
+          -4015.38,
+          -15347.964
+        ],
+        [
+          -3867.692,
+          -15491.145
+        ],
+        [
+          -3727.136,
+          -15627.667
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the route 8 model on the car line and positive Dallas widths elsewhere as proxies. Curbs, walks, grade and historical access unknown.",
+      "stationFt": [
+        1996.74,
+        2398.38
+      ],
+      "section": {
+        "block": "Bowser to Holland",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 23959,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 90125,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 239023340,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          23959,
+          90125
+        ],
+        "ways": [
+          239023340
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prescott-gilbert",
+      "from": "prescott-gilbert-start",
+      "to": "prescott-gilbert-end",
+      "trace": [
+        [
+          -3727.136,
+          -15627.667
+        ],
+        [
+          -3583.536,
+          -15767.719
+        ],
+        [
+          -3447.928,
+          -15905.041
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the route 8 model on the car line and positive Dallas widths elsewhere as proxies. Curbs, walks, grade and historical access unknown.",
+      "stationFt": [
+        2398.38,
+        2791.96
+      ],
+      "section": {
+        "block": "Holland to Gilbert",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 24469,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 90127,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 239023340,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          24469,
+          90127
+        ],
+        "ways": [
+          239023340
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prescott-bend",
+      "from": "prescott-bend-start",
+      "to": "prescott-bend-end",
+      "trace": [
+        [
+          -3447.928,
+          -15905.041
+        ],
+        [
+          -3326.612,
+          -16021.405
+        ],
+        [
+          -3312.012,
+          -16033.122
+        ],
+        [
+          -3299.41,
+          -16040.872
+        ],
+        [
+          -3287.392,
+          -16046.148
+        ],
+        [
+          -3280.538,
+          -16048.004
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the route 8 model on the car line and positive Dallas widths elsewhere as proxies. Curbs, walks, grade and historical access unknown.",
+      "stationFt": [
+        2791.96,
+        3013.81
+      ],
+      "section": {
+        "block": "Gilbert to Bend",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 21411,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 239023340,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21411
+        ],
+        "ways": [
+          239023340
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prescott-4000-block",
+      "from": "prescott-4000-block-start",
+      "to": "prescott-4000-block-end",
+      "trace": [
+        [
+          -3280.538,
+          -16048.004
+        ],
+        [
+          -3273.377,
+          -16049.896
+        ],
+        [
+          -3258.439,
+          -16051.169
+        ],
+        [
+          -2897.749,
+          -16049.459
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the route 8 model on the car line and positive Dallas widths elsewhere as proxies. Curbs, walks, grade and historical access unknown.",
+      "stationFt": [
+        3013.81,
+        3396.9
+      ],
+      "section": {
+        "block": "Bend to 4000 block",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 86519,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 239023340,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          86519
+        ],
+        "ways": [
+          239023340
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prescott-douglas",
+      "from": "prescott-douglas-start",
+      "to": "prescott-douglas-end",
+      "trace": [
+        [
+          -2897.749,
+          -16049.459
+        ],
+        [
+          -2213.746,
+          -16046.184
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the route 8 model on the car line and positive Dallas widths elsewhere as proxies. Curbs, walks, grade and historical access unknown.",
+      "stationFt": [
+        3396.9,
+        4080.91
+      ],
+      "section": {
+        "block": "4000 block to Douglas",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 86520,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 239023340,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          86520
+        ],
+        "ways": [
+          239023340
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prescott-throckmorton",
+      "from": "prescott-throckmorton-start",
+      "to": "prescott-throckmorton-end",
+      "trace": [
+        [
+          -2213.746,
+          -16046.184
+        ],
+        [
+          -1449,
+          -16042
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-048c143660d79e",
+          "estimate-7d881e1484a103"
+        ]
+      ],
+      "basis": "Use the route 8 model on the car line and positive Dallas widths elsewhere as proxies. Curbs, walks, grade and historical access unknown.",
+      "stationFt": [
+        4080.91,
+        4845.67
+      ],
+      "section": {
+        "block": "Douglas to Throckmorton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 21434,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 239023340,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21434
+        ],
+        "ways": [
+          239023340
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "prescott-oak-lawn",
+      "from": "prescott-oak-lawn-start",
+      "to": "prescott-oak-lawn-end",
+      "trace": [
+        [
+          -1449,
+          -16042
+        ],
+        [
+          -1243.434,
+          -16044.147
+        ],
+        [
+          -1137.179,
+          -16043.273
+        ],
+        [
+          -790.228,
+          -16042.436
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-048c143660d79e",
+          "estimate-7d881e1484a103"
+        ],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the route 8 model on the car line and positive Dallas widths elsewhere as proxies. Curbs, walks, grade and historical access unknown.",
+      "stationFt": [
+        4845.67,
+        5504.46
+      ],
+      "section": {
+        "block": "Throckmorton to Oak Lawn",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 21432,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 116072,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 239023340,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          21432,
+          116072
+        ],
+        "ways": [
+          239023340
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

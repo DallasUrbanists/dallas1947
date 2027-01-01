@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ prescott:[null],
  paulus:[null],
  lancaster:[null],
  waverly:[null],
@@ -73,7 +74,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1455,6 +1456,39 @@ if(slug==='paulus'){
  checkSingleUse()
  checkTail([29122,29230,29555,29746,44292,44293,83213,83280,90890])
  for(const s of segments)s.basis='44 ft proxy from car-junius-19. Period curbs, walks, track position, grade and access unknown.'
+}
+
+if(slug==='prescott'){
+ direction='Cedar Springs northeast then east to Oak Lawn'
+ checkRoadNames({'PRESCOTT AVE':21})
+ checkCorridor(['PRESCOTT AVE'],['Prescott Avenue','Prescott Street'])
+ const src='Ordinance index pp.38,41,45. 4007 in https://texashistory.unt.edu/ark:/67531/metapth806925/m1/674/ . Railway to Oak Lawn in https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/ . D35 and route 8 p48-prescott.'
+ const note='Fit the listed sequence to the later pavement, preserving the bend east of Gilbert. Exclude way 10013323 beyond Oak Lawn and check the railway end on an aerial.'
+ pavementRun('Cedar Springs',[['Vandelia',45590,90114],['Hall',45514,90119],['Rawlins',21537,90120]],src,note)
+ checkDraftTie('cedarsprings','Herschel to Prescott',[...segments[0].trace[0]],proxy(45590)[0],0)
+ checkStreetSeam(proxy(24221).at(-1),proxy(90122)[0],25.72)
+ assert.equal(osm.ways.find(w=>w.way===444604883).tags.access,'private')
+ reach('lemmon','Rawlins to Lemmon',[...proxy(24221),...proxy(90122),...proxy(23964).slice(1)],26,src,'Interpolate the 25.72 ft interval inside the indexed Lemmon to Cedar Springs reach. Private way 444604883 today. Check the paving plan for historical access.',[24221,90122,23964])
+ pavementRun('Lemmon',[['Bowser',23962,90124],['Holland',23959,90125],['Gilbert',24469,90127],['Bend',21411],['4000 block',86519],['Douglas',86520]],src,note)
+ const raw=fs.readFileSync('roadmap/fleet.js','utf8').split('const fleetGeometry=')[1].split('\n')[0]
+ const fit=JSON.parse(raw.trim().replace(/;$/,'')).links.find(x=>x.id==='p48-prescott')
+ assert.deepEqual(fit.lines,[8])
+ const [turn,douglas,end]=fit.points
+ reach('throckmorton','Douglas to Throckmorton',[...proxy(21434).slice(0,-1),turn],44,src,'Adopt the shared route 8 turn and check the western limit against a track sheet.',[21434])
+ pavementRun('Throckmorton',[['Oak Lawn',21432,116072]],src,note,false,turn)
+ checkApproach(21434,-1,turn,4)
+ checkApproach(86520,-1,douglas,5)
+ checkApproach(86520,0,end,3)
+ checkSharedCorner('throckmorton','Herschel to Prescott',turn)
+ checkAddressBlock(4007,86520)
+ checkDraftSpan('Cedar Springs','Oak Lawn',12)
+ checkSingleUse()
+ checkTail([])
+ checkUnknownWidths([23964])
+ for(const s of segments){
+  s.width=s.ids.some(id=>[21434,86520].includes(id))?44:s.ids.some(id=>[21411,86519,21432].includes(id))?30:26
+  s.basis='Use the route 8 model on the car line and positive Dallas widths elsewhere as proxies. Curbs, walks, grade and historical access unknown.'
+ }
 }
 
 if(slug==='seventh'){

@@ -408,3 +408,7 @@ On Lancaster use checkMedianLinks to verify which unnumbered connectors belong t
 ### Compare both tips with the chosen line
 
 Use checkApproach to compare a pavement end with a route control and check the selected section against the same control. At Paulus compare 109709 and 109708 with car-junius-19 independently. Keep the divided return out of the trace. Look for a directional prefix in the spatial search when the primary query is empty.
+
+### Compare the spatial way IDs before accepting a suffix
+
+For a distinctive name, apply the Prescott check in main-reference.py to each context tile. A successful query for Prescott Street omitted six Prescott Avenue ways. Check the extra way beyond Oak Lawn separately from the private approach at Rawlins. Preserve the current access tag even when a historical connection looks plausible.

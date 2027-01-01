@@ -2690,7 +2690,7 @@
       "rank": 59,
       "group": 2,
       "street": "Prescott",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         7,
@@ -2707,7 +2707,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "prescott",
+      "note": "Check the St. Louis Southwestern right of way west of Cedar Springs against a 1947 aerial and the 1956 guide p.327. Verify the Rawlins gap and the Gilbert bend with paving plans from ordinance index pp.38 and 41. Compare route 8 track sheets at Douglas and Throckmorton. Keep the separate Prescott Street east of Oak Lawn out pending a period crossing plat.",
+      "visitor": {
+        "slug": "prescott",
+        "name": "Prescott Avenue",
+        "type": "Avenue",
+        "story": "Prescott ran northeast from Cedar Springs past Hall and Lemmon, then bent east beyond Gilbert. A 1941 listing puts a home at 4007. The Oak Lawn streetcar turned from Throckmorton toward Douglas. The avenue continued east to Oak Lawn.",
+        "limits": "The 1956 guide starts at the railroad beyond Cedar Springs. The map stops at Cedar Springs until we can place that earlier approach. Near Rawlins the map joins two ends about 26 feet apart. Part of that approach is private today. Travel there in 1947 and the exact streetcar turnaround remain uncertain.",
+        "directory": {
+          "label": "1956 street guide, Prescott Avenue",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1736/"
+        }
+      }
     },
     {
       "rank": 60,
