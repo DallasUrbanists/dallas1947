@@ -326,3 +326,7 @@ At Myrtle compare both ends of p46-exline against the fitted runs. Contrast that
 ### Check directional names separately from the spelling
 
 Query both 7th and Seventh. Test the East and West pavement labels on every matched block. Review unmatched ways by position even when their names fit. Three ways west of longitude −96.93 lie outside Oak Cliff. At the old Miller end, check the rename and the last two address ranges before extending to Denley.
+
+### Verify the name set on each side of a bridge
+
+Use checkCorridor to pin the distinct pavement and OSM names independently. The first Corinth query found 35 ways and missed both Street Road directions and the viaduct. Inspect spatial context for omitted names before accepting a nonempty result. Preserve separate approach names on the World Map. Check the span against the bridge record and the terrain axis separately.

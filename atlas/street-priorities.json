@@ -1935,7 +1935,7 @@
       "rank": 40,
       "group": 2,
       "street": "Corinth",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         5,
@@ -1960,7 +1960,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "corinth",
+      "note": "Check the 1947 guide and track plan for Louisiana to Lancaster and the Clarendon turn. Compare the original bridge approaches with HAER TX0760 and city plans. Check a pre-freeway aerial for the lost link to Latimer and Bourbon and paving sheets for both faces. Central terrain sample only.",
+      "visitor": {
+        "slug": "corinth",
+        "name": "Corinth Street",
+        "type": "Street",
+        "story": "At Industrial Boulevard, a traveler could head east past the cotton mills toward Bourbon or cross the Trinity on the viaduct to East Eighth. The bridge plates say 1930, but work on the approaches delayed the opening. South of Eighth, streetcar stops trace Corinth Street Road through Morrell to Iowa and Louisiana.",
+        "limits": "The map follows the middle of the later divided road. The bend near Lancaster is a comparison limit. The old corners at Clarendon and Lamar and the lost stretch east of the Cedars need confirmation. The bridge is a road crossing, with no streetcar stops assumed on the span.",
+        "directory": {
+          "label": "1937 directory for both sides of the river",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/"
+        }
+      }
     },
     {
       "rank": 41,

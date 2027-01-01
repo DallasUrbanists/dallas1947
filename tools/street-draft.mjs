@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ corinth:[null],
  seventh:[null],
  myrtle:[null],
  lindsley:[null],
@@ -54,7 +55,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -870,6 +871,30 @@ if(slug==='myrtle'){
  checkTail([35724,111275])
  assert.equal(osm.ways.find(w=>w.way===463495153).tags.access,'private')
 
+}
+
+function checkCorridor(names,ways){
+ checkRoadCoverage()
+ assert.deepEqual([...new Set(city.pavement.map(p=>p.name))].sort(),names)
+ assert.deepEqual([...new Set(osm.ways.map(w=>w.tags.name))].sort(),ways)
+}
+if(slug==='corinth'){
+ direction='Lancaster approach north across the Trinity, then east to Bourbon'
+ checkCorridor(['CORINTH ST','CORINTH ST VIADUCT','N CORINTH ST RD','S CORINTH ST RD'],['Corinth Street','Corinth Street Viaduct','North Corinth Street Road','South Corinth Street Road'])
+ const src='1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.'
+ const plan=id=>city.plan.find(r=>r.UNIQUEID===id).geometry.map(p=>feet(p).map(v=>+v.toFixed(3)))
+ const a=plan(73.04),b=plan(73.03),c=plan(73.02),d=plan(73.01)
+ assert.deepEqual(a.at(-1),b[0])
+ assert.deepEqual(b.at(-1),c[0])
+ assert(distance(c[11],d[0])<1)
+ const south='Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.'
+ fittedRun('Lancaster approach',a,[['Illinois',4,60473,61642,60023]],src,south)
+ b.splice(41,0,...[110882,106564].map(id=>proxy(id)[0]))
+ fittedRun('Illinois',b,[['Louisiana',3,109838,109839,109840,84680,84681,52704,52809,84683,84684,60903,84682],['Georgia',5,52688,61121],['Iowa',7,60335,60336],['Danube',8,52245,52421,52579,92062,52512],['Essex',10,51713,52379,58817,58818,62238],['Stella',13,52332,52334],['Berwick',19,60021,60385,60384,60386,60382,60383],['High Hill vicinity',21,51823,51878,102574,102572,102573,59053,59536],['Morrell',24,103253,103254,51503,51616,86222,86223],['Padgitt',27,60931,51037,50982,50993,91238,91239],['Woodbine vicinity',29,50760,50761,50116,50117,61425,61426,91236,91237],['Avenue B',30,50823,60729,50737,60715],['Eleventh',31,50563,83909,50250,84092],['Clarendon',35,50358,83964,49909,83935,103651],['Eighth',37,103590,83920,49932],['Atwood',38,49627,83970],['Viaduct approach',39,49754,106569,108287],['Industrial',43,44490,42329,110880,110881,110882,108288,42330,106564,34672]],src,south)
+ const east='Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.'
+ fittedRun('Industrial',[...c.slice(0,10),proxy(45353)[0],c[10],d[0]],[['Cockrell',11,101855,106565,45224,101856,84678,84679,45352,45354,106567,106568,106566,45353],['Lamar',12,44397,45351,45334,45350]],src,east)
+ fittedRun('Lamar',[...d.slice(0,27),...proxy(64045),...proxy(41884),proxy(41885).at(-1),proxy(41124).at(-1)],[['Parnell',2,45356,45335,44761,45333],['Akard',4,45345,44373],['Gould',5,45346,44760],['Browder',9,33214],['Holmes',11,33416,33345],['Ervay',15,33587,33868],['St Paul',18,87944,33570],['Park south approach',19,33602],['Park north approach',21,33596],['Harwood',24,33051],['Former Central vicinity',26,87943,33481],['Surviving stub',28,64044,64045],['Good Latimer',29],['Bourbon',32,41884,41885,41124]],src,east)
+ checkTail([34418,34673,34688,49883,52768,60022,60512])
 }
 
 if(slug==='seventh'){
