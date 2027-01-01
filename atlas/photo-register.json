@@ -192,8 +192,12 @@
     },
     {
       "id": "elm-f017",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "palace-bc318b3b-471c-44c5-bd65-2d02def945c9",
+        "until": "2027-01-01T09:41:46.667Z"
+      }
     },
     {
       "id": "elm-f018",
