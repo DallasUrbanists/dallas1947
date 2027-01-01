@@ -2309,7 +2309,7 @@
       "rank": 49,
       "group": 2,
       "street": "Hillcrest",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         3,
@@ -2329,13 +2329,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "hillcrest",
+      "note": "Compare Abbott and the Beverly to Asbury tracks with Highland Park plats and route 3 and 4 track sheets. Check Southwestern to Northwest and the Villanova split on 1945 and 1948 aerials. Trace the separate Road beyond Northwest on Dallas County road orders and compare the Royal assessment on ordinance index p.126. Modern Dallas pavement covers the Road only.",
+      "visitor": {
+        "slug": "hillcrest",
+        "name": "Hillcrest Avenue",
+        "type": "Avenue",
+        "story": "From Abbott, Hillcrest ran north through Highland Park. The streetcars passed Beverly and St. Johns before crossing Mockingbird. Asbury was six streets north of Mockingbird. The 1930 guide took Hillcrest to Southwestern Boulevard. By 1944 the memorial park gave Hillcrest Road as a landmark on Northwest Highway.",
+        "limits": "The drawing follows the avenue to the highway. The last blocks use the later street line, including one side of the fork near Villanova. The 1955 guide lists a separate continuation north past Royal and Forest. How far a traveler could go that way in March 1947 remains open.",
+        "directory": {
+          "label": "1955 guide to Hillcrest and Hillcrest Road",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1450/"
+        }
+      }
     },
     {
       "rank": 50,
       "group": 2,
       "street": "Marlborough",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         10,
@@ -2355,13 +2368,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "marlborough",
+      "note": "Check the 1937 Ninth and modern Eighth crossing against Oak Cliff plats. Compare 1947 paving dates with assessment rolls and the Jefferson turn and Tate stop with D35 and route 10 and 12 sheets. Use 1945 and 1948 aerials and the Wright reverse listing to test the Brandon limit beyond Emmett. Review ordinance index pp.41,46,54 for the Jimtown and Moss names.",
+      "visitor": {
+        "slug": "marlborough",
+        "name": "Marlborough Avenue",
+        "type": "Avenue",
+        "story": "West Tenth divided North and South Marlborough. The house numbers climbed away from Tenth in both directions. The north side ran to Davis. Southbound streetcars coming from Jefferson passed Wentworth and Twelfth before turning west on Brooklyn. The avenue continued across Burlington and Clarendon and beyond Emmett.",
+        "limits": "The drawing stops at Brandon as a guide to the stretch beyond Emmett. The old guides do not give the last corner. The next stretch to Wright has a 1950 paving date. That leaves its earlier use uncertain. The 1937 guide also lists Ninth after Jefferson, while the modern road reaches Eighth next. The position of the Tate stop still needs checking.",
+        "directory": {
+          "label": "1937 guide to both halves of Marlborough",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1680/"
+        }
+      }
     },
     {
       "rank": 51,
       "group": 2,
       "street": "Tremont",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         3,
@@ -2381,7 +2407,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "tremont",
+      "note": "Compare the 4622 listing with Buckner Park lot lines. Check Henderson and Augusta offsets on Sanborn sheets. Fit the lost Ridgeway to Glasgow stretch and Slaughter crossing to D561, track plans and a pre-Abrams aerial. Locate 6347 relative to the Largent and Brookside forks on Junius Heights plats and test for a continuation beyond the 1941 city limit.",
+      "visitor": {
+        "slug": "tremont",
+        "name": "Tremont Street",
+        "type": "Street",
+        "story": "Tremont began at Buckner Park. Streetcars turned onto it at Beacon, passed Fulton and Lowell and turned again at Paulus. The street went farther. The 1941 guide lists homes through 6347 and names Largent. In 1955 the guide gave Brookside as the destination.",
+        "limits": "Watch for two short shifts at Henderson and Augusta. The line across what is now Abrams follows the old streetcar route between surviving blocks. Its exact path past Glasgow is uncertain. The drawing uses one branch at Largent and Brookside. The park entrance, the last lots and the choice of branch still need checking.",
+        "directory": {
+          "label": "1941 guide from Buckner Park to the 6300 block",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/"
+        }
+      }
     },
     {
       "rank": 52,

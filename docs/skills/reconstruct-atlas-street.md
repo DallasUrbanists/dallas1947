@@ -369,3 +369,14 @@ Pass a sorted exclusion list to checkConstruction for a divided road. Burlington
 ### Verify the saved corner on both streets
 
 Use checkSharedCorner before stationing to require one matching local section end and the named neighboring draft end. Eighth meets Edgefield, Bishop, Jefferson and Corinth. Check each side of a divided crossing against the chosen point. A nearby Dallas reading alone does not show that the selected trace reaches it.
+### Compare municipalities before matching pavement
+
+Count road names by suffix across both road layers with checkRoadNames. Compare those counts with checkCorridor before matching widths. On Hillcrest the 43 Avenue records in the Park Cities have no Dallas pavement counterparts. Keep the 434 Road records separate, even where the last block meets the highway.
+
+### Fit the junction inside the crossing
+
+Use checkCrossingFit for a straight connector before adopting a neighboring corner. Check that the projection lies inside the segment and bound lateral error independently. At Jefferson the saved Marlborough corner falls between the two ends of 50251 within four feet of its line. Use checkSharedCorner afterward. For a corner on the endpoint itself use exact equality.
+
+### Verify both ends against the route file
+
+For a missing block carried by a streetcar itinerary, read the actual route in travel order. On Tremont compare each surviving tip with the corresponding end of car-junius-16 to within four feet. Check the saved comparison for stray pavement, widths or access from the nearby forks. The 890 ft line is an estimate between controls. Verify the course on an earlier aerial.

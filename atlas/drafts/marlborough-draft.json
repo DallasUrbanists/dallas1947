@@ -1,0 +1,798 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      83099,
+      64785,
+      64786
+    ],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Davis south through Tenth to the Brandon approach",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "marlborough-400-block",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1680/ and 1957 https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2096/ . Compare 1941 at 1109 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/299/ . D35 and routes 10 and 12. Ordinance index pp.41,46,54.",
+      "note": "Use the 1947 block lines provisionally. Verify the paving month and Ninth versus Eighth against assessment plans. Skip the Davis median.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marlborough-eighth-vicinity",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1680/ and 1957 https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2096/ . Compare 1941 at 1109 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/299/ . D35 and routes 10 and 12. Ordinance index pp.41,46,54.",
+      "note": "Use the 1947 block lines provisionally. Verify the paving month and Ninth versus Eighth against assessment plans. Skip the Davis median.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marlborough-jefferson",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1680/ and 1957 https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2096/ . Compare 1941 at 1109 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/299/ . D35 and routes 10 and 12. Ordinance index pp.41,46,54.",
+      "note": "Use the 1947 block lines provisionally. Verify the paving month and Ninth versus Eighth against assessment plans. Skip the Davis median.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marlborough-tenth",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1680/ and 1957 https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2096/ . Compare 1941 at 1109 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/299/ . D35 and routes 10 and 12. Ordinance index pp.41,46,54.",
+      "note": "Follow the streetcar turn only as far as Brooklyn. Confirm the Tate stop and both faces on track plans. West Tenth resets addresses. The 69 ft connector is not a block width.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marlborough-wentworth",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1680/ and 1957 https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2096/ . Compare 1941 at 1109 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/299/ . D35 and routes 10 and 12. Ordinance index pp.41,46,54.",
+      "note": "Check 1950 and later pavement against prewar lots. Use Brandon only as a bound beyond Emmett. Check the Wright approach on aerials.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marlborough-twelfth",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1680/ and 1957 https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2096/ . Compare 1941 at 1109 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/299/ . D35 and routes 10 and 12. Ordinance index pp.41,46,54.",
+      "note": "Check 1950 and later pavement against prewar lots. Use Brandon only as a bound beyond Emmett. Check the Wright approach on aerials.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marlborough-brooklyn",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1680/ and 1957 https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2096/ . Compare 1941 at 1109 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/299/ . D35 and routes 10 and 12. Ordinance index pp.41,46,54.",
+      "note": "Check 1950 and later pavement against prewar lots. Use Brandon only as a bound beyond Emmett. Check the Wright approach on aerials.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marlborough-burlington",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1680/ and 1957 https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2096/ . Compare 1941 at 1109 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/299/ . D35 and routes 10 and 12. Ordinance index pp.41,46,54.",
+      "note": "Check 1950 and later pavement against prewar lots. Use Brandon only as a bound beyond Emmett. Check the Wright approach on aerials.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marlborough-clarendon",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1680/ and 1957 https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2096/ . Compare 1941 at 1109 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/299/ . D35 and routes 10 and 12. Ordinance index pp.41,46,54.",
+      "note": "Check 1950 and later pavement against prewar lots. Use Brandon only as a bound beyond Emmett. Check the Wright approach on aerials.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marlborough-emmett",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1680/ and 1957 https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2096/ . Compare 1941 at 1109 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/299/ . D35 and routes 10 and 12. Ordinance index pp.41,46,54.",
+      "note": "Check 1950 and later pavement against prewar lots. Use Brandon only as a bound beyond Emmett. Check the Wright approach on aerials.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "marlborough-brandon-approach",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1680/ and 1957 https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2096/ . Compare 1941 at 1109 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/299/ . D35 and routes 10 and 12. Ordinance index pp.41,46,54.",
+      "note": "Check 1950 and later pavement against prewar lots. Use Brandon only as a bound beyond Emmett. Check the Wright approach on aerials.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "marlborough-400-block",
+      "from": "marlborough-400-block-start",
+      "to": "marlborough-400-block-end",
+      "trace": [
+        [
+          -15875.258,
+          10216.779
+        ],
+        [
+          -15877.563,
+          10512.528
+        ],
+        [
+          -15877.379,
+          10546.149
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical nearby two-way pavement used provisionally. Period widths, walks, track, access and grade unverified.",
+      "stationFt": [
+        0,
+        329.38
+      ],
+      "section": {
+        "block": "Davis to 400 block",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 64928,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 505619643,
+            "type": "residential"
+          },
+          {
+            "id": 9990072,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64928
+        ],
+        "ways": [
+          505619643,
+          9990072
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marlborough-eighth-vicinity",
+      "from": "marlborough-eighth-vicinity-start",
+      "to": "marlborough-eighth-vicinity-end",
+      "trace": [
+        [
+          -15877.379,
+          10546.149
+        ],
+        [
+          -15875.412,
+          10872.39
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Typical nearby two-way pavement used provisionally. Period widths, walks, track, access and grade unverified.",
+      "stationFt": [
+        329.38,
+        655.63
+      ],
+      "section": {
+        "block": "400 block to Eighth vicinity",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 64927,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9990072,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64927
+        ],
+        "ways": [
+          9990072
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marlborough-jefferson",
+      "from": "marlborough-jefferson-start",
+      "to": "marlborough-jefferson-end",
+      "trace": [
+        [
+          -15875.412,
+          10872.39
+        ],
+        [
+          -15881.344,
+          11207.473
+        ],
+        [
+          -15880.79,
+          11270.677
+        ],
+        [
+          -15879.575,
+          11300.009
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [
+          "car-jeff-10",
+          "estimate-7c73d7fad695cb"
+        ]
+      ],
+      "basis": "Typical nearby two-way pavement used provisionally. Period widths, walks, track, access and grade unverified.",
+      "stationFt": [
+        655.63,
+        1083.33
+      ],
+      "section": {
+        "block": "Eighth vicinity to Jefferson",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 50247,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50251,
+            "year": 2008,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 9990072,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50247,
+          50251
+        ],
+        "ways": [
+          9990072
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marlborough-tenth",
+      "from": "marlborough-tenth-start",
+      "to": "marlborough-tenth-end",
+      "trace": [
+        [
+          -15879.575,
+          11300.009
+        ],
+        [
+          -15882.327,
+          11318.161
+        ],
+        [
+          -15885.77,
+          11518.942
+        ],
+        [
+          -15886.876,
+          11731.439
+        ],
+        [
+          -15889.765,
+          11790.821
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-jeff-10",
+          "estimate-7c73d7fad695cb"
+        ],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical nearby two-way pavement used provisionally. Period widths, walks, track, access and grade unverified.",
+      "stationFt": [
+        1083.33,
+        1574.45
+      ],
+      "section": {
+        "block": "Jefferson to Tenth",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 95573,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 50632,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 50483,
+            "year": 2008,
+            "widthFt": 69
+          }
+        ],
+        "access": [
+          {
+            "id": 10013908,
+            "type": "residential"
+          },
+          {
+            "id": 9990072,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          95573,
+          50632,
+          50483
+        ],
+        "ways": [
+          10013908,
+          9990072
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marlborough-wentworth",
+      "from": "marlborough-wentworth-start",
+      "to": "marlborough-wentworth-end",
+      "trace": [
+        [
+          -15889.765,
+          11790.821
+        ],
+        [
+          -15890.595,
+          11985.489
+        ],
+        [
+          -15890.841,
+          12056.952
+        ],
+        [
+          -15892.501,
+          12195.839
+        ],
+        [
+          -15892.962,
+          12235.137
+        ],
+        [
+          -15896.927,
+          12531.614
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical nearby two-way pavement used provisionally. Period widths, walks, track, access and grade unverified.",
+      "stationFt": [
+        1574.45,
+        2315.28
+      ],
+      "section": {
+        "block": "Tenth to Wentworth",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 95012,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 59265,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 59266,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 10013908,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          95012,
+          59265,
+          59266
+        ],
+        "ways": [
+          10013908
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marlborough-twelfth",
+      "from": "marlborough-twelfth-start",
+      "to": "marlborough-twelfth-end",
+      "trace": [
+        [
+          -15896.927,
+          12531.614
+        ],
+        [
+          -15902.214,
+          12862.513
+        ],
+        [
+          -15907.224,
+          13208.475
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical nearby two-way pavement used provisionally. Period widths, walks, track, access and grade unverified.",
+      "stationFt": [
+        2315.28,
+        2992.22
+      ],
+      "section": {
+        "block": "Wentworth to Twelfth",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 64910,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 64911,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 10013908,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64910,
+          64911
+        ],
+        "ways": [
+          10013908
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marlborough-brooklyn",
+      "from": "marlborough-brooklyn-start",
+      "to": "marlborough-brooklyn-end",
+      "trace": [
+        [
+          -15907.224,
+          13208.475
+        ],
+        [
+          -15909.652,
+          13588.459
+        ],
+        [
+          -15917.182,
+          13925.908
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical nearby two-way pavement used provisionally. Period widths, walks, track, access and grade unverified.",
+      "stationFt": [
+        2992.22,
+        3709.75
+      ],
+      "section": {
+        "block": "Twelfth to Brooklyn",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 65578,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 65579,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 10013908,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          65578,
+          65579
+        ],
+        "ways": [
+          10013908
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marlborough-burlington",
+      "from": "marlborough-burlington-start",
+      "to": "marlborough-burlington-end",
+      "trace": [
+        [
+          -15917.182,
+          13925.908
+        ],
+        [
+          -15923.606,
+          14303.199
+        ],
+        [
+          -15924.221,
+          14378.592
+        ],
+        [
+          -15928.278,
+          14716.113
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical nearby two-way pavement used provisionally. Period widths, walks, track, access and grade unverified.",
+      "stationFt": [
+        3709.75,
+        4500.03
+      ],
+      "section": {
+        "block": "Brooklyn to Burlington",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 65570,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 65571,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10013908,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          65570,
+          65571
+        ],
+        "ways": [
+          10013908
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marlborough-clarendon",
+      "from": "marlborough-clarendon-start",
+      "to": "marlborough-clarendon-end",
+      "trace": [
+        [
+          -15928.278,
+          14716.113
+        ],
+        [
+          -15931.413,
+          15144.018
+        ],
+        [
+          -15932.888,
+          15347.928
+        ],
+        [
+          -15938.728,
+          15498.822
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Typical nearby two-way pavement used provisionally. Period widths, walks, track, access and grade unverified.",
+      "stationFt": [
+        4500.03,
+        5282.87
+      ],
+      "section": {
+        "block": "Burlington to Clarendon",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 57872,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 51921,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10013908,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          57872,
+          51921
+        ],
+        "ways": [
+          10013908
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marlborough-emmett",
+      "from": "marlborough-emmett-start",
+      "to": "marlborough-emmett-end",
+      "trace": [
+        [
+          -15938.728,
+          15498.822
+        ],
+        [
+          -15948.072,
+          16124.561
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Typical nearby two-way pavement used provisionally. Period widths, walks, track, access and grade unverified.",
+      "stationFt": [
+        5282.87,
+        5908.68
+      ],
+      "section": {
+        "block": "Clarendon to Emmett",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 52020,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10013908,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52020
+        ],
+        "ways": [
+          10013908
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "marlborough-brandon-approach",
+      "from": "marlborough-brandon-approach-start",
+      "to": "marlborough-brandon-approach-end",
+      "trace": [
+        [
+          -15948.072,
+          16124.561
+        ],
+        [
+          -15956.125,
+          16745.278
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Typical nearby two-way pavement used provisionally. Period widths, walks, track, access and grade unverified.",
+      "stationFt": [
+        5908.68,
+        6529.45
+      ],
+      "section": {
+        "block": "Emmett to Brandon approach",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 52158,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10013908,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52158
+        ],
+        "ways": [
+          10013908
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}
