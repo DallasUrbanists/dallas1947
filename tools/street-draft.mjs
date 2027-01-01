@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ beckley:[null],
  gaston:[null],
  viaduct:[null],
  marsalis:[null],
@@ -80,7 +81,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1711,6 +1712,96 @@ if(slug==='gaston'){
  checkTail([29347,44282,63350,63358,68909,68911,68916,107107,119848])
  checkSingleUse()
  for(const s of segments)s.basis='Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.'
+}
+
+if(slug==='beckley'){
+ direction='Singleton south via Tenth to Overton'
+ checkRoadNames({'N BECKLEY AVE':81,'S BECKLEY AVE':82})
+ checkCorridor(['N BECKLEY AVE','S BECKLEY AVE'],['North Beckley Avenue','South Beckley Avenue'])
+ const src='1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.'
+ pavementRun('Singleton',[['West Dallas bend',87130,87578,111291,48412],
+  ['West Main',48429],
+  ['West Commerce',118097,115845],
+  ['Yorktown',120484,115842,108562,48701],
+  ['Comstock',47634],
+  ['Della',60455,115839,115837,60458,60549,60550,111286,63614,88325],
+  ['Oregon',60551],
+  ['Morgan',48638],
+  ['Julian',48904,89943],
+  ['Greenbriar',48981,88326,48987],
+  ['Tilden',48977,48781],
+  ['Oakenwald',48960,84620],
+  ['Colorado',49258],
+  ['Madison',49331],
+  ['Zang',49422,49425],
+  ['Fifth',49179,49541,89942,49429],
+  ['Sixth',88324,49473],
+  ['Canty',48358],
+  ['Neely',49825],
+  ['Davis',49759],
+  ['Seventh',50025],
+  ['Eighth',89941,50267],
+  ['Melba',89940,49985],
+  ['Ninth',89939,50146],
+  ['Tenth',50619,89938,108561]],src,'Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.',true)
+ pavementRun('Tenth',[['Sunset',50319,90975],
+  ['Jefferson',59170,62416],
+  ['Centre',50864],
+  ['Twelfth east',94489,51084],
+  ['Twelfth west',51096,50790,50916],
+  ['Page',94491],
+  ['Pembroke',116176,108716,60149,50996,120167,119571,51255],
+  ['Yarmouth',51595],
+  ['Suffolk',51447],
+  ['Jerden',51429],
+  ['Clarendon',51934],
+  ['North Shore',51968,51573],
+  ['Brookhaven',51848],
+  ['Appian Way',52262],
+  ['Whippoorwill',52193,104020],
+  ['Crestwood east',52335],
+  ['Crestwood west',52346],
+  ['Iowa',65913,65914],
+  ['Beckleywood',51723],
+  ['Georgia',90976,52468],
+  ['Louisiana east',52751],
+  ['Louisiana west',90977,52800],
+  ['Woodin east',52743],
+  ['Woodin west',52718],
+  ['Montana east',90978,52257],
+  ['Montana west',52838],
+  ['Illinois',52953,52462],
+  ['Ohio west',90979,53079],
+  ['Ohio east',52925],
+  ['Guthrie',90980,53102],
+  ['Elmore',90981,52956,52960,53289],
+  ['Terrace',90982,52660],
+  ['Hobson',90983,60686],
+  ['Saner',61336],
+  ['Mitscher',90984,53145],
+  ['Brownlee',90985,53154],
+  ['Halsey',91233,53571],
+  ['McVey',91232,53419],
+  ['Corning',53677],
+  ['Penland',91234,53251],
+  ['Kiest',91235,53865,53872],
+  ['Holden',103649,60083,59789],
+  ['Overton',54142,102488]],src,'Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.')
+ const commerce=JSON.parse(fs.readFileSync('atlas/commerce-model.json')).west.find(([x])=>x===-7311)
+ assert(distance(segments[2].trace.at(-1),commerce)<4)
+ segments[2].trace[segments[2].trace.length-1]=segments[3].trace[0]=commerce
+ for(const [label,point] of [['Sixth',[-7097,8667]],['Seventh',[-7093.09,10432.077]],['Woodin east',[-7082,19923]]]){
+  assert(distance(segments.find(s=>s.block.endsWith(' to '+label)).trace.at(-1),point)<4,'Review Beckley tie at '+label)
+ }
+ checkRouteEnds([-7982,-466],[-7121,27874],1)
+ checkConstructionRange(1953,1995)
+ checkDraftSpan('Singleton','Overton',68)
+ checkSingleUse()
+ checkTail([48208,48634,48719,48803,54300,60552,68357,84614,84615,84617,84619,84621,84623,84625,84627,87126,87127,103180,103647,103648,111283,111288,115834,115835,115838,115840,115841,118277,118878,120485])
+ for(const s of segments){
+  s.width=40
+  s.basis='40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.'
+ }
 }
 
 if(slug==='seventh'){

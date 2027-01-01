@@ -1,0 +1,5424 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      48208,
+      48719,
+      48803,
+      115838,
+      111283,
+      115834,
+      48634,
+      115835,
+      84614,
+      84615,
+      60552,
+      115840,
+      103180,
+      84621,
+      84625,
+      84619,
+      118878,
+      84617,
+      84623,
+      84627,
+      68357,
+      54300,
+      120485,
+      103647,
+      103648,
+      115841,
+      111288,
+      118277,
+      87126,
+      87127
+    ],
+    "ways": [
+      1031998363,
+      1031998364,
+      177069190,
+      10010232,
+      935252671,
+      935252667,
+      1148112917,
+      1148112918,
+      935252665,
+      935252668,
+      935252669,
+      935252664,
+      935252663,
+      935252662,
+      935252661,
+      935252656,
+      1148112923,
+      935252657,
+      935252659,
+      177069189,
+      9977066,
+      9986786,
+      1029550984,
+      1029550983
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Singleton south via Tenth to Overton",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "beckley-west-dallas-bend",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-west-main",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-west-commerce",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-yorktown",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-comstock",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-della",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-oregon",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-morgan",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-julian",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-greenbriar",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-tilden",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-oakenwald",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-colorado",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-madison",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-zang",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-fifth",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-sixth",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-canty",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-neely",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-davis",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-seventh",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-eighth",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-melba",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-ninth",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-tenth",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Reverse North Beckley from Singleton. Keep one arm through later divided approaches and pin Commerce to IN-141. Check the rail crossing, turnpike and Zang on pre-widening surveys.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-sunset",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-jefferson",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-centre",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-twelfth-east",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-twelfth-west",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-page",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-pembroke",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-yarmouth",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-suffolk",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-jerden",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-clarendon",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-north-shore",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-brookhaven",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-appian-way",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-whippoorwill",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-crestwood-east",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-crestwood-west",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-iowa",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-beckleywood",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-georgia",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-louisiana-east",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-louisiana-west",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-woodin-east",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-woodin-west",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-montana-east",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-montana-west",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-illinois",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-ohio-west",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-ohio-east",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-guthrie",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-elmore",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-terrace",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-hobson",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-saner",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-mitscher",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-brownlee",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-halsey",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-mcvey",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-corning",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-penland",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-kiest",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-holden",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beckley-overton",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/ . 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/1442/ . Singleton https://oakcliff.advocatemag.com/2011/07/backstory-august-nesting-ground/ . D35, ordinance index pp.26,28,34,47,75,78,105,109,112.",
+      "note": "Follow South Beckley through the Woodin bus turn. Treat later freeway crossings as locators and stop at Overton before the modern access stub. Check continuation on county sheets.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "beckley-west-dallas-bend",
+      "from": "beckley-west-dallas-bend-start",
+      "to": "beckley-west-dallas-bend-end",
+      "trace": [
+        [
+          -7981.674,
+          -466.184
+        ],
+        [
+          -7974.174,
+          -411.859
+        ],
+        [
+          -7843.484,
+          -216.099
+        ],
+        [
+          -7767.074,
+          -109.451
+        ],
+        [
+          -7693.952,
+          -4.003
+        ],
+        [
+          -7654.948,
+          58.255
+        ],
+        [
+          -7616.528,
+          87.801
+        ],
+        [
+          -7561.879,
+          216.973
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        0,
+        811.92
+      ],
+      "section": {
+        "block": "Singleton to West Dallas bend",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 87130,
+            "year": null,
+            "widthFt": 24
+          },
+          {
+            "id": 87578,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 111291,
+            "year": 2023,
+            "widthFt": 24
+          },
+          {
+            "id": 48412,
+            "year": 2025,
+            "widthFt": 38
+          }
+        ],
+        "access": [
+          {
+            "id": 599937555,
+            "type": "secondary"
+          },
+          {
+            "id": 1041339651,
+            "type": "secondary"
+          },
+          {
+            "id": 1041339650,
+            "type": "secondary"
+          },
+          {
+            "id": 419226730,
+            "type": "secondary"
+          },
+          {
+            "id": 1098896425,
+            "type": "secondary"
+          },
+          {
+            "id": 419226729,
+            "type": "secondary"
+          },
+          {
+            "id": 419226148,
+            "type": "secondary"
+          },
+          {
+            "id": 444604852,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          87130,
+          87578,
+          111291,
+          48412
+        ],
+        "ways": [
+          599937555,
+          1041339651,
+          1041339650,
+          419226730,
+          1098896425,
+          419226729,
+          419226148,
+          444604852
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-west-main",
+      "from": "beckley-west-main-start",
+      "to": "beckley-west-main-end",
+      "trace": [
+        [
+          -7561.879,
+          216.973
+        ],
+        [
+          -7545.896,
+          263.911
+        ],
+        [
+          -7528.684,
+          301.753
+        ],
+        [
+          -7506.553,
+          336.32
+        ],
+        [
+          -7421.752,
+          456.614
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        811.92,
+        1091.3
+      ],
+      "section": {
+        "block": "West Dallas bend to West Main",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 48429,
+            "year": 2025,
+            "widthFt": 38
+          }
+        ],
+        "access": [
+          {
+            "id": 599937555,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48429
+        ],
+        "ways": [
+          599937555
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-west-commerce",
+      "from": "beckley-west-commerce-start",
+      "to": "beckley-west-commerce-end",
+      "trace": [
+        [
+          -7421.752,
+          456.614
+        ],
+        [
+          -7383.547,
+          518.726
+        ],
+        [
+          -7360.556,
+          560.825
+        ],
+        [
+          -7342.453,
+          602.924
+        ],
+        [
+          -7332.679,
+          632.506
+        ],
+        [
+          -7329.021,
+          647.643
+        ],
+        [
+          -7337.812,
+          673.878
+        ],
+        [
+          -7334.4,
+          722.381
+        ],
+        [
+          -7332.74,
+          760.15
+        ],
+        [
+          -7334.461,
+          792.716
+        ],
+        [
+          -7348.231,
+          858.939
+        ],
+        [
+          -7353.303,
+          898.564
+        ],
+        [
+          -7354.532,
+          922.761
+        ],
+        [
+          -7355.485,
+          963.514
+        ],
+        [
+          -7352.442,
+          998.845
+        ],
+        [
+          -7311,
+          1053
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        1091.3,
+        1727.69
+      ],
+      "section": {
+        "block": "West Main to West Commerce",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 118097,
+            "year": 2025,
+            "widthFt": 68
+          },
+          {
+            "id": 115845,
+            "year": 2025,
+            "widthFt": 42
+          }
+        ],
+        "access": [
+          {
+            "id": 1034417551,
+            "type": "secondary"
+          },
+          {
+            "id": 1034417550,
+            "type": "secondary"
+          },
+          {
+            "id": 1366730125,
+            "type": "secondary"
+          },
+          {
+            "id": 1366730126,
+            "type": "secondary"
+          },
+          {
+            "id": 865314417,
+            "type": "secondary"
+          },
+          {
+            "id": 798408060,
+            "type": "secondary"
+          },
+          {
+            "id": 1029606865,
+            "type": "secondary"
+          },
+          {
+            "id": 1029606861,
+            "type": "secondary"
+          },
+          {
+            "id": 1029606863,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          118097,
+          115845
+        ],
+        "ways": [
+          1034417551,
+          1034417550,
+          1366730125,
+          1366730126,
+          865314417,
+          798408060,
+          1029606865,
+          1029606861,
+          1029606863
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-yorktown",
+      "from": "beckley-yorktown-start",
+      "to": "beckley-yorktown-end",
+      "trace": [
+        [
+          -7311,
+          1053
+        ],
+        [
+          -7328.007,
+          1084.317
+        ],
+        [
+          -7324.902,
+          1117.065
+        ],
+        [
+          -7317.741,
+          1133.039
+        ],
+        [
+          -7295.826,
+          1174.774
+        ],
+        [
+          -7274.218,
+          1208.177
+        ],
+        [
+          -7254.67,
+          1236.158
+        ],
+        [
+          -7232.356,
+          1264.43
+        ],
+        [
+          -7198.484,
+          1311.26
+        ],
+        [
+          -7178.69,
+          1337.24
+        ],
+        [
+          -7159.357,
+          1364.02
+        ],
+        [
+          -7145.034,
+          1386.289
+        ],
+        [
+          -7131.049,
+          1414.452
+        ],
+        [
+          -7118.662,
+          1452.949
+        ],
+        [
+          -7110.917,
+          1502.689
+        ],
+        [
+          -7110.333,
+          1627.204
+        ],
+        [
+          -7103.509,
+          1640.412
+        ],
+        [
+          -7089.924,
+          1647.252
+        ],
+        [
+          -7090.108,
+          1686.513
+        ],
+        [
+          -7089.801,
+          1920.915
+        ],
+        [
+          -7090.016,
+          2423.413
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        1727.69,
+        3173.74
+      ],
+      "section": {
+        "block": "West Commerce to Yorktown",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 120484,
+            "year": null,
+            "widthFt": 30
+          },
+          {
+            "id": 115842,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 108562,
+            "year": 2025,
+            "widthFt": 80
+          },
+          {
+            "id": 48701,
+            "year": 2025,
+            "widthFt": 86
+          }
+        ],
+        "access": [
+          {
+            "id": 1036502854,
+            "type": "secondary"
+          },
+          {
+            "id": 599937554,
+            "type": "secondary"
+          },
+          {
+            "id": 1036502853,
+            "type": "secondary"
+          },
+          {
+            "id": 711879912,
+            "type": "secondary"
+          },
+          {
+            "id": 1029606867,
+            "type": "secondary"
+          },
+          {
+            "id": 1036502855,
+            "type": "secondary"
+          },
+          {
+            "id": 1029606866,
+            "type": "secondary"
+          },
+          {
+            "id": 180775019,
+            "type": "secondary"
+          },
+          {
+            "id": 711879914,
+            "type": "secondary"
+          },
+          {
+            "id": 1366730120,
+            "type": "secondary"
+          },
+          {
+            "id": 1029606863,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          120484,
+          115842,
+          108562,
+          48701
+        ],
+        "ways": [
+          1036502854,
+          599937554,
+          1036502853,
+          711879912,
+          1029606867,
+          1036502855,
+          1029606866,
+          180775019,
+          711879914,
+          1366730120,
+          1029606863
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-comstock",
+      "from": "beckley-comstock-start",
+      "to": "beckley-comstock-end",
+      "trace": [
+        [
+          -7090.016,
+          2423.413
+        ],
+        [
+          -7088.848,
+          2630.852
+        ],
+        [
+          -7088.264,
+          2755.985
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        3173.74,
+        3506.32
+      ],
+      "section": {
+        "block": "Yorktown to Comstock",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 47634,
+            "year": 2025,
+            "widthFt": 86
+          }
+        ],
+        "access": [
+          {
+            "id": 599564460,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47634
+        ],
+        "ways": [
+          599564460
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-della",
+      "from": "beckley-della-start",
+      "to": "beckley-della-end",
+      "trace": [
+        [
+          -7088.264,
+          2755.985
+        ],
+        [
+          -7099.391,
+          2771.558
+        ],
+        [
+          -7103.817,
+          2779.563
+        ],
+        [
+          -7106.675,
+          2790.297
+        ],
+        [
+          -7107.351,
+          2799.467
+        ],
+        [
+          -7108.058,
+          2889.633
+        ],
+        [
+          -7108.366,
+          2932.678
+        ],
+        [
+          -7109.042,
+          3009.017
+        ],
+        [
+          -7109.411,
+          3051.116
+        ],
+        [
+          -7109.257,
+          3132.33
+        ],
+        [
+          -7109.472,
+          3194.515
+        ],
+        [
+          -7109.472,
+          3248.949
+        ],
+        [
+          -7109.441,
+          3289.811
+        ],
+        [
+          -7109.411,
+          3333.475
+        ],
+        [
+          -7109.503,
+          3354.506
+        ],
+        [
+          -7108.581,
+          3381.978
+        ],
+        [
+          -7102.741,
+          3420.875
+        ],
+        [
+          -7096.194,
+          3449.548
+        ],
+        [
+          -7085.99,
+          3477.274
+        ],
+        [
+          -7087.527,
+          3584.942
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        3506.32,
+        4343.41
+      ],
+      "section": {
+        "block": "Comstock to Della",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 60455,
+            "year": 2025,
+            "widthFt": 43
+          },
+          {
+            "id": 115839,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 115837,
+            "year": 2020,
+            "widthFt": 43
+          },
+          {
+            "id": 60458,
+            "year": 2020,
+            "widthFt": 43
+          },
+          {
+            "id": 60549,
+            "year": 2020,
+            "widthFt": 60
+          },
+          {
+            "id": 60550,
+            "year": 2020,
+            "widthFt": 60
+          },
+          {
+            "id": 111286,
+            "year": 2020,
+            "widthFt": 60
+          },
+          {
+            "id": 63614,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 88325,
+            "year": 2025,
+            "widthFt": 70
+          }
+        ],
+        "access": [
+          {
+            "id": 1318085733,
+            "type": "secondary"
+          },
+          {
+            "id": 449914933,
+            "type": "secondary"
+          },
+          {
+            "id": 449914932,
+            "type": "secondary"
+          },
+          {
+            "id": 1053534635,
+            "type": "secondary"
+          },
+          {
+            "id": 449914934,
+            "type": "secondary"
+          },
+          {
+            "id": 419226872,
+            "type": "secondary"
+          },
+          {
+            "id": 1053534636,
+            "type": "secondary"
+          },
+          {
+            "id": 1053534637,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60455,
+          115839,
+          115837,
+          60458,
+          60549,
+          60550,
+          111286,
+          63614,
+          88325
+        ],
+        "ways": [
+          1318085733,
+          449914933,
+          449914932,
+          1053534635,
+          449914934,
+          419226872,
+          1053534636,
+          1053534637
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-oregon",
+      "from": "beckley-oregon-start",
+      "to": "beckley-oregon-end",
+      "trace": [
+        [
+          -7087.527,
+          3584.942
+        ],
+        [
+          -7089.371,
+          3853.256
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        4343.41,
+        4611.73
+      ],
+      "section": {
+        "block": "Della to Oregon",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 60551,
+            "year": 2025,
+            "widthFt": 70
+          }
+        ],
+        "access": [
+          {
+            "id": 419226876,
+            "type": "secondary"
+          },
+          {
+            "id": 449914934,
+            "type": "secondary"
+          },
+          {
+            "id": 1053534637,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60551
+        ],
+        "ways": [
+          419226876,
+          449914934,
+          1053534637
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-morgan",
+      "from": "beckley-morgan-start",
+      "to": "beckley-morgan-end",
+      "trace": [
+        [
+          -7089.371,
+          3853.256
+        ],
+        [
+          -7090.139,
+          4192.232
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        4611.73,
+        4950.71
+      ],
+      "section": {
+        "block": "Oregon to Morgan",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 48638,
+            "year": 2025,
+            "widthFt": 70
+          }
+        ],
+        "access": [
+          {
+            "id": 419226876,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48638
+        ],
+        "ways": [
+          419226876
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-julian",
+      "from": "beckley-julian-start",
+      "to": "beckley-julian-end",
+      "trace": [
+        [
+          -7090.139,
+          4192.232
+        ],
+        [
+          -7089.709,
+          4376.53
+        ],
+        [
+          -7089.647,
+          4406.512
+        ],
+        [
+          -7089.34,
+          4535.793
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        4950.71,
+        5294.27
+      ],
+      "section": {
+        "block": "Morgan to Julian",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 48904,
+            "year": 2025,
+            "widthFt": 70
+          },
+          {
+            "id": 89943,
+            "year": 2025,
+            "widthFt": 70
+          }
+        ],
+        "access": [
+          {
+            "id": 419226876,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48904,
+          89943
+        ],
+        "ways": [
+          419226876
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-greenbriar",
+      "from": "beckley-greenbriar-start",
+      "to": "beckley-greenbriar-end",
+      "trace": [
+        [
+          -7089.34,
+          4535.793
+        ],
+        [
+          -7112.577,
+          4558.207
+        ],
+        [
+          -7114.236,
+          4652.376
+        ],
+        [
+          -7122.166,
+          4895.51
+        ],
+        [
+          -7125.916,
+          4970.685
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        5294.27,
+        5739.27
+      ],
+      "section": {
+        "block": "Julian to Greenbriar",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 48981,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 88326,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 48987,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1030284165,
+            "type": "secondary"
+          },
+          {
+            "id": 561263910,
+            "type": "secondary"
+          },
+          {
+            "id": 1030046295,
+            "type": "secondary"
+          },
+          {
+            "id": 1030046294,
+            "type": "secondary"
+          },
+          {
+            "id": 1061651941,
+            "type": "secondary"
+          },
+          {
+            "id": 1061651942,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48981,
+          88326,
+          48987
+        ],
+        "ways": [
+          1030284165,
+          561263910,
+          1030046295,
+          1030046294,
+          1061651941,
+          1061651942
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-tilden",
+      "from": "beckley-tilden-start",
+      "to": "beckley-tilden-end",
+      "trace": [
+        [
+          -7125.916,
+          4970.685
+        ],
+        [
+          -7130.527,
+          5064.562
+        ],
+        [
+          -7127.33,
+          5177.578
+        ],
+        [
+          -7130.188,
+          5356.491
+        ],
+        [
+          -7135.291,
+          5549.703
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        5739.27,
+        6318.54
+      ],
+      "section": {
+        "block": "Greenbriar to Tilden",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 48977,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 48781,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1030046294,
+            "type": "secondary"
+          },
+          {
+            "id": 419055497,
+            "type": "secondary"
+          },
+          {
+            "id": 1061651944,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48977,
+          48781
+        ],
+        "ways": [
+          1030046294,
+          419055497,
+          1061651944
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-oakenwald",
+      "from": "beckley-oakenwald-start",
+      "to": "beckley-oakenwald-end",
+      "trace": [
+        [
+          -7135.291,
+          5549.703
+        ],
+        [
+          -7136.428,
+          5649.22
+        ],
+        [
+          -7138.303,
+          5803.462
+        ],
+        [
+          -7137.78,
+          5953.738
+        ],
+        [
+          -7135.229,
+          6014.576
+        ],
+        [
+          -7130.25,
+          6067.701
+        ],
+        [
+          -7127.576,
+          6115.476
+        ],
+        [
+          -7127.176,
+          6147.642
+        ],
+        [
+          -7127.453,
+          6211.791
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        6318.54,
+        6981.01
+      ],
+      "section": {
+        "block": "Tilden to Oakenwald",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 48960,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 84620,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1030046292,
+            "type": "secondary"
+          },
+          {
+            "id": 1030046290,
+            "type": "secondary"
+          },
+          {
+            "id": 419055497,
+            "type": "secondary"
+          },
+          {
+            "id": 1030046289,
+            "type": "secondary"
+          },
+          {
+            "id": 1061651944,
+            "type": "secondary"
+          },
+          {
+            "id": 1061651945,
+            "type": "secondary"
+          },
+          {
+            "id": 1061651947,
+            "type": "secondary"
+          },
+          {
+            "id": 419055501,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48960,
+          84620
+        ],
+        "ways": [
+          1030046292,
+          1030046290,
+          419055497,
+          1030046289,
+          1061651944,
+          1061651945,
+          1061651947,
+          419055501
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-colorado",
+      "from": "beckley-colorado-start",
+      "to": "beckley-colorado-end",
+      "trace": [
+        [
+          -7127.453,
+          6211.791
+        ],
+        [
+          -7126.777,
+          6290.022
+        ],
+        [
+          -7126.623,
+          6376.513
+        ],
+        [
+          -7130.004,
+          6428.4
+        ],
+        [
+          -7136.582,
+          6514.054
+        ],
+        [
+          -7137.965,
+          6576.02
+        ],
+        [
+          -7137.073,
+          6643.117
+        ],
+        [
+          -7138.918,
+          6800.415
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        6981.01,
+        7570.03
+      ],
+      "section": {
+        "block": "Oakenwald to Colorado",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49258,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1030046289,
+            "type": "secondary"
+          },
+          {
+            "id": 1061651949,
+            "type": "secondary"
+          },
+          {
+            "id": 419055501,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49258
+        ],
+        "ways": [
+          1030046289,
+          1061651949,
+          419055501
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-madison",
+      "from": "beckley-madison-start",
+      "to": "beckley-madison-end",
+      "trace": [
+        [
+          -7138.918,
+          6800.415
+        ],
+        [
+          -7138.641,
+          6965.756
+        ],
+        [
+          -7137.043,
+          7024.884
+        ],
+        [
+          -7129.85,
+          7101.222
+        ],
+        [
+          -7128.283,
+          7194.044
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        7570.03,
+        7964.03
+      ],
+      "section": {
+        "block": "Colorado to Madison",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49331,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1030046288,
+            "type": "secondary"
+          },
+          {
+            "id": 444604854,
+            "type": "secondary"
+          },
+          {
+            "id": 444604853,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49331
+        ],
+        "ways": [
+          1030046288,
+          444604854,
+          444604853
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-zang",
+      "from": "beckley-zang-start",
+      "to": "beckley-zang-end",
+      "trace": [
+        [
+          -7128.283,
+          7194.044
+        ],
+        [
+          -7127.576,
+          7670.744
+        ],
+        [
+          -7109.841,
+          7716.227
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        7964.03,
+        8489.55
+      ],
+      "section": {
+        "block": "Madison to Zang",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49422,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 49425,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 444604854,
+            "type": "secondary"
+          },
+          {
+            "id": 1137077606,
+            "type": "secondary"
+          },
+          {
+            "id": 419055502,
+            "type": "secondary"
+          },
+          {
+            "id": 444604853,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49422,
+          49425
+        ],
+        "ways": [
+          444604854,
+          1137077606,
+          419055502,
+          444604853
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-fifth",
+      "from": "beckley-fifth-start",
+      "to": "beckley-fifth-end",
+      "trace": [
+        [
+          -7109.841,
+          7716.227
+        ],
+        [
+          -7100.774,
+          7797.114
+        ],
+        [
+          -7099.083,
+          8112.366
+        ],
+        [
+          -7100.497,
+          8296.591
+        ],
+        [
+          -7100.005,
+          8352.881
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        8489.55,
+        9126.72
+      ],
+      "section": {
+        "block": "Zang to Fifth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49179,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 49541,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 89942,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 49429,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10014722,
+            "type": "tertiary"
+          },
+          {
+            "id": 1411256314,
+            "type": "tertiary"
+          },
+          {
+            "id": 419055503,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49179,
+          49541,
+          89942,
+          49429
+        ],
+        "ways": [
+          10014722,
+          1411256314,
+          419055503
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-sixth",
+      "from": "beckley-sixth-start",
+      "to": "beckley-sixth-end",
+      "trace": [
+        [
+          -7100.005,
+          8352.881
+        ],
+        [
+          -7099.206,
+          8477.614
+        ],
+        [
+          -7099.36,
+          8664.75
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        9126.72,
+        9438.59
+      ],
+      "section": {
+        "block": "Fifth to Sixth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 88324,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 49473,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10014722,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88324,
+          49473
+        ],
+        "ways": [
+          10014722
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-canty",
+      "from": "beckley-canty-start",
+      "to": "beckley-canty-end",
+      "trace": [
+        [
+          -7099.36,
+          8664.75
+        ],
+        [
+          -7102.802,
+          9223.355
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        9438.59,
+        9997.21
+      ],
+      "section": {
+        "block": "Sixth to Canty",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 48358,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10014722,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48358
+        ],
+        "ways": [
+          10014722
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-neely",
+      "from": "beckley-neely-start",
+      "to": "beckley-neely-end",
+      "trace": [
+        [
+          -7102.802,
+          9223.355
+        ],
+        [
+          -7104.032,
+          9787.818
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        9997.21,
+        10561.67
+      ],
+      "section": {
+        "block": "Canty to Neely",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49825,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10014722,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49825
+        ],
+        "ways": [
+          10014722
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-davis",
+      "from": "beckley-davis-start",
+      "to": "beckley-davis-end",
+      "trace": [
+        [
+          -7104.032,
+          9787.818
+        ],
+        [
+          -7098.561,
+          10250.472
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        10561.67,
+        11024.36
+      ],
+      "section": {
+        "block": "Neely to Davis",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 49759,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10014722,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49759
+        ],
+        "ways": [
+          10014722
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-seventh",
+      "from": "beckley-seventh-start",
+      "to": "beckley-seventh-end",
+      "trace": [
+        [
+          -7098.561,
+          10250.472
+        ],
+        [
+          -7093.09,
+          10432.077
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        11024.36,
+        11206.05
+      ],
+      "section": {
+        "block": "Davis to Seventh",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 50025,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 601191501,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50025
+        ],
+        "ways": [
+          601191501
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-eighth",
+      "from": "beckley-eighth-start",
+      "to": "beckley-eighth-end",
+      "trace": [
+        [
+          -7093.09,
+          10432.077
+        ],
+        [
+          -7091.614,
+          10581.371
+        ],
+        [
+          -7090.108,
+          10754.061
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        11206.05,
+        11528.05
+      ],
+      "section": {
+        "block": "Seventh to Eighth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 89941,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50267,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 601191501,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89941,
+          50267
+        ],
+        "ways": [
+          601191501
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-melba",
+      "from": "beckley-melba-start",
+      "to": "beckley-melba-end",
+      "trace": [
+        [
+          -7090.108,
+          10754.061
+        ],
+        [
+          -7090.201,
+          10905.502
+        ],
+        [
+          -7090.324,
+          11059.089
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        11528.05,
+        11833.07
+      ],
+      "section": {
+        "block": "Eighth to Melba",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 89940,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 49985,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 601191501,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89940,
+          49985
+        ],
+        "ways": [
+          601191501
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-ninth",
+      "from": "beckley-ninth-start",
+      "to": "beckley-ninth-end",
+      "trace": [
+        [
+          -7090.324,
+          11059.089
+        ],
+        [
+          -7088.91,
+          11213.113
+        ],
+        [
+          -7087.772,
+          11344.905
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        11833.07,
+        12118.9
+      ],
+      "section": {
+        "block": "Melba to Ninth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 89939,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 50146,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 601191501,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89939,
+          50146
+        ],
+        "ways": [
+          601191501
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-tenth",
+      "from": "beckley-tenth-start",
+      "to": "beckley-tenth-end",
+      "trace": [
+        [
+          -7087.772,
+          11344.905
+        ],
+        [
+          -7088.111,
+          11591.678
+        ],
+        [
+          -7087.895,
+          11731.548
+        ],
+        [
+          -7087.742,
+          11835.431
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        12118.9,
+        12609.43
+      ],
+      "section": {
+        "block": "Ninth to Tenth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 50619,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 89938,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 108561,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 444157252,
+            "type": "tertiary"
+          },
+          {
+            "id": 1435565071,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50619,
+          89938,
+          108561
+        ],
+        "ways": [
+          444157252,
+          1435565071
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-sunset",
+      "from": "beckley-sunset-start",
+      "to": "beckley-sunset-end",
+      "trace": [
+        [
+          -7087.742,
+          11835.431
+        ],
+        [
+          -7083.715,
+          12112.442
+        ],
+        [
+          -7082.793,
+          12176.918
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        12609.43,
+        12950.95
+      ],
+      "section": {
+        "block": "Tenth to Sunset",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 50319,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 90975,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 225194400,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50319,
+          90975
+        ],
+        "ways": [
+          225194400
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-jefferson",
+      "from": "beckley-jefferson-start",
+      "to": "beckley-jefferson-end",
+      "trace": [
+        [
+          -7082.793,
+          12176.918
+        ],
+        [
+          -7083.93,
+          12383.703
+        ],
+        [
+          -7084.084,
+          12412.448
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        12950.95,
+        13186.48
+      ],
+      "section": {
+        "block": "Sunset to Jefferson",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 59170,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 62416,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 225194400,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59170,
+          62416
+        ],
+        "ways": [
+          225194400
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-centre",
+      "from": "beckley-centre-start",
+      "to": "beckley-centre-end",
+      "trace": [
+        [
+          -7084.084,
+          12412.448
+        ],
+        [
+          -7085.375,
+          12726.864
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        13186.48,
+        13500.9
+      ],
+      "section": {
+        "block": "Jefferson to Centre",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 50864,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 225194400,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50864
+        ],
+        "ways": [
+          225194400
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-twelfth-east",
+      "from": "beckley-twelfth-east-start",
+      "to": "beckley-twelfth-east-end",
+      "trace": [
+        [
+          -7085.375,
+          12726.864
+        ],
+        [
+          -7083.654,
+          12861.385
+        ],
+        [
+          -7081.164,
+          13054.852
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        13500.9,
+        13828.92
+      ],
+      "section": {
+        "block": "Centre to Twelfth east",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 94489,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 51084,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 225194400,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          94489,
+          51084
+        ],
+        "ways": [
+          225194400
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-twelfth-west",
+      "from": "beckley-twelfth-west-start",
+      "to": "beckley-twelfth-west-end",
+      "trace": [
+        [
+          -7081.164,
+          13054.852
+        ],
+        [
+          -7081.779,
+          13103.609
+        ],
+        [
+          -7083.592,
+          13224.849
+        ],
+        [
+          -7083.039,
+          13264.692
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        13828.92,
+        14038.78
+      ],
+      "section": {
+        "block": "Twelfth east to Twelfth west",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 51096,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 50790,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 50916,
+            "year": 2020,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599937541,
+            "type": "tertiary"
+          },
+          {
+            "id": 225194400,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51096,
+          50790,
+          50916
+        ],
+        "ways": [
+          599937541,
+          225194400
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-page",
+      "from": "beckley-page-start",
+      "to": "beckley-page-end",
+      "trace": [
+        [
+          -7083.039,
+          13264.692
+        ],
+        [
+          -7079.627,
+          13424.429
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        14038.78,
+        14198.55
+      ],
+      "section": {
+        "block": "Twelfth west to Page",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 94491,
+            "year": 2020,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599937542,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          94491
+        ],
+        "ways": [
+          599937542
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-pembroke",
+      "from": "beckley-pembroke-start",
+      "to": "beckley-pembroke-end",
+      "trace": [
+        [
+          -7079.627,
+          13424.429
+        ],
+        [
+          -7078.398,
+          13547.452
+        ],
+        [
+          -7077.261,
+          13662.87
+        ],
+        [
+          -7077.445,
+          13731.713
+        ],
+        [
+          -7078.336,
+          13850.224
+        ],
+        [
+          -7078.92,
+          13898.836
+        ],
+        [
+          -7079.013,
+          13976.63
+        ],
+        [
+          -7079.412,
+          14378.192
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        14198.55,
+        15152.34
+      ],
+      "section": {
+        "block": "Page to Pembroke",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 116176,
+            "year": 2020,
+            "widthFt": 44
+          },
+          {
+            "id": 108716,
+            "year": 2018,
+            "widthFt": 44
+          },
+          {
+            "id": 60149,
+            "year": 2018,
+            "widthFt": 55
+          },
+          {
+            "id": 50996,
+            "year": 2018,
+            "widthFt": 44
+          },
+          {
+            "id": 120167,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 119571,
+            "year": 2022,
+            "widthFt": 30
+          },
+          {
+            "id": 51255,
+            "year": 2022,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 599937542,
+            "type": "tertiary"
+          },
+          {
+            "id": 26476295,
+            "type": "tertiary"
+          },
+          {
+            "id": 601191515,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          116176,
+          108716,
+          60149,
+          50996,
+          120167,
+          119571,
+          51255
+        ],
+        "ways": [
+          599937542,
+          26476295,
+          601191515
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-yarmouth",
+      "from": "beckley-yarmouth-start",
+      "to": "beckley-yarmouth-end",
+      "trace": [
+        [
+          -7079.412,
+          14378.192
+        ],
+        [
+          -7077.076,
+          14687.913
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        15152.34,
+        15462.07
+      ],
+      "section": {
+        "block": "Pembroke to Yarmouth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 51595,
+            "year": 2022,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 601191515,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51595
+        ],
+        "ways": [
+          601191515
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-suffolk",
+      "from": "beckley-suffolk-start",
+      "to": "beckley-suffolk-end",
+      "trace": [
+        [
+          -7077.076,
+          14687.913
+        ],
+        [
+          -7076.185,
+          15054.143
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        15462.07,
+        15828.3
+      ],
+      "section": {
+        "block": "Yarmouth to Suffolk",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 51447,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 601191515,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51447
+        ],
+        "ways": [
+          601191515
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-jerden",
+      "from": "beckley-jerden-start",
+      "to": "beckley-jerden-end",
+      "trace": [
+        [
+          -7076.185,
+          15054.143
+        ],
+        [
+          -7074.31,
+          15348.946
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        15828.3,
+        16123.11
+      ],
+      "section": {
+        "block": "Suffolk to Jerden",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 51429,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 601191515,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51429
+        ],
+        "ways": [
+          601191515
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-clarendon",
+      "from": "beckley-clarendon-start",
+      "to": "beckley-clarendon-end",
+      "trace": [
+        [
+          -7074.31,
+          15348.946
+        ],
+        [
+          -7071.021,
+          15501.006
+        ],
+        [
+          -7059.649,
+          15695.419
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        16123.11,
+        16469.95
+      ],
+      "section": {
+        "block": "Jerden to Clarendon",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 51934,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 601191515,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51934
+        ],
+        "ways": [
+          601191515
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-north-shore",
+      "from": "beckley-north-shore-start",
+      "to": "beckley-north-shore-end",
+      "trace": [
+        [
+          -7059.649,
+          15695.419
+        ],
+        [
+          -7049.168,
+          16219.129
+        ],
+        [
+          -7045.449,
+          16500.651
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        16469.95,
+        17275.31
+      ],
+      "section": {
+        "block": "Clarendon to North Shore",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 51968,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 51573,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316989,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51968,
+          51573
+        ],
+        "ways": [
+          427316989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-brookhaven",
+      "from": "beckley-brookhaven-start",
+      "to": "beckley-brookhaven-end",
+      "trace": [
+        [
+          -7045.449,
+          16500.651
+        ],
+        [
+          -7044.281,
+          16797.019
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        17275.31,
+        17571.68
+      ],
+      "section": {
+        "block": "North Shore to Brookhaven",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 51848,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316989,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51848
+        ],
+        "ways": [
+          427316989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-appian-way",
+      "from": "beckley-appian-way-start",
+      "to": "beckley-appian-way-end",
+      "trace": [
+        [
+          -7044.281,
+          16797.019
+        ],
+        [
+          -7048.891,
+          17106.123
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        17571.68,
+        17880.82
+      ],
+      "section": {
+        "block": "Brookhaven to Appian Way",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52262,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316989,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52262
+        ],
+        "ways": [
+          427316989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-whippoorwill",
+      "from": "beckley-whippoorwill-start",
+      "to": "beckley-whippoorwill-end",
+      "trace": [
+        [
+          -7048.891,
+          17106.123
+        ],
+        [
+          -7054.762,
+          17451.976
+        ],
+        [
+          -7056.299,
+          17542.469
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        17880.82,
+        18317.23
+      ],
+      "section": {
+        "block": "Appian Way to Whippoorwill",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52193,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 104020,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316989,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52193,
+          104020
+        ],
+        "ways": [
+          427316989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-crestwood-east",
+      "from": "beckley-crestwood-east-start",
+      "to": "beckley-crestwood-east-end",
+      "trace": [
+        [
+          -7056.299,
+          17542.469
+        ],
+        [
+          -7061.893,
+          17828.94
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        18317.23,
+        18603.75
+      ],
+      "section": {
+        "block": "Whippoorwill to Crestwood east",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52335,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316989,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52335
+        ],
+        "ways": [
+          427316989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-crestwood-west",
+      "from": "beckley-crestwood-west-start",
+      "to": "beckley-crestwood-west-end",
+      "trace": [
+        [
+          -7061.893,
+          17828.94
+        ],
+        [
+          -7063.645,
+          17902.259
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        18603.75,
+        18677.09
+      ],
+      "section": {
+        "block": "Crestwood east to Crestwood west",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52346,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316989,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52346
+        ],
+        "ways": [
+          427316989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-iowa",
+      "from": "beckley-iowa-start",
+      "to": "beckley-iowa-end",
+      "trace": [
+        [
+          -7063.645,
+          17902.259
+        ],
+        [
+          -7066.749,
+          18147.94
+        ],
+        [
+          -7072.865,
+          18636.538
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        18677.09,
+        19411.43
+      ],
+      "section": {
+        "block": "Crestwood west to Iowa",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 65913,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 65914,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316989,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          65913,
+          65914
+        ],
+        "ways": [
+          427316989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-beckleywood",
+      "from": "beckley-beckleywood-start",
+      "to": "beckley-beckleywood-end",
+      "trace": [
+        [
+          -7072.865,
+          18636.538
+        ],
+        [
+          -7073.787,
+          18803.188
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        19411.43,
+        19578.08
+      ],
+      "section": {
+        "block": "Iowa to Beckleywood",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 51723,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316989,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51723
+        ],
+        "ways": [
+          427316989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-georgia",
+      "from": "beckley-georgia-start",
+      "to": "beckley-georgia-end",
+      "trace": [
+        [
+          -7073.787,
+          18803.188
+        ],
+        [
+          -7075.171,
+          18953.137
+        ],
+        [
+          -7077.199,
+          19103.668
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        19578.08,
+        19878.58
+      ],
+      "section": {
+        "block": "Beckleywood to Georgia",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 90976,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 52468,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316989,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90976,
+          52468
+        ],
+        "ways": [
+          427316989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-louisiana-east",
+      "from": "beckley-louisiana-east-start",
+      "to": "beckley-louisiana-east-end",
+      "trace": [
+        [
+          -7077.199,
+          19103.668
+        ],
+        [
+          -7080.918,
+          19534.702
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        19878.58,
+        20309.63
+      ],
+      "section": {
+        "block": "Georgia to Louisiana east",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52751,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316989,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52751
+        ],
+        "ways": [
+          427316989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-louisiana-west",
+      "from": "beckley-louisiana-west-start",
+      "to": "beckley-louisiana-west-end",
+      "trace": [
+        [
+          -7080.918,
+          19534.702
+        ],
+        [
+          -7082.363,
+          19723.075
+        ],
+        [
+          -7083.9,
+          19770.304
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        20309.63,
+        20545.26
+      ],
+      "section": {
+        "block": "Louisiana east to Louisiana west",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 90977,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 52800,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316989,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90977,
+          52800
+        ],
+        "ways": [
+          427316989
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-woodin-east",
+      "from": "beckley-woodin-east-start",
+      "to": "beckley-woodin-east-end",
+      "trace": [
+        [
+          -7083.9,
+          19770.304
+        ],
+        [
+          -7084.484,
+          19920.981
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        20545.26,
+        20695.94
+      ],
+      "section": {
+        "block": "Louisiana west to Woodin east",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52743,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316988,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52743
+        ],
+        "ways": [
+          427316988
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-woodin-west",
+      "from": "beckley-woodin-west-start",
+      "to": "beckley-woodin-west-end",
+      "trace": [
+        [
+          -7084.484,
+          19920.981
+        ],
+        [
+          -7085.375,
+          20110.336
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        20695.94,
+        20885.3
+      ],
+      "section": {
+        "block": "Woodin east to Woodin west",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52718,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1137077608,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52718
+        ],
+        "ways": [
+          1137077608
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-montana-east",
+      "from": "beckley-montana-east-start",
+      "to": "beckley-montana-east-end",
+      "trace": [
+        [
+          -7085.375,
+          20110.336
+        ],
+        [
+          -7085.529,
+          20125.327
+        ],
+        [
+          -7088.326,
+          20409.106
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        20885.3,
+        21184.08
+      ],
+      "section": {
+        "block": "Woodin west to Montana east",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 90978,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 52257,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1137077608,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90978,
+          52257
+        ],
+        "ways": [
+          1137077608
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-montana-west",
+      "from": "beckley-montana-west-start",
+      "to": "beckley-montana-west-end",
+      "trace": [
+        [
+          -7088.326,
+          20409.106
+        ],
+        [
+          -7088.356,
+          20454.298
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        21184.08,
+        21229.27
+      ],
+      "section": {
+        "block": "Montana east to Montana west",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52838,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1137077608,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52838
+        ],
+        "ways": [
+          1137077608
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-illinois",
+      "from": "beckley-illinois-start",
+      "to": "beckley-illinois-end",
+      "trace": [
+        [
+          -7088.356,
+          20454.298
+        ],
+        [
+          -7094.319,
+          20796.476
+        ],
+        [
+          -7095.61,
+          20840.831
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        21229.27,
+        21615.88
+      ],
+      "section": {
+        "block": "Montana west to Illinois",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52953,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 52462,
+            "year": 2014,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 1137077608,
+            "type": "tertiary"
+          },
+          {
+            "id": 1137077604,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52953,
+          52462
+        ],
+        "ways": [
+          1137077608,
+          1137077604
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-ohio-west",
+      "from": "beckley-ohio-west-start",
+      "to": "beckley-ohio-west-end",
+      "trace": [
+        [
+          -7095.61,
+          20840.831
+        ],
+        [
+          -7096.44,
+          20972.914
+        ],
+        [
+          -7097.485,
+          21145.24
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        21615.88,
+        21920.29
+      ],
+      "section": {
+        "block": "Illinois to Ohio west",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 90979,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 53079,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1159507144,
+            "type": "tertiary"
+          },
+          {
+            "id": 26476296,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90979,
+          53079
+        ],
+        "ways": [
+          1159507144,
+          26476296
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-ohio-east",
+      "from": "beckley-ohio-east-start",
+      "to": "beckley-ohio-east-end",
+      "trace": [
+        [
+          -7097.485,
+          21145.24
+        ],
+        [
+          -7099.022,
+          21256.619
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        21920.29,
+        22031.68
+      ],
+      "section": {
+        "block": "Ohio west to Ohio east",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 52925,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 26476296,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52925
+        ],
+        "ways": [
+          26476296
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-guthrie",
+      "from": "beckley-guthrie-start",
+      "to": "beckley-guthrie-end",
+      "trace": [
+        [
+          -7099.022,
+          21256.619
+        ],
+        [
+          -7099.391,
+          21315.857
+        ],
+        [
+          -7099.421,
+          21319.968
+        ],
+        [
+          -7100.528,
+          21487.419
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        22031.68,
+        22262.49
+      ],
+      "section": {
+        "block": "Ohio east to Guthrie",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 90980,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 53102,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 26476296,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90980,
+          53102
+        ],
+        "ways": [
+          26476296
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-elmore",
+      "from": "beckley-elmore-start",
+      "to": "beckley-elmore-end",
+      "trace": [
+        [
+          -7100.528,
+          21487.419
+        ],
+        [
+          -7102.249,
+          21665.531
+        ],
+        [
+          -7102.618,
+          21701.954
+        ],
+        [
+          -7103.909,
+          21831.999
+        ],
+        [
+          -7107.597,
+          22116.541
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        22262.49,
+        22891.65
+      ],
+      "section": {
+        "block": "Guthrie to Elmore",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 90981,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 52956,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 52960,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 53289,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 26476296,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90981,
+          52956,
+          52960,
+          53289
+        ],
+        "ways": [
+          26476296
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-terrace",
+      "from": "beckley-terrace-start",
+      "to": "beckley-terrace-end",
+      "trace": [
+        [
+          -7107.597,
+          22116.541
+        ],
+        [
+          -7109.073,
+          22289.595
+        ],
+        [
+          -7110.364,
+          22445.839
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        22891.65,
+        23220.96
+      ],
+      "section": {
+        "block": "Elmore to Terrace",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 90982,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 52660,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 26476296,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90982,
+          52660
+        ],
+        "ways": [
+          26476296
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-hobson",
+      "from": "beckley-hobson-start",
+      "to": "beckley-hobson-end",
+      "trace": [
+        [
+          -7110.364,
+          22445.839
+        ],
+        [
+          -7112.208,
+          22600.154
+        ],
+        [
+          -7114.083,
+          22760.436
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        23220.96,
+        23535.58
+      ],
+      "section": {
+        "block": "Terrace to Hobson",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 90983,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 60686,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 26476296,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90983,
+          60686
+        ],
+        "ways": [
+          26476296
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-saner",
+      "from": "beckley-saner-start",
+      "to": "beckley-saner-end",
+      "trace": [
+        [
+          -7114.083,
+          22760.436
+        ],
+        [
+          -7120.199,
+          23445.376
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        23535.58,
+        24220.55
+      ],
+      "section": {
+        "block": "Hobson to Saner",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 61336,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 26476296,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61336
+        ],
+        "ways": [
+          26476296
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-mitscher",
+      "from": "beckley-mitscher-start",
+      "to": "beckley-mitscher-end",
+      "trace": [
+        [
+          -7120.199,
+          23445.376
+        ],
+        [
+          -7122.013,
+          23619.776
+        ],
+        [
+          -7123.58,
+          23774.309
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        24220.55,
+        24549.5
+      ],
+      "section": {
+        "block": "Saner to Mitscher",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 90984,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 53145,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 26476296,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90984,
+          53145
+        ],
+        "ways": [
+          26476296
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-brownlee",
+      "from": "beckley-brownlee-start",
+      "to": "beckley-brownlee-end",
+      "trace": [
+        [
+          -7123.58,
+          23774.309
+        ],
+        [
+          -7124.318,
+          23929.352
+        ],
+        [
+          -7125.117,
+          24097.785
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        24549.5,
+        24872.98
+      ],
+      "section": {
+        "block": "Mitscher to Brownlee",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 90985,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 53154,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 26476296,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          90985,
+          53154
+        ],
+        "ways": [
+          26476296
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-halsey",
+      "from": "beckley-halsey-start",
+      "to": "beckley-halsey-end",
+      "trace": [
+        [
+          -7125.117,
+          24097.785
+        ],
+        [
+          -7124.81,
+          24257.922
+        ],
+        [
+          -7124.502,
+          24416.531
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        24872.98,
+        25191.72
+      ],
+      "section": {
+        "block": "Brownlee to Halsey",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 91233,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 53571,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 26476296,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91233,
+          53571
+        ],
+        "ways": [
+          26476296
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-mcvey",
+      "from": "beckley-mcvey-start",
+      "to": "beckley-mcvey-end",
+      "trace": [
+        [
+          -7124.502,
+          24416.531
+        ],
+        [
+          -7127.268,
+          24580.488
+        ],
+        [
+          -7128.59,
+          24748.23
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        25191.72,
+        25523.45
+      ],
+      "section": {
+        "block": "Halsey to McVey",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 91232,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 53419,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 26476296,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91232,
+          53419
+        ],
+        "ways": [
+          26476296
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-corning",
+      "from": "beckley-corning-start",
+      "to": "beckley-corning-end",
+      "trace": [
+        [
+          -7128.59,
+          24748.23
+        ],
+        [
+          -7131.756,
+          25490.478
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        25523.45,
+        26265.7
+      ],
+      "section": {
+        "block": "McVey to Corning",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 53677,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 26476296,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          53677
+        ],
+        "ways": [
+          26476296
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-penland",
+      "from": "beckley-penland-start",
+      "to": "beckley-penland-end",
+      "trace": [
+        [
+          -7131.756,
+          25490.478
+        ],
+        [
+          -7128.99,
+          25640.79
+        ],
+        [
+          -7127.576,
+          25791.576
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        26265.7,
+        26566.83
+      ],
+      "section": {
+        "block": "Corning to Penland",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 91234,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 53251,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 26476296,
+            "type": "tertiary"
+          },
+          {
+            "id": 601227036,
+            "type": "tertiary"
+          },
+          {
+            "id": 601191521,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91234,
+          53251
+        ],
+        "ways": [
+          26476296,
+          601227036,
+          601191521
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-kiest",
+      "from": "beckley-kiest-start",
+      "to": "beckley-kiest-end",
+      "trace": [
+        [
+          -7127.576,
+          25791.576
+        ],
+        [
+          -7149.921,
+          25817.811
+        ],
+        [
+          -7148.845,
+          25932.646
+        ],
+        [
+          -7147.001,
+          26043.771
+        ],
+        [
+          -7128.498,
+          26063.383
+        ],
+        [
+          -7130.035,
+          26108.684
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        26566.83,
+        26899.57
+      ],
+      "section": {
+        "block": "Penland to Kiest",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 91235,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 53865,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 53872,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 1078964207,
+            "type": "tertiary"
+          },
+          {
+            "id": 601227036,
+            "type": "tertiary"
+          },
+          {
+            "id": 1034739608,
+            "type": "tertiary"
+          },
+          {
+            "id": 601191521,
+            "type": "tertiary"
+          },
+          {
+            "id": 1159507145,
+            "type": "tertiary"
+          },
+          {
+            "id": 1137077603,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91235,
+          53865,
+          53872
+        ],
+        "ways": [
+          1078964207,
+          601227036,
+          1034739608,
+          601191521,
+          1159507145,
+          1137077603
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-holden",
+      "from": "beckley-holden-start",
+      "to": "beckley-holden-end",
+      "trace": [
+        [
+          -7130.035,
+          26108.684
+        ],
+        [
+          -7148.138,
+          26130.261
+        ],
+        [
+          -7147.647,
+          26258.269
+        ],
+        [
+          -7146.417,
+          26329.95
+        ],
+        [
+          -7140.762,
+          26380.673
+        ],
+        [
+          -7125.547,
+          26419.716
+        ],
+        [
+          -7124.533,
+          26551.544
+        ],
+        [
+          -7123.765,
+          26634.906
+        ],
+        [
+          -7123.703,
+          26676.204
+        ],
+        [
+          -7123.519,
+          26814.145
+        ],
+        [
+          -7124.533,
+          27135.693
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        26899.57,
+        27936.36
+      ],
+      "section": {
+        "block": "Kiest to Holden",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 103649,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 60083,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 59789,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1034739607,
+            "type": "tertiary"
+          },
+          {
+            "id": 1386034936,
+            "type": "tertiary"
+          },
+          {
+            "id": 560675836,
+            "type": "tertiary"
+          },
+          {
+            "id": 1034739606,
+            "type": "tertiary"
+          },
+          {
+            "id": 560675838,
+            "type": "tertiary"
+          },
+          {
+            "id": 601227034,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          103649,
+          60083,
+          59789
+        ],
+        "ways": [
+          1034739607,
+          1386034936,
+          560675836,
+          1034739606,
+          560675838,
+          601227034
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beckley-overton",
+      "from": "beckley-overton-start",
+      "to": "beckley-overton-end",
+      "trace": [
+        [
+          -7124.533,
+          27135.693
+        ],
+        [
+          -7126.346,
+          27513.239
+        ],
+        [
+          -7120.691,
+          27873.865
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft proxy from the later two-way road near Saner. Exclude directional widths, median zeros and widened approaches. Parking, walks, drainage and grade unknown.",
+      "stationFt": [
+        27936.36,
+        28674.58
+      ],
+      "section": {
+        "block": "Holden to Overton",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 54142,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 102488,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90990745,
+            "type": "tertiary"
+          },
+          {
+            "id": 560675838,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          54142,
+          102488
+        ],
+        "ways": [
+          90990745,
+          560675838
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

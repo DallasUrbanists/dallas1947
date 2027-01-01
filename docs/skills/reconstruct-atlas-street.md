@@ -436,3 +436,7 @@ Use checkRouteEnds with independent reference points and a tolerance in survey f
 ### Bracket dates on the chosen path
 
 Run checkConstructionRange on selected pavement after checking excluded forks. On Gaston the dated records span 1951–60. Retain undated median joins for alignment only. Compare older width orders with the actual curb survey before using any later reading.
+
+### Review all spatial misses together
+
+Use the full list of omitted way IDs and names across the tiles before changing a suffix query. Beckley View Avenue and Beckley Hills Drive are separate streets. Keep them out of the avenue and road search. Check the address direction at Tenth before joining North and South Beckley.

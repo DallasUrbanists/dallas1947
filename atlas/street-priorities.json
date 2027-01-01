@@ -2995,7 +2995,7 @@
       "rank": 66,
       "group": 3,
       "street": "Beckley",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3030,7 +3030,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "beckley",
+      "note": "Check the Singleton rename order and rail crossing on 1940s West Dallas plats. Verify IN-141 and Page on pre-turnpike and pre-Thornton aerials, Zang on widening plans, Sixth versus Fifth and the Woodin turn against D35. Compare Overton to Ledbetter and the southern county road on 1947 highway sheets and the 1955 annexation map. Check both faces, grades and curb widths on assessment rolls. Exclude later split lanes, freeway ramps and distant namesakes.",
+      "visitor": {
+        "slug": "beckley",
+        "name": "Beckley Avenue",
+        "type": "Avenue",
+        "story": "The 1937 guide puts West Dallas Garage at 2505 North Beckley, beyond West Commerce. Past West Main and the Texas & Pacific tracks, the street reached Eagle Ford Road, renamed Singleton in 1941. Tenth divided North and South Beckley. Buses used Sixth to reach the avenue and turned east at Woodin on the way to Marsalis.",
+        "limits": "The map follows the avenue to Overton. The 1956 guide describes a continuation as South Beckley Road from Ledbetter. The road between them needs a closer look before the freeway was built. The crossings near Commerce and Page, the Zang bend and the street widths are estimates. Some cross streets are modern landmarks.",
+        "directory": {
+          "label": "1937 guide, West Dallas and South Beckley at Tenth",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1506/"
+        }
+      }
     },
     {
       "rank": 67,
