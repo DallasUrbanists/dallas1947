@@ -30,12 +30,16 @@
     },
     {
       "id": "elm-f003",
-      "status": "claimed",
+      "status": "reconstructed",
       "priority": 20,
-      "claim": {
-        "owner": "majestic-6dad10cb-cf70-4a96-9bc7-cf66f6f02c1f",
-        "until": "2027-01-01T02:42:58.320Z"
-      }
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f003.md",
+          "base": "84747be16232499f58dd28224199ea2d9e9267a8",
+          "scope": "Majestic Theatre upper windows, mullions and arch trim. Frontal Elm comparison and 1929 cross-link. Blade depth and March program unresolved."
+        }
+      ]
     },
     {
       "id": "elm-f004",

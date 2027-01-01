@@ -259,11 +259,22 @@ assert(state(`(()=>{
    const {p,c,uv}=finishAdolphus(buildMajestic(i))
    if(!p.every(Number.isFinite)||p.length!==c.length||p.length*2!==uv.length*3)throw Error('Majestic buffers')
    const arches=new Set(),urns=new Set(),doors=new Set()
+   // F003. Count both edges of each light divider in wall coordinates.
+   const mullions=[new Set(),new Set(),new Set()],rails=new Set()
    let high=0,lamps=0,east=0,west=0,min=10
    const [a,b]=SECTIONS.A10.find(e=>e.id==='A10-P08').p.map(([x,z])=>metres({x,z}))
    const len=Math.hypot(b.x-a.x,b.z-a.z),u=(b.x-a.x)/len,v=(b.z-a.z)/len
    for(let j=0;j<p.length;j+=3){
     const X=p[j]-a.x,Z=p[j+2]-a.z,y=p[j+1],x=X*u+Z*v-len/2,d=X*v-Z*u
+    if(Math.abs(d-.154)<.001){
+     const floor=[5.16,9.49,14.13].findIndex(h=>Math.abs(y-h)<.001)
+     if(floor>=0)for(const center of [-12,-7,-3.5,0,3.5,7,12]){
+      const width=Math.abs(center)===12?2.13:1.98
+      const delta=Math.abs(x-center)-width*.275
+      if(Math.abs(Math.abs(delta)-.09)<.001)mullions[floor].add([center,Math.sign(x-center),Math.sign(delta)].join())
+     }
+    }
+    if(Math.abs(d-.10)<.001&&Math.abs(y-15.073)<.001)rails.add(Math.round(x*100))
     if(uv[j/3*2]===-3&&![0,1].includes(uv[j/3*2+1]))throw Error('Missing office window lighting')
     if(d>1.5){
      min=Math.min(y,min)
@@ -274,6 +285,7 @@ assert(state(`(()=>{
     if(Math.abs(y-(i===2?22.898:22.891))<.001&&Math.abs(d-.013)<.001)urns.add(Math.round(x*10))
     if(y<.6&&d<-.72&&d>-.86)for(let k=0;k<8;k++)if(Math.abs(x-(k-3.5)*7.33/8)<.45)doors.add(k)
    }
+   if(mullions.some(row=>row.size!==28)||rails.size!==14)throw Error('Majestic tripartite windows '+[i,...mullions.map(row=>row.size),rails.size])
    if(arches.size!==7||urns.size!==12||doors.size!==8||min<3.3||lamps<80||!east||!west||!high)throw Error('Majestic geometry '+[i,arches.size,urns.size,doors.size,min,lamps,east,west])
    if(p.length/9>[8500,34000,115000][i])throw Error('Majestic budget')
    return p.length/9

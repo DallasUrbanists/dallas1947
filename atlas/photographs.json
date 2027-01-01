@@ -134,29 +134,31 @@
   },
   {
     "id": "elm-f003",
-    "title": "Majestic front",
+    "title": "The Majestic’s office windows and curved canopy",
     "date": "1920s",
-    "place": "Elm Street",
-    "credit": "David Preziosi · AIA Dallas",
+    "place": "Elm Street looking north at the Majestic Theatre, between St. Paul and Harwood",
+    "credit": "Print marked “Rogers Photo” · reproduced in David Preziosi’s article for AIA Dallas, December 2024",
     "source": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
     "ratio": 1.2406947890818858,
     "light": "Day",
     "seen": [
       [
         "Majestic",
-        50,
-        54,
-        "Central canopy and arched window bays"
+        75.4,
+        10.8,
+        "Three lights under the arch immediately left of the broad eastern pier"
       ]
     ],
-    "look": "Central canopy and arched window bays",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "Start above the curve of the canopy. Count five closely spaced windows, then one more beyond each broad pier. Pale uprights divide each window into three lights. The carved garlands run between floors.",
+    "caveat": "AIA Dallas dates this view to the 1920s. The 1929 view already shows advertising below the curved edge. By 1941 the blade looked different. The March 1947 model keeps the earlier canopy profile and estimates the window trim and sign colors. The larger enclosure dates to 1948.",
     "rights": "AIA Dallas reserves site rights. Confirm the individual image credit and permission.",
     "policy": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
     "ref": "ELM001",
     "dimensions": "1000 × 806",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f004",
+    "evidence": "https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Majestic%20Theater%20National%20Register%20Form.pdf"
   },
   {
     "id": "elm-f004",
@@ -182,7 +184,8 @@
     "ref": "ELM001",
     "dimensions": "1000 × 738",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f003"
   },
   {
     "id": "elm-f005",
