@@ -401,8 +401,17 @@
     },
     {
       "id": "elm-f036",
-      "status": "awaiting",
-      "priority": 20
+      "status": "blocked",
+      "priority": 20,
+      "reason": "The gallery attribution does not establish which auditorium or remodeling phase is shown. Reopen with a dated, identified second view or a plan tying the side boxes and balcony to the Elm theater after the 1935 conversion and before the 1954 refit.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "07c7c2e8c5e29582f77353a93580390b8ee25304",
+          "evidence": "docs/photogrammetry-f036.md",
+          "scope": "Inspected ELM076, measured the balcony marker, added an illustrative diagram and compared the 1940 entrance. Site link by gallery attribution only. Interior identity and March 1947 survival unresolved. No model, matched camera or access change. Original private."
+        }
+      ]
     },
     {
       "id": "elm-f037",

@@ -66,3 +66,7 @@ Compare two different programs from the same entrance. Check the outer lamp spac
 ### F035 · Check a curved base behind a poster
 
 A circular placard in [F034](../photogrammetry-f034.md) concealed the width and bands of the booth. Use [F035](../photogrammetry-f035.md) for the exposed edges, then check the earlier view at its original camera. The old model exceeded the earlier print width by about 23 pixels. The revised one differs by about two. Keep temporary poster corners out of the booth fit. Test the bright strips at their own radius. A 2 mm tolerance also counted the heavier bottom rim, so the Elm test now separates them at 0.5 mm in model space.
+
+### F036 · Distinguish a gallery label from a dated room
+
+Check whether the venue kept its walls but changed its seating or decoration. In [F036](../photogrammetry-f036.md) the credit and upload date do not settle which auditorium phase is visible. Three box fronts run at different heights. Joining their corners into one horizon would invent a camera. Pin a fixed opening on the private frame, label the site attribution and test that the public card shows a diagram without a model or photo pin. Keep the room blocked until a dated view or plan ties it to the entrance.

@@ -1555,29 +1555,31 @@
   },
   {
     "id": "elm-f036",
-    "title": "Rialto gallery — crowded interior",
+    "title": "The audience beneath the balcony · Rialto gallery",
     "date": "Undated",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by DavidZornig",
+    "place": "Attributed to the Old Mill / Rialto Theatre, 1525–1527 Elm Street",
+    "credit": "Historic Photos of Dallas · posted by DavidZornig on Cinema Treasures · photographer unknown",
     "source": "https://cinematreasures.org/theaters/16689/photos/289198",
     "ratio": 1.3763440860215055,
     "light": "Other",
     "seen": [
       [
         "Rialto",
-        50,
-        40,
-        "Auditorium attributed by the theater gallery"
+        48.5,
+        35.7,
+        "Four dark openings interrupt the center of the balcony front. This gallery attribution links the room to the theater site."
       ]
     ],
-    "look": "Auditorium attributed by the theater gallery",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "look": "Look past the three stepped boxes on the left. A long balcony crosses the room behind them. Rows of people continue under its edge, where hanging lights mark the lower ceiling. Compare this view facing the audience with the 1940 view facing the ticket booth from Elm.",
+    "caveat": "The Old Mill became the Rialto in 1935. The gallery gives no date for this room. The boxes could belong to the earlier theater. The 1940 entrance gives no view inside, so the diagram shows only what can be read in this photograph.",
+    "rights": "The contributor credits Historic Photos of Dallas. No reuse license is listed for this photograph.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM076",
     "dimensions": "640 × 465",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "evidence": "https://cinematreasures.org/theaters/16689",
+    "related": "elm-f035"
   },
   {
     "id": "elm-f037",

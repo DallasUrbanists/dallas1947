@@ -43,7 +43,7 @@ function createPhotoPages({views,sites},buildings){
   }
  }
 
- const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':'Source record'
+ const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':'Source record'
  const art=v=>v.preview||v.original||v.thumb
  // F005. A schematic of visible relationships only. No survey or model coordinates.
  function lobbyStair(small=false){
@@ -72,7 +72,34 @@ function createPhotoPages({views,sites},buildings){
    </g>`}
   </svg>`
  }
- const slip=v=>v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
+ // F036. Show relationships in the room without assigning a date or physical scale.
+ function auditorium(small=false){
+  const boxes=[0,1,2].map(i=>`<g transform="translate(${16+47*i} ${164-20*i})">
+   <path d="M0 0h42v47H0Z" fill="#965330"/>
+   <path d="M5 6h32v35H5Zm6 17L21 12 31 23 21 34Z" stroke="#f3d9a2" stroke-width="2" fill="none"/>
+  </g>`).join('')
+  const row=(n,x,y,step)=>Array.from({length:n},(_,i)=>`<circle cx="${x+i*step}" cy="${y}" r="5"/>`).join('')
+  return `<svg class="phStair" viewBox="0 0 480 310" ${small?'aria-hidden="true"':'role="img" aria-label="Balcony diagram. Three stepped box fronts at left lead toward the rear balcony. Four dark openings sit above the audience on the lower floor."'}>
+   <path fill="#f3eddf" d="M0 0H480V310H0Z"/>
+   <g fill="#769289">${row(14,200,68,16)}${row(16,184,85,16)}${row(17,168,102,16)}</g>
+   <path fill="#154a42" d="M144 111H454V160H144Z"/>
+   <path fill="#d6ad65" d="M144 150H454V155H144Z"/>
+   <path fill="#f9efd8" d="M247 108h104v39H247Z"/>
+   <path fill="#173d37" d="M258 118h13v11h-13zM280 130h13v11h-13zM304 118h13v11h-13zM326 130h13v11h-13z"/>
+   <path fill="#dbcfb6" d="M144 160H454L420 200H174Z"/>
+   <g stroke="#92532b" stroke-width="2" fill="#fef9de">
+    <path d="M204 160v18m95-18v18m95-18v18"/>
+    <circle cx="204" cy="183" r="6"/><circle cx="299" cy="183" r="6"/><circle cx="394" cy="183" r="6"/>
+   </g>
+   ${boxes}
+   <g fill="#154a42">${row(15,179,209,17)}${row(17,162,226,17)}${row(19,145,243,17)}</g>
+   ${small?'':`<g fill="#154a42" font-family="system-ui,sans-serif" font-size="19" font-weight="600">
+    <text x="18" y="75">Side boxes</text><text x="226" y="35">Rear balcony</text><text x="232" y="287">Main floor</text>
+    <path stroke="#154a42" stroke-width="2" fill="none" d="M69 84v44l15 12M299 42v14M280 266v-12"/>
+   </g>`}
+  </svg>`
+ }
+ const slip=v=>v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
  const card=(v,origin='')=>`<a class="phCard" href="#${v.route}" data-entity="${v.route}" data-ph-from="${origin}">
   <span class="phPrint">${art(v)?`<img loading="lazy" alt="" src="${art(v)}">`:slip(v)}<b>${label(v)}</b></span>
   <span class="phMeta">${esc(v.date)} · ${v.seen.length?v.seen.length+(v.seen.length===1?' building':' buildings'):'No building links'}</span>
@@ -169,6 +196,7 @@ const tip=([key,x,y,hint],i)=>`<aside hidden class="phTip" aria-label="${esc(nam
     <label class="phCut" hidden>Photo<input type="range" min="0" max="100" aria-label="Percentage of photograph visible">Model</label>
     <p class="phHint" role="status"></p>
     ${v.id==='elm-f005'?`<figure class="phStairStudy">${lobbyStair()}<figcaption>Reading the 1920s stair · Diagram only. The step count and dimensions are illustrative.</figcaption></figure>`:''}
+    ${v.id==='elm-f036'?`<figure class="phStairStudy">${auditorium()}<figcaption>Facing the audience · The dots show where people sit. The spacing, colors and number of seats are illustrative.</figcaption></figure>`:''}
     <div class="phInfo"><div><h2>${v.model?'What to compare':'Look closer'}</h2><p>${esc(v.look)}</p><p>${esc(v.caveat)}</p>
     ${v.detail?`<details><summary>Streetcar 433 · Detail of the same photograph</summary><img alt="Paul’s Shoes and Grant’s beside the streetcar" loading="lazy" src="${v.detail}"></details>`:''}
      ${v.related?`<p><a href="#photos/${v.related}">Related view · ${esc(index.get(v.related).title)}</a></p>`:''}
