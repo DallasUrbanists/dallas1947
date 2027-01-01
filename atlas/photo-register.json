@@ -231,8 +231,16 @@
     },
     {
       "id": "elm-f020",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reconstructed",
+      "priority": 20,
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "evidence": "docs/photogrammetry-f020.md",
+          "base": "2539de9346757fca6f7208926bd7827f40ecbd73",
+          "scope": "F020. Matched William Langley’s Library of Congress print, copyright August 20, 1945. With his July 1944 published views, rebuilt the Mercantile housing, open mast and head platform. Preserved the clock and height. Magnolia confirmed, Santa Fe No. 1 probable. Skyline comparison only. Pasture, power plant and unresolved towers outstanding. Magazine crop held."
+        }
+      ]
     },
     {
       "id": "elm-f021",
