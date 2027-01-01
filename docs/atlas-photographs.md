@@ -45,3 +45,5 @@ The refreshed images include the Elm and rooftop integration. The weather dial, 
 [F030](photogrammetry-f030.md) uses the sixth month of the original Dallas engagement to distinguish it from a shorter return. The 1948 view provides an independent scale check for the front name. The print stays private.
 
 [F033](photogrammetry-f033.md) compares the tiled shopfront with F022 between Telenews and the Capitol. The 1944–45 directory and the family account give different tenants. Follow the shared Mirror site for the earlier theater.
+
+[F034](photogrammetry-f034.md) uses the glass booth at the Rialto to compare two displays. F035 changes the bill but preserves the pattern under the canopy. The comparison renders the estimated lights without the temporary wrap.

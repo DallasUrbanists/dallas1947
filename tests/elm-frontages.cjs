@@ -200,6 +200,20 @@ module.exports=state=>{
     const m=finishAdolphus(s.build(i))
     let n=0
     for(let k=0;k<m.uv.length;k+=2)if(m.uv[k]===-7.25)n++
+    if(s.name==='Rialto'){
+     const [a,b]=SECTIONS.A8.find(r=>r.id==='A8-P09').p.map(([x,z])=>metres({x,z}))
+     const w=Math.hypot(b.x-a.x,b.z-a.z),u=(b.x-a.x)/w,v=(b.z-a.z)/w
+     const rows=Array.from({length:6},()=>new Set())
+     for(let j=0;j<m.p.length;j+=3){
+      if(m.uv[j/3*2]!==-7.25||Math.abs(m.p[j+1]-3.388)>.002)continue
+      const dx=m.p[j]-a.x,dz=m.p[j+2]-a.z,x=dx*u+dz*v,d=dx*v-dz*u
+      const k=Math.round((d-.26)/.45),col=Math.round((x-.22)*68/(w-.44)-.5)
+      if(!rows[k]||Math.abs(d-(.26+k*.45))>.058||col<0||col>=68||
+         Math.abs(Math.abs(x-.22-(col+.5)*(w-.44)/68)-.028)>.002)throw Error('F034 lamp position '+[i,x,d])
+      rows[k].add(col)
+     }
+     if(rows.some(r=>r.size!==68))throw Error('F034 canopy lamps '+[i,...rows.map(r=>r.size)])
+    }
     if(s.name==='Palace'){
      // F017. Measure glass in the wall plane. Counting frame vertices
      // would miss a change in width with the same number of sashes.

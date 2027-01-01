@@ -1499,29 +1499,31 @@
   },
   {
     "id": "elm-f034",
-    "title": "Rialto — display across the recessed entrance",
-    "date": "1939 caption",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "Under the Rialto marquee on Elm Street",
+    "date": "1939 · dated by the contributor",
+    "place": "1525–1527 Elm Street, looking north toward the ticket booth",
+    "credit": "Cinema Treasures · dallasmovietheaters · photograph 139489 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/16689/photos/139489",
     "ratio": 1.8768328445747802,
     "light": "Day",
     "seen": [
       [
         "Rialto",
-        50,
-        52,
-        "Temporary front with film portraits"
+        49.4,
+        59.2,
+        "The glass ticket booth divides the entrance. Look up from the booth to the rows of lights under the marquee."
       ]
     ],
-    "look": "Temporary front with film portraits",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "A cardboard figure stands beside the booth for Calling Dr. Kildare. In the 1940 view the cutout is gone and a different picture fills the banner. The lights above it follow the same close spacing in both views.",
+    "caveat": "The crop cuts off both ends of the marquee. Glare hides some of the lamps. The model estimates six rows and their extent in 1947. It leaves off the 1939 advertising. The model booth looks wider than the one in the photograph.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM074",
     "dimensions": "640 × 341",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f035",
+    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1250/"
   },
   {
     "id": "elm-f035",

@@ -329,7 +329,18 @@ function* buildElmCommerceLandmark(name,entries,level,study=false){
   for(const t of [3.478,3.712,4.307,4.873])trim(x,t,proj+.077,w-.193,.055,.084,bronze)
   const bulbs=hi?64:mid?36:14
   for(const t of [3.57,4.955])times(bulbs,i=>rect(.26+(i+.5)*(w-.52)/bulbs,t,proj+.036,.071,.077,cream,1,-7.25))
-  if(mid)for(let j=0;j<4;j++)times(20,i=>trim(.62+i*(w-1.24)/19,3.417,.47+j*.65,.093,.064,.105,tubing,1,true))
+  // F034 / F035. The lamp pitch survives the change of programme.
+  // Continue it outside the crop. Six rows approximate the glare bands.
+  for(let j=0;j<6;j++)times(68,i=>{
+   const u=.22+(i+.5)*(w-.44)/68,d=.26+j*.45,r=.028
+   if(hi)trim(u,3.414,d,2*r,.052,2*r,tubing,1,true)
+   else{
+    // One inclined facet at Low. Separate the lens and rim at Medium.
+    if(mid)rect(u,3.414,d,2*r,.052,tubing)
+    const h=mid?3.388:3.44
+    face(pos(u-r,3.388,d-2*r),pos(u+r,3.388,d-2*r),pos(u+r,h,d),pos(u-r,h,d),tubing)
+   }
+  })
   // Anchor the double-sided blade and cap to the driving wall.
   trim(x,9.48,2.43,.52,9.11,2.454,'612f2d',1,true)
   const sidesOfSign=[[-1,0,2.43],[1,2.43,0]]
