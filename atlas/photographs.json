@@ -309,47 +309,61 @@
   },
   {
     "id": "elm-f009",
-    "title": "The Majestic and Melba from above",
+    "title": "Above Theatre Row on Elm Street at night",
     "date": "Undated",
-    "place": "Elm Street",
-    "credit": "UNT Media Library · Spotlight on North Texas · Photographer unknown",
+    "place": "Looking west from near Harwood toward St. Paul",
+    "credit": "UNT Media Library · Spotlight on North Texas Collection · Irby-038 · Photographer unknown",
     "source": "https://texashistory.unt.edu/ark:/67531/metapth1034255/",
     "ratio": 0.8130081300813008,
     "light": "Night",
     "seen": [
       [
         "Majestic",
-        70,
-        55,
-        "Vertical theatre sign"
+        70.3,
+        42,
+        "THE inside a circle tops the long vertical sign."
       ],
       [
         "Melba",
-        52,
-        57,
-        "Shorter blade behind the Majestic"
+        51.7,
+        52.3,
+        "A fan of light crowns the shorter sign farther west."
       ],
       [
         "Titche",
         20,
-        56,
-        "Distant sign identified by UNT"
+        54.5,
+        "The short TITCHE crossbar projects over the south sidewalk."
       ],
       [
         "Petroleum",
-        56,
-        24,
-        "Setback tower above the theaters, probable"
+        53.3,
+        26.6,
+        "Two narrow columns of windows run up the east wall near Elm."
+      ],
+      [
+        "@majestichotel",
+        12,
+        70.2,
+        "The cropped HOTEL lettering probably belongs to the Majestic Hotel across the street from the theatre."
+      ],
+      [
+        "Palace",
+        27.2,
+        53.1,
+        "The pointed sign in the distance is probably the Palace. Its letters blur together."
       ]
     ],
-    "look": "Vertical theatre sign · Shorter blade behind the Majestic · Distant sign identified by UNT · Setback tower above the theaters, probable",
-    "caveat": "UNT names the Majestic, Melba and Titche. The upper tower is a visual interpretation.",
+    "look": "Start at the round sign above the Majestic. Follow the roofline left to the Melba’s fan of light. Above it, two columns of windows climb the edge of Tower Petroleum. Most of the tall wall beside them is blank. The view from street level shows five small openings near the roof.",
+    "caveat": "UNT gives no date. The top of the tower falls outside the print. A separate 1942 photograph supplies the roof detail. The camera height is approximate. The distant Palace sign and the hotel at left are less certain than the two nearby theatres.",
     "rights": "UNT provides research access. Check reproduction with the contributing collection.",
     "policy": "https://texashistory.unt.edu/about/portal/policies/",
     "ref": "ELM005",
     "dimensions": "300 × 369",
     "upgrade": true,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f008",
+    "evidence": "https://www.loc.gov/resource/ppmsca.09600/"
   },
   {
     "id": "elm-f010",

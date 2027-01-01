@@ -22,3 +22,7 @@ Keep the most useful procedures here. Revise existing checks when possible. Link
 ### F006 · Comparing an enclosure with the canopy underneath
 
 Use the curb and the far return to set the direction before fitting a later illuminated sign. Check intermediate columns on the full frame and name the two edges being compared. At the Majestic the east end of the earlier hanging board falls about 20 pixels below the bright break in the 1965 print even when the curb agrees within about six. The 1948 enclosure changed which surface casts that outline. Keep those residuals separate from errors on surviving masonry. [Measurements and sources](../photogrammetry-f006.md)
+
+### F009 · A plain return beside an ornate frontage
+
+Check the side wall against a second viewpoint before repeating the street bays. The elevated print resolves the paired stack at Tower Petroleum but cuts off its crown. Rothstein’s street view supplies the five top openings. In tests/elm-frontages.cjs check the empty field as well as the window positions, measuring along the surveyed edge. Limit the pane-depth tolerance to exclude the extra frame vertices at High. [Evidence and camera residuals](../photogrammetry-f009.md)
