@@ -203,3 +203,7 @@ At Young keep CBD 1043.01 and all three Jefferson approach ways outside the hist
 ### Check surveyed blocks without a grid profile
 
 Check both ties even when grid is empty. Olive has IN-051 and IN-211 but no independent grid width. Require a named block and explicit proxy before accepting it. Compare the first excluded pavement against the last selected one at Cedar Springs and check the ordinance index for renamed reaches.
+
+### Read the destination street in reverse
+
+Search the cross street entry for the side and neighboring intersections. Santa Fe places Browder between Gould and McKee. Keep that finding even when modern geometry stops short. Check spillover from both sides of each break and test the pedestrian approach independently.

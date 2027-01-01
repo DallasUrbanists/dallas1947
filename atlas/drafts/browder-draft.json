@@ -1,0 +1,698 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      33714,
+      87885,
+      33070
+    ],
+    "ways": [
+      10008372,
+      277133446,
+      1174996718
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "estimate-255bcee2af7936",
+      "sheets": "1918 directory p. 993 https://texashistory.unt.edu/ark:/67531/metapth806922/m1/989/ and 1944-45 p. 1440 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3213/",
+      "note": "Savannah heading and Parker to ATSF lead (ordinance index p. 203). Modern line only to Beaumont. Check Sears plat for rail end. Santa Fe listing places the end between Gould and McKee. Dallas 51791 does not reach the tie. See https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=203 .",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "estimate-af0f32eba18d28",
+      "sheets": "1918 directory p. 993 https://texashistory.unt.edu/ark:/67531/metapth806922/m1/989/ and 1944-45 p. 1440 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3213/",
+      "note": "Estimated line via Belleview and Gano. McKee offset and road access require Sanborn confirmation.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "trace-browder-cedars",
+      "sheets": "D290 · sheet 14",
+      "note": "The old opening begins at Corsicana. Its street name south of Cadiz requires confirmation. Exclude 33070 toward Corsicana (1962) and 33714 and 87885 at McKee. No proof of continuous access.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "trace-browder-south",
+      "sheets": "D290 · sheet 14",
+      "note": "The short connection retains the earlier block separation. A continuous link from Cadiz south to Corsicana is not clear on the later print.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "return-browder",
+      "sheets": "D290 · sheet 14",
+      "note": "Across the future City Hall site from Young through Marilla. The kink toward Canton is approximate. Modern secondary ways east of the study line do not replace the Marilla control. Check City Hall acquisition plans and index p. 230.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-browder-young-wood",
+      "sheets": [
+        "52"
+      ],
+      "note": "Young to Wood. Survey F5E, F5W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-browder-wood-jackson",
+      "sheets": [
+        "52"
+      ],
+      "note": "Wood to Jackson. Survey E5E, E5W.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "dt-browder-jackson-commerce",
+      "sheets": [
+        "8"
+      ],
+      "note": "Jackson to Commerce. Survey D5C, D5W. Browder ends on the south side of Commerce.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "estimate-255bcee2af7936",
+      "from": "estimate-255bcee2af7936-start",
+      "to": "estimate-255bcee2af7936-end",
+      "trace": [
+        [
+          4455,
+          4095
+        ],
+        [
+          4366.817,
+          4022.963
+        ],
+        [
+          4029,
+          3747
+        ],
+        [
+          3725,
+          3494
+        ],
+        [
+          3596,
+          3383
+        ],
+        [
+          3354,
+          3145
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        0,
+        1455.18
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Parker to Beaumont",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 34001,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 33417,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 33759,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 33874,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 33857,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 87886,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1424014146,
+            "type": "residential"
+          },
+          {
+            "id": 10008376,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34001,
+          33417,
+          33759,
+          33874,
+          33857,
+          87886
+        ],
+        "ways": [
+          1424014146,
+          10008376
+        ],
+        "cbd": []
+      },
+      "graphTies": [
+        [
+          "estimate-07382b8ba5e192"
+        ],
+        [
+          "R14-069"
+        ],
+        [
+          "estimate-d37f7ab5edd6bf"
+        ],
+        [
+          "estimate-b5aa40689f2dc8"
+        ],
+        [
+          "estimate-c64c5ad7896d2c"
+        ],
+        [
+          "join-1ba54e8c282e66"
+        ]
+      ]
+    },
+    {
+      "id": "estimate-af0f32eba18d28",
+      "from": "estimate-af0f32eba18d28-start",
+      "to": "estimate-af0f32eba18d28-end",
+      "trace": [
+        [
+          3097,
+          2931
+        ],
+        [
+          2937.714,
+          2756.268
+        ],
+        [
+          2472,
+          2258
+        ],
+        [
+          2300,
+          2073
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        1455.18,
+        2626.25
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "McKee to Blakeney",
+        "provisionalFt": 20,
+        "readings": [
+          {
+            "id": 33661,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 44617,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 87884,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 33540,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 114761,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 87883,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 33243,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 10008374,
+            "type": "residential"
+          },
+          {
+            "id": 1417732596,
+            "type": "residential"
+          },
+          {
+            "id": 1417648727,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33661,
+          44617,
+          87884,
+          33540,
+          114761,
+          87883,
+          33243
+        ],
+        "ways": [
+          10008374,
+          1417732596,
+          1417648727
+        ],
+        "cbd": []
+      },
+      "graphTies": [
+        [
+          "estimate-c26df49dfabf3d"
+        ],
+        [
+          "R14-041"
+        ],
+        [
+          "estimate-11b1456fc7bab1"
+        ],
+        [
+          "trace-blakeney",
+          "trace-browder-cedars"
+        ]
+      ]
+    },
+    {
+      "id": "trace-browder-cedars",
+      "from": "trace-browder-cedars-start",
+      "to": "trace-browder-cedars-end",
+      "trace": [
+        [
+          2300,
+          2073
+        ],
+        [
+          2076,
+          1844
+        ],
+        [
+          1842,
+          1605
+        ],
+        [
+          1595,
+          1340
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        2626.25,
+        3643.34
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Blakeney to Corsicana",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 33254,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 32729,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1417648726,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33254,
+          32729
+        ],
+        "ways": [
+          1417648726
+        ],
+        "cbd": []
+      },
+      "graphTies": [
+        [
+          "estimate-af0f32eba18d28",
+          "trace-blakeney"
+        ],
+        [
+          "trace-pocahontas"
+        ],
+        [
+          "trace-saint-louis"
+        ],
+        [
+          "trace-corsicana"
+        ]
+      ]
+    },
+    {
+      "id": "trace-browder-south",
+      "from": "trace-browder-south-start",
+      "to": "trace-browder-south-end",
+      "trace": [
+        [
+          1381,
+          1128
+        ],
+        [
+          1145,
+          895
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        3643.34,
+        3974.98
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Cadiz to Canton",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 32777,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 10008379,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32777
+        ],
+        "ways": [
+          10008379
+        ],
+        "cbd": []
+      },
+      "graphTies": [
+        [
+          "estimate-e31ecbce4e34f7",
+          "trace-cadiz"
+        ],
+        [
+          "return-browder",
+          "return-canton"
+        ]
+      ]
+    },
+    {
+      "id": "return-browder",
+      "from": "return-browder-start",
+      "to": "return-browder-end",
+      "trace": [
+        [
+          1145,
+          895
+        ],
+        [
+          1004.711,
+          666.381
+        ],
+        [
+          811,
+          348
+        ],
+        [
+          718.362,
+          28.371
+        ],
+        [
+          701.892,
+          -28.454
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        3974.98,
+        5007.83
+      ],
+      "basis": "Adjacent Cadiz to Canton proxy. Later City Hall site. No period measurement.",
+      "section": {
+        "block": "Canton to Young",
+        "provisionalFt": 36,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      },
+      "graphTies": [
+        [
+          "return-canton",
+          "trace-browder-south"
+        ],
+        [
+          "trace-royal-east"
+        ],
+        [
+          "return-marilla"
+        ],
+        [
+          "estimate-1650e612be6fe0"
+        ],
+        [
+          "dt-browder-young-wood",
+          "dt-young-akard-browder",
+          "dt-young-browder-ervay"
+        ]
+      ]
+    },
+    {
+      "id": "dt-browder-young-wood",
+      "from": "dt-browder-young-wood-start",
+      "to": "dt-browder-young-wood-end",
+      "trace": [
+        [
+          701.892,
+          -28.454
+        ],
+        [
+          519.749,
+          -389.445
+        ]
+      ],
+      "ties": [
+        "IN-177",
+        "IN-192"
+      ],
+      "grid": [
+        {
+          "key": "V/9/-3",
+          "name": "Browder",
+          "cl": 4.8768,
+          "cr": 4.8768,
+          "pl": 6.858,
+          "pr": 6.858,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        5007.83,
+        5412.17
+      ],
+      "section": {
+        "provisionalFt": 32,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-browder-wood-jackson",
+      "from": "dt-browder-wood-jackson-start",
+      "to": "dt-browder-wood-jackson-end",
+      "trace": [
+        [
+          519.749,
+          -389.445
+        ],
+        [
+          455.695,
+          -617.624
+        ]
+      ],
+      "ties": [
+        "IN-063",
+        "IN-177"
+      ],
+      "grid": [
+        {
+          "key": "V/9/-2",
+          "name": "Browder",
+          "cl": 5.0292,
+          "cr": 4.7244,
+          "pl": 6.858,
+          "pr": 6.858,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        5412.17,
+        5649.17
+      ],
+      "section": {
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 86963,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 765132831,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          86963
+        ],
+        "ways": [
+          765132831
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "dt-browder-jackson-commerce",
+      "from": "dt-browder-jackson-commerce-start",
+      "to": "dt-browder-jackson-commerce-end",
+      "trace": [
+        [
+          455.695,
+          -617.624
+        ],
+        [
+          388.537,
+          -871.347
+        ]
+      ],
+      "ties": [
+        "IN-029",
+        "IN-063"
+      ],
+      "grid": [
+        {
+          "key": "V/9/-1",
+          "name": "Browder",
+          "cl": 4.7244,
+          "cr": 5.0292,
+          "pl": 6.858,
+          "pr": 6.858,
+          "parkL": "none",
+          "parkR": "none",
+          "lanes": 2,
+          "active": true
+        }
+      ],
+      "stationFt": [
+        5649.17,
+        5911.63
+      ],
+      "section": {
+        "provisionalFt": 32,
+        "readings": [
+          {
+            "id": 86962,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 48012,
+            "year": null,
+            "widthFt": 48
+          }
+        ],
+        "access": [
+          {
+            "id": 10008378,
+            "type": "pedestrian"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          86962,
+          48012
+        ],
+        "ways": [
+          10008378
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "estimate-255bcee2af7936-end",
+      "to": "estimate-af0f32eba18d28-start",
+      "ft": 334.43
+    },
+    {
+      "from": "trace-browder-cedars-end",
+      "to": "trace-browder-south-start",
+      "ft": 301.23
+    }
+  ]
+}

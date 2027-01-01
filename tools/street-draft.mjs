@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ browder:['estimate-255bcee2af7936','estimate-af0f32eba18d28','trace-browder-cedars','trace-browder-south','return-browder',null],
  olive:['trace-olive'],
  market:['return-market'],
  martin:[null],
@@ -27,7 +28,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -66,7 +67,10 @@ function add(id){
  if(g.nodes[nodes[0]][1]<g.nodes[nodes.at(-1)][1])nodes.reverse()
  const trace=nodes.map(n=>g.nodes[n])
  const survey=surveys.find(o=>o.id===id)
- const row=id==='estimate-ab983e90e2ed16'?{
+ const row=slug==='browder'&&id.startsWith('estimate-')?{
+  sheets:'1918 directory p. 993 https://texashistory.unt.edu/ark:/67531/metapth806922/m1/989/ and 1944-45 p. 1440 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3213/',
+  note:id==='estimate-255bcee2af7936'?'Savannah heading and Parker to ATSF lead (ordinance index p. 203). Modern line only to Beaumont. Check Sears plat for rail end.':'Estimated line via Belleview and Gano. McKee offset and road access require Sanborn confirmation.'
+ }:id==='estimate-ab983e90e2ed16'?{
   sheets:'1944–45 directory p. 1298 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3075/',
   note:'McKinney then Cedar Springs before Moody. Estimated alignment between shared graph nodes using the modern corridor. Exact 1947 line and access unknown.'
  }:id==='sd-harwood'?{
@@ -131,6 +135,11 @@ if(slug==='olive'){
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const approaches={
+ 'estimate-255bcee2af7936':['Parker to Beaumont',30],
+ 'estimate-af0f32eba18d28':['McKee to Blakeney',20],
+ 'trace-browder-cedars':['Blakeney to Corsicana',28],
+ 'trace-browder-south':['Cadiz to Canton',36],
+ 'return-browder':['Canton to Young',36],
  'dt-olive-elm-pacific':['Elm to Pacific',30],
  'trace-olive':['Pacific to McKinney',44],
  'olive-cedar':['McKinney to Cedar Springs',44],
@@ -171,6 +180,8 @@ const approaches={
 }
 for(const s of segments){
  const m=modern[s.id]
+ // Reject pavement projecting from the other side of an unverified break.
+ if(slug==='browder')m.segments=m.segments.filter(id=>![87885,33070].includes(id))
  if(s.id==='pearl-cedar'){
   m.segments=m.segments.filter(id=>id!==46817)
   assert.deepEqual(m.segments,[109711,109710,62258,46501])
@@ -200,7 +211,10 @@ for(const s of segments){
   const [block,width]=approaches[s.id]||[]
   const positive=pavement.map(p=>p.width_ft).filter(w=>w>0).sort((a,b)=>a-b)
   if(block){
-   if(slug==='pearl'){
+   if(s.id==='return-browder'){
+    assert.equal(width,segments[3].section.provisionalFt)
+    s.basis='Adjacent Cadiz to Canton proxy. Later City Hall site. No period measurement.'
+   }else if(slug==='pearl'){
     assert.equal(width,segments[5].section.provisionalFt)
     s.basis='Adjacent Elm to Pacific model. Divided lanes and modern turns do not establish historical width.'
    }else if(slug==='austin'){
@@ -248,7 +262,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -351,6 +365,15 @@ if(slug==='olive'){
  assert.deepEqual(unmatched.pavement,[46718,60397,60396,46812,47150,47157,118179])
  history[0].note+=' No separate grid profile. Use modern 44695 as a width proxy. Ordinance index pp. 12 and 14 for extension to Elm.'
  history[1].note+=' Compare Cochran in the guide with San Jacinto in the name index. Widening and rename leads on pp. 57-58 and 61 https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=61 . Exclude divided approaches from historical lane counts.'
+}
+if(slug==='browder'){
+ assert.deepEqual(unmatched.pavement,[33714,87885,33070])
+ assert.deepEqual(segments.slice(4,6).map(s=>s.comparison.pavement),[[],[]])
+ assert.deepEqual(segments.at(-1).section.access,[{id:10008378,type:'pedestrian'}])
+ assert.deepEqual(segments.at(-1).ties.sort(),['IN-029','IN-063'])
+ history[0].note+=' Santa Fe listing places the end between Gould and McKee. Dallas 51791 does not reach the tie. See https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=203 .'
+ history[2].note+=' Exclude 33070 toward Corsicana (1962) and 33714 and 87885 at McKee. No proof of continuous access.'
+ history[4].note+=' Modern secondary ways east of the study line do not replace the Marilla control. Check City Hall acquisition plans and index p. 230.'
 }
 // Check each section before copying a visitor draft, including one-block streets.
 for(const s of segments){

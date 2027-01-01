@@ -753,7 +753,7 @@
       "rank": 14,
       "group": 1,
       "street": "Browder",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "Interurban Building and terminal (1500 Jackson / Browder)"
       ],
@@ -771,7 +771,20 @@
         "Register"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "browder",
+      "note": "Check the Santa Fe end against the Sears abandonment plat (ordinance index p. 203). Resolve Beaumont–McKee and Corsicana–Cadiz on D290 sheet 14 and Sanborn, including the unnamed opening. Check City Hall and Commerce access against p. 230 and traffic orders.",
+      "visitor": {
+        "slug": "browder",
+        "name": "Browder Street",
+        "type": "Street",
+        "story": "Browder ran south from Commerce past the Interurban Building and through what became the City Hall site. The 1944–45 guide places its far end on Santa Fe Avenue between Gould and McKee. The map stops at Parker, short of that end.",
+        "limits": "The southern line uses later streets as a guide. Gaps at Beaumont to McKee and Corsicana to Cadiz show where the route is uncertain. The opening south of Corsicana may have had another name. Today’s pedestrian block near Commerce tells us little about traffic in 1947.",
+        "directory": {
+          "label": "Dallas City Directory, 1944–45, p. 1440",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3213/"
+        }
+      }
     },
     {
       "rank": 15,
