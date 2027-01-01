@@ -474,8 +474,17 @@
     },
     {
       "id": "elm-f044",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reviewed",
+      "priority": 20,
+      "reason": "No change to the modeled Elm porch. The 1921 lobby predates the 1928–29 enlargement and its three transoms cannot be assigned to the street doors. Interior reconstruction remains outstanding pending a post-expansion plan and a dated view tied to Elm.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "26f579cf650ef4162b840c85b198499142fb48bb",
+          "evidence": "docs/photogrammetry-f044.md",
+          "scope": "Measured four floor lines in ELM084 and tested their convergence against independent trim. Compared the UTA display description, exterior and F042 counter. Added a lobby diagram, thumbnail, marker and Palace evidence. No defensible 1947 camera or interior geometry. Original private."
+        }
+      ]
     },
     {
       "id": "elm-f045",
