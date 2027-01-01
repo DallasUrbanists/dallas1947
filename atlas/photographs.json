@@ -1361,30 +1361,37 @@
   },
   {
     "id": "elm-f030",
-    "title": "The Melba in the Cinerama era",
-    "date": "Date disputed",
-    "place": "Elm Street",
-    "credit": "UTA Special Collections · Squire Haskins Photography",
+    "title": "Sixth month at the Melba Theatre",
+    "date": "Probably late 1954 · date disputed",
+    "place": "Looking north across Elm at the Melba, 1913 Elm",
+    "credit": "Squire Haskins Photography Inc. · UTA Libraries Special Collections · AR447-B9448 · 20003574",
     "source": "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/3670/",
-    "ratio": 1.2903225806451613,
+    "ratio": 1.288888888888889,
     "light": "Day",
     "seen": [
       [
         "Melba",
-        48,
-        30,
-        "Melba lettering, Cinerama program"
+        48.9,
+        26.9,
+        "MELBA sits below a round M. Five arched windows rise behind the scalloped frame. Look for Melba Lunch under its left end."
+      ],
+      [
+        "Petroleum",
+        4.8,
+        20.2,
+        "At far left the plain vertical piers probably belong to Tower Petroleum, just west of the Melba. Its theater sign is outside the frame."
       ]
     ],
-    "look": "Melba lettering, Cinerama program",
-    "caveat": "UTA lists November 30, 1951 and 1311 Elm. The marquee says sixth month of This Is Cinerama. The Dallas engagement opened July 1, 1954 at 1913 Elm. Exact exposure unknown.",
+    "look": "Read the small line under THIS IS CINERAMA. The sixth month of a run that began July 1, 1954 points to December. The 1961 return lasted only six weeks. Compare the broad front of the marquee here with its narrow end in the view from St. Paul.",
+    "caveat": "UTA lists November 30, 1951 and 1311 Elm. The program conflicts with that date, and the Melba stood at 1913 Elm. Advertising could change ahead of a new month. The day remains unknown. The 1947 model retains the earlier vertical sign and leaves the program blank. Wires cross the upper windows in the model.",
     "rights": "UTA lists CC BY-NC 4.0 alongside limits on personal and educational use. Confirm project use, credit and changes before release.",
     "policy": "https://creativecommons.org/licenses/by-nc/4.0/",
     "ref": "ELM054",
-    "dimensions": "400 × 310",
-    "upgrade": false,
+    "dimensions": "2320 × 1800",
+    "upgrade": true,
     "kind": "Photograph",
-    "evidence": "https://www.incinerama.com/ctcapri.htm"
+    "evidence": "https://www.incinerama.com/ctcapri.htm",
+    "related": "elm-f016"
   },
   {
     "id": "elm-f031",

@@ -203,6 +203,20 @@ module.exports=state=>{
      if(widths.join()!=='0.86,1.82,0.86'||tops.size!==4)throw Error('Palace west sash or pinnacles '+[i,widths,tops.size])
     }
     if(s.name==='Melba'){
+     // F030. Measure the horizontal name on the front panel separately
+     // from the crown, copy rails, vertical sign and two side faces.
+     const [a,b]=SECTIONS.A10.find(r=>r.id==='A10-P05').p.map(([x,z])=>metres({x,z}))
+     const w=Math.hypot(b.x-a.x,b.z-a.z),u=(b.x-a.x)/w,v=(b.z-a.z)/w
+     const xs=[],ys=[]
+     for(let k=0;k<m.p.length;k+=3){
+      const dx=m.p[k]-a.x,dz=m.p[k+2]-a.z,y=m.p[k+1]
+      if(Math.abs(dx*v-dz*u-3.379)>.002||y<5.67||y>6.67)continue
+      xs.push(dx*u+dz*v)
+      ys.push(y)
+     }
+     const span=Math.max(...xs)-Math.min(...xs),rise=Math.max(...ys)-Math.min(...ys)
+     if(!(span>4.78&&span<4.94&&rise>.62&&rise<.68))
+      throw Error('Melba front lettering '+[i,span,rise])
      crest(m.p,1134.27,181,6.05)
      crest(m.p,1149.60,181,6.05)
      const peaks=[0,0]
