@@ -14,7 +14,7 @@ export function streetMaps(read){
  }
  const census='US Census Bureau · National Archives'
  for(const [name,scale,title,id] of [['city',.14,'1950 · City sheets',44271246],['vicinity',.09,'1950 · Dallas vicinity',44271263]]){
-  add('map-sources/'+name+'.webp',title,nara+id,[scale,0,0,scale,27000*scale,9600*scale],[0,0,46000*scale,19200*scale],census)
+  add('map-sources/'+name+'.webp',title,nara+id,[scale,0,0,scale,29000*scale,23000*scale],[0,0,50000*scale,46000*scale],census)
  }
  // Original, higher resolution downtown inset. Source origin is (3490,3850).
  const [a,b,c,d,e,f]=[2.2065958800071,-.127588234936,.170740805503,2.273832493941,-11969.51716352,-10527.75464233]
@@ -35,7 +35,7 @@ export function streetMaps(read){
  for(const [,,name,type,,,paths] of JSON.parse(read('../roadmap/phase0.json')).roads){
   if(/PAPER|CAD ONLY/.test(type))continue
   for(const path of paths){
-   if(path.some((x,i)=>!(i%2)&&x>=-28500&&x<=20500&&Math.abs(path[i+1])<11000))roads.push(path)
+   if(path.some((x,i)=>!(i%2)&&x>=-30000&&x<=22000&&path[i+1]>=-24000&&path[i+1]<=24000))roads.push(path)
   }
  }
  // Layer 2 omits major streets such as Elm. Include both layers from the

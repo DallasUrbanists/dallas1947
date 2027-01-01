@@ -14,7 +14,7 @@ const out='atlas/map-sources/'
   for(const [id,scale] of [['vicinity',.09],['city',.14]]){
    const data=await page.evaluate(async({id,scale})=>{
     const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
-    const x=-27000,y=-9600,w=46000,h=19200
+    const x=-29000,y=-23000,w=50000,h=46000
     canvas.width=w*scale;canvas.height=h*scale
     const ft=.3048,s=scale/ft
     ctx.setTransform(s,0,0,s,-x*scale,-y*scale)
@@ -36,7 +36,7 @@ const out='atlas/map-sources/'
       map.ready(paint);paint()
      })
     }else{
-     for(let j=4;j<=5;j++)for(let i=2;i<=5;i++){
+     for(let j=3;j<=6;j++)for(let i=2;i<=5;i++){
       const img=new Image()
       img.src='data:image/webp;base64,'+await tile('1-'+i+'-'+j)
       await img.decode()
