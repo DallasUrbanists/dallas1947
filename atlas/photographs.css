@@ -120,3 +120,7 @@
 .phSlip{display:grid;place-content:center;height:100%;background:#e4dfcd;color:#21453a;text-align:center;font:600 30px Georgia,serif;letter-spacing:.06em}
 .phSlip small{font:600 12px 'Segoe UI',sans-serif}
 .phInfo summary{cursor:pointer;color:var(--green);font-weight:600}
+.phStairStudy{width:min(100%,540px);margin:20px auto}
+.phStairStudy figcaption{margin-top:8px;line-height:1.45;font-size:15px}
+.phStair{display:block;width:100%;height:auto}
+.phPrint .phStair{position:absolute;inset:0;height:100%;background:#f3eddf}

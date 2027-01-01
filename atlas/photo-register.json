@@ -56,12 +56,17 @@
     },
     {
       "id": "elm-f005",
-      "status": "claimed",
+      "status": "reviewed",
       "priority": 20,
-      "claim": {
-        "owner": "majestic-lobby-e5dac995-a97c-45e8-9dbc-ccf462e4a7de",
-        "until": "2027-01-01T04:44:05.728Z"
-      }
+      "reason": "Interior reconstruction outstanding. The stair lacks a surveyed tie and the 1946–47 remodel lacks a completion date. Seek a dated plan and a second view anchored to the Elm doors.",
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f005.md",
+          "base": "eda1b5be321b3f1c0b4732a673dafce83e2507ca",
+          "scope": "Majestic lobby identification, post marker, original stair diagram and comparison with the municipal chronology. No model, camera or access change. Source held privately."
+        }
+      ]
     },
     {
       "id": "elm-f006",
