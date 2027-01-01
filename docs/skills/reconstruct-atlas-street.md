@@ -334,3 +334,7 @@ Use checkCorridor to pin the distinct pavement and OSM names independently. The 
 ### Test construction years against the mapped sections
 
 Run checkConstruction for a year that could change the interpretation. Live Oak has 26 readings dated 1947. Pin the count and confirm every ID is assigned before discussing the date. A year alone cannot place paving before March 2. At Texas use the optional pavementRun tie to carry a graph corner into the next block within five feet. Do not count a short connector twice.
+
+### Pin both ends of a lost streetcar approach
+
+Use fleetTie on a two-point transit fit. Verify its line numbers and width, match the start to the final graph vertex and compare the other end to the adjacent street draft with checkDraftTie. On State distinguish the short service stub at Hall from the separate curved drive near Haskell. A fitted track endpoint does not confirm public roadway access.

@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ state:[null],
  liveoak:[null],
  corinth:[null],
  seventh:[null],
@@ -56,7 +57,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -925,6 +926,33 @@ if(slug==='liveoak'){
  checkConstruction(1947,26)
  checkTail([29339])
  for(const s of segments)s.basis='44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.'
+}
+
+function fleetTie(id,lines){
+ const raw=fs.readFileSync('roadmap/fleet.js','utf8').split('const fleetGeometry=')[1].split('\n')[0]
+ const links=JSON.parse(raw.trim().replace(/;$/,'')).links.filter(x=>x.id===id)
+ assert.equal(links.length,1)
+ const [link]=links
+ assert.equal(link.method,'tie')
+ assert.deepEqual(link.lines,lines)
+ assert.equal(link.points.length,2)
+ return link
+}
+if(slug==='state'){
+ direction='Fairmount northeast to North Haskell'
+ checkCorridor(['STATE ST'],['State Street'])
+ const source='1934–35 directory https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1922/?q=directories . D35 and D560, routes 5 and 15. Dallas ordinance index p.34.'
+ const path=input.network.roads[input.network.ids.indexOf('estimate-16d758125b3a73')][5]
+ const link=fleetTie('p48-state',[5,15]),end=[3170.512,-9769.512]
+ assert.deepEqual(path.at(-1),link.points[0])
+ checkDraftTie('haskell','Capitol vicinity to State',end,link.points[1],0.001)
+ assert.deepEqual(osm.ways.filter(w=>w.tags.highway==='service').map(w=>w.way).sort((a,b)=>a-b),[9974634,366850490])
+ fittedRun('Fairmount',path,[['Routh',1,46800],['Boll',2,46931],['Worthington',4,46818],['Allen',8,106874,46749,46767],['Clark',11,46733,116464,46741],['Ellis',13,46415,30335],['Hugo',14,30081],['Hall',15,30441],['Surviving stub',16,41561]],source,'Use estimate-16d758125b3a73 along the route stops. Check the Fairmount turn and both faces on paving sheets. Later 1951–2002 pavement is a comparison only. Service way 366850490 follows the stub.')
+ reach('haskell','Surviving stub to North Haskell',[path.at(-1),end],link.width,source,'Use p48-state to the Haskell draft. Check the terminal and Capitol naming on track sheets and index p.34. Reject the bend of service way 9974634 as a through route. No surviving city pavement match.',[])
+ for(const s of segments)s.basis='Streetcar fit p48-state, 44 ft provisional. Curb and sidewalk widths, grades, rails and traffic rules uncertain.'
+ assert.equal(link.width,44)
+ for(const [year,count] of [[1951,1],[1958,2],[1991,3],[1999,4],[2002,3]])checkConstruction(year,count)
+ checkTail([])
 }
 
 if(slug==='seventh'){

@@ -1,0 +1,699 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Fairmount northeast to North Haskell",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "state-routh",
+      "sheets": "1934–35 directory https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1922/?q=directories . D35 and D560, routes 5 and 15. Dallas ordinance index p.34.",
+      "note": "Use estimate-16d758125b3a73 along the route stops. Check the Fairmount turn and both faces on paving sheets. Later 1951–2002 pavement is a comparison only. Service way 366850490 follows the stub.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "state-boll",
+      "sheets": "1934–35 directory https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1922/?q=directories . D35 and D560, routes 5 and 15. Dallas ordinance index p.34.",
+      "note": "Use estimate-16d758125b3a73 along the route stops. Check the Fairmount turn and both faces on paving sheets. Later 1951–2002 pavement is a comparison only. Service way 366850490 follows the stub.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "state-worthington",
+      "sheets": "1934–35 directory https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1922/?q=directories . D35 and D560, routes 5 and 15. Dallas ordinance index p.34.",
+      "note": "Use estimate-16d758125b3a73 along the route stops. Check the Fairmount turn and both faces on paving sheets. Later 1951–2002 pavement is a comparison only. Service way 366850490 follows the stub.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "state-allen",
+      "sheets": "1934–35 directory https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1922/?q=directories . D35 and D560, routes 5 and 15. Dallas ordinance index p.34.",
+      "note": "Use estimate-16d758125b3a73 along the route stops. Check the Fairmount turn and both faces on paving sheets. Later 1951–2002 pavement is a comparison only. Service way 366850490 follows the stub.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "state-clark",
+      "sheets": "1934–35 directory https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1922/?q=directories . D35 and D560, routes 5 and 15. Dallas ordinance index p.34.",
+      "note": "Use estimate-16d758125b3a73 along the route stops. Check the Fairmount turn and both faces on paving sheets. Later 1951–2002 pavement is a comparison only. Service way 366850490 follows the stub.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "state-ellis",
+      "sheets": "1934–35 directory https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1922/?q=directories . D35 and D560, routes 5 and 15. Dallas ordinance index p.34.",
+      "note": "Use estimate-16d758125b3a73 along the route stops. Check the Fairmount turn and both faces on paving sheets. Later 1951–2002 pavement is a comparison only. Service way 366850490 follows the stub.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "state-hugo",
+      "sheets": "1934–35 directory https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1922/?q=directories . D35 and D560, routes 5 and 15. Dallas ordinance index p.34.",
+      "note": "Use estimate-16d758125b3a73 along the route stops. Check the Fairmount turn and both faces on paving sheets. Later 1951–2002 pavement is a comparison only. Service way 366850490 follows the stub.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "state-hall",
+      "sheets": "1934–35 directory https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1922/?q=directories . D35 and D560, routes 5 and 15. Dallas ordinance index p.34.",
+      "note": "Use estimate-16d758125b3a73 along the route stops. Check the Fairmount turn and both faces on paving sheets. Later 1951–2002 pavement is a comparison only. Service way 366850490 follows the stub.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "state-surviving-stub",
+      "sheets": "1934–35 directory https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1922/?q=directories . D35 and D560, routes 5 and 15. Dallas ordinance index p.34.",
+      "note": "Use estimate-16d758125b3a73 along the route stops. Check the Fairmount turn and both faces on paving sheets. Later 1951–2002 pavement is a comparison only. Service way 366850490 follows the stub.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "state-haskell",
+      "sheets": "1934–35 directory https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1922/?q=directories . D35 and D560, routes 5 and 15. Dallas ordinance index p.34.",
+      "note": "Use p48-state to the Haskell draft. Check the terminal and Capitol naming on track sheets and index p.34. Reject the bend of service way 9974634 as a through route. No surviving city pavement match.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "state-routh",
+      "from": "state-routh-start",
+      "to": "state-routh-end",
+      "trace": [
+        [
+          -457,
+          -6173
+        ],
+        [
+          -208,
+          -6422
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-16d758125b3a73",
+          "estimate-7cda447f0b0c42"
+        ],
+        [
+          "estimate-16d758125b3a73",
+          "estimate-93e47c867c576f"
+        ]
+      ],
+      "basis": "Streetcar fit p48-state, 44 ft provisional. Curb and sidewalk widths, grades, rails and traffic rules uncertain.",
+      "stationFt": [
+        0,
+        352.14
+      ],
+      "section": {
+        "block": "Fairmount to Routh",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46800,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 1433543972,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46800
+        ],
+        "ways": [
+          1433543972
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "state-boll",
+      "from": "state-boll-start",
+      "to": "state-boll-end",
+      "trace": [
+        [
+          -208,
+          -6422
+        ],
+        [
+          38,
+          -6664
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-16d758125b3a73",
+          "estimate-93e47c867c576f"
+        ],
+        [
+          "estimate-16d758125b3a73",
+          "estimate-73a77d5e3155a5"
+        ]
+      ],
+      "basis": "Streetcar fit p48-state, 44 ft provisional. Curb and sidewalk widths, grades, rails and traffic rules uncertain.",
+      "stationFt": [
+        352.14,
+        697.22
+      ],
+      "section": {
+        "block": "Routh to Boll",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46931,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 1433543971,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46931
+        ],
+        "ways": [
+          1433543971
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "state-worthington",
+      "from": "state-worthington-start",
+      "to": "state-worthington-end",
+      "trace": [
+        [
+          38,
+          -6664
+        ],
+        [
+          256,
+          -6875
+        ],
+        [
+          283,
+          -6894
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-16d758125b3a73",
+          "estimate-73a77d5e3155a5"
+        ],
+        [],
+        [
+          "estimate-16d758125b3a73",
+          "estimate-d5cfe313201520"
+        ]
+      ],
+      "basis": "Streetcar fit p48-state, 44 ft provisional. Curb and sidewalk widths, grades, rails and traffic rules uncertain.",
+      "stationFt": [
+        697.22,
+        1033.62
+      ],
+      "section": {
+        "block": "Boll to Worthington",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46818,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 1433543971,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46818
+        ],
+        "ways": [
+          1433543971
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "state-allen",
+      "from": "state-allen-start",
+      "to": "state-allen-end",
+      "trace": [
+        [
+          283,
+          -6894
+        ],
+        [
+          330,
+          -6940
+        ],
+        [
+          335,
+          -6945
+        ],
+        [
+          424,
+          -7031
+        ],
+        [
+          559,
+          -7164
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-16d758125b3a73",
+          "estimate-d5cfe313201520"
+        ],
+        [],
+        [],
+        [],
+        [
+          "estimate-16d758125b3a73",
+          "estimate-8acba4d290dbc7"
+        ]
+      ],
+      "basis": "Streetcar fit p48-state, 44 ft provisional. Curb and sidewalk widths, grades, rails and traffic rules uncertain.",
+      "stationFt": [
+        1033.62,
+        1419.73
+      ],
+      "section": {
+        "block": "Worthington to Allen",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 106874,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 46749,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 46767,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9974636,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          106874,
+          46749,
+          46767
+        ],
+        "ways": [
+          9974636
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "state-clark",
+      "from": "state-clark-start",
+      "to": "state-clark-end",
+      "trace": [
+        [
+          559,
+          -7164
+        ],
+        [
+          719,
+          -7327
+        ],
+        [
+          749,
+          -7356
+        ],
+        [
+          850,
+          -7453
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-16d758125b3a73",
+          "estimate-8acba4d290dbc7"
+        ],
+        [],
+        [],
+        [
+          "estimate-16d758125b3a73",
+          "estimate-4fc4a0df6ab99f"
+        ]
+      ],
+      "basis": "Streetcar fit p48-state, 44 ft provisional. Curb and sidewalk widths, grades, rails and traffic rules uncertain.",
+      "stationFt": [
+        1419.73,
+        1829.9
+      ],
+      "section": {
+        "block": "Allen to Clark",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46733,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 116464,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 46741,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9974636,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46733,
+          116464,
+          46741
+        ],
+        "ways": [
+          9974636
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "state-ellis",
+      "from": "state-ellis-start",
+      "to": "state-ellis-end",
+      "trace": [
+        [
+          850,
+          -7453
+        ],
+        [
+          970,
+          -7576
+        ],
+        [
+          1149,
+          -7752
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-16d758125b3a73",
+          "estimate-4fc4a0df6ab99f"
+        ],
+        [],
+        [
+          "estimate-16d758125b3a73",
+          "estimate-e7dc9fb31a692d"
+        ]
+      ],
+      "basis": "Streetcar fit p48-state, 44 ft provisional. Curb and sidewalk widths, grades, rails and traffic rules uncertain.",
+      "stationFt": [
+        1829.9,
+        2252.77
+      ],
+      "section": {
+        "block": "Clark to Ellis",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46415,
+            "year": 2025,
+            "widthFt": 34
+          },
+          {
+            "id": 30335,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 9974636,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46415,
+          30335
+        ],
+        "ways": [
+          9974636
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "state-hugo",
+      "from": "state-hugo-start",
+      "to": "state-hugo-end",
+      "trace": [
+        [
+          1149,
+          -7752
+        ],
+        [
+          1387,
+          -7985
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-16d758125b3a73",
+          "estimate-e7dc9fb31a692d"
+        ],
+        [
+          "estimate-16d758125b3a73",
+          "estimate-8b3efc70043ab0"
+        ]
+      ],
+      "basis": "Streetcar fit p48-state, 44 ft provisional. Curb and sidewalk widths, grades, rails and traffic rules uncertain.",
+      "stationFt": [
+        2252.77,
+        2585.84
+      ],
+      "section": {
+        "block": "Ellis to Hugo",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30081,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 9974636,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30081
+        ],
+        "ways": [
+          9974636
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "state-hall",
+      "from": "state-hall-start",
+      "to": "state-hall-end",
+      "trace": [
+        [
+          1387,
+          -7985
+        ],
+        [
+          1597,
+          -8196
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-16d758125b3a73",
+          "estimate-8b3efc70043ab0"
+        ],
+        [
+          "estimate-16d758125b3a73",
+          "restore-613caa9e3f4ba1"
+        ]
+      ],
+      "basis": "Streetcar fit p48-state, 44 ft provisional. Curb and sidewalk widths, grades, rails and traffic rules uncertain.",
+      "stationFt": [
+        2585.84,
+        2883.53
+      ],
+      "section": {
+        "block": "Hugo to Hall",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30441,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 230896268,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30441
+        ],
+        "ways": [
+          230896268
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "state-surviving-stub",
+      "from": "state-surviving-stub-start",
+      "to": "state-surviving-stub-end",
+      "trace": [
+        [
+          1597,
+          -8196
+        ],
+        [
+          1655,
+          -8254
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-16d758125b3a73",
+          "restore-613caa9e3f4ba1"
+        ],
+        [
+          "estimate-16d758125b3a73"
+        ]
+      ],
+      "basis": "Streetcar fit p48-state, 44 ft provisional. Curb and sidewalk widths, grades, rails and traffic rules uncertain.",
+      "stationFt": [
+        2883.53,
+        2965.55
+      ],
+      "section": {
+        "block": "Hall to Surviving stub",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41561,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 366850490,
+            "type": "service"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41561
+        ],
+        "ways": [
+          366850490
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "state-haskell",
+      "from": "state-haskell-start",
+      "to": "state-haskell-end",
+      "trace": [
+        [
+          1655,
+          -8254
+        ],
+        [
+          3170.512,
+          -9769.512
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-16d758125b3a73"
+        ],
+        []
+      ],
+      "basis": "Streetcar fit p48-state, 44 ft provisional. Curb and sidewalk widths, grades, rails and traffic rules uncertain.",
+      "stationFt": [
+        2965.55,
+        5108.81
+      ],
+      "section": {
+        "block": "Surviving stub to North Haskell",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 9974634,
+            "type": "service"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          9974634
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}
