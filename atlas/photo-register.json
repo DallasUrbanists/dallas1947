@@ -502,12 +502,17 @@
     },
     {
       "id": "elm-f046",
-      "status": "claimed",
+      "status": "reviewed",
       "priority": 20,
-      "claim": {
-        "owner": "palace-campaign-3ddf25f1-c857-4570-99e5-dd4f712bb9c3",
-        "until": "2027-01-02T00:46:06.622Z"
-      }
+      "reason": "The seated figure belongs to the 1926 film campaign. F029 confirms the early nameplate. F017 and F001 show a different frontage before March 1947. Keep the existing Palace. A dated elevation or a wider view would be needed to locate the supports or fit a camera.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "efc1cfdb93b1fdd0c91eee3601827587fc5be516",
+          "evidence": "docs/photogrammetry-f046.md",
+          "scope": "Measured the marquee against F029, checked the lettering and later Palace front. Added diagram, thumbnail, nameplate marker and reciprocal links without replacing the F017 comparison. No roof identification or geometry change. Source private."
+        }
+      ]
     },
     {
       "id": "elm-f047",

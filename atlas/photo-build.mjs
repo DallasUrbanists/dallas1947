@@ -45,15 +45,16 @@ export function photoCollection(buildings,survey){
    assert(allowed.has(key)&&!keys.has(key)&&hint&&x>0&&x<100&&y>0&&y<100,id+' / '+key)
    keys.add(key)
   }
-  const {rights,policy,ref,dimensions,upgrade,kind,related,evidence}=row
+  const {rights,policy,ref,dimensions,upgrade,kind,related,companion,evidence}=row
   if(evidence)assert(evidence.startsWith('https://'))
   assert(rights&&policy.startsWith('https://')&&ref&&kind)
-  const entry={id,title,date,place,source,credit,look,caveat,light,ratio,seen,rights,policy,ref,dimensions,upgrade,kind,related,evidence}
+  const entry={id,title,date,place,source,credit,look,caveat,light,ratio,seen,rights,policy,ref,dimensions,upgrade,kind,related,companion,evidence}
   if(!Object.hasOwn(cameras,id))return entry
   const read=size=>'data:image/jpeg;base64,'+fs.readFileSync(file('comparisons/'+id+size+'.jpg')).toString('base64')
   return {...entry,model:read(''),thumb:read('-small')}
  })
  for(const v of views)if(v.related)assert(ids.has(v.related)&&v.id!==v.related)
+ for(const v of views)if(v.companion)assert(v.companion!==v.related&&views.find(w=>w.id===v.companion)?.related===v.id)
  for(const id in cameras)assert(ids.has(id))
  return {sites,views}
 }
