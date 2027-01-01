@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ lindsley:[null],
  colonial:[null],
  colorado:[null],
  cedarsprings:[null],
@@ -50,7 +51,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','cedarsprings','colorado','colonial','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','cedarsprings','colorado','colonial','lindsley','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -727,6 +728,37 @@ if(slug==='colonial'){
  for(const s of segments.slice(-3)){s.width=36;s.basis='36 ft modern two-way pavement proxy only. Period curb lines, grade, walks and access uncertain.'}
 }
 
+function checkTail(ids){
+ const matched=new Set(segments.flatMap(s=>s.ids))
+ assert.deepEqual(city.pavement.map(p=>p.sb_id).filter(id=>!matched.has(id)).sort((a,b)=>a-b),ids,'Review unused pavement beyond the model or at offsets')
+}
+if(slug==='lindsley'){
+ direction='Carroll northeast to the 7000 block'
+ checkRoadCoverage()
+ checkNamedWays(/^Lindsley Avenue$/)
+ const src='D301/8+9 block 29, D444/D457. D35, D36 and D560 routes 17 and 18. Ordinance index pp.36,71,165,177. Directory 1944â€“45 at 4719 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2748/'
+ const path=id=>input.network.roads[input.network.ids.indexOf('estimate-'+id)][5]
+ const west=path('a799f2fb4209ba'),east=path('4f1c67eeae2491'),lost=JSON.parse(fs.readFileSync('roadmap/restored.json')).find(r=>r[0]==='Lindsley')[1]
+ checkVertex('parry','carroll',west[0])
+ assert.deepEqual(west.at(-1),lost[0])
+ assert.deepEqual(lost.at(-1),east[0])
+ const to=chain('Carroll',west[0],src,'Use the Parry tie and restored Bank diagonal. Check the Carroll turn and both faces against track sheets. Omit later freeway ramps and check Munger grade on pre-freeway plans. Zero on 44522 is unknown.')
+ to('Bank',lost[0],[31624],west.slice(1,-1))
+ to('Caldwell',lost[1],[43194,43195])
+ to('Fitzhugh',lost[2],[31313])
+ to('Munger',east[5],[30949,45041,45042,41834,41835],east.slice(1,5))
+ to('St Mary',east[8],[44522,65965,65966],east.slice(6,8))
+ to('Henderson',east[14],[30585],east.slice(9,14))
+ to('Fairview',east.at(-1),[44146],east.slice(15,-1))
+ to('Graham',proxy(30782).at(-1),[30782],proxy(30782).slice(1,-1))
+ const outer='1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.'
+ pavementRun('Graham',[['Beacon',30203],['Wayne',30606,88235],['Parkview',30515,88234],['Grandview',30183,88233],['Mt Auburn',30355,88232],['Martinique',88231,29870],['Glasgow',88230,29965],['Cristler',88229,30219],['Cameron',88228,30154],['Valencia',30111],['Cordova',88227,29730],['Clermont',88226,29785],['Monte Vista',88225,29651]],outer,'Follow the listed order with Dallas bends. Check the route 18 turn at Fairview and 17 terminal on operating sheets. Verify Clermont and the month of 1947 paving on assessment rolls.')
+ checkVertex('beacon','lindsley',proxy(30203).at(-1),5)
+ pavementRun('Monte Vista',[['Newell',88224,29210],['Blair',88223,41118],['Tenison Memorial approach',29645]],outer,'Use the next crossing to bound frontage beyond Blair. Check the last lot on a 1947 plat. Exclude the 1951 approach to Shadyside and the renamed Elmwood, Gastonwood and Drive entries.')
+ for(const s of segments.slice(-3)){s.width=40;s.basis='40 ft Dallas pavement proxy. No track extension assumed. Period curbs, walks, grade and access unknown.'}
+ checkTail([29668,107146,109624])
+}
+
 if(slug==='cole'){
  direction='Cedar Springs toward Harvard'
  checkRoadCoverage()
@@ -941,7 +973,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={colonial:[298.21,217.59],colorado:[],cedarsprings:[1522.66],cole:[239.71],matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={lindsley:[],colonial:[298.21,217.59],colorado:[],cedarsprings:[1522.66],cole:[239.71],matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)

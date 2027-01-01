@@ -295,3 +295,7 @@ At Beckley reverse the West Colorado paths and follow the East records forward. 
 ### Check a lost crossing against a surviving stub
 
 At Colonial compare the Lenway tie in both restored lines with the route 2 fit. Keep 110852 unmatched and test that the park approach has neither pavement nor OSM matches. Check zero readings separately at Hatcher. Compare listings on both sides of a terminal before extrapolating the streetcar line.
+
+### Check the last listed house beyond the terminal
+
+At Lindsley compare 7007 on both sides of 1947. Bound the last block separately from the Monte Vista car stop. Run checkTail with the sorted unused pavement IDs, including 29668, 107146 and 109624. Test the first and last listing across each offset before extending the trace.

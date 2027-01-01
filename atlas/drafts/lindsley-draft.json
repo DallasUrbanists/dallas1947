@@ -1,0 +1,1810 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      109624,
+      107146,
+      29668
+    ],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Carroll northeast to the 7000 block",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "lindsley-bank",
+      "sheets": "D301/8+9 block 29, D444/D457. D35, D36 and D560 routes 17 and 18. Ordinance index pp.36,71,165,177. Directory 1944â€“45 at 4719 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2748/",
+      "note": "Use the Parry tie and restored Bank diagonal. Check the Carroll turn and both faces against track sheets. Omit later freeway ramps and check Munger grade on pre-freeway plans. Zero on 44522 is unknown.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-caldwell",
+      "sheets": "D301/8+9 block 29, D444/D457. D35, D36 and D560 routes 17 and 18. Ordinance index pp.36,71,165,177. Directory 1944â€“45 at 4719 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2748/",
+      "note": "Use the Parry tie and restored Bank diagonal. Check the Carroll turn and both faces against track sheets. Omit later freeway ramps and check Munger grade on pre-freeway plans. Zero on 44522 is unknown.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-fitzhugh",
+      "sheets": "D301/8+9 block 29, D444/D457. D35, D36 and D560 routes 17 and 18. Ordinance index pp.36,71,165,177. Directory 1944â€“45 at 4719 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2748/",
+      "note": "Use the Parry tie and restored Bank diagonal. Check the Carroll turn and both faces against track sheets. Omit later freeway ramps and check Munger grade on pre-freeway plans. Zero on 44522 is unknown.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-munger",
+      "sheets": "D301/8+9 block 29, D444/D457. D35, D36 and D560 routes 17 and 18. Ordinance index pp.36,71,165,177. Directory 1944â€“45 at 4719 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2748/",
+      "note": "Use the Parry tie and restored Bank diagonal. Check the Carroll turn and both faces against track sheets. Omit later freeway ramps and check Munger grade on pre-freeway plans. Zero on 44522 is unknown.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-st-mary",
+      "sheets": "D301/8+9 block 29, D444/D457. D35, D36 and D560 routes 17 and 18. Ordinance index pp.36,71,165,177. Directory 1944â€“45 at 4719 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2748/",
+      "note": "Use the Parry tie and restored Bank diagonal. Check the Carroll turn and both faces against track sheets. Omit later freeway ramps and check Munger grade on pre-freeway plans. Zero on 44522 is unknown.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-henderson",
+      "sheets": "D301/8+9 block 29, D444/D457. D35, D36 and D560 routes 17 and 18. Ordinance index pp.36,71,165,177. Directory 1944â€“45 at 4719 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2748/",
+      "note": "Use the Parry tie and restored Bank diagonal. Check the Carroll turn and both faces against track sheets. Omit later freeway ramps and check Munger grade on pre-freeway plans. Zero on 44522 is unknown.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-fairview",
+      "sheets": "D301/8+9 block 29, D444/D457. D35, D36 and D560 routes 17 and 18. Ordinance index pp.36,71,165,177. Directory 1944â€“45 at 4719 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2748/",
+      "note": "Use the Parry tie and restored Bank diagonal. Check the Carroll turn and both faces against track sheets. Omit later freeway ramps and check Munger grade on pre-freeway plans. Zero on 44522 is unknown.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-graham",
+      "sheets": "D301/8+9 block 29, D444/D457. D35, D36 and D560 routes 17 and 18. Ordinance index pp.36,71,165,177. Directory 1944â€“45 at 4719 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2748/",
+      "note": "Use the Parry tie and restored Bank diagonal. Check the Carroll turn and both faces against track sheets. Omit later freeway ramps and check Munger grade on pre-freeway plans. Zero on 44522 is unknown.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-beacon",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Follow the listed order with Dallas bends. Check the route 18 turn at Fairview and 17 terminal on operating sheets. Verify Clermont and the month of 1947 paving on assessment rolls.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-wayne",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Follow the listed order with Dallas bends. Check the route 18 turn at Fairview and 17 terminal on operating sheets. Verify Clermont and the month of 1947 paving on assessment rolls.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-parkview",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Follow the listed order with Dallas bends. Check the route 18 turn at Fairview and 17 terminal on operating sheets. Verify Clermont and the month of 1947 paving on assessment rolls.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-grandview",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Follow the listed order with Dallas bends. Check the route 18 turn at Fairview and 17 terminal on operating sheets. Verify Clermont and the month of 1947 paving on assessment rolls.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-mt-auburn",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Follow the listed order with Dallas bends. Check the route 18 turn at Fairview and 17 terminal on operating sheets. Verify Clermont and the month of 1947 paving on assessment rolls.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-martinique",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Follow the listed order with Dallas bends. Check the route 18 turn at Fairview and 17 terminal on operating sheets. Verify Clermont and the month of 1947 paving on assessment rolls.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-glasgow",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Follow the listed order with Dallas bends. Check the route 18 turn at Fairview and 17 terminal on operating sheets. Verify Clermont and the month of 1947 paving on assessment rolls.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-cristler",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Follow the listed order with Dallas bends. Check the route 18 turn at Fairview and 17 terminal on operating sheets. Verify Clermont and the month of 1947 paving on assessment rolls.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-cameron",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Follow the listed order with Dallas bends. Check the route 18 turn at Fairview and 17 terminal on operating sheets. Verify Clermont and the month of 1947 paving on assessment rolls.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-valencia",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Follow the listed order with Dallas bends. Check the route 18 turn at Fairview and 17 terminal on operating sheets. Verify Clermont and the month of 1947 paving on assessment rolls.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-cordova",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Follow the listed order with Dallas bends. Check the route 18 turn at Fairview and 17 terminal on operating sheets. Verify Clermont and the month of 1947 paving on assessment rolls.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-clermont",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Follow the listed order with Dallas bends. Check the route 18 turn at Fairview and 17 terminal on operating sheets. Verify Clermont and the month of 1947 paving on assessment rolls.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-monte-vista",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Follow the listed order with Dallas bends. Check the route 18 turn at Fairview and 17 terminal on operating sheets. Verify Clermont and the month of 1947 paving on assessment rolls.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-newell",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Use the next crossing to bound frontage beyond Blair. Check the last lot on a 1947 plat. Exclude the 1951 approach to Shadyside and the renamed Elmwood, Gastonwood and Drive entries.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-blair",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Use the next crossing to bound frontage beyond Blair. Check the last lot on a 1947 plat. Exclude the 1951 approach to Shadyside and the renamed Elmwood, Gastonwood and Drive entries.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "lindsley-tenison-memorial-approach",
+      "sheets": "1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/ through Blair and 7014. Compare 1955 at 7007 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/365/ . D35 and D560.",
+      "note": "Use the next crossing to bound frontage beyond Blair. Check the last lot on a 1947 plat. Exclude the 1951 approach to Shadyside and the renamed Elmwood, Gastonwood and Drive entries.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "lindsley-bank",
+      "from": "lindsley-bank-start",
+      "to": "lindsley-bank-end",
+      "trace": [
+        [
+          11632,
+          -3329
+        ],
+        [
+          11720,
+          -3457
+        ],
+        [
+          11749.46,
+          -3499.75
+        ],
+        [
+          11867.05,
+          -3670.41
+        ],
+        [
+          11915,
+          -3740
+        ],
+        [
+          11970,
+          -3818
+        ],
+        [
+          11983,
+          -3842
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-85850194f26fa1",
+          "estimate-a799f2fb4209ba",
+          "estimate-d65f7b32b9b7cf"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "estimate-a799f2fb4209ba",
+          "restore-18b7d06b500a37",
+          "restore-bed742d1dfba74"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        0,
+        621.74
+      ],
+      "section": {
+        "block": "Carroll to Bank",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31624,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9998574,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31624
+        ],
+        "ways": [
+          9998574
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-caldwell",
+      "from": "lindsley-caldwell-start",
+      "to": "lindsley-caldwell-end",
+      "trace": [
+        [
+          11983,
+          -3842
+        ],
+        [
+          12377,
+          -4233
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-a799f2fb4209ba",
+          "restore-18b7d06b500a37",
+          "restore-bed742d1dfba74"
+        ],
+        [
+          "restore-18b7d06b500a37",
+          "restore-47deea420a5c53"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        621.74,
+        1176.83
+      ],
+      "section": {
+        "block": "Bank to Caldwell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 43194,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 43195,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9998574,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43194,
+          43195
+        ],
+        "ways": [
+          9998574
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-fitzhugh",
+      "from": "lindsley-fitzhugh-start",
+      "to": "lindsley-fitzhugh-end",
+      "trace": [
+        [
+          12377,
+          -4233
+        ],
+        [
+          12807,
+          -4655
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-18b7d06b500a37",
+          "restore-47deea420a5c53"
+        ],
+        [
+          "estimate-4f1c67eeae2491",
+          "restore-18b7d06b500a37",
+          "restore-b98018e5871f38"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        1176.83,
+        1779.31
+      ],
+      "section": {
+        "block": "Caldwell to Fitzhugh",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31313,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9998574,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31313
+        ],
+        "ways": [
+          9998574
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-munger",
+      "from": "lindsley-munger-start",
+      "to": "lindsley-munger-end",
+      "trace": [
+        [
+          12807,
+          -4655
+        ],
+        [
+          12904,
+          -4755
+        ],
+        [
+          12958,
+          -4807
+        ],
+        [
+          13039,
+          -4885
+        ],
+        [
+          13162,
+          -5004
+        ],
+        [
+          13233,
+          -5075
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-4f1c67eeae2491",
+          "restore-18b7d06b500a37",
+          "restore-b98018e5871f38"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          "estimate-4f1c67eeae2491",
+          "estimate-847541fa1c4632"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        1779.31,
+        2377.59
+      ],
+      "section": {
+        "block": "Fitzhugh to Munger",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30949,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 45041,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 45042,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 41834,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 41835,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1287892056,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30949,
+          45041,
+          45042,
+          41834,
+          41835
+        ],
+        "ways": [
+          1287892056
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-st-mary",
+      "from": "lindsley-st-mary-start",
+      "to": "lindsley-st-mary-end",
+      "trace": [
+        [
+          13233,
+          -5075
+        ],
+        [
+          13266,
+          -5106
+        ],
+        [
+          13464,
+          -5298
+        ],
+        [
+          13663,
+          -5492
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-4f1c67eeae2491",
+          "estimate-847541fa1c4632"
+        ],
+        [],
+        [],
+        [
+          "estimate-4f1c67eeae2491",
+          "estimate-59a2a7c0806d71"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2377.59,
+        2976.59
+      ],
+      "section": {
+        "block": "Munger to St Mary",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44522,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 65965,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 65966,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          },
+          {
+            "id": 1034499554,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44522,
+          65965,
+          65966
+        ],
+        "ways": [
+          981144212,
+          1034499554
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-henderson",
+      "from": "lindsley-henderson-start",
+      "to": "lindsley-henderson-end",
+      "trace": [
+        [
+          13663,
+          -5492
+        ],
+        [
+          13826,
+          -5650
+        ],
+        [
+          13852.04,
+          -5676.04
+        ],
+        [
+          13953,
+          -5777
+        ],
+        [
+          13978,
+          -5802
+        ],
+        [
+          14013,
+          -5826
+        ],
+        [
+          14049,
+          -5850
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-4f1c67eeae2491",
+          "estimate-59a2a7c0806d71"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2976.59,
+        3504.27
+      ],
+      "section": {
+        "block": "St Mary to Henderson",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30585,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30585
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-fairview",
+      "from": "lindsley-fairview-start",
+      "to": "lindsley-fairview-end",
+      "trace": [
+        [
+          14049,
+          -5850
+        ],
+        [
+          14095,
+          -5878
+        ],
+        [
+          14132,
+          -5904
+        ],
+        [
+          14161,
+          -5927
+        ],
+        [
+          14189,
+          -5953
+        ],
+        [
+          14221,
+          -5985
+        ],
+        [
+          14257.97,
+          -6025.86
+        ],
+        [
+          14259,
+          -6027
+        ],
+        [
+          14445,
+          -6227
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "car-mount-1",
+          "car-view-1",
+          "estimate-4f1c67eeae2491"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3504.27,
+        4053.58
+      ],
+      "section": {
+        "block": "Henderson to Fairview",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44146,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44146
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-graham",
+      "from": "lindsley-graham-start",
+      "to": "lindsley-graham-end",
+      "trace": [
+        [
+          14445,
+          -6227
+        ],
+        [
+          14851.127,
+          -6667.896
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-mount-1",
+          "car-view-1",
+          "estimate-4f1c67eeae2491"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        4053.58,
+        4653.02
+      ],
+      "section": {
+        "block": "Fairview to Graham",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30782,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30782
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-beacon",
+      "from": "lindsley-beacon-start",
+      "to": "lindsley-beacon-end",
+      "trace": [
+        [
+          14851.127,
+          -6667.896
+        ],
+        [
+          15090.163,
+          -6924.202
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "stationFt": [
+        4653.02,
+        5003.49
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Graham to Beacon",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30203,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30203
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-wayne",
+      "from": "lindsley-wayne-start",
+      "to": "lindsley-wayne-end",
+      "trace": [
+        [
+          15090.163,
+          -6924.202
+        ],
+        [
+          15211.294,
+          -7055.121
+        ],
+        [
+          15329.229,
+          -7182.583
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        5003.49,
+        5355.5
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Beacon to Wayne",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30606,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 88235,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30606,
+          88235
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-parkview",
+      "from": "lindsley-parkview-start",
+      "to": "lindsley-parkview-end",
+      "trace": [
+        [
+          15329.229,
+          -7182.583
+        ],
+        [
+          15449.039,
+          -7312.118
+        ],
+        [
+          15567.988,
+          -7440.672
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        5355.5,
+        5707.09
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Wayne to Parkview",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30515,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 88234,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30515,
+          88234
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-grandview",
+      "from": "lindsley-grandview-start",
+      "to": "lindsley-grandview-end",
+      "trace": [
+        [
+          15567.988,
+          -7440.672
+        ],
+        [
+          15686.599,
+          -7567.515
+        ],
+        [
+          15805.056,
+          -7694.177
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        5707.09,
+        6054.18
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Parkview to Grandview",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30183,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 88233,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30183,
+          88233
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-mt-auburn",
+      "from": "lindsley-mt-auburn-start",
+      "to": "lindsley-mt-auburn-end",
+      "trace": [
+        [
+          15805.056,
+          -7694.177
+        ],
+        [
+          15923.852,
+          -7823.021
+        ],
+        [
+          16042.217,
+          -7951.429
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        6054.18,
+        6404.07
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Grandview to Mt Auburn",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30355,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 88232,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30355,
+          88232
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-martinique",
+      "from": "lindsley-martinique-start",
+      "to": "lindsley-martinique-end",
+      "trace": [
+        [
+          16042.217,
+          -7951.429
+        ],
+        [
+          16162.396,
+          -8081.292
+        ],
+        [
+          16279.839,
+          -8207.59
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        6404.07,
+        6753.47
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Mt Auburn to Martinique",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88231,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 29870,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88231,
+          29870
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-glasgow",
+      "from": "lindsley-glasgow-start",
+      "to": "lindsley-glasgow-end",
+      "trace": [
+        [
+          16279.839,
+          -8207.59
+        ],
+        [
+          16400.847,
+          -8337.526
+        ],
+        [
+          16517.737,
+          -8463.059
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        6753.47,
+        7102.56
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Martinique to Glasgow",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88230,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 29965,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88230,
+          29965
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-cristler",
+      "from": "lindsley-cristler-start",
+      "to": "lindsley-cristler-end",
+      "trace": [
+        [
+          16517.737,
+          -8463.059
+        ],
+        [
+          16630.447,
+          -8585.427
+        ],
+        [
+          16738.392,
+          -8702.592
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        7102.56,
+        7428.23
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Glasgow to Cristler",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88229,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 30219,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88229,
+          30219
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-cameron",
+      "from": "lindsley-cameron-start",
+      "to": "lindsley-cameron-end",
+      "trace": [
+        [
+          16738.392,
+          -8702.592
+        ],
+        [
+          16848.244,
+          -8820.338
+        ],
+        [
+          16954.929,
+          -8934.701
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        7428.23,
+        7745.66
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Cristler to Cameron",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88228,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 30154,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88228,
+          30154
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-valencia",
+      "from": "lindsley-valencia-start",
+      "to": "lindsley-valencia-end",
+      "trace": [
+        [
+          16954.929,
+          -8934.701
+        ],
+        [
+          17182.254,
+          -9156.113
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "stationFt": [
+        7745.66,
+        8063
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Cameron to Valencia",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30111,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30111
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-cordova",
+      "from": "lindsley-cordova-start",
+      "to": "lindsley-cordova-end",
+      "trace": [
+        [
+          17182.254,
+          -9156.113
+        ],
+        [
+          17302.464,
+          -9273.495
+        ],
+        [
+          17423.81,
+          -9392.006
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        8063,
+        8400.63
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Valencia to Cordova",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88227,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 29730,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88227,
+          29730
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-clermont",
+      "from": "lindsley-clermont-start",
+      "to": "lindsley-clermont-end",
+      "trace": [
+        [
+          17423.81,
+          -9392.006
+        ],
+        [
+          17543.866,
+          -9506.369
+        ],
+        [
+          17668.317,
+          -9624.916
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        8400.63,
+        8738.31
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Cordova to Clermont",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88226,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 29785,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88226,
+          29785
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-monte-vista",
+      "from": "lindsley-monte-vista-start",
+      "to": "lindsley-monte-vista-end",
+      "trace": [
+        [
+          17668.317,
+          -9624.916
+        ],
+        [
+          17787.696,
+          -9739.825
+        ],
+        [
+          17909.842,
+          -9857.389
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        8738.31,
+        9073.54
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Clermont to Monte Vista",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88225,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 29651,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88225,
+          29651
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-newell",
+      "from": "lindsley-newell-start",
+      "to": "lindsley-newell-end",
+      "trace": [
+        [
+          17909.842,
+          -9857.389
+        ],
+        [
+          18027.746,
+          -9972.116
+        ],
+        [
+          18154.717,
+          -10095.721
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft Dallas pavement proxy. No track extension assumed. Period curbs, walks, grade and access unknown.",
+      "stationFt": [
+        9073.54,
+        9415.25
+      ],
+      "section": {
+        "block": "Monte Vista to Newell",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 88224,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 29210,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88224,
+          29210
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-blair",
+      "from": "lindsley-blair-start",
+      "to": "lindsley-blair-end",
+      "trace": [
+        [
+          18154.717,
+          -10095.721
+        ],
+        [
+          18183.271,
+          -10123.12
+        ],
+        [
+          18208.506,
+          -10150.119
+        ],
+        [
+          18230.052,
+          -10176.644
+        ],
+        [
+          18247.356,
+          -10203.243
+        ],
+        [
+          18262.97,
+          -10229.696
+        ],
+        [
+          18282.949,
+          -10271.395
+        ],
+        [
+          18314.945,
+          -10339.838
+        ],
+        [
+          18333.449,
+          -10378.407
+        ],
+        [
+          18349.032,
+          -10403.842
+        ],
+        [
+          18369.287,
+          -10433.133
+        ],
+        [
+          18395.566,
+          -10466.281
+        ],
+        [
+          18442.808,
+          -10521.77
+        ],
+        [
+          18543.838,
+          -10635.514
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft Dallas pavement proxy. No track extension assumed. Period curbs, walks, grade and access unknown.",
+      "stationFt": [
+        9415.25,
+        10085.72
+      ],
+      "section": {
+        "block": "Newell to Blair",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 88223,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 41118,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88223,
+          41118
+        ],
+        "ways": [
+          981144212
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "lindsley-tenison-memorial-approach",
+      "from": "lindsley-tenison-memorial-approach-start",
+      "to": "lindsley-tenison-memorial-approach-end",
+      "trace": [
+        [
+          18543.838,
+          -10635.514
+        ],
+        [
+          18738.46,
+          -10859.073
+        ],
+        [
+          18750.57,
+          -10876.757
+        ],
+        [
+          18758.223,
+          -10900.19
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "40 ft Dallas pavement proxy. No track extension assumed. Period curbs, walks, grade and access unknown.",
+      "stationFt": [
+        10085.72,
+        10428.21
+      ],
+      "section": {
+        "block": "Blair to Tenison Memorial approach",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 29645,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 91184595,
+            "type": "residential"
+          },
+          {
+            "id": 981144212,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29645
+        ],
+        "ways": [
+          91184595,
+          981144212
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}
