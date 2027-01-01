@@ -287,3 +287,7 @@ Compare names in the spatial tiles to the named response. Way 9992431 belongs to
 ### Check contour vertices and pavement seams
 
 At Cedar Springs compare both chords at vertex 372590. Count the identical crossing once and retain Beacon’s two close crossings. Use pavementRun to check every shared endpoint before dropping a repeated vertex. Reverse complete paths for descending blocks. Start a new run at a gap, as at Turtle Creek, and test both adjacent drafts.
+
+### Check the numbering reset at a shared crossing
+
+At Beckley reverse the West Colorado paths and follow the East records forward. Test that 49259 and 84624 meet, including the zero width at Beckley. Compare the route at each printed suffix change. Use checkNamedWays after a new query and distinguish a stale suffix from a genuinely empty layer. Compare dates even on rejected records. The freeway approaches carry the same year as older blocks.

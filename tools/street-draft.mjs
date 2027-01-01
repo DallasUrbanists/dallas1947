@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ colorado:[null],
  cedarsprings:[null],
  cole:[null],
  matilda:[null],
@@ -48,7 +49,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','cedarsprings','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','matilda','cedarsprings','colorado','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -680,6 +681,25 @@ if(slug==='cedarsprings'){
  checkVertex('pearl','cedar',segments[3].trace.at(-1))
 }
 
+function checkNamedWays(pattern){
+ assert(osm.ways.length&&osm.ways.every(w=>pattern.test(w.tags.name)),'Check suffix, direction and OSM cache key')
+}
+if(slug==='colorado'){
+ direction='Fort Worth Avenue east through Beckley to Jefferson'
+ checkRoadCoverage()
+ checkNamedWays(/^(East |West )?Colorado Boulevard$/)
+ const west='1936 directory pp.1533â€“34 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/ and /1550/ . West Colorado becomes Boulevard at Tyler. 1944â€“45 at 2214 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/210/ and 1936 W Colorado /2288/ . Ordinance index pp.41,68,70.'
+ pavementRun('Fort Worth Avenue',[
+ ['Anniels',61312,61314,99049],['Hampton',118194,61315],['Oak Cliff',108809,49226],['Mayflower',49149],['Plymouth',49148,103676],['Kessler Parkway',103675,61189],['Kensington',61191],['Montclair',60622],['Lausanne',60623,83813],['Windomere',49354,61193,48747,88861,48793],['Edgefield',48789,49220,88858],['Clinton',49218,88860],['Winnetka',49215,88859,49214],['Turner',49211,88857,88856,49103],['Rainbow',49353,88855],['Tyler',49351,59607],['Sylvan',59606,49350],['Cedar Hill',49348,88854,61194,88853],['Woodlawn',108811,107329,90328,48256],['Haines',90326,48787,90327,49155],['Bishop',49154,90325,61082],['Stemmons',108810,49122],['Beckley',88852,49259]
+ ],west,'Reverse West records. Follow the through curve past Lausanne instead of 48794 and the southern strip at Tyler. Compare route 33 links 68â€“70 with Kessler plats. The 1936 heading names Westmoreland, but the 1963 pavement and index pp.151,164 do not date the western connection. Check the 2200 block and Westmoreland on aerials before extending.',true)
+ checkVertex('edgefield','colorado',segments[10].trace.at(-1))
+ assert.deepEqual(proxy(49259)[0],proxy(84624)[0],'Review Beckley address reset')
+ pavementRun('Beckley',[['Englewood',84624,110985,110987],['Zang',110989,61192,87987],['Blaylock',48219,108358,108359,103031],['Marsalis',48748],['Lancaster',87988,48746],['Ewing',87989,108360],['Jefferson',108361]],
+ '1936 directory p.1533 East Colorado to Zang via Englewood and Plowman. Compare index pp.28,41,56 with routes 2 and 16 in roadmap/fleet.js and the Colorado rail approach at Jefferson.',
+ 'Follow the northern strip to Englewood. Beyond Zang use the transit crossings and Dallas records dated 1943. Compare the extension with paving contracts and track plans. The same year appears on freeway approaches, so it cannot date the geometry. Exclude those approaches and check the line toward Eads on pre-freeway plats.')
+ for(const s of segments)s.basis='44 ft model from Colorado links 68â€“70. Walks, curb lines, grades, rail occupancy and access uncertain.'
+}
+
 if(slug==='cole'){
  direction='Cedar Springs toward Harvard'
  checkRoadCoverage()
@@ -894,7 +914,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={cedarsprings:[1522.66],cole:[239.71],matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={colorado:[],cedarsprings:[1522.66],cole:[239.71],matilda:[],bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)

@@ -1703,7 +1703,7 @@
       "rank": 35,
       "group": 2,
       "street": "Colorado",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         2,
@@ -1730,7 +1730,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "note": "30 sections. Check 2214 and the Fort Worth to Westmoreland connection on aerials and addition plats. Compare Lausanne and Tyler branches with Kessler plans, the Zang extension with paving contracts, Jefferson to Eads with pre-freeway plats and rail grades and faces with track sheets.",
+      "draft": "colorado",
+      "visitor": {
+        "slug": "colorado",
+        "name": "Colorado Boulevard",
+        "type": "Boulevard",
+        "story": "Beckley divided East and West Colorado. In 1936 the directory added Boulevard west of Tyler and placed the Dallas Lawn Tennis Club at 201 East Colorado. It named Zang as the eastern end. The transit crossings give us a reason to follow the later route past Marsalis and Ewing to Jefferson.",
+        "limits": "The directory points west to Westmoreland, but the listing alone cannot show where the road was open. The map stops at Fort Worth Avenue. At the other end, even freeway approaches carry a 1943 date in city records. The map stops at Jefferson until we can check the route toward Eads.",
+        "directory": {
+          "label": "1936 directory for East and West Colorado",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1549/"
+        }
+      }
     },
     {
       "rank": 36,
