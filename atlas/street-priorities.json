@@ -1052,7 +1052,7 @@
       "rank": 22,
       "group": 2,
       "street": "Exposition",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         10,
@@ -1079,7 +1079,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "exposition",
+      "note": "Check Elm forks and City Lane on D104 and 1947 track sheets. Compare both faces and Ash ties with freeway plats. Read the park dedication (ordinance index p. 28), parking order (p. 89) and postwar listings before extending beyond Parry toward Fitzhugh.",
+      "visitor": {
+        "slug": "exposition",
+        "name": "Exposition Avenue",
+        "type": "Avenue",
+        "story": "Exposition led from Deep Ellum to the Fair Park entrance at Parry. The 1928 directory places a barber shop at 835 and a cafe at 844 beyond Ash Lane. The map follows the avenue across the ground later taken by the freeway.",
+        "limits": "The approach from Elm and the turn by Commerce are approximate. We used a streetcar route to estimate width. The shops describe an earlier year. A separate stretch near Fitzhugh carries the same name today. We have no confirmed public route through the park in March 1947.",
+        "directory": {
+          "label": "1928 directory, page 2070",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806918/m1/2072/"
+        }
+      }
     },
     {
       "rank": 23,

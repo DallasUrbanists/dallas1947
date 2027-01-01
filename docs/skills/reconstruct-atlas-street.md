@@ -235,3 +235,7 @@ On Stone check that both PL halves survive the local filter after adding PL to t
 ### Review curve vertices before using a graph shortcut
 
 Compare the interior vertices of car-parry-1 with its graph chord. Retain the source bend and check Commerce against the registered end. Check named crossings on both sides of each offset. At Bank and Carroll keep the measured separation outside the station total until a plat resolves the crossing.
+
+### Check a draft against its neighbor
+
+Test the Parry end of Exposition against the actual vertex in the Parry draft. At a divided crossing compare both pavement IDs and keep the short median link separate. Check every unmatched group against the spatial plot before joining a distant namesake.

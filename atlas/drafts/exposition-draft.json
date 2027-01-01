@@ -1,0 +1,730 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      32908,
+      32528,
+      32443,
+      103055,
+      32866,
+      44700
+    ],
+    "ways": [
+      9997934,
+      626288314,
+      560956061,
+      626288313,
+      9997932
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "northwest to southeast",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "exposition-elm",
+      "sheets": "1928 directory p.2070 https://texashistory.unt.edu/ark:/67531/metapth806918/m1/2072/ and Dallas ordinance index pp.28,54,89. Check the 1947 plat for both faces, tracks, parking and exact corners.",
+      "note": "Use IN-099 and IN-083. Check the shorter Elm fork separately.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "exposition-main",
+      "sheets": "1928 directory p.2070 https://texashistory.unt.edu/ark:/67531/metapth806918/m1/2072/ and Dallas ordinance index pp.28,54,89. Check the 1947 plat for both faces, tracks, parking and exact corners.",
+      "note": "Via City Lane approach to IN-159. The car-link-1 chord starts farther east on Main. Do not treat it as a curb survey.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "exposition-commerce",
+      "sheets": "1928 directory p.2070 https://texashistory.unt.edu/ark:/67531/metapth806918/m1/2072/ and Dallas ordinance index pp.28,54,89. Check the 1947 plat for both faces, tracks, parking and exact corners.",
+      "note": "Approximate diagonal between the registered bend and car-link-1. Keep modern carriageways separate.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "exposition-canton",
+      "sheets": "1928 directory p.2070 https://texashistory.unt.edu/ark:/67531/metapth806918/m1/2072/ and Dallas ordinance index pp.28,54,89. Check the 1947 plat for both faces, tracks, parking and exact corners.",
+      "note": "Follow estimate-e4df1755e088d7 with an intermediate point on the later east leg.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "exposition-first",
+      "sheets": "1928 directory p.2070 https://texashistory.unt.edu/ark:/67531/metapth806918/m1/2072/ and Dallas ordinance index pp.28,54,89. Check the 1947 plat for both faces, tracks, parking and exact corners.",
+      "note": "Use Dallas proxy to the stop pair. Check 1944-45 guide https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1393/ .",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "exposition-benson",
+      "sheets": "1928 directory p.2070 https://texashistory.unt.edu/ark:/67531/metapth806918/m1/2072/ and Dallas ordinance index pp.28,54,89. Check the 1947 plat for both faces, tracks, parking and exact corners.",
+      "note": "Use modern Willow as a locator. Check pre-freeway plat for earlier side streets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "exposition-willow",
+      "sheets": "1928 directory p.2070 https://texashistory.unt.edu/ark:/67531/metapth806918/m1/2072/ and Dallas ordinance index pp.28,54,89. Check the 1947 plat for both faces, tracks, parking and exact corners.",
+      "note": "Carry the axis across the later freeway without its ramps. Compare D104 with highway acquisition sheets. Ash has two modern ties.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "exposition-ash",
+      "sheets": "1928 directory p.2070 https://texashistory.unt.edu/ark:/67531/metapth806918/m1/2072/ and Dallas ordinance index pp.28,54,89. Check the 1947 plat for both faces, tracks, parking and exact corners.",
+      "note": "1928 listings on both faces end at the fairgrounds. Check the park dedication on index p.28 before connecting the isolated Pennsylvania to Fitzhugh stretch.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "exposition-elm",
+      "from": "exposition-elm-start",
+      "to": "exposition-elm-end",
+      "trace": [
+        [
+          7445,
+          -3158
+        ],
+        [
+          7638,
+          -2931
+        ]
+      ],
+      "ties": [
+        "IN-099",
+        "IN-083"
+      ],
+      "graphTies": [
+        [
+          "estimate-8047884c840383",
+          "estimate-d35998dc828bc3"
+        ],
+        [
+          "estimate-554a768594f4b3",
+          "estimate-604df11e2ed544",
+          "estimate-8047884c840383"
+        ]
+      ],
+      "stationFt": [
+        0,
+        297.96
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Elm to Main",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31153,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 107559,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 107560,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 866988573,
+            "type": "secondary"
+          },
+          {
+            "id": 9967094,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31153,
+          107559,
+          107560
+        ],
+        "ways": [
+          866988573,
+          9967094
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "exposition-main",
+      "from": "exposition-main-start",
+      "to": "exposition-main-end",
+      "trace": [
+        [
+          7638,
+          -2931
+        ],
+        [
+          7845,
+          -2714
+        ],
+        [
+          7890,
+          -2646
+        ]
+      ],
+      "ties": [
+        "IN-083",
+        "IN-159"
+      ],
+      "graphTies": [
+        [
+          "estimate-554a768594f4b3",
+          "estimate-604df11e2ed544",
+          "estimate-8047884c840383"
+        ],
+        [
+          "estimate-280f12ca55cfeb",
+          "estimate-554a768594f4b3"
+        ],
+        []
+      ],
+      "stationFt": [
+        297.96,
+        679.39
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Main to Commerce",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 67582,
+            "year": 2025,
+            "widthFt": 55
+          },
+          {
+            "id": 68341,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 67660,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 118641,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 44150,
+            "year": 2017,
+            "widthFt": 22
+          },
+          {
+            "id": 68801,
+            "year": 2023,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 144383649,
+            "type": "secondary"
+          },
+          {
+            "id": 72279524,
+            "type": "secondary"
+          },
+          {
+            "id": 9997939,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          67582,
+          68341,
+          67660,
+          118641,
+          44150,
+          68801
+        ],
+        "ways": [
+          144383649,
+          72279524,
+          9997939
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "exposition-commerce",
+      "from": "exposition-commerce-start",
+      "to": "exposition-commerce-end",
+      "trace": [
+        [
+          7890,
+          -2646
+        ],
+        [
+          8014,
+          -2551
+        ]
+      ],
+      "ties": [
+        "IN-159"
+      ],
+      "graphTies": [
+        [],
+        [
+          "car-commerce-4",
+          "car-link-1",
+          "estimate-71897c836ce0bd",
+          "estimate-e4df1755e088d7"
+        ]
+      ],
+      "stationFt": [
+        679.39,
+        835.6
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Commerce to Canton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 68727,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 44149,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 31231,
+            "year": 2023,
+            "widthFt": 22
+          },
+          {
+            "id": 31262,
+            "year": 2023,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 9997935,
+            "type": "secondary"
+          },
+          {
+            "id": 90607097,
+            "type": "secondary"
+          },
+          {
+            "id": 1034492957,
+            "type": "secondary"
+          },
+          {
+            "id": 599937607,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          68727,
+          44149,
+          31231,
+          31262
+        ],
+        "ways": [
+          9997935,
+          90607097,
+          1034492957,
+          599937607
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "exposition-canton",
+      "from": "exposition-canton-start",
+      "to": "exposition-canton-end",
+      "trace": [
+        [
+          8014,
+          -2551
+        ],
+        [
+          8113,
+          -2460
+        ],
+        [
+          8290,
+          -2300
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-commerce-4",
+          "car-link-1",
+          "estimate-71897c836ce0bd",
+          "estimate-e4df1755e088d7"
+        ],
+        [],
+        [
+          "estimate-e4df1755e088d7",
+          "fair-exposition"
+        ]
+      ],
+      "stationFt": [
+        835.6,
+        1208.67
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Canton to First",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31822,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 31925,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 31942,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 31952,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 9997935,
+            "type": "secondary"
+          },
+          {
+            "id": 444157221,
+            "type": "secondary"
+          },
+          {
+            "id": 599937563,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31822,
+          31925,
+          31942,
+          31952
+        ],
+        "ways": [
+          9997935,
+          444157221,
+          599937563
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "exposition-first",
+      "from": "exposition-first-start",
+      "to": "exposition-first-end",
+      "trace": [
+        [
+          8290,
+          -2300
+        ],
+        [
+          8479.785,
+          -2229.473
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-e4df1755e088d7",
+          "fair-exposition"
+        ],
+        []
+      ],
+      "stationFt": [
+        1208.67,
+        1411.14
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "First to Benson",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31310,
+            "year": 2025,
+            "widthFt": 58
+          }
+        ],
+        "access": [
+          {
+            "id": 90990755,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31310
+        ],
+        "ways": [
+          90990755
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "exposition-benson",
+      "from": "exposition-benson-start",
+      "to": "exposition-benson-end",
+      "trace": [
+        [
+          8479.785,
+          -2229.473
+        ],
+        [
+          8737.416,
+          -2148.585
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "stationFt": [
+        1411.14,
+        1681.17
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Benson to Willow",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 115202,
+            "year": 2025,
+            "widthFt": 58
+          },
+          {
+            "id": 32023,
+            "year": 2025,
+            "widthFt": 58
+          }
+        ],
+        "access": [
+          {
+            "id": 90990755,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          115202,
+          32023
+        ],
+        "ways": [
+          90990755
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "exposition-willow",
+      "from": "exposition-willow-start",
+      "to": "exposition-willow-end",
+      "trace": [
+        [
+          8737.416,
+          -2148.585
+        ],
+        [
+          9741.292,
+          -1832.314
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "stationFt": [
+        1681.17,
+        2733.68
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Willow to Ash Lane",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31767,
+            "year": 2025,
+            "widthFt": 58
+          },
+          {
+            "id": 31359,
+            "year": 2025,
+            "widthFt": 58
+          },
+          {
+            "id": 32011,
+            "year": 2025,
+            "widthFt": 58
+          },
+          {
+            "id": 107092,
+            "year": 2025,
+            "widthFt": 58
+          },
+          {
+            "id": 44680,
+            "year": 2025,
+            "widthFt": 58
+          },
+          {
+            "id": 44681,
+            "year": 2025,
+            "widthFt": 58
+          },
+          {
+            "id": 44684,
+            "year": 2025,
+            "widthFt": 58
+          },
+          {
+            "id": 31973,
+            "year": 2025,
+            "widthFt": 58
+          },
+          {
+            "id": 31367,
+            "year": 2025,
+            "widthFt": 58
+          }
+        ],
+        "access": [
+          {
+            "id": 825506210,
+            "type": "secondary"
+          },
+          {
+            "id": 91175770,
+            "type": "secondary"
+          },
+          {
+            "id": 90990755,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31767,
+          31359,
+          32011,
+          107092,
+          44680,
+          44681,
+          44684,
+          31973,
+          31367
+        ],
+        "ways": [
+          825506210,
+          91175770,
+          90990755
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "exposition-ash",
+      "from": "exposition-ash-start",
+      "to": "exposition-ash-end",
+      "trace": [
+        [
+          9741.292,
+          -1832.314
+        ],
+        [
+          10298.358,
+          -1657.763
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-parry-1",
+          "estimate-f449b58df8ae85",
+          "fair-exposition"
+        ]
+      ],
+      "stationFt": [
+        2733.68,
+        3317.46
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Ash Lane to Parry",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44698,
+            "year": 2025,
+            "widthFt": 58
+          }
+        ],
+        "access": [
+          {
+            "id": 197635292,
+            "type": "secondary"
+          },
+          {
+            "id": 1209429796,
+            "type": "secondary"
+          },
+          {
+            "id": 441530157,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44698
+        ],
+        "ways": [
+          197635292,
+          1209429796,
+          441530157
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

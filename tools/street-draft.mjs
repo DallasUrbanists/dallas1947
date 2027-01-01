@@ -10,6 +10,7 @@ const runs={
  kendall:[null],
  prather:[null],
  stone:[null],
+ exposition:[null],
  parry:[null],
  lane:[null],
  parkavenue:['estimate-a2a10ad3333697','park-corinth','estimate-c648c3b3b82fab','park-gano','estimate-7f038957236395','trace-park-south','trace-park',null],
@@ -35,7 +36,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:slug==='parry'?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['exposition','parry'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -201,6 +202,38 @@ if(slug==='parry'){
  run('fairview','Henderson to Fairview',[north.at(-1),...modernPath(45499).slice(1)],28,'Use the restored Henderson tie. Check the small displacement against the 1940 pavement record.')
  run('graham','Fairview to Graham',modernPath(30899),28,'Heading destination also in 1918 https://texashistory.unt.edu/ark:/67531/metapth806922/m1/1083/ . Verify final parcels and access against the postwar guide.')
 }
+// A control can be a registered tie or a reviewed, rounded Dallas proxy.
+let direction
+const proxy=id=>city.pavement.find(p=>p.sb_id===id).geometry.map(p=>feet(p).map(x=>+x.toFixed(3)))
+function reach(key,block,trace,width,sheets,note,ids,ties=[]){
+ const id=slug+'-'+key,from=id+'-start',last=segments.at(-1)
+ assert(!segments.some(s=>s.id===id))
+ if(last){
+  const ft=distance(last.trace.at(-1),trace[0])
+  if(ft)gaps.push({from:last.to,to:from,ft:+ft.toFixed(2)})
+ }
+ const graphTies=trace.map(point=>{
+  const node=g.nodes.findIndex(p=>distance(p,point)<0.01)
+  return node<0?[]:Object.keys(g.links).filter(k=>g.links[k].some(([a,b])=>a===node||b===node))
+ })
+ segments.push({id,from,to:id+'-end',trace,ties,block,width,ids,graphTies})
+ history.push({id,sheets,note,measured1947WidthFt:null})
+}
+if(slug==='exposition'){
+ direction='northwest to southeast'
+ const src='1928 directory p.2070 https://texashistory.unt.edu/ark:/67531/metapth806918/m1/2072/ and Dallas ordinance index pp.28,54,89. Check the 1947 plat for both faces, tracks, parking and exact corners.'
+ const elm=[7445,-3158],main=[7638,-2931],commerce=[7890,-2646],canton=[8014,-2551],first=[8290,-2300],benson=proxy(31310).at(-1),willow=proxy(31767)[0],ash=proxy(44698)[0],parry=[10298.358,-1657.763]
+ const run=(k,b,t,n,ids,ties)=>reach(k,b,t,44,src,n,ids,ties)
+ run('elm','Elm to Main',[elm,main],'Use IN-099 and IN-083. Check the shorter Elm fork separately.',[31153,107559,107560],['IN-099','IN-083'])
+ run('main','Main to Commerce',[main,[7845,-2714],commerce],'Via City Lane approach to IN-159. The car-link-1 chord starts farther east on Main. Do not treat it as a curb survey.',[67582,68341,67660,118641,44150,68801],['IN-083','IN-159'])
+ run('commerce','Commerce to Canton',[commerce,canton],'Approximate diagonal between the registered bend and car-link-1. Keep modern carriageways separate.',[68727,44149,31231,31262],['IN-159'])
+ run('canton','Canton to First',[canton,[8113,-2460],first],'Follow estimate-e4df1755e088d7 with an intermediate point on the later east leg.',[31822,31925,31942,31952])
+ run('first','First to Benson',[first,benson],'Use Dallas proxy to the stop pair. Check 1944-45 guide https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1393/ .',[31310])
+ run('benson','Benson to Willow',[benson,willow],'Use modern Willow as a locator. Check pre-freeway plat for earlier side streets.',[115202,32023])
+ run('willow','Willow to Ash Lane',[willow,ash],'Carry the axis across the later freeway without its ramps. Compare D104 with highway acquisition sheets. Ash has two modern ties.',[31767,31359,32011,107092,44680,44681,44684,31973,31367])
+ run('ash','Ash Lane to Parry',[ash,parry],'1928 listings on both faces end at the fairgrounds. Check the park dedication on index p.28 before connecting the isolated Pennsylvania to Fitzhugh stretch.',[44698])
+ assert.deepEqual(parry,JSON.parse(fs.readFileSync('atlas/drafts/parry-draft.json')).segments[1].trace.at(-1))
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const localSignal=name=>name.split('-').some(part=>part.trim().toLowerCase()===slug)
@@ -305,12 +338,17 @@ for(const s of segments){
   }
  }
  s.stationFt=[m.start,m.end]
- if(slug==='parry'){
+ if(direction){
+   if(s.ids)m.segments=s.ids
+   delete s.ids
+   s.basis='Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.'
+ }
+ if(direction||slug==='parry'){
    s.section={block:s.block,provisionalFt:s.width,readings:m.segments.map(id=>{
     const p=city.pavement.find(x=>x.sb_id===id)
-    return {id,year:p.insp_year,widthFt:p.width_ft}
+    return {id,year:p.insp_year,widthFt:p.width_ft||null}
    }),access:m.ways.map(id=>({id,type:osm.ways.find(w=>w.way===id).tags.highway}))}
-   s.basis=s.width===44?'Atlas streetcar corridor analogue car-parry-1. Later split widths excluded.':'Nearby two-way pavement proxy. Not a period measurement.'
+   s.basis??=s.width===44?'Atlas streetcar corridor analogue car-parry-1. Later split widths excluded.':'Nearby two-way pavement proxy. Not a period measurement.'
    delete s.block
    delete s.width
   }else if(s.grid||approaches[s.id]){
@@ -370,7 +408,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -384,7 +422,7 @@ if(slug==='harwood'){
  for(const [x,y] of [[6094,3485],[6271,3729],[6644,4189]])
   assert(path.some(([u,v])=>u===x&&v===y),'Review South Dallas tie')
 }
-for(const s of segments.filter(s=>slug!=='parry'&&!s.grid&&!parkProxy[s.id]&&!paulControls[s.id]&&!['olive-cedar','pearl-cedar','akard-47350','austin-ross','ervay-gano'].includes(s.id))){
+for(const s of segments.filter(s=>!direction&&slug!=='parry'&&!s.grid&&!parkProxy[s.id]&&!paulControls[s.id]&&!['olive-cedar','pearl-cedar','akard-47350','austin-ross','ervay-gano'].includes(s.id))){
   const links=g.links[s.id]
   const nodes=[links[0][0],...links.slice(0,s.trace.length-1).map(e=>e[1])]
   if(g.nodes[nodes[0]]!==s.trace[0])nodes.reverse()
@@ -559,7 +597,16 @@ if(slug==='parry'){
  assert.equal(segments.length,16)
  assert.equal(city.pavement.find(p=>p.sb_id===30899).cons_year,1940)
 }
-const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:'south to north',
+if(direction){
+ const used=segments.flatMap(s=>s.comparison.pavement)
+ assert.equal(new Set(used).size,used.length)
+ for(const s of segments)assert(s.section.readings.every(r=>r.widthFt===null||r.widthFt>0))
+}
+if(slug==='exposition'){
+ assert.deepEqual(unmatched.pavement,[32908,32528,32443,103055,32866,44700])
+ assert.equal(segments[0].graphTies[0].includes('estimate-8047884c840383'),true)
+}
+const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:direction||'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}
 fs.writeFileSync('reports/'+slug+'-draft.json',JSON.stringify(result,null,2)+'\n')
 console.table(segments.map(s=>[s.id,s.stationFt.join('-'),s.comparison.pavement.join(),s.ties.join()]))
