@@ -2184,6 +2184,9 @@ frame(t+=100)
 assert(revealDraws>revealBefore,'Foreground-capable draw batches received the reveal')
 assert(opaqueDraws>opaqueBefore,'Opaque buildings, ground, and player still drawn')
 const frag=shaderSources.find(s=>s.includes('coverageThreshold'))
+// F012. A constant tag can drift on a receding wall. Keep the two
+// reflective finishes out of the lamp calculation after interpolation.
+for(const tag of [5,6])assert(frag.includes('abs(letter.x+'+tag+'.)<.01'),'Non-luminous material tolerance')
 assert(frag.startsWith('#extension GL_EXT_frag_depth : enable')&&frag.includes('#define CITY_DEPTH gl_FragDepthEXT'))
 assert(frag.includes('CITY_DEPTH=paint.r>2. ? .999999 : (4.25-log2(gl_FragCoord.w))*.0625'))
 assert.equal(state('cityDepth(true,false)').trim(),'#define CITY_DEPTH gl_FragDepth')

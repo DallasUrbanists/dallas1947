@@ -143,12 +143,16 @@
     },
     {
       "id": "elm-f012",
-      "status": "claimed",
+      "status": "reconstructed",
       "priority": 20,
-      "claim": {
-        "owner": "grant-elm-a845a177-0392-49b3-9ec6-6ae4ce21a522",
-        "until": "2027-01-01T07:45:52.498Z"
-      }
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f012.md",
+          "base": "db762689087adabf7403919b2def0801d75ff7d5",
+          "scope": "ELM006 undated postcard and F010 with its crop F011. Added the Paul’s Shoes blade at 1600 Elm and corrected Grant’s wall contrast above it on all tiers. Three links including probable Wilson annex. Camera, mounting, colors and March 2 display inferred. Original and thumbnail held."
+        }
+      ]
     },
     {
       "id": "elm-f013",

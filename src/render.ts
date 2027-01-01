@@ -175,7 +175,8 @@ void main(){
  vec3 light=mix(vec3(.242,.323,.49),vec3(1.09,1.033,.934),day);
  light+=warm*day*vec3(.061,-.02,-.08);
  float lamps=letter.y< -7.?0.:smoothstep(.784,.95,col.r)*smoothstep(.73,.91,col.g);
- if(letter.x== -6.||letter.x== -5.||windowPane>.5)lamps=0.;
+ // Perspective interpolation can move a constant material tag a few ulps.
+ if(abs(letter.x+6.)<.01||abs(letter.x+5.)<.01||windowPane>.5)lamps=0.;
  vec3 res=col*light;
  if(paint.r<2.&&letter.y>=-9.)res=surfaceLight(col,n,ray,d,air,windowPane,room);
  vec2 cell=abs(mod(vec2(${shadeAxis(0)},${shadeAxis(1)})+44.,88.)-44.);
