@@ -1378,7 +1378,7 @@
   "alias": "Majestic Theatre",
   "address": "1921–23 Elm Street",
   "years": "1921",
-  "about": "Above the Majestic’s Elm Street entrance, five windows sit between broad piers and two more flank them. Each has a wider middle light. The fourth-floor arches and the carved garlands below them belonged to the office front. The auditorium extended north toward Pacific. In the 1929 night view a line of bulbs follows the canopy up over the entrance. From Ervay, look for the round top of the blade above the curved canopy. The larger marquee enclosure came in 1948.",
+  "about": "Above the Majestic’s Elm Street entrance, five windows sit between broad piers and two more flank them. Each has a wider middle light. The fourth-floor arches and the carved garlands below them belonged to the office front. The auditorium extended north toward Pacific. In the 1929 night view a line of bulbs follows the canopy up over the entrance. From Ervay, look for the round top of the blade above the curved canopy. The larger marquee enclosure came in 1948. Inside the two-story lobby, a 1920s photograph shows a stair curving past a carved post. The city dates a lobby remodel to 1946–47. The layout on March 2 remains uncertain.",
   "sites": [
    "A10-P07",
    "A10-P08"
@@ -1387,7 +1387,7 @@
   "yaw": -0.991,
   "refs": {
    "https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Majestic%20Theater%20National%20Register%20Form.pdf": "Majestic Theatre, National Register nomination",
-   "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/": "David Preziosi · The Bright Lights of Elm Street, AIA Dallas · 1920s façade and 1929 night view",
+   "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/": "David Preziosi · The Bright Lights of Elm Street, AIA Dallas · 1920s façade and 1929 night view and lobby stair",
    "https://paoprod.com/images/blog-images/Night-Majestic-1913/Theater-Row-1942.jpg": "PAO Productions · Theatre Row, 1942",
    "https://commons.wikimedia.org/wiki/File:Majestic-Theater-Dallas_TX_1950.png": "Majestic Theatre · 1950 · WesODonnell · CC BY-SA 3.0 · Wikimedia Commons",
    "https://www.loc.gov/item/sanborn08492_013/": "Library of Congress · Sanborn maps, vol. 1, corrected through 1950",
@@ -1395,7 +1395,8 @@
    "https://cinematreasures.org/theaters/7012/photos/407331": "Cinema Treasures · East along Elm, attributed to January 7, 1941",
    "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/3946/": "UTA Libraries · West along Elm at night, January 7, 1953",
    "https://mavmatrix.uta.edu/specialcollections_squirehaskinsphotography/3945/": "UTA Libraries · Looking east past the weather display, January 7, 1953",
-   "https://texashistory.unt.edu/ark:/67531/metapth1034874/": "UNT · October 16, 1933 · lamps on the edge and underside of the Majestic canopy"
+   "https://texashistory.unt.edu/ark:/67531/metapth1034874/": "UNT · October 16, 1933 · lamps on the edge and underside of the Majestic canopy",
+   "https://dallascityhall.com/government/citysecretary/archives/Pages/Archives_1996-005.aspx": "Dallas Municipal Archives · Majestic Theatre, collection 1996-005 · 1946–47 lobby remodel"
   },
   "photos": [
    [

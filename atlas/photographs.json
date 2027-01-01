@@ -190,29 +190,31 @@
   },
   {
     "id": "elm-f005",
-    "title": "Majestic lobby",
+    "title": "The curved stair in the Majestic lobby",
     "date": "1920s",
-    "place": "Elm Street",
-    "credit": "David Preziosi · AIA Dallas",
+    "place": "Majestic Theatre lobby · Elm Street, Dallas",
+    "credit": "Print marked “Rogers Photo” · reproduced in David Preziosi’s December 2024 article for AIA Dallas",
     "source": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
     "ratio": 0.795,
     "light": "Other",
     "seen": [
       [
         "Majestic",
-        40,
-        45,
-        "AIA Dallas identifies the lobby staircase"
+        66.4,
+        70.1,
+        "The carved scroll above the round foot of the stair post"
       ]
     ],
-    "look": "AIA Dallas identifies the lobby staircase",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "A dark handrail follows the wall behind the stairs. A second rail rests on a row of narrow arches. Follow it down to the carved post on the broad, rounded first step. The floor lamp stands in front of the railing.",
+    "caveat": "AIA Dallas dates the view to the 1920s. The city records a lobby remodel and a concession island in 1946–47. The record leaves the exact date and the fate of the stair open. The game stops at the entrance. The map locates the theatre, and the photograph gives no compass direction inside it.",
     "rights": "AIA Dallas reserves site rights. Confirm the individual image credit and permission.",
     "policy": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/",
     "ref": "ELM001",
     "dimensions": "795 × 1000",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "evidence": "https://dallascityhall.com/government/citysecretary/archives/Pages/Archives_1996-005.aspx",
+    "related": "elm-f003"
   },
   {
     "id": "elm-f006",

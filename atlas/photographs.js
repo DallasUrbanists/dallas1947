@@ -40,9 +40,36 @@ function createPhotoPages({views,sites},buildings){
   for(const [id,s] of Object.entries(sites))add('photos/'+id,s.name,'photos',s.address,[s.key],()=>footprint(s))
  }
 
- const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':'Source record'
+ const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':'Source record'
  const art=v=>v.preview||v.original||v.thumb
- const slip=v=>`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
+ // F005. A schematic of visible relationships only. No survey or model coordinates.
+ function lobbyStair(small=false){
+  const steps=Array.from({length:5},(_,i)=>{
+   const x=62+53*i,y=147+28*i
+   return `<g transform="translate(${x} ${y})">
+    <path fill="#d4c1a1" d="M0 0 Q96 11 144 -39 v20 Q96 31 0 20Z"/>
+    <path fill="#fff8e6" d="M0 0 Q96 11 144 -39 l-53 -8 Q43 3 -53 -8Z"/>
+   </g>`
+  }).join('')
+  const arches=Array.from({length:8},(_,i)=>`<path transform="translate(${20+29*i} ${116+15*i})" d="M0 0v-52 q0 -24 12 -18 t12 22 v60"/>`).join('')
+  return `<svg class="phStair" viewBox="0 0 480 310" ${small?'aria-hidden="true"':'role="img" aria-label="Stair diagram. The wall rail runs behind the open arches of the near railing. A scroll ends the near rail above the broad bottom step."'}>
+   <path fill="#f3eddf" d="M0 0H480V310H0Z"/>
+   <g stroke="#976338" fill="none" stroke-width="6" stroke-linecap="round"><path d="M158 19L418 153"/>
+    <path stroke-width="3" d="M215 50v11m78 29v11m78 29v11"/></g>
+   <g stroke="#927957" stroke-width="1.6" stroke-linejoin="round">${steps}</g>
+   <g stroke="#154a42" fill="none" stroke-width="4" stroke-linejoin="round">
+    ${arches}
+    <path stroke-width="10" d="M14 118L221 225Q248 241 271 255M14 30L235 144Q253 155 260 177"/>
+    <path fill="#fcf6e7" d="M248 157Q254 208 277 216Q305 222 302 254Q288 265 264 257L257 236Q226 193 230 150Z"/>
+    <path d="M242 167Q253 215 278 225C301 236 278 253 273 238Q271 230 282 234"/>
+   </g>
+   ${small?'':`<g font-family="system-ui,sans-serif" font-size="18" font-weight="600" fill="#154a42">
+    <text x="308" y="35">Wall rail</text><text x="24" y="236">Open arches</text><text x="331" y="292">Stair post</text>
+    <path fill="none" stroke="#154a42" stroke-width="1.6" d="M302 30H270L248 65M84 214V111M323 286L287 243"/>
+   </g>`}
+  </svg>`
+ }
+ const slip=v=>v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
  const card=(v,origin='')=>`<a class="phCard" href="#${v.route}" data-entity="${v.route}" data-ph-from="${origin}">
   <span class="phPrint">${art(v)?`<img loading="lazy" alt="" src="${art(v)}">`:slip(v)}<b>${label(v)}</b></span>
   <span class="phMeta">${esc(v.date)} · ${v.seen.length?v.seen.length+(v.seen.length===1?' building':' buildings'):'No building links'}</span>
@@ -138,6 +165,7 @@ const tip=([key,x,y,hint],i)=>`<aside hidden class="phTip" aria-label="${esc(nam
     </div>
     <label class="phCut" hidden>Photo<input type="range" min="0" max="100" aria-label="Percentage of photograph visible">Model</label>
     <p class="phHint" role="status"></p>
+    ${v.id==='elm-f005'?`<figure class="phStairStudy">${lobbyStair()}<figcaption>Reading the 1920s stair · Diagram only. The step count and dimensions are illustrative.</figcaption></figure>`:''}
     <div class="phInfo"><div><h2>${v.model?'What to compare':'Look closer'}</h2><p>${esc(v.look)}</p><p>${esc(v.caveat)}</p>
     ${v.detail?`<details><summary>Streetcar 433 · Detail of the same photograph</summary><img alt="Paul’s Shoes and Grant’s beside the streetcar" loading="lazy" src="${v.detail}"></details>`:''}
      ${v.related?`<p><a href="#photos/${v.related}">Related view · ${esc(index.get(v.related).title)}</a></p>`:''}
