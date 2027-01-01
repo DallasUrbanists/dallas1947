@@ -375,8 +375,12 @@
     },
     {
       "id": "elm-f034",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "rialto-364aae75-f3fb-4d39-9ea6-66b650110fea",
+        "until": "2027-01-01T16:50:22.259Z"
+      }
     },
     {
       "id": "elm-f035",
