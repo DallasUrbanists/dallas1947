@@ -559,16 +559,16 @@
       "unconfirmed": [],
       "jobStatus": "complete",
       "draft": "stpaul",
-      "note": "Check the 1947 guide and City Park plats for reopening between Pocahontas and Gano. Check blocks 33 and 48 on D301 sheet 8 between Beaumont and Corinth and the former Sealy end beyond Kelly with Sanborn sheets and ordinance index p. 152. Compare p. 125 with the 1941 McKinney listings before extending toward Cedar Springs. Verify pre-freeway grades on D290.",
+      "note": "Keep the City Park and Hickory-Lear breaks. See docs/atlas-street-continuity.md for the directory, aerial and lot evidence. Check the former Sealy end beyond Kelly with Sanborn sheets and ordinance index p. 152. Compare p. 125 with the 1941 McKinney listings before extending toward Cedar Springs. Verify pre-freeway grades on D290.",
       "visitor": {
         "slug": "stpaul",
         "name": "St. Paul Street",
         "type": "Street",
-        "story": "Film exchanges clustered near Wood, a few blocks south of Titche-Goettinger at Elm. Farther south, the 1941 directory says the street did not open through from Pocahontas to Gano. The stretch from Corinth toward Santa Fe once went by Sealy.",
-        "limits": "City Park lay between Pocahontas and Gano. We have no date for a reopening. The 1950 insurance map shows buildings and lots across the line between Beaumont and Corinth. The directory jumps from 1718 to the 2100 block. The map stops at Kelly and McKinney. The outer widths and the Pocahontas corner are estimates.",
+        "story": "Film exchanges clustered near Wood, a few blocks south of Titche-Goettinger at Elm. Farther south, three stretches of St. Paul once had separate names. Evergreen reached City Park at Pocahontas. Rowley ran from Gano to Beaumont. Sealy began at Corinth.",
+        "limits": "The evidence points to two breaks in 1947. Directories on either side of that year say the street did not run through City Park to Gano. South of Beaumont, houses and lots occupied the line across Hickory and Lear to Corinth. The map stops at Kelly and McKinney. The outer widths and the Pocahontas corner are estimates.",
         "directory": {
-          "label": "Dallas City Directory, 1941, p. 1323",
-          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/"
+          "label": "Dallas City Directory, 1944–45, p. 1436",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/"
         }
       }
     },
@@ -2066,7 +2066,7 @@
       "rank": 43,
       "group": 2,
       "street": "Bishop",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         2,
@@ -2088,13 +2088,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "bishop",
+      "note": "Check the city-limit plat at 1045 South Bishop and the Pembroke and Davis corners on 1947 aerials and track sheets. Compare paving plans at Colorado and both faces with ordinance index pp. 24–25. West Bishop became West Colorado. Exclude Bishop Boulevard.",
+      "visitor": {
+        "slug": "bishop",
+        "name": "Bishop Avenue",
+        "type": "Avenue",
+        "story": "Tenth Street divides North and South Bishop. Heading north from Jefferson, you would pass the shops at Seventh, turn along Davis and follow the broad streetcar avenue past Neely and Canty to the nurses’ home near Colorado. South of Pembroke the house numbers continue on a line farther west, past Delaware and Yarmouth.",
+        "limits": "The map leaves room for turns on Pembroke and Davis. The streetcar may have crossed Davis on a different curve. The last houses in the guide are in the 1000 block. Clarendon marks the edge of this drawing. The exact city limit and the fork at Colorado still need checking.",
+        "directory": {
+          "label": "1941 guide to North and South Bishop",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1086/"
+        }
+      }
     },
     {
       "rank": 44,
       "group": 2,
       "street": "Columbia",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         3,
@@ -2117,13 +2130,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "columbia",
+      "note": "Check the 1947 guide and Fowler tract plat for the end beyond Fulton, the gap and the Glasgow approach. Compare 1951 paving orders with prewar aerials. Verify Main and Carroll curves, Beacon turn and both faces on track and widening plans. Plan 6.04 supplies a provisional centerline.",
+      "visitor": {
+        "slug": "columbia",
+        "name": "Columbia Avenue",
+        "type": "Avenue",
+        "story": "At Carroll, the line from Main bends north and then northeast. Follow the streetcar stops past Cisco, Fitzhugh and Collett to the turn at Beacon. The avenue continued past the tracks. The old street guide lists houses beyond Fulton, including number 5709.",
+        "limits": "The map stops just inside the 5700 block. A separate stretch reaches Glasgow today, but the city dates its paving to 1951. Whether it was already open in March 1947 is uncertain. The broad divided roadway west of Beacon also came later.",
+        "directory": {
+          "label": "1934–35 street guide from Columbia Court past Fulton",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1697/"
+        }
+      }
     },
     {
       "rank": 45,
       "group": 2,
       "street": "Throckmorton",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         7,
@@ -2145,7 +2171,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "throckmorton",
+      "note": "Compare the Rock Island right of way and the 2400 block with a 1947 aerial and the 1955 paving plans. Check both faces at Cedar Springs and the Prescott turn on route 8 track sheets. Verify Hawthorne against the city-limit plat and ordinance index pp.40 and 59.",
+      "visitor": {
+        "slug": "throckmorton",
+        "name": "Throckmorton Street",
+        "type": "Street",
+        "story": "The street guide starts Throckmorton by the railroad and follows it to Hawthorne. Between Sylvester and Maple it lists houses on both sides, up to number 2435. Today the pavement ends short of Maple. Farther north the streetcar came in at Cedar Springs and turned at Prescott, one block before the end of the street.",
+        "limits": "The line across the missing part of the 2400 block is an estimate. Harry Hines marks the southwest edge of the drawing. The exact railway boundary, the curve at Cedar Springs and the widths along the tracks are still uncertain.",
+        "directory": {
+          "label": "1944–45 guide from the railway through Maple",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1460/"
+        }
+      }
     },
     {
       "rank": 46,

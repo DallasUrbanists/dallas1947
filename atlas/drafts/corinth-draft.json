@@ -183,13 +183,13 @@
     {
       "id": "corinth-st-paul",
       "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
-      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps. Fit plan 73.01 to the former Sealy terminal on Corinth (3 ft adjustment). See 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3007/ .",
       "measured1947WidthFt": null
     },
     {
       "id": "corinth-park-south-approach",
       "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
-      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps. Fit plan 73.01 to the former Sealy terminal on Corinth (3 ft adjustment). See 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3007/ .",
       "measured1947WidthFt": null
     },
     {
@@ -2885,8 +2885,8 @@
           3172.501
         ],
         [
-          4745.611,
-          3012.182
+          4748,
+          3014
         ]
       ],
       "ties": [],
@@ -2894,12 +2894,15 @@
         [],
         [],
         [],
-        []
+        [
+          "estimate-be7dfe8d78fa8a",
+          "estimate-d37f7ab5edd6bf"
+        ]
       ],
       "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
       "stationFt": [
         20151.64,
-        20514.51
+        20514.6
       ],
       "section": {
         "block": "Ervay to St Paul",
@@ -2940,8 +2943,8 @@
       "to": "corinth-park-south-approach-end",
       "trace": [
         [
-          4745.611,
-          3012.182
+          4748,
+          3014
         ],
         [
           5031.95,
@@ -2950,13 +2953,16 @@
       ],
       "ties": [],
       "graphTies": [
-        [],
+        [
+          "estimate-be7dfe8d78fa8a",
+          "estimate-d37f7ab5edd6bf"
+        ],
         []
       ],
       "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
       "stationFt": [
-        20514.51,
-        20978.21
+        20514.6,
+        20978.28
       ],
       "section": {
         "block": "St Paul to Park south approach",
@@ -3011,8 +3017,8 @@
       ],
       "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
       "stationFt": [
-        20978.21,
-        21150.84
+        20978.28,
+        21150.91
       ],
       "section": {
         "block": "Park south approach to Park north approach",
@@ -3072,8 +3078,8 @@
       ],
       "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
       "stationFt": [
-        21150.84,
-        21388.28
+        21150.91,
+        21388.34
       ],
       "section": {
         "block": "Park north approach to Harwood",
@@ -3128,8 +3134,8 @@
       ],
       "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
       "stationFt": [
-        21388.28,
-        21714.83
+        21388.34,
+        21714.89
       ],
       "section": {
         "block": "Harwood to Former Central vicinity",
@@ -3190,8 +3196,8 @@
       ],
       "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
       "stationFt": [
-        21714.83,
-        22008.01
+        21714.89,
+        22008.07
       ],
       "section": {
         "block": "Former Central vicinity to Surviving stub",
@@ -3252,8 +3258,8 @@
       ],
       "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
       "stationFt": [
-        22008.01,
-        22609.08
+        22008.07,
+        22609.14
       ],
       "section": {
         "block": "Surviving stub to Good Latimer",
@@ -3298,8 +3304,8 @@
       ],
       "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
       "stationFt": [
-        22609.08,
-        23142.7
+        22609.14,
+        23142.76
       ],
       "section": {
         "block": "Good Latimer to Bourbon",

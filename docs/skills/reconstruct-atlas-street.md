@@ -207,6 +207,13 @@ On Ervay keep the Forest leg even where Dallas 63447 has no width. Check project
 
 Read through the heading after the last address. St. Paul reaches Kelly in the listings before St. Ruth, while the heading names Santa Fe. Search St Paul and Saint Paul separately from Paulus. Pin both distances between controls and leave them out of station totals. Record a dated closure separately from an unverified line. Check the Ervay crossings against the break before importing modern pavement.
 
+For each possible historical interruption, follow the [South St. Paul review](../atlas-street-continuity.md#was-south-st-paul-open-on-march-2-1947).
+
+1. Trace each approach under its earlier names. Follow a line across sheet boundaries to see where it exits. A shared name, a dedicated right of way or a park drive alone cannot establish through travel.
+2. Read the page images on both sides of March 2, 1947. Check the reverse listings for each endpoint and every intervening cross street. Record the addresses either side of the expected crossing. An address jump or missing OCR hit alone proves little.
+3. Compare those listings with independent physical evidence. Locate the same landmarks on a dated aerial and a lot map. Record any buildings across the line. Distinguish observation dates from publication or revision dates. Repeated directory wording can be inherited. State confidence and leave the date of opening or closure unknown unless a dated record supplies it.
+4. Verify each retained endpoint against its cross street again when the later draft arrives. Use a supported shared control for a T junction, bound the displacement from the modern proxy, and assert exact equality on both adjacent sections. The map search tolerance can hide a small miss. Test the retained breaks separately in the built data and the phone and desktop thumbnails.
+
 ### Check offsets and divided approaches independently
 
 Keep IN-052 and IN-053 separate at Elm. Compare both ends of each directional strip. Dallas 46817 ends at McKinney and must stay out of the Cedar Springs section. Split large spatial requests into named tiles when the service limit is reached. Run the section and history assertions on short streets too.
@@ -338,3 +345,15 @@ Run checkConstruction for a year that could change the interpretation. Live Oak 
 ### Pin both ends of a lost streetcar approach
 
 Use fleetTie on a two-point transit fit. Verify its line numbers and width, match the start to the final graph vertex and compare the other end to the adjacent street draft with checkDraftTie. On State distinguish the short service stub at Hall from the separate curved drive near Haskell. A fitted track endpoint does not confirm public roadway access.
+
+### Separate turns from transit shortcuts
+
+On Bishop compare car-seven-6 with the Davis corners and the shared Seventh control. Check the two Pembroke tips independently. After choosing one arm at each fork run checkSingleUse before checkTail. Together they catch a repeated pavement record even when the full set of matched IDs looks right. Test the thumbnail at both turns.
+
+### Tie a draft to a registered end
+
+Use checkRegisteredEnd to compare the actual last vertex of the owning section with the draft. Columbia meets Main at IN-089 before the Carroll leads. Keep the matched draft and registered IDs separate. Compare the last printed house past Fulton with both sides of the spatial gap and recheck the suffix against context even when a later segment survives.
+
+### Measure the lost approach separately
+
+Throckmorton reaches Maple after 2435 in the 1944–45 directory. Keep the surviving part of 46362 and test the missing 379.99 ft with checkStreetSeam before drawing it. Compare both printed faces to an aerial before confirming access. Use the same endpoint assertion for a registered street and a neighboring draft. Check Prescott and Hawthorne separately so the transit turn does not shorten the road.

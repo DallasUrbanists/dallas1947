@@ -25,37 +25,37 @@
   "history": [
     {
       "id": "estimate-d215b17ef1cd93",
-      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/",
+      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/",
       "note": "Former Sealy. Dallas via Richardson to Kelly. Santa Fe tie unresolved.",
       "measured1947WidthFt": null
     },
     {
       "id": "paul-corinth",
-      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/",
+      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/",
       "note": "Complete former Sealy to Corinth via Dallas 88624 between graph controls.",
       "measured1947WidthFt": null
     },
     {
       "id": "estimate-4be5c8499ddfc8",
-      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/",
-      "note": "Dallas approach from Beaumont toward the Gano listings. No confirmed through line to Corinth.",
+      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/",
+      "note": "Former Rowley runs from Beaumont toward Gano. The Hickory and Lear listings and Sanborn lots rule against a through street to Corinth.",
       "measured1947WidthFt": null
     },
     {
       "id": "paul-gano",
-      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/",
-      "note": "Dallas 104039 to the Gano control. No continuation through the park assumed.",
+      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/",
+      "note": "Dallas 104039 to the Gano control. Former Rowley stops at Gano by City Park School. The park drive does not continue this street.",
       "measured1947WidthFt": null
     },
     {
       "id": "paul-park",
-      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/",
-      "note": "Project the Corsicana�St. Louis leg to its intersection with the final Pocahontas chord on D290 sheet 14. Exact corner uncertain.",
+      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/",
+      "note": "Project the Corsicana to St. Louis leg to its intersection with the final Pocahontas chord on D290 sheet 14. Exact corner uncertain.",
       "measured1947WidthFt": null
     },
     {
       "id": "estimate-c87f7bd2cbe426",
-      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/",
+      "sheets": "1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/",
       "note": "Corsicana and St. Louis in printed order. Graph estimate before freeway construction.",
       "measured1947WidthFt": null
     },
@@ -1311,17 +1311,17 @@
       "from": "paul-corinth-end",
       "to": "estimate-4be5c8499ddfc8-start",
       "ft": 990.46,
-      "kind": "probable interruption",
-      "source": "Sanborn 1950 vol. 1 sheets 81–82 and 93, D301/8 blocks 33 and 48, 1941 p.1323",
-      "reason": "No through line from Corinth to Beaumont across the intervening blocks. No closure date established."
+      "kind": "built blocks",
+      "source": "1944-45 guide pp. 1179, 1230, 1307, 1335, 1436 and 1955 p. 1609. SMU 1945 aerial 11a. Sanborn vol. 1 sheets 81, 82 and 93 (1921 and 1950). D301/8 blocks 33 and 48.",
+      "reason": "The former Rowley and Sealy ends face three developed blocks. Hickory and Lear have no St. Paul crossing. The evidence indicates no through street on March 2, 1947."
     },
     {
       "from": "paul-gano-end",
       "to": "paul-park-start",
       "ft": 1179.73,
-      "kind": "reported closure",
-      "source": "1941 p.1323, Sanborn 1950 vol. 1 sheets 62 and 81, D290/14 and D301/8",
-      "reason": "The directory says St. Paul was not open from Pocahontas to Gano. City Park intervenes. Check for reopening by March 1947."
+      "kind": "park interruption",
+      "source": "1941 p. 1323, 1944-45 pp. 1275 and 1436, 1955 p. 1609. SMU 1945 aerial 11a and Dallas Municipal Archives 1948 City Park aerial. Sanborn vol. 1 sheets 62 and 81 (1921 and 1950). D290/14 and D301/8.",
+      "reason": "Directories before and after March 2, 1947 report no opening from Pocahontas to Gano. The park drive from former Evergreen does not connect to former Rowley."
     }
   ]
 }

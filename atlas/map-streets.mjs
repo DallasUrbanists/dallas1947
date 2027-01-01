@@ -3,6 +3,9 @@ import assert from 'node:assert/strict'
 // Reviewed World Map spellings only. Never strip arbitrary suffixes (Bryan
 // Parkway and Bryan Street, for example, are different alignments).
 const spellings={
+ throckmorton:['Throckmorton','Throckmorton St'],
+ columbia:['Columbia','Columbia Ave'],
+ bishop:['Bishop','N Bishop Ave','S Bishop Ave'],
  state:['State','State St'],
  liveoak:['Live Oak','Live Oak St'],
  corinth:['Corinth','Corinth St'],

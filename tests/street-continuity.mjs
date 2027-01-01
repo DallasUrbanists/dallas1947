@@ -69,6 +69,18 @@ for(const row of rows){
  breaks+=gaps.length
  sections+=row.sections.length
 }
+// Three earlier street names now share a title. Preserve the two breaks
+// and test the T at Corinth independently of the five-foot search radius.
+const paul=rows.find(r=>r.draft==='stpaul').sections
+const corinth=rows.find(r=>r.draft==='corinth').sections
+const terminal=paul.find(s=>s.block==='Alley south of Corinth to Corinth').points.at(-1)
+assert.deepEqual(corinth.find(s=>s.block==='Ervay to St Paul').points.at(-1),terminal)
+assert.deepEqual(corinth.find(s=>s.block==='St Paul to Park south approach').points[0],terminal)
+assert.deepEqual(paul.flatMap(({block,points},i)=>i&&distance(paul[i-1].points.at(-1),points[0])?
+ [[paul[i-1].block,block]]:[]),[
+ ['Alley south of Corinth to Corinth','Beaumont to bend near Gano'],
+ ['Bend near Gano to Gano','Pocahontas to St. Louis']
+])
 // A changed gap inventory must not silently erase a recovered run. Check
 // the actual published section order, ties and intermediate control points.
 for(const [slug,start,end,ties] of [
