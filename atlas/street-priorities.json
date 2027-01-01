@@ -2426,7 +2426,7 @@
       "rank": 52,
       "group": 2,
       "street": "Tyler",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         11,
@@ -2446,13 +2446,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "tyler",
+      "note": "Compare the 1941 guide continuation with the 1947 and 1955 South Tyler listings, including 2327. Locate Chester and the Vernon fork on prewar plats and aerials before joining the Illinois, Kiest or Pentagon pieces. Check the Polk split and Brooklyn tie against the Davis to Colorado assessment and track plans for routes 11 and 14. Confirm both faces and traffic on paving sheets.",
+      "visitor": {
+        "slug": "tyler",
+        "name": "Tyler Street",
+        "type": "Street",
+        "story": "The 1941 guide calls this Tyler Avenue. West Tenth divided the north and south addresses. From Colorado the street ran past Davis and Seventh to the shops near Jefferson. Streetcars turned here and followed South Tyler past Centre and Twelfth to Burlington. Tyler continued beyond the turn.",
+        "limits": "The map follows one side of today's divided road as a guide to the old line. It stops near Clarendon. An early paving entry names Chester, but its exact corner and the distance Tyler continued south still need checking. Later listings far to the south cannot settle that question.",
+        "directory": {
+          "label": "1941 directory for North Tyler Avenue",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1365/"
+        }
+      }
     },
     {
       "rank": 53,
       "group": 2,
       "street": "Brandon",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         11,
@@ -2471,13 +2484,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "brandon",
+      "note": "Locate the Tate jog and the eastern end on 1945 aerials and track plans for routes 11 and 14. Check 2850 against the Ravinia plat. Read the Keats and Franklin entries on ordinance index pp.91–92 with the 1949 and 1955 paving rolls. Compare Westmoreland offsets, Coombs Creek and the detached Hord stretch on 1948 aerials before adding western sections.",
+      "visitor": {
+        "slug": "brandon",
+        "name": "Brandon Street",
+        "type": "Street",
+        "story": "From the bend at Tate, streetcars followed Brandon across Hampton, Franklin, Chalmers and Superior. The cars turned back at Pierce. The street went farther. A 1941 listing for 2850 Brandon places a home between Pierce and Ravinia on the later address map.",
+        "limits": "The drawing uses Ravinia to mark the far side of that block. The modern map calls the Tate corner Hollywood. Check the old turn there and the streets east toward Marlborough and Montclair. The stretches near Westmoreland, Keats and Hord may have opened at different times.",
+        "directory": {
+          "label": "1941 directory listing for 2850 Brandon",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/296/"
+        }
+      }
     },
     {
       "rank": 54,
       "group": 2,
       "street": "Cantegral",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         1,
@@ -2497,7 +2523,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "cantegral",
+      "note": "Compare the Elm alley and Pacific IN-217 with railroad crossing plans, Sanborn sheets and 1945–48 aerials for the route, grade and public access. Locate 412 and 519 on lot maps, check the Florence split against 1951 and 1953 paving records and compare the Bryan turn with routes 1 and 6 and track plans. Check the Cantegral traffic order on ordinance index p.98 before assigning direction.",
+      "visitor": {
+        "slug": "cantegral",
+        "name": "Cantegral Street",
+        "type": "Street",
+        "story": "City directories on either side of 1947 describe a street running northwest from Elm to Bryan. They list North Pacific and Gaston before the houses near Floyd and Swiss. Above Florence, the route crossed Live Oak. The streetcar map suggests cars used the last block to turn between Live Oak and Bryan.",
+        "limits": "Only an alley carries the name at Elm today. The line from Elm across the railroad to Gaston is an estimate. We do not know whether people could take a vehicle across the tracks there in March 1947. The two modern Florence corners may also differ from the old crossing.",
+        "directory": {
+          "label": "1936 directory from Elm to Bryan",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1532/"
+        }
+      }
     },
     {
       "rank": 55,
