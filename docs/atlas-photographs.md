@@ -59,3 +59,5 @@ The refreshed images include the Elm and rooftop integration. The weather dial, 
 F043 pairs the Palace main floor with the arch detail in F051. The public seating diagram and its small version illustrate the sweep of the rows. The private pin marks the narrow doorway head. See [the opening view study](photogrammetry-f043.md) for the limits of the 1947 comparison.
 
 F044 retains its two-way comparison with F042. The Palace opening lobby uses a schematic and thumbnail in public and marks the chandelier in the full private frame. The [floor direction test](photogrammetry-f044.md) explains why three transoms cannot set the count of exterior doors.
+
+F045 and F048 compare the Palace lounge and colonnade at opening. The lounge marker identifies the vase above the mantel. Its diagram and small card are illustrative. The [doorway check](photogrammetry-f045.md) explains why these two views do not establish a walkable connection.

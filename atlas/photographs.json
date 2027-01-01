@@ -1804,29 +1804,31 @@
   },
   {
     "id": "elm-f045",
-    "title": "Palace interior — lounge finish",
-    "date": "1921 opening group",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "The women’s lounge at the Palace",
+    "date": "1921 · opening view",
+    "place": "Palace Theatre · 1623–1625 Elm Street",
+    "credit": "Cinema Treasures · dallasmovietheaters · photograph 154228 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/14700/photos/154228",
     "ratio": 1.2573673870333988,
     "light": "Other",
     "seen": [
       [
         "Palace",
-        50,
-        53,
-        "Furnished lounge, gallery attribution"
+        46.6,
+        53.8,
+        "A small vase stands on the mantel below a long framed panel. Plants obscure the opening beneath it."
       ]
     ],
-    "look": "Furnished lounge, gallery attribution",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "Look above the oval mirror on the left for a wall fan. A shaded lamp stands beside the writing table. Across the room, a two-seat bench sits between the mantel and a paneled door. Compare the door trim with the passage beside the auditorium.",
+    "caveat": "A theater history places the original restrooms at balcony level and describes a move downstairs around 1952. Neither photograph connects this door to a specific bay. The exact location, furnishings and use of the fireplace on March 2, 1947 remain unknown.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM085",
     "dimensions": "640 × 509",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f048",
+    "evidence": "https://cinematreasures.org/theaters/14700"
   },
   {
     "id": "elm-f046",
@@ -1897,7 +1899,8 @@
     "ref": "ELM088",
     "dimensions": "495 × 640",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f045"
   },
   {
     "id": "elm-f049",

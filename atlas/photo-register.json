@@ -488,12 +488,17 @@
     },
     {
       "id": "elm-f045",
-      "status": "claimed",
+      "status": "blocked",
       "priority": 20,
-      "claim": {
-        "owner": "palace-lounge-63c28dac-a3f3-4437-adb7-6651ab166e3c",
-        "until": "2027-01-01T23:41:18.005Z"
-      }
+      "reason": "The opening lounge is identified but its doorway has no surveyed location. Seek a balcony plan after the 1928–29 remodel and a view linking the room to a numbered bay by March 1947. Do not backdate the reported move downstairs around 1952.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "fe4b78eef3eb3666cd7775f02af8839a2e8c237f",
+          "evidence": "docs/photogrammetry-f045.md",
+          "scope": "Measured cornice convergence and checked the door head and wall rail in ELM085. Compared the ELM088 passage. Added lounge diagram and thumbnail, mantel marker and Palace links. No common threshold, measured room or 1947 model camera. Original private."
+        }
+      ]
     },
     {
       "id": "elm-f046",

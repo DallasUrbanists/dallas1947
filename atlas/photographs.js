@@ -43,7 +43,7 @@ function createPhotoPages({views,sites},buildings){
   }
  }
 
- const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':v.id==='elm-f044'?'Lobby diagram':v.id==='elm-f043'?'Seating diagram':v.id==='elm-f042'?'Counter diagram':'Source record'
+ const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':v.id==='elm-f045'?'Lounge diagram':v.id==='elm-f044'?'Lobby diagram':v.id==='elm-f043'?'Seating diagram':v.id==='elm-f042'?'Counter diagram':'Source record'
  const art=v=>v.preview||v.original||v.thumb
  // F005. A schematic of visible relationships only. No survey or model coordinates.
  function lobbyStair(small=false){
@@ -190,7 +190,49 @@ function createPhotoPages({views,sites},buildings){
    </g>`}
   </svg>`
  }
- const slip=v=>v.id==='elm-f044'?palaceLobby(true):v.id==='elm-f043'?palaceHall(true):v.id==='elm-f042'?popcorn(true):v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
+ // F045. A room study, with no assumed connection through the right door.
+ function palaceLounge(small=false){
+  const leaf=angle=>`<path d="M0 0Q-15 -21 0 -33Q14 -19 0 0" transform="rotate(${angle})"/>`
+  return `<svg class="phStair" viewBox="0 0 480 310" ${small?'aria-hidden="true"':'role="img" aria-label="Lounge diagram. A wall fan hangs over an oval mirror. A mantel stands between the seating areas, with a paneled door on the right."'}>
+   <rect width="480" height="310" fill="#ebdab3"/>
+   <path d="M0 0L120 70V231L0 310M480 0L300 70V231L480 310" fill="#b9986b"/>
+   <path d="M0 310L120 231H300L480 310" fill="#73503b"/>
+   <path d="M0 1L120 71H300L480 1M0 13L120 80H300L480 13M0 219L120 182H300L480 226" fill="none" stroke="#82592e" stroke-width="4"/>
+   <g stroke="#193939" stroke-width="5">
+    <ellipse cx="48" cy="151" rx="30" ry="47" fill="#90b7ab"/>
+    <path d="M375 261V98L454 78V297Z" fill="#35605c"/>
+    <path d="M388 249V110L441 97V266Z" stroke-width="2" fill="none" stroke="#c6b27b"/>
+    <circle cx="439" cy="193" r="5" stroke="none" fill="#f3d68a"/>
+    <path d="M155 112H265V141H155Z" fill="#90b7ab"/>
+    <path d="M160 231V163H260V231Z" fill="#f5e6bf"/>
+    <path d="M179 231V184H241V231Z" fill="#193939"/>
+    <path d="M146 162H274" stroke-width="8"/>
+   </g>
+   <g transform="translate(76 68)" fill="#234847">
+    <circle r="28" fill="#f2dfb0" stroke="#193939" stroke-width="4"/>
+    ${[0,90,180,270].map(a=>`<path transform="rotate(${a})" d="M0 -2C-20 -18 2 -31 8 -18Q12 -10 0 -2"/>`).join('')}
+    <circle r="5" fill="#c38a48"/>
+   </g>
+   <path d="M204 139H216Q214 145 218 150T214 158H206Q198 155 202 150T204 139" fill="#96502e"/>
+   <g transform="translate(210 231)" fill="#50846b">${[-68,-30,6,42,77].map(leaf).join('')}</g>
+   <g fill="#173d40">
+    <path d="M12 245L118 213V247L12 286Z"/>
+    <path d="M103 224V167H110V224Z"/>
+    <path d="M84 177L93 150H120L129 177Z" fill="#ffedbb" stroke="#986533" stroke-width="2"/>
+    <path d="M281 230V191Q292 168 315 193Q346 183 354 211V263Z"/>
+    <path d="M267 226L281 210L351 236L337 253Z" fill="#f4daa1" stroke="#173d40" stroke-width="4"/>
+    <path d="M267 226V251H272V230L333 253V276H339V249Z"/>
+   </g>
+   ${small?'':`<g font-family="Georgia,serif" font-size="17" fill="#193939">
+    <text x="135" y="35">Wall fan</text><path d="M130 32L98 51" stroke="#193939" stroke-width="2"/>
+    <rect x="124" y="254" width="154" height="36" rx="3" fill="#173d40"/>
+    <text x="201" y="278" text-anchor="middle" fill="#fff1c6">Mantel and vase</text>
+    <path d="M147 254L155 169" stroke="#173d40" stroke-width="2"/>
+    <text x="289" y="33">Door</text><path d="M331 28L399 84" stroke="#193939" stroke-width="2"/>
+   </g>`}
+  </svg>`
+ }
+ const slip=v=>v.id==='elm-f045'?palaceLounge(true):v.id==='elm-f044'?palaceLobby(true):v.id==='elm-f043'?palaceHall(true):v.id==='elm-f042'?popcorn(true):v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
  const card=(v,origin='')=>`<a class="phCard" href="#${v.route}" data-entity="${v.route}" data-ph-from="${origin}">
   <span class="phPrint">${art(v)?`<img loading="lazy" alt="" src="${art(v)}">`:slip(v)}<b>${label(v)}</b></span>
   <span class="phMeta">${esc(v.date)} · ${v.seen.length?v.seen.length+(v.seen.length===1?' building':' buildings'):'No building links'}</span>
@@ -288,6 +330,7 @@ const tip=([key,x,y,hint],i)=>`<aside hidden class="phTip" aria-label="${esc(nam
     <p class="phHint" role="status"></p>
     ${v.id==='elm-f005'?`<figure class="phStairStudy">${lobbyStair()}<figcaption>Reading the 1920s stair · Diagram only. The step count and dimensions are illustrative.</figcaption></figure>`:''}
     ${v.id==='elm-f036'?`<figure class="phStairStudy">${auditorium()}<figcaption>Facing the audience · The dots show where people sit. The spacing, colors and number of seats are illustrative.</figcaption></figure>`:''}
+    ${v.id==='elm-f045'?`<figure class="phStairStudy">${palaceLounge()}<figcaption>Lounge diagram · Selected details from the opening view. The colors and proportions are illustrative. The view gives no indication of where the door led.</figcaption></figure>`:''}
     ${v.id==='elm-f044'?`<figure class="phStairStudy">${palaceLobby()}<figcaption>Lobby diagram · The dark bands show the direction of the floor pattern in 1921. Colors and dimensions are illustrative. The position of the later street doors remains uncertain in this view.</figcaption></figure>`:''}
     ${v.id==='elm-f043'?`<figure class="phStairStudy">${palaceHall()}<figcaption>Seating diagram · The rows curve away from the balcony toward the far wall. Colors, spacing and the number of seats are illustrative. The 1947 floor plan remains unknown.</figcaption></figure>`:''}
     ${v.id==='elm-f042'?`<figure class="phStairStudy">${popcorn()}<figcaption>Counter diagram · The tray, bin and drawer show how the counter worked. The colors and proportions are illustrative. Its position in the theater is unknown.</figcaption></figure>`:''}
