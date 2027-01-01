@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ bryan:[null],
  beacon:[null],
  edgefield:[null],
  second:[null],
@@ -44,7 +45,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['bryan','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -543,6 +544,56 @@ if(slug==='beacon'){
  assert.notDeepEqual(pair[0].geometry,pair[1].geometry)
  assert.deepEqual(city.pavement.filter(p=>p.cons_year===1947).map(p=>p.sb_id).sort(),[29212,88319])
 }
+
+// A named crossing can occur on two parallel streets. Check the actual vertex.
+function checkVertex(other,id,point,tolerance=0){
+ const draft=JSON.parse(fs.readFileSync('atlas/drafts/'+other+'-draft.json'))
+ const tie=draft.segments.find(s=>s.id===other+'-'+id).trace.at(-1)
+ assert(distance(tie,point)<=tolerance,'Review '+other+' at '+id)
+}
+if(slug==='bryan'){
+ direction='Pacific to Swiss, then the separate parkway from Henderson to Skillman'
+ const source='1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/ postal ranges and /4493/ at 5510 Bryan and 5922 Bryan Parkway. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/153/ at 6150 and /1192/ at 6326. Check both faces in the full street guide.'
+ const to=chain('Pacific',[47,-1648],source,'Follow trace-bryan. Keep the later CBD rail mall, paired access lanes and pedestrian ways out of 1947. Check parking and track access against ordinance index pp.64,75 and engineering sheets.')
+ to('Ervay',[466,-2031],[59214,62582])
+ to('St Paul',[692,-2264],[110633,86964,110634,62583])
+ to('Harwood',[984,-2578],[61154,86965])
+ to('Olive',[1224,-2877],[86966,43668])
+ to('Pearl',[1440,-3035],[82636,110635])
+ to('Crockett',[1729,-3363],[45112,45182])
+ to('Leonard',[1874,-3506],[44573,45183])
+ to('Hawkins vicinity',[2181,-3716],[31634])
+ to('Boll',[2649,-4233],[],[],'Interpolate across the later freeway between trace-bryan and 8978af786b9da4. Check Central and Cantegral on pre-expressway plats. D35 turn uncertain.')
+ const car='Use 8978af786b9da4, p46-bryan and cb6ec491917648 with routes 1 and 6. Check Hall and the Cantegral turn against track maps. Modern 1948–79 construction does not establish March widths.'
+ for(const [name,x,y,...ids] of [
+ ['Texas',2940,-4498,45428,45429],['Allen',3156,-4705,44525],['Liberty',3374,-4920,43858,43856],
+ ['Hall vicinity',3714,-5259,64543,64615,64616,64617],['Skiles',3963,-5501,31191,43661],
+ ['Sanborn',4259,-5796,108261,30584,30984],['McCoy',4403,-5938,31052],['Villars',4569,-6105,30928],
+ ['Adair',4694,-6228,30743],['Pecos',4863,-6390,64939,64940],['Washington',5025,-6547,64947,64951,64952],
+ ['St Joseph',5161,-6680,30546],['Caddo',5287,-6803,30206],['Apple',5523,-7036,30715],['Haskell',5757,-7263,30614],
+ ['McKell',6010,-7516,30375],['Peak',6265,-7763,90649,30336],['Burlew',6533,-8025,30411],['Carroll',6793,-8280,30392],
+ ['Holly',7014,-8499,30067],['Annex',7224,-8708,30057],['Grigsby',7614,-9092,30031],['Prairie',7840,-9316,30112],
+ ['Fitzhugh',8066,-9538,29726],['Bennett',8415,-9882,30013],['Garrett',8782,-10246,29942],['Munger',9125,-10589,29776]
+ ])to(name,[x,y],ids,name==='Skiles'?[[3824,-5361]]:[],car)
+ const east='Use 0df64d9dfac590 and the 1956 Dallas line as a proxy to Swiss. Check the Greenville fork and Swiss crossing against 1947 plats. Do not count the short western spur twice.'
+ to('Matilda',[9610,-10668],[29694,65500,65501,65502],[[9217,-10669]],east)
+ to('Dumas',[9848,-10670],[41434],[],east)
+ to('Live Oak',[9972,-10670],[41435],[],east)
+ to('Hubert',[10106,-10669],[29379],[],east)
+ to('Parkmont',[10639,-10670],[29615,89089],[],east)
+ to('Swiss',[10935,-10671],[29613],[],east)
+ const park=chain('Henderson on Bryan Parkway',[9011,-11029],source,'Separate parallel street bbcea10b8ed4ca with routes 20 and 22 at Beacon. Construction year 1947 lacks month. Check paving acceptance and the 6200–6400 extension to La Vista and Oram before extending beyond Skillman.')
+ park('Greenville',[9109,-11047],[44317],[[9045,-11041]])
+ park('Matilda on Bryan Parkway',[9612,-11049],[41826,41827])
+ park('Hubert on Bryan Parkway',[10112,-11048],[41824,41825])
+ park('Live Oak on Bryan Parkway',[10300,-11047],[29670])
+ park('Beacon',[10841,-11150],[91460,29666],[[10723,-11046],[10744,-11054]])
+ park('Glendale',[11359,-11658],[44312])
+ park('Skillman',[11841,-12134],[29193])
+ for(const s of segments)s.basis='44 ft estimate from Bryan graph fits. Grade, curbs, walks, tracks and traffic rules unverified.'
+ checkVertex('haskell','bryan',[5757,-7263])
+ assert.deepEqual(segments.at(-3).trace.at(-1),JSON.parse(fs.readFileSync('atlas/drafts/beacon-draft.json')).segments[0].trace[0])
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const localSignal=name=>name.split('-').some(part=>part.trim().toLowerCase()===slug)
@@ -717,7 +768,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={bryan:[1957.02],beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)

@@ -271,3 +271,7 @@ Reverse the north-side pavement paths as whole records when working south throug
 ### Distinguish close terrain crossings from duplicates
 
 On Beacon two intersections of contour 572152 round to the same seven-place coordinate. Keep both at higher precision and verify distinct positions in preflight. On plan 22.01 both paths start together and run in opposite directions. Compare both ends before choosing an orientation or drawing any connector.
+
+### Verify parallel streets at each crossing
+
+Check the street suffix on both sides of a turn. Bryan Street and Bryan Parkway have separate Matilda ties about 381 ft apart. Use checkVertex to test both against the neighboring draft. Keep the distance between separate runs out of station totals.

@@ -1506,7 +1506,7 @@
       "rank": 31,
       "group": 2,
       "street": "Bryan",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         1,
@@ -1541,7 +1541,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "bryan",
+      "visitor": {
+        "slug": "bryan",
+        "name": "Bryan Street",
+        "type": "Street",
+        "story": "From Pacific, Bryan ran northeast past the downtown shops toward East Dallas. The Belmont and Myrtle cars used Bryan on their way between downtown and Matilda. At Matilda you could walk about 380 feet north to a different street, Bryan Parkway. Buses followed the parkway from Beacon toward Skillman.",
+        "limits": "The two lines are separate. The crossing near today’s freeway is estimated. The map stops at Swiss on Bryan Street and at Skillman on the parkway. Later addresses farther east need checking for 1947. The modern light rail stops and narrow access lanes came later.",
+        "directory": {
+          "label": "1944–45 directory for Bryan Street",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1154/"
+        }
+      },
+      "note": "49 sections from Pacific to Swiss and separately Henderson to Skillman. Compare the Cantegral turn and Hall with D35 and track sheets. Check Greenville fork, Swiss and 6200–6400 Parkway against 1947 plats and full directory headings. Check paving acceptance dates and both faces before adopting widths."
     },
     {
       "rank": 32,
