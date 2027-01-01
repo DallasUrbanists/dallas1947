@@ -13,7 +13,7 @@ async function check(){
    await p.goto(atlas+'#world-map')
    await p.waitForSelector('#gmCanvas')
    assert(!await p.isChecked('#auditTools input'))
-   for(const [term,name] of [['W Brooklyn Ave','Brooklyn Avenue'],['Throckmorton St','Throckmorton Street'],['Columbia Ave','Columbia Avenue'],['N Bishop Ave','Bishop Avenue'],['Cedar Springs Rd','Cedar Springs Road'],['S Harwood St','Harwood Street'],['Cole Ave','Cole Avenue'],['Bryan Pkwy','Bryan Pkwy'],['Pacific Ave','Pacific Avenue']]){
+   for(const [term,name] of [['Burlington Blvd','Burlington Boulevard'],['W Brooklyn Ave','Brooklyn Avenue'],['Throckmorton St','Throckmorton Street'],['Columbia Ave','Columbia Avenue'],['N Bishop Ave','Bishop Avenue'],['Cedar Springs Rd','Cedar Springs Road'],['S Harwood St','Harwood Street'],['Cole Ave','Cole Avenue'],['Bryan Pkwy','Bryan Pkwy'],['Pacific Ave','Pacific Avenue']]){
     const input=p.locator('#gmSearch')
     if(!await input.isVisible())await p.click('#atlasSearch button')
     await input.fill(term)
@@ -26,14 +26,14 @@ async function check(){
     assert.equal(await p.innerText('#gmInfo h2'),name)
     console.log(width,term,name)
    }
-   for(const slug of ['brooklyn','throckmorton','columbia','bishop','cedarsprings','harwood','browder','beacon','stpaul']){
+   for(const slug of ['burlington','brooklyn','throckmorton','columbia','bishop','cedarsprings','harwood','browder','beacon','stpaul']){
     await p.goto(atlas+'#streets/progress-'+slug)
     await p.waitForSelector('.rdProgress svg')
     const paths=await p.locator('.rdProgress svg path[stroke="#176951"]').evaluateAll(paths=>paths.map(p=>[p.getPointAtLength(0),p.getPointAtLength(p.getTotalLength())].map(q=>[q.x,q.y])))
     assert(paths.length>1)
     const breaks=paths.flatMap(([a],i)=>i&&Math.hypot(a[0]-paths[i-1][1][0],a[1]-paths[i-1][1][1])>.01?[i]:[])
     // Browder shifts on McKee after the restored Beaumont block.
-    assert.deepEqual(breaks,slug==='brooklyn'?[12,15,20,22]:slug==='bishop'?[4,16]:slug==='browder'?[2]:slug==='stpaul'?[2,4]:[],slug+' reviewed turns')
+    assert.deepEqual(breaks,slug==='burlington'?[20]:slug==='brooklyn'?[12,15,20,22]:slug==='bishop'?[4,16]:slug==='browder'?[2]:slug==='stpaul'?[2,4]:[],slug+' reviewed turns')
     console.log(width,slug,paths.length,'paths, breaks at',breaks)
    }
    assert.deepEqual(errors,[])

@@ -3,6 +3,9 @@ import assert from 'node:assert/strict'
 // Review in travel order. A gap measures the separation of the saved controls,
 // never mileage on the street. See docs/atlas-street-continuity.md for the plates.
 const reviewed={
+ burlington:[
+  ['burlington-chalmers-south','burlington-superior',124.84,'offset','Dallas 50965 and 51624, ordinance index p.72 and 1941 scan 1099','The approach from Hampton meets Chalmers south of the line to Superior. Verify the shift on the pre-1957 plat before drawing a turn.']
+ ],
  brooklyn:[
   ['brooklyn-rosemont-north','brooklyn-montclair',216.49,'offset','1955 scan 1317 and Dallas 50951 and 96096','The two Brooklyn corners lie apart along Rosemont. Check the 2001 rebuilding against the subdivision plat.'],
   ['brooklyn-edgefield-south','brooklyn-clinton',224.84,'offset','1955 scan 1317, Edgefield draft and Dallas 51348 and 96093','The southern end of this shift leads toward Montclair. Verify the turn along Edgefield on a track map.'],

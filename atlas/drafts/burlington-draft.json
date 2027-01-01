@@ -1,0 +1,1731 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      51591,
+      105332,
+      51645,
+      51648
+    ],
+    "ways": [
+      1078141296
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Tyler west to Ravinia",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "burlington-buckalew",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Prefer Tyler and the 900 block over the conflicting Bishop heading. Follow estimate-d0cf475dfa3f9b on the north arm. Omit four southern pieces and retain the Rosemont curve. Test the divided alignment against 1949 plans and track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-polk",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Prefer Tyler and the 900 block over the conflicting Bishop heading. Follow estimate-d0cf475dfa3f9b on the north arm. Omit four southern pieces and retain the Rosemont curve. Test the divided alignment against 1949 plans and track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-willomet",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Prefer Tyler and the 900 block over the conflicting Bishop heading. Follow estimate-d0cf475dfa3f9b on the north arm. Omit four southern pieces and retain the Rosemont curve. Test the divided alignment against 1949 plans and track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-winnetka",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Prefer Tyler and the 900 block over the conflicting Bishop heading. Follow estimate-d0cf475dfa3f9b on the north arm. Omit four southern pieces and retain the Rosemont curve. Test the divided alignment against 1949 plans and track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-clinton",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Prefer Tyler and the 900 block over the conflicting Bishop heading. Follow estimate-d0cf475dfa3f9b on the north arm. Omit four southern pieces and retain the Rosemont curve. Test the divided alignment against 1949 plans and track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-edgefield",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Prefer Tyler and the 900 block over the conflicting Bishop heading. Follow estimate-d0cf475dfa3f9b on the north arm. Omit four southern pieces and retain the Rosemont curve. Test the divided alignment against 1949 plans and track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-windomere",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Prefer Tyler and the 900 block over the conflicting Bishop heading. Follow estimate-d0cf475dfa3f9b on the north arm. Omit four southern pieces and retain the Rosemont curve. Test the divided alignment against 1949 plans and track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-montclair",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Prefer Tyler and the 900 block over the conflicting Bishop heading. Follow estimate-d0cf475dfa3f9b on the north arm. Omit four southern pieces and retain the Rosemont curve. Test the divided alignment against 1949 plans and track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-rosemont",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Prefer Tyler and the 900 block over the conflicting Bishop heading. Follow estimate-d0cf475dfa3f9b on the north arm. Omit four southern pieces and retain the Rosemont curve. Test the divided alignment against 1949 plans and track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-waverly",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Prefer Tyler and the 900 block over the conflicting Bishop heading. Follow estimate-d0cf475dfa3f9b on the north arm. Omit four southern pieces and retain the Rosemont curve. Test the divided alignment against 1949 plans and track sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-brighton",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Keep the Hampton median for alignment only. Check the 1957 paving against the older 2800 block frontage and estimate-c8bd4bd5b0ca8e.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-marlborough",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Keep the Hampton median for alignment only. Check the 1957 paving against the older 2800 block frontage and estimate-c8bd4bd5b0ca8e.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-oak-cliff",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Keep the Hampton median for alignment only. Check the 1957 paving against the older 2800 block frontage and estimate-c8bd4bd5b0ca8e.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-montreal",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Keep the Hampton median for alignment only. Check the 1957 paving against the older 2800 block frontage and estimate-c8bd4bd5b0ca8e.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-hollywood",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Keep the Hampton median for alignment only. Check the 1957 paving against the older 2800 block frontage and estimate-c8bd4bd5b0ca8e.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-hampton",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Keep the Hampton median for alignment only. Check the 1957 paving against the older 2800 block frontage and estimate-c8bd4bd5b0ca8e.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-epenard",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Keep the Hampton median for alignment only. Check the 1957 paving against the older 2800 block frontage and estimate-c8bd4bd5b0ca8e.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-franklin",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Keep the Hampton median for alignment only. Check the 1957 paving against the older 2800 block frontage and estimate-c8bd4bd5b0ca8e.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-zeb",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Keep the Hampton median for alignment only. Check the 1957 paving against the older 2800 block frontage and estimate-c8bd4bd5b0ca8e.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-chalmers-south",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Keep the Hampton median for alignment only. Check the 1957 paving against the older 2800 block frontage and estimate-c8bd4bd5b0ca8e.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-superior",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Follow the Ravinia destination beyond Pierce. Verify the last occupied lots and Chalmers transfer before accepting the 1957 curves.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-pierce",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Follow the Ravinia destination beyond Pierce. Verify the last occupied lots and Chalmers transfer before accepting the 1957 curves.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "burlington-ravinia",
+      "sheets": "1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.",
+      "note": "Follow the Ravinia destination beyond Pierce. Verify the last occupied lots and Chalmers transfer before accepting the 1957 curves.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "burlington-buckalew",
+      "from": "burlington-buckalew-start",
+      "to": "burlington-buckalew-end",
+      "trace": [
+        [
+          -11639.592,
+          14820.651
+        ],
+        [
+          -11760.569,
+          14820.069
+        ],
+        [
+          -11824.562,
+          14819.741
+        ],
+        [
+          -12005.414,
+          14818.868
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        0,
+        365.83
+      ],
+      "section": {
+        "block": "Tyler to Buckalew",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 93395,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 93396,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 51628,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9970462,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          93395,
+          93396,
+          51628
+        ],
+        "ways": [
+          9970462
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-polk",
+      "from": "burlington-polk-start",
+      "to": "burlington-polk-end",
+      "trace": [
+        [
+          -12005.414,
+          14818.868
+        ],
+        [
+          -12174.402,
+          14816.358
+        ],
+        [
+          -12324.456,
+          14814.138
+        ],
+        [
+          -12347.508,
+          14801.039
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        365.83,
+        711.42
+      ],
+      "section": {
+        "block": "Buckalew to Polk",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 93397,
+            "year": 2025,
+            "widthFt": 48
+          },
+          {
+            "id": 51631,
+            "year": 2025,
+            "widthFt": 48
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          93397,
+          51631
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-willomet",
+      "from": "burlington-willomet-start",
+      "to": "burlington-willomet-end",
+      "trace": [
+        [
+          -12347.508,
+          14801.039
+        ],
+        [
+          -12375.785,
+          14772.657
+        ],
+        [
+          -12434.799,
+          14744.276
+        ],
+        [
+          -12500.882,
+          14713.638
+        ],
+        [
+          -12525.317,
+          14708.362
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        711.42,
+        914.8
+      ],
+      "section": {
+        "block": "Polk to Willomet",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51481,
+            "year": 2025,
+            "widthFt": 48
+          }
+        ],
+        "access": [
+          {
+            "id": 9970467,
+            "type": "tertiary"
+          },
+          {
+            "id": 90285588,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51481
+        ],
+        "ways": [
+          9970467,
+          90285588
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-winnetka",
+      "from": "burlington-winnetka-start",
+      "to": "burlington-winnetka-end",
+      "trace": [
+        [
+          -12525.317,
+          14708.362
+        ],
+        [
+          -12553.84,
+          14706.07
+        ],
+        [
+          -12577.354,
+          14704.142
+        ],
+        [
+          -12713.484,
+          14703.123
+        ],
+        [
+          -12904.602,
+          14701.704
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        914.8,
+        1294.27
+      ],
+      "section": {
+        "block": "Willomet to Winnetka",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51626,
+            "year": 2025,
+            "widthFt": 13
+          },
+          {
+            "id": 93398,
+            "year": 2025,
+            "widthFt": 13
+          }
+        ],
+        "access": [
+          {
+            "id": 9970467,
+            "type": "tertiary"
+          },
+          {
+            "id": 90285588,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51626,
+          93398
+        ],
+        "ways": [
+          9970467,
+          90285588
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-clinton",
+      "from": "burlington-clinton-start",
+      "to": "burlington-clinton-end",
+      "trace": [
+        [
+          -12904.602,
+          14701.704
+        ],
+        [
+          -13093.599,
+          14700.175
+        ],
+        [
+          -13283.949,
+          14698.611
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        1294.27,
+        1673.63
+      ],
+      "section": {
+        "block": "Winnetka to Clinton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51627,
+            "year": 2025,
+            "widthFt": 13
+          },
+          {
+            "id": 93399,
+            "year": 2025,
+            "widthFt": 13
+          }
+        ],
+        "access": [
+          {
+            "id": 90285564,
+            "type": "tertiary"
+          },
+          {
+            "id": 90285659,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51627,
+          93399
+        ],
+        "ways": [
+          90285564,
+          90285659
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-edgefield",
+      "from": "burlington-edgefield-start",
+      "to": "burlington-edgefield-end",
+      "trace": [
+        [
+          -13283.949,
+          14698.611
+        ],
+        [
+          -13470.978,
+          14697.155
+        ],
+        [
+          -13621.494,
+          14695.955
+        ],
+        [
+          -13643.439,
+          14697.046
+        ],
+        [
+          -13664.832,
+          14704.505
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        1673.63,
+        2055.81
+      ],
+      "section": {
+        "block": "Clinton to Edgefield",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 93400,
+            "year": 2025,
+            "widthFt": 13
+          },
+          {
+            "id": 51640,
+            "year": 2025,
+            "widthFt": 13
+          }
+        ],
+        "access": [
+          {
+            "id": 90285564,
+            "type": "tertiary"
+          },
+          {
+            "id": 90285659,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          93400,
+          51640
+        ],
+        "ways": [
+          90285564,
+          90285659
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-windomere",
+      "from": "burlington-windomere-start",
+      "to": "burlington-windomere-end",
+      "trace": [
+        [
+          -13664.832,
+          14704.505
+        ],
+        [
+          -13858.716,
+          14702.759
+        ],
+        [
+          -14045.162,
+          14699.994
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        2055.81,
+        2436.17
+      ],
+      "section": {
+        "block": "Edgefield to Windomere",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 93401,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 51641,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1426526521,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          93401,
+          51641
+        ],
+        "ways": [
+          1426526521
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-montclair",
+      "from": "burlington-montclair-start",
+      "to": "burlington-montclair-end",
+      "trace": [
+        [
+          -14045.162,
+          14699.994
+        ],
+        [
+          -14238.523,
+          14696.682
+        ],
+        [
+          -14424.139,
+          14696.319
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        2436.17,
+        2815.18
+      ],
+      "section": {
+        "block": "Windomere to Montclair",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51639,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 93402,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1426526521,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51639,
+          93402
+        ],
+        "ways": [
+          1426526521
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-rosemont",
+      "from": "burlington-rosemont-start",
+      "to": "burlington-rosemont-end",
+      "trace": [
+        [
+          -14424.139,
+          14696.319
+        ],
+        [
+          -14462.129,
+          14694.499
+        ],
+        [
+          -14504.73,
+          14695.081
+        ],
+        [
+          -14555.229,
+          14688.714
+        ],
+        [
+          -14587.81,
+          14680.781
+        ],
+        [
+          -14616.026,
+          14671.103
+        ],
+        [
+          -14692.374,
+          14642.03
+        ],
+        [
+          -14730.487,
+          14628.203
+        ],
+        [
+          -14770.444,
+          14620.562
+        ],
+        [
+          -14803.916,
+          14617.651
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        2815.18,
+        3206.59
+      ],
+      "section": {
+        "block": "Montclair to Rosemont",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 93403,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 51637,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1426526523,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          93403,
+          51637
+        ],
+        "ways": [
+          1426526523
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-waverly",
+      "from": "burlington-waverly-start",
+      "to": "burlington-waverly-end",
+      "trace": [
+        [
+          -14803.916,
+          14617.651
+        ],
+        [
+          -14835.697,
+          14621.253
+        ],
+        [
+          -14891.975,
+          14638.791
+        ],
+        [
+          -14967.648,
+          14672.376
+        ],
+        [
+          -14985.813,
+          14679.508
+        ],
+        [
+          -15017.564,
+          14693.808
+        ],
+        [
+          -15057.213,
+          14703.669
+        ],
+        [
+          -15101.719,
+          14708.508
+        ],
+        [
+          -15140.631,
+          14710.982
+        ],
+        [
+          -15178.929,
+          14710.436
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        3206.59,
+        3597.57
+      ],
+      "section": {
+        "block": "Rosemont to Waverly",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51643,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 93404,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 505625649,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51643,
+          93404
+        ],
+        "ways": [
+          505625649
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-brighton",
+      "from": "burlington-brighton-start",
+      "to": "burlington-brighton-end",
+      "trace": [
+        [
+          -15178.929,
+          14710.436
+        ],
+        [
+          -15366.235,
+          14712.511
+        ],
+        [
+          -15554.157,
+          14714.585
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        3597.57,
+        3972.82
+      ],
+      "section": {
+        "block": "Waverly to Brighton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 93405,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 51649,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 505625649,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          93405,
+          51649
+        ],
+        "ways": [
+          505625649
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-marlborough",
+      "from": "burlington-marlborough-start",
+      "to": "burlington-marlborough-end",
+      "trace": [
+        [
+          -15554.157,
+          14714.585
+        ],
+        [
+          -15739.435,
+          14715.167
+        ],
+        [
+          -15928.278,
+          14716.113
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        3972.82,
+        4346.95
+      ],
+      "section": {
+        "block": "Brighton to Marlborough",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 93406,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 51531,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 505625649,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          93406,
+          51531
+        ],
+        "ways": [
+          505625649
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-oak-cliff",
+      "from": "burlington-oak-cliff-start",
+      "to": "burlington-oak-cliff-end",
+      "trace": [
+        [
+          -15928.278,
+          14716.113
+        ],
+        [
+          -16114.324,
+          14714.293
+        ],
+        [
+          -16329.508,
+          14712.365
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        4346.95,
+        4748.2
+      ],
+      "section": {
+        "block": "Marlborough to Oak Cliff",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 93407,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 51535,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 505625649,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          93407,
+          51535
+        ],
+        "ways": [
+          505625649
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-montreal",
+      "from": "burlington-montreal-start",
+      "to": "burlington-montreal-end",
+      "trace": [
+        [
+          -16329.508,
+          14712.365
+        ],
+        [
+          -16544.478,
+          14713.529
+        ],
+        [
+          -16731.999,
+          14714.512
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        4748.2,
+        5150.69
+      ],
+      "section": {
+        "block": "Oak Cliff to Montreal",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51431,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 93408,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 505625649,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51431,
+          93408
+        ],
+        "ways": [
+          505625649
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-hollywood",
+      "from": "burlington-hollywood-start",
+      "to": "burlington-hollywood-end",
+      "trace": [
+        [
+          -16731.999,
+          14714.512
+        ],
+        [
+          -16921.672,
+          14715.64
+        ],
+        [
+          -17107.596,
+          14716.076
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        5150.69,
+        5526.29
+      ],
+      "section": {
+        "block": "Montreal to Hollywood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51349,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 93409,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 505625649,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51349,
+          93409
+        ],
+        "ways": [
+          505625649
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-hampton",
+      "from": "burlington-hampton-start",
+      "to": "burlington-hampton-end",
+      "trace": [
+        [
+          -17107.596,
+          14716.076
+        ],
+        [
+          -17298.806,
+          14715.713
+        ],
+        [
+          -17314.574,
+          14715.676
+        ],
+        [
+          -17488.848,
+          14715.276
+        ],
+        [
+          -17529.696,
+          14711.71
+        ],
+        [
+          -17533.692,
+          14711.31
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        5526.29,
+        5952.56
+      ],
+      "section": {
+        "block": "Hollywood to Hampton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 93410,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 51483,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 51485,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 505625649,
+            "type": "residential"
+          },
+          {
+            "id": 505625664,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          93410,
+          51483,
+          51485
+        ],
+        "ways": [
+          505625649,
+          505625664
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-epenard",
+      "from": "burlington-epenard-start",
+      "to": "burlington-epenard-end",
+      "trace": [
+        [
+          -17533.692,
+          14711.31
+        ],
+        [
+          -17543.62,
+          14711.055
+        ],
+        [
+          -17596.64,
+          14711.164
+        ],
+        [
+          -17707.659,
+          14711.419
+        ],
+        [
+          -17715.312,
+          14711.419
+        ],
+        [
+          -17891.738,
+          14711.819
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        5952.56,
+        6310.61
+      ],
+      "section": {
+        "block": "Hampton to Epenard",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 93411,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 51479,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9970466,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          93411,
+          51479
+        ],
+        "ways": [
+          9970466
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-franklin",
+      "from": "burlington-franklin-start",
+      "to": "burlington-franklin-end",
+      "trace": [
+        [
+          -17891.738,
+          14711.819
+        ],
+        [
+          -18063.093,
+          14714.148
+        ],
+        [
+          -18242.162,
+          14716.586
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        6310.61,
+        6661.07
+      ],
+      "section": {
+        "block": "Epenard to Franklin",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51484,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 93412,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9970466,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51484,
+          93412
+        ],
+        "ways": [
+          9970466
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-zeb",
+      "from": "burlington-zeb-start",
+      "to": "burlington-zeb-end",
+      "trace": [
+        [
+          -18242.162,
+          14716.586
+        ],
+        [
+          -18590.311,
+          14716.04
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        6661.07,
+        7009.22
+      ],
+      "section": {
+        "block": "Franklin to Zeb",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51592,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9970466,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51592
+        ],
+        "ways": [
+          9970466
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-chalmers-south",
+      "from": "burlington-chalmers-south-start",
+      "to": "burlington-chalmers-south-end",
+      "trace": [
+        [
+          -18590.311,
+          14716.04
+        ],
+        [
+          -18744.914,
+          14716.076
+        ],
+        [
+          -18937.969,
+          14719.024
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        7009.22,
+        7356.9
+      ],
+      "section": {
+        "block": "Zeb to Chalmers south",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50965,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9970466,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50965
+        ],
+        "ways": [
+          9970466
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-superior",
+      "from": "burlington-superior-start",
+      "to": "burlington-superior-end",
+      "trace": [
+        [
+          -18914.548,
+          14596.401
+        ],
+        [
+          -19587.394,
+          14599.312
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        7356.9,
+        8029.75
+      ],
+      "section": {
+        "block": "Chalmers north to Superior",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51624,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9970463,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51624
+        ],
+        "ways": [
+          9970463
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-pierce",
+      "from": "burlington-pierce-start",
+      "to": "burlington-pierce-end",
+      "trace": [
+        [
+          -19587.394,
+          14599.312
+        ],
+        [
+          -19717.224,
+          14599.785
+        ],
+        [
+          -19832.884,
+          14601.568
+        ],
+        [
+          -19974.793,
+          14606.48
+        ],
+        [
+          -20095.31,
+          14614.158
+        ],
+        [
+          -20517.626,
+          14641.775
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        8029.75,
+        8961.23
+      ],
+      "section": {
+        "block": "Superior to Pierce",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51529,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9970463,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51529
+        ],
+        "ways": [
+          9970463
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "burlington-ravinia",
+      "from": "burlington-ravinia-start",
+      "to": "burlington-ravinia-end",
+      "trace": [
+        [
+          -20517.626,
+          14641.775
+        ],
+        [
+          -21244.63,
+          14688.022
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.",
+      "stationFt": [
+        8961.23,
+        9689.71
+      ],
+      "section": {
+        "block": "Pierce to Ravinia",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51330,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9970463,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51330
+        ],
+        "ways": [
+          9970463
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "burlington-chalmers-south-end",
+      "to": "burlington-superior-start",
+      "ft": 124.84,
+      "kind": "offset",
+      "source": "Dallas 50965 and 51624, ordinance index p.72 and 1941 scan 1099",
+      "reason": "The approach from Hampton meets Chalmers south of the line to Superior. Verify the shift on the pre-1957 plat before drawing a turn."
+    }
+  ]
+}

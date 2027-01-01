@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ burlington:[null],
  brooklyn:[null],
  throckmorton:[null],
  columbia:[null],
@@ -61,7 +62,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -913,10 +914,10 @@ if(slug==='corinth'){
  checkTail([34418,34673,34688,49883,52768,60022,60512])
 }
 
-function checkConstruction(year,count){
+function checkConstruction(year,count,excluded=[]){
  const ids=city.pavement.filter(p=>p.cons_year===year).map(p=>p.sb_id)
  assert.equal(ids.length,count)
- assert.deepEqual(ids.filter(id=>!segments.some(s=>s.ids?.includes(id))),[],'Review dated pavement outside the model')
+ assert.deepEqual(ids.filter(id=>!segments.some(s=>s.ids?.includes(id))).sort((a,b)=>a-b),excluded,'Review dated pavement outside the model')
 }
 if(slug==='liveoak'){
  direction='Elm northeast to Skillman'
@@ -1080,6 +1081,22 @@ if(slug==='brooklyn'){
  checkUnknownWidths([50801,51153,59274])
  checkSingleUse()
  checkTail([])
+}
+
+if(slug==='burlington'){
+ direction='Tyler west to Ravinia'
+ checkCorridor(['BURLINGTON BLVD'],['Burlington Boulevard'])
+ const src='1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2136/ and 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/ . Compare Buckalew 1944–45 scan 806908/2976, 2849 scan 806908/3708 and 2723 in 1955 scan 806917/696. Ordinance index pp.37,41,72,164. Routes 11 and 14.'
+ pavementRun('Tyler',[['Buckalew',93395,93396,51628],['Polk',93397,51631],['Willomet',51481],['Winnetka',51626,93398],['Clinton',51627,93399],['Edgefield',93400,51640],['Windomere',93401,51641],['Montclair',51639,93402],['Rosemont',93403,51637],['Waverly',51643,93404]],src,'Prefer Tyler and the 900 block over the conflicting Bishop heading. Follow estimate-d0cf475dfa3f9b on the north arm. Omit four southern pieces and retain the Rosemont curve. Test the divided alignment against 1949 plans and track sheets.')
+ pavementRun('Waverly',[['Brighton',93405,51649],['Marlborough',93406,51531],['Oak Cliff',93407,51535],['Montreal',51431,93408],['Hollywood',51349,93409],['Hampton',93410,51483,51485],['Epenard',93411,51479],['Franklin',51484,93412],['Zeb',51592],['Chalmers south',50965]],src,'Keep the Hampton median for alignment only. Check the 1957 paving against the older 2800 block frontage and estimate-c8bd4bd5b0ca8e.')
+ pavementRun('Chalmers north',[['Superior',51624],['Pierce',51529],['Ravinia',51330]],src,'Follow the Ravinia destination beyond Pierce. Verify the last occupied lots and Chalmers transfer before accepting the 1957 curves.')
+ checkDraftTie('edgefield','Brooklyn to Burlington',[...proxy(51640).at(-1)],proxy(51640).at(-1),0)
+ for(const s of segments)s.basis='44 ft analogue from Burlington estimate-d0cf475dfa3f9b. No period width, grade, walks or traffic rules established.'
+ checkUnknownWidths([51485])
+ checkSingleUse()
+ const south=[51591,51645,51648,105332]
+ checkConstruction(1949,22,south)
+ checkTail(south)
 }
 
 if(slug==='seventh'){

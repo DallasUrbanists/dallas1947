@@ -2230,7 +2230,7 @@
       "rank": 47,
       "group": 2,
       "street": "Burlington",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         11,
@@ -2251,7 +2251,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "burlington",
+      "note": "Check the Bishop heading against the Tyler and Buckalew reverse listings and the dedication in ordinance index p.37. Locate both Chalmers corners and the last lot near Ravinia on a 1945 aerial and the 1957 paving plans. Compare 1949 plans with track sheets at Polk, Edgefield and Waverly before assigning lanes or widths.",
+      "visitor": {
+        "slug": "burlington",
+        "name": "Burlington Boulevard",
+        "type": "Boulevard",
+        "story": "From Tyler, streetcars followed Burlington past Polk, Winnetka, Edgefield and Montclair to Waverly. At Clinton, a shopper could stop at a grocery at 1303. Beyond the streetcar turn the boulevard continued west past Hampton and Pierce toward Ravinia.",
+        "limits": "The 1930 guide starts at Tyler. A later heading puts the start east of Bishop, yet the first houses listed are in the 900 block near Tyler. The map starts there and shows the two corners at Chalmers separately. It follows one side of the divided road near Winnetka. The present paving there dates from after 1947.",
+        "directory": {
+          "label": "1941 Burlington Boulevard listings",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1099/"
+        }
+      }
     },
     {
       "rank": 48,
