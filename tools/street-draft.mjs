@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ fairview:[null],
  forney:[null],
  exline:[null],
  prescott:[null],
@@ -76,7 +77,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1555,6 +1556,43 @@ if(slug==='forney'){
  for(const s of segments){
   s.width=24
   s.basis='24 ft working road between later 20 and 28 ft sections. Exclude split lanes, zero width and the broad Jim Miller approach. Curbs, walks, grade and access unknown.'
+ }
+}
+
+function checkBreakEnds(before,after,min,max){
+ const i=segments.findIndex(s=>s.block.endsWith(' to '+before))
+ assert(i>=0&&segments[i+1]?.block.startsWith(after+' to '))
+ const d=distance(segments[i].trace.at(-1),segments[i+1].trace[0])
+ assert(d>=min&&d<=max,'Review the gap from '+before+' to '+after)
+}
+if(slug==='fairview'){
+ direction='Santa Fe southeast and east toward Boone'
+ checkRoadNames({'FAIRVIEW AVE':24})
+ checkCorridor(['FAIRVIEW AVE'],['Fairview Avenue'])
+ const src='D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/'
+ const note='Use directory order and later pavement. Check both faces, the fork at Winslow and the missing connection east of Beeman against 1947 plats.'
+ pavementRun('Santa Fe',[['Terry',30599],['Ash',30649],['Garland',30706],['Lindsley',30650]],src,note)
+ const route=vm.runInNewContext(fs.readFileSync('roadmap/corridors.js','utf8')+';streetItineraries[18].out.slice(-4)')
+ const start=[...route[0][1]],end=[...route.at(-1)[2]]
+ checkDraftTie('lindsley','Henderson to Fairview',start,proxy(30650).at(-1),5)
+ segments.at(-1).trace.splice(-1,1,start)
+ const to=chain('Lindsley',start,src,'Match route 18 across the later freeway. Check track spacing, Grand stop offset and Culver terminal on the operating plan.')
+ to('Parry',[...route[0][2]],[30900])
+ to('Gurley',proxy(88058).at(-1),[30943,88058])
+ to('Philip',proxy(31121).at(-1),[31121])
+ to('Grand',proxy(88059).at(-1),[31156,88059],[[...route[1][2]]])
+ to('Culver',end,[31192,88056,31226],[[...route[2][2]]])
+ checkApproach(31226,-1,end,5)
+ pavementRun('Culver',[['Winslow',44530],['Beeman',45047,88057,45046]],src,note,false,end)
+ pavementRun('St Charles',[['Owenwood',43379,43380],['Dolphin',43381,43382],['Winfield',31098],['Boone',31095]],src,note)
+ checkBreakEnds('Beeman','St Charles',410,425)
+ checkProxyWidths(15,36)
+ checkTail([45045])
+ checkDraftSpan('Santa Fe','Boone',15)
+ checkSingleUse()
+ for(const [i,s] of segments.entries()){
+  s.width=i<4?24:i<9?44:30
+  s.basis='24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.'
  }
 }
 

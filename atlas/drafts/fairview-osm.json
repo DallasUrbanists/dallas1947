@@ -1,0 +1,13 @@
+{"timestamp_osm_base": "2027-01-01T18:32:51Z", "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.", "license": "https://www.openstreetmap.org/copyright",
+"ways":[
+{"way":599487865,"geometry":[[-96.7373979,32.7893884],[-96.735359,32.789389],[-96.7336368,32.7893735],[-96.7335479,32.7893564]],"tags":{"highway":"residential","name":"Fairview Avenue"}},
+{"way":9993066,"geometry":[[-96.7430614,32.7893513],[-96.7421632,32.7893553],[-96.7410676,32.7893628],[-96.7406464,32.7893697],[-96.7403601,32.78937],[-96.7385703,32.7893828],[-96.7373979,32.7893884]],"tags":{"highway":"residential","name":"Fairview Avenue"}},
+{"way":1485551158,"geometry":[[-96.7463374,32.7890884],[-96.7466835,32.7890904]],"tags":{"highway":"residential","name":"Fairview Avenue"}},
+{"way":9993067,"geometry":[[-96.747454,32.790038],[-96.7465448,32.7892583],[-96.7463374,32.7890884],[-96.744925,32.7890685],[-96.7443831,32.7890695]],"tags":{"highway":"residential","name":"Fairview Avenue"}},
+{"way":599964681,"geometry":[[-96.7483073,32.7908583],[-96.7483034,32.7907966],[-96.7482777,32.7907441],[-96.747454,32.790038]],"tags":{"highway":"residential","name":"Fairview Avenue"}},
+{"way":1034710276,"geometry":[[-96.7499101,32.7922122],[-96.7495354,32.791891],[-96.7494772,32.7918411]],"tags":{"highway":"residential","name":"Fairview Avenue"}},
+{"way":1034710275,"geometry":[[-96.7500224,32.7923085],[-96.7499101,32.7922122]],"tags":{"highway":"residential","name":"Fairview Avenue"}},
+{"way":1034710277,"geometry":[[-96.7503168,32.7925616],[-96.7502615,32.7925141],[-96.7500224,32.7923085]],"tags":{"highway":"residential","name":"Fairview Avenue"}},
+{"way":9993065,"geometry":[[-96.7560892,32.7975692],[-96.7552993,32.7968738],[-96.7544959,32.7961867],[-96.753693,32.7954978],[-96.75281,32.7947193],[-96.7520082,32.7940292],[-96.751274,32.7933851],[-96.7512229,32.7933408],[-96.7511668,32.7932913],[-96.7503665,32.7926037],[-96.7503168,32.7925616]],"tags":{"highway":"residential","name":"Fairview Avenue"}}
+]
+}

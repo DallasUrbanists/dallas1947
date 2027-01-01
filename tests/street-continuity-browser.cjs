@@ -33,7 +33,7 @@ async function check(){
     assert(paths.length>1)
     const breaks=paths.flatMap(([a],i)=>i&&Math.hypot(a[0]-paths[i-1][1][0],a[1]-paths[i-1][1][1])>.01?[i]:[])
     // Browder shifts on McKee after the restored Beaumont block.
-    assert.deepEqual(breaks,slug==='tremont'?[5,6]:slug==='eighth'?[5,6]:slug==='burlington'?[20]:slug==='brooklyn'?[12,15,20,22]:slug==='bishop'?[4,16]:slug==='browder'?[2]:slug==='stpaul'?[2,4]:[],slug+' reviewed turns')
+    assert.deepEqual(breaks,slug==='fairview'?[11]:slug==='tremont'?[5,6]:slug==='eighth'?[5,6]:slug==='burlington'?[20]:slug==='brooklyn'?[12,15,20,22]:slug==='bishop'?[4,16]:slug==='browder'?[2]:slug==='stpaul'?[2,4]:[],slug+' reviewed turns')
     console.log(width,slug,paths.length,'paths, breaks at',breaks)
    }
    assert.deepEqual(errors,[])

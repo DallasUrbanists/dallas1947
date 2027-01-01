@@ -1,0 +1,1023 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      45045
+    ],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Santa Fe southeast and east toward Boone",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "fairview-terry",
+      "sheets": "D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/",
+      "note": "Use directory order and later pavement. Check both faces, the fork at Winslow and the missing connection east of Beeman against 1947 plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "fairview-ash",
+      "sheets": "D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/",
+      "note": "Use directory order and later pavement. Check both faces, the fork at Winslow and the missing connection east of Beeman against 1947 plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "fairview-garland",
+      "sheets": "D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/",
+      "note": "Use directory order and later pavement. Check both faces, the fork at Winslow and the missing connection east of Beeman against 1947 plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "fairview-lindsley",
+      "sheets": "D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/",
+      "note": "Use directory order and later pavement. Check both faces, the fork at Winslow and the missing connection east of Beeman against 1947 plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "fairview-parry",
+      "sheets": "D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/",
+      "note": "Match route 18 across the later freeway. Check track spacing, Grand stop offset and Culver terminal on the operating plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "fairview-gurley",
+      "sheets": "D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/",
+      "note": "Match route 18 across the later freeway. Check track spacing, Grand stop offset and Culver terminal on the operating plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "fairview-philip",
+      "sheets": "D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/",
+      "note": "Match route 18 across the later freeway. Check track spacing, Grand stop offset and Culver terminal on the operating plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "fairview-grand",
+      "sheets": "D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/",
+      "note": "Match route 18 across the later freeway. Check track spacing, Grand stop offset and Culver terminal on the operating plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "fairview-culver",
+      "sheets": "D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/",
+      "note": "Match route 18 across the later freeway. Check track spacing, Grand stop offset and Culver terminal on the operating plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "fairview-winslow",
+      "sheets": "D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/",
+      "note": "Use directory order and later pavement. Check both faces, the fork at Winslow and the missing connection east of Beeman against 1947 plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "fairview-beeman",
+      "sheets": "D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/",
+      "note": "Use directory order and later pavement. Check both faces, the fork at Winslow and the missing connection east of Beeman against 1947 plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "fairview-owenwood",
+      "sheets": "D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/",
+      "note": "Use directory order and later pavement. Check both faces, the fork at Winslow and the missing connection east of Beeman against 1947 plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "fairview-dolphin",
+      "sheets": "D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/",
+      "note": "Use directory order and later pavement. Check both faces, the fork at Winslow and the missing connection east of Beeman against 1947 plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "fairview-winfield",
+      "sheets": "D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/",
+      "note": "Use directory order and later pavement. Check both faces, the fork at Winslow and the missing connection east of Beeman against 1947 plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "fairview-boone",
+      "sheets": "D35 route 18, D36 May conversion. Ordinance index pp.54-55,127. https://texashistory.unt.edu/ark:/67531/metapth806914/m1/783/ and /806/ plus https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/ and Parkview Park https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3489/",
+      "note": "Use directory order and later pavement. Check both faces, the fork at Winslow and the missing connection east of Beeman against 1947 plats.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "fairview-terry",
+      "from": "fairview-terry-start",
+      "to": "fairview-terry-end",
+      "trace": [
+        [
+          13433.204,
+          -7263.361
+        ],
+        [
+          13678.11,
+          -7014.732
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.",
+      "stationFt": [
+        0,
+        348.99
+      ],
+      "section": {
+        "block": "Santa Fe to Terry",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 30599,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 9993065,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30599
+        ],
+        "ways": [
+          9993065
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "fairview-ash",
+      "from": "fairview-ash-start",
+      "to": "fairview-ash-end",
+      "trace": [
+        [
+          13678.11,
+          -7014.732
+        ],
+        [
+          13900.794,
+          -6788.044
+        ],
+        [
+          13921.756,
+          -6764.32
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.",
+      "stationFt": [
+        348.99,
+        698.42
+      ],
+      "section": {
+        "block": "Terry to Ash",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 30649,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 9993065,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30649
+        ],
+        "ways": [
+          9993065
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "fairview-garland",
+      "from": "fairview-garland-start",
+      "to": "fairview-garland-end",
+      "trace": [
+        [
+          13921.756,
+          -6764.32
+        ],
+        [
+          13944.193,
+          -6739.213
+        ],
+        [
+          14166.662,
+          -6512.234
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.",
+      "stationFt": [
+        698.42,
+        1049.91
+      ],
+      "section": {
+        "block": "Ash to Garland",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 30706,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 9993065,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30706
+        ],
+        "ways": [
+          9993065
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "fairview-lindsley",
+      "from": "fairview-lindsley-start",
+      "to": "fairview-lindsley-end",
+      "trace": [
+        [
+          14166.662,
+          -6512.234
+        ],
+        [
+          14445,
+          -6227
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.",
+      "stationFt": [
+        1049.91,
+        1448.45
+      ],
+      "section": {
+        "block": "Garland to Lindsley",
+        "provisionalFt": 24,
+        "readings": [
+          {
+            "id": 30650,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 9993065,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30650
+        ],
+        "ways": [
+          9993065
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "fairview-parry",
+      "from": "fairview-parry-start",
+      "to": "fairview-parry-end",
+      "trace": [
+        [
+          14445,
+          -6227
+        ],
+        [
+          14689,
+          -5977
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-mount-1",
+          "car-view-1",
+          "estimate-4f1c67eeae2491"
+        ],
+        [
+          "car-view-1",
+          "estimate-d4384eaa42735f"
+        ]
+      ],
+      "basis": "24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.",
+      "stationFt": [
+        1448.45,
+        1797.78
+      ],
+      "section": {
+        "block": "Lindsley to Parry",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30900,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9993065,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30900
+        ],
+        "ways": [
+          9993065
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "fairview-gurley",
+      "from": "fairview-gurley-start",
+      "to": "fairview-gurley-end",
+      "trace": [
+        [
+          14689,
+          -5977
+        ],
+        [
+          14930.857,
+          -5726.541
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-view-1",
+          "estimate-d4384eaa42735f"
+        ],
+        []
+      ],
+      "basis": "24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.",
+      "stationFt": [
+        1797.78,
+        2145.96
+      ],
+      "section": {
+        "block": "Parry to Gurley",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30943,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 88058,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 9993065,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30943,
+          88058
+        ],
+        "ways": [
+          9993065
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "fairview-philip",
+      "from": "fairview-philip-start",
+      "to": "fairview-philip-end",
+      "trace": [
+        [
+          14930.857,
+          -5726.541
+        ],
+        [
+          15208.927,
+          -5443.09
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.",
+      "stationFt": [
+        2145.96,
+        2543.03
+      ],
+      "section": {
+        "block": "Gurley to Philip",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31121,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9993065,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31121
+        ],
+        "ways": [
+          9993065
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "fairview-grand",
+      "from": "fairview-grand-start",
+      "to": "fairview-grand-end",
+      "trace": [
+        [
+          15208.927,
+          -5443.09
+        ],
+        [
+          15341,
+          -5311
+        ],
+        [
+          15471.691,
+          -5179.579
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-view-3",
+          "estimate-d4384eaa42735f"
+        ],
+        []
+      ],
+      "basis": "24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.",
+      "stationFt": [
+        2543.03,
+        2915.16
+      ],
+      "section": {
+        "block": "Philip to Grand",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31156,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 88059,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 1034710276,
+            "type": "residential"
+          },
+          {
+            "id": 1034710275,
+            "type": "residential"
+          },
+          {
+            "id": 1034710277,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31156,
+          88059
+        ],
+        "ways": [
+          1034710276,
+          1034710275,
+          1034710277
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "fairview-culver",
+      "from": "fairview-culver-start",
+      "to": "fairview-culver-end",
+      "trace": [
+        [
+          15471.691,
+          -5179.579
+        ],
+        [
+          15795,
+          -4823
+        ],
+        [
+          16089,
+          -4526
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-view-3",
+          "estimate-e12e3fa05c2a83"
+        ],
+        [
+          "estimate-ab038669abfabb",
+          "estimate-e12e3fa05c2a83"
+        ]
+      ],
+      "basis": "24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.",
+      "stationFt": [
+        2915.16,
+        3814.4
+      ],
+      "section": {
+        "block": "Grand to Culver",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31192,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 88056,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 31226,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 599964681,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31192,
+          88056,
+          31226
+        ],
+        "ways": [
+          599964681
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "fairview-winslow",
+      "from": "fairview-winslow-start",
+      "to": "fairview-winslow-end",
+      "trace": [
+        [
+          16089,
+          -4526
+        ],
+        [
+          16307.255,
+          -4305.867
+        ],
+        [
+          16373.553,
+          -4237.715
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-ab038669abfabb",
+          "estimate-e12e3fa05c2a83"
+        ],
+        [],
+        []
+      ],
+      "basis": "24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.",
+      "stationFt": [
+        3814.4,
+        4219.47
+      ],
+      "section": {
+        "block": "Culver to Winslow",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 44530,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9993067,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44530
+        ],
+        "ways": [
+          9993067
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "fairview-beeman",
+      "from": "fairview-beeman-start",
+      "to": "fairview-beeman-end",
+      "trace": [
+        [
+          16373.553,
+          -4237.715
+        ],
+        [
+          16433.796,
+          -4176.368
+        ],
+        [
+          16864.257,
+          -4174.439
+        ],
+        [
+          17034.167,
+          -4173.712
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.",
+      "stationFt": [
+        4219.47,
+        4905.83
+      ],
+      "section": {
+        "block": "Winslow to Beeman",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 45047,
+            "year": 2025,
+            "widthFt": 15
+          },
+          {
+            "id": 88057,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45046,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1485551158,
+            "type": "residential"
+          },
+          {
+            "id": 9993067,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45047,
+          88057,
+          45046
+        ],
+        "ways": [
+          1485551158,
+          9993067
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "fairview-owenwood",
+      "from": "fairview-owenwood-start",
+      "to": "fairview-owenwood-end",
+      "trace": [
+        [
+          17436.689,
+          -4277.631
+        ],
+        [
+          17807.275,
+          -4280.106
+        ],
+        [
+          18182.595,
+          -4282.616
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.",
+      "stationFt": [
+        4905.83,
+        5651.75
+      ],
+      "section": {
+        "block": "St Charles to Owenwood",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 43379,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 43380,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9993066,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43379,
+          43380
+        ],
+        "ways": [
+          9993066
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "fairview-dolphin",
+      "from": "fairview-dolphin-start",
+      "to": "fairview-dolphin-end",
+      "trace": [
+        [
+          18182.595,
+          -4282.616
+        ],
+        [
+          18904.128,
+          -4288.802
+        ],
+        [
+          19142.549,
+          -4290.876
+        ],
+        [
+          19179.248,
+          -4289.566
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.",
+      "stationFt": [
+        5651.75,
+        6648.46
+      ],
+      "section": {
+        "block": "Owenwood to Dolphin",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 43381,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 43382,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9993066,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43381,
+          43382
+        ],
+        "ways": [
+          9993066
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "fairview-winfield",
+      "from": "fairview-winfield-start",
+      "to": "fairview-winfield-end",
+      "trace": [
+        [
+          19179.248,
+          -4289.566
+        ],
+        [
+          19218.375,
+          -4286.51
+        ],
+        [
+          19806.636,
+          -4287.419
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.",
+      "stationFt": [
+        6648.46,
+        7275.97
+      ],
+      "section": {
+        "block": "Dolphin to Winfield",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 31098,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 599487865,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31098
+        ],
+        "ways": [
+          599487865
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "fairview-boone",
+      "from": "fairview-boone-start",
+      "to": "fairview-boone-end",
+      "trace": [
+        [
+          19806.636,
+          -4287.419
+        ],
+        [
+          20377.161,
+          -4285.818
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "24 ft northern pavement proxy, 44 ft car corridor estimate and 30 ft from the 1950 blocks beyond Culver. Exclude the paired 15 ft fork and later widening. Grade, walks and curb use uncertain.",
+      "stationFt": [
+        7275.97,
+        7846.49
+      ],
+      "section": {
+        "block": "Winfield to Boone",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 31095,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 599487865,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31095
+        ],
+        "ways": [
+          599487865
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "fairview-beeman-end",
+      "to": "fairview-owenwood-start",
+      "ft": 415.72,
+      "kind": "separate runs",
+      "source": "Dallas 45046 and 43379, ordinance index p.54 and 1957 scan 1960",
+      "reason": "The guide names Boone but the two approaches end on different blocks. Check the Beeman and St. Charles corners on a 1947 plat before joining them."
+    }
+  ]
+}

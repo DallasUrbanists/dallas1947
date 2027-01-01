@@ -2794,7 +2794,7 @@
       "rank": 62,
       "group": 2,
       "street": "Fairview",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         18
@@ -2811,7 +2811,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "fairview",
+      "note": "Check both faces against the 1947 plat and the end at Santa Fe against railroad plans. Compare D35 and the Parkview track sheet at Grand and Culver with pre-freeway aerials. Check the Winslow fork and Beeman connection against ordinance index pp.54–55 and the 1950 paving file. Date the 3000 blocks through Boone from assessment rolls and review the Owenwood vacation p.127.",
+      "visitor": {
+        "slug": "fairview",
+        "name": "Fairview Avenue",
+        "type": "Avenue",
+        "story": "Fairview ran southeast from Santa Fe and turned east near Winslow. The Parkview car came down Lindsley, turned onto Fairview and stopped at Culver. A feed store at 1211 appears in the 1942–43 directory. The 1957 guide follows the avenue all the way to Boone.",
+        "limits": "The car route helps us draw the crossing where the freeway runs today. The map leaves a gap between Beeman and St. Charles. We have yet to learn how the two parts met in 1947 or when the blocks beyond Dolphin reached Boone.",
+        "directory": {
+          "label": "1957 street guide, Fairview from Santa Fe to Boone",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806909/m1/1960/"
+        }
+      }
     },
     {
       "rank": 63,

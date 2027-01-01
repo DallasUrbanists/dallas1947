@@ -420,3 +420,7 @@ Use checkTransfer for a two-point link traveled in reverse relative to the other
 ### Check the selected width range
 
 Use checkProxyWidths after choosing a through leg. Forney includes a 14 ft fork and 51 ft approach even after removing a zero-width crossing. Inspect both extremes before choosing a period section.
+
+### Bound the distance between named ends
+
+Use checkBreakEnds to check adjacency and straight-line separation together. Fairview has a short freeway cut with a route control and a longer unresolved gap from Beeman to St. Charles. Keep only the latter out of station totals.
