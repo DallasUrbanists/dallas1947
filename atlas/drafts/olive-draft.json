@@ -1,0 +1,471 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      46718,
+      60397,
+      60396,
+      46812,
+      47150,
+      47157,
+      118179
+    ],
+    "ways": [
+      1136604629,
+      90307283,
+      1031966859,
+      441530379,
+      599521019,
+      619289826,
+      620914189
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "dt-olive-elm-pacific",
+      "sheets": [
+        "12"
+      ],
+      "note": "Elm to Pacific. Survey A11W, A11E. Olive divides the two surveyed portions of A11. No separate grid profile. Use modern 44695 as a width proxy. Ordinance index pp. 12 and 14 for extension to Elm.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "trace-olive",
+      "sheets": "D290 · sheet 8",
+      "note": "The northern part crossed the later freeway site. Width and direction of travel are unverified. Compare Cochran in the guide with San Jacinto in the name index. Widening and rename leads on pp. 57-58 and 61 https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=61 . Exclude divided approaches from historical lane counts.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "olive-cedar",
+      "sheets": "1933-34 directory p. 1812 https://texashistory.unt.edu/ark:/67531/metapth806915/m1/1820/",
+      "note": "Elm to Cedar Springs, formerly Phelps above Cochran. First chord of estimate-ccf87517ba4cb1 only. Check heading against postwar directory and freeway acquisition plats.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "dt-olive-elm-pacific",
+      "from": "dt-olive-elm-pacific-start",
+      "to": "dt-olive-elm-pacific-end",
+      "trace": [
+        [
+          1967.487,
+          -1843.194
+        ],
+        [
+          1898.761,
+          -2116.747
+        ]
+      ],
+      "ties": [
+        "IN-051",
+        "IN-211"
+      ],
+      "grid": [],
+      "stationFt": [
+        0,
+        282.05
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Elm to Pacific",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 44695,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9959165,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44695
+        ],
+        "ways": [
+          9959165
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "trace-olive",
+      "from": "trace-olive-start",
+      "to": "trace-olive-end",
+      "trace": [
+        [
+          1898.761,
+          -2116.747
+        ],
+        [
+          1628,
+          -2438
+        ],
+        [
+          1224,
+          -2877
+        ],
+        [
+          1116,
+          -3009
+        ],
+        [
+          752,
+          -3375
+        ],
+        [
+          446,
+          -3665
+        ],
+        [
+          -111.398,
+          -4095.485
+        ],
+        [
+          -425.649,
+          -4421.193
+        ],
+        [
+          -1069,
+          -5088
+        ]
+      ],
+      "ties": [],
+      "stationFt": [
+        282.05,
+        4490.57
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Pacific to McKinney",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 32008,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 32021,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 63270,
+            "year": 2025,
+            "widthFt": 20
+          },
+          {
+            "id": 41579,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 83488,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 82665,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 113824,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 31710,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47282,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47186,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 46996,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47339,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47272,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 47110,
+            "year": 2020,
+            "widthFt": 44
+          },
+          {
+            "id": 47108,
+            "year": 2018,
+            "widthFt": 44
+          },
+          {
+            "id": 46919,
+            "year": 2020,
+            "widthFt": 44
+          },
+          {
+            "id": 47162,
+            "year": 2018,
+            "widthFt": 44
+          },
+          {
+            "id": 47160,
+            "year": 2018,
+            "widthFt": 44
+          },
+          {
+            "id": 47149,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 46588,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 599521640,
+            "type": "tertiary"
+          },
+          {
+            "id": 1037088698,
+            "type": "tertiary"
+          },
+          {
+            "id": 1034403694,
+            "type": "tertiary"
+          },
+          {
+            "id": 9984650,
+            "type": "tertiary"
+          },
+          {
+            "id": 590144606,
+            "type": "tertiary"
+          },
+          {
+            "id": 866947448,
+            "type": "tertiary"
+          },
+          {
+            "id": 910661752,
+            "type": "tertiary"
+          },
+          {
+            "id": 90307401,
+            "type": "tertiary"
+          },
+          {
+            "id": 90990529,
+            "type": "tertiary"
+          },
+          {
+            "id": 90307409,
+            "type": "tertiary"
+          },
+          {
+            "id": 91330473,
+            "type": "secondary"
+          },
+          {
+            "id": 921324992,
+            "type": "secondary"
+          },
+          {
+            "id": 9984649,
+            "type": "secondary"
+          },
+          {
+            "id": 25856801,
+            "type": "secondary"
+          },
+          {
+            "id": 1067794987,
+            "type": "secondary"
+          },
+          {
+            "id": 599564487,
+            "type": "secondary"
+          },
+          {
+            "id": 939251276,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32008,
+          32021,
+          63270,
+          41579,
+          83488,
+          82665,
+          113824,
+          31710,
+          47282,
+          47186,
+          46996,
+          47339,
+          47272,
+          47110,
+          47108,
+          46919,
+          47162,
+          47160,
+          47149,
+          46588
+        ],
+        "ways": [
+          599521640,
+          1037088698,
+          1034403694,
+          9984650,
+          590144606,
+          866947448,
+          910661752,
+          90307401,
+          90990529,
+          90307409,
+          91330473,
+          921324992,
+          9984649,
+          25856801,
+          1067794987,
+          599564487,
+          939251276
+        ],
+        "cbd": [
+          "1048.01",
+          "1048.02",
+          "1048.03",
+          "1048.04",
+          "1048.05",
+          "1048.06",
+          "1048.07",
+          "1048.08"
+        ]
+      },
+      "graphTies": [
+        [
+          "dt-olive-elm-pacific",
+          "dt-pacific-harwood-olive",
+          "dt-pacific-olive-pearln"
+        ],
+        [
+          "trace-live-oak"
+        ],
+        [
+          "trace-bryan"
+        ],
+        [
+          "trace-federal"
+        ],
+        [
+          "trace-jacinto"
+        ],
+        [
+          "trace-ross"
+        ],
+        [
+          "restore-676a068f9101e9"
+        ],
+        [
+          "R8-087"
+        ],
+        [
+          "estimate-ccf87517ba4cb1",
+          "trace-mckinney-north"
+        ]
+      ]
+    },
+    {
+      "id": "olive-cedar",
+      "trace": [
+        [
+          -1069,
+          -5088
+        ],
+        [
+          -1614,
+          -5242
+        ]
+      ],
+      "from": "olive-cedar-start",
+      "to": "olive-cedar-end",
+      "ties": [],
+      "stationFt": [
+        4490.57,
+        5056.91
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "McKinney to Cedar Springs",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 47056,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 25856800,
+            "type": "secondary"
+          },
+          {
+            "id": 1029599402,
+            "type": "secondary"
+          },
+          {
+            "id": 599521012,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47056
+        ],
+        "ways": [
+          25856800,
+          1029599402,
+          599521012
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

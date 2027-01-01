@@ -708,7 +708,7 @@
       "rank": 13,
       "group": 1,
       "street": "Olive",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "Anderson storefront (2101 / 2103 / 2105 Elm / 200 N Olive)"
       ],
@@ -734,7 +734,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "olive",
+      "note": "Check the postwar guide beyond Cedar Springs and the Phelps rename on ordinance index p. 61 against Cochran. Verify widths and crossings with widening plans (pp. 57–58) and pre-freeway plats.",
+      "visitor": {
+        "slug": "olive",
+        "name": "Olive Street",
+        "type": "Street",
+        "story": "From the Anderson storefront at Elm, Olive crossed Pacific and continued past Live Oak, Bryan and Ross. The 1933–34 guide takes it to Cedar Springs and calls part of the route Phelps before the name changed.",
+        "limits": "The guide starts the old name at Cochran. The city index says San Jacinto. The last block above McKinney is estimated. Later roads toward Field and Houston are left off until their dates are clear. The widths come from modern paving records.",
+        "directory": {
+          "label": "Dallas City Directory, 1933–34, p. 1812",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806915/m1/1820/"
+        }
+      }
     },
     {
       "rank": 14,

@@ -199,3 +199,7 @@ Keep the Cheyenne Road record 35894 in unmatched. Use only the local envelope fo
 ### Check modern approach dates against the whole route
 
 At Young keep CBD 1043.01 and all three Jefferson approach ways outside the historical line. Lock Ross, Corbin and Munger in sequence and keep 62120 unknown. Check overlapping plan and pavement widths by reach. Use ATLAS_PROGRESS_SLUG for a focused offline browser run and clear it before the full release checks.
+
+### Check surveyed blocks without a grid profile
+
+Check both ties even when grid is empty. Olive has IN-051 and IN-211 but no independent grid width. Require a named block and explicit proxy before accepting it. Compare the first excluded pavement against the last selected one at Cedar Springs and check the ordinance index for renamed reaches.

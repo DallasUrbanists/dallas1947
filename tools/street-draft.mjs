@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ olive:['trace-olive'],
  market:['return-market'],
  martin:[null],
  pearl:['trace-pearl'],
@@ -26,7 +27,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -121,9 +122,18 @@ if(slug==='pearl'){
  segments.push({id,from:id+'-start',to:id+'-end',trace:[start,...a.slice(1),...b.slice(1)],ties:[]})
  history.push({id,sheets:'Dallas ordinance index p. 27, assessment McKinney to Cedar Springs. Priority crossing list.',note:'One modern line pinned at McKinney within four feet. Assessment supports the reach but cannot establish the 1947 curve or width.',measured1947WidthFt:null})
 }
+if(slug==='olive'){
+ const id='olive-cedar',trace=[segments.at(-1).trace.at(-1),[-1614,-5242]]
+ assert(distance(trace[1],feet(city.pavement.find(p=>p.sb_id===47056).geometry.at(-1)))<4)
+ segments.push({id,trace,from:id+'-start',to:id+'-end',ties:[]})
+ history.push({id,sheets:'1933-34 directory p. 1812 https://texashistory.unt.edu/ark:/67531/metapth806915/m1/1820/',note:'Elm to Cedar Springs, formerly Phelps above Cochran. First chord of estimate-ccf87517ba4cb1 only. Check heading against postwar directory and freeway acquisition plats.',measured1947WidthFt:null})
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const approaches={
+ 'dt-olive-elm-pacific':['Elm to Pacific',30],
+ 'trace-olive':['Pacific to McKinney',44],
+ 'olive-cedar':['McKinney to Cedar Springs',44],
  'return-market':['Pacific to Munger',27],
  'trace-pearl':['Pacific to McKinney',38],
  'pearl-cedar':['McKinney to Cedar Springs',38],
@@ -185,7 +195,7 @@ for(const s of segments){
  }
  s.stationFt=[m.start,m.end]
  if(s.grid||approaches[s.id]){
-  if(s.grid)assert.equal(s.grid.length,1)
+  if(s.grid&&!approaches[s.id])assert.equal(s.grid.length,1)
   const pavement=m.segments.map(id=>city.pavement.find(p=>p.sb_id===id))
   const [block,width]=approaches[s.id]||[]
   const positive=pavement.map(p=>p.width_ft).filter(w=>w>0).sort((a,b)=>a-b)
@@ -238,7 +248,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -252,7 +262,7 @@ if(slug==='harwood'){
  for(const [x,y] of [[6094,3485],[6271,3729],[6644,4189]])
   assert(path.some(([u,v])=>u===x&&v===y),'Review South Dallas tie')
 }
-for(const s of segments.filter(s=>!s.grid&&!paulControls[s.id]&&!['pearl-cedar','akard-47350','austin-ross','ervay-gano'].includes(s.id))){
+for(const s of segments.filter(s=>!s.grid&&!paulControls[s.id]&&!['olive-cedar','pearl-cedar','akard-47350','austin-ross','ervay-gano'].includes(s.id))){
   const links=g.links[s.id]
   const nodes=[links[0][0],...links.slice(0,s.trace.length-1).map(e=>e[1])]
   if(g.nodes[nodes[0]]!==s.trace[0])nodes.reverse()
@@ -333,6 +343,14 @@ if(slug==='market'){
  assert.equal(north.section.readings.find(r=>r.id===62120).widthFt,null)
  history[0].note+=' Omit the three modern ways south of Young and CBD 1043.01 toward Jefferson. Viaduct opened February 1973 per https://oakcliff.advocatemag.com/2018/01/past-present-skylines-streetcars-houston-street-viaduct-trinity-river-downtown-dallas/ . Earlier rail access unresolved.'
  history.at(-1).note+=' Avery at Pacific in 1944-45 directory p. 1397 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4938/ . Modern plan 1043.08 to .10 reports 21 feet versus 27 on 1978 pavement. Use inspected proxy only. Neither proves historical width or flow.'
+}
+if(slug==='olive'){
+ assert.deepEqual(segments[0].grid,[])
+ assert.deepEqual(segments[0].ties.sort(),['IN-051','IN-211'])
+ assert.deepEqual(segments.at(-1).comparison.pavement,[47056])
+ assert.deepEqual(unmatched.pavement,[46718,60397,60396,46812,47150,47157,118179])
+ history[0].note+=' No separate grid profile. Use modern 44695 as a width proxy. Ordinance index pp. 12 and 14 for extension to Elm.'
+ history[1].note+=' Compare Cochran in the guide with San Jacinto in the name index. Widening and rename leads on pp. 57-58 and 61 https://dallascityhall.com/government/citysecretary/archives/DCH%20Documents/96002_Ordinance%20Index%201871-1973.pdf#page=61 . Exclude divided approaches from historical lane counts.'
 }
 // Check each section before copying a visitor draft, including one-block streets.
 for(const s of segments){
