@@ -1,6 +1,6 @@
 {
   "base": "bf7c98d7523ff535ed26316381e3a33585aa22df",
-  "renderGameSha256": "dae191df3736388ea36a6220699bbaa65f27992b20daceeba2f485b729a7615c",
+  "renderGameSha256": "45622c350601247ecc2edb0df45384a2ece82ab4e24100670c37118cc22d529b",
   "date": "1947-03-02",
   "quality": "high",
   "note": "Review camera estimates. x, y, z in game frame, yaw and pitch in radians, f divided by 600 gives vertical projection scale, sx and sy in clip space. Width and height are the GL viewport. Sunday local time in hours.",
@@ -379,6 +379,21 @@
       "w": 1280,
       "h": 624,
       "frames": 8
+    },
+    "elm-f037": {
+      "id": 537,
+      "x": 769.04884,
+      "z": 170,
+      "y": 1.6,
+      "yaw": -0.0303,
+      "pitch": 0,
+      "f": 1080,
+      "sx": 0.008,
+      "sy": -0.548,
+      "hour": 20,
+      "w": 1050,
+      "h": 1280,
+      "frames": 8
     }
   },
   "retained": {
@@ -400,5 +415,22 @@
       "elm-f033"
     ],
     "reason": "F035 only changes the Rialto ticket booth. Outside the frame or hidden on these views. See docs/photogrammetry-f035.md."
+  },
+  "previous": {
+    "gameSha256": "dae191df3736388ea36a6220699bbaa65f27992b20daceeba2f485b729a7615c",
+    "views": [
+      "elm-f007",
+      "elm-f008",
+      "elm-f002",
+      "elm-f026",
+      "elm-f084",
+      "elm-f009",
+      "elm-f015",
+      "elm-f019",
+      "elm-f027",
+      "elm-f034",
+      "elm-f035"
+    ],
+    "reason": "F037 changes only the recessed arcade. No visible depth changes from earlier cameras. See docs/photogrammetry-f037.md."
   }
 }

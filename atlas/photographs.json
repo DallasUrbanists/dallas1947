@@ -1416,14 +1416,15 @@
         "Illuminated Rialto arch"
       ]
     ],
-    "look": "Cropped Capitol lettering at left · Illuminated Rialto arch",
+    "look": "At left, the Capitol name curves over a pale vault. Look just above the display for small rounded arches and dark circles. Compare the full row in the 1923 photograph. The bright marquee on the right belongs to the Rialto.",
     "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM055",
     "dimensions": "500 × 390",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f037"
   },
   {
     "id": "elm-f032",
@@ -1583,29 +1584,31 @@
   },
   {
     "id": "elm-f037",
-    "title": "Capitol — early illuminated arch",
-    "date": "1923 caption",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "Five arches inside the Capitol",
+    "date": "1923 · dated by the contributor",
+    "place": "1521–1523 Elm Street, looking north from Elm",
+    "credit": "Cinema Treasures · dallasmovietheaters · photograph 175868 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/21450/photos/175868",
     "ratio": 0.8203125,
     "light": "Night",
     "seen": [
       [
         "Capitol",
-        52,
-        40,
-        "Illuminated Capitol arch"
+        50.3,
+        57.5,
+        "Start at the crown of the middle arch. Count two more on each side, behind the bright rim."
       ]
     ],
-    "look": "Illuminated Capitol arch",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "A crowd fills Elm below the sign for Sure Fire Flint. Follow the five little arches behind the streetlamp. Each frames a dark circle above a pair of tall panes. In the 1935 view beside the Rialto, look at the far left for the same arcade under a new outline of light.",
+    "caveat": "The 1923 eagle, star and film display are absent from the reconstruction. The five bays probably survived to March 1947. Their depth, spacing and colors are estimates. The model places the cornice lower in the frame and the outer bays closer together.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM077",
     "dimensions": "525 × 640",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f031",
+    "evidence": "https://cinematreasures.org/theaters/21450"
   },
   {
     "id": "elm-f038",

@@ -159,7 +159,7 @@ function* buildElmWestLandmark(name,entries,level,study=false){
   }
   const x=w/2
   if(!queen){
-   // Broad Capitol arch with a dished soffit, three nested openings, and rising script line.
+   // Broad Capitol arch with a dished soffit, five recessed bays, and rising script line.
    m.illuminate(lamp,'f7432b','5fddff')
    const R=4.472,Y=4.166
    vestibule(w,Y,8.944,1.69)
@@ -185,12 +185,21 @@ function* buildElmWestLandmark(name,entries,level,study=false){
     face(pos(...at(i,-1.68)),pos(...at(i+1,-1.68)),pos(x,Y,-1.68),null,buff)
    })
    for(const f of [0,1,2])loop(x,Y,.177-f*.043,R+.304-f*.15,R+.304-f*.15,.106,f===1?'f7432b':f===2?'5fddff':lamp,0,PI,N,.19)
-   for(const q of [-1,0,1]){
-    const u=x+q*2.48
-    rect(u,4.757,-1.63,2.142,1.182,bronze)
-    loop(u,5.345,-1.625,1.075,1.075,0,bronze,0,PI)
-    loop(u,5.345,-1.559,1.136,1.136,.1,cream,0,PI,mid?22:10,.118)
-    if(mid)for(const f of [-1,1])trim(u+.945*f,4.805,-1.56,.097,1.27,.139,putty)
+   // F037 gives the count. F031 still shows round vents over paired lights.
+   // Keep the arcade on the existing back plane inside the large arch.
+   const spring=5.42,steps=hi?24:mid?16:8
+   for(let i=-2;i<=2;i++){
+    const u=x+i*1.72
+    rect(u,(spring+Y)/2,-1.63,1.54,spring-Y,sand,.72)
+    loop(u,spring,-1.63,.77,.77,0,sand,0,PI,steps)
+    loop(u,spring,-1.52,.85,.85,.08,cream,0,PI,steps,.15)
+    for(const f of [-1,1]){
+     trim(u+.81*f,(spring+Y)/2,-1.52,.08,spring-Y,.15,cream)
+     rect(u+.204*f,4.69,-1.59,.348,.99,bronze)
+     if(hi)rect(u+.204*f,4.98,-1.56,.348,.04,putty)
+    }
+    loop(u,5.56,-1.59,.17,.17,0,bronze,0,2*PI,steps)
+    if(mid)loop(u,5.56,-1.55,.216,.216,.046,putty,0,2*PI,steps,.1)
    }
    for(const q of [-1,1])line(x+q*6.793,9.944,x,10.556,.128,.086,lamp)
    for(const [i,c] of Array.from('CAPITOL').entries()){

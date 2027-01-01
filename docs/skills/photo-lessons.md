@@ -70,3 +70,7 @@ A circular placard in [F034](../photogrammetry-f034.md) concealed the width and 
 ### F036 · Distinguish a gallery label from a dated room
 
 Check whether the venue kept its walls but changed its seating or decoration. In [F036](../photogrammetry-f036.md) the credit and upload date do not settle which auditorium phase is visible. Three box fronts run at different heights. Joining their corners into one horizon would invent a camera. Pin a fixed opening on the private frame, label the site attribution and test that the public card shows a diagram without a model or photo pin. Keep the room blocked until a dated view or plan ties it to the entrance.
+
+### F037 · Test visibility behind the front wall
+
+A frame can cover a recessed detail while a jamb hides every changed pixel. Project the old and new meshes in the same survey frame, compare the nearest surface, then run a frontal positive control. [F037](../photogrammetry-f037.md) changed depth at over 49,000 samples per tier head-on and zero in ten overlapping oblique views. Check color and texture changes separately when depth alone cannot distinguish the edits. Preserve the original render hash for each unchanged group.
