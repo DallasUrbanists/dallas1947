@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ bowen:[null],
  forest:[null],
  kendall:[null],
  prather:[null],
@@ -39,7 +40,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['jeffersonblvd','mckinney','exposition','parry','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['jeffersonblvd','mckinney','exposition','parry','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -388,6 +389,29 @@ if(slug==='forest'){
  assert.deepEqual(segments[6].trace.at(-1),JSON.parse(fs.readFileSync('atlas/drafts/ervay-draft.json')).segments[0].trace[0])
  assert.equal(city.pavement.filter(p=>p.name==='FOREST AVE').length,10)
 }
+function checkDraftTie(other,block,point,control,tolerance){
+ const adjacent=JSON.parse(fs.readFileSync('atlas/drafts/'+other+'-draft.json')).segments.filter(s=>s.section.block===block)
+ assert.equal(adjacent.length,1)
+ assert.deepEqual(point,adjacent[0].trace.at(-1))
+ assert(distance(point,control)<=tolerance,'Check fitted crossing at '+block)
+}
+if(slug==='bowen'){
+ direction='southeast to northwest'
+ const source='1938 p.1634 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1628/ and ordinance index pp.20,22,48. Recheck postwar listings on both faces. Plan 52.03 stops at McKinney.'
+ const to=chain('Oak Grove',proxy(46538)[0],source,'Use p48-creek. Check the 1940 construction records against original MKT crossing and bridge plans. No inference of grade or train priority.')
+ const mc=[-135.086,-9242.058]
+ to('McKinney',mc,[46538],[proxy(46538)[1]],'Follow the directory beyond the plan. 46538 has no construction year. Check access and corner setbacks against Block 967 abandonment limits.')
+ segments[0].width=30
+ segments[0].basis='Modern Oak Grove block width only. Earlier curb and sidewalk lines unknown.'
+ to('Cole',[-473,-9428],[46483,87880],[],'Snap p48-bowen to the published McKinney point. Reject car-park-9 which misses the saved McKinney crossing by over 500 feet. Check Bowen Court at 3112 on a 1947 plat.')
+ to('Carlisle',[-842,-9635],[46458,87879])
+ to('Rail approach',[-1053,-9839],[46371],[[-864,-9650],[-893,-9673],[-920,-9697],[-1018,-9803]])
+ to('Cedar Springs at Turtle Creek',[-1335,-10142],[45843,109258,46354],[[-1231,-10036]],'End at p48-cedar and signal 1311. Compare index pp.133,165 for later plaza and railroad changes. Verify the 1947 fork on aerials.')
+ for(const s of segments.slice(1))s.basis='44 ft fitted width from p48-bowen and p48-creek. Modern 36 and 40 ft readings do not date the curbs.'
+ checkDraftTie('mckinney','Sneed to Bowen',mc,[-133,-9240],3)
+ assert(distance(mc,[-357,-8750])>500)
+ assert.equal(city.pavement.filter(p=>p.cons_year===1940).length,8)
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const localSignal=name=>name.split('-').some(part=>part.trim().toLowerCase()===slug)
@@ -562,7 +586,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -777,6 +801,7 @@ if(slug==='jeffersonblvd'){
  }
 }
 
+if(slug==='bowen')assert.deepEqual(unmatched.pavement,[])
 const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:direction||'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}
 fs.writeFileSync('reports/'+slug+'-draft.json',JSON.stringify(result,null,2)+'\n')

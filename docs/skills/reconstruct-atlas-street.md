@@ -251,3 +251,7 @@ Check CITY_R as well as CITY_L before dropping an unmatched road. At McLean two 
 ### Search a former name alongside its successor
 
 Include both names in Dallas and OSM. At Lamar compare the ten Forest records with the boulevard bend and the route stop. Check the cross street draft and the source vertices separately. Test every pinned pavement against the trace and check the endpoint labels before assigning it.
+
+### Bound a fitted crossing by the adjacent draft
+
+Compare the stop, fitted vertex and adjoining trace. At McKinney the Bowen fit is within three feet of the saved crossing while car-park-9 misses by over 500 feet. Use checkDraftTie to pin the exact saved point and bound the independent fit. Check beyond plan endpoints with the directory.

@@ -1,0 +1,10 @@
+{"timestamp_osm_base": "2027-01-01T04:17:06Z", "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.", "license": "https://www.openstreetmap.org/copyright",
+"ways":[
+{"way":910661756,"geometry":[[-96.7993263,32.8024751],[-96.7993919,32.8025095],[-96.7994751,32.8025546]],"tags":{"highway":"tertiary","lanes":"2","maxspeed":"20 mph","name":"Bowen Street","oneway":"no","sidewalk":"separate","surface":"concrete"}},
+{"way":599564484,"geometry":[[-96.7994751,32.8025546],[-96.7995452,32.8025921],[-96.7996344,32.8026441],[-96.7996998,32.8026886],[-96.7997633,32.8027261],[-96.7999167,32.8028173],[-96.7999951,32.8028639],[-96.8001715,32.8029657],[-96.8002123,32.8029852],[-96.8002339,32.8029954]],"tags":{"embedded_rails":"tram","highway":"tertiary","lanes":"2","maxspeed":"20 mph","name":"Bowen Street","oneway":"no","sidewalk":"separate","surface":"concrete"}},
+{"way":10008875,"geometry":[[-96.8002339,32.8029954],[-96.8003063,32.8030292],[-96.8007954,32.8032632],[-96.8012673,32.8034873],[-96.8013325,32.8035191],[-96.8013551,32.8035297],[-96.8014183,32.8035604],[-96.8019803,32.8038308],[-96.8022534,32.8039621],[-96.802478,32.8040702],[-96.8025274,32.8040939]],"tags":{"highway":"tertiary","name":"Bowen Street","sidewalk":"separate"}},
+{"way":599564481,"geometry":[[-96.8025274,32.8040939],[-96.8025938,32.8041259],[-96.802606,32.804132],[-96.802702,32.804191],[-96.802798,32.804268],[-96.8029224,32.8043831],[-96.8030087,32.8044638],[-96.803365,32.8047927],[-96.8034266,32.8048498]],"tags":{"foot":"use_sidepath","highway":"tertiary","name":"Bowen Street","sidewalk:both":"separate"}},
+{"way":223883881,"geometry":[[-96.8034266,32.8048498],[-96.8037168,32.8051133]],"tags":{"bridge":"yes","foot":"use_sidepath","highway":"tertiary","layer":"1","name":"Bowen Street","sidewalk:both":"separate"}},
+{"way":223883886,"geometry":[[-96.8037168,32.8051133],[-96.8038054,32.8051936],[-96.804023,32.805377],[-96.8040848,32.8054245],[-96.8040972,32.805434],[-96.8041529,32.8054768]],"tags":{"foot":"no","highway":"tertiary","name":"Bowen Street","sidewalk:both":"separate"}}
+]
+}

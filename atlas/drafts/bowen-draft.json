@@ -1,0 +1,375 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "southeast to northwest",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "bowen-mckinney",
+      "sheets": "1938 p.1634 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1628/ and ordinance index pp.20,22,48. Recheck postwar listings on both faces. Plan 52.03 stops at McKinney.",
+      "note": "Follow the directory beyond the plan. 46538 has no construction year. Check access and corner setbacks against Block 967 abandonment limits.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bowen-cole",
+      "sheets": "1938 p.1634 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1628/ and ordinance index pp.20,22,48. Recheck postwar listings on both faces. Plan 52.03 stops at McKinney.",
+      "note": "Snap p48-bowen to the published McKinney point. Reject car-park-9 which misses the saved McKinney crossing by over 500 feet. Check Bowen Court at 3112 on a 1947 plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bowen-carlisle",
+      "sheets": "1938 p.1634 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1628/ and ordinance index pp.20,22,48. Recheck postwar listings on both faces. Plan 52.03 stops at McKinney.",
+      "note": "Use p48-creek. Check the 1940 construction records against original MKT crossing and bridge plans. No inference of grade or train priority.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bowen-rail-approach",
+      "sheets": "1938 p.1634 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1628/ and ordinance index pp.20,22,48. Recheck postwar listings on both faces. Plan 52.03 stops at McKinney.",
+      "note": "Use p48-creek. Check the 1940 construction records against original MKT crossing and bridge plans. No inference of grade or train priority.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "bowen-cedar-springs-at-turtle-creek",
+      "sheets": "1938 p.1634 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1628/ and ordinance index pp.20,22,48. Recheck postwar listings on both faces. Plan 52.03 stops at McKinney.",
+      "note": "End at p48-cedar and signal 1311. Compare index pp.133,165 for later plaza and railroad changes. Verify the 1947 fork on aerials.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "bowen-mckinney",
+      "from": "bowen-mckinney-start",
+      "to": "bowen-mckinney-end",
+      "trace": [
+        [
+          144.675,
+          -9052.047
+        ],
+        [
+          -97.034,
+          -9219.243
+        ],
+        [
+          -135.086,
+          -9242.058
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Modern Oak Grove block width only. Earlier curb and sidewalk lines unknown.",
+      "stationFt": [
+        0,
+        338.27
+      ],
+      "section": {
+        "block": "Oak Grove to McKinney",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 46538,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 910661756,
+            "type": "tertiary"
+          },
+          {
+            "id": 599564484,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46538
+        ],
+        "ways": [
+          910661756,
+          599564484
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bowen-cole",
+      "from": "bowen-cole-start",
+      "to": "bowen-cole-end",
+      "trace": [
+        [
+          -135.086,
+          -9242.058
+        ],
+        [
+          -473,
+          -9428
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft fitted width from p48-bowen and p48-creek. Modern 36 and 40 ft readings do not date the curbs.",
+      "stationFt": [
+        338.27,
+        723.96
+      ],
+      "section": {
+        "block": "McKinney to Cole",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46483,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 87880,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 10008875,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46483,
+          87880
+        ],
+        "ways": [
+          10008875
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bowen-carlisle",
+      "from": "bowen-carlisle-start",
+      "to": "bowen-carlisle-end",
+      "trace": [
+        [
+          -473,
+          -9428
+        ],
+        [
+          -842,
+          -9635
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-bec1df2f661fdb"
+        ]
+      ],
+      "basis": "44 ft fitted width from p48-bowen and p48-creek. Modern 36 and 40 ft readings do not date the curbs.",
+      "stationFt": [
+        723.96,
+        1147.06
+      ],
+      "section": {
+        "block": "Cole to Carlisle",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46458,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 87879,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 10008875,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46458,
+          87879
+        ],
+        "ways": [
+          10008875
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bowen-rail-approach",
+      "from": "bowen-rail-approach-start",
+      "to": "bowen-rail-approach-end",
+      "trace": [
+        [
+          -842,
+          -9635
+        ],
+        [
+          -864,
+          -9650
+        ],
+        [
+          -893,
+          -9673
+        ],
+        [
+          -920,
+          -9697
+        ],
+        [
+          -1018,
+          -9803
+        ],
+        [
+          -1053,
+          -9839
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-bec1df2f661fdb"
+        ],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft fitted width from p48-bowen and p48-creek. Modern 36 and 40 ft readings do not date the curbs.",
+      "stationFt": [
+        1147.06,
+        1441.39
+      ],
+      "section": {
+        "block": "Carlisle to Rail approach",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46371,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 599564481,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46371
+        ],
+        "ways": [
+          599564481
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "bowen-cedar-springs-at-turtle-creek",
+      "from": "bowen-cedar-springs-at-turtle-creek-start",
+      "to": "bowen-cedar-springs-at-turtle-creek-end",
+      "trace": [
+        [
+          -1053,
+          -9839
+        ],
+        [
+          -1231,
+          -10036
+        ],
+        [
+          -1335,
+          -10142
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft fitted width from p48-bowen and p48-creek. Modern 36 and 40 ft readings do not date the curbs.",
+      "stationFt": [
+        1441.39,
+        1855.4
+      ],
+      "section": {
+        "block": "Rail approach to Cedar Springs at Turtle Creek",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45843,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 109258,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 46354,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 599564481,
+            "type": "tertiary"
+          },
+          {
+            "id": 223883881,
+            "type": "tertiary"
+          },
+          {
+            "id": 223883886,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45843,
+          109258,
+          46354
+        ],
+        "ways": [
+          599564481,
+          223883881,
+          223883886
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

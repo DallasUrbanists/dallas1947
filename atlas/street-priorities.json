@@ -1266,7 +1266,7 @@
       "rank": 26,
       "group": 2,
       "street": "Bowen",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         3,
@@ -1290,7 +1290,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "bowen",
+      "note": "Check Block 967 abandonment (ordinance index pp.20,22) against lots and the Oak Grove leg outside plan 52.03. Recheck both faces including 3112 in 1947 listings. Compare the 1940 construction entries and MKT crossing plans with aerials and pp.133,165 for the later plaza. Resolve car-park-9 displacement with track sheets.",
+      "visitor": {
+        "slug": "bowen",
+        "name": "Bowen Street",
+        "type": "Street",
+        "story": "Bowen ran from Oak Grove Avenue across McKinney, Cole and Carlisle to Cedar Springs. The 1938 directory lists Bowen Court at 3112. Streetcar riders could turn between McKinney and Cole here. The street bends near Carlisle on its way to Turtle Creek.",
+        "limits": "The map follows the streetcar route and the bend visible today. We still need to check how people crossed the railroad, where the street met Cedar Springs and how the Oak Grove block was used in 1947. The widths are estimates.",
+        "directory": {
+          "label": "1938 directory, page 1634",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1628/"
+        }
+      }
     },
     {
       "rank": 27,
