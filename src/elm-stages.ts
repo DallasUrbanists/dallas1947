@@ -336,7 +336,9 @@ function* buildElmStagesLandmark(name,entries,level,study=false){
    line(u,y,v,t,3.389,.077,gold)
    if(hi)times(4,k=>rect(u+(v-u)*(k+.5)/4,y+(t-y)*(k+.5)/4,3.401,.041,.044,lamp))
   }
-  m.title('MELBA',x,6.138,3.379,6.302,.835,cream)
+  // F030 and the 1948 Homecoming view. The name spans about six
+  // crest diameters, including the gaps. Keep the board and copy lanes.
+  m.title('MELBA',x,6.19,3.379,5.03,.58,cream)
   loop(x,7.014,3.424,.418,.416,0,cream)
   m.title('M',x,7.025,3.451,.503,.384,wine)
   for(const s of [-1,1])for(const k of [1.2,6.87])segment([x+s*k,7.866,0],[x+s*k,5.593,3.161],.027,.027,iron)

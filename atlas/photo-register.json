@@ -323,12 +323,16 @@
     },
     {
       "id": "elm-f030",
-      "status": "claimed",
+      "status": "reconstructed",
       "priority": 20,
-      "claim": {
-        "owner": "melba-a68a3476-8d7d-49c9-b10c-1c6ca9942295",
-        "until": "2027-01-01T14:12:20.433Z"
-      }
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "f1f098b8b19c01577ee3da94fd5ddc06871fd2ea",
+          "evidence": "docs/photogrammetry-f030.md",
+          "scope": "Resized the front MELBA lettering against the crest in two periods. Matched a larger private print, two building links and a new camera. UTA date and address conflict with the engagement and street evidence. Preserve the original record and withhold the print."
+        }
+      ]
     },
     {
       "id": "elm-f031",
