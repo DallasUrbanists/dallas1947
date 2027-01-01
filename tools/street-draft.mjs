@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ hawkins:[null],
  abrams:[null],
  beckley:[null],
  gaston:[null],
@@ -82,7 +83,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1827,6 +1828,45 @@ if(slug==='abrams'){
  for(const s of segments){
   s.width=40
   s.basis='40 ft estimate from the 1950 undivided Belmont section. Ignore median zeros, divided lanes and parking aisles. Grade, walks and access unknown.'
+ }
+}
+
+function checkRegisteredSequence(entries){
+ const streets=compileStreets(input).register.streets
+ for(const [road,id,index,atStart=false] of entries){
+  const side=atStart?'from':'to',end=atStart?0:-1
+  const matches=streets.find(r=>r.id===road).segments.filter(s=>s[side]===id)
+  assert.equal(matches.length,1,id)
+  assert.deepEqual(matches[0].trace.at(end),segments[index].trace.at(end),road+' '+id)
+ }
+}
+if(slug==='hawkins'){
+ direction='Canton north to Ross with separate Pacific approaches'
+ checkCorridor(['HAWKINS ST','N HAWKINS ST'],['North Hawkins Street'])
+ const src='1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1621/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2414/ . D35 route 31, D301/8, D290/14, D405, D08 sheets 17–18, index pp.20,22,56,78.'
+ const to=chain('Canton',[3462.65027544863,-1227.7402312586592],src,'Follow p46-hawkins and the corrected infill ties in place of the earlier unnamed diagonal. Check the factory corner and both faces on a freight plat.')
+ to('Commerce',[3383,-1619],[])
+ to('Main',[3296,-1887],[])
+ to('Elm',[3223,-2146],[])
+ to('Pacific south',[3245,-2530],[])
+ checkContinuousSpan('Canton','Pacific south',4)
+ const north=chain('Pacific north',[3174,-2539],src,'Retain trace-hawkins-north through Live Oak. Compare both faces on a pre-1951 paving plan and check the rail crossing separately.')
+ north('Miranda',[3145,-2738],[41744,31927])
+ north('Swiss',[3054,-2878],[31333])
+ north('Florence',[2782,-3164],[31479])
+ north('Live Oak',[2591,-3356],[31652])
+ north('Bryan vicinity',[2181,-3716],[],[],'Join the two saved draft ties from the directory sequence. Check the missing block on the 1904 assessment plan.')
+ north('San Jacinto',proxy(31528).at(-1),[86851,31528],[...proxy(86851),proxy(31528)[0]],'Carry the directory line through the isolated pavement. Check the alley and the ten-foot stub against the street deed.')
+ north('Ross',proxy(31412).at(-1),[31520,31412],[proxy(31520).at(-1)])
+ checkRegisteredSequence([['RD-002','IN-147',0],['RD-001','IN-072',1],['RD-003','IN-091',2],['RD-007','IN-215',3],['RD-007','IN-224',4,true]])
+ checkSharedCorner('liveoak','Pearl to Hawkins',[2591,-3356])
+ checkSharedCorner('bryan','Leonard to Hawkins vicinity',[2181,-3716])
+ checkDraftSpan('Canton','Ross',11)
+ checkTail([])
+ checkSingleUse()
+ for(const s of segments){
+  s.width=30
+  s.basis='30 ft proxy from 1951 pavement near Swiss. Neither the ten-foot stub nor the later freeway is a period cross section. Walks, grade, access and parking unknown.'
  }
 }
 

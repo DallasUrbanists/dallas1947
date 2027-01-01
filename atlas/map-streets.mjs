@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 // Parkway and Bryan Street, for example, are different alignments).
 const spellings={
  abrams:['Abrams','Abrams Rd'],
+ hawkins:['Hawkins','Hawkins St'],
  beckley:['Beckley','N Beckley Ave','S Beckley Ave'],
  gaston:['Gaston','Gaston Ave'],
  viaduct:['Houston St Viaduct','Houston Street Viaduct'],

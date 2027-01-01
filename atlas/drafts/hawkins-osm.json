@@ -1,0 +1,10 @@
+{"timestamp_osm_base": "2027-01-01T22:39:08Z", "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.", "license": "https://www.openstreetmap.org/copyright",
+"ways":[
+{"way":1414694269,"geometry":[[-96.7893964,32.7846267],[-96.7894824,32.7847558]],"tags":{"foot":"use_sidepath","highway":"residential","name":"North Hawkins Street","sidewalk":"separate","surface":"asphalt"}},
+{"way":9976751,"geometry":[[-96.7894824,32.7847558],[-96.7895013,32.7847884],[-96.7895433,32.785016],[-96.7895618,32.7851331],[-96.7895724,32.7851984],[-96.7895774,32.7852284],[-96.7895842,32.7852704],[-96.7897972,32.7854775],[-96.7898453,32.7855244]],"tags":{"foot":"use_sidepath","highway":"residential","name":"North Hawkins Street","sidewalk":"separate","surface":"asphalt"}},
+{"way":441530319,"geometry":[[-96.7898453,32.7855244],[-96.7899156,32.7855853],[-96.7902918,32.785911],[-96.7906774,32.7862459],[-96.7907055,32.7862692],[-96.7907463,32.7863046]],"tags":{"highway":"residential","name":"North Hawkins Street","sidewalk":"separate"}},
+{"way":1421932544,"geometry":[[-96.7907463,32.7863046],[-96.7908045,32.7863532],[-96.7908244,32.7863697],[-96.7908862,32.7864214],[-96.7910258,32.7865379],[-96.7911309,32.7866271]],"tags":{"highway":"residential","name":"North Hawkins Street","sidewalk":"separate"}},
+{"way":1421932543,"geometry":[[-96.7911309,32.7866271],[-96.7912878,32.7867566]],"tags":{"highway":"residential","name":"North Hawkins Street","sidewalk":"separate"}},
+{"way":9976753,"geometry":[[-96.7943454,32.7894173],[-96.7944022,32.7894665],[-96.7944968,32.7895434],[-96.794514,32.7895577],[-96.7948439,32.7898316],[-96.7951425,32.7900819],[-96.7952309,32.7901557],[-96.7953165,32.7902271]],"tags":{"highway":"unclassified","name":"North Hawkins Street","oneway":"no","surface":"asphalt"}}
+]
+}

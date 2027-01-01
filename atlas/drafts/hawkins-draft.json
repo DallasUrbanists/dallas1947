@@ -1,0 +1,674 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Canton north to Ross with separate Pacific approaches",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "hawkins-commerce",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1621/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2414/ . D35 route 31, D301/8, D290/14, D405, D08 sheets 17–18, index pp.20,22,56,78.",
+      "note": "Follow p46-hawkins and the corrected infill ties in place of the earlier unnamed diagonal. Check the factory corner and both faces on a freight plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hawkins-main",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1621/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2414/ . D35 route 31, D301/8, D290/14, D405, D08 sheets 17–18, index pp.20,22,56,78.",
+      "note": "Follow p46-hawkins and the corrected infill ties in place of the earlier unnamed diagonal. Check the factory corner and both faces on a freight plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hawkins-elm",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1621/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2414/ . D35 route 31, D301/8, D290/14, D405, D08 sheets 17–18, index pp.20,22,56,78.",
+      "note": "Follow p46-hawkins and the corrected infill ties in place of the earlier unnamed diagonal. Check the factory corner and both faces on a freight plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hawkins-pacific-south",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1621/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2414/ . D35 route 31, D301/8, D290/14, D405, D08 sheets 17–18, index pp.20,22,56,78.",
+      "note": "Follow p46-hawkins and the corrected infill ties in place of the earlier unnamed diagonal. Check the factory corner and both faces on a freight plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hawkins-miranda",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1621/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2414/ . D35 route 31, D301/8, D290/14, D405, D08 sheets 17–18, index pp.20,22,56,78.",
+      "note": "Retain trace-hawkins-north through Live Oak. Compare both faces on a pre-1951 paving plan and check the rail crossing separately.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hawkins-swiss",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1621/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2414/ . D35 route 31, D301/8, D290/14, D405, D08 sheets 17–18, index pp.20,22,56,78.",
+      "note": "Retain trace-hawkins-north through Live Oak. Compare both faces on a pre-1951 paving plan and check the rail crossing separately.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hawkins-florence",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1621/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2414/ . D35 route 31, D301/8, D290/14, D405, D08 sheets 17–18, index pp.20,22,56,78.",
+      "note": "Retain trace-hawkins-north through Live Oak. Compare both faces on a pre-1951 paving plan and check the rail crossing separately.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hawkins-live-oak",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1621/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2414/ . D35 route 31, D301/8, D290/14, D405, D08 sheets 17–18, index pp.20,22,56,78.",
+      "note": "Retain trace-hawkins-north through Live Oak. Compare both faces on a pre-1951 paving plan and check the rail crossing separately.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hawkins-bryan-vicinity",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1621/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2414/ . D35 route 31, D301/8, D290/14, D405, D08 sheets 17–18, index pp.20,22,56,78.",
+      "note": "Join the two saved draft ties from the directory sequence. Check the missing block on the 1904 assessment plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hawkins-san-jacinto",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1621/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2414/ . D35 route 31, D301/8, D290/14, D405, D08 sheets 17–18, index pp.20,22,56,78.",
+      "note": "Carry the directory line through the isolated pavement. Check the alley and the ten-foot stub against the street deed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "hawkins-ross",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1621/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2414/ . D35 route 31, D301/8, D290/14, D405, D08 sheets 17–18, index pp.20,22,56,78.",
+      "note": "Retain trace-hawkins-north through Live Oak. Compare both faces on a pre-1951 paving plan and check the rail crossing separately.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "hawkins-commerce",
+      "from": "hawkins-commerce-start",
+      "to": "hawkins-commerce-end",
+      "trace": [
+        [
+          3462.65027544863,
+          -1227.7402312586592
+        ],
+        [
+          3383,
+          -1619
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "return-commerce",
+          "trace-hawkins-south"
+        ]
+      ],
+      "basis": "30 ft proxy from 1951 pavement near Swiss. Neither the ten-foot stub nor the later freeway is a period cross section. Walks, grade, access and parking unknown.",
+      "stationFt": [
+        0,
+        399.28
+      ],
+      "section": {
+        "block": "Canton to Commerce",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hawkins-main",
+      "from": "hawkins-main-start",
+      "to": "hawkins-main-end",
+      "trace": [
+        [
+          3383,
+          -1619
+        ],
+        [
+          3296,
+          -1887
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-commerce",
+          "trace-hawkins-south"
+        ],
+        [
+          "return-main",
+          "trace-hawkins-south"
+        ]
+      ],
+      "basis": "30 ft proxy from 1951 pavement near Swiss. Neither the ten-foot stub nor the later freeway is a period cross section. Walks, grade, access and parking unknown.",
+      "stationFt": [
+        399.28,
+        681.05
+      ],
+      "section": {
+        "block": "Commerce to Main",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hawkins-elm",
+      "from": "hawkins-elm-start",
+      "to": "hawkins-elm-end",
+      "trace": [
+        [
+          3296,
+          -1887
+        ],
+        [
+          3223,
+          -2146
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-main",
+          "trace-hawkins-south"
+        ],
+        [
+          "return-elm",
+          "trace-hawkins-south"
+        ]
+      ],
+      "basis": "30 ft proxy from 1951 pavement near Swiss. Neither the ten-foot stub nor the later freeway is a period cross section. Walks, grade, access and parking unknown.",
+      "stationFt": [
+        681.05,
+        950.14
+      ],
+      "section": {
+        "block": "Main to Elm",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hawkins-pacific-south",
+      "from": "hawkins-pacific-south-start",
+      "to": "hawkins-pacific-south-end",
+      "trace": [
+        [
+          3223,
+          -2146
+        ],
+        [
+          3245,
+          -2530
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-elm",
+          "trace-hawkins-south"
+        ],
+        [
+          "trace-hawkins-south",
+          "trace-pacific-east"
+        ]
+      ],
+      "basis": "30 ft proxy from 1951 pavement near Swiss. Neither the ten-foot stub nor the later freeway is a period cross section. Walks, grade, access and parking unknown.",
+      "stationFt": [
+        950.14,
+        1334.77
+      ],
+      "section": {
+        "block": "Elm to Pacific south",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hawkins-miranda",
+      "from": "hawkins-miranda-start",
+      "to": "hawkins-miranda-end",
+      "trace": [
+        [
+          3174,
+          -2539
+        ],
+        [
+          3145,
+          -2738
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-578ce4515fc075",
+          "trace-hawkins-north"
+        ],
+        [
+          "trace-hawkins-north",
+          "trace-miranda"
+        ]
+      ],
+      "basis": "30 ft proxy from 1951 pavement near Swiss. Neither the ten-foot stub nor the later freeway is a period cross section. Walks, grade, access and parking unknown.",
+      "stationFt": [
+        1334.77,
+        1535.88
+      ],
+      "section": {
+        "block": "Pacific north to Miranda",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 41744,
+            "year": 2023,
+            "widthFt": 26
+          },
+          {
+            "id": 31927,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1414694269,
+            "type": "residential"
+          },
+          {
+            "id": 9976751,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41744,
+          31927
+        ],
+        "ways": [
+          1414694269,
+          9976751
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hawkins-swiss",
+      "from": "hawkins-swiss-start",
+      "to": "hawkins-swiss-end",
+      "trace": [
+        [
+          3145,
+          -2738
+        ],
+        [
+          3054,
+          -2878
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-hawkins-north",
+          "trace-miranda"
+        ],
+        [
+          "trace-hawkins-north",
+          "trace-swiss"
+        ]
+      ],
+      "basis": "30 ft proxy from 1951 pavement near Swiss. Neither the ten-foot stub nor the later freeway is a period cross section. Walks, grade, access and parking unknown.",
+      "stationFt": [
+        1535.88,
+        1702.85
+      ],
+      "section": {
+        "block": "Miranda to Swiss",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 31333,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9976751,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31333
+        ],
+        "ways": [
+          9976751
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hawkins-florence",
+      "from": "hawkins-florence-start",
+      "to": "hawkins-florence-end",
+      "trace": [
+        [
+          3054,
+          -2878
+        ],
+        [
+          2782,
+          -3164
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-hawkins-north",
+          "trace-swiss"
+        ],
+        [
+          "trace-florence",
+          "trace-hawkins-north"
+        ]
+      ],
+      "basis": "30 ft proxy from 1951 pavement near Swiss. Neither the ten-foot stub nor the later freeway is a period cross section. Walks, grade, access and parking unknown.",
+      "stationFt": [
+        1702.85,
+        2097.54
+      ],
+      "section": {
+        "block": "Swiss to Florence",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 31479,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 441530319,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31479
+        ],
+        "ways": [
+          441530319
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hawkins-live-oak",
+      "from": "hawkins-live-oak-start",
+      "to": "hawkins-live-oak-end",
+      "trace": [
+        [
+          2782,
+          -3164
+        ],
+        [
+          2591,
+          -3356
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-florence",
+          "trace-hawkins-north"
+        ],
+        [
+          "trace-hawkins-north",
+          "trace-live-oak"
+        ]
+      ],
+      "basis": "30 ft proxy from 1951 pavement near Swiss. Neither the ten-foot stub nor the later freeway is a period cross section. Walks, grade, access and parking unknown.",
+      "stationFt": [
+        2097.54,
+        2368.36
+      ],
+      "section": {
+        "block": "Florence to Live Oak",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 31652,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1421932544,
+            "type": "residential"
+          },
+          {
+            "id": 1421932543,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31652
+        ],
+        "ways": [
+          1421932544,
+          1421932543
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hawkins-bryan-vicinity",
+      "from": "hawkins-bryan-vicinity-start",
+      "to": "hawkins-bryan-vicinity-end",
+      "trace": [
+        [
+          2591,
+          -3356
+        ],
+        [
+          2181,
+          -3716
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-hawkins-north",
+          "trace-live-oak"
+        ],
+        [
+          "trace-bryan"
+        ]
+      ],
+      "basis": "30 ft proxy from 1951 pavement near Swiss. Neither the ten-foot stub nor the later freeway is a period cross section. Walks, grade, access and parking unknown.",
+      "stationFt": [
+        2368.36,
+        2913.98
+      ],
+      "section": {
+        "block": "Live Oak to Bryan vicinity",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "hawkins-san-jacinto",
+      "from": "hawkins-san-jacinto-start",
+      "to": "hawkins-san-jacinto-end",
+      "trace": [
+        [
+          2181,
+          -3716
+        ],
+        [
+          2168.686,
+          -3803.916
+        ],
+        [
+          2067.687,
+          -3905.216
+        ],
+        [
+          1770.837,
+          -4194.452
+        ],
+        [
+          1674.294,
+          -4300.045
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-bryan"
+        ],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft proxy from 1951 pavement near Swiss. Neither the ten-foot stub nor the later freeway is a period cross section. Walks, grade, access and parking unknown.",
+      "stationFt": [
+        2913.98,
+        3703.34
+      ],
+      "section": {
+        "block": "Bryan vicinity to San Jacinto",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 86851,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 31528,
+            "year": 2025,
+            "widthFt": 10
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          86851,
+          31528
+        ],
+        "ways": [],
+        "cbd": [
+          "1028.02",
+          "1028.03"
+        ]
+      }
+    },
+    {
+      "id": "hawkins-ross",
+      "from": "hawkins-ross-start",
+      "to": "hawkins-ross-end",
+      "trace": [
+        [
+          1674.294,
+          -4300.045
+        ],
+        [
+          1526.146,
+          -4448.248
+        ],
+        [
+          1381.839,
+          -4592.083
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft proxy from 1951 pavement near Swiss. Neither the ten-foot stub nor the later freeway is a period cross section. Walks, grade, access and parking unknown.",
+      "stationFt": [
+        3703.34,
+        4116.64
+      ],
+      "section": {
+        "block": "San Jacinto to Ross",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 31520,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 31412,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9976753,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31520,
+          31412
+        ],
+        "ways": [
+          9976753
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "hawkins-pacific-south-end",
+      "to": "hawkins-miranda-start",
+      "ft": 71.57,
+      "kind": "offset",
+      "source": "RD-007 IN-215 and IN-224, D405, D290/14",
+      "reason": "The rail approaches disagree. Check a dated crossing plan before adding a transfer or merging the corners."
+    }
+  ]
+}

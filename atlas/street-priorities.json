@@ -3096,7 +3096,7 @@
       "rank": 68,
       "group": 3,
       "street": "Hawkins",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3119,7 +3119,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "hawkins",
+      "note": "Compare 1936 scan 1621 and 1961 scan 2414 with a pre-freeway freight plat from Canton to Eakins. Resolve Young between Commerce and Canton on the factory plan. Check Pacific IN-215 and IN-224 against D405 and a rail crossing order. Verify both faces, Bryan and the Ross approach with assessment plans from ordinance index pp.20,22,56,78. Check width and parking before the 1951 paving against pp.84,89. Do not substitute I-345 ramps.",
+      "visitor": {
+        "slug": "hawkins",
+        "name": "Hawkins Street",
+        "type": "Street",
+        "story": "Main divided North and South Hawkins. A barber shop stood at 109 South Hawkins in the 1936 guide. The bus ran south from Main to Canton. North of the tracks the street bent northwest past Swiss and Live Oak toward Ross. Today only pieces of that route remain.",
+        "limits": "The guides place the south end at Eakins. The map stops at Canton because we cannot yet place that last stretch across the rail district. The two lines at Pacific miss by about 72 feet. They may represent one crossing drawn differently. We have left the space open. The Young corner and the line through Bryan are estimates too.",
+        "directory": {
+          "label": "1936 guide, North and South Hawkins",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1621/"
+        }
+      }
     },
     {
       "rank": 69,

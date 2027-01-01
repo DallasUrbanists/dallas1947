@@ -3,6 +3,9 @@ import assert from 'node:assert/strict'
 // Review in travel order. A gap measures the separation of the saved controls,
 // never mileage on the street. See docs/atlas-street-continuity.md for the plates.
 const reviewed={
+ hawkins:[
+  ['hawkins-pacific-south','hawkins-miranda',71.57,'offset','RD-007 IN-215 and IN-224, D405, D290/14','The rail approaches disagree. Check a dated crossing plan before adding a transfer or merging the corners.']
+ ],
  fairview:[
   ['fairview-beeman','fairview-owenwood',415.72,'separate runs','Dallas 45046 and 43379, ordinance index p.54 and 1957 scan 1960','The guide names Boone but the two approaches end on different blocks. Check the Beeman and St. Charles corners on a 1947 plat before joining them.']
  ],

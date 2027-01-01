@@ -1,0 +1,106 @@
+{"source": "City of Dallas", "retrieved": "2027-01-01", "axis": [[-96.79, 32.78], [-96.789, 32.789]],
+"city":[
+{"name":"N HAWKINS ST","SEGMENT_ID":72271,"L_F_ADD":201,"L_T_ADD":299,"R_F_ADD":200,"R_T_ADD":298,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.7894615,32.7845077],[-96.789481,32.784585]]},
+{"name":"N HAWKINS ST","SEGMENT_ID":47723,"L_F_ADD":301,"L_T_ADD":399,"R_F_ADD":300,"R_T_ADD":398,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.789481,32.784585],[-96.7895746,32.7851304]]},
+{"name":"N HAWKINS ST","SEGMENT_ID":47669,"L_F_ADD":401,"L_T_ADD":499,"R_F_ADD":400,"R_T_ADD":498,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.7895746,32.7851304],[-96.7896105,32.7852557],[-96.7896293,32.7852894],[-96.7896675,32.785334],[-96.7897026,32.7853702],[-96.7897507,32.7854093],[-96.7897986,32.785454],[-96.7898709,32.7855139]]},
+{"name":"N HAWKINS ST","SEGMENT_ID":47128,"L_F_ADD":501,"L_T_ADD":599,"R_F_ADD":500,"R_T_ADD":598,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.7898709,32.7855139],[-96.7898963,32.7855567],[-96.7899488,32.785609],[-96.7907564,32.7863005]]},
+{"name":"N HAWKINS ST","SEGMENT_ID":47352,"L_F_ADD":601,"L_T_ADD":699,"R_F_ADD":600,"R_T_ADD":698,"ONE_WAY":"B","SPEED":25,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.7907564,32.7863005],[-96.7913787,32.7868305]]},
+{"name":"HAWKINS ST","SEGMENT_ID":400929,"L_F_ADD":901,"L_T_ADD":999,"R_F_ADD":900,"R_T_ADD":998,"ONE_WAY":"B","SPEED":1,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.7927442,32.7880542],[-96.7930728,32.7883326]]},
+{"name":"N HAWKINS ST","SEGMENT_ID":46931,"L_F_ADD":1001,"L_T_ADD":1099,"R_F_ADD":1000,"R_T_ADD":1098,"ONE_WAY":"B","SPEED":40,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.7940386,32.7891275],[-96.7943096,32.7893597],[-96.7943527,32.7894177]]},
+{"name":"N HAWKINS ST","SEGMENT_ID":46916,"L_F_ADD":1101,"L_T_ADD":1149,"R_F_ADD":1100,"R_T_ADD":1148,"ONE_WAY":"B","SPEED":40,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.7943527,32.7894177],[-96.7948347,32.789825]]},
+{"name":"N HAWKINS ST","SEGMENT_ID":46839,"L_F_ADD":1151,"L_T_ADD":1199,"R_F_ADD":1150,"R_T_ADD":1198,"ONE_WAY":"B","SPEED":40,"F_ZLEV":0,"T_ZLEV":0,"geometry":[[-96.7948347,32.789825],[-96.7953042,32.7902203]]}
+],
+"pavement":[
+{"name":"N HAWKINS ST","sb_id":41744,"Dalroads_ID":72271,"Block":200,"FromName":"EOP","ToName":"PACIFIC AVE","travel_dir":"Two Way","length_ft":29,"width_ft":26,"pave_type":"Asphalt","insp_year":2023,"cons_year":null,"rehab_year":1987,"rehab_type":"Panel Replace (51-100%)","blend_pci":null,"blend_cond":null,"curb_nw_pct":200,"curb_se_pct":200,"swlk_nw_pct":890,"swlk_se_pct":890,"geometry":[[-96.7894615,32.7845077],[-96.789481,32.784585]]},
+{"name":"N HAWKINS ST","sb_id":31927,"Dalroads_ID":47723,"Block":300,"FromName":"PACIFIC AVE","ToName":"MIRANDA ST","travel_dir":"Two Way","length_ft":200,"width_ft":30,"pave_type":"Asphalt Over Concrete","insp_year":2025,"cons_year":1951,"rehab_year":2023,"rehab_type":"Onyx","blend_pci":69.1,"blend_cond":"C","curb_nw_pct":90,"curb_se_pct":60,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.789481,32.784585],[-96.7895746,32.7851304]]},
+{"name":"N HAWKINS ST","sb_id":31333,"Dalroads_ID":47669,"Block":400,"FromName":"MIRANDA ST","ToName":"SWISS AVE","travel_dir":"Two Way","length_ft":171,"width_ft":30,"pave_type":"Asphalt Over Concrete","insp_year":2025,"cons_year":1951,"rehab_year":2023,"rehab_type":"Onyx","blend_pci":72.5,"blend_cond":"B","curb_nw_pct":150,"curb_se_pct":0,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.7895746,32.7851304],[-96.7896105,32.7852557],[-96.7896293,32.7852894],[-96.7896675,32.785334],[-96.7897026,32.7853702],[-96.7897507,32.7854093],[-96.7897986,32.785454],[-96.7898709,32.7855139]]},
+{"name":"N HAWKINS ST","sb_id":31479,"Dalroads_ID":47128,"Block":500,"FromName":"SWISS AVE","ToName":"FLORENCE ST","travel_dir":"Two Way","length_ft":396,"width_ft":30,"pave_type":"Asphalt","insp_year":2025,"cons_year":1951,"rehab_year":2020,"rehab_type":"Slurry Seal","blend_pci":73.3,"blend_cond":"B","curb_nw_pct":180,"curb_se_pct":0,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.7898709,32.7855139],[-96.7898963,32.7855567],[-96.7899488,32.785609],[-96.7907564,32.7863005]]},
+{"name":"N HAWKINS ST","sb_id":31652,"Dalroads_ID":47352,"Block":600,"FromName":"FLORENCE ST","ToName":"EOP","travel_dir":"Two Way","length_ft":272,"width_ft":30,"pave_type":"Asphalt","insp_year":2025,"cons_year":1951,"rehab_year":2026,"rehab_type":"Onyx","blend_pci":69.5,"blend_cond":"C","curb_nw_pct":90,"curb_se_pct":90,"swlk_nw_pct":100,"swlk_se_pct":100,"geometry":[[-96.7907564,32.7863005],[-96.7913787,32.7868305]]},
+{"name":"HAWKINS ST","sb_id":86851,"Dalroads_ID":400929,"Block":900,"FromName":"EOP","ToName":"EOP","travel_dir":"Two Way","length_ft":143,"width_ft":0,"pave_type":"Unknown","insp_year":null,"cons_year":null,"rehab_year":null,"rehab_type":null,"blend_pci":null,"blend_cond":null,"curb_nw_pct":null,"curb_se_pct":null,"swlk_nw_pct":null,"swlk_se_pct":null,"geometry":[[-96.7927442,32.7880542],[-96.7930728,32.7883326]]},
+{"name":"N HAWKINS ST","sb_id":31528,"Dalroads_ID":46931,"Block":1000,"FromName":"EOP","ToName":"SAN JACINTO ST","travel_dir":"Two Way","length_ft":144,"width_ft":10,"pave_type":"Concrete (JCP or CPCD)","insp_year":2025,"cons_year":null,"rehab_year":null,"rehab_type":null,"blend_pci":64,"blend_cond":"C","curb_nw_pct":70,"curb_se_pct":110,"swlk_nw_pct":100,"swlk_se_pct":null,"geometry":[[-96.7940386,32.7891275],[-96.7943096,32.7893597],[-96.7943527,32.7894177]]},
+{"name":"N HAWKINS ST","sb_id":31520,"Dalroads_ID":46916,"Block":1100,"FromName":"SAN JACINTO ST","ToName":"SALINA ALY","travel_dir":"Two Way","length_ft":209,"width_ft":36,"pave_type":"Asphalt","insp_year":2025,"cons_year":null,"rehab_year":2023,"rehab_type":"Street Reconstruction","blend_pci":86.1,"blend_cond":"A","curb_nw_pct":90,"curb_se_pct":20,"swlk_nw_pct":10,"swlk_se_pct":20,"geometry":[[-96.7943527,32.7894177],[-96.7948347,32.789825]]},
+{"name":"N HAWKINS ST","sb_id":31412,"Dalroads_ID":46839,"Block":1100,"FromName":"SALINA ALY","ToName":"ROSS AVE","travel_dir":"Two Way","length_ft":204,"width_ft":36,"pave_type":"Asphalt","insp_year":2025,"cons_year":null,"rehab_year":2023,"rehab_type":"Street Reconstruction","blend_pci":86.1,"blend_cond":"A","curb_nw_pct":0,"curb_se_pct":0,"swlk_nw_pct":10,"swlk_se_pct":20,"geometry":[[-96.7948347,32.789825],[-96.7953042,32.7902203]]}
+],
+"cbd":[
+{"name":"HAWKINS","CBD_ID":"1028.02","FROMNAME":"BRYAN","TONAME":"FEDERAL","EX_ROW":"46","EX_PAV":"36 ","PR_ROW":"varies","PR_PAV":"--","OPERAT":"Two-track LRT Mall","DIRECTION":"LRT Mall","ORDNC_NO":"# 21541","geometry":[[-96.7931253,32.7883425],[-96.7927766,32.7877701]]},
+{"name":"HAWKINS","CBD_ID":"1028.03","FROMNAME":"FEDERAL","TONAME":"SAN JACINTO","EX_ROW":"46-50","EX_PAV":"36","PR_ROW":"varies","PR_PAV":"--","OPERAT":"Two-track LRT Mall","DIRECTION":"LRT Mall","ORDNC_NO":"# 21541","geometry":[[-96.794381,32.789394],[-96.7931253,32.7883425]]}
+],
+"plan":[
+
+],
+"lights":[
+{"name":"HAWKINS ST","OBJECTID":12609807,"PoleType":"ROAD","LightType":"LED","PoleLength":null,"geometry":[-96.7949126,32.7898197]}
+],
+"signs":[
+{"name":"N HAWKINS ST","OBJECTID":37277,"SIGN_TEXT":"N HAWKINS ST","geometry":[-96.789375,32.7845]},
+{"name":"HAWKINS ST","OBJECTID":37051,"SIGN_TEXT":"HAWKINS ST","geometry":[-96.7894761,32.7852706]},
+{"name":"W HAWKINS ST","OBJECTID":37715,"SIGN_TEXT":"W HAWKINS ST","geometry":[-96.7895577,32.7846865]},
+{"name":"N HAWKINS ST","OBJECTID":37867,"SIGN_TEXT":"N HAWKINS ST","geometry":[-96.7899756,32.78556]},
+{"name":"N HAWKINS ST","OBJECTID":36895,"SIGN_TEXT":"N HAWKINS ST","geometry":[-96.7907718,32.7863846]},
+{"name":"N HAWKINS ST","OBJECTID":37319,"SIGN_TEXT":"N HAWKINS ST","geometry":[-96.7951383,32.7901954]},
+{"name":"W HAWKINS ST","OBJECTID":36577,"SIGN_TEXT":"W HAWKINS ST","geometry":[-96.7951383,32.7901955]}
+],
+"ramps":[
+{"name":"N HAWKINS ST","ID":23137,"SB_ID":31927,"COLLECTION":1674259200000,"SIDE_OF_RD":"Right","MISSING":"N","DAMAGED":"Y","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.7895102,32.7851048]},
+{"name":"N HAWKINS ST","ID":22990,"SB_ID":31927,"COLLECTION":1674259200000,"SIDE_OF_RD":"Left","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.7895578,32.7847198]},
+{"name":"N HAWKINS ST","ID":23078,"SB_ID":31479,"COLLECTION":1674259200000,"SIDE_OF_RD":"Right","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"N","geometry":[-96.7898726,32.7856341]},
+{"name":"N HAWKINS ST","ID":22991,"SB_ID":31479,"COLLECTION":1674259200000,"SIDE_OF_RD":"Left","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.7899701,32.7855524]},
+{"name":"N HAWKINS ST","ID":23132,"SB_ID":31479,"COLLECTION":1674259200000,"SIDE_OF_RD":"Right","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.7906629,32.7863113]},
+{"name":"N HAWKINS ST","ID":23149,"SB_ID":31652,"COLLECTION":1673395200000,"SIDE_OF_RD":"Left","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.7913895,32.7867566]},
+{"name":"N HAWKINS ST","ID":30282,"SB_ID":31520,"COLLECTION":1673740800000,"SIDE_OF_RD":"Right","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.7943536,32.7895169]},
+{"name":"N HAWKINS ST","ID":34454,"SB_ID":31520,"COLLECTION":1673740800000,"SIDE_OF_RD":"Left","MISSING":"N","DAMAGED":"Y","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.7944671,32.7894282]},
+{"name":"N HAWKINS ST","ID":33405,"SB_ID":31412,"COLLECTION":1673568000000,"SIDE_OF_RD":"Right","MISSING":"N","DAMAGED":"N","MIDBLOCK":"N","SHARED":"Y","geometry":[-96.7951941,32.7902179]}
+],
+"walks":[
+{"name":"N HAWKINS ST","ID":42013,"SB_ID":31927,"COLLECTION":1673740800000,"SIDE_OF_RD":"Right","WIDTH":4.48,"LENGTH_FT":122.01,"OBSTRUCTIO":"Single","DEFICIENCY":"None","geometry":[[-96.7894179,32.7847822],[-96.7894381,32.7848026],[-96.789445,32.7848208],[-96.7895111,32.7850937],[-96.789511,32.7850994],[-96.7895102,32.7851048]]},
+{"name":"N HAWKINS ST","ID":41051,"SB_ID":31333,"COLLECTION":1674259200000,"SIDE_OF_RD":"Right","WIDTH":6.06,"LENGTH_FT":117.1,"OBSTRUCTIO":"Single","DEFICIENCY":"None","geometry":[[-96.7894984,32.7852798],[-96.789507,32.785283],[-96.7895131,32.7852873],[-96.7896154,32.7853736],[-96.7896155,32.7853736],[-96.7896551,32.7854144],[-96.7896553,32.7854145],[-96.7897132,32.7854677],[-96.7897467,32.7854954],[-96.7897521,32.7855069],[-96.7897511,32.7855147]]},
+{"name":"N HAWKINS ST","ID":39245,"SB_ID":31927,"COLLECTION":1673740800000,"SIDE_OF_RD":"Left","WIDTH":0,"LENGTH_FT":170.05,"OBSTRUCTIO":"Multiple","DEFICIENCY":"None","geometry":[[-96.7895583,32.784657],[-96.7895546,32.7846722],[-96.7895516,32.7846891],[-96.7896303,32.7851188]]},
+{"name":"N HAWKINS ST","ID":40546,"SB_ID":31333,"COLLECTION":1674259200000,"SIDE_OF_RD":"Left","WIDTH":0,"LENGTH_FT":136.53,"OBSTRUCTIO":"None","DEFICIENCY":"Leave-Out & Damaged","geometry":[[-96.7896303,32.7851188],[-96.7896549,32.7852274],[-96.7896669,32.7852489],[-96.7896992,32.7852866],[-96.7897516,32.7853348],[-96.7897981,32.7853727],[-96.7897982,32.7853728],[-96.7898436,32.785412],[-96.7898554,32.7854191],[-96.7898627,32.7854228]]},
+{"name":"N HAWKINS ST","ID":41230,"SB_ID":31479,"COLLECTION":1674259200000,"SIDE_OF_RD":"Right","WIDTH":4.73,"LENGTH_FT":346.93,"OBSTRUCTIO":"Multiple","DEFICIENCY":"Damaged","geometry":[[-96.7898684,32.7856335],[-96.7898726,32.7856341],[-96.7898777,32.7856373],[-96.7898841,32.7856426],[-96.7906473,32.7862957],[-96.7906529,32.7863063],[-96.7906558,32.7863137]]},
+{"name":"N HAWKINS ST","ID":42054,"SB_ID":31479,"COLLECTION":1674259200000,"SIDE_OF_RD":"Left","WIDTH":4.97,"LENGTH_FT":343.21,"OBSTRUCTIO":"Multiple","DEFICIENCY":"Damaged","geometry":[[-96.7899701,32.7855524],[-96.7899707,32.7855594],[-96.7899744,32.7855655],[-96.790717,32.7862033],[-96.7907401,32.7862143],[-96.7907546,32.7862173]]},
+{"name":"N HAWKINS ST","ID":37788,"SB_ID":31652,"COLLECTION":1674259200000,"SIDE_OF_RD":"Right","WIDTH":8.87,"LENGTH_FT":237.39,"OBSTRUCTIO":"None","DEFICIENCY":"None","geometry":[[-96.7907555,32.7864025],[-96.7907621,32.7864038],[-96.7907728,32.7864116],[-96.7912875,32.7868492],[-96.7912937,32.7868565],[-96.7912972,32.786865]]},
+{"name":"N HAWKINS ST","ID":38032,"SB_ID":31652,"COLLECTION":1674259200000,"SIDE_OF_RD":"Left","WIDTH":5.78,"LENGTH_FT":226.7,"OBSTRUCTIO":"Multiple","DEFICIENCY":"Damaged","geometry":[[-96.7908752,32.786323],[-96.7908775,32.7863312],[-96.7908828,32.7863375],[-96.791378,32.7867576],[-96.7913831,32.7867622],[-96.7913895,32.7867566]]},
+{"name":"N HAWKINS ST","ID":43329,"SB_ID":31528,"COLLECTION":1673740800000,"SIDE_OF_RD":"Right","WIDTH":11.81,"LENGTH_FT":80.11,"OBSTRUCTIO":"None","DEFICIENCY":"None","geometry":[[-96.7940561,32.7892845],[-96.7942035,32.7894099],[-96.7942414,32.7894393]]},
+{"name":"N HAWKINS ST","ID":47388,"SB_ID":31520,"COLLECTION":1673740800000,"SIDE_OF_RD":"Right","WIDTH":5.06,"LENGTH_FT":183.85,"OBSTRUCTIO":"None","DEFICIENCY":"Damaged","geometry":[[-96.7943529,32.7895204],[-96.7943645,32.789521],[-96.7943747,32.7895247],[-96.7947826,32.7898677]]}
+],
+"missing":[
+{"name":"N HAWKINS ST","ID":20043,"SB_ID":31528,"COLLECTION":1673740800000,"SIDE_OF_RD":"Left","WIDTH":null,"LENGTH_FT":128.26,"OBSTRUCTIO":null,"DEFICIENCY":null,"geometry":[[-96.79407,32.7890895],[-96.7943669,32.7893373]]},
+{"name":"N HAWKINS ST","ID":20042,"SB_ID":31520,"COLLECTION":1673740800000,"SIDE_OF_RD":"Right","WIDTH":null,"LENGTH_FT":181.11,"OBSTRUCTIO":null,"DEFICIENCY":null,"geometry":[[-96.7944679,32.7894179],[-96.7944743,32.7894436],[-96.794833,32.7897454],[-96.7948703,32.789776]]},
+{"name":"N HAWKINS ST","ID":20038,"SB_ID":31412,"COLLECTION":1673740800000,"SIDE_OF_RD":"Right","WIDTH":null,"LENGTH_FT":180.76,"OBSTRUCTIO":null,"DEFICIENCY":null,"geometry":[[-96.7947826,32.7898677],[-96.7951925,32.7902134],[-96.7951921,32.7902156],[-96.7951889,32.7902202]]},
+{"name":"N HAWKINS ST","ID":20039,"SB_ID":31412,"COLLECTION":1673740800000,"SIDE_OF_RD":"Left","WIDTH":null,"LENGTH_FT":156.15,"OBSTRUCTIO":null,"DEFICIENCY":null,"geometry":[[-96.7949391,32.7898244],[-96.7952982,32.790128]]}
+],
+"signals":[
+
+],
+"terrain":[
+{"OBJECTID":708843,"Elevation":480,"geometry":[-96.7890127789,32.7888849903]},
+{"OBJECTID":708843,"Elevation":480,"geometry":[-96.7890239332,32.7887846013]},
+{"OBJECTID":708843,"Elevation":480,"geometry":[-96.7890515345,32.7885361894]},
+{"OBJECTID":460305,"Elevation":480,"geometry":[-96.7890885309,32.788203222]},
+{"OBJECTID":460305,"Elevation":480,"geometry":[-96.7890936546,32.788157109]},
+{"OBJECTID":462124,"Elevation":480,"geometry":[-96.7890966377,32.7881302604]},
+{"OBJECTID":462124,"Elevation":480,"geometry":[-96.7891354934,32.7877805597]},
+{"OBJECTID":718371,"Elevation":478,"geometry":[-96.7892188857,32.7870300288]},
+{"OBJECTID":718745,"Elevation":476,"geometry":[-96.7892515483,32.7867360652]},
+{"OBJECTID":721390,"Elevation":474,"geometry":[-96.7892669361,32.7865975751]},
+{"OBJECTID":721390,"Elevation":474,"geometry":[-96.7893034182,32.7862692364]},
+{"OBJECTID":721390,"Elevation":474,"geometry":[-96.789323184,32.786091344]},
+{"OBJECTID":721390,"Elevation":474,"geometry":[-96.7893545067,32.7858094393]},
+{"OBJECTID":721390,"Elevation":474,"geometry":[-96.7893667721,32.7856990511]},
+{"OBJECTID":722171,"Elevation":472,"geometry":[-96.7894982489,32.7845157603]},
+{"OBJECTID":470825,"Elevation":472,"geometry":[-96.7895558807,32.7839970737]},
+{"OBJECTID":470825,"Elevation":472,"geometry":[-96.7895672038,32.7838951658]},
+{"OBJECTID":733595,"Elevation":470,"geometry":[-96.7895855791,32.7837297878]},
+{"OBJECTID":736784,"Elevation":468,"geometry":[-96.7896068398,32.7835384415]},
+{"OBJECTID":737539,"Elevation":466,"geometry":[-96.7896643742,32.7830206323]},
+{"OBJECTID":738036,"Elevation":464,"geometry":[-96.7897485394,32.7822631452]},
+{"OBJECTID":475243,"Elevation":462,"geometry":[-96.7897846049,32.7819385559]},
+{"OBJECTID":475243,"Elevation":462,"geometry":[-96.7897861027,32.7819250761]},
+{"OBJECTID":743370,"Elevation":462,"geometry":[-96.7897972172,32.7818250451]},
+{"OBJECTID":743370,"Elevation":462,"geometry":[-96.7898025228,32.7817772944]},
+{"OBJECTID":743370,"Elevation":462,"geometry":[-96.7898203677,32.7816166905]},
+{"OBJECTID":748713,"Elevation":460,"geometry":[-96.7898636004,32.7812275961]},
+{"OBJECTID":749280,"Elevation":458,"geometry":[-96.7899268655,32.7806582105]},
+{"OBJECTID":749863,"Elevation":456,"geometry":[-96.7899522655,32.7804296105]}
+]
+}

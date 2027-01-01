@@ -444,3 +444,7 @@ Use the full list of omitted way IDs and names across the tiles before changing 
 ### Test the old line through a bypass
 
 Call checkContinuousSpan after matching the old road. It checks the outside labels, section count, repeated pavement and every seam together. At Lakewood compare the western Gaston vertex inside the neighboring trace with the later eastern bypass. Keep the Prospect shift under 45 feet. Check the city road query against all pavement IDs even beyond the historical limit.
+
+### Match each side of a divided crossing to its owner
+
+Use checkRegisteredSequence with the road ID, intersection ID and zero-based draft section. The optional fourth value selects a starting vertex. At Pacific, Hawkins ends at IN-215 and resumes from IN-224. Check the continuous run before the break with checkContinuousSpan. Compare the full list of ties afterward. Do not count the space between the controls as roadway.
