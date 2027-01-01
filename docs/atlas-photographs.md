@@ -53,3 +53,5 @@ The refreshed images include the Elm and rooftop integration. The weather dial, 
 [F036](photogrammetry-f036.md) links an undated auditorium to the Rialto by gallery attribution. The diagram distinguishes stepped boxes from the rear balcony. Compare F035 for the street entrance. The interior remains blocked pending an identified view or plan that bridges the 1935 conversion.
 
 [F037](photogrammetry-f037.md) shows the whole row of five arches inside the Capitol entrance. Compare the left edge of F031 for the same detail behind later lighting. The 1947 model estimates the spacing of the bays.
+
+[F042](photogrammetry-f042.md) shows a Palace popcorn counter. The diagram distinguishes the raised tray, bin and sliding drawer. Compare F044 for the earlier lobby. The counter’s installation date and location remain unresolved.
