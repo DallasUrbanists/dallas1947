@@ -82,7 +82,11 @@ function createAtlasCards(entries,read,save){
   const ink=esc(color||'#ad412e'),lines=paths.map(d).filter(Boolean),line=lines.join('')
   const pin=p=>{const [cx,cy]=xy(p);return `<circle cx="${cx}" cy="${cy}" r="${line?7:12}" fill="${ink}" stroke="white" stroke-width="3"/>`}
   if(building){
-   const labels=streetNames(roads,paths.map(p=>p.map(xy)))
+   // Compact names on locator cards leave space for neighboring streets.
+   // Keep the full canonical names on the interactive World Map.
+   const labels=streetNames(roads.map(([name,path])=>[
+    name?.replace(/ (Street|Avenue|Road|Boulevard)$/,''),path
+   ]),paths.map(p=>p.map(xy)))
    const highlight=line?lines.map(part=>`<path d="${part}Z" fill="${ink}" stroke="#fffdf6" stroke-width="2"/>`).join(''):pin(points[0])
    return `<svg class="buildingLocator" viewBox="0 0 360 267" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
     <rect x="-600" y="-400" width="1560" height="1067" fill="#e8e7d6"/>

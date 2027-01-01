@@ -11,7 +11,7 @@ function embedded(name){
  return JSON.parse(html.slice(start,html.indexOf(';\n',start)))
 }
 const city=embedded('city')
-const roads=city.objects.filter(x=>x.type==='street')
+const roads=city.objects.filter(x=>x.type==='street').map(f=>({...f,name:f.streetTitle||f.name}))
 const rows=embedded('streetPriorities').streets.filter(r=>r.draft)
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 const key=s=>s.toLowerCase().replaceAll('.','').replace(/^(north|south|east|west|[nsew]) /,'')

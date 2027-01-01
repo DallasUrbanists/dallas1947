@@ -13,11 +13,13 @@ async function check(){
    await p.goto(atlas+'#world-map')
    await p.waitForSelector('#gmCanvas')
    assert(!await p.isChecked('#auditTools input'))
-   for(const [term,name] of [['Cedar Springs Rd','Cedar Springs Road'],['S Harwood St','Harwood Street'],['Cole Ave','Cole Avenue'],['Bryan Pkwy','Bryan Pkwy']]){
+   for(const [term,name] of [['Cedar Springs Rd','Cedar Springs Road'],['S Harwood St','Harwood Street'],['Cole Ave','Cole Avenue'],['Bryan Pkwy','Bryan Pkwy'],['Pacific Ave','Pacific Avenue']]){
     const input=p.locator('#gmSearch')
     if(!await input.isVisible())await p.click('#atlasSearch button')
     await input.fill(term)
-    const matches=p.locator('#gmInfo [data-go]').filter({hasText:name})
+    // Registered block cards deliberately show a cross-street range.
+    // Select the general street result to check the street heading.
+    const matches=p.locator('#gmInfo [data-go]').filter({hasText:name,has:p.locator('small',{hasText:/^street$/i})})
     await matches.first().waitFor()
     await matches.first().click()
     await p.waitForSelector('#gmInfo h2')

@@ -35,10 +35,10 @@ export function atlasStreetObjects(objects,inventory){
  const result=objects.map(f=>{
   if(f.type!=='street')return f
   const name=names.get(f.name)
-  return name?{...f,name,label:f.label?name:'',streetAlias:f.name}:f
+  return name?{...f,streetTitle:name,label:f.label?name:''}:f
  })
  function feature(alias,start,end){
-  const hits=result.filter(f=>f.streetAlias===alias&&f.paths.length===1&&
+  const hits=result.filter(f=>f.name===alias&&f.paths.length===1&&
    String(f.paths[0][0])===String(start)&&String(f.paths[0].at(-1))===String(end))
   assert.equal(hits.length,1,'Review World Map control '+alias+' '+start)
   return hits[0]
