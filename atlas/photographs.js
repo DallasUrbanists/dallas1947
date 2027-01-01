@@ -43,7 +43,7 @@ function createPhotoPages({views,sites},buildings){
   }
  }
 
- const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':v.id==='elm-f045'?'Lounge diagram':v.id==='elm-f044'?'Lobby diagram':v.id==='elm-f043'?'Seating diagram':v.id==='elm-f042'?'Counter diagram':'Source record'
+ const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':v.id==='elm-f046'?'Marquee diagram':v.id==='elm-f045'?'Lounge diagram':v.id==='elm-f044'?'Lobby diagram':v.id==='elm-f043'?'Seating diagram':v.id==='elm-f042'?'Counter diagram':'Source record'
  const art=v=>v.preview||v.original||v.thumb
  // F005. A schematic of visible relationships only. No survey or model coordinates.
  function lobbyStair(small=false){
@@ -232,7 +232,29 @@ function createPhotoPages({views,sites},buildings){
    </g>`}
   </svg>`
  }
- const slip=v=>v.id==='elm-f045'?palaceLounge(true):v.id==='elm-f044'?palaceLobby(true):v.id==='elm-f043'?palaceHall(true):v.id==='elm-f042'?popcorn(true):v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
+ // F046. Simplified campaign display, independent of the 1947 model.
+ function palaceCampaign(small=false){
+  return `<svg class="phStair" viewBox="0 0 480 300" ${small?'aria-hidden="true"':'role="img" aria-label="Marquee diagram. A seated figure above the right side advertises the film listed below the Palace Theatre nameplate."'}>
+   <rect width="480" height="300" fill="#eddfbe"/>
+   <g fill="#214347" stroke="#bd9857" stroke-width="5">
+    ${[34,118,202,286,370].map(x=>`<path d="M${x} 12h65v164h-65zM${x} 77h65M${x} 131h65"/>`).join('')}
+   </g>
+   <path d="M0 169H480M0 142H480M18 169V142L84 169V142L150 169V142L216 169V142L282 169V142" fill="none" stroke="#442e25" stroke-width="5"/>
+   <g fill="#aa472c" stroke="#432823" stroke-width="4">
+    <path d="M342 11Q325 13 326 37Q325 48 334 56L309 65Q294 74 293 109Q264 109 274 141H411Q421 109 391 109Q390 74 375 65L351 56Q361 46 358 29Q356 14 342 11Z"/>
+    <path d="M315 65Q342 125 371 65M293 109L354 134M391 109L332 134" fill="none" stroke="#ffce7b"/>
+    <path d="M273 140H411V170H273Z"/>
+   </g>
+   <path d="M10 176H470V215H10Z" fill="#d6ab62" stroke="#512e2a" stroke-width="5"/>
+   <path d="M4 215H476V290H4Z" fill="#172e32" stroke="#aa472c" stroke-width="7"/>
+   <path d="M13 226H467M13 279H467" stroke="#ffdf98" stroke-dasharray="2 10" stroke-linecap="round" stroke-width="4"/>
+   <g text-anchor="middle" font-family="Georgia,serif" font-weight="bold">
+    <text x="240" y="204" font-size="24" letter-spacing="3" fill="#352322">PALACE THEATRE</text>
+    ${small?'':`<text x="342" y="159" font-size="12" fill="#fff3d0">The Road to Mandalay</text><text x="240" y="261" font-size="23" fill="#ffedcb">THE ROAD TO MANDALAY</text>`}
+   </g>
+  </svg>`
+ }
+ const slip=v=>v.id==='elm-f046'?palaceCampaign(true):v.id==='elm-f045'?palaceLounge(true):v.id==='elm-f044'?palaceLobby(true):v.id==='elm-f043'?palaceHall(true):v.id==='elm-f042'?popcorn(true):v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
  const card=(v,origin='')=>`<a class="phCard" href="#${v.route}" data-entity="${v.route}" data-ph-from="${origin}">
   <span class="phPrint">${art(v)?`<img loading="lazy" alt="" src="${art(v)}">`:slip(v)}<b>${label(v)}</b></span>
   <span class="phMeta">${esc(v.date)} · ${v.seen.length?v.seen.length+(v.seen.length===1?' building':' buildings'):'No building links'}</span>
@@ -330,6 +352,7 @@ const tip=([key,x,y,hint],i)=>`<aside hidden class="phTip" aria-label="${esc(nam
     <p class="phHint" role="status"></p>
     ${v.id==='elm-f005'?`<figure class="phStairStudy">${lobbyStair()}<figcaption>Reading the 1920s stair · Diagram only. The step count and dimensions are illustrative.</figcaption></figure>`:''}
     ${v.id==='elm-f036'?`<figure class="phStairStudy">${auditorium()}<figcaption>Facing the audience · The dots show where people sit. The spacing, colors and number of seats are illustrative.</figcaption></figure>`:''}
+    ${v.id==='elm-f046'?`<figure class="phStairStudy">${palaceCampaign()}<figcaption>Marquee diagram · The film title appears twice in the 1926 photograph. This sketch simplifies the lettering, windows and trim. Colors are illustrative.</figcaption></figure>`:''}
     ${v.id==='elm-f045'?`<figure class="phStairStudy">${palaceLounge()}<figcaption>Lounge diagram · Selected details from the opening view. The colors and proportions are illustrative. The view gives no indication of where the door led.</figcaption></figure>`:''}
     ${v.id==='elm-f044'?`<figure class="phStairStudy">${palaceLobby()}<figcaption>Lobby diagram · The dark bands show the direction of the floor pattern in 1921. Colors and dimensions are illustrative. The position of the later street doors remains uncertain in this view.</figcaption></figure>`:''}
     ${v.id==='elm-f043'?`<figure class="phStairStudy">${palaceHall()}<figcaption>Seating diagram · The rows curve away from the balcony toward the far wall. Colors, spacing and the number of seats are illustrative. The 1947 floor plan remains unknown.</figcaption></figure>`:''}
@@ -337,6 +360,7 @@ const tip=([key,x,y,hint],i)=>`<aside hidden class="phTip" aria-label="${esc(nam
     <div class="phInfo"><div><h2>${v.model?'What to compare':'Look closer'}</h2><p>${esc(v.look)}</p><p>${esc(v.caveat)}</p>
     ${v.detail?`<details><summary>Streetcar 433 · Detail of the same photograph</summary><img alt="Paul’s Shoes and Grant’s beside the streetcar" loading="lazy" src="${v.detail}"></details>`:''}
      ${v.related?`<p><a href="#photos/${v.related}">Related view · ${esc(index.get(v.related).title)}</a></p>`:''}
+    ${v.companion?`<p><a href="#photos/${v.companion}">Compare the display · ${esc(index.get(v.companion).title)}</a></p>`: ''}
     ${v.ref?`<p class="phMeta">${v.id.slice(4).toUpperCase()} · ${v.ref} · ${esc(v.kind)}${v.original?' · '+esc(v.dimensions)+' px':''}${v.original&&v.upgrade?' · Larger copy':''}</p>`:''}
     <p class="phCredit">${esc(v.credit)}<br><a target="_blank" rel="noopener noreferrer" href="${esc(v.source)}">Open archival source ↗</a>${v.evidence?` · <a target="_blank" rel="noopener noreferrer" href="${esc(v.evidence)}">Additional evidence</a>`:''}</p>
     ${v.rights?`<details><summary>Image rights and reuse</summary><p>${esc(v.rights)} <a href="${esc(v.policy)}" target="_blank" rel="noopener noreferrer">Review terms</a></p></details>`:''}</div>

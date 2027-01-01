@@ -1357,7 +1357,8 @@
     "upgrade": false,
     "kind": "Photograph",
     "related": "elm-f017",
-    "evidence": "https://flashbackdallas.com/2016/11/04/next-door-neighbors-the-palace-theater-and-lone-star-seed-floral-1926/"
+    "evidence": "https://flashbackdallas.com/2016/11/04/next-door-neighbors-the-palace-theater-and-lone-star-seed-floral-1926/",
+    "companion": "elm-f046"
   },
   {
     "id": "elm-f030",
@@ -1832,29 +1833,31 @@
   },
   {
     "id": "elm-f046",
-    "title": "Palace temporary rooftop and marquee decoration",
-    "date": "1926 caption",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "The Road to Mandalay above the Palace marquee",
+    "date": "1926 · campaign view",
+    "place": "Palace Theatre · 1623–1625 Elm Street",
+    "credit": "Cinema Treasures · dallasmovietheaters · photograph 195434 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/14700/photos/195434",
     "ratio": 1.6368286445012787,
     "light": "Day",
     "seen": [
       [
         "Palace",
-        56,
-        66,
-        "Decorated marquee"
+        47.5,
+        64.2,
+        "The PALACE THEATRE plaque sits between two runs of open trim. Follow the right end up to the film advertisement."
       ]
     ],
-    "look": "Decorated marquee",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "A seated figure rises above the right half of the marquee. The pedestal repeats the film title on the board below. Compare the same Palace nameplate under a banner for The Melting Pot in another 1926 view.",
+    "caveat": "The crop stops at the upper windows. It gives no view of the roof. The figure advertised one film. By 1946, scrolls and a separate program board framed the vertical Palace sign. The date of the change and the bill on March 2, 1947 are unknown.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM086",
     "dimensions": "640 × 391",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f029",
+    "evidence": "https://www.aiadallas.org/columns/the-bright-lights-of-elm-street/"
   },
   {
     "id": "elm-f047",
