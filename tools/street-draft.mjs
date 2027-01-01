@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ cantegral:[null],
  brandon:[null],
  tyler:[null],
  tremont:[null],
@@ -68,7 +69,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1305,6 +1306,44 @@ if(slug==='brandon'){
  checkUnknownWidths([51801,52107,52205])
  checkConstruction(1951,6)
  checkSingleUse()
+}
+
+function checkInteriorPoint(path,p){
+ assert(path.slice(1).some((b,i)=>distance(path[i],p)>1&&distance(b,p)>1&&
+  Math.abs(distance(path[i],p)+distance(p,b)-distance(path[i],b))<1e-6),'Check the interior tie against its host trace')
+}
+if(slug==='cantegral'){
+ direction='Elm northwest across the rail corridor to Bryan'
+ checkRoadNames({'CANTEGRAL ST':11})
+ checkCorridor(['CANTEGRAL ST'],['Cantegral Street'])
+ const src='1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1532/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1329/ . Pacific-east S018, ordinance index pp.50,54,57,59,98. D35 and routes 1 and 6.'
+ const elm=[4623,-2490],pac=[4200,-2955],gaston=[4044,-3143],live=[3201,-3998],bryan=[2819.387,-4388.164]
+ const stub=osm.ways.find(w=>w.way===9963506)
+ assert.equal(stub.tags.service,'alley')
+ assert(distance(feet(stub.geometry.at(-1)),elm)<6)
+ const registered=compileStreets(input).register.streets.find(r=>r.id==='RD-003')
+ assert(registered.segments.find(s=>s.id==='RD-003-S021').trace.some(p=>distance(p,elm)===0))
+ checkRegisteredEnd('RD-007','IN-217',pac)
+ const rail='Interpolate between the Elm vertex near OSM alley 9963506, inferred IN-217 and Gaston. The alley bends east of this line. Check rail plans for any opening, crossing rights and grade. No through access assumed.'
+ reach('pacific','Elm to North Pacific',[elm,pac],36,src,rail,[],['IN-217'])
+ reach('gaston','North Pacific to Gaston',[pac,gaston],36,src,rail,[],['IN-217'])
+ const mid='Use estimate-559ff82df12c29 and trace-cantegral. Check 405 and 519 against both faces. Treat the second Florence point as a guide only. Verify Miranda, Lodge and Union on plats.'
+ reach('floyd','Gaston to Floyd',[gaston,[3916,-3276]],36,src,mid,[31698])
+ reach('swiss','Floyd to Swiss',[[3916,-3276],[3710,-3486]],36,src,mid,[31655,31646])
+ reach('florence','Swiss to Florence',[[3710,-3486],[3514,-3682]],36,src,mid,[31609,87907,87906])
+ reach('live-oak','Florence to Live Oak',[[3514,-3682],[3410,-3785],live],36,src,mid,[31490,31274,31291])
+ reach('bryan','Live Oak to Bryan',[live,[2949,-4257],bryan],36,src,'Follow the route turn and fit the tip of estimate-48f2132c7c9fa0 to the Bryan draft. Verify the track curve, stop sides and traffic order.',[31276,31319])
+ for(const s of segments)s.basis='1951 and 1953 Dallas 36 ft proxy extended to Elm. Historical width, walks, tracks, grade and access unknown.'
+ checkSharedCorner('liveoak','Good to Cantegral',live)
+ checkInteriorPoint(JSON.parse(fs.readFileSync('atlas/drafts/bryan-draft.json')).segments.find(s=>s.section.block==='Boll to Texas').trace,bryan)
+ assert(distance(bryan,[2825,-4382])<9)
+ checkAddressBlock(405,31655)
+ checkAddressBlock(519,31609)
+ checkDraftSpan('Elm','Bryan',7)
+ checkConstruction(1951,5)
+ checkConstruction(1953,6)
+ checkSingleUse()
+ checkTail([])
 }
 
 if(slug==='seventh'){

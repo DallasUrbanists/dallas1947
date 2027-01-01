@@ -2503,7 +2503,7 @@
       "rank": 54,
       "group": 2,
       "street": "Cantegral",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         1,
@@ -2523,7 +2523,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "cantegral",
+      "note": "Compare the Elm alley and Pacific IN-217 with railroad crossing plans, Sanborn sheets and 1945–48 aerials for the route, grade and public access. Locate 412 and 519 on lot maps, check the Florence split against 1951 and 1953 paving records and compare the Bryan turn with routes 1 and 6 and track plans. Check the Cantegral traffic order on ordinance index p.98 before assigning direction.",
+      "visitor": {
+        "slug": "cantegral",
+        "name": "Cantegral Street",
+        "type": "Street",
+        "story": "City directories on either side of 1947 describe a street running northwest from Elm to Bryan. They list North Pacific and Gaston before the houses near Floyd and Swiss. Above Florence, the route crossed Live Oak. The streetcar map suggests cars used the last block to turn between Live Oak and Bryan.",
+        "limits": "Only an alley carries the name at Elm today. The line from Elm across the railroad to Gaston is an estimate. We do not know whether people could take a vehicle across the tracks there in March 1947. The two modern Florence corners may also differ from the old crossing.",
+        "directory": {
+          "label": "1936 directory from Elm to Bryan",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1532/"
+        }
+      }
     },
     {
       "rank": 55,

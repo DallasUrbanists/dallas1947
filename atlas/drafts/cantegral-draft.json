@@ -1,0 +1,498 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Elm northwest across the rail corridor to Bryan",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "cantegral-pacific",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1532/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1329/ . Pacific-east S018, ordinance index pp.50,54,57,59,98. D35 and routes 1 and 6.",
+      "note": "Interpolate between the Elm vertex near OSM alley 9963506, inferred IN-217 and Gaston. The alley bends east of this line. Check rail plans for any opening, crossing rights and grade. No through access assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cantegral-gaston",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1532/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1329/ . Pacific-east S018, ordinance index pp.50,54,57,59,98. D35 and routes 1 and 6.",
+      "note": "Interpolate between the Elm vertex near OSM alley 9963506, inferred IN-217 and Gaston. The alley bends east of this line. Check rail plans for any opening, crossing rights and grade. No through access assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cantegral-floyd",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1532/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1329/ . Pacific-east S018, ordinance index pp.50,54,57,59,98. D35 and routes 1 and 6.",
+      "note": "Use estimate-559ff82df12c29 and trace-cantegral. Check 405 and 519 against both faces. Treat the second Florence point as a guide only. Verify Miranda, Lodge and Union on plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cantegral-swiss",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1532/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1329/ . Pacific-east S018, ordinance index pp.50,54,57,59,98. D35 and routes 1 and 6.",
+      "note": "Use estimate-559ff82df12c29 and trace-cantegral. Check 405 and 519 against both faces. Treat the second Florence point as a guide only. Verify Miranda, Lodge and Union on plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cantegral-florence",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1532/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1329/ . Pacific-east S018, ordinance index pp.50,54,57,59,98. D35 and routes 1 and 6.",
+      "note": "Use estimate-559ff82df12c29 and trace-cantegral. Check 405 and 519 against both faces. Treat the second Florence point as a guide only. Verify Miranda, Lodge and Union on plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cantegral-live-oak",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1532/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1329/ . Pacific-east S018, ordinance index pp.50,54,57,59,98. D35 and routes 1 and 6.",
+      "note": "Use estimate-559ff82df12c29 and trace-cantegral. Check 405 and 519 against both faces. Treat the second Florence point as a guide only. Verify Miranda, Lodge and Union on plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "cantegral-bryan",
+      "sheets": "1936 https://texashistory.unt.edu/ark:/67531/metapth806921/m1/1532/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1329/ . Pacific-east S018, ordinance index pp.50,54,57,59,98. D35 and routes 1 and 6.",
+      "note": "Follow the route turn and fit the tip of estimate-48f2132c7c9fa0 to the Bryan draft. Verify the track curve, stop sides and traffic order.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "cantegral-pacific",
+      "from": "cantegral-pacific-start",
+      "to": "cantegral-pacific-end",
+      "trace": [
+        [
+          4623,
+          -2490
+        ],
+        [
+          4200,
+          -2955
+        ]
+      ],
+      "ties": [
+        "IN-217"
+      ],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1951 and 1953 Dallas 36 ft proxy extended to Elm. Historical width, walks, tracks, grade and access unknown.",
+      "stationFt": [
+        0,
+        628.61
+      ],
+      "section": {
+        "block": "Elm to North Pacific",
+        "provisionalFt": 36,
+        "readings": [],
+        "access": [
+          {
+            "id": 9963506,
+            "type": "service"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          9963506
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cantegral-gaston",
+      "from": "cantegral-gaston-start",
+      "to": "cantegral-gaston-end",
+      "trace": [
+        [
+          4200,
+          -2955
+        ],
+        [
+          4044,
+          -3143
+        ]
+      ],
+      "ties": [
+        "IN-217"
+      ],
+      "graphTies": [
+        [],
+        [
+          "estimate-1ef92152178ce8",
+          "estimate-559ff82df12c29"
+        ]
+      ],
+      "basis": "1951 and 1953 Dallas 36 ft proxy extended to Elm. Historical width, walks, tracks, grade and access unknown.",
+      "stationFt": [
+        628.61,
+        872.91
+      ],
+      "section": {
+        "block": "North Pacific to Gaston",
+        "provisionalFt": 36,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cantegral-floyd",
+      "from": "cantegral-floyd-start",
+      "to": "cantegral-floyd-end",
+      "trace": [
+        [
+          4044,
+          -3143
+        ],
+        [
+          3916,
+          -3276
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-1ef92152178ce8",
+          "estimate-559ff82df12c29"
+        ],
+        [
+          "estimate-559ff82df12c29",
+          "estimate-a2ac89c35c9d3f",
+          "trace-cantegral",
+          "trace-floyd"
+        ]
+      ],
+      "basis": "1951 and 1953 Dallas 36 ft proxy extended to Elm. Historical width, walks, tracks, grade and access unknown.",
+      "stationFt": [
+        872.91,
+        1057.5
+      ],
+      "section": {
+        "block": "Gaston to Floyd",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 31698,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1553443018,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31698
+        ],
+        "ways": [
+          1553443018
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cantegral-swiss",
+      "from": "cantegral-swiss-start",
+      "to": "cantegral-swiss-end",
+      "trace": [
+        [
+          3916,
+          -3276
+        ],
+        [
+          3710,
+          -3486
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-559ff82df12c29",
+          "estimate-a2ac89c35c9d3f",
+          "trace-cantegral",
+          "trace-floyd"
+        ],
+        [
+          "trace-cantegral",
+          "trace-swiss"
+        ]
+      ],
+      "basis": "1951 and 1953 Dallas 36 ft proxy extended to Elm. Historical width, walks, tracks, grade and access unknown.",
+      "stationFt": [
+        1057.5,
+        1351.67
+      ],
+      "section": {
+        "block": "Floyd to Swiss",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 31655,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 31646,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1553568472,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31655,
+          31646
+        ],
+        "ways": [
+          1553568472
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cantegral-florence",
+      "from": "cantegral-florence-start",
+      "to": "cantegral-florence-end",
+      "trace": [
+        [
+          3710,
+          -3486
+        ],
+        [
+          3514,
+          -3682
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-cantegral",
+          "trace-swiss"
+        ],
+        [
+          "estimate-a0a019f688b3dc",
+          "trace-cantegral"
+        ]
+      ],
+      "basis": "1951 and 1953 Dallas 36 ft proxy extended to Elm. Historical width, walks, tracks, grade and access unknown.",
+      "stationFt": [
+        1351.67,
+        1628.85
+      ],
+      "section": {
+        "block": "Swiss to Florence",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 31609,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 87907,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 87906,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9990855,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31609,
+          87907,
+          87906
+        ],
+        "ways": [
+          9990855
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cantegral-live-oak",
+      "from": "cantegral-live-oak-start",
+      "to": "cantegral-live-oak-end",
+      "trace": [
+        [
+          3514,
+          -3682
+        ],
+        [
+          3410,
+          -3785
+        ],
+        [
+          3201,
+          -3998
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-a0a019f688b3dc",
+          "trace-cantegral"
+        ],
+        [
+          "trace-cantegral",
+          "trace-florence"
+        ],
+        [
+          "trace-cantegral",
+          "trace-live-oak"
+        ]
+      ],
+      "basis": "1951 and 1953 Dallas 36 ft proxy extended to Elm. Historical width, walks, tracks, grade and access unknown.",
+      "stationFt": [
+        1628.85,
+        2073.64
+      ],
+      "section": {
+        "block": "Florence to Live Oak",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 31490,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 31274,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 31291,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9990855,
+            "type": "unclassified"
+          },
+          {
+            "id": 1194291016,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31490,
+          31274,
+          31291
+        ],
+        "ways": [
+          9990855,
+          1194291016
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "cantegral-bryan",
+      "from": "cantegral-bryan-start",
+      "to": "cantegral-bryan-end",
+      "trace": [
+        [
+          3201,
+          -3998
+        ],
+        [
+          2949,
+          -4257
+        ],
+        [
+          2819.387,
+          -4388.164
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-cantegral",
+          "trace-live-oak"
+        ],
+        [
+          "estimate-48f2132c7c9fa0",
+          "trace-cantegral"
+        ],
+        []
+      ],
+      "basis": "1951 and 1953 Dallas 36 ft proxy extended to Elm. Historical width, walks, tracks, grade and access unknown.",
+      "stationFt": [
+        2073.64,
+        2619.4
+      ],
+      "section": {
+        "block": "Live Oak to Bryan",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 31276,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 31319,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1268705181,
+            "type": "unclassified"
+          },
+          {
+            "id": 111794265,
+            "type": "unclassified"
+          },
+          {
+            "id": 111794264,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31276,
+          31319
+        ],
+        "ways": [
+          1268705181,
+          111794265,
+          111794264
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

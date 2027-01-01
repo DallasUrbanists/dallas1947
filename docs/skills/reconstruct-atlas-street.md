@@ -388,3 +388,7 @@ Run checkDraftSpan with the first and last mapped locations and the reviewed sec
 ### Locate a house beyond the last stop
 
 Compare each even address with the Dallas left and right ranges before selecting a side. Where the left range increases, checkAddressBlock tests for a unique nonzero match and compares both road ends with the pavement within five feet. On Brandon, test 2514 on the streetcar line and 2850 beyond Pierce. When no range survives, use a registered crossing or a reverse directory entry and explain why.
+
+### Verify an endpoint inside a neighboring block
+
+For a tie inside a neighboring draft, test the point on the saved polyline with checkInteriorPoint. Bound the adjustment from the original control separately. Cantegral ends within the Bryan block from Boll to Texas, less than nine feet from the route estimate. A fitted tie says nothing about access at a railroad crossing.
