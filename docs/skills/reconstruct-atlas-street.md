@@ -247,3 +247,7 @@ Check every missing road ID against the query envelope. McKinney had eleven miss
 ### Review both sides of a city limit
 
 Check CITY_R as well as CITY_L before dropping an unmatched road. At McLean two segments put Dallas on the right and Cockrell Hill on the left. Preserve the cities and stop the pavement comparison at the boundary. Check consecutive chords for a reversal where the Denver streetcar vertex meets the modern tie. Reject malformed terrain points with the source contour ID.
+
+### Search a former name alongside its successor
+
+Include both names in Dallas and OSM. At Lamar compare the ten Forest records with the boulevard bend and the route stop. Check the cross street draft and the source vertices separately. Test every pinned pavement against the trace and check the endpoint labels before assigning it.

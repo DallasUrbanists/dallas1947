@@ -1217,7 +1217,7 @@
       "rank": 25,
       "group": 2,
       "street": "Forest",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         1,
@@ -1247,7 +1247,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "forest",
+      "note": "Check Wall and the river bridge against ordinance index pp.23,31 and 1945 aerials. Compare Parnell to Gould and the Lamar stop with pre-viaduct plats. Verify South Central, rail access, both faces and shops in 1947 listings. Check Second to First and park continuation on pp.25,37 and park plans. Exclude Forest Lane plan matches.",
+      "visitor": {
+        "slug": "forest",
+        "name": "Forest Avenue",
+        "type": "Avenue",
+        "story": "At Lamar the old avenue followed a diagonal that still bears the Forest name. In 1941 the directory lists a garage at 1715 and a bakery at 2732 near Oakland. Streetcar stops help us follow the road northeast to Second at Fair Park. Much of Forest became Martin Luther King Jr. Boulevard in 1983.",
+        "limits": "The map begins west of National. The route toward the river, the fork near Gould and access beyond Second still need checking. The map uses an estimated streetcar street width. The shops may have changed by March 1947.",
+        "directory": {
+          "label": "1941 directory, page 1161",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/"
+        }
+      }
     },
     {
       "rank": 26,

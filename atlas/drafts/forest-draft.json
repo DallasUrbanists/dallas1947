@@ -1,0 +1,1729 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      67671,
+      44092,
+      68237,
+      67345,
+      67344,
+      67331,
+      68236,
+      103165,
+      68233,
+      97876,
+      97875,
+      34195,
+      120144,
+      120142,
+      120223,
+      120141,
+      120115,
+      120337,
+      120338,
+      120339,
+      41940,
+      89789,
+      41939,
+      89788,
+      34264,
+      89787,
+      89786,
+      34462,
+      89785,
+      34265,
+      34453,
+      44831,
+      41484,
+      41483,
+      102114,
+      44901,
+      41485,
+      34645,
+      41936,
+      34652,
+      89780,
+      44039,
+      34663,
+      44900,
+      34660,
+      65245,
+      84454,
+      34938,
+      84453,
+      35110,
+      34864,
+      115765,
+      115764,
+      115763,
+      115762,
+      112046,
+      115761,
+      112061,
+      112060,
+      115760,
+      112057,
+      112059,
+      112056,
+      112058,
+      112055,
+      115759,
+      115758,
+      115757,
+      115756,
+      115755,
+      115754,
+      35068,
+      35066
+    ],
+    "ways": [
+      10013528,
+      10013531
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "southwest to northeast",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "forest-national",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Follow estimate-170cc3fcd2325e along surviving Forest, separate from the later boulevard swing. Check river bridge and Wall dedication on ordinance index pp.23 and 31.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-lamar",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Follow estimate-170cc3fcd2325e along surviving Forest, separate from the later boulevard swing. Check river bridge and Wall dedication on ordinance index pp.23 and 31.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-parnell",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Follow estimate-170cc3fcd2325e along surviving Forest, separate from the later boulevard swing. Check river bridge and Wall dedication on ordinance index pp.23 and 31.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-gould",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Connect the old diagonal to the Gould stop. Check the fork against a pre-viaduct plat. Omit later turning lanes.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-cleveland",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Use car-myrtle-7. Check the stagger at the modern split and the Cleveland corner.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-holmes",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Use restore-6187ab5359797e and the 1941 crossing order. Do not restore freeway ramps or assume a modern divided section.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-ervay",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Use restore-6187ab5359797e and the 1941 crossing order. Do not restore freeway ramps or assume a modern divided section.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-colonial",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Use restore-6187ab5359797e and the 1941 crossing order. Do not restore freeway ramps or assume a modern divided section.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-harwood",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Use restore-6187ab5359797e and the 1941 crossing order. Do not restore freeway ramps or assume a modern divided section.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-kimble",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Retain the South Central crossing area between Harwood and Kimble. Verify its precise station on a pre-freeway plan.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-edgewood",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Use restore-6187ab5359797e and the 1941 crossing order. Do not restore freeway ramps or assume a modern divided section.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-latimer",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Use restore-6187ab5359797e and the 1941 crossing order. Do not restore freeway ramps or assume a modern divided section.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-atlanta",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Use restore-6187ab5359797e and the 1941 crossing order. Do not restore freeway ramps or assume a modern divided section.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-myrtle",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Follow estimate-dfe69c8f83eefc and route 13. Check shop entrances and side streets on the 1947 fire insurance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-oakland",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Follow estimate-dfe69c8f83eefc and route 13. Check shop entrances and side streets on the 1947 fire insurance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-jeffries",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Follow estimate-dfe69c8f83eefc and route 13. Check shop entrances and side streets on the 1947 fire insurance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-meyers",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Follow estimate-dfe69c8f83eefc and route 13. Check shop entrances and side streets on the 1947 fire insurance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-meadow",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Follow estimate-dfe69c8f83eefc and route 13. Check shop entrances and side streets on the 1947 fire insurance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-trunk",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Use link-15. Check rail grade and access before treating the crossing as open.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "forest-second",
+      "sheets": "1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.",
+      "note": "Use p52-forest in reverse to the route 13 stop. Check Second to First and park interior separately against index pp.25,37 and the park plat.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "forest-national",
+      "from": "forest-national-start",
+      "to": "forest-national-end",
+      "trace": [
+        [
+          4952,
+          7863
+        ],
+        [
+          5319,
+          7500
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-170cc3fcd2325e"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        0,
+        516.2
+      ],
+      "section": {
+        "block": "West study edge to National",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 64029,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 441530198,
+            "type": "residential"
+          },
+          {
+            "id": 689929002,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64029
+        ],
+        "ways": [
+          441530198,
+          689929002
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-lamar",
+      "from": "forest-lamar-start",
+      "to": "forest-lamar-end",
+      "trace": [
+        [
+          5319,
+          7500
+        ],
+        [
+          5733,
+          7078
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-170cc3fcd2325e",
+          "estimate-7995084c7b5048"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        516.2,
+        1107.36
+      ],
+      "section": {
+        "block": "National to Lamar",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 84277,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 34668,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 441530198,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          84277,
+          34668
+        ],
+        "ways": [
+          441530198
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-parnell",
+      "from": "forest-parnell-start",
+      "to": "forest-parnell-end",
+      "trace": [
+        [
+          5733,
+          7078
+        ],
+        [
+          5969,
+          6845
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-170cc3fcd2325e",
+          "estimate-7995084c7b5048"
+        ],
+        [
+          "estimate-170cc3fcd2325e",
+          "estimate-814011737d6dda"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        1107.36,
+        1439
+      ],
+      "section": {
+        "block": "Lamar to Parnell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34689,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 450119492,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34689
+        ],
+        "ways": [
+          450119492
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-gould",
+      "from": "forest-gould-start",
+      "to": "forest-gould-end",
+      "trace": [
+        [
+          5969,
+          6845
+        ],
+        [
+          6208,
+          6596
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-170cc3fcd2325e",
+          "estimate-814011737d6dda"
+        ],
+        [
+          "estimate-0394188cce391b",
+          "estimate-f0e634c913d5d2"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        1439,
+        1784.14
+      ],
+      "section": {
+        "block": "Parnell to Gould",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 65246,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 64218,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 41486,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 90990611,
+            "type": "secondary"
+          },
+          {
+            "id": 450119490,
+            "type": "secondary"
+          },
+          {
+            "id": 10013535,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          65246,
+          64218,
+          41486
+        ],
+        "ways": [
+          90990611,
+          450119490,
+          10013535
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-cleveland",
+      "from": "forest-cleveland-start",
+      "to": "forest-cleveland-end",
+      "trace": [
+        [
+          6208,
+          6596
+        ],
+        [
+          6275,
+          6483
+        ],
+        [
+          6380,
+          6373
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0394188cce391b",
+          "estimate-f0e634c913d5d2"
+        ],
+        [
+          "car-myrtle-7",
+          "estimate-f0e634c913d5d2"
+        ],
+        [
+          "car-myrtle-7",
+          "estimate-0f17967ef8d5f9",
+          "estimate-329be370fbdfe1"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        1784.14,
+        2067.58
+      ],
+      "section": {
+        "block": "Gould to Cleveland",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34449,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 33851,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 10013536,
+            "type": "secondary"
+          },
+          {
+            "id": 90990611,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34449,
+          33851
+        ],
+        "ways": [
+          10013536,
+          90990611
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-holmes",
+      "from": "forest-holmes-start",
+      "to": "forest-holmes-end",
+      "trace": [
+        [
+          6380,
+          6373
+        ],
+        [
+          6644,
+          6141
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-myrtle-7",
+          "estimate-0f17967ef8d5f9",
+          "estimate-329be370fbdfe1"
+        ],
+        [
+          "estimate-0f17967ef8d5f9",
+          "restore-6187ab5359797e",
+          "restore-cf103d5c5a5dca"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2067.58,
+        2419.04
+      ],
+      "section": {
+        "block": "Cleveland to Holmes",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89781,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 88259,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 34484,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 34405,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 10013536,
+            "type": "secondary"
+          },
+          {
+            "id": 90990611,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89781,
+          88259,
+          34484,
+          34405
+        ],
+        "ways": [
+          10013536,
+          90990611
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-ervay",
+      "from": "forest-ervay-start",
+      "to": "forest-ervay-end",
+      "trace": [
+        [
+          6644,
+          6141
+        ],
+        [
+          6925,
+          5852
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-0f17967ef8d5f9",
+          "restore-6187ab5359797e",
+          "restore-cf103d5c5a5dca"
+        ],
+        [
+          "estimate-f314b0cd15d426",
+          "restore-6187ab5359797e"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2419.04,
+        2822.13
+      ],
+      "section": {
+        "block": "Holmes to Ervay",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89782,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 41937,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 90307357,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89782,
+          41937
+        ],
+        "ways": [
+          90307357
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-colonial",
+      "from": "forest-colonial-start",
+      "to": "forest-colonial-end",
+      "trace": [
+        [
+          6925,
+          5852
+        ],
+        [
+          7093,
+          5680
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-f314b0cd15d426",
+          "restore-6187ab5359797e"
+        ],
+        [
+          "restore-17f0044e0b6481",
+          "restore-6187ab5359797e"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2822.13,
+        3062.56
+      ],
+      "section": {
+        "block": "Ervay to Colonial",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89783,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 41938,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 441530197,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89783,
+          41938
+        ],
+        "ways": [
+          441530197
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-harwood",
+      "from": "forest-harwood-start",
+      "to": "forest-harwood-end",
+      "trace": [
+        [
+          7093,
+          5680
+        ],
+        [
+          7598,
+          5176
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-17f0044e0b6481",
+          "restore-6187ab5359797e"
+        ],
+        [
+          "restore-03321637737523",
+          "restore-6187ab5359797e"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3062.56,
+        3776.03
+      ],
+      "section": {
+        "block": "Colonial to Harwood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89784,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 560946305,
+            "type": "secondary"
+          },
+          {
+            "id": 1587619166,
+            "type": "secondary"
+          },
+          {
+            "id": 1037065942,
+            "type": "secondary"
+          },
+          {
+            "id": 1037065941,
+            "type": "secondary"
+          },
+          {
+            "id": 1311183348,
+            "type": "secondary"
+          },
+          {
+            "id": 417355756,
+            "type": "secondary"
+          },
+          {
+            "id": 560946303,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89784
+        ],
+        "ways": [
+          560946305,
+          1587619166,
+          1037065942,
+          1037065941,
+          1311183348,
+          417355756,
+          560946303
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-kimble",
+      "from": "forest-kimble-start",
+      "to": "forest-kimble-end",
+      "trace": [
+        [
+          7598,
+          5176
+        ],
+        [
+          8019,
+          4775
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-03321637737523",
+          "restore-6187ab5359797e"
+        ],
+        [
+          "restore-6187ab5359797e",
+          "restore-d2f747de5f7ca8"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3776.03,
+        4357.45
+      ],
+      "section": {
+        "block": "Harwood to Kimble",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": [
+          {
+            "id": 1311183346,
+            "type": "secondary"
+          },
+          {
+            "id": 40040027,
+            "type": "secondary"
+          },
+          {
+            "id": 1551256581,
+            "type": "secondary"
+          },
+          {
+            "id": 90307422,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          1311183346,
+          40040027,
+          1551256581,
+          90307422
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-edgewood",
+      "from": "forest-edgewood-start",
+      "to": "forest-edgewood-end",
+      "trace": [
+        [
+          8019,
+          4775
+        ],
+        [
+          8234,
+          4525
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-6187ab5359797e",
+          "restore-d2f747de5f7ca8"
+        ],
+        [
+          "restore-6187ab5359797e",
+          "restore-729e9c5cbf8779"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        4357.45,
+        4687.18
+      ],
+      "section": {
+        "block": "Kimble to Edgewood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 120143,
+            "year": null,
+            "widthFt": 33
+          },
+          {
+            "id": 67476,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 419048492,
+            "type": "secondary"
+          },
+          {
+            "id": 719282689,
+            "type": "secondary"
+          },
+          {
+            "id": 419786369,
+            "type": "secondary"
+          },
+          {
+            "id": 719282688,
+            "type": "secondary"
+          },
+          {
+            "id": 419786368,
+            "type": "secondary"
+          },
+          {
+            "id": 40040026,
+            "type": "secondary"
+          },
+          {
+            "id": 1551143476,
+            "type": "secondary"
+          },
+          {
+            "id": 1551256581,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          120143,
+          67476
+        ],
+        "ways": [
+          419048492,
+          719282689,
+          419786369,
+          719282688,
+          419786368,
+          40040026,
+          1551143476,
+          1551256581
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-latimer",
+      "from": "forest-latimer-start",
+      "to": "forest-latimer-end",
+      "trace": [
+        [
+          8234,
+          4525
+        ],
+        [
+          8573,
+          4180
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-6187ab5359797e",
+          "restore-729e9c5cbf8779"
+        ],
+        [
+          "restore-6187ab5359797e",
+          "restore-b0db60ef1a125e"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        4687.18,
+        5170.86
+      ],
+      "section": {
+        "block": "Edgewood to Latimer",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 34185,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 419786374,
+            "type": "secondary"
+          },
+          {
+            "id": 419786373,
+            "type": "secondary"
+          },
+          {
+            "id": 419048492,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          34185
+        ],
+        "ways": [
+          419786374,
+          419786373,
+          419048492
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-atlanta",
+      "from": "forest-atlanta-start",
+      "to": "forest-atlanta-end",
+      "trace": [
+        [
+          8573,
+          4180
+        ],
+        [
+          8925,
+          3821
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-6187ab5359797e",
+          "restore-b0db60ef1a125e"
+        ],
+        [
+          "estimate-dfe69c8f83eefc",
+          "restore-6187ab5359797e",
+          "restore-b41a875299f999"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        5170.86,
+        5673.64
+      ],
+      "section": {
+        "block": "Latimer to Atlanta",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33363,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 927121845,
+            "type": "secondary"
+          },
+          {
+            "id": 419053585,
+            "type": "secondary"
+          },
+          {
+            "id": 419786375,
+            "type": "secondary"
+          },
+          {
+            "id": 419786371,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33363
+        ],
+        "ways": [
+          927121845,
+          419053585,
+          419786375,
+          419786371
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-myrtle",
+      "from": "forest-myrtle-start",
+      "to": "forest-myrtle-end",
+      "trace": [
+        [
+          8925,
+          3821
+        ],
+        [
+          9280,
+          3461
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-dfe69c8f83eefc",
+          "restore-6187ab5359797e",
+          "restore-b41a875299f999"
+        ],
+        [
+          "estimate-4c1d9110bdd367",
+          "estimate-c582bf84a6e87a",
+          "estimate-dfe69c8f83eefc"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        5673.64,
+        6179.23
+      ],
+      "section": {
+        "block": "Atlanta to Myrtle",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33413,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 419053586,
+            "type": "secondary"
+          },
+          {
+            "id": 1181276723,
+            "type": "secondary"
+          },
+          {
+            "id": 419053583,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33413
+        ],
+        "ways": [
+          419053586,
+          1181276723,
+          419053583
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-oakland",
+      "from": "forest-oakland-start",
+      "to": "forest-oakland-end",
+      "trace": [
+        [
+          9280,
+          3461
+        ],
+        [
+          9634,
+          3101
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-4c1d9110bdd367",
+          "estimate-c582bf84a6e87a",
+          "estimate-dfe69c8f83eefc"
+        ],
+        [
+          "estimate-161ecf24b9fe51",
+          "estimate-dfe69c8f83eefc"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        6179.23,
+        6684.12
+      ],
+      "section": {
+        "block": "Myrtle to Oakland",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33399,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 419048489,
+            "type": "secondary"
+          },
+          {
+            "id": 419786372,
+            "type": "secondary"
+          },
+          {
+            "id": 419786370,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33399
+        ],
+        "ways": [
+          419048489,
+          419786372,
+          419786370
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-jeffries",
+      "from": "forest-jeffries-start",
+      "to": "forest-jeffries-end",
+      "trace": [
+        [
+          9634,
+          3101
+        ],
+        [
+          10006,
+          2714
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-161ecf24b9fe51",
+          "estimate-dfe69c8f83eefc"
+        ],
+        [
+          "estimate-d598462133bc0e",
+          "estimate-dfe69c8f83eefc"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        6684.12,
+        7220.92
+      ],
+      "section": {
+        "block": "Oakland to Jeffries",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33603,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 419200545,
+            "type": "secondary"
+          },
+          {
+            "id": 419200546,
+            "type": "secondary"
+          },
+          {
+            "id": 419048486,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33603
+        ],
+        "ways": [
+          419200545,
+          419200546,
+          419048486
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-meyers",
+      "from": "forest-meyers-start",
+      "to": "forest-meyers-end",
+      "trace": [
+        [
+          10006,
+          2714
+        ],
+        [
+          10374,
+          2328
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-d598462133bc0e",
+          "estimate-dfe69c8f83eefc"
+        ],
+        [
+          "estimate-5d1ca64752d013",
+          "estimate-dfe69c8f83eefc"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        7220.92,
+        7754.23
+      ],
+      "section": {
+        "block": "Jeffries to Meyers",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41941,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 419200203,
+            "type": "secondary"
+          },
+          {
+            "id": 419200544,
+            "type": "secondary"
+          },
+          {
+            "id": 90607037,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41941
+        ],
+        "ways": [
+          419200203,
+          419200544,
+          90607037
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-meadow",
+      "from": "forest-meadow-start",
+      "to": "forest-meadow-end",
+      "trace": [
+        [
+          10374,
+          2328
+        ],
+        [
+          10712,
+          1971
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-5d1ca64752d013",
+          "estimate-dfe69c8f83eefc"
+        ],
+        [
+          "estimate-1ca6b5492dba4a",
+          "estimate-dfe69c8f83eefc"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        7754.23,
+        8245.86
+      ],
+      "section": {
+        "block": "Meyers to Meadow",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33468,
+            "year": 2025,
+            "widthFt": 66
+          }
+        ],
+        "access": [
+          {
+            "id": 419200201,
+            "type": "secondary"
+          },
+          {
+            "id": 419200200,
+            "type": "secondary"
+          },
+          {
+            "id": 419200202,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33468
+        ],
+        "ways": [
+          419200201,
+          419200200,
+          419200202
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-trunk",
+      "from": "forest-trunk-start",
+      "to": "forest-trunk-end",
+      "trace": [
+        [
+          10712,
+          1971
+        ],
+        [
+          10960,
+          1713
+        ],
+        [
+          11040,
+          1655
+        ],
+        [
+          11105,
+          1586
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-1ca6b5492dba4a",
+          "estimate-dfe69c8f83eefc"
+        ],
+        [
+          "estimate-dfe69c8f83eefc"
+        ],
+        [],
+        [
+          "estimate-98b2231b53391c",
+          "estimate-f5e5baac1e21af"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        8245.86,
+        8797.33
+      ],
+      "section": {
+        "block": "Meadow to Trunk",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 32725,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 33093,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 101455,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 101457,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 560962620,
+            "type": "secondary"
+          },
+          {
+            "id": 419200206,
+            "type": "secondary"
+          },
+          {
+            "id": 560962618,
+            "type": "secondary"
+          },
+          {
+            "id": 419200198,
+            "type": "secondary"
+          },
+          {
+            "id": 419200199,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32725,
+          33093,
+          101455,
+          101457
+        ],
+        "ways": [
+          560962620,
+          419200206,
+          560962618,
+          419200198,
+          419200199
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "forest-second",
+      "from": "forest-second-start",
+      "to": "forest-second-end",
+      "trace": [
+        [
+          11105,
+          1586
+        ],
+        [
+          11626,
+          962
+        ],
+        [
+          11846,
+          775
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-98b2231b53391c",
+          "estimate-f5e5baac1e21af"
+        ],
+        [
+          "estimate-f5e5baac1e21af"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        8797.33,
+        9898.97
+      ],
+      "section": {
+        "block": "Trunk to Second",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 101464,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 101467,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 33101,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 32918,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 41942,
+            "year": 2009,
+            "widthFt": 66
+          },
+          {
+            "id": 41943,
+            "year": 2006,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 551188129,
+            "type": "service"
+          },
+          {
+            "id": 626288320,
+            "type": "unclassified"
+          },
+          {
+            "id": 626288321,
+            "type": "unclassified"
+          },
+          {
+            "id": 90990591,
+            "type": "unclassified"
+          },
+          {
+            "id": 551188130,
+            "type": "unclassified"
+          },
+          {
+            "id": 1551412786,
+            "type": "secondary"
+          },
+          {
+            "id": 419200197,
+            "type": "secondary"
+          },
+          {
+            "id": 419200204,
+            "type": "secondary"
+          },
+          {
+            "id": 419200205,
+            "type": "secondary"
+          },
+          {
+            "id": 560962619,
+            "type": "secondary"
+          },
+          {
+            "id": 419200206,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          101464,
+          101467,
+          33101,
+          32918,
+          41942,
+          41943
+        ],
+        "ways": [
+          551188129,
+          626288320,
+          626288321,
+          90990591,
+          551188130,
+          1551412786,
+          419200197,
+          419200204,
+          419200205,
+          560962619,
+          419200206
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

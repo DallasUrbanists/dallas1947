@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ forest:[null],
  kendall:[null],
  prather:[null],
  stone:[null],
@@ -38,7 +39,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['jeffersonblvd','mckinney','exposition','parry'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['jeffersonblvd','mckinney','exposition','parry','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -345,6 +346,48 @@ if(slug==='jeffersonblvd'){
  to('Phinney',phinney,[],'1937 lists Andrews, Buckner and Phinney and continues to 4130. OSM guide only through Cockrell Hill. Check county highway and Hensley Field plans toward Grand Prairie. No Dallas pavement carried across the boundary.',outer)
  assert.deepEqual(city.city.filter(r=>r.CITY_R==='DALLAS').map(r=>r.SEGMENT_ID),[146275,122805])
 }
+// Keep source vertices in order and require an explicit reason for each modern match.
+function chain(start,point,source,reason){
+ let label=start,previous=point
+ return (end,p,ids,via=[],note=reason,ties=[])=>{
+  const key=end.toLowerCase().replace(/[^a-z0-9]+/g,'-')
+  reach(key,label+' to '+end,[previous,...via,p],44,source,note,ids,ties)
+  const s=segments.at(-1)
+  s.basis='44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.'
+  for(const id of ids){
+   const path=proxy(id)
+   const d=q=>Math.min(...path.map(v=>distance(q,v)))
+   assert(Math.min(...s.trace.map(d))<500,'Check remote pavement '+id)
+  }
+  previous=p
+  label=end
+ }
+}
+if(slug==='forest'){
+ direction='southwest to northeast'
+ const source='1941 p.1161 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1169/ and routes 1, 13, 16. Compare 1983 rename https://dallascityhall.com/departments/pnv/Documents/MLK-WSD-01_v8_email.pdf p.3. Check both faces and the 1947 crossing plates.'
+ const to=chain('West study edge',[4952,7863],source,'Use restore-6187ab5359797e and the 1941 crossing order. Do not restore freeway ramps or assume a modern divided section.')
+ const old='Follow estimate-170cc3fcd2325e along surviving Forest, separate from the later boulevard swing. Check river bridge and Wall dedication on ordinance index pp.23 and 31.'
+ to('National',[5319,7500],[64029],[],old)
+ to('Lamar',[5733,7078],[84277,34668],[],old)
+ to('Parnell',[5969,6845],[34689],[],old)
+ to('Gould',[6208,6596],[65246,64218,41486],[],'Connect the old diagonal to the Gould stop. Check the fork against a pre-viaduct plat. Omit later turning lanes.')
+ to('Cleveland',[6380,6373],[34449,33851],[[6275,6483]],'Use car-myrtle-7. Check the stagger at the modern split and the Cleveland corner.')
+ to('Holmes',[6644,6141],[89781,88259,34484,34405])
+ to('Ervay',[6925,5852],[89782,41937])
+ to('Colonial',[7093,5680],[89783,41938])
+ to('Harwood',[7598,5176],[89784])
+ to('Kimble',[8019,4775],[],[],'Retain the South Central crossing area between Harwood and Kimble. Verify its precise station on a pre-freeway plan.')
+ to('Edgewood',[8234,4525],[120143,67476])
+ to('Latimer',[8573,4180],[34185])
+ to('Atlanta',[8925,3821],[33363])
+ const east='Follow estimate-dfe69c8f83eefc and route 13. Check shop entrances and side streets on the 1947 fire insurance sheets.'
+ for(const [n,x,y,id] of [['Myrtle',9280,3461,33413],['Oakland',9634,3101,33399],['Jeffries',10006,2714,33603],['Meyers',10374,2328,41941],['Meadow',10712,1971,33468]])to(n,[x,y],[id],[],east)
+ to('Trunk',[11105,1586],[32725,33093,101455,101457],[[10960,1713],[11040,1655]],'Use link-15. Check rail grade and access before treating the crossing as open.')
+ to('Second',[11846,775],[101464,101467,33101,32918,41942,41943],[[11626,962]],'Use p52-forest in reverse to the route 13 stop. Check Second to First and park interior separately against index pp.25,37 and the park plat.')
+ assert.deepEqual(segments[6].trace.at(-1),JSON.parse(fs.readFileSync('atlas/drafts/ervay-draft.json')).segments[0].trace[0])
+ assert.equal(city.pavement.filter(p=>p.name==='FOREST AVE').length,10)
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const localSignal=name=>name.split('-').some(part=>part.trim().toLowerCase()===slug)
@@ -519,7 +562,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -733,6 +776,7 @@ if(slug==='jeffersonblvd'){
   assert((b[0]-a[0])*(c[0]-b[0])+(b[1]-a[1])*(c[1]-b[1])>0,'Review reversal at '+b)
  }
 }
+
 const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:direction||'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}
 fs.writeFileSync('reports/'+slug+'-draft.json',JSON.stringify(result,null,2)+'\n')
