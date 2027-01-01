@@ -559,16 +559,16 @@
       "unconfirmed": [],
       "jobStatus": "complete",
       "draft": "stpaul",
-      "note": "Check the 1947 guide and City Park plats for reopening between Pocahontas and Gano. Check blocks 33 and 48 on D301 sheet 8 between Beaumont and Corinth and the former Sealy end beyond Kelly with Sanborn sheets and ordinance index p. 152. Compare p. 125 with the 1941 McKinney listings before extending toward Cedar Springs. Verify pre-freeway grades on D290.",
+      "note": "Keep the City Park and Hickory-Lear breaks. See docs/atlas-street-continuity.md for the directory, aerial and lot evidence. Check the former Sealy end beyond Kelly with Sanborn sheets and ordinance index p. 152. Compare p. 125 with the 1941 McKinney listings before extending toward Cedar Springs. Verify pre-freeway grades on D290.",
       "visitor": {
         "slug": "stpaul",
         "name": "St. Paul Street",
         "type": "Street",
-        "story": "Film exchanges clustered near Wood, a few blocks south of Titche-Goettinger at Elm. Farther south, the 1941 directory says the street did not open through from Pocahontas to Gano. The stretch from Corinth toward Santa Fe once went by Sealy.",
-        "limits": "City Park lay between Pocahontas and Gano. We have no date for a reopening. The 1950 insurance map shows buildings and lots across the line between Beaumont and Corinth. The directory jumps from 1718 to the 2100 block. The map stops at Kelly and McKinney. The outer widths and the Pocahontas corner are estimates.",
+        "story": "Film exchanges clustered near Wood, a few blocks south of Titche-Goettinger at Elm. Farther south, three stretches of St. Paul once had separate names. Evergreen reached City Park at Pocahontas. Rowley ran from Gano to Beaumont. Sealy began at Corinth.",
+        "limits": "The evidence points to two breaks in 1947. Directories on either side of that year say the street did not run through City Park to Gano. South of Beaumont, houses and lots occupied the line across Hickory and Lear to Corinth. The map stops at Kelly and McKinney. The outer widths and the Pocahontas corner are estimates.",
         "directory": {
-          "label": "Dallas City Directory, 1941, p. 1323",
-          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/"
+          "label": "Dallas City Directory, 1944–45, p. 1436",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/"
         }
       }
     },

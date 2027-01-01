@@ -207,6 +207,13 @@ On Ervay keep the Forest leg even where Dallas 63447 has no width. Check project
 
 Read through the heading after the last address. St. Paul reaches Kelly in the listings before St. Ruth, while the heading names Santa Fe. Search St Paul and Saint Paul separately from Paulus. Pin both distances between controls and leave them out of station totals. Record a dated closure separately from an unverified line. Check the Ervay crossings against the break before importing modern pavement.
 
+For each possible historical interruption, follow the [South St. Paul review](../atlas-street-continuity.md#was-south-st-paul-open-on-march-2-1947).
+
+1. Trace each approach under its earlier names. Follow a line across sheet boundaries to see where it exits. A shared name, a dedicated right of way or a park drive alone cannot establish through travel.
+2. Read the page images on both sides of March 2, 1947. Check the reverse listings for each endpoint and every intervening cross street. Record the addresses either side of the expected crossing. An address jump or missing OCR hit alone proves little.
+3. Compare those listings with independent physical evidence. Locate the same landmarks on a dated aerial and a lot map. Record any buildings across the line. Distinguish observation dates from publication or revision dates. Repeated directory wording can be inherited. State confidence and leave the date of opening or closure unknown unless a dated record supplies it.
+4. Verify each retained endpoint against its cross street again when the later draft arrives. Use a supported shared control for a T junction, bound the displacement from the modern proxy, and assert exact equality on both adjacent sections. The map search tolerance can hide a small miss. Test the retained breaks separately in the built data and the phone and desktop thumbnails.
+
 ### Check offsets and divided approaches independently
 
 Keep IN-052 and IN-053 separate at Elm. Compare both ends of each directional strip. Dallas 46817 ends at McKinney and must stay out of the Cedar Springs section. Split large spatial requests into named tiles when the service limit is reached. Run the section and history assertions on short streets too.

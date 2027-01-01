@@ -10,8 +10,8 @@ const reviewed={
   ['browder-mckee','estimate-af0f32eba18d28',29.32,'offset','Sanborn 1950 vol. 1 sheet 80, Dallas 87885 and McKee centerline','The two 40 ft approaches shift within the McKee crossing. Keep the short turn on McKee outside Browder.']
  ],
  stpaul:[
-  ['paul-corinth','estimate-4be5c8499ddfc8',990.46,'probable interruption','Sanborn 1950 vol. 1 sheets 81–82 and 93, D301/8 blocks 33 and 48, 1941 p.1323','No through line from Corinth to Beaumont across the intervening blocks. No closure date established.'],
-  ['paul-gano','paul-park',1179.73,'reported closure','1941 p.1323, Sanborn 1950 vol. 1 sheets 62 and 81, D290/14 and D301/8','The directory says St. Paul was not open from Pocahontas to Gano. City Park intervenes. Check for reopening by March 1947.']
+  ['paul-corinth','estimate-4be5c8499ddfc8',990.46,'built blocks','1944-45 guide pp. 1179, 1230, 1307, 1335, 1436 and 1955 p. 1609. SMU 1945 aerial 11a. Sanborn vol. 1 sheets 81, 82 and 93 (1921 and 1950). D301/8 blocks 33 and 48.','The former Rowley and Sealy ends face three developed blocks. Hickory and Lear have no St. Paul crossing. The evidence indicates no through street on March 2, 1947.'],
+  ['paul-gano','paul-park',1179.73,'park interruption','1941 p. 1323, 1944-45 pp. 1275 and 1436, 1955 p. 1609. SMU 1945 aerial 11a and Dallas Municipal Archives 1948 City Park aerial. Sanborn vol. 1 sheets 62 and 81 (1921 and 1950). D290/14 and D301/8.','Directories before and after March 2, 1947 report no opening from Pocahontas to Gano. The park drive from former Evergreen does not connect to former Rowley.']
  ],
  pearl:[
   ['dt-pearl-main-elm','dt-pearln-elm-pacific',98.43,'offset','Elm IN-052 and IN-053','The two Pearl corners on Elm are distinct. Turning access uncertain.']

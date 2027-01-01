@@ -26,14 +26,14 @@ async function check(){
     assert.equal(await p.innerText('#gmInfo h2'),name)
     console.log(width,term,name)
    }
-   for(const slug of ['cedarsprings','harwood','browder','beacon']){
+   for(const slug of ['cedarsprings','harwood','browder','beacon','stpaul']){
     await p.goto(atlas+'#streets/progress-'+slug)
     await p.waitForSelector('.rdProgress svg')
     const paths=await p.locator('.rdProgress svg path[stroke="#176951"]').evaluateAll(paths=>paths.map(p=>[p.getPointAtLength(0),p.getPointAtLength(p.getTotalLength())].map(q=>[q.x,q.y])))
     assert(paths.length>1)
     const breaks=paths.flatMap(([a],i)=>i&&Math.hypot(a[0]-paths[i-1][1][0],a[1]-paths[i-1][1][1])>.01?[i]:[])
     // Browder shifts on McKee after the restored Beaumont block.
-    assert.deepEqual(breaks,slug==='browder'?[2]:[],slug+' reviewed turns')
+    assert.deepEqual(breaks,slug==='browder'?[2]:slug==='stpaul'?[2,4]:[],slug+' reviewed turns')
     console.log(width,slug,paths.length,'paths, breaks at',breaks)
    }
    assert.deepEqual(errors,[])

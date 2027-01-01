@@ -60,11 +60,11 @@ const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,
 assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
-const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
+const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
 const paulControls={
  'paul-corinth':[[4882,3123],[4748,3014],'Complete former Sealy to Corinth via Dallas 88624 between graph controls.'],
- 'paul-gano':[[3863,1869],[3758,1764],'Dallas 104039 to the Gano control. No continuation through the park assumed.'],
- 'paul-park':[[2706.914,1228.284],[2515,1012],'Project the Corsicana–St. Louis leg to its intersection with the final Pocahontas chord on D290 sheet 14. Exact corner uncertain.']
+ 'paul-gano':[[3863,1869],[3758,1764],'Dallas 104039 to the Gano control. Former Rowley stops at Gano by City Park School. The park drive does not continue this street.'],
+ 'paul-park':[[2706.914,1228.284],[2515,1012],'Project the Corsicana to St. Louis leg to its intersection with the final Pocahontas chord on D290 sheet 14. Exact corner uncertain.']
 }
 const parkGuide='1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/'
 const parkProxy={
@@ -900,7 +900,13 @@ if(slug==='corinth'){
  fittedRun('Illinois',b,[['Louisiana',3,109838,109839,109840,84680,84681,52704,52809,84683,84684,60903,84682],['Georgia',5,52688,61121],['Iowa',7,60335,60336],['Danube',8,52245,52421,52579,92062,52512],['Essex',10,51713,52379,58817,58818,62238],['Stella',13,52332,52334],['Berwick',19,60021,60385,60384,60386,60382,60383],['High Hill vicinity',21,51823,51878,102574,102572,102573,59053,59536],['Morrell',24,103253,103254,51503,51616,86222,86223],['Padgitt',27,60931,51037,50982,50993,91238,91239],['Woodbine vicinity',29,50760,50761,50116,50117,61425,61426,91236,91237],['Avenue B',30,50823,60729,50737,60715],['Eleventh',31,50563,83909,50250,84092],['Clarendon',35,50358,83964,49909,83935,103651],['Eighth',37,103590,83920,49932],['Atwood',38,49627,83970],['Viaduct approach',39,49754,106569,108287],['Industrial',43,44490,42329,110880,110881,110882,108288,42330,106564,34672]],src,south)
  const east='Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.'
  fittedRun('Industrial',[...c.slice(0,10),proxy(45353)[0],c[10],d[0]],[['Cockrell',11,101855,106565,45224,101856,84678,84679,45352,45354,106567,106568,106566,45353],['Lamar',12,44397,45351,45334,45350]],src,east)
+ // St. Paul ends on Corinth here. Use its graph control on both sides of the junction.
+ const paul=paulControls['paul-corinth'][1]
+ checkDraftTie('stpaul','Alley south of Corinth to Corinth',paul,d[18],3.01)
+ d[18]=paul
  fittedRun('Lamar',[...d.slice(0,27),...proxy(64045),...proxy(41884),proxy(41885).at(-1),proxy(41124).at(-1)],[['Parnell',2,45356,45335,44761,45333],['Akard',4,45345,44373],['Gould',5,45346,44760],['Browder',9,33214],['Holmes',11,33416,33345],['Ervay',15,33587,33868],['St Paul',18,87944,33570],['Park south approach',19,33602],['Park north approach',21,33596],['Harwood',24,33051],['Former Central vicinity',26,87943,33481],['Surviving stub',28,64044,64045],['Good Latimer',29],['Bourbon',32,41884,41885,41124]],src,east)
+ for(const h of history.filter(h=>['corinth-st-paul','corinth-park-south-approach'].includes(h.id)))
+  h.note+=' Fit plan 73.01 to the former Sealy terminal on Corinth (3 ft adjustment). See 1944-45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3007/ .'
  checkTail([34418,34673,34688,49883,52768,60022,60512])
 }
 
@@ -1267,7 +1273,7 @@ if(slug==='ervay'){
  assert.deepEqual(unmatched.pavement,[34463,112455,32734])
 }
 if(slug==='stpaul'){
- for(const [i,note] of [[0,'Former Sealy. Dallas via Richardson to Kelly. Santa Fe tie unresolved.'],[2,'Dallas approach from Beaumont toward the Gano listings. No confirmed through line to Corinth.'],[5,'Corsicana and St. Louis in printed order. Graph estimate before freeway construction.']])
+ for(const [i,note] of [[0,'Former Sealy. Dallas via Richardson to Kelly. Santa Fe tie unresolved.'],[2,'Former Rowley runs from Beaumont toward Gano. The Hickory and Lear listings and Sanborn lots rule against a through street to Corinth.'],[5,'Corsicana and St. Louis in printed order. Graph estimate before freeway construction.']])
   Object.assign(history[i],{sheets:paulSource,note})
  assert.deepEqual(segments[1].comparison.pavement,[88624])
  assert.deepEqual(segments[3].comparison.pavement,[104039])
