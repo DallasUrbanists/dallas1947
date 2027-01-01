@@ -365,3 +365,7 @@ Use checkUnknownWidths on the complete pavement extract before accepting a run. 
 ### Check the construction year on both arms
 
 Pass a sorted exclusion list to checkConstruction for a divided road. Burlington has 22 records dated 1949. Only 18 follow the selected approach. Match the four southern records separately with checkTail and test the selected corner against Edgefield. Check both sides of the street before treating a later lane width as a full section.
+
+### Verify the saved corner on both streets
+
+Use checkSharedCorner before stationing to require one matching local section end and the named neighboring draft end. Eighth meets Edgefield, Bishop, Jefferson and Corinth. Check each side of a divided crossing against the chosen point. A nearby Dallas reading alone does not show that the selected trace reaches it.

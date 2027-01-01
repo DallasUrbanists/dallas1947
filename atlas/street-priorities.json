@@ -2270,7 +2270,7 @@
       "rank": 48,
       "group": 2,
       "street": "Eighth",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         5,
@@ -2290,7 +2290,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "eighth",
+      "note": "Compare 3418 and both sides of the Ravinia–Waverly break with 1945 and 1948 aerials and the 1952 paving roll. Check the Rosemont offset and Patton bend on plats. Test Jefferson to Eads and the Moore turn on track sheets. Register the 1950 district 442 blocks to the Rock Island and river surveys before tracing the extension past Rockefeller to Avenues J and K and beyond Forest Avenue Road. Check ordinance index pp.22 and 41 for widths.",
+      "visitor": {
+        "slug": "eighth",
+        "name": "Eighth Street",
+        "type": "Street",
+        "story": "Beckley divided East and West Eighth. Going east from Beckley, you would pass Crawford and Patton before reaching the shops near Eads. The Eighth Street Grocery stood at 1127. Beyond Cliff, the guide lists Harllee School at 1216 and Oak Cliff Cemetery at 1300. Farther east, it names Avenues J and K and Forest Avenue Road.",
+        "limits": "West Eighth was not a through route. The 1944–45 guide says it stopped between Waverly and Ravinia. The 1950 map shows pieces inside that gap, but their opening dates are unclear. The drawing also leaves the turn on Rosemont visible. Frances bounds the last listed western block. East of Corinth, the line follows a later road toward Rockefeller. The old extension beyond it still needs locating.",
+        "directory": {
+          "label": "1944–45 East and West Eighth listings",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/"
+        }
+      }
     },
     {
       "rank": 49,

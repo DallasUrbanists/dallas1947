@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ eighth:[null],
  burlington:[null],
  brooklyn:[null],
  throckmorton:[null],
@@ -62,7 +63,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1097,6 +1098,49 @@ if(slug==='burlington'){
  const south=[51591,51645,51648,105332]
  checkConstruction(1949,22,south)
  checkTail(south)
+}
+
+function checkSharedCorner(other,block,point){
+ const local=segments.filter(s=>distance(s.trace.at(-1),point)===0)
+ assert.equal(local.length,1,'Missing or duplicated local corner at '+block)
+ checkDraftTie(other,block,[...local[0].trace.at(-1)],point,0)
+}
+if(slug==='eighth'){
+ direction='Frances east toward Forest Avenue Road'
+ checkCorridor(['E 8TH ST','W 8TH ST'],['East 8th Street','West 8th Street'])
+ const src='1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3025/ and continuation https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4794/ . Compare 1937 scan 806912/1572 and 1950 city sheets https://catalog.archives.gov/id/44271246 districts 442, 467, 468, 472. Ordinance index pp.22,26,41,46,101.'
+ const west='Use Frances as the far side of the 3400 block for 3418. Do not extend to Gilpin on the 1953 paving or assume the Cliffdale and Marlborough pieces on the 1950 map were open in 1947. Check the Rosemont shift on the plat.'
+ pavementRun('Frances',[['Lillian',96080,61383],['Westmoreland',96079,61382],['Jester',50373,50372,96078],['Barnett',96077,50276],['Ravinia',96076,50364]],src,west,true)
+ pavementRun('Waverly',[['Rosemont south',50279]],src,west,true)
+ pavementRun('Rosemont north',[['Montclair',91082,61354],['Windomere',91081,49656],['Edgefield',91080,50351],['Clinton',91079,50356],['Winnetka',50355,91078],['Willomet',50348,91077],['Polk',50346],['Tyler',50345],['Vernon',50342],['Van Buren',50338],['Llewellyn',50334],['Adams',50333],['Bishop',50083],['Madison',50079],['Zang',50080,50076],['Beckley',50074]],src,'Keep the 1930 and 1940 construction dates separate from later width readings. Test the 1971 reach against the Bishop to Willomet plans. Reset numbering at Beckley.',true)
+ const east='Check plans 5.01 and 5.02 against routes 5 and 15. Use the older street order, not freeway ramp names. Omit the 1975 Patton flare and follow the adjacent Denver approach. Check shop and school faces at 1127 and 1216.'
+ pavementRun('Beckley',[['Crawford',50266]],src,east)
+ reach('patton','Crawford to Patton',[...proxy(50055),proxy(49770)[0]],44,src,east,[50055,49977])
+ pavementRun('Patton',[['Denver',49770],['Lake Cliff',58566],['Starr',49879,49829],['Lansing',49818],['Marsalis',49592],['Lancaster',87985,49409],['Ewing',87984,49804]],src,east)
+ const jefferson=[-3666.696,9597],corinth=[220.932,10337.072]
+ const approach=proxy(59559)
+ assert(distance(approach.at(-1),jefferson)<4)
+ reach('jefferson','Ewing to Jefferson',[...approach.slice(0,-1),jefferson],44,src,east,[59559])
+ reach('eads','Jefferson to Eads',[jefferson,...proxy(49802).slice(1,-1),[-3109,9595],[-3005,9587],[-2959,9579],[-2852,9580],...proxy(49686).slice(1),...proxy(49684).slice(1)],44,src,'Use transit link-2 across the later freeway between the Jefferson draft and Eads. Check D301 and a pre-freeway aerial for local approaches. Reject express lane branches.',[62372,49802,49686,49684])
+ pavementRun('Eads',[['Cliff',49630],['Anthony',49629],['Denley',58578],['Oak Cliff Cemetery',105946],['Moore',49696]],src,east)
+ const tail='Treat the 1973 bend and later rail station area as proxies. Link-10 heads toward Corinth but misses the saved crossing. Confirm the turn on a track sheet. Use the 1800 and 1900 extension listings and district 442 for the approach only. Exclude the later fork to Eleventh.'
+ pavementRun('Moore',[['Hutchins',103522,48575,49643],['Monaghan vicinity',49826]],src,tail)
+ const turn=proxy(49628)
+ assert(distance(turn.at(-1),corinth)<23&&distance(corinth,proxy(50012)[0])<16)
+ reach('corinth','Monaghan vicinity to Corinth',[...proxy(85198),...turn.slice(1,-1),corinth],44,src,tail,[85198,49628])
+ reach('santa-fe','Corinth to Santa Fe',[corinth,...proxy(50012).slice(1),...proxy(84443).slice(1)],44,src,tail,[50012,84443])
+ pavementRun('Santa Fe',[['Parkway',49942,35167],['Rockefeller approach',103795,103796,35608]],src,tail)
+ checkSharedCorner('edgefield','Seventh to Eighth',proxy(50351)[0])
+ checkSharedCorner('bishop','Melba to Eighth',proxy(50083)[0])
+ checkSharedCorner('jeffersonblvd','Dale to Eighth',jefferson)
+ checkSharedCorner('corinth','Clarendon to Eighth',corinth)
+ for(const s of segments)s.basis='44 ft corridor analogue from Eighth link-2. Modern 30 ft readings to the west are comparisons. Verify widths, walks, tracks, grade and access separately.'
+ checkUnknownWidths([50076,50373,62372,119956,119957,119958,119959,119963,119964])
+ checkSingleUse()
+ checkConstruction(1930,12)
+ checkConstruction(1940,5)
+ checkConstruction(1973,20,[49688,60565,60566])
+ checkTail([35272,35278,44106,49688,50366,50367,50370,50374,50380,50382,50384,58846,58847,60565,60566,61380,84444,85195,91083,91084,96073,96074,96075,96081,108357,119956,119957,119958,119959,119963,119964])
 }
 
 if(slug==='seventh'){
