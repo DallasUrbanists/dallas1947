@@ -167,10 +167,11 @@ function* buildElmWorksLandmark(name,entries,level,study=false){
    // F010/F011. The exposed west wall starts above the roof of 1600 Elm.
    if(j===3){
     const x=5.19,y=(b+t)/2
-    rect(x,y,.035,9.93,t-b-.16,pale)
-    rect(x,y,.064,9.6,t-b-.42,oxide)
-    m.title("GRANT'S",x,y+.22,.097,8.74,1.31,pale,{"'":'304122'})
-    if(mid)rect(x,y-.82,.097,7.34,.085,pale)
+    // F012 resolves the dark capitals against a lighter field.
+    rect(x,y,.035,9.93,t-b-.16,oxide)
+    rect(x,y,.064,9.6,t-b-.42,pale)
+    m.title("GRANT'S",x,y+.22,.097,8.74,1.31,oxide,{"'":'304122'})
+    if(mid)rect(x,y-.82,.097,7.34,.085,oxide)
    }
    return
   }

@@ -38,6 +38,22 @@ module.exports=state=>{
    }
    if([...levels].sort((a,b)=>a-b).join()!=='770,827,944,1001,1119,1176')throw Error('Weather bands '+edge+' '+[...levels])
   }
+  // F012. Both reading directions must put the tall name on the
+  // outer stem of the L. Test depth in the sloping Elm wall frame.
+  const [a,b]=SECTIONS.B8E.find(r=>r.id==='B8E-P01').p.slice(2,4).map(([x,z])=>metres({x,z}))
+  const len=Math.hypot(b.x-a.x,b.z-a.z),u=(b.x-a.x)/len,v=(b.z-a.z)/len
+  const letters=[new Set(),new Set()],feet=[0,0]
+  for(let j=0;j<p.length;j+=3){
+   const x=p[j]-a.x,z=p[j+2]-a.z,y=p[j+1],along=x*u+z*v-2.95,d=x*v-z*u
+   if(Math.abs(along)>.25||d<0||d>3)continue
+   const tag=uv[j/3*2],side=Number(along>0)
+   if(tag===-7.25||y<3.4||y>9.754)throw Error('Paul’s light or clearance')
+   if(Math.abs(Math.abs(along)-.181)>.001||tag!==-6)continue
+   if(y<4.25){feet[side]++;continue}
+   if(d<1.45||d>2.67)throw Error('Paul’s name off cabinet')
+   letters[side].add(Math.round((8.91-y)/.992))
+  }
+  if(letters.some(s=>s.size!==5)||Math.min(...feet)<60)throw Error('Paul’s missing face')
   // F084. Two dividers per Stone group on six upper floors.
   const fronts=new Set(),heights=new Set()
   for(let j=0;j<p.length;j+=3){
@@ -115,7 +131,17 @@ module.exports=state=>{
    }
    if(rows.join()!=='60,90,120')throw Error('Wilson west sash '+rows)
    paint(annex,889.87,890.1,18,42,150,157)
-   paint(finishAdolphus(prioritySites.find(s=>s.name==='Hite').build(i)),828.68,828.8,9.754,12.802,147,157.15)
+   const hite=finishAdolphus(prioritySites.find(s=>s.name==='Hite').build(i))
+   paint(hite,828.68,828.8,9.754,12.802,147,157.15)
+   // F012. Pale field and dark lettering, measured on separate planes.
+   let field=0,ink=0
+   for(let j=0;j<hite.p.length;j+=3){
+    const x=hite.p[j],y=hite.p[j+1]
+    if(y<9.754||y>12.802)continue
+    if(Math.abs(x-828.7603)<.001&&hite.uv[j/3*2]===-6)field++
+    if(Math.abs(x-828.7273)<.001&&hite.c[j]<.55)ink++
+   }
+   if(field!==6||ink<90)throw Error('Grant’s wall contrast '+[field,ink])
    for(const s of sites){
     const m=finishAdolphus(s.build(i))
     let n=0

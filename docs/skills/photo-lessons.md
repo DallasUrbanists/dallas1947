@@ -26,3 +26,7 @@ Use the curb and the far return to set the direction before fitting a later illu
 ### F009 · A plain return beside an ornate frontage
 
 Check the side wall against a second viewpoint before repeating the street bays. The elevated print resolves the paired stack at Tower Petroleum but cuts off its crown. Rothstein’s street view supplies the five top openings. In tests/elm-frontages.cjs check the empty field as well as the window positions, measuring along the surveyed edge. Limit the pane-depth tolerance to exclude the extra frame vertices at High. [Evidence and camera residuals](../photogrammetry-f009.md)
+
+### F012 · Check both faces and render the paint after dark
+
+On a sign with an L-shaped outline, reversing the reading plane also reverses the offset of the stem. Check each letter against the cabinet in wall coordinates. The first render showed PAUL’S beside its housing. The Elm test now checks five levels and the lower panel on both sides. A Low night capture also showed bright stripes on the pale Grant’s panel even though every vertex had the right material. Interpolated tags can drift slightly. Compare with a small tolerance, then check the same view again with nearby lamps still lit. [F012 measurements](../photogrammetry-f012.md)

@@ -6,6 +6,7 @@ const json=name=>JSON.parse(fs.readFileSync(file(name),'utf8'))
 export function photoCollection(buildings,survey){
  const sites={}
  const notes={
+  pauls:'Paul’s Shoes occupied the lower corner shop at 1600 Elm. The vertical sign ends in a short panel reading SHOES, visible beside streetcar 433. The higher painted wall belongs to Grant’s next door. The sign’s position over the walk and its survival in March 1947 are estimates.',
   majestichotel:'Across Elm from the Majestic Theatre, the hotel shared a street number with a clothing store. The 1944–45 directory lists the hotel under 1922 with an unclear suffix. The cropped lettering in the night photograph suggests this site. The entrance, rate and sign placement on March 2 remain uncertain.',
   recordhotel:'The travel bureau sign places the Plaza Hotel at 202–204 Record, next to Yonack Liquor at 200. Sheet 2 groups the addresses on one footprint. The photo locates the businesses in 1946. The exact shop divisions and March 1947 tenants remain uncertain. This is a different hotel from the White Plaza on Main.',
   gentry:'The vertical sign marks L. W. Gentry’s upstairs studio at 1502 Elm, southeast of Akard. The earlier address at 1304 would put the camera on the wrong block. The pin locates the site, with no claim of studio occupancy in 1947.',

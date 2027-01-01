@@ -453,29 +453,43 @@
   },
   {
     "id": "elm-f012",
-    "title": "Pedestrians outside Grant’s",
+    "title": "Paul’s Shoes and Grant’s behind two pedestrians",
     "date": "1940s estimate",
-    "place": "Elm Street",
-    "credit": "PAO Productions",
+    "place": "Looking east on Elm toward Stone Street",
+    "credit": "Undated real photo postcard · Photographer unknown · Published by Peter Orozco, PAO Productions, October 15, 2024",
     "source": "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/",
     "ratio": 0.6388888888888888,
     "light": "Day",
     "seen": [
       [
         "Hite",
-        72,
-        16,
-        "Grant’s lettering behind pedestrians, probable"
+        65.6,
+        13.1,
+        "The G and R of Grant’s rise above the corner shop on the west wall of the Hite Building."
+      ],
+      [
+        "@pauls",
+        56.5,
+        22.2,
+        "The narrow PAUL’S sign projects over the sidewalk at 1600 Elm. A hat hides its foot."
+      ],
+      [
+        "Wilson",
+        33.7,
+        10.4,
+        "The letters N and Co. at upper left probably belong to the W. A. Green advertisement on the Wilson annex."
       ]
     ],
-    "look": "Grant’s lettering behind pedestrians, probable",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "Start between the two hats. The vertical sign reads PAUL’S. Behind it, the name Grant’s runs across a pale wall above the lower corner roof. Compare the photograph of streetcar 433 to see the word SHOES at the foot of the sign and the rest of the W. A. Green advertisement.",
+    "caveat": "The postcard was never mailed. Its publisher estimates the 1940s. The model follows the signs across the street, leaving the foreground walkers out of the comparison. The camera position, sign dimensions, colors and continued display on March 2 are estimates.",
     "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
     "policy": "https://paoprod.com/blog/2024/10/15/a-view-down-elm-street-1911-2024/",
     "ref": "ELM006",
     "dimensions": "575 × 900",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f010",
+    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1640/"
   },
   {
     "id": "elm-f013",

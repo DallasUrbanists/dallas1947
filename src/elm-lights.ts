@@ -253,6 +253,25 @@ function elmFrontages(){
     rect(s/2+(i-8.5)*.202,y,.084,.064,.072,ivory)
   })
  }
+ // F012 and the lower shoe panel visible in F010/F011. The sign hangs
+ // from the lower corner shop, independently of the Hite wall paint.
+ frame('B8E-P01',2)
+ const shoeX=2.95,blockLetters={S:'600003636606',O:'0060660600',U:'00066660'}
+ for(const h of [4.29,8.57])trim(shoeX,h,1.52,.13,.108,1.55,black,1,true)
+ trim(shoeX,6.415,2.67,.29,5.21,1.22,black,1,true)
+ trim(shoeX,3.83,2.78,.29,.84,2.46,black,1,true)
+ for(const side of [-1,1]){
+  const u=shoeX+side*.145
+  panel([u,0,side>0?2.78:.32],[u,0,side>0?.32:2.78],span=>{
+   const center=span/2-side*.51
+   loop(center,9.02,.012,.61,.61,0,black,0,Math.PI,8)
+   loop(center,9.02,.027,.54,.54,.052,m.pale,0,Math.PI,8)
+   for(const k of [-1,1])rect(center+k*.514,6.64,.027,.052,4.76,m.pale)
+   for(const [j,ch] of [...'PAULS'].entries())title(ch,center,8.91-j*.992,.036,.78,.688,m.pale,blockLetters)
+   text("'",center+.317,5.33,.036,.27,.225,m.pale)
+   title('SHOES',span/2,3.83,.036,2.31,.48,m.pale,blockLetters)
+  })
+ }
  // F084. Light divisions in the upper Stone triplets. Mirror the
  // tower frame in main-hotels.ts without changing R3 face indices.
  const bayWidth=frame('B8E-P11',3,8)/7
