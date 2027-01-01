@@ -282,8 +282,17 @@
     },
     {
       "id": "elm-f027",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reference",
+      "priority": 20,
+      "reason": "Probable second version of F026. Moving vehicle, headlights and parked cars agree after alignment. UTA 20003146 remains undated.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "4a6fc00a53a3ec5238756ee7ecabeb472cfbb012",
+          "evidence": "docs/photogrammetry-f027.md",
+          "scope": "Measured eight locations in the lighter frame. Replaced speculative Melba marker with Wales. Fresh March 2 comparison. No independent support for a geometry change. Hold both archival images."
+        }
+      ]
     },
     {
       "id": "elm-f028",

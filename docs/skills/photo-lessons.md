@@ -46,3 +46,7 @@ Compare two separated moving objects as well as stationary signs. In F019 and F0
 ### F020 · Inspect thin supports at the actual skyline distance
 
 A close view can hide missing pixels. On the first full-size render the Mercantile platform floated above two disconnected crossbars. Inspect the distant mesh in the recorded camera as well as a near view. The standalone test now checks both ends of the housing profile, upright positions, distant thickness, stage count and platform at each tier. Keep the physical estimate in the nearer meshes. Use a separate skyline label when the intervening land cover disagrees. [F020 evidence](../photogrammetry-f020.md)
+
+### F027 · Check a moving blur against the nearby curb
+
+Different contrast made traffic appear to change between F026 and F027. Fit the storefronts first. Compare the residual shift of the blurred vehicle and central headlights with the shift of stationary cars at the same depth. The three vertical corrections agreed within 0.3 pixels at preview size. Keep separate archival dates, marker positions and camera crops. The photo tests check the reciprocal links, distinct frames and shared subjects. [F027 measurements](../photogrammetry-f027.md)
