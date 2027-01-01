@@ -488,8 +488,12 @@
     },
     {
       "id": "elm-f045",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "palace-lounge-63c28dac-a3f3-4437-adb7-6651ab166e3c",
+        "until": "2027-01-01T23:41:18.005Z"
+      }
     },
     {
       "id": "elm-f046",
