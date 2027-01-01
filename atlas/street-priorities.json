@@ -2726,7 +2726,7 @@
       "rank": 60,
       "group": 2,
       "street": "Exline",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         1,
@@ -2741,7 +2741,20 @@
         "Drawn"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "exline",
+      "note": "Crozier to Oakland in 1941 p.1151 and 1956 p.1543. Council ordinance 23338 identifies the renamed end. Compare both approaches and frontage on a pre-1959 aerial and the paving file indexed on p.78. Verify the two Myrtle turns and track clearance with the route 1 engineering plan before registering faces.",
+      "visitor": {
+        "slug": "exline",
+        "name": "Exline Street",
+        "type": "Street",
+        "story": "Exline ran from Crozier to Oakland Avenue, now Malcolm X Boulevard. Atlanta ended at Exline among the houses in the 2600 block. Myrtle met Exline twice. A streetcar following Myrtle used about 235 feet of Exline to get from one corner to the other.",
+        "limits": "The directories agree on the ends. All five city paving records date to 1959. The map uses them to locate the street, but the corners at Myrtle, the track curves and the width of the road before that work still need checking.",
+        "directory": {
+          "label": "1941 street guide, Exline and Atlanta",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1159/"
+        }
+      }
     },
     {
       "rank": 61,

@@ -412,3 +412,7 @@ Use checkApproach to compare a pavement end with a route control and check the s
 ### Compare the spatial way IDs before accepting a suffix
 
 For a distinctive name, apply the Prescott check in main-reference.py to each context tile. A successful query for Prescott Street omitted six Prescott Avenue ways. Check the extra way beyond Oak Lawn separately from the private approach at Rawlins. Preserve the current access tag even when a historical connection looks plausible.
+
+### Compare a streetcar jog with both neighboring ends
+
+Use checkTransfer for a two-point link traveled in reverse relative to the other street. At Exline the first point meets the start of the second Myrtle run and the last point meets the end of the first. Check both against the pavement separately. Count the movement once on Exline and keep the break in Myrtle.

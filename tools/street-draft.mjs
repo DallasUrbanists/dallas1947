@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ exline:[null],
  prescott:[null],
  paulus:[null],
  lancaster:[null],
@@ -74,7 +75,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1488,6 +1489,45 @@ if(slug==='prescott'){
  for(const s of segments){
   s.width=s.ids.some(id=>[21434,86520].includes(id))?44:s.ids.some(id=>[21411,86519,21432].includes(id))?30:26
   s.basis='Use the route 8 model on the car line and positive Dallas widths elsewhere as proxies. Curbs, walks, grade and historical access unknown.'
+ }
+}
+
+function checkTransfer(other,fromBlock,toBlock,section){
+ const adjacent=JSON.parse(fs.readFileSync('atlas/drafts/'+other+'-draft.json')).segments
+ const i=adjacent.findIndex(s=>s.section.block===fromBlock)
+ assert(i>=0)
+ assert.equal(adjacent[i+1].section.block,toBlock)
+ assert.deepEqual([...section.trace[0]],adjacent[i+1].trace[0])
+ assert.deepEqual([...section.trace.at(-1)],adjacent[i].trace.at(-1))
+ assert(distance(...section.trace)>0)
+}
+if(slug==='exline'){
+ direction='Crozier northeast to Oakland'
+ checkRoadNames({'EXLINE ST':5})
+ checkCorridor(['EXLINE ST'],['Exline Street'])
+ const src='D35 route 1, p46-exline. Ordinance index p.78. https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1159/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2954/ . Dallas council 97-3695, ordinance 23338, https://citysecretary2.dallascityhall.com/pdf/CC1997/cc111297.pdf#page=99'
+ const note='Follow the 1959 alignment between directory controls and retain both Myrtle corners from the streetcar fit. Check both faces and the track curves on a pre-paving aerial and track plan.'
+ const route=vm.runInNewContext(fs.readFileSync('roadmap/corridors.js','utf8')+';streetItineraries[1].out')
+ const links=route.filter(([id])=>id==='p46-exline')
+ assert.equal(links.length,1)
+ const [,south,north]=links[0]
+ pavementRun('Crozier',[['Atlanta',43283,42984]],src,note)
+ const to=chain('Atlanta',proxy(34782)[0],src,note)
+ to('Myrtle south',south,[34782])
+ to('Myrtle north',north,[42059])
+ to('Oakland',proxy(42060).at(-1),[42060])
+ checkApproach(42059,0,south,4)
+ checkApproach(42059,-1,north,4)
+ checkTransfer('myrtle','Pine to Exline north','Exline south to Carpenter',segments[2])
+ checkAddressBlock(2519,43283)
+ checkAddressBlock(2625,42984)
+ checkYearSequence(1959,[43283,42984,34782,42059,42060])
+ checkDraftSpan('Crozier','Oakland',4)
+ checkSingleUse()
+ checkTail([])
+ for(const s of segments){
+  s.width=s.ids.includes(42059)?44:26
+  s.basis='44 ft working section on the p46-exline car movement and 26 ft later pavement proxy elsewhere. Width transitions, curbs, walks, grade and access uncertain.'
  }
 }
 
