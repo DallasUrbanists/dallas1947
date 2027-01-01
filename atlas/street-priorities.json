@@ -1797,7 +1797,7 @@
       "rank": 37,
       "group": 2,
       "street": "Lindsley",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         17,
@@ -1824,13 +1824,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "note": "24 sections. Check the Carroll turn and Fairview and Monte Vista track limits on operating sheets, the Munger crossing on pre-freeway plans and both faces beyond Blair on assessment plats. Date the 1947 paving and the 1951 Shadyside reach separately.",
+      "draft": "lindsley",
+      "visitor": {
+        "slug": "lindsley",
+        "name": "Lindsley Avenue",
+        "type": "Avenue",
+        "story": "The Parkview car turned at Fairview while the Mount Auburn car continued to Monte Vista. The street went farther. The 1937 directory lists three addresses beyond Blair, and 7007 appears again in 1955.",
+        "limits": "The map follows the old diagonal from Bank through the area now crossed by the freeway. The turn from Parry at Carroll and the last lots near Tenison Memorial are approximate. Later paving toward Shadyside leaves the March endpoint uncertain.",
+        "directory": {
+          "label": "1937 directory through Blair",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1659/"
+        }
+      }
     },
     {
       "rank": 38,
       "group": 2,
       "street": "Myrtle",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         1,
@@ -1857,13 +1870,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "note": "29 sections. Locate Clarence on the Grand addition plat. Check both Exline turns and the Lawrence stop on track sheets. Reconcile Hastings, Hunter, Inez and the change to Marne against renaming plats before extending past Marder. Exclude the private Rochester reach.",
+      "draft": "myrtle",
+      "visitor": {
+        "slug": "myrtle",
+        "name": "Myrtle Street",
+        "type": "Street",
+        "story": "From Logan, Myrtle ran past the pipe company and crossed Forest. Streetcars followed Myrtle toward Lawrence, shifting along Exline between two stretches of track. Shops and homes continued past the car stop into the 4900 block.",
+        "limits": "Clarence is placed halfway between Coombs and Grand until a plat locates it. The directory names Inez as the end but lists Hunter after 4905. The map separates two approaches near Hastings. The modern road by Rochester is outside this reconstruction.",
+        "directory": {
+          "label": "1944–45 directory from Logan",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3159/"
+        }
+      }
     },
     {
       "rank": 39,
       "group": 2,
       "street": "Seventh",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         2,
@@ -1890,7 +1916,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "note": "27 sections. Compare the Edgefield and Tyler turns on operating sheets. Date the Crawford approach from opening records. Check Lancaster, the freeway cut, Cliff and the Denley end against acquisition plans and the Ewing to Miller paving file, ordinance index p.53. Exclude three distant western ways.",
+      "draft": "seventh",
+      "visitor": {
+        "slug": "seventh",
+        "name": "Seventh Street",
+        "type": "Street",
+        "story": "Oak Cliff had two stretches of Seventh. West Seventh ran from Beckley to Rosemont. The streetcar turned toward Edgefield before the road ended. East Seventh began at Patton and continued past Eads toward Miller Avenue, renamed North Denley Drive.",
+        "limits": "The map leaves the two streets apart. The modern curve from Beckley toward Davis may be later. East of Marsalis, the missing block, the freeway crossing and the last two blocks to Denley are estimates. The position of Cliff is approximate.",
+        "directory": {
+          "label": "1927 directory for both runs",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2196/"
+        }
+      }
     },
     {
       "rank": 40,

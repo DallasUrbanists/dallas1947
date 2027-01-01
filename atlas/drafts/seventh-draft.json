@@ -1,0 +1,1866 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      49981,
+      50027
+    ],
+    "ways": [
+      10002151,
+      10002160,
+      9971489
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "West from Beckley to Rosemont, then east from Patton to Denley",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "seventh-zang",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-madison",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-bishop",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-adams",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-llewellyn",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-van-buren",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-vernon",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-tyler",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-polk",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-willomet",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-winnetka",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-clinton",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-edgefield",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-windomere",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-montclair",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-rosemont",
+      "sheets": "1938 https://texashistory.unt.edu/ark:/67531/metapth806911/m1/1965/ and 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2165/ Beckley to Rosemont. Ordinance index pp.36,46,50,54. D22, D53, D608 and routes 2 and 16.",
+      "note": "Use Dallas bends with oak-seventh and p47-seventh as track guides only. Check both faces and Zang median on plats. Zero on 50022 is unknown. Test the Tyler alternative against the Edgefield turn on operating sheets. Do not extend tracks to Rosemont.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-denver",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2196/ Patton to Miller via Eads and Cliff. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1696/ Miller to North Denley name change. Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2164/ Patton heading. Ordinance index pp.45,46,53,61.",
+      "note": "Separate East Seventh from West. Exclude 1975 and 1987 Crawford approach pending opening records. Follow eb8ce433288557 and bridge the missing 600 block by printed order. Check Lancaster and both faces on addition plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-lake-cliff",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2196/ Patton to Miller via Eads and Cliff. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1696/ Miller to North Denley name change. Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2164/ Patton heading. Ordinance index pp.45,46,53,61.",
+      "note": "Separate East Seventh from West. Exclude 1975 and 1987 Crawford approach pending opening records. Follow eb8ce433288557 and bridge the missing 600 block by printed order. Check Lancaster and both faces on addition plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-starr",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2196/ Patton to Miller via Eads and Cliff. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1696/ Miller to North Denley name change. Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2164/ Patton heading. Ordinance index pp.45,46,53,61.",
+      "note": "Separate East Seventh from West. Exclude 1975 and 1987 Crawford approach pending opening records. Follow eb8ce433288557 and bridge the missing 600 block by printed order. Check Lancaster and both faces on addition plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-lansing",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2196/ Patton to Miller via Eads and Cliff. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1696/ Miller to North Denley name change. Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2164/ Patton heading. Ordinance index pp.45,46,53,61.",
+      "note": "Separate East Seventh from West. Exclude 1975 and 1987 Crawford approach pending opening records. Follow eb8ce433288557 and bridge the missing 600 block by printed order. Check Lancaster and both faces on addition plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-marsalis",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2196/ Patton to Miller via Eads and Cliff. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1696/ Miller to North Denley name change. Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2164/ Patton heading. Ordinance index pp.45,46,53,61.",
+      "note": "Separate East Seventh from West. Exclude 1975 and 1987 Crawford approach pending opening records. Follow eb8ce433288557 and bridge the missing 600 block by printed order. Check Lancaster and both faces on addition plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-lancaster",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2196/ Patton to Miller via Eads and Cliff. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1696/ Miller to North Denley name change. Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2164/ Patton heading. Ordinance index pp.45,46,53,61.",
+      "note": "Separate East Seventh from West. Exclude 1975 and 1987 Crawford approach pending opening records. Follow eb8ce433288557 and bridge the missing 600 block by printed order. Check Lancaster and both faces on addition plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-ewing",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2196/ Patton to Miller via Eads and Cliff. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1696/ Miller to North Denley name change. Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2164/ Patton heading. Ordinance index pp.45,46,53,61.",
+      "note": "Separate East Seventh from West. Exclude 1975 and 1987 Crawford approach pending opening records. Follow eb8ce433288557 and bridge the missing 600 block by printed order. Check Lancaster and both faces on addition plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-jefferson",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2196/ Patton to Miller via Eads and Cliff. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1696/ Miller to North Denley name change. Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2164/ Patton heading. Ordinance index pp.45,46,53,61.",
+      "note": "Separate East Seventh from West. Exclude 1975 and 1987 Crawford approach pending opening records. Follow eb8ce433288557 and bridge the missing 600 block by printed order. Check Lancaster and both faces on addition plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-eads",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2196/ Patton to Miller via Eads and Cliff. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1696/ Miller to North Denley name change. Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2164/ Patton heading. Ordinance index pp.45,46,53,61.",
+      "note": "Join the divided Jefferson crossing and the later freeway cut by street order and the two surviving stubs. Check Miller paving and freeway acquisition sheets before fixing grade or access.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-cliff",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2196/ Patton to Miller via Eads and Cliff. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1696/ Miller to North Denley name change. Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2164/ Patton heading. Ordinance index pp.45,46,53,61.",
+      "note": "Continue the Eads bearing to North Denley estimate 19208849cae7e4. Halve the distance at Cliff using the 1100 and 1200 listings. Check both lots and the end at Miller on a pre-clearance plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "seventh-denley",
+      "sheets": "1927 https://texashistory.unt.edu/ark:/67531/metapth806913/m1/2196/ Patton to Miller via Eads and Cliff. 1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1696/ Miller to North Denley name change. Compare 1961 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2164/ Patton heading. Ordinance index pp.45,46,53,61.",
+      "note": "Continue the Eads bearing to North Denley estimate 19208849cae7e4. Halve the distance at Cliff using the 1100 and 1200 listings. Check both lots and the end at Miller on a pre-clearance plat.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "seventh-zang",
+      "from": "seventh-zang-start",
+      "to": "seventh-zang-end",
+      "trace": [
+        [
+          -7093.09,
+          10432.077
+        ],
+        [
+          -7128.59,
+          10433.387
+        ],
+        [
+          -7153.333,
+          10433.169
+        ],
+        [
+          -7486.114,
+          10430.549
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Local Dallas two-way pavement analogue. Period curbs, grade, walks and access uncertain.",
+      "stationFt": [
+        0,
+        393.06
+      ],
+      "section": {
+        "block": "Beckley to Zang",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 50028,
+            "year": 2025,
+            "widthFt": 43
+          }
+        ],
+        "access": [
+          {
+            "id": 10002155,
+            "type": "residential"
+          },
+          {
+            "id": 9971488,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50028
+        ],
+        "ways": [
+          10002155,
+          9971488
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-madison",
+      "from": "seventh-madison-start",
+      "to": "seventh-madison-end",
+      "trace": [
+        [
+          -7486.114,
+          10430.549
+        ],
+        [
+          -7551.459,
+          10428.73
+        ],
+        [
+          -7649.569,
+          10428.657
+        ],
+        [
+          -8181.582,
+          10428.075
+        ],
+        [
+          -8210.628,
+          10432.769
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Local Dallas two-way pavement analogue. Period curbs, grade, walks and access uncertain.",
+      "stationFt": [
+        393.06,
+        1117.98
+      ],
+      "section": {
+        "block": "Zang to Madison",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 50022,
+            "year": 2015,
+            "widthFt": null
+          },
+          {
+            "id": 85166,
+            "year": 2023,
+            "widthFt": 36
+          },
+          {
+            "id": 50023,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1418876829,
+            "type": "residential"
+          },
+          {
+            "id": 505657085,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50022,
+          85166,
+          50023
+        ],
+        "ways": [
+          1418876829,
+          505657085
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-bishop",
+      "from": "seventh-bishop-start",
+      "to": "seventh-bishop-end",
+      "trace": [
+        [
+          -8210.628,
+          10432.769
+        ],
+        [
+          -8232.389,
+          10435.461
+        ],
+        [
+          -8256.394,
+          10436.553
+        ],
+        [
+          -8269.703,
+          10434.588
+        ],
+        [
+          -8281.998,
+          10431.422
+        ],
+        [
+          -8295.03,
+          10426.292
+        ],
+        [
+          -8306.31,
+          10421.671
+        ],
+        [
+          -8318.881,
+          10419.233
+        ],
+        [
+          -8337.907,
+          10418.942
+        ],
+        [
+          -8431.806,
+          10418.687
+        ],
+        [
+          -8648.558,
+          10418.178
+        ],
+        [
+          -8771.072,
+          10418.323
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Local Dallas two-way pavement analogue. Period curbs, grade, walks and access uncertain.",
+      "stationFt": [
+        1117.98,
+        1681.28
+      ],
+      "section": {
+        "block": "Madison to Bishop",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 110131,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 110130,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 422072243,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          110131,
+          110130
+        ],
+        "ways": [
+          422072243
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-adams",
+      "from": "seventh-adams-start",
+      "to": "seventh-adams-end",
+      "trace": [
+        [
+          -8771.072,
+          10418.323
+        ],
+        [
+          -8832.791,
+          10421.816
+        ],
+        [
+          -8859.039,
+          10423.963
+        ],
+        [
+          -8886.948,
+          10425.018
+        ],
+        [
+          -8983.337,
+          10424.873
+        ],
+        [
+          -9352.878,
+          10422.653
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        1681.28,
+        2263.3
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Bishop to Adams",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49947,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1442087714,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49947
+        ],
+        "ways": [
+          1442087714
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-llewellyn",
+      "from": "seventh-llewellyn-start",
+      "to": "seventh-llewellyn-end",
+      "trace": [
+        [
+          -9352.878,
+          10422.653
+        ],
+        [
+          -9713.015,
+          10421.271
+        ],
+        [
+          -9882.279,
+          10420.616
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        2263.3,
+        2792.7
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Adams to Llewellyn",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49949,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 86353,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1442087714,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49949,
+          86353
+        ],
+        "ways": [
+          1442087714
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-van-buren",
+      "from": "seventh-van-buren-start",
+      "to": "seventh-van-buren-end",
+      "trace": [
+        [
+          -9882.279,
+          10420.616
+        ],
+        [
+          -10489.872,
+          10417.05
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "stationFt": [
+        2792.7,
+        3400.3
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Llewellyn to Van Buren",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49956,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1442087714,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49956
+        ],
+        "ways": [
+          1442087714
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-vernon",
+      "from": "seventh-vernon-start",
+      "to": "seventh-vernon-end",
+      "trace": [
+        [
+          -10489.872,
+          10417.05
+        ],
+        [
+          -11052.837,
+          10413.775
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "stationFt": [
+        3400.3,
+        3963.28
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Van Buren to Vernon",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50033,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1442087714,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50033
+        ],
+        "ways": [
+          1442087714
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-tyler",
+      "from": "seventh-tyler-start",
+      "to": "seventh-tyler-end",
+      "trace": [
+        [
+          -11052.837,
+          10413.775
+        ],
+        [
+          -11545.385,
+          10411.919
+        ],
+        [
+          -11612.113,
+          10411.665
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        3963.28,
+        4522.56
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Vernon to Tyler",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50042,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 110132,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1442087714,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50042,
+          110132
+        ],
+        "ways": [
+          1442087714
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-polk",
+      "from": "seventh-polk-start",
+      "to": "seventh-polk-end",
+      "trace": [
+        [
+          -11612.113,
+          10411.665
+        ],
+        [
+          -11978.858,
+          10410.682
+        ],
+        [
+          -12177.813,
+          10410.173
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        4522.56,
+        5088.26
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Tyler to Polk",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49653,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 119495,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 1442087715,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49653,
+          119495
+        ],
+        "ways": [
+          1442087715
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-willomet",
+      "from": "seventh-willomet-start",
+      "to": "seventh-willomet-end",
+      "trace": [
+        [
+          -12177.813,
+          10410.173
+        ],
+        [
+          -12465.382,
+          10408.172
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "stationFt": [
+        5088.26,
+        5375.84
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Polk to Willomet",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49651,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 422072244,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49651
+        ],
+        "ways": [
+          422072244
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-winnetka",
+      "from": "seventh-winnetka-start",
+      "to": "seventh-winnetka-end",
+      "trace": [
+        [
+          -12465.382,
+          10408.172
+        ],
+        [
+          -12654.44,
+          10407.771
+        ],
+        [
+          -12844.205,
+          10407.371
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        5375.84,
+        5754.66
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Willomet to Winnetka",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 91072,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 49654,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 422072244,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91072,
+          49654
+        ],
+        "ways": [
+          422072244
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-clinton",
+      "from": "seventh-clinton-start",
+      "to": "seventh-clinton-end",
+      "trace": [
+        [
+          -12844.205,
+          10407.371
+        ],
+        [
+          -13032.649,
+          10404.97
+        ],
+        [
+          -13223.736,
+          10402.532
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        5754.66,
+        6134.22
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Winnetka to Clinton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 91073,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 49307,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 422072244,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91073,
+          49307
+        ],
+        "ways": [
+          422072244
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-edgefield",
+      "from": "seventh-edgefield-start",
+      "to": "seventh-edgefield-end",
+      "trace": [
+        [
+          -13223.736,
+          10402.532
+        ],
+        [
+          -13412.303,
+          10403.66
+        ],
+        [
+          -13603.359,
+          10401.476
+        ],
+        [
+          -13606.187,
+          10401.476
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "stationFt": [
+        6134.22,
+        6516.69
+      ],
+      "basis": "Corridor proxy from car-link-1, 44 ft. Modern split lanes and 1994 pavement excluded. Period width unknown.",
+      "section": {
+        "block": "Clinton to Edgefield",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61319,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 91074,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 422072244,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61319,
+          91074
+        ],
+        "ways": [
+          422072244
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-windomere",
+      "from": "seventh-windomere-start",
+      "to": "seventh-windomere-end",
+      "trace": [
+        [
+          -13606.187,
+          10401.476
+        ],
+        [
+          -13792.233,
+          10402.204
+        ],
+        [
+          -13981.876,
+          10399.948
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Local Dallas two-way pavement analogue. Period curbs, grade, walks and access uncertain.",
+      "stationFt": [
+        6516.69,
+        6892.39
+      ],
+      "section": {
+        "block": "Edgefield to Windomere",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 91075,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 61320,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 422072244,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91075,
+          61320
+        ],
+        "ways": [
+          422072244
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-montclair",
+      "from": "seventh-montclair-start",
+      "to": "seventh-montclair-end",
+      "trace": [
+        [
+          -13981.876,
+          10399.948
+        ],
+        [
+          -14170.412,
+          10399.33
+        ],
+        [
+          -14268.399,
+          10399.002
+        ],
+        [
+          -14358.364,
+          10395.473
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Local Dallas two-way pavement analogue. Period curbs, grade, walks and access uncertain.",
+      "stationFt": [
+        6892.39,
+        7268.95
+      ],
+      "section": {
+        "block": "Windomere to Montclair",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 91076,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 68589,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 422072244,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          91076,
+          68589
+        ],
+        "ways": [
+          422072244
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-rosemont",
+      "from": "seventh-rosemont-start",
+      "to": "seventh-rosemont-end",
+      "trace": [
+        [
+          -14358.364,
+          10395.473
+        ],
+        [
+          -14444.518,
+          10392.489
+        ],
+        [
+          -14492.927,
+          10383.283
+        ],
+        [
+          -14531.47,
+          10371.276
+        ],
+        [
+          -14565.28,
+          10359.923
+        ],
+        [
+          -14594.08,
+          10346.642
+        ],
+        [
+          -14636.496,
+          10323.245
+        ],
+        [
+          -14709.556,
+          10287.587
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Local Dallas two-way pavement analogue. Period curbs, grade, walks and access uncertain.",
+      "stationFt": [
+        7268.95,
+        7641.92
+      ],
+      "section": {
+        "block": "Montclair to Rosemont",
+        "provisionalFt": 35,
+        "readings": [
+          {
+            "id": 68591,
+            "year": 2025,
+            "widthFt": 35
+          },
+          {
+            "id": 49855,
+            "year": 2011,
+            "widthFt": 35
+          }
+        ],
+        "access": [
+          {
+            "id": 422072244,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          68591,
+          49855
+        ],
+        "ways": [
+          422072244
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-denver",
+      "from": "seventh-denver-start",
+      "to": "seventh-denver-end",
+      "trace": [
+        [
+          -6263,
+          9032
+        ],
+        [
+          -5927,
+          9031
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-56abc5599e78e5",
+          "estimate-eb8ce433288557"
+        ],
+        [
+          "estimate-3fc3d2fc48d2bf",
+          "estimate-eb8ce433288557"
+        ]
+      ],
+      "basis": "30 ft East Seventh pavement proxy. Period grade, walks, access and curbs unknown. No streetcar extension inferred.",
+      "stationFt": [
+        7641.92,
+        7977.92
+      ],
+      "section": {
+        "block": "Patton to Denver",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 49622,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10002152,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49622
+        ],
+        "ways": [
+          10002152
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-lake-cliff",
+      "from": "seventh-lake-cliff-start",
+      "to": "seventh-lake-cliff-end",
+      "trace": [
+        [
+          -5927,
+          9031
+        ],
+        [
+          -5688,
+          9030
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-3fc3d2fc48d2bf",
+          "estimate-eb8ce433288557"
+        ],
+        [
+          "estimate-b58e6b4206f882",
+          "estimate-eb8ce433288557"
+        ]
+      ],
+      "basis": "30 ft East Seventh pavement proxy. Period grade, walks, access and curbs unknown. No streetcar extension inferred.",
+      "stationFt": [
+        7977.92,
+        8216.93
+      ],
+      "section": {
+        "block": "Denver to Lake Cliff",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 49619,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10002152,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49619
+        ],
+        "ways": [
+          10002152
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-starr",
+      "from": "seventh-starr-start",
+      "to": "seventh-starr-end",
+      "trace": [
+        [
+          -5688,
+          9030
+        ],
+        [
+          -5458,
+          9030
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-b58e6b4206f882",
+          "estimate-eb8ce433288557"
+        ],
+        [
+          "estimate-7f0305eb6b620e",
+          "estimate-eb8ce433288557"
+        ]
+      ],
+      "basis": "30 ft East Seventh pavement proxy. Period grade, walks, access and curbs unknown. No streetcar extension inferred.",
+      "stationFt": [
+        8216.93,
+        8446.93
+      ],
+      "section": {
+        "block": "Lake Cliff to Starr",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 49616,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10002152,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49616
+        ],
+        "ways": [
+          10002152
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-lansing",
+      "from": "seventh-lansing-start",
+      "to": "seventh-lansing-end",
+      "trace": [
+        [
+          -5458,
+          9030
+        ],
+        [
+          -5185,
+          9030
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-7f0305eb6b620e",
+          "estimate-eb8ce433288557"
+        ],
+        []
+      ],
+      "basis": "30 ft East Seventh pavement proxy. Period grade, walks, access and curbs unknown. No streetcar extension inferred.",
+      "stationFt": [
+        8446.93,
+        8719.93
+      ],
+      "section": {
+        "block": "Starr to Lansing",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 48767,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10002152,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48767
+        ],
+        "ways": [
+          10002152
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-marsalis",
+      "from": "seventh-marsalis-start",
+      "to": "seventh-marsalis-end",
+      "trace": [
+        [
+          -5185,
+          9030
+        ],
+        [
+          -5172,
+          9030
+        ],
+        [
+          -4870,
+          9029
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-d6558962c3f191",
+          "estimate-eb8ce433288557"
+        ],
+        [
+          "estimate-7d2ac1c2028145",
+          "estimate-eb8ce433288557"
+        ]
+      ],
+      "basis": "30 ft East Seventh pavement proxy. Period grade, walks, access and curbs unknown. No streetcar extension inferred.",
+      "stationFt": [
+        8719.93,
+        9034.93
+      ],
+      "section": {
+        "block": "Lansing to Marsalis",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 58501,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 58834,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10002152,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          58501,
+          58834
+        ],
+        "ways": [
+          10002152
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-lancaster",
+      "from": "seventh-lancaster-start",
+      "to": "seventh-lancaster-end",
+      "trace": [
+        [
+          -4870,
+          9029
+        ],
+        [
+          -4416.365,
+          9027.086
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-7d2ac1c2028145",
+          "estimate-eb8ce433288557"
+        ],
+        []
+      ],
+      "basis": "30 ft East Seventh pavement proxy. Period grade, walks, access and curbs unknown. No streetcar extension inferred.",
+      "stationFt": [
+        9034.93,
+        9488.57
+      ],
+      "section": {
+        "block": "Marsalis to Lancaster",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-ewing",
+      "from": "seventh-ewing-start",
+      "to": "seventh-ewing-end",
+      "trace": [
+        [
+          -4416.365,
+          9027.086
+        ],
+        [
+          -4192.943,
+          9026.322
+        ],
+        [
+          -3970.659,
+          9025.34
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft East Seventh pavement proxy. Period grade, walks, access and curbs unknown. No streetcar extension inferred.",
+      "stationFt": [
+        9488.57,
+        9934.28
+      ],
+      "section": {
+        "block": "Lancaster to Ewing",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 87983,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 49506,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 251628349,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          87983,
+          49506
+        ],
+        "ways": [
+          251628349
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-jefferson",
+      "from": "seventh-jefferson-start",
+      "to": "seventh-jefferson-end",
+      "trace": [
+        [
+          -3970.659,
+          9025.34
+        ],
+        [
+          -3730.455,
+          9024.757
+        ],
+        [
+          -3464.833,
+          9024.102
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft East Seventh pavement proxy. Period grade, walks, access and curbs unknown. No streetcar extension inferred.",
+      "stationFt": [
+        9934.28,
+        10440.1
+      ],
+      "section": {
+        "block": "Ewing to Jefferson",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 87982,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 59459,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 251628349,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          87982,
+          59459
+        ],
+        "ways": [
+          251628349
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-eads",
+      "from": "seventh-eads-start",
+      "to": "seventh-eads-end",
+      "trace": [
+        [
+          -3464.833,
+          9024.102
+        ],
+        [
+          -3109.215,
+          9025.885
+        ],
+        [
+          -2811.411,
+          9028.505
+        ],
+        [
+          -2632.926,
+          9026.395
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "30 ft East Seventh pavement proxy. Period grade, walks, access and curbs unknown. No streetcar extension inferred.",
+      "stationFt": [
+        10440.1,
+        11272.04
+      ],
+      "section": {
+        "block": "Jefferson to Eads",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 48753,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 49743,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10002153,
+            "type": "residential"
+          },
+          {
+            "id": 90606998,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48753,
+          49743
+        ],
+        "ways": [
+          10002153,
+          90606998
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-cliff",
+      "from": "seventh-cliff-start",
+      "to": "seventh-cliff-end",
+      "trace": [
+        [
+          -2632.926,
+          9026.395
+        ],
+        [
+          -2191.863,
+          9025.6975
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "30 ft East Seventh pavement proxy. Period grade, walks, access and curbs unknown. No streetcar extension inferred.",
+      "stationFt": [
+        11272.04,
+        11713.1
+      ],
+      "section": {
+        "block": "Eads to Cliff",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "seventh-denley",
+      "from": "seventh-denley-start",
+      "to": "seventh-denley-end",
+      "trace": [
+        [
+          -2191.863,
+          9025.6975
+        ],
+        [
+          -1750.8,
+          9025
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "30 ft East Seventh pavement proxy. Period grade, walks, access and curbs unknown. No streetcar extension inferred.",
+      "stationFt": [
+        11713.1,
+        12154.17
+      ],
+      "section": {
+        "block": "Cliff to Denley",
+        "provisionalFt": 30,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "seventh-rosemont-end",
+      "to": "seventh-denver-start",
+      "ft": 8539.37,
+      "reason": "Separate directory runs. No connection inferred from Rosemont to Patton or via Crawford."
+    }
+  ]
+}
