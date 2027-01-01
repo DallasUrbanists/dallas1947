@@ -267,3 +267,7 @@ Compare the last stop in both directions with the next directory heading and rur
 ### Test opposite address directions and offsets separately
 
 Reverse the north-side pavement paths as whole records when working south through a numbering reset. Check every seam before combining vertices. At Edgefield the Fort Worth and Kessler offsets require separate legs. Do not count a transfer as roadway or carry the turnpike date back to 1947.
+
+### Distinguish close terrain crossings from duplicates
+
+On Beacon two intersections of contour 572152 round to the same seven-place coordinate. Keep both at higher precision and verify distinct positions in preflight. On plan 22.01 both paths start together and run in opposite directions. Compare both ends before choosing an orientation or drawing any connector.

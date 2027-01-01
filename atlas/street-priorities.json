@@ -1461,7 +1461,7 @@
       "rank": 30,
       "group": 2,
       "street": "Beacon",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         3,
@@ -1487,7 +1487,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "beacon",
+      "note": "Check the Live Oak block and Bryan name on 1947 plats. Date the Junius paving from acceptance records. Resolve the 86 ft Columbia offset on track plans and the Santa Fe grade on railroad sheets. Check Ash and the East Grand fire station against index pp.39,45,199 and date Samuell on highway plans.",
+      "visitor": {
+        "slug": "beacon",
+        "name": "Beacon Avenue",
+        "type": "Avenue",
+        "story": "Columbia divided North and South Beacon Avenue. Buses used the stretch between Bryan Parkway and Gaston. Streetcars turned between Tremont and Columbia, passing Reiger along the way. South Beacon reached East Grand near a fire station. Dallas now calls the road Beacon Street.",
+        "limits": "The map starts at Bryan Parkway. The block toward Live Oak and the southern extension to Samuell need dating. The two approaches at Columbia are about 86 feet apart on the map. The crossing at Santa Fe and the estimated widths need checking.",
+        "directory": {
+          "label": "1944–45 directory for Beacon Avenue",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/"
+        }
+      }
     },
     {
       "rank": 31,

@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ beacon:[null],
  edgefield:[null],
  second:[null],
  haskell:[null],
@@ -43,7 +44,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['second','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -509,6 +510,39 @@ if(slug==='edgefield'){
  gaps[0].reason='Fort Worth Avenue offset. Check the two corners on the highway plat.'
  gaps[1].reason='Kessler Parkway offset. Check the earlier bridge and creek alignment.'
 }
+if(slug==='beacon'){
+ direction='northwest to southeast'
+ const source='1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.'
+ const to=chain('Bryan Parkway',[10841,-11150],source,'Follow p47-beacon and 5c10da3eb44474 with route 20 and 22 stops. Check the Bryan name and Live Oak extension on 1947 plats. Exclude the unconfirmed 1200 block.')
+ to('Swiss',[11127,-10857],[88317,29696],[[10964,-11024]])
+ to('Gaston',[11589,-10388],[44321,88318,29394])
+ to('Junius',[12010,-9960],[88319,29212],[],'Use east-beacon. Construction year 1947 has no month. Check acceptance records before using the 24 ft reading for March.')
+ const car='Use east-beacon and e9c54ddb424dc4 with routes 3 and 4. Check both faces and track spacing against ordinance index p.28 and track sheets. No 1969 lanes assumed.'
+ to('Worth',[12266,-9698],[88320,29794],[],car)
+ to('Tremont',[12524,-9434],[88321,29959],[],car)
+ to('Victor',[12785,-9170],[88322,30052],[],car)
+ to('Reiger',[13037,-8909],[88323,30127],[],car)
+ to('Columbia',[13335,-8603],[42529,42528],[],car)
+ const south='Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.'
+ const onward=chain('Columbia south approach',[13335,-8517],source,south)
+ onward('East Side',[13571,-8273],[88545,30077])
+ onward('Alton',[13834,-8017],[30338,30296],[[13701,-8141]])
+ onward('Santa Fe',[14014,-7834],[30394])
+ onward('Ash',[14595,-7433],[30356,30417,30461],[[14246,-7726],[14374,-7652]])
+ onward('Lindsley',[15091.794,-6923.211],[43407,43408])
+ onward('Gurley',[15575,-6424],[43409,42822])
+ onward('Philip',[15816,-6178],[30557])
+ onward('East Grand',[16113,-5871],[30913,88546],[],'End at the directory crossing near the fire station (index p.39). Check the 1967 Samuell extension against highway plans before moving the end.')
+ gaps[0].reason='Columbia approaches are 86 ft apart in the model. Verify track geometry before connecting them.'
+ for(const s of segments)s.basis='44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.'
+ const plan=city.plan.find(p=>p.UNIQUEID===22.01)
+ assert(distance(feet(plan.geometry[0]),feet(plan.otherPaths[0][0]))<1)
+ assert(distance(feet(plan.geometry.at(-1)),feet(plan.otherPaths[0].at(-1)))>3000)
+ const pair=city.terrain.filter(t=>t.OBJECTID===572152&&t.geometry.map(x=>x.toFixed(7)).join() === '-96.7611765,32.8055282')
+ assert.equal(pair.length,2)
+ assert.notDeepEqual(pair[0].geometry,pair[1].geometry)
+ assert.deepEqual(city.pavement.filter(p=>p.cons_year===1947).map(p=>p.sb_id).sort(),[29212,88319])
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const localSignal=name=>name.split('-').some(part=>part.trim().toLowerCase()===slug)
@@ -683,7 +717,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={beacon:[86],edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)

@@ -1,0 +1,1401 @@
+{
+  "review": [
+    {
+      "id": "estimate-5c10da3eb44474",
+      "name": "N BEACON ST",
+      "ends": [
+        [
+          11589,
+          -10388
+        ],
+        [
+          11127,
+          -10857
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "beacon-gaston-end",
+          "ft": 0
+        },
+        {
+          "end": "beacon-swiss-end",
+          "ft": 0
+        }
+      ]
+    },
+    {
+      "id": "estimate-e9c54ddb424dc4",
+      "name": "N BEACON ST",
+      "ends": [
+        [
+          13335,
+          -8603
+        ],
+        [
+          12785,
+          -9170
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "beacon-columbia-end",
+          "ft": 0
+        },
+        {
+          "end": "beacon-victor-end",
+          "ft": 0
+        }
+      ]
+    },
+    {
+      "id": "estimate-597a2f46f55367",
+      "name": "S BEACON ST",
+      "ends": [
+        [
+          13335,
+          -8517
+        ],
+        [
+          13701,
+          -8141
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "beacon-east-side-start",
+          "ft": 0
+        },
+        {
+          "end": "beacon-alton-end",
+          "ft": 181.84
+        }
+      ]
+    },
+    {
+      "id": "estimate-b7c9aed190d5f4",
+      "name": "S BEACON ST",
+      "ends": [
+        [
+          13753,
+          -8175
+        ],
+        [
+          13849,
+          -8079
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "beacon-alton-end",
+          "ft": 177.55
+        },
+        {
+          "end": "beacon-alton-end",
+          "ft": 63.79
+        }
+      ]
+    },
+    {
+      "id": "estimate-6b087ea52cbb4e",
+      "name": "S BEACON ST",
+      "ends": [
+        [
+          13834,
+          -8017
+        ],
+        [
+          14014,
+          -7834
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "beacon-alton-end",
+          "ft": 0
+        },
+        {
+          "end": "beacon-santa-fe-end",
+          "ft": 0
+        }
+      ]
+    },
+    {
+      "id": "estimate-813558cddececb",
+      "name": "S BEACON ST",
+      "ends": [
+        [
+          14374,
+          -7652
+        ],
+        [
+          16317,
+          -5666
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "beacon-ash-end",
+          "ft": 311.13
+        },
+        {
+          "end": "beacon-east-grand-end",
+          "ft": 289.21
+        }
+      ]
+    }
+  ],
+  "unmatched": {
+    "pavement": [
+      88543,
+      42486,
+      68686,
+      30416,
+      64063,
+      30390,
+      41090,
+      41091,
+      29964,
+      29498,
+      88544,
+      42241,
+      42240,
+      29499,
+      29289,
+      88316
+    ],
+    "ways": [
+      9969434,
+      1167565456
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "northwest to southeast",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "beacon-swiss",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "Follow p47-beacon and 5c10da3eb44474 with route 20 and 22 stops. Check the Bryan name and Live Oak extension on 1947 plats. Exclude the unconfirmed 1200 block.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beacon-gaston",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "Follow p47-beacon and 5c10da3eb44474 with route 20 and 22 stops. Check the Bryan name and Live Oak extension on 1947 plats. Exclude the unconfirmed 1200 block.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beacon-junius",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "Use east-beacon. Construction year 1947 has no month. Check acceptance records before using the 24 ft reading for March.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beacon-worth",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "Use east-beacon and e9c54ddb424dc4 with routes 3 and 4. Check both faces and track spacing against ordinance index p.28 and track sheets. No 1969 lanes assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beacon-tremont",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "Use east-beacon and e9c54ddb424dc4 with routes 3 and 4. Check both faces and track spacing against ordinance index p.28 and track sheets. No 1969 lanes assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beacon-victor",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "Use east-beacon and e9c54ddb424dc4 with routes 3 and 4. Check both faces and track spacing against ordinance index p.28 and track sheets. No 1969 lanes assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beacon-reiger",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "Use east-beacon and e9c54ddb424dc4 with routes 3 and 4. Check both faces and track spacing against ordinance index p.28 and track sheets. No 1969 lanes assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beacon-columbia",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "Use east-beacon and e9c54ddb424dc4 with routes 3 and 4. Check both faces and track spacing against ordinance index p.28 and track sheets. No 1969 lanes assumed.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beacon-east-side",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beacon-alton",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beacon-santa-fe",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beacon-ash",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beacon-lindsley",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beacon-gurley",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beacon-philip",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "Use one later alignment as a guide, excluding the Abrams split and Graham branch. Check both faces, Santa Fe grade and the Ash approach against rail plans and ordinance index pp.32,39,40,45,199. No 1968 lanes inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "beacon-east-grand",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ lists North and South Beacon Avenue, beyond Swiss and to East Grand. Compare 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1054/ at 416 South. Dallas now uses Street.",
+      "note": "End at the directory crossing near the fire station (index p.39). Check the 1967 Samuell extension against highway plans before moving the end.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "beacon-swiss",
+      "from": "beacon-swiss-start",
+      "to": "beacon-swiss-end",
+      "trace": [
+        [
+          10841,
+          -11150
+        ],
+        [
+          10964,
+          -11024
+        ],
+        [
+          11127,
+          -10857
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [
+          "estimate-5c10da3eb44474",
+          "estimate-d2cacd19c16860"
+        ]
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        0,
+        409.44
+      ],
+      "section": {
+        "block": "Bryan Parkway to Swiss",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88317,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 29696,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 278121524,
+            "type": "tertiary"
+          },
+          {
+            "id": 1123555262,
+            "type": "tertiary"
+          },
+          {
+            "id": 1123555260,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88317,
+          29696
+        ],
+        "ways": [
+          278121524,
+          1123555262,
+          1123555260
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beacon-gaston",
+      "from": "beacon-gaston-start",
+      "to": "beacon-gaston-end",
+      "trace": [
+        [
+          11127,
+          -10857
+        ],
+        [
+          11589,
+          -10388
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-5c10da3eb44474",
+          "estimate-d2cacd19c16860"
+        ],
+        [
+          "bus-gaston-7",
+          "east-beacon",
+          "east-gaston",
+          "estimate-5c10da3eb44474"
+        ]
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        409.44,
+        1067.78
+      ],
+      "section": {
+        "block": "Swiss to Gaston",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44321,
+            "year": 2014,
+            "widthFt": 26
+          },
+          {
+            "id": 88318,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 29394,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 278121524,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44321,
+          88318,
+          29394
+        ],
+        "ways": [
+          278121524
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beacon-junius",
+      "from": "beacon-junius-start",
+      "to": "beacon-junius-end",
+      "trace": [
+        [
+          11589,
+          -10388
+        ],
+        [
+          12010,
+          -9960
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "bus-gaston-7",
+          "east-beacon",
+          "east-gaston",
+          "estimate-5c10da3eb44474"
+        ],
+        [
+          "east-beacon",
+          "east-junius-east"
+        ]
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        1067.78,
+        1668.13
+      ],
+      "section": {
+        "block": "Gaston to Junius",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88319,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 29212,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 278121524,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88319,
+          29212
+        ],
+        "ways": [
+          278121524
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beacon-worth",
+      "from": "beacon-worth-start",
+      "to": "beacon-worth-end",
+      "trace": [
+        [
+          12010,
+          -9960
+        ],
+        [
+          12266,
+          -9698
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "east-beacon",
+          "east-junius-east"
+        ],
+        [
+          "east-beacon",
+          "east-worth-east"
+        ]
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        1668.13,
+        2034.44
+      ],
+      "section": {
+        "block": "Junius to Worth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88320,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 29794,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 278121524,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88320,
+          29794
+        ],
+        "ways": [
+          278121524
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beacon-tremont",
+      "from": "beacon-tremont-start",
+      "to": "beacon-tremont-end",
+      "trace": [
+        [
+          12266,
+          -9698
+        ],
+        [
+          12524,
+          -9434
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "east-beacon",
+          "east-worth-east"
+        ],
+        [
+          "east-beacon",
+          "east-tremont-east"
+        ]
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        2034.44,
+        2403.57
+      ],
+      "section": {
+        "block": "Worth to Tremont",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88321,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 29959,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 278121524,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88321,
+          29959
+        ],
+        "ways": [
+          278121524
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beacon-victor",
+      "from": "beacon-victor-start",
+      "to": "beacon-victor-end",
+      "trace": [
+        [
+          12524,
+          -9434
+        ],
+        [
+          12785,
+          -9170
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "east-beacon",
+          "east-tremont-east"
+        ],
+        [
+          "east-beacon",
+          "east-victor-east",
+          "estimate-e9c54ddb424dc4"
+        ]
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        2403.57,
+        2774.81
+      ],
+      "section": {
+        "block": "Tremont to Victor",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88322,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 30052,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 278121524,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88322,
+          30052
+        ],
+        "ways": [
+          278121524
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beacon-reiger",
+      "from": "beacon-reiger-start",
+      "to": "beacon-reiger-end",
+      "trace": [
+        [
+          12785,
+          -9170
+        ],
+        [
+          13037,
+          -8909
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "east-beacon",
+          "east-victor-east",
+          "estimate-e9c54ddb424dc4"
+        ],
+        [
+          "estimate-3eabfda07d5fcd",
+          "estimate-e9c54ddb424dc4"
+        ]
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        2774.81,
+        3137.61
+      ],
+      "section": {
+        "block": "Victor to Reiger",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88323,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 30127,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 278121524,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88323,
+          30127
+        ],
+        "ways": [
+          278121524
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beacon-columbia",
+      "from": "beacon-columbia-start",
+      "to": "beacon-columbia-end",
+      "trace": [
+        [
+          13037,
+          -8909
+        ],
+        [
+          13335,
+          -8603
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-3eabfda07d5fcd",
+          "estimate-e9c54ddb424dc4"
+        ],
+        [
+          "estimate-e9c54ddb424dc4"
+        ]
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        3137.61,
+        3564.74
+      ],
+      "section": {
+        "block": "Reiger to Columbia",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 42529,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 42528,
+            "year": 2025,
+            "widthFt": 27
+          }
+        ],
+        "access": [
+          {
+            "id": 1053249726,
+            "type": "tertiary"
+          },
+          {
+            "id": 1167565457,
+            "type": "tertiary"
+          },
+          {
+            "id": 9956847,
+            "type": "tertiary"
+          },
+          {
+            "id": 278121524,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42529,
+          42528
+        ],
+        "ways": [
+          1053249726,
+          1167565457,
+          9956847,
+          278121524
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beacon-east-side",
+      "from": "beacon-east-side-start",
+      "to": "beacon-east-side-end",
+      "trace": [
+        [
+          13335,
+          -8517
+        ],
+        [
+          13571,
+          -8273
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-597a2f46f55367"
+        ],
+        [
+          "estimate-2bf09a97b6a01d",
+          "estimate-597a2f46f55367"
+        ]
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        3564.74,
+        3904.2
+      ],
+      "section": {
+        "block": "Columbia south approach to East Side",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88545,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 30077,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1069844378,
+            "type": "tertiary"
+          },
+          {
+            "id": 1069844376,
+            "type": "tertiary"
+          },
+          {
+            "id": 1167565458,
+            "type": "tertiary"
+          },
+          {
+            "id": 1069844375,
+            "type": "tertiary"
+          },
+          {
+            "id": 9969432,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88545,
+          30077
+        ],
+        "ways": [
+          1069844378,
+          1069844376,
+          1167565458,
+          1069844375,
+          9969432
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beacon-alton",
+      "from": "beacon-alton-start",
+      "to": "beacon-alton-end",
+      "trace": [
+        [
+          13571,
+          -8273
+        ],
+        [
+          13701,
+          -8141
+        ],
+        [
+          13834,
+          -8017
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-2bf09a97b6a01d",
+          "estimate-597a2f46f55367"
+        ],
+        [
+          "estimate-597a2f46f55367"
+        ],
+        [
+          "estimate-6b087ea52cbb4e"
+        ]
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        3904.2,
+        4271.31
+      ],
+      "section": {
+        "block": "East Side to Alton",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30338,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 30296,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 278121531,
+            "type": "tertiary"
+          },
+          {
+            "id": 1069844379,
+            "type": "tertiary"
+          },
+          {
+            "id": 278121530,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30338,
+          30296
+        ],
+        "ways": [
+          278121531,
+          1069844379,
+          278121530
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beacon-santa-fe",
+      "from": "beacon-santa-fe-start",
+      "to": "beacon-santa-fe-end",
+      "trace": [
+        [
+          13834,
+          -8017
+        ],
+        [
+          14014,
+          -7834
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-6b087ea52cbb4e"
+        ],
+        [
+          "estimate-6b087ea52cbb4e",
+          "estimate-9991125b21fec3"
+        ]
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        4271.31,
+        4527.99
+      ],
+      "section": {
+        "block": "Alton to Santa Fe",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30394,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 278121528,
+            "type": "tertiary"
+          },
+          {
+            "id": 1069844380,
+            "type": "tertiary"
+          },
+          {
+            "id": 1167565464,
+            "type": "tertiary"
+          },
+          {
+            "id": 1069844381,
+            "type": "tertiary"
+          },
+          {
+            "id": 278121530,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30394
+        ],
+        "ways": [
+          278121528,
+          1069844380,
+          1167565464,
+          1069844381,
+          278121530
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beacon-ash",
+      "from": "beacon-ash-start",
+      "to": "beacon-ash-end",
+      "trace": [
+        [
+          14014,
+          -7834
+        ],
+        [
+          14246,
+          -7726
+        ],
+        [
+          14374,
+          -7652
+        ],
+        [
+          14595,
+          -7433
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-6b087ea52cbb4e",
+          "estimate-9991125b21fec3"
+        ],
+        [],
+        [
+          "estimate-813558cddececb"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        4527.99,
+        5242.88
+      ],
+      "section": {
+        "block": "Santa Fe to Ash",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30356,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 30417,
+            "year": 2025,
+            "widthFt": 45
+          },
+          {
+            "id": 30461,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1413296324,
+            "type": "tertiary"
+          },
+          {
+            "id": 9944059,
+            "type": "residential"
+          },
+          {
+            "id": 1413296325,
+            "type": "tertiary"
+          },
+          {
+            "id": 278121529,
+            "type": "tertiary"
+          },
+          {
+            "id": 1075800717,
+            "type": "tertiary"
+          },
+          {
+            "id": 278121528,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30356,
+          30417,
+          30461
+        ],
+        "ways": [
+          1413296324,
+          9944059,
+          1413296325,
+          278121529,
+          1075800717,
+          278121528
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beacon-lindsley",
+      "from": "beacon-lindsley-start",
+      "to": "beacon-lindsley-end",
+      "trace": [
+        [
+          14595,
+          -7433
+        ],
+        [
+          15091.794,
+          -6923.211
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "car-mount-1",
+          "estimate-813558cddececb"
+        ]
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        5242.88,
+        5954.7
+      ],
+      "section": {
+        "block": "Ash to Lindsley",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 43407,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 43408,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 278121525,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43407,
+          43408
+        ],
+        "ways": [
+          278121525
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beacon-gurley",
+      "from": "beacon-gurley-start",
+      "to": "beacon-gurley-end",
+      "trace": [
+        [
+          15091.794,
+          -6923.211
+        ],
+        [
+          15575,
+          -6424
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "car-mount-1",
+          "estimate-813558cddececb"
+        ],
+        [
+          "estimate-813558cddececb",
+          "estimate-a0966a5ddc9075"
+        ]
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        5954.7,
+        6649.47
+      ],
+      "section": {
+        "block": "Lindsley to Gurley",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 43409,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 42822,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 278121527,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43409,
+          42822
+        ],
+        "ways": [
+          278121527
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beacon-philip",
+      "from": "beacon-philip-start",
+      "to": "beacon-philip-end",
+      "trace": [
+        [
+          15575,
+          -6424
+        ],
+        [
+          15816,
+          -6178
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-813558cddececb",
+          "estimate-a0966a5ddc9075"
+        ],
+        []
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        6649.47,
+        6993.85
+      ],
+      "section": {
+        "block": "Gurley to Philip",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30557,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 278121527,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30557
+        ],
+        "ways": [
+          278121527
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "beacon-east-grand",
+      "from": "beacon-east-grand-start",
+      "to": "beacon-east-grand-end",
+      "trace": [
+        [
+          15816,
+          -6178
+        ],
+        [
+          16113,
+          -5871
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft estimate from p47-beacon extended along the avenue. Walks, grade, curbs and traffic rules remain uncertain.",
+      "stationFt": [
+        6993.85,
+        7421
+      ],
+      "section": {
+        "block": "Philip to East Grand",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30913,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 88546,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 278121526,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30913,
+          88546
+        ],
+        "ways": [
+          278121526
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "beacon-columbia-end",
+      "to": "beacon-east-side-start",
+      "ft": 86,
+      "reason": "Columbia approaches are 86 ft apart in the model. Verify track geometry before connecting them."
+    }
+  ]
+}
