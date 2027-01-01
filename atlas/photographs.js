@@ -43,7 +43,7 @@ function createPhotoPages({views,sites},buildings){
   }
  }
 
- const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':v.id==='elm-f043'?'Seating diagram':v.id==='elm-f042'?'Counter diagram':'Source record'
+ const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':v.id==='elm-f036'?'Balcony diagram':v.id==='elm-f044'?'Lobby diagram':v.id==='elm-f043'?'Seating diagram':v.id==='elm-f042'?'Counter diagram':'Source record'
  const art=v=>v.preview||v.original||v.thumb
  // F005. A schematic of visible relationships only. No survey or model coordinates.
  function lobbyStair(small=false){
@@ -158,7 +158,39 @@ function createPhotoPages({views,sites},buildings){
    </g>`}
   </svg>`
  }
- const slip=v=>v.id==='elm-f043'?palaceHall(true):v.id==='elm-f042'?popcorn(true):v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
+ // F044. Illustrate the early lobby independently of the street entrance.
+ function palaceLobby(small=false){
+  return `<svg class="phStair" viewBox="0 0 480 310" ${small?'aria-hidden="true"':'role="img" aria-label="Lobby diagram. Floor bands and queue posts lead toward three transoms. A chandelier hangs beside the arched bays."'}>
+   <rect width="480" height="310" fill="#183b40"/>
+   <path fill="#326361" d="M0 0H480L285 92H87Z"/>
+   <path fill="#527e76" d="M0 0L87 92V183L0 282ZM480 0L285 92V183L480 273Z"/>
+   <path d="M0 0L87 92H285L480 0M0 10L87 100H285L480 12" fill="none" stroke="#d6b371" stroke-width="3"/>
+   <g stroke="#e2bd79" stroke-width="3">
+    ${[99,158,217].map(x=>`<path d="M${x} 183V111h54v72" fill="#112d34"/><path d="M${x} 111h54v18h-54Z" fill="#4a7674"/>`).join('')}
+    <path fill="#14373b" d="M26 222V96Q44 62 63 117V192ZM321 188V118Q339 79 357 111V199ZM395 211V103Q431 27 467 70V233Z"/>
+    <circle cx="375" cy="91" r="8" fill="#e7cc8d"/>
+   </g>
+   <path fill="#eddab1" d="M0 274L87 183H285L480 266V310H0Z"/>
+   <path fill="#836045" d="M12 310L93 183H98L28 310ZM198 310L151 183H156L212 310ZM262 310L170 183H175L278 310ZM449 310L223 183H229L468 310Z"/>
+   <g stroke="#183b40" stroke-linecap="round">
+    ${[[195,159,190,2],[218,165,201,3],[257,176,229,4],[333,196,283,6]].map(([x,y,z,w])=>`<path d="M${x} ${y}V${z}m${-w*1.6} 0h${w*3.2}" stroke-width="${w}"/><circle cx="${x}" cy="${y}" r="${w}" fill="#d9a54f"/>`).join('')}
+   </g>
+   <g stroke="#e6bc6d" stroke-width="3" fill="#fff3c7">
+    <path fill="none" d="M283 0V70M252 51Q283 92 314 51M267 42Q283 99 299 42"/>
+    ${[[252,49],[267,41],[283,34],[299,41],[314,49]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6"/>`).join('')}
+    <path d="M278 73l5 10 5-10Z"/>
+   </g>
+   ${small?'':`<g font-family="Georgia,serif" font-size="17" fill="#fff3d6">
+    <rect x="65" y="38" width="154" height="32" rx="3" fill="#183b40"/>
+    <text x="142" y="60" text-anchor="middle">Three transoms</text>
+    <path d="M144 70V116" stroke="#fff3d6" stroke-width="2"/>
+    <rect x="76" y="247" width="141" height="32" rx="3" fill="#183b40"/>
+    <text x="146" y="269" text-anchor="middle">Queue posts</text>
+    <path d="M217 255L253 224" stroke="#183b40" stroke-width="2"/>
+   </g>`}
+  </svg>`
+ }
+ const slip=v=>v.id==='elm-f044'?palaceLobby(true):v.id==='elm-f043'?palaceHall(true):v.id==='elm-f042'?popcorn(true):v.id==='elm-f036'?auditorium(true):v.id==='elm-f005'?lobbyStair(true):`<span class="phSlip">${esc(v.id.slice(4).toUpperCase())}<small>${esc(v.kind)}</small></span>`
  const card=(v,origin='')=>`<a class="phCard" href="#${v.route}" data-entity="${v.route}" data-ph-from="${origin}">
   <span class="phPrint">${art(v)?`<img loading="lazy" alt="" src="${art(v)}">`:slip(v)}<b>${label(v)}</b></span>
   <span class="phMeta">${esc(v.date)} · ${v.seen.length?v.seen.length+(v.seen.length===1?' building':' buildings'):'No building links'}</span>
@@ -256,6 +288,7 @@ const tip=([key,x,y,hint],i)=>`<aside hidden class="phTip" aria-label="${esc(nam
     <p class="phHint" role="status"></p>
     ${v.id==='elm-f005'?`<figure class="phStairStudy">${lobbyStair()}<figcaption>Reading the 1920s stair · Diagram only. The step count and dimensions are illustrative.</figcaption></figure>`:''}
     ${v.id==='elm-f036'?`<figure class="phStairStudy">${auditorium()}<figcaption>Facing the audience · The dots show where people sit. The spacing, colors and number of seats are illustrative.</figcaption></figure>`:''}
+    ${v.id==='elm-f044'?`<figure class="phStairStudy">${palaceLobby()}<figcaption>Lobby diagram · The dark bands show the direction of the floor pattern in 1921. Colors and dimensions are illustrative. The position of the later street doors remains uncertain in this view.</figcaption></figure>`:''}
     ${v.id==='elm-f043'?`<figure class="phStairStudy">${palaceHall()}<figcaption>Seating diagram · The rows curve away from the balcony toward the far wall. Colors, spacing and the number of seats are illustrative. The 1947 floor plan remains unknown.</figcaption></figure>`:''}
     ${v.id==='elm-f042'?`<figure class="phStairStudy">${popcorn()}<figcaption>Counter diagram · The tray, bin and drawer show how the counter worked. The colors and proportions are illustrative. Its position in the theater is unknown.</figcaption></figure>`:''}
     <div class="phInfo"><div><h2>${v.model?'What to compare':'Look closer'}</h2><p>${esc(v.look)}</p><p>${esc(v.caveat)}</p>
