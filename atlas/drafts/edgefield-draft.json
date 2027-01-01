@@ -1,0 +1,2137 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      62160,
+      49501,
+      62161,
+      94578,
+      108720,
+      94568,
+      94574,
+      94576,
+      61763,
+      94566,
+      94571,
+      60618,
+      61343,
+      61344,
+      61845,
+      61839,
+      94581,
+      94565,
+      61866,
+      61149,
+      61875,
+      61885,
+      61138,
+      53777,
+      61783,
+      53929,
+      53938,
+      53785,
+      61363,
+      61360,
+      67812,
+      60783,
+      60842,
+      87160,
+      94563,
+      60799,
+      88556,
+      87159,
+      60884,
+      89974,
+      61447,
+      61717,
+      61645,
+      61472,
+      61644,
+      94560,
+      61638,
+      90001,
+      89975,
+      61456,
+      61119,
+      60341,
+      61489,
+      61486,
+      61609,
+      60902,
+      89981,
+      89977,
+      89996,
+      60334,
+      89998
+    ],
+    "ways": [
+      10001861,
+      599521474,
+      673651206,
+      91242461,
+      91242345,
+      599521483,
+      1109212222,
+      1109212186,
+      90285665,
+      673651209,
+      10001863,
+      599564457
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "north to south",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "edgefield-stafford",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Route 35 and the Commerce intersection in 1944–45 support going beyond Stafford. Check both faces on West Dallas plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-walmsley",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Route 35 and the Commerce intersection in 1944–45 support going beyond Stafford. Check both faces on West Dallas plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-flanders",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Route 35 and the Commerce intersection in 1944–45 support going beyond Stafford. Check both faces on West Dallas plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-castle",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Route 35 and the Commerce intersection in 1944–45 support going beyond Stafford. Check both faces on West Dallas plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-fort-worth-east-approach",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Route 35 and the Commerce intersection in 1944–45 support going beyond Stafford. Check both faces on West Dallas plats.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-clinton",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Study line only through the 1966 turnpike works. Check the pre-turnpike alignment on bridge sheets before joining either offset. Exclude freeway lanes.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-kessler-north-approach",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Study line only through the 1966 turnpike works. Check the pre-turnpike alignment on bridge sheets before joining either offset. Exclude freeway lanes.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-belleau",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. Exclude alternate spur 49501. Tenth divides the directional names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-colorado",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. Exclude alternate spur 49501. Tenth divides the directional names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-temple",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. Exclude alternate spur 49501. Tenth divides the directional names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-stewart",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. Exclude alternate spur 49501. Tenth divides the directional names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-green",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. Exclude alternate spur 49501. Tenth divides the directional names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-kings-highway",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. Exclude alternate spur 49501. Tenth divides the directional names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-taft",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. Exclude alternate spur 49501. Tenth divides the directional names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-ranier",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. Exclude alternate spur 49501. Tenth divides the directional names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-davis",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. Exclude alternate spur 49501. Tenth divides the directional names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-seventh",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. Exclude alternate spur 49501. Tenth divides the directional names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-eighth",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. Exclude alternate spur 49501. Tenth divides the directional names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-ninth",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. Exclude alternate spur 49501. Tenth divides the directional names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-tenth",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. Exclude alternate spur 49501. Tenth divides the directional names.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-jefferson",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. The listing continues beyond Nolte. Check 1949 paving and the Elmwood subdivision before extending toward Illinois. Later Kiest addresses do not date this road.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-wentworth",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. The listing continues beyond Nolte. Check 1949 paving and the Elmwood subdivision before extending toward Illinois. Later Kiest addresses do not date this road.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-twelfth",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. The listing continues beyond Nolte. Check 1949 paving and the Elmwood subdivision before extending toward Illinois. Later Kiest addresses do not date this road.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-brooklyn",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. The listing continues beyond Nolte. Check 1949 paving and the Elmwood subdivision before extending toward Illinois. Later Kiest addresses do not date this road.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-burlington",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. The listing continues beyond Nolte. Check 1949 paving and the Elmwood subdivision before extending toward Illinois. Later Kiest addresses do not date this road.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-clarendon",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. The listing continues beyond Nolte. Check 1949 paving and the Elmwood subdivision before extending toward Illinois. Later Kiest addresses do not date this road.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "edgefield-nolte",
+      "sheets": "1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.",
+      "note": "Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets. The listing continues beyond Nolte. Check 1949 paving and the Elmwood subdivision before extending toward Illinois. Later Kiest addresses do not date this road.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "edgefield-stafford",
+      "from": "edgefield-stafford-start",
+      "to": "edgefield-stafford-end",
+      "trace": [
+        [
+          -12807.076,
+          1787.34
+        ],
+        [
+          -12807.967,
+          1833.551
+        ],
+        [
+          -12810.211,
+          1875.177
+        ],
+        [
+          -12813.715,
+          1900.575
+        ],
+        [
+          -12819.801,
+          1929.721
+        ],
+        [
+          -12829.268,
+          1960.795
+        ],
+        [
+          -12837.075,
+          1981.026
+        ],
+        [
+          -12849.338,
+          2006.787
+        ],
+        [
+          -12865.844,
+          2038.116
+        ],
+        [
+          -12895.873,
+          2093.278
+        ],
+        [
+          -12906.907,
+          2116.274
+        ],
+        [
+          -12922.06,
+          2153.971
+        ],
+        [
+          -12929.437,
+          2175.475
+        ],
+        [
+          -12938.258,
+          2209.533
+        ],
+        [
+          -12944.098,
+          2248.867
+        ],
+        [
+          -12946.158,
+          2277.394
+        ],
+        [
+          -12947.264,
+          2399.034
+        ],
+        [
+          -12943.238,
+          2603.562
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 65474. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        0,
+        842.87
+      ],
+      "section": {
+        "block": "West Commerce to Stafford",
+        "provisionalFt": 22,
+        "readings": [
+          {
+            "id": 65474,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 65473,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 665293255,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          65474,
+          65473
+        ],
+        "ways": [
+          665293255
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-walmsley",
+      "from": "edgefield-walmsley-start",
+      "to": "edgefield-walmsley-end",
+      "trace": [
+        [
+          -12943.238,
+          2603.562
+        ],
+        [
+          -12943.606,
+          2974.559
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 48198. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        842.87,
+        1213.86
+      ],
+      "section": {
+        "block": "Stafford to Walmsley",
+        "provisionalFt": 22,
+        "readings": [
+          {
+            "id": 48198,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 665293255,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48198
+        ],
+        "ways": [
+          665293255
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-flanders",
+      "from": "edgefield-flanders-start",
+      "to": "edgefield-flanders-end",
+      "trace": [
+        [
+          -12943.606,
+          2974.559
+        ],
+        [
+          -12941.24,
+          3343.954
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 48833. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        1213.86,
+        1583.27
+      ],
+      "section": {
+        "block": "Walmsley to Flanders",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 48833,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 665293255,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48833
+        ],
+        "ways": [
+          665293255
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-castle",
+      "from": "edgefield-castle-start",
+      "to": "edgefield-castle-end",
+      "trace": [
+        [
+          -12941.24,
+          3343.954
+        ],
+        [
+          -12936.906,
+          3708.838
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 48866. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        1583.27,
+        1948.18
+      ],
+      "section": {
+        "block": "Flanders to Castle",
+        "provisionalFt": 28,
+        "readings": [
+          {
+            "id": 48866,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 9980369,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48866
+        ],
+        "ways": [
+          9980369
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-fort-worth-east-approach",
+      "from": "edgefield-fort-worth-east-approach-start",
+      "to": "edgefield-fort-worth-east-approach-end",
+      "trace": [
+        [
+          -12936.906,
+          3708.838
+        ],
+        [
+          -12935.799,
+          3991.161
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 48728. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        1948.18,
+        2230.5
+      ],
+      "section": {
+        "block": "Castle to Fort Worth east approach",
+        "provisionalFt": 22,
+        "readings": [
+          {
+            "id": 48728,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 9980369,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          48728
+        ],
+        "ways": [
+          9980369
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-clinton",
+      "from": "edgefield-clinton-start",
+      "to": "edgefield-clinton-end",
+      "trace": [
+        [
+          -13260.528,
+          4178.005
+        ],
+        [
+          -13252.69,
+          4204.24
+        ],
+        [
+          -13251.829,
+          4375.402
+        ],
+        [
+          -13247.649,
+          4554.605
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 61294. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        2230.5,
+        2608.3
+      ],
+      "section": {
+        "block": "Fort Worth west approach to Clinton",
+        "provisionalFt": 34,
+        "readings": [
+          {
+            "id": 61294,
+            "year": 2025,
+            "widthFt": 34
+          }
+        ],
+        "access": [
+          {
+            "id": 9972954,
+            "type": "tertiary"
+          },
+          {
+            "id": 1305127437,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61294
+        ],
+        "ways": [
+          9972954,
+          1305127437
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-kessler-north-approach",
+      "from": "edgefield-kessler-north-approach-start",
+      "to": "edgefield-kessler-north-approach-end",
+      "trace": [
+        [
+          -13247.649,
+          4554.605
+        ],
+        [
+          -13243.438,
+          4705.063
+        ],
+        [
+          -13242.547,
+          4748.29
+        ],
+        [
+          -13241.717,
+          4786.86
+        ],
+        [
+          -13233.91,
+          5156.802
+        ],
+        [
+          -13233.265,
+          5186.784
+        ],
+        [
+          -13231.574,
+          5267.671
+        ],
+        [
+          -13229.761,
+          5455.353
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 48658. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        2608.3,
+        3509.24
+      ],
+      "section": {
+        "block": "Clinton to Kessler north approach",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 61298,
+            "year": 2023,
+            "widthFt": 34
+          },
+          {
+            "id": 48658,
+            "year": 2017,
+            "widthFt": 36
+          },
+          {
+            "id": 87400,
+            "year": 2017,
+            "widthFt": 36
+          },
+          {
+            "id": 61303,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 85478,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 61304,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1426883923,
+            "type": "tertiary"
+          },
+          {
+            "id": 9980363,
+            "type": "tertiary"
+          },
+          {
+            "id": 590982522,
+            "type": "tertiary"
+          },
+          {
+            "id": 25845814,
+            "type": "tertiary"
+          },
+          {
+            "id": 601517163,
+            "type": "tertiary"
+          },
+          {
+            "id": 1442198890,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61298,
+          48658,
+          87400,
+          61303,
+          85478,
+          61304
+        ],
+        "ways": [
+          1426883923,
+          9980363,
+          590982522,
+          25845814,
+          601517163,
+          1442198890
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-belleau",
+      "from": "edgefield-belleau-start",
+      "to": "edgefield-belleau-end",
+      "trace": [
+        [
+          -13442.394,
+          5701.143
+        ],
+        [
+          -13450.232,
+          5731.635
+        ],
+        [
+          -13456.871,
+          5767.112
+        ],
+        [
+          -13461.02,
+          5799.969
+        ],
+        [
+          -13461.911,
+          5836.61
+        ],
+        [
+          -13461.727,
+          5862.263
+        ],
+        [
+          -13460.129,
+          5882.639
+        ],
+        [
+          -13457.854,
+          5902.179
+        ],
+        [
+          -13454.719,
+          5924.083
+        ],
+        [
+          -13449.033,
+          5952.319
+        ],
+        [
+          -13443.746,
+          5973.969
+        ],
+        [
+          -13438.583,
+          5990.525
+        ],
+        [
+          -13428.685,
+          6018.361
+        ],
+        [
+          -13415.315,
+          6050.927
+        ],
+        [
+          -13399.394,
+          6079.672
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 61313. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        3509.24,
+        3900.51
+      ],
+      "section": {
+        "block": "Kessler south approach to Belleau",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 61313,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 599564459,
+            "type": "residential"
+          },
+          {
+            "id": 9980366,
+            "type": "residential"
+          },
+          {
+            "id": 738606001,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61313
+        ],
+        "ways": [
+          599564459,
+          9980366,
+          738606001
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-colorado",
+      "from": "edgefield-colorado-start",
+      "to": "edgefield-colorado-end",
+      "trace": [
+        [
+          -13399.394,
+          6079.672
+        ],
+        [
+          -13334.387,
+          6174.823
+        ],
+        [
+          -13298.518,
+          6230.239
+        ],
+        [
+          -13270.886,
+          6271.065
+        ],
+        [
+          -13242.024,
+          6316.002
+        ],
+        [
+          -13228.685,
+          6337.543
+        ],
+        [
+          -13216.36,
+          6358.793
+        ],
+        [
+          -13208.153,
+          6375.276
+        ],
+        [
+          -13200.131,
+          6396.271
+        ],
+        [
+          -13193.307,
+          6415.919
+        ],
+        [
+          -13187.529,
+          6452.488
+        ],
+        [
+          -13184.271,
+          6506.922
+        ],
+        [
+          -13186.638,
+          6603.819
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 88335. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        3900.51,
+        4484.54
+      ],
+      "section": {
+        "block": "Belleau to Colorado",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 88335,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 49219,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 599564459,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88335,
+          49219
+        ],
+        "ways": [
+          599564459
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-temple",
+      "from": "edgefield-temple-start",
+      "to": "edgefield-temple-end",
+      "trace": [
+        [
+          -13186.638,
+          6603.819
+        ],
+        [
+          -13192.047,
+          7381.98
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 49268. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        4484.54,
+        5262.72
+      ],
+      "section": {
+        "block": "Colorado to Temple",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 49268,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 738605998,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49268
+        ],
+        "ways": [
+          738605998
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-stewart",
+      "from": "edgefield-stewart-start",
+      "to": "edgefield-stewart-end",
+      "trace": [
+        [
+          -13192.047,
+          7381.98
+        ],
+        [
+          -13197.027,
+          8084.458
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 49524. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        5262.72,
+        5965.21
+      ],
+      "section": {
+        "block": "Temple to Stewart",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 49524,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 738605998,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49524
+        ],
+        "ways": [
+          738605998
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-green",
+      "from": "edgefield-green-start",
+      "to": "edgefield-green-end",
+      "trace": [
+        [
+          -13197.027,
+          8084.458
+        ],
+        [
+          -13203.819,
+          8618.866
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 68587. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        5965.21,
+        6499.66
+      ],
+      "section": {
+        "block": "Stewart to Green",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 68587,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1426883924,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          68587
+        ],
+        "ways": [
+          1426883924
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-kings-highway",
+      "from": "edgefield-kings-highway-start",
+      "to": "edgefield-kings-highway-end",
+      "trace": [
+        [
+          -13203.819,
+          8618.866
+        ],
+        [
+          -13205.418,
+          8682.906
+        ],
+        [
+          -13327.225,
+          8844.39
+        ],
+        [
+          -13336.753,
+          8856.761
+        ],
+        [
+          -13448.141,
+          8998.486
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 68959. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        6499.66,
+        6961.87
+      ],
+      "section": {
+        "block": "Green to Kings Highway",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 68959,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 88337,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 49746,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1426883924,
+            "type": "residential"
+          },
+          {
+            "id": 9980360,
+            "type": "residential"
+          },
+          {
+            "id": 1553769795,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          68959,
+          88337,
+          49746
+        ],
+        "ways": [
+          1426883924,
+          9980360,
+          1553769795
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-taft",
+      "from": "edgefield-taft-start",
+      "to": "edgefield-taft-end",
+      "trace": [
+        [
+          -13448.141,
+          8998.486
+        ],
+        [
+          -13564.785,
+          9151.746
+        ],
+        [
+          -13575.728,
+          9166.228
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Streetcar estimate from p47-taft. Track spacing and curbs unknown.",
+      "stationFt": [
+        6961.87,
+        7172.62
+      ],
+      "section": {
+        "block": "Kings Highway to Taft",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49794,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 88336,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9980362,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49794,
+          88336
+        ],
+        "ways": [
+          9980362
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-ranier",
+      "from": "edgefield-ranier-start",
+      "to": "edgefield-ranier-end",
+      "trace": [
+        [
+          -13575.728,
+          9166.228
+        ],
+        [
+          -13585.164,
+          9178.345
+        ],
+        [
+          -13587.991,
+          9183.548
+        ],
+        [
+          -13589.159,
+          9190.607
+        ],
+        [
+          -13589.467,
+          9209.164
+        ],
+        [
+          -13594.169,
+          9468.6
+        ],
+        [
+          -13598.165,
+          9717.119
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Streetcar estimate from p47-taft. Track spacing and curbs unknown.",
+      "stationFt": [
+        7172.62,
+        7727.64
+      ],
+      "section": {
+        "block": "Taft to Ranier",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49844,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9980362,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49844
+        ],
+        "ways": [
+          9980362
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-davis",
+      "from": "edgefield-davis-start",
+      "to": "edgefield-davis-end",
+      "trace": [
+        [
+          -13598.165,
+          9717.119
+        ],
+        [
+          -13604.066,
+          10218.416
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Streetcar estimate from p47-taft. Track spacing and curbs unknown.",
+      "stationFt": [
+        7727.64,
+        8228.98
+      ],
+      "section": {
+        "block": "Ranier to Davis",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49678,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 1426883928,
+            "type": "residential"
+          },
+          {
+            "id": 1161229912,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49678
+        ],
+        "ways": [
+          1426883928,
+          1161229912
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-seventh",
+      "from": "edgefield-seventh-start",
+      "to": "edgefield-seventh-end",
+      "trace": [
+        [
+          -13604.066,
+          10218.416
+        ],
+        [
+          -13604.066,
+          10221.727
+        ],
+        [
+          -13606.187,
+          10401.476
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Streetcar estimate from p47-taft. Track spacing and curbs unknown.",
+      "stationFt": [
+        8228.98,
+        8412.05
+      ],
+      "section": {
+        "block": "Davis to Seventh",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 61318,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1161229911,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61318
+        ],
+        "ways": [
+          1161229911
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-eighth",
+      "from": "edgefield-eighth-start",
+      "to": "edgefield-eighth-end",
+      "trace": [
+        [
+          -13606.187,
+          10401.476
+        ],
+        [
+          -13610.337,
+          10715.856
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 61353. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        8412.05,
+        8726.46
+      ],
+      "section": {
+        "block": "Seventh to Eighth",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 61353,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1161229911,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61353
+        ],
+        "ways": [
+          1161229911
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-ninth",
+      "from": "edgefield-ninth-start",
+      "to": "edgefield-ninth-end",
+      "trace": [
+        [
+          -13610.337,
+          10715.856
+        ],
+        [
+          -13614.209,
+          10978.348
+        ],
+        [
+          -13619.588,
+          11333.116
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 65540. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        8726.46,
+        9343.79
+      ],
+      "section": {
+        "block": "Eighth to Ninth",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 65540,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 65539,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1161229911,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          65540,
+          65539
+        ],
+        "ways": [
+          1161229911
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-tenth",
+      "from": "edgefield-tenth-start",
+      "to": "edgefield-tenth-end",
+      "trace": [
+        [
+          -13619.588,
+          11333.116
+        ],
+        [
+          -13625.828,
+          11804.103
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 50659. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        9343.79,
+        9814.81
+      ],
+      "section": {
+        "block": "Ninth to Tenth",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 50659,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1161229911,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50659
+        ],
+        "ways": [
+          1161229911
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-jefferson",
+      "from": "edgefield-jefferson-start",
+      "to": "edgefield-jefferson-end",
+      "trace": [
+        [
+          -13625.828,
+          11804.103
+        ],
+        [
+          -13627,
+          12106
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "estimate-8317df1e3b0371",
+          "estimate-e1ebc1e524e994"
+        ]
+      ],
+      "basis": "Modern pavement analogue from 60719. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        9814.81,
+        10116.71
+      ],
+      "section": {
+        "block": "Tenth to Jefferson",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 60719,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10001857,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60719
+        ],
+        "ways": [
+          10001857
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-wentworth",
+      "from": "edgefield-wentworth-start",
+      "to": "edgefield-wentworth-end",
+      "trace": [
+        [
+          -13627,
+          12106
+        ],
+        [
+          -13629.209,
+          12153.995
+        ],
+        [
+          -13634.803,
+          12533.215
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-8317df1e3b0371",
+          "estimate-e1ebc1e524e994"
+        ],
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 61424. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        10116.71,
+        10544.02
+      ],
+      "section": {
+        "block": "Jefferson to Wentworth",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 60723,
+            "year": 2008,
+            "widthFt": null
+          },
+          {
+            "id": 61424,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10001857,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60723,
+          61424
+        ],
+        "ways": [
+          10001857
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-twelfth",
+      "from": "edgefield-twelfth-start",
+      "to": "edgefield-twelfth-end",
+      "trace": [
+        [
+          -13634.803,
+          12533.215
+        ],
+        [
+          -13643.655,
+          13221.611
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 61434. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        10544.02,
+        11232.47
+      ],
+      "section": {
+        "block": "Wentworth to Twelfth",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 61434,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 10001857,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61434
+        ],
+        "ways": [
+          10001857
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-brooklyn",
+      "from": "edgefield-brooklyn-start",
+      "to": "edgefield-brooklyn-end",
+      "trace": [
+        [
+          -13643.655,
+          13221.611
+        ],
+        [
+          -13648.326,
+          13559.787
+        ],
+        [
+          -13653.152,
+          13931.802
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 61435. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        11232.47,
+        11942.73
+      ],
+      "section": {
+        "block": "Twelfth to Brooklyn",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 61435,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 60932,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 590332891,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61435,
+          60932
+        ],
+        "ways": [
+          590332891
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-burlington",
+      "from": "edgefield-burlington-start",
+      "to": "edgefield-burlington-end",
+      "trace": [
+        [
+          -13653.152,
+          13931.802
+        ],
+        [
+          -13657.64,
+          14156.598
+        ],
+        [
+          -13659.607,
+          14307.456
+        ],
+        [
+          -13664.832,
+          14704.505
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 61103. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        11942.73,
+        12715.52
+      ],
+      "section": {
+        "block": "Brooklyn to Burlington",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 61103,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 112454,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 60852,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 590332891,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          61103,
+          112454,
+          60852
+        ],
+        "ways": [
+          590332891
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-clarendon",
+      "from": "edgefield-clarendon-start",
+      "to": "edgefield-clarendon-end",
+      "trace": [
+        [
+          -13664.832,
+          14704.505
+        ],
+        [
+          -13668.028,
+          14932.794
+        ],
+        [
+          -13669.842,
+          15033.949
+        ],
+        [
+          -13677.464,
+          15500.569
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 94558. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        12715.52,
+        13511.69
+      ],
+      "section": {
+        "block": "Burlington to Clarendon",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 94558,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 62058,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 61463,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 738605997,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          94558,
+          62058,
+          61463
+        ],
+        "ways": [
+          738605997
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "edgefield-nolte",
+      "from": "edgefield-nolte-start",
+      "to": "edgefield-nolte-end",
+      "trace": [
+        [
+          -13677.464,
+          15500.569
+        ],
+        [
+          -13677.495,
+          15506.937
+        ],
+        [
+          -13677.372,
+          15955.618
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Modern pavement analogue from 67810. Period width, grade, traffic and walks unknown.",
+      "stationFt": [
+        13511.69,
+        13966.74
+      ],
+      "section": {
+        "block": "Clarendon to Nolte",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 67810,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90285639,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          67810
+        ],
+        "ways": [
+          90285639
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "edgefield-fort-worth-east-approach-end",
+      "to": "edgefield-clinton-start",
+      "ft": 374.65,
+      "reason": "Fort Worth Avenue offset. Check the two corners on the highway plat."
+    },
+    {
+      "from": "edgefield-kessler-north-approach-end",
+      "to": "edgefield-belleau-start",
+      "ft": 325,
+      "reason": "Kessler Parkway offset. Check the earlier bridge and creek alignment."
+    }
+  ]
+}

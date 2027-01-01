@@ -7,6 +7,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ edgefield:[null],
  second:[null],
  haskell:[null],
  bowen:[null],
@@ -42,7 +43,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['second','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['second','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
@@ -477,6 +478,37 @@ if(slug==='second'){
  checkDraftTie('forest','Trunk to Second',[11846,775],segments[9].trace.at(-1),1)
  for(const s of segments)s.basis='44 ft estimate from car-second-3, extended beyond the tracks. Curbs, walks, grade and traffic rules unknown.'
 }
+if(slug==='edgefield'){
+ direction='north to south'
+ const src='1944–45 p.1246 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/ versus 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1381/ (Stafford). Check D35, D53 and D608, routes 16, 33 and 35.'
+ const north='Route 35 and the Commerce intersection in 1944–45 support going beyond Stafford. Check both faces on West Dallas plats.'
+ const south='Use the Dallas alignment as a guide only. Verify both faces on Oak Cliff plats. Check the Seventh turn and Kings Highway terminal against track sheets.'
+ function leg(start,reverse,rows,note){
+  const path=id=>reverse?proxy(id).reverse():proxy(id)
+  let point=path(rows[0][1][0])[0],name=start
+  for(const [end,ids,width=30,control] of rows){
+   const trace=[point]
+   for(const id of ids){
+    const line=path(id)
+    assert(distance(trace.at(-1),line[0])<6,'Check seam at '+id)
+    trace.push(...line.slice(1))
+   }
+   if(control)trace[trace.length-1]=control
+   reach(end.toLowerCase().replaceAll(' ','-'),name+' to '+end,trace,width,src,note,ids)
+   segments.at(-1).basis=width===44?'Streetcar estimate from p47-taft. Track spacing and curbs unknown.':'Modern pavement analogue from '+ids.find(id=>city.pavement.find(p=>p.sb_id===id).width_ft===width)+'. Period width, grade, traffic and walks unknown.'
+   point=trace.at(-1)
+   name=end
+  }
+ }
+ leg('West Commerce',true,[['Stafford',[65474,65473],22],['Walmsley',[48198],22],['Flanders',[48833],28],['Castle',[48866],28],['Fort Worth east approach',[48728],22]],north)
+ leg('Fort Worth west approach',true,[['Clinton',[61294],34],['Kessler north approach',[61298,48658,87400,61303,85478,61304],36]],'Study line only through the 1966 turnpike works. Check the pre-turnpike alignment on bridge sheets before joining either offset. Exclude freeway lanes.')
+ leg('Kessler south approach',true,[['Belleau',[61313]],['Colorado',[88335,49219]],['Temple',[49268]],['Stewart',[49524]],['Green',[68587]],['Kings Highway',[68959,88337,49746]],['Taft',[49794,88336],44],['Ranier',[49844],44],['Davis',[49678],44],['Seventh',[61318],44],['Eighth',[61353]],['Ninth',[65540,65539]],['Tenth',[50659]]],south+' Exclude alternate spur 49501. Tenth divides the directional names.')
+ leg('Tenth',false,[['Jefferson',[60719],30,[-13627,12106]],['Wentworth',[60723,61424]],['Twelfth',[61434]],['Brooklyn',[61435,60932]],['Burlington',[61103,112454,60852]],['Clarendon',[94558,62058,61463]],['Nolte',[67810]]],south+' The listing continues beyond Nolte. Check 1949 paving and the Elmwood subdivision before extending toward Illinois. Later Kiest addresses do not date this road.')
+ checkDraftTie('jeffersonblvd','Clinton to Edgefield',[-13627,12106],segments.find(s=>s.id==='edgefield-jefferson').trace.at(-1),1)
+ assert.equal(segments.at(-1).block,'Clarendon to Nolte')
+ gaps[0].reason='Fort Worth Avenue offset. Check the two corners on the highway plat.'
+ gaps[1].reason='Kessler Parkway offset. Check the earlier bridge and creek alignment.'
+}
 const modern=compareStreet({id:'draft',segments,gaps},[],feet,city,osm)
 // Width proxies are pinned so an extract refresh cannot silently revise the model.
 const localSignal=name=>name.split('-').some(part=>part.trim().toLowerCase()===slug)
@@ -651,7 +683,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={edgefield:[374.65,325],second:[],haskell:[],bowen:[],forest:[],jeffersonblvd:[],mckinney:[],exposition:[],parry:[99.16,155.19],stone:[],prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)

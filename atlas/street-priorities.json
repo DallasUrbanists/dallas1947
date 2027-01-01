@@ -1414,7 +1414,7 @@
       "rank": 29,
       "group": 2,
       "street": "Edgefield",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         2,
@@ -1442,7 +1442,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "edgefield",
+      "note": "Compare Stafford and Commerce with route 35 and West Dallas plats. Resolve both offsets on pre-turnpike bridge plans. Check the Green spur and Seventh to Kings Highway against D53 and D608. Date the extension beyond Nolte on Elmwood plats and 1949 paving orders before using Illinois or Kiest.",
+      "visitor": {
+        "slug": "edgefield",
+        "name": "Edgefield Avenue",
+        "type": "Avenue",
+        "story": "Tenth Street divided North and South Edgefield. The 1944–45 directory records West Commerce, where a bus turned toward Walmsley. A later guide gives Stafford as the northern end. In Oak Cliff the avenue bent near Kings Highway and crossed Jefferson on its way to Clarendon.",
+        "limits": "The gaps at Fort Worth Avenue and Kessler Parkway mark uncertain connections. The turnpike came later. The directory continues beyond Nolte, where this map stops. The widths are estimates.",
+        "directory": {
+          "label": "1944–45 directory for both directions",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3023/"
+        }
+      }
     },
     {
       "rank": 30,

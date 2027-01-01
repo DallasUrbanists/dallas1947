@@ -263,3 +263,7 @@ Haskell plan 135.01 includes a detached fragment at Lemmon. Keep it in otherPath
 ### Check the road beyond a transit terminal
 
 Compare the last stop in both directions with the next directory heading and rural delivery addresses. At Second, Hatcher ends the car run but Dixon still has frontage. Keep a separate source for the extension and test the final approach independently of the track geometry.
+
+### Test opposite address directions and offsets separately
+
+Reverse the north-side pavement paths as whole records when working south through a numbering reset. Check every seam before combining vertices. At Edgefield the Fort Worth and Kessler offsets require separate legs. Do not count a transfer as roadway or carry the turnpike date back to 1947.
