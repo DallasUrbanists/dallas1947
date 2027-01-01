@@ -2387,7 +2387,7 @@
       "rank": 51,
       "group": 2,
       "street": "Tremont",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         3,
@@ -2407,7 +2407,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "tremont",
+      "note": "Compare the 4622 listing with Buckner Park lot lines. Check Henderson and Augusta offsets on Sanborn sheets. Fit the lost Ridgeway to Glasgow stretch and Slaughter crossing to D561, track plans and a pre-Abrams aerial. Locate 6347 relative to the Largent and Brookside forks on Junius Heights plats and test for a continuation beyond the 1941 city limit.",
+      "visitor": {
+        "slug": "tremont",
+        "name": "Tremont Street",
+        "type": "Street",
+        "story": "Tremont began at Buckner Park. Streetcars turned onto it at Beacon, passed Fulton and Lowell and turned again at Paulus. The street went farther. The 1941 guide lists homes through 6347 and names Largent. In 1955 the guide gave Brookside as the destination.",
+        "limits": "Watch for two short shifts at Henderson and Augusta. The line across what is now Abrams follows the old streetcar route between surviving blocks. Its exact path past Glasgow is uncertain. The drawing uses one branch at Largent and Brookside. The park entrance, the last lots and the choice of branch still need checking.",
+        "directory": {
+          "label": "1941 guide from Buckner Park to the 6300 block",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/"
+        }
+      }
     },
     {
       "rank": 52,

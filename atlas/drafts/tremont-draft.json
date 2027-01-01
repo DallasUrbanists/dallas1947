@@ -1,0 +1,1165 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      45477,
+      63321,
+      28637,
+      44305,
+      45128,
+      113477
+    ],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Buckner Park northeast to the Brookside approach",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "tremont-prairie",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1639/ . Beacon reverse https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ . Ordinance index pp.25,56,68,78. D35, D561 and routes 3 and 4.",
+      "note": "Use later lines on both faces. Check 4622 against the park edge and verify offsets along Henderson and Augusta. Exclude the distance along each side street.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tremont-fitzhugh",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1639/ . Beacon reverse https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ . Ordinance index pp.25,56,68,78. D35, D561 and routes 3 and 4.",
+      "note": "Use later lines on both faces. Check 4622 against the park edge and verify offsets along Henderson and Augusta. Exclude the distance along each side street.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tremont-collett",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1639/ . Beacon reverse https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ . Ordinance index pp.25,56,68,78. D35, D561 and routes 3 and 4.",
+      "note": "Use later lines on both faces. Check 4622 against the park edge and verify offsets along Henderson and Augusta. Exclude the distance along each side street.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tremont-munger",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1639/ . Beacon reverse https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ . Ordinance index pp.25,56,68,78. D35, D561 and routes 3 and 4.",
+      "note": "Use later lines on both faces. Check 4622 against the park edge and verify offsets along Henderson and Augusta. Exclude the distance along each side street.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tremont-henderson",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1639/ . Beacon reverse https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ . Ordinance index pp.25,56,68,78. D35, D561 and routes 3 and 4.",
+      "note": "Use later lines on both faces. Check 4622 against the park edge and verify offsets along Henderson and Augusta. Exclude the distance along each side street.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tremont-augusta",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1639/ . Beacon reverse https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ . Ordinance index pp.25,56,68,78. D35, D561 and routes 3 and 4.",
+      "note": "Use later lines on both faces. Check 4622 against the park edge and verify offsets along Henderson and Augusta. Exclude the distance along each side street.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tremont-beacon",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1639/ . Beacon reverse https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ . Ordinance index pp.25,56,68,78. D35, D561 and routes 3 and 4.",
+      "note": "Retain the Beacon tie and check both ends of the streetcar movement on D561. Do not infer a track beyond Paulus or take the Abrams spur.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tremont-fulton",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1639/ . Beacon reverse https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ . Ordinance index pp.25,56,68,78. D35, D561 and routes 3 and 4.",
+      "note": "Retain the Beacon tie and check both ends of the streetcar movement on D561. Do not infer a track beyond Paulus or take the Abrams spur.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tremont-lowell",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1639/ . Beacon reverse https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ . Ordinance index pp.25,56,68,78. D35, D561 and routes 3 and 4.",
+      "note": "Retain the Beacon tie and check both ends of the streetcar movement on D561. Do not infer a track beyond Paulus or take the Abrams spur.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tremont-ridgeway",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1639/ . Beacon reverse https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ . Ordinance index pp.25,56,68,78. D35, D561 and routes 3 and 4.",
+      "note": "Retain the Beacon tie and check both ends of the streetcar movement on D561. Do not infer a track beyond Paulus or take the Abrams spur.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tremont-glasgow",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1639/ . Beacon reverse https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ . Ordinance index pp.25,56,68,78. D35, D561 and routes 3 and 4.",
+      "note": "Interpolate car-junius-16 between the surviving approaches. Verify the earlier Glasgow turn on pre-Abrams aerials. Omit both present Abrams crossings. No surviving width assigned.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tremont-slaughter-vicinity",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1639/ . Beacon reverse https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ . Ordinance index pp.25,56,68,78. D35, D561 and routes 3 and 4.",
+      "note": "Retain the Beacon tie and check both ends of the streetcar movement on D561. Do not infer a track beyond Paulus or take the Abrams spur.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tremont-paulus",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1639/ . Beacon reverse https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ . Ordinance index pp.25,56,68,78. D35, D561 and routes 3 and 4.",
+      "note": "Retain the Beacon tie and check both ends of the streetcar movement on D561. Do not infer a track beyond Paulus or take the Abrams spur.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tremont-largent",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1639/ . Beacon reverse https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ . Ordinance index pp.25,56,68,78. D35, D561 and routes 3 and 4.",
+      "note": "Favor the eastern curves toward Brookside. Compare 6347 with the two forks on lot maps. Omit the western 13 ft branches 63321 and 45477. Check 1950 work dates.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "tremont-brookside-approach",
+      "sheets": "1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1362/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1639/ . Beacon reverse https://texashistory.unt.edu/ark:/67531/metapth806908/m1/2955/ . Ordinance index pp.25,56,68,78. D35, D561 and routes 3 and 4.",
+      "note": "Favor the eastern curves toward Brookside. Compare 6347 with the two forks on lot maps. Omit the western 13 ft branches 63321 and 45477. Check 1950 work dates.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "tremont-prairie",
+      "from": "tremont-prairie-start",
+      "to": "tremont-prairie-end",
+      "trace": [
+        [
+          9425.078,
+          -6642.352
+        ],
+        [
+          9633.684,
+          -6849.865
+        ],
+        [
+          9637.926,
+          -6854.085
+        ],
+        [
+          9733.085,
+          -6948.217
+        ],
+        [
+          9747.623,
+          -6966.956
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Nearby full street width assumption. Half widths at forks do not establish the full profile. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        0,
+        457.79
+      ],
+      "section": {
+        "block": "Buckner Park approach to Prairie",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 30723,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 98941,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1553568471,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30723,
+          98941
+        ],
+        "ways": [
+          1553568471
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tremont-fitzhugh",
+      "from": "tremont-fitzhugh-start",
+      "to": "tremont-fitzhugh-end",
+      "trace": [
+        [
+          9747.623,
+          -6966.956
+        ],
+        [
+          9766.219,
+          -6987.879
+        ],
+        [
+          9840.816,
+          -7062.289
+        ],
+        [
+          10164.314,
+          -7378.815
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Nearby full street width assumption. Half widths at forks do not establish the full profile. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        457.79,
+        1043.74
+      ],
+      "section": {
+        "block": "Prairie to Fitzhugh",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 117773,
+            "year": 2025,
+            "widthFt": 32
+          },
+          {
+            "id": 30617,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 1553568471,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          117773,
+          30617
+        ],
+        "ways": [
+          1553568471
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tremont-collett",
+      "from": "tremont-collett-start",
+      "to": "tremont-collett-end",
+      "trace": [
+        [
+          10164.314,
+          -7378.815
+        ],
+        [
+          10679.177,
+          -7884.369
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Nearby full street width assumption. Half widths at forks do not establish the full profile. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        1043.74,
+        1765.32
+      ],
+      "section": {
+        "block": "Fitzhugh to Collett",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 42178,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 9991811,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42178
+        ],
+        "ways": [
+          9991811
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tremont-munger",
+      "from": "tremont-munger-start",
+      "to": "tremont-munger-end",
+      "trace": [
+        [
+          10679.177,
+          -7884.369
+        ],
+        [
+          10931.152,
+          -8132.998
+        ],
+        [
+          11193.67,
+          -8390.323
+        ],
+        [
+          11211.544,
+          -8407.625
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Nearby full street width assumption. Half widths at forks do not establish the full profile. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        1765.32,
+        2511.78
+      ],
+      "section": {
+        "block": "Collett to Munger",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 41677,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 41678,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 30002,
+            "year": 2009,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 9991811,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41677,
+          41678,
+          30002
+        ],
+        "ways": [
+          9991811
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tremont-henderson",
+      "from": "tremont-henderson-start",
+      "to": "tremont-henderson-end",
+      "trace": [
+        [
+          11211.544,
+          -8407.625
+        ],
+        [
+          11229.417,
+          -8424.926
+        ],
+        [
+          11392.103,
+          -8584.99
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Nearby full street width assumption. Half widths at forks do not establish the full profile. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        2511.78,
+        2764.88
+      ],
+      "section": {
+        "block": "Munger to Henderson",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 30060,
+            "year": 2025,
+            "widthFt": 32
+          }
+        ],
+        "access": [
+          {
+            "id": 9991811,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30060
+        ],
+        "ways": [
+          9991811
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tremont-augusta",
+      "from": "tremont-augusta-start",
+      "to": "tremont-augusta-end",
+      "trace": [
+        [
+          11462.889,
+          -8512.727
+        ],
+        [
+          11806.213,
+          -8829.107
+        ],
+        [
+          12080.533,
+          -9081.884
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Nearby full street width assumption. Half widths at forks do not establish the full profile. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        2764.88,
+        3604.78
+      ],
+      "section": {
+        "block": "Henderson east to Augusta",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 41679,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 41680,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9991809,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41679,
+          41680
+        ],
+        "ways": [
+          9991809
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tremont-beacon",
+      "from": "tremont-beacon-start",
+      "to": "tremont-beacon-end",
+      "trace": [
+        [
+          12106.628,
+          -9055.759
+        ],
+        [
+          12212.73,
+          -9150.727
+        ],
+        [
+          12524,
+          -9434
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [
+          "east-beacon",
+          "east-tremont-east"
+        ]
+      ],
+      "basis": "Nearby full street width assumption. Half widths at forks do not establish the full profile. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        3604.78,
+        4168.05
+      ],
+      "section": {
+        "block": "Augusta east to Beacon",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 44348,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9991807,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44348
+        ],
+        "ways": [
+          9991807
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tremont-fulton",
+      "from": "tremont-fulton-start",
+      "to": "tremont-fulton-end",
+      "trace": [
+        [
+          12524,
+          -9434
+        ],
+        [
+          12935.092,
+          -9814.526
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "east-beacon",
+          "east-tremont-east"
+        ],
+        []
+      ],
+      "basis": "Nearby full street width assumption. Half widths at forks do not establish the full profile. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        4168.05,
+        4728.22
+      ],
+      "section": {
+        "block": "Beacon to Fulton",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 29958,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9991807,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29958
+        ],
+        "ways": [
+          9991807
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tremont-lowell",
+      "from": "tremont-lowell-start",
+      "to": "tremont-lowell-end",
+      "trace": [
+        [
+          12935.092,
+          -9814.526
+        ],
+        [
+          13332.297,
+          -10176.826
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Nearby full street width assumption. Half widths at forks do not establish the full profile. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        4728.22,
+        5265.84
+      ],
+      "section": {
+        "block": "Fulton to Lowell",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 29940,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9991807,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29940
+        ],
+        "ways": [
+          9991807
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tremont-ridgeway",
+      "from": "tremont-ridgeway-start",
+      "to": "tremont-ridgeway-end",
+      "trace": [
+        [
+          13332.297,
+          -10176.826
+        ],
+        [
+          13515.577,
+          -10345.041
+        ],
+        [
+          13527.687,
+          -10366.582
+        ],
+        [
+          13730.054,
+          -10560.413
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Nearby full street width assumption. Half widths at forks do not establish the full profile. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        5265.84,
+        5819.54
+      ],
+      "section": {
+        "block": "Lowell to Ridgeway",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 29772,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 113478,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 814533155,
+            "type": "residential"
+          },
+          {
+            "id": 9991807,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29772,
+          113478
+        ],
+        "ways": [
+          814533155,
+          9991807
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tremont-glasgow",
+      "from": "tremont-glasgow-start",
+      "to": "tremont-glasgow-end",
+      "trace": [
+        [
+          13730.054,
+          -10560.413
+        ],
+        [
+          14368.322,
+          -11180.657
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Nearby full street width assumption. Half widths at forks do not establish the full profile. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        5819.54,
+        6709.54
+      ],
+      "section": {
+        "block": "Ridgeway to Glasgow vicinity",
+        "provisionalFt": 36,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tremont-slaughter-vicinity",
+      "from": "tremont-slaughter-vicinity-start",
+      "to": "tremont-slaughter-vicinity-end",
+      "trace": [
+        [
+          14368.322,
+          -11180.657
+        ],
+        [
+          14395.278,
+          -11188.698
+        ],
+        [
+          14412.183,
+          -11196.048
+        ],
+        [
+          14461.791,
+          -11243.169
+        ],
+        [
+          14549.758,
+          -11330.278
+        ],
+        [
+          14567.309,
+          -11350.618
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Nearby full street width assumption. Half widths at forks do not establish the full profile. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        6709.54,
+        6975.19
+      ],
+      "section": {
+        "block": "Glasgow vicinity to Slaughter vicinity",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 29517,
+            "year": 2025,
+            "widthFt": 15
+          }
+        ],
+        "access": [
+          {
+            "id": 10007353,
+            "type": "residential"
+          },
+          {
+            "id": 564709512,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29517
+        ],
+        "ways": [
+          10007353,
+          564709512
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tremont-paulus",
+      "from": "tremont-paulus-start",
+      "to": "tremont-paulus-end",
+      "trace": [
+        [
+          14567.309,
+          -11350.618
+        ],
+        [
+          14812.83,
+          -11587.166
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Nearby full street width assumption. Half widths at forks do not establish the full profile. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        6975.19,
+        7316.12
+      ],
+      "section": {
+        "block": "Slaughter vicinity to Paulus",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 29139,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9991805,
+            "type": "residential"
+          },
+          {
+            "id": 10007353,
+            "type": "residential"
+          },
+          {
+            "id": 564709512,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29139
+        ],
+        "ways": [
+          9991805,
+          10007353,
+          564709512
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tremont-largent",
+      "from": "tremont-largent-start",
+      "to": "tremont-largent-end",
+      "trace": [
+        [
+          14812.83,
+          -11587.166
+        ],
+        [
+          15164.483,
+          -11924.833
+        ],
+        [
+          15177.699,
+          -11936.84
+        ],
+        [
+          15213.2,
+          -11952.85
+        ],
+        [
+          15234.654,
+          -11965.513
+        ],
+        [
+          15256.599,
+          -11977.229
+        ],
+        [
+          15278.514,
+          -11988.946
+        ],
+        [
+          15298.493,
+          -12000.662
+        ],
+        [
+          15322.928,
+          -12016.672
+        ],
+        [
+          15347.363,
+          -12035.084
+        ],
+        [
+          15366.481,
+          -12051.676
+        ],
+        [
+          15378.315,
+          -12065.94
+        ],
+        [
+          15390.117,
+          -12079.767
+        ],
+        [
+          15399.031,
+          -12092.174
+        ],
+        [
+          15409.45,
+          -12111.132
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Nearby full street width assumption. Half widths at forks do not establish the full profile. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        7316.12,
+        8116.99
+      ],
+      "section": {
+        "block": "Paulus to Largent",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 29195,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 29283,
+            "year": 2025,
+            "widthFt": 13
+          }
+        ],
+        "access": [
+          {
+            "id": 9937329,
+            "type": "residential"
+          },
+          {
+            "id": 9991805,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29195,
+          29283
+        ],
+        "ways": [
+          9937329,
+          9991805
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "tremont-brookside-approach",
+      "from": "tremont-brookside-approach-start",
+      "to": "tremont-brookside-approach-end",
+      "trace": [
+        [
+          15409.45,
+          -12111.132
+        ],
+        [
+          15438.65,
+          -12158.434
+        ],
+        [
+          15443.26,
+          -12168.986
+        ],
+        [
+          15446.334,
+          -12182.849
+        ],
+        [
+          15462.809,
+          -12255.477
+        ],
+        [
+          15480.758,
+          -12278.182
+        ],
+        [
+          15493.668,
+          -12287.897
+        ],
+        [
+          15504.856,
+          -12294.592
+        ],
+        [
+          15520.746,
+          -12298.777
+        ],
+        [
+          15532.58,
+          -12299.505
+        ],
+        [
+          15545.766,
+          -12298.813
+        ],
+        [
+          15560.857,
+          -12296.666
+        ],
+        [
+          15581.788,
+          -12293.21
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Nearby full street width assumption. Half widths at forks do not establish the full profile. Verify tracks, walks, grade and access.",
+      "stationFt": [
+        8116.99,
+        8408.85
+      ],
+      "section": {
+        "block": "Largent to Brookside approach",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 41906,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 41907,
+            "year": 2025,
+            "widthFt": 13
+          }
+        ],
+        "access": [
+          {
+            "id": 459190278,
+            "type": "residential"
+          },
+          {
+            "id": 9991805,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41906,
+          41907
+        ],
+        "ways": [
+          459190278,
+          9991805
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "from": "tremont-henderson-end",
+      "to": "tremont-augusta-start",
+      "ft": 101.16,
+      "kind": "offset",
+      "source": "Dallas 30060 and 41679, ordinance index p.78",
+      "reason": "The next stretch starts farther along Henderson. Verify the two corners on a period plat."
+    },
+    {
+      "from": "tremont-augusta-end",
+      "to": "tremont-beacon-start",
+      "ft": 36.93,
+      "kind": "offset",
+      "source": "Dallas 41680 and 44348, 1941 scan 1362",
+      "reason": "The two approaches shift along Augusta. Check the turn on a Sanborn sheet."
+    }
+  ]
+}

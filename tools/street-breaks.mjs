@@ -3,6 +3,10 @@ import assert from 'node:assert/strict'
 // Review in travel order. A gap measures the separation of the saved controls,
 // never mileage on the street. See docs/atlas-street-continuity.md for the plates.
 const reviewed={
+ tremont:[
+  ['tremont-henderson','tremont-augusta',101.16,'offset','Dallas 30060 and 41679, ordinance index p.78','The next stretch starts farther along Henderson. Verify the two corners on a period plat.'],
+  ['tremont-augusta','tremont-beacon',36.93,'offset','Dallas 41680 and 44348, 1941 scan 1362','The two approaches shift along Augusta. Check the turn on a Sanborn sheet.']
+ ],
  eighth:[
   ['eighth-ravinia','eighth-rosemont-south',6434.06,'separate runs','1937 scan 1572, 1944–45 scan 4794 and 1950 city districts 472 and 468','Both guides mark Waverly to Ravinia unopened. Later short sections at Cliffdale and Marlborough cannot prove when those pieces opened. Check both ends on 1945 and 1948 aerials.'],
   ['eighth-rosemont-south','eighth-montclair',159.03,'offset','Dallas 50279 and 91082, 1950 city districts 467–468','The two approaches shift along Rosemont. Check the plat before adding the turn.']

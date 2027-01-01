@@ -376,3 +376,7 @@ Count road names by suffix across both road layers with checkRoadNames. Compare 
 ### Fit the junction inside the crossing
 
 Use checkCrossingFit for a straight connector before adopting a neighboring corner. Check that the projection lies inside the segment and bound lateral error independently. At Jefferson the saved Marlborough corner falls between the two ends of 50251 within four feet of its line. Use checkSharedCorner afterward. For a corner on the endpoint itself use exact equality.
+
+### Verify both ends against the route file
+
+For a missing block carried by a streetcar itinerary, read the actual route in travel order. On Tremont compare each surviving tip with the corresponding end of car-junius-16 to within four feet. Check the saved comparison for stray pavement, widths or access from the nearby forks. The 890 ft line is an estimate between controls. Verify the course on an earlier aerial.
