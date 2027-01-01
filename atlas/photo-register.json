@@ -218,12 +218,16 @@
     },
     {
       "id": "elm-f019",
-      "status": "claimed",
+      "status": "reconstructed",
       "priority": 20,
-      "claim": {
-        "owner": "queen-465a7739-78e9-4235-ba13-25358a06d8c1",
-        "until": "2027-01-01T10:44:01.253Z"
-      }
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "evidence": "docs/photogrammetry-f019.md",
+          "base": "359bf55771c3ecf36fb9453571a36385e76a2dba",
+          "scope": "F019. Likely late 1923 to mid-1924 from the Garrick bill and reported demolition. Refined the Queen board and paired wheels with wartime F015. Linked the earlier Dunton’s, Jefferson and Garrick sites. Far wall offsets remain. Early prices, timetable and bill excluded. Both originals held."
+        }
+      ]
     },
     {
       "id": "elm-f020",
@@ -349,8 +353,9 @@
     },
     {
       "id": "elm-f038",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reference",
+      "priority": 20,
+      "reason": "Same exposure as elm-f019 in a different crop. Matched both streetcar lamps, traffic and people. See docs/photogrammetry-f019.md."
     },
     {
       "id": "elm-f039",

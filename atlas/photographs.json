@@ -831,9 +831,9 @@
   },
   {
     "id": "elm-f019",
-    "title": "Elm streetcars",
-    "date": "1920s",
-    "place": "Elm Street",
+    "title": "Two streetcars at the Queen Theatre",
+    "date": "Probably late 1923 to mid-1924",
+    "place": "Elm looking east at Akard",
     "credit": "D Magazine · historic illustration",
     "source": "https://www.dmagazine.com/publications/d-magazine/2018/march/lost-dallas-history-secrets/page/2/",
     "ratio": 1.4992503748125936,
@@ -841,32 +841,63 @@
     "seen": [
       [
         "Queen",
-        8,
-        27,
-        "Queen sign at left"
+        15.1,
+        22.8,
+        "The round ornament just beyond MOVING is clearest on the right."
+      ],
+      [
+        "@earlydunton",
+        23.1,
+        52,
+        "Dunton’s Cafeteria at 1505–07 Elm, the earlier address."
+      ],
+      [
+        "Cullum",
+        16.6,
+        10.4,
+        "Probable Cullum & Boren wall above the Queen. Only part of the lettering survives in the frame."
+      ],
+      [
+        "@mirror",
+        34.1,
+        37.8,
+        "Jefferson blade beyond the fire escape, on the later Mirror site."
       ],
       [
         "Wilson",
-        60,
+        60.3,
         26,
-        "Titche sign on the Wilson annex"
+        "Titche on the Wilson annex, before the move to St. Paul."
       ],
       [
         "@green",
-        70,
+        70.2,
         15,
-        "Early W. A. Green wall sign"
+        "W. A. Green advertisement. The map locates the early shop at 1516–18, not necessarily this painted wall."
+      ],
+      [
+        "Harris",
+        79.1,
+        44.8,
+        "The Garrick marquee at 1504. The A. Harris annex later replaced the theater."
+      ],
+      [
+        "@gentry",
+        94.3,
+        37.8,
+        "Corner building west of the Garrick. The pin locates the site only."
       ]
     ],
-    "look": "Queen sign at left · Titche sign on the Wilson annex · Early W. A. Green wall sign",
-    "caveat": "Compare F038 before treating the streetcar view as independent evidence.",
+    "look": "Follow the tracks east between the Queen on the left and the Garrick on the right. Compare the round ends of the Queen board with the color view attributed to 1945. Across Elm the painted name above the street would change from Titche to Green.",
+    "caveat": "D Magazine dates this to the 1920s. F038 shows the same exposure. The Queen sign survives in a wartime view, but its dimensions and 1947 finish are estimates. The Garrick appears to advertise Richard Dix in To the Last Man, released in September 1923. The Dallas play date is unknown.",
     "rights": "Permission unresolved. Verify the original creator and item terms before reproduction.",
     "policy": "https://www.dmagazine.com/publications/d-magazine/2018/march/lost-dallas-history-secrets/page/2/",
     "ref": "ELM018",
     "dimensions": "1000 × 667",
     "upgrade": false,
     "kind": "Photograph",
-    "related": "elm-f038"
+    "related": "elm-f038",
+    "evidence": "https://flashbackdallas.com/2015/06/08/wwii-era-elm-street-in-color-1945/"
   },
   {
     "id": "elm-f020",
@@ -1552,9 +1583,9 @@
   },
   {
     "id": "elm-f038",
-    "title": "Streetcars outside the Queen",
-    "date": "Before mid-1924 per contributor",
-    "place": "Elm Street",
+    "title": "The Queen and Garrick from the tracks",
+    "date": "Probably late 1923 to mid-1924",
+    "place": "Elm looking east at Akard",
     "credit": "Cinema Treasures · posted by dallasmovietheaters",
     "source": "https://cinematreasures.org/theaters/14141/photos/85362",
     "ratio": 1.3445378151260505,
@@ -1562,32 +1593,63 @@
     "seen": [
       [
         "Queen",
-        11,
-        30,
-        "Queen sign over the sidewalk"
+        15.3,
+        21.8,
+        "The round ornament just beyond MOVING is clearest on the right."
+      ],
+      [
+        "@earlydunton",
+        23.5,
+        50.6,
+        "Dunton’s Cafeteria at 1505–07 Elm, the earlier address."
+      ],
+      [
+        "Cullum",
+        16.8,
+        9.8,
+        "Probable Cullum & Boren wall above the Queen. Only part of the lettering survives in the frame."
+      ],
+      [
+        "@mirror",
+        35.6,
+        37.4,
+        "Jefferson blade beyond the fire escape, on the later Mirror site."
       ],
       [
         "Wilson",
-        60,
-        26,
-        "Titche sign on the Wilson annex"
+        63.5,
+        25.5,
+        "Titche on the Wilson annex, before the move to St. Paul."
       ],
       [
         "@green",
-        70,
-        15,
-        "Early W. A. Green wall sign"
+        74.7,
+        16.4,
+        "W. A. Green advertisement. The map locates the early shop at 1516–18, not necessarily this painted wall."
+      ],
+      [
+        "Harris",
+        83.4,
+        46.1,
+        "The Garrick marquee at 1504. The A. Harris annex later replaced the theater."
+      ],
+      [
+        "@gentry",
+        97.3,
+        36.6,
+        "Corner building west of the Garrick. The pin locates the site only."
       ]
     ],
-    "look": "Queen sign over the sidewalk · Titche sign on the Wilson annex · Early W. A. Green wall sign",
-    "caveat": "Compare F019. Similar vehicles and camera position.",
+    "look": "Compare the lamps on the two streetcars and the open car at the right with F019. The same people stand beside the Queen. This print cuts closer to the cars.",
+    "caveat": "F038 is a second copy of F019. The contributor places the Garrick’s demolition in July 1924. The Garrick appears to advertise Richard Dix in To the Last Man, released in September 1923. The Dallas play date is unknown.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM078",
     "dimensions": "640 × 476",
     "upgrade": false,
     "kind": "Photograph",
-    "related": "elm-f019"
+    "related": "elm-f019",
+    "evidence": "https://www.silentera.com/PSFL/data/T/ToTheLastMan1923.html"
   },
   {
     "id": "elm-f039",
