@@ -58,3 +58,7 @@ Trace each jamb above the railing and compare opening widths within the same row
 ### F033 · Count tiles on each side of a recess
 
 Two openings can span nearly the same pixels while the nearer jamb tiles look twice as wide. Measure the pitch beside each opening before comparing widths. Check the foot of the outer jamb separately from the lintel. In [F033](../photogrammetry-f033.md) the foot remains 37 pixels high. The Elm test projects both recessed backs onto the surveyed edge and checks their unequal spans on all tiers. A dark opening alone cannot establish a walkable connection.
+
+### F034 · Measure repeated lights in the projected image
+
+Compare two different programs from the same entrance. Check the outer lamp spacing on each side separately, then project a trial row back to the print width. In [F034](../photogrammetry-f034.md) the wings repeat about every ten pixels in both photographs. A trial with 120 columns produced only five or six pixels between lamps. Use the effective focal length at the comparison resolution and the depth of each row. Count luminous positions in wall coordinates on every tier. Keep the total inferred when glare or cropping hides the ends.

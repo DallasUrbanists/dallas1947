@@ -375,8 +375,16 @@
     },
     {
       "id": "elm-f034",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reconstructed",
+      "priority": 20,
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "c3ff09c777fd60f7c08947831ee1e4214c38d851",
+          "evidence": "docs/photogrammetry-f034.md",
+          "scope": "Refined the Rialto soffit lighting on A8-P09 at all three detail levels. F034 and F035 agree on lamp spacing. Six rows, total count and persistence in 1947 are inferred. One booth marker and a matched game view. No period campaign artwork or private scan published."
+        }
+      ]
     },
     {
       "id": "elm-f035",
