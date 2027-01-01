@@ -18,7 +18,7 @@ For a private review, extract the references folder from Elm_Evidence_01.zip. Ex
 
 ## Render record
 
-The pilot camera settings in atlas/comparisons/cameras.json originated on bf7c98d. [F007](photogrammetry-f007.md) revises the Theatre Row estimate and documents the limits of the registration. All current views use the same integrated March 2 game at High. The renderGameSha256 field identifies that standalone game. The offline recorder captured draws and uniforms from the game harness, rendered for [F004](photogrammetry-f004.md) and [F003](photogrammetry-f003.md) with Mesa GLES (llvmpipe) and the generated sign atlas. The capture uses the recorded aspect, lens and shift instead of the gameplay HUD projection. These are approximations. The original framing is preserved in each comparison and both panes share the pan and zoom settings. The slider is for qualitative comparison only.
+The pilot camera settings in atlas/comparisons/cameras.json originated on bf7c98d. [F007](photogrammetry-f007.md) revises the Theatre Row estimate and documents the limits of the registration. The comparisons use March 2 at High. The renderGameSha256 field identifies the latest game. The retained list, when present, identifies earlier captures and their own game checksum. The offline recorder captured draws and uniforms from the game harness, rendered for [F004](photogrammetry-f004.md) and [F003](photogrammetry-f003.md) with Mesa GLES (llvmpipe) and the generated sign atlas. The capture uses the recorded aspect, lens and shift instead of the gameplay HUD projection. These are approximations. The original framing is preserved in each comparison and both panes share the pan and zoom settings. The slider is for qualitative comparison only.
 
 The refreshed images include the Elm and rooftop integration. The weather dial, lighting and sign dimensions remain estimates. Later programs, lighting and crowd events do not document the model date. The streetcar view shows a different vehicle. Check each exposure against the full archive copy before refining its camera.
 
@@ -47,3 +47,5 @@ The refreshed images include the Elm and rooftop integration. The weather dial, 
 [F033](photogrammetry-f033.md) compares the tiled shopfront with F022 between Telenews and the Capitol. The 1944–45 directory and the family account give different tenants. Follow the shared Mirror site for the earlier theater.
 
 [F034](photogrammetry-f034.md) uses the glass booth at the Rialto to compare two displays. F035 changes the bill but preserves the pattern under the canopy. The comparison renders the estimated lights without the temporary wrap.
+
+[F035](photogrammetry-f035.md) shows the exposed skirt of the Rialto booth. Compare the window posts and width with F034, where a film advertisement conceals the bright bands. Both captures now use the smaller booth.

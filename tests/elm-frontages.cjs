@@ -203,6 +203,20 @@ module.exports=state=>{
     if(s.name==='Rialto'){
      const [a,b]=SECTIONS.A8.find(r=>r.id==='A8-P09').p.map(([x,z])=>metres({x,z}))
      const w=Math.hypot(b.x-a.x,b.z-a.z),u=(b.x-a.x)/w,v=(b.z-a.z)/w
+     // F035. Measure the glass, rim and skirt about the unchanged booth axis.
+     const ribs=new Set(),posts=[],glass=[],cap=[]
+     for(let j=0;j<m.p.length;j+=3){
+      const dx=m.p[j]-a.x,dz=m.p[j+2]-a.z,y=m.p[j+1],x=dx*u+dz*v-w/2,d=dx*v-dz*u+.73
+      const radius=Math.hypot(x,d),tag=m.uv[j/3*2]
+      if(radius>.6)continue
+      if(y<1&&Math.abs(radius-.508)<.0005)ribs.add(Math.round(y*1000))
+      if(Math.abs(y-1.94)<.002&&tag===-3)glass.push(radius)
+      if(Math.abs(y-1.94)<.002&&d>0&&Math.abs(radius-.495)<.002)posts.push(x)
+      if(Math.abs(y-2.155)<.002)cap.push(radius)
+     }
+     if(!cap.length||!glass.length||glass.some(r=>Math.abs(r-.48)>.002)||Math.abs(Math.max(...cap)-.39)>.002||
+        ![-.46,-.20,.20,.46].every(x=>posts.some(p=>Math.abs(p-x)<.021))||
+        [...ribs].sort().join()!=='490,525,690,725,890,925')throw Error('F035 booth '+[i,...ribs])
      const rows=Array.from({length:6},()=>new Set())
      for(let j=0;j<m.p.length;j+=3){
       if(m.uv[j/3*2]!==-7.25||Math.abs(m.p[j+1]-3.388)>.002)continue

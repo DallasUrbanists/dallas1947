@@ -288,19 +288,29 @@ function* buildElmCommerceLandmark(name,entries,level,study=false){
     if(mid)for(const v of [-1,1])trim(u+s*.622+v*.548,1.67,-.155,.048,2.58,.119,gold)
    }
   }
-  const sides=hi?12:mid?8:4
-  const booth=(a,d,h)=>pos(x+Math.sin(a)*.73*d,h,-.73+.73*d*Math.cos(a))
+  // F035. Keep the surveyed wall frame and booth axis. A wide
+  // center pane sits between two posts above the curved, ribbed skirt.
+  const sides=hi?24:mid?16:8
+  const booth=(a,d,h)=>pos(x+Math.sin(a)*d,h,-.73+d*Math.cos(a))
+  const section=[
+   [.126,.495],[.28,.495],[.28,.51],[.34,.51],[.34,.50],
+   [1.045,.50],[1.045,.526],[1.09,.526],[1.09,.48],
+   [1.94,.48],[1.94,.55],[1.99,.55],[2.105,.39],[2.155,.39]
+  ]
+  const finish=[charcoal,stone,stone,stone,'734340',bronze,stone,bronze,glass,bronze,stone,bronze,cream]
   for(let i=0;i<sides;i++){
-   const a=2*PI*i/sides,f=2*PI*(i+1)/sides
-   for(const [l,t,c,d] of [[.126,.34,charcoal,1],[.34,1.33,'734340',1],[1.33,1.41,gold,1.07],[1.41,2.63,glass,.965],[2.63,2.78,bronze,1.12],[2.78,2.83,cream,1.14]]){
-    face(booth(a,d,l),booth(f,d,l),booth(f,d,t),booth(a,d,t),c,.89+.1*cos(a))
+   const a=2*PI*(i-.5)/sides,f=a+2*PI/sides
+   function wrap(l,q,t,r,c){
+    face(booth(a,q,l),booth(f,q,l),booth(f,r,t),booth(a,r,t),c,.89+.1*cos(a))
    }
-   for(const [t,q,r] of [[1.33,1,1.07],[1.41,1.07,.965],[2.63,.965,1.12],[2.78,1.12,1.14]])face(booth(a,q,t),booth(f,q,t),booth(f,r,t),booth(a,r,t),bronze)
-   face(booth(a,1.14,2.83),booth(f,1.14,2.83),pos(x,2.83,-.73),null,bronze)
-   if(mid){
-    face(booth(a,1,1.41),booth(a+.066,1,1.41),booth(a+.066,1,2.63),booth(a,1,2.63),gold)
-    for(const t of [.58,.94,1.225])face(booth(a,1.01,t),booth(f,1.01,t),booth(f,1.01,t+.051),booth(a,1.01,t+.051),stone)
-   }
+   finish.forEach((c,j)=>wrap(...section[j],...section[j+1],c))
+   face(booth(a,.39,2.155),booth(f,.39,2.155),pos(x,2.155,-.73),null,bronze)
+   for(const t of [.49,.69,.89])wrap(t,.508,t+.035,.508,stone)
+  }
+  // The four visible posts stay put as the cylinder changes detail.
+  for(const a of [-1.2,-.415,.415,1.2]){
+   const post=(angle,y)=>booth(angle,.495,y)
+   face(post(a-.038,1.09),post(a+.038,1.09),post(a+.038,1.94),post(a-.038,1.94),stone)
   }
   // Photograph of the 1935 opening. Six narrow lights and a stepped centre.
   const corn=11.98
