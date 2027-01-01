@@ -415,8 +415,16 @@
     },
     {
       "id": "elm-f037",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reconstructed",
+      "priority": 20,
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "a8273a7bc88a2c11379cc412efbff4ad294d68dd",
+          "evidence": "docs/photogrammetry-f037.md",
+          "scope": "A8-P08 Capitol. Five inner bays, paired panes and circular details on the existing rear wall, supported by F037 and the partial F031 arcade. Survival inferred. Early lights and show bill excluded. New model camera, marker and reciprocal comparison. Original private."
+        }
+      ]
     },
     {
       "id": "elm-f038",

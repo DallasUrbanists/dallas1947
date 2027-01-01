@@ -244,6 +244,23 @@ module.exports=state=>{
      const widths=panes.map(row=>(Math.max(...row)-Math.min(...row)).toFixed(2))
      if(widths.join()!=='0.86,1.82,0.86'||tops.size!==4)throw Error('Palace west sash or pinnacles '+[i,widths,tops.size])
     }
+    if(s.name==='Capitol'){
+     // F037. Count the centers and edges of the five circles behind the outer arch.
+     // Work in the sloping wall plane so the paired lights cannot
+     // accidentally pass this check in an adjacent facade or at grade.
+     const [a,b]=SECTIONS.A8.find(r=>r.id==='A8-P08').p.map(([x,z])=>metres({x,z}))
+     const w=Math.hypot(b.x-a.x,b.z-a.z),u=(b.x-a.x)/w,v=(b.z-a.z)/w
+     const heads=new Set(),lights=new Set()
+     for(let k=0;k<m.p.length;k+=3){
+      const dx=m.p[k]-a.x,dz=m.p[k+2]-a.z,y=m.p[k+1]
+      if(Math.abs(dx*v-dz*u+1.59)>.002)continue
+      const x=dx*u+dz*v-w/2
+      if(Math.abs(y-5.56)<.002)heads.add(Math.round(x*100))
+      if(Math.abs(y-5.185)<.002)lights.add(Math.round(x*1000))
+     }
+     if([...heads].sort((a,b)=>a-b).join()!=='-361,-344,-327,-189,-172,-155,-17,0,17,155,172,189,327,344,361'||lights.size!==20)
+      throw Error('Capitol arcade '+[i,[...heads],lights.size])
+    }
     if(s.name==='Melba'){
      // F030. Measure the horizontal name on the front panel separately
      // from the crown, copy rails, vertical sign and two side faces.
