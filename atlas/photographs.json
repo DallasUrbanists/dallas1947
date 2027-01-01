@@ -1720,29 +1720,31 @@
   },
   {
     "id": "elm-f042",
-    "title": "Palace concession service",
-    "date": "Late 1940s context, exposure unknown",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by dallasmovietheaters",
+    "title": "Popcorn at the Palace",
+    "date": "Undated · late 1940s in the caption",
+    "place": "Palace Theatre, 1623–1625 Elm Street · room unknown",
+    "credit": "Cinema Treasures · dallasmovietheaters · photograph 135877 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/14700/photos/135877",
     "ratio": 1.3852813852813852,
     "light": "Other",
     "seen": [
       [
         "Palace",
-        51,
-        57,
-        "Concession service, gallery attribution"
+        49.2,
+        44.6,
+        "The bright corner of the raised tray sits just above the mound of popcorn. The Palace attribution comes from the gallery."
       ]
     ],
-    "look": "Concession service, gallery attribution",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "A mound of popcorn fills the near side of the counter. At the back, a woman reaches across a raised tray. Follow the stripes along the right edge to the open drawer below the attendant’s hands.",
+    "caveat": "The caption describes popcorn sales in the late 1940s. It gives no date for this photograph or the equipment. The 1921 lobby view predates an expansion in 1928–29. No shared doorway or wall fixes the counter’s position on March 2, 1947.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM082",
     "dimensions": "640 × 462",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f044",
+    "evidence": "https://cinematreasures.org/theaters/14700"
   },
   {
     "id": "elm-f043",
@@ -1794,7 +1796,8 @@
     "ref": "ELM084",
     "dimensions": "640 × 504",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f042"
   },
   {
     "id": "elm-f045",

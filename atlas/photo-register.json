@@ -446,8 +446,17 @@
     },
     {
       "id": "elm-f042",
-      "status": "awaiting",
-      "priority": 20
+      "status": "blocked",
+      "priority": 20,
+      "reason": "No confirmed installation by March 2, 1947 or placement in the expanded Palace lobby. Seek a dated installation record and a plan or wider view showing the counter against identifiable openings after the 1928–29 work.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "972ca5852f183b5bfed87244a48839d33319a9c9",
+          "evidence": "docs/photogrammetry-f042.md",
+          "scope": "Measured the tray corner and equipment in ELM082. Added an illustrative concession diagram, thumbnail, Palace links and comparison with ELM084. The caption dates trade, not the exposure. No surveyed camera, fixture, access or collision change. Original private."
+        }
+      ]
     },
     {
       "id": "elm-f043",
