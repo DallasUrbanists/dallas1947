@@ -372,3 +372,7 @@ Use checkSharedCorner before stationing to require one matching local section en
 ### Compare municipalities before matching pavement
 
 Count road names by suffix across both road layers with checkRoadNames. Compare those counts with checkCorridor before matching widths. On Hillcrest the 43 Avenue records in the Park Cities have no Dallas pavement counterparts. Keep the 434 Road records separate, even where the last block meets the highway.
+
+### Fit the junction inside the crossing
+
+Use checkCrossingFit for a straight connector before adopting a neighboring corner. Check that the projection lies inside the segment and bound lateral error independently. At Jefferson the saved Marlborough corner falls between the two ends of 50251 within four feet of its line. Use checkSharedCorner afterward. For a corner on the endpoint itself use exact equality.

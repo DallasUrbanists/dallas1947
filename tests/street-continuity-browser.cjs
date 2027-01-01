@@ -26,7 +26,7 @@ async function check(){
     assert.equal(await p.innerText('#gmInfo h2'),name)
     console.log(width,term,name)
    }
-   for(const slug of ['hillcrest','eighth','burlington','brooklyn','throckmorton','columbia','bishop','cedarsprings','harwood','browder','beacon','stpaul']){
+   for(const slug of ['marlborough','hillcrest','eighth','burlington','brooklyn','throckmorton','columbia','bishop','cedarsprings','harwood','browder','beacon','stpaul']){
     await p.goto(atlas+'#streets/progress-'+slug)
     await p.waitForSelector('.rdProgress svg')
     const paths=await p.locator('.rdProgress svg path[stroke="#176951"]').evaluateAll(paths=>paths.map(p=>[p.getPointAtLength(0),p.getPointAtLength(p.getTotalLength())].map(q=>[q.x,q.y])))

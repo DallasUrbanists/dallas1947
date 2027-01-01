@@ -2348,7 +2348,7 @@
       "rank": 50,
       "group": 2,
       "street": "Marlborough",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         10,
@@ -2368,7 +2368,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "marlborough",
+      "note": "Check the 1937 Ninth and modern Eighth crossing against Oak Cliff plats. Compare 1947 paving dates with assessment rolls and the Jefferson turn and Tate stop with D35 and route 10 and 12 sheets. Use 1945 and 1948 aerials and the Wright reverse listing to test the Brandon limit beyond Emmett. Review ordinance index pp.41,46,54 for the Jimtown and Moss names.",
+      "visitor": {
+        "slug": "marlborough",
+        "name": "Marlborough Avenue",
+        "type": "Avenue",
+        "story": "West Tenth divided North and South Marlborough. The house numbers climbed away from Tenth in both directions. The north side ran to Davis. Southbound streetcars coming from Jefferson passed Wentworth and Twelfth before turning west on Brooklyn. The avenue continued across Burlington and Clarendon and beyond Emmett.",
+        "limits": "The drawing stops at Brandon as a guide to the stretch beyond Emmett. The old guides do not give the last corner. The next stretch to Wright has a 1950 paving date. That leaves its earlier use uncertain. The 1937 guide also lists Ninth after Jefferson, while the modern road reaches Eighth next. The position of the Tate stop still needs checking.",
+        "directory": {
+          "label": "1937 guide to both halves of Marlborough",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1680/"
+        }
+      }
     },
     {
       "rank": 51,

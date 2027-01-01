@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ marlborough:[null],
  hillcrest:[null],
  eighth:[null],
  burlington:[null],
@@ -64,7 +65,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1171,6 +1172,41 @@ if(slug==='hillcrest'){
  assert.equal(i,avenue.length)
  assert(city.pavement.every(p=>p.geometry[0][1]>32.8653))
  for(const s of segments)s.basis='44 ft streetcar corridor assumption. No Dallas pavement widths on this avenue. Walks, grade, tracks and access unverified.'
+}
+
+function checkCrossingFit(id,point,limit){
+ const path=proxy(id)
+ assert.equal(path.length,2)
+ const [a,b]=path
+ const d=distance(a,b)
+ const t=((point[0]-a[0])*(b[0]-a[0])+(point[1]-a[1])*(b[1]-a[1]))/(d*d)
+ assert(t>0&&t<1,'Shared junction must fall between crossing edges')
+ assert(distance(point,a.map((x,i)=>x+t*(b[i]-x)))<limit,'Review lateral displacement')
+}
+if(slug==='marlborough'){
+ direction='Davis south through Tenth to the Brandon approach'
+ checkRoadNames({'N MARLBOROUGH AVE':8,'S MARLBOROUGH AVE':15})
+ checkCorridor(['N MARLBOROUGH AVE','S MARLBOROUGH AVE'],['North Marlborough Avenue','South Marlborough Avenue'])
+ const src='1937 https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1680/ and 1957 https://texashistory.unt.edu/ark:/67531/metapth806909/m1/2096/ . Compare 1941 at 1109 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/299/ . D35 and routes 10 and 12. Ordinance index pp.41,46,54.'
+ const north='Use the 1947 block lines provisionally. Verify the paving month and Ninth versus Eighth against assessment plans. Skip the Davis median.'
+ const j=[-15879.575,11300.009]
+ checkCrossingFit(50251,j,4)
+ pavementRun('Davis',[['400 block',64928],['Eighth vicinity',64927]],src,north,true)
+ reach('jefferson','Eighth vicinity to Jefferson',[...proxy(50247).reverse(),j],30,src,north,[50247,50251])
+ const tracks='Follow the streetcar turn only as far as Brooklyn. Confirm the Tate stop and both faces on track plans. West Tenth resets addresses. The 69 ft connector is not a block width.'
+ reach('tenth','Jefferson to Tenth',[j,...proxy(95573).reverse(),...proxy(50632).reverse().slice(1),proxy(50483)[0]],36,src,tracks,[95573,50632,50483])
+ pavementRun('Tenth',[['Wentworth',95012,59265,59266],['Twelfth',64910,64911],['Brooklyn',65578,65579],['Burlington',65570,65571],['Clarendon',57872,51921],['Emmett',52020],['Brandon approach',52158]],src,'Check 1950 and later pavement against prewar lots. Use Brandon only as a bound beyond Emmett. Check the Wright approach on aerials.')
+ checkSharedCorner('jeffersonblvd','Brighton to Marlborough',j)
+ checkSharedCorner('brooklyn','Oak Cliff to Marlborough',proxy(65579).at(-1))
+ checkSharedCorner('burlington','Brighton to Marlborough',proxy(65571).at(-1))
+ for(const [i,s] of segments.entries()){
+  s.width=i<3||i>=8?30:36
+  s.basis='Typical nearby two-way pavement used provisionally. Period widths, walks, track, access and grade unverified.'
+ }
+ checkUnknownWidths([50251,83099])
+ checkSingleUse()
+ checkConstruction(1947,3)
+ checkTail([64785,64786,83099])
 }
 
 if(slug==='seventh'){
