@@ -10,7 +10,7 @@ const catalog=JSON.parse(read('atlas/photographs.json'))
 const count=catalog.length+2
 const models=Object.keys(JSON.parse(read('atlas/comparisons/cameras.json')).views)
 assert.deepEqual(views.map(v=>v.id),catalog.map(v=>v.id))
-assert(views.length>=105&&models.length>=11)
+assert(views.length>=105&&models.length>=12)
 assert.deepEqual(views.filter(v=>v.model).map(v=>v.id).sort(),models.sort())
 assert(views.filter(v=>v.upgrade).length>=23)
 assert(!views.some(v=>v.id==='elm-f040'))
@@ -21,6 +21,13 @@ for(const v of views){
  if(!v.model)continue
  for(const key of ['model','thumb'])assert.equal(v[key].split(',')[1],fs.readFileSync('.'+b[key]).toString('base64'))
 }
+const front=views.find(v=>v.id==='elm-f003')
+const majesticCamera=JSON.parse(read('atlas/comparisons/cameras.json')).views[front.id]
+assert(front.model&&front.thumb&&front.ratio===1000/806&&majesticCamera.w/majesticCamera.h===front.ratio)
+assert.deepEqual(front.seen.map(p=>p[0]),['Majestic'])
+assert.equal(front.related,'elm-f004')
+assert.equal(views.find(v=>v.id===front.related).related,front.id)
+assert.match(front.credit,/Rogers Photo/)
 const turn=views.find(v=>v.id==='elm-f085')
 const recordCamera=JSON.parse(read('atlas/comparisons/cameras.json')).views[turn.id]
 assert(turn.model&&turn.thumb&&turn.ratio===1000/545&&recordCamera.w/recordCamera.h===turn.ratio)

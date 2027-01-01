@@ -165,8 +165,10 @@ function* buildMajestic(level,modern=false){
  mark('Seven bays of tripartite sash and arched heads')
  for(const [j,x] of bays.entries()){
   const end=j===0||j===6
-  for(const [i,y] of [6.65,10.72,14.68,19.38].entries()){
-   let w=i===3?1.48:end?2.38:2.27,h=[2.98,2.69,1.92,1.98][i]
+  // F003. Five close bays between the broad piers, then an outer bay
+  // on each side. Measure the glass separately from the arch surround.
+  for(const [i,y] of [6.65,10.72,14.89,19.38].entries()){
+   const w=i===3?1.48:end?2.13:1.98,h=[2.98,2.46,1.52,1.98][i]
    let r=w/2,b=y-h/2,t=y+h/2
    rect(x,y,.042,w+.18,h+.16,deep)
    rect(x,y,.055,w,h,glass)
@@ -186,12 +188,19 @@ function* buildMajestic(level,modern=false){
    for(let s of [-1,1]){
     trim(x+s*(r+.101),y,.206,.184,h+.032,.203,stone)
     if(i!==3){
-     const a=r*.49,hh=i===2?Math.sqrt(r*r-a*a):0
-     trim(x+s*a,y+hh/2,.129,.084,h+hh,.093,bronze)
-     if(hi)trim(x+s*a+.017,y+hh/2,.145,.036,h+hh,.023,edge)
+     const a=r*.55,hh=i===2?Math.sqrt(r*r-a*a):0
+     trim(x+s*a,y+hh/2,.154,.18,h+hh,.103,stone)
+     if(i===2&&mid){
+      trim(x+s*(r+.101),t,.253,.303,.152,.167,cream)
+      if(hi)trim(x+s*(r+.101),t+.085,.267,.348,.048,.144,edge)
+     }
+     if(hi)for(const side of [-1,1])trim(x+s*a+side*.083,y+hh/2,.169,.025,h+hh,.027,edge)
     }
    }
-   rail(x,i===2?t:y+.176,w,.131,.089,bronze)
+   // The cross rail sits below the spring of the arch. Recess it
+   // behind the continuous light-colored mullions.
+   if(i===3)rail(x,y+.176,w,.131,.089,bronze)
+   else rail(x,i===2?y+.219:y+.056,w,.10,.072,bronze)
    if(i!==2)rail(x,t+.074,w+.414,.212,.151,stone)
    rail(x,b-.045,w+.425,.244,.146,pale)
    if(hi){
@@ -200,7 +209,6 @@ function* buildMajestic(level,modern=false){
     for(let e of [-1,1]){
      let u=x+e*(r-.073)
      trim(u,y,.11,.053,h,.044,bronze)
-     if(i!==3)for(let z of [-1,1])trim(x+e*r*.49+z*.042,y,.133,.019,h,.022,brass)
     }
     if(i===3)frame(x,y,.224,w+.45,h+.396,.114,.104,stone)
    }

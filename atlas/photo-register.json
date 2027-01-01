@@ -30,8 +30,16 @@
     },
     {
       "id": "elm-f003",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reconstructed",
+      "priority": 20,
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f003.md",
+          "base": "84747be16232499f58dd28224199ea2d9e9267a8",
+          "scope": "Majestic Theatre upper windows, mullions and arch trim. Frontal Elm comparison and 1929 cross-link. Blade depth and March program unresolved."
+        }
+      ]
     },
     {
       "id": "elm-f004",
