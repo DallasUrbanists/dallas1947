@@ -62,3 +62,7 @@ Two openings can span nearly the same pixels while the nearer jamb tiles look tw
 ### F034 · Measure repeated lights in the projected image
 
 Compare two different programs from the same entrance. Check the outer lamp spacing on each side separately, then project a trial row back to the print width. In [F034](../photogrammetry-f034.md) the wings repeat about every ten pixels in both photographs. A trial with 120 columns produced only five or six pixels between lamps. Use the effective focal length at the comparison resolution and the depth of each row. Count luminous positions in wall coordinates on every tier. Keep the total inferred when glare or cropping hides the ends.
+
+### F035 · Check a curved base behind a poster
+
+A circular placard in [F034](../photogrammetry-f034.md) concealed the width and bands of the booth. Use [F035](../photogrammetry-f035.md) for the exposed edges, then check the earlier view at its original camera. The old model exceeded the earlier print width by about 23 pixels. The revised one differs by about two. Keep temporary poster corners out of the booth fit. Test the bright strips at their own radius. A 2 mm tolerance also counted the heavier bottom rim, so the Elm test now separates them at 0.5 mm in model space.

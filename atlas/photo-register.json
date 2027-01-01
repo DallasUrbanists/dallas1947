@@ -388,8 +388,16 @@
     },
     {
       "id": "elm-f035",
-      "status": "awaiting",
-      "priority": 20
+      "status": "reconstructed",
+      "priority": 20,
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "0ca901f610135844fd6673a266e007bdcdcb021c",
+          "evidence": "docs/photogrammetry-f035.md",
+          "scope": "Revised the A8-P09 ticket booth silhouette, sill, four posts, three bands and lower rim using the unobstructed 1940 skirt and 1939 comparison. Estimated size, depth, finish and 1947 survival. Kept the campaign off the model and both photographs private. Updated the booth marker, both Atlas directions and rendered comparisons."
+        }
+      ]
     },
     {
       "id": "elm-f036",

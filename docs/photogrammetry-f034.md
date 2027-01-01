@@ -28,4 +28,4 @@ Approximate held-out points use the 640-pixel width. Positive differences run ri
 | Booth base, right | 336,268 | 345,260 | +9,−8 |
 | Curb top near center | 320,292 | 320,307 | 0,+15 |
 
-The centered booth is wider in the simulation. The paired errors at the banks also reflect temporary angled posters. The curb discrepancy may include camera height and street depth. Retain the street sign at right and neighboring sign at left in the render. Do not move the surveyed walls or poles to match a publicity photograph.
+The centered booth was wider in the F034 simulation. See [F035](photogrammetry-f035.md) for the revised booth measurements. The paired errors at the banks also reflect temporary angled posters. The curb discrepancy may include camera height and street depth. Retain the street sign at right and neighboring sign at left in the render. Do not move the surveyed walls or poles to match a publicity photograph.
