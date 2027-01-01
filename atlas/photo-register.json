@@ -522,8 +522,12 @@
     },
     {
       "id": "elm-f048",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "palace-aisle-8f677662-34f5-4fa4-8efe-22d52e8dbbd9",
+        "until": "2027-01-02T01:53:38.917Z"
+      }
     },
     {
       "id": "elm-f049",
