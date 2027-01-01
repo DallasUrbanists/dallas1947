@@ -1,0 +1,76 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "south to north",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "dt-prather-jackson-commerce",
+      "sheets": [
+        "11"
+      ],
+      "note": "Jackson to Commerce. Survey D6W, D6E. The Prather addresses on the west survive in the survey. The later building east of this street is excluded. D6W-P07 at 215 anchors the west face, not a door. Compare D6E before locating access. 1933–34 guide https://texashistory.unt.edu/ark:/67531/metapth806915/m1/1840/ separates Prather Lane (Hunter). Ordinance index p.114 subarea at Commerce does not establish closure. Ignore zero walk and 2026 seal for period dimensions.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "dt-prather-jackson-commerce",
+      "from": "dt-prather-jackson-commerce-start",
+      "to": "dt-prather-jackson-commerce-end",
+      "trace": [
+        [
+          1196.346,
+          -806.434
+        ],
+        [
+          1132.876,
+          -1058.992
+        ]
+      ],
+      "ties": [
+        "IN-032",
+        "IN-066"
+      ],
+      "grid": [],
+      "stationFt": [
+        0,
+        260.41
+      ],
+      "basis": "Upper median of positive modern Dallas widths by matched ID. Local variation unresolved.",
+      "section": {
+        "block": "Jackson to Commerce",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 32424,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 9972994,
+            "type": "unclassified"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          32424
+        ],
+        "ways": [
+          9972994
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

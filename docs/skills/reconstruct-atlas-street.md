@@ -223,3 +223,7 @@ For Lane only Commerce-Lane survives the intersection check. Keep Forest Lane an
 ### Check both approaches at repeated crossings
 
 On Park Avenue test the two Corinth approaches separately. Keep 82818 and 32923 outside the park gap and exclude 450849624 from the Gano arm. Compare the short surviving service way with the whole Wood block. Check abbreviated AVE estimates as well as Avenue traces.
+
+### Check the address against the lot
+
+Link each corner address to the lot ID before assigning its face. On Prather the Jackson address and 215 refer to one site. Test the named pavement against its road ID and the two surveyed ties. A side address alone does not place a door.

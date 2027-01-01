@@ -933,7 +933,7 @@
       "rank": 19,
       "group": 1,
       "street": "Prather",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [
         "YWCA administration (1709–15 Jackson, 215 Prather)"
       ],
@@ -949,7 +949,20 @@
         "Register"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "prather",
+      "note": "Compare sheet 11 with 1947 and postwar guides for both ends and D6W-P07 versus D6E. Check YWCA plans for doors and traffic orders for direction. Verify curb lines and exports before registration.",
+      "visitor": {
+        "slug": "prather",
+        "name": "Prather Street",
+        "type": "Street",
+        "story": "Prather ran one block from Commerce to Jackson, just east of Ervay. The four-story YWCA building on the west side had two addresses. You could find it at 215 Prather or 1709–15 Jackson. The directory lists Prather Lane separately under a change to Hunter.",
+        "limits": "The map uses 36 feet from a 2025 pavement inspection. The old curb lines, entrances and traffic direction still need checking. The later building across Prather is left out.",
+        "directory": {
+          "label": "Dallas City Directory, 1933–34, p. 1832",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806915/m1/1840/"
+        }
+      }
     },
     {
       "rank": 20,

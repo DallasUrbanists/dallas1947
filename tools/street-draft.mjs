@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
  kendall:[null],
+ prather:[null],
  lane:[null],
  parkavenue:['estimate-a2a10ad3333697','park-corinth','estimate-c648c3b3b82fab','park-gano','estimate-7f038957236395','trace-park-south','trace-park',null],
  murphy:[null],
@@ -32,14 +33,14 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/'
 const paulControls={
  'paul-corinth':[[4882,3123],[4748,3014],'Complete former Sealy to Corinth via Dallas 88624 between graph controls.'],
  'paul-gano':[[3863,1869],[3758,1764],'Dallas 104039 to the Gano control. No continuation through the park assumed.'],
- 'paul-park':[[2706.914,1228.284],[2515,1012],'Project the Corsicana–St. Louis leg to its intersection with the final Pocahontas chord on D290 sheet 14. Exact corner uncertain.']
+ 'paul-park':[[2706.914,1228.284],[2515,1012],'Project the Corsicanaï¿½St. Louis leg to its intersection with the final Pocahontas chord on D290 sheet 14. Exact corner uncertain.']
 }
 const parkGuide='1939 directory https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1228/ and 1955 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1562/'
 const parkProxy={
@@ -83,7 +84,7 @@ function add(id){
   trace[0]=segments.at(-1).trace.at(-1)
   trace[trace.length-1]=[2651,1766]
   segments.push({id,from:id+'-start',to:id+'-end',trace,ties:[]})
-  history.push({id,sheets:'1944–45 directory p. 1257 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1255/',note:'Main to Forest heading and Gano crossing in priority sources. Dallas via Gano and Belleview pinned within four feet at Hickory and Blakeney. Divided approach, alignment and grade uncertain.',measured1947WidthFt:null})
+  history.push({id,sheets:'1944ï¿½45 directory p. 1257 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/1255/',note:'Main to Forest heading and Gano crossing in priority sources. Dallas via Gano and Belleview pinned within four feet at Hickory and Blakeney. Divided approach, alignment and grade uncertain.',measured1947WidthFt:null})
   return
  }
  const edges=g.links[id]
@@ -148,7 +149,7 @@ if(slug==='austin'){
  const id='austin-ross',start=segments.at(-1).trace.at(-1)
  assert.deepEqual(start,[-1798.653,-1189.256])
  segments.push({id,from:id+'-start',to:id+'-end',trace:[start,[-1880.084,-1497.571]],ties:[]})
- history.push({id,sheets:'1934–35 p. 1645 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1651/ and 1961 p. 35 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2195/',note:'Both north headings reach Ross. Extend Elm–Pacific tangent to trace-ross between (-2130,-1415) and (-1676,-1565). Ordinance index p. 3 supports the pairing. Exact line and rail access unknown.',measured1947WidthFt:null})
+ history.push({id,sheets:'1934ï¿½35 p. 1645 https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1651/ and 1961 p. 35 https://texashistory.unt.edu/ark:/67531/metapth806907/m1/2195/',note:'Both north headings reach Ross. Extend Elmï¿½Pacific tangent to trace-ross between (-2130,-1415) and (-1676,-1565). Ordinance index p. 3 supports the pairing. Exact line and rail access unknown.',measured1947WidthFt:null})
 }
 if(slug==='pearl'){
  const id='pearl-cedar',start=segments.at(-1).trace.at(-1)
@@ -173,6 +174,7 @@ if(slug==='lane'){
  }
 }
 const approaches={
+ 'dt-prather-jackson-commerce':['Jackson to Commerce',36],
  'estimate-a2a10ad3333697':['Kelly to Corinth south approach',26],
  'park-corinth':['Corinth north approach to Hickory',30],
  'estimate-c648c3b3b82fab':['Hickory to Beaumont',30],
@@ -314,7 +316,7 @@ if(slug==='harwood'){
  assert.deepEqual(meeting.nearest[0],{end:segments[0].from,ft:0})
  assert.equal(review.find(r=>r.id==='estimate-3fec83fec166e4').nearest[0].ft,4.24)
 }
-const expected={parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
+const expected={prather:[],parkavenue:[176.79,1505.56,150.95],lane:[],kendall:[],murphy:[],browder:[334.43,301.23],olive:[],market:[],martin:[],pearl:[98.43],stpaul:[990.46,1179.73],ervay:[],austin:[],lamar:[],houston:[],poydras:[],record:[],harwood:[1104.97],akard:[65.63]}
 assert.deepEqual(gaps.map(g=>g.ft),expected[slug],'Review changed control separations')
 for(const [index,s] of segments.entries()){
  assert.equal(s.stationFt[0],index?segments[index-1].stationFt[1]:0)
@@ -474,6 +476,14 @@ if(slug==='parkavenue'){
 for(const s of segments){
  assert(s.section?.provisionalFt>0&&s.trace.length>=2,s.id)
  assert(history.some(h=>h.id===s.id&&h.note&&(h.sheets||/^D301\b/.test(h.note))),s.id)
+}
+if(slug==='prather'){
+ const [s]=segments
+ assert.deepEqual(s.ties,['IN-032','IN-066'])
+ assert.deepEqual(s.comparison,{pavement:[32424],ways:[9972994],cbd:[]})
+ assert.deepEqual(city.walks.map(x=>x.WIDTH),[6.27,0])
+ assert.equal(city.pavement[0].Dalroads_ID,48671)
+ history[0].note+=' D6W-P07 at 215 anchors the west face, not a door. Compare D6E before locating access. 1933â€“34 guide https://texashistory.unt.edu/ark:/67531/metapth806915/m1/1840/ separates Prather Lane (Hunter). Ordinance index p.114 subarea at Commerce does not establish closure. Ignore zero walk and 2026 seal for period dimensions.'
 }
 const result={review,unmatched,target:input.manifest.target,status:'in-progress',direction:'south to north',
  units:'Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.',history,segments,gaps}
