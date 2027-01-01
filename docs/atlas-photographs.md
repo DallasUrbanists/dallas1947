@@ -18,7 +18,7 @@ For a private review, extract the references folder from Elm_Evidence_01.zip. Ex
 
 ## Render record
 
-The pilot camera settings in atlas/comparisons/cameras.json originated on bf7c98d. [F007](photogrammetry-f007.md) revises the Theatre Row estimate and documents the limits of the registration. The twenty current views use the same integrated March 2 game at High. The renderGameSha256 field identifies that standalone game. The offline recorder captured draws and uniforms from the game harness, rendered for [F004](photogrammetry-f004.md) and [F003](photogrammetry-f003.md) with Mesa GLES (llvmpipe) and the generated sign atlas. The capture uses the recorded aspect, lens and shift instead of the gameplay HUD projection. These are approximations. The original framing is preserved in each comparison and both panes share the pan and zoom settings. The slider is for qualitative comparison only.
+The pilot camera settings in atlas/comparisons/cameras.json originated on bf7c98d. [F007](photogrammetry-f007.md) revises the Theatre Row estimate and documents the limits of the registration. The twenty-one current views use the same integrated March 2 game at High. The renderGameSha256 field identifies that standalone game. The offline recorder captured draws and uniforms from the game harness, rendered for [F004](photogrammetry-f004.md) and [F003](photogrammetry-f003.md) with Mesa GLES (llvmpipe) and the generated sign atlas. The capture uses the recorded aspect, lens and shift instead of the gameplay HUD projection. These are approximations. The original framing is preserved in each comparison and both panes share the pan and zoom settings. The slider is for qualitative comparison only.
 
 The refreshed images include the Elm and rooftop integration. The weather dial, lighting and sign dimensions remain estimates. Later programs, lighting and crowd events do not document the model date. The streetcar view shows a different vehicle. Check each exposure against the full archive copy before refining its camera.
 
@@ -39,3 +39,5 @@ The refreshed images include the Elm and rooftop integration. The weather dial, 
 [F020](photogrammetry-f020.md) compares the skyline only. Langley’s open mast and the flying horse distinguish two towers. The frame in the register is a magazine crop of the Library of Congress print.
 
 [F027](photogrammetry-f027.md) is the lighter Haskins night view west from Harwood. Its own camera and markers account for the different framing. Count it with F026 as one probable exposure. The UTA records retain separate identifiers and dates.
+
+[F029](photogrammetry-f029.md) compares the Palace entrance in 1926 with the later sign and upper windows. The shop window at 1627 Elm helps date the view. It does not locate the party walls.
