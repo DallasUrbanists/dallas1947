@@ -1,0 +1,3345 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      34418,
+      34673,
+      34688,
+      49883,
+      52768,
+      60022,
+      60512
+    ],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Lancaster approach north across the Trinity, then east to Bourbon",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "corinth-illinois",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-louisiana",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-georgia",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-iowa",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-danube",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-essex",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-stella",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-berwick",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-high-hill-vicinity",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-morrell",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-padgitt",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-woodbine-vicinity",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-avenue-b",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-eleventh",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-clarendon",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-eighth",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-atwood",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-viaduct-approach",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-industrial",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plan 73.04 and 73.03 center between later lanes. Match paired 1979 readings separately. Verify the southern limit beyond Louisiana and corners at Eighth and Clarendon on track plans. Bridge approaches approximate. No grade or boarding inferred.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-cockrell",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-lamar",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-parnell",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-akard",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-gould",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-browder",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-holmes",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-ervay",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-st-paul",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-park-south-approach",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-park-north-approach",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-harwood",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-former-central-vicinity",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-surviving-stub",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-good-latimer",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "corinth-bourbon",
+      "sheets": "1937 guide https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/ . HAER https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0700/tx0760/data/tx0760data.pdf pp. 3 and History of Structure. D35 and routes 5/15, D301/8, Sanborn 94 at Park.",
+      "note": "Plans 73.02 and 73.01. Check the later divided Lamar junction and both Park mouths against paving plans. Interpolate the lost stretch to Good Latimer from the Bourbon heading pending a pre-freeway aerial. Exclude freeway ramps.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "corinth-illinois",
+      "from": "corinth-illinois-start",
+      "to": "corinth-illinois-end",
+      "trace": [
+        [
+          -1417.708,
+          21404.13
+        ],
+        [
+          -1364.012,
+          21284.419
+        ],
+        [
+          -1220.658,
+          20999.804
+        ],
+        [
+          -1201.294,
+          20913.568
+        ],
+        [
+          -1201.264,
+          20913.459
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        0,
+        538.38
+      ],
+      "section": {
+        "block": "Lancaster approach to Illinois",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60473,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 61642,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 60023,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1148041205,
+            "type": "secondary"
+          },
+          {
+            "id": 1148041204,
+            "type": "secondary"
+          },
+          {
+            "id": 427316990,
+            "type": "secondary"
+          },
+          {
+            "id": 1410954895,
+            "type": "secondary"
+          },
+          {
+            "id": 9964866,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60473,
+          61642,
+          60023
+        ],
+        "ways": [
+          1148041205,
+          1148041204,
+          427316990,
+          1410954895,
+          9964866
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-louisiana",
+      "from": "corinth-louisiana-start",
+      "to": "corinth-louisiana-end",
+      "trace": [
+        [
+          -1201.264,
+          20913.459
+        ],
+        [
+          -1099.834,
+          20465.068
+        ],
+        [
+          -930.908,
+          20031.195
+        ],
+        [
+          -767.422,
+          19611.696
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        538.38,
+        1913.93
+      ],
+      "section": {
+        "block": "Illinois to Louisiana",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 109838,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 109839,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 109840,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 84680,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 84681,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 52704,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 52809,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 84683,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 84684,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 60903,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 84682,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 600897610,
+            "type": "secondary"
+          },
+          {
+            "id": 26483415,
+            "type": "secondary"
+          },
+          {
+            "id": 600897491,
+            "type": "secondary"
+          },
+          {
+            "id": 600897492,
+            "type": "secondary"
+          },
+          {
+            "id": 1411613598,
+            "type": "secondary"
+          },
+          {
+            "id": 1148041205,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          109838,
+          109839,
+          109840,
+          84680,
+          84681,
+          52704,
+          52809,
+          84683,
+          84684,
+          60903,
+          84682
+        ],
+        "ways": [
+          600897610,
+          26483415,
+          600897491,
+          600897492,
+          1411613598,
+          1148041205
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-georgia",
+      "from": "corinth-georgia-start",
+      "to": "corinth-georgia-end",
+      "trace": [
+        [
+          -767.422,
+          19611.696
+        ],
+        [
+          -761.705,
+          19596.777
+        ],
+        [
+          -532.259,
+          19300.919
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        1913.93,
+        2304.31
+      ],
+      "section": {
+        "block": "Louisiana to Georgia",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 52688,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61121,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 600897610,
+            "type": "secondary"
+          },
+          {
+            "id": 26483415,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52688,
+          61121
+        ],
+        "ways": [
+          600897610,
+          26483415
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-iowa",
+      "from": "corinth-iowa-start",
+      "to": "corinth-iowa-end",
+      "trace": [
+        [
+          -532.259,
+          19300.919
+        ],
+        [
+          -279.269,
+          19080.453
+        ],
+        [
+          -26.31,
+          18859.951
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2304.31,
+        2975.45
+      ],
+      "section": {
+        "block": "Georgia to Iowa",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60335,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 60336,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 427316993,
+            "type": "secondary"
+          },
+          {
+            "id": 427316992,
+            "type": "secondary"
+          },
+          {
+            "id": 600897610,
+            "type": "secondary"
+          },
+          {
+            "id": 26483415,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60335,
+          60336
+        ],
+        "ways": [
+          427316993,
+          427316992,
+          600897610,
+          26483415
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-danube",
+      "from": "corinth-danube-start",
+      "to": "corinth-danube-end",
+      "trace": [
+        [
+          -26.31,
+          18859.951
+        ],
+        [
+          151.929,
+          18625.768
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        2975.45,
+        3269.75
+      ],
+      "section": {
+        "block": "Iowa to Danube",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 52245,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 52421,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 52579,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 92062,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 52512,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 427316993,
+            "type": "secondary"
+          },
+          {
+            "id": 427316992,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52245,
+          52421,
+          52579,
+          92062,
+          52512
+        ],
+        "ways": [
+          427316993,
+          427316992
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-essex",
+      "from": "corinth-essex-start",
+      "to": "corinth-essex-end",
+      "trace": [
+        [
+          151.929,
+          18625.768
+        ],
+        [
+          255.695,
+          18390.383
+        ],
+        [
+          305.518,
+          18131.676
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3269.75,
+        3790.45
+      ],
+      "section": {
+        "block": "Danube to Essex",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51713,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 52379,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 58817,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 58818,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 62238,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 600897613,
+            "type": "secondary"
+          },
+          {
+            "id": 600897612,
+            "type": "secondary"
+          },
+          {
+            "id": 427316991,
+            "type": "secondary"
+          },
+          {
+            "id": 427316993,
+            "type": "secondary"
+          },
+          {
+            "id": 427316992,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51713,
+          52379,
+          58817,
+          58818,
+          62238
+        ],
+        "ways": [
+          600897613,
+          600897612,
+          427316991,
+          427316993,
+          427316992
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-stella",
+      "from": "corinth-stella-start",
+      "to": "corinth-stella-end",
+      "trace": [
+        [
+          305.518,
+          18131.676
+        ],
+        [
+          309.729,
+          17977.142
+        ],
+        [
+          295.344,
+          17854.374
+        ],
+        [
+          265.93,
+          17746.634
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        3790.45,
+        4180.33
+      ],
+      "section": {
+        "block": "Essex to Stella",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 52332,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 52334,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 600897613,
+            "type": "secondary"
+          },
+          {
+            "id": 600897612,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          52332,
+          52334
+        ],
+        "ways": [
+          600897613,
+          600897612
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-berwick",
+      "from": "corinth-berwick-start",
+      "to": "corinth-berwick-end",
+      "trace": [
+        [
+          265.93,
+          17746.634
+        ],
+        [
+          91.809,
+          17282.306
+        ],
+        [
+          -2.09,
+          16975.786
+        ],
+        [
+          -39.619,
+          16801.204
+        ],
+        [
+          -89.319,
+          16411.432
+        ],
+        [
+          -93.5,
+          16249.985
+        ],
+        [
+          -82.219,
+          16139.334
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        4180.33,
+        5841.04
+      ],
+      "section": {
+        "block": "Stella to Berwick",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60021,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 60385,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 60384,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 60386,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 60382,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 60383,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 26483416,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695355,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60021,
+          60385,
+          60384,
+          60386,
+          60382,
+          60383
+        ],
+        "ways": [
+          26483416,
+          1143695355
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-high-hill-vicinity",
+      "from": "corinth-high-hill-vicinity-start",
+      "to": "corinth-high-hill-vicinity-end",
+      "trace": [
+        [
+          -82.219,
+          16139.334
+        ],
+        [
+          28.277,
+          15647.279
+        ],
+        [
+          149.624,
+          15073.428
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        5841.04,
+        6931.89
+      ],
+      "section": {
+        "block": "Berwick to High Hill vicinity",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 51823,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 51878,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 102574,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 102572,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 102573,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 59053,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 59536,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 26483416,
+            "type": "secondary"
+          },
+          {
+            "id": 90990709,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695354,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695353,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695352,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          51823,
+          51878,
+          102574,
+          102572,
+          102573,
+          59053,
+          59536
+        ],
+        "ways": [
+          26483416,
+          90990709,
+          1143695354,
+          1143695353,
+          1143695352
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-morrell",
+      "from": "corinth-morrell-start",
+      "to": "corinth-morrell-end",
+      "trace": [
+        [
+          149.624,
+          15073.428
+        ],
+        [
+          252.805,
+          14708.726
+        ],
+        [
+          352.944,
+          14152.704
+        ],
+        [
+          381.652,
+          14016.292
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        6931.89,
+        8015.27
+      ],
+      "section": {
+        "block": "High Hill vicinity to Morrell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 103253,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 103254,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 51503,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 51616,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 86222,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 86223,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1148249754,
+            "type": "secondary"
+          },
+          {
+            "id": 1290067778,
+            "type": "secondary"
+          },
+          {
+            "id": 1290067780,
+            "type": "secondary"
+          },
+          {
+            "id": 1290067781,
+            "type": "secondary"
+          },
+          {
+            "id": 1290067779,
+            "type": "secondary"
+          },
+          {
+            "id": 26483416,
+            "type": "secondary"
+          },
+          {
+            "id": 90990709,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          103253,
+          103254,
+          51503,
+          51616,
+          86222,
+          86223
+        ],
+        "ways": [
+          1148249754,
+          1290067778,
+          1290067780,
+          1290067781,
+          1290067779,
+          26483416,
+          90990709
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-padgitt",
+      "from": "corinth-padgitt-start",
+      "to": "corinth-padgitt-end",
+      "trace": [
+        [
+          381.652,
+          14016.292
+        ],
+        [
+          411.742,
+          13842.037
+        ],
+        [
+          432.059,
+          13527.112
+        ],
+        [
+          427.664,
+          13278.41
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        8015.27,
+        8756.43
+      ],
+      "section": {
+        "block": "Morrell to Padgitt",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 60931,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 51037,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 50982,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 50993,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 91238,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 91239,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1143695367,
+            "type": "secondary"
+          },
+          {
+            "id": 1148249755,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695364,
+            "type": "secondary"
+          },
+          {
+            "id": 1148249757,
+            "type": "secondary"
+          },
+          {
+            "id": 1148249756,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695365,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          60931,
+          51037,
+          50982,
+          50993,
+          91238,
+          91239
+        ],
+        "ways": [
+          1143695367,
+          1148249755,
+          1143695364,
+          1148249757,
+          1148249756,
+          1143695365
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-woodbine-vicinity",
+      "from": "corinth-woodbine-vicinity-start",
+      "to": "corinth-woodbine-vicinity-end",
+      "trace": [
+        [
+          427.664,
+          13278.41
+        ],
+        [
+          402.921,
+          13138.686
+        ],
+        [
+          323.806,
+          12638.263
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        8756.43,
+        9404.96
+      ],
+      "section": {
+        "block": "Padgitt to Woodbine vicinity",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50760,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 50761,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 50116,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 50117,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61425,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 61426,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 91236,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 91237,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1143695366,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695369,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695368,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695365,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50760,
+          50761,
+          50116,
+          50117,
+          61425,
+          61426,
+          91236,
+          91237
+        ],
+        "ways": [
+          1143695366,
+          1143695369,
+          1143695368,
+          1143695365
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-avenue-b",
+      "from": "corinth-avenue-b-start",
+      "to": "corinth-avenue-b-end",
+      "trace": [
+        [
+          323.806,
+          12638.263
+        ],
+        [
+          173.721,
+          11887.1
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        9404.96,
+        10170.97
+      ],
+      "section": {
+        "block": "Woodbine vicinity to Avenue B",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50823,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 60729,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 50737,
+            "year": 2025,
+            "widthFt": 33
+          },
+          {
+            "id": 60715,
+            "year": 2025,
+            "widthFt": 33
+          }
+        ],
+        "access": [
+          {
+            "id": 1143695368,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695371,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695370,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695365,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695374,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695372,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695373,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50823,
+          60729,
+          50737,
+          60715
+        ],
+        "ways": [
+          1143695368,
+          1143695371,
+          1143695370,
+          1143695365,
+          1143695374,
+          1143695372,
+          1143695373
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-eleventh",
+      "from": "corinth-eleventh-start",
+      "to": "corinth-eleventh-end",
+      "trace": [
+        [
+          173.721,
+          11887.1
+        ],
+        [
+          92.916,
+          11273.115
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        10170.97,
+        10790.25
+      ],
+      "section": {
+        "block": "Avenue B to Eleventh",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50563,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 83909,
+            "year": 2025,
+            "widthFt": 66
+          },
+          {
+            "id": 50250,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 84092,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1143695374,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695375,
+            "type": "secondary"
+          },
+          {
+            "id": 1143695373,
+            "type": "secondary"
+          },
+          {
+            "id": 600897497,
+            "type": "secondary"
+          },
+          {
+            "id": 600897501,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50563,
+          83909,
+          50250,
+          84092
+        ],
+        "ways": [
+          1143695374,
+          1143695375,
+          1143695373,
+          600897497,
+          600897501
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-clarendon",
+      "from": "corinth-clarendon-start",
+      "to": "corinth-clarendon-end",
+      "trace": [
+        [
+          92.916,
+          11273.115
+        ],
+        [
+          84.924,
+          11211.949
+        ],
+        [
+          90.18,
+          10887.454
+        ],
+        [
+          100.108,
+          10719.167
+        ],
+        [
+          131.09,
+          10564.488
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        10790.25,
+        11502.81
+      ],
+      "section": {
+        "block": "Eleventh to Clarendon",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 50358,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 83964,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 49909,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 83935,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 103651,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1049239933,
+            "type": "secondary"
+          },
+          {
+            "id": 600897496,
+            "type": "secondary"
+          },
+          {
+            "id": 601227065,
+            "type": "secondary"
+          },
+          {
+            "id": 1353225109,
+            "type": "secondary"
+          },
+          {
+            "id": 450284860,
+            "type": "secondary"
+          },
+          {
+            "id": 450284854,
+            "type": "secondary"
+          },
+          {
+            "id": 450284853,
+            "type": "secondary"
+          },
+          {
+            "id": 1353224843,
+            "type": "secondary"
+          },
+          {
+            "id": 450284855,
+            "type": "secondary"
+          },
+          {
+            "id": 600897501,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          50358,
+          83964,
+          49909,
+          83935,
+          103651
+        ],
+        "ways": [
+          1049239933,
+          600897496,
+          601227065,
+          1353225109,
+          450284860,
+          450284854,
+          450284853,
+          1353224843,
+          450284855,
+          600897501
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-eighth",
+      "from": "corinth-eighth-start",
+      "to": "corinth-eighth-end",
+      "trace": [
+        [
+          131.09,
+          10564.488
+        ],
+        [
+          134.409,
+          10547.932
+        ],
+        [
+          220.932,
+          10337.072
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        11502.81,
+        11747.61
+      ],
+      "section": {
+        "block": "Clarendon to Eighth",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 103590,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 83920,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 49932,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 1034798214,
+            "type": "secondary"
+          },
+          {
+            "id": 450284856,
+            "type": "secondary"
+          },
+          {
+            "id": 450284858,
+            "type": "secondary"
+          },
+          {
+            "id": 1049239934,
+            "type": "secondary"
+          },
+          {
+            "id": 600897496,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          103590,
+          83920,
+          49932
+        ],
+        "ways": [
+          1034798214,
+          450284856,
+          450284858,
+          1049239934,
+          600897496
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-atwood",
+      "from": "corinth-atwood-start",
+      "to": "corinth-atwood-end",
+      "trace": [
+        [
+          220.932,
+          10337.072
+        ],
+        [
+          326.265,
+          10069.341
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        11747.61,
+        12035.32
+      ],
+      "section": {
+        "block": "Eighth to Atwood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49627,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 83970,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 421602461,
+            "type": "secondary"
+          },
+          {
+            "id": 450284857,
+            "type": "secondary"
+          },
+          {
+            "id": 450284859,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49627,
+          83970
+        ],
+        "ways": [
+          421602461,
+          450284857,
+          450284859
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-viaduct-approach",
+      "from": "corinth-viaduct-approach-start",
+      "to": "corinth-viaduct-approach-end",
+      "trace": [
+        [
+          326.265,
+          10069.341
+        ],
+        [
+          413.126,
+          9853.86
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        12035.32,
+        12267.65
+      ],
+      "section": {
+        "block": "Atwood to Viaduct approach",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 49754,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 106569,
+            "year": 2018,
+            "widthFt": 44
+          },
+          {
+            "id": 108287,
+            "year": 2018,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 9995500,
+            "type": "secondary"
+          },
+          {
+            "id": 421602461,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          49754,
+          106569,
+          108287
+        ],
+        "ways": [
+          9995500,
+          421602461
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-industrial",
+      "from": "corinth-industrial-start",
+      "to": "corinth-industrial-end",
+      "trace": [
+        [
+          413.126,
+          9853.86
+        ],
+        [
+          1127.773,
+          8082.93
+        ],
+        [
+          1318.953,
+          7605.648
+        ],
+        [
+          1525.039,
+          7092.89
+        ],
+        [
+          1778.551,
+          6470.717
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        12267.65,
+        15915.95
+      ],
+      "section": {
+        "block": "Viaduct approach to Industrial",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44490,
+            "year": 2018,
+            "widthFt": 44
+          },
+          {
+            "id": 42329,
+            "year": 2017,
+            "widthFt": 44
+          },
+          {
+            "id": 110880,
+            "year": 2017,
+            "widthFt": 44
+          },
+          {
+            "id": 110881,
+            "year": 2017,
+            "widthFt": 44
+          },
+          {
+            "id": 110882,
+            "year": 2017,
+            "widthFt": 44
+          },
+          {
+            "id": 108288,
+            "year": 2017,
+            "widthFt": 44
+          },
+          {
+            "id": 42330,
+            "year": 2023,
+            "widthFt": 44
+          },
+          {
+            "id": 106564,
+            "year": 2023,
+            "widthFt": 44
+          },
+          {
+            "id": 34672,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 30919917,
+            "type": "secondary"
+          },
+          {
+            "id": 9997408,
+            "type": "unclassified"
+          },
+          {
+            "id": 1353223776,
+            "type": "unclassified"
+          },
+          {
+            "id": 1461481923,
+            "type": "unclassified"
+          },
+          {
+            "id": 1461481922,
+            "type": "unclassified"
+          },
+          {
+            "id": 9995500,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44490,
+          42329,
+          110880,
+          110881,
+          110882,
+          108288,
+          42330,
+          106564,
+          34672
+        ],
+        "ways": [
+          30919917,
+          9997408,
+          1353223776,
+          1461481923,
+          1461481922,
+          9995500
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-cockrell",
+      "from": "corinth-cockrell-start",
+      "to": "corinth-cockrell-end",
+      "trace": [
+        [
+          1778.551,
+          6470.717
+        ],
+        [
+          1845.864,
+          6304.067
+        ],
+        [
+          1938.349,
+          6114.348
+        ],
+        [
+          2086.743,
+          5865.501
+        ],
+        [
+          2162.078,
+          5747.136
+        ],
+        [
+          2289.91,
+          5542.826
+        ],
+        [
+          2360.788,
+          5444.146
+        ],
+        [
+          2429.944,
+          5369.007
+        ],
+        [
+          2525.749,
+          5273.529
+        ],
+        [
+          2641.624,
+          5156.838
+        ],
+        [
+          2834.464,
+          4965.627
+        ],
+        [
+          3042.64,
+          4755.313
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        15915.95,
+        18068.6
+      ],
+      "section": {
+        "block": "Industrial to Cockrell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 101855,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 106565,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 45224,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 101856,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 84678,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 84679,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 45352,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 45354,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 106567,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 106568,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 106566,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 45353,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1417743318,
+            "type": "secondary"
+          },
+          {
+            "id": 560940019,
+            "type": "secondary"
+          },
+          {
+            "id": 1535114254,
+            "type": "secondary"
+          },
+          {
+            "id": 28032676,
+            "type": "secondary"
+          },
+          {
+            "id": 28032650,
+            "type": "secondary"
+          },
+          {
+            "id": 28032631,
+            "type": "secondary"
+          },
+          {
+            "id": 441530146,
+            "type": "secondary"
+          },
+          {
+            "id": 419787267,
+            "type": "secondary"
+          },
+          {
+            "id": 30919926,
+            "type": "secondary"
+          },
+          {
+            "id": 419787266,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          101855,
+          106565,
+          45224,
+          101856,
+          84678,
+          84679,
+          45352,
+          45354,
+          106567,
+          106568,
+          106566,
+          45353
+        ],
+        "ways": [
+          1417743318,
+          560940019,
+          1535114254,
+          28032676,
+          28032650,
+          28032631,
+          441530146,
+          419787267,
+          30919926,
+          419787266
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-lamar",
+      "from": "corinth-lamar-start",
+      "to": "corinth-lamar-end",
+      "trace": [
+        [
+          3042.64,
+          4755.313
+        ],
+        [
+          3202.345,
+          4537.54
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        18068.6,
+        18338.66
+      ],
+      "section": {
+        "block": "Cockrell to Lamar",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44397,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45351,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45334,
+            "year": 2023,
+            "widthFt": 30
+          },
+          {
+            "id": 45350,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1063833519,
+            "type": "secondary"
+          },
+          {
+            "id": 1034742432,
+            "type": "secondary"
+          },
+          {
+            "id": 419054105,
+            "type": "secondary"
+          },
+          {
+            "id": 1051513479,
+            "type": "secondary"
+          },
+          {
+            "id": 1034742433,
+            "type": "secondary"
+          },
+          {
+            "id": 599521182,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44397,
+          45351,
+          45334,
+          45350
+        ],
+        "ways": [
+          1063833519,
+          1034742432,
+          419054105,
+          1051513479,
+          1034742433,
+          599521182
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-parnell",
+      "from": "corinth-parnell-start",
+      "to": "corinth-parnell-end",
+      "trace": [
+        [
+          3202.345,
+          4537.54
+        ],
+        [
+          3291.634,
+          4433.002
+        ],
+        [
+          3454.813,
+          4285.091
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        18338.66,
+        18696.37
+      ],
+      "section": {
+        "block": "Lamar to Parnell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45356,
+            "year": 2023,
+            "widthFt": 30
+          },
+          {
+            "id": 45335,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44761,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 45333,
+            "year": 2023,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 560940021,
+            "type": "secondary"
+          },
+          {
+            "id": 560940020,
+            "type": "secondary"
+          },
+          {
+            "id": 1074144581,
+            "type": "secondary"
+          },
+          {
+            "id": 1074119670,
+            "type": "secondary"
+          },
+          {
+            "id": 1074144582,
+            "type": "secondary"
+          },
+          {
+            "id": 419054103,
+            "type": "secondary"
+          },
+          {
+            "id": 1074119669,
+            "type": "secondary"
+          },
+          {
+            "id": 1063833519,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45356,
+          45335,
+          44761,
+          45333
+        ],
+        "ways": [
+          560940021,
+          560940020,
+          1074144581,
+          1074119670,
+          1074144582,
+          419054103,
+          1074119669,
+          1063833519
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-akard",
+      "from": "corinth-akard-start",
+      "to": "corinth-akard-end",
+      "trace": [
+        [
+          3454.813,
+          4285.091
+        ],
+        [
+          3493.11,
+          4248.085
+        ],
+        [
+          3544.593,
+          4201.766
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        18696.37,
+        18818.88
+      ],
+      "section": {
+        "block": "Parnell to Akard",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45345,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44373,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 560940021,
+            "type": "secondary"
+          },
+          {
+            "id": 560940020,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45345,
+          44373
+        ],
+        "ways": [
+          560940021,
+          560940020
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-gould",
+      "from": "corinth-gould-start",
+      "to": "corinth-gould-end",
+      "trace": [
+        [
+          3544.593,
+          4201.766
+        ],
+        [
+          3740.26,
+          4047.523
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        18818.88,
+        19068.03
+      ],
+      "section": {
+        "block": "Akard to Gould",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 45346,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 44760,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1417743312,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45346,
+          44760
+        ],
+        "ways": [
+          1417743312
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-browder",
+      "from": "corinth-browder-start",
+      "to": "corinth-browder-end",
+      "trace": [
+        [
+          3740.26,
+          4047.523
+        ],
+        [
+          3930.456,
+          3859.041
+        ],
+        [
+          3971.366,
+          3813.121
+        ],
+        [
+          4007.388,
+          3766.547
+        ],
+        [
+          4026.722,
+          3744.788
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        19068.03,
+        19485.29
+      ],
+      "section": {
+        "block": "Gould to Browder",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33214,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1424014142,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33214
+        ],
+        "ways": [
+          1424014142
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-holmes",
+      "from": "corinth-holmes-start",
+      "to": "corinth-holmes-end",
+      "trace": [
+        [
+          4026.722,
+          3744.788
+        ],
+        [
+          4161.869,
+          3612.523
+        ],
+        [
+          4292.16,
+          3493.212
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        19485.29,
+        19851.05
+      ],
+      "section": {
+        "block": "Browder to Holmes",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33416,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 33345,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 599521170,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33416,
+          33345
+        ],
+        "ways": [
+          599521170
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-ervay",
+      "from": "corinth-ervay-start",
+      "to": "corinth-ervay-end",
+      "trace": [
+        [
+          4292.16,
+          3493.212
+        ],
+        [
+          4337.034,
+          3457.007
+        ],
+        [
+          4389.44,
+          3414.544
+        ],
+        [
+          4419.162,
+          3388.455
+        ],
+        [
+          4515.981,
+          3293.049
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        19851.05,
+        20151.64
+      ],
+      "section": {
+        "block": "Holmes to Ervay",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33587,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 33868,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1424014169,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33587,
+          33868
+        ],
+        "ways": [
+          1424014169
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-st-paul",
+      "from": "corinth-st-paul-start",
+      "to": "corinth-st-paul-end",
+      "trace": [
+        [
+          4515.981,
+          3293.049
+        ],
+        [
+          4551.266,
+          3254.116
+        ],
+        [
+          4617.195,
+          3172.501
+        ],
+        [
+          4745.611,
+          3012.182
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        20151.64,
+        20514.51
+      ],
+      "section": {
+        "block": "Ervay to St Paul",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 87944,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 33570,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 28032675,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          87944,
+          33570
+        ],
+        "ways": [
+          28032675
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-park-south-approach",
+      "from": "corinth-park-south-approach-start",
+      "to": "corinth-park-south-approach-end",
+      "trace": [
+        [
+          4745.611,
+          3012.182
+        ],
+        [
+          5031.95,
+          2647.444
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        20514.51,
+        20978.21
+      ],
+      "section": {
+        "block": "St Paul to Park south approach",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33602,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 28032675,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33602
+        ],
+        "ways": [
+          28032675
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-park-north-approach",
+      "from": "corinth-park-north-approach-start",
+      "to": "corinth-park-north-approach-end",
+      "trace": [
+        [
+          5031.95,
+          2647.444
+        ],
+        [
+          5075.257,
+          2574.926
+        ],
+        [
+          5117.95,
+          2497.787
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        20978.21,
+        21150.84
+      ],
+      "section": {
+        "block": "Park south approach to Park north approach",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33596,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 28032675,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33596
+        ],
+        "ways": [
+          28032675
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-harwood",
+      "from": "corinth-harwood-start",
+      "to": "corinth-harwood-end",
+      "trace": [
+        [
+          5117.95,
+          2497.787
+        ],
+        [
+          5157.999,
+          2425.268
+        ],
+        [
+          5213.017,
+          2313.198
+        ],
+        [
+          5232.012,
+          2290.311
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        21150.84,
+        21388.28
+      ],
+      "section": {
+        "block": "Park north approach to Harwood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 33051,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 28032675,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          33051
+        ],
+        "ways": [
+          28032675
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-former-central-vicinity",
+      "from": "corinth-former-central-vicinity-start",
+      "to": "corinth-former-central-vicinity-end",
+      "trace": [
+        [
+          5232.012,
+          2290.311
+        ],
+        [
+          5253.097,
+          2269.134
+        ],
+        [
+          5494.007,
+          2096.007
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        21388.28,
+        21714.83
+      ],
+      "section": {
+        "block": "Harwood to Former Central vicinity",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 87943,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 33481,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 28032675,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          87943,
+          33481
+        ],
+        "ways": [
+          28032675
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-surviving-stub",
+      "from": "corinth-surviving-stub-start",
+      "to": "corinth-surviving-stub-end",
+      "trace": [
+        [
+          5494.007,
+          2096.007
+        ],
+        [
+          5530.368,
+          2066.025
+        ],
+        [
+          5727.602,
+          1918.914
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        21714.83,
+        22008.01
+      ],
+      "section": {
+        "block": "Former Central vicinity to Surviving stub",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 64044,
+            "year": 2008,
+            "widthFt": null
+          },
+          {
+            "id": 64045,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 90963302,
+            "type": "residential"
+          },
+          {
+            "id": 28032675,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          64044,
+          64045
+        ],
+        "ways": [
+          90963302,
+          28032675
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-good-latimer",
+      "from": "corinth-good-latimer-start",
+      "to": "corinth-good-latimer-end",
+      "trace": [
+        [
+          5727.602,
+          1918.914
+        ],
+        [
+          6269.974,
+          1659.842
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        22008.01,
+        22609.08
+      ],
+      "section": {
+        "block": "Surviving stub to Good Latimer",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "corinth-bourbon",
+      "from": "corinth-bourbon-start",
+      "to": "corinth-bourbon-end",
+      "trace": [
+        [
+          6269.974,
+          1659.842
+        ],
+        [
+          6571.926,
+          1432.681
+        ],
+        [
+          6642.866,
+          1373.335
+        ],
+        [
+          6698.129,
+          1342.516
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor estimate from the Forest Avenue fit in roadmap/fleet.js (p52-forest). Period curbs, walks, grade, track spacing and traffic rules unknown.",
+      "stationFt": [
+        22609.08,
+        23142.7
+      ],
+      "section": {
+        "block": "Good Latimer to Bourbon",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41884,
+            "year": 2025,
+            "widthFt": 28
+          },
+          {
+            "id": 41885,
+            "year": 2023,
+            "widthFt": 28
+          },
+          {
+            "id": 41124,
+            "year": 2025,
+            "widthFt": 21
+          }
+        ],
+        "access": [
+          {
+            "id": 9995504,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41884,
+          41885,
+          41124
+        ],
+        "ways": [
+          9995504
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

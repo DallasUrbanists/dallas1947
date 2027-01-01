@@ -326,3 +326,15 @@ At Myrtle compare both ends of p46-exline against the fitted runs. Contrast that
 ### Check directional names separately from the spelling
 
 Query both 7th and Seventh. Test the East and West pavement labels on every matched block. Review unmatched ways by position even when their names fit. Three ways west of longitude −96.93 lie outside Oak Cliff. At the old Miller end, check the rename and the last two address ranges before extending to Denley.
+
+### Verify the name set on each side of a bridge
+
+Use checkCorridor to pin the distinct pavement and OSM names independently. The first Corinth query found 35 ways and missed both Street Road directions and the viaduct. Inspect spatial context for omitted names before accepting a nonempty result. Preserve separate approach names on the World Map. Check the span against the bridge record and the terrain axis separately.
+
+### Test construction years against the mapped sections
+
+Run checkConstruction for a year that could change the interpretation. Live Oak has 26 readings dated 1947. Pin the count and confirm every ID is assigned before discussing the date. A year alone cannot place paving before March 2. At Texas use the optional pavementRun tie to carry a graph corner into the next block within five feet. Do not count a short connector twice.
+
+### Pin both ends of a lost streetcar approach
+
+Use fleetTie on a two-point transit fit. Verify its line numbers and width, match the start to the final graph vertex and compare the other end to the adjacent street draft with checkDraftTie. On State distinguish the short service stub at Hall from the separate curved drive near Haskell. A fitted track endpoint does not confirm public roadway access.

@@ -1,0 +1,2505 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      29339
+    ],
+    "ways": [
+      568992909
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Elm northeast to Skillman",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "liveoak-pacific",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Recover the lost diagonal between Ervay and St Paul. Verify both triangular faces on the survey. No streetcar movement inferred south of Pacific.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-harwood",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Follow trace-live-oak. Check the rail crossing against a railroad plan. The 50 ft CBD readings on 1039.02–04 and expressway ramps are later comparisons. The car turns near Cantegral.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-olive",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Follow trace-live-oak. Check the rail crossing against a railroad plan. The 50 ft CBD readings on 1039.02–04 and expressway ramps are later comparisons. The car turns near Cantegral.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-pearl",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Follow trace-live-oak. Check the rail crossing against a railroad plan. The 50 ft CBD readings on 1039.02–04 and expressway ramps are later comparisons. The car turns near Cantegral.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-hawkins",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Follow trace-live-oak. Check the rail crossing against a railroad plan. The 50 ft CBD readings on 1039.02–04 and expressway ramps are later comparisons. The car turns near Cantegral.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-good",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Follow trace-live-oak. Check the rail crossing against a railroad plan. The 50 ft CBD readings on 1039.02–04 and expressway ramps are later comparisons. The car turns near Cantegral.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-cantegral",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Follow trace-live-oak. Check the rail crossing against a railroad plan. The 50 ft CBD readings on 1039.02–04 and expressway ramps are later comparisons. The car turns near Cantegral.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-texas",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Follow trace-live-oak. Check the rail crossing against a railroad plan. The 50 ft CBD readings on 1039.02–04 and expressway ramps are later comparisons. The car turns near Cantegral.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-liberty",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-skiles",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-hall",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-floride",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-adair",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-gordon",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-washington",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-st-joseph",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-apple",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-haskell",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-peak",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-carroll",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-annex",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-grigsby",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-prairie",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-fitzhugh",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-bennett",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-collett",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-garrett",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-munger",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-dumas",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-bryan",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-hubert",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-bryan-parkway",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-lindell",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-glendale",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-ross",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "liveoak-skillman",
+      "sheets": "A9N/A9S sheet 10, D290/8, D301/8, D104 blocks 81–86 and 104–105. D35 and D153/D154 December 1946. 1941 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/ and Skillman stop in roadmap/route-stops.json.",
+      "note": "Compare plan 181.01 and estimate-70953cda735843. Use later pavement as a proxy only. Check the 1947 acceptance dates and the extension beyond the 1941 listings on an aerial. Omit the undated curve to La Vista.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "liveoak-pacific",
+      "from": "liveoak-pacific-start",
+      "to": "liveoak-pacific-end",
+      "trace": [
+        [
+          755.312,
+          -1538.566
+        ],
+        [
+          819.643,
+          -1632.552
+        ],
+        [
+          1019.09,
+          -1821.362
+        ],
+        [
+          1129.587,
+          -1920.151
+        ]
+      ],
+      "ties": [
+        "IN-048",
+        "IN-209"
+      ],
+      "graphTies": [
+        [
+          "dt-elm-ervay-stpaul",
+          "dt-elm-stone-ervay",
+          "dt-ervay-elm-pacific",
+          "dt-ervay-main-elm",
+          "dt-liveoak-elm-pacific"
+        ],
+        [],
+        [],
+        [
+          "dt-liveoak-elm-pacific",
+          "dt-pacific-ervay-stpaul",
+          "dt-pacific-stpaul-harwood",
+          "dt-stpaul-elm-pacific",
+          "trace-live-oak",
+          "trace-paul"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        0,
+        536.76
+      ],
+      "section": {
+        "block": "Elm to Pacific",
+        "provisionalFt": 44,
+        "readings": [],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-harwood",
+      "from": "liveoak-harwood-start",
+      "to": "liveoak-harwood-end",
+      "trace": [
+        [
+          1129.587,
+          -1920.151
+        ],
+        [
+          1389,
+          -2203
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "dt-liveoak-elm-pacific",
+          "dt-pacific-ervay-stpaul",
+          "dt-pacific-stpaul-harwood",
+          "dt-stpaul-elm-pacific",
+          "trace-live-oak",
+          "trace-paul"
+        ],
+        [
+          "trace-harwood",
+          "trace-live-oak"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        536.76,
+        920.55
+      ],
+      "section": {
+        "block": "Pacific to Harwood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 32148,
+            "year": 2020,
+            "widthFt": 50
+          }
+        ],
+        "access": []
+      },
+      "comparison": {
+        "pavement": [
+          32148
+        ],
+        "ways": [],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-olive",
+      "from": "liveoak-olive-start",
+      "to": "liveoak-olive-end",
+      "trace": [
+        [
+          1389,
+          -2203
+        ],
+        [
+          1628,
+          -2438
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-harwood",
+          "trace-live-oak"
+        ],
+        [
+          "trace-live-oak",
+          "trace-olive"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        920.55,
+        1255.73
+      ],
+      "section": {
+        "block": "Harwood to Olive",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31774,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 599937552,
+            "type": "tertiary"
+          },
+          {
+            "id": 1454056284,
+            "type": "tertiary"
+          },
+          {
+            "id": 1454056285,
+            "type": "tertiary"
+          },
+          {
+            "id": 1034403696,
+            "type": "tertiary"
+          },
+          {
+            "id": 1454056286,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31774
+        ],
+        "ways": [
+          599937552,
+          1454056284,
+          1454056285,
+          1034403696,
+          1454056286
+        ],
+        "cbd": [
+          "1039.02"
+        ]
+      }
+    },
+    {
+      "id": "liveoak-pearl",
+      "from": "liveoak-pearl-start",
+      "to": "liveoak-pearl-end",
+      "trace": [
+        [
+          1628,
+          -2438
+        ],
+        [
+          1805,
+          -2613
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-live-oak",
+          "trace-olive"
+        ],
+        [
+          "trace-live-oak",
+          "trace-pearl"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        1255.73,
+        1504.64
+      ],
+      "section": {
+        "block": "Olive to Pearl",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31953,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1034403693,
+            "type": "tertiary"
+          },
+          {
+            "id": 1034403695,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31953
+        ],
+        "ways": [
+          1034403693,
+          1034403695
+        ],
+        "cbd": [
+          "1039.03"
+        ]
+      }
+    },
+    {
+      "id": "liveoak-hawkins",
+      "from": "liveoak-hawkins-start",
+      "to": "liveoak-hawkins-end",
+      "trace": [
+        [
+          1805,
+          -2613
+        ],
+        [
+          1896.741,
+          -2697.781
+        ],
+        [
+          2591,
+          -3356
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-live-oak",
+          "trace-pearl"
+        ],
+        [
+          "estimate-5739001c9c9198",
+          "trace-live-oak"
+        ],
+        [
+          "trace-hawkins-north",
+          "trace-live-oak"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        1504.64,
+        2586.24
+      ],
+      "section": {
+        "block": "Pearl to Hawkins",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31261,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 31914,
+            "year": 2010,
+            "widthFt": null
+          },
+          {
+            "id": 31722,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 31875,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 31253,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 107874,
+            "year": 2023,
+            "widthFt": 50
+          },
+          {
+            "id": 107873,
+            "year": 2023,
+            "widthFt": 50
+          },
+          {
+            "id": 107872,
+            "year": 2023,
+            "widthFt": 50
+          },
+          {
+            "id": 107871,
+            "year": 2023,
+            "widthFt": 50
+          },
+          {
+            "id": 107875,
+            "year": 2023,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 529671291,
+            "type": "tertiary"
+          },
+          {
+            "id": 90307285,
+            "type": "tertiary"
+          },
+          {
+            "id": 1263927349,
+            "type": "tertiary"
+          },
+          {
+            "id": 1105790309,
+            "type": "tertiary"
+          },
+          {
+            "id": 840177449,
+            "type": "tertiary"
+          },
+          {
+            "id": 1034403693,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31261,
+          31914,
+          31722,
+          31875,
+          31253,
+          107874,
+          107873,
+          107872,
+          107871,
+          107875
+        ],
+        "ways": [
+          529671291,
+          90307285,
+          1263927349,
+          1105790309,
+          840177449,
+          1034403693
+        ],
+        "cbd": [
+          "1039.04"
+        ]
+      }
+    },
+    {
+      "id": "liveoak-good",
+      "from": "liveoak-good-start",
+      "to": "liveoak-good-end",
+      "trace": [
+        [
+          2591,
+          -3356
+        ],
+        [
+          2834,
+          -3637
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-hawkins-north",
+          "trace-live-oak"
+        ],
+        [
+          "trace-good",
+          "trace-live-oak"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        2586.24,
+        2957.74
+      ],
+      "section": {
+        "block": "Hawkins to Good",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31607,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 30975,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1416483921,
+            "type": "tertiary"
+          },
+          {
+            "id": 599937556,
+            "type": "tertiary"
+          },
+          {
+            "id": 1416483922,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31607,
+          30975
+        ],
+        "ways": [
+          1416483921,
+          599937556,
+          1416483922
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-cantegral",
+      "from": "liveoak-cantegral-start",
+      "to": "liveoak-cantegral-end",
+      "trace": [
+        [
+          2834,
+          -3637
+        ],
+        [
+          3201,
+          -3998
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-good",
+          "trace-live-oak"
+        ],
+        [
+          "trace-cantegral",
+          "trace-live-oak"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        2957.74,
+        3472.53
+      ],
+      "section": {
+        "block": "Good to Cantegral",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31134,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1268705179,
+            "type": "tertiary"
+          },
+          {
+            "id": 1268705180,
+            "type": "tertiary"
+          },
+          {
+            "id": 441530187,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31134
+        ],
+        "ways": [
+          1268705179,
+          1268705180,
+          441530187
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-texas",
+      "from": "liveoak-texas-start",
+      "to": "liveoak-texas-end",
+      "trace": [
+        [
+          3201,
+          -3998
+        ],
+        [
+          3476,
+          -4269
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-cantegral",
+          "trace-live-oak"
+        ],
+        [
+          "estimate-70953cda735843",
+          "trace-live-oak",
+          "trace-texas"
+        ]
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        3472.53,
+        3858.62
+      ],
+      "section": {
+        "block": "Cantegral to Texas",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31563,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 441530186,
+            "type": "tertiary"
+          },
+          {
+            "id": 1268705178,
+            "type": "tertiary"
+          },
+          {
+            "id": 1268705177,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31563
+        ],
+        "ways": [
+          441530186,
+          1268705178,
+          1268705177
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-liberty",
+      "from": "liveoak-liberty-start",
+      "to": "liveoak-liberty-end",
+      "trace": [
+        [
+          3476,
+          -4269
+        ],
+        [
+          3749.819,
+          -4547.182
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-70953cda735843",
+          "trace-live-oak",
+          "trace-texas"
+        ],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        3858.62,
+        4248.95
+      ],
+      "section": {
+        "block": "Texas to Liberty",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31516,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 9983660,
+            "type": "tertiary"
+          },
+          {
+            "id": 1268705176,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31516
+        ],
+        "ways": [
+          9983660,
+          1268705176
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-skiles",
+      "from": "liveoak-skiles-start",
+      "to": "liveoak-skiles-end",
+      "trace": [
+        [
+          3749.819,
+          -4547.182
+        ],
+        [
+          3970.72,
+          -4764.264
+        ],
+        [
+          4047.561,
+          -4840.166
+        ],
+        [
+          4160.486,
+          -4951.655
+        ],
+        [
+          4349.513,
+          -5138.244
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        4248.95,
+        5090.97
+      ],
+      "section": {
+        "block": "Liberty to Skiles",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31416,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 109625,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 31015,
+            "year": 2025,
+            "widthFt": 50
+          },
+          {
+            "id": 85495,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 9983660,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31416,
+          109625,
+          31015,
+          85495
+        ],
+        "ways": [
+          9983660
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-hall",
+      "from": "liveoak-hall-start",
+      "to": "liveoak-hall-end",
+      "trace": [
+        [
+          4349.513,
+          -5138.244
+        ],
+        [
+          4497.969,
+          -5285.719
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        5090.97,
+        5300.22
+      ],
+      "section": {
+        "block": "Skiles to Hall",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31202,
+            "year": 2025,
+            "widthFt": 50
+          }
+        ],
+        "access": [
+          {
+            "id": 1554056576,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31202
+        ],
+        "ways": [
+          1554056576
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-floride",
+      "from": "liveoak-floride-start",
+      "to": "liveoak-floride-end",
+      "trace": [
+        [
+          4497.969,
+          -5285.719
+        ],
+        [
+          4776.316,
+          -5563.129
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        5300.22,
+        5693.2
+      ],
+      "section": {
+        "block": "Hall to Floride",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 31197,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 1554056576,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31197
+        ],
+        "ways": [
+          1554056576
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-adair",
+      "from": "liveoak-adair-start",
+      "to": "liveoak-adair-end",
+      "trace": [
+        [
+          4776.316,
+          -5563.129
+        ],
+        [
+          4937.62,
+          -5720.574
+        ],
+        [
+          5084.14,
+          -5865.174
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        5693.2,
+        6124.47
+      ],
+      "section": {
+        "block": "Floride to Adair",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30795,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 30982,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 572329921,
+            "type": "tertiary"
+          },
+          {
+            "id": 1554056582,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30795,
+          30982
+        ],
+        "ways": [
+          572329921,
+          1554056582
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-gordon",
+      "from": "liveoak-gordon-start",
+      "to": "liveoak-gordon-end",
+      "trace": [
+        [
+          5084.14,
+          -5865.174
+        ],
+        [
+          5120.501,
+          -5902.506
+        ],
+        [
+          5251.099,
+          -6029.64
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        6124.47,
+        6358.84
+      ],
+      "section": {
+        "block": "Adair to Gordon",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30845,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 572329921,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30845
+        ],
+        "ways": [
+          572329921
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-washington",
+      "from": "liveoak-washington-start",
+      "to": "liveoak-washington-end",
+      "trace": [
+        [
+          5251.099,
+          -6029.64
+        ],
+        [
+          5406.593,
+          -6181.19
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        6358.84,
+        6575.97
+      ],
+      "section": {
+        "block": "Gordon to Washington",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30806,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 572329921,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30806
+        ],
+        "ways": [
+          572329921
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-st-joseph",
+      "from": "liveoak-st-joseph-start",
+      "to": "liveoak-st-joseph-end",
+      "trace": [
+        [
+          5406.593,
+          -6181.19
+        ],
+        [
+          5540.204,
+          -6317.13
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        6575.97,
+        6766.58
+      ],
+      "section": {
+        "block": "Washington to St Joseph",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30190,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 572329921,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30190
+        ],
+        "ways": [
+          572329921
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-apple",
+      "from": "liveoak-apple-start",
+      "to": "liveoak-apple-end",
+      "trace": [
+        [
+          5540.204,
+          -6317.13
+        ],
+        [
+          5872.585,
+          -6632.237
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        6766.58,
+        7224.59
+      ],
+      "section": {
+        "block": "St Joseph to Apple",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30654,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 1136846258,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30654
+        ],
+        "ways": [
+          1136846258
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-haskell",
+      "from": "liveoak-haskell-start",
+      "to": "liveoak-haskell-end",
+      "trace": [
+        [
+          5872.585,
+          -6632.237
+        ],
+        [
+          6017.998,
+          -6768.504
+        ],
+        [
+          6029.371,
+          -6779.784
+        ],
+        [
+          6132.153,
+          -6880.829
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        7224.59,
+        7584.02
+      ],
+      "section": {
+        "block": "Apple to Haskell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30708,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 1136846258,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30708
+        ],
+        "ways": [
+          1136846258
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-peak",
+      "from": "liveoak-peak-start",
+      "to": "liveoak-peak-end",
+      "trace": [
+        [
+          6132.153,
+          -6880.829
+        ],
+        [
+          6388.308,
+          -7131.896
+        ],
+        [
+          6641.544,
+          -7380.088
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        7584.02,
+        8297.28
+      ],
+      "section": {
+        "block": "Haskell to Peak",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41525,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 41526,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 1136846257,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41525,
+          41526
+        ],
+        "ways": [
+          1136846257
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-carroll",
+      "from": "liveoak-carroll-start",
+      "to": "liveoak-carroll-end",
+      "trace": [
+        [
+          6641.544,
+          -7380.088
+        ],
+        [
+          6947.093,
+          -7682.496
+        ],
+        [
+          7165.228,
+          -7897.322
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        8297.28,
+        9033.33
+      ],
+      "section": {
+        "block": "Peak to Carroll",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30530,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 30310,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 1436925823,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30530,
+          30310
+        ],
+        "ways": [
+          1436925823
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-annex",
+      "from": "liveoak-annex-start",
+      "to": "liveoak-annex-end",
+      "trace": [
+        [
+          7165.228,
+          -7897.322
+        ],
+        [
+          7377,
+          -8106.836
+        ],
+        [
+          7496.779,
+          -8223.818
+        ],
+        [
+          7596.457,
+          -8321.188
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        9033.33,
+        9638
+      ],
+      "section": {
+        "block": "Carroll to Annex",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30436,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 117823,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 572329925,
+            "type": "tertiary"
+          },
+          {
+            "id": 1436925825,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30436,
+          117823
+        ],
+        "ways": [
+          572329925,
+          1436925825
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-grigsby",
+      "from": "liveoak-grigsby-start",
+      "to": "liveoak-grigsby-end",
+      "trace": [
+        [
+          7596.457,
+          -8321.188
+        ],
+        [
+          7984.594,
+          -8705.903
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        9638,
+        10184.5
+      ],
+      "section": {
+        "block": "Annex to Grigsby",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30328,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 572329925,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30328
+        ],
+        "ways": [
+          572329925
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-prairie",
+      "from": "liveoak-prairie-start",
+      "to": "liveoak-prairie-end",
+      "trace": [
+        [
+          7984.594,
+          -8705.903
+        ],
+        [
+          8216.038,
+          -8930.516
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        10184.5,
+        10507.02
+      ],
+      "section": {
+        "block": "Grigsby to Prairie",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 110819,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 1056004899,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          110819
+        ],
+        "ways": [
+          1056004899
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-fitzhugh",
+      "from": "liveoak-fitzhugh-start",
+      "to": "liveoak-fitzhugh-end",
+      "trace": [
+        [
+          8216.038,
+          -8930.516
+        ],
+        [
+          8440.166,
+          -9150.655
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        10507.02,
+        10821.17
+      ],
+      "section": {
+        "block": "Prairie to Fitzhugh",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30144,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 1056004899,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30144
+        ],
+        "ways": [
+          1056004899
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-bennett",
+      "from": "liveoak-bennett-start",
+      "to": "liveoak-bennett-end",
+      "trace": [
+        [
+          8440.166,
+          -9150.655
+        ],
+        [
+          8488.606,
+          -9198.139
+        ],
+        [
+          8776.297,
+          -9480.28
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        10821.17,
+        11291.95
+      ],
+      "section": {
+        "block": "Fitzhugh to Bennett",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44350,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 1056004899,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44350
+        ],
+        "ways": [
+          1056004899
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-collett",
+      "from": "liveoak-collett-start",
+      "to": "liveoak-collett-end",
+      "trace": [
+        [
+          8776.297,
+          -9480.28
+        ],
+        [
+          8956.166,
+          -9657.919
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        11291.95,
+        11544.76
+      ],
+      "section": {
+        "block": "Bennett to Collett",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44201,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 427316912,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44201
+        ],
+        "ways": [
+          427316912
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-garrett",
+      "from": "liveoak-garrett-start",
+      "to": "liveoak-garrett-end",
+      "trace": [
+        [
+          8956.166,
+          -9657.919
+        ],
+        [
+          9043.672,
+          -9744.264
+        ],
+        [
+          9162.098,
+          -9860.191
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        11544.76,
+        11833.41
+      ],
+      "section": {
+        "block": "Collett to Garrett",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44197,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 44196,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 427316913,
+            "type": "tertiary"
+          },
+          {
+            "id": 1356991149,
+            "type": "tertiary"
+          },
+          {
+            "id": 1356991148,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44197,
+          44196
+        ],
+        "ways": [
+          427316913,
+          1356991149,
+          1356991148
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-munger",
+      "from": "liveoak-munger-start",
+      "to": "liveoak-munger-end",
+      "trace": [
+        [
+          9162.098,
+          -9860.191
+        ],
+        [
+          9470.229,
+          -10166.274
+        ],
+        [
+          9503.885,
+          -10199.968
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        11833.41,
+        12315.35
+      ],
+      "section": {
+        "block": "Garrett to Munger",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44339,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 29372,
+            "year": 2009,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 599937550,
+            "type": "secondary"
+          },
+          {
+            "id": 427316913,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44339,
+          29372
+        ],
+        "ways": [
+          599937550,
+          427316913
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-dumas",
+      "from": "liveoak-dumas-start",
+      "to": "liveoak-dumas-end",
+      "trace": [
+        [
+          9503.885,
+          -10199.968
+        ],
+        [
+          9817.149,
+          -10503.14
+        ],
+        [
+          9857.075,
+          -10543.384
+        ],
+        [
+          9912.831,
+          -10602.293
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        12315.35,
+        12889.1
+      ],
+      "section": {
+        "block": "Munger to Dumas",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41703,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 1082120026,
+            "type": "secondary"
+          },
+          {
+            "id": 1378249484,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41703
+        ],
+        "ways": [
+          1082120026,
+          1378249484
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-bryan",
+      "from": "liveoak-bryan-start",
+      "to": "liveoak-bryan-end",
+      "trace": [
+        [
+          9912.831,
+          -10602.293
+        ],
+        [
+          9972.09,
+          -10670.3
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        12889.1,
+        12979.3
+      ],
+      "section": {
+        "block": "Dumas to Bryan",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29690,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 1082120028,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29690
+        ],
+        "ways": [
+          1082120028
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-hubert",
+      "from": "liveoak-hubert-start",
+      "to": "liveoak-hubert-end",
+      "trace": [
+        [
+          9972.09,
+          -10670.3
+        ],
+        [
+          10107.329,
+          -10826.652
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        12979.3,
+        13186.03
+      ],
+      "section": {
+        "block": "Bryan to Hubert",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29380,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 589744852,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29380
+        ],
+        "ways": [
+          589744852
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-bryan-parkway",
+      "from": "liveoak-bryan-parkway-start",
+      "to": "liveoak-bryan-parkway-end",
+      "trace": [
+        [
+          10107.329,
+          -10826.652
+        ],
+        [
+          10145.903,
+          -10871.808
+        ],
+        [
+          10297.74,
+          -11049.702
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        13186.03,
+        13479.3
+      ],
+      "section": {
+        "block": "Hubert to Bryan Parkway",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 88237,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 29375,
+            "year": 2025,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 589744852,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88237,
+          29375
+        ],
+        "ways": [
+          589744852
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-lindell",
+      "from": "liveoak-lindell-start",
+      "to": "liveoak-lindell-end",
+      "trace": [
+        [
+          10297.74,
+          -11049.702
+        ],
+        [
+          10448.379,
+          -11223.411
+        ],
+        [
+          10513.201,
+          -11298.44
+        ],
+        [
+          10596.466,
+          -11392.863
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        13479.3,
+        13934.27
+      ],
+      "section": {
+        "block": "Bryan Parkway to Lindell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29667,
+            "year": 2025,
+            "widthFt": 54
+          },
+          {
+            "id": 89611,
+            "year": 2025,
+            "widthFt": 54
+          },
+          {
+            "id": 29505,
+            "year": 2025,
+            "widthFt": 54
+          }
+        ],
+        "access": [
+          {
+            "id": 1161232976,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29667,
+          89611,
+          29505
+        ],
+        "ways": [
+          1161232976
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-glendale",
+      "from": "liveoak-glendale-start",
+      "to": "liveoak-glendale-end",
+      "trace": [
+        [
+          10596.466,
+          -11392.863
+        ],
+        [
+          10686.523,
+          -11486.012
+        ],
+        [
+          11116.215,
+          -11905.584
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        13934.27,
+        14664.4
+      ],
+      "section": {
+        "block": "Lindell to Glendale",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29164,
+            "year": 2025,
+            "widthFt": 54
+          }
+        ],
+        "access": [
+          {
+            "id": 419047631,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29164
+        ],
+        "ways": [
+          419047631
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-ross",
+      "from": "liveoak-ross-start",
+      "to": "liveoak-ross-end",
+      "trace": [
+        [
+          11116.215,
+          -11905.584
+        ],
+        [
+          11358.693,
+          -12147.846
+        ],
+        [
+          11443.771,
+          -12231.243
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        14664.4,
+        15126.3
+      ],
+      "section": {
+        "block": "Glendale to Ross",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29129,
+            "year": 2025,
+            "widthFt": 54
+          },
+          {
+            "id": 29367,
+            "year": 2025,
+            "widthFt": 54
+          }
+        ],
+        "access": [
+          {
+            "id": 419047631,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29129,
+          29367
+        ],
+        "ways": [
+          419047631
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "liveoak-skillman",
+      "from": "liveoak-skillman-start",
+      "to": "liveoak-skillman-end",
+      "trace": [
+        [
+          11443.771,
+          -12231.243
+        ],
+        [
+          11646.292,
+          -12427.148
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "44 ft streetcar corridor analogue from car-parry-1. Track position, walks, grade, actual curb width and traffic rules unknown.",
+      "stationFt": [
+        15126.3,
+        15408.06
+      ],
+      "section": {
+        "block": "Ross to Skillman",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44288,
+            "year": 2025,
+            "widthFt": 54
+          }
+        ],
+        "access": [
+          {
+            "id": 764126628,
+            "type": "secondary"
+          },
+          {
+            "id": 419047631,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44288
+        ],
+        "ways": [
+          764126628,
+          419047631
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

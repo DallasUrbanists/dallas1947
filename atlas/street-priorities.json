@@ -1935,7 +1935,7 @@
       "rank": 40,
       "group": 2,
       "street": "Corinth",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         5,
@@ -1960,13 +1960,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "corinth",
+      "note": "Check the 1947 guide and track plan for Louisiana to Lancaster and the Clarendon turn. Compare the original bridge approaches with HAER TX0760 and city plans. Check a pre-freeway aerial for the lost link to Latimer and Bourbon and paving sheets for both faces. Central terrain sample only.",
+      "visitor": {
+        "slug": "corinth",
+        "name": "Corinth Street",
+        "type": "Street",
+        "story": "At Industrial Boulevard, a traveler could head east past the cotton mills toward Bourbon or cross the Trinity on the viaduct to East Eighth. The bridge plates say 1930, but work on the approaches delayed the opening. South of Eighth, streetcar stops trace Corinth Street Road through Morrell to Iowa and Louisiana.",
+        "limits": "The map follows the middle of the later divided road. The bend near Lancaster is a comparison limit. The old corners at Clarendon and Lamar and the lost stretch east of the Cedars need confirmation. The bridge is a road crossing, with no streetcar stops assumed on the span.",
+        "directory": {
+          "label": "1937 directory for both sides of the river",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806912/m1/1554/"
+        }
+      }
     },
     {
       "rank": 41,
       "group": 2,
       "street": "Live Oak",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         1,
@@ -1991,13 +2004,26 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "liveoak",
+      "note": "Check A9N and A9S against the Elm corner and a railroad plan at Hawkins. Compare the Cantegral turn with the December 1946 track plan. Check March paving acceptances for the 26 records dated 1947, and the 1947 guide and aerial from Bryan through Skillman to La Vista. Exclude the Cockrell Hill namesake renamed Barfield.",
+      "visitor": {
+        "slug": "liveoak",
+        "name": "Live Oak Street",
+        "type": "Street",
+        "story": "Live Oak cut diagonally from Elm at Ervay to Pacific at St. Paul. The Belmont car followed it toward Cantegral before turning toward Bryan. A 1941 address list reaches Bryan at the 5400 block. The Atlas places a later transit crossing at Skillman, farther northeast.",
+        "limits": "The first block has disappeared from the modern roadway. The old rail crossing near Hawkins is approximate. City records give 1947 for much of the pavement beyond Haskell without saying which month. The map stops at Skillman. The last curve to La Vista may have come later.",
+        "directory": {
+          "label": "1941 directory through Bryan",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1239/"
+        }
+      }
     },
     {
       "rank": 42,
       "group": 2,
       "street": "State",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [
         5,
@@ -2021,7 +2047,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "state",
+      "note": "Compare the Fairmount corner and Hall stub with the 1947 guide and a paving plat. Check State and Capitol on ordinance index p. 34, then test the Haskell approach and final stop against a track plan and pre-redevelopment aerial. Neither modern service way establishes through access.",
+      "visitor": {
+        "slug": "state",
+        "name": "State Street",
+        "type": "Street",
+        "story": "State ran northeast from Fairmount, one street over from McKinney. The directory carries it past Routh and Boll to North Haskell. The streetcars on routes 5 and 15 help us follow it beyond Hall, where the city pavement record runs out today.",
+        "limits": "The last stretch to Haskell is a straight estimate between the surviving stub and the old junction. A service drive nearby bends away from that line. We still need a track plan to place the last stop and a period map to check the corners and entrances on both sides.",
+        "directory": {
+          "label": "1934–35 directory from Fairmount to Haskell",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806916/m1/1922/"
+        }
+      }
     },
     {
       "rank": 43,
