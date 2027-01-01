@@ -34857,7 +34857,8 @@ const streetPages=(()=>{
     $('#rdCount').textContent=cards.length+' of '+rows.length+' '+'intersections'
     return
    }
-   const pending=drafts()
+   // A draft hidden by filters must not suppress an alley with the same name.
+   const pending=drafts().filter(r=>r.rows.length?r.rows.some(s=>match(r,s)):match({...r,simple:true}))
    const named=pending.filter(r=>[r.name,r.street].some(n=>text(n)===q))
    const exact=data.filter(r=>(!values.type||values.type===r.type)&&[r.id,r.name,...r.aliases].some(v=>text(v)===text(query)))
    for(const r of named.length?[]:exact.length?exact:data){
@@ -34884,7 +34885,6 @@ const streetPages=(()=>{
    }
    for(const r of named.length?named:exact.length?[]:pending){
     if(!q.split(' ').every(w=>text(r.name+' '+r.extent).includes(w)))continue
-    if(r.rows.length?!r.rows.some(s=>match(r,s)):!match({...r,simple:true}))continue
     targets.push(path(r))
     cards.push(`<article class="rdCard" style="--accent:var(--green)">${draftMap(r)}
       <div class="rdBody"><div class="overline">In progress</div>
