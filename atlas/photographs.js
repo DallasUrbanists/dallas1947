@@ -37,7 +37,10 @@ function createPhotoPages({views,sites},buildings){
  }
  function register(add,img){
   for(const v of entries)add(v.route,v.title,'photos',v.date+' · '+v.place,v.terms,art(v)?img(art(v)):()=>slip(v))
-  for(const [id,s] of Object.entries(sites))add('photos/'+id,s.name,'photos',s.address,[s.key],()=>footprint(s))
+  for(const [id,s] of Object.entries(sites)){
+   const preview=id==='site-mirror'&&index.get('elm-f033')?.thumb
+   add('photos/'+id,s.name,'photos',s.address,[s.key,s.note||''],preview?img(preview):()=>footprint(s))
+  }
  }
 
  const label=v=>v.original?v.model?'Compare':v.kind||'Photograph':v.model?'Model preview':v.id==='elm-f005'?'Stair diagram':'Source record'

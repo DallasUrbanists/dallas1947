@@ -54,3 +54,7 @@ Different contrast made traffic appear to change between F026 and F027. Fit the 
 ### F029 · Check a walkway against the windows behind it
 
 Trace each jamb above the railing and compare opening widths within the same row before matching sash counts across decades. In [F029](../photogrammetry-f029.md) the cross braces pass in front of three similarly wide openings. The broad divided center opening in F017 also appears in F001. Align the entrance separately and withhold the upper windows as a check. A good fit at the threshold can hide a different façade above.
+
+### F033 · Count tiles on each side of a recess
+
+Two openings can span nearly the same pixels while the nearer jamb tiles look twice as wide. Measure the pitch beside each opening before comparing widths. Check the foot of the outer jamb separately from the lintel. In [F033](../photogrammetry-f033.md) the foot remains 37 pixels high. The Elm test projects both recessed backs onto the surveyed edge and checks their unequal spans on all tiers. A dark opening alone cannot establish a walkable connection.

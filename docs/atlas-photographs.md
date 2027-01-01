@@ -43,3 +43,5 @@ The refreshed images include the Elm and rooftop integration. The weather dial, 
 [F029](photogrammetry-f029.md) compares the Palace entrance in 1926 with the later sign and upper windows. The shop window at 1627 Elm helps date the view. It does not locate the party walls.
 
 [F030](photogrammetry-f030.md) uses the sixth month of the original Dallas engagement to distinguish it from a shorter return. The 1948 view provides an independent scale check for the front name. The print stays private.
+
+[F033](photogrammetry-f033.md) compares the tiled shopfront with F022 between Telenews and the Capitol. The 1944–45 directory and the family account give different tenants. Follow the shared Mirror site for the earlier theater.

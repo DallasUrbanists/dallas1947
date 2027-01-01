@@ -362,12 +362,16 @@
     },
     {
       "id": "elm-f033",
-      "status": "claimed",
+      "status": "reconstructed",
       "priority": 20,
-      "claim": {
-        "owner": "elm-912b17de-7d7c-49a7-b7b5-939521531ce3",
-        "until": "2027-01-01T15:39:08.603Z"
-      }
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "3736acf41d76406f365bdd1b314671b99b29920e",
+          "evidence": "docs/photogrammetry-f033.md",
+          "scope": "Replaced the generic frontage of A8-P07 with paired recessed openings and a tiled pier. The 1941 fire and 1944–45 listings support retail use. Exact tenant names, tile date and rear access unverified. Measured one site marker and captured a model comparison. Family image held privately."
+        }
+      ]
     },
     {
       "id": "elm-f034",

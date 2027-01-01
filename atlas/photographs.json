@@ -1471,29 +1471,31 @@
   },
   {
     "id": "elm-f033",
-    "title": "1517–19 — tiled storefront and passage",
-    "date": "Attributed 1940s–50s",
-    "place": "Elm Street",
-    "credit": "Cinema Treasures · posted by JimThompson",
+    "title": "Two openings on the former Mirror Theatre site",
+    "date": "1940s–50s by family account · exact date unknown",
+    "place": "1517–19 Elm Street, looking northwest from the sidewalk",
+    "credit": "Cinema Treasures · JimThompson · photograph 267516 · photographer unknown",
     "source": "https://cinematreasures.org/theaters/13706/photos/267516",
     "ratio": 1.675392670157068,
     "light": "Day",
     "seen": [
       [
         "@mirror",
-        54,
-        45,
-        "Tobacco Mart entrance at the former Mirror site"
+        45.3,
+        24.9,
+        "Follow the pale band across the two openings. The tiled pier below it separates a brick return on the left from the deep shadow on the right."
       ]
     ],
-    "look": "Tobacco Mart entrance at the former Mirror site",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
+    "look": "The contributor recalls a café at 1517 and Tobacco Mart at 1519 with a walk to rear parking between them. Count the squares across the middle pier and the jamb on the right. The opening on the left spans more tiles even though it is farther away.",
+    "caveat": "The 1944–45 directory lists Nelson’s Gift Shop at 1517-A and Kitty’s Photo Studio at 1519. The March 1947 tenants, tile color and exact route of the walk remain uncertain. The model shows two recesses with estimated depths and keeps the back closed.",
     "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM063",
     "dimensions": "640 × 382",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f022",
+    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/4796/"
   },
   {
     "id": "elm-f034",
