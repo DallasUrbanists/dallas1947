@@ -330,6 +330,7 @@ function createAtlasWebsite(){
   }
  }
  function auditChanged(){
+  cards.refreshStreetMaps()
   if(current==='coverage'&&!atlasAudit.on){
    history.replaceState({},'','#home')
    page('home')

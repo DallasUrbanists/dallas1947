@@ -408,11 +408,13 @@ const streetPages=(()=>{
   }
   if(!id)return directory(root)
   const draft=drafts().find(d=>d.id===id)
-  if(draft)return progressPage(root,draft)
+  if(draft){progressPage(root,draft);streetMapGallery(root,draft);return}
   const record=city.streetRegister.junctions[id]||(r?.simple?r:null)
   if(record&&(!code||s)){
    if(!query)kind=record.area?'streets':'junctions'
-   return blockInspector.record(root,record,data,s)
+   blockInspector.record(root,record,data,s)
+   if(r?.simple)streetMapGallery(root,r,s)
+   return
   }
   if(!r||code&&!s){
    root.innerHTML='<h1>Street record unavailable</h1><button data-go="streets">← All streets</button>'
@@ -420,6 +422,7 @@ const streetPages=(()=>{
   }
   if(!views.has(current))views.set(current,{})
   detail(root,r,s,views.get(current))
+  streetMapGallery(root,r,s)
  }
  function auditChanged(){
   if(!atlasAudit.on)for(const key of Object.keys(values)){
@@ -446,5 +449,12 @@ const streetPages=(()=>{
   })
   return [[center]]
  }
- return {drafts,before,show,preview,mapPaths,auditChanged,get detail(){return route.startsWith('streets/')},get returnLink(){return returnLink}}
+ function layers(id,code){
+  prepareData()
+  const road=data.find(r=>r.id===id)||drafts().find(r=>r.id===id)
+  if(!road)return []
+  const block=code&&road.rows.find(s=>short(s.id)===code)
+  return streetMapLayers(road,block)
+ }
+ return {drafts,before,show,preview,layers,mapPaths,auditChanged,get detail(){return route.startsWith('streets/')},get returnLink(){return returnLink}}
 })()
