@@ -111,12 +111,16 @@
     },
     {
       "id": "elm-f009",
-      "status": "claimed",
+      "status": "reconstructed",
       "priority": 20,
-      "claim": {
-        "owner": "elm-above-cd2f36dc-f3a7-4354-81f7-bdd7fa1d59b7",
-        "until": "2027-01-01T06:43:45.478Z"
-      }
+      "runs": [
+        {
+          "date": "2026-12-31",
+          "evidence": "docs/photogrammetry-f009.md",
+          "base": "4e0ba6246c803c086e6dc499bb49bc8fce6faec2",
+          "scope": "Tower Petroleum east wall and crown across all tiers. Compare undated Irby-038 with January 1942 Rothstein. Six Atlas links, hotel site and Palace probable. Window dimensions and camera inferred. No program or hotel rate."
+        }
+      ]
     },
     {
       "id": "elm-f010",

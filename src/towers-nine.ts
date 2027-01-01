@@ -538,6 +538,22 @@ function* buildPetroleum(level){
    }else rect(w/2,(base+top)/2,0,w,top-base,ivory)
    trim(w/2,top-.093,.243,w+.12,.167,.296,bone)
    if(!stage)baseOffices(w,b,n)
+   // F009 and Rothstein 024576-D. The east return above the
+   // theatre roofs is plain except for a narrow stack toward Elm
+   // and five small openings across the crown. Keep the surveyed
+   // shell and the separate street elevations on their own frames.
+   if(j===1){
+    const rows=[14,3,1][stage],step=(top-.967-lo)/[14,3,2][stage]
+    for(let k=0;k<rows;k++){
+     const y=lo+step*(k+.442)
+     if(stage===2)sash(w*.106,y,.91,step*.59)
+     else for(const u of [.132,.244])sash(w*u,y,.91,step*.59)
+    }
+    if(stage===2)for(let k=0;k<5;k++)
+     sash(w*(.1+.2*k),top-1.77,.94,.94)
+    yield
+    continue
+   }
    for(let k=0;k<n;k++)center(w/2+(k-(n-1)/2)*b,b,lo,top-.967,[14,3,2][stage],j,!stage,stage===2)
    for(let s of [-1,1]){
     if(stage===2){

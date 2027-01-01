@@ -55,7 +55,25 @@ module.exports=state=>{
   for(let i=0;i<3;i++){
    uiPrefs.quality=['low','medium','high'][i]
    const track=[],meshes={}
-   litFaces(finishAdolphus(buildPetroleum(i)),1120.18,181.5,15.5,16.3)
+   const tower=finishAdolphus(buildPetroleum(i))
+   litFaces(tower,1120.18,181.5,15.5,16.3)
+   // F009. Check both the paired openings and the unbroken wall beyond.
+   // The east wall runs north from the Elm corner, slightly off the grid.
+   const east=SECTIONS.A10.find(r=>r.id==='A10-P03').p.map(([x,z])=>metres({x,z}))
+   const ex=east[2].x-east[1].x,ez=east[2].z-east[1].z,lenE=Math.hypot(ex,ez)
+   const eastRows=[new Set(),new Set()],cap=new Set()
+   for(let k=0;k<tower.p.length;k+=3){
+    const x=tower.p[k]-east[1].x,y=tower.p[k+1],z=tower.p[k+2]-east[1].z
+    const u=(x*ex+z*ez)/lenE,d=(x*ez-z*ex)/lenE
+    if(y>12&&y<53.6&&d>.01&&d<.35&&u>1&&u<lenE-1){
+     if(u>lenE*.3)throw Error('F009 east wall interrupted '+[i,u,y])
+     if(Math.abs(d-.062)<.0005)eastRows[Number(u>lenE*.188)].add(Math.round(y*100))
+    }
+    if(d>-4.39&&d<-4.29&&u>3.5&&u<lenE-3.5&&y>67.8&&y<68.9)
+     cap.add(Math.floor((u-3.443)/((lenE-6.886)/5)))
+   }
+   if(eastRows.some(r=>r.size!==28)||!eastRows[0].isSubsetOf(eastRows[1])||cap.size!==5)
+    throw Error('F009 paired returns or crown '+[i,eastRows[0].size,eastRows[1].size,cap.size])
    // F010. Both west returns must carry non-emissive paint above the adjacent roof.
    function paint(mesh,x0,x1,y0,y1,z0,z1){
     let count=0

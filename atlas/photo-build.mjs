@@ -6,6 +6,7 @@ const json=name=>JSON.parse(fs.readFileSync(file(name),'utf8'))
 export function photoCollection(buildings,survey){
  const sites={}
  const notes={
+  majestichotel:'Across Elm from the Majestic Theatre, the hotel shared a street number with a clothing store. The 1944–45 directory lists the hotel under 1922 with an unclear suffix. The cropped lettering in the night photograph suggests this site. The entrance, rate and sign placement on March 2 remain uncertain.',
   recordhotel:'The travel bureau sign places the Plaza Hotel at 202–204 Record, next to Yonack Liquor at 200. Sheet 2 groups the addresses on one footprint. The photo locates the businesses in 1946. The exact shop divisions and March 1947 tenants remain uncertain. This is a different hotel from the White Plaza on Main.',
   gentry:'The vertical sign marks L. W. Gentry’s upstairs studio at 1502 Elm, southeast of Akard. The earlier address at 1304 would put the camera on the wrong block. The pin locates the site, with no claim of studio occupancy in 1947.',
   collapse:'The Empress Theatre sign places an early use here. Later photographs show a cafeteria beside the Fox. The same address does not establish that the building survived unchanged.',
@@ -15,7 +16,7 @@ export function photoCollection(buildings,survey){
   haverty:'The 1944–45 listing covers 1713–1801 Elm. The survey continues to 1803, so the model stops the furniture frontage short of the last bay. Two night views suggest a curved top on the projecting sign. The exact 1947 profile is uncertain.'
  }
  for(const [id,key,name] of [['recordhotel','D2-P01','Plaza Hotel and Yonack Liquor site'],['gentry','B8W-P01','Gentry’s studio site'],['wedge','A9S-P01','Live Oak wedge'],['haverty','A9S-P03','Haverty’s'],['halls','B10-P08',"Hall's"],
-  ['wales','B10-P06','Wales'],['schulte','B7E-P04','Schulte Cigars corner'],['finance','A7-P06','Community Finance vicinity'],
+  ['majestichotel','B10-P09','Majestic Hotel site, probable'],['wales','B10-P06','Wales'],['schulte','B7E-P04','Schulte Cigars corner'],['finance','A7-P06','Community Finance vicinity'],
   ['mirror','A8-P07','Mirror Theatre site'],['green','B8W-P07','W. A. Green site'],
   ['pauls','B8E-P01','Paul’s Shoes at Stone'],['fields','B8W-P05','Fields Millinery site'],['leelands','B8W-P06','Leelands site'],
   ['thomas','B8W-P04','Thomas Confectionery and Marjdon site'],['dundee','A8-P10','Dundee and Planters site'],
