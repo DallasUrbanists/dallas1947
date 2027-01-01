@@ -1,0 +1,3593 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      119848,
+      63350,
+      44282,
+      29347,
+      68916,
+      68911,
+      68909,
+      63358,
+      107107
+    ],
+    "ways": [
+      601405787
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Good at Pacific northeast to East Grand",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "gaston-cantegral",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-texas",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-liberty",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-oak",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-hall",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-washington",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-st-joseph",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-hill",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-haskell",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-peak",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-carroll",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-moreland",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-annex",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-grigsby",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-fitzhugh",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-collett",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-munger",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-dumas",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-dumont",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-parkmont",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-beacon",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-huntley",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-glendale",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-lowell",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-skillman",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-ridgeway",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-glasgow",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-lipscomb",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-nesbitt",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-paulus",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-la-vista",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-abrams-parkway",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-abrams-road",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-richmond",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-cambria",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-country-club-west",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-pearson",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-country-club-east",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-brendenwood",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-pickens",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-auburn",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-west-shore",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-loving",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-connecticut",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-tucker",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "gaston-east-grand",
+      "sheets": "1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.",
+      "note": "Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "gaston-cantegral",
+      "from": "gaston-cantegral-start",
+      "to": "gaston-cantegral-end",
+      "trace": [
+        [
+          3702,
+          -2850
+        ],
+        [
+          3744.379,
+          -2879.881
+        ],
+        [
+          3780.34,
+          -2902.186
+        ],
+        [
+          3801.763,
+          -2917.068
+        ],
+        [
+          3827.09,
+          -2936.753
+        ],
+        [
+          3843.626,
+          -2951.162
+        ],
+        [
+          3867.877,
+          -2973.576
+        ],
+        [
+          4014.581,
+          -3118.977
+        ],
+        [
+          4041.997,
+          -3145.611
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "bus-gaston-2",
+          "estimate-1ef92152178ce8",
+          "estimate-578ce4515fc075"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        0,
+        452.06
+      ],
+      "section": {
+        "block": "Good at Pacific to Cantegral",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 84421,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 44584,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 90607100,
+            "type": "tertiary"
+          },
+          {
+            "id": 1421674971,
+            "type": "tertiary"
+          },
+          {
+            "id": 1501507888,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          84421,
+          44584
+        ],
+        "ways": [
+          90607100,
+          1421674971,
+          1501507888
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-texas",
+      "from": "gaston-texas-start",
+      "to": "gaston-texas-end",
+      "trace": [
+        [
+          4041.997,
+          -3145.611
+        ],
+        [
+          4066.894,
+          -3169.663
+        ],
+        [
+          4087.948,
+          -3188.366
+        ],
+        [
+          4211.569,
+          -3291.23
+        ],
+        [
+          4244.641,
+          -3319.502
+        ],
+        [
+          4287.242,
+          -3354.361
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        452.06,
+        774.22
+      ],
+      "section": {
+        "block": "Cantegral to Texas",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44574,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 90607100,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44574
+        ],
+        "ways": [
+          90607100
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-liberty",
+      "from": "gaston-liberty-start",
+      "to": "gaston-liberty-end",
+      "trace": [
+        [
+          4287.242,
+          -3354.361
+        ],
+        [
+          4322.22,
+          -3380.159
+        ],
+        [
+          4343.12,
+          -3395.041
+        ],
+        [
+          4368.939,
+          -3412.543
+        ],
+        [
+          4398.046,
+          -3432.191
+        ],
+        [
+          4574.441,
+          -3548.737
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        774.22,
+        1121.07
+      ],
+      "section": {
+        "block": "Texas to Liberty",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44572,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 90607100,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44572
+        ],
+        "ways": [
+          90607100
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-oak",
+      "from": "gaston-oak-start",
+      "to": "gaston-oak-end",
+      "trace": [
+        [
+          4574.441,
+          -3548.737
+        ],
+        [
+          4705.101,
+          -3635.264
+        ],
+        [
+          4720.622,
+          -3664.446
+        ],
+        [
+          4740.632,
+          -3681.875
+        ],
+        [
+          4784.308,
+          -3719.972
+        ],
+        [
+          4902.55,
+          -3838.847
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        1121.07,
+        1562.99
+      ],
+      "section": {
+        "block": "Liberty to Oak",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44568,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 68910,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 90607085,
+            "type": "tertiary"
+          },
+          {
+            "id": 1421674966,
+            "type": "tertiary"
+          },
+          {
+            "id": 599521619,
+            "type": "tertiary"
+          },
+          {
+            "id": 90607007,
+            "type": "tertiary"
+          },
+          {
+            "id": 9950719,
+            "type": "tertiary"
+          },
+          {
+            "id": 1110476577,
+            "type": "tertiary"
+          },
+          {
+            "id": 599487803,
+            "type": "tertiary"
+          },
+          {
+            "id": 1421674969,
+            "type": "tertiary"
+          },
+          {
+            "id": 90607100,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44568,
+          68910
+        ],
+        "ways": [
+          90607085,
+          1421674966,
+          599521619,
+          90607007,
+          9950719,
+          1110476577,
+          599487803,
+          1421674969,
+          90607100
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-hall",
+      "from": "gaston-hall-start",
+      "to": "gaston-hall-end",
+      "trace": [
+        [
+          4902.55,
+          -3838.847
+        ],
+        [
+          5015.26,
+          -3948.807
+        ],
+        [
+          5031.181,
+          -3957.94
+        ],
+        [
+          5066.282,
+          -3967.873
+        ],
+        [
+          5095.235,
+          -3998.911
+        ],
+        [
+          5284.816,
+          -4190.195
+        ],
+        [
+          5408.499,
+          -4312.053
+        ],
+        [
+          5441.479,
+          -4343.527
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        1562.99,
+        2306.27
+      ],
+      "section": {
+        "block": "Oak to Hall",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 68915,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 68917,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 68918,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 45166,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 567071139,
+            "type": "tertiary"
+          },
+          {
+            "id": 1421674964,
+            "type": "tertiary"
+          },
+          {
+            "id": 1421674965,
+            "type": "tertiary"
+          },
+          {
+            "id": 90607085,
+            "type": "tertiary"
+          },
+          {
+            "id": 9950719,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          68915,
+          68917,
+          68918,
+          45166
+        ],
+        "ways": [
+          567071139,
+          1421674964,
+          1421674965,
+          90607085,
+          9950719
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-washington",
+      "from": "gaston-washington-start",
+      "to": "gaston-washington-end",
+      "trace": [
+        [
+          5441.479,
+          -4343.527
+        ],
+        [
+          5566.852,
+          -4464.003
+        ],
+        [
+          5581.329,
+          -4478.412
+        ],
+        [
+          5889.613,
+          -4785.841
+        ],
+        [
+          6017.814,
+          -4912.284
+        ],
+        [
+          6169.159,
+          -5062.451
+        ],
+        [
+          6324.193,
+          -5218.076
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        2306.27,
+        3548.88
+      ],
+      "section": {
+        "block": "Hall to Washington",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44535,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 85805,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 43850,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 44073,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 44068,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 567071138,
+            "type": "tertiary"
+          },
+          {
+            "id": 567071139,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44535,
+          85805,
+          43850,
+          44073,
+          44068
+        ],
+        "ways": [
+          567071138,
+          567071139
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-st-joseph",
+      "from": "gaston-st-joseph-start",
+      "to": "gaston-st-joseph-end",
+      "trace": [
+        [
+          6324.193,
+          -5218.076
+        ],
+        [
+          6488.816,
+          -5382.762
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        3548.88,
+        3781.74
+      ],
+      "section": {
+        "block": "Washington to St Joseph",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44519,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 567071134,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44519
+        ],
+        "ways": [
+          567071134
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-hill",
+      "from": "gaston-hill-start",
+      "to": "gaston-hill-end",
+      "trace": [
+        [
+          6488.816,
+          -5382.762
+        ],
+        [
+          6704.461,
+          -5595.477
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        3781.74,
+        4084.64
+      ],
+      "section": {
+        "block": "St Joseph to Hill",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44133,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 567077766,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44133
+        ],
+        "ways": [
+          567077766
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-haskell",
+      "from": "gaston-haskell-start",
+      "to": "gaston-haskell-end",
+      "trace": [
+        [
+          6704.461,
+          -5595.477
+        ],
+        [
+          7046.555,
+          -5931.761
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        4084.64,
+        4564.34
+      ],
+      "section": {
+        "block": "Hill to Haskell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44120,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 567077765,
+            "type": "tertiary"
+          },
+          {
+            "id": 567077767,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44120
+        ],
+        "ways": [
+          567077765,
+          567077767
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-peak",
+      "from": "gaston-peak-start",
+      "to": "gaston-peak-end",
+      "trace": [
+        [
+          7046.555,
+          -5931.761
+        ],
+        [
+          7348.692,
+          -6229.511
+        ],
+        [
+          7563.323,
+          -6440.99
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        4564.34,
+        5289.85
+      ],
+      "section": {
+        "block": "Haskell to Peak",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 42499,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 42500,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1413291406,
+            "type": "secondary"
+          },
+          {
+            "id": 778806251,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42499,
+          42500
+        ],
+        "ways": [
+          1413291406,
+          778806251
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-carroll",
+      "from": "gaston-carroll-start",
+      "to": "gaston-carroll-end",
+      "trace": [
+        [
+          7563.323,
+          -6440.99
+        ],
+        [
+          7731.973,
+          -6608.295
+        ],
+        [
+          7813.547,
+          -6689.182
+        ],
+        [
+          8076.68,
+          -6950.218
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        5289.85,
+        6012.94
+      ],
+      "section": {
+        "block": "Peak to Carroll",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 89371,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 42501,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 42461,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 567538319,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          89371,
+          42501,
+          42461
+        ],
+        "ways": [
+          567538319
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-moreland",
+      "from": "gaston-moreland-start",
+      "to": "gaston-moreland-end",
+      "trace": [
+        [
+          8076.68,
+          -6950.218
+        ],
+        [
+          8332.19,
+          -7197.829
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        6012.94,
+        6368.74
+      ],
+      "section": {
+        "block": "Carroll to Moreland",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30317,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 567538319,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30317
+        ],
+        "ways": [
+          567538319
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-annex",
+      "from": "gaston-annex-start",
+      "to": "gaston-annex-end",
+      "trace": [
+        [
+          8332.19,
+          -7197.829
+        ],
+        [
+          8603.714,
+          -7466.142
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        6368.74,
+        6750.47
+      ],
+      "section": {
+        "block": "Moreland to Annex",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30361,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 567538319,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30361
+        ],
+        "ways": [
+          567538319
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-grigsby",
+      "from": "gaston-grigsby-start",
+      "to": "gaston-grigsby-end",
+      "trace": [
+        [
+          8603.714,
+          -7466.142
+        ],
+        [
+          8889.007,
+          -7742.352
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        6750.47,
+        7147.56
+      ],
+      "section": {
+        "block": "Annex to Grigsby",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30064,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 567538319,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30064
+        ],
+        "ways": [
+          567538319
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-fitzhugh",
+      "from": "gaston-fitzhugh-start",
+      "to": "gaston-fitzhugh-end",
+      "trace": [
+        [
+          8889.007,
+          -7742.352
+        ],
+        [
+          9360.87,
+          -8201.149
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        7147.56,
+        7805.7
+      ],
+      "section": {
+        "block": "Grigsby to Fitzhugh",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29333,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 567538317,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29333
+        ],
+        "ways": [
+          567538317
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-collett",
+      "from": "gaston-collett-start",
+      "to": "gaston-collett-end",
+      "trace": [
+        [
+          9360.87,
+          -8201.149
+        ],
+        [
+          9878.129,
+          -8710.16
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        7805.7,
+        8531.41
+      ],
+      "section": {
+        "block": "Fitzhugh to Collett",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 30342,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 567538316,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30342
+        ],
+        "ways": [
+          567538316
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-munger",
+      "from": "gaston-munger-start",
+      "to": "gaston-munger-end",
+      "trace": [
+        [
+          9878.129,
+          -8710.16
+        ],
+        [
+          10216.996,
+          -9043.533
+        ],
+        [
+          10391.086,
+          -9214.84
+        ],
+        [
+          10425.357,
+          -9249.044
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        8531.41,
+        9299.43
+      ],
+      "section": {
+        "block": "Collett to Munger",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41689,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 41690,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 29826,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 718298000,
+            "type": "secondary"
+          },
+          {
+            "id": 599521610,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41689,
+          41690,
+          29826
+        ],
+        "ways": [
+          718298000,
+          599521610
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-dumas",
+      "from": "gaston-dumas-start",
+      "to": "gaston-dumas-end",
+      "trace": [
+        [
+          10425.357,
+          -9249.044
+        ],
+        [
+          10594.068,
+          -9414.711
+        ],
+        [
+          10833.503,
+          -9649.768
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        9299.43,
+        9871.41
+      ],
+      "section": {
+        "block": "Munger to Dumas",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 41691,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 41692,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 718298008,
+            "type": "secondary"
+          },
+          {
+            "id": 718298007,
+            "type": "secondary"
+          },
+          {
+            "id": 718298000,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41691,
+          41692
+        ],
+        "ways": [
+          718298008,
+          718298007,
+          718298000
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-dumont",
+      "from": "gaston-dumont-start",
+      "to": "gaston-dumont-end",
+      "trace": [
+        [
+          10833.503,
+          -9649.768
+        ],
+        [
+          11085.11,
+          -9896.396
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        9871.41,
+        10223.74
+      ],
+      "section": {
+        "block": "Dumas to Dumont",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29913,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 718298008,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29913
+        ],
+        "ways": [
+          718298008
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-parkmont",
+      "from": "gaston-parkmont-start",
+      "to": "gaston-parkmont-end",
+      "trace": [
+        [
+          11085.11,
+          -9896.396
+        ],
+        [
+          11239.959,
+          -10049.001
+        ],
+        [
+          11332.383,
+          -10140.294
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        10223.74,
+        10571.05
+      ],
+      "section": {
+        "block": "Dumont to Parkmont",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29815,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 29633,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 718298008,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29815,
+          29633
+        ],
+        "ways": [
+          718298008
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-beacon",
+      "from": "gaston-beacon-start",
+      "to": "gaston-beacon-end",
+      "trace": [
+        [
+          11332.383,
+          -10140.294
+        ],
+        [
+          11586.848,
+          -10390.087
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        10571.05,
+        10927.63
+      ],
+      "section": {
+        "block": "Parkmont to Beacon",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29371,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 718298008,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29371
+        ],
+        "ways": [
+          718298008
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-huntley",
+      "from": "gaston-huntley-start",
+      "to": "gaston-huntley-end",
+      "trace": [
+        [
+          11586.848,
+          -10390.087
+        ],
+        [
+          11845.801,
+          -10643.519
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        10927.63,
+        11289.97
+      ],
+      "section": {
+        "block": "Beacon to Huntley",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29393,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 718298008,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29393
+        ],
+        "ways": [
+          718298008
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-glendale",
+      "from": "gaston-glendale-start",
+      "to": "gaston-glendale-end",
+      "trace": [
+        [
+          11845.801,
+          -10643.519
+        ],
+        [
+          12104.661,
+          -10897.388
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        11289.97,
+        11652.54
+      ],
+      "section": {
+        "block": "Huntley to Glendale",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29611,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 718298008,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29611
+        ],
+        "ways": [
+          718298008
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-lowell",
+      "from": "gaston-lowell-start",
+      "to": "gaston-lowell-end",
+      "trace": [
+        [
+          12104.661,
+          -10897.388
+        ],
+        [
+          12370.714,
+          -11159.589
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        11652.54,
+        12026.08
+      ],
+      "section": {
+        "block": "Glendale to Lowell",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29688,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 718298008,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29688
+        ],
+        "ways": [
+          718298008
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-skillman",
+      "from": "gaston-skillman-start",
+      "to": "gaston-skillman-end",
+      "trace": [
+        [
+          12370.714,
+          -11159.589
+        ],
+        [
+          12620.015,
+          -11406.362
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        12026.08,
+        12376.86
+      ],
+      "section": {
+        "block": "Lowell to Skillman",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29527,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 718298008,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29527
+        ],
+        "ways": [
+          718298008
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-ridgeway",
+      "from": "gaston-ridgeway-start",
+      "to": "gaston-ridgeway-end",
+      "trace": [
+        [
+          12620.015,
+          -11406.362
+        ],
+        [
+          12871.284,
+          -11652.516
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        12376.86,
+        12728.61
+      ],
+      "section": {
+        "block": "Skillman to Ridgeway",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29140,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 718298008,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29140
+        ],
+        "ways": [
+          718298008
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-glasgow",
+      "from": "gaston-glasgow-start",
+      "to": "gaston-glasgow-end",
+      "trace": [
+        [
+          12871.284,
+          -11652.516
+        ],
+        [
+          13121.754,
+          -11896.815
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        12728.61,
+        13078.49
+      ],
+      "section": {
+        "block": "Ridgeway to Glasgow",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29285,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 718298008,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29285
+        ],
+        "ways": [
+          718298008
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-lipscomb",
+      "from": "gaston-lipscomb-start",
+      "to": "gaston-lipscomb-end",
+      "trace": [
+        [
+          13121.754,
+          -11896.815
+        ],
+        [
+          13370.194,
+          -12141.696
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        13078.49,
+        13427.33
+      ],
+      "section": {
+        "block": "Glasgow to Lipscomb",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29062,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1161232982,
+            "type": "secondary"
+          },
+          {
+            "id": 718298008,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29062
+        ],
+        "ways": [
+          1161232982,
+          718298008
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-nesbitt",
+      "from": "gaston-nesbitt-start",
+      "to": "gaston-nesbitt-end",
+      "trace": [
+        [
+          13370.194,
+          -12141.696
+        ],
+        [
+          13620.449,
+          -12388.615
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        13427.33,
+        13778.9
+      ],
+      "section": {
+        "block": "Lipscomb to Nesbitt",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29251,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1161232982,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29251
+        ],
+        "ways": [
+          1161232982
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-paulus",
+      "from": "gaston-paulus-start",
+      "to": "gaston-paulus-end",
+      "trace": [
+        [
+          13620.449,
+          -12388.615
+        ],
+        [
+          13868.552,
+          -12633.751
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        13778.9,
+        14127.67
+      ],
+      "section": {
+        "block": "Nesbitt to Paulus",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29341,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1161232982,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29341
+        ],
+        "ways": [
+          1161232982
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-la-vista",
+      "from": "gaston-la-vista-start",
+      "to": "gaston-la-vista-end",
+      "trace": [
+        [
+          13868.552,
+          -12633.751
+        ],
+        [
+          14014.118,
+          -12775.549
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        14127.67,
+        14330.89
+      ],
+      "section": {
+        "block": "Paulus to La Vista",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29229,
+            "year": 2025,
+            "widthFt": 55
+          }
+        ],
+        "access": [
+          {
+            "id": 1238158454,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29229
+        ],
+        "ways": [
+          1238158454
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-abrams-parkway",
+      "from": "gaston-abrams-parkway-start",
+      "to": "gaston-abrams-parkway-end",
+      "trace": [
+        [
+          14014.118,
+          -12775.549
+        ],
+        [
+          14120.343,
+          -12880.269
+        ],
+        [
+          14374.716,
+          -13129.662
+        ],
+        [
+          14409.786,
+          -13164.047
+        ],
+        [
+          14438.032,
+          -13192.611
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        14330.89,
+        14925.57
+      ],
+      "section": {
+        "block": "La Vista to Abrams Parkway",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 28731,
+            "year": 2025,
+            "widthFt": 55
+          },
+          {
+            "id": 43229,
+            "year": 2025,
+            "widthFt": 55
+          },
+          {
+            "id": 44972,
+            "year": 2025,
+            "widthFt": 55
+          },
+          {
+            "id": 29023,
+            "year": 2025,
+            "widthFt": 55
+          }
+        ],
+        "access": [
+          {
+            "id": 1262439454,
+            "type": "secondary"
+          },
+          {
+            "id": 1262439452,
+            "type": "secondary"
+          },
+          {
+            "id": 1262439455,
+            "type": "secondary"
+          },
+          {
+            "id": 599521606,
+            "type": "secondary"
+          },
+          {
+            "id": 1238158453,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28731,
+          43229,
+          44972,
+          29023
+        ],
+        "ways": [
+          1262439454,
+          1262439452,
+          1262439455,
+          599521606,
+          1238158453
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-abrams-road",
+      "from": "gaston-abrams-road-start",
+      "to": "gaston-abrams-road-end",
+      "trace": [
+        [
+          14438.032,
+          -13192.611
+        ],
+        [
+          14633.76,
+          -13399.941
+        ],
+        [
+          14648.975,
+          -13419.48
+        ],
+        [
+          14660.716,
+          -13434.144
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        14925.57,
+        15254.25
+      ],
+      "section": {
+        "block": "Abrams Parkway to Abrams Road",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29077,
+            "year": 2025,
+            "widthFt": 55
+          },
+          {
+            "id": 28818,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 599521602,
+            "type": "secondary"
+          },
+          {
+            "id": 1238158452,
+            "type": "secondary"
+          },
+          {
+            "id": 1262439454,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29077,
+          28818
+        ],
+        "ways": [
+          599521602,
+          1238158452,
+          1262439454
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-richmond",
+      "from": "gaston-richmond-start",
+      "to": "gaston-richmond-end",
+      "trace": [
+        [
+          14660.716,
+          -13434.144
+        ],
+        [
+          14685.52,
+          -13466.419
+        ],
+        [
+          14709.556,
+          -13501.605
+        ],
+        [
+          14742.843,
+          -13556.075
+        ],
+        [
+          14759.533,
+          -13585.73
+        ],
+        [
+          14777.944,
+          -13622.626
+        ],
+        [
+          14795.556,
+          -13660.359
+        ],
+        [
+          14811.569,
+          -13698.128
+        ],
+        [
+          14842.06,
+          -13783.091
+        ],
+        [
+          14863.575,
+          -13836.615
+        ],
+        [
+          14881.095,
+          -13875.148
+        ],
+        [
+          14901.381,
+          -13911.207
+        ],
+        [
+          14951.819,
+          -13975.575
+        ],
+        [
+          14974.164,
+          -13998.026
+        ],
+        [
+          14988.856,
+          -14012.216
+        ],
+        [
+          15006.99,
+          -14027.062
+        ],
+        [
+          15029.95,
+          -14043.836
+        ],
+        [
+          15052.111,
+          -14059.118
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        15254.25,
+        16003.65
+      ],
+      "section": {
+        "block": "Abrams Road to Richmond",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 28692,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 28843,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1290620836,
+            "type": "tertiary"
+          },
+          {
+            "id": 599521589,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28692,
+          28843
+        ],
+        "ways": [
+          1290620836,
+          599521589
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-cambria",
+      "from": "gaston-cambria-start",
+      "to": "gaston-cambria-end",
+      "trace": [
+        [
+          15052.111,
+          -14059.118
+        ],
+        [
+          15075.809,
+          -14073.346
+        ],
+        [
+          15101.474,
+          -14086.663
+        ],
+        [
+          15121.452,
+          -14094.923
+        ],
+        [
+          15179.144,
+          -14116.718
+        ],
+        [
+          15208.036,
+          -14126.797
+        ],
+        [
+          15236.375,
+          -14135.275
+        ],
+        [
+          15274.334,
+          -14144.954
+        ],
+        [
+          15327.385,
+          -14154.96
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        16003.65,
+        16296.84
+      ],
+      "section": {
+        "block": "Richmond to Cambria",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 43866,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 43863,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1290620836,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43866,
+          43863
+        ],
+        "ways": [
+          1290620836
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-country-club-west",
+      "from": "gaston-country-club-west-start",
+      "to": "gaston-country-club-west-end",
+      "trace": [
+        [
+          15327.385,
+          -14154.96
+        ],
+        [
+          15383.017,
+          -14162.965
+        ],
+        [
+          15429.429,
+          -14167.805
+        ],
+        [
+          15481.681,
+          -14170.716
+        ],
+        [
+          15525.48,
+          -14171.698
+        ],
+        [
+          15618.272,
+          -14166.859
+        ],
+        [
+          15692.961,
+          -14161.51
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        16296.84,
+        16663.65
+      ],
+      "section": {
+        "block": "Cambria to Country Club west",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 43862,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 105525,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1290620836,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43862,
+          105525
+        ],
+        "ways": [
+          1290620836
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-pearson",
+      "from": "gaston-pearson-start",
+      "to": "gaston-pearson-end",
+      "trace": [
+        [
+          15692.961,
+          -14161.51
+        ],
+        [
+          15971.462,
+          -14141.57
+        ],
+        [
+          16357.355,
+          -14112.388
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        16663.65,
+        17329.85
+      ],
+      "section": {
+        "block": "Country Club west to Pearson",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 28697,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 89372,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1290620836,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28697,
+          89372
+        ],
+        "ways": [
+          1290620836
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-country-club-east",
+      "from": "gaston-country-club-east-start",
+      "to": "gaston-country-club-east-end",
+      "trace": [
+        [
+          16357.355,
+          -14112.388
+        ],
+        [
+          16744.386,
+          -14085.28
+        ],
+        [
+          17027.62,
+          -14065.413
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        17329.85,
+        18001.76
+      ],
+      "section": {
+        "block": "Pearson to Country Club east",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 28771,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 94331,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1290620836,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28771,
+          94331
+        ],
+        "ways": [
+          1290620836
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-brendenwood",
+      "from": "gaston-brendenwood-start",
+      "to": "gaston-brendenwood-end",
+      "trace": [
+        [
+          17027.62,
+          -14065.413
+        ],
+        [
+          17201.618,
+          -14053.006
+        ],
+        [
+          17330.495,
+          -14044.273
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        18001.76,
+        18305.38
+      ],
+      "section": {
+        "block": "Country Club east to Brendenwood",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 43864,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 43865,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1290620836,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43864,
+          43865
+        ],
+        "ways": [
+          1290620836
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-pickens",
+      "from": "gaston-pickens-start",
+      "to": "gaston-pickens-end",
+      "trace": [
+        [
+          17330.495,
+          -14044.273
+        ],
+        [
+          17383.392,
+          -14038.596
+        ],
+        [
+          17424.579,
+          -14034.485
+        ],
+        [
+          17469.853,
+          -14028.226
+        ],
+        [
+          17504.124,
+          -14022.841
+        ],
+        [
+          17550.536,
+          -14014.836
+        ],
+        [
+          17622.673,
+          -13999.554
+        ],
+        [
+          17764.152,
+          -13966.842
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        18305.38,
+        18746.41
+      ],
+      "section": {
+        "block": "Brendenwood to Pickens",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 28858,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1290620836,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28858
+        ],
+        "ways": [
+          1290620836
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-auburn",
+      "from": "gaston-auburn-start",
+      "to": "gaston-auburn-end",
+      "trace": [
+        [
+          17764.152,
+          -13966.842
+        ],
+        [
+          18376.387,
+          -13824.753
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        18746.41,
+        19374.92
+      ],
+      "section": {
+        "block": "Pickens to Auburn",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 28868,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1290620836,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28868
+        ],
+        "ways": [
+          1290620836
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-west-shore",
+      "from": "gaston-west-shore-start",
+      "to": "gaston-west-shore-end",
+      "trace": [
+        [
+          18376.387,
+          -13824.753
+        ],
+        [
+          18830.084,
+          -13719.05
+        ],
+        [
+          18900.47,
+          -13703.404
+        ],
+        [
+          18999.994,
+          -13679.244
+        ],
+        [
+          19136.678,
+          -13644.822
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        19374.92,
+        20156.24
+      ],
+      "section": {
+        "block": "Auburn to West Shore",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 28978,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 1290620836,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28978
+        ],
+        "ways": [
+          1290620836
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-loving",
+      "from": "gaston-loving-start",
+      "to": "gaston-loving-end",
+      "trace": [
+        [
+          19136.678,
+          -13644.822
+        ],
+        [
+          19192.249,
+          -13628.739
+        ],
+        [
+          19289.652,
+          -13600.903
+        ],
+        [
+          19371.718,
+          -13575.215
+        ],
+        [
+          19453.108,
+          -13547.634
+        ],
+        [
+          19528.749,
+          -13520.162
+        ],
+        [
+          19598.644,
+          -13494.036
+        ],
+        [
+          19671.734,
+          -13465.327
+        ],
+        [
+          19740.952,
+          -13436.036
+        ],
+        [
+          19802.517,
+          -13409.438
+        ],
+        [
+          19877.421,
+          -13375.562
+        ],
+        [
+          19955.86,
+          -13339.357
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        20156.24,
+        21031.76
+      ],
+      "section": {
+        "block": "West Shore to Loving",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 28691,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 990457748,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          28691
+        ],
+        "ways": [
+          990457748
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-connecticut",
+      "from": "gaston-connecticut-start",
+      "to": "gaston-connecticut-end",
+      "trace": [
+        [
+          19955.86,
+          -13339.357
+        ],
+        [
+          20021.451,
+          -13307.956
+        ],
+        [
+          20112.768,
+          -13262.291
+        ],
+        [
+          20195.787,
+          -13216.771
+        ],
+        [
+          20271.183,
+          -13174.599
+        ],
+        [
+          20342.921,
+          -13132.901
+        ],
+        [
+          20420.622,
+          -13085.78
+        ],
+        [
+          20478.222,
+          -13049.648
+        ],
+        [
+          20533.24,
+          -13014.208
+        ],
+        [
+          20604.087,
+          -12966.978
+        ],
+        [
+          20619.916,
+          -12956.208
+        ],
+        [
+          20669.739,
+          -12921.131
+        ],
+        [
+          20720.178,
+          -12884.854
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        21031.76,
+        21922.29
+      ],
+      "section": {
+        "block": "Loving to Connecticut",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44268,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 105990,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 990457748,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44268,
+          105990
+        ],
+        "ways": [
+          990457748
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-tucker",
+      "from": "gaston-tucker-start",
+      "to": "gaston-tucker-end",
+      "trace": [
+        [
+          20720.178,
+          -12884.854
+        ],
+        [
+          20755.125,
+          -12860.22
+        ],
+        [
+          20813.216,
+          -12816.411
+        ],
+        [
+          20884.555,
+          -12760.885
+        ],
+        [
+          20940.095,
+          -12716.494
+        ],
+        [
+          20984.878,
+          -12680.544
+        ],
+        [
+          21107.638,
+          -12573.968
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        21922.29,
+        22419.3
+      ],
+      "section": {
+        "block": "Connecticut to Tucker",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 44274,
+            "year": 2025,
+            "widthFt": 44
+          }
+        ],
+        "access": [
+          {
+            "id": 990457748,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44274
+        ],
+        "ways": [
+          990457748
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "gaston-east-grand",
+      "from": "gaston-east-grand-start",
+      "to": "gaston-east-grand-end",
+      "trace": [
+        [
+          21107.638,
+          -12573.968
+        ],
+        [
+          21224.989,
+          -12468.738
+        ],
+        [
+          21361.581,
+          -12339.53
+        ],
+        [
+          21377.595,
+          -12325.666
+        ],
+        [
+          21420.84,
+          -12312.676
+        ],
+        [
+          21502.599,
+          -12278.473
+        ],
+        [
+          21525.989,
+          -12274.434
+        ],
+        [
+          21551.008,
+          -12271.451
+        ],
+        [
+          21572.063,
+          -12268.285
+        ],
+        [
+          21595.33,
+          -12269.267
+        ],
+        [
+          21632.613,
+          -12275.235
+        ],
+        [
+          21669.281,
+          -12285.387
+        ],
+        [
+          21721.748,
+          -12306.054
+        ],
+        [
+          21753.622,
+          -12321.482
+        ],
+        [
+          21792.073,
+          -12318.862
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.",
+      "stationFt": [
+        22419.3,
+        23219.57
+      ],
+      "section": {
+        "block": "Tucker to East Grand",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 29152,
+            "year": 2025,
+            "widthFt": 44
+          },
+          {
+            "id": 29338,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 27089734,
+            "type": "tertiary"
+          },
+          {
+            "id": 1219466400,
+            "type": "tertiary"
+          },
+          {
+            "id": 1219466403,
+            "type": "tertiary"
+          },
+          {
+            "id": 1219466402,
+            "type": "tertiary"
+          },
+          {
+            "id": 990457746,
+            "type": "tertiary"
+          },
+          {
+            "id": 990457748,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29152,
+          29338
+        ],
+        "ways": [
+          27089734,
+          1219466400,
+          1219466403,
+          1219466402,
+          990457746,
+          990457748
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

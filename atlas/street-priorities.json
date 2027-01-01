@@ -2932,7 +2932,7 @@
       "rank": 65,
       "group": 3,
       "street": "Gaston",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -2976,7 +2976,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "gaston",
+      "note": "Compare 1930 guide 806919/2217 and 1956 guide 806926/2975 with the 1947 county map and Garland Road naming orders beyond Grand. Distinguish Gaston Parkway and Denley’s Gaston Road. Check the Good and Oak ties on pre-expressway aerials, Beacon turn on D35 and Abrams bend on 1943 franchise plans. Verify both faces and road width on assessment sheets before the 1951–60 paving dates. Check parking orders and Baylor entrances separately.",
+      "visitor": {
+        "slug": "gaston",
+        "name": "Gaston Avenue",
+        "type": "Avenue",
+        "story": "Gaston began where Good met Pacific. In 1939 a lumber yard stood at 2601 and a filling station at 2701. Beyond the hospital district, the Skillman bus turned at Beacon while the avenue continued past Paulus and curved east toward White Rock Lake.",
+        "limits": "The line reaches East Grand. Both the 1930 and 1956 guides go farther, listing Oakwood beyond Grand. The later guide reaches Lawther. We have yet to pin down which part of that road bore the Gaston name in March 1947. The bend at Oak, the Abrams crossing and the road width are estimates from later streets.",
+        "directory": {
+          "label": "1939 street guide, Good and Pacific through the hospital district",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/"
+        }
+      }
     },
     {
       "rank": 66,

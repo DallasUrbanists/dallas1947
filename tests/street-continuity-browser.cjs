@@ -13,7 +13,7 @@ async function check(){
    await p.goto(atlas+'#world-map')
    await p.waitForSelector('#gmCanvas')
    assert(!await p.isChecked('#auditTools input'))
-   for(const [term,name] of [['Houston Street Viaduct','Houston Street Viaduct'],['N Marsalis Ave','Marsalis Avenue'],['Fairview Ave','Fairview Avenue'],['Forney','Forney Road'],['Exline','Exline Street'],['Prescott Ave','Prescott Avenue'],['N Paulus Ave','Paulus Avenue'],['E 8th St','Eighth Street'],['Burlington Blvd','Burlington Boulevard'],['W Brooklyn Ave','Brooklyn Avenue'],['Throckmorton St','Throckmorton Street'],['Columbia Ave','Columbia Avenue'],['N Bishop Ave','Bishop Avenue'],['Cedar Springs Rd','Cedar Springs Road'],['S Harwood St','Harwood Street'],['Cole Ave','Cole Avenue'],['Bryan Pkwy','Bryan Pkwy'],['Pacific Ave','Pacific Avenue']]){
+   for(const [term,name] of [['Gaston','Gaston Avenue'],['Houston Street Viaduct','Houston Street Viaduct'],['N Marsalis Ave','Marsalis Avenue'],['Fairview Ave','Fairview Avenue'],['Forney','Forney Road'],['Exline','Exline Street'],['Prescott Ave','Prescott Avenue'],['N Paulus Ave','Paulus Avenue'],['E 8th St','Eighth Street'],['Burlington Blvd','Burlington Boulevard'],['W Brooklyn Ave','Brooklyn Avenue'],['Throckmorton St','Throckmorton Street'],['Columbia Ave','Columbia Avenue'],['N Bishop Ave','Bishop Avenue'],['Cedar Springs Rd','Cedar Springs Road'],['S Harwood St','Harwood Street'],['Cole Ave','Cole Avenue'],['Bryan Pkwy','Bryan Pkwy'],['Pacific Ave','Pacific Avenue']]){
     const input=p.locator('#gmSearch')
     if(!await input.isVisible())await p.click('#atlasSearch button')
     await input.fill(term)
@@ -26,7 +26,7 @@ async function check(){
     assert.equal(await p.innerText('#gmInfo h2'),name)
     console.log(width,term,name)
    }
-   for(const slug of ['viaduct','marsalis','fairview','forney','exline','prescott','paulus','lancaster','waverly','tate','tyler','tremont','marlborough','hillcrest','eighth','burlington','brooklyn','throckmorton','columbia','bishop','cedarsprings','harwood','browder','beacon','stpaul']){
+   for(const slug of ['gaston','marsalis','marsalis','fairview','forney','exline','prescott','paulus','lancaster','waverly','tate','tyler','tremont','marlborough','hillcrest','eighth','burlington','brooklyn','throckmorton','columbia','bishop','cedarsprings','harwood','browder','beacon','stpaul']){
     await p.goto(atlas+'#streets/progress-'+slug)
     await p.waitForSelector('.rdProgress svg')
     const paths=await p.locator('.rdProgress svg path[stroke="#176951"]').evaluateAll(paths=>paths.map(p=>[p.getPointAtLength(0),p.getPointAtLength(p.getTotalLength())].map(q=>[q.x,q.y])))

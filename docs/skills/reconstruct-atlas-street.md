@@ -432,3 +432,7 @@ Use pairedEnd on opposite carriageways only after checking orientation, cross st
 ### Compare both approach ties independently
 
 Use checkRouteEnds with independent reference points and a tolerance in survey feet. Route 22 lies within 36 ft of both Dallas viaduct tips. This checks connections only. Compare the full route length with the structure and fill separately before identifying abutments.
+
+### Bracket dates on the chosen path
+
+Run checkConstructionRange on selected pavement after checking excluded forks. On Gaston the dated records span 1951–60. Retain undated median joins for alignment only. Compare older width orders with the actual curb survey before using any later reading.

@@ -8,6 +8,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ gaston:[null],
  viaduct:[null],
  marsalis:[null],
  fairview:[null],
@@ -79,7 +80,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1681,6 +1682,35 @@ if(slug==='viaduct'){
   s.width=40
   s.basis='40 ft later pavement proxy within the 56 ft arch deck. Exclude flared ends. Two-way until 1973. Exact walks, grade and lighting uncertain.'
  }
+}
+
+function checkConstructionRange(first,last){
+ const years=segments.flatMap(s=>s.ids.map(id=>city.pavement.find(p=>p.sb_id===id).cons_year)).filter(y=>y>0)
+ assert.deepEqual([Math.min(...years),Math.max(...years)],[first,last],'Check earliest and latest selected construction dates')
+}
+if(slug==='gaston'){
+ direction='Good at Pacific northeast to East Grand'
+ checkRoadNames({'GASTON AVE':83})
+ checkCorridor(['GASTON AVE'],['Gaston Avenue'])
+ const src='1939 https://texashistory.unt.edu/ark:/67531/metapth806920/m1/1112/ . Compare 1930 https://texashistory.unt.edu/ark:/67531/metapth806919/m1/2217/ and 1956 https://texashistory.unt.edu/ark:/67531/metapth806926/m1/2975/ . D35, ordinance index pp.27,54,57,59,77,81.'
+ const note='Use the later line for the address sequence, including one side at Oak and the through bend to Garland at Grand. Exclude parallel lanes and Fair Park links. Check both faces, historic crossing names and bends on pre-widening plans.'
+ pavementRun('Good at Pacific',[
+  ['Cantegral',84421,44584],['Texas',44574],['Liberty',44572],['Oak',44568,68910],['Hall',68915,68917,68918,45166],
+  ['Washington',44535,85805,43850,44073,44068],['St Joseph',44519],['Hill',44133],['Haskell',44120],['Peak',42499,42500],
+  ['Carroll',89371,42501,42461],['Moreland',30317],['Annex',30361],['Grigsby',30064],['Fitzhugh',29333],['Collett',30342],
+  ['Munger',41689,41690,29826],['Dumas',41691,41692],['Dumont',29913],['Parkmont',29815,29633],['Beacon',29371],
+  ['Huntley',29393],['Glendale',29611],['Lowell',29688],['Skillman',29527],['Ridgeway',29140],['Glasgow',29285],
+  ['Lipscomb',29062],['Nesbitt',29251],['Paulus',29341],['La Vista',29229],['Abrams Parkway',28731,43229,44972,29023],
+  ['Abrams Road',29077,28818],['Richmond',28692,28843],['Cambria',43866,43863],['Country Club west',43862,105525],
+  ['Pearson',28697,89372],['Country Club east',28771,94331],['Brendenwood',43864,43865],['Pickens',28858],['Auburn',28868],
+  ['West Shore',28978],['Loving',28691],['Connecticut',44268,105990],['Tucker',44274],['East Grand',29152,29338]
+ ],src,note,false,[3702,-2850])
+ checkRouteEnds([3702,-2850],[21792,-12319],1)
+ checkConstructionRange(1951,1960)
+ checkDraftSpan('Good at Pacific','East Grand',46)
+ checkTail([29347,44282,63350,63358,68909,68911,68916,107107,119848])
+ checkSingleUse()
+ for(const s of segments)s.basis='Use the later 44 ft two-way section near Haskell as a proxy. Ignore split widths, median zeros and the wider Abrams approach. The 1918 width entry does not prove curb spacing. Parking, walks and grade unknown.'
 }
 
 if(slug==='seventh'){
