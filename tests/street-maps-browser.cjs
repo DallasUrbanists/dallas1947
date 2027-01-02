@@ -6,6 +6,8 @@ const atlas=process.argv[2]||pathToFileURL('dist/atlas/index.html').href
 const ids=require('../atlas/street-register.json').streets.filter(r=>r.segments.length).map(r=>r.id)
 const drafts=require('../atlas/street-priorities.json').streets.filter(r=>r.draft).map(r=>'progress-'+r.visitor.slug)
 
+// The two 1950 rasters span -23000 to 23000 Atlas feet on the y axis.
+const outsideSheets=new Map([['saner',1],['university',-1],['kenwell',-1]])
 async function check(){
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'})
  try{
@@ -17,10 +19,10 @@ async function check(){
    let withSanborn=0
    for(const id of [...ids,...drafts].concat(['RD-007/S002','RD-007'])){
     await page.goto(atlas+'#streets/'+id)
-    if(id==='progress-saner'){
-     // The two 1950 rasters end at y=23000 feet, north of every Saner vertex.
-     const route=require('../atlas/drafts/saner-draft.json').segments
-     assert(route.every(s=>s.trace.every(point=>point[1]>23000)))
+    const slug=id.replace(/^progress-/,'')
+    if(outsideSheets.has(slug)){
+     const route=require('../atlas/drafts/'+slug+'-draft.json').segments
+     assert(route.every(s=>s.trace.every(point=>point[1]*outsideSheets.get(slug)>23000)),id)
      await page.waitForSelector('.rdProgress svg')
      assert.equal(await page.locator('.rdProgress svg path[stroke="#176951"]').count(),route.length)
      assert.match(await page.innerText('.smGallery p'),/do not cover this stretch/)
@@ -80,8 +82,8 @@ async function check(){
    await page.goto(atlas+'#streets')
    const picker=page.locator('#streets .pictureTools select')
    await picker.selectOption('print-city')
-   assert.equal(await page.locator('#rdCards [data-role="print-city"]').count(),ids.length+drafts.length-1)
-   assert.equal(await page.locator('#rdCards [data-pictures="streets/progress-saner"][data-role="map"] .artwork svg path[stroke="#176951"]').count(),require('../atlas/drafts/saner-draft.json').segments.length)
+   assert.equal(await page.locator('#rdCards [data-role="print-city"]').count(),ids.length+drafts.length-outsideSheets.size)
+   for(const slug of outsideSheets.keys())assert.equal(await page.locator('#rdCards [data-pictures="streets/progress-'+slug+'"][data-role="map"] .artwork svg path[stroke="#176951"]').count(),require('../atlas/drafts/'+slug+'-draft.json').segments.length)
    assert.equal(await picker.locator('option[value="modernMap"]').count(),0)
    await toggle(page)
    await picker.selectOption('modernMap')
