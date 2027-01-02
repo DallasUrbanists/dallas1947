@@ -1,0 +1,22 @@
+{
+  "id": "photo-f069-20270102",
+  "job": "photograph",
+  "entities": [
+    "elm-f069",
+    "Melba",
+    "A10-P05",
+    "Petroleum",
+    "A10-P03",
+    "Palace",
+    "A8-P15"
+  ],
+  "governanceRevision": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+  "methodStatus": "accepted",
+  "methodRevision": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+  "dependsOn": [],
+  "lesson": {
+    "kind": "interpretation",
+    "observation": "For a crowd scene, test an inherited event caption against visible signs and institutional captions before inferring audience or activity. Matching crop geometry can link alternate source identifiers without counting independent exposures. Oral-history context does not establish exact exposure date or individual identity.",
+    "check": "F069 placards oppose segregation; the Humanities Texas exhibition crop VN 85-43-000279a and full Briscoe-credited e_rch_0301 match the exposure; Juanita Craft recalls the spring 1955 Melba picket. The earlier caption was incorrect. Retain later event context without transferring to March 1947."
+  }
+}

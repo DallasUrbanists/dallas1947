@@ -798,12 +798,17 @@
     },
     {
       "id": "elm-f069",
-      "status": "claimed",
+      "status": "reviewed",
       "priority": 20,
-      "claim": {
-        "owner": "photo-f069-20270102-1140",
-        "until": "2027-01-02T19:38:29.696Z"
-      }
+      "reason": "Distinct exterior; R. C. Hickman 1955 anti-segregation picket at Melba Elm entrance, not an audience queue. Institutional crop and full Briscoe-credit reproduction match this same exposure. Probable Tower marquee and distant Palace blade corroborate westward order. Exact day and reuse rights unresolved; no new March 1947 geometry or camera.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "3ab5140607551b5155fe0fff5a9375c553b56a13",
+          "scope": "Exterior source identification, same-exposure corroboration, correction of event, theater sequence, source-only Atlas; no geometry/camera change.",
+          "evidence": "docs/photogrammetry-f069.md"
+        }
+      ]
     },
     {
       "id": "elm-f070",

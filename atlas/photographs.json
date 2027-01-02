@@ -2438,7 +2438,8 @@
     "upgrade": true,
     "kind": "Photograph",
     "related": "elm-f006",
-    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3446/"
+    "evidence": "https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3446/",
+    "companion": "elm-f069"
   },
   {
     "id": "elm-f066",
@@ -2562,29 +2563,43 @@
   },
   {
     "id": "elm-f069",
-    "title": "Melba — evening sidewalk queue",
-    "date": "1955 caption",
-    "place": "Elm Street",
-    "credit": "R. C. Hickman · Briscoe Center / Cinema Treasures",
+    "title": "Melba Theatre · picket against segregation",
+    "date": "1955 · spring context, exact day unknown",
+    "place": "1913 Elm Street · looking west along the north sidewalk",
+    "credit": "R. C. Hickman · Dolph Briscoe Center for American History · VN 85-43-000279a · Cinema Treasures contributor copy",
     "source": "https://cinematreasures.org/theaters/7012/photos/140208",
     "ratio": 1.2723658051689861,
     "light": "Night",
     "seen": [
       [
         "Melba",
-        65,
+        74,
+        14,
+        "CINERAMA lettering below the foreground canopy identifies the later Elm entrance."
+      ],
+      [
+        "Petroleum",
         26,
-        "Cinerama awning above the queue"
+        37,
+        "Probable Tower Theatre marquee advertising The Country Girl, immediately west of Melba. The office tower is outside the frame."
+      ],
+      [
+        "Palace",
+        14.2,
+        38,
+        "The distant vertical PALACE blade is legible; its facade and exact dimensions are unresolved."
       ]
     ],
-    "look": "Cinerama awning above the queue",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "No explicit reuse license verified for this upload. Trace the photographer or underlying publication.",
+    "look": "Protesters carry signs opposing segregation outside the Melba. Above them, Cinerama lettering fills the foreground; beyond it the probable Tower marquee and distant Palace blade establish the westward street order. This is a civil rights demonstration, not a cinema queue.",
+    "caveat": "The placards and the Briscoe Center credit identify a 1955 protest against theater segregation, not a moviegoing queue. The Humanities Texas exhibition gives R. C. Hickman archive VN 85-43-000279a; its cropped exhibition image and Texas Co-op Power’s Briscoe-credited full image e_rch_0301 match the same exposure. Juanita Craft recalled a spring 1955 Melba picket; that is context, not proof of this exposure’s exact day or of individual participants’ identities. The Cinerama lettering and curb identify the Melba Elm entrance A10-P05 at 1913 Elm; the next marquee west advertises The Country Girl and is probably the Tower Theatre A10-P03, while the distant PALACE blade identifies A8-P15. The north sidewalk is viewed westward. The Pacific auditorium is not visible; people, later signage and the angle obscure structural detail. No calibrated multidepth controls or supported new March 1947 geometry. Do not transfer the later publicity, picket, street furniture or booth arrangement to the game. The event is important later civil rights history, not evidence that 1947 segregation was absent. Reproduction rights unverified; original withheld.",
+    "rights": "No explicit reuse license verified for the contributor copy or underlying R. C. Hickman photograph. The original remains withheld.",
     "policy": "https://cinematreasures.org/terms",
     "ref": "ELM111",
     "dimensions": "640 × 503",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f065",
+    "evidence": "https://www.humanitiestexas.org/exhibitions/list/by/title/behold-people-rc-hickmans-photographs-black-dallas-1949%E2%80%931961a"
   },
   {
     "id": "elm-f070",
