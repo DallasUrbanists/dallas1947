@@ -187,7 +187,8 @@
     "upgrade": false,
     "kind": "Photograph",
     "related": "elm-f003",
-    "evidence": "https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Majestic%20Theater%20National%20Register%20Form.pdf"
+    "evidence": "https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Majestic%20Theater%20National%20Register%20Form.pdf",
+    "companion": "elm-f063"
   },
   {
     "id": "elm-f005",
@@ -2305,47 +2306,49 @@
   },
   {
     "id": "elm-f063",
-    "title": "Majestic — east-end queue and street wall",
-    "date": "16 Oct 1933",
-    "place": "Elm Street",
-    "credit": "UNT · Spotlight on North Texas · UNT Media Library",
+    "title": "Majestic Theatre queue and exposed lamp canopy",
+    "date": "October 16, 1933",
+    "place": "Elm Street · looking west from the Majestic vicinity",
+    "credit": "Photographer unknown · UNT Media Library · Spotlight on North Texas · Irby-039",
     "source": "https://texashistory.unt.edu/ark:/67531/metapth1034874/",
     "ratio": 1.218026796589525,
     "light": "Day",
     "seen": [
       [
         "Majestic",
-        74,
-        23,
-        "Queue under the Majestic marquee"
+        70,
+        22.7,
+        "Corner of the projecting advertising fascia above the separate canopy rim and ceiling coffers."
       ],
       [
         "Melba",
-        51,
-        18,
-        "Melba blade down the block"
+        51.2,
+        13.4,
+        "Partially obscured vertical MELBA blade behind the Majestic."
       ],
       [
         "Titche",
-        28,
-        33,
-        "Titche blade on the left"
+        29.9,
+        31.3,
+        "TITCHE crossbar and GOETTINGER stem across Elm."
       ],
       [
         "Volk",
-        33,
-        29,
-        "Volk sign beyond Titche"
+        32.7,
+        30.9,
+        "VOLK blade immediately beyond the Titche sign."
       ]
     ],
-    "look": "Queue under the Majestic marquee · Melba blade down the block · Titche blade on the left · Volk sign beyond Titche",
-    "caveat": "Use the photograph’s own date when reading signs and storefronts. The model represents March 2, 1947.",
-    "rights": "UNT provides research access. Check reproduction with the contributing collection.",
+    "look": "Round bulbs run along the long projecting advertising fascia, with another rim and a grid on the underside. Two pairs of adjacent bulbs on the same fascia row appear about 9 and 18 pixels apart toward the near end. The Melba, Titche-Goettinger and Volk signs identify neighboring buildings. Compare F004’s 1929 night view.",
+    "caveat": "The print inscription and UNT date this view October 16, 1933. The larger enclosure came in 1948. F004 already used this same photograph; apparent bulb spacing is perspective-dependent and does not measure the curved canopy lip, exact 1947 lamp count or operation. Exclude the film advertising, queue, vehicles and unverified shop occupants from March 2, 1947.",
+    "rights": "UNT research access only; no item-level reproduction clearance verified. Keep the print private and link to the archive.",
     "policy": "https://texashistory.unt.edu/about/portal/policies/",
     "ref": "ELM104",
     "dimensions": "1000 × 821",
     "upgrade": false,
-    "kind": "Photograph"
+    "kind": "Photograph",
+    "related": "elm-f004",
+    "evidence": "https://dallas.gov/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Landmark%20Structures/Majestic%20Theater%20Landmark%20Nomination.pdf#page=4"
   },
   {
     "id": "elm-f064",

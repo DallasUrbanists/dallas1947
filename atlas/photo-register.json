@@ -714,12 +714,17 @@
     },
     {
       "id": "elm-f063",
-      "status": "claimed",
+      "status": "reviewed",
       "priority": 20,
-      "claim": {
-        "owner": "pass44-f063-603906c4-8545-4f1a-96b7-9d0f41617953",
-        "until": "2027-01-02T13:39:57.017Z"
-      }
+      "reason": "UNT Irby-039 and the print inscription establish October 16, 1933. Looking west from the Majestic vicinity, the long projecting bill has rows of round lamps; a distinct canopy rim and coffered underside lie below. The partially occluded Melba blade, TITCHE/GOETTINGER cross and VOLK blade identify three neighboring venues. Approximate adjacent lamp pairs on the same visible bill edge have projected separation about 9 and 18 px toward the near end, consistent with perspective. They do not measure real lamp spacing, count, depth or the separate curved canopy lip. F004 already cited F063 as daylight evidence; this is a direct review of the same source, not independent new corroboration. The city and National Register nominations date the larger enclosure to 1948; F007 is a 1941 comparison but does not establish identical lighting in March 1947. Retain existing tiered canopy geometry and estimated lights; no camera calibration or 3D change warranted. Advertising, queue, vehicles and unverified storefront occupants are not March 1947 evidence. Rights Hold; original private. Evidence-only review complete.",
+      "runs": [
+        {
+          "date": "2027-01-02",
+          "base": "7c1b7a92c521e97b9358427e35913210d3c3b630",
+          "evidence": "docs/photogrammetry-f063.md",
+          "scope": "Verified source date and rights Hold, inspected full print, identified four buildings, checked apparent adjacent bulb gaps, corrected source-only page and private markers, abstract spacing schematic/thumbnail and reciprocal F004 companion. Preserved existing canopy, all models and cameras."
+        }
+      ]
     },
     {
       "id": "elm-f064",
