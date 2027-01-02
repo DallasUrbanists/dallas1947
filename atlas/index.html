@@ -33432,7 +33432,7 @@ function buildingMap(b){
  // Same north-up feet projection and survey paths as the Atlas map.
  const [lon,lat]=b.pin,x=(lon+96.7998)*93684/.3048,y=(32.7776-lat)*110906/.3048
  const paths=[],labels=new Map()
- for(const item of city.objects){
+ for(const item of city.worldFeatures){
   if(!['building','street','park','rail'].includes(item.type))continue
   const [l,t,r,d]=item.box
   if(l>x+1600||r<x-1600||d<y-1600||t>y+1600)continue
@@ -35390,7 +35390,7 @@ const streetPages=(()=>{
  function prepareData(){
   if(!data){
    data=city.streetRegister.streets.map(prepare)
-   base=city.objects.filter(o=>['building','street'].includes(o.type)).flatMap(o=>
+   base=city.worldFeatures.filter(o=>['building','street'].includes(o.type)).flatMap(o=>
     o.paths.filter(p=>p.length>1).map(points=>({building:o.type==='building',points,d:svgPath(points)})))
   }
  }
@@ -35966,7 +35966,7 @@ const railPages=(()=>{
   const xy=([x,y])=>[+(W/2+(x-cx)*scale).toFixed(1),+(H/2+(y-cy)*scale).toFixed(1)]
   const path=q=>'M'+q.map(xy).join('L')
   const pin=(q,radius,fill)=>`<circle cx="${xy(q)[0]}" cy="${xy(q)[1]}" r="${radius}" fill="${fill}" stroke="#fffaf0" stroke-width="2"/>`
-  context??=city.objects.filter(f=>['street','building','rail','water','park'].includes(f.type)).flatMap(f=>f.paths.map(q=>({f,q,bounds:box(q)})))
+  context??=city.worldFeatures.filter(f=>['street','building','rail','water','park'].includes(f.type)).flatMap(f=>f.paths.map(q=>({f,q,bounds:box(q)})))
   const layers={street:[],building:[],rail:[],water:[],park:[]}
   for(const {f,q,bounds:[x,y,X,Y]} of context){
    if((x-cx)*scale>W/2||(cx-X)*scale>W/2||(y-cy)*scale>H/2||(cy-Y)*scale>H/2)continue
@@ -36778,7 +36778,7 @@ function createAtlasCards(entries,read,save){
  }
  const image=src=>()=>`<img loading="lazy" alt="" src="${esc(src)}">`
  // North-up locator plates use the same survey points as the World Map.
- const surroundings=city.objects.filter(o=>o.box&&['water','street','rail','building','park'].includes(o.type))
+ const surroundings=city.worldFeatures.filter(o=>o.box&&['water','street','rail','building','park'].includes(o.type))
  // Place readable, upright names near the closest point on each road.
  function streetNames(roads,footprints){
   const blocks=[[323,0,360,40],[135,238,225,267]]
@@ -37337,7 +37337,9 @@ function surveyedWorldStreets(city,inventory){
   aliases.add(f.name)
   return false
  })
- return {features:base.concat(features),search}
+ // Locators need the very same set of objects the map indexes and bounds.
+ city.worldFeatures=base.concat(features)
+ return {features:city.worldFeatures,search}
 }
 
 function createWorldMap(entries,card){
