@@ -1,0 +1,3349 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      45409,
+      108711,
+      68412,
+      108710,
+      44131,
+      108709,
+      44132,
+      108708,
+      44510,
+      108707,
+      44514,
+      108706,
+      31195,
+      47837,
+      109816,
+      47439,
+      67708,
+      67711,
+      67778
+    ],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Houston northeast through downtown and east to Live Oak",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "ross-jefferson",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-market",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-austin",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-lamar",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-griffin-vicinity",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-field",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-freeman-vicinity",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-ervay-at-akard",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-st-paul",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-harwood",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-olive",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-pearl",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-crockett",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-leonard",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-hawkins",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the Hawkins endpoint within four feet of the trace. Verify the corner on the crossing plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-routh",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-central-tracks-vicinity",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Project through the later expressway. Check the H&TC crossing agreement for the exact grade and track center.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-liberty",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Interpolate the rail approach. Omit the modern ramp system and check both faces on acquisition plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-pavillion",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-hall",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-mccoy",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-villars",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-washington",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-caddo",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-haskell",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-ripley",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-peak",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-ashby",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-carroll",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-annex",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-grigsby",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-prairie",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-fitzhugh",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-bennett",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-garrett",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-moser",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-henderson",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-summit",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-greenville",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-hope",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1955 sequence and later subdivision labels for orientation. Dallas gives 1947 without a month. Check the paving contract, both faces and the southern Live Oak tie before adopting a fork.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-matilda",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1955 sequence and later subdivision labels for orientation. Dallas gives 1947 without a month. Check the paving contract, both faces and the southern Live Oak tie before adopting a fork.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-mary",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1955 sequence and later subdivision labels for orientation. Dallas gives 1947 without a month. Check the paving contract, both faces and the southern Live Oak tie before adopting a fork.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-hubert",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1955 sequence and later subdivision labels for orientation. Dallas gives 1947 without a month. Check the paving contract, both faces and the southern Live Oak tie before adopting a fork.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-zoe-vicinity",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1955 sequence and later subdivision labels for orientation. Dallas gives 1947 without a month. Check the paving contract, both faces and the southern Live Oak tie before adopting a fork.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "ross-live-oak",
+      "sheets": "trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/",
+      "note": "Use the 1955 sequence and later subdivision labels for orientation. Dallas gives 1947 without a month. Check the paving contract, both faces and the southern Live Oak tie before adopting a fork.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "ross-jefferson",
+      "from": "ross-jefferson-start",
+      "to": "ross-jefferson-end",
+      "trace": [
+        [
+          -2697,
+          -1265
+        ],
+        [
+          -2414,
+          -1339
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-houston",
+          "trace-ross"
+        ],
+        [
+          "return-record",
+          "trace-ross"
+        ]
+      ],
+      "basis": "Combined 1994 arms as a scale estimate. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        0,
+        292.51
+      ],
+      "section": {
+        "block": "Houston to Jefferson",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 59076,
+            "year": null,
+            "widthFt": null
+          },
+          {
+            "id": 47828,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 1421927183,
+            "type": "secondary"
+          },
+          {
+            "id": 1059496213,
+            "type": "secondary"
+          },
+          {
+            "id": 90990619,
+            "type": "secondary"
+          },
+          {
+            "id": 765355597,
+            "type": "secondary"
+          },
+          {
+            "id": 10013161,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          59076,
+          47828
+        ],
+        "ways": [
+          1421927183,
+          1059496213,
+          90990619,
+          765355597,
+          10013161
+        ],
+        "cbd": [
+          "1059.01"
+        ]
+      }
+    },
+    {
+      "id": "ross-market",
+      "from": "ross-market-start",
+      "to": "ross-market-end",
+      "trace": [
+        [
+          -2414,
+          -1339
+        ],
+        [
+          -2130,
+          -1415
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-record",
+          "trace-ross"
+        ],
+        [
+          "return-market",
+          "trace-ross"
+        ]
+      ],
+      "basis": "Combined 1994 arms as a scale estimate. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        292.51,
+        586.51
+      ],
+      "section": {
+        "block": "Jefferson to Market",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 46986,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 1423040124,
+            "type": "secondary"
+          },
+          {
+            "id": 90307373,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46986
+        ],
+        "ways": [
+          1423040124,
+          90307373
+        ],
+        "cbd": [
+          "1059.02"
+        ]
+      }
+    },
+    {
+      "id": "ross-austin",
+      "from": "ross-austin-start",
+      "to": "ross-austin-end",
+      "trace": [
+        [
+          -2130,
+          -1415
+        ],
+        [
+          -1920,
+          -1455
+        ],
+        [
+          -1880.084,
+          -1497.571
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-market",
+          "trace-ross"
+        ],
+        [],
+        []
+      ],
+      "basis": "Combined 1994 arms as a scale estimate. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        586.51,
+        858.64
+      ],
+      "section": {
+        "block": "Market to Austin",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 47254,
+            "year": 2025,
+            "widthFt": 22
+          },
+          {
+            "id": 109817,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 90307314,
+            "type": "secondary"
+          },
+          {
+            "id": 1423040123,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47254,
+          109817
+        ],
+        "ways": [
+          90307314,
+          1423040123
+        ],
+        "cbd": [
+          "1059.03"
+        ]
+      }
+    },
+    {
+      "id": "ross-lamar",
+      "from": "ross-lamar-start",
+      "to": "ross-lamar-end",
+      "trace": [
+        [
+          -1880.084,
+          -1497.571
+        ],
+        [
+          -1676,
+          -1565
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "return-lamar",
+          "trace-ross"
+        ]
+      ],
+      "basis": "Combined 1994 arms as a scale estimate. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        858.64,
+        1073.58
+      ],
+      "section": {
+        "block": "Austin to Lamar",
+        "provisionalFt": 44,
+        "readings": [
+          {
+            "id": 47839,
+            "year": 2025,
+            "widthFt": 22
+          }
+        ],
+        "access": [
+          {
+            "id": 1421927179,
+            "type": "secondary"
+          },
+          {
+            "id": 1421927181,
+            "type": "secondary"
+          },
+          {
+            "id": 90307314,
+            "type": "secondary"
+          },
+          {
+            "id": 1423040123,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47839
+        ],
+        "ways": [
+          1421927179,
+          1421927181,
+          90307314,
+          1423040123
+        ],
+        "cbd": [
+          "1059.03"
+        ]
+      }
+    },
+    {
+      "id": "ross-griffin-vicinity",
+      "from": "ross-griffin-vicinity-start",
+      "to": "ross-griffin-vicinity-end",
+      "trace": [
+        [
+          -1676,
+          -1565
+        ],
+        [
+          -1317,
+          -1916
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "return-lamar",
+          "trace-ross"
+        ],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        1073.58,
+        1575.65
+      ],
+      "section": {
+        "block": "Lamar to Griffin vicinity",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 47711,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 47206,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 47753,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 47035,
+            "year": 2009,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 419038963,
+            "type": "secondary"
+          },
+          {
+            "id": 90307324,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47711,
+          47206,
+          47753,
+          47035
+        ],
+        "ways": [
+          419038963,
+          90307324
+        ],
+        "cbd": [
+          "1059.05",
+          "1059.04"
+        ]
+      }
+    },
+    {
+      "id": "ross-field",
+      "from": "ross-field-start",
+      "to": "ross-field-end",
+      "trace": [
+        [
+          -1317,
+          -1916
+        ],
+        [
+          -836,
+          -2397
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        1575.65,
+        2255.89
+      ],
+      "section": {
+        "block": "Griffin vicinity to Field",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 85626,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 47733,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 62446,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 419038962,
+            "type": "secondary"
+          },
+          {
+            "id": 419038961,
+            "type": "secondary"
+          },
+          {
+            "id": 419038960,
+            "type": "secondary"
+          },
+          {
+            "id": 90307301,
+            "type": "secondary"
+          },
+          {
+            "id": 419038963,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          85626,
+          47733,
+          62446
+        ],
+        "ways": [
+          419038962,
+          419038961,
+          419038960,
+          90307301,
+          419038963
+        ],
+        "cbd": [
+          "1059.07",
+          "1059.06",
+          "1059.05"
+        ]
+      }
+    },
+    {
+      "id": "ross-freeman-vicinity",
+      "from": "ross-freeman-vicinity-start",
+      "to": "ross-freeman-vicinity-end",
+      "trace": [
+        [
+          -836,
+          -2397
+        ],
+        [
+          -519,
+          -2709
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "trace-freeman",
+          "trace-ross"
+        ]
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        2255.89,
+        2700.67
+      ],
+      "section": {
+        "block": "Field to Freeman vicinity",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 62447,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 85627,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 569001430,
+            "type": "secondary"
+          },
+          {
+            "id": 419038962,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62447,
+          85627
+        ],
+        "ways": [
+          569001430,
+          419038962
+        ],
+        "cbd": [
+          "1059.07"
+        ]
+      }
+    },
+    {
+      "id": "ross-ervay-at-akard",
+      "from": "ross-ervay-at-akard-start",
+      "to": "ross-ervay-at-akard-end",
+      "trace": [
+        [
+          -519,
+          -2709
+        ],
+        [
+          -362,
+          -2866
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-freeman",
+          "trace-ross"
+        ],
+        [
+          "trace-akard",
+          "trace-ervay",
+          "trace-ross"
+        ]
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        2700.67,
+        2922.71
+      ],
+      "section": {
+        "block": "Freeman vicinity to Ervay at Akard",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 62755,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 569001425,
+            "type": "secondary"
+          },
+          {
+            "id": 1598383417,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          62755
+        ],
+        "ways": [
+          569001425,
+          1598383417
+        ],
+        "cbd": [
+          "1059.08"
+        ]
+      }
+    },
+    {
+      "id": "ross-st-paul",
+      "from": "ross-st-paul-start",
+      "to": "ross-st-paul-end",
+      "trace": [
+        [
+          -362,
+          -2866
+        ],
+        [
+          -122,
+          -3097
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-akard",
+          "trace-ervay",
+          "trace-ross"
+        ],
+        [
+          "trace-paul",
+          "trace-ross"
+        ]
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        2922.71,
+        3255.81
+      ],
+      "section": {
+        "block": "Ervay at Akard to St Paul",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 47116,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 85625,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 569001434,
+            "type": "secondary"
+          },
+          {
+            "id": 1156105465,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47116,
+          85625
+        ],
+        "ways": [
+          569001434,
+          1156105465
+        ],
+        "cbd": [
+          "1059.09"
+        ]
+      }
+    },
+    {
+      "id": "ross-harwood",
+      "from": "ross-harwood-start",
+      "to": "ross-harwood-end",
+      "trace": [
+        [
+          -122,
+          -3097
+        ],
+        [
+          173,
+          -3389
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-paul",
+          "trace-ross"
+        ],
+        [
+          "trace-harwood",
+          "trace-ross"
+        ]
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        3255.81,
+        3670.89
+      ],
+      "section": {
+        "block": "St Paul to Harwood",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 47461,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 866993315,
+            "type": "secondary"
+          },
+          {
+            "id": 1156105487,
+            "type": "secondary"
+          },
+          {
+            "id": 1156105488,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47461
+        ],
+        "ways": [
+          866993315,
+          1156105487,
+          1156105488
+        ],
+        "cbd": [
+          "1059.10"
+        ]
+      }
+    },
+    {
+      "id": "ross-olive",
+      "from": "ross-olive-start",
+      "to": "ross-olive-end",
+      "trace": [
+        [
+          173,
+          -3389
+        ],
+        [
+          446,
+          -3665
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-harwood",
+          "trace-ross"
+        ],
+        [
+          "trace-olive",
+          "trace-ross"
+        ]
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        3670.89,
+        4059.1
+      ],
+      "section": {
+        "block": "Harwood to Olive",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 47279,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 1156105471,
+            "type": "secondary"
+          },
+          {
+            "id": 1156105472,
+            "type": "secondary"
+          },
+          {
+            "id": 1156105473,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47279
+        ],
+        "ways": [
+          1156105471,
+          1156105472,
+          1156105473
+        ],
+        "cbd": [
+          "1059.11"
+        ]
+      }
+    },
+    {
+      "id": "ross-pearl",
+      "from": "ross-pearl-start",
+      "to": "ross-pearl-end",
+      "trace": [
+        [
+          446,
+          -3665
+        ],
+        [
+          619,
+          -3839
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-olive",
+          "trace-ross"
+        ],
+        [
+          "trace-pearl",
+          "trace-ross"
+        ]
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        4059.1,
+        4304.47
+      ],
+      "section": {
+        "block": "Olive to Pearl",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 47185,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 47363,
+            "year": 2008,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 569001408,
+            "type": "secondary"
+          },
+          {
+            "id": 30818049,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          47185,
+          47363
+        ],
+        "ways": [
+          569001408,
+          30818049
+        ],
+        "cbd": [
+          "1059.12"
+        ]
+      }
+    },
+    {
+      "id": "ross-crockett",
+      "from": "ross-crockett-start",
+      "to": "ross-crockett-end",
+      "trace": [
+        [
+          619,
+          -3839
+        ],
+        [
+          813,
+          -4028
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "trace-pearl",
+          "trace-ross"
+        ],
+        [
+          "estimate-5abeb05f93ffd5",
+          "trace-ross"
+        ]
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        4304.47,
+        4575.31
+      ],
+      "section": {
+        "block": "Pearl to Crockett",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 46921,
+            "year": 2025,
+            "widthFt": 53
+          }
+        ],
+        "access": [
+          {
+            "id": 569001412,
+            "type": "secondary"
+          },
+          {
+            "id": 569001408,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          46921
+        ],
+        "ways": [
+          569001412,
+          569001408
+        ],
+        "cbd": [
+          "1059.13"
+        ]
+      }
+    },
+    {
+      "id": "ross-leonard",
+      "from": "ross-leonard-start",
+      "to": "ross-leonard-end",
+      "trace": [
+        [
+          813,
+          -4028
+        ],
+        [
+          1090,
+          -4300
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-5abeb05f93ffd5",
+          "trace-ross"
+        ],
+        [
+          "estimate-b116a3b49f2f81",
+          "trace-ross"
+        ]
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        4575.31,
+        4963.53
+      ],
+      "section": {
+        "block": "Crockett to Leonard",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 31564,
+            "year": 2025,
+            "widthFt": 53
+          }
+        ],
+        "access": [
+          {
+            "id": 419536232,
+            "type": "secondary"
+          },
+          {
+            "id": 569001412,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31564
+        ],
+        "ways": [
+          419536232,
+          569001412
+        ],
+        "cbd": [
+          "1059.14"
+        ]
+      }
+    },
+    {
+      "id": "ross-hawkins",
+      "from": "ross-hawkins-start",
+      "to": "ross-hawkins-end",
+      "trace": [
+        [
+          1090,
+          -4300
+        ],
+        [
+          1381.839,
+          -4592.083
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-b116a3b49f2f81",
+          "trace-ross"
+        ],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        4963.53,
+        5376.42
+      ],
+      "section": {
+        "block": "Leonard to Hawkins",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 31521,
+            "year": 2025,
+            "widthFt": 53
+          },
+          {
+            "id": 31410,
+            "year": 2025,
+            "widthFt": 53
+          }
+        ],
+        "access": [
+          {
+            "id": 419536238,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31521,
+          31410
+        ],
+        "ways": [
+          419536238
+        ],
+        "cbd": [
+          "1059.16",
+          "1059.15"
+        ]
+      }
+    },
+    {
+      "id": "ross-routh",
+      "from": "ross-routh-start",
+      "to": "ross-routh-end",
+      "trace": [
+        [
+          1381.839,
+          -4592.083
+        ],
+        [
+          1530.91,
+          -4740.431
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        5376.42,
+        5586.73
+      ],
+      "section": {
+        "block": "Hawkins to Routh",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 31468,
+            "year": 2025,
+            "widthFt": 53
+          }
+        ],
+        "access": [
+          {
+            "id": 419536235,
+            "type": "secondary"
+          },
+          {
+            "id": 419536237,
+            "type": "secondary"
+          },
+          {
+            "id": 419536238,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31468
+        ],
+        "ways": [
+          419536235,
+          419536237,
+          419536238
+        ],
+        "cbd": [
+          "1059.17"
+        ]
+      }
+    },
+    {
+      "id": "ross-central-tracks-vicinity",
+      "from": "ross-central-tracks-vicinity-start",
+      "to": "ross-central-tracks-vicinity-end",
+      "trace": [
+        [
+          1530.91,
+          -4740.431
+        ],
+        [
+          2111,
+          -5315
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        5586.73,
+        6403.21
+      ],
+      "section": {
+        "block": "Routh to Central tracks vicinity",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 41545,
+            "year": 2025,
+            "widthFt": 53
+          },
+          {
+            "id": 109818,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 30674,
+            "year": 2025,
+            "widthFt": 60
+          },
+          {
+            "id": 30963,
+            "year": 2023,
+            "widthFt": 60
+          }
+        ],
+        "access": [
+          {
+            "id": 72337742,
+            "type": "secondary"
+          },
+          {
+            "id": 72337747,
+            "type": "secondary"
+          },
+          {
+            "id": 1034387292,
+            "type": "secondary"
+          },
+          {
+            "id": 90990641,
+            "type": "secondary"
+          },
+          {
+            "id": 419536234,
+            "type": "secondary"
+          },
+          {
+            "id": 419536233,
+            "type": "secondary"
+          },
+          {
+            "id": 419536235,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41545,
+          109818,
+          30674,
+          30963
+        ],
+        "ways": [
+          72337742,
+          72337747,
+          1034387292,
+          90990641,
+          419536234,
+          419536233,
+          419536235
+        ],
+        "cbd": [
+          "1059.18"
+        ]
+      }
+    },
+    {
+      "id": "ross-liberty",
+      "from": "ross-liberty-start",
+      "to": "ross-liberty-end",
+      "trace": [
+        [
+          2111,
+          -5315
+        ],
+        [
+          2545.635,
+          -5747.027
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        6403.21,
+        7016.03
+      ],
+      "section": {
+        "block": "Central tracks vicinity to Liberty",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 45253,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 45254,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 111794261,
+            "type": "secondary"
+          },
+          {
+            "id": 1596850663,
+            "type": "secondary"
+          },
+          {
+            "id": 72337742,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45253,
+          45254
+        ],
+        "ways": [
+          111794261,
+          1596850663,
+          72337742
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-pavillion",
+      "from": "ross-pavillion-start",
+      "to": "ross-pavillion-end",
+      "trace": [
+        [
+          2545.635,
+          -5747.027
+        ],
+        [
+          2924.305,
+          -6126.247
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        7016.03,
+        7551.94
+      ],
+      "section": {
+        "block": "Liberty to Pavillion",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 44117,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 419536236,
+            "type": "secondary"
+          },
+          {
+            "id": 111794266,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44117
+        ],
+        "ways": [
+          419536236,
+          111794266
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-hall",
+      "from": "ross-hall-start",
+      "to": "ross-hall-end",
+      "trace": [
+        [
+          2924.305,
+          -6126.247
+        ],
+        [
+          3282.29,
+          -6483.926
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        7551.94,
+        8057.99
+      ],
+      "section": {
+        "block": "Pavillion to Hall",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 44501,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 419047634,
+            "type": "secondary"
+          },
+          {
+            "id": 419047636,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44501
+        ],
+        "ways": [
+          419047634,
+          419047636
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-mccoy",
+      "from": "ross-mccoy-start",
+      "to": "ross-mccoy-end",
+      "trace": [
+        [
+          3282.29,
+          -6483.926
+        ],
+        [
+          3423.953,
+          -6625.142
+        ],
+        [
+          3577.204,
+          -6777.928
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        8057.99,
+        8474.42
+      ],
+      "section": {
+        "block": "Hall to McCoy",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 44375,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 112313,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 1553443016,
+            "type": "secondary"
+          },
+          {
+            "id": 419047637,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44375,
+          112313
+        ],
+        "ways": [
+          1553443016,
+          419047637
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-villars",
+      "from": "ross-villars-start",
+      "to": "ross-villars-end",
+      "trace": [
+        [
+          3577.204,
+          -6777.928
+        ],
+        [
+          3800.902,
+          -6996.065
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        8474.42,
+        8786.87
+      ],
+      "section": {
+        "block": "McCoy to Villars",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 44363,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 419047640,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44363
+        ],
+        "ways": [
+          419047640
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-washington",
+      "from": "ross-washington-start",
+      "to": "ross-washington-end",
+      "trace": [
+        [
+          3800.902,
+          -6996.065
+        ],
+        [
+          3982.922,
+          -7176.943
+        ],
+        [
+          4051.802,
+          -7245.095
+        ],
+        [
+          4188.056,
+          -7379.87
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        8786.87,
+        9332.03
+      ],
+      "section": {
+        "block": "Villars to Washington",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 44358,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 85624,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 419047635,
+            "type": "secondary"
+          },
+          {
+            "id": 419047640,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          44358,
+          85624
+        ],
+        "ways": [
+          419047635,
+          419047640
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-caddo",
+      "from": "ross-caddo-start",
+      "to": "ross-caddo-end",
+      "trace": [
+        [
+          4188.056,
+          -7379.87
+        ],
+        [
+          4551.758,
+          -7742.68
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        9332.03,
+        9845.75
+      ],
+      "section": {
+        "block": "Washington to Caddo",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 30511,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 419047641,
+            "type": "secondary"
+          },
+          {
+            "id": 419047638,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30511
+        ],
+        "ways": [
+          419047641,
+          419047638
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-haskell",
+      "from": "ross-haskell-start",
+      "to": "ross-haskell-end",
+      "trace": [
+        [
+          4551.758,
+          -7742.68
+        ],
+        [
+          4685.184,
+          -7877.783
+        ],
+        [
+          4728.184,
+          -7921.337
+        ],
+        [
+          4920,
+          -8111
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        9845.75,
+        10366.58
+      ],
+      "section": {
+        "block": "Caddo to Haskell",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 41160,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 117716,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 41161,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 717096754,
+            "type": "secondary"
+          },
+          {
+            "id": 419047641,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41160,
+          117716,
+          41161
+        ],
+        "ways": [
+          717096754,
+          419047641
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-ripley",
+      "from": "ross-ripley-start",
+      "to": "ross-ripley-end",
+      "trace": [
+        [
+          4920,
+          -8111
+        ],
+        [
+          5061.61,
+          -8255.438
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        10366.58,
+        10568.86
+      ],
+      "section": {
+        "block": "Haskell to Ripley",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 29879,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 419760590,
+            "type": "secondary"
+          },
+          {
+            "id": 419760589,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29879
+        ],
+        "ways": [
+          419760590,
+          419760589
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-peak",
+      "from": "ross-peak-start",
+      "to": "ross-peak-end",
+      "trace": [
+        [
+          5061.61,
+          -8255.438
+        ],
+        [
+          5425.127,
+          -8613.517
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        10568.86,
+        11079.12
+      ],
+      "section": {
+        "block": "Ripley to Peak",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 30348,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 419047639,
+            "type": "secondary"
+          },
+          {
+            "id": 419760590,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30348
+        ],
+        "ways": [
+          419047639,
+          419760590
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-ashby",
+      "from": "ross-ashby-start",
+      "to": "ross-ashby-end",
+      "trace": [
+        [
+          5425.127,
+          -8613.517
+        ],
+        [
+          5708.577,
+          -8895.222
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        11079.12,
+        11478.75
+      ],
+      "section": {
+        "block": "Peak to Ashby",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 30261,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 754572913,
+            "type": "secondary"
+          },
+          {
+            "id": 754572912,
+            "type": "secondary"
+          },
+          {
+            "id": 572310332,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30261
+        ],
+        "ways": [
+          754572913,
+          754572912,
+          572310332
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-carroll",
+      "from": "ross-carroll-start",
+      "to": "ross-carroll-end",
+      "trace": [
+        [
+          5708.577,
+          -8895.222
+        ],
+        [
+          5961.198,
+          -9142.722
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        11478.75,
+        11832.41
+      ],
+      "section": {
+        "block": "Ashby to Carroll",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 30056,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 572310328,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30056
+        ],
+        "ways": [
+          572310328
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-annex",
+      "from": "ross-annex-start",
+      "to": "ross-annex-end",
+      "trace": [
+        [
+          5961.198,
+          -9142.722
+        ],
+        [
+          6280.762,
+          -9458.703
+        ],
+        [
+          6393.011,
+          -9569.9
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        11832.41,
+        12439.81
+      ],
+      "section": {
+        "block": "Carroll to Annex",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 30106,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 1092442054,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30106
+        ],
+        "ways": [
+          1092442054
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-grigsby",
+      "from": "ross-grigsby-start",
+      "to": "ross-grigsby-end",
+      "trace": [
+        [
+          6393.011,
+          -9569.9
+        ],
+        [
+          6783.115,
+          -9954.068
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        12439.81,
+        12987.32
+      ],
+      "section": {
+        "block": "Annex to Grigsby",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 29786,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 1092442054,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29786
+        ],
+        "ways": [
+          1092442054
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-prairie",
+      "from": "ross-prairie-start",
+      "to": "ross-prairie-end",
+      "trace": [
+        [
+          6783.115,
+          -9954.068
+        ],
+        [
+          6976.538,
+          -10146.953
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        12987.32,
+        13260.48
+      ],
+      "section": {
+        "block": "Grigsby to Prairie",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 29931,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 1092442054,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29931
+        ],
+        "ways": [
+          1092442054
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-fitzhugh",
+      "from": "ross-fitzhugh-start",
+      "to": "ross-fitzhugh-end",
+      "trace": [
+        [
+          6976.538,
+          -10146.953
+        ],
+        [
+          7008.504,
+          -10176.135
+        ],
+        [
+          7096.409,
+          -10262.334
+        ],
+        [
+          7233.769,
+          -10397.328
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        13260.48,
+        13619.47
+      ],
+      "section": {
+        "block": "Prairie to Fitzhugh",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 29626,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 29619,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 29779,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 1596596125,
+            "type": "secondary"
+          },
+          {
+            "id": 1092442054,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29626,
+          29619,
+          29779
+        ],
+        "ways": [
+          1596596125,
+          1092442054
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-bennett",
+      "from": "ross-bennett-start",
+      "to": "ross-bennett-end",
+      "trace": [
+        [
+          7233.769,
+          -10397.328
+        ],
+        [
+          7375.771,
+          -10537.125
+        ],
+        [
+          7555.977,
+          -10714.509
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        13619.47,
+        14071.6
+      ],
+      "section": {
+        "block": "Fitzhugh to Bennett",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 29584,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 94342,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 1145108123,
+            "type": "secondary"
+          },
+          {
+            "id": 1145108121,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29584,
+          94342
+        ],
+        "ways": [
+          1145108123,
+          1145108121
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-garrett",
+      "from": "ross-garrett-start",
+      "to": "ross-garrett-end",
+      "trace": [
+        [
+          7555.977,
+          -10714.509
+        ],
+        [
+          7863.585,
+          -11020.592
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        14071.6,
+        14505.55
+      ],
+      "section": {
+        "block": "Bennett to Garrett",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 29610,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 111794268,
+            "type": "secondary"
+          },
+          {
+            "id": 1145108124,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29610
+        ],
+        "ways": [
+          111794268,
+          1145108124
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-moser",
+      "from": "ross-moser-start",
+      "to": "ross-moser-end",
+      "trace": [
+        [
+          7863.585,
+          -11020.592
+        ],
+        [
+          7941.502,
+          -11096.604
+        ],
+        [
+          8158.438,
+          -11310.593
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        14505.55,
+        14919.12
+      ],
+      "section": {
+        "block": "Garrett to Moser",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 29299,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 28657,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 111794268,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29299,
+          28657
+        ],
+        "ways": [
+          111794268
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-henderson",
+      "from": "ross-henderson-start",
+      "to": "ross-henderson-end",
+      "trace": [
+        [
+          8158.438,
+          -11310.593
+        ],
+        [
+          8451.723,
+          -11600.52
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        14919.12,
+        15331.52
+      ],
+      "section": {
+        "block": "Moser to Henderson",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 29510,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 1145108125,
+            "type": "secondary"
+          },
+          {
+            "id": 111794268,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29510
+        ],
+        "ways": [
+          1145108125,
+          111794268
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-summit",
+      "from": "ross-summit-start",
+      "to": "ross-summit-end",
+      "trace": [
+        [
+          8451.723,
+          -11600.52
+        ],
+        [
+          8727.15,
+          -11870.18
+        ],
+        [
+          8771.042,
+          -11914.645
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        15331.52,
+        15779.45
+      ],
+      "section": {
+        "block": "Henderson to Summit",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 29473,
+            "year": 2025,
+            "widthFt": 56
+          },
+          {
+            "id": 28719,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 599521368,
+            "type": "secondary"
+          },
+          {
+            "id": 1156328127,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29473,
+          28719
+        ],
+        "ways": [
+          599521368,
+          1156328127
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-greenville",
+      "from": "ross-greenville-start",
+      "to": "ross-greenville-end",
+      "trace": [
+        [
+          8771.042,
+          -11914.645
+        ],
+        [
+          9022.525,
+          -12160.872
+        ],
+        [
+          9037.494,
+          -12172.916
+        ],
+        [
+          9069.951,
+          -12198.678
+        ],
+        [
+          9096.692,
+          -12208.829
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "1943 Hall area pavement proxy. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        15779.45,
+        16220.66
+      ],
+      "section": {
+        "block": "Summit to Greenville",
+        "provisionalFt": 56,
+        "readings": [
+          {
+            "id": 29110,
+            "year": 2025,
+            "widthFt": 56
+          }
+        ],
+        "access": [
+          {
+            "id": 1156328128,
+            "type": "secondary"
+          },
+          {
+            "id": 599521368,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29110
+        ],
+        "ways": [
+          1156328128,
+          599521368
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-hope",
+      "from": "ross-hope-start",
+      "to": "ross-hope-end",
+      "trace": [
+        [
+          9096.692,
+          -12208.829
+        ],
+        [
+          9355.122,
+          -12207.774
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1947 undivided pavement proxy, month uncertain. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        16220.66,
+        16479.09
+      ],
+      "section": {
+        "block": "Greenville to Hope",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 29257,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 599937548,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29257
+        ],
+        "ways": [
+          599937548
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-matilda",
+      "from": "ross-matilda-start",
+      "to": "ross-matilda-end",
+      "trace": [
+        [
+          9355.122,
+          -12207.774
+        ],
+        [
+          9528.167,
+          -12207.374
+        ],
+        [
+          9605,
+          -12205
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "1947 undivided pavement proxy, month uncertain. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        16479.09,
+        16729.01
+      ],
+      "section": {
+        "block": "Hope to Matilda",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 65442,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 65443,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 599937548,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          65442,
+          65443
+        ],
+        "ways": [
+          599937548
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-mary",
+      "from": "ross-mary-start",
+      "to": "ross-mary-end",
+      "trace": [
+        [
+          9605,
+          -12205
+        ],
+        [
+          9853.541,
+          -12204.499
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "1947 undivided pavement proxy, month uncertain. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        16729.01,
+        16977.55
+      ],
+      "section": {
+        "block": "Matilda to Mary",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 29252,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90990507,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29252
+        ],
+        "ways": [
+          90990507
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-hubert",
+      "from": "ross-hubert-start",
+      "to": "ross-hubert-end",
+      "trace": [
+        [
+          9853.541,
+          -12204.499
+        ],
+        [
+          9927.184,
+          -12204.681
+        ],
+        [
+          10105.793,
+          -12205.045
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "1947 undivided pavement proxy, month uncertain. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        16977.55,
+        17229.8
+      ],
+      "section": {
+        "block": "Mary to Hubert",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 116164,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 29247,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90990507,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          116164,
+          29247
+        ],
+        "ways": [
+          90990507
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-zoe-vicinity",
+      "from": "ross-zoe-vicinity-start",
+      "to": "ross-zoe-vicinity-end",
+      "trace": [
+        [
+          10105.793,
+          -12205.045
+        ],
+        [
+          10179.621,
+          -12204.572
+        ],
+        [
+          10219.148,
+          -12204.063
+        ],
+        [
+          10238.911,
+          -12205.191
+        ],
+        [
+          10261.963,
+          -12207.592
+        ],
+        [
+          10317.319,
+          -12213.305
+        ],
+        [
+          10414.077,
+          -12224.33
+        ],
+        [
+          10433.871,
+          -12226.295
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "1947 undivided pavement proxy, month uncertain. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        17229.8,
+        17559.06
+      ],
+      "section": {
+        "block": "Hubert to Zoe vicinity",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 116165,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 90990507,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          116165
+        ],
+        "ways": [
+          90990507
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "ross-live-oak",
+      "from": "ross-live-oak-start",
+      "to": "ross-live-oak-end",
+      "trace": [
+        [
+          10433.871,
+          -12226.295
+        ],
+        [
+          10451.883,
+          -12227.459
+        ],
+        [
+          10470.509,
+          -12227.132
+        ],
+        [
+          10597.203,
+          -12226.04
+        ],
+        [
+          10632.519,
+          -12227.095
+        ],
+        [
+          10685.14,
+          -12229.497
+        ],
+        [
+          10736.992,
+          -12236.046
+        ],
+        [
+          10816.015,
+          -12247.072
+        ],
+        [
+          10859.629,
+          -12252.893
+        ],
+        [
+          10899.924,
+          -12256.35
+        ],
+        [
+          10963.979,
+          -12255.295
+        ],
+        [
+          11024.898,
+          -12255.368
+        ],
+        [
+          11145.507,
+          -12255.586
+        ],
+        [
+          11196.406,
+          -12254.749
+        ],
+        [
+          11253.329,
+          -12252.457
+        ],
+        [
+          11276.074,
+          -12255.04
+        ],
+        [
+          11309.638,
+          -12248.745
+        ],
+        [
+          11343.971,
+          -12238.339
+        ],
+        [
+          11376.612,
+          -12227.132
+        ],
+        [
+          11405.75,
+          -12222.474
+        ],
+        [
+          11443.771,
+          -12231.243
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "1947 undivided pavement proxy, month uncertain. Grade, parking, walks and access unknown.",
+      "stationFt": [
+        17559.06,
+        18576.36
+      ],
+      "section": {
+        "block": "Zoe vicinity to Live Oak",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 41822,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 41823,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 29238,
+            "year": 2025,
+            "widthFt": 20
+          }
+        ],
+        "access": [
+          {
+            "id": 564709516,
+            "type": "tertiary"
+          },
+          {
+            "id": 10013165,
+            "type": "tertiary"
+          },
+          {
+            "id": 90990507,
+            "type": "tertiary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41822,
+          41823,
+          29238
+        ],
+        "ways": [
+          564709516,
+          10013165,
+          90990507
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

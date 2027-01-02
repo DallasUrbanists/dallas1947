@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ ross:[null],
  abramsparkway:[null],
  sixth:[null],
  preston:[null],
@@ -88,7 +89,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -1955,6 +1956,61 @@ if(slug==='abramsparkway'){
  for(const s of segments){
   s.width=40
   s.basis='Same 40 ft proxy as Abrams Road from the 1950 Belmont block. Modern 24 ft arms are separate. Walks, parking, grade and access uncertain.'
+ }
+}
+
+function checkPavingBoundary(index,before,after){
+ const year=id=>city.pavement.find(p=>p.sb_id===id).cons_year
+ assert.equal(year(segments[index-1].ids.at(-1)),before)
+ for(const s of segments.slice(index)){
+  assert(s.ids.length,s.block)
+  for(const id of s.ids)assert.equal(year(id),after,s.block+' pavement '+id)
+ }
+}
+if(slug==='ross'){
+ direction='Houston northeast through downtown and east to Live Oak'
+ checkCorridor(['ROSS AVE'],['Ross Avenue'])
+ const src='trace-ross, D290/8, D301, D457, D104 blocks 35–37, 50–52, 54–57 and 87–88. D35 routes 24 and 34. Ordinance index pp.26,48,52,56–62,75,77,82. Compare https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/ and https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3166/'
+ const to=chain('Houston',[-2697,-1265],src,'Follow trace-ross through the Lamar bend and triangular junction. Check both faces on D301 before adopting the 1994 split or the later Griffin works.')
+ to('Jefferson',[-2414,-1339],[59076,47828])
+ to('Market',[-2130,-1415],[46986])
+ to('Austin',[-1880.084,-1497.571],[47254,109817],[[-1920,-1455]])
+ to('Lamar',[-1676,-1565],[47839])
+ to('Griffin vicinity',[-1317,-1916],[47711,47206,47753,47035])
+ to('Field',[-836,-2397],[85626,47733,62446])
+ to('Freeman vicinity',[-519,-2709],[62447,85627])
+ to('Ervay at Akard',[-362,-2866],[62755])
+ to('St Paul',[-122,-3097],[47116,85625])
+ to('Harwood',[173,-3389],[47461])
+ to('Olive',[446,-3665],[47279])
+ to('Pearl',[619,-3839],[47185,47363])
+ to('Crockett',[813,-4028],[46921])
+ to('Leonard',[1090,-4300],[31564])
+ to('Hawkins',[1381.839,-4592.083],[31521,31410],[],'Use the Hawkins endpoint within four feet of the trace. Verify the corner on the crossing plat.')
+ to('Routh',proxy(31468).at(-1),[31468])
+ to('Central tracks vicinity',[2111,-5315],[41545,109818,30674,30963],[],'Project through the later expressway. Check the H&TC crossing agreement for the exact grade and track center.')
+ to('Liberty',proxy(45254).at(-1),[45253,45254],[],'Interpolate the rail approach. Omit the modern ramp system and check both faces on acquisition plans.')
+ const note='Use the 1943 pavement record as an alignment proxy. Confirm cross street names and both faces on assessment maps. D35 supports service west of Henderson.'
+ pavementRun('Liberty',[['Pavillion',44117],['Hall',44501],['McCoy',44375,112313],['Villars',44363],['Washington',44358,85624],['Caddo',30511],['Haskell',41160,117716,41161],['Ripley',29879],['Peak',30348],['Ashby',30261],['Carroll',30056],['Annex',30106],['Grigsby',29786],['Prairie',29931],['Fitzhugh',29626,29619,29779],['Bennett',29584,94342],['Garrett',29610],['Moser',29299,28657],['Henderson',29510],['Summit',29473,28719],['Greenville',29110]],src,note)
+ const change=segments.length
+ checkPavementTransfer(29110,29257,0,0)
+ const east='Use the 1955 sequence and later subdivision labels for orientation. Dallas gives 1947 without a month. Check the paving contract, both faces and the southern Live Oak tie before adopting a fork.'
+ pavementRun('Greenville',[['Hope',29257],['Matilda',65442,65443],['Mary',29252],['Hubert',116164,29247],['Zoe vicinity',116165],['Live Oak',41822,41823,29238]],src,east)
+ for(const [i,other,block,p] of [[2,'austin','Pacific to Ross',[-1880.084,-1497.571]],[7,'ervay','Pacific to Ross',[-362,-2866]],[14,'hawkins','San Jacinto to Ross',[1381.839,-4592.083]],[24,'haskell','Roseland to Ross',[4920,-8111]],[40,'matilda','Hudson to Ross',[9605,-12205]],[44,'liveoak','Glendale to Ross',[11443.771,-12231.243]]]){
+  assert(distance(segments[i].trace.at(-1),p)<5,block)
+  segments[i].trace[segments[i].trace.length-1]=p
+  if(segments[i+1]){
+   assert(distance(segments[i+1].trace[0],p)<5,block)
+   segments[i+1].trace[0]=p
+  }
+  checkSharedCorner(other,block,p)
+ }
+ checkContinuousSpan('Houston','Live Oak',45)
+ checkTail([47439,47837,67708,67711,67778,109816,31195,108706,108707,108708,108709,108710,108711,44514,44510,44132,44131,68412,45409].sort((a,b)=>a-b))
+ checkPavingBoundary(change,1943,1947)
+ for(const [i,s] of segments.entries()){
+  s.width=i<4?44:i<change?56:40
+  s.basis=(i<4?'Combined 1994 arms as a scale estimate.':i<change?'1943 Hall area pavement proxy.':'1947 undivided pavement proxy, month uncertain.')+' Grade, parking, walks and access unknown.'
  }
 }
 

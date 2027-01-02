@@ -3257,7 +3257,7 @@
       "rank": 72,
       "group": 3,
       "street": "Ross",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3292,7 +3292,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "ross",
+      "note": "Compare D290 sheet 8 and the Ross loading deck entry on ordinance index p.75 with freight plats at Houston and Jefferson (now Record). Check the Ervay and Akard triangle on D301, the H&TC grade on crossing plans (index p.82), and both faces and widths on 1943 assessment rolls (p.77). For Greenville to Live Oak find the 1947 acceptance date and compare the 1946 aerial and reverse listings at Hope, Matilda, Hubert and Live Oak with the 1955 guide. Verify the final fork and the earlier Florie limit (p.26). Exclude modern ramps.",
+      "visitor": {
+        "slug": "ross",
+        "name": "Ross Avenue",
+        "type": "Avenue",
+        "story": "Ross bends at Lamar, then heads northeast through downtown. Buses for Capitol and Vickery shared the stretch from Harwood to Peak. Beyond Greenville the avenue turns east toward Live Oak. A later guide lists houses in the 5900 block past Hubert.",
+        "limits": "The map follows an older downtown plan from Houston to Hawkins. It estimates the crossing of the railroad where the expressway runs today. Dallas dates the pavement beyond Greenville to 1947 without giving a month. The final approach to Live Oak may have looked different on March 2. Some crossing names are modern.",
+        "directory": {
+          "label": "1955 street guide, Ross past Greenville",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1597/"
+        }
+      }
     },
     {
       "rank": 73,

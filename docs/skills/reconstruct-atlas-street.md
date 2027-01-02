@@ -458,3 +458,6 @@ Before joining stubs inside a section, use checkPavementTransfer with the orient
 
 ### Test overlapping names against the same source
 Read the legal limits before making a second trace. Article 281 identifies the Parkway as the Junius to Prospect portion of old Abrams Road. Replay the abrams reference cache and preflight for abramsparkway. Compare every shared block and vertex with checkSharedTrace. For a crossing instead of an overlap, test only the common point with checkSharedCorner and check the pavement seams separately.
+
+### Check the construction year beyond a junction
+Use checkPavingBoundary at the first section after a change in construction year. Verify the last incoming ID and every selected ID beyond the junction, including short connectors. Ross changes from 1943 to 1947 at Greenville. A year alone cannot establish a March opening. Seek a dated acceptance record and separate the older road from the pavement work.
