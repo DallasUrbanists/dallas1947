@@ -625,8 +625,12 @@
     },
     {
       "id": "elm-f056",
-      "status": "awaiting",
-      "priority": 20
+      "status": "claimed",
+      "priority": 20,
+      "claim": {
+        "owner": "pass38-tower-promotion-c24b054d-449f-406a-b046-cd60e89663aa",
+        "until": "2027-01-02T08:54:25.754Z"
+      }
     },
     {
       "id": "elm-f057",
