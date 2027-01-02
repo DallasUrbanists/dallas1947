@@ -555,8 +555,17 @@
     },
     {
       "id": "elm-f051",
-      "status": "awaiting",
-      "priority": 20
+      "status": "blocked",
+      "priority": 20,
+      "reason": "Opening-era arch and roundel probably belong to the auditorium, with a plausible candidate at the far right of F043. The crop, unknown neighboring bays and absence of a measured interior or dated post-remodel view prevent locating or modeling the detail on March 2, 1947. Seek a tied interior plan and dated photograph.",
+      "runs": [
+        {
+          "date": "2027-01-01",
+          "base": "f25715798193b4ca35410497ba134ee341b28fe2",
+          "evidence": "docs/photogrammetry-f051.md",
+          "scope": "Measured and compared three vertical detail levels in F051 and F043; improved roundel marker, public diagram and reciprocal context while retaining F048 link. No geometry, camera or finish changes."
+        }
+      ]
     },
     {
       "id": "elm-f052",
