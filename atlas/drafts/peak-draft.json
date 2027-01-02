@@ -1,0 +1,2209 @@
+{
+  "review": [
+    {
+      "id": "estimate-0732d6689aa5b7",
+      "name": "N PEAK ST",
+      "ends": [
+        [
+          9447,
+          -4525
+        ],
+        [
+          4247,
+          -9763
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "peak-main-end",
+          "ft": 0
+        },
+        {
+          "end": "peak-cabell-end",
+          "ft": 35.01
+        }
+      ]
+    },
+    {
+      "id": "estimate-2df7fd6b0997ca",
+      "name": "S PEAK ST",
+      "ends": [
+        [
+          9447,
+          -4525
+        ],
+        [
+          10050,
+          -3912
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "peak-main-end",
+          "ft": 0
+        },
+        {
+          "end": "peak-santa-fe-end",
+          "ft": 2.7
+        }
+      ]
+    },
+    {
+      "id": "estimate-aac5b05c5ad39f",
+      "name": "S PEAK ST",
+      "ends": [
+        [
+          10293,
+          -3665
+        ],
+        [
+          11131,
+          -2820
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "peak-terry-end",
+          "ft": 2.89
+        },
+        {
+          "end": "peak-parry-end",
+          "ft": 43.19
+        }
+      ]
+    },
+    {
+      "id": "estimate-f1796bb0679834",
+      "name": "S PEAK ST",
+      "ends": [
+        [
+          11203,
+          -2774
+        ],
+        [
+          11353,
+          -2270
+        ]
+      ],
+      "nearest": [
+        {
+          "end": "peak-parry-end",
+          "ft": 128.22
+        },
+        {
+          "end": "peak-fletcher-start",
+          "ft": 0
+        }
+      ]
+    }
+  ],
+  "unmatched": {
+    "pavement": [
+      42504,
+      42503,
+      29316,
+      29702
+    ],
+    "ways": [],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "South Haskell northwest through Main toward Belmont",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "peak-fletcher",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Follow the directory sequence through later road works. Check the 1950 fork at Parry and both faces at the freeway on preconstruction plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-parry",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Follow the directory sequence through later road works. Check the 1950 fork at Parry and both faces at the freeway on preconstruction plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-garland",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Follow the directory sequence through later road works. Check the 1950 fork at Parry and both faces at the freeway on preconstruction plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-ash",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Follow the directory sequence through later road works. Check the 1950 fork at Parry and both faces at the freeway on preconstruction plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-terry",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Follow the directory sequence through later road works. Check the 1950 fork at Parry and both faces at the freeway on preconstruction plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-santa-fe",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Follow the directory sequence through later road works. Check the 1950 fork at Parry and both faces at the freeway on preconstruction plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-willow",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Follow the directory sequence through later road works. Check the 1950 fork at Parry and both faces at the freeway on preconstruction plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-east-side",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Follow the directory sequence through later road works. Check the 1950 fork at Parry and both faces at the freeway on preconstruction plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-main",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Follow the directory sequence through later road works. Check the 1950 fork at Parry and both faces at the freeway on preconstruction plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-elm",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-victor",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-worth",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-junius",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-trellis",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-gaston",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-swiss",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-sycamore",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-live-oak",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-hoover",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-bryan",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-scurry",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-san-jacinto",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-ross",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-roseland",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-munger",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-delano",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-lafayette",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-cabell",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-deere",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Hold the restored bus crossing instead of the two later split tips. Check the corner on the Lemmon plans.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-capitol",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Restore the D35 route 24 crossing before the 1965 assessment. Compare both faces and the outer end with the original Belmont plat.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "peak-belmont-vicinity",
+      "sheets": "1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.",
+      "note": "Restore the D35 route 24 crossing before the 1965 assessment. Compare both faces and the outer end with the original Belmont plat.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "peak-fletcher",
+      "from": "peak-fletcher-start",
+      "to": "peak-fletcher-end",
+      "trace": [
+        [
+          11353,
+          -2270
+        ],
+        [
+          11310.714,
+          -2382.441
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-3e8822bcf964e7",
+          "estimate-f1796bb0679834"
+        ],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        0,
+        120.13
+      ],
+      "section": {
+        "block": "Haskell to Fletcher",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 31729,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 90990669,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31729
+        ],
+        "ways": [
+          90990669
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-parry",
+      "from": "peak-parry-start",
+      "to": "peak-parry-end",
+      "trace": [
+        [
+          11310.714,
+          -2382.441
+        ],
+        [
+          11181.192,
+          -2723.019
+        ],
+        [
+          11099,
+          -2849
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [
+          "estimate-aac5b05c5ad39f",
+          "estimate-d65f7b32b9b7cf"
+        ]
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        120.13,
+        634.93
+      ],
+      "section": {
+        "block": "Fletcher to Parry",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 42502,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 31744,
+            "year": null,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 90990669,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42502,
+          31744
+        ],
+        "ways": [
+          90990669
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-garland",
+      "from": "peak-garland-start",
+      "to": "peak-garland-end",
+      "trace": [
+        [
+          11099,
+          -2849
+        ],
+        [
+          11059.353,
+          -2886.794
+        ],
+        [
+          10957.924,
+          -2990.86
+        ],
+        [
+          10840.358,
+          -3109.407
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-aac5b05c5ad39f",
+          "estimate-d65f7b32b9b7cf"
+        ],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        634.93,
+        1001.98
+      ],
+      "section": {
+        "block": "Parry to Garland",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 31714,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1413076074,
+            "type": "secondary"
+          },
+          {
+            "id": 1413076075,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31714
+        ],
+        "ways": [
+          1413076074,
+          1413076075
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-ash",
+      "from": "peak-ash-start",
+      "to": "peak-ash-end",
+      "trace": [
+        [
+          10840.358,
+          -3109.407
+        ],
+        [
+          10694.145,
+          -3259.538
+        ],
+        [
+          10556.509,
+          -3396.205
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        1001.98,
+        1405.51
+      ],
+      "section": {
+        "block": "Garland to Ash",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 31329,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1351905303,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31329
+        ],
+        "ways": [
+          1351905303
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-terry",
+      "from": "peak-terry-start",
+      "to": "peak-terry-end",
+      "trace": [
+        [
+          10556.509,
+          -3396.205
+        ],
+        [
+          10442.969,
+          -3510.604
+        ],
+        [
+          10424.65,
+          -3530.471
+        ],
+        [
+          10393.484,
+          -3562.782
+        ],
+        [
+          10291.378,
+          -3667.394
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        1405.51,
+        1784.78
+      ],
+      "section": {
+        "block": "Ash to Terry",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 31328,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 31135,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 31484,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1351905304,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          31328,
+          31135,
+          31484
+        ],
+        "ways": [
+          1351905304
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-santa-fe",
+      "from": "peak-santa-fe-start",
+      "to": "peak-santa-fe-end",
+      "trace": [
+        [
+          10291.378,
+          -3667.394
+        ],
+        [
+          10048.439,
+          -3914.203
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        1784.78,
+        2131.1
+      ],
+      "section": {
+        "block": "Terry to Santa Fe",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 30973,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 1554056592,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30973
+        ],
+        "ways": [
+          1554056592
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-willow",
+      "from": "peak-willow-start",
+      "to": "peak-willow-end",
+      "trace": [
+        [
+          10048.439,
+          -3914.203
+        ],
+        [
+          10020.131,
+          -3942.948
+        ],
+        [
+          10002.98,
+          -3960.341
+        ],
+        [
+          9982.971,
+          -3980.645
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        2131.1,
+        2224.38
+      ],
+      "section": {
+        "block": "Santa Fe to Willow",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 106426,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 31477,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 91175731,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          106426,
+          31477
+        ],
+        "ways": [
+          91175731
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-east-side",
+      "from": "peak-east-side-start",
+      "to": "peak-east-side-end",
+      "trace": [
+        [
+          9982.971,
+          -3980.645
+        ],
+        [
+          9833.992,
+          -4131.758
+        ],
+        [
+          9689.286,
+          -4278.577
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        2224.38,
+        2642.72
+      ],
+      "section": {
+        "block": "Willow to East Side",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 88605,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 44551,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 91175731,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          88605,
+          44551
+        ],
+        "ways": [
+          91175731
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-main",
+      "from": "peak-main-start",
+      "to": "peak-main-end",
+      "trace": [
+        [
+          9689.286,
+          -4278.577
+        ],
+        [
+          9480.741,
+          -4492.603
+        ],
+        [
+          9447,
+          -4525
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        2642.72,
+        2988.33
+      ],
+      "section": {
+        "block": "East Side to Main",
+        "provisionalFt": 30,
+        "readings": [
+          {
+            "id": 45091,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 41931,
+            "year": 2014,
+            "widthFt": null
+          }
+        ],
+        "access": [
+          {
+            "id": 1413291402,
+            "type": "secondary"
+          },
+          {
+            "id": 427316940,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          45091,
+          41931
+        ],
+        "ways": [
+          1413291402,
+          427316940
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-elm",
+      "from": "peak-elm-start",
+      "to": "peak-elm-end",
+      "trace": [
+        [
+          9447,
+          -4525
+        ],
+        [
+          9186,
+          -4797
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        2988.33,
+        3365.29
+      ],
+      "section": {
+        "block": "Main to Elm",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 43859,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316940,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          43859
+        ],
+        "ways": [
+          427316940
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-victor",
+      "from": "peak-victor-start",
+      "to": "peak-victor-end",
+      "trace": [
+        [
+          9186,
+          -4797
+        ],
+        [
+          8894.939,
+          -5088.977
+        ],
+        [
+          8680.216,
+          -5306.896
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        3365.29,
+        4083.5
+      ],
+      "section": {
+        "block": "Elm to Victor",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 85577,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 31106,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316940,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          85577,
+          31106
+        ],
+        "ways": [
+          427316940
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-worth",
+      "from": "peak-worth-start",
+      "to": "peak-worth-end",
+      "trace": [
+        [
+          8680.216,
+          -5306.896
+        ],
+        [
+          8497.704,
+          -5493.231
+        ],
+        [
+          8428.64,
+          -5564.003
+        ],
+        [
+          8335.571,
+          -5659.335
+        ],
+        [
+          8195.721,
+          -5798.623
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        4083.5,
+        4773.82
+      ],
+      "section": {
+        "block": "Victor to Worth",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 65786,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 65787,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316940,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          65786,
+          65787
+        ],
+        "ways": [
+          427316940
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-junius",
+      "from": "peak-junius-start",
+      "to": "peak-junius-end",
+      "trace": [
+        [
+          8195.721,
+          -5798.623
+        ],
+        [
+          7881.228,
+          -6118.278
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        4773.82,
+        5222.25
+      ],
+      "section": {
+        "block": "Worth to Junius",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 30957,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316940,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30957
+        ],
+        "ways": [
+          427316940
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-trellis",
+      "from": "peak-trellis-start",
+      "to": "peak-trellis-end",
+      "trace": [
+        [
+          7881.228,
+          -6118.278
+        ],
+        [
+          7736.184,
+          -6263.06
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        5222.25,
+        5427.19
+      ],
+      "section": {
+        "block": "Junius to Trellis",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 30816,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316940,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30816
+        ],
+        "ways": [
+          427316940
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-gaston",
+      "from": "peak-gaston-start",
+      "to": "peak-gaston-end",
+      "trace": [
+        [
+          7736.184,
+          -6263.06
+        ],
+        [
+          7563.323,
+          -6440.99
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        5427.19,
+        5675.26
+      ],
+      "section": {
+        "block": "Trellis to Gaston",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 30813,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 427316940,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30813
+        ],
+        "ways": [
+          427316940
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-swiss",
+      "from": "peak-swiss-start",
+      "to": "peak-swiss-end",
+      "trace": [
+        [
+          7563.323,
+          -6440.99
+        ],
+        [
+          7354.563,
+          -6650.539
+        ],
+        [
+          7337.812,
+          -6667.35
+        ],
+        [
+          7153.394,
+          -6856.196
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        5675.26,
+        6258.74
+      ],
+      "section": {
+        "block": "Gaston to Swiss",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 42080,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 42081,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1413291405,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          42080,
+          42081
+        ],
+        "ways": [
+          1413291405
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-sycamore",
+      "from": "peak-sycamore-start",
+      "to": "peak-sycamore-end",
+      "trace": [
+        [
+          7153.394,
+          -6856.196
+        ],
+        [
+          6898.683,
+          -7118.47
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        6258.74,
+        6624.34
+      ],
+      "section": {
+        "block": "Swiss to Sycamore",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 30637,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1136846256,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30637
+        ],
+        "ways": [
+          1136846256
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-live-oak",
+      "from": "peak-live-oak-start",
+      "to": "peak-live-oak-end",
+      "trace": [
+        [
+          6898.683,
+          -7118.47
+        ],
+        [
+          6768.085,
+          -7251.389
+        ],
+        [
+          6692.136,
+          -7328.638
+        ],
+        [
+          6641.544,
+          -7380.088
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        6624.34,
+        6991.17
+      ],
+      "section": {
+        "block": "Sycamore to Live Oak",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 92516,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 30513,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1136846256,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92516,
+          30513
+        ],
+        "ways": [
+          1136846256
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-hoover",
+      "from": "peak-hoover-start",
+      "to": "peak-hoover-end",
+      "trace": [
+        [
+          6641.544,
+          -7380.088
+        ],
+        [
+          6448.305,
+          -7577.376
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        6991.17,
+        7267.33
+      ],
+      "section": {
+        "block": "Live Oak to Hoover",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 30531,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9981573,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30531
+        ],
+        "ways": [
+          9981573
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-bryan",
+      "from": "peak-bryan-start",
+      "to": "peak-bryan-end",
+      "trace": [
+        [
+          6448.305,
+          -7577.376
+        ],
+        [
+          6265,
+          -7763
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        7267.33,
+        7528.21
+      ],
+      "section": {
+        "block": "Hoover to Bryan",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 30287,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9981573,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30287
+        ],
+        "ways": [
+          9981573
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-scurry",
+      "from": "peak-scurry-start",
+      "to": "peak-scurry-end",
+      "trace": [
+        [
+          6265,
+          -7763
+        ],
+        [
+          6224.115,
+          -7803.845
+        ],
+        [
+          6008.163,
+          -8021.655
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        7528.21,
+        7892.72
+      ],
+      "section": {
+        "block": "Bryan to Scurry",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 30413,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9981573,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30413
+        ],
+        "ways": [
+          9981573
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-san-jacinto",
+      "from": "peak-san-jacinto-start",
+      "to": "peak-san-jacinto-end",
+      "trace": [
+        [
+          6008.163,
+          -8021.655
+        ],
+        [
+          5886.447,
+          -8145.951
+        ],
+        [
+          5755.419,
+          -8279.781
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        7892.72,
+        8253.98
+      ],
+      "section": {
+        "block": "Scurry to San Jacinto",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 30399,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92517,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9981573,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30399,
+          92517
+        ],
+        "ways": [
+          9981573
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-ross",
+      "from": "peak-ross-start",
+      "to": "peak-ross-end",
+      "trace": [
+        [
+          5755.419,
+          -8279.781
+        ],
+        [
+          5576.442,
+          -8460.621
+        ],
+        [
+          5425.127,
+          -8613.517
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        8253.98,
+        8723.52
+      ],
+      "section": {
+        "block": "San Jacinto to Ross",
+        "provisionalFt": 40,
+        "readings": [
+          {
+            "id": 30072,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 92518,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 9981573,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30072,
+          92518
+        ],
+        "ways": [
+          9981573
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-roseland",
+      "from": "peak-roseland-start",
+      "to": "peak-roseland-end",
+      "trace": [
+        [
+          5425.127,
+          -8613.517
+        ],
+        [
+          5276.18,
+          -8764.048
+        ],
+        [
+          5136.33,
+          -8905.41
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        8723.52,
+        9134.14
+      ],
+      "section": {
+        "block": "Ross to Roseland",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 92519,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 30262,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 599937499,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92519,
+          30262
+        ],
+        "ways": [
+          599937499
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-munger",
+      "from": "peak-munger-start",
+      "to": "peak-munger-end",
+      "trace": [
+        [
+          5136.33,
+          -8905.41
+        ],
+        [
+          5015.752,
+          -9029.742
+        ],
+        [
+          4896.065,
+          -9153.202
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        9134.14,
+        9479.29
+      ],
+      "section": {
+        "block": "Roseland to Munger",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 30169,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 92520,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 599937499,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30169,
+          92520
+        ],
+        "ways": [
+          599937499
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-delano",
+      "from": "peak-delano-start",
+      "to": "peak-delano-end",
+      "trace": [
+        [
+          4896.065,
+          -9153.202
+        ],
+        [
+          4768.663,
+          -9281.646
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        9479.29,
+        9660.2
+      ],
+      "section": {
+        "block": "Munger to Delano",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 30110,
+            "year": 2025,
+            "widthFt": 36
+          }
+        ],
+        "access": [
+          {
+            "id": 599937499,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          30110
+        ],
+        "ways": [
+          599937499
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-lafayette",
+      "from": "peak-lafayette-start",
+      "to": "peak-lafayette-end",
+      "trace": [
+        [
+          4768.663,
+          -9281.646
+        ],
+        [
+          4722.128,
+          -9328.839
+        ],
+        [
+          4650.114,
+          -9401.794
+        ],
+        [
+          4520.284,
+          -9533.44
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        9660.2,
+        10013.88
+      ],
+      "section": {
+        "block": "Delano to Lafayette",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 41675,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 120123,
+            "year": 2025,
+            "widthFt": 36
+          },
+          {
+            "id": 41676,
+            "year": 2025,
+            "widthFt": 28
+          }
+        ],
+        "access": [
+          {
+            "id": 599937499,
+            "type": "secondary"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          41675,
+          120123,
+          41676
+        ],
+        "ways": [
+          599937499
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-cabell",
+      "from": "peak-cabell-start",
+      "to": "peak-cabell-end",
+      "trace": [
+        [
+          4520.284,
+          -9533.44
+        ],
+        [
+          4396.386,
+          -9662.176
+        ],
+        [
+          4376.53,
+          -9682.152
+        ],
+        [
+          4359.257,
+          -9697.689
+        ],
+        [
+          4340.569,
+          -9712.28
+        ],
+        [
+          4322.773,
+          -9725.052
+        ],
+        [
+          4304.946,
+          -9736.404
+        ],
+        [
+          4279.312,
+          -9749.758
+        ],
+        [
+          4221.195,
+          -9739.346
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        10013.88,
+        10398.65
+      ],
+      "section": {
+        "block": "Lafayette to Cabell",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 92521,
+            "year": 2025,
+            "widthFt": 40
+          },
+          {
+            "id": 30035,
+            "year": 2025,
+            "widthFt": 40
+          }
+        ],
+        "access": [
+          {
+            "id": 1185705522,
+            "type": "secondary"
+          },
+          {
+            "id": 9981568,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92521,
+          30035
+        ],
+        "ways": [
+          1185705522,
+          9981568
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-deere",
+      "from": "peak-deere-start",
+      "to": "peak-deere-end",
+      "trace": [
+        [
+          4221.195,
+          -9739.346
+        ],
+        [
+          4009.171,
+          -10056.533
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "estimate-463ca01f64b552",
+          "restore-ec159d1f568344"
+        ],
+        []
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        10398.65,
+        10780.17
+      ],
+      "section": {
+        "block": "Cabell to Deere",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 29806,
+            "year": 2025,
+            "widthFt": 24
+          },
+          {
+            "id": 95591,
+            "year": 2025,
+            "widthFt": 12
+          },
+          {
+            "id": 29311,
+            "year": 2025,
+            "widthFt": 24
+          }
+        ],
+        "access": [
+          {
+            "id": 9981568,
+            "type": "residential"
+          },
+          {
+            "id": 9940642,
+            "type": "residential"
+          },
+          {
+            "id": 852649244,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29806,
+          95591,
+          29311
+        ],
+        "ways": [
+          9981568,
+          9940642,
+          852649244
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-capitol",
+      "from": "peak-capitol-start",
+      "to": "peak-capitol-end",
+      "trace": [
+        [
+          4009.171,
+          -10056.533
+        ],
+        [
+          3473,
+          -10476
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [
+          "restore-39162ceab29026",
+          "restore-ec159d1f568344"
+        ]
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        10780.17,
+        11460.93
+      ],
+      "section": {
+        "block": "Deere to Capitol",
+        "provisionalFt": 36,
+        "readings": [],
+        "access": [
+          {
+            "id": 9981574,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [],
+        "ways": [
+          9981574
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "peak-belmont-vicinity",
+      "from": "peak-belmont-vicinity-start",
+      "to": "peak-belmont-vicinity-end",
+      "trace": [
+        [
+          3473,
+          -10476
+        ],
+        [
+          3093.496,
+          -10965.768
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [
+          "restore-39162ceab29026",
+          "restore-ec159d1f568344"
+        ],
+        [
+          "join-d9a76672164cbf",
+          "restore-ec159d1f568344"
+        ]
+      ],
+      "basis": "Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.",
+      "stationFt": [
+        11460.93,
+        12080.52
+      ],
+      "section": {
+        "block": "Capitol to Belmont vicinity",
+        "provisionalFt": 36,
+        "readings": [
+          {
+            "id": 29838,
+            "year": 2025,
+            "widthFt": 30
+          },
+          {
+            "id": 29691,
+            "year": 2025,
+            "widthFt": 30
+          }
+        ],
+        "access": [
+          {
+            "id": 9981574,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          29838,
+          29691
+        ],
+        "ways": [
+          9981574
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}

@@ -3360,7 +3360,7 @@
       "rank": 74,
       "group": 3,
       "street": "Peak",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -3389,7 +3389,20 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "peak",
+      "note": "Check the South Pacific wording against a Fair Park rail plat beyond Haskell and the 1950 Parry split against the 1946 aerial. Verify the pre-freeway Terry to Ash crossing on Sanborn sheets and compare the Main and Elm corners with IN-088 and IN-103. Find the 1947 acceptance date for Gaston to Live Oak. Compare D35 route 24 and the 1955 Capitol listing with the pre-Lemmon plat (ordinance index p.190) for Deere, the Belmont end and both faces beyond 2225. Exclude the modern Lemmon branch.",
+      "visitor": {
+        "slug": "peak",
+        "name": "Peak Street",
+        "type": "Street",
+        "story": "The 1944–45 guide calls this Peak Avenue. South of Main it lists Parry, Fletcher and Haskell in order. North of Main, passengers could take the Capitol bus along Peak from Ross past Munger and Cabell. The map follows that bus corridor across the gap in today’s street near Deere.",
+        "limits": "The guide ends its northern listings at 2225 and describes a southern destination near Fair Park. We can follow the road to Haskell in the south. Beyond Capitol the line toward Belmont is less certain. The exact turns at Parry and the date of the 1947 paving near Swiss remain open.",
+        "directory": {
+          "label": "1944–45 guide, North and South Peak",
+          "url": "https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/"
+        }
+      }
     },
     {
       "rank": 75,

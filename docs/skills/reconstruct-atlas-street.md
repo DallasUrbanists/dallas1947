@@ -464,3 +464,6 @@ Use checkPavingBoundary at the first section after a change in construction year
 
 ### Check names and unmatched pavement together
 Use checkSurveyNames with sorted missing IDs. Verify each exception by location and keep excluded IDs in checkTail. Maple has three distant records near longitude −96.57. A clean street name alone would include those blocks. Compare addresses on both sides of a terminal before accepting a modern number.
+
+### Check every directional pavement ID
+Use checkSplitNumbering at the first section after the numbering change. Peak changes from South to North at Main. Check the crossing piece itself and each intermediate ID, then compare the street order with the reverse listing and bus turns. Leave a later branch outside the through trace.

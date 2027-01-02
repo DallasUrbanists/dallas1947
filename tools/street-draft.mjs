@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ peak:[null],
  maple:[null],
  ross:[null],
  abramsparkway:[null],
@@ -90,7 +91,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2032,6 +2033,44 @@ if(slug==='maple'){
  for(const s of segments){
   s.width=40
   s.basis='Use the 40 ft scale of the 1940 Wolf block throughout. Verify on paving sheets. Access, walks and grade unknown.'
+ }
+}
+
+function checkSplitNumbering(at,first,last){
+ const name=id=>city.pavement.find(p=>p.sb_id===id).name
+ for(const [i,s] of segments.entries())for(const id of s.ids)
+  assert.equal(name(id),i<at?first:last,s.block+' directional record '+id)
+}
+if(slug==='peak'){
+ direction='South Haskell northwest through Main toward Belmont'
+ checkSurveyNames(['N PEAK ST','S PEAK ST'],['North Peak Street','South Peak Street'])
+ const src='1944–45 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3180/ . Capitol reverse listing https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1330/ . D35 routes 24 and 27, restore-ec159d1f568344, ordinance index pp.19,23,27,34–36,47,50,59–62,71–72,190.'
+ const south='Follow the directory sequence through later road works. Check the 1950 fork at Parry and both faces at the freeway on preconstruction plans.'
+ const to=chain('Haskell',[11353,-2270],src,south)
+ to('Fletcher',proxy(31729)[0],[31729])
+ to('Parry',[11099,-2849],[42502,31744],[proxy(42502)[0]])
+ const rows=[['Garland',31714],['Ash',31329],['Terry',31328,31135,31484],['Santa Fe',30973],['Willow',106426,31477],['East Side',88605,44551],['Main',45091,41931]]
+ pavementRun('Parry',rows,src,south,true,[11099,-2849])
+ const change=segments.length
+ const north='Approximate the pre-Lemmon line. Check both faces on assessment plats and the 1947 work near Swiss on acceptance sheets.'
+ pavementRun('Main',[['Elm',43859],['Victor',85577,31106],['Worth',65786,65787],['Junius',30957],['Trellis',30816],['Gaston',30813],['Swiss',42080,42081],['Sycamore',30637],['Live Oak',92516,30513],['Hoover',30531],['Bryan',30287],['Scurry',30413],['San Jacinto',30399,92517],['Ross',30072,92518],['Roseland',92519,30262],['Munger',30169,92520],['Delano',30110],['Lafayette',41675,120123,41676],['Cabell',92521,30035]],src,north)
+ const cabell=[4221.195,-9739.346]
+ assert(distance(segments.at(-1).trace.at(-1),cabell)<36)
+ segments.at(-1).trace[segments.at(-1).trace.length-1]=cabell
+ chain('Cabell',cabell,src,'Hold the restored bus crossing instead of the two later split tips. Check the corner on the Lemmon plans.')('Deere',proxy(29311).at(-1),[29806,95591,29311])
+ const end=chain('Deere',segments.at(-1).trace.at(-1),src,'Restore the D35 route 24 crossing before the 1965 assessment. Compare both faces and the outer end with the original Belmont plat.')
+ end('Capitol',[3473,-10476],[])
+ end('Belmont vicinity',[3093.496,-10965.768],[29838,29691])
+ for(const [i,p] of [[change,[9447,-4525]],[change+1,[9186,-4797]],[change+11,[6265,-7763]]]){
+  assert(distance(segments[i].trace[0],p)<5)
+  segments[i-1].trace[segments[i-1].trace.length-1]=segments[i].trace[0]=p
+ }
+ checkSplitNumbering(change,'S PEAK ST','N PEAK ST')
+ checkContinuousSpan('Haskell','Belmont vicinity',31)
+ checkTail([29316,29702,42503,42504])
+ for(const [i,s] of segments.entries()){
+  s.width=i<change?30:i<change+14?40:36
+  s.basis='Scale from later South Peak pavement or the 1929 Ross approaches. No confirmed grade, walks or access.'
  }
 }
 
