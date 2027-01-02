@@ -4092,7 +4092,7 @@
       "rank": 92,
       "group": 3,
       "street": "Kenwell",
-      "status": "available",
+      "status": "in-progress",
       "landmarks": [],
       "streetcars": [],
       "buses": [
@@ -4110,7 +4110,16 @@
         "Stop"
       ],
       "unconfirmed": [],
-      "jobStatus": "available"
+      "jobStatus": "complete",
+      "draft": "kenwell",
+      "note": "Compare the Wateka estimate and both faces south to Savage with Elm Thicket subdivision plats and pre-expansion Love Field aerials. Check the Kaywood–Newmore index entry p.96 and Greenway Terrace dedication records for the northern end, March and Locksley names, and the opening date. Verify the Newmore turn and stop positions against route 25 operating sheets. Use assessment rolls to date the 26 ft width.",
+      "visitor": {
+        "slug": "kenwell",
+        "name": "Kenwell Street",
+        "type": "Street",
+        "story": "Bus 25 turned from University onto Kenwell, stopped at Cowan and Hopkins and continued to Newmore. The distance between those stops was about 630 feet. The modern pavement follows almost the same line. The map also shows the short approach from Wateka south of the turn.",
+        "limits": "The Wateka approach is less certain than the bus route. The modern street runs farther south toward Savage and Starling. We have yet to establish how much of that loop was open in March 1947. The road by Hopkins has paving records from 1963."
+      }
     },
     {
       "rank": 93,

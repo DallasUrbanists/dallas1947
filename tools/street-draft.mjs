@@ -9,6 +9,7 @@ import {compareStreet} from '../atlas/main-street.mjs'
 // Review only. Never allocate permanent IDs from a provisional graph limit.
 const [slug,dir='atlas/drafts']=process.argv.slice(2)
 const runs={
+ kenwell:[null],
  capitol:[null],
  canton:[null],
  oakland:[null],
@@ -108,7 +109,7 @@ const city=read('dallas'),osm=read('osm')
 const feet=vm.runInNewContext(fs.readFileSync('roadmap/registration.js','utf8')+';surveyFeet')
 const input=streetInputs(),{junctions}=compileStreets(input),g=input.network.graph
 const surveys=input.observations.filter(o=>o.name.toLowerCase().replace(/[. ]/g,'')===slug).sort((a,b)=>a.points[0][1]-b.points[0][1])
-assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','mcmillan','swiss','good','prestonrd','university','oakland','canton','capitol','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
+assert.equal(surveys.length,slug==='griffin'?1:slug==='liveoak'?1:slug==='olive'?1:slug==='browder'?3:slug==='murphy'?2:slug==='kendall'?1:slug==='prather'?1:['brooklyn','burlington','eighth','hillcrest','marlborough','tremont','tyler','brandon','cantegral','tate','waverly','lancaster','paulus','prescott','exline','forney','fairview','marsalis','viaduct','gaston','beckley','abrams','hawkins','preston','sixth','abramsparkway','ross','maple','peak','henderson','skillman','saner','bryanparkway','lemmon','douglas','latimer','mcmillan','swiss','good','prestonrd','university','oakland','canton','capitol','kenwell','throckmorton','columbia','bishop','state','corinth','bryan','matilda','cedarsprings','colorado','colonial','lindsley','myrtle','seventh','cole','second','beacon','edgefield','jeffersonblvd','mckinney','exposition','parry','haskell','bowen','forest'].includes(slug)?0:slug==='stone'?1:slug==='lane'?1:slug==='parkavenue'?1:slug==='martin'?1:6)
 const segments=[],gaps=[],history=[]
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
 const paulSource='1941 directory p. 1323 https://texashistory.unt.edu/ark:/67531/metapth806925/m1/1331/ . Compare 1944-45 p. 1436 https://texashistory.unt.edu/ark:/67531/metapth806908/m1/3209/ and 1955 p. 1609 https://texashistory.unt.edu/ark:/67531/metapth806917/m1/1603/'
@@ -2614,11 +2615,11 @@ if(slug==='canton'){
 function checkStopDistances(route,checks){
  const r=JSON.parse(fs.readFileSync('roadmap/route-stops.json','utf8'))[route]
  for(const [stop,end,min,max] of checks){
-  const row=(r.rows||r.visits).find(x=>x[1]===stop)
+  const row=r.rows.find(x=>x[1]===stop)
   assert(row,stop)
-  const point=r.rows?row[0].slice(1).split('_').map(Number):null
+  const point=row[0].slice(1).split('_').map(Number)
   const s=segments.find(s=>s.block.endsWith(' to '+end))
-  const d=point?distance(point,s.trace.at(-1)):row[0]
+  const d=distance(point,s.trace.at(-1))
   assert(d>=min&&d<=max,stop+' '+d)
  }
 }
@@ -2641,6 +2642,28 @@ if(slug==='capitol'){
  assert(even.R_F_ADD<=4306&&even.R_T_ADD>=4306)
  checkStopDistances(24,[['Peak & Capitol','Peak',64,66],['Capitol & Kirby','Kirby',13,17],['Capitol & Fitzhugh','Fitzhugh',60,64],['Capitol & Garrett','Garrett',64,67],['Capitol & Henderson','Henderson',73,75]])
  checkContinuousSpan('Haskell','Henderson',11)
+}
+
+if(slug==='kenwell'){
+ direction='Wateka north to Newmore'
+ checkRoadCoverage()
+ checkNamedWays(/^Kenwell Street$/)
+ const src='Route 25 visits and p48-kenwell in roadmap/fleet.js. Compare estimate-eb8985d62bab0b and ordinance index pp.96,141,181 for neighborhood checks only.'
+ pavementRun('Wateka',[['University',20547,92242],['Cowan',92243,20490],['March',20319,92244,92245],['Locksley',20415],['Hopkins',20451],['Newmore',22984,22985]],src,'Use the route 25 turn and stop distances. Retain Wateka as an estimated approach only. Verify both faces against subdivision plats before extending south to the 13 ft arms.')
+ for(const s of segments){
+  assert(s.ids.every(id=>city.pavement.find(p=>p.sb_id===id).width_ft===26))
+  s.width=26
+  s.basis='Current undivided width. The 1963 work at Hopkins does not date the opening.'
+ }
+ checkContinuousSpan('Wateka','Newmore',6)
+ const turn=JSON.parse(fs.readFileSync('atlas/drafts/university-draft.json')).segments[0]
+ assert.equal(distance(segments[0].trace.at(-1),turn.trace[0]),0)
+ const visits=JSON.parse(fs.readFileSync('roadmap/route-stops.json'))[25].visits
+ const station=name=>visits.find(v=>v[1]===name)[0]
+ const length=s=>s.trace.slice(1).reduce((n,p,i)=>n+distance(s.trace[i],p),0)
+ const between=segments.slice(2,5).reduce((n,s)=>n+length(s),0)
+ assert(Math.abs(station('Kenwell & Hopkins')-station('Kenwell & Cowan')-between)<2)
+ assert(Math.abs(station('Kenwell & Cowan')-station('University & Kaywood')-length(turn)-length(segments[1]))<20)
 }
 
 if(slug==='seventh'){

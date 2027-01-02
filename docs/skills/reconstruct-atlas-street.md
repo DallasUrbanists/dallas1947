@@ -547,3 +547,7 @@ AL-001 assigns trace-canton-east to Clover Alley. Compare both corners against t
 ### Compare bus stops with the intended junction
 
 Use checkStopDistances with the printed label and section end. Route 24 has point IDs and measurable offsets at all five stops. Route 25 gives distances along the run instead. Compare differences between successive visits with the draft length before fitting a turn.
+
+### Check bus mileage across the corner
+
+When route visits are cumulative, subtract consecutive stations. Check the shared coordinate first, then sum both polylines through the turn. Kaywood to Cowan via University and Kenwell differs by about 17 feet. Cowan to Hopkins fits within two feet. Keep these tolerances separate.

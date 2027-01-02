@@ -1,0 +1,437 @@
+{
+  "review": [],
+  "unmatched": {
+    "pavement": [
+      20560,
+      20707,
+      21851,
+      21852,
+      25215,
+      20544,
+      92240,
+      20588,
+      92237,
+      92241,
+      92239,
+      24365,
+      92238,
+      20620,
+      20607,
+      88172,
+      26579,
+      26578,
+      22687
+    ],
+    "ways": [
+      9997115,
+      9997116
+    ],
+    "cbd": []
+  },
+  "target": "1947-03-02",
+  "status": "in-progress",
+  "direction": "Wateka north to Newmore",
+  "units": "Atlas feet for traces. Grid offsets in metres. Grid profiles are provisional.",
+  "history": [
+    {
+      "id": "kenwell-university",
+      "sheets": "Route 25 visits and p48-kenwell in roadmap/fleet.js. Compare estimate-eb8985d62bab0b and ordinance index pp.96,141,181 for neighborhood checks only.",
+      "note": "Use the route 25 turn and stop distances. Retain Wateka as an estimated approach only. Verify both faces against subdivision plats before extending south to the 13 ft arms.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "kenwell-cowan",
+      "sheets": "Route 25 visits and p48-kenwell in roadmap/fleet.js. Compare estimate-eb8985d62bab0b and ordinance index pp.96,141,181 for neighborhood checks only.",
+      "note": "Use the route 25 turn and stop distances. Retain Wateka as an estimated approach only. Verify both faces against subdivision plats before extending south to the 13 ft arms.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "kenwell-march",
+      "sheets": "Route 25 visits and p48-kenwell in roadmap/fleet.js. Compare estimate-eb8985d62bab0b and ordinance index pp.96,141,181 for neighborhood checks only.",
+      "note": "Use the route 25 turn and stop distances. Retain Wateka as an estimated approach only. Verify both faces against subdivision plats before extending south to the 13 ft arms.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "kenwell-locksley",
+      "sheets": "Route 25 visits and p48-kenwell in roadmap/fleet.js. Compare estimate-eb8985d62bab0b and ordinance index pp.96,141,181 for neighborhood checks only.",
+      "note": "Use the route 25 turn and stop distances. Retain Wateka as an estimated approach only. Verify both faces against subdivision plats before extending south to the 13 ft arms.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "kenwell-hopkins",
+      "sheets": "Route 25 visits and p48-kenwell in roadmap/fleet.js. Compare estimate-eb8985d62bab0b and ordinance index pp.96,141,181 for neighborhood checks only.",
+      "note": "Use the route 25 turn and stop distances. Retain Wateka as an estimated approach only. Verify both faces against subdivision plats before extending south to the 13 ft arms.",
+      "measured1947WidthFt": null
+    },
+    {
+      "id": "kenwell-newmore",
+      "sheets": "Route 25 visits and p48-kenwell in roadmap/fleet.js. Compare estimate-eb8985d62bab0b and ordinance index pp.96,141,181 for neighborhood checks only.",
+      "note": "Use the route 25 turn and stop distances. Retain Wateka as an estimated approach only. Verify both faces against subdivision plats before extending south to the 13 ft arms.",
+      "measured1947WidthFt": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "kenwell-university",
+      "from": "kenwell-university-start",
+      "to": "kenwell-university-end",
+      "trace": [
+        [
+          -8495.983,
+          -24210.219
+        ],
+        [
+          -8493.985,
+          -24343.612
+        ],
+        [
+          -8491.465,
+          -24513.319
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Current undivided width. The 1963 work at Hopkins does not date the opening.",
+      "stationFt": [
+        0,
+        303.13
+      ],
+      "section": {
+        "block": "Wateka to University",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 20547,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 92242,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1421055073,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20547,
+          92242
+        ],
+        "ways": [
+          1421055073
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "kenwell-cowan",
+      "from": "kenwell-cowan-start",
+      "to": "kenwell-cowan-end",
+      "trace": [
+        [
+          -8491.465,
+          -24513.319
+        ],
+        [
+          -8489.59,
+          -24701.655
+        ],
+        [
+          -8485.01,
+          -24869.579
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Current undivided width. The 1963 work at Hopkins does not date the opening.",
+      "stationFt": [
+        303.13,
+        659.47
+      ],
+      "section": {
+        "block": "University to Cowan",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 92243,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 20490,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 1421055072,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          92243,
+          20490
+        ],
+        "ways": [
+          1421055072
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "kenwell-march",
+      "from": "kenwell-march-start",
+      "to": "kenwell-march-end",
+      "trace": [
+        [
+          -8485.01,
+          -24869.579
+        ],
+        [
+          -8483.535,
+          -25027.824
+        ],
+        [
+          -8483.658,
+          -25055.114
+        ],
+        [
+          -8482.674,
+          -25182.248
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "basis": "Current undivided width. The 1963 work at Hopkins does not date the opening.",
+      "stationFt": [
+        659.47,
+        972.15
+      ],
+      "section": {
+        "block": "Cowan to March",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 20319,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 92244,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 92245,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 970397528,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20319,
+          92244,
+          92245
+        ],
+        "ways": [
+          970397528
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "kenwell-locksley",
+      "from": "kenwell-locksley-start",
+      "to": "kenwell-locksley-end",
+      "trace": [
+        [
+          -8482.674,
+          -25182.248
+        ],
+        [
+          -8479.078,
+          -25335.362
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Current undivided width. The 1963 work at Hopkins does not date the opening.",
+      "stationFt": [
+        972.15,
+        1125.3
+      ],
+      "section": {
+        "block": "March to Locksley",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 20415,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 970397528,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20415
+        ],
+        "ways": [
+          970397528
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "kenwell-hopkins",
+      "from": "kenwell-hopkins-start",
+      "to": "kenwell-hopkins-end",
+      "trace": [
+        [
+          -8479.078,
+          -25335.362
+        ],
+        [
+          -8476.865,
+          -25498.519
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        []
+      ],
+      "basis": "Current undivided width. The 1963 work at Hopkins does not date the opening.",
+      "stationFt": [
+        1125.3,
+        1288.47
+      ],
+      "section": {
+        "block": "Locksley to Hopkins",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 20451,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 970397528,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          20451
+        ],
+        "ways": [
+          970397528
+        ],
+        "cbd": []
+      }
+    },
+    {
+      "id": "kenwell-newmore",
+      "from": "kenwell-newmore-start",
+      "to": "kenwell-newmore-end",
+      "trace": [
+        [
+          -8476.865,
+          -25498.519
+        ],
+        [
+          -8473.576,
+          -25777.458
+        ],
+        [
+          -8471.302,
+          -26135.756
+        ]
+      ],
+      "ties": [],
+      "graphTies": [
+        [],
+        [],
+        []
+      ],
+      "basis": "Current undivided width. The 1963 work at Hopkins does not date the opening.",
+      "stationFt": [
+        1288.47,
+        1925.74
+      ],
+      "section": {
+        "block": "Hopkins to Newmore",
+        "provisionalFt": 26,
+        "readings": [
+          {
+            "id": 22984,
+            "year": 2025,
+            "widthFt": 26
+          },
+          {
+            "id": 22985,
+            "year": 2025,
+            "widthFt": 26
+          }
+        ],
+        "access": [
+          {
+            "id": 970397528,
+            "type": "residential"
+          }
+        ]
+      },
+      "comparison": {
+        "pavement": [
+          22984,
+          22985
+        ],
+        "ways": [
+          970397528
+        ],
+        "cbd": []
+      }
+    }
+  ],
+  "gaps": []
+}
